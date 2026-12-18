@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Physics.Quantum.FermionSineDPP",
+  "fingerprints": {
+    "decl_sig_sha256": "1e2bca23fd634c2c8003463f505000360f1e8ab0ada177aa78df86211d8ecdd8",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves 1D ring free-fermion two-point Slater determinantal correlations, Pauli exclusion, Dyson sine-kernel.",
+    "formal_envelope": "Covers N-mode plane-wave ring vectors, antisymmetric two-tensor norms, bosonic.",
+    "proof_engine": "Combines IteratedTensor antisymmetrization, L2 Plancherel Fourier duality, linarith."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel verified via assert_pure_kernel with zero custom axioms and zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Methods of Modern Mathematical Physics Vol. II (1975)",
+        "role": "Provides L2 Plancherel Fourier duality underpinning boxcar self-convolution and sinc^2 spectra"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof Quantum.FermionSineDPP",
+        "role": "Formalizes 1D ring Slater 2-point correlation, quadratic repulsion, and tent-sinc Plancherel duality"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Evaluates exact finite-N plane-wave Slater kernels on [0,1] and proves.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has L2 Plancherel theorem; lacks.",
+      "physlib_physlean": "No fermionic sine-kernel pair correlation.",
+      "coq_rocq": "No Dyson sine-kernel determinantal correlation.",
+      "isabelle_afp": "L2 Fourier transform exists; no.",
+      "other_lean": "First pure-kernel Lean 4 bridge."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Zero-temperature non-interacting spin-polarized 1D fermions on a periodic.",
+      "where_idealization_breaks": [
+        "1D interactions replace Fermi-gas sine-kernel decay."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Spinless fermions filling consecutive ring momentum modes form an exchange hole where Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Textbooks derive the sine kernel via informal Dirac-delta momentum integrals, whereas the Lean Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "g2_fermion(r) = 1 - (sin(pi*r)/(pi*r))^2 = (pi^2/3)*r^2 + O(r^4)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "rh-quantum-chaos",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Antisymmetric two-fermion tensor projection",
+      "formal_binder": "PhysProof.antiTensor ℂ (EuclideanSpace ℂ (Fin N)) 2",
+      "what_breaks_if_dropped": "Replacing antisymmetric projection with distinguishable or bosonic weights destroys.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Quantum.FermionSineDPP.coincidence_statistics_controls",
+      "witness_module": "PhysProof.Physics.Quantum.FermionSineDPP"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.15,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Quantum.FermionSineDPP.fermionSineKernel_pairCorrelation_quadratic_sandwich",
+    "informal_claim": "Proves that for |r| <= 1/pi, the Dyson sine-kernel fermionic.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "simp",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Include bosonic and distinguishable two-point controls alongside fermionic.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "ringMode",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Generalize the 2-point Slater determinant identity to k-point."
+}

@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.SpecialUnitarySphereCharts",
+  "fingerprints": {
+    "decl_sig_sha256": "aa610ec7748465c17ad7f6fa99d75a1c792d5f8beb2b444caca20228de36a0a0",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs explicit local product homeomorphisms trivializing the first-column sphere projection of SU(n+2) over north and south.",
+    "formal_envelope": "Proves a general topological-group coset section chart homeomorphism, first-column stabilizer equivalence, and both northChart.",
+    "proof_engine": "Decomposes group elements into a continuous local sphere section times an SU(n+1)."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel module verified via AssertPureKernel with zero sorrys and zero custom axioms; purely."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hall2015",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 13, Sec. 13.3",
+        "role": "Transitive SU(n+1) action on S^(2n+1) with SU(n) stabilizer fiber"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Algebra.LieGroup.UnitarySphereSection",
+        "role": "Explicit continuous local sections over north and south punctured unit spheres"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Works directly in general topological groups using explicit continuous coset sections rather than smooth.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has FiberBundle infrastructure, lacks concrete.",
+      "physlib_physlean": "Does not construct topological local.",
+      "coq_rocq": "No standard topological bundle atlas.",
+      "isabelle_afp": "Smooth manifold library does not.",
+      "other_lean": "Provides the concrete chart homeomorphisms."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact topological product trivializations over single-pole-punctured spheres northBase and southBase.",
+      "where_idealization_breaks": [
+        "No single continuous section extends globally across S^2 for nontrivial bundles."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Two overlapping pole-punctured sphere patches locally factor SU(n+2) matrices into a first-column sphere direction.",
+    "paper_vs_kernel_trap": "Differential geometry texts deduce local triviality from smooth submersions, whereas Lean constructs explicit point-set homeomorphisms directly.",
+    "key_equation_ascii": "sectionChart : p^-1(U) ~=[homeo] U x H,  g |-> (p(g), s(p(g))^-1 * g)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Right-inverse section property over open chart U",
+      "formal_binder": "(hs : ∀ x, p (s x) = x.1)",
+      "what_breaks_if_dropped": "If s fails the section identity, fiber ratios leave the subgroup H.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.3,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.SpecialUnitarySphereCharts.sectionChart",
+    "informal_claim": "Any continuous topological-group map whose fibers are left cosets of H trivializes homeomorphically.",
+    "key_tactic_idioms": [
+      "have",
+      "ext",
+      "simp",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Includes a concrete round-trip chart evaluation check at rank 1, verifying non-vacuity.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Glue northChart and southChart over their path-connected equatorial overlap to prove simple."
+}

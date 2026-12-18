@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Foundations.InformationThermodynamics.MargolusLevitin",
+  "fingerprints": {
+    "decl_sig_sha256": "bbb7b440d0b094554afd7ad3867381f8598da864f024b0222e04829f4daefd20",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "a9cb7cf5e02b7e510ee40faa3818bd20911f6146c7d8e2cf1369c3c93babe8f2"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Re-exports the pure-kernel Margolus-Levitin action bound.",
+    "formal_envelope": "Pure-kernel verified (in-file assert_pure_kernel on all 4.",
+    "proof_engine": "Transfers the spectral cosine inequality."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel (in-file assert_pure_kernel."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bekenstein1981",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bekenstein1981",
+        "ref": "Phys. Rev. D 23, 287 (",
+        "role": "Foundational physical bound linking mean system energy."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.InformationThermodynamics.MargolusLevitin a",
+        "role": "Spectral probability-measure derivation of E * tau >= pi * hbar /."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Factors unbounded self-adjoint Hamiltonian domain.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib provides Bochner integration and.",
+      "physlib_physlean": "No Margolus-Levitin or quantum speed-limit.",
+      "coq_rocq": "No formalization of the Margolus-Levitin.",
+      "isabelle_afp": "Isabelle AFP formalizes finite-dimensional quantum.",
+      "other_lean": "Supplies the analytical pi*hbar/2 speed-limit."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Closed autonomous time-independent Hamiltonian.",
+      "where_idealization_breaks": [
+        "Unbounded-below or unshifted energy references."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B3",
+    "status": "verified",
+    "target_layer": "silicon",
+    "target_symbol": "PhysProofSoC.LandauerTile",
+    "rationale": "Verified proof-to-silicon chain into PhysProofSoC.LandauerTile recorded in SiliconScopeLedger / soc.json.",
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "To rotate a quantum state into an orthogonal distinguishable configuration, its Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Although this module imports MathLibDebt and delegates margolus_levitin_action_lower_bound Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "E_mean * tau >= pi * hbar / 2 = h / 4;  1 / tau <",
+    "glossary_anchors": [
+      "custom-axiom"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonnegative ground-shifted energy spectrum",
+      "formal_binder": "(e : OrthogonalizingEvolution) -- spectral pr",
+      "what_breaks_if_dropped": "Without nonnegative ground-shifted energies.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.3,
+    "information_weight": 0.2,
+    "unification_role": "triadic_nexus",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.InformationThermodynamics.margolus_levitin_action_lower_bound",
+    "informal_claim": "For every positive-energy orthogonalizing quantum.",
+    "key_tactic_idioms": [
+      "Exact SI rational ",
+      "Algebraic 2*pi can"
+    ],
+    "anti_goodhart_lesson": "Always audit transitive imports (here.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Verify zero transitive MathLibDebt axioms."
+}

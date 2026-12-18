@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Analysis.Distribution.SchwartzCutoffApproximation",
+  "fingerprints": {
+    "decl_sig_sha256": "999c0fca3c8786ccdde6ae907166b90760cd251cd10aaabb8b04811b95584624",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Dilated smooth bump cutoffs of real Schwartz functions on finite-dimensional inner-product spaces preserve support and converge.",
+    "formal_envelope": "Real Schwartz maps on finite-dimensional real inner-product spaces truncated by dilated radial bumps.",
+    "proof_engine": "Contractive inverse-radius dilations bound higher bump derivatives uniformly while Schwartz tail decay."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel Schwartz cutoff suite verified via AssertPureKernel across thirty-one declarations establishing compact support preservation."
+  },
+  "literature": {
+    "bib_keys": [
+      "GelfandVilenkin1964",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GelfandVilenkin1964",
+        "ref": "Vol. 4, Ch. I",
+        "role": "Smooth cutoff localization in rapidly decreasing test spaces"
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sec. IX.1",
+        "role": "Density of compactly supported smooth functions in Schwartz space"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Uses inner-product smooth radial bumps to prove inverse-radius Schwartz seminorm decay and support containment.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Extends Mathlib SchwartzMap and ContDiffBump.",
+      "physlib_physlean": "absent",
+      "coq_rocq": "absent",
+      "isabelle_afp": "absent",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional real normed spaces equipped with smooth bump functions and Schwartz seminorm.",
+      "where_idealization_breaks": [
+        "Infinite-dimensional Hilbert spaces lack smooth compactly supported bump functions."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Stretching a smooth flat-top bump outward leaves interior values unchanged while rapid tail decay absorbs every.",
+    "paper_vs_kernel_trap": "Proving seminorm decay requires vanishing neighborhood derivatives inside the cutoff ball and trading one extra polynomial weight.",
+    "key_equation_ascii": "cutoff_n(f)(x) = bump(x / R_n) * f(x) -> f in S(E)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Cutoff dilation radius bounded below by one",
+      "formal_binder": "(radius_ge_one : 1 ≤ radius n)",
+      "what_breaks_if_dropped": "Sub-unit dilation radii make inverse-radius operator norms exceed unity, causing higher bump derivatives.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.25,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "bump",
+    "informal_claim": "Defines the unit-plateau inner-product smooth bump whose inverse-radius dilations yield compactly supported cutoffs converging.",
+    "key_tactic_idioms": [
+      "rw",
+      "exact",
+      "have",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Pointwise cutoff convergence is trivial; full Schwartz convergence requires bounding arbitrary polynomial.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "bump",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Lift real-valued Schwartz cutoff convergence to complex-valued Schwartz maps for causal locality."
+}

@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.KineticMultiplierCore",
+  "fingerprints": {
+    "decl_sig_sha256": "1296e8a1448a8ab47aa949345760f2f8c8bd915132f0cd912579488bc3f31c87",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that embedded Schwartz test functions form an operator core whose graph closure equals.",
+    "formal_envelope": "Defines kineticMultiplier on CoulombHilbert, parametrizes its full graph via kineticGraphParam, and proves.",
+    "proof_engine": "Maps dense L2 Schwartz embeddings through continuous linear graph parametrization."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero sorrys and zero custom axioms; operates purely in momentum space."
+  },
+  "literature": {
+    "bib_keys": [
+      "GlimmJaffe1987",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "Ch. 6 Free Kinetic Operator Cores (1987)",
+        "role": "Establishes Schwartz space as an operator core for the free nonrelativistic kinetic."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof Physics.Quantum.KineticMultiplierCore (2026)",
+        "role": "Bounded resolvent graph parametrization g |-> (B g, g - B g)."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Works directly in momentum space with quadratic multiplier kineticSymbol rather than differentiating.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Extends Mathlib SchwartzMap and ContinuousLinearMap.",
+      "physlib_physlean": "Adds rigorous unbounded kinetic operator-core.",
+      "coq_rocq": "Advances beyond bounded Hilbert libraries.",
+      "isabelle_afp": "No analogous unbounded Schwartz Fourier-multiplier.",
+      "other_lean": "Supplies the free-Hamiltonian Schwartz core."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Free nonrelativistic momentum-space kinetic multiplier on L2(R^3) under Mathlib unitary.",
+      "where_idealization_breaks": [
+        "Singular point interactions or super-critical potentials alter operator cores."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Approximating any domain state simultaneously in L2 norm and kinetic output norm reduces Formalized and typechecked directly inside the Lean 4 kernel without.",
+    "paper_vs_kernel_trap": "Textbooks assert Schwartz core density immediately, whereas Lean requires an explicit continuous resolvent graph parametrization.",
+    "key_equation_ascii": "range(g |-> (B g, g - B g)) = graph(M); graph(M) subseteq closure(kineticTestGraph)",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Rapid Schwartz decay of momentum test function f",
+      "formal_binder": "(f : SchwartzMap Space ℂ)",
+      "what_breaks_if_dropped": "Without rapid Schwartz decay at high momentum, multiplying a generic L2.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.15,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.HydrogenForm.kineticTestGraph_dense_in_graph",
+    "informal_claim": "The graph of the maximal unbounded momentum-space kinetic multiplier lies inside.",
+    "key_tactic_idioms": [
+      "rw",
+      "exact",
+      "ext",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Defining kineticMultiplier over its true maximal L2 multiplier domain rather.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Intertwine momentum-space kineticMultiplier via Mathlib's unitary Fourier transform."
+}

@@ -1,0 +1,193 @@
+{
+  "module": "PhysProof.Physics.Quantum.SorkinEnsembleEstimator",
+  "fingerprints": {
+    "decl_sig_sha256": "f7c3886d0f27bd8efe416eb971e7b2b107c8f13a88067aa8ca710712edcf964f",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "9cfe0bbca7d55933ec59ed8a0efe39f7b6d96977bd21bab1933ac3667cadc269"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes the finite-ensemble ratio-of-means Sorkin.",
+    "formal_envelope": "Convex Fintype probability ensembles.",
+    "proof_engine": "Finite-sum covariance decomposition."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Quantum.SorkinEnsembleEstimator.averaging_order_counterexample",
+      "PhysProof.Quantum.SorkinEnsembleEstimator.normalization_order_counterexample"
+    ],
+    "audit_notes": "Pure-kernel finite-ensemble algebra."
+  },
+  "literature": {
+    "bib_keys": [
+      "Masanes2011DerivationQM",
+      "PhysProof2026",
+      "CODATA2022"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Masanes2011DerivationQM",
+        "ref": "Sec. 2, multi-slit sec",
+        "role": "Born-rule null hypothesis tested by multi-cycle."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "SorkinEnsembleEstimator & SorkinEnsembleBridge",
+        "role": "Finite ratio-of-means vs mean-of-ratios decomposition matching Kauten et al. Eq. 5"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces asymptotic stochastic expectation.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Finset averages; no Sorkin.",
+      "physlib_physlean": "Absent from PhysLean.",
+      "coq_rocq": "No multi-slit ensemble ratio estimator.",
+      "isabelle_afp": "No Sorkin ratio-of-means bias theorem.",
+      "other_lean": "Unique to PhysProof E3 Sorkin."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Ensemble ratio-of-means Sorkin.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.SorkinEnsembleBridge",
+        "validation_theorem": "PhysProof.sorkin_ensemble_null_in_recorded_intervals",
+        "theory_decl": "PhysProof.Quantum.SorkinEnsembleEstimator.Ensemble",
+        "measurement_decl": "PhysProof.sorkin_kappa_kauten2017",
+        "citation_key": "doi:10.1088/1367-2630/aa5d98"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.SorkinEnsembleBridge",
+        "validation_theorem": "PhysProof.sorkin_ensemble_null_in_recorded_intervals",
+        "theory_decl": "PhysProof.Quantum.SorkinEnsembleEstimator.Ensemble",
+        "measurement_decl": "PhysProof.sorkin_kappa_sinha2010",
+        "citation_key": "doi:10.1126/science.1190545"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.SorkinEnsembleBridge",
+        "validation_theorem": "PhysProof.sorkin_ens_w31_cycle_ratios_matches_derived",
+        "theory_decl": "PhysProof.Quantum.SorkinEnsembleEstimator.Ensemble.affine",
+        "measurement_decl": "PhysProof.sorkin_kappa_kauten2017",
+        "citation_key": "doi:10.1088/1367-2630/aa5d98"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.SorkinEnsembleBridge",
+        "validation_theorem": "PhysProof.sorkin_ens_w31_cycle_ratios_matches_derived",
+        "theory_decl": "PhysProof.Quantum.SorkinEnsembleEstimator.Ensemble.affine",
+        "measurement_decl": "PhysProof.sorkin_kappa_sinha2010",
+        "citation_key": "doi:10.1126/science.1190545"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.SorkinEnsembleBridge",
+        "validation_theorem": "PhysProof.sorkin_ens_w6_common_gain_invariance_and_dual_bounds_matches_derived",
+        "theory_decl": "PhysProof.Quantum.SorkinEnsembleEstimator.Ensemble.affine_ratioOfMeans",
+        "measurement_decl": "PhysProof.sorkin_kappa_kauten2017",
+        "citation_key": "doi:10.1088/1367-2630/aa5d98"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.SorkinEnsembleBridge",
+        "validation_theorem": "PhysProof.sorkin_ens_w6_common_gain_invariance_and_dual_bounds_matches_derived",
+        "theory_decl": "PhysProof.Quantum.SorkinEnsembleEstimator.Ensemble.affine_ratioOfMeans",
+        "measurement_decl": "PhysProof.sorkin_kappa_sinha2010",
+        "citation_key": "doi:10.1126/science.1190545"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "Sorkin third-order interference parameter (five-path, classical regime",
+        "bib_key": "CODATA2022",
+        "citation_key": "doi:10.1088/1367-2630/aa5d98",
+        "year": 2017,
+        "method_apparatus": "Kauten, Keil, Kaufmann, Pressl, Brukner, Weihs, New J. Phys. 19, 033017 (2017)",
+        "measured_value": "0",
+        "error_budget": {
+          "stat_1sigma": "combined_only (31/1000000)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Multi-cycle phase scans with positive mean.",
+      "where_idealization_breaks": [
+        "Destructive pairwise visibility nulls."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Dividing the cycle-averaged third-order Sorkin residual by the cycle-averaged Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "paper_vs_kernel_trap": "Experimental papers often equate per-cycle averaged kappa with the ratio of ensemble Formalized and typechecked directly inside the Lean 4 kernel.",
+    "key_equation_ascii": "ratioOfMeans(e) = meanOfRatios(e) + scal",
+    "glossary_anchors": [
+      "empirical-omnibus"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Constant pairwise interference scale",
+      "formal_binder": "(hscale : ∀ i, (e.cycle i).pairScale",
+      "what_breaks_if_dropped": "When pairScale varies across cycles, nonzero.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Quantum.SorkinEnsembleEstimator.averaging_order_counterexample",
+      "witness_module": "PhysProof.Physics.Quantum.SorkinEnsembleEstimator"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.2,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless ratio",
+    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h =",
+    "characteristic_lab_scale": "10^2 to 10^4 phase cycles at 810 nm",
+    "breakdown_scale": "Mean pairwise visibility scaleMean",
+    "falsification_protocol": {
+      "observable_inequality": "|ratioOfMeans| <= 8 * average(eta) /",
+      "apparatus_class": "Phase-scanned multi-path optical",
+      "refuting_outcome": "Ensemble |ratioOfMeans| > 8 *",
+      "executable_check_ref": "PhysProof.sorkin_ensemble_null_in_recorded_intervals"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Quantum.SorkinEnsembleEstimator.Ensemble.ratioOfMeans_eq_mean_add_covariance",
+    "informal_claim": "For any finite Sorkin ensemble with strictly.",
+    "key_tactic_idioms": [
+      "rw",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Assuming constant pairwise visibility.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Couple deterministic Fintype averages."
+}

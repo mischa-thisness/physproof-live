@@ -1,0 +1,192 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.SU2Irreps",
+  "fingerprints": {
+    "decl_sig_sha256": "000838e6c5638f6d05b4e30dab6df36db12c52cee984a74eda89385dd7e1fbc4",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "ace17d35d0494b5bf7e6a433b37855eccddd0fc216bf932989db8fa755a3bc8f"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes pure algebraic SU(2) spin-representation combinatorics.",
+    "formal_envelope": "Proves Casimir and ladder-norm identities, triangle.",
+    "proof_engine": "Transports polynomial unitary intertwiners."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.SU2Irreps.not_triangleAdmissible_three_half",
+      "PhysProof.SU2Irreps.not_triangleAdmissible_triangle_violated"
+    ],
+    "audit_notes": "Pure-kernel algebraic representation module with zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "CODATA2022"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Sec. 7 & Sec. 22, sl(2",
+        "role": "Foundational algebraic highest-weight and Casimir."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. 4 & App. C, irreducible representations of SU(2) an",
+        "role": "Direct mathematical source for spin-j irreps, Casimir eigenvalues, and Clebsch-Gordan channels."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Encodes half-integer spins via natural twice-spin labels.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Extends Mathlib4 representation theory with.",
+      "physlib_physlean": "Goes beyond sl(2) weight combinatorics.",
+      "coq_rocq": "No unconditional unitary SU(2) Clebsch-Gordan.",
+      "isabelle_afp": "AFP formalizes general qubits and.",
+      "other_lean": "First pure-kernel Lean 4 formalization."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "SU(2) quadratic Casimir spectrum j(j + 1).",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.QuantumGravity.SpinNetworkTest",
+        "validation_theorem": "PhysProof.spin_net_s992_three_puncture_meissner_area_and_casimir_differences_matches_derived",
+        "theory_decl": "PhysProof.SU2Irreps.casimirEigenvalue",
+        "measurement_decl": "PhysProof.lqg_barbero_immirzi_parameter",
+        "citation_key": "doi:10.1088/0264-9381/21/22/015"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumGravity.SpinNetworkTest",
+        "validation_theorem": "PhysProof.spin_net_s1008_casimir_second_difference_and_twelve_puncture_area_matches_derived",
+        "theory_decl": "PhysProof.SU2Irreps.casimirEigenvalue",
+        "measurement_decl": "PhysProof.lqg_barbero_immirzi_parameter",
+        "citation_key": "doi:10.1088/0264-9381/21/22/015"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumGravity.SpinNetworkTest",
+        "validation_theorem": "PhysProof.spin_net_s996_casimir_second_difference_and_four_puncture_area_matches_derived",
+        "theory_decl": "PhysProof.SU2Irreps.casimirEigenvalue",
+        "measurement_decl": "PhysProof.lqg_barbero_immirzi_parameter",
+        "citation_key": "doi:10.1088/0264-9381/21/22/015"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumGravity.SpinNetworkTest",
+        "validation_theorem": "PhysProof.spin_net_s1000_casimir_spin_dim_identity_and_six_puncture_area_matches_derived",
+        "theory_decl": "PhysProof.SU2Irreps.casimirEigenvalue",
+        "measurement_decl": "PhysProof.lqg_barbero_immirzi_parameter",
+        "citation_key": "doi:10.1088/0264-9381/21/22/015"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumGravity.SpinNetworkTest",
+        "validation_theorem": "PhysProof.spin_net_s1004_casimir_step_difference_and_eight_puncture_area_matches_derived",
+        "theory_decl": "PhysProof.SU2Irreps.casimirEigenvalue",
+        "measurement_decl": "PhysProof.lqg_barbero_immirzi_parameter",
+        "citation_key": "doi:10.1088/0264-9381/21/22/015"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumGravity.SpinNetworkTest",
+        "validation_theorem": "PhysProof.spin_net_s988_edge_list_additivity_and_higher_spin_ratios_matches_derived",
+        "theory_decl": "PhysProof.SU2Irreps.casimirEigenvalue",
+        "measurement_decl": "PhysProof.lqg_barbero_immirzi_parameter",
+        "citation_key": "doi:10.1088/0264-9381/21/22/015"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "Barbero-Immirzi γ from BH entropy matching",
+        "bib_key": "CODATA2022",
+        "citation_key": "doi:10.1088/0264-9381/21/22/015",
+        "year": 2004,
+        "method_apparatus": "Meissner, Class. Quantum Grav. 21, 5245 (2004); Domagala-Lewandowski (2004)",
+        "measured_value": "19/80",
+        "error_budget": {
+          "stat_1sigma": "combined_only (1/1000)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact SU(2) rotational/isospin symmetry for isolated.",
+      "where_idealization_breaks": [
+        "Strong external Paschen-Back magnetic fields."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Provides the algebraic representation scaffolding for quantum spin multiplets, encoding Formalized and typechecked directly inside.",
+    "paper_vs_kernel_trap": "Textbooks index spins by half-integers j, whereas Lean uses natural twice-spins n=2j Formalized and typechecked directly inside.",
+    "key_equation_ascii": "V_{j1} (x) V_{j2} ~= (+) _{j = |j1 - j2|..j1 + j2",
+    "glossary_anchors": [
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Triangle admissibility of coupled spins",
+      "formal_binder": "(h : triangleAdmissible j1 j2 j3)",
+      "what_breaks_if_dropped": "Dropping triangle bounds or even-sum parity.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.3,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless Casimir eigenvalue j(j+1)",
+    "codata_or_pdg_anchor": "CODATA 2022 hbar = 1.054571817e-34 J s",
+    "characteristic_lab_scale": "Atomic Zeeman/Stern-Gerlach splittings",
+    "breakdown_scale": "Paschen-Back high-field regime (B > 10 T)",
+    "falsification_protocol": {
+      "observable_inequality": "|J^2 / hbar^2 - j * (j + 1)| > 3 * sigma_exp",
+      "apparatus_class": "Stern-Gerlach multiplet beam splitter",
+      "refuting_outcome": "Detection of non-(2j + 1) beam multiplicity",
+      "executable_check_ref": "PhysProof.spin_net_s992_three_puncture_meissner_area_and_casimir_differences_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.SU2Irreps.casimirEigenvalue",
+    "informal_claim": "For natural twice-spin label j representing physical.",
+    "key_tactic_idioms": [
+      "rw",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Do not prove Clebsch-Gordan decomposition merely.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize explicit Wigner 3j/6j recoupling."
+}

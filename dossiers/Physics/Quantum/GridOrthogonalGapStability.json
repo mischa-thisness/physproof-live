@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.GridOrthogonalGapStability",
+  "fingerprints": {
+    "decl_sig_sha256": "82135bb66e6011cf37b8d633ee8b82cfb9db6d07fa7bd3ed8a07e1c2dc413cc8",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Establishes a quantitative Hilbert-space norm distance lower bound separating a gapped finite-grid eigenstate.",
+    "formal_envelope": "Bounds orthogonal-partner overlap by state norm distance and derives an explicit positive.",
+    "proof_engine": "Applies Cauchy-Schwarz to orthogonal inner-product differences together with spectral gap."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel Hilbert-space stability bound (0 sorry, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hastings2007",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hastings2007",
+        "ref": "Sec. 2",
+        "role": "Spectral gap stability of nondegenerate lattice eigenstates"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "GridOrthogonalGapStability",
+        "role": "General orthogonal equal-energy norm-distance lower bound for gapped grid eigenstates"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Generalizes concrete Bell-pair gap separation to arbitrary orthogonal equal-energy normalized state pairs.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Cauchy-Schwarz inner-product inequalities without spectral-gap.",
+      "physlib_physlean": "Absent",
+      "coq_rocq": "Absent",
+      "isabelle_afp": "Absent",
+      "other_lean": "Generalizes two-by-two GridBellGapStability to arbitrary."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional normalized grid states under bounded operators with strict spectral.",
+      "where_idealization_breaks": [
+        "Spontaneously broken continuous symmetries with gapless Goldstone modes"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "When symmetry produces an orthogonal partner with equal energy expectation, neither state can sit.",
+    "paper_vs_kernel_trap": "Dividing by two operator norms plus Delta requires proving denominator positivity in Lean, separating nonstrict.",
+    "key_equation_ascii": "<Omega, Xi> = 0 /\\ <H>_Omega = <H>_Xi -> ||Psi - Omega|| >= Delta / (Delta + 2 ||H||)",
+    "glossary_anchors": [
+      "linarith",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly positive spectral gap Delta",
+      "formal_binder": "(hΔ : 0 < Δ)",
+      "what_breaks_if_dropped": "Without positive Delta, degenerate orthogonal partners allow Omega equal to Psi.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.1,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "distance_lower_bound_of_orthogonal_equal_energy",
+    "informal_claim": "A normalized gapped eigenstate sits at strictly positive Hilbert-space norm distance.",
+    "key_tactic_idioms": [
+      "have",
+      "nlinarith",
+      "rw",
+      "norm_num"
+    ],
+    "anti_goodhart_lesson": "Separate nonstrict product inequalities from strict division bounds so zero-gap.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize two-partner equal-energy separation to k mutually orthogonal approximately equal-energy."
+}

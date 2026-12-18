@@ -1,0 +1,166 @@
+{
+  "module": "PhysProof.Computable.HydrogenSpectrum",
+  "fingerprints": {
+    "decl_sig_sha256": "1cc815239defc26e6261ada38cd5f8e3eef028b0604bbd0546ce25c1607c12a3",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "38135ff7cf2cc80264072212079783f8d2455eb2efd1a0ee18f226f4a5278a92"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines closed-form rational energy sequences for Bohr hydrogen.",
+    "formal_envelope": "Proves nonnegativity, strict monotonicity, unit spacing.",
+    "proof_engine": "Zero-import rational arithmetic discharged via ring."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Mathlib-tactic rational arithmetic (0 sorrys, 0 custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Kato1976",
+      "PhysProof2026",
+      "CODATA2022"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Kato1976",
+        "ref": "Ch. V, Sec. 5 (Schrodi",
+        "role": "Analytic operator-theoretic foundation for discrete."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Computable rational spectrum layer",
+        "role": "Computable Q encoding of closed-form hydrogen, oscillator, and box levels"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Encodes pre-solved closed-form rational sequences over N.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses core Lean Q arithmetic.",
+      "physlib_physlean": "PhysLean formalizes oscillator structures over.",
+      "coq_rocq": "Coquelicot and QWIRE emphasize real.",
+      "isabelle_afp": "AFP Sturm-Liouville covers 1D differential.",
+      "other_lean": "Feeds reduced-mass rational validation theorems."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Hydrogen principal transition energies.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.HydrogenSpectrumTest",
+        "validation_theorem": "PhysProof.hspec_w9_ionization_dirac_ladder_and_reduced_mass_matches_derived",
+        "theory_decl": "PhysProof.Computable.hydrogenEnergy",
+        "measurement_decl": "PhysProof.proton_mass_mev",
+        "citation_key": "doi:10.1103/revmodphys.97.025002"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "Proton mass (CODATA 2022)",
+        "bib_key": "CODATA2022",
+        "citation_key": "doi:10.1103/revmodphys.97.025002",
+        "year": 2025,
+        "method_apparatus": "Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)",
+        "measured_value": "93827208943/100000000",
+        "error_budget": {
+          "stat_1sigma": "combined_only (29/100000000)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Nonrelativistic infinite-nuclear-mass Bohr scaling.",
+      "where_idealization_breaks": [
+        "Fine-structure, Lamb-shift QED radiative."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Bound-state confinement produces three canonical level spacings modeled here as rational Formalized and typechecked directly inside the Lean 4 kernel without.",
+    "paper_vs_kernel_trap": "Textbooks derive discrete atomic and oscillator spectra from self-adjoint differential Formalized and typechecked directly inside the Lean 4 kernel without unverified domain.",
+    "key_equation_ascii": "E_H(n) = -Ry / n^2; E_HO(n) = n + 1/2; E_box(n) =",
+    "glossary_anchors": [
+      "e-tiers"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strict quantum-number ordering",
+      "formal_binder": "(h : n < m)",
+      "what_breaks_if_dropped": "Dropping (h : n < m) in ho_energy_strict_mono falsifies.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.4,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "J (kg m^2 s^-2), expressed in eV (1 eV =",
+    "codata_or_pdg_anchor": "CODATA 2022: m_e = 0.51099895069(16)",
+    "characteristic_lab_scale": "13.6 eV Lyman ionization limit; 1.89 eV",
+    "breakdown_scale": "~4.5e-5 eV fine-structure splitting (alpha^2",
+    "falsification_protocol": {
+      "observable_inequality": "|E_obs(n_u -> n_l) - (m_r / m_e) * Ry *",
+      "apparatus_class": "Doppler-free two-photon laser frequency-comb",
+      "refuting_outcome": "Gross level spacing deviating from 1/n^2",
+      "executable_check_ref": "PhysProof.hspec_w9_ionization_dirac_ladder_and_reduced_mass_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "ho_equal_spacing",
+    "informal_claim": "For the closed-form rational harmonic-oscillator.",
+    "key_tactic_idioms": [
+      "ring",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Algebraic identities over pre-solved eigenvalue.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "rydbergEnergy_eV",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Connect hydrogenEnergy and."
+}

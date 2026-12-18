@@ -1,0 +1,139 @@
+{
+  "module": "PhysProof.Foundations.ComputableAnalysis.NeuralGapDetection",
+  "fingerprints": {
+    "decl_sig_sha256": "736f2e28c22db987501b3f3d915be8bc5e3ae11316df057f3b97435f89778744",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves Weyl's eigenvalue perturbation inequality for real symmetric (IsHermitian over R) matrices from first principles to establish spectral-gap.",
+    "formal_envelope": "Real symmetric n x n matrices (Matrix (Fin n) (Fin n) R with IsHermitian) for Weyl.",
+    "proof_engine": "Compares eigenvalue-below-threshold counts via negative-definite quadratic-form subspaces of matching finite rank, deduces Lipschitz continuity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel finite-dimensional matrix analysis over R (E0, AssertPureKernel, zero custom axioms); formalizes IsHermitian on real matrices."
+  },
+  "literature": {
+    "bib_keys": [
+      "Mathlib4",
+      "PhysProof2026",
+      "HastingsKoma2006",
+      "Chiu2025SDPCrown"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Mathlib4",
+        "ref": "LinearAlgebra.Matrix.Spectrum and EuclideanSpace eigenv",
+        "role": "Supplies orthonormal eigenvector decompositions and sorted eigenvalues0 for Hermitian matrices"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Foundations.ComputableAnalysis.NeuralGapDetec",
+        "role": "First-principles Weyl perturbation proof, continuous spectral-gap extension, and certified ReLU MLP gap."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Specializes Weyl perturbation to real symmetric matrices (IsHermitian over R) and extends spectralGapMatrix from the dependent.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 provides Hermitian diagonalization but lacks Weyl eigenvalue perturbation bounds and neural spectral-gap approximation.",
+      "physlib_physlean": "No Weyl matrix perturbation bounds or neural spectral-gap approximators in PhysLean.",
+      "coq_rocq": "Coq MathComp develops Hermitian spectral theory without coupling Weyl Lipschitz continuity.",
+      "isabelle_afp": "Isabelle AFP formalizes matrix diagonalization and Gershgorin bounds, not end-to-end ReLU MLP.",
+      "other_lean": "Unifies matrix perturbation theory and multivariate neural UAT in a single axiom-free Lean 4."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional n x n real symmetric matrices with entries bounded in a fixed compact.",
+      "where_idealization_breaks": [
+        "Thermodynamic-limit spectral gap undecidability prevents any single fixed-architecture MLP from deciding infinite-volume gappedness."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Perturbing a finite real symmetric matrix shifts its quadratic form by at most the perturbation operator norm, forcing.",
+    "paper_vs_kernel_trap": "Mathlib indexes unsorted eigenvalues over Fin n while sorting eigenvalues0 in antitone descending order over Fin (Fintype.card (Fin n)).",
+    "key_equation_ascii": "qf(B, x) <= qf(A, x) + delta * ||x||^2  ==>  |lambda_k(B) - lambda_k(A)| <= ||B - A||",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4",
+      "omega"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Hermitian symmetry of perturbed matrices A and B",
+      "formal_binder": "(hA : A.IsHermitian) (hB : B.IsHermitian)",
+      "what_breaks_if_dropped": "Without IsHermitian, real n x n matrices need not admit real spectra or orthonormal eigenvectorBasis.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.45,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": [
+      {
+        "target_module": "PhysProof.Foundations.ComputableAnalysis.NeuralApproximation",
+        "mechanism": "Instantiates multivariate ReLU UAT on the symmetrized continuous spectral-gap map."
+      }
+    ]
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.WeylPerturbation.weyl",
+    "informal_claim": "For any two n x n real symmetric (IsHermitian) matrices A and B, each sorted eigenvalue.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "omega",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Proving eigenvalue perturbation only for unsorted eigenvector indices permits trivial index swaps across level.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.WeylPerturbation.weyl",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Derive explicit Frobenius-norm Lipschitz constants for the extended spectral-gap map to extract concrete hidden-neuron."
+}

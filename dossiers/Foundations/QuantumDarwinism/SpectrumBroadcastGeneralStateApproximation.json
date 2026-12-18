@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastGeneralStateApproximation",
+  "fingerprints": {
+    "decl_sig_sha256": "373d53be2e16ef434d04da386ba816dd3e778f72c810d2e9973dfe9530ab9493",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Extends three-fragment isometric Spectrum Broadcast Structure.",
+    "formal_envelope": "Proves arbitrary_isometricSBS_approximation and.",
+    "proof_engine": "Blockwise isometric conjugation preserving trace."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "CC0-1.0, 0 sorrys, pure-kernel (3 standard axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "HorodeckiKorbiczHorodecki2015",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "HorodeckiKorbiczHorodecki2015",
+        "ref": "Phys. Rev. A 91, 03212",
+        "role": "Target Spectrum Broadcast Structure state approximated."
+      },
+      "direct_formalized_source": {
+        "bib_key": "HorodeckiKorbiczHorodecki2015",
+        "ref": "Phys. Rev. Lett. 122, 010403 (2019), Supplemental Mater",
+        "role": "Quantitative approximate SBS bound from imperfect discord, conditional independence, and distinguishability."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Handles inactive zero-probability pointer branches.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "No quantum channels, POVMs, or.",
+      "physlib_physlean": "No approximate quantum objectivity formalization.",
+      "coq_rocq": "No general-state isometric SBS approximation.",
+      "isabelle_afp": "No Naimark-dilated SBS trace-distance bounds.",
+      "other_lean": "Clean-room pure-kernel culmination of PhysProof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Arbitrary finite-dimensional.",
+      "where_idealization_breaks": [
+        "Unbounded-dimension environment modes."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Realistic system-environment states retain slight off-diagonal pointer coherence alongside Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Literature proofs pass silently to pointer-dephased states before Naimark dilation Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "TrDistance(Embed(rho), SBS_ref) <= TrDistance(rho",
+    "glossary_anchors": [
+      "quantum-darwinism"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Isometry condition on the local environment",
+      "formal_binder": "(hV : Vᴴ * V = 1)",
+      "what_breaks_if_dropped": "Blockwise conjugation by V ceases to preserve trace.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.15,
+    "information_weight": 0.55,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "arbitrary_isometricSBS_approximation",
+    "informal_claim": "Bounds trace distance from decodedJointEmbedding of any.",
+    "key_tactic_idioms": [
+      "rw",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Approximating only the pointer-dephased state hides.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Instantiate arbitrary_isometricSBS_approximation."
+}

@@ -1,0 +1,128 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Algebra.Lie.DoubleExtension",
+  "fingerprints": {
+    "decl_sig_sha256": "d8a9877b98032bc763273c3c585bc5b6fd5954230554dafddc1a29ac916b35c1",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Formalizes Cartan three-forms, cocycle closure, skew derivations, Medina-Revoy double extensions, cotangent Lie algebras.",
+    "formal_envelope": "Constructions hold over commutative rings, with nondegeneracy requiring separating forms and projective.",
+    "proof_engine": "Alternating multilinear forms, TauCeti cohomology differentials, and semidirect bracket verification."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "LieAlgebra.Diamond.not_isLieAbelian",
+      "LieDerivation.not_isAltBilinSkew_planeIdDerivation"
+    ],
+    "audit_notes": "Vendored Apache-2.0 DeepMind PaperLib pure-math module (scope none, E0); zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. II, Sec. 4-6",
+        "role": "Invariant symmetric bilinear forms and solvable Lie structure"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Algebra.Lie.DoubleExtension",
+        "role": "Lean 4 Cartan three-forms, cotangent algebras, and Medina-Revoy extensions"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Generalizes quadratic extensions to arbitrary commutative rings by using alternating skew derivations.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Adds Cartan 3-forms, Medina-Revoy double.",
+      "physlib_physlean": "Provides Nappi-Witten algebraic backbone outside.",
+      "coq_rocq": "No ring-generic Medina-Revoy double extension.",
+      "isabelle_afp": "Extends beyond AFP semisimple Lie.",
+      "other_lean": "Couples DeepMind PaperLib with TauCeti."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure commutative-ring Lie algebra and cohomology formalization with no physical.",
+      "where_idealization_breaks": [
+        "Degenerate bilinear forms where vanishing Cartan three-form fails."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Contracting an invariant symmetric bilinear form with the Lie bracket yields an alternating three-form.",
+    "paper_vs_kernel_trap": "Over rings with two-torsion, pairwise bilinear skewness no longer implies alternating skewness, so double extensions.",
+    "key_equation_ascii": "Phi(u,v,w) = B([u,v], w); d_CE(Phi) = 0; (Phi = 0 <-> abelian if B separating)",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Right-separating nondegeneracy of invariant bilinear fo",
+      "formal_binder": "(hsep : B.SeparatingRight)",
+      "what_breaks_if_dropped": "Without right-separating nondegeneracy, a degenerate or zero bilinear form yields.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.4,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "LieAlgebra.Diamond.cartanThreeForm_ne_zero",
+    "informal_claim": "Over any nontrivial commutative ring, the solvable non-abelian Diamond double-extension Lie algebra.",
+    "key_tactic_idioms": [
+      "simp",
+      "ext",
+      "rw",
+      "have"
+    ],
+    "anti_goodhart_lesson": "The solvable non-abelian Diamond witness proves quadratic Lie algebras.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove the converse Medina-Revoy theorem decomposing indecomposable non-simple quadratic Lie."
+}

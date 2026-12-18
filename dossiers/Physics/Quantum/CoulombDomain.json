@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.CoulombDomain",
+  "fingerprints": {
+    "decl_sig_sha256": "23c32bc9c1044af1e0a41f80f2c96c310c2f5f7811384f201b2fc0cacb07cbcf",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "This module proves the three-dimensional Hardy inequality on Schwartz space and shows the singular.",
+    "formal_envelope": "The formalization establishes measure-theoretic MemLp 2 bounds on three-dimensional complex Schwartz functions.",
+    "proof_engine": "Combines compactly supported weak-gradient integration by parts with the 3D."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel verified (0 sorry, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "GlimmJaffe1987",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "3D Hardy inequality and Coulomb L^2 domain control",
+        "role": "Functional-analytic control of the 1/|x| potential by kinetic gradient energy in R^3"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Physics.Quantum.CoulombDomain",
+        "role": "Direct Lean 4 proof of schwartz_hardy and coulombAction_memLp"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "This file proves the three-dimensional Hardy bound on complex Schwartz functions using.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has 1D/Lp inequalities and SchwartzMap.",
+      "physlib_physlean": "No 3D Hardy inequality or.",
+      "coq_rocq": "No 3D Schwartz-space Hardy inequality.",
+      "isabelle_afp": "Discrete Hardy inequalities exist; lacks.",
+      "other_lean": "Bridges TrialSmoothTest Hardy machinery to."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Three spatial dimensions (d = 3) for nonrelativistic wavefunctions where.",
+      "where_idealization_breaks": [
+        "Spatial dimensions d <= 2 where 1/|x|^2 ceases."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Although the Coulomb potential Z/|x| diverges at the origin, spherical volume shells shrink like.",
+    "paper_vs_kernel_trap": "Paper arguments treat Z/norm x times psi as obviously square-integrable, whereas Lean requires explicit AEStronglyMeasurable.",
+    "key_equation_ascii": "int |f(x)|^2 / |x|^2 dx <= 4 * sum_{a=1}^3 int |d_a f(x)|^2 dx",
+    "glossary_anchors": [
+      "mathlib4",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Compact support of smooth weak-gradient cutoff",
+      "formal_binder": "(hcφ : HasCompactSupport φ)",
+      "what_breaks_if_dropped": "Dropping HasCompactSupport phi prevents promoting phi into SchwartzMap via toSchwartzMap.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.2,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.HydrogenForm.coulombAction_memLp",
+    "informal_claim": "For every real nuclear charge Z and three-dimensional complex Schwartz function f.",
+    "key_tactic_idioms": [
+      "exact",
+      "rw",
+      "have",
+      "funext"
+    ],
+    "anti_goodhart_lesson": "Do not soften 1/|x| to 1/sqrt(|x|^2 + eps^2) to bypass.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend schwartz_hardy to the maximal Sobolev domain H^1(R^3) via density."
+}

@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonCovarianceComparison",
+  "fingerprints": {
+    "decl_sig_sha256": "023089730fe40c9111bbacd93be2c45aaaa077149a2883ae3751c12729a77901",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Bounds periodic-torus Wilson-Gibbs covariance of bounded local observables by the joint probability that activated.",
+    "formal_envelope": "Covers measurable uniformly bounded observables supported on edge sets S and T.",
+    "proof_engine": "Constructs a measure-preserving involutive cluster swap on the non-connection event."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel two-copy cluster-swap covariance bound with zero sorrys, zero custom axioms, plus."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 3",
+        "role": "Strong-coupling cluster decay of lattice gauge correlations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "WilsonStrongCouplingDecay",
+        "role": "Two-copy union-activation cluster swap covariance comparison"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces perturbative polymer log-Z series with nonperturbative unionJoint cluster swaps at nonnegative.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has MeasurePreserving integration, not random-cluster.",
+      "physlib_physlean": "No lattice correlation decay or.",
+      "coq_rocq": "None.",
+      "isabelle_afp": "None.",
+      "other_lean": "First pure-kernel non-Abelian covariance-to-percolation reduction."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Bounded local observables on finite periodic d-tori at any nonnegative.",
+      "where_idealization_breaks": [
+        "Negative beta where activated plaquette weights cease to be."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In a duplicated gauge field with randomly activated plaquettes, swapping S-connected links cancels correlations.",
+    "paper_vs_kernel_trap": "Because clusterBlock depends dynamically on the random activation C, proving MeasurePreserving for clusterSwap requires decomposing.",
+    "key_equation_ascii": "|Cov_beta(F, G)| <= 2 * M_F * M_G * unionJoint_beta(Connected(S, T))",
+    "glossary_anchors": [
+      "mathlib4",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonnegative inverse coupling",
+      "formal_binder": "(hβ : 0 ≤ β)",
+      "what_breaks_if_dropped": "Dropping nonnegativity of beta invalidates unionJoint probability normalization, its product Wilson-Gibbs.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.15,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "abs_covariance_le_connection",
+    "informal_claim": "For nonnegative beta and bounded torus observables on S, T, absolute Wilson-Gibbs.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "rw",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Verifies connection_mass_overlap and covariance_zero_coupling so connectionEvent neither vanishes falsely.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Refine activated-plaquette percolation bounds to widen the analytic strong-coupling decay."
+}

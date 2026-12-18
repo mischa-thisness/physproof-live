@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.SpecialUnitaryBlock",
+  "fingerprints": {
+    "decl_sig_sha256": "f8b49c7a2cb05a0fd0d64b39ef5d77376d8ce6c73afc8f398a7b8d31380e6331",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure mathematical matrix group module identifying SU(n) topologically and multiplicatively with the first-column stabilizer subgroup.",
+    "formal_envelope": "Constructs the injective block-diagonal homomorphism into SU(n+1) and proves a multiplicative homeomorphism onto its.",
+    "proof_engine": "Splits Fin(n+1) indices by zero-vs-successor cases with unitary row-column orthogonality."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical matrix subgroup formalization without physical dynamics, verified free of sorry and custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Mathlib4",
+      "Hall2015"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Mathlib4",
+        "ref": "LinearAlgebra.Matrix.UnitaryGroup",
+        "role": "Native complex special unitary matrix group representation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 13",
+        "role": "Topological and multiplicative block embedding diag(1, B) in SU(n+1)"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Works directly on Mathlib native specialUnitaryGroup and establishes both multiplicative subgroup equivalence and bidirectional.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Defines specialUnitaryGroup but lacks the.",
+      "physlib_physlean": "Contains specific SM embeddings rather.",
+      "coq_rocq": "No topological stabilizer isomorphism for.",
+      "isabelle_afp": "Lacks general-n continuous SU(n) ->.",
+      "other_lean": "Powers inductive connectedness and simple-connectedness."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional native complex matrix groups SU(n) for all natural numbers n.",
+      "where_idealization_breaks": [
+        "Pure subgroup embedding without Higgs potential or dynamical spontaneous symmetry-breaking mechanism."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "When a unitary transformation on complex (n+1)-space fixes the first basis vector, orthogonality restricts action.",
+    "paper_vs_kernel_trap": "Fixing column zero alone leaves row zero unconstrained, so stabilizer inversion requires deriving first_row from unitarity.",
+    "key_equation_ascii": "embed_n(B) = diag(1, B) in SU(n+1), SU(n) ~= {U in SU(n+1) | U e_0 = e_0}",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Special unitary membership of the sub-block B",
+      "formal_binder": "(B : SU n)",
+      "what_breaks_if_dropped": "Without unitarity and unit determinant on B, block B violates star-orthogonality or unit.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.4,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "embed_injective",
+    "informal_claim": "The block-diagonal group homomorphism embedding each n-by-n special unitary matrix B as diag(1, B).",
+    "key_tactic_idioms": [
+      "simp",
+      "cases",
+      "ext",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Pairing injectivity with a surjective continuous inverse onto the first-column stabilizer prevents.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend single-column stabilizer block embeddings to general S(U(p) x U(q)) maximal-subgroup embeddings."
+}

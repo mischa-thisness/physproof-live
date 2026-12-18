@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Targets.MassGapFromOS",
+  "fingerprints": {
+    "decl_sig_sha256": "af60e6470847e2b9f2edb88d374d38090e4c971010558a988d6ef4954268d122",
+    "axiom_closure_sha256": "b93a5931cf110acd821e598a12abae4808cffbae3ff0687d3930faffbc88ebbe",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines a toy Euclidean Osterwalder-Schrader scaffold with vanishing higher-point Schwinger functions, tautological.",
+    "formal_envelope": "Defines YMConfigSpace, Euclidean action, zero measure, vanishing higher Schwinger functions.",
+    "proof_engine": "Discharges Euclidean covariance, reflection positivity, clustering, and exponential."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Not pure kernel despite zero sorrys because unconditional reconstruction invokes."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSchrader1973",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSchrader1973",
+        "ref": "Commun. Math. Phys. 31 (1973), Sec. 3-4",
+        "role": "Introduced Euclidean Green's function axioms and analytic continuation to Wightman QFT"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof/Targets/MassGapFromOS.lean",
+        "role": "Interface wiring OSTheory Schwinger axioms and mass-gap predicates to Yang-Mills target types"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces interacting Yang-Mills path integrals with zero higher-point correlators.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib EuclideanSpace and Measure.",
+      "physlib_physlean": "Has classical Yang-Mills structures without.",
+      "coq_rocq": "No 4D Osterwalder-Schrader reconstruction formalization",
+      "isabelle_afp": "No Euclidean QFT Schwinger axiom.",
+      "other_lean": "Connects PhysProof OsterwalderSchrader and Reconstruction."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Type-level interface checking of Osterwalder-Schrader axioms and mass-gap.",
+      "where_idealization_breaks": [
+        "Zero higher-point correlators carry no propagating glueball."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Euclidean field theory models mass gaps through exponentially decaying imaginary-time correlators, though Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Constructive QFT requires nontrivial reflection-positive correlators, whereas ymSchwingerFunction vanishes for positive arity, discharging Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "S_0(f) = f(0); S_n(f) = 0 (n >= 1) => |S_2(x, y)| = 0 <= C * exp(-Delta * ||x - y||)",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "probe-degenerate",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonzero arity guard on Schwinger stub",
+      "formal_binder": "(hn : n ≠ 0)",
+      "what_breaks_if_dropped": "Dropping the nonzero-arity hypothesis hn breaks ymSchwingerFunction_pos at arity.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.3,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "ym_os_has_mass_gap",
+    "informal_claim": "The placeholder ymOSTheory instance satisfies hasMassGap 1 trivially by witnessing.",
+    "key_tactic_idioms": [
+      "omega",
+      "exact",
+      "intro",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "An upper-bound mass-gap predicate |S_2(x,y)| <= C exp(-Delta.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Introduce a non-degeneracy predicate requiring strictly positive two-point."
+}

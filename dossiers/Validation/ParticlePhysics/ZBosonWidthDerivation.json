@@ -1,0 +1,103 @@
+{
+  "module": "PhysProof.Validation.ParticlePhysics.ZBosonWidthDerivation",
+  "fingerprints": {
+    "decl_sig_sha256": "a4c4a9dcd720d4b65f1f5f1807330fc27bae27cfe7b021bc79d06be65963f89c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "ab33e110b2829f6664aa0eaba7ea8876174c64f5ebf7ae0ee139b13a0884c916"
+  },
+  "coverage_tier": "kernel_only",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "ParticleZooTest.z_boson_width records the measured total.",
+    "formal_envelope": "Checks 61 kernel declarations in ZBosonWidthDerivation.",
+    "proof_engine": "Verified via Lean 4 kernel (have, norm_num)."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ZBosonWidthDerivation.zWidth_band_does_not_select_three"
+    ],
+    "audit_notes": "Deterministic kernel_only harness audit (61 decls, grade=none)."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "ZBosonWidthDerivation",
+        "role": "Primary repository formalization"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Validation.ParticlePhysics.ZBosonWidthDerivation",
+        "role": "Direct Lean 4 kernel module"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Exact kernel verification harness matching repository specification.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "Distinct PhysProof verification or vendored PDE module.",
+      "physlib_physlean": "Not present in Physlib.",
+      "coq_rocq": "None.",
+      "isabelle_afp": "None.",
+      "other_lean": "In-house PhysProof TCB/Validation."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Compile-time Lean 4.36 kernel verification scope.",
+      "where_idealization_breaks": [
+        "Applies only within declared formal hypothesis regime."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": null,
+  "counterfactuals": [],
+  "unification_pci": {
+    "physics_weight": 0.42,
+    "computation_weight": 0.3,
+    "information_weight": 0.28,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": null,
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "sin2_theta_eff_lept",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Keep RootGates parity."
+}

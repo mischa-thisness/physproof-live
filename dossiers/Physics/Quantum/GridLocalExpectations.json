@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.GridLocalExpectations",
+  "fingerprints": {
+    "decl_sig_sha256": "e6b69e76a5310ed90a4c066eee268ade3b4fcbda89c1e4012e0925794881b023",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves the global inner-product expectation of any local grid operator equals its matrix trace against.",
+    "formal_envelope": "For every grid vector Omega and matrix a on A, <Omega, liftLocal(A, a) Omega>.",
+    "proof_engine": "Splits configuration sums across A and applies left coefficient-matrix action."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel (0 sorry, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. I",
+        "role": "Duality between local observable subalgebras and restricted subsystem states"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "GridLocalExpectations",
+        "role": "Hilbert-Schmidt inner-product factorization and local trace expectation identity"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Holds algebraically for arbitrary complex matrices and unnormalized vectors on finite grids without positivity.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Inner product and Matrix.trace exist.",
+      "physlib_physlean": "Absent",
+      "coq_rocq": "Bipartite partial-trace duality exists; no.",
+      "isabelle_afp": "Bipartite tensor trace duality only",
+      "other_lean": "Links global grid Hilbert inner."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact algebraic identity for all vectors and finite-region operators on discrete qudit.",
+      "where_idealization_breaks": [
+        "Unbounded continuum field operators requiring dense domain intersections"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Evaluating an operator supported strictly inside lattice region A cannot distinguish the global grid state.",
+    "paper_vs_kernel_trap": "Mathlib complex inner products are conjugate-linear in the first argument, ordering reshaped coefficient matrices as Tr(C(Psi) *.",
+    "key_equation_ascii": "<Omega, liftLocal(A, a) Omega>_C = Tr(a * reducedDensity(Omega, A))",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Matched support and partial-trace region",
+      "formal_binder": "(A : Finset (Vertex L))",
+      "what_breaks_if_dropped": "An operator acting nontrivially outside the traced-down region A mixes exterior amplitudes.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.15,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.GridQuantumState.inner_liftLocal_eq_trace_reducedDensity",
+    "informal_claim": "For any grid state Omega and matrix a on region A, inner product.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "norm_num"
+    ],
+    "anti_goodhart_lesson": "Prove the expectation identity for arbitrary complex matrices and unnormalized kets without.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Bound local observable expectation differences |<Omega, O_A Omega> - <Psi, O_A Psi>|."
+}

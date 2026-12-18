@@ -1,0 +1,135 @@
+{
+  "module": "PhysProof.Combinatorics.PlaneColoring.Basic",
+  "fingerprints": {
+    "decl_sig_sha256": "3dbc57b794d8888e26c81c95b6e48ddf5c4b4c419acef5657fe26a8af8050b78",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Geometry/PlaneColoring/Basic.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure mathematical definition-only combinatorics and measure-theory module (zero proved bound theorems, no physical dynamics) defining.",
+    "formal_envelope": "Defines Plane, circleDir, normalizedAngleMeasure, circleMeasure, radius-R weakPairMeasure on Plane x Plane, ProperColoring k.",
+    "proof_engine": "Constructs definitions via Mathlib Euclidean space norms, pushforward probability/Radon measures."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 definition-only math module adapted from OpenAI math (8 definitions, zero proved bound."
+  },
+  "literature": {
+    "bib_keys": [
+      "GelfandVilenkin1964",
+      "OpenAIMath2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GelfandVilenkin1964",
+        "ref": "Vol. 4, Rotational Circle and Euclidean Invariant Measu",
+        "role": "Supplies the rotation-invariant circle and pair-correlation measure framework underlying measurable Euclidean coloring."
+      },
+      "direct_formalized_source": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "PlaneColoring.Basic Euclidean and weak measurable color",
+        "role": "Direct Apache-2.0 Lean 4 formalization of Plane, circleMeasure, weakPairMeasure, ProperColoring, WeakMeasurableColoring."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Separates pointwise unit-distance ProperColoring from Lebesgue a.e.-measurable WeakMeasurableColoring requiring zero weakPairMeasure R monochromatic.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Built directly atop Mathlib's EuclideanSpace, MeasureTheory.Measure pushforwards.",
+      "physlib_physlean": "No overlap; pure Euclidean geometric combinatorics and Borel.",
+      "coq_rocq": "No standard Coq library formalizes measurable Hadwiger-Nelson weakPairMeasure.",
+      "isabelle_afp": "Isabelle AFP includes finite unit-distance graph bounds (such.",
+      "other_lean": "Apache-2.0 Lean 4 specification setup for Euclidean."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure mathematical definitions on two-dimensional Euclidean space R^2 for set-theoretic ProperColoring.",
+      "where_idealization_breaks": [
+        "ProperColoring allows non-measurable Axiom-of-Choice partitions, which can have smaller chromatic."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "The Hadwiger-Nelson problem seeks the minimum number of colors needed to color the Euclidean plane.",
+    "paper_vs_kernel_trap": "This file states only definitions and proves zero chromatic bounds; moreover, sInf on Set Nat returns.",
+    "key_equation_ascii": "planeChromaticNumber = sInf { k : Nat | ProperColoring k }",
+    "glossary_anchors": [
+      "mathlib4",
+      "classical-choice",
+      "noncomputable"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unit vs general distance scale R in weakPairMeasure",
+      "formal_binder": "(R : ℝ)",
+      "what_breaks_if_dropped": "In weakPairMeasure R, R is the origin-ball cutoff radius Metric.ball 0 R.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.4,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "number-theory-zeta",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.PlaneColoring.planeChromaticNumber",
+    "informal_claim": "Defines the Euclidean plane unit-distance coloring predicate ProperColoring, its chromatic number planeChromaticNumber =.",
+    "key_tactic_idioms": [
+      "exact measure pushforwar",
+      "simp normalization check"
+    ],
+    "anti_goodhart_lesson": "A definition-only setup module proves zero chromatic bounds on its own.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "Plane",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Prove ProperColoring 7 via hexagonal tiling and 5 <= k."
+}

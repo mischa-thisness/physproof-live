@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.CoulombGraphExtension",
+  "fingerprints": {
+    "decl_sig_sha256": "441f372a44954da4c6337a0c60be93dbd0dbe9279026a8cd16631ef0d4068ffd",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Extends the three-dimensional Coulomb potential continuously from the dense Schwartz test graph.",
+    "formal_envelope": "Proves RealizesCoulomb, IsSymmetric, and infinitesimal kinetic-relative norm bounds on freeKinetic.domain for any.",
+    "proof_engine": "Uses dense-subspace continuous linear extension on freeKinetic.graph with epsilon-relative norm."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel verified (0 sorry, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "GlimmJaffe1987",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "Kato-Rellich infinitesimal Coulomb relative bounds on H",
+        "role": "Kato theorem showing 3D Coulomb potential is infinitesimally free-kinetic-bounded and symmetric."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Physics.Quantum.CoulombGraphExtension",
+        "role": "Direct Lean 4 graph-norm extension of coulombPotentialGraph and construction of symmetric coulombOperator"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Avoids defining H^2(R^3) pointwise potential multiplication directly by extending potentialTestLinear.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides DenseRange continuous linear extension.",
+      "physlib_physlean": "No Kato-Rellich Coulomb graph extension.",
+      "coq_rocq": "No 3D Coulomb unbounded operator.",
+      "isabelle_afp": "No Kato-Rellich infinitesimal Coulomb bound.",
+      "other_lean": "Core bridge from Schwartz estimates."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Nonrelativistic 3D spinless Coulomb Hamiltonian H_0 - Z/|x|.",
+      "where_idealization_breaks": [
+        "Relativistic Dirac kinetic energy (~|p|) where 1/|x| has critical."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In three dimensions, kinetic energy dominates the inverse-radius Coulomb singularity with arbitrarily small relative.",
+    "paper_vs_kernel_trap": "Textbooks jump from Schwartz-core potential symmetry directly to domain-extended operators without proving dense graph inclusion.",
+    "key_equation_ascii": "||V x|| <= eps * ||H_0 x|| + (2*Z^2 / eps) * ||x|| for all eps > 0",
+    "glossary_anchors": [
+      "mathlib4",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly positive relative kinetic weight",
+      "formal_binder": "(hε : 0 < ε)",
+      "what_breaks_if_dropped": "Without positive epsilon, choosing zero makes Lean division evaluate the L2.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.2,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.HydrogenForm.coulombOperator_isSymmetric",
+    "informal_claim": "For every real charge Z, the Coulomb operator extended via the free-kinetic.",
+    "key_tactic_idioms": [
+      "exact",
+      "have",
+      "rw",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Never mislabel IsSymmetric as IsSelfAdjoint on unbounded operators; Stone unitary.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Combine coulombPotentialGraph_relative_bound at eps = 1/2 with RealResolventCriterion and FreeKineticResolvent."
+}

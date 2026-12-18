@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationCost",
+  "fingerprints": {
+    "decl_sig_sha256": "0e24eb8518990b59c4acc3fcf0b473de93cf21a37bdc2c20dbd29fff9d75b13b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves finite-tube vacuum approximation of nonzero separated covariances is incompatible with BoundedCovarianceEstimate.",
+    "formal_envelope": "Applies to bounded box and receding finite-tube local operator algebras.",
+    "proof_engine": "Combines forward-vacuum covariance continuity with filter contradiction against."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.FreeScalarTubeApproximationCost.full_rate_budget_not_tendsto_zero",
+      "PhysProof.FreeScalarTubeApproximationCost.no_bounded_estimate_of_norm_budget",
+      "PhysProof.FreeScalarTubeApproximationCost.no_bounded_estimate_of_weighted_norm_tendsto_zero"
+    ],
+    "audit_notes": "Pure-kernel Lean 4 theorem; 0 sorrys, 0 custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "Witten2018QFTEntanglement"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. II.5",
+        "role": "Reeh-Schlieder cyclic vacuum approximation by local algebras"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Witten2018QFTEntanglement",
+        "ref": "Sec. II.B",
+        "role": "Reeh-Schlieder vacuum cyclicity versus exponential clustering cost"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Converts qualitative Reeh-Schlieder vacuum cyclicity into a quantitative exponential operator-norm.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib filter limits and.",
+      "physlib_physlean": "No local-algebra vacuum approximation bounds.",
+      "coq_rocq": "None for Reeh-Schlieder operator-norm complexity.",
+      "isabelle_afp": "None for AQFT vacuum approximation.",
+      "other_lean": "Quantitative Reeh-Schlieder cost bound in."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact operator-norm cost theorem for finite-tube vacuum approximation.",
+      "where_idealization_breaks": [
+        "Unbounded smeared field operators lacking finite C*-norm."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Local operators can approximate distant vacuum excitations, but matching nonzero separated correlations Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Cyclic vacuum density does not yield low-cost remote state preparation because exponential clustering Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "||(Dn - D)Omega|| -> 0 and Cov(A,D) != 0 => not (||Dn|| * exp(-Delta * sep_n) -> 0)",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonzero target vacuum covariance",
+      "formal_binder": "(hne : vacuumCovariance m hm A D ≠ 0)",
+      "what_breaks_if_dropped": "When D equals zero, target vacuum covariance vanishes.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.FreeScalarTubeApproximationCost.zero_sequence_control",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationCost"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.2,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "no_bounded_estimate_of_weighted_norm_tendsto_zero",
+    "informal_claim": "Approximating a target state with nonzero separated covariance from receding.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Exhibits actual_pair_budget_incompatibility_control on concrete separated observables so.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formulate the exact infimum vacuum approximation error."
+}

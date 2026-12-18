@@ -1,0 +1,136 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.ConstructorTheory.Examples",
+  "fingerprints": {
+    "decl_sig_sha256": "f51133e120d89fd5837d2b79e718f2f1a9fc098b9f634496402cc1baca810ea8",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2024",
+      "commit": "61ed363f081fb42dc9522c8d155cd0b524d95828",
+      "source_path": "arXiv:2401.05364 (Gogioso et al.) (see PhysProof/ThirdParty/DeepMind/ConstructorTheory/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Instantiates process-theoretic constructor theory on reversible bit-reset and coarse-grained two-bit tasks, separating finite injective.",
+    "formal_envelope": "Apache-2.0 concrete Type 0 models over WideSubcategory injTypeProp comparing finite substrates (finiteObjProp.",
+    "proof_engine": "Applies finite pigeonhole bijectivity injTypeProp_endo_iff_isoTypeProp_of_finite against shift-register catalysis on Nat."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "Papers.arxiv_2401_05364.not_hasPointStates_isoTypeProp",
+      "Papers.arxiv_2401_05364.not_homProp_finiteReversibleSubSMC_bitReset",
+      "Papers.arxiv_2401_05364.not_homProp_unboundedReversibleSubSMC_partialFalse",
+      "Papers.arxiv_2401_05364.not_injTypeProp_bitReset",
+      "Papers.arxiv_2401_05364.not_isIso_bitResetTask",
+      "Papers.arxiv_2401_05364.not_isIso_chaoticBoolTask",
+      "Papers.arxiv_2401_05364.not_isPossibleTask_finiteReversible_bitReset",
+      "Papers.arxiv_2401_05364.not_isPossibleTask_finiteReversible_const"
+    ],
+    "audit_notes": "Apache-2.0 DeepMind formal-papers module (Papers.arxiv_2401_05364) with zero sorrys and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "DeutschMarletto2015Info",
+      "Gogioso2023",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "DeutschMarletto2015Info",
+        "ref": "Sec. 3–4",
+        "role": "Reversible CNOT and bit-erasure examples in constructor theory"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Gogioso2023",
+        "ref": "Sec. 3–4 Examples (arXiv:2401.05364v1)",
+        "role": "Reversible bit-reset catalyst separation and CNOT coarse-graining worked examples"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Models reversible underlying dynamics via the wide subcategory of injective maps injTypeProp.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Applies Mathlib Finite.injective_iff_bijective inside monoidal.",
+      "physlib_physlean": "No constructor-theoretic catalyst models.",
+      "coq_rocq": "No worked formalization of constructor-theoretic.",
+      "isabelle_afp": "No worked formalization of constructor-theoretic.",
+      "other_lean": "Re-exported into PhysProof's native namespace."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact mathematical separations for finite versus countable Boolean substrates.",
+      "where_idealization_breaks": [
+        "Infinite Boolean Tape (Nat -> Bool) catalysts require unbounded."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "An irreversible bit-reset task cannot be catalyzed by any finite injective environment because finite.",
+    "paper_vs_kernel_trap": "In the wide subcategory of bijections isoTypeProp on Type 0, point states PUnit -> X.",
+    "key_equation_ascii": "([Finite X] -> (injTypeProp f <-> isoTypeProp f)) /\\ cnotFirstBitCoarseHom = id /\\ bi",
+    "glossary_anchors": [
+      "constructor-theory",
+      "landauer-principle",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finiteness of reversible substrate X",
+      "formal_binder": "[Finite X] (f : X ⟶ X)",
+      "what_breaks_if_dropped": "Dropping [Finite X] breaks injTypeProp_endo_iff_isoTypeProp_of_finite: on an infinite substrate X such.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.4,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "cnotFirstBitCoarseHom_eq_id",
+    "informal_claim": "Coarse-graining the reversible two-bit CNOT task onto the first-bit attribute antichain yields.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "rw",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Verify worked categorical examples against both positive and negative separation.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add a quantum CPTP / unitary process-theory instance alongside injTypeProp."
+}

@@ -1,0 +1,103 @@
+{
+  "module": "PhysProof.Validation.CondensedMatter.CasimirQHETest",
+  "fingerprints": {
+    "decl_sig_sha256": "4f240d1b7a738fc8b8f462e250a531bdbfcf287f50c3c4f3d59c3ee12b77bcbe",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "dcba78139dbb1e8df7f67ac2d98876f14f52d59bb6e6434d83702b4d1c3ef829"
+  },
+  "coverage_tier": "kernel_only",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Casimir force and QHE resistance quantization; CODATA-2018.",
+    "formal_envelope": "Checks 47 kernel declarations in CasimirQHETest.",
+    "proof_engine": "Verified via Lean 4 kernel (norm_num, ring)."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.HistoricalCODATA2018QHEAlias.morel_value_outside_qhe_alpha_band"
+    ],
+    "audit_notes": "Deterministic kernel_only harness audit (47 decls, grade=none)."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "CasimirQHETest",
+        "role": "Primary repository formalization"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Validation.CondensedMatter.CasimirQHETest",
+        "role": "Direct Lean 4 kernel module"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Exact kernel verification harness matching repository specification.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "Distinct PhysProof verification or vendored PDE module.",
+      "physlib_physlean": "Not present in Physlib.",
+      "coq_rocq": "None.",
+      "isabelle_afp": "None.",
+      "other_lean": "In-house PhysProof TCB/Validation."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Compile-time Lean 4.36 kernel verification scope.",
+      "where_idealization_breaks": [
+        "Applies only within declared formal hypothesis regime."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": null,
+  "counterfactuals": [],
+  "unification_pci": {
+    "physics_weight": 0.42,
+    "computation_weight": 0.3,
+    "information_weight": 0.28,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": null,
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "casimir_force_lamoreaux",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Keep RootGates parity."
+}

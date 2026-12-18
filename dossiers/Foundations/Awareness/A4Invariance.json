@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Foundations.Awareness.A4Invariance",
+  "fingerprints": {
+    "decl_sig_sha256": "cba02c92a33d2aba06514c0fbca54cce8320ed55eb0cbda6062debcb4aaf29aa",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that IsAware is invariant under benchmark replacement when two EmpiricalBenchmark lists have identically.",
+    "formal_envelope": "Pure-kernel list and record extensionality over EmpiricalBenchmark; CompatibleRevision implies B1 = B2.",
+    "proof_engine": "Record replacement via withBenchmark and bidirectional witness unpacking with rcases."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified with assert_no_sorry, zero sorrys, and zero custom axioms; note CompatibleRevision reduces."
+  },
+  "literature": {
+    "bib_keys": [
+      "CODATA2022",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "CODATA2022",
+        "ref": "Sec. II-IV, inter-adjustment revisions",
+        "role": "Metrological precedent for updating reference constant tables"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Participatory Proof Sec. 8.1",
+        "role": "Formalizes the benchmark-overfitting invariance theorem"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formalizes CompatibleExperiment via three exact fieldwise equalities rather than overlapping metrological error-bar.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "absent",
+      "physlib_physlean": "absent",
+      "coq_rocq": "absent",
+      "isabelle_afp": "absent",
+      "other_lean": "absent"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite lists of real-valued benchmark triples linked by pairwise CompatibleExperiment.",
+      "where_idealization_breaks": [
+        "Multi-sigma metrological shifts violating CompatibleExperiment bounds"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Re-indexing or copying a benchmark table with identical predicted values, measured values, and error.",
+    "paper_vs_kernel_trap": "Despite the benchmark-revision framing, CompatibleExperiment requires exact equality of predicted, measured, and errorBound, so CompatibleRevision.",
+    "key_equation_ascii": "CompatibleRevision B1 B2 -> (IsAware (S.withBenchmark B1) eps <-> IsAware (S.withBenc",
+    "glossary_anchors": [
+      "e-tiers",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Compatible benchmark revision hypothesis",
+      "formal_binder": "(h : CompatibleRevision B₁ B₂)",
+      "what_breaks_if_dropped": "Without CompatibleRevision B1 B2, B1 and B2 need not be equal.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.2,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Awareness.A4_invariance_under_benchmark_revision",
+    "informal_claim": "If two empirical benchmarks have the same length and identical predicted, measured.",
+    "key_tactic_idioms": [
+      "rcases",
+      "cases",
+      "rw",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Defining CompatibleRevision as benchmark equality makes invariance trivial; pairwise experiment.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "CompatibleExperiment",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Extend CompatibleRevision to positive-definite covariance matrices for correlated multi-observable adjustments."
+}

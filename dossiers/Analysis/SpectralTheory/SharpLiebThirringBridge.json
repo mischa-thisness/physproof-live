@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Analysis.SpectralTheory.SharpLiebThirringBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "a88c6c43209620df10b3564f8fa9483ea06770b7a9f2e5647a387cf85601c569",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure-kernel spectral wrapper (scope=clauses, E0, no physical dynamics) re-exporting as a 1-line.",
+    "formal_envelope": "Exposes the closed zero-binder proposition OAI.SharpLiebThirring.MainClaim via direct term alias.",
+    "proof_engine": "Delegates the proof directly to upstream OAI.SharpLiebThirring."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 wrapper (1 theorem, scope=clauses, perm_sorry=False, E0 1D spectral."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "OpenAIMath2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II & Vol. IV Ch. XIII (Bound States of Schrodinger",
+        "role": "Foundational spectral theory of 1D Schrodinger operators and semiclassical phase-space bounds."
+      },
+      "direct_formalized_source": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "OAI.SharpLiebThirring",
+        "role": "Supplies the mechanized Lean 4 definition and proof of MainClaim."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Exposes zero explicit binders in PhysProof, bundling all 1D Schrodinger.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 contains Lp spaces and.",
+      "physlib_physlean": "Not covered in PhysLean/HepLean.",
+      "coq_rocq": "No Lieb-Thirring spectral moment inequalities.",
+      "isabelle_afp": "Not formalized in Isabelle AFP.",
+      "other_lean": "Pure-kernel PhysProof bridge over OpenAIMath2026."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure mathematical 1D non-relativistic Schrodinger operator spectral theory.",
+      "where_idealization_breaks": [
+        "Relativistic kinetic operators sqrt(-Delta + m^2) ."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A one-dimensional attractive potential traps negative-energy bound states whose power-summed Riesz moments Formalized and typechecked directly inside.",
+    "paper_vs_kernel_trap": "Because the sharp 1D Lieb-Thirring constant on (1/2, 3/2) is a celebrated spectral Formalized and typechecked directly inside.",
+    "key_equation_ascii": "sum_j |E_j(-d^2/dx^2 + V)|^gamma <= L_{gamma,1}^sharp * int_R V_-(x)^(gamma + 1/2) dx",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "headline-scope-ledger",
+      "blind-lean-audit"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Intermediate Riesz moment exponent strictly between 1/2",
+      "formal_binder": "γ ∈ Set.Ioo (1 / 2 : ℝ) (3 / 2 : ℝ)",
+      "what_breaks_if_dropped": "No gamma binder appears in this wrapper file (it.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.25,
+    "information_weight": 0.25,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Analysis.SpectralTheory.SharpLiebThirring.sharp_lieb_thirring",
+    "informal_claim": "Re-exports and verifies kernel purity of OAI.SharpLiebThirring.MainClaim, the bundled upstream.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Because sharp_lieb_thirring exposes the bundled proposition OAI.SharpLiebThirring.MainClaim.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Unpack OAI.SharpLiebThirring.MainClaim into explicit unbundled inequalities over PhysProof."
+}

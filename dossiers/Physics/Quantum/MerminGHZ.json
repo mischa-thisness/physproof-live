@@ -1,0 +1,189 @@
+{
+  "module": "PhysProof.Physics.Quantum.MerminGHZ",
+  "fingerprints": {
+    "decl_sig_sha256": "db624901e33f5aecf66716b1518efc7b7c1b9be67acb0fb100aa7e587dda7514",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "38395fa8d19ab73cf847440f68401099f611b1177a54d3ef2d80e14414216a91"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes the three-qubit Mermin-GHZ Pauli observables.",
+    "formal_envelope": "Eight-by-eight complex matrices over three-fold Fin 2.",
+    "proof_engine": "Lifts single-qubit Pauli anticommutation identities."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel eight-by-eight and four-by-four complex."
+  },
+  "literature": {
+    "bib_keys": [
+      "Tsirelson1980",
+      "CODATA2022"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Tsirelson1980",
+        "ref": "Operator-norm bounds o",
+        "role": "C*-norm ceiling methodology for Bell-type operators"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Tsirelson1980",
+        "ref": "Sec. 2.6 & 10.5 GHZ stabilizer algebra",
+        "role": "Three-qubit Pauli stabilizer and Mermin identity"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Encodes tripartite observables concretely.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Matrix.kroneckerMap; Pauli GHZ algebra.",
+      "physlib_physlean": "Absent in PhysLean",
+      "coq_rocq": "QWIRE covers GHZ circuits, not.",
+      "isabelle_afp": "CHSH formalized; 3-qubit Mermin operator.",
+      "other_lean": "Complements CHSH games in Lean."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Three-photon Mermin parameter M (quantum ceiling.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.MerminCorpusTest",
+        "validation_theorem": "PhysProof.mermin_corpus_cascade_gain_and_quantum_deficit_matches_derived",
+        "theory_decl": "PhysProof.Quantum.MerminGHZ.norm_merminOp_eq_four",
+        "measurement_decl": "PhysProof.erven2014_mermin",
+        "citation_key": "doi:10.1038/nphoton.2014.50"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.MerminCorpusTest",
+        "validation_theorem": "PhysProof.mermin_corpus_cascade_gain_and_quantum_deficit_matches_derived",
+        "theory_decl": "PhysProof.Quantum.MerminGHZ.norm_merminOp_eq_four",
+        "measurement_decl": "PhysProof.hamel2014_mermin",
+        "citation_key": "doi:10.1038/nphoton.2014.218"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.MerminCorpusTest",
+        "validation_theorem": "PhysProof.mermin_corpus_1sigma_prod_matches_derived",
+        "theory_decl": "PhysProof.Quantum.MerminGHZ.norm_merminOp_eq_four",
+        "measurement_decl": "PhysProof.erven2014_mermin",
+        "citation_key": "doi:10.1038/nphoton.2014.50"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.MerminCorpusTest",
+        "validation_theorem": "PhysProof.mermin_corpus_1sigma_prod_matches_derived",
+        "theory_decl": "PhysProof.Quantum.MerminGHZ.norm_merminOp_eq_four",
+        "measurement_decl": "PhysProof.hamel2014_mermin",
+        "citation_key": "doi:10.1038/nphoton.2014.218"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.MerminGHZTest",
+        "validation_theorem": "PhysProof.mermin_ghz_stabilizer_decomp_matches_derived",
+        "theory_decl": "PhysProof.Quantum.MerminGHZ.norm_merminOp_eq_four",
+        "measurement_decl": "PhysProof.mermin_ghz_pan_2000",
+        "citation_key": "doi:10.1038/35000514"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.MerminCorpusTest",
+        "validation_theorem": "PhysProof.mermin_corpus_mixture_gap_matches_derived",
+        "theory_decl": "PhysProof.Quantum.MerminGHZ.norm_merminOp_eq_four",
+        "measurement_decl": "PhysProof.erven2014_mermin",
+        "citation_key": "doi:10.1038/nphoton.2014.50"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "Erven 2014 three-photon Mermin parameter",
+        "bib_key": "CODATA2022",
+        "citation_key": "doi:10.1038/nphoton.2014.50",
+        "year": 2014,
+        "method_apparatus": "Erven et al., Nature Photonics 8, 292 (2014), Fig. 2",
+        "measured_value": "277/100",
+        "error_budget": {
+          "stat_1sigma": "combined_only (2/25)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Projective Pauli X and Y measurements on isolated.",
+      "where_idealization_breaks": [
+        "Multi-pair emissions and optical loss degrade."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Three entangled qubits in a GHZ state exhibit deterministic parity correlations Formalized and typechecked directly inside the Lean 4 kernel.",
+    "paper_vs_kernel_trap": "Informal derivations treat tensor products associatively and suppress scalar phases Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "key_equation_ascii": "XYY * YXY * YYX = -XXX; ||XYY + YXY + YYX - XXX||",
+    "glossary_anchors": [
+      "hensen-bell"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Odd-Pauli-Y sign inversion",
+      "formal_binder": "mermin_all_versus_nothing : XYY * YXY * YYX =",
+      "what_breaks_if_dropped": "Without the minus sign from Y*X*Y = -X, classical.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.2,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless tripartite correlation sum)",
+    "codata_or_pdg_anchor": "Exact quantum operator norm ceiling M_QM = 4",
+    "characteristic_lab_scale": "776-810 nm three-photon triplets achieving M",
+    "breakdown_scale": "Depolarizing visibility V <= 0.5 drops",
+    "falsification_protocol": {
+      "observable_inequality": "|<XYY + YXY + YYX - XXX>| <= 4",
+      "apparatus_class": "Three-party polarization-entangled",
+      "refuting_outcome": "Calibrated projective Pauli measurements",
+      "executable_check_ref": "PhysProof.mermin_corpus_cascade_gain_and_quantum_deficit_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Quantum.MerminGHZ.XYY_YXY_commute",
+    "informal_claim": "The three-qubit Kronecker Pauli observables XYY and YXY.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Simultaneous Hermiticity, involution, commutativity.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect the algebraic Mermin operator norm 4."
+}

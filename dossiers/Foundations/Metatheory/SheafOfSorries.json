@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Foundations.Metatheory.SheafOfSorries",
+  "fingerprints": {
+    "decl_sig_sha256": "da2c6aac57eaeb5d67103a6b9959641d06465aa5ed27b9256ec4567e0c6afc79",
+    "axiom_closure_sha256": "e31a4ce1fcaa637883ad14f4da2402ef3020a77763c9cc683d3908458f1f22f0",
+    "empirical_links_sha256": "3248c26b63cc2892cd2d85428e5f92dc172ef53f73e49e957e75aff051fdc34c"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes a finite set-level Cech cohomology toy model over module.",
+    "formal_envelope": "Defines ModuleDAG (with irreflexive imports), ImportLE.",
+    "proof_engine": "Proves finite H0, H1, and H2 satisfiability."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": true,
+    "permanent_e3_ceiling": true,
+    "adversarial_guards": [],
+    "audit_notes": "Protected permanent-sorry module (perm_sorry=True)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Ringer2019",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Ringer2019",
+        "ref": "Sec. 3 & 6, Dependency",
+        "role": "Proof-engineering problem of tracking open obligations."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.Metatheory.SheafOfSorries",
+        "role": "Finite DAG Cech cohomology witnesses and open correspondence-falsifier agenda"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces a genuine sheaf correspondence over real.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "Equiv.Perm group structure; no non-abelian.",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure E0 set-level Cech cohomology over finite.",
+      "where_idealization_breaks": [
+        "General equivalence between sorry/axiom."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models a multi-file proof repository as a finite String import graph paired Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "H1_cech_blocked_unconditional uses triangleDAG whereas H2_cech_cornucopia_unconditional uses Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "MemDown(G.imports, m, v) <-> ImportLE(G, v, m);",
+    "glossary_anchors": [
+      "import-graph"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonempty specified-proof witness",
+      "formal_binder": "(h_specified_nonempty : ∃ m : Module, ∃ thm :",
+      "what_breaks_if_dropped": "In correspondence_falsifier_specified_to_H1.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.6,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "H1_cech_blocked_unconditional",
+    "informal_claim": "There exist a finite ModuleDAG (specifically.",
+    "key_tactic_idioms": [
+      "refine",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Existential satisfiability on a three.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Resolve or constructively refute."
+}

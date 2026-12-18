@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecayRate",
+  "fingerprints": {
+    "decl_sig_sha256": "b3e79294e63d1633eb5764b6fd2c14c997fee6455e8e755ec1874ba5e3ea4a82",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines the ENNReal supremum of fixed-prefactor 4D Wilson covariance decay rates and proves strict.",
+    "formal_envelope": "Valued in ENNReal uniformly over N and L on 4D tori, certifying.",
+    "proof_engine": "Uses complete-lattice ENNReal supremum characterization together with uniform strong-coupling covariance."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel ENNReal decay rate definition and lower bounds verified with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "HastingsKoma2006"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 4, strong-coupling mass gap / inverse correlation ",
+        "role": "Identifies the supremal uniform exponential decay rate of separated gauge correlations."
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 4, positive lower bound on the strong-coupling inv",
+        "role": "Bounds the intrinsic exponential correlation-decay rate strictly away from zero uniformly."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Encodes the supremal decay exponent in ENNReal rather than Real while fixing.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides ENNReal complete-lattice suprema, used.",
+      "physlib_physlean": "No constructive lattice inverse correlation.",
+      "coq_rocq": "No intrinsic ENNReal supremal lattice.",
+      "isabelle_afp": "Extended real lattices exist without.",
+      "other_lean": "First junk-free ENNReal intrinsic strong-coupling."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Extended nonnegative real (ENNReal) supremal clustering exponent across 4D finite.",
+      "where_idealization_breaks": [
+        "Certified lower bounds log 2 and decayRate beta apply."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Collects all exponential decay exponents compatible with a uniform support-proportional covariance prefactor across every.",
+    "paper_vs_kernel_trap": "Using Real.sSup returns junk zero when valid rates are unbounded at beta = 0.",
+    "key_equation_ascii": "strongCouplingDecayRate(0) = top,   ofReal(max(log 2, decayRate(beta))) <= strongCoup",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "gate0-anti-goodhart",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Uniform strong-coupling bound beta <= 1/160",
+      "formal_binder": "(hβsmall : β ≤ 1 / 160)",
+      "what_breaks_if_dropped": "Above 1/160, four_prefactor_le and half-ratio bounds fail, so ValidDecayRate cannot certify.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.2,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "strongCouplingDecayRate_pos",
+    "informal_claim": "For any inverse coupling beta with 0 <= beta <= 1/160.",
+    "key_tactic_idioms": [
+      "norm_num",
+      "exact",
+      "intro",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Defining a supremal decay rate via Real.sSup instead of ENNReal.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove an upper bound strongCouplingDecayRate beta < top for beta."
+}

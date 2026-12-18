@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Analysis.ComplexAnalysis.Residues.CasoratiWeierstrass",
+  "fingerprints": {
+    "decl_sig_sha256": "4859c339b0596a3c77dcdde755069bee003af2f145bd9de0fa7cad26e067255d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves the Casorati-Weierstrass theorem and the exclusive.",
+    "formal_envelope": "Covers single-variable maps from C to C eventually.",
+    "proof_engine": "Contraposes non-dense punctured images into bounded."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.CasoratiWeierstrass.not_exists_tendsto_nhds_exp_inv",
+      "PhysProof.CasoratiWeierstrass.not_forall_casorati_weierstrass_without_differentiability",
+      "PhysProof.CasoratiWeierstrass.not_meromorphicAt_exp_inv",
+      "PhysProof.CasoratiWeierstrass.not_tendsto_cobounded_exp_inv"
+    ],
+    "audit_notes": "CC0-1.0 pure-kernel module with zero sorrys, zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Conway1990",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Conway1990",
+        "ref": "Isolated singularities",
+        "role": "Classical classification into removable, pole."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Analysis.ComplexAnalysis.Residues.CasoratiWei",
+        "role": "Clean-room Lean 4 Casorati-Weierstrass and singularity trichotomy over MeromorphicAt"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces punctured-disk Laurent coefficient hypotheses.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has MeromorphicAt and removable singularity.",
+      "physlib_physlean": "Not formalized",
+      "coq_rocq": "Not in standard Coquelicot",
+      "isabelle_afp": "Present in HOL-Complex_Analysis via Laurent.",
+      "other_lean": "Native filter-theoretic formulation over Mathlib4."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure mathematical theorem valid for functions.",
+      "where_idealization_breaks": [
+        "Non-holomorphic functions can fail all three."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Near an essential singularity like exp(1/z) at zero, every tiny punctured neighborhood Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Textbooks use infinite negative Laurent tails, whereas the kernel avoids Laurent series Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "Diff_at(nhds_ne p, f) => ((forall U in nhds_ne p,",
+    "glossary_anchors": [
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Punctured-neighborhood complex differentiability",
+      "formal_binder": "(hd : ∀ᶠ z in 𝓝[≠] p, DifferentiableAt ℂ f z)",
+      "what_breaks_if_dropped": "Dropping punctured complex differentiability allows.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.CasoratiWeierstrass.not_forall_casorati_weierstrass_without_differentiability",
+      "witness_module": "PhysProof.Analysis.ComplexAnalysis.Residues.CasoratiWeierstrass"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.15,
+    "computation_weight": 0.65,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "number-theory-zeta",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CasoratiWeierstrass.casorati_weierstrass",
+    "informal_claim": "If f is complex-differentiable on a punctured.",
+    "key_tactic_idioms": [
+      "contrapositive rec",
+      "nhdsWithin punctur"
+    ],
+    "anti_goodhart_lesson": "Populating all three trichotomy branches (removable.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "meromorphicAt_of_isBoundedUnder",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Transport the isolated-singularity trichotomy."
+}

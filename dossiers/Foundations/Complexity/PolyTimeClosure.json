@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.Complexity.PolyTimeClosure",
+  "fingerprints": {
+    "decl_sig_sha256": "43c14a253f16fe9eaf6749a7ee1b4cb2aa59c105d11174f03353c4a9338d69a3",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure discrete computational complexity module without physical dynamics proving that deterministic polynomial-time class InP.",
+    "formal_envelope": "Proves InP.precompose using tm2PolyTimeComp from FiniteComposition, constructs an explicit 1-step 2-stack FinTM2.",
+    "proof_engine": "Links reduction, decider, and inverter FinTM2 witnesses via FiniteComposition."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure discrete TM2 machine-composition proof with zero sorrys, zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Cook1971",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Cook1971",
+        "ref": "Sec. 1",
+        "role": "Closure of P under polynomial-time reductions and complementation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Complexity.PolyTimeClosure",
+        "role": "TM2 proofs of InP.precompose and InP.complement"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Combines PhysProof's FiniteComposition theorem tm2PolyTimeComp with Mathlib's Turing.TM2ComputableInPolyTime interface and an explicit.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Adds missing preprocessing and complement.",
+      "physlib_physlean": "No deterministic complexity-class closure formalization",
+      "coq_rocq": "Parallels polynomial many-one reduction closure.",
+      "isabelle_afp": "Parallels Karp-reduction closure of P.",
+      "other_lean": "Used by WordLengthMachine and CookLevin."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact closure of deterministic polynomial-time class InP under many-one preprocessing.",
+      "where_idealization_breaks": [
+        "Degree multiplication deg(p_L) * deg(p_f) can explode concrete polynomial."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Prepending a polynomial-time bitstring transducer f before a polynomial-time decider for L, or appending.",
+    "paper_vs_kernel_trap": "Pure discrete complexity closure without physical dynamics; unlike textbook Turing machines that complement a language.",
+    "key_equation_ascii": "InP L -> TM2ComputableInPolyTime id id f -> InP (L o f);  InP L -> InP (!L)",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Polynomial-time TM2 computability of reduction map f",
+      "formal_binder": "(hf : Turing.TM2ComputableInPolyTime id id f)",
+      "what_breaks_if_dropped": "If f : List Bool -> List Bool were uncomputable.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.85,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Complexity.InP.precompose",
+    "informal_claim": "If a Boolean decision problem L belongs to InP and f .",
+    "key_tactic_idioms": [
+      "exact",
+      "obtain",
+      "congr",
+      "funext"
+    ],
+    "anti_goodhart_lesson": "Proving InP.complement constructs an actual post-composed FinTM2 inverter rather.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend closure of InP from single-output complement to binary Boolean."
+}

@@ -1,0 +1,140 @@
+{
+  "module": "PhysProof.NumberTheory.Pi.DigitDecidability",
+  "fingerprints": {
+    "decl_sig_sha256": "f197c294873c4185c8f18cb6c929803eff49a0b0cd8c657e3ad2a4756ebca975",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure computability module proving base-b Table-Maker bounds under effective irrationality and unconditionally refuting Martin-Lof randomness.",
+    "formal_envelope": "Proves conditional base-b (b >= 2) totalBaseDigit under HasEffectiveIrrationalityBound, plus unconditional computability.",
+    "proof_engine": "Translates carry-boundary digit runs into rational proximity inequalities contradicting effective irrationality."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.NumberTheory.Pi.computableMLRandom_no_prefix_machine",
+      "PhysProof.NumberTheory.Pi.computable_not_computableMLRandom",
+      "PhysProof.NumberTheory.Pi.piBinarySeq_fails_piMLTest",
+      "PhysProof.NumberTheory.Pi.piBinarySeq_not_MLRandom",
+      "PhysProof.NumberTheory.Pi.piBinarySeq_not_computableMLRandom"
+    ],
+    "audit_notes": "CC0-1.0 pure-kernel computability module (assert_pure_kernel; PP-0167, PP-0168; scope=whole; zero sorrys; zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Kolmogorov1965",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Kolmogorov1965",
+        "ref": "Plain algorithmic description complexity K(x_1...x_n) o",
+        "role": "Establishes logarithmic complexity O(log n) for prefixes of deterministic computable sequences, separating."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PP-0167 and PP-0168 in PhysProof.NumberTheory.Pi.DigitD",
+        "role": "Unifies effective irrationality defeat of the Table-Maker's Dilemma with O(log n) Kolmogorov."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Takes HasEffectiveIrrationalityBound as hypothesis for totalBaseDigit, and refutes both ComputableMLRandom and MLRandom.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 lacks ComputableReal, Martin-Lof tests, plain Kolmogorov complexity.",
+      "physlib_physlean": "No overlap; pure computable analysis, algorithmic information theory.",
+      "coq_rocq": "Coq Exact Real Arithmetic (CoRN/Flocq) studies rounding.",
+      "isabelle_afp": "Isabelle AFP formalizes Kolmogorov complexity basics and real.",
+      "other_lean": "Unifies PhysProof's ComputableReal and MartinLofRandomness foundations with diophantine."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure recursion theory, computable analysis, and diophantine approximation for ComputableReal numbers.",
+      "where_idealization_breaks": [
+        "Rationals have infinite trailing runs of 0 or (b ."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Base-b extraction stalls only across long 0 or (b - 1) carry runs; effective irrationality.",
+    "paper_vs_kernel_trap": "ComputableReals lack decidable digits in general: fixed-depth totalBaseDigit requires HasEffectiveIrrationalityBound, while piBinarySeq is computable via irrational_pi.",
+    "key_equation_ascii": "RunLength_b(alpha, n) <= (M - 1)*n + K; K_plain(pi[0..n)) <= log_2(n) + c, not Comput",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "pi-normality",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Effective irrationality bound on ComputableReal target",
+      "formal_binder": "(hα : HasEffectiveIrrationalityBound x.toReal M C)",
+      "what_breaks_if_dropped": "Rationals and Liouville reals cluster near b^(-n) boundaries, breaking fixed-depth totalBaseDigit.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.5,
+    "information_weight": 0.4,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "number-theory-zeta",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.NumberTheory.Pi.tableMakersDilemma_defeat",
+    "informal_claim": "For b >= 2, irrationality exponent M caps 0/(b - 1) runs.",
+    "key_tactic_idioms": [
+      "carry-boundary rational ",
+      "ComputableReal alternati",
+      "universal bit-machine pr"
+    ],
+    "anti_goodhart_lesson": "Using classical noncomputable floor extraction hides the undecidability of base-b digits.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [
+      "pi_exists_incompressible",
+      "pi_tmd_defeat"
+    ],
+    "lab_cockpit": "pi",
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.NumberTheory.Pi.tableMakersDilemma_defeat",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Instantiate polynomialLookaheadDepth with sharp explicit constants from effective Padé approximations."
+}

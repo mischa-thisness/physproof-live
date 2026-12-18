@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.GUT.PatiSalam",
+  "fingerprints": {
+    "decl_sig_sha256": "1906ef0a297e7b0ad20f8a7a121d1f3c694110821bf60ff8272401c432cb7708",
+    "axiom_closure_sha256": "2943611f0877aecb2f72cde35052baa7de1bc8da52c6ba74ef1d81c9f37f3415",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes the Pati-Salam group SU(4) times SU(2)_L times SU(2)_R, treating lepton number as a fourth color.",
+    "formal_envelope": "Proves inclSM_PS has a ZMod 3 kernel and establishes continuous Spin(6) and Spin(4) isomorphisms.",
+    "proof_engine": "Uses 4x4 and 2x2 block-diagonal special unitary matrix proofs via rw, simp."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel matrix and spin-group formalization with zero sorry or custom axioms, proving continuous Spin(6)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Mathlib4",
+      "PhysLean2024"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Mathlib4",
+        "ref": "Matrix.specialUnitaryGroup and Multiplicative ZMod",
+        "role": "Core group and matrix infrastructure"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysLean2024",
+        "ref": "Lean 4 gauge-group product and matrix-block conventions",
+        "role": "Formal matrix-group design pattern"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formalizes global compact gauge-group homomorphisms, spin isomorphisms, and representation dimensions without Higgs symmetry-breaking potentials.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses specialUnitaryGroup and block matrices.",
+      "physlib_physlean": "Adds global Pati-Salam Z3 kernel.",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact compact product Lie group SU(4) x SU(2)_L x SU(2)_R and Standard.",
+      "where_idealization_breaks": [
+        "Does not model left-right symmetry-breaking scales or seesaw neutrino masses"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Extending three quark colors by lepton number forms SU(4), while pairing left and right weak doublets.",
+    "paper_vs_kernel_trap": "Because inclSM_PS maps g identically onto SU(2)_L, its kernel into PatiSalamGroup is ZMod 3, while Spin(10) quotients.",
+    "key_equation_ascii": "inclSM_PS(h, g, a) = (diag(a^-1*h, a^3), g, diag(a^3, a^-3)); ker ~= Z_3",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unit determinant of SU(3) color block h",
+      "formal_binder": "(h : Matrix.specialUnitaryGroup (Fin 3) ℂ)",
+      "what_breaks_if_dropped": "If unitary h lacks unit determinant, the 4x4 block matrix has determinant det(h).",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.2,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.inclSM_PS_ker_eq_smPSKernel",
+    "informal_claim": "The Pati-Salam embedding inclSM_PS sending (h, g, alpha) into PatiSalamGroup has kernel equal.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Pairs Spin(6)xSpin(4) isomorphism witnesses with explicit negative controls and proves the exact.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize the (4,2,1) + (4-bar,1,2) bifundamental module action and B-L generator decomposition."
+}

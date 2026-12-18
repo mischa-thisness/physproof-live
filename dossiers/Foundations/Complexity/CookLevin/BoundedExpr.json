@@ -1,0 +1,137 @@
+{
+  "module": "PhysProof.Foundations.Complexity.CookLevin.BoundedExpr",
+  "fingerprints": {
+    "decl_sig_sha256": "169a6e58d86e24785a8c9f99abe144522e6467f0c9484b757e7d4a0e95054487",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Computability/DirectedFeedback/RankGraph/Store.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Defines a natural-number expression DSL with bounded summation, its StackDSL code generator, and polynomial value.",
+    "formal_envelope": "Defines Expr r, eval, bound, compile, cost, and costBound, and proves polynomial_mono, eval_le_bound.",
+    "proof_engine": "Structural induction over syntax trees paired with polynomial monotonicity and omega arithmetic."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 upstream-adapted pure computational DSL module (OpenAI math RankGraph/Store.lean) with zero physical dynamics, zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Cook1971",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Cook1971",
+        "ref": "Thm. 1",
+        "role": "Polynomial-time computable arithmetic over tableau cell and clause coordinates"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Mathlib4",
+        "ref": "Algebra.Polynomial.Eval",
+        "role": "Univariate natural-number polynomials bounding expression values and step counts"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Assigns explicit Polynomial Nat majorants to both evaluated natural-number magnitudes (bound) and unary stack-program.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Uses Mathlib Polynomial Nat; bounded-cost.",
+      "physlib_physlean": "No complexity DSL or compiler.",
+      "coq_rocq": "Coq Undecidability uses direct L-term.",
+      "isabelle_afp": "AFP Cook_Levin constructs explicit multi-tape.",
+      "other_lean": "Core expression AST of the."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact mathematical bounds over natural-number environments and finite Boolean inputs with no.",
+      "where_idealization_breaks": [
+        "Unary stack arithmetic incurs exponential space relative to binary hardware ALU."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "An arithmetic expression tree combines literals, input length, bit lookups, addition, multiplication, truncated subtraction, zero tests.",
+    "paper_vs_kernel_trap": "Paper reductions treat polynomial-time index arithmetic as obvious, whereas the kernel must bound both unary intermediate values.",
+    "key_equation_ascii": "input.length <= n /\\ (forall i, args i <= n) ==> e.eval input args <= e.bound.eval n ",
+    "glossary_anchors": [
+      "expr-dag",
+      "omega",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Pointwise upper bound on free environment arguments",
+      "formal_binder": "(ha : ∀ i, args i ≤ n)",
+      "what_breaks_if_dropped": "Without ha : forall i, args i <= n, evaluating Expr.arg i yields.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.8,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.CookLevin.BoundedExpr.Expr.cost_le_bound",
+    "informal_claim": "Define the inductive expression syntax Expr r over r free natural-number arguments (Fin r).",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "omega",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Bounding output magnitude alone does not guarantee polynomial runtime in unary stack.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "Expr",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Extend bounded arithmetic expressions with binary-encoded limbs to reduce unary multiplication polynomial."
+}

@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.LinearAlgebra.FreeAlgebra.AugmentedFiltration.Coordinates",
+  "fingerprints": {
+    "decl_sig_sha256": "4b804703f401c5eef9289a10ea20a411fd525639eaf2f4f77832f0a3a289ca46",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure noncommutative algebra module formalizing FreeMonoid word-basis linear coordinates, prefix-suffix product convolution, reversal star duality.",
+    "formal_envelope": "Holds over arbitrary commutative semirings R and generator types X, assuming DecidableEq X only.",
+    "proof_engine": "Mathlib basisFreeMonoid coordinates, monoid-algebra transport, extensionality, and grind automation."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Vendored Apache-2.0 DeepMind PaperLib algebra module with zero sorry declarations, zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. V",
+        "role": "Free associative word-basis structure underlying Lie embeddings"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib FreeAlgebra.AugmentedFiltration.Coordinates",
+        "role": "Direct Lean 4 word-coordinate and reversal-duality API"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires CommSemiring R for R-linear word coordinates while avoiding any global Fintype X.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Adds ergonomic R-linear word coordinates.",
+      "physlib_physlean": "Pure noncommutative algebra layer orthogonal.",
+      "coq_rocq": "Comparable to MathComp free-monoid algebra.",
+      "isabelle_afp": "Comparable to AFP noncommutative polynomial.",
+      "other_lean": "Foundation for PaperLib FormalSeries and."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact pure algebra for finite noncommutative word sums over any semiring.",
+      "where_idealization_breaks": [
+        "Infinite formal series like exp(X) requiring completion beyond FreeAlgebra"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure algebraic bookkeeping extracting exact finite word coefficients and prefix-suffix splittings needed by downstream formal Magnus.",
+    "paper_vs_kernel_trap": "Textbooks identify FreeAlgebra R X with formal word sums, whereas Lean quotients syntax trees and extracts coordinates.",
+    "key_equation_ascii": "x = y <-> forall w : FreeMonoid X, coeff R w x = coeff R w y",
+    "glossary_anchors": [
+      "mathlib4",
+      "grind"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Distinct-word orthogonality in dual basis evaluation",
+      "formal_binder": "(h : v ≠ w)",
+      "what_breaks_if_dropped": "When v equals w, coeff_basisFreeMonoid_self evaluates the coordinate to 1 rather than 0.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.6,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "FreeAlgebra.ext_coeff",
+    "informal_claim": "Two elements of FreeAlgebra R X over a commutative semiring R are equal whenever.",
+    "key_tactic_idioms": [
+      "simp",
+      "grind",
+      "rw",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Scope DecidableEq X strictly to indicator-if lemmas rather than baking decidability.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Build augmentation-ideal filtration powers and graded quotients from word-length coordinate vanishing."
+}

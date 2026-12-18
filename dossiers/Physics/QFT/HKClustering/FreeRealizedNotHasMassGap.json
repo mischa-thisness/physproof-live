@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.QFT.HKClustering.FreeRealizedNotHasMassGap",
+  "fingerprints": {
+    "decl_sig_sha256": "99fbfc22d74e8a4c3347efd8cf7b1ecc858881056ed94471693db84507e5191c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves unconditionally that the realized massive free scalar net satisfies Wightman mass.",
+    "formal_envelope": "Discharges oneParticleTubeDensity unconditionally to prove the realized free scalar net.",
+    "proof_engine": "Composes real-linear Gaussian tube density with finite-tube covariance."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.WightmanTie.realized_gap_transfer_to_hasMassGap_false"
+    ],
+    "audit_notes": "Pure kernel (0 custom axioms, perm_sorry=False, scope=none)."
+  },
+  "literature": {
+    "bib_keys": [
+      "BisognanoWichmann1975",
+      "Witten2018QFTEntanglement",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BisognanoWichmann1975",
+        "ref": "Sec. II",
+        "role": "Canonical massive free scalar Wightman field and local algebra net"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Witten2018QFTEntanglement",
+        "ref": "Sec. II",
+        "role": "Reeh-Schlieder finite-time-tube cyclicity and vacuum approximation in QFT"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Discharges the conditional one-particle tube-density hypothesis unconditionally to separate valid.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Absent",
+      "physlib_physlean": "Absent",
+      "coq_rocq": "Absent",
+      "isabelle_afp": "Absent",
+      "other_lean": "Absent"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Unconditional across all masses m > 0.",
+      "where_idealization_breaks": [
+        "Restricted fixed-time-width bounded shapes where uniform decay."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Observables smeared over finite spacetime tubes generate dense one-particle excitations whose long-range Formalized Formalized and typechecked.",
+    "paper_vs_kernel_trap": "Postulating an unverified Borchers-Wightman gap-transfer axiom into naive HKTheory.hasMassGap introduces inconsistency because Formalized and typechecked.",
+    "key_equation_ascii": "IsBoundedCyclic /\\ Wightman.hasMassGap(2*pi*m) /\\ HasCollarClustering(2*pi*m) /\\ ~HKT",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "gate0-anti-goodhart",
+      "blind-lean-audit"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Naive Wightman-to-HKTheory.hasMassGap transfer",
+      "formal_binder": "(freeWightman m hm).hasMassGap Δ → (theory m hm).hasMas",
+      "what_breaks_if_dropped": "Assuming Wightman mass gap transfers to HKTheory.hasMassGap rather.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.WightmanTie.realized_gap_transfer_to_hasMassGap_false",
+      "witness_module": "PhysProof.Physics.QFT.HKClustering.FreeRealizedNotHasMassGap"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.25,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.WightmanTie.free_realized_not_hasMassGap",
+    "informal_claim": "For every positive mass m, the bounded-cyclic nondegenerate free scalar.",
+    "key_tactic_idioms": [
+      "intro",
+      "have",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Verify candidate bridge predicates against a fully constructed.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Propagate HKCollarClustering in place of naive HKTheory.hasMassGap."
+}

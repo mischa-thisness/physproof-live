@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FreeScalarTranslationSpectrum",
+  "fingerprints": {
+    "decl_sig_sha256": "c80bd0e12e39a167ddc9c84c003b80721520af34abd18318e34ec4d6a74ed2aa",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves the joint momentum PVM generates public Fock net translations with forward-cone support.",
+    "formal_envelope": "Covers the joint four-momentum Borel projection-valued measure and Poincare translations on 3+1D.",
+    "proof_engine": "Aligns mass-shell coordinate frequencies with symmetric-L2 phase isometries, Poincare translations."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel Lean 4 theorem; 0 sorrys, 0 custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. II.2",
+        "role": "Relativistic forward-light-cone spectrum and mass-gap condition"
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Ch. X.7",
+        "role": "Joint momentum spectral representation on symmetric Fock space"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Identifies marginal coordinate exponentials of the constructive 4D Borel PVM directly.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib measure theory, SL(2,C)/Minkowski.",
+      "physlib_physlean": "Kinematic Poincare groups without joint.",
+      "coq_rocq": "None for 4-momentum joint Borel.",
+      "isabelle_afp": "None for relativistic Wightman spectral.",
+      "other_lean": "Unifies Wightman PVM, Poincare action."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact joint spectral theorem for 3+1D free massive scalar translations.",
+      "where_idealization_breaks": [
+        "Curved cosmological spacetimes lacking global 4-momentum generators"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Four-momentum spectral projections on Bose Fock space live exclusively inside the forward light cone.",
+    "paper_vs_kernel_trap": "Textbooks equate translation Stone generators with mass-shell multiplication by convention, whereas Lean proves PVM marginal.",
+    "key_equation_ascii": "supp(P_4) subset V_+ and HasGap(P_0, 2*pi*m) and exp(i*t*P_mu) = U(t*e_mu)",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "cpt-theorem"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Set disjoint from forward light cone",
+      "formal_binder": "(hcone : S ⊆ forwardLightConeᶜ)",
+      "what_breaks_if_dropped": "When measurable set S intersects the forward light cone, such.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.FreeScalarTranslationSpectrum.full_projection_ne_zero",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.FreeScalarTranslationSpectrum"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.1,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "forwardCone_support",
+    "informal_claim": "The free-scalar joint four-momentum PVM assigns the zero orthogonal projection to every.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Includes above_threshold_ne_zero and temporal_motion_control so forward-cone support and mass-gap projections.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Couple joint 4-momentum PVM forward-cone support directly to general multi-region."
+}

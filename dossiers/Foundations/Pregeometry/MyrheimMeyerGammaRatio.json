@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerGammaRatio",
+  "fingerprints": {
+    "decl_sig_sha256": "512aef051b023c040deef9c490ce8dc248a768324a3fe8b22982f3ee54f5172b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves strict anti-monotonicity, derivative and 1/(2*d) decay bounds, and bijectivity onto (0, 1/4] of the Myrheim-Meyer.",
+    "formal_envelope": "Pure-kernel real analysis of the explicit Gamma formula proves deriv(ratio)(d) <= -ratio(d)/d, ratio(2) =.",
+    "proof_engine": "Log-Gamma derivative recurrences, mean-value bounds, and intermediate-value bijectivity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "100% pure kernel (0 custom axioms, 0 sorry)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Surya2019",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Surya2019",
+        "ref": "Sec. 4.1 (Meyer 1988)",
+        "role": "Closed-form Gamma ratio for d-dimensional Minkowski Alexandrov intervals"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Surya2019",
+        "ref": "Sec. 4.1, Eq. (8)",
+        "role": "Continuum Gamma-function formula for causal-diamond ordering ratio as a function of dimension."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Defines ratio(d) directly by its closed-form Gamma expression rather than d-dimensional cone integration (bridged.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Builds on Mathlib4 Real.Gamma and.",
+      "physlib_physlean": "No Myrheim-Meyer Gamma function analysis.",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Continuous real dimension parameter d >= 2 under directed N-squared causal-pair normalization.",
+      "where_idealization_breaks": [
+        "Formula represents flat Minkowski continuum expectations without Riemann curvature corrections."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In higher spacetime dimensions, transverse spatial volume grows relative to causal double-cones, reflected analytically.",
+    "paper_vs_kernel_trap": "This file uses directed N-squared normalization giving 1/4 in 2D and 1/20 in 4D, half the undirected.",
+    "key_equation_ascii": "ratio(d) = Gamma(d+1) * Gamma(d/2) / (4 * Gamma(3*d/2)),  ratio(2) = 1/4,  ratio(4) =",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Dimension at least two",
+      "formal_binder": "(hd : 2 ≤ d)",
+      "what_breaks_if_dropped": "In logSlope_le, 2 <= d is required for d + 1 <= 3*d/2.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.2,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.MyrheimMeyerGammaRatio.ratio_strictAnti",
+    "informal_claim": "The Myrheim-Meyer ratio Gamma(d+1)*Gamma(d/2)/(4*Gamma(3*d/2)) maps [2, inf) strictly decreasingly onto (0, 1/4], with ratio(2).",
+    "key_tactic_idioms": [
+      "linarith",
+      "have",
+      "exact",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Track normalization factors explicitly: ratio_four_ne_one_sixtieth guards against confusing directed N^2 normalization (1/20.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "ratio",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Derive the d-dimensional Minkowski causal-diamond double-cone integral equal to ratio(d) for general."
+}

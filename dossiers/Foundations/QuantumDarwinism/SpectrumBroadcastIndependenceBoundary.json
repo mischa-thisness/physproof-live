@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary",
+  "fingerprints": {
+    "decl_sig_sha256": "fe0fecb49deaed2f3b55818847a0fbd9fc78933537b14bad5a140985d852b3c9",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs a finite diagonal state where perfect single-fragment qubit records and pairwise.",
+    "formal_envelope": "Proves all_single_mutualInfo, conditional_pair_products, joint_traceDistance_pos, and conditional_total_correlation_pos on an explicit diagonal.",
+    "proof_engine": "Explicit finite probability pushforwards, diagonal matrix marginals."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary.parity_not_product"
+    ],
+    "audit_notes": "CC0-1.0, 0 sorrys, pure-kernel verified via AssertPureKernel."
+  },
+  "literature": {
+    "bib_keys": [
+      "Zurek2009",
+      "LeOlayaCastro2019",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Zurek2009",
+        "ref": "Nat. Phys. 5, 181-188 (2009)",
+        "role": "Original mutual-information redundancy plateau criterion tested by the counterexample."
+      },
+      "direct_formalized_source": {
+        "bib_key": "LeOlayaCastro2019",
+        "ref": "Phys. Rev. Lett. 122, 010403 (2019)",
+        "role": "Demonstrates necessity of multipartite strong independence beyond single-fragment mutual information plateaus."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Realizes the Feller-Roussel tripartite parity counterexample concretely as a diagonal.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses finite sums and Matrix.diagonal.",
+      "physlib_physlean": "No quantum Darwinism counterexamples.",
+      "coq_rocq": "No Quantum Darwinism independence counterexamples.",
+      "isabelle_afp": "No multipartite Quantum Darwinism counterexamples.",
+      "other_lean": "First pure-kernel Lean 4 formalization."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite discrete qubit-system and three-qutrit-environment diagonal states.",
+      "where_idealization_breaks": [
+        "Generic random-interaction Hamiltonians where fine-tuned higher-order parity."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Three qutrit environment fragments each perfectly record a central qubit while hiding Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Redundant single-fragment mutual information plateaus and pairwise conditional independence still fail to force Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "I(S : E_k) = H(S),  p(e_j, e_k | s) = p(e_j | s) p(e_k | s),  yet  C_cond(E_1, E_2, E",
+    "glossary_anchors": [
+      "quantum-darwinism",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unit total probability mass normalization in ProbDistri",
+      "formal_binder": "(hN : ∑ i, f i = 1)",
+      "what_breaks_if_dropped": "Dropping unit normalization prevents constructing a valid ProbDistribution.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.2,
+    "information_weight": 0.6,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "conditional_total_correlation_pos",
+    "informal_claim": "Proves positive tripartite conditional total correlation for an explicit diagonal.",
+    "key_tactic_idioms": [
+      "simp",
+      "norm_num",
+      "rw",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Checking only single-fragment mutual information and pairwise independence.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize the 3-qutrit parity construction to k-wise independent."
+}

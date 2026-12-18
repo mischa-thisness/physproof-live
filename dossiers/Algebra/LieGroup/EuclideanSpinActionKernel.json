@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.EuclideanSpinActionKernel",
+  "fingerprints": {
+    "decl_sig_sha256": "f12fb7d94ea951c8d9712cc0003b8c8eb617e6a94c38872d4e1c81551db5afe2",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Characterizes the Euclidean Spin vector-action kernel via scalar signs and constructs the surjective homomorphism from Spin(n).",
+    "formal_envelope": "Proves vectorAction n g equals 1 iff g.val equals 1 or -1, and shows.",
+    "proof_engine": "Combines the even Clifford centralizer theorem with Spin unitarity and Cartan-Dieudonne reflection."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.EuclideanSpin.minus_one_not_spin_zero"
+    ],
+    "audit_notes": "Pure-kernel Clifford group formalization with zero sorrys or custom axioms, including explicit zero-dimensional."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hall2015",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hall2015",
+        "ref": "Prop. 1.20",
+        "role": "Spin(n) -> SO(n) double-cover homomorphism and {1,-1} kernel"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Mathlib4",
+        "ref": "CliffordAlgebra.spinGroup",
+        "role": "Quadratic-form Clifford Spin subgroup and matrix maps"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires a Fin n axis witness for minusOne i in positive dimensions, separating.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Defines CliffordAlgebra.spinGroup; lacks Spin(n) ->.",
+      "physlib_physlean": "Focuses on 4D SL(2,C); lacks.",
+      "coq_rocq": "No general-n Clifford Spin(n) ->.",
+      "isabelle_afp": "Lacks general-n Spin(n) -> SO(n).",
+      "other_lean": "First complete general-n Spin(n) ->."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Holds for all natural dimensions n in exact real Euclidean Clifford.",
+      "where_idealization_breaks": [
+        "Positive-definite Euclidean metric rather than indefinite Lorentzian Spin(1,3)"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Captures the algebraic double-cover geometry whereby every proper Euclidean rotation in positive dimensions admits two sign-opposite.",
+    "paper_vs_kernel_trap": "Textbooks claim Spin(n) over SO(n) always has a two-element sign kernel, overlooking dimension zero where -1 lies.",
+    "key_equation_ascii": "1 -> {1, -1} -> Spin(n) -toSpecialOrthogonal-> SO(n) -> 1 (n >= 1)",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive-dimension axis witness for two-element sign ke",
+      "formal_binder": "(i : Fin n)",
+      "what_breaks_if_dropped": "At dimension zero Fin 0 is empty, -1 lies outside Spin(0), and vectorAction_zero_kernel.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.EuclideanSpin.vectorAction_zero_kernel",
+      "witness_module": "PhysProof.Algebra.LieGroup.EuclideanSpinActionKernel"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.35,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.EuclideanSpin.toSpecialOrthogonal_surjective",
+    "informal_claim": "For every natural dimension n, the canonical monoid homomorphism toSpecialOrthogonal n maps Euclidean Spin(n).",
+    "key_tactic_idioms": [
+      "exact",
+      "rw",
+      "intro",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Earns determinant-1 orthogonality and surjectivity from Clifford geometry with n=0,1,2 controls rather.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "vectorAction_kernel_iff",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Upgrade toSpecialOrthogonal from a topological group surjection to a smooth Lie-group local."
+}

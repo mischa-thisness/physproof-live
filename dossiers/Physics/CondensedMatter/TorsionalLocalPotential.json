@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Physics.CondensedMatter.TorsionalLocalPotential",
+  "fingerprints": {
+    "decl_sig_sha256": "39c6224dc639d411093132b7476dce35a59ebf6c40dbdd142b88b8b1f89f0383",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Localizes one-dimensional C^2 torsional potential-error and barrier-confinement theorems to positive gaps and bounds inverse-cube.",
+    "formal_envelope": "One-dimensional forces satisfying ContDiffOn R 2 on positive gaps with uniform curvature.",
+    "proof_engine": "Local ContDiffOn Taylor integration, cubic potential remainder budgeting, and explicit."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "All eleven exported theorems pass assert_pure_kernel with zero sorrys, zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, singular potentials on (0, infinity)",
+        "role": "Half-line domain localization away from contact singularities"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CondensedMatter.TorsionalLocalPotential",
+        "role": "Positive-gap ContDiffOn localization and inverseCube potential error bound"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces global ContDiff R 2 F with ContDiffOn on positive gaps plus.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Applies Mathlib4 ContDiffOn R 2.",
+      "physlib_physlean": "Not in PhysLean; certifies singularity-safe.",
+      "coq_rocq": "No singular inverse-cube MEMS torsional.",
+      "isabelle_afp": "No domain-localized Casimir inverse-cube torsional.",
+      "other_lean": "Culmination of the 5-module PhysProof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Sphere-plate proximity-force inverse-cube attraction F(d) ~ -gamma/d^3 on compact excursions.",
+      "where_idealization_breaks": [
+        "Sub-100 nm finite skin-depth and Lifshitz dielectric dispersion deviating."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Inverse-cube attraction diverges at zero separation, so confining torsional motion within a strictly positive.",
+    "paper_vs_kernel_trap": "Because -gamma/d^3 fails ContDiff R 2 at zero, Lean requires ContDiffOn on Ioi 0.",
+    "key_equation_ascii": "|U(q) - K_eff*q^2/2| <= 2*|gamma|*|b|^3*|q|^3 / (z - |b|*A)^5 for |q| <= A < z/|b|",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strict positive minimum gap clearance",
+      "formal_binder": "(hg : 0 < z - |b| * A)",
+      "what_breaks_if_dropped": "Dropping positive slab clearance lets excursions reach nonpositive gaps outside Ioi.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.15,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.TorsionalLocalPotential.inverseCube_potential_error",
+    "informal_claim": "Under positive clearance z - |b|*A and |q| <= A, inverse-cube potential.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Exposes the global-regularity trap where global C^2 theorems compile cleanly.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "force_remainder_bound",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Instantiate ContDiffOn confinement for parallel-plate d^-4 Casimir forces and derive."
+}

@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.GaugePiThree.LocalizableQuotientMaps",
+  "fingerprints": {
+    "decl_sig_sha256": "2a277a59b937b6da01d510d0fe6ba3813459e144d7eeef40efc9b936a227d3f6",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2025",
+      "commit": "dbf4993261a477ad5c76c1189d1617b5ef27e5e4",
+      "source_path": "arXiv:2502.16151 (Borsboom & Posthuma) (see PhysProof/ThirdParty/DeepMind/GaugePiThree/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Constructs the group homomorphism from smooth boundary-trivial spatial gauge transformations to the cube-based third.",
+    "formal_envelope": "Applies to smooth boundary-trivial gauge maps from the closed three-dimensional Euclidean unit.",
+    "proof_engine": "Transports maps across disk-cube homeomorphisms, reconciles pointwise and loop-concatenation products."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Vendored Apache-2.0 DeepMind formal-papers geometric adapter module verified with zero sorrys, zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Nakahara2003",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Nakahara2003",
+        "ref": "Ch. 4 (Homotopy Groups of Lie Groups)",
+        "role": "Standard topological identification of S^3, B^3/dB^3, and I^3/dI^3 in gauge winding arguments."
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "GaugePiThree.LocalizableQuotientMaps (arXiv:2502.16151,",
+        "role": "Builds boundaryTrivialToPiThree homomorphism and polar sphere-collar maps."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Constructs explicit disk-to-cube boundary correspondences, continuous polar sphere-collar homotopies, and Eckmann-Hilton equivalence.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Connects TauCeti disk-cube homeomorphisms directly.",
+      "physlib_physlean": "Not covered in PhysLean.",
+      "coq_rocq": "HoTT/Coq formalizes Eckmann-Hilton abstractly but.",
+      "isabelle_afp": "Isabelle AFP lacks smooth 3-ball.",
+      "other_lean": "Topological bridge layer for DeepMind."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Topological homeomorphisms and smooth polar collar deformations between the unit.",
+      "where_idealization_breaks": [
+        "Non-Euclidean spatial slices with multiple asymptotic ends where."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Measuring the topological winding of a boundary-trivial spatial gauge transformation identifies the compactified three-ball.",
+    "paper_vs_kernel_trap": "Physics papers identify sphere, ball-quotient, and cube homotopy products implicitly, whereas the kernel requires explicit.",
+    "key_equation_ascii": "[p * q]_{pi_3} = [p]_{pi_3} * [q]_{pi_3};  ||ballOfCube(y)|| = 1 <-> y in dI^3",
+    "glossary_anchors": [
+      "mathlib4",
+      "quot-sound"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Upper-hemisphere collar height threshold",
+      "formal_binder": "(hh : 1 / 2 ≤ h)",
+      "what_breaks_if_dropped": "Below h = 1/2, sphereCollarHeight ceases to interpolate linearly toward 1.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.35,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "piThreePointwiseMul_eq_mul",
+    "informal_claim": "Pointwise Lie-group multiplication of boundary-trivial three-loops induces the exact same operation.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Proving Eckmann-Hilton agreement between pointwise Lie-group multiplication and cube loop.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize ball-to-cube loop homomorphisms from dimension 3 to arbitrary spatial."
+}

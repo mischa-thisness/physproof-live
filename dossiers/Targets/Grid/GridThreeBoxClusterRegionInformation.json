@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Targets.Grid.GridThreeBoxClusterRegionInformation",
+  "fingerprints": {
+    "decl_sig_sha256": "6a8c38e897fef7bd73769238752ddfc3ab310f2b4cf7c73cbb3780f00c8d27c6",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Establishes an all-or-nothing accessible Shannon mutual information dichotomy (Real.log 2 nats versus 0).",
+    "formal_envelope": "Proves measuredInformation ProbDistribution.uniform (threeBoxClusterRegionEnsemble A) (threeBoxClusterRegionReadout A hA) = Real.log 2 when.",
+    "proof_engine": "Deterministic three-box POVM mutual-information evaluation paired with marginal-equality zeroing."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 9-qubit 3x3 finite-grid proof (perm_sorry=False, 0 custom axioms, verified."
+  },
+  "literature": {
+    "bib_keys": [
+      "Almheiri2015QEC",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Almheiri2015QEC",
+        "ref": "Sec. 2",
+        "role": "Sharp regional information recovery thresholds in subregion QEC"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Targets.Grid.GridThreeBoxClusterRegionInformation",
+        "role": "Direct Lean 4 proof of the 0-vs-1-bit regional POVM accessible-information dichotomy"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Evaluates exact POVM-measured Shannon mutual information (not merely Holevo upper bounds): explicit.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Real.log and Fintype sums.",
+      "physlib_physlean": "No accessible quantum information or.",
+      "coq_rocq": "None for regional POVM accessible-information.",
+      "isabelle_afp": "None for finite POVM mutual-information.",
+      "other_lean": "Connects 2D grid QEC marginals."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact Shannon mutual information of finite POVM measurements on uniform.",
+      "where_idealization_breaks": [
+        "Non-orthogonal noisy ensemble states yielding fractional intermediate bits"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Accessible classical information about the uniform binary cluster-versus-partner label jumps discontinuously from 0 nats.",
+    "paper_vs_kernel_trap": "Holevo bounds only cap accessible information from above and physics papers write 1 bit.",
+    "key_equation_ascii": "sup_Lambda I_measured(uniform, Ensemble(A), Lambda) = log 2 (if eligible A) else 0",
+    "glossary_anchors": [
+      "quantum-darwinism",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Three-box eligibility criterion on grid region A",
+      "formal_binder": "(hA : (1, 2) ∈ A ∧ (1, 1) ∈ A ∧ ((0, 1) ∈ A ∨ (0, 0) ∈ ",
+      "what_breaks_if_dropped": "When A fails (1, 2) in A and (1, 1).",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.GridAreaLaw.threeBoxCluster_measuredInformation_zero_of_not_criterion",
+      "witness_module": "PhysProof.Targets.Grid.GridThreeBoxClusterRegionInformation"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.25,
+    "information_weight": 0.55,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "threeBoxClusterRegionReadout_information",
+    "informal_claim": "For any 3x3 grid subset A containing (1, 2), (1, 1).",
+    "key_tactic_idioms": [
+      "apply deterministic bina",
+      "exact marginal-equality "
+    ],
+    "anti_goodhart_lesson": "Prove both exact attainment of one full bit.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compare this cluster-pair classical information threshold with four-party GHZ tripartite."
+}

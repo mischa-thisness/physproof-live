@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonTemporalTransfer",
+  "fingerprints": {
+    "decl_sig_sha256": "dc4fcdc8d8a3e46ed4d0415d4a7888677694b6ccef7c0cdd0a751185c00c3b47",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs the temporal Wilson transfer operator on finite periodic SU(N) slices, proving self-adjointness, operator positivity.",
+    "formal_envelope": "Defined on complex L2 Haar spaces over finite periodic SU(N) spatial tori of positive.",
+    "proof_engine": "Combines two-slice action bounds, reflection-positive kernel pairings, L2 integral bounds, and continuous."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.WilsonTemporalTransfer.neg_temporalTransfer_zero_not_isPositive",
+      "PhysProof.WilsonTemporalTransfer.not_forall_temporalKernel_le_one"
+    ],
+    "audit_notes": "Verified pure-kernel via AssertPureKernel with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2",
+        "role": "Bridge from Euclidean lattice Gibbs action to quantum transfer operator"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2",
+        "role": "Positivity and self-adjointness of the temporal-gauge Wilson transfer matrix"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formalizes L2 contraction bounds, reflection-positive quadratic nonnegativity, and unique functional-calculus square roots on finite.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Instantiates Mathlib continuous functional calculus.",
+      "physlib_physlean": "No constructive Wilson transfer matrix.",
+      "coq_rocq": "No non-abelian lattice transfer operator.",
+      "isabelle_afp": "No C*-functional calculus on lattice.",
+      "other_lean": "Unique to PhysProof constructive QFT."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Euclidean finite spatial periodic lattice in temporal gauge for nonnegative coupling beta.",
+      "where_idealization_breaks": [
+        "Asymmetric or improved multi-step lattice actions can lose single-step transfer positivity"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Fixing temporal links to unity turns one Euclidean lattice time step into a positive self-adjoint operator.",
+    "paper_vs_kernel_trap": "Pointwise positivity of a symmetric kernel never implies Hilbert-space operator positivity, which requires reflection-positive quadratic integral nonnegativity.",
+    "key_equation_ascii": "K_beta(U,V) = exp(-beta * S_temp(U,V)), 0 < K_beta <= 1, <f, T_beta f> >= 0",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonnegative inverse gauge coupling",
+      "formal_binder": "(hβ : 0 ≤ β)",
+      "what_breaks_if_dropped": "Negative beta reverses exponential action damping so the unit kernel bound fails.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.1,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "existsUnique_sqrt_temporalTransfer",
+    "informal_claim": "For nonnegative coupling on finite periodic SU(N) slices, the temporal Wilson transfer operator admits.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Pointwise positivity of a symmetric kernel must never be conflated with Hilbert-space.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove compactness of the slice transfer operator and extract a physical Hamiltonian."
+}

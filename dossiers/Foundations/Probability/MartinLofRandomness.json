@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Foundations.Probability.MartinLofRandomness",
+  "fingerprints": {
+    "decl_sig_sha256": "3f9f9dd7facb7ca6a80caec9cfdea43e10c63a4bf95bf1dee23a2567f2972589",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes infinite binary sequences, refutes unrestricted set-theoretic MLRandom via singletonTest, proves prefix-counting.",
+    "formal_envelope": "Infinite Boolean streams (Nat -> Bool), MLTest records with fixed-length.",
+    "proof_engine": "Refutes unrestricted MLRandom via singletonTest, bounds compressible n-bit."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.mlrandom_false"
+    ],
+    "audit_notes": "Zero sorrys and zero custom axioms, with important model caveats."
+  },
+  "literature": {
+    "bib_keys": [
+      "Kolmogorov1965",
+      "LiVitanyi2019",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Kolmogorov1965",
+        "ref": "Sec. 3–4",
+        "role": "Defining individual sequence randomness via algorithmic incompressibility"
+      },
+      "direct_formalized_source": {
+        "bib_key": "LiVitanyi2019",
+        "ref": "Ch. 2, Sec. 2.4–2.5",
+        "role": "Martin-Lof tests, singleton-test failure without effectivity, and compressibility counting bounds"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces measure-theoretic open cylinder covers and prefix-free logarithmic bit-length complexity.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides finite Boolean list cardinality.",
+      "physlib_physlean": "No algorithmic randomness modules.",
+      "coq_rocq": "No standard Rocq formalization of.",
+      "isabelle_afp": "AFP lacks full Martin-Lof randomness.",
+      "other_lean": "Builds on PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact combinatorial and algorithmic prefix-compressibility bounds on infinite.",
+      "where_idealization_breaks": [
+        "Finite experimental bitstreams of length N can."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "No infinite bitstring looks random against an omniscient adversary tailored specifically Formalized and typechecked directly inside the Lean 4 kernel.",
+    "paper_vs_kernel_trap": "Two kernel traps arise here: omitting effectivity makes MLRandom unsatisfiable via singletonTest (mlrandom_false Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "(forall s, not (MLRandom s)) /\\ card(compressibleAtLength U n m) <= 2^(n - m) - 1",
+    "glossary_anchors": [
+      "blind-lean-audit",
+      "computability-bb-ck",
+      "probe-degenerate"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Algorithmic effectivity (compressibility-based) restric",
+      "formal_binder": "T : EffectiveMLTest U",
+      "what_breaks_if_dropped": "Dropping the EffectiveMLTest codeBound_spec restriction back to arbitrary non-effective.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.45,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "effective_test_failure_gives_K_bound",
+    "informal_claim": "If an infinite binary sequence s belongs to level m.",
+    "key_tactic_idioms": [
+      "exact",
+      "intro",
+      "have",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Test newly defined predicates for vacuity immediately: mlrandom_false.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove positive Lebesgue/coin-flip measure (or explicit non-emptiness."
+}

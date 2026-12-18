@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Targets.Grid.GridCircuitBoundary",
+  "fingerprints": {
+    "decl_sig_sha256": "86fb588d57d4fa88f2c09e0d922bfd40cdacd6b4ce4a4e587ebad133374632e3",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs an explicit bijection between forward-oriented crossing edges and ordered inside-to-outside graph cut pairs.",
+    "formal_envelope": "Constructs crossingEdgeEquiv : CrossingEdge A equiv CutPair A, proves (Fintype.card (CrossingEdge A) : R).",
+    "proof_engine": "Forward-adjacency asymmetry, Fintype bijection counting, and GridEdgeCircuit cut allowances."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.GridAreaLaw.forwardAdjacent_asymm"
+    ],
+    "audit_notes": "Pure-kernel circuit-to-graph boundary equivalence and bounded-multiplicity area law (0 sorrys, 0 custom axioms) eliminating."
+  },
+  "literature": {
+    "bib_keys": [
+      "LiebRuskai1973",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LiebRuskai1973",
+        "ref": "Sec. II (subadditivity of quantum entropy under biparti",
+        "role": "Underpins bounding entanglement growth per two-site unitary crossing a cut"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Targets.Grid.GridCircuitBoundary",
+        "role": "Bijection CrossingEdge A =~ CutPair A and bounded-multiplicity circuit boundary entropy bound"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Caps per-edge gate multiplicity (gs.map EdgeGate.edge).count e <= D rather than global parallel circuit.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Bridges Mathlib SimpleGraph directed cut.",
+      "physlib_physlean": "No 2D quantum circuit light-cone.",
+      "coq_rocq": "SQIR and QWIRE verify circuit.",
+      "isabelle_afp": "No bounded-depth 2D grid circuit.",
+      "other_lean": "Feeds GridHalfCut, GridCircuitDepthLowerBound, and GridIsoperimetry.CircuitAndFamilies."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Arbitrary sequential nearest-neighbor qudit edge circuits starting from a basis product state.",
+      "where_idealization_breaks": [
+        "Pre-entangled initial states violate the productGround c starting hypothesis"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Every nearest-neighbor grid bond straddling region A has one endpoint inside A and one in A^c.",
+    "paper_vs_kernel_trap": "The graph boundary sums over ordered pairs (u, v) in A x A^c under symmetric adjacency (grid.",
+    "key_equation_ascii": "|CrossingEdge A| = boundary(A); S_A(U |c>) <= 2 * D * log(q) * boundary(A)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Per-edge gate multiplicity cap",
+      "formal_binder": "(hD : ∀ e : Edge L, (gs.map EdgeGate.edge).count e ≤ D)",
+      "what_breaks_if_dropped": "Without the per-edge reuse cap hD, edgeCrossingCount gs A grows without bound.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.4,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "entropy_edge_circuit_le_boundary",
+    "informal_claim": "For any sequential nearest-neighbor qudit circuit on an L x L grid applying.",
+    "key_tactic_idioms": [
+      "simp",
+      "have",
+      "rw",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Explicitly bridging directed SimpleGraph cut pairs and oriented gate edges prevents off-by-two.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Combine bounded-depth boundary upper bounds with Fannes continuity to establish robust norm."
+}

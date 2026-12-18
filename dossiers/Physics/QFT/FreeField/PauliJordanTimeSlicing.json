@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.PauliJordanTimeSlicing",
+  "fingerprints": {
+    "decl_sig_sha256": "b07448169ed50b978e24c63a1964490a6de90de410d6eb024e9c4903fe598812",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Decomposes 4D spacetime Schwartz tests into time-parameterized 3D spatial Schwartz slices and factors the Pauli-Jordan distribution.",
+    "formal_envelope": "Pure-kernel continuous linear slicing operators with C/(1 + t^2) mass-shell L1 decay bounds.",
+    "proof_engine": "Bounds slice Schwartz seminorms weighted by (1 + t^2) and splits 4D."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel Schwartz time-slicing and Fubini factorization layer (CC0-1.0, zero custom axioms, zero sorry)."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Haag1996"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. I, Sec. V.3 and Vol. II, Sec. IX.8",
+        "role": "Schwartz-space tensor slicing and Fubini decomposition of spacetime propagator pairings"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. II.2",
+        "role": "Time-slice representation of smeared 4D scalar commutators in terms of fixed-time spatial."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Bounds each time-weighted spatial slice Schwartz seminorm by the sum of degree k.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides general SchwartzMap seminorms; lacks.",
+      "physlib_physlean": "No formalized 4D-to-3D Schwartz time-slicing.",
+      "coq_rocq": "None known",
+      "isabelle_afp": "None known",
+      "other_lean": "None known"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Arbitrary 4D real Schwartz functions on flat Minkowski R^(1,3) decomposed along inertial.",
+      "where_idealization_breaks": [
+        "Tests decaying slower than 1/(1 + t^2) in time where spatial-slice."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Any rapidly decaying 4D spacetime test function decomposes into a time-indexed movie of 3D spatial slices.",
+    "paper_vs_kernel_trap": "On paper, swapping integral_{H_m^+} dp with integral_R dt inside a 4D Fourier transform is done silently.",
+    "key_equation_ascii": "Delta_m(f) = integral_{-infty}^{infty} K_m(t)( spatialSlice(f, t) ) dt",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "mathlib4",
+      "noncomputable"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "rapid spacetime Schwartz decay in time and space",
+      "formal_binder": "(F : SplitSchwartz)",
+      "what_breaks_if_dropped": "Without degree k plus two polynomial decay in SplitSchwartz, the inverse quadratic time.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.25,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.PauliJordan.distribution_eq_integral_timeKernel",
+    "informal_claim": "For strictly positive mass and any 4D real Schwartz test function, the Pauli-Jordan distribution.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Prove integrable_timeKernel_spatialSlice explicitly; in Lean's Bochner integral, an unintegrable integrand evaluates.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend Schwartz time-slicing seminorm bounds to smooth spacelike Cauchy foliations with bounded."
+}

@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteGraph",
+  "fingerprints": {
+    "decl_sig_sha256": "855ef815776651962c73410908de728be56a1b5b6d296c9f5e662f4f9768e214",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs the periodic torus plaquette incidence graph, proving exact plaquette cardinality, uniform vertex degree.",
+    "formal_envelope": "Holds on d-dimensional periodic tori with NeZero L over ordered direction pairs.",
+    "proof_engine": "Proves four-tuple injectivity, counts edge-incident plaquettes combinatorially, and discharges small-coupling."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.WilsonPlaquetteGraph.degree_weight_lt_one_sharp"
+    ],
+    "audit_notes": "Verified in the pure kernel across 36 declarations with zero sorrys, zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "Balaban1984"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2",
+        "role": "Elementary oriented lattice squares and Wilson action summation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2, 4",
+        "role": "Hypercubic lattice plaquette indexing and polymer compatibility degree bounds"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves degree bounds via finite image inequalities without large-volume assumptions, remaining valid.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib SimpleGraph and Finset.",
+      "physlib_physlean": "Absent; PhysLean does not formalize.",
+      "coq_rocq": "No hypercubic plaquette incidence graph.",
+      "isabelle_afp": "No lattice plaquette graph entry.",
+      "other_lean": "Standalone pure-kernel periodic-torus plaquette graph."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Canonical elementary plaquettes and link-incidence graphs on d-dimensional periodic tori.",
+      "where_idealization_breaks": [
+        "Purely hypercubic periodic lattice combinatorics; simplicial or curved triangulations."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Elementary lattice plaquettes couple directly in strong-coupling expansions only through shared links, bounding plaquette.",
+    "paper_vs_kernel_trap": "Paper sums treat plaquettes as edge sets, whereas Finset sums require proving plaqTuple injectivity.",
+    "key_equation_ascii": "|Plaqs(d, L)| = L^d * C(d, 2),   deg_PlaqGraph(p) <= 8 * (d - 1)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly ordered plaquette direction pair",
+      "formal_binder": "(h : μ < ν)",
+      "what_breaks_if_dropped": "Dropping strict direction ordering admits degenerate whiskers and reversed orientations, inflating.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.3,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "card_torusPlaquettes_eq",
+    "informal_claim": "On any d-dimensional periodic torus with nonzero side L, canonical oriented elementary.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "have",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Proving plaqTuple injectivity prevents duplicate four-tuples on small periodic tori.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend the 1-skeleton and 2-cell plaquette adjacency complex to 3-cell."
+}

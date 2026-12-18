@@ -1,0 +1,130 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.EuclideanSpin10LieAction",
+  "fingerprints": {
+    "decl_sig_sha256": "913a6f71da67462f61d4137fa7e0594172abc6dfa566e8df4508b9223bf5f839",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs a faithful 32D Dirac Lie-algebra homomorphism and 16D chiral Lie-algebra representations of Mathlib.",
+    "formal_envelope": "Proves vector-commutator intertwining, diracLieHom injectivity, chiral Lie homomorphisms, vanishing symmetric cubic traces.",
+    "proof_engine": "Maps skew matrices via (1/4) sum A_{ij} gamma_i gamma_j."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel Lean 4 formalization with zero sorrys or custom axioms, verified."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hall2015",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 6 and App. C",
+        "role": "Spinor Lie-algebra homomorphism A |-> (1/4) sum A_{ij} gamma_i gamma_j"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Mathlib4",
+        "ref": "LieAlgebra.Orthogonal.so",
+        "role": "Canonical real 10x10 skew-symmetric matrix Lie algebra So10"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Couples Mathlib real skew-symmetric matrices LieAlgebra.Orthogonal.so directly to concrete five-bit Spin(10) spinors.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Bridges Mathlib LieAlgebra.Orthogonal.so (Fin 10).",
+      "physlib_physlean": "PhysLean encodes SO(10) weights without.",
+      "coq_rocq": "No faithful so(10) chiral spinor.",
+      "isabelle_afp": "Not present in Isabelle AFP.",
+      "other_lean": "Unifies group-level Euclidean Spin(10) rotations."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite-dimensional real-to-complex Lie algebra representation theory for so(10).",
+      "where_idealization_breaks": [
+        "Compact Euclidean so(10) classifies internal gauge multiplets only, without."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Infinitesimal ten-dimensional internal rotations act on a sixteen-state chiral fermion generation with half-angle spinor.",
+    "paper_vs_kernel_trap": "Summing over all ordered index pairs requires prefactor 1/4 so elementary skew generators carry half-angle.",
+    "key_equation_ascii": "rho(A) = (1/4) sum_{i,j} A_{ij} gamma_i gamma_j, [rho(A), gamma_k] = sum_i A_{ik} gam",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Skew-symmetry of A via So10 subalgebra membership",
+      "formal_binder": "(A : So10)",
+      "what_breaks_if_dropped": "Without skew-symmetry, diagonal entries add nonzero identity traces breaking cubic trace.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.2,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.EuclideanSpin10LieAction.diracAction_gamma",
+    "informal_claim": "For every real skew-symmetric matrix A in so(10), the commutator [diracAction.",
+    "key_tactic_idioms": [
+      "vector-commutator bootst",
+      "skew-diagonal cancellati",
+      "group-to-Lie derivative "
+    ],
+    "anti_goodhart_lesson": "A wrong prefactor c != 1/4 breaks Lie-bracket closure [c*M(A).",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "So10",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Embed Georgi-Glashow su(5) (+) u(1) inside So10 and decompose."
+}

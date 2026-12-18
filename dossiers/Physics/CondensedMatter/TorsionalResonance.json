@@ -1,0 +1,149 @@
+{
+  "module": "PhysProof.Physics.CondensedMatter.TorsionalResonance",
+  "fingerprints": {
+    "decl_sig_sha256": "3a29814ec5294d7e8b245637ae07925f8e4991db62a3199cb9c38216a4fd43a4",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "1f27b7aea8732db4f05606bcbf8de6a161afff5f3dd1acef23efff0d6f099189"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes one-dimensional linearized torsional resonance.",
+    "formal_envelope": "Scalar forces differentiable at equilibrium gap z.",
+    "proof_engine": "Chain-rule torque linearization, trigonometric mode."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.TorsionalResonance.no_oscillation_nonpositive"
+    ],
+    "audit_notes": "All thirteen exported theorems pass assert_pure_kernel."
+  },
+  "literature": {
+    "bib_keys": [
+      "Taylor1997",
+      "CODATA2022"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Taylor1997",
+        "ref": "Ch. 3, indirect parame",
+        "role": "Oscillator frequency-shift metrology and perturbation."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Taylor1997",
+        "ref": "CondensedMatter.TorsionalResonance",
+        "role": "Torque linearization, frequency-shift gradient recovery, and negative controls"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Enforces HasDerivAt F g z, positive inertia and bare.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Builds resonance metrology, square-root perturbation.",
+      "physlib_physlean": "Not in PhysLean; models dynamic.",
+      "coq_rocq": "No MEMS torsional Casimir frequency-shift.",
+      "isabelle_afp": "No dynamic torsional Casimir force-gradient.",
+      "other_lean": "Root foundation for PhysProof torsional."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "MEMS torsional resonance frequency-shift.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.CondensedMatter.CasimirResonanceBridge",
+        "validation_theorem": "PhysProof.CasimirResonanceBridge.cas_res_s995_two_point_gradient_secant_in_frequency_matches_derived",
+        "theory_decl": "PhysProof.TorsionalResonance.inferredGradient",
+        "measurement_decl": "PhysProof.casimir_force_decca",
+        "citation_key": "doi:10.1103/physrevlett.91.050402"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "High-Q small-amplitude MEMS torsional oscillation.",
+      "where_idealization_breaks": [
+        "Pull-in instability when b^2 * F'(z) <=."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Rotating closer into an attractive gradient opposes spring torque, lowering effective Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "First-order shifts -b^2*g/(2*k) drop quadratic sqrt_remainder_bounds errors, and Lean total Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "K = k + b^2 * F'(z); w^2 = K / I; F'(z) = (I * w^",
+    "glossary_anchors": [
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonnegative effective torsional stiffness above",
+      "formal_binder": "(hK : 0 ≤ K)",
+      "what_breaks_if_dropped": "When gradient softening drives K <= 0.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.TorsionalResonance.no_oscillation_nonpositive",
+      "witness_module": "PhysProof.Physics.CondensedMatter.TorsionalResonance"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.15,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "N m (torque); N m^-1 (stiffness/gradient, kg",
+    "codata_or_pdg_anchor": "CODATA 2022 hbar*c = 3.16152677e-26 J m",
+    "characteristic_lab_scale": "Polysilicon MEMS torsional oscillator at z ~",
+    "breakdown_scale": "Pull-in threshold F'(z) <= -k / b^2 where",
+    "falsification_protocol": {
+      "observable_inequality": "|(I*(w^2 - w_0^2)) / b^2 - F'_Casimir(z)| <=",
+      "apparatus_class": "High-vacuum phase-locked MEMS polysilicon",
+      "refuting_outcome": "Frequency-shift gradient residuals exceeding",
+      "executable_check_ref": "PhysProof.CasimirResonanceBridge.cas_res_s995_two_point_gradient_secant_in_frequency_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.TorsionalResonance.harmonic_frequency_forced",
+    "informal_claim": "Any cosine mode with nonzero amplitude A satisfying.",
+    "key_tactic_idioms": [
+      "have",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "Includes negative controls.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "torque",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Add linear viscous damping gamma * v."
+}

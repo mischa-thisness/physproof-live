@@ -1,0 +1,136 @@
+{
+  "module": "PhysProof.Foundations.Complexity.QMAReversible",
+  "fingerprints": {
+    "decl_sig_sha256": "8a12b6f4b76f44297bb7f4c00102189b5dcfb795c40cdea291b62557f42392ab",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "PhysProof/Foundations/Complexity/QMAReversible.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure mathematical quantum gate-synthesis module without physical dynamics proving that the 6-gate Clifford+T sequence [H, T.",
+    "formal_envelope": "Proves phaseT_four (qmaPhaseT^4 = Z) and hadamard_phaseT_four_hadamard (H * T^4 * H = X).",
+    "proof_engine": "Matrix extensionality, complex phase simplification, and tensor permutation lifting via simp."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Original PhysProof Apache-2.0 integration module (not an upstream file in openai/math, building."
+  },
+  "literature": {
+    "bib_keys": [
+      "NielsenChuang2010",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "NielsenChuang2010",
+        "ref": "Ch. 4.5.3",
+        "role": "Exact Clifford+T single-qubit gate identities"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Complexity.QMAReversible",
+        "role": "Exact 6-gate H*T^4*H NOT synthesis and append_implements closure"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves exact zero-error permutation synthesis in the restricted {H, T, CNOT} gate set without.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Verifies exact Clifford+T bit-flip synthesis.",
+      "physlib_physlean": "No Clifford+T reversible gate synthesis.",
+      "coq_rocq": "Parallels Clifford+T identity synthesis in.",
+      "isabelle_afp": "Parallels single-qubit Clifford+T identities in.",
+      "other_lean": "Supplies append_implements and bit-flip building."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact zero-error algebraic synthesis of Pauli-Z, Pauli-X, and composed basis permutations.",
+      "where_idealization_breaks": [
+        "Six sequential gates accumulate six times the physical pulse error."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Four consecutive pi/4 phase-T gates accumulate an exact pi phase flip Z = diag(1, -1).",
+    "paper_vs_kernel_trap": "Pure algebraic matrix gate synthesis without physical dynamics; because qmaCircuitMatrix evaluates gate lists left-to-right via List.foldl (fun.",
+    "key_equation_ascii": "qmaPhaseT^4 = Z;  qmaHadamard * qmaPhaseT^4 * qmaHadamard = X;  len(qmaNotGates) = 6",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Witness register capacity bounded by work register",
+      "formal_binder": "(hw : witness ≤ work)",
+      "what_breaks_if_dropped": "If witness > work, QMACircuit.WellFormed fails for qmaNotGates (breaking not_wellFormed), and mathematically wire.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.75,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.Complexity.Quantum.not_implements",
+    "informal_claim": "For every register parameter work, witness count, and target wire in Fin (work +.",
+    "key_tactic_idioms": [
+      "simp",
+      "have",
+      "rw",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Synthesizing Pauli-X from the restricted H and T gate set prevents expanding.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "phaseT_four",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Add exact Swap and Fredkin gate synthesis via three CNOTs and QMAToffoli."
+}

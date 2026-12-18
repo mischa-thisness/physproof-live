@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.Foundations.Metatheory.LiveImportHollow",
+  "fingerprints": {
+    "decl_sig_sha256": "fa1bfcc6cf89d12f4502040323cdb2802ac5b8451fd9204bf99709dab1b30a72",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Certifies nontrivial first Cech cohomology (H1Nontrivial) on a hardcoded 11-node, 13-edge finite DAG modeling a hollow-triangle.",
+    "formal_envelope": "Defines the 11-constructor enum LiveV, 13-edge relation impB/imp, and precomputed reachable table downList; proves.",
+    "proof_engine": "Verifies irreflexivity, transitive down-set closure, and MemDown equivalence by finite decidable case."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Metatheory.LiveImportHollow.gLive_not_isOneCoboundary",
+      "PhysProof.Metatheory.LiveImportHollow.imp_irrefl",
+      "PhysProof.Metatheory.LiveImportHollow.liveHollow_triple_empty",
+      "PhysProof.Metatheory.LiveImportHollow.no_common_ABC"
+    ],
+    "audit_notes": "Pure finite kernel proof verified by decide and finite case analysis (perm_sorry=False, zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Ringer2019",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Ringer2019",
+        "ref": "Sec. 3, Module dependency DAGs in proof engineering",
+        "role": "Structural study of import graphs in large formal libraries"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.Metatheory.LiveImportHollow",
+        "role": "Eleven-node import-graph witness of a hollow-triangle Cech nerve motif"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Specializes the abstract Cech nerve and H1Nontrivial framework from SheafOfSorries to an explicit 11-element.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Fintype and DecidableEq finite decision.",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure E0 finite combinatorial verification on a fixed 11-vertex subgraph extracted.",
+      "where_idealization_breaks": [
+        "Static inductive LiveV does not auto-update when repository import headers change."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models a topological frustration loop in a dependency DAG: three root modules (cylindrical, infoMedium, discreteness) share.",
+    "paper_vs_kernel_trap": "Despite the word Live in LiveImportHollow, the Lean kernel checks a frozen 11-constructor inductive type LiveV.",
+    "key_equation_ascii": "MemDown(imp, m, v) <-> v in downList(m)  over 11-vertex LiveV hollow-triangle cover",
+    "glossary_anchors": [
+      "import-graph",
+      "decide",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Transitive edge closure in downList_closed",
+      "formal_binder": "(hab : imp a b)",
+      "what_breaks_if_dropped": "In downList_closed (∀ m a b : LiveV, a ∈ downList m →.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.7,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "memDown_iff_mem_downList",
+    "informal_claim": "For every module m and node v in the 11-node LiveV graph, reflexive-transitive import.",
+    "key_tactic_idioms": [
+      "decide",
+      "simp",
+      "rcases",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Verify transitive closure of explicit down-set lists against inductive reachability rather.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add a build-time CI check asserting that the eleven edges of LiveV."
+}

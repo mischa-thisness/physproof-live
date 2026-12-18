@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Targets.Grid.GridThreeBoxClusterRegionReadout",
+  "fingerprints": {
+    "decl_sig_sha256": "9f96820cecd62b86146abe3a8fb2f9e5cfc317934edebb593fe64e527d59373a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs an explicit PosSemidef-certified binary POVM on every eligible subset A of the 9-qubit 3x3 grid containing (1.",
+    "formal_envelope": "Defines threeBoxClusterRegionReadout : POVM (Fin 2) (RegionConfiguration 2 A) for every subset A satisfying (1, 2).",
+    "proof_engine": "Parametric sparse Hermitian branch-exchange decomposition over arbitrary eligible grid subsets."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 9-qubit 3x3 finite-grid proof with zero sorry and zero custom axioms, gated by assert_pure_kernel."
+  },
+  "literature": {
+    "bib_keys": [
+      "Almheiri2015QEC",
+      "PhysProof2026",
+      "Pastawski2015"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Almheiri2015QEC",
+        "ref": "Sec. 2-3",
+        "role": "Subregion observable lifting from minimal distinguishing regions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Targets.Grid.GridThreeBoxClusterRegionReadout",
+        "role": "Direct Lean 4 parametric binary POVM construction across all eligible 3x3 regions"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Parametrically constructs the 2^|A|-dimensional binary effectPOVM directly on any eligible subset A of Vertex 3 (rather.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Matrix.PosSemidef and Matrix.single over dependent Fintype regions",
+      "physlib_physlean": "No parametric lattice POVM readout formalization",
+      "coq_rocq": "None for parametric multi-region lattice POVM constructions",
+      "isabelle_afp": "None for PosSemidef-certified regional state-discrimination POVMs",
+      "other_lean": "Uniform parametric binary POVM across all eligible 3x3 subsets in PhysProof"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite-dimensional binary POVM effect positivity and unit-accuracy discrimination on all eligible subsets (sizes.",
+      "where_idealization_breaks": [
+        "Ineligible regions omitting F, G, or both H and K"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "An observer holding qubits F = (1, 2), G = (1, 1), and either H = (0, 1).",
+    "paper_vs_kernel_trap": "On an arbitrary eligible region A of size |A| >= 3, the four restricted cluster branches span only 4.",
+    "key_equation_ascii": "eligible(A) => 1 + Q(A) >= 0 and 1 - Q(A) >= 0 and POVM_A separates cluster vs partne",
+    "glossary_anchors": [
+      "lean4",
+      "constructivity"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Three-box eligibility predicate on grid region A",
+      "formal_binder": "(hA : eligible A)",
+      "what_breaks_if_dropped": "Dropping eligible A breaks readout via two distinct mechanisms: omitting (1, 2) or omitting both.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.3,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "positive_pair",
+    "informal_claim": "For every subset A of the 3x3 grid Vertex 3, there exists a binary POVM.",
+    "key_tactic_idioms": [
+      "have and simp proving re",
+      "exact and decide dischar"
+    ],
+    "anti_goodhart_lesson": "Construct a parametric PosSemidef-certified binary POVM uniformly over every eligible subset A of any.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Feed this parametric binary POVM into GridThreeBoxClusterRegionInformation to prove the sharp 0-vs-1-bit accessible-information step."
+}

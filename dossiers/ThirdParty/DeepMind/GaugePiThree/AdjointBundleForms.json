@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.GaugePiThree.AdjointBundleForms",
+  "fingerprints": {
+    "decl_sig_sha256": "7be9ac8c0dc08c234f278baa946e81e48268215c88b7b158fb71e98855f9910d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2025",
+      "commit": "dbf4993261a477ad5c76c1189d1617b5ef27e5e4",
+      "source_path": "arXiv:2502.16151 (Borsboom & Posthuma) (see PhysProof/ThirdParty/DeepMind/GaugePiThree/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Establishes a smooth linear equivalence between base adjoint-bundle differential forms and horizontal equivariant forms.",
+    "formal_envelope": "Pure C-infinity manifold differential geometry over TauCeti principal bundles without Yang-Mills action.",
+    "proof_engine": "Local smooth bundle trivialization descent, vertical-tangent annihilation on horizontal forms."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Kernel-verified vendored Apache-2.0 DeepMind formalization with zero sorry and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "YangMills1954",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "YangMills1954",
+        "ref": "Non-Abelian gauge potentials and covariant tensors",
+        "role": "Physical origin of adjoint-covariant gauge field differences"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "arXiv:2502.16151 AdjointBundleForms",
+        "role": "Vendored Lean 4 proof of adjoint-bundle form equivalence and connection bijection"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires explicit FiniteDimensional R EB on the base model space to prove.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Extends Mathlib ContMDiff and FiberBundle.",
+      "physlib_physlean": "Provides global manifold bundle connections.",
+      "coq_rocq": "No smooth principal-connection to adjoint-bundle.",
+      "isabelle_afp": "Smooth manifolds in AFP lack.",
+      "other_lean": "Underpins ConnectionAffineWitnesses in the GaugePiThree."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for smooth finite-dimensional base manifolds and smooth principal Lie-group.",
+      "where_idealization_breaks": [
+        "Distributional or lattice gauge fields used in constructive quantum."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Gauge-covariant fields such as connection differences correspond bijectively to horizontal right-equivariant differential forms Formalized and typechecked.",
+    "paper_vs_kernel_trap": "Geometry texts silently identify upstairs equivariant forms with base sections, whereas Lean constructs explicit trivialization.",
+    "key_equation_ascii": "AdjointLieForm(P, k) ~=L[R] HorizontalAdForm(P, k); Conn(P) ~= Omega^1(B; ad P)",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "noncomputable"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Horizontality of equivariant bundle k-form",
+      "formal_binder": "(hhor : IsHorizontalForm η)",
+      "what_breaks_if_dropped": "Without horizontality, vertical tangent differences are not annihilated, so pullbacks along.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.2,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "principalConnectionEquivAdjointLieFormOfRef_apply",
+    "informal_claim": "Relative to a reference connection, the connection equivalence maps any principal connection.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "rw",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Constructing a full two-sided linear equivalence with proved C-infinity smoothness.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize the exterior covariant derivative Bianchi identity d_A F_A =."
+}

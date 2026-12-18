@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Targets.Grid.GridAllStateAreaObstruction",
+  "fingerprints": {
+    "decl_sig_sha256": "96475e3e6c5fec74dc8761ea9acc67161e8fc7fc40f623fd6e77d86778618857",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Refutes any uniform all-state linear boundary area law on open 2D qubit grids by constructing normalized.",
+    "formal_envelope": "Proves that for every n > 0 there exists a normalized state.",
+    "proof_engine": "Combines maximal-cut Bell pairings from GridMaximalCut with exact half-grid quadratic isoperimetry."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.GridAreaLaw.not_uniform_all_state_linear_entropy_bound"
+    ],
+    "audit_notes": "Pure-kernel negative obstruction theorem (0 sorrys, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "LiebRuskai1973",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LiebRuskai1973",
+        "ref": "Sec. I-II (bipartite quantum von Neumann entropy)",
+        "role": "Establishes bipartite von Neumann entropy whose maximal volume scaling obstructs unconstrained area."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Targets.Grid.GridAllStateAreaObstruction",
+        "role": "Constructive half-grid counterexample refuting uniform all-state linear boundary entropy bounds"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Constructs deterministic maximal-cut states saturating (log 2 / 2) |dA|^2 exactly rather than relying.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib Real.log and Archimedean.",
+      "physlib_physlean": "No lattice entanglement volume-vs-area obstruction.",
+      "coq_rocq": "No formal refutation of uniform.",
+      "isabelle_afp": "No 2D lattice entanglement scaling.",
+      "other_lean": "Guards Gate-0 specification hygiene across."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "All normalized pure states on even 2n by 2n open square qubit.",
+      "where_idealization_breaks": [
+        "One-dimensional chains where boundary size is O(1) while half-chain volume grows."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pairing every northern-half qubit of a 2n by 2n open grid with a distinct southern-half partner.",
+    "paper_vs_kernel_trap": "Physicists invoke Page's theorem heuristically for Haar-random volume-law states, whereas the Lean kernel constructs an explicit deterministic.",
+    "key_equation_ascii": "S(halfGrid n) = 2 n^2 log 2 = (log 2 / 2) * boundary(halfGrid n)^2",
+    "glossary_anchors": [
+      "gate0-anti-goodhart",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unbounded lattice side length",
+      "formal_binder": "(2 ≤ L)",
+      "what_breaks_if_dropped": "Without hn : 0 < n, boundary_halfGrid n hn cannot index the midline.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.15,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "not_uniform_all_state_linear_entropy_bound",
+    "informal_claim": "For every positive integer n, the 2n by 2n open qubit grid admits.",
+    "key_tactic_idioms": [
+      "norm_num",
+      "rw",
+      "have",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Prevents quantifier-swap bugs: swapping exists C inside forall L turns a false.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Pair this kinematic obstruction with GridGapOnlyAreaObstruction to isolate spatial interaction locality plus."
+}

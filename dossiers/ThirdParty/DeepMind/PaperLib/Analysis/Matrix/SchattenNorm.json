@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.Matrix.SchattenNorm",
+  "fingerprints": {
+    "decl_sig_sha256": "c34258fbf102342fc8fcc07157dcae68eb472c4a872c0d5565aefa6cab8ffd10",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure matrix analysis formalizing continuous functional modulus, Courant-Fischer singular values, Schatten quasinorms, complex p-numerical radii.",
+    "formal_envelope": "Covers finite-dimensional RCLike matrices for modulus, singular values, and Schatten quasinorms, specializing p-numerical radius.",
+    "proof_engine": "Pairs continuous functional calculus on matrix modulus with subspace minimax variational estimates."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified pure-kernel Apache-2.0 matrix analysis formalization ported from DeepMind formal-papers with zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bhatia1997",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bhatia1997",
+        "ref": "Ch. III & Ch. IV, Singular values and symmetric norms",
+        "role": "Courant-Fischer minimax singular values and Schatten p-norm bounds"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Analysis.Matrix.SchattenNorm",
+        "role": "Direct Lean 4 formalization of singular values, Schatten norms, and p-numerical radius"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formulates singular values via toEuclideanLin over finite decidable index types while restricting p-numerical radius.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Mathlib4 provides CFC.abs and L2.",
+      "physlib_physlean": "Not in PhysLean.",
+      "coq_rocq": "Coq MathComp formalizes finite-dimensional SVD.",
+      "isabelle_afp": "AFP lacks Schatten quasinorms paired.",
+      "other_lean": "Vendored from Apache-2.0 DeepMind PaperLib."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for finite-dimensional matrices over RCLike scalars with zero physical units.",
+      "where_idealization_breaks": [
+        "For 0 < p < 1, Schatten p-quantities are quasinorms violating."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Singular values measure orthogonal Euclidean stretching factors of a matrix, whose p-power sums interpolate between total.",
+    "paper_vs_kernel_trap": "Pure matrix module where empty index types break zero-exponent norm identities and sub-unit p yields quasinorms without.",
+    "key_equation_ascii": "||A||_2->2 = sigma_0(A) <= ||A||_p = (sum_k sigma_k(A)^p)^(1/p)",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly positive exponent for PSD matrix-power norm id",
+      "formal_binder": "(hr : 0 < r)",
+      "what_breaks_if_dropped": "At r = 0 empty index types give zero norm against one.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.3,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "Matrix.l2_opNorm_le_schattenNorm",
+    "informal_claim": "For any positive exponent p, the Euclidean L2 operator norm of a finite-dimensional RCLike.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Forces deriving singular values from Courant-Fischer minimax geometry and CFC modulus rather.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove noncommutative Holder and Minkowski triangle inequalities for Schatten p-norms across 1."
+}

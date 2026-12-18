@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonTransferL2SquareRoot",
+  "fingerprints": {
+    "decl_sig_sha256": "9c04cf5f0c48b4e4e30a60d21ea5ea7b3aaf5da2172506aa2003c82595381e7b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs the unique positive square root and fluctuation compression of the reflection-glued Wilson L2 transfer operator.",
+    "formal_envelope": "Holds for all natural N, axis nu in Fin 4, and beta >= 0.",
+    "proof_engine": "Applies complex C*-algebra continuous functional calculus to reflection-positive operators alongside orthogonal projection."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.WilsonTransferL2.neg_transfer_zero_not_isPositive"
+    ],
+    "audit_notes": "Verified with assert_pure_kernel and assert_no_sorry using zero custom axioms, proving operator factorization without yet."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Ann. Phys. 110 (1978), Sec. 2-3",
+        "role": "Reflection-positivity quadratic form factorization into Hilbert-space amplitudes."
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. I, Theorem VI.9, Positive square root",
+        "role": "Unique positive self-adjoint square root via continuous functional calculus."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Instantiates Mathlib non-unital isometric continuous functional calculus for bounded operators on the fixed 4x4^3.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides C*-algebra continuous functional calculus.",
+      "physlib_physlean": "No Osterwalder-Seiler Hilbert-space square-root reconstruction.",
+      "coq_rocq": "No C*-algebraic operator square-root formalization.",
+      "isabelle_afp": "Lacks continuous functional calculus square.",
+      "other_lean": "Unique to PhysProof constructive lattice."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Complex L2 half-torus configurations on the 4x4^3 lattice for arbitrary SU(N).",
+      "where_idealization_breaks": [
+        "For beta > 0, the constant Haar state is no longer."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Reflection positivity makes the glued Euclidean kernel a positive contraction whose square root factors amplitudes.",
+    "paper_vs_kernel_trap": "Textbooks take square roots immediately from reflection positivity, whereas Lean requires a functional calculus instance and bridging.",
+    "key_equation_ascii": "transfer = sqrtTransfer* * sqrtTransfer, <f, transfer f>_C = ||sqrtTransfer f||^2",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4",
+      "noncomputable"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Operator positivity in square-root uniqueness",
+      "formal_binder": "(hA : A.IsPositive)",
+      "what_breaks_if_dropped": "Without hA, uniqueness fails at beta = 0 because negated transfer also squares.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.2,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.WilsonTransferL2.fluctuationTransfer_isPositive",
+    "informal_claim": "For nonnegative beta on 4x4^3 half-torus L2, compressing Wilson transfer onto fluctuations orthogonal.",
+    "key_tactic_idioms": [
+      "rw",
+      "exact",
+      "norm_num",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Do not confuse projecting out the constant Haar vector unitState with projecting.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Relate the true interacting ground-state projection at beta > 0 perturbatively."
+}

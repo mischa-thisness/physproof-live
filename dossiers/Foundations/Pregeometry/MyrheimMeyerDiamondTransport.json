@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerDiamondTransport",
+  "fingerprints": {
+    "decl_sig_sha256": "86cb981346c6e8e8a80a564e21c58c8e4d9608ef49d6abbd2e9a2b2b4d120f3d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Transports uniform null-coordinate probability measures, comparable-pair probabilities, and ordering-fraction expectations from the unit null square.",
+    "formal_envelope": "Pure-kernel positive affine null bijections map [0, 1]^2 onto any chronologically separated 2D causal.",
+    "proof_engine": "Linear equivalences, measure pushforwards, and integral change of variables."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "100% pure kernel (assert_pure_kernel on all declarations: 0 custom axioms, 0 sorry)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Surya2019",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Surya2019",
+        "ref": "Sec. 2 & 4.1",
+        "role": "Causal-set diamond volume and ordering-fraction invariance"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "MyrheimMeyerDiamondTransport",
+        "role": "Affine null-coordinate transport of uniform measure and pair expectations"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Uses 1+1D null-coordinate product factorization (u = t + x, v = t .",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses LinearEquiv and Measure.map; no.",
+      "physlib_physlean": "No Alexandrov causal-diamond measure transport.",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Arbitrary chronologically separated Alexandrov intervals in flat 1+1D Minkowski spacetime.",
+      "where_idealization_breaks": [
+        "In d >= 3 Minkowski spacetime, causal diamonds are double cones."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In flat 1+1D Minkowski space, independent positive affine rescalings of the two null coordinates map.",
+    "paper_vs_kernel_trap": "Cartesian product factorization of causal diamonds in null coordinates holds only in flat 1+1D Minkowski space (where.",
+    "key_equation_ascii": "Precedes(place(p), place(q)) <-> p.1 <= q.1 and p.2 <= q.2,  E[causalFraction] = 1/2",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Chronologically separated diamond endpoints",
+      "formal_binder": "(D : Diamond)",
+      "what_breaks_if_dropped": "Dropping D.timelike : Chronological past future loses widthU > 0 or widthV >.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.1,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.MyrheimMeyerDiamondTransport.Diamond.expected_causalFraction",
+    "informal_claim": "For any chronologically separated endpoints past and future in 1+1D Minkowski space, the affine.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Do not hardcode the unit null square [0,1]^2; prove affine null transport.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "Diamond",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Formalize Lorentz-invariant cone volume integration in 3+1D Minkowski causal diamonds where null."
+}

@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.Computability.CounterUniversality.PortChecks",
+  "fingerprints": {
+    "decl_sig_sha256": "6ced61f00b8204caae6900d942ddf9f16c34b643e76b0c2b4b47cb425b778779",
+    "axiom_closure_sha256": "81657e02572e4cc2b5ba3b117b03dd405fea9e270a1dee0c62fd634d81ff744c",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure-kernel axiom assertions on the ported counter-universality theorems plus a concrete two-state single-counter countdown.",
+    "formal_envelope": "Static assert_pure_kernel checks on TM2Macro.exists_counter, TM2Macro.counter_halts, and Macro.eval_dom, plus Counter.Halts countdown (fun.",
+    "proof_engine": "Decidable case analysis over Bool and Unit via decide, cases."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "CC0-1.0 AssertPureKernel smoke-test wrapper over the upstream Apache-2.0 OpenAI math Lean 4."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bausch2020SpectralGap1D",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bausch2020SpectralGap1D",
+        "ref": "Sec. II",
+        "role": "Universal finite counter-machine acceptance of recursively enumerable sets"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CounterUniversality.PortChecks",
+        "role": "CC0-1.0 AssertPureKernel audit harness for counter universality"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Adds build-time pure-kernel axiom assertions and a concrete unitary-register smoke witness around.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Computability.Partrec",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "PhysProof AssertPureKernel"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Static Lean 4 kernel axiom audit and finite state-machine smoke.",
+      "where_idealization_breaks": [
+        "Does not bound physical runtime or memory consumption"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Acts as a seal-of-purity checkpoint on the computability reduction pipeline, running a minimal single-counter.",
+    "paper_vs_kernel_trap": "Ported proof trees can smuggle non-standard axioms or unsatisfiable machine invariants; assert_pure_kernel verifies standard kernel.",
+    "key_equation_ascii": "countdown : Counter.Machine Bool Unit",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "decide",
+      "computability-bb-ck"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Exact halt-state biconditional",
+      "formal_binder": "halt_iff : ∀ q, instr q = .halt ↔ q = halt",
+      "what_breaks_if_dropped": "Without halt_iff, instruction termination (instr q = .halt in Counter.step) decouples.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.95,
+    "information_weight": 0.05,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CounterUniversality.countdown",
+    "informal_claim": "Constructs a valid two-state single-counter machine that decrements its sole counter until.",
+    "key_tactic_idioms": [
+      "decide",
+      "cases",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Pair abstract universality theorems with concrete executable witnesses and kernel.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Export the pure-kernel counter universality theorem to a standalone nanoda_lib."
+}

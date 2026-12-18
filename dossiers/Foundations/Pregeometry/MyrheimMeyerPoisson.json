@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerPoisson",
+  "fingerprints": {
+    "decl_sig_sha256": "e07d0fde0282e2282cd7037ea3f4365020da4a06f4f066b47873578c6aa56761",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs Poisson-sized uniform event sprinklings on 2D causal diamonds and computes exact conditional and unconditional causal-pair.",
+    "formal_envelope": "Pure-kernel measure theory proves measure-preserving prefix slices onto D.iidLaw n, exact Poisson moments E[pairCount].",
+    "proof_engine": "Product-measure conditioning, Lebesgue slice integration, and Poisson moment summation."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "100% pure kernel (0 custom axioms, 0 sorry)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Surya2019",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Surya2019",
+        "ref": "Sec. 3 (Bombelli-Lee-Meyer-Sorkin 1987)",
+        "role": "Lorentz-invariant Poisson sprinkling construction of causal sets"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Surya2019",
+        "ref": "Sec. 3 & 4.1",
+        "role": "Poisson sprinkling into causal diamonds and expected causal-relation counts"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Models random-size flat 2D diamond sprinklings via the product law poissonLaw D r =.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses MeasurePreserving and ProbabilityTheory.cond; no.",
+      "physlib_physlean": "No Poisson causal-diamond sprinkling formalization.",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-intensity Poisson point sampling on flat 1+1D Minkowski causal diamonds.",
+      "where_idealization_breaks": [
+        "Finite Poisson intensities assign exp(-r)*(1+r) weight to n < 2 realizations."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A Poisson causal-diamond sprinkling draws a random Poisson event count N together with N independent uniform.",
+    "paper_vs_kernel_trap": "Unconditional Poisson sampling assigns positive mass exp(-r)*(1 + r) to zero or one sprinkled events where fraction.",
+    "key_equation_ascii": "E[pairCount | N = n] = n*(n-1)/4,  E[fraction | N = n >= 2] = 1/2",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "At least two sprinkled diamond events",
+      "formal_binder": "(hn : 2 ≤ n)",
+      "what_breaks_if_dropped": "For n < 2 (n = 0 or n = 1), no distinct.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.MyrheimMeyerPoisson.fraction_small",
+      "witness_module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerPoisson"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.2,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.MyrheimMeyerPoisson.expected_fraction_slice",
+    "informal_claim": "samplePrefix n maps the infinite placement law measure-preservingly onto D.iidLaw n, yielding E[pairCount] =.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Separate fixed-size conditional slice expectations (= 1/2 for n >= 2).",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "samplePrefix",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Extend Poisson causal-diamond pair-count integration from 1+1D null squares to 3+1D Minkowski."
+}

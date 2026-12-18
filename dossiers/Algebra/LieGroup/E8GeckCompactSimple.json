@@ -1,0 +1,135 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.E8GeckCompactSimple",
+  "fingerprints": {
+    "decl_sig_sha256": "550c2c882b7c39846682de139652ccc7babdce6be54d0a7273a51e405ca2f86c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Certifies the identity component of the compact E8 automorphism group as a centerless compact.",
+    "formal_envelope": "Proves the Banach no-small-subgroups property, instantiates CompactSimpleLieGroup with abstract normal-subgroup simplicity.",
+    "proof_engine": "Combines faithful real Banach-algebra operator embedding for no-small-subgroups with centerless."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.E8GeckCompactSimple.abelian_excluded",
+      "PhysProof.E8GeckCompactSimple.identity_neighborhood_control"
+    ],
+    "audit_notes": "Pure-kernel certification instantiating CompactSimpleLieGroup on the compact E8 identity component via faithful."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "Hall2015",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. IV",
+        "role": "Simplicity and centerless adjoint character of the E8 root system"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 2-3",
+        "role": "No-small-subgroups property for Banach Lie groups and simple compact group structure"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Packages compactness, connectedness, Hausdorff separation, nonabelianity, abstract normal-subgroup dichotomy, and Banach-algebra no-small-subgroups.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Defines abstract LieAlgebra.IsSimple without a.",
+      "physlib_physlean": "Focuses on classical SU(N) and.",
+      "coq_rocq": "No formalized compact simple E8.",
+      "isabelle_afp": "No compact simple E8 topological.",
+      "other_lean": "Instantiates PhysProof CompactSimple via Banach-algebra."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact topological-algebraic group simplicity theorem for the compact centerless E8.",
+      "where_idealization_breaks": [
+        "Pure group-theoretic simplicity without chiral fermion anomaly cancellation."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A centerless compact simple Lie group forms an indivisible continuous symmetry lacking proper nontrivial.",
+    "paper_vs_kernel_trap": "Physics texts often call a group simple when only its Lie algebra is simple, ignoring.",
+    "key_equation_ascii": "Subgroup.center(Carrier) = bot /\\ (Normal(N) -> N = bot \\/ N = top)",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonabelian commutator structure of the carrier group",
+      "formal_binder": "[CommGroup G]",
+      "what_breaks_if_dropped": "Replacing the noncommuting compact E8 carrier with any commutative topological group.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.E8GeckCompactSimple.abelian_excluded",
+      "witness_module": "PhysProof.Algebra.LieGroup.E8GeckCompactSimple"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.45,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.E8GeckCompactSimple.compactSimple",
+    "informal_claim": "The identity component of the compact E8 automorphism group is a centerless.",
+    "key_tactic_idioms": [
+      "exact",
+      "obtain",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Enforces abelian_excluded, motion_control, and identity_neighborhood_control so neither trivial one-point groups.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "Carrier",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Prove simple connectedness of the constructed compact E8 group."
+}

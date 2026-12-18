@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.GUT.GeorgiGlashow",
+  "fingerprints": {
+    "decl_sig_sha256": "7588ce471dd5c9da31005d194589fe3617a46681d1ea6140e7e389c9dd6e03fa",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes the Georgi-Glashow SU(5) matrix group, compact simplicity properties, and the exact block-diagonal embedding of StandardModelGroup.",
+    "formal_envelope": "Proves inclSM has kernel SMKernel isomorphic to ZMod 6, quotient injectivity into SU5.",
+    "proof_engine": "Verifies unitarity, determinant-one closure, and block-diagonal kernel extraction via matrix reindexing, rw."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel matrix Lie group formalization (0 sorry, 0 custom axioms); covers SU(5) group topology."
+  },
+  "literature": {
+    "bib_keys": [
+      "Mathlib4",
+      "Krippendorf2026SU5Lean"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Mathlib4",
+        "ref": "Matrix.specialUnitaryGroup and Matrix.fromBlocks",
+        "role": "Underlying 5x5 unitary block-matrix algebra"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Krippendorf2026SU5Lean",
+        "ref": "SU(5) GUT structure in Lean 4",
+        "role": "Direct ITP SU(5) formalization comparison"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formalizes global compact matrix-group homomorphisms and finite center kernels without chiral gauge-anomaly cancellation integrals.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides Matrix.specialUnitaryGroup and QuotientGroup.lift",
+      "physlib_physlean": "Complements Krippendorf-Tooby-Smith SU(5) model scans.",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact compact matrix Lie group structure of SU(5) and SM/Z6 subgroup embedding.",
+      "where_idealization_breaks": [
+        "Minimal nonsupersymmetric SU(5) fails experimental proton-decay and 1-loop Z-pole unification bounds"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Embedding 3x3 color and 2x2 weak matrices into opposite corners of a 5x5 unitary matrix.",
+    "paper_vs_kernel_trap": "Physics papers loosely write SU(3) times SU(2) times U(1) inside SU(5), whereas inclSM has a cyclic ZMod.",
+    "key_equation_ascii": "inclSM(h, g, a) = diag(a^-2 * h, a^3 * g) in SU(5); ker(inclSM) ~= Z_6",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unitarity of component matrix block M",
+      "formal_binder": "(hM : M ∈ Matrix.unitaryGroup (Fin n) ℂ)",
+      "what_breaks_if_dropped": "Scaling a non-unitary matrix by unit phase alpha^k fails M^* M = 1.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.2,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.inclSM_ker_eq_smKernel",
+    "informal_claim": "The block-diagonal homomorphism inclSM sending (h, g, alpha) to diag(alpha^-2 h, alpha^3 g).",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "exact",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Proves the exact bidirectional kernel equality inclSM.ker = SMKernel ≃* ZMod 6.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize the exterior-square 10 representation of SU(5) and prove chiral anomaly cancellation."
+}

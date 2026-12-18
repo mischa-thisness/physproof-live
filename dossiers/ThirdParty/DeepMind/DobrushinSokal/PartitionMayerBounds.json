@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.DobrushinSokal.PartitionMayerBounds",
+  "fingerprints": {
+    "decl_sig_sha256": "2dac48e0d17476b54b7885888ebc8fa0dbdba4f26aba40417868c6e22850c5af",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2606.29404 (Neumann) (see PhysProof/ThirdParty/DeepMind/DobrushinSokal/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Proves zero-free partition function bounds, Mayer series summability, and exponential free-energy identities on finite.",
+    "formal_envelope": "Covers simple potentials, complex fugacities, and weight-finite volumes where single-site absolute correlation.",
+    "proof_engine": "Inducts over single-site volume insertions and exhausts infinite weight-finite volumes."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel Lean 4 formalization with zero sorrys and zero custom axioms, bridging."
+  },
+  "literature": {
+    "bib_keys": [
+      "Balaban1988",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Balaban1988",
+        "ref": "Sec. 2",
+        "role": "Convergent lattice partition-function bounds"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "arxiv:2606.29404",
+        "role": "Weight-finite partition and Mayer series bounds"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Extends zero-free partition and Mayer series bounds from finite subsets to arbitrary.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Uses ENNReal-to-Real tsum bridges; zero-free.",
+      "physlib_physlean": "Not in PhysLean.",
+      "coq_rocq": "None known.",
+      "isabelle_afp": "None in AFP.",
+      "other_lean": "Vendored DeepMind formal-papers (Apache-2.0)."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Weight-finite volumes in the Dobrushin-Sokal gas regime where partition functions.",
+      "where_idealization_breaks": [
+        "Infinite translation-invariant volumes where total Z diverges without per-site."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Bounding single-site effective activities across weight-finite regions keeps partition functions nonzero and equal Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Non-summable real or complex tsum expressions return zero in Mathlib, requiring finite ENNReal upper bounds.",
+    "key_equation_ascii": "Z_Lambda(z) = sum_{S subseteq Lambda} z^S * exp(-V(1_S)),  |log Z_Lambda(z)| < inf",
+    "glossary_anchors": [
+      "mathlib4",
+      "noncomputable"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Single-occupancy simple configuration guard",
+      "formal_binder": "(hn : IsSimpleConfig n)",
+      "what_breaks_if_dropped": "Without IsSimpleConfig n, multi-occupied sites clamp to one under finsetConfig n.support.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.15,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "Papers.arxiv_2606_29404.IsSimplePotential.volPartitionFun_eq_tsum_finsetPow",
+    "informal_claim": "For simple potentials, the volume partition function equals the infinite sum.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "exact",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Working directly with Complex tsum without proving ENNReal finiteness silently.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove holomorphicity of the infinite-volume pressure per site in complex."
+}

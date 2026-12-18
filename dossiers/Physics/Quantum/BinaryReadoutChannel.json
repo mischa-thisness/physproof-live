@@ -1,0 +1,136 @@
+{
+  "module": "PhysProof.Physics.Quantum.BinaryReadoutChannel",
+  "fingerprints": {
+    "decl_sig_sha256": "86310fcc9d8eab2770954cc40ce7920a669ccfff981c810e6af945e86ca481e7",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "7217d9e96320e5552593280c8bdcd6499db5f401327803fb271e6a6c41ccc52a"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Embeds asymmetric binary readout confusion and outcome-dependent.",
+    "formal_envelope": "Covers finite-dimensional TauCeti quantum states MState d.",
+    "proof_engine": "PSD operator convex combinations, affine probability."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified pure-kernel with zero sorry and zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Masanes2011DerivationQM",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Masanes2011DerivationQM",
+        "ref": "Sec. 2",
+        "role": "Operational POVM convex combinations and classical."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "BinaryReadoutChannel.lean",
+        "role": "Confused Bool POVM and lossy Option Bool POVM calibration theorems"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Models detector imperfections through fixed.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Real max/abs order lemmas only.",
+      "physlib_physlean": "Absent in PhysLean",
+      "coq_rocq": "No POVM confusion/retention calibration library",
+      "isabelle_afp": "No lossy Option Bool POVM.",
+      "other_lean": "Built atop TauCeti POVM and."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Calibrated binary witness probability.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDAttemptedTrialsBridge",
+        "validation_theorem": "PhysProof.Validation.QDAttemptedTrialsBridge.qd_att_w18_center_fair_acceptance_and_raw_outcome_conservation_matches_derived",
+        "theory_decl": "PhysProof.BinaryReadoutChannel.lossy",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "State-independent classical bit-flip confusion.",
+      "where_idealization_breaks": [
+        "Coherent waveplate misalignment rotates POVM."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "False positives, false negatives, and missed clicks sit cleanly inside quantum theory.",
+    "paper_vs_kernel_trap": "Heuristic dark-count subtraction can yield negative probabilities, whereas Lean enforces Formalized and typechecked.",
+    "key_equation_ascii": "P_yes(confused Lambda r, rho) = alpha + (1 - alph",
+    "glossary_anchors": [
+      "quantum-darwinism"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Non-inverting total confusion rate",
+      "formal_binder": "(hs : r.alpha + r.beta ≤ 1)",
+      "what_breaks_if_dropped": "When alpha + beta exceeds one, the affine readout.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.2,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless readout probability",
+    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h =",
+    "characteristic_lab_scale": "Single-photon polarization analyzer with <1%",
+    "breakdown_scale": "Coherent basis rotation exceeding classical",
+    "falsification_protocol": {
+      "observable_inequality": "|P_yes_confused(rho) - P_yes_ideal(rho)| >",
+      "apparatus_class": "Calibrated two-channel single-photon analyzer",
+      "refuting_outcome": "Readout bias exceeding max(alpha, beta)",
+      "executable_check_ref": "PhysProof.Validation.QDAttemptedTrialsBridge.qd_att_w18_center_fair_acceptance_and_raw_outcome_conservation_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.BinaryReadoutChannel.calibration_bound",
+    "informal_claim": "For every binary POVM, quantum state, and Confusion.",
+    "key_tactic_idioms": [
+      "rw",
+      "cases"
+    ],
+    "anti_goodhart_lesson": "Proves endpoint saturation error_at_zero (= alpha).",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend binary confusion and retention POVMs."
+}

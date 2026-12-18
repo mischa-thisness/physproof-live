@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.SchrodingerEquation",
+  "fingerprints": {
+    "decl_sig_sha256": "cb52db212ff04981e69531ccb7d8b332fa98a1e480ace560739bc18d57088b28",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Derives Schrodinger evolution, unitarity, and eigenstate orthogonality for bounded observables alongside stubbed spatial Born.",
+    "formal_envelope": "Proves bounded operator-exponential differentiation, state norm preservation, and eigenstate orthogonality, while spatial.",
+    "proof_engine": "Banach-algebra operator exponential Fréchet derivatives and self-adjoint inner-product symmetry."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero sorrys or custom axioms, yet substantive proofs cover bounded observables."
+  },
+  "literature": {
+    "bib_keys": [
+      "GlimmJaffe1987",
+      "BratteliRobinson1987"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "Ch. 1",
+        "role": "Hilbert-space unitary quantum dynamics formulation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BratteliRobinson1987",
+        "ref": "Sec. 3.1",
+        "role": "Norm-continuous bounded generator unitary group differentiation"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces unbounded Stone-group generators with bounded continuous linear operators via NormedSpace.exp.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Differentiates Mathlib NormedSpace.exp along R.",
+      "physlib_physlean": "PhysLean omits Hilbert-space time-evolution semigroup.",
+      "coq_rocq": "Comparable to bounded-operator unitary evolution.",
+      "isabelle_afp": "Comparable to bounded operator-exponential evolution.",
+      "other_lean": "Connects HilbertSpaceQM to UnboundedOperator.Adjoint while."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Non-relativistic closed quantum systems with bounded self-adjoint continuous-linear Hamiltonians.",
+      "where_idealization_breaks": [
+        "Unbounded kinetic and singular Coulomb potentials requiring Kato-Rellich Sobolev."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Exponentiating minus i times a bounded self-adjoint Hamiltonian generates a smooth unitary trajectory Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "The header cites Stone's theorem, yet Lean differentiates bounded operator exponentials directly and witnesses hydrogen.",
+    "key_equation_ascii": "d/dt [exp(-i * t * T) psi_0] = -i * T (exp(-i * t * T) psi_0)",
+    "glossary_anchors": [
+      "blind-lean-audit",
+      "mathlib-linter"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Distinct energy eigenvalues for orthogonality",
+      "formal_binder": "(hE : E₁ ≠ E₂)",
+      "what_breaks_if_dropped": "Degenerate stationary states sharing equal energy eigenvalues E1 = E2 can.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "schrodinger_equation",
+    "informal_claim": "For any bounded observable T and initial state psi0, SchrodingerSolution has time.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Exposes existential return types and underscore-prefixed binders (_e_sq, _hschrod).",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Replace the existential hydrogen stub with a genuine Kato-Rellich theorem."
+}

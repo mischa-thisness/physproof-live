@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.Complexity.CookLevin.TimedTableau",
+  "fingerprints": {
+    "decl_sig_sha256": "c26b25f6145243ef3b4a8499325fe152d749651a040a26b5b69c93b677a60411",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure computational complexity theorem without physical dynamics establishing Cook-Levin NP-hardness: every decision problem.",
+    "formal_envelope": "Instantiates CSPWriter.Family for any NPVerifier, proves TimedTableau.bits is computable in polynomial time.",
+    "proof_engine": "Assembles CSPWriter.Family, TableauQueries, TableauAcceptance, and ReverseVerifier via simp and exact."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical Cook-Levin NP-hardness culmination module (CC0-1.0 glue atop Apache-2.0 OpenAI math."
+  },
+  "literature": {
+    "bib_keys": [
+      "Cook1971",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Cook1971",
+        "ref": "Thm. 1",
+        "role": "NP-completeness of Boolean CNF satisfiability"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CookLevin.TimedTableau",
+        "role": "End-to-end TM2 polynomial-time reduction originalNP_reduces"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Adapts the OpenAI math Lean 4 tableau-definability core to PhysProof's CSPWriter.Family.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Establishes NP-hardness of serialized SAT.",
+      "physlib_physlean": "No Cook-Levin theorem formalization",
+      "coq_rocq": "Matches Coq Undecidability Library Cook-Levin.",
+      "isabelle_afp": "Matches Isabelle AFP Cook_Levin main.",
+      "other_lean": "Capstone classical NP-hardness theorem of."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Asymptotic polynomial-time many-one reductions over deterministic and nondeterministic Mathlib TM2.",
+      "where_idealization_breaks": [
+        "Asymptotic polynomial bounds hide high-degree unary-serialization constant overheads"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure discrete compilation (no physical dynamics): any polynomial-time verifiable search problem compiles mechanically Formalized.",
+    "paper_vs_kernel_trap": "Mathlib's TM2ComputableInPolyTime permits infinite internal stack alphabets unless FiniteAlphabet computation.tm is carried explicitly in Reduction.",
+    "key_equation_ascii": "Complexity.InNP L -> Nonempty (Reduction (L . = true) EncodedSAT)",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "NP membership of source decision problem",
+      "formal_binder": "(hL : Complexity.InNP L)",
+      "what_breaks_if_dropped": "Without hL : Complexity.InNP L providing a polynomial-time verifier and polynomial.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.8,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CookLevin.TimedTableau.originalNP_reduces",
+    "informal_claim": "Every decision problem L satisfying Complexity.InNP L admits a nonempty polynomial-time many-one.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp",
+      "rw",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Requiring Turing.TM2ComputableInPolyTime on the bitstring map forbids Church-Turing axioms.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compose originalNP_reduces with 3-CNF clause splitting and PolyTimeClosure.precompose to prove."
+}

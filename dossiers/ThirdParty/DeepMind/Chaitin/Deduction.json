@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.Chaitin.Deduction",
+  "fingerprints": {
+    "decl_sig_sha256": "29aeebc34cd0113ffbec1fb348bfc32010a465e753ebc406bc13a876cb4fdbbe",
+    "axiom_closure_sha256": "df8c3ee969e85abbaf2577cde74711dda2f67339f8f6753331869bfefbb252b9",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2606.12462 (Coquand) (see PhysProof/ThirdParty/DeepMind/Chaitin/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Builds the context-indexed Hilbert deduction engine DerivCtx, classical propositional rules, capture-avoiding simultaneous substitution.",
+    "formal_envelope": "Covers 96 pure-kernel declarations spanning context derivations DerivCtx, simultaneous fresh-variable substitution, equational.",
+    "proof_engine": "Implements constructive deduction-theorem translation DerivCtx.deduct into K, S, and contraposition."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "All 96 declarations compile in the Lean kernel with zero sorry escapes."
+  },
+  "literature": {
+    "bib_keys": [
+      "ShepherdsonSturgis1963",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ShepherdsonSturgis1963",
+        "ref": "J. ACM 10, 217 (1963)",
+        "role": "Equational and recursive arithmetic foundations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "Chaitin.Deduction",
+        "role": "Ported Apache-2.0 DeepMind Hilbert deduction theorem and bracket-abstraction engine"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Retains DerivCtx in Type rather than Prop so DerivCtx.deduct and DerivCtx.toDeriv compute.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Mathlib.ModelTheory covers semantic satisfaction without.",
+      "physlib_physlean": "None; pure proof-theoretic deduction engine.",
+      "coq_rocq": "Comparable to constructive Hilbert-to-ND compilers.",
+      "isabelle_afp": "AFP Hilbert_Deduction_Theorem proves meta-level provability.",
+      "other_lean": "Foundation provides sequent and Hilbert."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Sound and constructive across all finite Formula contexts and Guard.",
+      "where_idealization_breaks": [
+        "Standard Hilbert deduction translation can blow up proof tree."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Acts purely as a proof compiler translating structured context-indexed case splits and free-variable terms.",
+    "paper_vs_kernel_trap": "Paper proofs treat deduction and simultaneous substitution informally, whereas Lean requires Type-valued DerivCtx.deduct and fresh.",
+    "key_equation_ascii": "DerivCtx (H :: Gamma) A  -->  DerivCtx Gamma (imp H A)  &  DerivCtx [] A  -->  Deriv ",
+    "glossary_anchors": [
+      "curry-howard",
+      "constructivity",
+      "omega"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Context inclusion premise in weakening",
+      "formal_binder": "(h : ∀ x, x ∈ Γ → x ∈ Δ)",
+      "what_breaks_if_dropped": "Without context inclusion h, the hyp branch of DerivCtx.weaken cannot transport.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.85,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "DerivCtx",
+    "informal_claim": "Type-valued context-indexed Hilbert derivation judgment over arithmetic formulas supporting hypothesis weakening, constructive.",
+    "key_tactic_idioms": [
+      "simp",
+      "have",
+      "omega",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Squashing DerivCtx into Prop would forfeit computable proof-tree extraction.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add DAG-shared deduction compilation to curb Hilbert proof-tree size blowup."
+}

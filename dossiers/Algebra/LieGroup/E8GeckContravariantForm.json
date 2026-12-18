@@ -1,0 +1,135 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.E8GeckContravariantForm",
+  "fingerprints": {
+    "decl_sig_sha256": "dc0ed025abbcc32ed6a47b63e96b08ad742facab5ceff070f43c79d4c9fe2c80",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs a positive-definite contravariant bilinear Gram form on the 248-dimensional E8 DefiningSpace.",
+    "formal_envelope": "Proves positive-definiteness of the block-diagonal Gram matrix over the absolute 8x8 Cartan.",
+    "proof_engine": "Factors the 8x8 Cartan block via determinant-1 sign congruence."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.E8GeckContravariantForm.root_sum_excludes_difference"
+    ],
+    "audit_notes": "Pure-kernel linear-algebraic proof establishing positive-definiteness of the 248x248 Gram metric, Chevalley raising-lowering."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "Bhatia1997",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. VI-VII",
+        "role": "Contravariant inner products pairing Chevalley raising and lowering operators"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Bhatia1997",
+        "ref": "Ch. I",
+        "role": "Congruence invariance S * A * S^T and block-diagonal positive-definite matrix criteria"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Realizes the contravariant metric explicitly via tree-sign congruence on the absolute Cartan.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides Matrix.PosDef without contravariant Geck/Shapovalov.",
+      "physlib_physlean": "Uses standard Euclidean/Hermitian inner products.",
+      "coq_rocq": "No formalized 248x248 positive-definite E8.",
+      "isabelle_afp": "No constructive E8 contravariant bilinear.",
+      "other_lean": "Feeds directly into PositiveAdjointMatrixLieAlgebra to."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact real symmetric positive-definite 248x248 matrix theorem over the E8.",
+      "where_idealization_breaks": [
+        "Pure representation-space Euclidean Gram metric, distinct from Lorentzian spacetime."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A weighted Euclidean inner product on DefiningSpace pairs Chevalley raising and lowering operators Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Unweighted matrix transpose fails contravariance, proved in unweighted_transpose_fails, because Geck raising and lowering blocks differ.",
+    "key_equation_ascii": "x^T * gram * x = x_H^T * cartanGram * x_H + ||x_root||^2 > 0",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive-definiteness of the 8x8 Cartan Gram block",
+      "formal_binder": "(hA : A.PosDef)",
+      "what_breaks_if_dropped": "Without PosDef on the 8x8 Cartan block A, block-diagonal gram loses.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.5,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.E8GeckContravariantForm.cartanGram_positive",
+    "informal_claim": "The 8x8 entrywise absolute E8 Cartan matrix cartanGram indexed by the simple.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "have",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Checks signMatrix_det = 1 and adjacent_gram_control so congruence factorization cannot.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "finiteGram",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Normalize the contravariant Gram form against the Killing form."
+}

@@ -1,0 +1,190 @@
+{
+  "module": "PhysProof.QuantumInfo.POVM",
+  "fingerprints": {
+    "decl_sig_sha256": "a17f1616e50099f54bba9451d7f16de50a8fe8e71c79e4738c19fe52ac22c037",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "68ab4b75cdc993f5d12169b81d1a0bdf7516b65c4632c43e76b9fd347cefc45d"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes finite positive operator-valued measures, Born-rule.",
+    "formal_envelope": "Finite families of positive-semidefinite Hermitian matrices.",
+    "proof_engine": "Hilbert-Schmidt inner-product positivity, Hermitian."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 formalization with zero sorry."
+  },
+  "literature": {
+    "bib_keys": [
+      "BarnumKnill2002",
+      "Chen2019",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BarnumKnill2002",
+        "ref": "Sec. II",
+        "role": "Operational POVM measurement channels and near-optimal."
+      },
+      "direct_formalized_source": {
+        "bib_key": "BarnumKnill2002",
+        "ref": "Sec. 2.2.6 & Ch. 8.2",
+        "role": "POVM effect axioms, Born probabilities, and square-root Kraus quantum-to-classical channels."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts both the outcome alphabet ι and Hilbert basis.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "No POVM or Born-rule quantum-to-classical.",
+      "physlib_physlean": "Not present in PhysLean.",
+      "coq_rocq": "CoqQ formalizes finite projective and.",
+      "isabelle_afp": "Projective_Measurements formalizes projective measurements rather.",
+      "other_lean": "Extends TauCeti finite POVM definitions."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Born-rule detector probabilities p(i) =.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDRepeatedWitnessBridge",
+        "validation_theorem": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w7_heterogeneous_and_boundary_forty_trial_matches_derived",
+        "theory_decl": "POVM.measure",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDAttemptedTrialsBridge",
+        "validation_theorem": "PhysProof.Validation.QDAttemptedTrialsBridge.qd_att_w18_center_fair_acceptance_and_raw_outcome_conservation_matches_derived",
+        "theory_decl": "POVM.measure",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
+        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_s1004_recordZ_branch_odds_ratio_and_linear_entropy_matches_derived",
+        "theory_decl": "POVM.measure",
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDAttemptedTrialsBridge",
+        "validation_theorem": "PhysProof.Validation.QDAttemptedTrialsBridge.qd_att_w18_fair_count_partition_of_unity_and_ideal_gap_matches_derived",
+        "theory_decl": "POVM.measure",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDRepeatedWitnessBridge",
+        "validation_theorem": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w18_high_power_one_and_two_trial_dominance_matches_derived",
+        "theory_decl": "POVM.measure",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
+        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_s992_recordZ_parity_erasure_and_marginal_conservation_matches_derived",
+        "theory_decl": "POVM.measure",
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "Photonic quantum Darwinism branching state, setting θ→B",
+        "bib_key": "Chen2019",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032",
+        "year": 2019,
+        "method_apparatus": "Chen et al., Science Bulletin 64, 580-585 (2019)",
+        "measured_value": "703/1000",
+        "error_budget": {
+          "stat_1sigma": "combined_only (1/250)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-outcome discrete detector arrays operating.",
+      "where_idealization_breaks": [
+        "Continuous-spectrum homodyne detection requiring."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Generalized quantum detectors resolve non-orthogonal states by contracting a density matrix Formalized and typechecked.",
+    "paper_vs_kernel_trap": "Textbooks often conflate a POVM with a unique Luders post-measurement quantum state update Formalized.",
+    "key_equation_ascii": "p(i) = Tr(Lambda_i * rho), Lambda_i >= 0, sum_i L",
+    "glossary_anchors": [
+      "e-tiers"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Partition-of-unity completeness of POVM effects",
+      "formal_binder": "(complete : ∑ i, mats i = 1)",
+      "what_breaks_if_dropped": "Dropping the POVM.normalized field breaks Born-rule.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.2,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless outcome probability",
+    "codata_or_pdg_anchor": "CODATA 2022 h/e = 4.135667696e-15 Wb",
+    "characteristic_lab_scale": "Single-photon avalanche photodiode",
+    "breakdown_scale": "High-flux multiphoton detector saturation",
+    "falsification_protocol": {
+      "observable_inequality": "sum_i p_meas(i) = 1 and |F_B_meas",
+      "apparatus_class": "Calibrated multi-port polarization POVM",
+      "refuting_outcome": "Statistically significant (>5 sigma) deviation",
+      "executable_check_ref": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w7_heterogeneous_and_boundary_forty_trial_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "POVM.measureDiscard_apply",
+    "informal_claim": "Applying the square-root Kraus channel.",
+    "key_tactic_idioms": [
+      "simp",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Defining Born probabilities without constructing.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize Naimark dilation lifting any finite POVM."
+}

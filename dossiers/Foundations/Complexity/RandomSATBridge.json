@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.Complexity.RandomSATBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "a47ce13953af67d3c838a00d50e94c69b7cc6eaf829ab89b33fa1a21d671db00",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e72cd1dc3483fb4f475545ff9bba749a2158f67aaf63f21497581bf95e606867"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Clause-scoped pure-kernel bridge over upstream TauCeti proving existence of a limiting satisfiability.",
+    "formal_envelope": "Pure-kernel wrapper (assert_pure_kernel, scope=clauses) over OAI.FixedClauseThreshold and OAI.RandomKSAT stream laws.",
+    "proof_engine": "Projects upstream TauCeti threshold-existence, Filter.Tendsto supercritical collapse."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified pure-kernel via assert_pure_kernel (zero sorrys, zero custom axioms, scope=clauses)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Mathlib4",
+      "OpenAIMath2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Mathlib4",
+        "ref": "Probability.Variance and Order.Filter.AtTopBot (varianc",
+        "role": "Provides asymptotic filter convergence and probability-measure variance primitives"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "OAI.FixedClauseThreshold and OAI.RandomKSAT",
+        "role": "Upstream TauCeti formalization of fixed-clause k-SAT limiting thresholds and threshold-window variance scaling"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Packages uniform fixed-clause k >= 3 threshold existence, supercritical collapse.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib Filter.Tendsto and ProbabilityTheory.variance.",
+      "physlib_physlean": "No spin-glass or random-CSP phase-transition.",
+      "coq_rocq": "Coq formalizes verified SAT checkers.",
+      "isabelle_afp": "AFP formalizes verified CDCL SAT.",
+      "other_lean": "Pairs directly with SATComputabilityBridge (PP-0222)."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Asymptotic n -> infinity limit of uniform proper.",
+      "where_idealization_breaks": [
+        "Industrial SAT benchmarks exhibit modular community structure."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "As random k-clause constraints accumulate linearly with variable count n, the solution Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Statistical-physics papers invoke replica-symmetry-breaking cavity heuristics to predict sharp k-SAT thresholds for all Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "k >= 3, c > limitingCenter(k) => lim_{n -> inf} properSATProbability(n, k, floor(c*n)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "headline-scope-ledger",
+      "blind-lean-audit"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Minimum clause-width condition k >= 3",
+      "formal_binder": "(hk : 3 <= k)",
+      "what_breaks_if_dropped": "At k = 1, random unit-clause satisfiability decays.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.55,
+    "information_weight": 0.25,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.RandomSAT.fixed_clause_limiting_threshold",
+    "informal_claim": "For every clause width k >= 3, random proper k-SAT.",
+    "key_tactic_idioms": [
+      "Direct projection of OAI",
+      "Filter.Tendsto asymptoti",
+      "Pure-kernel axiom verifi"
+    ],
+    "anti_goodhart_lesson": "Do not conflate Friedgut non-uniform sharp threshold sequences.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Surface explicit rigorous lower and upper rational brackets."
+}

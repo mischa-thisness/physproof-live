@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Foundations.Complexity.CookLevin.StackMachines",
+  "fingerprints": {
+    "decl_sig_sha256": "03b4bb121ae3585b27133d7a97ca19f3ca2bc933d8380e3ede0c4403d8fd75fa",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Computability/DirectedFeedback/Machines/MachineEmbedding.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure computational TM2 machine formalization without physical dynamics implementing linear-time stack transfer, dual-target stack forking.",
+    "formal_envelope": "Proves exact TM2 configuration traces and StateTransition.EvalsToInTime bounds for MachineTransfer.transferAtInTime in |base src| +.",
+    "proof_engine": "Tracks functional tape updates across inductive step traces using funext and by_cases."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical TM2 trace verification adapted under Apache-2.0 with zero sorrys, zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Minsky1961",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Minsky1961",
+        "ref": "Sec. 2",
+        "role": "Two-pass stack drain-and-fork non-destructive copy"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CookLevin.StackMachines",
+        "role": "Timed TM2 transfer, fork, and copy trace theorems"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces abstract single-step tape duplication with explicit two-stage drain-to-scratch (loopAt) and fork-restore (forkLoop) TM2.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Builds timed copy and transfer.",
+      "physlib_physlean": "No Turing stack-copy formalization",
+      "coq_rocq": "Parallels Coq Undecidability Library CopySymbols.",
+      "isabelle_afp": "Parallels Isabelle AFP Cook_Levin multi-tape.",
+      "other_lean": "Underpins TransducerCopy and UnaryMultiply in."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact multi-stack LIFO TM2 configuration traces with linear step counts.",
+      "where_idealization_breaks": [
+        "Classical bit cloning fails for unknown quantum states under unitarity"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Because popping a LIFO stack reverses symbol order, copying a stack non-destructively drains source.",
+    "paper_vs_kernel_trap": "Pure discrete machine semantics without physical dynamics; whereas textbook Turing-machine proofs treat copying a work tape.",
+    "key_equation_ascii": "drain(w) -> w.reverse;  fork(w.reverse) -> (w, w)",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Distinct source and destination stack indices",
+      "formal_binder": "(distinct : src ≠ dst)",
+      "what_breaks_if_dropped": "When src = dst, loopAt pops the head of src and immediately pushes.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.8,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.CookLevin.Machines.MachineCopy.copyInTime",
+    "informal_claim": "Given pairwise distinct stacks source, destination, and scratch with base scratch = [].",
+    "key_tactic_idioms": [
+      "simp",
+      "by_cases",
+      "rw",
+      "funext"
+    ],
+    "anti_goodhart_lesson": "Requiring exact restoration of both source and bystander stacks rules out destructive.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Package multi-word delimited copy traces to avoid full-stack drainage when copying prefixes."
+}

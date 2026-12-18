@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusRectangleTower",
+  "fingerprints": {
+    "decl_sig_sha256": "3ad5eb18b5bd1817ce05ab107a9ae7d478e8e0aff7e69eb6c415fa1eb4b53d8b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Interleaves site and link reflection positivity on periodic 2m-tori to prove SU(N) strip bounds and SU(2).",
+    "formal_envelope": "Covers periodic 2m-tori with distinct axes and extents up to 2m, proving SU(N) strip.",
+    "proof_engine": "Combines site-reflection dyadic doubling with link-reflection odd-extent Cauchy-Schwarz steps seeded by single-plaquette."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel proof without sorrys or custom axioms, specializing rectangular box positivity and log-ratio bounds."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2-3",
+        "role": "Reflection-positivity Cauchy-Schwarz inequalities for Wilson loops"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "WilsonLinkRectangle",
+        "role": "Lifts L=4 dyadic and odd-step Wilson-loop bounds to arbitrary even side 2m"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Site reflection alone gives dyadic doubling for real beta, while link reflection at nonnegative.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has Real.log and omega arithmetic.",
+      "physlib_physlean": "No rectangular Wilson-loop expectations or.",
+      "coq_rocq": "None.",
+      "isabelle_afp": "None.",
+      "other_lean": "First general L=2m rectangular Wilson-loop."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Rectangular Wilson loops with extents 1 <= I, J <= m.",
+      "where_idealization_breaks": [
+        "Loop extents exceeding half-torus size m where reflected staples cross antipodal."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Reflecting staples across site hyperplanes doubles even loop extents, while link-reflected extended staples bridge odd loop.",
+    "paper_vs_kernel_trap": "The bound W(1,1)^(IJ) <= W(I,J) only upper-bounds -log W(I,J)/(IJ) and requires proving strict SU(2) plaquette positivity before.",
+    "key_equation_ascii": "0 < W(1,1)^(I*J) <= W(I,J) <= 1; 0 <= -log(W(I,J))/(I*J) <= -log(W(1,1))",
+    "glossary_anchors": [
+      "omega",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Distinct rectangle plane axes",
+      "formal_binder": "(hμν : μ ≠ ν)",
+      "what_breaks_if_dropped": "When mu equals nu, shifting along mu alters the nu-coordinate, pushing the staple.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.1,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "effective_stringTension_even_box_bounds",
+    "informal_claim": "For SU(2) at positive beta on 2m-tori with distinct axes and extents in [1,2m].",
+    "key_tactic_idioms": [
+      "have",
+      "omega",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Inductively proves W(I,J) > 0 from PlaquettePositivity before applying Real.log so inequalities.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Combine RP upper string-tension bounds with strong-coupling cluster-expansion lower area-law bounds."
+}

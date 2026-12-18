@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Targets.GridIsoperimetry.PerturbationStability",
+  "fingerprints": {
+    "decl_sig_sha256": "d541a78222992cdd96d4d7cfd057e78570478ae0ce544f5728aedb3f9e6fac97",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves finite 2D L x L qudit-grid region, conditioner, indexed-union, and finite-intersection perturbation stability bounds.",
+    "formal_envelope": "For normalized pure vector states Omega : State L q (norm Omega = 1).",
+    "proof_engine": "Strong subadditivity and Araki-Lieb triangle inequalities combined with Core proper-box bounds."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel parallel shard importing Core only (156 assert_pure_kernel theorem declarations, 0 sorrys, 0 custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "LiebRuskai1973",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LiebRuskai1973",
+        "ref": "Sec. III (strong subadditivity and conditional entropy ",
+        "role": "Supplies strong subadditivity underlying screened conditional-entropy stability"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Targets.GridIsoperimetry.PerturbationStabilit",
+        "role": "120-theorem perturbation hierarchy bounding region and conditioner drift across S(A|B), I(A:B)."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts to normalized pure vector states (norm Omega = 1) and finite EdgeGate circuits.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Combines Mathlib Finset symmetric-difference algebra.",
+      "physlib_physlean": "No strong-subadditivity region-perturbation stability bounds.",
+      "coq_rocq": "No formal CMI and conditional-entropy.",
+      "isabelle_afp": "No multipartite quantum conditional-entropy deformation.",
+      "other_lean": "Elaborates concurrently with CircuitAndFamilies atop."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "All normalized pure states (and bounded-use edge circuits) on finite L.",
+      "where_idealization_breaks": [
+        "Perturbing the conditioning region B -> B' in S(A|B) incurs twice."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Deforming a lattice region A into A' inside conditional entropy S(A|B) leaves all degrees of freedom.",
+    "paper_vs_kernel_trap": "In S(A|B) - S(A'|B) = (S(A u B) - S(B)) - (S(A' u B) - S(B)), canceling.",
+    "key_equation_ascii": "|S(A|B) - S(A'|B)| <= S((A Delta A') \\ B) <= |(A Delta A') \\ B| * log q",
+    "glossary_anchors": [
+      "linarith",
+      "assert-pure-kernel",
+      "import-graph"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unit norm of quantum state",
+      "formal_binder": "(hΩ : ‖Ω‖ = 1)",
+      "what_breaks_if_dropped": "Without unit state norm (norm Omega = 1), reduced density matrices Tr_{X^c}(|Omega><Omega|) have.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.3,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "abs_conditionalEntropy_region_sub_le",
+    "informal_claim": "For any normalized pure state Omega of local qudit dimension q on the finite.",
+    "key_tactic_idioms": [
+      "have",
+      "decide",
+      "linarith",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Preserving the relative-complement screening \\ B yields zero drift when A' differs.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect CMI conditioner-perturbation stability to approximate quantum Markov chain recovery maps."
+}

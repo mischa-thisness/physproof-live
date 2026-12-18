@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.E8GeckCompactComplexification",
+  "fingerprints": {
+    "decl_sig_sha256": "c626b4186d79d9c7a286daaa0c46f571876a678f9b89d4db0ecf9eb5dc8d4dbb",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs an explicit complex Lie algebra isomorphism between the complexified compact and split real forms.",
+    "formal_envelope": "Establishes C-Lie isomorphism lieEquivalence between CompactComplex and SplitComplex, complex dimension 248, and faithful-flatness imaginary-bracket.",
+    "proof_engine": "Decomposes split elements into skew and symmetric parts and verifies complex tensor-product."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel complex tensor-product Lie isomorphism with zero custom axioms, zero sorrys, and explicit imaginary-bracket."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hall2015",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 3 & Ch. 7",
+        "role": "Complexification of real Lie algebras and Weyl's unitary trick"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Algebra.LieGroup.E8GeckCompactComplexification",
+        "role": "Explicit tensor-product C-Lie equivalence between CompactComplex and SplitComplex"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Builds explicit mutual tensor base-change maps between separate real types Compact and Algebra rather.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Supports base-change of Lie algebras.",
+      "physlib_physlean": "Treats complexified Lorentz and gauge.",
+      "coq_rocq": "No formalized Weyl unitary-trick isomorphism.",
+      "isabelle_afp": "No complexification equivalence between real.",
+      "other_lean": "Unifies Geck's split E8 root."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact 248-complex-dimensional Lie algebra isomorphism connecting compact and split real forms.",
+      "where_idealization_breaks": [
+        "Complexification erases real signature distinctions: unitary quantum representations of compact E8."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Algebraically underpins real-form base change by scaling dagger-symmetric generators by I so squared imaginary factors match.",
+    "paper_vs_kernel_trap": "Paper proofs write k plus i p inside one ambient space, whereas Lean lifts dagger projections.",
+    "key_equation_ascii": "forward(z (x) element(k, p)) = z (x) k + (i * z) (x) p; C (x)_R Compact ~= C (x)_R Sp",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Skew and symmetric parity membership",
+      "formal_binder": "(hk : k ∈ skewAlgebra)",
+      "what_breaks_if_dropped": "Without hk placing k in skewAlgebra, element k p is ill-typed and symmetricPart.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.3,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "forward_element",
+    "informal_claim": "The forward map sends z tensored with compact element k p to z tensor.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Include explicit imaginary-bracket sign controls such as imaginary_sign_negative_control so sign errors.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "SplitComplex",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Transfer complex root-space weight decompositions across lieEquivalence to classify compact E8 subalgebra."
+}

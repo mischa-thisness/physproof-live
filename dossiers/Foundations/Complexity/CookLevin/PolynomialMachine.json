@@ -1,0 +1,128 @@
+{
+  "module": "PhysProof.Foundations.Complexity.CookLevin.PolynomialMachine",
+  "fingerprints": {
+    "decl_sig_sha256": "5faa0befee107f758821258594ca7385ffdae4c5d0e85fd2ed6501a428f0c05d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Computability/DirectedFeedback/CookLevin/PolynomialMachine.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Compiles any fixed Polynomial Nat into a standalone polynomial-time unary FinTM2 evaluating encodeWord n.",
+    "formal_envelope": "Extracts big-endian Horner digit lists highCoefficients p via Polynomial.recOnHorner, proves highCoefficients_foldl equating.",
+    "proof_engine": "Equates foldr/foldl Horner recurrences with Polynomial.eval and composes preloading, Horner."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.CookLevin.Machines.PolynomialMachine.inl_not_mem_fields"
+    ],
+    "audit_notes": "Apache-2.0 licensed adaptation of OpenAI math CookLevin/PolynomialMachine.lean (commit adc7f1241b42e322a6451854ab7e4b4c146bf78a) with zero physical."
+  },
+  "literature": {
+    "bib_keys": [
+      "Cook1971",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Cook1971",
+        "ref": "Thm. 1",
+        "role": "Turing evaluation of polynomial certificate and time bounds from input length"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CookLevin.PolynomialMachine",
+        "role": "Compiler from fixed Polynomial Nat to unary TM2ComputableInPolyTime evaluators"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Compiles arbitrary Mathlib Polynomial Nat terms into standalone clean-halting unary FinTM2 evaluators.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Bridges Mathlib Polynomial Nat directly.",
+      "physlib_physlean": "No Turing-machine polynomial evaluation.",
+      "coq_rocq": "Coq Undecidability evaluates time/space polynomials.",
+      "isabelle_afp": "AFP Cook_Levin constructs multi-tape polynomial.",
+      "other_lean": "Wraps HornerMachine and WordLengthMachine into."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact polynomial-time unary FinTM2 evaluation of p(|x|) for any fixed.",
+      "where_idealization_breaks": [
+        "Compiles one fixed-degree machine per polynomial p rather."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Given unary input encodeWord n on stack Sum.inl 0, initialization preloads the reversed unary.",
+    "paper_vs_kernel_trap": "Two kernel subtleties govern the proof: first, Polynomial.recOnHorner extracts little-endian coefficients evaluated by List.foldr.",
+    "key_equation_ascii": "(highCoefficients p).foldl (fun v d => v * n + d) 0 = p.eval n  /\\  TM2ComputableInPo",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4",
+      "constructivity"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Pairwise distinctness of preloaded field stack indices",
+      "formal_binder": "(hn : indices.Nodup)",
+      "what_breaks_if_dropped": "If (hn : indices.Nodup) were dropped and preloaded tape indices contained.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.8,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.CookLevin.Machines.PolynomialMachine.highCoefficients_foldl",
+    "informal_claim": "For every natural-number polynomial p and natural number n, left-folding the Horner.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "have",
+      "induction"
+    ],
+    "anti_goodhart_lesson": "Feeding little-endian polynomial coefficients directly into a left-fold Horner loop.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compose PolynomialMachine with DuplicateMachine and PaddingMachine to pad witnesses directly."
+}

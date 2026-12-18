@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.HorizontalVelocity",
+  "fingerprints": {
+    "decl_sig_sha256": "6bf1b3b5f2b13aafd0e816d974c9aa4c8b2ff8d972e084edc80be1abe55e3f49",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes window-wise derivative horizontal lift existence and partition-scoped uniqueness for topological principal bundles with Multiplicative E.",
+    "formal_envelope": "Covers continuous base curves on [0, 1] under point-continuous uniformly bounded chart operators.",
+    "proof_engine": "Equivalence between local fiber velocity slices and linear ODE solutions, discharged."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel theorems verified with zero sorrys via AssertNoSorry, AssertPureKernel, and AssertNotAxiom against retired horizontal."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "Nakahara2003"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Ch. II, Prop. 3.1",
+        "role": "Existence and uniqueness of horizontal curve lifts in principal bundles"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Nakahara2003",
+        "ref": "Ch. 9, Sec. 9.3",
+        "role": "Local chart velocity differential equation for parallel transport"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces smooth Lie-group manifolds with topological LocallyTrivialPrincipalBundle over Multiplicative E and chart-indexed bounded linear.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 provides fiber bundles and.",
+      "physlib_physlean": "PhysLean covers gauge algebra representations.",
+      "coq_rocq": "No complete normed-fiber principal-bundle horizontal.",
+      "isabelle_afp": "AFP formalizes manifolds and ODEs.",
+      "other_lean": "Discharges earlier axiomatized horizontal-lift postulates."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure mathematical kinematics for continuous base paths and uniformly norm-bounded linear connection.",
+      "where_idealization_breaks": [
+        "Singular gauge potentials violating uniform operator-norm bounds"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Parallel transport along a continuous base path evolves local fiber coordinates on overlapping chart windows so.",
+    "paper_vs_kernel_trap": "Topological bundles lack global tangent spaces, so horizontality uses chart-window HasDerivWithinAt and proves uniqueness relative.",
+    "key_equation_ascii": "d/dt g(t) = -A_i(t)(g(t)) on [lo, hi]",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Uniform operator-norm bound on chart connections",
+      "formal_binder": "(hA : ∀ i t, ‖A i t‖ ≤ ((Mb i : ℝ)))",
+      "what_breaks_if_dropped": "Without the uniform norm bound Mb on A i t, chart Lipschitz control.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.3,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "horizontalLift_deriv_existence",
+    "informal_claim": "Every continuous [0, 1] base path in a Multiplicative E bundle admits a finite.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "intro",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "An ODE lift interface satisfied only by static paths would be vacuous.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect additive normed-fiber Multiplicative E horizontal lifts to non-Abelian matrix Lie group."
+}

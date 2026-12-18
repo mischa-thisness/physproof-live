@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.LocalTriviality",
+  "fingerprints": {
+    "decl_sig_sha256": "5119b20c8d445f0c376796b9eebe4bf7fa27ec06cccb55fcac0d1c2694e64018",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Develops pure-kernel C0 local trivializations, transition cocycles, path subdivisions, and relatively compact.",
+    "formal_envelope": "Proves equivariant fiber coordinate laws, continuous local sections, transition cocycles.",
+    "proof_engine": "Combines topological-group division continuity with compact-interval Lebesgue-number covering."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel C0 geometry module (32 assert_no_sorry checks plus assert_pure_kernel; zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "BaezHuerta2010",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BaezHuerta2010",
+        "ref": "Section 2, gauge symmetry groups and fiberwise principa",
+        "role": "Motivates principal G-bundle transition cocycles as the geometric language of gauge fields"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PP-0112 and PP-0113 principal-bundle chart transitions ",
+        "role": "Formalizes C0 principal-bundle local sections, cocycle laws, path subdivisions, and relatively compact."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Works strictly in C0 point-set topology without smooth manifolds, requiring.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 has FiberBundle and VectorBundle.",
+      "physlib_physlean": "Complements HepLean algebraic gauge-group definitions.",
+      "coq_rocq": "Coq/HoTT formalizes synthetic fiber sequences.",
+      "isabelle_afp": "AFP smooth manifolds cover tangent/vector.",
+      "other_lean": "Self-contained C0 principal-bundle atlas layer."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure topological principal G-bundles over arbitrary topological spaces.",
+      "where_idealization_breaks": [
+        "C0 topological trivializations cannot differentiate gauge potentials."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A principal bundle models internal gauge degrees of freedom over spacetime: locally Formalized and typechecked directly inside.",
+    "paper_vs_kernel_trap": "Differential geometry textbooks silently assume smooth manifolds and paracompact partitions of unity Formalized and typechecked directly inside the Lean.",
+    "key_equation_ascii": "coord_i(p) = coord_j(p) * g_{ji}(proj(p)); g_{ik}(x) = g_{ij}(x) * g_{jk}(x) on U_i c",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Joint continuity of multiplication and inversion in str",
+      "formal_binder": "[IsTopologicalGroup G]",
+      "what_breaks_if_dropped": "PrincipalBundle requires IsTopologicalGroup G, and deriving HasContinuousDivision from local.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.25,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.LocallyTrivialPrincipalBundle.exists_subdivision_along_path",
+    "informal_claim": "For any continuous gamma : R -> M, [0, 1].",
+    "key_tactic_idioms": [
+      "totalized coordinate-and",
+      "compact unit-interval pu"
+    ],
+    "anti_goodhart_lesson": "Defining LocalTrivialization via total maps P -> M.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Lift C0 chart path subdivisions to C1/smooth principal."
+}

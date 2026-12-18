@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.HilleYosida",
+  "fingerprints": {
+    "decl_sig_sha256": "8aacef77f1517a5adb9b1bb2cde1425489e6be6a406bddc472c48ce55e7203c2",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves the complex Hilbert-space Hille-Yosida and Lumer-Phillips theorems characterizing unbounded generators of strongly continuous.",
+    "formal_envelope": "Closed densely defined unbounded operators on a complex Hilbert space H.",
+    "proof_engine": "Builds bounded Yosida approximants, establishes contraction exponential Cauchy estimates."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified sorry-free pure-kernel proofs via assert_no_sorry, specialized to complex Hilbert spaces using."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Pazy1983"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Thm. X.47a-X.48",
+        "role": "Hilbert-space Hille-Yosida and Lumer-Phillips contraction generation theorems"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Pazy1983",
+        "ref": "Ch. 1, Thm. 3.1 & Thm. 4.3",
+        "role": "Yosida approximant exponential Cauchy bounds and Lumer-Phillips dissipative resolvent doubling"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Specializes from Banach spaces to complex Hilbert spaces and states generator equivalence.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 has bounded NormedSpace.exp but.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "No full unbounded Hille-Yosida and.",
+      "isabelle_afp": "Absent in Isabelle AFP unbounded.",
+      "other_lean": "PhysProof standalone unbounded semigroup engine."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Closed densely defined unbounded operators and C0 contraction semigroups.",
+      "where_idealization_breaks": [
+        "Quasi-contractive or non-Hilbert Banach-space semigroups require Feller-Miyadera-Phillips multi-power resolvent."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Dissipative open-system decay and unitary quantum evolution both arise from unbounded generators whose inner-product.",
+    "paper_vs_kernel_trap": "Because operator domains are subtypes and shiftByScalar subtracts r times identity, commuting resolvents Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "(A closed, dense, forall r > 0: r in rho(A) /\\ ||R(r,A)|| <= 1/r) <-> A generates con",
+    "glossary_anchors": [
+      "mathlib4",
+      "noncomputable",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Contraction norm bound on semigroup",
+      "formal_binder": "(hcontr : S.IsContraction)",
+      "what_breaks_if_dropped": "Dropping contraction breaks inner-product dissipativity of the generator, invalidating the positive-ray.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.25,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "hille_yosida",
+    "informal_claim": "A densely defined operator on a complex Hilbert space generates a contraction.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Proves exact generator-graph equality with A rather than merely constructing.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Instantiate Lumer-Phillips on GKSL Lindblad generators and heat/advection differential operators."
+}

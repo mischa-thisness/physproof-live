@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Physics.Classical.Symplectic.Basic",
+  "fingerprints": {
+    "decl_sig_sha256": "c1ef0a10dc57d9691a2b9d0db0fadd6b1d7ab8b4c4d510cec3e380a7884a4766",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Establishes canonical symplectic 2-form bilinearity and polarization on real inner-product phase spaces Q x.",
+    "formal_envelope": "Real InnerProductSpace Q x Q for bilinear symplectic algebra, Frechet composition/iteration (IsSymplecticMap).",
+    "proof_engine": "Bilinear skew-symmetry, polarization identities, and Fréchet chain-rule composition via rw."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "CC0-1.0 pure-kernel symplectic foundation with zero sorrys and zero custom axioms, verified."
+  },
+  "literature": {
+    "bib_keys": [
+      "Arnold1989",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Arnold1989",
+        "ref": "Ch. 8",
+        "role": "Symplectic vector spaces, canonical J matrix, and canonical transformations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Symplectic.Basic",
+        "role": "Canonical 2-form algebra, canonicalJ identities, and drift/kick shear symplecticity"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Decouples shear symplecticity (HasSymmetricJacobian on any real InnerProductSpace Q without completeness).",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "LinearAlgebra.SymplecticGroup",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "SciLean"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Conservative Hamiltonian shears and differentiable canonical maps on flat phase.",
+      "where_idealization_breaks": [
+        "Non-conservative velocity-dependent damping or curl forces lacking symmetric Jacobians"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models separable Hamiltonian splitting steps as alternating position drifts (q + h Tgrad(p), p).",
+    "paper_vs_kernel_trap": "In 1D phase space any differentiable kick (q, p - h F(q)) is automatically area-preserving.",
+    "key_equation_ascii": "omega(L u, L v) = omega(u, v);  J^T = -J,  J^2 = -I",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Symmetric force Jacobian",
+      "formal_binder": "HasSymmetricJacobian F",
+      "what_breaks_if_dropped": "HasSymmetricJacobian bundles DifferentiableAt and self-adjointness IsSymmetricCLM of fderiv; without DifferentiableAt.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.3,
+    "information_weight": 0.05,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Symplectic.canonicalSymplecticForm_polarization",
+    "informal_claim": "For any four phase-space vectors a, b, c, d in Q x.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Test symplectic integrator proofs on multi-DOF inner-product spaces Q so.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhaseSpace",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Prove symplectomorphisms on finite-dimensional PhaseSpace n have unit determinant."
+}

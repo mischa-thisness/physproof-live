@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.OctonionAutomorphismSimple",
+  "fingerprints": {
+    "decl_sig_sha256": "189d0062a45c0c076eb747d32a46bb38484dfe716de140a4b35fda02453db22a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves connected-normal simplicity of the real octonion automorphism group, showing every nontrivial.",
+    "formal_envelope": "Establishes normal_connected_eq_top_of_ne_bot and the dichotomy theorem normal_connected_eq_bot_or_top for arbitrary normal.",
+    "proof_engine": "Combines nontrivial intersection of N with the SU(2)."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Kernel-pure formalization with zero custom axioms and zero sorrys, verifying."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. 19, Simplicity of exceptional Lie algebras",
+        "role": "Establishes absence of proper nontrivial ideals in G2"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Algebra.LieGroup.OctonionAutomorphismSimple",
+        "role": "Group-level simplicity proof via quaternion-fixer intersection and normal closure"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves connected-normal simplicity directly at the topological group level without.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Contains abstract LieAlgebra.IsSimple definitions without.",
+      "physlib_physlean": "Does not prove simplicity of.",
+      "coq_rocq": "No verified proof of connected-normal.",
+      "isabelle_afp": "No verified proof of G2.",
+      "other_lean": "Culmination of the OctonionQuaternionNormalSubgroup chain."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for all connected normal subgroups.",
+      "where_idealization_breaks": [
+        "Upgrading from connected-normal simplicity to abstract group."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Octonion multiplication couples all rotation planes so tightly that any continuous normal Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Textbooks differentiate connected normal subgroups into Lie ideals, whereas Lean intersects N Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "forall N <| Aut(O), ConnectedSpace(N) -> (N = {1} \\/ N = Aut(O))",
+    "glossary_anchors": [
+      "lean4",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nontriviality of connected normal subgroup",
+      "formal_binder": "(hN : N ≠ ⊥)",
+      "what_breaks_if_dropped": "Dropping nontriviality hN in normal_connected_eq_top_of_ne_bot admits the trivial connected.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Octonion.normal_connected_eq_bot_or_top",
+      "witness_module": "PhysProof.Algebra.LieGroup.OctonionAutomorphismSimple"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.25,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Octonion.normal_connected_eq_top_of_ne_bot",
+    "informal_claim": "Every nontrivial connected normal subgroup of the real octonion automorphism.",
+    "key_tactic_idioms": [
+      "exact",
+      "have",
+      "intro",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Because N is only assumed connected.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Upgrade connected-normal simplicity to full abstract group simplicity."
+}

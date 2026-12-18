@@ -1,0 +1,140 @@
+{
+  "module": "PhysProof.Analysis.Distribution.OVDAdjointCounterexample",
+  "fingerprints": {
+    "decl_sig_sha256": "1e764d58ca7f5d5697aa02c23ee19739d93150d9521329c05e83c6ef75e8993f",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs a pure-kernel counterexample proving operator-valued distributions without an explicit adjoint-existence field need not.",
+    "formal_envelope": "Zero-dimensional Schwartz test functions smeared by an unbounded rank-one operator.",
+    "proof_engine": "Mapping basis vector m to m times b0 forces linear."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.OVDAdjointCounterexample.A_apply",
+      "PhysProof.OVDAdjointCounterexample.D_dense",
+      "PhysProof.OVDAdjointCounterexample.adjointFieldMap_exists_hypothesis_yields_false",
+      "PhysProof.OVDAdjointCounterexample.adjoint_vector_exists_not_derivable",
+      "PhysProof.OVDAdjointCounterexample.b_mem",
+      "PhysProof.OVDAdjointCounterexample.d_one0",
+      "PhysProof.OVDAdjointCounterexample.hli",
+      "PhysProof.OVDAdjointCounterexample.key"
+    ],
+    "audit_notes": "Pure-kernel specification counterexample verified via AssertPureKernel and AssertNoSorry, refuting automatic adjoint-vector existence."
+  },
+  "literature": {
+    "bib_keys": [
+      "GelfandVilenkin1964",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GelfandVilenkin1964",
+        "ref": "Vol. 4, Ch. I",
+        "role": "Rigged Hilbert space and unbounded operator-valued functionals"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Analysis.Distribution.OVDAdjointCounterexample",
+        "role": "Specification audit witness for OperatorValuedDistribution"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Freezes the pre-audit OVDWithoutAdjointExistence structure verbatim and proves adjoint_vector_exists_not_derivable in dimension zero.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib HilbertBasis and SchwartzSpace.",
+      "physlib_physlean": "absent",
+      "coq_rocq": "absent",
+      "isabelle_afp": "absent",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Separable infinite-dimensional complex Hilbert spaces with dense algebraic basis spans.",
+      "where_idealization_breaks": [
+        "In finite-dimensional Hilbert spaces every dense subspace."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Continuity in the test function for fixed state vectors fails to bound inner products.",
+    "paper_vs_kernel_trap": "Conditional adjoint-domain invariance holds vacuously whenever no representing Hilbert vector exists, making explicit adjoint existence.",
+    "key_equation_ascii": "forall m, <b_m, z> = m * kappa (kappa != 0) => False",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonzero scalar multiple in linearly growing basis pairi",
+      "formal_binder": "(hκ : κ ≠ 0)",
+      "what_breaks_if_dropped": "When the scalar weight vanishes, the zero Hilbert vector satisfies every.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.35,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "OVDWithoutAdjointExistence",
+    "informal_claim": "Freezes the operator-valued distribution axioms without explicit adjoint-vector existence and admits.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Omitting adjoint existence from OperatorValuedDistribution looks cleaner on paper.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "OVDWithoutAdjointExistence",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Extend the counterexample pattern to show closability of smeared Wightman."
+}

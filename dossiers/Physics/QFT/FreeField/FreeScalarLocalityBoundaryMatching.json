@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityBoundaryMatching",
+  "fingerprints": {
+    "decl_sig_sha256": "cf7de2fcd34a7dbe748b6d065e1db1de88035a55436919917784d2375619d185",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs the lower half plane complex-time correlation for reversed free-scalar observables and proves real.",
+    "formal_envelope": "Requires positive mass m, bounded regionAlgebra operators on O and V.",
+    "proof_engine": "Pairs negative-imaginary-time spectral damping with microcausal commutativity and an unbounded."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.FreeScalarLocalityBoundaryMatching.collarCounterexample_square",
+      "PhysProof.FreeScalarLocalityBoundaryMatching.shifted_counterexample_square"
+    ],
+    "audit_notes": "Kernel-pure CC0-1.0 proof with zero sorrys and zero axioms; proves an unbounded."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSchrader1973",
+      "Haag1996"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSchrader1973",
+        "ref": "Sec. 4",
+        "role": "Real-time boundary matching of analytically continued QFT correlations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. II.2.2",
+        "role": "Opposite complex-time half-plane correlation matching under spacelike commutativity"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Specializes multivariable Wightman boundary matching to one-variable complex-time translations of bounded operators.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses AnalyticOnNhd and filter Tendsto.",
+      "physlib_physlean": "No complex-time operator correlation analyticity.",
+      "coq_rocq": "None known for complex-time Wightman.",
+      "isabelle_afp": "None known for QFT half-plane.",
+      "other_lean": "Unique to PhysProof quantitative free-scalar."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Free massive scalar vacuum net (m > 0) on flat.",
+      "where_idealization_breaks": [
+        "Unbounded boosted point pairs lacking uniform coordinate-time clearance"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Positive energy makes opposite operator orderings analytic in opposite complex-time half planes, while microcausality.",
+    "paper_vs_kernel_trap": "Informal proofs conflate positive Lorentz separation with a coordinate-time collar, whereas Lean proves an explicit.",
+    "key_equation_ascii": "|t| < r -> observableCorrelation A B t = lower A B t; ||lower A B z|| <= exp(2*pi*m*I",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "causal-firewall"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Coordinate-time causal collar",
+      "formal_binder": "(hcollar : ∀ t : ℝ, |t| < r → poincareActOnRegion (time",
+      "what_breaks_if_dropped": "Without the time-collar inclusion, a small coordinate-time shift can leave.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.FreeScalarLocalityBoundaryMatching.lorentz_distance_does_not_supply_time_collar",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityBoundaryMatching"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.1,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "local_boundary_match",
+    "informal_claim": "Upper and lower complex-time vacuum correlations of bounded local operators coincide.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "norm_num",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "The explicit collarCounterexample refutes conflating Lorentz-invariant separation with coordinate-time slack.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Glue the matched upper and lower half-plane correlations across (-r."
+}

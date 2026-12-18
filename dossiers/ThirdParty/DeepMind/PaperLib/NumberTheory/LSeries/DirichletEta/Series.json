@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.NumberTheory.LSeries.DirichletEta.Series",
+  "fingerprints": {
+    "decl_sig_sha256": "52cd3d775459a318734d8a9c290a3bbbc95af5dceea61cc02329b5ac558567f1",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "This pure mathematical module formalizes the alternating Dirichlet eta series, paired convergence for positive.",
+    "formal_envelope": "The module defines dirichletEtaTerm and dirichletEtaPairTerm, proving analyticity for positive s.re.",
+    "proof_engine": "Consecutive opposite-sign term pairing into complex power integrals bounded."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "This Apache-2.0 PaperLib port is pure mathematics at tiers E0 and B0."
+  },
+  "literature": {
+    "bib_keys": [
+      "BaileyCrandall2001",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BaileyCrandall2001",
+        "ref": "Alternating Dirichlet series expansions",
+        "role": "Classical alternating eta representation in critical strip"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "NumberTheory.LSeries.DirichletEta.Series",
+        "role": "Apache-2.0 Lean 4 paired-term Dirichlet eta formalization"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The formalization replaces conditional infinite summation on positive s.re with absolutely summable.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Has LSeries on Re(s) >.",
+      "physlib_physlean": "Absent",
+      "coq_rocq": "Coquelicot covers real alternating series.",
+      "isabelle_afp": "Dirichlet_L treats L-functions via Hurwitz.",
+      "other_lean": "Standalone paired-tsum analytic construction across."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact pure-mathematical complex series convergence on the open half-plane Re(s).",
+      "where_idealization_breaks": [
+        "Formalizes no Fermi-Dirac thermal integral or physical fermion gas."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pairing adjacent opposite-sign inverse powers converts slow cancellation into absolutely summable integral differences decaying.",
+    "paper_vs_kernel_trap": "Paper proofs sum dirichletEtaTerm conditionally on 0 < s.re, whereas Mathlib tsum requires unconditional summability.",
+    "key_equation_ascii": "etaPair(s,k) = (2k+1)^(-s) - (2k+2)^(-s) = s * int_(2k+1)^(2k+2) x^(-s-1) dx",
+    "glossary_anchors": [
+      "mathlib4",
+      "rh-quantum-chaos"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive real part in right half-plane",
+      "formal_binder": "(hs : 0 < s.re)",
+      "what_breaks_if_dropped": "For nonpositive s.re, term norms stay at least one, so individual.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.15,
+    "computation_weight": 0.6,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "norm_dirichletEtaTerm_of_re_eq_one_half",
+    "informal_claim": "On the critical line s.re = 1/2, every alternating term dirichletEtaTerm s.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Writing tsum directly over conditionally convergent alternating terms in Lean.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Identify tsum dirichletEtaPairTerm with (1 - 2^(1 - s)) *."
+}

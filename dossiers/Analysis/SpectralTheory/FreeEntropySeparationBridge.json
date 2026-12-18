@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Analysis.SpectralTheory.FreeEntropySeparationBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "641b84882cf7921699be7edf18e04e05a45136c89b077fb487587c713d39841b",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure-kernel free-probability wrapper (scope=whole, E0, no physical dynamics) re-exporting as a 1-line term alias.",
+    "formal_envelope": "Proves existence of H : Type, complete complex inner product instances, M.",
+    "proof_engine": "Re-exports the upstream OAI.FiniteEntropySeparation witness theorem via exact and simp."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 wrapper (1 theorem, scope=whole, perm_sorry=False, E0 free probability, no physical."
+  },
+  "literature": {
+    "bib_keys": [
+      "Takesaki1970",
+      "OpenAIMath2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Takesaki1970",
+        "ref": "Ch. 1 & 3",
+        "role": "Establishes cyclic/separating vector representations and tracial Hilbert-algebra foundations for von Neumann algebras."
+      },
+      "direct_formalized_source": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "OAI.FiniteEntropySeparation",
+        "role": "Provides the mechanized Lean 4 construction of the tracial von Neumann algebra."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Stated at fixed universe H : Type over Mathlib VonNeumannAlgebra H, pairing.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 defines VonNeumannAlgebra H on.",
+      "physlib_physlean": "Not covered in PhysLean/HepLean.",
+      "coq_rocq": "No free probability or Voiculescu.",
+      "isabelle_afp": "Not formalized in Isabelle AFP.",
+      "other_lean": "Pure-kernel PhysProof bridge over OpenAIMath2026."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure mathematical free probability and tracial von Neumann algebra theory.",
+      "where_idealization_breaks": [
+        "Finite-N random matrix ensembles where microstate volumes are finite."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Voiculescu microstates entropy chi measures asymptotic matrix moment-approximation volume whereas non-microstates chiStar integrates conjugate.",
+    "paper_vs_kernel_trap": "Paper notation writes chi*(X) as an intrinsic functional of X alone, whereas the Lean statement.",
+    "key_equation_ascii": "exists (M, tau, X_1..X_n),  -inf < chi(X) <= chi*(X) - 1/2 < +inf",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "blind-lean-audit",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Tracial vector state tau on M",
+      "formal_binder": "(τ : OAI.FiniteEntropySeparation.TracialVector M)",
+      "what_breaks_if_dropped": "Note that tau : OAI.FiniteEntropySeparation.TracialVector M is an existentially quantified witness.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.3,
+    "information_weight": 0.5,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Analysis.SpectralTheory.FreeEntropySeparation.voiculescu_free_entropy_separation",
+    "informal_claim": "There exist a complex Hilbert space H : Type, a von Neumann.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Formulating separation as a concrete existential witness over Mathlib VonNeumannAlgebra.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Verify and bridge the n = 1 single-variable equality chi(X)."
+}

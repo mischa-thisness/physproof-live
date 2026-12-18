@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.DimensionalEmergence",
+  "fingerprints": {
+    "decl_sig_sha256": "ca1af99c336f1a9916672955a3cbacbf9c8b89c5e5ca1b4fe5db42ad978a4891",
+    "axiom_closure_sha256": "8041558d028e9f9af83124da489feb080ad1a53deb329bb153ae9fde7e4d481f",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines finite causal-set ball volume and discrete spectral-dimension formulas, proves elementary positivity and 2^Q.",
+    "formal_envelope": "Pure-kernel lemmas prove graphBallSize_pos (via x in its own ball), spectralDimension_zero, spectralDimension_of_constant.",
+    "proof_engine": "Finset cardinality rules and elementary real algebra."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Contains 3 custom placeholder axioms (SpontaneousDimensionalReductionHolds.placeholder, LawWithoutLawHolds.placeholder, BitCountDeterminesDimensionHolds.placeholder) over opaque Prop constants."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wheeler1990",
+      "Surya2019"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wheeler1990",
+        "ref": "p. 3-12",
+        "role": "Foundational pregeometry and emergent dimension from binary information"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Wheeler1990",
+        "ref": "Sec. 2-3",
+        "role": "It-from-bit participatory twenty-questions game and law-without-law thesis"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Defines finite causal-ball log ratios and a 1-step forward difference on arbitrary.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses standard Fintype.card boolean function.",
+      "physlib_physlean": "None",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Discrete finite causal-set balls, discrete-time return-probability sequences, and finite binary.",
+      "where_idealization_breaks": [
+        "Finite-difference spectralDimension at small t suffers lattice discretization artifacts."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pregeometric models probe effective dimension via causal-ball volume growth, random-walk return-probability decay, and binary.",
+    "paper_vs_kernel_trap": "spontaneous_dimensional_reduction, law_without_law, and bit_count_determines_dimension are opaque Prop placeholder axioms, while NegativeTwentyQuestions sets consistent to True.",
+    "key_equation_ascii": "|Fin Q -> Bool| = 2^Q  and  P(t+1) = P(t) ==> d_s(P, t) = 0",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "custom-axiom"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Constant return probability",
+      "formal_binder": "(hconst : ∀ t, P (t + 1) = P t)",
+      "what_breaks_if_dropped": "Without hconst : forall t, P (t + 1) = P.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.3,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.n20q_entropy_bound",
+    "informal_claim": "In any finite CausalSet, graphBallSize x r > 0 for r >.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "apply",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Elementary identities like card(Fin n -> Bool) = 2^n must.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "graphBallSize",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Connect discrete dimension definitions to the zero-axiom Myrheim-Meyer dimension estimator."
+}

@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.LatticeRectangle",
+  "fingerprints": {
+    "decl_sig_sha256": "4548788fe382c251bf209506d8084d61c5cc1c0167a31d9cc3ee66ae65159c14",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs periodic torus sites, oriented lattice walks, closed rectangular Wilson loops, and continuous non-abelian.",
+    "formal_envelope": "Proves shift commutativity, walk concatenation and reversal, rectangle closure, unreversed-walk failure, loopHolonomy.",
+    "proof_engine": "Inductive list-walk invariants, ZMod torus arithmetic, and matrix-product continuity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.LatticeRectangle.not_isWalk_unreversedRectangle"
+    ],
+    "audit_notes": "Pure kernel, zero sorry, zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2 & 5",
+        "role": "Defines rectangular Wilson loop holonomies on periodic Euclidean lattices"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "road-003 U4b(i)",
+        "role": "Constructs periodic torus walks, reverseWalk, and verified I x J rectangular holonomies"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Encodes coordinates in ZMod L without requiring distinct lattice axes or side.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses ZMod and List induction.",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "Geometric foundation for RectangleExpectation, HaarMomentDerivative."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite periodic hypercubic torus (ZMod L)^d with L >= 1.",
+      "where_idealization_breaks": [
+        "Periodic ZMod L wrapping identifies shifts of length L."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A rectangular Wilson loop parallel-transports a gauge frame outward along two lattice axes Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Flipping edge-orientation booleans alone does not reverse a walk in Lean because IsWalk checks sequential.",
+    "key_equation_ascii": "W_rect(x, mu, nu, I, J)[U] = prod_{(e, dir) in rectangleLoop} U_e^(+/-1)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "List-order reversal on return rectangle legs",
+      "formal_binder": "(h : IsWalk l a b)",
+      "what_breaks_if_dropped": "Without input walk adjacency or list-order reversal on flipped edges, return.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.LatticeRectangle.not_isWalk_unreversedRectangle",
+      "witness_module": "PhysProof.Physics.QFT.Constructive.LatticeRectangle"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.2,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "isWalk_reverseWalk",
+    "informal_claim": "Proves negating edge orientation booleans and reversing list order converts any valid.",
+    "key_tactic_idioms": [
+      "simp",
+      "have",
+      "cases",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Test geometric loop definitions against both a positive specialization (1x1.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove non-abelian surface-tiling factorization expressing I x J rectangular holonomy."
+}

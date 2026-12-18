@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.GUT.PatiSalamSpin10Construction",
+  "fingerprints": {
+    "decl_sig_sha256": "1cdd630ed4b82f46b325ff6f1f93e1c48c7b49286b56a5a1b88ed8af14640121",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs the continuous homomorphism from PatiSalamGroup into Clifford Spin(10), proving its kernel is signSubgroup.",
+    "formal_envelope": "Composes exteriorSpinLift and quaternionSpinLift through blockSpin 6 4, proving productSpin10.ker equals signSubgroup.",
+    "proof_engine": "Identifies central -1 Clifford elements across 6+4 orthogonal blocks."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel Clifford and topological group proof; constructs the faithful continuous embedding."
+  },
+  "literature": {
+    "bib_keys": [
+      "Mathlib4",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Mathlib4",
+        "ref": "CliffordAlgebra, TopologicalGroup, and QuotientGroup.ke",
+        "role": "Clifford Spin and topological quotient foundation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Orthogonal Spin block composition of exterior-square an",
+        "role": "Constructive Pati-Salam-to-Spin(10) map"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves exact Clifford-algebra sign cancellation (-1)_6 * (-1)_4 = +1 inside Spin(10).",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Extends Mathlib CliffordAlgebra Spin groups.",
+      "physlib_physlean": "First constructive Spin(10) quotient embedding.",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact compact Lie and Euclidean Clifford Spin(10) topological group homomorphisms.",
+      "where_idealization_breaks": [
+        "Euclidean compact Spin(10) gauge fiber only; distinct from Lorentzian."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Spin(6) and Spin(4) share central Clifford scalar -1 inside Spin(10), so simultaneous sign flips.",
+    "paper_vs_kernel_trap": "Textbooks embed the Pati-Salam quotient into Spin(10) by dimension counting, whereas Lean must explicitly verify.",
+    "key_equation_ascii": "ker(productSpin10 : SU(4)xSU(2)xSU(2) -> Spin(10)) = {1, (-I4, -I2, -I2)}",
+    "glossary_anchors": [
+      "mathlib4",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Simultaneous sign flip across all three Pati-Salam fact",
+      "formal_binder": "(p : PatiSalamGroup)",
+      "what_breaks_if_dropped": "Flipping only one SU(2) factor to -I2 yields a nontrivial Spin(4).",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.PatiSalamSpin10Construction.individual_weak_sign_controls",
+      "witness_module": "PhysProof.Physics.GUT.PatiSalamSpin10Construction"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.25,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.PatiSalamSpin10Construction.kernel_eq_signSubgroup",
+    "informal_claim": "Composing exteriorSpinLift and quaternionSpinLift with blockSpin 6 4 yields a continuous Spin(10).",
+    "key_tactic_idioms": [
+      "rw",
+      "exact",
+      "ext",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Constructs productSpin10 into Mathlib's actual Clifford Spin(10) and checks individual_weak_sign_controls.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Characterize the image of quotientSpin10 inside Spin(10) as the stabilizer."
+}

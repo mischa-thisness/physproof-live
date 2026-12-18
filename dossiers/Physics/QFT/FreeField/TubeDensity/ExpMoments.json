@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.TubeDensity.ExpMoments",
+  "fingerprints": {
+    "decl_sig_sha256": "9380e309b7f631731ead51bf3094c801bed5933296b5f5a6c55209bb3cf87701",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure real-analysis lemma proving that any continuous function on E3 with vanishing closed-ball exponential moments vanishes.",
+    "formal_envelope": "Holds for any continuous real function on three-dimensional Euclidean space and arbitrary ball radius.",
+    "proof_engine": "Uses density of real exponential linear combinations on compact closed balls."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel three-dimensional real-analysis moment-uniqueness lemma with one theorem at tiers E0 and B0, zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Haag1996"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Ch. IX",
+        "role": "Classical Stone-Weierstrass and Laplace-moment injectivity on compact Euclidean subsets."
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Ch. IX.1",
+        "role": "Uniqueness of compactly supported continuous functions from their Fourier-Laplace exponential moments."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formulates finite-ball two-sided real Laplace-moment injectivity directly on E3 without complex Fourier-Laplace contour continuation.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib Stone-Weierstrass / Bochner.",
+      "physlib_physlean": "absent",
+      "coq_rocq": "absent",
+      "isabelle_afp": "absent",
+      "other_lean": "absent"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Continuous real-valued functions integrated over compact Euclidean balls in R^3.",
+      "where_idealization_breaks": [
+        "Unbounded domains where exp(<a, x>) * h(x) ceases to be Lebesgue."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Testing a continuous three-dimensional profile against real exponential tilts across a closed ball uniquely forces its.",
+    "paper_vs_kernel_trap": "Paper arguments gloss over null sets and degenerate radii, whereas the kernel requires global continuity and concludes.",
+    "key_equation_ascii": "(forall a in R^3, int_{||x||<=R} exp(<a,x>) * h(x) dx = 0) => h = 0 on {||x|| < R}",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Continuity of target spatial profile",
+      "formal_binder": "(hc : Continuous h)",
+      "what_breaks_if_dropped": "Without continuity, h can be nonzero on a Lebesgue null set inside.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.25,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "eq_zero_of_exp_moments",
+    "informal_claim": "Any continuous function on E3 whose closed-ball integrals against all real exponential tilts vanish.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "intro",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Distinguish almost-everywhere vanishing from pointwise vanishing on open balls: require explicit continuity.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize eq_zero_of_exp_moments from E3 to arbitrary finite-dimensional real inner-product spaces for d-dimensional."
+}

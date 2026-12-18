@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationSpectrum",
+  "fingerprints": {
+    "decl_sig_sha256": "e322198e47f2c60964f636d9afb82c60043f951c184ce01ad8c3130449341d5e",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Lifts maximal L2 multiplication into UnboundedOperator, proving graph closedness and equating its spectrum.",
+    "formal_envelope": "Measurable complex symbols on L2, requiring SigmaFinite mu for exact essential-range spectrum.",
+    "proof_engine": "Bounded reciprocal mulL2 resolvents and finite-measure Weyl indicator packets."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure Lean kernel verification with zero sorrys, zero custom axioms, and eight."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Schmudgen2012"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sec. VIII.3",
+        "role": "Identification of multiplication operator spectrum with essential range"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Schmudgen2012",
+        "ref": "Ch. 2, Prop. 2.5 & Ex. 2.6",
+        "role": "Closedness and exact spectrum = essRange for unbounded L2 multipliers"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires SigmaFinite mu strictly for reverse inclusion essRange subset spectrum, whereas spectrum_subset.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has MeasureTheory.essRange, but lacks unbounded.",
+      "physlib_physlean": "No unbounded continuum spectral characterization",
+      "coq_rocq": "No unbounded L2 essential-range spectral.",
+      "isabelle_afp": "Bounded operator spectra only; no.",
+      "other_lean": "First Lean 4 proof equating."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Measurable complex multipliers on complex L2 over sigma-finite measure spaces.",
+      "where_idealization_breaks": [
+        "Purely atomic infinite-measure spaces fail the approximate-eigenfunction normalization needed."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "For diagonalized quantum observables, continuum spectral values arise wherever the symbol hovers near Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Paper proofs normalize raw sublevel indicators directly, whereas infinite measure forces intersecting with sigma-finite spanningSets.",
+    "key_equation_ascii": "sigma(M_phi) = essRange(phi, mu) = {z in C : forall eps > 0, mu({|phi - z| < eps}) > ",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Sigma-finiteness of the measure space",
+      "formal_binder": "[SigmaFinite μ]",
+      "what_breaks_if_dropped": "Without SigmaFinite mu, an infinite-measure atom contributes to essRange while admitting.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.2,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "unbdMulUO_spectrum",
+    "informal_claim": "On any sigma-finite measure space, the spectrum of the maximal L2 multiplication.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Do not reduce operator spectrum to point eigenvalues; continuum multipliers.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Transport unbdMulUO_spectrum across the Fourier-Plancherel equivalence via UnitaryConjugation to obtain."
+}

@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Foundations.Metatheory.SchmidhuberCompiled",
+  "fingerprints": {
+    "decl_sig_sha256": "94c85533964c422042a98fa177aed1bf4b4feaad9b9386b7272164d42aab48e2",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Audits 50 claims from Schmidhuber (2009) in discrete finite-alphabet information theory and Nat.Partrec computability.",
+    "formal_envelope": "Classifies all 50 SchmidhuberClaim tags via schmidhuber_claims_audit (4 provenInHouse, 1 correctedInHouse, 6.",
+    "proof_engine": "Combines Partrec diagonalization, Kraft-Shannon prefix bounds, telescoping Finset sums."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Metatheory.SchmidhuberCompiled.in_tree_K_not_computable_of_simulates"
+    ],
+    "audit_notes": "Pure kernel theorems verified by assert_no_sorry and assert_pure_kernel across all declarations (perm_sorry=False."
+  },
+  "literature": {
+    "bib_keys": [
+      "Schmidhuber2009",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Schmidhuber2009",
+        "ref": "Sec. 1-5, Compression progress, beauty, novelty, and da",
+        "role": "Primary algorithmic theory of curiosity and compression progress"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.Metatheory.SchmidhuberCompiled",
+        "role": "Compiled claim audit, Partrec unfindability proofs, and discrete curiosity corrections"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces informal continuous time-derivatives of bit counts and universal-prior prose with discrete.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Nat.Partrec computability; no compression-progress curiosity.",
+      "physlib_physlean": "none",
+      "coq_rocq": "InfoTheo source coding; no Schmidhuber.",
+      "isabelle_afp": "Source_Coding_Theorem and Kolmogorov_Complexity; no compression-progress.",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure E0 discrete information theory and Partrec computability formalizing compression-progress.",
+      "where_idealization_breaks": [
+        "Physical claims about Newtonian gravity, relativity, or brain storage."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models an algorithmic learner observing a discrete symbol stream whose step-t compression-progress reward Formalized and typechecked directly inside the Lean.",
+    "paper_vs_kernel_trap": "Differentiating a real-scaled integer bit-count curve s |-> c * (f s : Real) yields.",
+    "key_equation_ascii": "totalProgress(C, n) = sum_{t<n} marginalCost(C, t) + C(0,0) - C(n,n);  Hb(p) <= cross",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "assert-pure-kernel",
+      "epistemic-chronicle"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strict positivity of predictive distribution q in predi",
+      "formal_binder": "(hq : ∀ i, 0 < q.prob i)",
+      "what_breaks_if_dropped": "Dropping hq : forall i, 0 < q.prob i breaks.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.5,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "shortest_program_unfindable",
+    "informal_claim": "For every additive bit slack k, no computable function g : Nat.",
+    "key_tactic_idioms": [
+      "have",
+      "refine",
+      "rw",
+      "decide"
+    ],
+    "anti_goodhart_lesson": "Formalizing informal algorithmic-curiosity prose requires separating computable fuel-charged costs.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend prequential compression-progress bounds from finite hypothesis classes FinDist."
+}

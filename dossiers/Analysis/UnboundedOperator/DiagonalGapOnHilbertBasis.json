@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.DiagonalGapOnHilbertBasis",
+  "fingerprints": {
+    "decl_sig_sha256": "0194ec0e2d5997386a99785e25821a3d75fea439bdf8ebc06afa79abab75d266",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that a pointwise norm gap above zero on bounded diagonal entries persists across the full.",
+    "formal_envelope": "Covers mulLp and diagOnBasis over nonempty index types on complex inner-product spaces with HilbertBasis.",
+    "proof_engine": "Combines topological closedness of the gapped exterior set with closure-of-range characterization."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel topological spectral-gap closure lemma over nonempty index types with zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Conway1990"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. I, Ch. VII; Vol. II, discrete gapped spectra",
+        "role": "Stability of spectral gaps under closed spectral sets"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Conway1990",
+        "ref": "Ch. VII, Sec. 3, spectrum of diagonal operators",
+        "role": "Closure-of-range spectrum characterization used to propagate closed spectral exclusions"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formulates the gap set in C as {z = 0 or Delta <= ||z||}.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has IsClosed and Banach spectrum.",
+      "physlib_physlean": "None",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Uniformly bounded complex diagonal operators on arbitrary Hilbert bases with uniform nonzero.",
+      "where_idealization_breaks": [
+        "Thermodynamic-limit lattice Hamiltonians require uniform gap bounds across system size rather."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure topological closure lemma ensuring infinite-dimensional diagonal spectra cannot leak accumulation points into the punctured open.",
+    "paper_vs_kernel_trap": "Infinite diagonal spectra equal closure(range c), requiring an explicit IsClosed proof for isClosed_gap_set before closure_minimal excludes interior.",
+    "key_equation_ascii": "(forall i, c i = 0 or Delta <= ||c i||) ==> spectrum C (diagOnBasis b c) subset {0} U",
+    "glossary_anchors": [
+      "mathlib4",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Uniform lower norm bound Delta on nonzero entries",
+      "formal_binder": "(hgap : ∀ i, c i = 0 ∨ Δ ≤ ‖c i‖)",
+      "what_breaks_if_dropped": "Without hgap, any nonzero entry satisfying 0 < ||c i|| < Delta lies.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.25,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "diagOnBasis_spectral_gap",
+    "informal_claim": "Every spectral value z of diagOnBasis satisfies z = 0 or Delta <= ||z||.",
+    "key_tactic_idioms": [
+      "exact",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Infinite-dimensional spectral gap proofs must survive topological closure of the eigenvalue range.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Combine real-symbol self-adjointness and nonnegativity with diagOnBasis_spectral_gap to yield one-sided real mass-gap."
+}

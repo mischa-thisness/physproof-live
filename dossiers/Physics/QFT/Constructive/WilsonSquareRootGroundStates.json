@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonSquareRootGroundStates",
+  "fingerprints": {
+    "decl_sig_sha256": "d1471d3564a1ba872a955d5b831d203b0e84659e3420a2f5b84af8804a102c58",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Transfers unique positive L2 ground states and uniform spectral gaps to C*-algebraic.",
+    "formal_envelope": "Holds for positive Hilbert operators having simple norm-attaining eigenvectors.",
+    "proof_engine": "Combines C*-algebraic continuous functional calculus square-root identities."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.WilsonSquareRootGroundStates.diag_sqrt_gap_sharp",
+      "PhysProof.WilsonSquareRootGroundStates.not_sqrt_complexGroundState_without_nonneg",
+      "PhysProof.WilsonSquareRootGroundStates.not_sqrt_gap_delta"
+    ],
+    "audit_notes": "Pure-kernel C*-functional-calculus spectral transfer module verified with zero axioms, zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2, physical transfer matrix T^(1/2) from link-refl",
+        "role": "Defines the physical single-step lattice gauge transfer matrix via the positive operator."
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, continuous functional calculus and positive op",
+        "role": "Transfers top simple eigenvectors and orthogonal subspace norm bounds from a positive."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Pairs explicit operator positivity against Mathlib CFC.sqrt zero-collapse and proves.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Supplies CFC.sqrt on C*-algebras without.",
+      "physlib_physlean": "No functional-analytic transfer matrix or.",
+      "coq_rocq": "No C*-functional-calculus square-root spectral-gap transfer.",
+      "isabelle_afp": "Bounded operator libraries exist without.",
+      "other_lean": "First Lean 4 synthesis of."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Complex Hilbert spaces and finite-volume L2 spatial-slice configuration.",
+      "where_idealization_breaks": [
+        "Finite-volume Jentzsch spectral gap sqrt(delta) < sqrt(||T||)."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Reflection positivity certifies a positive two-step transfer operator whose operator square root Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Mathlib defines CFC.sqrt to return zero whenever operator positivity fails, so omitting 0 Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "T >= 0, ||T w|| <= delta ||w|| (w perp v0)  ==>  ||(CFC.sqrt T) w|| <= sqrt(delta) ||",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "gate0-anti-goodhart",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "C*-algebraic positivity of the two-step transfer operat",
+      "formal_binder": "(hT : 0 ≤ T)",
+      "what_breaks_if_dropped": "When 0 <= T fails, CFC.sqrt T collapses identically.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.WilsonSquareRootGroundStates.sqrt_eq_zero_of_not_nonneg",
+      "witness_module": "PhysProof.Physics.QFT.Constructive.WilsonSquareRootGroundStates"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.2,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "sqrt_groundState_of_groundState",
+    "informal_claim": "If positive T has simple norm-attaining eigenvector v and orthogonal.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "norm_num",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Mathlib's CFC.sqrt silently returns 0 whenever 0 <=.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Bridge the single-step operator gap of sqrtTemporalTransfer."
+}

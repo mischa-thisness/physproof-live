@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.Complexity.CookLevin.VerifierAssembly",
+  "fingerprints": {
+    "decl_sig_sha256": "926decc9eb845c71d53311840d9856e7d92537a66ab8a38c0a9b2724b60a9dd6",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure computational complexity formalization without physical dynamics compiling any Complexity.InNP verifier into an exact-length.",
+    "formal_envelope": "Constructs lengthProgram and computation (TM2ComputableInPolyTime pairBits (fun b => [b]) (checkedVerifier p.",
+    "proof_engine": "Composes PolyProgram machines and FiniteAlphabetBridge via simp and exact."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical NP-verifier normalization proof with zero sorrys and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Cook1971",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Cook1971",
+        "ref": "Thm. 1",
+        "role": "Normalization of NP witnesses to exact polynomial length"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CookLevin.VerifierAssembly",
+        "role": "Assembly of exact-length finite-alphabet framed NP verifier"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Bridges exact-length concatenated witnesses (w.length = p.eval x.length on V (x ++.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Bridges general Mathlib FinTM2 NP.",
+      "physlib_physlean": "No NP verifier normalization formalization",
+      "coq_rocq": "Parallels Coq Undecidability Library fixed-certificate.",
+      "isabelle_afp": "Parallels Isabelle AFP Cook_Levin exact-length.",
+      "other_lean": "Pairs with ReverseVerifier to prove."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact polynomial-time equivalence between variable-certificate TM2 NP and fixed-length framed.",
+      "where_idealization_breaks": [
+        "Exact padding to worst-case p(|x|) wastes tape bandwidth."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Given a pairBits-encoded (x, w) tape frame, sequential context-preserving TM2 closures first evaluate p(|x|).",
+    "paper_vs_kernel_trap": "Pure discrete NP-verifier compilation without physical dynamics: Complexity.InNP quantifies over exact-length witnesses (w.length = p.eval.",
+    "key_equation_ascii": "checkedVerifier p V (x, w) = (|w| == p(|x|)) && V(pair(x, w))",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "decide",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Certificate length mismatch against polynomial bound",
+      "formal_binder": "(h : w.length ≠ p.eval x.length)",
+      "what_breaks_if_dropped": "If h : w.length != p.eval x.length is dropped from rejects_wrong_length.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.CookLevin.VerifierAssembly.rejects_wrong_length",
+      "witness_module": "PhysProof.Foundations.Complexity.CookLevin.VerifierAssembly"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.8,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CookLevin.VerifierAssembly.original_inNP_to_framed",
+    "informal_claim": "Every decision problem L satisfying Complexity.InNP L also satisfies CookLevin.InNP (fun x.",
+    "key_tactic_idioms": [
+      "simp",
+      "exact",
+      "decide",
+      "congr"
+    ],
+    "anti_goodhart_lesson": "Proving rejects_wrong_length alongside original_inNP_to_framed prevents lax <= length checks.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Quantify exact polynomial degree overhead introduced by checkLength conjunction during."
+}

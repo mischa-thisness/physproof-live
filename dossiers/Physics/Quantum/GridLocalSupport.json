@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.GridLocalSupport",
+  "fingerprints": {
+    "decl_sig_sha256": "52add8e1f69dabb5d673e62f4eed0eb69e420d06d0a2065d70885ea39a496638",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Tracks spatial operator support on finite qudit grids under region enlargement, products, and local unitary conjugation.",
+    "formal_envelope": "Proves support monotonicity, union closure under products and unitary conjugation, operator-norm invariance, and disjoint-support.",
+    "proof_engine": "Extends smaller-region matrices by identity via liftWithin and cancels disjoint unitaries algebraically."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel finite-lattice support algebra (0 sorry, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. III.1",
+        "role": "Isotony and microcausality of disjoint local observable algebras"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "GridLocalSupport",
+        "role": "Support closure under lattice region enlargement and unitary conjugation"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formalizes exact discrete support enlargement via liftWithin over dependent Finset inclusions.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "General Commute and unitaryGroup lemmas.",
+      "physlib_physlean": "Absent",
+      "coq_rocq": "Absent",
+      "isabelle_afp": "Absent",
+      "other_lean": "Absent"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite qudit lattice operators conjugated by exact finite-support unitaries.",
+      "where_idealization_breaks": [
+        "Continuous-time evolution under connected interactions generating exponential Lieb-Robinson tails"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Conjugating a local Hamiltonian term by a unitary gate spreads its spatial support at most.",
+    "paper_vs_kernel_trap": "Informal proofs embed smaller-region matrices into larger regions implicitly, whereas the kernel requires explicit restriction and liftWithin.",
+    "key_equation_ascii": "Disjoint S T -> conjugateHamiltonian U_T H_S = H_S",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Disjointness of operator and unitary supports",
+      "formal_binder": "(hST : Disjoint S T)",
+      "what_breaks_if_dropped": "Overlapping supports allow noncommutation between U and H, altering conjugateHamiltonian and expanding support.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.2,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "conjugateHamiltonian_eq_of_disjoint",
+    "informal_claim": "Conjugating an operator supported on S by a unitary supported on a disjoint region.",
+    "key_tactic_idioms": [
+      "exact",
+      "obtain",
+      "have",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Prove support bounds directly on global operators rather than axiomatizing a syntactic.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend exact finite-support unitary conjugation to approximate quasi-local dressed operators with exponential."
+}

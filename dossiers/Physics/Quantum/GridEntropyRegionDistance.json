@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.GridEntropyRegionDistance",
+  "fingerprints": {
+    "decl_sig_sha256": "4014dbe629d6e254de9f33e40bb081abc0df3262252a2280ef5de3f8824990d2",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Establishes a symmetric-difference entropy pseudometric across finite grid regions for one normalized pure state, without physical.",
+    "formal_envelope": "For normalized pure grid states, proves region-entropy posimodularity, symmetric-difference perturbation bounds, volume bounds.",
+    "proof_engine": "Combines region submodularity, pure-state complement duality, and Finset identities."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel proof with zero sorry and zero custom axioms, relying strictly on finite-grid."
+  },
+  "literature": {
+    "bib_keys": [
+      "LiebRuskai1973",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LiebRuskai1973",
+        "ref": "Sec. II",
+        "role": "Araki-Lieb and strong-subadditivity inequalities for subsystem entropies"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "GridEntropyRegionDistance",
+        "role": "Symmetric-difference entropy pseudometric and posimodularity on finite grids"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Derives posimodularity directly on finite subregions of a normalized global pure lattice ket rather.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Finset symmDiff algebra present; no.",
+      "physlib_physlean": "Absent",
+      "coq_rocq": "No quantum region-entropy pseudometric",
+      "isabelle_afp": "No lattice posimodularity or region.",
+      "other_lean": "Builds symmetric-difference pseudometric atop TauCeti."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact region-entropy pseudometric for globally pure normalized states on finite qudit grids.",
+      "where_idealization_breaks": [
+        "Globally mixed thermal states where posimodularity fails without ancilla purification"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Deforming one finite lattice region into another shifts entanglement entropy by at most the entropy.",
+    "paper_vs_kernel_trap": "Region-entropy posimodularity relies on pure-state complement symmetry and fails for general mixed global states unless auxiliary purification.",
+    "key_equation_ascii": "|S(A) - S(B)| <= S(A symmDiff B) <= |A symmDiff B| * log(q)",
+    "glossary_anchors": [
+      "holographic-entropy",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Normalized global pure ket",
+      "formal_binder": "(hΩ : ‖Ω‖ = 1)",
+      "what_breaks_if_dropped": "Without a normalized global pure vector, reduced MStates lose unit trace and complementary-region.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.15,
+    "information_weight": 0.55,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.GridQuantumState.abs_vonNeumannEntropy_sub_le_symmDiff",
+    "informal_claim": "For a normalized pure grid state, |S(A) - S(B)| is bounded by S(A symmDiff.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Prove posimodularity and triangle inequalities for arbitrary overlapping Finsets without assuming nested.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Characterize equality saturation S(A symmDiff B) = 0 in terms of decoupled."
+}

@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Geometry.Riemannian.HodgeStar",
+  "fingerprints": {
+    "decl_sig_sha256": "e090f9d879f02bb0fecfa5e8e30e26e07da27005b6e3f67c14b1d140408a20e0",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs a pointwise Euclidean Hodge star linear map on the exterior algebra of an n-dimensional real.",
+    "formal_envelope": "Pure-kernel linear-algebraic theorems over a finite-dimensional positive-definite real InnerProductSpace V with Module.finrank R V.",
+    "proof_engine": "Finset shuffle-inversion parity arithmetic and orthonormal ExteriorAlgebra bases."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "100% pure kernel (0 custom axioms, 0 sorry; assert_no_sorry verified on all 6 public."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Vol. I",
+        "role": "Riemannian exterior algebra duality foundations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Appendix / Exterior Algebra & Riemannian Metrics",
+        "role": "Algebraic Hodge star operator and graded involution sign (-1)^(k(n-k))"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formalizes only the pointwise algebraic Hodge star over a positive-definite real InnerProductSpace using.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Builds on Mathlib4 LinearAlgebra.ExteriorAlgebra and.",
+      "physlib_physlean": "Lorentz tensor index contractions exist.",
+      "coq_rocq": "Exterior algebra duals exist in.",
+      "isabelle_afp": "None in standard HOL-Analysis exterior.",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pointwise exterior algebras over finite-dimensional positive-definite real Euclidean inner-product spaces.",
+      "where_idealization_breaks": [
+        "Lorentzian Minkowski signature introduces an extra minus sign (-1)^(1 + k*(n-k))."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In an n-dimensional Euclidean space, the Hodge star maps each oriented k-dimensional coordinate blade to its.",
+    "paper_vs_kernel_trap": "Four kernel subtleties distinguish this module from textbook Riemannian Hodge theory: (1) (_vol : ExteriorAlgebra R V).",
+    "key_equation_ascii": "*(* e_S) = (-1)^(k * (n - k)) * e_S  (Euclidean),  *(* e_{2-form, 4D}) = +e_{2-form, ",
+    "glossary_anchors": [
+      "mathlib4",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Two-form degree k = 2 in four dimensions",
+      "formal_binder": "(hS : S.card = 2)",
+      "what_breaks_if_dropped": "Dropping (hS : S.card = 2) in 4D (n = 4) fails hodgeStar_squared_2forms_4d.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.hodgeStar_hodgeStar",
+      "witness_module": "PhysProof.Geometry.Riemannian.HodgeStar"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.2,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.hodgeStar_hodgeStar",
+    "informal_claim": "On an n-dimensional real inner-product space V (Module.finrank R V = n), applying hodgeStar.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Check metric signature signs carefully: Euclidean InnerProductSpace gives ** = +1.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend hodgeStar to indefinite quadratic forms via Clifford/metric signature factor (-1)^s so."
+}

@@ -1,0 +1,138 @@
+{
+  "module": "PhysProof.NumberTheory.Pi.PiExponentBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "bf6c5a2da25f142a60b8122d34096f4bb7a29f8df4ce79d4ce2fffcd8ddfd27e",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "4168aa2df2056e49b51ea2b30380c74bee34f2e1de9693d6a2f8562f29db5938"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure number-theory bridge (no physical dynamics) re-exporting mu(pi) = 2 and Flint-Hills summability from vendored openai/math Result 017.",
+    "formal_envelope": "Re-exports mu(pi) = 2 and Flint-Hills summability from vendored OAI.PiExponent, and proves HasEffectiveIrrationalityBound Real.pi (2 +.",
+    "proof_engine": "Converts eventual q^(-nu) lower bounds into effective global constants C > 0, sums dyadic."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "CC0-1.0 pure-kernel bridge module (assert_pure_kernel and assert_no_sorry on all 15 theorems; PP-0170..PP-0172; scope=whole; zero sorrys; zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Alekseyev2011",
+      "OpenAIMath2026",
+      "ZeilbergerZudilin2020",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Alekseyev2011",
+        "ref": "On convergence of the Flint Hills series (arXiv:1104.51",
+        "role": "Reduces convergence of sum 1 / (n^3 * sin(n)^2) to proving mu(pi)."
+      },
+      "direct_formalized_source": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "openai/math Result 017, Irrationality Exponent of Pi Eq",
+        "role": "Supplies the vendored OAI.PiExponent theorem pi_irrationalityExponent_eq_two bridged into PhysProof's diophantine APIs."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Re-exports Alekseyev's Flint-Hills convergence already proved in vendored OAI.PiExponent, discharges conditional HasEffectiveIrrationalityBound premises in BorelNormality.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Upstream Mathlib4 contains Irrational Real.pi but neither mu(pi) = 2 nor Flint-Hills convergence.",
+      "physlib_physlean": "No overlap; pure diophantine approximation and analytic series convergence.",
+      "coq_rocq": "No formalization of mu(pi) = 2 or Flint-Hills series convergence exists.",
+      "isabelle_afp": "Isabelle AFP formalizes irrationality and transcendence of pi without finite irrationality measure.",
+      "other_lean": "Bridges the vendored Lean v4.36.0 port of openai/math Result 017 into PhysProof's discrepancy, Flint-Hills."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure diophantine approximation and uniform-distribution theorems over R unconditionally valid for Real.pi.",
+      "where_idealization_breaks": [
+        "The constant C(eps) > 0 in pi_hasEffectiveIrrationalityBound depends nonconstructively on the eventual threshold."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "How closely rational fractions p/q can approximate pi controls small-divisor resonances in sin(n) and rotational orbits {n *.",
+    "paper_vs_kernel_trap": "Asymptotic mu(pi) = 2 holds only for q >= Q(eps) (patched for 1 <= q < Q via OAI.PiExponent.uniform_pi_distance_of_eventual_lower_bound).",
+    "key_equation_ascii": "mu(pi) = 2; Summable (fun n => 1 / ((n + 1)^3 * sin(n + 1)^2)); D_N({n * pi}) = O(N^(",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "pi-normality",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly positive exponent slack epsilon > 0 above mu(p",
+      "formal_binder": "(hε : 0 < ε)",
+      "what_breaks_if_dropped": "At eps = 0, both OAI.PiExponent.pi_eventual_lower_bound and HasEffectiveIrrationalityBound fail their strict 2 < 2 +.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.5,
+    "information_weight": 0.4,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "number-theory-zeta",
+    "cross_pillar_bridges": [
+      {
+        "target_module": "PhysProof.NumberTheory.Pi.BorelNormality",
+        "mechanism": "Discharges HasEffectiveIrrationalityBound in BorelNormality to prove optimal power-law discrepancy decay for {n * pi}."
+      }
+    ]
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.NumberTheory.Pi.pi_irrationality_measure_exact",
+    "informal_claim": "Re-exports mu(pi) = 2 and Flint-Hills series convergence sum_{n >= 1} 1 / (n^3 * sin(n)^2).",
+    "key_tactic_idioms": [
+      "eventual-to-global finit",
+      "dyadic minimum-spacing r",
+      "positivity with rpow exp"
+    ],
+    "anti_goodhart_lesson": "Defining irrationality measure without the strict positivity guard 0 < |alpha - r|.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": "pi",
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.NumberTheory.Pi.pi_irrationality_measure_exact",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Extract an explicit computable threshold Q(1) for exponent nu = 3 so pi_totalBaseDigit_unconditional can."
+}

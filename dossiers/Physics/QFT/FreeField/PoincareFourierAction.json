@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.PoincareFourierAction",
+  "fingerprints": {
+    "decl_sig_sha256": "9ceea260afb9588d1cb7d6cb10b2d4e745ec84a30c13f73e1c6215f29a6c29e4",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Computes the Euclidean inverse Fourier transform of Poincare-transformed 4D Schwartz test functions.",
+    "formal_envelope": "Proves fourierInv_comp_inverse_affine, fourierInv_poincareActTestFn, volume preservation of lorentzEuclidean, and rationalBoost_transpose_ne_inverse.",
+    "proof_engine": "Applies Lebesgue measure-preserving change of variables and identifies."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 module (0 custom axioms, 0 sorrys)."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Haag1996"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sec. IX.1 & IX.8",
+        "role": "Fourier transform intertwining under affine measure-preserving maps and Lorentz transformations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. II.1",
+        "role": "Momentum-space translation phases and Lorentz action on smeared test functions"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Uses Mathlib Euclidean inner-product inverse Fourier conventions with two-pi phase.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has vector-space Fourier integrals; lacks.",
+      "physlib_physlean": "Has algebraic Lorentz matrices without.",
+      "coq_rocq": "No 4D Lorentz-covariant Fourier transform.",
+      "isabelle_afp": "No Poincare group Fourier action.",
+      "other_lean": "First Lean 4 proof linking."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact harmonic-analysis identity on flat 4D Minkowski Schwartz.",
+      "where_idealization_breaks": [
+        "Non-unimodular scale or conformal transformations introduce Jacobian."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Shifting a spacetime wavepacket multiplies each momentum mode by a plane-wave phase Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Relativistic textbooks define Fourier integrals with the Minkowski pairing, whereas Mathlib Euclidean Fourier Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "F_inv (g . f) p = exp(2*pi*i * <a, p>) * F_inv f (Lambda^T p)",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Lebesgue volume preservation",
+      "formal_binder": "(hA : MeasurePreserving A volume volume)",
+      "what_breaks_if_dropped": "A non-volume-preserving linear equivalence introduces a nontrivial Jacobian factor.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.2,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "fourierInv_comp_inverse_affine",
+    "informal_claim": "For any volume-preserving equivalence A, inverse affine pullback maps.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "have",
+      "norm_num"
+    ],
+    "anti_goodhart_lesson": "Explicitly proving rationalBoost_transpose_ne_inverse and quarter_period_phase rules out silent.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Intertwine the transpose-Lorentz Euclidean Fourier action."
+}

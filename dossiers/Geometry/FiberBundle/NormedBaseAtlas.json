@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.NormedBaseAtlas",
+  "fingerprints": {
+    "decl_sig_sha256": "0141c4e120d89711218549751b256df8504b5e3da544ccc822f65ce1338e4345",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "This mathematical module proves path-reversal unitary transport, inhomogeneous frame transitions, and multi-chart horizontal lifts.",
+    "formal_envelope": "Over any real normed space and complete star-algebra, covered C1 interval paths.",
+    "proof_engine": "Lebesgue-subdivision itinerary gluing over open-chart overlaps, validated by an inhabited."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.UnitaryBundleLift.FourDimAtlasExample.no_single_chart"
+    ],
+    "audit_notes": "This pure-kernel formalization uses zero sorrys or custom axioms, covering open-chart atlases."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "Nakahara2003"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Ch. II, Sec. 1 & 3",
+        "role": "Local chart connection forms and invertible parallel transport equivalences"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Nakahara2003",
+        "ref": "Ch. 9, Sec. 9.2-9.3",
+        "role": "Inhomogeneous overlap transformation gluing chartwise horizontal lifts"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The formalization replaces curved manifold Lie bundles with open-chart atlases over real.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 has smooth bundles and.",
+      "physlib_physlean": "PhysLean lacks multi-chart normed-space connection.",
+      "coq_rocq": "No multi-chart unitary star-algebra connection.",
+      "isabelle_afp": "AFP lacks multi-chart non-Abelian connection.",
+      "other_lean": "Core multi-chart NormedTransportAtlas foundation powering."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure mathematical kinematics for C1 interval paths covered by open.",
+      "where_idealization_breaks": [
+        "Incomplete pre-Hilbert algebras where Picard iterates fail to converge"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Transporting a fiber element across overlapping gauge charts and retracing the reversed path restores.",
+    "paper_vs_kernel_trap": "Transforming overlap connection forms by pure conjugation omits the inhomogeneous fderiv term required by OpenBaseFrameChange.",
+    "key_equation_ascii": "transport(reverse(gamma), transport(gamma, z)) = z",
+    "glossary_anchors": [
+      "gate0-anti-goodhart",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Open-chart domain containment of base path",
+      "formal_binder": "(h : P.Contains γ)",
+      "what_breaks_if_dropped": "Without single-chart containment, OpenBaseConnection.transport cannot lift paths exiting the chart domain.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.3,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "transport_reverse_transport",
+    "informal_claim": "Over a real normed space and complete star-algebra, transport along a reversed.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "simp",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Single-chart or pure-conjugation toy models hide gauge seam bugs; FourDimAtlasExample.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend finite Itinerary transport gluing from unitary matrix fibers."
+}

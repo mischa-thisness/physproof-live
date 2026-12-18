@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastQuantumApproximation",
+  "fingerprints": {
+    "decl_sig_sha256": "524ab7244ecefb71f5384acbe21c292173eabe1700c35b867e44077c9a25ae22",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves a dimension-free quantum square-root Pinsker bound controlling trace distance.",
+    "formal_envelope": "Proves sqrt_distance_le_relative_inner, helstromSign_attains, and quantum_approximation on finite noncommuting MState blocks.",
+    "proof_engine": "Two-basis spectral Hellinger bound, Hilbert-Schmidt Cauchy-Schwarz on matrix."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.QuantumDarwinism.SpectrumBroadcastQuantumApproximation.spectral_tv_counterexample"
+    ],
+    "audit_notes": "CC0-1.0, 0 sorrys, pure-kernel (3 standard axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "NielsenChuang2010",
+      "HorodeckiKorbiczHorodecki2015"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "NielsenChuang2010",
+        "ref": "Ch. 9.2 & Ch. 11.3 (Helstrom trace distance and quantum",
+        "role": "Helstrom projector attainment and relative-entropy metric bounds."
+      },
+      "direct_formalized_source": {
+        "bib_key": "HorodeckiKorbiczHorodecki2015",
+        "ref": "Phys. Rev. A 91, 032122 (2015)",
+        "role": "Dimension-independent trace-distance proximity to quantum marginal-product SBS reference states."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Trades the optimal one-half CPTP quantum Pinsker constant.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses EuclideanSpace Cauchy-Schwarz; Hermitian matrix.",
+      "physlib_physlean": "No quantum relative-entropy trace-distance inequalities.",
+      "coq_rocq": "No quantum Pinsker or Hellinger.",
+      "isabelle_afp": "No noncommutative quantum Pinsker bound.",
+      "other_lean": "Clean-room spectral Hellinger proof of."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional noncommuting classical-quantum tripartite states with orthogonal active.",
+      "where_idealization_breaks": [
+        "Non-orthogonal overlapping fragment supports where local Naimark."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Even when environment states fail to commute, small quantum conditional correlation forces Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Textbook proofs invoke quantum Pinsker via CPTP monotonicity of Umegaki relative entropy Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "TrDistance(cq(p, tau), cq(p, quantumProdRef(tau))) <= sqrt(quantumCondCorr(p, tau))",
+    "glossary_anchors": [
+      "quantum-darwinism",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Kernel inclusion (quantum support dominance) of referen",
+      "formal_binder": "(hs : σ.M.ker ≤ ρ.M.ker)",
+      "what_breaks_if_dropped": "Matrix logarithm vanishes on zero eigenvalues, making the relative-entropy.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.15,
+    "information_weight": 0.55,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "quantum_approximation",
+    "informal_claim": "Proves a dimension-free quantum square-root Pinsker bound controlling trace distance.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "norm_num",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Matrix logarithm conventions on zero eigenvalues silently falsify.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Sharpen the prefactor in quantum_approximation from 1."
+}

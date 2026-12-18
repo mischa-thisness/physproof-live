@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Analysis.Hermitian.FiniteGapMesh",
+  "fingerprints": {
+    "decl_sig_sha256": "4f7dfa0eaf1b550eed34f978c6cf371f1dc111be15a93825186a03a9739eb42d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Certifies a strict lowest eigenvalue gap for entry-bounded Gaussian-integer Hermitian matrices via an explicit.",
+    "formal_envelope": "Hermitian Gaussian-integer matrices of dimension at least two with explicit entry norm.",
+    "proof_engine": "Root-separation bounds from tensor differences combined with polynomial-avoidance pigeonhole counting."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel proof with zero sorrys and zero custom axioms, verified."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bhatia1997",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bhatia1997",
+        "ref": "Ch. III & Ch. VI",
+        "role": "Hermitian eigenvalue bounds and algebraic separation of matrix spectra"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Analysis.Hermitian.FiniteGapMesh",
+        "role": "Explicit rational mesh avoiding minor roots to witness finite Hermitian bottom gaps"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts to Gaussian-integer entries of bounded norm and dimension at least two.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "No certified rational mesh or.",
+      "physlib_physlean": "Not formalized",
+      "coq_rocq": "Real root isolation exists; Hermitian.",
+      "isabelle_afp": "Algebraic number root separation exists.",
+      "other_lean": "Unique to PhysProof spectral decision."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for fixed-dimension Gaussian-integer or bounded algebraic complex Hermitian matrices.",
+      "where_idealization_breaks": [
+        "Thermodynamic-limit spectral gap becomes undecidable as lattice size grows."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "At fixed finite matrix dimension, bounded Gaussian-integer entries enforce a minimum nonzero eigenvalue gap.",
+    "paper_vs_kernel_trap": "Jacobi sign counting requires nonzero principal minors, so the mesh denominator must simultaneously separate eigenvalues.",
+    "key_equation_ascii": "lambda_min < lambda_next <-> exists t in Mesh(n,B), minors(A,t) != 0 & count(A,t) = 1",
+    "glossary_anchors": [
+      "omega",
+      "computability-bb-ck"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Interval width exceeding degree-over-denominator thresh",
+      "formal_binder": "(hwidth : (D + 2 : ℝ) < (q : ℝ) * (b - a))",
+      "what_breaks_if_dropped": "Without the interval width bound, every rational grid point inside.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.55,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FiniteGapMesh.bottom_gap_iff_exists_good_mesh",
+    "informal_claim": "Bounded Gaussian-integer Hermitian matrices have a strict bottom gap iff a mesh.",
+    "key_tactic_idioms": [
+      "have",
+      "omega",
+      "rw",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Simultaneously requiring nonvanishing bad-polynomial evaluation and exact count one prevents.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "exists_grid_point_avoiding_polynomial",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Package the finite rational mesh search into a kernel-executable boolean."
+}

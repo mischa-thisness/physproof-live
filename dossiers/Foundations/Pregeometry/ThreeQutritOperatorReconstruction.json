@@ -1,0 +1,134 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.ThreeQutritOperatorReconstruction",
+  "fingerprints": {
+    "decl_sig_sha256": "3bbece6f2da6b2ba18816ab4bb85e26e097be22f61b7a323f4fd7c2c18675b7b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs three two-qutrit boundary star-algebra representations of 3x3 bulk qutrit operators on the 27-dimensional.",
+    "formal_envelope": "Pure-kernel 27x27 matrix theorems prove code-subspace intertwining (reconstruct k A * encoder.",
+    "proof_engine": "Reversible joint decoders, conjugate-transpose matrix identities, and norm_num."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ThreeQutritOperatorReconstruction.no_single_logicalX"
+    ],
+    "audit_notes": "100% pure kernel (0 custom axioms, 0 sorry); pairwise distinctness across k."
+  },
+  "literature": {
+    "bib_keys": [
+      "Almheiri2019Islands",
+      "Pastawski2015",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Almheiri2019Islands",
+        "ref": "Sec. 1 (entanglement-wedge reconstruction)",
+        "role": "Subregion duality and bulk operator reconstruction on overlapping boundary wedges"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Pastawski2015",
+        "ref": "Sec. 2.1, Eq. (2.7)-(2.9)",
+        "role": "Three-qutrit holographic toy model of Almheiri-Dong-Harlow bulk operator reconstruction"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formalizes Almheiri-Dong-Harlow / Pastawski et al. (2015) Sec.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Matrix.conjTranspose and ZMod 3.",
+      "physlib_physlean": "No AdS/CFT bulk operator reconstruction.",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact code-subspace operator algebra reconstruction on the 27-dimensional 3-qutrit boundary.",
+      "where_idealization_breaks": [
+        "Approximate holographic codes with gravitational 1/N tails require Petz-map."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In holographic quantum error correction, a nontrivial bulk logical observable such as logicalZ admits.",
+    "paper_vs_kernel_trap": "Physics expositions often equate reconstructed operators across overlapping wedges on the code subspace Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "reconstruct_k(A) * V = V * A  (k in {0,1,2}),  V^H * liftSingle_k(B) * V = (Tr(B)/3) ",
+    "glossary_anchors": [
+      "holographic-entropy",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Hermiticity of bulk logical observable A",
+      "formal_binder": "(hA : A.IsHermitian)",
+      "what_breaks_if_dropped": "In reconstruct_hermitian, dropping (hA : A.IsHermitian) invalidates (reconstruct k A).IsHermitian: because.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.4,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ThreeQutritOperatorReconstruction.reconstruct_encoder",
+    "informal_claim": "For every two-qutrit boundary pair index k : Fin 3 and every.",
+    "key_tactic_idioms": [
+      "simp",
+      "have",
+      "rw",
+      "norm_num"
+    ],
+    "anti_goodhart_lesson": "Verify both on-code equivalence (reconstruct_encoder) and off-code distinctness (off_code_diagonal_control) plus.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "jointDecoder",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Generalize exact reversible-decoder operator pushing to multi-layer HaPPY tensor trees."
+}

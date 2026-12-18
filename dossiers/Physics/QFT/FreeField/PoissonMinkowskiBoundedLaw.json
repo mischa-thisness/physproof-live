@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiBoundedLaw",
+  "fingerprints": {
+    "decl_sig_sha256": "1c2c9f47d84084291cd2c0447bef1cffc3cd345141efd04964ca20f7dcdbf02e",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves in the pure kernel that the radially glued Minkowski counting measure induces independent.",
+    "formal_envelope": "Establishes bounded_count_law with rate rho times region volume, expected_bounded_count, bounded_counts_iIndepFun, and positive.",
+    "proof_engine": "Truncates bounded regions to finitely many radial shells and factors."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified pure-kernel probability module under CC0 with zero custom axioms, zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. I & II",
+        "role": "Bounded Minkowski spacetime regions and local kinematic structure"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "QFT.FreeField.PoissonMinkowskiBoundedLaw",
+        "role": "Radial-shell characteristic-function proof of joint bounded Minkowski Poisson laws"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Constructs the infinite-volume R^4 Poisson process constructively by gluing radial shells.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has scalar poissonMeasure and iIndepFun.",
+      "physlib_physlean": "No spatial Poisson point-process or.",
+      "coq_rocq": "No 4D spatial Poisson point.",
+      "isabelle_afp": "Has general measure-theoretic probability without.",
+      "other_lean": "First pure-kernel 4D homogeneous Poisson."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact measure-theoretic joint Poisson distribution on bounded measurable subsets.",
+      "where_idealization_breaks": [
+        "Unbounded regions such as full lightcones have infinite 4-volume."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Sprinkling random events at uniform spacetime density produces Poisson-distributed counts inside every bounded measurable.",
+    "paper_vs_kernel_trap": "Physics papers invoke uniform infinite-volume Poisson sprinklings axiomatically, whereas unnormalizable Lebesgue measure requires gluing radial.",
+    "key_equation_ascii": "Law(N(A)) = Poisson(rho * vol(A)),  Disjoint(A_i, A_j) => iIndepFun N(A_i)",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Boundedness of spacetime region",
+      "formal_binder": "(hb : Bornology.IsBounded A)",
+      "what_breaks_if_dropped": "Unbounded measurable sets intersect infinitely many radial shells, breaking finite shell.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.2,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "bounded_counts_iIndepFun",
+    "informal_claim": "Point counts of the four-dimensional Minkowski Poisson measure across any finite family.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "exact",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Proving positive Lebesgue volume on three concrete disjoint open annuli.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove Poincare invariance of countingMeasureLaw under RestrictedLorentzGroup and translations."
+}

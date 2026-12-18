@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.Complexity.CookLevin.PairSplitMachine",
+  "fingerprints": {
+    "decl_sig_sha256": "d4a45e88f881aeab9f7a640e09bb3646b52352b14bb6396568ded22b7546ae5e",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs a linear-time 4-stack Boolean FinTM2 splitting pairBits (word, certificate) onto stack 2 (word) and stack.",
+    "formal_envelope": "Proves splitTrace advancing initList machine (pairBits (word, certificate)) in exactly 3 * word.length +.",
+    "proof_engine": "Four-phase step-by-step TM2 trace composition across header tallying, word extraction, and scratch."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical 4-stack FinTM2 pair-demultiplexing trace proof with zero physical dynamics, zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Cook1971",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Cook1971",
+        "ref": "Sec. 1",
+        "role": "Demultiplexing paired input and certificate strings onto separate work tapes"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CookLevin.PairSplitMachine",
+        "role": "Exact 3 * |word| + 4 step 4-stack FinTM2 demultiplexer for pairBits"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Provides an exact (3 * word.length + 4)-step 4-stack FinTM2 demultiplexer whose runtime.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Built directly on Mathlib Turing.FinTM2.",
+      "physlib_physlean": "No Turing-machine demultiplexer formalization.",
+      "coq_rocq": "Comparable binary pair-unpacking multi-tape routines.",
+      "isabelle_afp": "AFP Cook_Levin splits input and.",
+      "other_lean": "Complements StackMachines and MapSecondMachine for."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact 3 * |word| + 4 step operational trace over all finite.",
+      "where_idealization_breaks": [
+        "Leaving certificate in place on stack 0 assumes zero-cost LIFO pointer."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Step 0 pushes a bottom false sentinel onto counter stack 3; Phase 1 transfers the unary.",
+    "paper_vs_kernel_trap": "Because splitTrace runs in 3 * word.length + 4 steps independent of certificate.length by never scanning certificate.",
+    "key_equation_ascii": "Trace (TM2.step program) (3 * |w| + 4) (initList machine (pairBits (w, c))) (cfg none",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4",
+      "constructivity"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unary length header natBits word.length inside pairBits",
+      "formal_binder": "(word certificate : List Bool)",
+      "what_breaks_if_dropped": "Without the self-delimiting unary prefix natBits word.length inside pairBits (word, certificate) = natBits.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.65,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CookLevin.Machines.PairSplitMachine.splitTrace",
+    "informal_claim": "For any Boolean lists word and certificate, running PairSplitMachine from initList machine (pairBits (word.",
+    "key_tactic_idioms": [
+      "congr",
+      "funext",
+      "have",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Scanning the entire pairBits string to split it wastes steps proportional.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize PairSplitMachine to an n-ary framed-tuple demultiplexer distributing k words across k."
+}

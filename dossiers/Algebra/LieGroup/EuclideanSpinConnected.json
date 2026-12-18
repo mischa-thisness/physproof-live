@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.EuclideanSpinConnected",
+  "fingerprints": {
+    "decl_sig_sha256": "7d172d8317bab22d4638f20680b3b1be0759d17a8bdab2c3151cefa8b7860876",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves Euclidean Spin(n) is path-connected for n >= 2 and n = 0, but not path-connected.",
+    "formal_envelope": "Establishes PathConnectedSpace and ConnectedSpace on Spin(n) for 2 <= n, plus PathConnectedSpace on Spin(0).",
+    "proof_engine": "Deforms each unit-vector pair continuously along the path-connected unit sphere S^(n-1)."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.EuclideanSpin.spin_one_not_joined_signs",
+      "PhysProof.EuclideanSpin.spin_one_not_pathConnected"
+    ],
+    "audit_notes": "Pure-kernel topological formalization with zero sorrys and zero custom axioms, pairing positive path-connectedness theorems."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hall2015",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hall2015",
+        "ref": "Prop. 1.20",
+        "role": "Path-connectedness of Spin(n) for n >= 2 via paths from 1."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Mathlib4",
+        "ref": "PathConnectedSpace",
+        "role": "Joined paths on Euclidean unit spheres and group products"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires 2 <= n for unit-sphere deformation while separately proving Spin(0) is path-connected.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has sphere path-connectedness; lacks PathConnectedSpace.",
+      "physlib_physlean": "Lacks topological path-connectedness proofs for.",
+      "coq_rocq": "No general-n Clifford Spin(n) path-connectedness.",
+      "isabelle_afp": "Lacks general-n Spin(n) path-connectedness theorem",
+      "other_lean": "Supplies path-connectedness needed for connected."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact point-set path-connectedness for all integers n >= 2 in the real.",
+      "where_idealization_breaks": [
+        "Euclidean Spin(n) is connected for n >= 2, whereas indefinite Lorentzian."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In two or more Euclidean dimensions, any pair of unit reflection axes deforms continuously along.",
+    "paper_vs_kernel_trap": "Texts emphasize n >= 3 simple connectivity, whereas Lean proves Spin(n) path-connectedness fails solely at dimension n.",
+    "key_equation_ascii": "n >= 2 => PathConnectedSpace(S^{n-1}) => Joined(1, g) for all g in Spin(n)",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Dimension threshold (2 <= n) for Spin(n) path-connected",
+      "formal_binder": "(hn : 2 ≤ n)",
+      "what_breaks_if_dropped": "At n = 1, Spin(1) has only two elements 1 and minusOne 0.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.EuclideanSpin.spin_one_not_pathConnected",
+      "witness_module": "PhysProof.Algebra.LieGroup.EuclideanSpinConnected"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.4,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.EuclideanSpin.spin_pathConnected_of_two_le",
+    "informal_claim": "For every natural dimension n >= 2, the Euclidean Clifford spin group Spin(n) forms.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "rw",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Pairs n >= 2 path-connectedness with spin_one_not_pathConnected and Spin(2) sign/half-turn path controls.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove simple connectivity pi_1(Spin(n)) = 1 for n >= 3."
+}

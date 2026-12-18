@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "86cde243adc7bd3cfb94ce8d2f18f5b9c229ce989115fae4c4b6a59e25de59a7",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines a seven-tag RevElephantGap inductive taxonomy (partitioned into four closedGaps and three.",
+    "formal_envelope": "Internal definitional taxonomy and predicate unfoldings over PhysicalAwareSystem.",
+    "proof_engine": "Structure field projection, existential witness extraction, and decidable."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel definitional unfoldings, a Unit-state toy structure inhabitation witness."
+  },
+  "literature": {
+    "bib_keys": [
+      "Ringer2019",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Ringer2019",
+        "ref": "Section 2, Specification Boundaries in Formal Verificat",
+        "role": "Distinguishing internal formal specification guarantees from external unformalized semantic reality"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "The In-Verse Elephant, Compiled, Section 4 (AwarenessRe",
+        "role": "Partitioning seven RevElephant obstructions into four operational A1-A4 bridges and three admitted."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces philosophical debate over seven reductionist obstructions with a seven-constructor.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses only basic Lean 4.",
+      "physlib_physlean": "No overlap in PhysLean.",
+      "coq_rocq": "No analogous metatheoretic taxonomy of.",
+      "isabelle_afp": "Formal philosophical arguments exist in.",
+      "other_lean": "Specific to PhysProof In-Verse Elephant."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Internal definitional correspondence between RevElephantGap enum tags.",
+      "where_idealization_breaks": [
+        "Operational A1-A4 projections do not address subjective."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Instead of proving that formal syntax generates physical reality or subjective experience Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Prose references to closing four RevElephant obstructions can sound like substantive philosophical Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "IsAware(S, eps) <-> A1(S) /\\ A2(S) /\\ A3(S) /\\ A4(S, eps); |closedGaps| = 4, |admitte",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "epistemic-chronicle",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Empirical benchmark anchoring A4",
+      "formal_binder": "(hA4 : EmpiricallyAnchored S ε)",
+      "what_breaks_if_dropped": "Because EmpiricallyAnchored S epsilon is definitionally the exact conclusion.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.4,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "P_to_Q_partial_closure_via_awareness",
+    "informal_claim": "By definitional unfolding (rfl), a PhysicalAwareSystem S satisfies IsAware S.",
+    "key_tactic_idioms": [
+      "refine",
+      "decide",
+      "norm_num",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Projecting fields out of a user-defined PhysicalAwareSystem structure.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "RevElephantGap",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Link closureWitness to non-degenerate RichWitness instances so syntax_to_semantics."
+}

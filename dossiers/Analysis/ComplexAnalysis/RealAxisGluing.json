@@ -1,0 +1,130 @@
+{
+  "module": "PhysProof.Analysis.ComplexAnalysis.RealAxisGluing",
+  "fingerprints": {
+    "decl_sig_sha256": "6f8e2a93e42b263efe08d4bab33a5374f72cf9d578eacdcf73d32b3b32b60c9d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves one-variable Morera analytic gluing across an open real interval for half-plane.",
+    "formal_envelope": "Covers univariate complex functions analytic on open upper and lower.",
+    "proof_engine": "Splits axis-crossing rectangle boundary integrals at imaginary height."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "CC0-1.0 pure-kernel complex-analysis module verified by fifteen assert_pure_kernel checks."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Ch. IX one-variable edge-of-the-wedge gluing",
+        "role": "Rectangle-subdivision proof of analytic continuation across a real segment"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Analysis.ComplexAnalysis.RealAxisGluing",
+        "role": "Clean-room Lean 4 Morera rectangle-splitting gluing across a real interval"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Assumes global continuity on both closed half-planes while requiring real-axis.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Removable singularity covers countable sets.",
+      "physlib_physlean": "Not formalized",
+      "coq_rocq": "Not in Coquelicot or MathComp-Analysis",
+      "isabelle_afp": "Schwarz reflection exists, lacking general.",
+      "other_lean": "Novel PhysProof foundation for edge-of-the-wedge."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure mathematical theorem valid on collarDomain(r) for continuous.",
+      "where_idealization_breaks": [
+        "Jump discontinuity on (-r, r) creates."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Two holomorphic half-plane sheets meeting continuously across an open real window weld Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Informal arguments cite removable singularities on an uncountable real interval, whereas Lean splits Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "boundary(f, a, b, c, d) = boundary(f, a, b, c, 0) + boundary(f, a, b, 0, d) = 0",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Pointwise agreement across the real collar interval",
+      "formal_binder": "(hmatch : ∀ t : ℝ, |t| < r → f t = g t)",
+      "what_breaks_if_dropped": "Dropping hmatch introduces a jump discontinuity across the real.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.RealAxisGluing.mismatched_constants_control",
+      "witness_module": "PhysProof.Analysis.ComplexAnalysis.RealAxisGluing"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.5,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.RealAxisGluing.analyticOnNhd_glue",
+    "informal_claim": "Upper and lower half-plane analytic functions continuous onto the real.",
+    "key_tactic_idioms": [
+      "rectangle height splitti",
+      "interior off-axis Cauchy",
+      "uniform-continuity epsil"
+    ],
+    "anti_goodhart_lesson": "Pairing identity_control with mismatched_constants_control certifies both non-constant satisfiability.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "boundary",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Extend real-axis Morera gluing from continuous boundary limits."
+}

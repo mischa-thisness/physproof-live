@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessStructurePhases14",
+  "fingerprints": {
+    "decl_sig_sha256": "6d78ddd564a87b970637c2430e51525644c0cad4a139249f87e276b3bf9691e0",
+    "axiom_closure_sha256": "9dfc456a7c7b301d389453e94318c3d1481551f14f987feffcb3d9657ed8cb41",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves bitmapPhases14 maps BFState.initial (byte0 :: tail) in 21000 steps to mkBitmapScanState c8 c9 c10 31.",
+    "formal_envelope": "Full BFState equality across the entire Int-indexed tape for all 256 byte0 : UInt8.",
+    "proof_engine": "Applies static bfProgBounds interval (0, 13, 13) and bfRunWithBounds window evaluation."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero sorrys, zero custom axioms, and zero native_decide; uses decide +kernel for bfProgBounds bitmapPhases14."
+  },
+  "literature": {
+    "bib_keys": [
+      "Ringer2019",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Ringer2019",
+        "ref": "Sec. 5",
+        "role": "Proof performance optimization via domain-specific abstract interpretation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.ItFromBit.GapCorrectnessStructurePhases14",
+        "role": "Bounded-excursion Phases 1-4 canonical state verification"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces ~42000-cell fuel-cone tape checks per byte by proving bfProgBounds bitmapPhases14 0 = some.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Domain-specific Brainfuck excursion-window proof outside.",
+      "physlib_physlean": "No abstract-interpretation tape verification.",
+      "coq_rocq": "Static pointer-interval abstract interpretation paired.",
+      "isabelle_afp": "Bounded-footprint operational state canonicalization.",
+      "other_lean": "Feeds GapCorrectnessStructureScanChecks and Phase6."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact pure-kernel theorem for all 256 byte0 inputs and arbitrary symbolic tail.",
+      "where_idealization_breaks": [
+        "Unpacks only the first 8-bit bitmap byte into binary flags before."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Instead of inspecting a 42000-cell fuel cone while unpacking byte0, confining pointer motion to cells 0..13.",
+    "paper_vs_kernel_trap": "Because BFState.tape : Int -> UInt8 is infinite and tail : List UInt8 is unbounded, full state.",
+    "key_equation_ascii": "bfProgBounds bitmapPhases14 0 = some (0, 13, 13) /\\ bfRun bitmapPhases14 (initial (by",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "heartbeats",
+      "olean-cache"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Balanced-loop static pointer excursion bound",
+      "formal_binder": "(hb : bfProgBounds prog s.pointer = some (plo, phi, pen",
+      "what_breaks_if_dropped": "Without hb : bfProgBounds prog s.pointer = some (plo, phi, pend), unbalanced loops.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.05,
+    "computation_weight": 0.75,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "phases14_eq_mkBitmapScanState",
+    "informal_claim": "For every initial byte byte0 : UInt8 and arbitrary trailing list tail : List.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "have",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Use static excursion bounds (bfProgBounds) plus input-buffer decoupling rather than comparing wide.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive Phases 1-4 bit-unpacking flags symbolically from UInt8 bit operations instead."
+}

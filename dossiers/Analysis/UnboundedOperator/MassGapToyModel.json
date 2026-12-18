@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.MassGapToyModel",
+  "fingerprints": {
+    "decl_sig_sha256": "77e036fc904ce20dc381657980f16f255efb842ef2e251bcb3bbcbe7f21ef331",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs a closed unbounded multiplication toy operator on L2(R) with isolated point spectrum {0} and continuous.",
+    "formal_envelope": "Proved on 1D Lebesgue space Lp C 2 volume for piecewise-linear symbol gapSymbol.",
+    "proof_engine": "Identifies the Lebesgue essential range of the piecewise symbol and separates point."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel Lean 4 proof with zero custom axioms or sorrys; strictly a 1D non-interacting."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Schmudgen2012"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. I, Ch. VII-VIII",
+        "role": "Point versus continuous spectral decomposition of multiplication operators on L2(R)"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Schmudgen2012",
+        "ref": "Ch. 1.2, Prop. 1.5",
+        "role": "Spectrum of maximal unbounded multiplication operator as Lebesgue essential range"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Computes Lebesgue essential range via closedness of gapSet and positive-measure open intervals, then proves.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Extends Mathlib4 MeasureTheory.essRange to unbounded.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "Absent in Coquelicot and MathComp-Analysis.",
+      "isabelle_afp": "Absent in Isabelle AFP.",
+      "other_lean": "PhysProof standalone unbounded spectral-gap witness."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "1D Lebesgue space L2(R) with piecewise-linear multiplication symbol for Delta > 0.",
+      "where_idealization_breaks": [
+        "Infinite-multiplicity vacuum kernel on (-infty, 0] differs from a unique translation-invariant."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A 1D piecewise-linear multiplication toy model assigns zero to negative coordinates and shifted continuum values above.",
+    "paper_vs_kernel_trap": "Unlike interacting Yang-Mills Hamiltonians, gappedOperator is a 1D multiplication model whose continuous spectrum requires proving shifted-range density.",
+    "key_equation_ascii": "Delta > 0 -> spectrum(gappedOperator Delta) = {0} cup [Delta, infty),  pointSpectrum ",
+    "glossary_anchors": [
+      "headline-scope-ledger",
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly positive spectral gap parameter",
+      "formal_binder": "(hΔ : 0 < Δ)",
+      "what_breaks_if_dropped": "When Delta <= 0, the continuum branch [Delta, infty) absorbs zero, collapsing.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.3,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "gappedOperator_has_gap",
+    "informal_claim": "For strictly positive Delta, zero lies in the spectrum of gappedOperator while the open.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Separates kinematic multiplication sanity models of spectral-gap predicates from interacting Yang-Mills claims.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Modify the negative-axis symbol so 0 is a simple isolated 1D vacuum."
+}

@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.Topology.TwoChartSimplyConnected",
+  "fingerprints": {
+    "decl_sig_sha256": "9e93b9c1df56adbe47fc2823b81ed0f852b97ba4262f870b8e5294b5cfd7f04e",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "PhysProof/Topology/TwoChartSimplyConnected.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure algebraic-topology module proving simple connectedness from two open charts with path-connected.",
+    "formal_envelope": "Covers two-chart simply connected open covers, topological products, continuous preimage.",
+    "proof_engine": "Applies PresentationVanKampen loop generation across chart overlaps."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure algebraic topology under Apache-2.0 (scope=none, perm_sorry=False), with all eight."
+  },
+  "literature": {
+    "bib_keys": [
+      "Nakahara2003",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Nakahara2003",
+        "ref": "Ch. 4, Theorem 4.3 & Ch. 9",
+        "role": "Two-chart Seifert-van Kampen corollary and fiber-bundle local trivialization geometry."
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "Lean 4 two-chart product trivialization simple connecte",
+        "role": "Direct Lean 4 source for two-chart cover, fibered preimage lifting, and R."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Avoids long exact fibration homotopy sequences by lifting two-chart Seifert-van.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Extends Mathlib SimplyConnectedSpace with two-chart.",
+      "physlib_physlean": "Not formalized in PhysLean.",
+      "coq_rocq": "HoTT proves simple connectedness of.",
+      "isabelle_afp": "Isabelle/HOL-Analysis covers product simple connectedness.",
+      "other_lean": "Directly supports principal bundle and."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure algebraic topology for two-chart open covers.",
+      "where_idealization_breaks": [
+        "Spaces requiring three or more non-simply-connected charts."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure mathematical topology devoid of physical laws or observables, establishing geometric gluing Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Paper bundle proofs implicitly restrict local trivializations to chart overlaps, whereas Lean requires Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "SimplyConnected U /\\ SimplyConnected V /\\ IsPathConnected (U inter V) /\\ U union V = ",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Path-connectedness of chart overlap",
+      "formal_binder": "(hUV : IsPathConnected (U ∩ V))",
+      "what_breaks_if_dropped": "Disconnected overlap between two simply connected open charts allows.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.15,
+    "computation_weight": 0.65,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.TwoChartSimplyConnected.of_preimage_products",
+    "informal_claim": "A space trivialized with simply connected fiber over a two-chart.",
+    "key_tactic_idioms": [
+      "exact",
+      "ext",
+      "apply",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Omitting base-projection coherence on local trivializations makes overlap.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Instantiate fibered two-chart simple connectedness on principal SU(N)."
+}

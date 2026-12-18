@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Targets.Grid.GridCircuitDepthLowerBound",
+  "fingerprints": {
+    "decl_sig_sha256": "29cb50362d0c62afd167a9feb9a6cb126441202c1e6c659ef9d0e99a4276b141",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves per-layer boundary entanglement growth for arbitrary qudit grids and establishes.",
+    "formal_envelope": "Defines EdgeLayer with pairwise vertex-disjoint EdgeSites supports, derives EdgeLayer.edges_nodup.",
+    "proof_engine": "Inducts over edge gates and disjoint-edge layers using."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel quantum circuit complexity theorem (0 sorrys, E0)."
+  },
+  "literature": {
+    "bib_keys": [
+      "LiebRuskai1973",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LiebRuskai1973",
+        "ref": "J. Math. Phys. 14, 1938 (1973) subadditivity and Araki-",
+        "role": "Provides the subsystem entropy subadditivity inequalities bounding how much entanglement a single."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Targets.Grid.GridCircuitDepthLowerBound",
+        "role": "Direct Lean 4 proof of per-layer boundary entanglement growth and linear preparation."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Enforces pairwise vertex-disjointness of two-site gate supports per layer.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib4 List.Nodup, List.count, and.",
+      "physlib_physlean": "Not present in PhysLean/HepLean.",
+      "coq_rocq": "Coq QWIRE/SQIR verifies specific circuit.",
+      "isabelle_afp": "Absent from Isabelle AFP.",
+      "other_lean": "First Lean 4 proof of."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact noiseless unitary circuits composed of layers.",
+      "where_idealization_breaks": [
+        "Mid-circuit projective measurements plus classical feed-forward (LOCC."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Each layer of non-overlapping nearest-neighbor two-qudit gates crosses any boundary edge Formalized and typechecked directly inside.",
+    "paper_vs_kernel_trap": "EdgeLayer.disjoint requires pairwise vertex-disjoint EdgeSites supports (a true vertex matching, from which EdgeLayer.edges_nodup Formalized and typechecked directly.",
+    "key_equation_ascii": "S_vN(runEdgeLayers(d, psi (x) xi), A) <= 2 * d * |partial A| * log(q)  ==>  d >= n / ",
+    "glossary_anchors": [
+      "holographic-entropy",
+      "pp-pillars",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "No duplicate lattice edges within a single parallel cir",
+      "formal_binder": "EdgeLayer.edges_nodup : (layer.gates.map EdgeGate.edge)",
+      "what_breaks_if_dropped": "Without EdgeLayer.disjoint (and its corollary EdgeLayer.edges_nodup), O(n^2) sequential crossing.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.45,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.GridAreaLaw.exists_halfGrid_state_requiring_linear_depth",
+    "informal_claim": "For every n > 0, there exists a unit-norm state.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "norm_num"
+    ],
+    "anti_goodhart_lesson": "If an EdgeLayer permitted arbitrarily many gates.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend depth_ge_of_prepares_maximalCut using Fannes-Audenaert continuity of von Neumann."
+}

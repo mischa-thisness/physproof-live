@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lorentzian.UnitSpeedCurve",
+  "fingerprints": {
+    "decl_sig_sha256": "d9e6c2fa893c8b8d74184c6ad4d4a3348dabf5c44c8c9f836f17c0d59a8cb8c9",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Proves that locally Lipschitz future causal and piecewise causal curves admit unit-speed.",
+    "formal_envelope": "Compact real intervals on finite-dimensional Hausdorff preconnected boundaryless smooth manifolds.",
+    "proof_engine": "Integrates Rademacher almost-everywhere curve-velocity norms and inverts."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Kernel-checked Apache-2.0 DeepMind PaperLib port built on Mathlib and TauCeti."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Vol. I, Ch. IV",
+        "role": "Classical Riemannian arc-length and curve reparametrization foundations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Geometry.Lorentzian.UnitSpeedCurve",
+        "role": "Lean 4 Riemannian unit-speed reparametrization of Lipschitz causal curves"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces classical continuously differentiable curve hypotheses with locally Lipschitz regularity.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Adds manifold Lipschitz arc-length reparametrization.",
+      "physlib_physlean": "Provides analytical causal-curve compactness tools.",
+      "coq_rocq": "No almost-everywhere unit-speed manifold causal.",
+      "isabelle_afp": "No locally Lipschitz manifold causal.",
+      "other_lean": "Built on TauCeti Riemannian metric-space."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Compact intervals on Hausdorff preconnected boundaryless smooth manifolds.",
+      "where_idealization_breaks": [
+        "Continuous curves of unbounded variation failing local."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Null causal curves accumulate zero Lorentzian proper time, so global causal analysis Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "paper_vs_kernel_trap": "Locally Lipschitz causal curves have nonzero velocity only almost everywhere, requiring arc-length integral Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "key_equation_ascii": "s(t) = int_a^t ||gamma'(r)||_{g_R} dr; ||(gamma o s^{-1})'||_{g_R} <= 1 a.e.",
+    "glossary_anchors": [
+      "mathlib4",
+      "noncomputable"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Local Lipschitz curve regularity",
+      "formal_binder": "(hγ : IsLocalLipschitzCurveOn I γ (Icc a b))",
+      "what_breaks_if_dropped": "Without local Lipschitz regularity, Rademacher almost-everywhere differentiability and absolute.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.25,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "TauCeti.Manifold.exists_unitSpeed_reparam_isLipFutureCausalCurveOn",
+    "informal_claim": "Every locally Lipschitz future causal curve on a compact interval.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Never assume everywhere-nonzero velocity on locally Lipschitz causal.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Combine unit-speed reparametrization with complete Wick metrics."
+}

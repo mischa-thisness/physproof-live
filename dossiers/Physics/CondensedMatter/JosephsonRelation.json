@@ -1,0 +1,136 @@
+{
+  "module": "PhysProof.Physics.CondensedMatter.JosephsonRelation",
+  "fingerprints": {
+    "decl_sig_sha256": "c8007c143433f58ba14893947f945987d17f774e57977a129d812172baa8adc3",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "670e711e5c464aa4545b110ad61e93fe84d5204b8622180543233039442c7110"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes scalar complex-exponential phase quantization, derivative recovery of voltage from an affine.",
+    "formal_envelope": "Proves exp(I * (qOverHbar * Phi)) = 1 <-> exists n.",
+    "proof_engine": "Uses Mathlib complex exponential periodicity, real HasDerivAt linear calculus."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-Mathlib algebraic and rational-metrology module (E3 via external JosephsonTest, 0 sorrys)."
+  },
+  "literature": {
+    "bib_keys": [
+      "GlimmJaffe1987",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "U(1) gauge phase facto",
+        "role": "Mathematical physics foundation for electromagnetic U(1) holonomy and integer winding numbers."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Mathlib4",
+        "ref": "2019-SI / CODATA 2022 exact h, e, K_J = 2e/h, Phi_0 = h",
+        "role": "Provides the exact defining rational values and quantum-metrology triangle identities formalized."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Models phase periodicity via scalar Complex.exp_eq_one_iff without spatial loop integrals.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib4 Complex.exp_eq_one_iff and HasDerivAt; quantum electrical metrology.",
+      "physlib_physlean": "PhysLean covers U(1) gauge groups abstractly without SI.",
+      "coq_rocq": "No formalization of superconducting flux quantization, AC Josephson.",
+      "isabelle_afp": "Absent from Isabelle AFP.",
+      "other_lean": "First Lean 4 derivation linking U(1) complex phase."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Superconducting Cooper-pair magnetic flux quantum Phi_0 = h/(2e) in femtowebers.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.CondensedMatter.JosephsonTest",
+        "validation_theorem": "PhysProof.jos_w20_shapiro_array_voltage_standard_and_flux_residual_matches_derived",
+        "theory_decl": "PhysProof.shapiroStepMicroVolt",
+        "measurement_decl": "PhysProof.shapiro_step_10ghz",
+        "citation_key": "doi:10.1103/physrevlett.11.80"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Macroscopic BCS or unconventional spin-singlet/triplet Cooper-pair superconductors well.",
+      "where_idealization_breaks": [
+        "Thin-walled superconducting cylinders shorter or thinner."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A macroscopic superconducting Cooper-pair condensate carries charge 2e and a single-valued complex wavefunction.",
+    "paper_vs_kernel_trap": "condensate_singlevalued_iff wraps scalar Complex.exp_eq_one_iff without loop holonomy or q = 2e derivation (2*e Formalized.",
+    "key_equation_ascii": "exp(i*(q/hbar)*Phi) = 1 <==> exists n : Z, Phi = n*(2*pi*hbar/q);  Phi_0 = h/(2e),  K",
+    "glossary_anchors": [
+      "e-tiers"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonzero charge-to-hbar coupling q/hbar != 0",
+      "formal_binder": "(hq : qOverHbar ≠ 0)",
+      "what_breaks_if_dropped": "If qOverHbar = 0 (neutral condensate without electromagnetic coupling), Complex.exp(0).",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.15,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "Wb (kg m^2 s^-2 A^-1) for Phi_0; Hz V^-1 (kg^-1 m^-2 s^2 A) for K",
+    "codata_or_pdg_anchor": "CODATA 2022 / 2019 SI exact h = 6.62607015e-34 J s and e = 1.602176634e-19",
+    "characteristic_lab_scale": "Phi_0 = 2.067833848 fWb (Deaver-Fairbank: 2.07 +/- 0.03 fWb), K_J = 48",
+    "breakdown_scale": "Superconducting ring wall thickness below London penetration depth lam",
+    "falsification_protocol": {
+      "observable_inequality": "|Phi_trapped - n * (h / (2 * e))| <= 2 * sigma_flux (0.06 fWb) and |V_step(",
+      "apparatus_class": "Microwave-driven superconducting Josephson junction array (quantum vol",
+      "refuting_outcome": "Flux quanta or Shapiro steps quantized in single-electron units h/e (~4.14",
+      "executable_check_ref": "PhysProof.jos_w20_shapiro_array_voltage_standard_and_flux_residual_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.condensate_singlevalued_iff",
+    "informal_claim": "For real scalars qOverHbar and Phi, Complex.exp(I * (qOverHbar * Phi)).",
+    "key_tactic_idioms": [
+      "rw",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Hardcoding Phi_0 = h/(2e) as a bare definition would.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend the affine constant-voltage josephsonPhase model to the nonlinear."
+}

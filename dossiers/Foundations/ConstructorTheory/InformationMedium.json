@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.ConstructorTheory.InformationMedium",
+  "fingerprints": {
+    "decl_sig_sha256": "5d4ad971306130bad09fafd8cf52bec54698629f015bb5b786401e6e0fb8d4be",
+    "axiom_closure_sha256": "417bf07dc0004673482378d383142fb849d1daaf4eb053a1969eef066c03ffac",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines a set-based InformationMedium scaffold where classicalMedium and copyability rely on the custom ConstructorRetainsAbility.placeholder.",
+    "formal_envelope": "Set-based InformationMedium over arbitrary types S (with unused Fintype and DecidableEq binders.",
+    "proof_engine": "Builds diagonal copy maps on finite types, refutes linear isometric."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero sorrys, but three epistemic caveats: (1) classicalMedium, information_medium_classical_copyable, and quantum_no_cloning_from_constructors depend."
+  },
+  "literature": {
+    "bib_keys": [
+      "DeutschMarletto2015Info",
+      "NielsenChuang2010"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "DeutschMarletto2015Info",
+        "ref": "Sec. 3–4",
+        "role": "Constructor-theoretic definition of information media via copyable attributes"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeutschMarletto2015Info",
+        "ref": "Sec. 4 & 6",
+        "role": "Classical copyable information media versus non-clonable superpositions"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces Deutsch-Marletto substrate-catalyst copy tasks with an unconstrained existential Task (S x.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides InnerProductSpace C and Fintype.",
+      "physlib_physlean": "No constructor theory of information.",
+      "coq_rocq": "QWIRE and CoqQ prove tensor-product.",
+      "isabelle_afp": "AFP Quantum_Computation proves unitary tensor.",
+      "other_lean": "Connects Task.lean to GapDetector unary."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Set-based classical attribute copying on finite decidable types and linear.",
+      "where_idealization_breaks": [
+        "Cartesian product S x S models direct sums rather."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models classical registers as nonempty state subsets mapped by diagonal projection p -> (p.1.",
+    "paper_vs_kernel_trap": "Standard quantum no-cloning forbids unitary cloning on tensor products H tensor H via multiplicative inner.",
+    "key_equation_ascii": "A in (classicalMedium S).attributes -> exists copyTask : Task (S x S), copyTask.IsPos",
+    "glossary_anchors": [
+      "constructor-theory",
+      "custom-axiom",
+      "blind-lean-audit"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Decidable discrete distinguishability",
+      "formal_binder": "[DecidableEq S]",
+      "what_breaks_if_dropped": "Dropping DecidableEq S (or Fintype S) breaks nothing in the proof.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.25,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "information_medium_classical_copyable",
+    "informal_claim": "For every nonempty subset attribute A in classicalMedium S (with unused Fintype.",
+    "key_tactic_idioms": [
+      "exact",
+      "obtain",
+      "refine",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Audit state-space product types and #print axioms cone dependencies so.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Port InformationMedium onto axiom-free ProcessTheoryBridge symmetric monoidal categories and restate."
+}

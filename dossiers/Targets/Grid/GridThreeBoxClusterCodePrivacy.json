@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Targets.Grid.GridThreeBoxClusterCodePrivacy",
+  "fingerprints": {
+    "decl_sig_sha256": "46a9b19ab817677a39acb212821f666071bb084c776dcaba28de71f802584fae",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Classifies the exact subregions A of the 3x3 qubit grid on which every coherent.",
+    "formal_envelope": "Proves in threeBoxClusterCoherent_reducedDensity_linearCombination and threeBoxClusterCoherent_code_private_iff that for a subset A of Vertex.",
+    "proof_engine": "Vanishing off-diagonal Knill-Laflamme cross-terms combined with equal diagonal marginals."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel 3x3 grid 2D coherent-subspace reduced-density invariance characterization (0 sorrys, 0 custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Pastawski2015",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Pastawski2015",
+        "ref": "Sec. 2-3 (quantum error correction and erasure privacy ",
+        "role": "Links vanishing logical operator support on subregions to reduced-density invariance."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Targets.Grid.GridThreeBoxClusterCodePrivacy",
+        "role": "Sharp iff classification threeBoxClusterCoherent_code_private_iff across all 512 regions of Vertex 3"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Unlike Pastawski2015 general stabilizer quantum error-correcting codes with explicit erasure-recovery channels.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib complex inner-product sesquilinearity.",
+      "physlib_physlean": "No quantum error-correcting code subregion.",
+      "coq_rocq": "No complete lattice-subregion Knill-Laflamme privacy.",
+      "isabelle_afp": "No quantum stabilizer code erasure-privacy.",
+      "other_lean": "Strengthens basis-state equality in GridThreeBoxClusterCoherentRegionClassification."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact 2D logical subspace spanned by threeBoxClusterCoherentPlus and threeBoxClusterCoherentMinus.",
+      "where_idealization_breaks": [
+        "Including F=(1,2) or G=(1,1) leaks Z-basis logical populations; including."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Equal basis marginals rho_A(+) = rho_A(-) hide classical mixtures of the two logical basis.",
+    "paper_vs_kernel_trap": "Checking reducedDensity p A = reducedDensity m A only establishes equal basis marginals; to prove.",
+    "key_equation_ascii": "rho_A(a|+> + b|->) = (|a|^2 + |b|^2) rho_A(|+>) <-> (1,2) notin A /\\ (1,1) notin A /\\",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "quantum-darwinism"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Exclusion of site F = (1, 2)",
+      "formal_binder": "(hF : (1, 2) ∉ A)",
+      "what_breaks_if_dropped": "If (hF : (1, 2) notin A) is dropped so (1.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.3,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "threeBoxClusterCoherent_code_private_iff",
+    "informal_claim": "For any subset A of the 3x3 grid Vertex 3, every complex.",
+    "key_tactic_idioms": [
+      "have",
+      "decide",
+      "rw",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "True quantum code privacy must quantify universally over all complex.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Construct explicit unitary recovery channels on complementary decoding regions when."
+}

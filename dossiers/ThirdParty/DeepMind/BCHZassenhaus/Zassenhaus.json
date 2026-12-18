@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.BCHZassenhaus.Zassenhaus",
+  "fingerprints": {
+    "decl_sig_sha256": "83c4a77b34035021a1996e87e381d5daa7b03775756f1cc390cf7b2ce315f9f6",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2607.07692 (Arnal, Casas & Ruiz-Benito) (see PhysProof/ThirdParty/DeepMind/BCHZassenhaus/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Recursive Zassenhaus product-expansion Lie polynomials and quantitative unitary truncation error bounds in complete real-normed C*-algebras.",
+    "formal_envelope": "This pure mathematical formalization covers rational binary Lie expression lists and skew-adjoint C*-algebra elements.",
+    "proof_engine": "Homogeneous rational Lie-list algebra, recursive adjoint-exponential stripping, interval integral estimates, and omega."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Kernel-pure vendored Apache-2.0 DeepMind formalization (zero sorry, zero custom axioms); pure C*-algebra Lie-polynomial factorization."
+  },
+  "literature": {
+    "bib_keys": [
+      "Yoshida1990",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Yoshida1990",
+        "ref": "Exponential product decompositions",
+        "role": "Dual Lie-algebraic exponential factorization framework"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "arXiv:2607.07692 Zassenhaus",
+        "role": "Vendored Lean 4 recursive Zassenhaus polynomials and unitary error bounds"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Kernel proofs show zassFExpr stabilizes from stage s to s+d whenever positive s keeps.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Adds constructive Zassenhaus polynomials and.",
+      "physlib_physlean": "Not formalized in PhysLean.",
+      "coq_rocq": "No recursive Zassenhaus Lie-polynomial error.",
+      "isabelle_afp": "Absent from Isabelle AFP.",
+      "other_lean": "Complements TauCeti FormalODE Zassenhaus algebraic."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Valid for all truncation orders on bounded skew-adjoint elements in complete real-normed.",
+      "where_idealization_breaks": [
+        "Infinite Zassenhaus products have finite convergence radii (~0.5967 in operator norm)."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Dual to BCH, the Zassenhaus expansion factors a single summed-generator evolution into an ordered product.",
+    "paper_vs_kernel_trap": "Paper recursions assume halved-depth Zassenhaus stages match full recursion, whereas the kernel explicitly proves stage stabilization.",
+    "key_equation_ascii": "exp(t*(A+B)) = exp(t*A)*exp(t*B)*prod_{k=2..m} exp(t^k * C_k(A,B)) + O(t^(m+1))",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "omega"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Degree threshold n >= 2 for Zassenhaus factors",
+      "formal_binder": "(hn : 2 ≤ n)",
+      "what_breaks_if_dropped": "For n below 2, zassCExpr hits its empty-list guard and natural subtraction underflows.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.4,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "evalBinaryLieList_mem_skewAdjoint",
+    "informal_claim": "Evaluating any rational-weighted list of binary Lie expressions on skew-adjoint elements A and B.",
+    "key_tactic_idioms": [
+      "rw",
+      "omega",
+      "simp",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Verifying skew-adjoint closure for every evaluated rational Lie list guarantees each stripped.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove the finite convergence radius of the full infinite Zassenhaus product."
+}

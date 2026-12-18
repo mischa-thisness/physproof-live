@@ -1,0 +1,175 @@
+{
+  "module": "PhysProof.Physics.Quantum.PageWoottersClockPOVM",
+  "fingerprints": {
+    "decl_sig_sha256": "f9bb4af5b90fee6cf0ef679ab246d902b649db6478281c78ca8e838154337689",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "15224960e0d11f9a8fbc3d35c4e1d9c6ca5750edf87ab6e515ac5433706acf9b"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs verified clock and joint two-qubit POVMs.",
+    "formal_envelope": "Convex mixtures of rotated rank-one Hermitian projectors.",
+    "proof_engine": "Verifies projector positivity, identity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified pure-kernel two-qubit POVM formalization."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wheeler1990",
+      "Moreva2014"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wheeler1990",
+        "ref": "Relational quantum obs",
+        "role": "Conceptual origin of internal quantum clock conditioning"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Wheeler1990",
+        "ref": "Fig. 1-3 two-photon polarization clock experiment",
+        "role": "Experimental two-qubit relational conditioning protocol"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Generalizes sharp pure-ket conditioning to finite.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Hermitian matrices used; relational clock.",
+      "physlib_physlean": "Absent in PhysLean",
+      "coq_rocq": "Absent in Coq quantum libraries",
+      "isabelle_afp": "Projective measurements exist; Page-Wootters POVM.",
+      "other_lean": "Builds on TauCeti POVM/MState types."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Conditioned two-photon polarization fringe.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.PageWoottersClockPOVMBridge",
+        "validation_theorem": "PhysProof.PageWoottersClockPOVMBridge.pw_povm_w30_symmetric_twelfth_sixth_pythagorean_and_sharp_ceiling_matches_derived",
+        "theory_decl": "PhysProof.Quantum.PageWoottersClockPOVM.sharp",
+        "measurement_decl": "PhysProof.moreva_2014_external_visibility",
+        "citation_key": "doi:10.1103/physreva.89.052122"
+      },
+      {
+        "validation_module": "PhysProof.Validation.PageWoottersClockPOVMBridge",
+        "validation_theorem": "PhysProof.PageWoottersClockPOVMBridge.pw_povm_w34_sq_gap_matches_derived",
+        "theory_decl": "PhysProof.Quantum.PageWoottersClockPOVM.symmetric",
+        "measurement_decl": "PhysProof.moreva_2014_external_visibility",
+        "citation_key": "doi:10.1103/physreva.89.052122"
+      },
+      {
+        "validation_module": "PhysProof.Validation.PageWoottersClockPOVMBridge",
+        "validation_theorem": "PhysProof.PageWoottersClockPOVMBridge.pw_povm_w30_sixth_turn_branch_bias_and_special_angles_matches_derived",
+        "theory_decl": "PhysProof.Quantum.PageWoottersClockPOVM.stateDensity",
+        "measurement_decl": "PhysProof.moreva_2014_external_visibility",
+        "citation_key": "doi:10.1103/physreva.89.052122"
+      },
+      {
+        "validation_module": "PhysProof.Validation.PageWoottersClockPOVMBridge",
+        "validation_theorem": "PhysProof.PageWoottersClockPOVMBridge.pw_povm_w22_symmetric_twelfth_turn_contrast_and_moreva_visibility_matches_derived",
+        "theory_decl": "PhysProof.Quantum.PageWoottersClockPOVM.sharp",
+        "measurement_decl": "PhysProof.moreva_2014_external_visibility",
+        "citation_key": "doi:10.1103/physreva.89.052122"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "Moreva 2014 Page-Wootters external visibility",
+        "bib_key": "Moreva2014",
+        "citation_key": "doi:10.1103/physreva.89.052122",
+        "year": 2014,
+        "method_apparatus": "Moreva et al., Phys. Rev. A 89, 052122 (2014)",
+        "measured_value": "17/20",
+        "error_budget": {
+          "stat_1sigma": "combined_only (1/10)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Normalized two-qubit polarization states measured.",
+      "where_idealization_breaks": [
+        "Two-level qubit clocks repeat periodically."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In relational quantum time, conditioning a stationary singlet on rotated clock POVM Formalized and typechecked directly inside.",
+    "paper_vs_kernel_trap": "Informal Page-Wootters treatments use bare partial inner products without proving POVM Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "sum_{b,j} jointEffect(R,theta,(b,j)) = I_4; <rank",
+    "glossary_anchors": [
+      "hong-ou-mandel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unit two-qubit state norm",
+      "formal_binder": "(hΨ : mass Ψ = 1)",
+      "what_breaks_if_dropped": "Dropping unit state norm prevents constructing a valid.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.15,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless conditioned coincidence",
+    "codata_or_pdg_anchor": "Moreva 2014 external polarization visibility",
+    "characteristic_lab_scale": "810 nm SPDC polarization singlet traversing",
+    "breakdown_scale": "Depolarizing mixture weight p -> 1 collapses",
+    "falsification_protocol": {
+      "observable_inequality": "|joint_contrast(R, noisyState)| <=",
+      "apparatus_class": "Two-photon polarization Bell-state",
+      "refuting_outcome": "Unsharp or depolarized two-qubit clock POVM",
+      "executable_check_ref": "PhysProof.PageWoottersClockPOVMBridge.pw_povm_w30_symmetric_twelfth_sixth_pythagorean_and_sharp_ceiling_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Quantum.PageWoottersClockPOVM.phase_moment_law",
+    "informal_claim": "For any convex clock response POVM on the singlet.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Anti-illusion theorem clock_state_noise_identical.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Link two-time sequential clock instruments."
+}

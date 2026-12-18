@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.AssociatedBundle",
+  "fingerprints": {
+    "decl_sig_sha256": "15b77a43f5c27155426a32c822c04f1e73270ce05b4a782b2284ef62095afdf1",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves a set bijection between bare base functions wrapped as AssocSection and equivariant principal.",
+    "formal_envelope": "Defines unquotiented product total spaces, bare function sections, unconstrained equivariant maps.",
+    "proof_engine": "Quotient lift equivalence via algebraic action rewriting without analytic calculus."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero sorrys, yet AssocTotalSpace omits orbit quotients, AssocSection wraps bare base functions."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "Nakahara2003"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Ch. I.5",
+        "role": "Associated bundle quotient P x_G F and equivariant maps"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Nakahara2003",
+        "ref": "Ch. 9.4",
+        "role": "Associated vector bundles for gauge matter fields"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Omits quotient topology and map continuity entirely, using classical choice on surjective.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has topological fiber bundles, lacks.",
+      "physlib_physlean": "Focuses on concrete gauge representations.",
+      "coq_rocq": "No general principal-to-associated bundle equivalence.",
+      "isabelle_afp": "Smooth manifolds exist without associated.",
+      "other_lean": "Complements DeepMind GaugePiThree adjoint bundle."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Topological principal G-bundles with left multiplicative fiber actions; pure mathematical.",
+      "where_idealization_breaks": [
+        "Lacks smooth manifold vector-bundle charts, Hilbert-space inner products."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models gauge matter fields algebraically by lifting base values along a chosen reference gauge.",
+    "paper_vs_kernel_trap": "Textbooks quotient P x F and require continuous sections, whereas the kernel uses unquotiented products.",
+    "key_equation_ascii": "Gamma(P x_G F) ~= { f : P -> F | f(g . p) = rho(g^-1)(f(p)) }",
+    "glossary_anchors": [
+      "lean4",
+      "quot-sound"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Identity fiber action preservation",
+      "formal_binder": "(hrho_one : ∀ v, rho 1 v = v)",
+      "what_breaks_if_dropped": "Without identity preservation hrho_one, restricting a lifted equivariant map along.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.25,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.sections_equiv_equivariant_maps",
+    "informal_claim": "Bare base maps wrapped in AssocSection biject nonconstructively with unconstrained G-equivariant functions.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "intro",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Verify quotient section correspondence without mistaking unused-binder stubs like CovariantDerivativeAssoc.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Replace schematic CovariantDerivativeAssoc with genuine normed-base directional derivatives along lifted."
+}

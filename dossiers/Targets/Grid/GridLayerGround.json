@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Targets.Grid.GridLayerGround",
+  "fingerprints": {
+    "decl_sig_sha256": "466346ea67787d8c4c0a56d9f3a5b072e6aebcc129dd9fdfd318ab4604b362f1",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs explicit nearest-neighbor gapped 2D grid Hamiltonians whose unique ground states are prepared.",
+    "formal_envelope": "Defines layerDressedOnsite and layerDressedInteraction by conjugating productHamiltonian c with layerUnitary layer, proving.",
+    "proof_engine": "Disjoint-support conjugation invariance and unitary spectral preservation via simp, rw."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel parent-Hamiltonian construction (0 sorrys, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hastings2007",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hastings2007",
+        "ref": "Sec. I (unitary dressing of gapped local Hamiltonians)",
+        "role": "Establishes local unitary equivalence as the defining structure of trivial gapped lattice."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Targets.Grid.GridLayerGround",
+        "role": "Constructs layerDressedOnsite and layerDressedInteraction proving IsGridHamiltonian, UniqueGround, and FullSystemGap"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts unitary dressing to a single vertex-disjoint EdgeLayer so 1-local product projectors.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib Matrix.unitaryGroup multiplication and.",
+      "physlib_physlean": "No 2D lattice unitary Hamiltonian.",
+      "coq_rocq": "No gapped 2-local lattice parent-Hamiltonian.",
+      "isabelle_afp": "No lattice many-body unitary conjugation.",
+      "other_lean": "Lifts single-edge Hamiltonian dressing in."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for any single pairwise-disjoint nearest-neighbor EdgeLayer on an L.",
+      "where_idealization_breaks": [
+        "Depth D >= 2 overlapping layers spread onsite projectors."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Conjugating a sum of single-site projectors by pairwise-disjoint two-site edge unitaries leaves untouched vertices.",
+    "paper_vs_kernel_trap": "Physicists call U H_0 U^dagger local by light-cone inspection, whereas Lean must explicitly partition vertices.",
+    "key_equation_ascii": "H_dressed = U (sum_v P_v) U^dagger = sum_{v notin S} P_v + sum_{e in layer} U_e (P_{e",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Support disjointness from gate list",
+      "formal_binder": "(hd : ∀ g ∈ gs, Disjoint S (EdgeSites g.edge))",
+      "what_breaks_if_dropped": "If gates in the layer share a vertex, conjugation spreads 1-site.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.3,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "layerDressed_total",
+    "informal_claim": "For any pairwise-disjoint edge layer and basis configuration c, the grid Hamiltonian.",
+    "key_tactic_idioms": [
+      "simp",
+      "exact",
+      "rw",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Proving explicit onsite and edge re-indexing guarantees the conjugated operator.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize 4-local plaque Hamiltonians on 2x2 squares to capture depth-2."
+}

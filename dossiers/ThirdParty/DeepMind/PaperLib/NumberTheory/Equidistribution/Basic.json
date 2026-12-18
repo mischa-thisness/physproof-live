@@ -1,0 +1,135 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.NumberTheory.Equidistribution.Basic",
+  "fingerprints": {
+    "decl_sig_sha256": "ac02f1b615b8dbfebfd6bd43e6de5680d4e55aee50171bee19be86a8e650055a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure number theory module defining equidistribution and uniform well distribution modulo one for real.",
+    "formal_envelope": "This module proves shift invariance, well distribution implying equidistribution, zero density stability.",
+    "proof_engine": "Finite-window Finset cardinality comparisons paired with Filter.Tendsto discrepancy bounds."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "Real.not_isEquidistributedModOne_const",
+      "Real.not_isEquidistributedModOne_of_eventually_periodic_fract",
+      "Real.not_isEquidistributedModOne_of_finite_range_fract",
+      "Real.not_isEquidistributedModOne_of_periodic_fract",
+      "Real.not_isEquidistributedModOne_of_periodic_fract_of_one_le",
+      "Real.not_isWellDistributedModOne_const",
+      "Real.not_isWellDistributedModOne_of_eventually_periodic_fract",
+      "Real.not_isWellDistributedModOne_of_finite_range_fract"
+    ],
+    "audit_notes": "This vendored Apache-2.0 PaperLib module compiles with zero sorrys and zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "BaileyCrandall2001",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BaileyCrandall2001",
+        "ref": "Sec. 1-2, Equidistribution modulo one",
+        "role": "Defines equidistribution modulo one of real sequences via asymptotic subinterval proportions."
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib Equidistribution.Basic",
+        "role": "Direct Lean 4 formalization of IsEquidistributedModOne, IsWellDistributedModOne, and zero-density stability."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Both definitions use closed fractional part intervals inside the unit interval counted.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Mathlib lacks modulo-one equidistribution and.",
+      "physlib_physlean": "Not formalized in PhysLean.",
+      "coq_rocq": "Not formalized in standard MathComp.",
+      "isabelle_afp": "AFP ergodic theory lacks standalone.",
+      "other_lean": "Foundation for PaperLib WeylCriterion, Polynomial."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact asymptotic definitions and permanence theorems for arbitrary real sequences.",
+      "where_idealization_breaks": [
+        "Asymptotic N -> infinity frequency limits provide no finite-sample."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Geometrically, wrapping real sequence terms around a unit circle tests whether asymptotic arc visit.",
+    "paper_vs_kernel_trap": "Informal proofs take shift suprema and reindex freely, whereas Lean requires explicit BddAbove witnesses.",
+    "key_equation_ascii": "IsWellDistributedModOne s <-> forall 0<=a<b<=1, lim_{N->inf} sup_m |#{n in 1..N : fra",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "pi-normality"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Zero asymptotic density of sequence disagreement set",
+      "formal_binder": "(hdens : Tendsto (fun N ↦ (((Icc 1 N).filter (fun n ↦ s",
+      "what_breaks_if_dropped": "Without zero-density hypothesis hd, altering an equidistributed sequence on positive-density indices.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.35,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "Real.IsWellDistributedModOne.isEquidistributedModOne",
+    "informal_claim": "Every real sequence whose shifted subinterval discrepancies vanish uniformly in window length.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "exact",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Bounding the m = 0 discrepancy by iSup requires discharging.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect IsEquidistributedModOne to base-b normal numbers and finite-N Erdos-Turan discrepancy."
+}

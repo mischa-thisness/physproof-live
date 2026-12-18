@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.TubeDensity.Density",
+  "fingerprints": {
+    "decl_sig_sha256": "b3e7d0e9c429c209df1835398edd5f9b003a895dde412248e4f637088894f62d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure mathematical free-field module proving separated-box one-particle smearings lie in the closure of sequence-tube.",
+    "formal_envelope": "Applies to positive-mass free real scalar fields in four-dimensional Minkowski space.",
+    "proof_engine": "Chains Klein-Gordon Gaussian transmutation, cylinder-induced Gaussian decay, radial Titchmarsh-Lerch ball."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.TubeDensity.not_hasMassGap"
+    ],
+    "audit_notes": "Pure-kernel synthesis proving oneParticleTubeDensity and not_hasMassGap on FreeScalarVacuumAlgebraNet.theory at tiers E0."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "BisognanoWichmann1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Thm. II.1.3 & Sec. II.2.2",
+        "role": "Reeh-Schlieder cyclicity of local vacuum field algebras and standard one-particle subspaces."
+      },
+      "direct_formalized_source": {
+        "bib_key": "BisognanoWichmann1975",
+        "ref": "Sec. II",
+        "role": "One-particle real-subspace density from unique continuation of massive Klein-Gordon solutions vanishing."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces multivariable complex tube-holomorphy proofs with a real-analytic Klein-Gordon Gaussian transmutation, radial.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib Schwartz/Bochner integration and.",
+      "physlib_physlean": "absent",
+      "coq_rocq": "absent",
+      "isabelle_afp": "absent",
+      "other_lean": "absent"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Free massive real scalar Klein-Gordon field (m > 0).",
+      "where_idealization_breaks": [
+        "Sharp zero-thickness equal-time spatial slices lacking a positive temporal."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Vanishing of a massive Klein-Gordon functional inside a finite time-extended spatial tube propagates throughout.",
+    "paper_vs_kernel_trap": "Standard Reeh-Schlieder proofs rely on multi-variable complex tube holomorphy and distributional boundary values Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "m > 0 => OneParticleTubeDensity(m) (cl(localReal(tube)) = OneParticleSpace(m))",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly positive scalar mass",
+      "formal_binder": "(hm : 0 < m)",
+      "what_breaks_if_dropped": "Dropping strict positivity of m invalidates OneParticleSpace m hm and mass-shell.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.15,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "oneParticleTubeDensity",
+    "informal_claim": "For every positive mass m and index n, separatedBox one-particle Schwartz smearings.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Do not axiomatize Reeh-Schlieder cyclicity or multivariable complex edge-of-the-wedge theorems.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Lift oneParticleTubeDensity through Weyl second quantization to full local von."
+}

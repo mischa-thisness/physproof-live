@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecay",
+  "fingerprints": {
+    "decl_sig_sha256": "9d5b1c3e9314db9314623e163692306a88c380e95f85680d2e759ae195180414",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves strong-coupling exponential covariance decay for bounded local Wilson observables on finite 4D tori for positive.",
+    "formal_envelope": "Holds uniformly in L and N on Edge 4 L for disjoint separated bounded.",
+    "proof_engine": "Combines two-copy union-mark swap covariance comparison with subcritical plaquette-path geometric percolation bounds."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel finite-torus strong-coupling covariance bounds verified with zero sorrys and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "HastingsKoma2006"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 4, cluster expansion and mass gap at strong coupli",
+        "role": "Establishes rigorous strong-coupling correlation decay in Wilson lattice gauge theory."
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 4, strong-coupling exponential decay of correlatio",
+        "role": "Proves volume-uniform exponential clustering of separated gauge observables for sufficiently small inverse."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces formal polymer series expansions with an explicit unionJoint plaquette path tail bound.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Probability and measure libraries only.",
+      "physlib_physlean": "No constructive strong-coupling lattice expansion.",
+      "coq_rocq": "No constructive lattice gauge strong-coupling.",
+      "isabelle_afp": "No non-Abelian lattice gauge covariance.",
+      "other_lean": "First pure-kernel volume-uniform 4D SU(N)."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Four-dimensional periodic lattice tori Edge 4 L (arbitrary L, uniform in volume).",
+      "where_idealization_breaks": [
+        "Restricted to small inverse coupling beta < 1/80 (strong bare coupling."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "At strong bare coupling (small nonnegative beta), gauge links fluctuate nearly independently so activated plaquette chains.",
+    "paper_vs_kernel_trap": "Small beta means strong bare coupling, and positive beta prevents Lean evaluating decayRate 0 to zero.",
+    "key_equation_ascii": "|cov(F, G)| <= C(beta, K) * exp(-decayRate(beta) * m)   for 0 < beta < 1/80 in d = 4",
+    "glossary_anchors": [
+      "linarith",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Subcritical 4D strong-coupling threshold beta < 1/80",
+      "formal_binder": "(hβsmall : β < 1 / 80)",
+      "what_breaks_if_dropped": "Because plaquette branching degreeBound 4 equals 20, dropping beta < 1/80 loses geometric.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.25,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "abs_covariance_four_exponential",
+    "informal_claim": "For positive beta below 1/80 on Edge 4 L, separated bounded local observables satisfy.",
+    "key_tactic_idioms": [
+      "have",
+      "norm_num",
+      "linarith",
+      "positivity"
+    ],
+    "anti_goodhart_lesson": "Never misrepresent small-beta strong-coupling exponential decay (beta < 1/80) as a continuum.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Pass from volume-uniform finite-torus exponential covariance decay on Edge 4 L."
+}

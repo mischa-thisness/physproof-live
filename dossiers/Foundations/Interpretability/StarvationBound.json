@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Foundations.Interpretability.StarvationBound",
+  "fingerprints": {
+    "decl_sig_sha256": "89d4bb2005e870c85c93d1977f1cf328c51610ec61d8595eac6c3c131b3e3b36",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves finite pigeonhole cardinality bounds for surjective decoders from k-bit Boolean vectors (Fin k -> Bool).",
+    "formal_envelope": "Surjective Fintype cardinality bounds (Fintype.card H <= 2^k and integer base-2 log corollaries.",
+    "proof_engine": "Surjective Fintype cardinality bounds, integer logarithms, and linarith gap arithmetic."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel finite cardinality bounds, natural-number logarithm/factorial inequalities, and geometric-sequence convergence with zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Mathlib4",
+      "Tegmark2026IPAM"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Mathlib4",
+        "ref": "Mathlib.Data.Fintype.Card",
+        "role": "Finite cardinality bounds under surjective maps from Fin k -> Bool"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Tegmark2026IPAM",
+        "ref": "Intelligence Through Starvation and Goldilocks Capacity",
+        "role": "Information bottleneck separating structured cyclic representations from full lookup-table memorization"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Distills neural capacity-starvation and grokking narratives into Fintype.card_le_of_surjective on discrete k-bit Boolean bottlenecks (Fin.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Builds on Fintype.card_le_of_surjective, Nat.log, and.",
+      "physlib_physlean": "No overlap in PhysLean.",
+      "coq_rocq": "Finite pigeonhole bounds in MathComp.",
+      "isabelle_afp": "Finite surjection cardinality in HOL.",
+      "other_lean": "First Lean 4 formalization of."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact discrete k-bit Boolean bottlenecks and finite hypothesis classes.",
+      "where_idealization_breaks": [
+        "Continuous floating-point weights carry unbounded bits unless quantized or regularized."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A discrete bottleneck of k bits has only 2^k distinct states and therefore cannot surjectively parameterize.",
+    "paper_vs_kernel_trap": "Deep learning papers invoke capacity starvation to argue that regularized gradient descent on overparameterized networks discovers cyclic.",
+    "key_equation_ascii": "Surjective(learn : Bool^k -> H) -> |H| <= 2^k; tableBits(n) - circleBits(n) = n*(n-1)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4",
+      "linarith"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Surjective hypothesis coverage",
+      "formal_binder": "(hs : Function.Surjective learn)",
+      "what_breaks_if_dropped": "Without hs : Function.Surjective learn, a function learn : (Fin k -> Bool).",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.4,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "identification_lower_bound",
+    "informal_claim": "For any finite type H and natural number k, if there exists a surjective.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "rw",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Pigeonhole bit-starvation proves raw lookup tables cannot all fit in k bits.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "identification_lower_bound",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Replace discrete k-bit bottlenecks with Gaussian weight-noise channel capacity to bound effective."
+}

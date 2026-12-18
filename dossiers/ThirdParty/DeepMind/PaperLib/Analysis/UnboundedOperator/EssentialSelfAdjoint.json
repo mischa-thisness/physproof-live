@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.UnboundedOperator.EssentialSelfAdjoint",
+  "fingerprints": {
+    "decl_sig_sha256": "8cef52be098770da69aff3cd2f0af98bdc3e9a06b565681068df75c4f55efd04",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure mathematical operator theory formalizing essential self-adjointness, double-adjoint graph closures, unique self-adjoint extensions, bounded.",
+    "formal_envelope": "Covers LinearPMap partial operators over RCLike inner product spaces, requiring completeness.",
+    "proof_engine": "Uses product-space graph closures, orthogonal graph-flip adjoints, and quadratic-form lower-bound."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified Apache-2.0 DeepMind port proved cleanly in the Lean kernel with zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Ch. VIII & Ch. X, Essential self-adjointness",
+        "role": "Closability, cl(T) = T*, and stability under bounded perturbations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Analysis.UnboundedOperator.EssentialSelfAdjoin",
+        "role": "Direct Lean 4 formalization of IsEssentiallySelfAdjoint, HasUniqueSelfAdjointExtension, and HasLowerBound"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Double-adjoint closure IsClosable.adjoint_adjoint requires CompleteSpace on both spaces plus explicit IsClosable.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Mathlib4 defines LinearPMap.IsClosable, closure, and.",
+      "physlib_physlean": "Not in PhysLean.",
+      "coq_rocq": "Coq lacks unbounded LinearPMap essential.",
+      "isabelle_afp": "AFP Complex_Bounded_Operators is restricted to.",
+      "other_lean": "Vendored from Apache-2.0 DeepMind PaperLib."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for unbounded partial linear operators on complete RCLike Hilbert.",
+      "where_idealization_breaks": [
+        "Unbounded singular potentials like Coulomb 1/r exceed add_bounded."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Motivated by quantum Hamiltonians on dense core domains, essential self-adjointness ensures graph closure yields.",
+    "paper_vs_kernel_trap": "Formalizes abstract LinearPMap operators without Sobolev spaces, proving essential self-adjointness implies unique self-adjoint extension without.",
+    "key_equation_ascii": "EssSelfAdjoint(T) <-> Dense(Dom(T)) /\\ Closable(T) /\\ cl(T) = T*",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonnegative lower bound threshold for operator nonnegat",
+      "formal_binder": "(hγ : 0 ≤ γ)",
+      "what_breaks_if_dropped": "Dropping nonnegativity of gamma breaks HasLowerBound.isNonnegative because negative scalar multiples.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.2,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "LinearPMap.IsEssentiallySelfAdjoint.closure_eq_adjoint",
+    "informal_claim": "For any essentially self-adjoint partial linear operator on a complete RCLike Hilbert.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Prevents conflating formal symmetry <x, T y> = <T x.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend bounded-perturbation stability to the full Kato-Rellich theorem for relatively."
+}

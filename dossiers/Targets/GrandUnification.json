@@ -1,0 +1,116 @@
+{
+  "module": "PhysProof.Targets.GrandUnification",
+  "fingerprints": {
+    "decl_sig_sha256": "514f71b3ad37a0baf15642c5565e8f8062f89157fcaa38d4ebeab6f567b32418",
+    "axiom_closure_sha256": "9c49ec01ba1a0a4dcd748d0954b433494409c70bb5e4b4d62ce97f259740dd87",
+    "empirical_links_sha256": "a8abf40035fd579a30858174d947e879e86129eeb69e344a236c81503d63c687"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Transfers CompactSimpleLieGroup to Mathlib.",
+    "formal_envelope": "Proves suEquiv, suHomeomorph.",
+    "proof_engine": "Combines verified finite-dimensional matrix-group."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "toy_model",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": true,
+    "adversarial_guards": [],
+    "audit_notes": "Graded toy_model in HeadlineScopeLedger."
+  },
+  "literature": {
+    "bib_keys": [
+      "JaffeWitten2000"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "JaffeWitten2000",
+        "ref": "Mass-gap universality ",
+        "role": "Motivates the CompactSimpleLieGroup universality."
+      },
+      "direct_formalized_source": {
+        "bib_key": "JaffeWitten2000",
+        "ref": "Sections 3-5, SM/Z6 -> SU(5), Pati-Salam, and the commu",
+        "role": "Primary mathematical source for the verified GUT subgroup embeddings and Spin(10) commutative."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Transfers imported SU(n) simplicity to Mathlib.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "Bridges PhysProof's SpecialUnitaryGroup to Mathlib4.",
+      "physlib_physlean": "HepLean also formalizes SM ->.",
+      "coq_rocq": "No SM -> SU(5) /.",
+      "isabelle_afp": "No Grand Unified Theory Lie-group.",
+      "other_lean": "Unites concrete Baez-Huerta SU(5)/Pati-Salam/Spin(10) embeddings."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact compact Lie-group and representation-theoretic.",
+      "where_idealization_breaks": [
+        "Minimal non-supersymmetric Georgi-Glashow SU(5)."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Grand unified theories embed the Standard Model gauge quotient SU(3) x SU(2) Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Contrary to the unconditional theorem names, this module does NOT use free-scalar witnesses Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "SM / Z_6 -> SU(5) -> Spin(10) & SM -> PS -> Spin(",
+    "glossary_anchors": [
+      "headline-scope-ledger"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Non-vanishing adjoint Higgs VEV scale v != 0",
+      "formal_binder": "(hv : v ≠ 0)",
+      "what_breaks_if_dropped": "In the kernel, vevStabilizer v hv is dependently.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.25,
+    "information_weight": 0.25,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.grand_unified_proof_su5_unconditional",
+    "informal_claim": "Combines imported SM/Z6 -> SU(5) quotient injection.",
+    "key_tactic_idioms": [
+      "continuous multipl",
+      "multi-pillar conju"
+    ],
+    "anti_goodhart_lesson": "Bundling genuinely verified Lie-group theorems.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Discharge Spin10SpinorAnomalyFreeHolds.placeholder."
+}

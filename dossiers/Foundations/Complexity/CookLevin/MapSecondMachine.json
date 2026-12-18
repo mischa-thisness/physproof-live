@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Foundations.Complexity.CookLevin.MapSecondMachine",
+  "fingerprints": {
+    "decl_sig_sha256": "701806134d5e35ed551f96c5bc7888ebdddc614bf8500b3f3cc76e59a77e8b27",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Lifts any polynomial-time TM2 machine M to transform the second component of a unary-framed Boolean pair.",
+    "formal_envelope": "Wraps M : Machine over Key := M.K + Fin 3, Label := M.Label.",
+    "proof_engine": "Combines BitTransfer, MachineEmbedding simulation, and unary header/payload sheltering traces."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical Turing-machine composition module with zero physical dynamics, zero custom axioms, and zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Cook1971",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Cook1971",
+        "ref": "Sec. 1",
+        "role": "Composing polynomial-time subroutines over paired tape arguments"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CookLevin.MapSecondMachine",
+        "role": "Functorial TM2 wrapper acting on the second word of pairBits while retaining."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Constructs an explicit wrapper adding 8 auxiliary labels (M.Label + Fin 8), 3 Boolean.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Built over Mathlib Turing.TM2; functorial.",
+      "physlib_physlean": "No Turing-machine tuple functors.",
+      "coq_rocq": "Coq Undecidability lifts functions to.",
+      "isabelle_afp": "AFP Cook_Levin shelters auxiliary tuple.",
+      "other_lean": "Powers mapSecond, mapFirst, and fanout."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact polynomial-time TM2 execution for any wrapped PolyProgram M and arbitrary unary-framed.",
+      "where_idealization_breaks": [
+        "Peeling and restoring the first component adds linear bit-movement overhead absent."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Given a unary-framed pair pairBits (question, word) on one LIFO input stack, an eight-label wrapper counts.",
+    "paper_vs_kernel_trap": "On paper a subroutine leaves neighboring tuple components untouched on separate regions of tape, whereas in Mathlib.",
+    "key_equation_ascii": "P : PolyProgram ea eb f  ==>  polyProgram P : PolyProgram (pairEncoding ec ea) (pairE",
+    "glossary_anchors": [
+      "mathlib4",
+      "constructivity",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unary header prefix natBits n delimiting the first word",
+      "formal_binder": "(n m : ℕ)",
+      "what_breaks_if_dropped": "Without the self-delimiting unary header prefix natBits n (terminated by false).",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.8,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CookLevin.Machines.MapSecondMachine.headerTrace",
+    "informal_claim": "For any machine M, natural numbers n and m, and Boolean lists bits.",
+    "key_tactic_idioms": [
+      "simp",
+      "have",
+      "funext",
+      "cases"
+    ],
+    "anti_goodhart_lesson": "Flattening the embedded machine's alphabets to Bool would break verifiers with richer.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "Key",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Optimize MapSecondMachine by keeping the sheltered first component on a dedicated side."
+}

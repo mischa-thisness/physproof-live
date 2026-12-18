@@ -1,0 +1,130 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Algebra.NonAssoc.LeftSymmetric",
+  "fingerprints": {
+    "decl_sig_sha256": "7dcc00a1c3565dc71ce33f43469fcc981fb6a8b7ac774f8192f2f0b8a92fcff6",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Formalizes coordinate-free left-symmetric (pre-Lie) and Lie-admissible bilinear algebras over commutative rings with commutator Jacobi.",
+    "formal_envelope": "Covers explicit R-bilinear multiplications on modules over commutative rings or semirings, dual.",
+    "proof_engine": "Cyclic-sum associator symmetries, left-multiplication commutator identities, and automated grind/simp algebra."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "LinearMap.not_isAssociative_nonAssocLeftSymmMul",
+      "LinearMap.not_isLeftSymmetric_commNonLeftSymmMul",
+      "LinearMap.not_isLeftSymmetric_nonLieAdmissibleMul",
+      "LinearMap.not_isLieAdmissible_nonLieAdmissibleMul"
+    ],
+    "audit_notes": "Vendored Apache-2.0 DeepMind PaperLib pure-math module (scope none, E0); zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. I, Sec. 1",
+        "role": "Commutator Lie brackets and Jacobi cyclic sums from bilinear products"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Algebra.NonAssoc.LeftSymmetric",
+        "role": "Lean 4 LeftPreLieAlgebra, LieAdmissibleAlgebra, and BilinAlg wrapper"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Parameterizes predicates directly by an explicit R-bilinear map mul and wraps it.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Adds left-symmetric (pre-Lie) and Lie-admissible.",
+      "physlib_physlean": "Supplies pre-Lie algebraics behind flat.",
+      "coq_rocq": "No standard coordinate-free pre-Lie /.",
+      "isabelle_afp": "Extends beyond associative and Lie.",
+      "other_lean": "Standalone DeepMind PaperLib non-associative algebra."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure commutative-ring non-associative bilinear algebra theory with no physical observable.",
+      "where_idealization_breaks": [
+        "Arbitrary non-associative products lacking cyclic associator cancellation where commutators."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models flat torsion-free covariant differentiation where pairwise composition is non-associative yet vanishing algebraic curvature.",
+    "paper_vs_kernel_trap": "Papers equip one module with several products, whereas Lean Mul instances collide without explicit bilinear.",
+    "key_equation_ascii": "(u*v)*w - u*(v*w) = (v*u)*w - v*(u*w) ==> [u,v] = u*v - v*u obeys Jacobi",
+    "glossary_anchors": [
+      "grind",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Left-symmetry of the associator in its first two slots",
+      "formal_binder": "(h : IsLeftSymmetric mul)",
+      "what_breaks_if_dropped": "Without IsLeftSymmetric, algebraic curvature need not vanish and commBracket can violate.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.5,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "LieAdmissibleAlgebra.commBracket_mul_eq_lieBracket",
+    "informal_claim": "For any Lie-admissible algebra over a commutative ring, the bilinear multiplication commutator.",
+    "key_tactic_idioms": [
+      "simp",
+      "ext",
+      "grind",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Proving Associative.isAssociative_mul and dualLieHom confirms pre-Lie axioms subsume associative rings.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect left-symmetric structures on real Lie algebras to flat torsion-free."
+}

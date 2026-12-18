@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.GridLocalOperator",
+  "fingerprints": {
+    "decl_sig_sha256": "b34394b2676671c8601d3483ad60204847d7b5aa237c0e5e0d25f60b5486db34",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that lifting a finite-lattice region matrix equals tensoring with the complement identity matrix after explicit.",
+    "formal_envelope": "Establishes injective configuration splitting splitOperator and star-algebra embedding localOperatorHom on finite L-by-L grids, preserving.",
+    "proof_engine": "Reindexes global configuration matrices across region-complement pairs and simplifies Kronecker products extensionally."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel finite-matrix algebra (0 sorry, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. III.1",
+        "role": "Local observable subalgebras and spatial commutativity"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "GridLocalOperator",
+        "role": "Explicit configuration-split star-algebra isomorphism for finite qudit grids"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces implicit Hilbert-space tensor identifications with explicit configuration-tuple reindexing over Finset cuts.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Matrix.kroneckerMap only, no lattice region.",
+      "physlib_physlean": "Absent",
+      "coq_rocq": "Absent for arbitrary Finset lattice.",
+      "isabelle_afp": "Fixed bipartite tensor products only",
+      "other_lean": "Extends TauCeti matrix primitives to."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite discrete L-by-L square lattice with finite onsite Hilbert dimension q.",
+      "where_idealization_breaks": [
+        "Infinite-volume spin systems requiring C-star inductive limits"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "An observable supported on a lattice subregion acts nontrivially inside that subset while acting.",
+    "paper_vs_kernel_trap": "Textbook lattice arguments silently factor global Hilbert spaces across cuts, whereas Lean requires explicit configurationEquiv reindexing.",
+    "key_equation_ascii": "splitOperator A (liftLocal A a) = a (x)_K 1_{A^c}",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Hermiticity of local region matrix",
+      "formal_binder": "(ha : a.IsHermitian)",
+      "what_breaks_if_dropped": "Without conjugate-transpose symmetry on the local matrix block, lifting by the complement identity.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.2,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "splitOperator_liftLocal",
+    "informal_claim": "Splitting a lifted local matrix across region A and its complement yields its Kronecker.",
+    "key_tactic_idioms": [
+      "simp",
+      "have",
+      "apply",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Do not define liftLocal over pre-split product types; prove Kronecker equivalence.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend configuration-split star-homomorphisms to parity-graded fermionic lattice operators."
+}

@@ -1,0 +1,138 @@
+{
+  "module": "PhysProof.Foundations.ComputableAnalysis.FiniteMatrixGap",
+  "fingerprints": {
+    "decl_sig_sha256": "01048ac8e2f6136fe241ff9478507ba973a3b09b368588805d9a61db036b3bad",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that strict non-degeneracy of the lowest eigenvalue is a primitive-recursive.",
+    "formal_envelope": "Combines primitive-recursive entry norm bounds, an explicit rational separation mesh.",
+    "proof_engine": "Primitive-recursive bound propagation coupled to finite rational mesh."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.FiniteMatrixGap.dimension_one_rejected",
+      "PhysProof.FiniteMatrixGap.dimension_zero_rejected",
+      "PhysProof.FiniteMatrixGap.gapControl_zero_threshold_rejected",
+      "PhysProof.FiniteMatrixGap.nonHermitian_rejected",
+      "PhysProof.FiniteMatrixGap.zero_matrix_has_no_bottom_gap",
+      "PhysProof.FiniteMatrixGap.zero_matrix_not_test"
+    ],
+    "audit_notes": "Pure-kernel proofs verified by 26 assert_pure_kernel checks across the core."
+  },
+  "literature": {
+    "bib_keys": [
+      "CubittPerezGarciaWolf2015",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "CubittPerezGarciaWolf2015",
+        "ref": "Main text, finite-size vs thermodynamic limit",
+        "role": "Contrasts computable finite-lattice spectral gaps against undecidable infinite-limit gaps."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.ComputableAnalysis.FiniteMatrixGap",
+        "role": "Proves Equivalence between analytic HasBottomGap and decidable rational-mesh minor predicate Test."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts general complex Hermitian matrices to finite row-major encodings.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Combines Mathlib Hermitian eigenvalues and.",
+      "physlib_physlean": "No Hamiltonian complexity or computable.",
+      "coq_rocq": "No computable Hermitian spectral gap.",
+      "isabelle_afp": "AFP Sturm-Tarski counts real polynomial.",
+      "other_lean": "First Lean 4 ComputablePred proof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact decidability of strict ground-to-first-excited eigenvalue gap.",
+      "where_idealization_breaks": [
+        "Decidability holds only at fixed finite matrix."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "As a mathematical building block motivated by finite-dimensional quantum matrix models, deciding Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Informal arguments treat finite-dimensional spectral gap detection as trivially decidable via numerical diagonalization Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "HasBottomGap d q <-> Test d q = true (ComputablePred)",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "decide"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Matrix dimension at least two for bottom spectral gap",
+      "formal_binder": "2 ≤ d.1",
+      "what_breaks_if_dropped": "Without 2 <= d.1, a 0x0 or 1x1 matrix.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.FiniteMatrixGap.dimension_one_rejected",
+      "witness_module": "PhysProof.Foundations.ComputableAnalysis.FiniteMatrixGap"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.6,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FiniteMatrixGap.computable_hasBottomGap",
+    "informal_claim": "Testing whether an encoded finite matrix of Gaussian integers has.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "rw",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Validate spectral decision predicates against degenerate zero-dimensional, one-dimensional.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "codeBound",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Extend computable bottom-gap certification from Gaussian-integer entries."
+}

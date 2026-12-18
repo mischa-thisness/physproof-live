@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Analysis.ModularTheory.Mean",
+  "fingerprints": {
+    "decl_sig_sha256": "353e867fef654fdef4014119ede257d4e77ceaa103efbdce6f7a356cab824ff3",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Analysis/ModularRecovery/Mean.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Proves finite convex modular moment bounds under scalar centralizers and constructs translation invariant ultrafilter.",
+    "formal_envelope": "Covers StandardModularData with ScalarCentralizer on complex Hilbert spaces, BoundedContinuousFunction real ultrafilter means.",
+    "proof_engine": "Ultrafilter compactness on bounded real ranges combined with convex finite-moment."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical functional analysis module adapted from OpenAI math under Apache license."
+  },
+  "literature": {
+    "bib_keys": [
+      "Takesaki1970",
+      "RieffelVanDaele1977"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Takesaki1970",
+        "ref": "Ch. 10",
+        "role": "Modular automorphism averaging and centralizer analysis"
+      },
+      "direct_formalized_source": {
+        "bib_key": "RieffelVanDaele1977",
+        "ref": "Sec. 3",
+        "role": "Bounded-operator modular averaging in Tomita-Takesaki theory"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Parameterizes invariant means by an explicit natural Ultrafilter dominating atTop and extracts.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Builds on Mathlib Ultrafilter and.",
+      "physlib_physlean": "Absent in PhysLean/HepLean.",
+      "coq_rocq": "No ultrafilter Tomita-Takesaki orbit mean.",
+      "isabelle_afp": "Absent in Isabelle AFP operator.",
+      "other_lean": "Ported from Apache-2.0 TauCeti BoundedRecovery."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure mathematical functional analysis on bounded continuous functions and Hilbert-space.",
+      "where_idealization_breaks": [
+        "Non-equilibrium type-III states with non-scalar centralizers do not collapse."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Averaging bounded real functions and squared unitary orbit norms over expanding symmetric intervals suppresses.",
+    "paper_vs_kernel_trap": "In Lean, meanCLM is defined for any Ultrafilter, whereas constant preservation and translation invariance explicitly.",
+    "key_equation_ascii": "Tendsto (symmetricAverage f) omega (nhds (fixedMean omega f))",
+    "glossary_anchors": [
+      "classical-choice",
+      "noncomputable",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Non-principal free ultrafilter tail bound",
+      "formal_binder": "(hω : (omega : Filter ℕ) ≤ atTop)",
+      "what_breaks_if_dropped": "Without omega dominating atTop, a principal ultrafilter at zero makes fixedMean.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.2,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "exists_finite_moment_average",
+    "informal_claim": "Under ScalarCentralizer, any algebra element admits convex finite modular averages bounding both.",
+    "key_tactic_idioms": [
+      "Ultrafilter compact-inte",
+      "convex weight normalizat",
+      "omega index bounds"
+    ],
+    "anti_goodhart_lesson": "Dropping the non-principal ultrafilter bound hω <= atTop lets.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect scalar-centralizer ergodic modular means to KMS state clustering."
+}

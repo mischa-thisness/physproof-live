@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.PureMarginal",
+  "fingerprints": {
+    "decl_sig_sha256": "5c2d153c78988578b915b0a72e6b7ceaabf74988130432ba4bf3f9816743943c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that any finite-dimensional pure bipartite quantum state with a pure reduced marginal factors.",
+    "formal_envelope": "Covers left and right pure-marginal factorization on finite Fintype MState density matrices plus crossed.",
+    "proof_engine": "Density-matrix purity identities and explicit Equiv.prodProdProdComm tensor wire relabeling."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel proof verified by AssertPureKernel with zero custom axioms or sorrys over finite."
+  },
+  "literature": {
+    "bib_keys": [
+      "LiebRuskai1973",
+      "NielsenChuang2010"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LiebRuskai1973",
+        "ref": "Sec. 2",
+        "role": "Zero-entanglement decoupling of pure subsystems"
+      },
+      "direct_formalized_source": {
+        "bib_key": "NielsenChuang2010",
+        "ref": "Sec. 2.5",
+        "role": "Schmidt decomposition pure-marginal product equivalence"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Stated as phase-invariant MState equality rather than ket factorization, with explicit Equiv.prodProdProdComm four-party relabelings.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib lacks density-matrix partial-trace decoupling.",
+      "physlib_physlean": "Not covered in PhysLean.",
+      "coq_rocq": "CoqQ proves pure-marginal decoupling on.",
+      "isabelle_afp": "Comparable to QHLProver partial-trace product.",
+      "other_lean": "Extends TauCeti-derived MState entanglement API."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional bipartite and four-party Hilbert spaces represented by MState density operators.",
+      "where_idealization_breaks": [
+        "Mixed global states with a pure marginal (requiring a generalized mixed-state."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In quantum mechanics, a globally pure bipartite system shares zero entanglement whenever either reduced subsystem state.",
+    "paper_vs_kernel_trap": "Textbooks factor kets up to global phase and silently permute subsystems, whereas Lean uses MState equality.",
+    "key_equation_ascii": "Tr_A(|psi><psi|) = |phi><phi| ==> |psi><psi| = Tr_B(|psi><psi|) (x) |phi><phi|",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "quantum-darwinism"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Purity of the reduced marginal state",
+      "formal_binder": "(h : (MState.pure ψ).traceLeft = MState.pure φ)",
+      "what_breaks_if_dropped": "Any mixed marginal of a pure bipartite state witnesses Schmidt rank >= 2.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.15,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "pure_eq_prod_of_traceLeft_pure",
+    "informal_claim": "If the left partial trace of a pure bipartite state is pure, the joint.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "apply",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Stating factorization at the MState density-operator level avoids classical-choice witnesses for arbitrary.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize pure-marginal factorization to mixed bipartite states rho_AB whose marginal rho_B."
+}

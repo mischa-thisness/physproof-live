@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessStructureTapeBounds",
+  "fingerprints": {
+    "decl_sig_sha256": "37cd2f2f8d7fa091e0f8407bda434696d64dd2260e8f2e3a564749ef55c9698b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves pure-kernel dynamic (bfRunWithBounds), static balanced-loop (bfProgBounds), and fuel-cone (bfRun_tape_far) pointer-excursion bounds for Brainfuck execution, showing.",
+    "formal_envelope": "Operational metatheory over BFState establishing BFState extensionality, loop unfold/exit lemmas, BFProg.noInput inputBuf preservation, fuel.",
+    "proof_engine": "Structural induction on fuel and BFInstruction proves single-step pointer shift <= 1."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero sorrys; imports base step lemmas from GapCorrectnessStructureNative and explicitly verifies pure-kernel axiom closure."
+  },
+  "literature": {
+    "bib_keys": [
+      "Ringer2019",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Ringer2019",
+        "ref": "Sec. 4–5",
+        "role": "Verified abstract-interpretation helpers for tractable kernel reduction"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.ItFromBit.GapCorrectnessStructureTapeBounds",
+        "role": "Pure-kernel dynamic and static Brainfuck pointer-excursion engine"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves the general fuel-cone bound bfRun_tape_far ((i - s.pointer).natAbs > fuel) and complements it.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Custom Brainfuck static/dynamic excursion analyzer.",
+      "physlib_physlean": "No operational footprint analysis.",
+      "coq_rocq": "Verified static interval analysis analogous.",
+      "isabelle_afp": "Verified pointer-footprint bounding over small-step.",
+      "other_lean": "Foundation for Phases14, ScanBody, and."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact pure-kernel metatheorems for all Brainfuck programs over unbounded Int -> UInt8.",
+      "where_idealization_breaks": [
+        "Static analyzer bfProgBounds rejects data-dependent unbalanced pointer-seeking loops, returning none."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models locality of a 1D tape head that shifts by at most one cell per step.",
+    "paper_vs_kernel_trap": "Static analyzer bfProgBounds returns some (lo, hi, pend) only when every loop body has zero net pointer.",
+    "key_equation_ascii": "bfRunWithBounds prog s fuel lo hi = some (r, lo', hi') -> (i < lo' \\/ hi' < i) -> r.t",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "causal-firewall",
+      "heartbeats"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Index exterior to dynamic excursion window",
+      "formal_binder": "(hi_out : i < lo' ∨ hi' < i)",
+      "what_breaks_if_dropped": "If hi_out : i < lo' or hi' < i is dropped.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.05,
+    "computation_weight": 0.8,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "bfRunWithBounds_tape_outside",
+    "informal_claim": "Whenever bfRunWithBounds prog s fuel lo hi halts with some (r, lo', hi'), every.",
+    "key_tactic_idioms": [
+      "simp",
+      "obtain",
+      "have",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Handle static analyzer failure modes honestly: bfProgBounds returns Option because unbalanced pointer.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend bfProgBounds with affine loop-counter displacement bounds so bounded-count unbalanced pointer sweeps."
+}

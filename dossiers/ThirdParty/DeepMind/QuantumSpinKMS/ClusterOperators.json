@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.QuantumSpinKMS.ClusterOperators",
+  "fingerprints": {
+    "decl_sig_sha256": "e386d5e1fafc0c9abe14aa671412ec285ca4d6f56a5185107d8f5b75aeb57bca",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2025",
+      "commit": "dbf4993261a477ad5c76c1189d1617b5ef27e5e4",
+      "source_path": "arXiv:2508.15907 (Adhikari et al.) (see PhysProof/ThirdParty/DeepMind/QuantumSpinKMS/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Develops finite-volume bare and observable-tilted cluster operators, decoupled H0 and disjoint-region factorizations.",
+    "formal_envelope": "Defines noncomputable T_op, T_tilde_op, Z0_tilde, Z_tilde, and gibbsExp_tilde over finite.",
+    "proof_engine": "Combines NormedSpace.exp commuting-matrix algebra, TauCeti.QuantumSpin star-algebra inclusions, disjoint."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 vendored DeepMind formal-papers module (Papers.arxiv_2508_15907, 46 local declarations, 0."
+  },
+  "literature": {
+    "bib_keys": [
+      "GlimmJaffe1987",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "Ch. 18 cluster expansions and decoupled partition-funct",
+        "role": "Classical mathematical-physics origin of Mayer/polymer cluster-operator decompositions and disjoint partition-function factorization."
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "Papers.arxiv_2508_15907 (QuantumSpinKMS.ClusterOperator",
+        "role": "Direct Lean 4 formalization of cluster operators T_I1^I2 and tilde-T_I1^I2, H0 factorization."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formalizes noncomputable finite-volume matrix operators on LocalAlg I_2 q rather.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Uses Mathlib4 NormedSpace.exp and Matrix.",
+      "physlib_physlean": "Not present in PhysLean/HepLean.",
+      "coq_rocq": "No formalization of quantum spin.",
+      "isabelle_afp": "Absent from Isabelle AFP.",
+      "other_lean": "Part of the vendored DeepMind."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-volume quantum spin subregions on Z^D with finite.",
+      "where_idealization_breaks": [
+        "Power-law long-range interactions (1/r^alpha) lack a finite."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "To control an interacting quantum spin Gibbs state at arbitrary inverse temperature Formalized.",
+    "paper_vs_kernel_trap": "Unlike informal ambient-algebra notation, T_op and T_tilde_op live in region-indexed LocalAlg I_2 q Formalized.",
+    "key_equation_ascii": "Disjoint Gamma_1 Gamma_2 ==> T(I_1 u I_2, Gamma_1 u Gamma_2) = T(I_1, Gamma_1) * T(I_",
+    "glossary_anchors": [
+      "mathlib4",
+      "import-graph",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Spatial disjointness of enclosing R-ball regions Gamma_",
+      "formal_binder": "(h : Commute A B) in matrix_exp_add_of_commute / (hΓ : ",
+      "what_breaks_if_dropped": "Without Disjoint Gamma_1 Gamma_2, three steps break: disjoint_of_balls_subset_disjoint fails.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.3,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "Papers.arxiv_2508_15907.T_op_union_of_disjoint",
+    "informal_claim": "On finite Z^D spin regions, whenever the R-balls around I_1.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Writing exp(A + B) = exp(A) * exp(B).",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extract reusable dimension-agnostic commuting-support exponential factorization lemmas."
+}

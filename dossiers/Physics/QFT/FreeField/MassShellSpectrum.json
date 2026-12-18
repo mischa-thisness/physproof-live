@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.MassShellSpectrum",
+  "fingerprints": {
+    "decl_sig_sha256": "24c739a5a2047e7d70947d2243db830a92ba982eeb919cec67b2e3f6f9f09022",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Establishes pure kinematic forward-light-cone support and additive invariant-mass lower bounds for n-particle momentum sums.",
+    "formal_envelope": "Pure-kernel theorems over real mass m and finite n-tuples of 3-momenta, including measure sigma-finiteness.",
+    "proof_engine": "Embeds 3-momenta into 4D Euclidean space via an augmented mass coordinate, applying."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.MassShellSpectrum.totalMomentum_energy_not_mem_Ioo"
+    ],
+    "audit_notes": "Pure-kernel kinematic mass-shell module (CC0-1.0, zero custom axioms, zero sorry)."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Haag1996"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sec. IX.8",
+        "role": "Relativistic free-particle mass-shell dispersion and Lorentz-invariant momentum spectrum"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. II.1-II.2",
+        "role": "Forward light-cone spectral condition and n-particle mass gap in Wightman QFT"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Separates unconditional real-mass Euclidean norm bounds from rest-momentum identities requiring nonnegative mass and strict.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides EuclideanSpace norms and SigmaFinite.",
+      "physlib_physlean": "Covers Lorentz group algebra; lacks.",
+      "coq_rocq": "None known",
+      "isabelle_afp": "None known",
+      "other_lean": "None known"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Asymptotic free multi-particle states of mass m >= 0 in flat (3+1)-dimensional.",
+      "where_idealization_breaks": [
+        "Attractive interacting bound states lowering total energy below n*m"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Summing the four-momenta of n on-shell relativistic particles always yields a total four-momentum inside the closed.",
+    "paper_vs_kernel_trap": "Textbooks boost to a rest frame that degenerates for massless states, whereas the kernel applies the 4D.",
+    "key_equation_ascii": "-(q_0^2 - |q|^2) >= (2 * pi * n * m)^2",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "assert-pure-kernel",
+      "linarith"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "nonnegative particle mass",
+      "formal_binder": "(hm : 0 ≤ m)",
+      "what_breaks_if_dropped": "For negative mass m and nonzero particle number n, rest energy equals |m|.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.MassShellSpectrum.massless_nonempty_rest_zero",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.MassShellSpectrum"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.15,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.MassShellSpectrum.invariantMass_sq_lower_bound",
+    "informal_claim": "For n on-shell particles of real mass m, negated Minkowski self-pairing of total four-momentum.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "have",
+      "nlinarith"
+    ],
+    "anti_goodhart_lesson": "Do not restrict n >= 1 or m > 0 when.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend additive mass-shell threshold bounds to unequal-mass multi-species Fock sectors (sum m_a)^2."
+}

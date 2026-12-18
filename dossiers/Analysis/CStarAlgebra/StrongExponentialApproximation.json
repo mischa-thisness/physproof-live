@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Analysis.CStarAlgebra.StrongExponentialApproximation",
+  "fingerprints": {
+    "decl_sig_sha256": "358b5f9b8e77528551f67904eadcb8ccf58aa3d167429ed55da3a6b97a4b5c24",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Uniformly norm-bounded operators converging strongly preserve strong convergence across powers, Banach exponentials, and Hilbert.",
+    "formal_envelope": "Filter strong convergence for uniformly bounded linear operators across complex normed, Banach.",
+    "proof_engine": "Equicontinuous joint application induction and summable factorial majorants pass strong."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel strong operator convergence suite verified via AssertPureKernel across all fifteen Banach."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Conway1990"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Ch. X",
+        "role": "Strong convergence of bounded operator exponentials"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Conway1990",
+        "ref": "Ch. IX",
+        "role": "Strong operator topology continuity on norm-bounded balls"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires an explicit uniform operator-norm bound across arbitrary filters and strong adjoint.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Bridges Mathlib NormedSpace.exponential and CStarAlgebra.",
+      "physlib_physlean": "absent",
+      "coq_rocq": "absent",
+      "isabelle_afp": "absent",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Families of continuous linear operators on complex normed and Hilbert.",
+      "where_idealization_breaks": [
+        "Unbounded differential generators violate finite uniform norm bounds."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A uniform operator-norm bound controls tail terms of the exponential power series while each.",
+    "paper_vs_kernel_trap": "Arbitrary filters lack sequential Banach-Steinhaus bounds, and real-part exponentials additionally require strong convergence of operator.",
+    "key_equation_ascii": "(||T_a|| <= C, T_a v -> T_0 v) => exp(T_a) v -> exp(T_0) v",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Uniform operator-norm bound across filter family",
+      "formal_binder": "(hbound : ∀ a, ‖T a‖ ≤ C)",
+      "what_breaks_if_dropped": "Without a uniform norm bound along general filters, joint operator-vector continuity.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.25,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "tendsto_apply_of_bound",
+    "informal_claim": "Uniformly norm-bounded continuous linear operators converging strongly map any convergent vector family.",
+    "key_tactic_idioms": [
+      "exact",
+      "have",
+      "rw",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Proving norm-topology continuity of expRealPart alone misses strong operator topology.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "tendsto_apply_of_bound",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Extend bounded strong exponential continuity to unbounded self-adjoint operators."
+}

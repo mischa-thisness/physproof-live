@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Foundations.Complexity.CookLevin.DuplicateMachine",
+  "fingerprints": {
+    "decl_sig_sha256": "3a0a53c8e2dfab7880b3e3a64e93cd716bd4685ed847511913a094b17b6f1a9a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs a linear-time 4-stack Boolean TM2 duplicating any bitstring into a unary-framed pair without physical dynamics.",
+    "formal_envelope": "Defines a 4-stack, 7-label Boolean TM2 with state Unit x Option Bool and proves duplicateTrace.",
+    "proof_engine": "Six-phase inductive TM2 trace composition across scan, fork, reversal, and header restoration."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical 4-stack TM2 construction with zero physical dynamics, zero sorrys, and zero custom axioms, verified."
+  },
+  "literature": {
+    "bib_keys": [
+      "Minsky1961",
+      "Mathlib4",
+      "Bennett1973"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Minsky1961",
+        "ref": "Sec. 2",
+        "role": "Multi-stack reversal and duplication via LIFO scratch stacks"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Mathlib4",
+        "ref": "Computability.TM2",
+        "role": "Concrete 7-label 4-stack Boolean TM2 operational semantics"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Synthesizes the unary natBits word.length header dynamically during the initial input scan and restores all three.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Built directly on Mathlib Turing.TM2.Stmt; concrete word-duplicating machines are not in Mathlib4.",
+      "physlib_physlean": "No Turing-machine formalization.",
+      "coq_rocq": "Comparable multi-tape string duplication machines exist in Coq Undecidability.",
+      "isabelle_afp": "Comparable linear-time tape copying routines appear in AFP Cook_Levin.",
+      "other_lean": "Supplies the diagonal duplicate morphism for ContextClosure fanout."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact linear-time operational trace for every finite List Bool input over four unbounded Boolean.",
+      "where_idealization_breaks": [
+        "Six sequential LIFO passes incur linear latency versus O(1) electrical wire fanout."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "The 4-stack machine scans input onto scratch while tallying a unary header on stack 3, forks scratch.",
+    "paper_vs_kernel_trap": "Binary stack machines cannot use false as an end-of-stack sentinel or leave dirty scratch stacks; TM2 pop yields Option.",
+    "key_equation_ascii": "Trace machine.step (O(|x|)) (machine.initialCfg x) (machine.finalCfg (natBits x.lengt",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Universal quantification over arbitrary Boolean payload",
+      "formal_binder": "(b : Bool)",
+      "what_breaks_if_dropped": "If scanStep branched on the popped Bool value b rather than Option.isSome in state Unit.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.7,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CookLevin.Machines.DuplicateMachine.scanTrace",
+    "informal_claim": "Define the 4-stack, 7-label Boolean TM2 configuration Cfg (with register state Unit x Option Bool).",
+    "key_tactic_idioms": [
+      "funext",
+      "have",
+      "simp",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Testing stack machines only on all-true unary inputs misses false-bit termination bugs; proving scanTrace.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "Cfg",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Generalize binary duplication to k-fold framed replication for multi-way verifier fanout."
+}

@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lorentzian.GerochTime",
+  "fingerprints": {
+    "decl_sig_sha256": "142e1484aa2465d5baa0c33c800b1a5e4aba82bbba2acdd227741d8942c5c5a8",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Constructs Geroch's continuous volume Cauchy time function and proves compact causal half-slabs on Lipschitz.",
+    "formal_envelope": "Holds on finite-dimensional Hausdorff second-countable boundaryless smooth manifolds with Lipschitz globally hyperbolic.",
+    "proof_engine": "Flat-cone horismos measure-zero bounds, dominated convergence volume continuity, and limit-curve."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel Apache-2.0 formalization with 2D Minkowski witness; zero sorrys or custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bousso1999",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bousso1999",
+        "ref": "Sec. 2",
+        "role": "Null causal boundaries, horismos light-sheets, and Lorentzian causal cones"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Geometry.Lorentzian.GerochTime",
+        "role": "Lean 4 formalization of Geroch's log-ratio causal volume Cauchy time function"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Avoids constructing a global manifold Borel measure by summing weighted Euclidean Lebesgue.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Unites Mathlib Borel measure theory.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "Absent; no Geroch causal volume.",
+      "isabelle_afp": "Absent in Isabelle AFP.",
+      "other_lean": "Continuous Cauchy-time stage of TauCeti/DeepMind."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure measure-theoretic Lorentzian causal topology; defines an auxiliary probability-volume coordinate.",
+      "where_idealization_breaks": [
+        "Causally non-simple spacetimes where causal past volumes jump discontinuously."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Summing weighted local chart volumes lets every event read monotonic causal time from growing.",
+    "paper_vs_kernel_trap": "Continuity of causal volume requires proving lightcone horismos boundaries intersect flat-cone time fibers in subsingletons.",
+    "key_equation_ascii": "vol(J^-(x) \\ I^-(x)) = 0; tau_0(x) = ln(mu(J^-(x)) / mu(J^+(x)))",
+    "glossary_anchors": [
+      "lean4",
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Closedness of Lipschitz causal relation",
+      "formal_binder": "(hclosed_rel : IsClosed {q : X × X | LipCausalLe τ q.1 ",
+      "what_breaks_if_dropped": "Without a closed causal relation, causal past preimages lose measurability.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.2,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "Lorentzian.exists_isCauchyTimeFunction_of_isLipGloballyHyperbolic",
+    "informal_claim": "Every finite-dimensional Hausdorff second-countable boundaryless smooth manifold with a Lipschitz globally hyperbolic.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "rw",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Proving compact future half-slabs from the Cauchy time function confirms.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect causal-volume measure invariants to discrete causal-set order-plus-volume manifold recovery."
+}

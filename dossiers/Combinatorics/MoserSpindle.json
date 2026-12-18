@@ -1,0 +1,134 @@
+{
+  "module": "PhysProof.Combinatorics.MoserSpindle",
+  "fingerprints": {
+    "decl_sig_sha256": "cdb524c8b45227e4d733217cbc6697412ed68cd1c33f721b607c275576142ee5",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes the seven-vertex Moser spindle graph, proving exact four-colorability and a unit-squared-distance embedding into real coordinate.",
+    "formal_envelope": "Proves the eleven-edge spindle on Fin 7 has no three-coloring, admits a four-coloring.",
+    "proof_engine": "Combines finite coloring case analysis with radical identities and nonlinear arithmetic."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Combinatorics.moser_spindle_not_3_colorable",
+      "PhysProof.Combinatorics.recorded_bounds_are_not_tight"
+    ],
+    "audit_notes": "CC0-1.0 pure-kernel module verified by AssertPureKernel with zero sorrys, zero custom axioms, and kernel."
+  },
+  "literature": {
+    "bib_keys": [
+      "DeGrey2018ChromaticPlane",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "DeGrey2018ChromaticPlane",
+        "ref": "Section 1 historical Hadwiger-Nelson lower bound >= 4",
+        "role": "Contextualizes the Moser spindle lower bound superseded by de Grey's 5-chromatic graph"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Combinatorics.MoserSpindle (C27a)",
+        "role": "Direct Lean 4 formalization of the 7-vertex spindle and unit-distance embedding"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Encodes the 1961 Moser spindle via radical coordinates and sqDist on R x R.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib4 Real.sqrt; Moser spindle.",
+      "physlib_physlean": "Absent; pure combinatorial geometry.",
+      "coq_rocq": "Finite graph coloring exists; explicit.",
+      "isabelle_afp": "Abstract graph chromatic bounds in.",
+      "other_lean": "Machine-checked entry for constant C27a."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact Euclidean R x R unit-distance graph combinatorics; no physical observable.",
+      "where_idealization_breaks": [
+        "Fails under non-Euclidean l_infty metrics or perturbed edge-length tolerances."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Geometrically, two rigid equilateral-triangle diamonds hinged at the origin rotate until their opposite tips stand unit.",
+    "paper_vs_kernel_trap": "Paper arguments rotate unit diamonds trigonometrically, whereas Lean substitutes explicit sqrt 3 and sqrt 11 coordinates checked.",
+    "key_equation_ascii": "chi(MoserSpindle) = 4, sqDist(p_i, p_j) = 1 => chi(R^2) >= 4",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Three-color palette bound",
+      "formal_binder": "(c : Fin 7 -> Fin 3)",
+      "what_breaks_if_dropped": "Expanding the palette codomain from Fin 3 to Fin 4 flips impossible three-coloring.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.55,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "number-theory-zeta",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "moser_spindle_chromatic_number_eq_four",
+    "informal_claim": "The seven-vertex eleven-edge Moser spindle admits no proper three-coloring on Fin 7 yet admits.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "exact",
+      "nlinarith"
+    ],
+    "anti_goodhart_lesson": "Proving non-3-colorability of an abstract 7-vertex list without a verified unit-distance planar.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "moserEdges",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Formalize de Grey's 1581-vertex unit-distance graph to lift the verified lower bound."
+}

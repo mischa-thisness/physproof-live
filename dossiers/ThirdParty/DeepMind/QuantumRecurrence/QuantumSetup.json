@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.QuantumRecurrence.QuantumSetup",
+  "fingerprints": {
+    "decl_sig_sha256": "1574fe0a0c8b0312961e895a18dd9efb99ae39e51da40b77d7dcf6689000cf2e",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2601.10409 (Kotowski & Oszmaniec) (see PhysProof/ThirdParty/DeepMind/QuantumRecurrence/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Establishes the pure-state trace-distance pseudometric, projective Euclidean and Bures distance bounds, Hermitian Hamiltonian moment spectral invariance.",
+    "formal_envelope": "On EuclideanSpace C (Fin d), proves pureTraceDist triangle inequality, (1/sqrt 2) * projEuclideanDist <=.",
+    "proof_engine": "Nuclear trace-norm algebra from DaySo, matrix exponential unitarity, and inner-product geometry."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 port from google-deepmind/formal-papers-2026 (adapting CC-BY-4.0 arXiv:2601.10409 by Kotowski and Oszmaniec); finite-dimensional C^d setup."
+  },
+  "literature": {
+    "bib_keys": [
+      "BarnumKnill2002",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BarnumKnill2002",
+        "ref": "Section II",
+        "role": "Relates pure-state quantum fidelity to state distinguishability under unitary dynamics"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "QuantumRecurrence.QuantumSetup",
+        "role": "Formalizes PureState trace-distance PseudoMetricSpace, projective phase distance, and Hermitian Hamiltonian evolution."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Represents PureState d as the unquotiented unit-sphere subtype of EuclideanSpace C (Fin d).",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Builds rank-one density-matrix nuclear-norm metric.",
+      "physlib_physlean": "PhysLean focuses on QFT/HEP kinematics.",
+      "coq_rocq": "CoqQ formalizes density operators without.",
+      "isabelle_afp": "AFP Projective_Measurements covers observables without.",
+      "other_lean": "Foundation of all seven DeepMind."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure states in finite-dimensional complex Hilbert spaces C^d evolving under time-independent Hermitian.",
+      "where_idealization_breaks": [
+        "Mixed quantum states of rank >= 2 where trace distance no."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Two unit vectors in C^d differing only by a global U(1) phase generate the exact same.",
+    "paper_vs_kernel_trap": "Standard Euclidean distance ||psi - phi|| assigns nonzero distance to U(1)-equivalent rays, whereas phase-invariant pureTraceDist vanishes.",
+    "key_equation_ascii": "pureFidelity(psi, phi) = |<psi, phi>|^2; dist(psi, phi) = (1/2) * ||rho_psi - rho_phi",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unit-norm pure-state normalization ||psi|| = 1",
+      "formal_binder": "(hψ : IsPureStateVec ψ)",
+      "what_breaks_if_dropped": "Without ||psi|| = 1 (IsPureStateVec psi), pureStateMatrix psi loses unit trace and idempotency.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.15,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PureState.dist_le_norm_sub",
+    "informal_claim": "For any two normalized pure quantum states psi and phi in PureState d, their.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "simp",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "Verifies trace-norm metric axioms directly from nuclearNorm rather than axiomatizing that sqrt(1.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Lift PureState PseudoMetricSpace via metric separation quotient to complex projective space CP^(d-1)."
+}

@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Wheeler.Discreteness",
+  "fingerprints": {
+    "decl_sig_sha256": "6fef93ecb52eb7b8431acb9a113b0997bc78dd4dc64f04b6468089e211a4fa73",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Wraps elementary Mathlib and PhysProof lemmas motivated by Wheeler's discreteness metaphors: pigeonhole eventual and pure periodicity.",
+    "formal_envelope": "Pure-kernel finite-type pigeonhole corollaries over Finite S (Finite.exists_ne_map_eq_of_infinite), a direct alias for Mathlib exists_rat_near.",
+    "proof_engine": "Pigeonhole non-injectivity on Nat -> S extracts preperiod m and positive period."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero sorrys and zero custom axioms; four local theorems are verified via assert_pure_kernel."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wheeler1990",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wheeler1990",
+        "ref": "Sec. 2",
+        "role": "No continuum / digital-versus-analogue discreteness theses"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Wheeler.Discreteness",
+        "role": "Finite-state eventual/pure periodicity and Q-in-R approximation for Wheeler discreteness metaphors"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Reduces Wheeler's finitism and digital-versus-analogue prose to finite-set orbit collision on Finite S, static.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Builds directly on Mathlib Finite.exists_ne_map_eq_of_infinite.",
+      "physlib_physlean": "No discrete finitism / recurrence.",
+      "coq_rocq": "Standard pigeonhole orbit-collision and rational-density.",
+      "isabelle_afp": "Standard finite-orbit eventual periodicity and.",
+      "other_lean": "Bridges Foundations.CellularAutomata into Wheeler.Catalogue."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact mathematical theorems for deterministic maps on finite types, static rational approximations.",
+      "where_idealization_breaks": [
+        "Poincare recurrence times on realistic finite state spaces scale exponentially (~|S|)."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Any deterministic self-map on a finite discrete state set must eventually repeat a previously visited state.",
+    "paper_vs_kernel_trap": "Theorem digital_approximates_analogue is a one-line alias for Mathlib exists_rat_near proving only static density of Q in R.",
+    "key_equation_ascii": "[Finite S] -> exists m p : Nat, 0 < p /\\ g^[m + p] x = g^[m] x (and Injective g -> g^",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4",
+      "blind-lean-audit"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finiteness of discrete state space S",
+      "formal_binder": "[Finite S]",
+      "what_breaks_if_dropped": "Dropping Finite S destroys orbit-collision pigeonhole: on an infinite state space such.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.45,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "finitism_eventual_periodicity",
+    "informal_claim": "For every self-map g : S -> S on a Finite type S.",
+    "key_tactic_idioms": [
+      "exact",
+      "rw",
+      "obtain",
+      "rcases"
+    ],
+    "anti_goodhart_lesson": "Require strict positivity 0 < p on the period witness in eventual-periodicity.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Bound multi-step numerical discretization error |f^[n](x) - f_eps^[n](q)| under Lipschitz constants."
+}

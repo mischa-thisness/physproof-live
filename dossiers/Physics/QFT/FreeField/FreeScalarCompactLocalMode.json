@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FreeScalarCompactLocalMode",
+  "fingerprints": {
+    "decl_sig_sha256": "c797989d5bf51321c2fc1473b77579d6ab20fd1390df9f9554a730e7d902d591",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs a compactly supported cosine-modulated Schwartz mode inside the open Minkowski unit box generating a centered.",
+    "formal_envelope": "Proves positive target inverse Fourier real part, nonzero L2 mass-shell restriction, and existence.",
+    "proof_engine": "Modulates a nonnegative smooth unit-ball bump by a cosine phase matching."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel non-vacuity construction verified by assert_pure_kernel across ten declarations with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Haag1996"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Ch. IX-X",
+        "role": "Compactly supported Schwartz bump tests and mass-shell Fourier restrictions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. II.2",
+        "role": "Nontriviality of bounded-region Weyl algebras for the free massive scalar field"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces abstract existence of nonzero local modes with an explicit cosine-modulated ContDiffBump supported inside.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides ContDiffBump and Schwartz Fourier.",
+      "physlib_physlean": "Does not construct Schwartz mass-shell.",
+      "coq_rocq": "None known.",
+      "isabelle_afp": "None known.",
+      "other_lean": "None known."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Compactly smeared real massive free scalar modes in bounded 4D Minkowski boxes",
+      "where_idealization_breaks": [
+        "Pointlike sharp-spacetime insertions with infinite vacuum variance"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Modulating a smooth spacetime bump at the rest-frame mass-shell frequency guarantees constructive Fourier interference and genuine.",
+    "paper_vs_kernel_trap": "Textbooks assume bounded regions host nontrivial local observables whereas Lean must lift pointwise positive Fourier integrals.",
+    "key_equation_ascii": "test(q)(x) = bump(x) * cos(phase(q, x)) ==> Re(F^{-1}[test(q)](q)) > 0 ==> massShellR",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strict positivity of scalar mass m",
+      "formal_binder": "(hm : 0 < m)",
+      "what_breaks_if_dropped": "Without positivity hypothesis hm, massShellEmbed, massShellMeasure, and regionAlgebra cannot be formed.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.15,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FreeScalarCompactLocalMode.local_observable_control",
+    "informal_claim": "For every positive scalar mass, the open Minkowski unit box algebra contains a centered.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "rw",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Constructing an explicit cosine-modulated bump test proves bounded region algebras are strictly.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Construct analogous compactly supported spinor and transverse gauge test modes on shell."
+}

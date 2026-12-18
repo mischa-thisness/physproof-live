@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds",
+  "fingerprints": {
+    "decl_sig_sha256": "8ee57a35f6add0a7ca1f255ad735981226600c3032a14828af6f3c46b7eeeab9",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Bounds normalized Wilson plaquette traces and actions, factors Boltzmann weights into powerset activities, and bounds nonnegative.",
+    "formal_envelope": "Pointwise action bounds hold for arbitrary N and E, whereas measure identities require Fintype.",
+    "proof_engine": "Combines unitary matrix entry bounds with finite product-to-powerset algebra and Radon-Nikodym density."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified in the pure Lean kernel across 28 declarations with zero sorrys, zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "Balaban1988"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2, 4",
+        "role": "Unitary plaquette action bounds and finite-volume Mayer expansion"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 4",
+        "role": "Strong-coupling polymer activity decomposition of the Wilson Boltzmann factor"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Factors out exp(-2*beta) per plaquette so polymer activities remain nonnegative for nonnegative beta.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib Finset.prod_add powerset expansion.",
+      "physlib_physlean": "Absent; PhysLean does not formalize.",
+      "coq_rocq": "No Wilson plaquette polymer activation.",
+      "isabelle_afp": "No lattice gauge theory entry.",
+      "other_lean": "Standalone pure-kernel Wilson activation density."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite edge configuration spaces with compact unitary link variables and finite plaquette.",
+      "where_idealization_breaks": [
+        "Non-compact gauge groups lack bounded [-1, 1] normalized traces."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Unitary plaquette holonomies have unit-modulus eigenvalues, confining normalized real traces to [-1, 1] and per-plaquette Wilson.",
+    "paper_vs_kernel_trap": "Identity-plaquette Mayer expansions produce signed weights, whereas factoring from action ceiling two ensures nonnegative activities and handles.",
+    "key_equation_ascii": "exp(-beta * S_P(U)) = exp(-2*beta)^|P| * sum_{A <= P} prod_{p in A} act_beta(S_p(U))",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finite edge index set",
+      "formal_binder": "[Fintype E]",
+      "what_breaks_if_dropped": "Without Fintype E, the product Haar measure configMeasure cannot form Gibbs density.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.2,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "abs_plaqObservable_le_one_general",
+    "informal_claim": "For every N, edge type E, and link configuration, the normalized real plaquette trace.",
+    "key_tactic_idioms": [
+      "rw",
+      "norm_num",
+      "simp",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Auditing both N = 0 division-by-zero behavior and sharp SU(2) attainment.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Improve the uniform 1 - exp(-2*beta) activation bound at small beta using."
+}

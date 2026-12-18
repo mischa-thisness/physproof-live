@@ -1,0 +1,127 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.LatticeLimitStatementAudit",
+  "fingerprints": {
+    "decl_sig_sha256": "f810808d710375ecfa55e7f429d6fb94d9b4afd390238d9f96b87b20fbed61b7",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves a kernel-verified anti-Goodhart statement ladder classifying trivial, gameable, refutable, and non-vacuous.",
+    "formal_envelope": "Establishes equivalences and counterexamples across TargetConclusion, PinnedGap, existential_coupling_iff, and HonestShape.",
+    "proof_engine": "Explicit witness gaming, logarithmic range unboundedness, and real-order."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Constructive.LatticeLimitStatementAudit.definedPair_can_fail",
+      "PhysProof.Constructive.LatticeLimitStatementAudit.existential_coupling_bounded_fails",
+      "PhysProof.Constructive.LatticeLimitStatementAudit.fixed_all_spacings_false",
+      "PhysProof.Constructive.LatticeLimitStatementAudit.honest_shape_fails",
+      "PhysProof.Constructive.LatticeLimitStatementAudit.neg_log_unbounded"
+    ],
+    "audit_notes": "Pure kernel, zero sorry, zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2",
+        "role": "Defines the lattice mass gap -(1/a) log(ev1 / ev0) from transfer eigenvalues"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Gate-0 Statement Ladder",
+        "role": "Proves every specification-gaming equivalence and refutation in the Lean kernel"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Audits formal statement shapes TargetConclusion, PinnedGap, and HonestShape on elementary.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Real.log, Real.exp, and BddAbove.",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "Directly underpins PhysProof Gate-0 and."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact logical equivalences and real-analytic counterexamples auditing continuum-limit.",
+      "where_idealization_breaks": [
+        "Closed-form witness transferEv1 models 2D single-plaquette Casimir."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A physical continuum mass gap requires dimensionless lattice gap decay matching spacing Formalized and typechecked directly inside.",
+    "paper_vs_kernel_trap": "Pinning the ratio formula or existentially quantifying beta still permits trivial gaming unless Formalized and typechecked directly inside.",
+    "key_equation_ascii": "(exists beta, exists c > 0, forall a > 0, c <= m(beta(a)) / a) <=> not BddAbove(range",
+    "glossary_anchors": [
+      "gate0-anti-goodhart",
+      "blind-lean-audit",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "IR spacing upper cutoff a <= a0",
+      "formal_binder": "(ha₀ : 0 < a₀)",
+      "what_breaks_if_dropped": "Omitting an upper spacing cutoff lets large spacings drive.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Constructive.LatticeLimitStatementAudit.fixed_all_spacings_false",
+      "witness_module": "PhysProof.Physics.QFT.Constructive.LatticeLimitStatementAudit"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.5,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "existential_coupling_iff",
+    "informal_claim": "Proves an unpinned coupling map beta achieves uniform positive rescaled.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Formalize suspected specification loopholes as iff theorems.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend the kernel statement-audit ladder to infinite-volume thermodynamic-limit."
+}

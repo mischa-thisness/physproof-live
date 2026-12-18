@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.QuantumSpinKMS.ClusterExpansion",
+  "fingerprints": {
+    "decl_sig_sha256": "f440c47a15945330d1dc3615bec9eb6c7d80bf1b1a816591725c250e19867b0a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2025",
+      "commit": "dbf4993261a477ad5c76c1189d1617b5ef27e5e4",
+      "source_path": "arXiv:2508.15907 (Adhikari et al.) (see PhysProof/ThirdParty/DeepMind/QuantumSpinKMS/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "This module develops the finite-volume quantum spin cluster expansion, proving interior volume independence, cluster.",
+    "formal_envelope": "This formalization covers finite lattice spin regions with nonzero local dimension, Hermitian.",
+    "proof_engine": "Decidable R-connected supercluster equivalence relations, finset partition bijections, trace factorization."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "Papers.arxiv_2508_15907.not_isRConnectedSets_mono",
+      "Papers.arxiv_2508_15907.not_isRConnectedSets_of_mem_superclusters_ne",
+      "Papers.arxiv_2508_15907.not_isRConnectedSets_of_mem_superclusters_sdiff",
+      "Papers.arxiv_2508_15907.not_isRConnectedSets_of_subset_interior_sdiff_closure",
+      "Papers.arxiv_2508_15907.not_isRConnectedSets_rConnComponent_of_not_inSameSupercluster",
+      "Papers.arxiv_2508_15907.not_isRConnectedSets_rConnComponent_sdiff"
+    ],
+    "audit_notes": "This Apache-2.0 DeepMind port proves Adhikari, Henheik, Lemm, and Wessel (2025) cluster."
+  },
+  "literature": {
+    "bib_keys": [
+      "Fredenhagen1985Clustering",
+      "Adhikari2025",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Fredenhagen1985Clustering",
+        "ref": "Commun. Math. Phys. 97 (1985)",
+        "role": "Classical precursor connecting spectral gaps to exponential clustering"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Adhikari2025",
+        "ref": "arXiv:2508.15907, Sec. 3.1 and Sec. 4",
+        "role": "Supercluster decomposition, swapping trick, and slice resummation identities"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The formalization makes dependent region-interior inclusion witnesses, nonzero spin dimension, site Hermiticity.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Builds quantum spin supercluster factorization.",
+      "physlib_physlean": "Not present in PhysLean",
+      "coq_rocq": "No quantum spin cluster expansion.",
+      "isabelle_afp": "No uniform-temperature quantum cluster expansion",
+      "other_lean": "Vendored from DeepMind formal-papers over."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-range spin Hamiltonians on finite lattice subsets where interaction balls.",
+      "where_idealization_breaks": [
+        "All-to-all couplings merge all active sites into a single."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Separated interaction clusters occupy disjoint lattice closures, allowing finite-volume thermal traces to factorize Formalized.",
+    "paper_vs_kernel_trap": "Paper notation omits ambient volumes on configuration weights, whereas Lean requires dependent casts across equal.",
+    "key_equation_ascii": "configWeight(Lambda_1, I) = configWeight(Lambda_2, I) for I subset int_R(Lambda_1) in",
+    "glossary_anchors": [
+      "lean4",
+      "noncomputable"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Cluster interior containment",
+      "formal_binder": "(hI₁ : I ⊆ regionInterior R Λ₁)",
+      "what_breaks_if_dropped": "Without interior containment, boundary interaction balls exceed the region closure, breaking.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.2,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "configWeight_eq_of_subset_interior",
+    "informal_claim": "This theorem proves that an active cluster has identical configuration weight.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Forces explicit proof-irrelevant transport across dependent finset-inclusion witnesses rather.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Abstract the swapping-trick cancellation over general polymer algebras to reuse."
+}

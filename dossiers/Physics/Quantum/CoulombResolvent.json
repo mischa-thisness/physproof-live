@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.CoulombResolvent",
+  "fingerprints": {
+    "decl_sig_sha256": "fdd5f5778bdc4b422c4da5bbe77a94344e315f15d64a02e96e1464a64ab13a7b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves self-adjointness of the three-dimensional Coulomb operator by establishing surjectivity of an explicit negative real scalar.",
+    "formal_envelope": "Valid for every real charge Z on the three-dimensional L2 free-kinetic domain.",
+    "proof_engine": "Contracts the free-resolvent Coulomb correction to norm at most three-fourths, inverts identity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel proof (perm_sorry=False, zero custom axioms) establishing (coulombOperator Z).IsSelfAdjoint via an explicit 3/4 contraction."
+  },
+  "literature": {
+    "bib_keys": [
+      "GlimmJaffe1987",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "Neumann-series resolvent perturbations",
+        "role": "Perturbative resolvent inversion for semibounded quantum Hamiltonians"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Physics.Quantum.CoulombResolvent",
+        "role": "Explicit 3/4-contraction real-resolvent proof of coulombOperator_isSelfAdjoint"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces complex deficiency-index checks at +/- i with a single sufficiently negative real shift.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Contains Banach Neumann-series tools but.",
+      "physlib_physlean": "No unbounded L2(R^3) Coulomb self-adjointness.",
+      "coq_rocq": "No concrete 3D Coulomb resolvent.",
+      "isabelle_afp": "No unbounded 3D Coulomb operator.",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Closed single-particle dimensionless Coulomb operator on the full L2(R^3) free-kinetic graph domain.",
+      "where_idealization_breaks": [
+        "Stark-effect external linear electric fields destroy lower semiboundedness, invalidating single-real-shift resolvent."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Shifting energy sufficiently far below the ground-state threshold damps the free kinetic resolvent in operator norm.",
+    "paper_vs_kernel_trap": "Standard proofs invoke abstract Kato-Rellich theorems via complex deficiency indices at plus and minus i.",
+    "key_equation_ascii": "||K_Z|| <= 3/4 < 1  ==>  Surjective(H_Z + c_Z * I)  ==>  IsSelfAdjoint(H_Z)",
+    "glossary_anchors": [
+      "mathlib4",
+      "noncomputable"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive real shift outside free spectrum",
+      "formal_binder": "(ha : 0 < a)",
+      "what_breaks_if_dropped": "For a <= 0, -a lies in the continuous spectrum [0, infinity).",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.25,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.HydrogenForm.coulombOperator_isSelfAdjoint",
+    "informal_claim": "For every real nuclear charge Z, the three-dimensional Coulomb operator defined on the L2.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "norm_num",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Proves actual surjectivity of a concrete shifted unbounded operator rather than defining.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove lower semiboundedness of the quadratic expectation <f, coulombOperator Z f> >=."
+}

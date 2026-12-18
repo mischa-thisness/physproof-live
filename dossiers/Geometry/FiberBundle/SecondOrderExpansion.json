@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.SecondOrderExpansion",
+  "fingerprints": {
+    "decl_sig_sha256": "69acca1c925c4375cca5cbf13d1f8ee5cb0a9d8af32761a08465c990ee7cc4c8",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves an exact non-commutative four-factor product identity in real normed algebras with explicit six-commutator quadratic terms.",
+    "formal_envelope": "Decomposes four (1 + Xi) factors over real normed algebras via six Lie commutators.",
+    "proof_engine": "Non-commutative rewrites, submultiplicative norm triangle inequalities, gcongr monotonicity, and quaternion witnesses."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Kernel-pure via AssertPureKernel with zero sorrys or custom axioms; strictly algebraic normed-ring product expansion."
+  },
+  "literature": {
+    "bib_keys": [
+      "YangMills1954",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "YangMills1954",
+        "ref": "Phys. Rev. 96, 191, Eq. (4)",
+        "role": "Non-abelian commutator term in gauge curvature"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "road-002 U3",
+        "role": "Exact four-factor non-commutative expansion and cubic-quartic remainder bound"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces continuum manifold gauge fields with a pure algebraic identity in any real normed.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Extends Mathlib NormedRing and Quaternion.",
+      "physlib_physlean": "PhysLean covers Lie algebra reps.",
+      "coq_rocq": "MathComp lacks normed-algebra four-factor commutator.",
+      "isabelle_afp": "AFP Banach algebra entries omit.",
+      "other_lean": "No external Lean library isolates."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Arbitrary normed real rings and algebras under finite increment norm bounds M.",
+      "where_idealization_breaks": [
+        "Unbounded quantum field operators lacking finite norm bounds M."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Multiplying four near-identity edge factors models discrete plaquette holonomy algebraically, separating six pairwise Lie commutators.",
+    "paper_vs_kernel_trap": "Paper derivations invoke formal exponential BCH series, whereas Lean proves an exact doubled ring identity via noncomm_ring.",
+    "key_equation_ascii": "(1+X0)(1+X1)(1+X2)(1+X3) = 1 + sum Xi + (1/2)((sum Xi)^2 - sum Xi^2 + sum_{i<j} [Xi,X",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "First increment norm bound",
+      "formal_binder": "(h₀ : ‖X₀‖ ≤ M)",
+      "what_breaks_if_dropped": "Without norm bound h0 on X0, three cubic summands and one quartic summand.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.35,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "secondOrderRemainder",
+    "informal_claim": "Defines secondOrderRemainder as the exact sum of the four cubic products and one quartic.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "gcongr",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Quaternion commutator witnesses block proving the identity only over commutative rings where.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Feed the explicit six-commutator identity into four-edge Dyson transport composition for curved."
+}

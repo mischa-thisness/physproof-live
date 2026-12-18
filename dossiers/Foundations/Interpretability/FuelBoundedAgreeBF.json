@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Foundations.Interpretability.FuelBoundedAgreeBF",
+  "fingerprints": {
+    "decl_sig_sha256": "2494c01c894fe50bac706535bff880c72ca75d84ed686fed3eeecdcb2bb3c97a",
+    "axiom_closure_sha256": "2a860a176b49cbfebd3831b4f2b826e1507c8bb718094de566619828a21af1fe",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines decidable finite-suite, finite-fuel observational agreement (BFFuelBoundedAgree) and oracle conformance (BFFuelBoundedMeets) on PhysProof's Brainfuck.",
+    "formal_envelope": "Covers decidable equivalence and subset monotonicity of BFFuelBoundedAgree over Finset (List UInt8).",
+    "proof_engine": "Fuel induction combined with decidable kernel evaluation via decide."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel decidable relations and fuel-induction lemmas over the in-house Brainfuck interpreter (bfRun."
+  },
+  "literature": {
+    "bib_keys": [
+      "Ringer2019",
+      "Tegmark2026IPAM"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Ringer2019",
+        "ref": "Section 3, Step-Indexed and Observational Program Verif",
+        "role": "Fuel-indexed operational semantics and finite conformance testing patterns"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Tegmark2026IPAM",
+        "ref": "Formal Verification vs Finite-Suite Testing in Interpre",
+        "role": "Distinguishing decidable finite-input conformance checks from unbounded extensional program equivalence"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Instantiates step-indexed observational equivalence directly on concrete Brainfuck byte-list execution (Option (List.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Finset and Option infrastructure.",
+      "physlib_physlean": "No overlap in PhysLean.",
+      "coq_rocq": "Step-indexed interpreter equivalence is standard.",
+      "isabelle_afp": "Fuel-bounded operational equivalence appears across.",
+      "other_lean": "Specific to PhysProof ItFromBit Brainfuck."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Deterministic Brainfuck execution on finite byte-input sets under explicit natural-number.",
+      "where_idealization_breaks": [
+        "Finite-suite agreement cannot rule out divergence on untested inputs."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Comparing two black-box programs on a finite test suite S within a finite step.",
+    "paper_vs_kernel_trap": "Finite-suite testing papers often treat test agreement as evidence of functional equivalence, whereas BFFuelBoundedAgree compares.",
+    "key_equation_ascii": "bfRunOnInput p inp k = some out /\\ k <= k' -> bfRunOnInput p inp k' = some out",
+    "glossary_anchors": [
+      "decide",
+      "assert-pure-kernel",
+      "constructivity"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Halting on finite test suite",
+      "formal_binder": "(hhalt : ∀ inp ∈ S, (bfRunOnInput p inp fuel).isSome)",
+      "what_breaks_if_dropped": "Without hhalt (requiring bfRunOnInput p inp fuel to be some out.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.6,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "bfFuelBoundedAgree_of_le",
+    "informal_claim": "If Brainfuck programs p and p' agree on every input.",
+    "key_tactic_idioms": [
+      "decide",
+      "simp",
+      "rw",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Zero-fuel agreement holds vacuously for all non-empty programs via timeout.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "BFFuelBoundedAgree",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Prove symbolic loop-invariant bounds lifting finite-suite gap-oracle conformance to arbitrary."
+}

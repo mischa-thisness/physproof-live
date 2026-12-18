@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Physics.Quantum.PostselectedTeleportation",
+  "fingerprints": {
+    "decl_sig_sha256": "d63061bd599ed98b1568372e073ca75b6c122520224c2697134e5ba676c89bcc",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes heralded classical measure-and-prepare qubit teleportation instruments and separates pooled postselected fidelity bounds.",
+    "formal_envelope": "Proves Choi positivity, trace bounds, the sharp 2/3 pooled six-state fidelity ceiling.",
+    "proof_engine": "Choi-matrix positive semidefiniteness, six-state Pauli frame averaging, and concrete 2x2."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Quantum.PostselectedTeleportation.halfPauli_sharp",
+      "PhysProof.Quantum.PostselectedTeleportation.lowered_ceiling_rejected",
+      "PhysProof.Quantum.PostselectedTeleportation.neverSucceeds_no_success"
+    ],
+    "audit_notes": "Pure kernel finite-dimensional instrument proof with zero custom axioms or sorrys, isolating."
+  },
+  "literature": {
+    "bib_keys": [
+      "WoottersZurek1982",
+      "BarnumKnill2002"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "WoottersZurek1982",
+        "ref": "Classical measurement reconstruction limit",
+        "role": "Classical state-estimation fidelity ceiling motivation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BarnumKnill2002",
+        "ref": "Classical vs quantum channel fidelity thresholds",
+        "role": "Classical 2/3 measure-and-prepare qubit benchmark"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Relaxes trace-preserving measure-and-prepare maps to sub-normalized instruments (sum E_i <= I).",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Builds Choi positivity over Mathlib.",
+      "physlib_physlean": "Not covered in PhysLean.",
+      "coq_rocq": "QWIRE/CoqQ verify ideal unitary teleportation.",
+      "isabelle_afp": "AFP verifies ideal teleportation only.",
+      "other_lean": "Extends PhysProof ClassicalTeleportationBound to sub-normalized."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Single-qubit heralded measure-and-prepare classical channels evaluated across the six-state Pauli.",
+      "where_idealization_breaks": [
+        "Pre-shared entanglement or quantum memory side-channels"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Discarding failed runs cannot let a classical measure-and-prepare link beat the 2/3 pooled six-state.",
+    "paper_vs_kernel_trap": "Teleportation experiments often average postselected six-state fidelities equally without checking uniform heralding rates, conflating conditional.",
+    "key_equation_ascii": "uniform_success ==> meanConditionalScore(C) = pooledScore(C) <= 2/3",
+    "glossary_anchors": [
+      "gate0-anti-goodhart",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive semidefinite input state for trace bound",
+      "formal_binder": "(hP : P.PosSemidef)",
+      "what_breaks_if_dropped": "Indefinite matrices can yield negative trace against the failure effect, allowing.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.2,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "halfPauli_sharp",
+    "informal_claim": "The explicit uniform Pauli instrument halfPauli achieves six-state heralding probability 1/2.",
+    "key_tactic_idioms": [
+      "norm_num",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Separating pooledScore from meanConditionalScore prevents inflating classical fidelity benchmarks.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Bound meanConditionalScore exceedance quantitatively when six-state heralding efficiencies vary within."
+}

@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Analysis.ModularTheory.PolarCutoff",
+  "fingerprints": {
+    "decl_sig_sha256": "42d6b6ef1d6c3ec93ec10740ff43fc6ee55dd9589bc18522f092a91265bbb106",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Analysis/ModularRecovery/PolarCutoff.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Constructs continuous functional calculus polar truncations in unital C*-algebras, proving norm caps, fourth-moment error.",
+    "formal_envelope": "Unital Mathlib CStarAlgebra A equipped with PartialOrder A, StarOrderedRing A, continuous functional.",
+    "proof_engine": "Pointwise scalar inequalities on cutoffFunction lifted to C*-algebraic order."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 OpenAI math BoundedRecovery port proving pure C*-algebraic functional calculus truncation bounds."
+  },
+  "literature": {
+    "bib_keys": [
+      "Takesaki1970",
+      "RieffelVanDaele1977"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Takesaki1970",
+        "ref": "Ch. 3",
+        "role": "Bounded approximants for modular algebra elements"
+      },
+      "direct_formalized_source": {
+        "bib_key": "RieffelVanDaele1977",
+        "ref": "Sec. 3",
+        "role": "Bounded norm truncation inside operator subalgebras"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces ambient von Neumann partial-isometry polar decomposition with right multiplication by continuous.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Leverages Mathlib ContinuousFunctionalCalculus cfc to.",
+      "physlib_physlean": "Absent in PhysLean/HepLean.",
+      "coq_rocq": "No general unital/non-unital C*-algebra cfc.",
+      "isabelle_afp": "Absent in Isabelle AFP.",
+      "other_lean": "Part of the Apache-2.0 TauCeti."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure mathematical C*-algebra functional calculus valid for all bounded C*-elements.",
+      "where_idealization_breaks": [
+        "Unbounded field operators require resolvent or affiliation pre-damping before."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Continuously attenuates operator spectral amplitudes above threshold K to enforce norm cap K Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Informal proofs invoke discontinuous spectral projections unavailable in general C*-algebras, whereas the kernel lifts continuous.",
+    "key_equation_ascii": "||polarCutoff z K|| <= K,  |z - polarCutoff z K|^2 <= K^{-2} (z^* z)^2",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly positive cutoff threshold K",
+      "formal_binder": "(hK : 0 < K)",
+      "what_breaks_if_dropped": "For nonpositive K, the cutoffFunction denominator vanishes at zero, destroying continuity.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.25,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "polarCutoff_error_le",
+    "informal_claim": "For positive K, the quadratic error of polarCutoff z K is bounded.",
+    "key_tactic_idioms": [
+      "Mathlib cfc functional c",
+      "pointwise real cutoff do",
+      "C*-algebra star-square o"
+    ],
+    "anti_goodhart_lesson": "Bounding ||polarCutoff z K|| <= K alone without proving.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Apply C*-algebraic polarCutoff fourth-moment error bounds to noncommutative Lp truncation."
+}

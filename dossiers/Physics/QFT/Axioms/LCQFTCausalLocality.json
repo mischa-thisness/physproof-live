@@ -1,0 +1,128 @@
+{
+  "module": "PhysProof.Physics.QFT.Axioms.LCQFTCausalLocality",
+  "fingerprints": {
+    "decl_sig_sha256": "924974f0eb3022301c639cc615dda416ee0e9bf03ce97ebbf122802dd62994cc",
+    "axiom_closure_sha256": "8c9b1ec52cbc4c936b933fc549805b0797fc2e10e90d2b8759cc5cf9cfed4bf3",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Equips monoid-valued locally covariant functors with explicit causal-order embeddings and constructs a non-abelian trace-monoid.",
+    "formal_envelope": "Defines CausalGlobHyp, order-reflecting CausalEmbedding, LocCovMonoidQFT, Minkowski Haag-Kastler locality projections, and traceQFT refuting.",
+    "proof_engine": "Functorial monoid-homomorphism laws, Minkowski causal-complement transport, and constructive free-monoid quotient."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.LCQFT.TraceModel.ptB_notMem_timeSlab",
+      "PhysProof.LCQFT.freeFunctor_fails_locality",
+      "PhysProof.LCQFT.trace_mink_timelike_noncomm",
+      "PhysProof.LCQFT.trace_push_not_surjective_of_notMem",
+      "PhysProof.LCQFT.trace_refutes_range_keyed_field",
+      "PhysProof.LCQFT.trace_violates_timeSlice"
+    ],
+    "audit_notes": "Zero sorrys, and nineteen lemmas pass assert_pure_kernel, but CausalGlobHyp.mink, CausalEmbedding, and traceQFT."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "BrunettiFredenhagenVerch2003"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. II.1, Einstein causality as spacelike commutation",
+        "role": "Defines microcausality for embedded spacetime subregions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BrunettiFredenhagenVerch2003",
+        "ref": "Sec. 2.3, causal locality for locally covariant functor",
+        "role": "Formulates Einstein causality via pairs of causally independent embeddings"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces C*-algebras with multiplicative monoids omitting time-slice surjectivity, while CausalGlobHyp still extends.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib monoids, quotients, and.",
+      "physlib_physlean": "PhysLean does not formalize functorial.",
+      "coq_rocq": "Trace monoids exist in Rocq.",
+      "isabelle_afp": "Isabelle trace-theory entries are unconnected.",
+      "other_lean": "Completes PhysProof CausalStructure-to-LCQFT locality with."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Algebraic microcausality kinematics for local bosonic observables on causally ordered.",
+      "where_idealization_breaks": [
+        "Fermionic algebras requiring graded anticommutation at spacelike separation"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In functorial field theory, observables pushed forward from two causally independent subregions must commute.",
+    "paper_vs_kernel_trap": "Abelian models Goodhart microcausality, range disjointness permits timelike-related singletons refuted by traceQFT, and CausalEmbedding still.",
+    "key_equation_ascii": "M.Sep x y -> N.Sep (f.map x) (f.map y)",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "causal-firewall",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Spacelike separation of source points under causal embe",
+      "formal_binder": "(h : M.Sep x y)",
+      "what_breaks_if_dropped": "Without source spacelike separation M.Sep x y, causally related points map.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.3,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "CausalGlobHyp",
+    "informal_claim": "Extends GlobHypSpacetime with an explicit HasCausalOrder instance on its carrier, enabling order-preserving.",
+    "key_tactic_idioms": [
+      "simp",
+      "exact",
+      "rw",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Abelian models Goodhart microcausality by making all elements commute regardless.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Detach CausalGlobHyp from the coarse GlobHypSpacetime placeholder base so."
+}

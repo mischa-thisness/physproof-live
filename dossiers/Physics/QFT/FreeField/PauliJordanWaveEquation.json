@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.PauliJordanWaveEquation",
+  "fingerprints": {
+    "decl_sig_sha256": "810352e2ffda3396658a988b3a8dbb7f6d11a7d01e3a862356051f60c32ee106",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves in the pure kernel that the massive positive-frequency functional and Pauli-Jordan distribution satisfy the distributional.",
+    "formal_envelope": "For positive mass m and test function f in SchwartzSpace4, massShellRestrictionFn, positiveFrequency, and distribution.",
+    "proof_engine": "Transports coordinate Frechet derivatives into mass-shell polynomial multipliers and cancels via hyperboloid."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 module (0 custom axioms, 0 sorrys)."
+  },
+  "literature": {
+    "bib_keys": [
+      "BisognanoWichmann1975",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BisognanoWichmann1975",
+        "ref": "Sec. II",
+        "role": "Mass-shell two-point Wightman distribution for massive real scalar fields"
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sec. IX.8",
+        "role": "Fourier mass-shell restriction and distributional Klein-Gordon equation on Schwartz space"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Assumes 0 < m and real SchwartzSpace4 test functions with Mathlib 2*pi Fourier scaling.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has SchwartzMap and FourierTransform; lacks.",
+      "physlib_physlean": "Has Lorentz kinematics and Wick.",
+      "coq_rocq": "No 3+1D Schwartz Pauli-Jordan Klein-Gordon.",
+      "isabelle_afp": "Has general Schwartz distributions; lacks.",
+      "other_lean": "First pure-kernel 4D distributional Klein-Gordon."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact mathematical theorem for free massive scalar distributions on flat 3+1D Minkowski.",
+      "where_idealization_breaks": [
+        "Interacting fields shift the bare mass-shell pole via radiative self-energy"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Every mode on the upper mass hyperboloid obeys relativistic dispersion, so smearing any Klein-Gordon wave image.",
+    "paper_vs_kernel_trap": "Textbooks differentiate singular propagators under unit Fourier conventions, whereas kleinGordon acts on SchwartzSpace4 with mass scaled.",
+    "key_equation_ascii": "distribution m hm (kleinGordon m f) = 0  [p0^2 - sum_i p_i^2 = m^2]",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strict mass positivity",
+      "formal_binder": "(hm : 0 < m)",
+      "what_breaks_if_dropped": "For m <= 0 the smooth upper mass-hyperboloid embedding and 1/omega_p measure degenerate.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.15,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "distribution_kleinGordon",
+    "informal_claim": "The massive Pauli-Jordan commutator distribution vanishes on Klein-Gordon operator images of all four-dimensional real.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "have",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "Constructing kleinGordon as a genuine continuous linear map on SchwartzSpace4 prevents trivial.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove retarded and advanced Green-function inhomogeneous equations for kleinGordon on SchwartzSpace4."
+}

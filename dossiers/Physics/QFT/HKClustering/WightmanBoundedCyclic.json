@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Physics.QFT.HKClustering.WightmanBoundedCyclic",
+  "fingerprints": {
+    "decl_sig_sha256": "0932203060e3c279b99a036fcb68b2afbeb8d9dd56b708aa232fdc79756ae15d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Introduces bounded-region vacuum cyclicity for Wightman-Haag-Kastler realizations, ruling out degenerate scalar nets.",
+    "formal_envelope": "Proves onePointRealization and scalarLocalRealization fail IsBoundedCyclic on gapped theories.",
+    "proof_engine": "Approximates global Fock operator words by compactly supported."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.WightmanTie.not_boundedCyclic_of_scalar",
+      "PhysProof.WightmanTie.onePoint_not_boundedCyclic",
+      "PhysProof.WightmanTie.scalarLocal_not_boundedCyclic"
+    ],
+    "audit_notes": "Pure kernel (0 custom axioms, perm_sorry=False, scope=none)."
+  },
+  "literature": {
+    "bib_keys": [
+      "BisognanoWichmann1975",
+      "Witten2018QFTEntanglement"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BisognanoWichmann1975",
+        "ref": "Sec. II",
+        "role": "Affiliation of bounded local region algebras with smeared scalar Wightman fields"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Witten2018QFTEntanglement",
+        "ref": "Sec. II",
+        "role": "Bounded-region vacuum cyclicity and dense Fock state generation"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Strengthens global-algebra vacuum cyclicity to bounded-region span density IsBoundedCyclic.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Submonoid closures and topological density.",
+      "physlib_physlean": "Absent",
+      "coq_rocq": "Absent",
+      "isabelle_afp": "Absent",
+      "other_lean": "Absent"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Constructed 4D massive free scalar Wightman-to-Haag-Kastler realization.",
+      "where_idealization_breaks": [
+        "Topological TQFTs lacking local propagating bulk excitations."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Genuine local quantum fields generate a dense span of Hilbert-space states using Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Global vacuum cyclicity only inspects globalAlgebra, allowing degenerate nets to assign trivial scalars Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "closure(bigcup_{IsBounded O} regionAlgebra(O) * Omega) = BoseFockSpace(m)",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "gate0-anti-goodhart",
+      "probe-degenerate"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Non-trivial excited spectrum above vacuum",
+      "formal_binder": "(hgap : qft.hasMassGap Δ)",
+      "what_breaks_if_dropped": "Without a positive mass-gap excitation, a one-dimensional Hilbert space.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.WightmanTie.onePoint_not_boundedCyclic",
+      "witness_module": "PhysProof.Physics.QFT.HKClustering.WightmanBoundedCyclic"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.15,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.WightmanTie.freeRealization_isBoundedCyclic",
+    "informal_claim": "In the four-dimensional massive free scalar realization, bounded-region observables acting.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "intro",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Require vacuum cyclicity specifically from bounded spacetime regions.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Strengthen bounded-region cyclicity across all bounded sets."
+}

@@ -1,0 +1,138 @@
+{
+  "module": "PhysProof.Physics.Quantum.PhotonCountingBackground",
+  "fingerprints": {
+    "decl_sig_sha256": "bef964987bbda588fc8f251978656fbd8744090ff743965a9f5db6dc037675c3",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "daf493168e63fca6300622ce635bd51aed120fe2ace0df55b9426a73c0c35105"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Derives exact zero-delay photon-correlation dilution laws when.",
+    "formal_envelope": "Proves infinite-series mean and factorial second-moment.",
+    "proof_engine": "Nonnegative double-series HasSum product theorems."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Quantum.PhotonCountingBackground.correlated_poisson_counterexample"
+    ],
+    "audit_notes": "Pure kernel infinite-series probability proof with zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "GlimmJaffe1987",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "Bosonic correlation mo",
+        "role": "Infinite-series moment summability foundation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Multi-photon coincidence noise sensitivity",
+        "role": "Coincidence moment dilution under background counts"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Bundles explicit infinite-series normalization and first.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Proves nonnegative double-series HasSum products.",
+      "physlib_physlean": "Not covered in PhysLean.",
+      "coq_rocq": "Absent from Coq quantum optics.",
+      "isabelle_afp": "Absent from Isabelle AFP.",
+      "other_lean": "Unique to PhysProof quantum-optics antibunching."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Observed zero-delay second-order photon.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AntibunchingBackgroundBridge",
+        "validation_theorem": "PhysProof.antib_bg_w23_four_photon_fock_background_dilution_matches_derived",
+        "theory_decl": "PhysProof.Quantum.PhotonCountingBackground.poisson_background_dilution",
+        "measurement_decl": "PhysProof.somaschi2016_g2",
+        "citation_key": "doi:10.1038/nphoton.2016.23"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Low-flux or number-resolved Hanbury Brown-Twiss.",
+      "where_idealization_breaks": [
+        "Pump-correlated stray fluorescence"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Independent Poisson background counts dilute single-photon antibunching toward unit g2 Formalized Formalized.",
+    "paper_vs_kernel_trap": "Papers manipulate expectation ratios algebraically, whereas the kernel proves nonnegative Formalized and typechecked.",
+    "key_equation_ascii": "g2_obs = (G2_s + 2 * mu_s * mu_b + G2_b) / (mu_s",
+    "glossary_anchors": [
+      "empirical-omnibus"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Product-measure independence of signal",
+      "formal_binder": "(jointWeight s b nm)",
+      "what_breaks_if_dropped": "Correlated counts violate product-measure factorization.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Quantum.PhotonCountingBackground.correlated_poisson_counterexample",
+      "witness_module": "PhysProof.Physics.Quantum.PhotonCountingBackground"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.1,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless normalized factorial",
+    "codata_or_pdg_anchor": "Classical background floor > 0; Omnibus",
+    "characteristic_lab_scale": "4 K InGaAs micropillar quantum-dot",
+    "breakdown_scale": "Pump-correlated fluorescence or count rates",
+    "falsification_protocol": {
+      "observable_inequality": "observedG2(s, b) >= (2 * mean_s * mean_b +",
+      "apparatus_class": "Cryogenic Hanbury Brown-Twiss coincidence",
+      "refuting_outcome": "Observed g^(2)(0) below the calibrated",
+      "executable_check_ref": "PhysProof.antib_bg_w23_four_photon_fock_background_dilution_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "independent_second_hasSum",
+    "informal_claim": "For independent count laws, the summed-count factorial.",
+    "key_tactic_idioms": [
+      "norm_num",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Proving HasSum over infinite N x N counts.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Incorporate non-paralyzable detector dead-time."
+}

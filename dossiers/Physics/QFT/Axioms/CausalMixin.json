@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.QFT.Axioms.CausalMixin",
+  "fingerprints": {
+    "decl_sig_sha256": "b323ed9df997086142ce131aacff7197bc8d8a31eacc26cf12a0dfa6f390e71c",
+    "axiom_closure_sha256": "8c9b1ec52cbc4c936b933fc549805b0797fc2e10e90d2b8759cc5cf9cfed4bf3",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves Minkowski causal symmetries preserve spacelike separation and attaches a causal-order mixin.",
+    "formal_envelope": "Proves subtype causal inheritance, invertible Minkowski symmetry invariance, and functorial.",
+    "proof_engine": "Typeclass projection, subtype order rewriting, and bijective Lorentz-invariance."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero sorrys; Minkowski symmetry lemmas pass AssertPureKernel, whereas LCQFT spacetimes."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "BrunettiFredenhagenVerch2003",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. II.1, Poincare covariance and Einstein causality",
+        "role": "Defines Minkowski region nets and causal covariance axioms"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BrunettiFredenhagenVerch2003",
+        "ref": "Sec. 2.1-2.3, causal embeddings and locally covariant f",
+        "role": "Architecture for attaching causal structure to globally hyperbolic objects"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires explicit order-preserving two-sided inverses for causal symmetries and replaces.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib Function inverses and.",
+      "physlib_physlean": "PhysLean covers Lorentz matrices without.",
+      "coq_rocq": "No locally covariant QFT causal-symmetry.",
+      "isabelle_afp": "Isabelle AFP lacks functorial AQFT.",
+      "other_lean": "Bridges abstract CausalStructure preorders with."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Classical background causal kinematics for relativistic algebraic QFT.",
+      "where_idealization_breaks": [
+        "Spacetimes with closed timelike curves violating global."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Translations and invertible orthochronous Lorentz transformations map light cones onto light cones Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Because spacelike separation negates causal precedence, forward monotone maps are insufficient Formalized and typechecked directly inside the Lean 4 kernel without.",
+    "key_equation_ascii": "IsCausalSymmetry g -> SpacelikeSeparatedRegions O1 O2 -> SpacelikeSeparatedRegions (g",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "assert-pure-kernel",
+      "custom-axiom"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Orthochronous time-orientation preservation on Lorentz ",
+      "formal_binder": "(hO : IsOrthochronous L)",
+      "what_breaks_if_dropped": "Without orthochronicity, time reversal still preserves the Lorentz bilinear.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.2,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "causallyPrecedes_subtype_iff",
+    "informal_claim": "Two elements of any subtype of a causally ordered carrier.",
+    "key_tactic_idioms": [
+      "exact",
+      "rw",
+      "intro",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "One-way monotone maps fail to preserve spacelike separation.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Discharge the transitively imported LCQFT placeholder convexity predicates."
+}

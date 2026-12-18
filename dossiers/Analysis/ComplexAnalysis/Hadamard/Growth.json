@@ -1,0 +1,136 @@
+{
+  "module": "PhysProof.Analysis.ComplexAnalysis.Hadamard.Growth",
+  "fingerprints": {
+    "decl_sig_sha256": "75edd56477551b357083e9bce3089486276b0fcc44e0f3b931872ced5a09127d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/patches/PrimeNumberTheoremAnd-lean4341.patch (SiegelZeros/Growth.lean) via https://github.com/openai/math",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure complex-analysis culmination module proving Hadamard canonical product factorization for nontrivial entire functions satisfying.",
+    "formal_envelope": "Factors nontrivial entire functions under order-rho logarithmic growth into a floor-rho-degree exponential.",
+    "proof_engine": "Combines zero-avoiding Cartan circle lower bounds with maximum-modulus propagation."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel Apache-2.0 complex-analysis module adapted from OpenAI math SiegelZeros patch with zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Mathlib4",
+      "PrimeNumberTheoremAnd"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Mathlib4",
+        "ref": "Mathlib.Analysis.Complex and Mathlib.Analysis.Meromorph",
+        "role": "Foundational complex differentiability, maximum modulus, and meromorphic divisor calculus"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PrimeNumberTheoremAnd",
+        "ref": "Entire function order, Jensen counting, and Hadamard pr",
+        "role": "Analytic number-theory blueprint linking growth order to canonical zero products"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Assumes a global bound log(1 + ||f(z)||) <= C(1 + ||z||)^rho.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Major complex-analysis milestone atop Mathlib4.",
+      "physlib_physlean": "Pure complex-analysis pillar outside PhysLean.",
+      "coq_rocq": "Full arbitrary-order Hadamard factorization theorem.",
+      "isabelle_afp": "Not formalized for general finite.",
+      "other_lean": "Generalizes order-one zeta/xi product techniques."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Nontrivial entire functions f : C -> C satisfying log(1.",
+      "where_idealization_breaks": [
+        "Functions with essential singularities at finite points or super-polynomial."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Analytically, finite-order growth forces an entire function such as Riemann xi to be reconstructible.",
+    "paper_vs_kernel_trap": "Because reciprocal zero sums may diverge at rho, Lean picks intermediate tau > rho sharing.",
+    "key_equation_ascii": "log(1 + ||f(z)||) <= C*(1 + ||z||)^rho -> f(z) = exp(P(z)) * z^k * Prod_p E_m(z/a_p),",
+    "glossary_anchors": [
+      "rh-quantum-chaos",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finite-order polynomial growth bound on log(1 + ||f(z)|",
+      "formal_binder": "(hgrowth : ∃ C > 0, ∀ z : ℂ, Real.log (1 + ‖f z‖) ≤ C *",
+      "what_breaks_if_dropped": "Dropping hgrowth breaks fixed-genus zero summability and allows infinite-order zero-free functions.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.35,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "number-theory-zeta",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.ComplexAnalysis.HadamardSupport.Complex.Hadamard.hadamard_factorization_of_growth",
+    "informal_claim": "Every nontrivial entire function satisfying order-rho logarithmic growth factors into a floor-rho-degree.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "intro",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Weakening deg(P) <= floor(rho) to an unconstrained entire multiplier reduces.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "no_zero_on_sphere_of_norm_image_avoid",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Specialize hadamard_factorization_of_growth at rho = 1 to derive the Hadamard."
+}

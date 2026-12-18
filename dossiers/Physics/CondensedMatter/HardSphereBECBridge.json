@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Physics.CondensedMatter.HardSphereBECBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Re-exports the pure-kernel 3D periodic-torus thermodynamic-limit theorem from vendored OAI.HardSphere showing macroscopic zero-momentum condensation for all existing pure.",
+    "formal_envelope": "Covers zero-temperature dilute 3D periodic-torus sequences (N_k, L_k -> infinity with N_k / L_k^3 -> rho.",
+    "proof_engine": "Direct pure-kernel projection of the vendored OAI.HardSphere condensation theorem verified via AssertPureKernel to depend."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel bridge (scope=clauses, 0 custom axioms, 0 sorrys) aliasing OAI.HardSphere.condensation_all_ground_states under AssertPureKernel."
+  },
+  "literature": {
+    "bib_keys": [
+      "GlimmJaffe1987",
+      "OpenAIMath2026",
+      "Adhikari2025",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "Quantum Physics constructive many-body foundations",
+        "role": "Foundational mathematical-physics framework for thermodynamic limits and symmetry breaking/ordering in continuum quantum."
+      },
+      "direct_formalized_source": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "OAI.HardSphere ground-state condensation",
+        "role": "Vendored Lean 4 formalization of 3D dilute hard-sphere periodic-torus ground-state BEC"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Verbatim pure-kernel re-export of OAI.HardSphere.condensation_all_ground_states for T = 0 periodic-torus thermodynamic limits in 0 < rho.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib4 Filter.Tendsto and real analysis foundations via upstream OAI.HardSphere; no many-body BEC in Mathlib4.",
+      "physlib_physlean": "Not covered in PhysLean/HepLean.",
+      "coq_rocq": "No interacting many-body Bose-Einstein condensation theorems in Rocq/Coq.",
+      "isabelle_afp": "No continuum many-body bosonic ground-state condensation in Isabelle/AFP.",
+      "other_lean": "Re-exports the vendored openai/math OAI.HardSphere 3D dilute ground-state BEC formalization under PhysProof pure-kernel hygiene."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Zero-temperature 3D translation-invariant periodic-torus thermodynamic limit (N, L -> infinity, N/L^3 -> rho).",
+      "where_idealization_breaks": [
+        "Ultracold alkali-atom experiments trap metastable gases in harmonic potentials with finite particle numbers."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In a three-dimensional periodic box of bosonic hard spheres with diameter a and density rho in the ultra-dilute.",
+    "paper_vs_kernel_trap": "Positive-temperature 3D interacting BEC remains open, and in the kernel statement all three clauses are universal implications over assumed.",
+    "key_equation_ascii": "0 < rho * a^3 < eps_0 /\\ N_k, L_k -> infty (N_k / L_k^3 -> rho) => condensate_fractio",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "headline-scope-ledger",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Sufficiently dilute gas parameter regime",
+      "formal_binder": "ρ * a ^ 3 < ε₀",
+      "what_breaks_if_dropped": "Without the existential small-gas-parameter bound rho * a^3 < eps_0, a single uniform condensate lower.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.1,
+    "information_weight": 0.15,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": [
+      {
+        "target_module": "PhysProof.Physics.CondensedMatter.HeisenbergKMSBridge",
+        "mechanism": "Pairs zero-temperature bosonic continuum ground-state ordering with low-temperature 3D lattice KMS spontaneous magnetization."
+      }
+    ]
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.CondensedMatter.HardSphereBEC.hard_sphere_condensation_all_ground_states",
+    "informal_claim": "There exist eps_0 > 0 and c_0 > 0 such that for any hard-sphere diameter.",
+    "key_tactic_idioms": [
+      "exact upstream thermodyn",
+      "assert_pure_kernel axiom"
+    ],
+    "anti_goodhart_lesson": "Universal quantification over ground states can be vacuously true if the ground-state predicate.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": []
+  },
+  "open_next_step": "Add an explicit non-emptiness witness theorem in PhysProof proving existence of a normalized-projection ground."
+}

@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.ExteriorDerivative",
+  "fingerprints": {
+    "decl_sig_sha256": "22ecba997119180f96a1ac8bb2821e65c0931e96d099b4c8e7ce926c9d66d54c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes a basepoint-free Fin 4 algebraic prototype of antisymmetrized directional differences dAt and eight-component.",
+    "formal_envelope": "Proves index antisymmetry for dAt and su(3) Fcurv over arbitrary operators dop.",
+    "proof_engine": "Function extensionality and componentwise simplification over Fin 4 and Fin."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel finite-index algebra over Fin 4 and Fin 8 with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "YangMills1954",
+      "Nakahara2003"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "YangMills1954",
+        "ref": "Eq. (4)-(5), p. 192",
+        "role": "Non-Abelian field strength combining curl and internal commutator"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Nakahara2003",
+        "ref": "Ch. 10, Sec. 10.3",
+        "role": "Coordinate formula for non-Abelian exterior derivative and curvature two-form"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces smooth spacetime sections and partial derivatives with basepoint-free Fin 4 vector.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has exterior algebra; lacks su(3).",
+      "physlib_physlean": "Covers Lorentz tensors; distinct su(3).",
+      "coq_rocq": "None for Gell-Mann discrete curvature.",
+      "isabelle_afp": "Differential forms exist; no su(3).",
+      "other_lean": "None beyond PhysLean finite-index Lorentz."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pointwise discrete four-index algebraic curvature representation over R^8 Gell-Mann coordinates.",
+      "where_idealization_breaks": [
+        "Smooth spacetime calculus requiring Leibniz rule and commuting partial."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Non-Abelian field strength combines antisymmetric directional differences of four-component gauge potentials with their internal.",
+    "paper_vs_kernel_trap": "Textbook exterior derivatives differentiate smooth spacetime fields, whereas dAt_antisym proves antisymmetry on basepoint-free tuples.",
+    "key_equation_ascii": "F_mu_nu = (dop_mu A_nu - dop_nu A_mu) + [A_mu, A_nu]_gellMann",
+    "glossary_anchors": [
+      "class-a-vs-c",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Zero directional shift in Fcurv_zero_shift_eq_bracket",
+      "formal_binder": "dop = fun _ _ => 0",
+      "what_breaks_if_dropped": "Replacing the literal zero operator in Fcurv_zero_shift_eq_bracket with general dop retains.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.3,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ExteriorDerivative.Fcurv_antisym",
+    "informal_claim": "The eight-component curvature Fcurv combining antisymmetrized operator differences dAt with the Gell-Mann.",
+    "key_tactic_idioms": [
+      "funext",
+      "simp",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "An unconstrained directional operator dop proves antisymmetry algebraically without certifying.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect dop to Fréchet derivatives on normed spacetime so Fcurv."
+}

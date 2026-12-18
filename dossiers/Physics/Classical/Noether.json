@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Physics.Classical.Noether",
+  "fingerprints": {
+    "decl_sig_sha256": "ff7a2035e45e3d466dce5a5b79494daf9182ace9a84861a4178c4e107eb6f5a6",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines polymorphic strict-invariance ActionSymmetry and NoetherCharge structures and proves 1D C^2 ODE conservation.",
+    "formal_envelope": "Polymorphic ActionSymmetry (with strict delta L = 0 infinitesimal_invariance and unused gauge_term).",
+    "proof_engine": "Bivariate chain rule hasDerivAt_pair_comp and Euler-Lagrange substitution via have, rw."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "CC0-1.0 classical point-mechanics ODE module with zero sorrys and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Arnold1989",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Arnold1989",
+        "ref": "Ch. 3, Sec. 20",
+        "role": "Noether theorem for point-mechanics Lagrangian symmetries"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Physics.Classical.Noether",
+        "role": "ODE Noether charge derivative zero proofs for translation, rotation, and time invariance"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Assumes strict infinitesimal Lagrangian invariance (delta L = 0, leaving ActionSymmetry.gauge_term unwired).",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Analysis.Calculus.FDeriv",
+      "physlib_physlean": "ClassicalMechanics",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "SciLean"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Smooth C^2 autonomous point-particle Euler-Lagrange trajectories with exact continuous symmetries.",
+      "where_idealization_breaks": [
+        "Open dissipative systems exchanging energy or momentum."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Links continuous symmetries of an autonomous point-particle Lagrangian to constants of motion along on-shell.",
+    "paper_vs_kernel_trap": "Textbook Noether proofs treat partial derivatives symbolically, fold time-translation quasi-invariance into a boundary gauge term.",
+    "key_equation_ascii": "Q = <dL/dqdot, delta q>;  EL(q) /\\ delta L = 0 => dQ/dt = 0",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "On-shell Euler-Lagrange trajectory",
+      "formal_binder": "(hEL : isEulerLagrange L q)",
+      "what_breaks_if_dropped": "Without hEL : isEulerLagrange L q, deriv p t cannot be.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.noether_conservation",
+      "witness_module": "PhysProof.Physics.Classical.Noether"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.85,
+    "computation_weight": 0.1,
+    "information_weight": 0.05,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.time_translation_implies_energy_conservation",
+    "informal_claim": "Along any C^2 scalar trajectory q : R -> R satisfying.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Ensure symmetry theorems take explicit trajectory solutions rather than defining.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "ActionSymmetry",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Extend Noether conservation from point-mechanics ODEs to continuum spacetime current."
+}

@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Targets.Grid.GridCircuitDepthRobustness",
+  "fingerprints": {
+    "decl_sig_sha256": "d6f49e79cd8f64c37f8dc304c33b2d9c425ec98e286687599831afd0c7b6f1a5",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves a qualitative L2 norm-separation gap eps > 0 on a 2(2D+1) x 2(2D+1) qudit grid.",
+    "formal_envelope": "For q >= 2 and D : Nat, exhibits a normalized state Omega .",
+    "proof_engine": "Combines GridQuditCircuitDepth half-grid entropy gaps with GridEntropyContinuity on the unit sphere."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel qualitative norm-separation theorem (0 sorrys, 0 custom axioms) on grid size L =."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hastings2007",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hastings2007",
+        "ref": "Sec. I-II (entanglement scaling and approximate state p",
+        "role": "Relates macroscopic entanglement deficits to impossibility of shallow local unitary approximation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Targets.Grid.GridCircuitDepthRobustness",
+        "role": "Proves strict positive norm separation eps > 0 from all depth-<=D nearest-neighbor."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Uses pointwise continuity of finite-dimensional von Neumann entropy at Omega (exists_norm_separation_of_entropy_gap) to obtain.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Combines Mathlib metric/norm continuity with.",
+      "physlib_physlean": "No approximate quantum circuit-depth lower.",
+      "coq_rocq": "QWIRE and SQIR verify exact.",
+      "isabelle_afp": "No approximate many-body circuit depth.",
+      "other_lean": "Strengthens exact non-preparability in GridQuditCircuitDepth."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Unitary nearest-neighbor depth-<=D qudit circuits acting on arbitrary half-grid product states.",
+      "where_idealization_breaks": [
+        "Mid-circuit projective measurements with classical feedforward can prepare long-range entanglement."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "On a 2n x 2n grid with n = 2D + 1, any state unentangled.",
+    "paper_vs_kernel_trap": "Exact bounded-depth non-preparability alone leaves open arbitrarily close norm approximations, and paper proofs typically invoke Fannes-Audenaert inequalities.",
+    "key_equation_ascii": "exists eps > 0, forall depth(U) <= D, ||Omega - U(|psi> x |xi>)|| >= eps",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "noncomputable"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nontrivial qudit local dimension",
+      "formal_binder": "(hq : 2 ≤ q)",
+      "what_breaks_if_dropped": "At q = 1 (or q = 0), log q = 0 collapses.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.45,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "exists_qudit_state_norm_separated_from_bounded_depth",
+    "informal_claim": "For any local dimension q >= 2 and circuit depth D, there exists.",
+    "key_tactic_idioms": [
+      "have",
+      "obtain",
+      "exact",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Upgrading exact non-equality (Omega != U psi) to uniform epsilon-ball separation rules.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Replace qualitative epsilon-delta continuity with quantitative Audenaert-Fannes bounds to prove an explicit."
+}

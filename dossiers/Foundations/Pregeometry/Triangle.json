@@ -1,0 +1,130 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.Triangle",
+  "fingerprints": {
+    "decl_sig_sha256": "fb63cda9e1857a283932a1fe88843e5bbac728f14964e1686e7b4b38171905bf",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Packages four imported dimensionless rational Measurement constants (2D Benincasa-Dowker chain action 6.",
+    "formal_envelope": "Pure-kernel record definitions (Triangle, Tetrahedron) and norm_num / rfl projections.",
+    "proof_engine": "Structure projections discharged via simp, norm_num, and refine."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel (0 custom axioms, 0 sorry); purely algebraic record."
+  },
+  "literature": {
+    "bib_keys": [
+      "BenincasaDowker2010",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BenincasaDowker2010",
+        "ref": "Eq. (3)",
+        "role": "Minimal 2D causal-set chain action benchmark"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.Pregeometry.Triangle",
+        "role": "Third structural-foundations Triangle and Tetrahedron catalogue"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Pure structural catalogue wrapper aggregating four pre-defined rational Measurement constants.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Record projections and rational inequalities.",
+      "physlib_physlean": "None",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Dimensionless rational self-measurement constants across causal-set, spin-network.",
+      "where_idealization_breaks": [
+        "Barbero-Immirzi parameter calibration depends on black-hole horizon."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Catalogues dimensionless reference numbers associated with discrete quantum-gravity models—specifically the 2-element causal-chain Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Despite field names referencing causal sets, spin networks, and LQC bounces, canonicalTriangle Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "S_BD(2-chain) = 6 >= 1,  2*j_min = 1 >= 1,  Delta_A / l_P^2 = 5.17 >= 1,  gamma_BI < ",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Dimensionally tagged Measurement record fields",
+      "formal_binder": "(causal_set_side : Measurement)",
+      "what_breaks_if_dropped": "The theorem triangle_minimum_quantum takes no hypothesis binders (it evaluates.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.2,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.triangle_minimum_quantum",
+    "informal_claim": "All three dimensionless Measurement vertices of canonicalTriangle—the 2D Benincasa-Dowker chain.",
+    "key_tactic_idioms": [
+      "simp",
+      "norm_num",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Structural Triangle records certify cross-module numerical and dimensional.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "Triangle",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Connect SpinNetworkTest and BenincasaDowkerTest vertices directly to zero-axiom."
+}

@@ -1,0 +1,127 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lorentzian.BernalSanchezSplitting",
+  "fingerprints": {
+    "decl_sig_sha256": "2e21c4be097d0e309d4b1cb7622825948c1cd174427a73b2169bc155fc9af86e",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Proves the Bernal-Sanchez smooth product splitting of connected globally hyperbolic spacetimes into spacelike Cauchy.",
+    "formal_envelope": "Holds for connected, Hausdorff, second-countable smooth manifolds of dimension n + 1.",
+    "proof_engine": "Combines smooth Cauchy temporal functions with orthogonal flow diffeomorphisms."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "TauCeti.Manifold.not_compactSpace_of_isCausalSpacetime_zero"
+    ],
+    "audit_notes": "Pure-kernel Apache-2.0 capstone proof with explicit Minkowski non-vacuity and compact counterexample witnesses."
+  },
+  "literature": {
+    "bib_keys": [
+      "Nakahara2003",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Nakahara2003",
+        "ref": "Ch. 7",
+        "role": "Lorentzian manifold topology and global causal structure foundations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Geometry.Lorentzian.BernalSanchezSplitting",
+        "role": "Full Lean 4 proof of the Bernal-Sanchez smooth orthogonal spacetime splitting theorem"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Covers all spatial dimensions including n = 0, where one-dimensional smooth splitting.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Landmark Lorentzian differential-topology theorem absent.",
+      "physlib_physlean": "Absent; PhysLean assumes flat Minkowski.",
+      "coq_rocq": "Absent; no Geroch or Bernal-Sanchez.",
+      "isabelle_afp": "Absent; no smooth globally hyperbolic.",
+      "other_lean": "Capstone theorem of TauCeti/DeepMind PaperLib."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure differential-topological theorem on globally hyperbolic smooth manifolds; entails no.",
+      "where_idealization_breaks": [
+        "Kerr-Newman interior and anti-de Sitter spacetimes exhibiting Cauchy horizons."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Global hyperbolicity rules out closed causal loops, foliating spacetime smoothly into diffeomorphic spacelike Cauchy.",
+    "paper_vs_kernel_trap": "Zero-dimensional Cauchy slices require universe-lifted Euclidean point manifolds, and dropping connectedness breaks connected product splittings.",
+    "key_equation_ascii": "(Y, g) ~= (R x Sigma, -beta dt^2 + g_t), beta > 0",
+    "glossary_anchors": [
+      "lean4",
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Global hyperbolicity and acausality",
+      "formal_binder": "IsGloballyHyperbolic n g τ",
+      "what_breaks_if_dropped": "Compact Lorentzian manifolds like the circle admit closed timelike curves.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "TauCeti.Manifold.exists_compact_lorentzian_not_hasSmoothSpacetimeSplitting",
+      "witness_module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lorentzian.BernalSanchezSplitting"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.2,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "TauCeti.Manifold.bernal_sanchez_splitting",
+    "informal_claim": "Every connected, Hausdorff, second-countable globally hyperbolic smooth Lorentzian (n + 1)-manifold splits.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "rw",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Pairing the splitting theorem with both an inhabitance witness.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Couple smooth orthogonal spacetime splittings to normally hyperbolic wave operators."
+}

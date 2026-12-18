@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Mathlib.LpSeparable",
+  "fingerprints": {
+    "decl_sig_sha256": "4dfc64705b8a50cdaca2ac95fcfb0c41fe1a7315857894ed6fb328d159209816",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure-kernel Mathlib extension proving separability and second-countability of dependent sequence spaces lp E p over countable index types.",
+    "formal_envelope": "Holds for any countable index iota and separable NormedAddCommGroup family E whenever 1 <= p.",
+    "proof_engine": "Approximates finite-exponent lp sequences by finitely supported vectors from countable dense fiber subsets."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "CC0-1.0 pure-kernel Mathlib extension with zero sorrys and zero custom axioms, verified by assert_pure_kernel and assert_no_sorry."
+  },
+  "literature": {
+    "bib_keys": [
+      "Conway1990",
+      "PhysProof2026",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Conway1990",
+        "ref": "Ch. III",
+        "role": "Classical separability of l^p for 1 <= p < infinity"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Mathlib.LpSeparable",
+        "role": "Pure-kernel SeparableSpace and SecondCountableTopology instances for dependent lp"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Generalizes scalar l^p over Nat to dependent separable NormedAddCommGroup fibers over arbitrary countable indices without assuming.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Supplies missing SeparableSpace and SecondCountableTopology instances for Mathlib lp.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "Scalar l2 separability only; no dependent-fiber general-p lp instances.",
+      "isabelle_afp": "Standard L^p measure separability without dependent normed-fiber lp.",
+      "other_lean": "Ready for direct upstreaming to Mathlib.Analysis.Normed.Lp.lpSpace."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Countable-index dependent lp spaces with 1 <= p < infinity and separable normed group.",
+      "where_idealization_breaks": [
+        "Fails sharply at p = infinity (l-infinity over Nat is non-separable)."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure functional analysis result, analogous to discrete mode sequences concentrating nearly all finite p-norm weight on finitely many.",
+    "paper_vs_kernel_trap": "Because fibers are bare NormedAddCommGroups, the proof spans coordinate ranges over Z and wraps p != top inside Fact.",
+    "key_equation_ascii": "Countable iota /\\ (forall i, SeparableSpace (E i)) /\\ 1 <= p < top  ==>  SeparableSpa",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finite exponent p != top",
+      "formal_binder": "(hp : p ≠ ⊤)",
+      "what_breaks_if_dropped": "At p = top, lp.hasSum_single fails on nonvanishing tails and uncountably many binary sequences sit.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.45,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.lp.separableSpace_of_countable",
+    "informal_claim": "Over any countable family of separable normed groups with finite exponent p >= 1, the space.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "norm_num",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Must construct countable dense approximations across arbitrary dependent normed fibers and strictly use p.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Upstream lp.instSeparableSpace and lp.instSecondCountableTopology to Mathlib4."
+}

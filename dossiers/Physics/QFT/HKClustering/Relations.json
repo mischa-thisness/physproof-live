@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.Physics.QFT.HKClustering.Relations",
+  "fingerprints": {
+    "decl_sig_sha256": "970f03544f8b77b1ec15a029d3e122c2afa81e127d9566b4194cbf4a20dd4dd2",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Establishes Lorentz-frame equivalence between lab-frame and directional timelike commutation clustering under Poincare group compatibility.",
+    "formal_envelope": "Equates directional and lab-frame commutation clustering under HasGroupLaw, pins free scalar rates.",
+    "proof_engine": "Conjugates Poincare cover translations by boost inverses and evaluates one-point."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Commutation.free_not_clustering_above",
+      "PhysProof.Commutation.not_clustering_of_commuting_variance",
+      "PhysProof.Commutation.not_clustering_of_nonpos",
+      "PhysProof.Commutation.twoConst_not_clustering"
+    ],
+    "audit_notes": "Pure kernel (0 custom axioms, perm_sorry=False, scope=none)."
+  },
+  "literature": {
+    "bib_keys": [
+      "BisognanoWichmann1975",
+      "HastingsKoma2006"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BisognanoWichmann1975",
+        "ref": "Sec. II",
+        "role": "Poincare cover action and Lorentz frame covariance on scalar field nets"
+      },
+      "direct_formalized_source": {
+        "bib_key": "HastingsKoma2006",
+        "ref": "Sec. 2",
+        "role": "Commutation-collar correlation decay criterion"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Isolates HasGroupLaw as the algebraic composition premise needed to lift lab-frame commutation.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Absent",
+      "physlib_physlean": "Poincare group algebra present; no.",
+      "coq_rocq": "Absent",
+      "isabelle_afp": "Absent",
+      "other_lean": "Absent"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Poincare-covariant Haag-Kastler nets satisfying the group composition law on global.",
+      "where_idealization_breaks": [
+        "Lorentz-violating lattice regularizations with preferred rest frame"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Relativistic Poincare covariance ensures that exponential correlation decay across a lab-frame time collar holds.",
+    "paper_vs_kernel_trap": "Because HKTheory assigns Poincare star-homomorphisms pointwise without bundling group composition, frame-independent directional clustering fails.",
+    "key_equation_ascii": "timeElement(t) * g^-1 = g^-1 * dirElement(frameTime(g), t)",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "causal-firewall",
+      "probe-degenerate"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Poincare action group-homomorphism law",
+      "formal_binder": "(hg : HasGroupLaw hk)",
+      "what_breaks_if_dropped": "Without HasGroupLaw, conjugating lab-frame time translations by inverse boosts cannot rewrite.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.15,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Commutation.directional_iff",
+    "informal_claim": "The massive free scalar net satisfies HasDirectionalCommutationClustering at rate Delta precisely when.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Verify relativistic frame independence explicitly rather than assuming lab-frame predicates.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Link directional timelike commutation clustering to spacelike wedge-modular clustering."
+}

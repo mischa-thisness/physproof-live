@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Foundations.Complexity.CookLevin.TableauIndexing",
+  "fingerprints": {
+    "decl_sig_sha256": "f590292d057b128f5bb1f7fca8f0dea71b6f96b23702b3d33d2aafaa600ce2ef",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Computability/DirectedFeedback/Main.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure computational complexity formalization without physical dynamics flattening typed 2D spacetime tableau cells, one-hot atom bits.",
+    "formal_envelope": "Constructs one-hot alphabetCodec, slot padding LocalCSP.padAt, surjective event decoding decodeEvent, row-major bijection variableIndex.",
+    "proof_engine": "Transports satisfiability across Fin equivalences and padAt using simp and refine."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical CSP reindexing proof adapted from OpenAI math (Apache-2.0) with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "Cook1971",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Cook1971",
+        "ref": "Thm. 1",
+        "role": "Boolean variable encoding of spacetime tableau cells"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CookLevin.TableauIndexing",
+        "role": "Row-major variable arithmetic and canonical NumberedCSP"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Flattens typed LocalCSP tableau constraints into PhysProof's uniform NumberedCSP interface via exact row-major arithmetic.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Builds NumberedCSP tableau flattening atop.",
+      "physlib_physlean": "No CSP variable-indexing formalization",
+      "coq_rocq": "Parallels Coq Undecidability Library Fin-to-Nat.",
+      "isabelle_afp": "Parallels Isabelle AFP Cook_Levin natural.",
+      "other_lean": "Connects abstract LocalCSP to arithmetic."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Bijective row-major Fin indexing of finite 2D computation tableaux and binary atom.",
+      "where_idealization_breaks": [
+        "Dense rectangular (H+1)*(S+1)*w allocation pads unused cells beyond active stack depth"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure discrete array flattening (no physical dynamics): like linearizing a 3D grid of (time step, stack.",
+    "paper_vs_kernel_trap": "Padding FixedSlot V with Fin 3 dummy query slots requires an explicit default variable index ((0, 0).",
+    "key_equation_ascii": "(variableIndex H S w (p, b)).val = (p.1*(S+1) + p.2)*w + b",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Default variable index for slot padding",
+      "formal_binder": "(d : I)",
+      "what_breaks_if_dropped": "Without a default variable index d : I (witnessed in canonicalVerifier via codec_width_nonempty.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.75,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.CookLevin.NPTableau.canonicalVerifier_satisfiable_iff",
+    "informal_claim": "For any NP verifier V and input bitstring, the flattened Boolean NumberedCSP canonicalVerifier V.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "exact",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Proving decodeEvent_surjective ensures no tableau constraint is silently skipped during integer event.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Tighten queryNumber padding overhead by grouping events of equal arity into segmented."
+}

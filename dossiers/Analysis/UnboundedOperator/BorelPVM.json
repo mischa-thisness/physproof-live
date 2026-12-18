@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.BorelPVM",
+  "fingerprints": {
+    "decl_sig_sha256": "1f5c74c98090d1dddbfbee9b4164137a1dede9ea1e1e569390fe9e5c95017a31",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines Borel projection-valued measures on measurable real sets and builds their scalar measures, complex.",
+    "formal_envelope": "Covers BorelPVM, countable orthogonal norm-squared summability, scalarPVMMeasureB, polarized offDiagComplexMeasureB and offDiagIntegralB, dyadic.",
+    "proof_engine": "Orthogonal projection Pythagoras sums, proof irrelevance on MeasurableSet witnesses."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel Borel measure definitions and polarization proofs over complete complex Hilbert spaces."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Schmudgen2012"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Ch. VII.2",
+        "role": "Projection-valued Borel measures and Born-rule scalar spectral measures"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Schmudgen2012",
+        "ref": "Ch. 4.1",
+        "role": "Countable strong additivity on disjoint Borel sets and polarized measures"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts proj via an explicit MeasurableSet proof argument rather than indexing orthogonal.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has ENNReal MeasureTheory; lacks Hilbert.",
+      "physlib_physlean": "Absent; no infinite-dimensional Borel PVMs",
+      "coq_rocq": "Absent from MathComp-Analysis",
+      "isabelle_afp": "Absent from Complex_Bounded_Operators",
+      "other_lean": "Unique to PhysProof"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Complete complex Hilbert spaces with sigma-additive orthogonal projections indexed.",
+      "where_idealization_breaks": [
+        "Unsharp noisy POVM detectors with non-idempotent effect operators"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Associates each Borel subset of real observable outcomes with an orthogonal subspace projection Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Carrying dependent MeasurableSet witnesses inside proj requires explicit congruence rewrites and classical zero-padding on non-measurable.",
+    "key_equation_ascii": "mu_x(S) = ||E(S) x||^2 = Re <x, E(S) x>, mu_x(R) = ||x||^2",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "classical-choice"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Pairwise disjoint Borel sets",
+      "formal_binder": "(hf_disj : Pairwise (Disjoint on f))",
+      "what_breaks_if_dropped": "Overlapping measurable sets lose pairwise projection orthogonality in inner_proj_disjoint, breaking Pythagorean.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.2,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "BorelPVM",
+    "informal_claim": "Defines sigma-additive orthogonal projection-valued measures restricted to Borel subsets of R.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Indexing PVM projections on all Set R forces non-existent Vitali.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize BorelPVM from R to second-countable locally compact spaces."
+}

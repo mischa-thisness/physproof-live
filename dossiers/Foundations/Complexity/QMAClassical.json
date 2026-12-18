@@ -1,0 +1,137 @@
+{
+  "module": "PhysProof.Foundations.Complexity.QMAClassical",
+  "fingerprints": {
+    "decl_sig_sha256": "b4c3f48353fcd46bd1b36ea40faf4942a76e3aa6caa3200fb814e50fa0ef1e6a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "PhysProof/Foundations/Complexity/QMAClassical.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure mathematical quantum complexity module without physical dynamics proving that reversible basis-permuting.",
+    "formal_envelope": "Defines QMACircuit.ImplementsPermutation and qmaBasisWitness; proves permutation_mulVec, initialState_event_sum, permutation_acceptance, basisWitness_acceptance, permutation_soundness.",
+    "proof_engine": "Expands Euclidean norm-squared sums across permutation bijections."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Original PhysProof Apache-2.0 integration module (not an upstream file."
+  },
+  "literature": {
+    "bib_keys": [
+      "NielsenChuang2010",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "NielsenChuang2010",
+        "ref": "Ch. 3.2.5",
+        "role": "Reversible classical computation inside unitary circuits"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Complexity.QMAClassical",
+        "role": "Permutation verifier completeness, superposition soundness, and InQMA inclusion"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves explicitly that qmaAcceptance on any arbitrary quantum witness psi.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Builds Born-rule permutationconvexity over Mathlib.",
+      "physlib_physlean": "No reversible QMA soundness formalization",
+      "coq_rocq": "Parallels classical-in-quantum reversible circuit soundness.",
+      "isabelle_afp": "No QMA permutation-verifier soundness theorem.",
+      "other_lean": "Foundation for embedding classical NP."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact Born-rule acceptance decomposition for reversible basis-permuting quantum.",
+      "where_idealization_breaks": [
+        "Coherent phase leakage from imperfect gates introduces."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "When a quantum verifier circuit acts purely as a permutation on computational Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Pure finite-dimensional Hilbert-space algebra without physical dynamics; whereas informal NP-subset-QMA arguments often check Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "qmaAcceptance c hc psi = sum_w (if r(pad w)_last = 1 then |psi(w)|^2 else 0)",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "decide",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Computational-basis permutation action of circuit matri",
+      "formal_binder": "(hr : c.ImplementsPermutation r)",
+      "what_breaks_if_dropped": "If circuit c introduces off-diagonal unitary interference rather.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.65,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.Complexity.Quantum.inQMA_of_permutation_verifier",
+    "informal_claim": "Any BitString promise problem checked by a TM2-uniform QuantumVerifier.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "decide",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Quantifying permutation_soundness over all EuclideanSpace superposition states psi.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "QMACircuit.ImplementsPermutation",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Compose QMAToffoli and QMAReversible with inQMA_of_permutation_verifier to prove."
+}

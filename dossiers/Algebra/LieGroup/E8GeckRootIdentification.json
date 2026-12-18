@@ -1,0 +1,130 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.E8GeckRootIdentification",
+  "fingerprints": {
+    "decl_sig_sha256": "f3d907e38e9b337994a0386d705694f61dc8664b1b3c6db86694664c13add9f7",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Identifies the 240 roots and proves the 248-dimensional real root-space decomposition of the concrete.",
+    "formal_envelope": "Proves cartan_ad_selfAdjoint, cartan_triangularizable, rootEquivalence, 240 one-dimensional root spaces, an eight-dimensional zero-weight Cartan.",
+    "proof_engine": "Diagonalizes the adjoint Cartan action via the weighted trace form."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel Lean 4 formalization verified by assert_pure_kernel across all seventeen declarations."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. II, Sec. 8",
+        "role": "Root-space decomposition and 1D root spaces of Killing Lie algebras"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Mathlib4",
+        "ref": "LieAlgebra.IsKilling.rootSystem",
+        "role": "Abstract Killing Cartan root system matched to concrete E8 pairing"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces complex algebraically closed Cartan diagonalization with real triangularizability proved from adjoint.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Bridges Mathlib IsKilling.rootSystem and CartanMatrix.E8.",
+      "physlib_physlean": "PhysLean encodes charge tables without.",
+      "coq_rocq": "No concrete 248D E8 root-space.",
+      "isabelle_afp": "AFP Lie algebras lack explicit.",
+      "other_lean": "Extends abstract Killing-Cartan machinery to."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite-dimensional real Lie algebra theorem over R with zero.",
+      "where_idealization_breaks": [
+        "Split real E8 is non-compact, requiring compact-form selection."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure Lie-algebraic linear algebra decomposing the split real E8 matrix algebra into eight commuting.",
+    "paper_vs_kernel_trap": "Textbooks diagonalize Cartan actions over C, whereas over R the kernel must discharge IsTriangularizable using.",
+    "key_equation_ascii": "E8 = Cartan(dim 8) (+) (+)_{alpha in 240 roots} RootSpace(alpha, dim 1), dim = 248",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Cartan membership for dagger invariance",
+      "formal_binder": "(hx : x ∈ Cartan)",
+      "what_breaks_if_dropped": "Dropping Cartan membership hx fails because raising generators map to lowering.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.3,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.E8GeckRootIdentification.rootDecomposition",
+    "informal_claim": "The split real E8 Geck Lie algebra decomposes as the direct sum.",
+    "key_tactic_idioms": [
+      "self-adjoint real triang",
+      "Option Cartan.root direc",
+      "Cartan pairing sanity ch"
+    ],
+    "anti_goodhart_lesson": "Hardcoding 248 or axiomatizing root multiplicities bypasses structure; deriving finrank.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "cartan_dagger_fixed",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Construct the Chevalley-Cartan involution on split E8 to extract its."
+}

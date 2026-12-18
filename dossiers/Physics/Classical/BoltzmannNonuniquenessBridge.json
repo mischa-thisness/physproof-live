@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Physics.Classical.BoltzmannNonuniquenessBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure-kernel bridge re-exporting upstream OAI.BoltzmannNonuniqueness nonuniqueness of admissible global evolutions with strong early regularity.",
+    "formal_envelope": "Thin term-alias wrapper over OAI.BoltzmannNonuniqueness predicates (Density, BoundedVelocitySupport, Evolution, AdmissibleGlobal, StrongEarly) and volume-a.e.",
+    "proof_engine": "Delegates all kinetic PDE construction to the vendored upstream library."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Thin pure-kernel bridge (E0, scope=whole, AssertPureKernel) aliasing OAI.BoltzmannNonuniqueness.nonuniqueness; Density, BoundedVelocitySupport, Evolution, AdmissibleGlobal."
+  },
+  "literature": {
+    "bib_keys": [
+      "Arnold1989",
+      "OpenAIMath2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Arnold1989",
+        "ref": "Classical hard-sphere phase-space dynamics underlying k",
+        "role": "Foundational classical mechanics backdrop from which Boltzmann-Grad kinetic coarse-graining diverges into statistical."
+      },
+      "direct_formalized_source": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "OAI.BoltzmannNonuniqueness",
+        "role": "Upstream Lean 4 formalization of periodic hard-sphere Boltzmann nonuniqueness from bounded-velocity data"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Establishes nonuniqueness inside admissible global renormalized solutions despite bounded initial velocity support.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 has measure and L1 spaces but no.",
+      "physlib_physlean": "PhysLean focuses on classical kinematics, gauge structures.",
+      "coq_rocq": "No formalization of periodic hard-sphere Boltzmann nonuniqueness exists.",
+      "isabelle_afp": "No kinetic Boltzmann PDE nonuniqueness developments in Isabelle.",
+      "other_lean": "Bridges the vendored openai-math OAI.BoltzmannNonuniqueness development under PhysProof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Mathematical continuum Boltzmann-Grad kinetic limit on a periodic torus with idealized.",
+      "where_idealization_breaks": [
+        "Real dilute gases have finite molecular diameter and finite particle."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In the continuum Boltzmann-Grad limit, multi-scale collisions in a periodic hard-sphere gas branch one compactly.",
+    "paper_vs_kernel_trap": "This module is a zero-lemma term alias for OAI.BoltzmannNonuniqueness.nonuniqueness; PDE fidelity depends entirely on upstream Density.",
+    "key_equation_ascii": "exists f0 (bounded-v), exists F != G: AdmissibleGlobal(f0, F) & AdmissibleGlobal(f0, ",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "headline-scope-ledger",
+      "blind-lean-audit"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Global admissibility and early L1 continuity of evoluti",
+      "formal_binder": "OAI.BoltzmannNonuniqueness.AdmissibleGlobal f₀ F",
+      "what_breaks_if_dropped": "AdmissibleGlobal and StrongEarly are existential witness conjuncts rather than input binders; omitting.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.Classical.BoltzmannNonuniqueness.periodic_hard_sphere_boltzmann_nonuniqueness",
+    "informal_claim": "There exist a bounded-velocity initial density f0, horizon T, and two admissible global.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Existential PDE nonuniqueness claims are vulnerable to weak admissibility predicates.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": []
+  },
+  "open_next_step": "Unpack the bundled OAI.BoltzmannNonuniqueness predicates into explicit Mathlib MeasureTheory and L1."
+}

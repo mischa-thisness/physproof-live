@@ -1,0 +1,139 @@
+{
+  "module": "PhysProof.Physics.Classical.DiscreteMechanics.DiscreteNoether",
+  "fingerprints": {
+    "decl_sig_sha256": "51d9f0a1541b92cae5e406c47b95c809346e685c8ad62cefdf2e340863106876",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves the multi-DOF Discrete Noether Theorem in pure-kernel Fréchet mechanics, establishing exact N-step momentum conservation for general symmetries.",
+    "formal_envelope": "Arbitrary real InnerProductSpace Q for general discrete Lagrangians, specialized to trapezoidal Lagrangians (h != 0, Differentiable.",
+    "proof_engine": "Differentiates one-parameter symmetry invariance at s = 0, equates plus and minus discrete Noether."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "In-house pure-kernel variational mechanics (E0, scope=whole, AssertPureKernel on all 11 theorems, 20 local declarations, zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Arnold1989",
+      "PhysProof2026",
+      "Yoshida1990",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Arnold1989",
+        "ref": "Chapter 4, Lagrangian Mechanics and Noether's Theorem",
+        "role": "Continuum variational symmetry-to-conservation principle adapted here to discrete action sums"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Physics.Classical.DiscreteMechanics.DiscreteN",
+        "role": "Multi-DOF discrete Noether telescoping proof and trapezoidal translation and SO(2) conservation theorems"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires global one-parameter invariance Ld (flow s q0) (flow s q1) = Ld q0 q1, flow.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 has Fréchet calculus and inner-product spaces but no variational mechanics, discrete Euler-Lagrange equations, or discrete.",
+      "physlib_physlean": "PhysLean covers selected continuum field kinematics rather than discrete variational integrators or discrete Noether.",
+      "coq_rocq": "Coq developments formalize selected ODE integrators and continuum mechanics without multi-DOF Fréchet.",
+      "isabelle_afp": "Isabelle AFP formalizes continuous ODE flows rather than Marsden-West discrete variational Lagrangians.",
+      "other_lean": "Standalone pure-kernel discrete variational Noether formalization linked directly to PhysProof Störmer-Verlet mechanics."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact real-arithmetic solutions of discrete Euler-Lagrange equations for differentiable discrete Lagrangians with exact continuous.",
+      "where_idealization_breaks": [
+        "IEEE-754 floating-point roundoff introduces O(eps_mach * sqrt(N)) random-walk drift in discrete angular momentum."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "When a continuous symmetry leaves every single-step discrete Lagrangian invariant, interior slot derivatives cancel pairwise via the discrete.",
+    "paper_vs_kernel_trap": "Paper proofs apply partial-derivative chain rules implicitly to Ld(q0, q1), whereas Lean requires joint uncurried Fréchet differentiability DifferentiableAt R.",
+    "key_equation_ascii": "D1 Ld(q_k,q_{k+1})(xi(q_k)) + D2 Ld(q_k,q_{k+1})(xi(q_{k+1})) = 0 & DEL  ==>  J_d(q_N",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Discrete Euler-Lagrange stationarity along the trajecto",
+      "formal_binder": "(hDEL : IsDiscreteEulerLagrange Ld N q)",
+      "what_breaks_if_dropped": "Without hDEL yielding D2 Ld (q m) (q (m + 1)) + D1 Ld (q.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.25,
+    "information_weight": 0.1,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": [
+      {
+        "target_module": "PhysProof.Physics.Classical.DiscreteMechanics.Variational",
+        "mechanism": "Builds directly on trapezoidal discrete Lagrangians, DEL equations, and the Störmer-Verlet variational equivalence."
+      }
+    ]
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.DiscreteMechanics.discrete_noether_telescoping",
+    "informal_claim": "Along any N-step discrete Euler-Lagrange trajectory of a symmetry-invariant discrete Lagrangian that is jointly Fréchet differentiable.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Defining discrete momentum as a constant zero functional would satisfy conservation vacuously; proving concrete.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.DiscreteMechanics.discrete_noether_telescoping",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Extend discrete rotational Noether conservation from planar SO(2) to three-dimensional SO(3) cross-product angular momentum."
+}

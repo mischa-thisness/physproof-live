@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Analysis.ModularTheory.SpectralCalculus",
+  "fingerprints": {
+    "decl_sig_sha256": "bd817a4f563b3b93614d13c479aff105213d29632f6855448a48cb19e2f18e60",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Analysis/ModularRecovery/SpectralCalculus.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Proves phase character laws, norm-contractive spectral calculus bounds, strong unitary group continuity.",
+    "formal_envelope": "Formalizes RealSpectralCalculus H mapping BoundedContinuousFunction R C into continuous linear.",
+    "proof_engine": "Complex exponential group laws, Lipschitz phase estimates."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 OpenAI math BoundedRecovery port with zero custom axioms, zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "RieffelVanDaele1977"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Ch. VIII",
+        "role": "One-parameter unitary groups, spectral multipliers, and Stone calculus"
+      },
+      "direct_formalized_source": {
+        "bib_key": "RieffelVanDaele1977",
+        "ref": "Sec. 2-3",
+        "role": "Bounded functional multipliers for modular operators"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces Borel projection-valued spectral measures with a norm-contractive star-algebra homomorphism.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Wraps BoundedContinuousFunction R C multipliers.",
+      "physlib_physlean": "Absent in PhysLean/HepLean.",
+      "coq_rocq": "No bounded-continuous spectral character calculus.",
+      "isabelle_afp": "Absent in Isabelle AFP.",
+      "other_lean": "Core spectral layer of the."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure mathematical functional calculus for one-parameter unitary groups.",
+      "where_idealization_breaks": [
+        "Discontinuous sharp indicator projections lie outside BoundedContinuousFunction."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Synthesizes strongly continuous unitary group evolution and bounded half-exponential multipliers from oscillatory Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Textbook proofs integrate against discontinuous spectral projections, whereas Lean proves strong unitary continuity Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "||D.calculus f|| <= ||f||,  D.unitary (t + r) = D.unitary t * D.unitary r",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Bounded continuous spectral multiplier input",
+      "formal_binder": "(f : BoundedContinuousFunction ℝ ℂ)",
+      "what_breaks_if_dropped": "Unbounded multipliers like raw exp(u/2) lie outside BoundedContinuousFunction, requiring.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.2,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "spectralCharacter_apply",
+    "informal_claim": "Establishes phase character group laws, norm-contractive continuous functional calculus, strong.",
+    "key_tactic_idioms": [
+      "complex exponential char",
+      "compact-support strong c",
+      "spectral-support ideal v"
+    ],
+    "anti_goodhart_lesson": "Assuming norm continuity t -> D.unitary t instead.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Bridge RealSpectralCalculus bounded continuous multipliers directly to Mathlib."
+}

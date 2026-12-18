@@ -1,0 +1,136 @@
+{
+  "module": "PhysProof.Physics.Quantum.BuzekHillery",
+  "fingerprints": {
+    "decl_sig_sha256": "4471be313c4d22a3e55d334f8156414de64ba0c67157c1304600a0464636781d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "6b76cdf74f5bae54c1e04bd3f56a4b2f0d125a4292f86874c9e134212f474c2a"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs the three-qubit Buzek-Hillery universal cloner and proves.",
+    "formal_envelope": "Normalized complex qubit amplitude pairs mapped.",
+    "proof_engine": "Explicit Fin 2 sum expansion, starRingEnd polynomial."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified with zero sorry and zero custom axioms, proving."
+  },
+  "literature": {
+    "bib_keys": [
+      "BarnumKnill2002",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BarnumKnill2002",
+        "ref": "Sec. I-II",
+        "role": "Optimal channel fidelity limits for approximate quantum."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "BuzekHillery.lean",
+        "role": "Three-qubit Buzek-Hillery amplitude table and exact 5/6 clone fidelity"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Scales three-qubit output amplitudes by root six.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Matrix.IsHermitian and Complex.normSq only; no.",
+      "physlib_physlean": "Absent in PhysLean",
+      "coq_rocq": "No-cloning in CoqQ; no 5/6.",
+      "isabelle_afp": "No-cloning in AFP; no 5/6.",
+      "other_lean": "Pairs with UniversalCloningBound for tight."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Universal symmetric 1-to-2 single-qubit cloning.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.QuantumCloningTest",
+        "validation_theorem": "PhysProof.buzek_hillery_optimality_matches_derived",
+        "theory_decl": "PhysProof.Quantum.BuzekHillery.cloneB",
+        "measurement_decl": "PhysProof.buzek_hillery_universal_1to2_ceiling",
+        "citation_key": "doi:10.1103/physreva.54.1844"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Deterministic trace-preserving 1-to-2 cloning.",
+      "where_idealization_breaks": [
+        "Equatorial phase-covariant cloning exceeds 5/6."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Perfect cloning violates linearity, yet entangling an input qubit symmetrically with blank Formalized Formalized.",
+    "paper_vs_kernel_trap": "Papers often bundle 5/6 achievability with optimality, whereas this module proves constructive Formalized and typechecked.",
+    "key_equation_ascii": "cloneA(alpha, beta) = (2/3)*|psi><psi| + (1/6)*I;",
+    "glossary_anchors": [
+      "empirical-omnibus"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unit-normalized input qubit amplitudes",
+      "formal_binder": "(h : Complex.normSq α + Complex.normSq β = 1)",
+      "what_breaks_if_dropped": "Unnormalized overlap scales quartically.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Quantum.BuzekHillery.fidelityA_polynomial",
+      "witness_module": "PhysProof.Physics.Quantum.BuzekHillery"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.2,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless single-qubit fidelity",
+    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h =",
+    "characteristic_lab_scale": "Stimulated SPDC or superconducting",
+    "breakdown_scale": "Three-qubit circuit depolarizing error >2%",
+    "falsification_protocol": {
+      "observable_inequality": "F_avg_isotropic_1to2 > 5/6 + 3 * sigma_stat",
+      "apparatus_class": "Deterministic trace-preserving 1-to-2 qubit",
+      "refuting_outcome": "Deterministic universal 1-to-2 cloner",
+      "executable_check_ref": "PhysProof.buzek_hillery_optimality_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Quantum.BuzekHillery.cloneA_fidelity",
+    "informal_claim": "For every normalized single-qubit amplitude pair alpha.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Proves bhOutput_inner_map across distinct input.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize 1-to-2 qubit cloning to Gisin-Massar."
+}

@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.InformationTheory.QuantumEntropy.QuantumChannel",
+  "fingerprints": {
+    "decl_sig_sha256": "90ae921617c7c63eb572b28142e48f2872a59862173557111291ce4dc384fa2f",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure finite-dimensional complex matrix library formalizing POVMs, sharp observables, joint measurability, Choi-Kraus maps, Stinespring.",
+    "formal_envelope": "Covers discrete POVMs and linear superoperators over finite complex matrix algebras without.",
+    "proof_engine": "Spectral square-root factorization, Hermitian trace-product realness, and convex cone composition."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Vendored Apache-2.0 DeepMind PaperLib module proved from Mathlib and TauCeti matrix foundations."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bhatia1997",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bhatia1997",
+        "ref": "Ch. I & IV",
+        "role": "Positive semidefinite square-root and CP-map matrix foundations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib QuantumEntropy.QuantumChannel",
+        "role": "Direct Lean 4 POVM, joint measurability, and channel preorder module"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts measurement outcome spaces to Fintype sets and Hilbert dimensions to Fintype.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Builds POVMs, joint measurability, and.",
+      "physlib_physlean": "Supplies operational measurement algebra absent.",
+      "coq_rocq": "Extends CoqQ channels with joint.",
+      "isabelle_afp": "Extends AFP Projective_Measurements to general.",
+      "other_lean": "Complements PaperLib QuantumChannels with observable."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact pure algebra for finite-outcome POVMs and finite complex quantum.",
+      "where_idealization_breaks": [
+        "Continuous-variable measurements requiring sigma-additive operator measures"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Generalized quantum measurements partition the identity matrix into positive semidefinite outcome operators, while trace-preserving.",
+    "paper_vs_kernel_trap": "Paper proofs treat outcome traces as real numbers, whereas Lean types complex matrix traces.",
+    "key_equation_ascii": "IsPOVM(A) <-> (forall x, PosSemidef(A_x)) /\\ sum_x A_x = 1",
+    "glossary_anchors": [
+      "mathlib4",
+      "classical-choice"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive semidefiniteness in spectral square-root squar",
+      "formal_binder": "(hM : M.PosSemidef)",
+      "what_breaks_if_dropped": "Without M.PosSemidef, Real.sqrt clamps negative eigenvalues to zero, so squaring.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.25,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "QuantumInformation.IsPOVM.sum_re_trace_mul_of_isDensityMatrix",
+    "informal_claim": "For every finite-outcome complex POVM A and density matrix rho, the real.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Do not take Re(Tr(rho A_x)) blindly; prove zero imaginary part.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize Naimark dilation realizing every finite POVM via isometric ancilla."
+}

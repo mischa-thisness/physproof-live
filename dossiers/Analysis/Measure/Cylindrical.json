@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Analysis.Measure.Cylindrical",
+  "fingerprints": {
+    "decl_sig_sha256": "c1bc36f6ff6f862d48802a1fde357f46eb6c60fb537672ebbb49d2e0ec087133",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Entry-point facade re-exporting Hilbert-nuclear Minlos WeakDual extensions, connecting ambient product extensions.",
+    "formal_envelope": "Extends cylindrical measures with continuous characteristic functions on separable Hilbert-nuclear.",
+    "proof_engine": "Combines Minlos projection pushforwards with projective-limit uniqueness."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical measure-theory facade with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "GelfandVilenkin1964",
+      "Bogachev1998"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GelfandVilenkin1964",
+        "ref": "Vol. 4, Ch. IV, Sec. 2",
+        "role": "Foundational Bochner-Minlos theorem on nuclear spaces and cylindrical measures"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Bogachev1998",
+        "ref": "Ch. 3, Sec. 3.10 cylindrical measures on locally convex",
+        "role": "Direct formulation of WeakDual extension versus algebraic-dual product extension"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires SeparableSpace and IsHilbertNuclear typeclasses rather than general nuclear locally.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has projective limits on products.",
+      "physlib_physlean": "No cylindrical measures or Minlos.",
+      "coq_rocq": "No nuclear-space Minlos extension",
+      "isabelle_afp": "Has Kolmogorov projective limits; lacks.",
+      "other_lean": "Integrates DouglasBochner2026 concentration lineage into."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Holds for cylindrical probability measures with continuous characteristic.",
+      "where_idealization_breaks": [
+        "Infinite-dimensional Banach or Hilbert spaces without nuclearity."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Quantum field fluctuations are too rough to stay inside smooth test-function spaces Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Textbooks conflate topological-dual measures with ambient product laws, whereas Lean separates WeakDual measures Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "Continuous(mu.charFn) + IsHilbertNuclear(E) ==> exists nu on WeakDual R E, ofMeasure ",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Hilbert-nuclear topology on test space",
+      "formal_binder": "[IsHilbertNuclear E]",
+      "what_breaks_if_dropped": "Without IsHilbertNuclear, the canonical infinite-dimensional Hilbert-space Gaussian cylindrical measure.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.2,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.minlos_extension_axiom",
+    "informal_claim": "Every cylindrical measure with continuous characteristic function on a separable.",
+    "key_tactic_idioms": [
+      "obtain",
+      "rw",
+      "funext",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Verify declaration kinds in the kernel rather.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "minlos_extension_axiom",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Instantiate IsHilbertNuclear and SeparableSpace on concrete Schwartz test-function."
+}

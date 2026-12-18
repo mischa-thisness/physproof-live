@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.GUTAnomaly.ConcreteReps",
+  "fingerprints": {
+    "decl_sig_sha256": "fec8e3a5587858d6ee592722d6863e4f78fab3a55ad501250ade6293a35cd35d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2022",
+      "commit": "f1da17ed750fed9c44eb42691a62e7c37c955608",
+      "source_path": "arXiv:2205.03428 (Podo & Revello) (see PhysProof/ThirdParty/DeepMind/GUTAnomaly/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Constructs explicit exterior-square and symmetric-square unitary matrix representations of su(N) with kernel-verified dimensions and Dynkin indices.",
+    "formal_envelope": "Covers finite-dimensional complex matrix Lie-algebra representations of su(N) without spacetime fields, gauge dynamics.",
+    "proof_engine": "Double-sum Kronecker-delta indicator reductions over ordered index pairs combined with simp."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Kernel-verified vendored Apache-2.0 DeepMind formalization with zero sorry and zero custom axioms over finite-dimensional."
+  },
+  "literature": {
+    "bib_keys": [
+      "GeorgiGlashow1974",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GeorgiGlashow1974",
+        "ref": "SU(5) 5-bar + 10 representation",
+        "role": "Antisymmetric su(N) chiral multiplets in grand unification"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "arXiv:2205.03428 ConcreteReps",
+        "role": "Vendored Lean 4 construction of su(N) antisymmetric, symmetric, and adjoint reps"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Adds the explicit 2 <= N rank hypothesis on antisymmetric Dynkin indices to witness.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Constructs explicit su(N) tensor representations.",
+      "physlib_physlean": "Provides first-principles matrix Dynkin-index proofs.",
+      "coq_rocq": "No explicit su(N) exterior/symmetric Dynkin-index.",
+      "isabelle_afp": "Not formalized in Isabelle AFP.",
+      "other_lean": "Supplies concrete representation witnesses for."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for all finite-dimensional special unitary Lie algebras su(N) with N >=.",
+      "where_idealization_breaks": [
+        "Pure representation-theoretic indices do not determine whether chiral infrared dynamics confines."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Chiral grand-unified models build fermion multiplets from antisymmetric and symmetric SU(N) tensors characterized by dimensions.",
+    "paper_vs_kernel_trap": "Textbook tables list antisymmetric Dynkin index N - 2 unconditionally, whereas N < 2 leaves AntisymIdx N.",
+    "key_equation_ascii": "dim(Lambda^2(su(N))) = C(N,2), T(Lambda^2(su(N))) = N - 2 (N >= 2)",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Rank threshold N >= 2 for antisymmetric representation",
+      "formal_binder": "(hN : 2 ≤ N)",
+      "what_breaks_if_dropped": "Without 2 <= N, AntisymIdx N becomes empty so the double-sum bijection lacks.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.25,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "hasDynkinIndex_suAntisymRep",
+    "informal_claim": "For natural rank N >= 2, the exterior-square representation of su(N) has fundamental Dynkin.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "Proving HasDynkinIndex on an explicit Lie-bracket-preserving matrix homomorphism prevents hardcoding textbook N.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add cubic anomaly-coefficient formulas A(Lambda^2) = N - 4 and A(Sym^2) =."
+}

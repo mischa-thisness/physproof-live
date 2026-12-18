@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.GridEntropyContinuity",
+  "fingerprints": {
+    "decl_sig_sha256": "82172d98b32247f83f10db18ae0ddb9c156c66a070c9c76176c49bc0fbea8649",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves qualitative topological continuity of subsystem von Neumann entropy on normalized finite-grid.",
+    "formal_envelope": "Proves continuous_coefficientMatrix, continuous_reducedDensity, continuous_reducedMState, continuous_vonNeumannEntropy_unit, and exists_norm_separation_of_entropy_gap for any region.",
+    "proof_engine": "Composes finite coordinate projections, matrix multiplication continuity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel (0 sorry, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Witten2018QFTEntanglement",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Witten2018QFTEntanglement",
+        "ref": "Sec. II",
+        "role": "Finite-dimensional subsystem reduced-density regularity versus continuum limits"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "GridEntropyContinuity",
+        "role": "Unit-sphere continuity and entropy-gap norm separation on finite grids"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Establishes qualitative topological continuity and existential epsilon separation on finite-grid.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Finite-dimensional topology present; no quantum.",
+      "physlib_physlean": "Absent",
+      "coq_rocq": "No lattice subsystem entropy topology",
+      "isabelle_afp": "No unit-sphere von Neumann entropy.",
+      "other_lean": "Composes TauCeti MState entropy continuity."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact topological continuity on finite-dimensional qudit grid unit.",
+      "where_idealization_breaks": [
+        "Infinite-dimensional Hilbert spaces where trace-norm entropy."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Small Euclidean perturbations of a normalized finite-lattice wavefunction continuously vary its reduced Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "TauCeti MState bundles a unit-trace proof, so continuous_reducedMState must restrict to the unit-norm Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "C < S_A(Omega) ==> exists eps > 0, forall ||Psi||=1, S_A(Psi) <= C -> eps <= ||Psi - ",
+    "glossary_anchors": [
+      "mathlib4",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strict subsystem entropy gap",
+      "formal_binder": "(hgap : C < vonNeumannEntropy Ω A)",
+      "what_breaks_if_dropped": "When C equals or exceeds subsystem entropy at Ω.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.1,
+    "information_weight": 0.55,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.GridQuantumState.continuous_vonNeumannEntropy_unit",
+    "informal_claim": "Subsystem von Neumann entropy is continuous on normalized finite-grid states.",
+    "key_tactic_idioms": [
+      "exact",
+      "have",
+      "apply",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Prove continuity on the unit-norm subtype directly.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Upgrade existential epsilon norm separation to an explicit."
+}

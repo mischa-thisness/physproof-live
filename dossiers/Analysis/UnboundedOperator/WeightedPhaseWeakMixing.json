@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.WeightedPhaseWeakMixing",
+  "fingerprints": {
+    "decl_sig_sha256": "e4d775e8a25970e7066bdb640fc901f26c96fa916a752fe22896cf6ebe6f78bb",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves matrix elements of nonzero linear spatial phase multipliers on density-weighted L2 spaces converge.",
+    "formal_envelope": "Covers nonzero linear phase multipliers on weighted L2 with measurable almost-everywhere finite.",
+    "proof_engine": "Weighted L1 integrability, cocompact ray escape, and Riemann-Lebesgue decay."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.UnboundedOperator.intervalPacket_zero_frequency_not_mixing"
+    ],
+    "audit_notes": "Verified in the pure Lean kernel with zero sorrys, zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "GelfandVilenkin1964",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GelfandVilenkin1964",
+        "ref": "Vol. 4, Ch. I-II",
+        "role": "Oscillatory Fourier integrals and weak decay of smooth spectral densities"
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sec. IX.1",
+        "role": "Riemann-Lebesgue decay of matrix elements for absolutely continuous spectral multipliers"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires measurable density rho finite almost everywhere with respect to volume.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has cocompact Riemann-Lebesgue decay, bridged.",
+      "physlib_physlean": "No weighted L2 weak-mixing decay.",
+      "coq_rocq": "No weighted L2 Riemann-Lebesgue unitary.",
+      "isabelle_afp": "Fourier transform formalized, but not.",
+      "other_lean": "First Lean 4 bridge from."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Linear spatial phase evolution on L2 spaces weighted by measurable.",
+      "where_idealization_breaks": [
+        "Singular Dirac point-mass atoms lack Lebesgue densities and retain."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Over an absolutely continuous momentum density, nonzero linear dispersion winds spatial phases progressively faster.",
+    "paper_vs_kernel_trap": "Textbook proofs invoke Riemann-Lebesgue directly, whereas Lean must pull withDensity inner products back to volume.",
+    "key_equation_ascii": "lim_{t -> +inf} <f, exp(2*pi*i*t*<., e>) g>_{L^2(rho dV)} = 0 (e != 0)",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonzero frequency direction vector",
+      "formal_binder": "(he : e ≠ 0)",
+      "what_breaks_if_dropped": "When e equals zero, ray escape to cocompact fails and phaseL2.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.UnboundedOperator.intervalPacket_zero_frequency_not_mixing",
+      "witness_module": "PhysProof.Analysis.UnboundedOperator.WeightedPhaseWeakMixing"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.2,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "tendsto_inner_phaseL2_atTop",
+    "informal_claim": "On finite-dimensional L2 weighted by measurable almost-everywhere finite densities, nonzero linear phaseL2.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "exact",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Pair asymptotic decay theorems to zero with a unit-norm packet.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize linear dispersion weak decay to nonlinear dispersion relations omega(p)."
+}

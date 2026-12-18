@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lorentzian.CausalBump",
+  "fingerprints": {
+    "decl_sig_sha256": "15cf07e593c3c89e41cb8b0339cc61abef20a8c736f27c93b9c62087416b84ed",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Constructs compactly supported Lorentzian causal bumps with strictly positive future causal derivatives wherever positive.",
+    "formal_envelope": "Proves gradient and domination lemmas on general smooth Lorentzian manifolds, and local.",
+    "proof_engine": "Flat-space exponential-reciprocal cone gluing, Fréchet derivative positivity bounds, and compact-set."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel Apache-2.0 PaperLib construction with zero custom axioms, zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Vol. I, Ch. I",
+        "role": "Smooth manifold bump functions and compact-set derivative bounds"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Geometry.Lorentzian.CausalBump",
+        "role": "Lean 4 construction of Bernal-Sanchez local Lorentzian causal hup functions"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Parameterizes cone widening via an explicit quadratic metric domination bound from widenedMetric_quad_dom.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Extends Mathlib smooth bump calculus.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "Absent in Coq analysis and.",
+      "isabelle_afp": "Euclidean bump functions exist; Lorentzian.",
+      "other_lean": "Local analytic building block of."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure C-infinity analytic bump construction on flat-cone manifold charts; models.",
+      "where_idealization_breaks": [
+        "Non-smooth C0 Lorentzian metrics where tangent lightcones vary non-differentiably"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Gluing exponential cutoffs across a widened lightcone makes a local bump increase along causal.",
+    "paper_vs_kernel_trap": "Paper proofs sketch cone cutoffs pictorially, whereas Lean must bound chart metric drift and place.",
+    "key_equation_ascii": "(forall v future-causal, df_x(v) > 0) => -grad_g f(x) is future-timelike",
+    "glossary_anchors": [
+      "lean4",
+      "linarith"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strict inner-to-outer cone slope margin",
+      "formal_binder": "(hθ₁₂ : θ₁ < θ₂)",
+      "what_breaks_if_dropped": "At equal cone slopes, inner causal vectors can align.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.3,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "Lorentzian.isFutureTimelikeVector_neg_lorentzGrad_of_forall_futureCausal_pos",
+    "informal_claim": "Strict positivity of the manifold differential on all future causal vectors.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "linarith",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "The Minkowski witness verifies simultaneous compact support and strict future-causal.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Reuse causal bump constructions to build smooth causal partitions."
+}

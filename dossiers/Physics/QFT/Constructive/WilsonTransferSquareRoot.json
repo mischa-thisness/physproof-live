@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonTransferSquareRoot",
+  "fingerprints": {
+    "decl_sig_sha256": "2bdbda6c8ca4910aa6a1d9bda6e0216645588e3fb91fd7e59eafae72ded09be2",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Expands nonnegative exponential trace and reflection kernels into countable sums of squares alongside heat-bath projections.",
+    "formal_envelope": "Covers bounded measurable observables and finite feature families over finite measures, even-torus lattices.",
+    "proof_engine": "Expands exponential dot kernels into factorial-weighted monomial features with Fubini-Tonelli summability."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "All declarations pass pure-kernel and zero-sorry checks without custom axioms, while the module header."
+  },
+  "literature": {
+    "bib_keys": [
+      "Mathlib4",
+      "OsterwalderSeiler1978"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Mathlib4",
+        "ref": "Topology.Algebra.InfiniteSum / MeasureTheory.Integral.P",
+        "role": "Countable l2 feature summability and product-measure Fubini factorization."
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Ann. Phys. 110 (1978), Sec. 2, Eq. (2.6)",
+        "role": "Power-series expansion of exp(beta Re tr) across reflected link halves."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires finite feature index sets, finite measures, nonnegative coupling, and uniform pointwise bounds.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Supplies HasSum, tsum, and Fubini-Tonelli.",
+      "physlib_physlean": "No constructive series sum-of-squares proof.",
+      "coq_rocq": "No formalization of Taylor matrix-entry.",
+      "isabelle_afp": "Has power-series summability without SU(N).",
+      "other_lean": "Unique to PhysProof constructive lattice."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Bounded measurable observables over finite measures and even-torus SU(N) reflection pairings.",
+      "where_idealization_breaks": [
+        "Does not factorize single-step slice transfer matrices when adjacent time slices."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Taylor-expanding the cross-seam Boltzmann factor splits coupled reflection-half expectations into a countable sum of squared single-half.",
+    "paper_vs_kernel_trap": "Despite the filename, an operator square root is proved only for decoupled additive slice actions, never.",
+    "key_equation_ascii": "integral_{X x X} f(x) exp(t * sum_i phi_i(x) phi_i(y)) f(y) = sum_{n, s} (expFeatureC",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "blind-lean-audit"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonnegative exponential coupling weight",
+      "formal_binder": "(ht : 0 ≤ t)",
+      "what_breaks_if_dropped": "For negative t and odd n, Mathlib real square roots vanish on negative.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.2,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.WilsonTransferSquareRoot.integral_exp_dotKernel_eq_tsum_sq",
+    "informal_claim": "Over finite measures at nonnegative coupling, the bounded symmetric exponential dot-kernel integral equals.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "ring",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Never judge module scope by filename alone; verify AST theorem targets rather.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect the explicit l2 Taylor feature map on even tori."
+}

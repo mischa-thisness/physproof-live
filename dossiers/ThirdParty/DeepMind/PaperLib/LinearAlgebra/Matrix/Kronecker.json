@@ -1,0 +1,129 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.LinearAlgebra.Matrix.Kronecker",
+  "fingerprints": {
+    "decl_sig_sha256": "48cfa92585b62316388f027b06356a4109d9f236bb1bdff755d00583c3c86b8b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure linear-algebra module formalizing matrix vectorization, Kronecker commutation matrices, Kronecker sums, tensor.",
+    "formal_envelope": "Matrices over Semiring for vectorization and Kronecker sums, Field.",
+    "proof_engine": "Column-stacking linear equivalences, Cayley-Hamilton polynomial annihilation, and Bezout."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "Matrix.not_injective_sylvesterMap_one_one_fin_two",
+      "Matrix.not_isCoprime_charpoly_one_one_fin_two",
+      "Matrix.not_surjective_sylvesterMap_one_one_fin_two"
+    ],
+    "audit_notes": "Vendored Apache-2.0 DeepMind PaperLib module proved over Mathlib and TauCeti."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bhatia1997",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bhatia1997",
+        "ref": "Ch. VII",
+        "role": "Vectorization, Kronecker sums, and Sylvester-Rosenblum operator equations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib Matrix.Kronecker",
+        "role": "Direct Lean 4 vectorization, kroneckerComm, and Sylvester-Rosenblum module"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces complex eigenvalue-disjointness assumptions with Bezout coprimality of characteristic polynomials.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Adds column vectorization, kroneckerComm, Kronecker.",
+      "physlib_physlean": "Provides tensor-swap and Sylvester linear.",
+      "coq_rocq": "Extends MathComp Sylvester tools with.",
+      "isabelle_afp": "Extends AFP Kronecker_Product with coprime-charpoly.",
+      "other_lean": "Imported by PaperLib Multipartite and."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact pure linear algebra for finite matrices.",
+      "where_idealization_breaks": [
+        "Unbounded Banach-space Sylvester equations requiring spectral disjointness."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Column vectorization flattens matrices into coordinate vectors, turning two-sided matrix multiplication Formalized and typechecked directly inside the Lean 4 kernel without unverified domain.",
+    "paper_vs_kernel_trap": "Papers deduce Sylvester solvability from disjoint complex eigenvalues, whereas Lean explicitly inverts sylvesterMap Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "key_equation_ascii": "IsCoprime(charpoly A, charpoly B)  ==>  exists! X, A*X - X*B = C",
+    "glossary_anchors": [
+      "mathlib4",
+      "grind"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Characteristic-polynomial coprimality for unique Sylves",
+      "formal_binder": "(hcop : IsCoprime A.charpoly B.charpoly)",
+      "what_breaks_if_dropped": "Without coprime characteristic polynomials, choosing A and B equal.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.5,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "Matrix.existsUnique_sylvester_of_isCoprime_charpoly",
+    "informal_claim": "For finite square matrices over a commutative ring with coprime.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "have",
+      "grind"
+    ],
+    "anti_goodhart_lesson": "Prove Sylvester solvability via Bezout charpoly coprimality rather.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect Sylvester-Rosenblum invertibility to quantitative Davis-Kahan invariant-subspace separation."
+}

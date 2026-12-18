@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Targets.Grid.GridThreeBoxClusterRegionEntanglement",
+  "fingerprints": {
+    "decl_sig_sha256": "bdb0a5d63e8aabb5c9d2d662eac571871fab9f2b743f4d6610b55bcbcbb9d92e",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that for the 9-qubit 3x3 cluster encoding, separability of the Choi-Bell output state.",
+    "formal_envelope": "Proves (((threeBoxClusterRegionNoise A).prod (CPTPMap.id (dIn := Fin 2))) (MState.pure (Ket.MES (Fin 2)))).IsSeparable.",
+    "proof_engine": "Local CPTP separability preservation contrasted against non-separability of decoded MES."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 9-qubit 3x3 finite-grid proof (perm_sorry=False, 0 custom axioms, verified."
+  },
+  "literature": {
+    "bib_keys": [
+      "Almheiri2015QEC",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Almheiri2015QEC",
+        "ref": "Sec. 2",
+        "role": "Entanglement survival between reference system and reconstructible boundary subregions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Targets.Grid.GridThreeBoxClusterRegionEntanglement",
+        "role": "Direct Lean 4 proof of the Choi-Bell separability iff theorem across 3x3."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves that single-input Choi-Bell separability on MState.pure (Ket.MES (Fin 2)) is both.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Fintype products; MState.IsSeparable and.",
+      "physlib_physlean": "No bipartite quantum separability or.",
+      "coq_rocq": "None for Choi-state separability iff.",
+      "isabelle_afp": "None for bipartite separability classification.",
+      "other_lean": "Exact Choi-Bell entanglement survival iff."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact bipartite separability vs entanglement classification of the encoded Bell.",
+      "where_idealization_breaks": [
+        "Sub-maximally entangled noisy input pairs crossing Werner separability thresholds."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Sending half of a logical Bell pair into the 9-qubit 3x3 cluster code leaves.",
+    "paper_vs_kernel_trap": "Entanglement-breaking immediately gives Choi-Bell separability, but the converse requires proving that local CPTP decoding cannot.",
+    "key_equation_ascii": "IsSeparable((RegionNoise(A) x id_2)(|MES><MES|)) <=> not(F,G in A and (H in A or K in",
+    "glossary_anchors": [
+      "lean4",
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Bipartite separability hypothesis in local-decode monot",
+      "formal_binder": "(hρ : ρ.IsSeparable)",
+      "what_breaks_if_dropped": "Without hrho : rho.IsSeparable in pure_product_of_local_decode, local decoding (D.prod CPTPMap.id) rho.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.3,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "threeBoxClusterRegionNoise_mes_separable_iff",
+    "informal_claim": "Applying threeBoxClusterRegionNoise A tensor CPTPMap.id to the maximally entangled two-qubit state MState.pure.",
+    "key_tactic_idioms": [
+      "apply pure_product_of_lo",
+      "rw product_compose cance"
+    ],
+    "anti_goodhart_lesson": "Prove both directions of Choi-Bell separability: separability outside eligible regions.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compare quantum reference-entanglement survival against purely classical POVM mutual information."
+}

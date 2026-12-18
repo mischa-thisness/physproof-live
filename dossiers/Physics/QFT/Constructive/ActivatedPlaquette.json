@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.ActivatedPlaquette",
+  "fingerprints": {
+    "decl_sig_sha256": "5b4579c4103d502095ddf3f35644bfbababdbd32217f5d56adb32816e3e39b2f",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes scalar Boltzmann-weight splitting and plaquette activation bounds for strong-coupling expansions purely over real numbers.",
+    "formal_envelope": "Establishes weight_split, activity and probability nonnegativity for s <= 2, uniform bounds, and degree_weight_lt_one.",
+    "proof_engine": "Real exponential identities and inequalities via ring, rw, and nlinarith."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel, zero sorry, zero custom axioms. Scope is strictly 1D real exponential inequalities supporting strong-coupling cluster bounds, without gauge groups."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "PhysProof2026",
+      "Balaban1988"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 3",
+        "role": "Introduces strong-coupling Boltzmann weight decompositions on lattices"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "road-003 brick",
+        "role": "Isolates scalar activation-ratio bounds for Wilson strong-coupling decay"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces the matrix plaquette action with a real scalar s, separating s <= 2 nonnegativity from 0 <= s upper bounds.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Real.exp lemmas; plaquette activation splitting absent upstream",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "Feeds WilsonStrongCouplingDecayRate in PhysProof"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Strong-coupling parameters 0 <= beta < 1 / (2 * degree) with scalar action 0 <= s <= 2.",
+      "where_idealization_breaks": [
+        "Fails in weak coupling beta -> infinity where degree * (1 - exp(-2 * beta)) >= 1"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Strong-coupling expansions factor each scalar Boltzmann weight into baseline exp(-2 * beta) times one plus a nonnegative plaquette activity.",
+    "paper_vs_kernel_trap": "Papers get 0 <= s <= 2 from unitary traces, whereas Lean separates s <= 2 from 0 <= s hypotheses.",
+    "key_equation_ascii": "exp(-beta * s) = exp(-2 * beta) * (1 + activity(beta, s))",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "linarith"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Action upper bound s <= 2",
+      "formal_binder": "(hs : s ≤ 2)",
+      "what_breaks_if_dropped": "When s > 2 and beta > 0, exp(beta * (2 - s)) < 1, making activity and activationProbability strictly.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.2,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "weight_split",
+    "informal_claim": "Factorizes exp(-beta * s) into baseline exp(-2 * beta) times (1 + activity(beta, s)).",
+    "key_tactic_idioms": [
+      "have",
+      "ring",
+      "nlinarith",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Keep s <= 2 and 0 <= s distinct so downstream plaquette bounds must discharge both trace endpoints.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Couple scalar activation probabilities directly to random-cluster plaquette percolation on Site d L."
+}

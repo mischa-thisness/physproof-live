@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Gravity.KerrCauchyHorizon",
+  "fingerprints": {
+    "decl_sig_sha256": "53268b112322a567f972fb85afbe261203b1a921620694b0621486427049edc0",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes closed-form algebraic and 1D asymptotic blueshift clauses of sub-extremal Kerr Cauchy-horizon.",
+    "formal_envelope": "Proves kerrDelta roots and 0 < rMinus < M <.",
+    "proof_engine": "Pure-kernel real radical algebra and exponential-over-polynomial growth bounds."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel formalization verified by AssertPureKernel (0 sorrys, 0 custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Witten2022CrossedProduct",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Witten2022CrossedProduct",
+        "ref": "Sec. 2–3 (Stationary black-hole horizon area and surfac",
+        "role": "Horizon surface-gravity and area thermodynamics underlying Kerr outer and inner horizon invariants"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Physics.Gravity.KerrCauchyHorizon (PP-0227 SC",
+        "role": "Direct pure-kernel formalization of Kerr horizon roots, surface-gravity dominance kappa_- > kappa_+."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Defines Kerr horizon radii, surface gravities, and areas directly.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib Real.sqrt and exponential.",
+      "physlib_physlean": "Not present in PhysLean.",
+      "coq_rocq": "No Kerr Cauchy-horizon surface-gravity or.",
+      "isabelle_afp": "No rotating black-hole horizon thermodynamics.",
+      "other_lean": "First Lean 4 formalization of."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Asymptotically flat vacuum sub-extremal Kerr black holes (0.",
+      "where_idealization_breaks": [
+        "In positive cosmological-constant Kerr-de Sitter spacetimes, exterior."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Infalling radiation crossing a spinning Kerr black hole decays polynomially outside Formalized and typechecked.",
+    "paper_vs_kernel_trap": "Scoped as clauses: full Strong Cosmic Censorship requires hyperbolic Teukolsky wave decay Formalized and typechecked.",
+    "key_equation_ascii": "0 < r_- < r_+,   kappa_- > kappa_+ > 0,   kappa_+ * A_+ = kappa_- * A_-,   exp(kappa_",
+    "glossary_anchors": [
+      "kerr-area",
+      "headline-scope-ledger",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strict sub-extremal Kerr spin bound",
+      "formal_binder": "(hsub : |a| < M)",
+      "what_breaks_if_dropped": "At extremal spin |a| = M (with M >.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.Gravity.KerrCauchyHorizon.extremal_kerr_cauchy_collapse",
+      "witness_module": "PhysProof.Physics.Gravity.KerrCauchyHorizon"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.1,
+    "information_weight": 0.15,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.Gravity.KerrCauchyHorizon.kerr_cauchy_horizon_scc_blueshift_instability",
+    "informal_claim": "For 0 < |a| < M, Kerr horizon roots satisfy.",
+    "key_tactic_idioms": [
+      "Sub-extremal discriminan",
+      "Vieta root identities r_",
+      "Asymptotic exponential g"
+    ],
+    "anti_goodhart_lesson": "Do not overclaim full nonlinear PDE Strong Cosmic.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize the Kerr-de Sitter triple-horizon surface-gravity ratio beta."
+}

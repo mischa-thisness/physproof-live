@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Foundations.Complexity.CookLevin.StepDefinability",
+  "fingerprints": {
+    "decl_sig_sha256": "387a924206dd793cb2cd017972a8599e04ebe27328a6ddd5912b6512d23bc1f2",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Computability/DirectedFeedback/Main.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure computational metatheory without physical dynamics proving that single-step multi-stack TM2 transitions and NP-verifier initial-tape checks.",
+    "formal_envelope": "Defines stack-word and configuration definability predicates WDef and CDef, proves closure under TM2 statements.",
+    "proof_engine": "Structural induction over TM2 statements and finite case-binding via congr."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical definability closure adapted from OpenAI math (Apache-2.0) with zero sorrys and zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Cook1971",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Cook1971",
+        "ref": "Thm. 1",
+        "role": "Local window transition consistency predicates"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CookLevin.StepDefinability",
+        "role": "DSL definability of TM2 wordNext and local step checks"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Separates Nat-indexed evaluators rawStepAccepts and rawInitialAccepts (required by BoundedExpr arithmetic) from Fin-bounded tableau predicates.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Lifts Mathlib TM2.Stmt operational semantics.",
+      "physlib_physlean": "No Turing transition definability formalization",
+      "coq_rocq": "Parallels Coq Undecidability Library local.",
+      "isabelle_afp": "Parallels Isabelle AFP Cook_Levin 2x3.",
+      "other_lean": "Connects ListDefinability to TableauQueries and."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Bounded-radius local transition definability for finite-control finite-alphabet TM2 programs.",
+      "where_idealization_breaks": [
+        "Compound TM2.Stmt steps allow finite multi-push bursts in one logical clock."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure discrete computational locality (no physical dynamics): one compound TM2 statement touches each stack only within.",
+    "paper_vs_kernel_trap": "Unlike textbook single-cell Turing steps, a Mathlib TM2 statement is a compound tree of push, peek, pop.",
+    "key_equation_ascii": "rawStepAccepts M S j.val a = stepAccepts M j a",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "constructivity"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finiteness of bound control or alphabet domain",
+      "formal_binder": "[Fintype A]",
+      "what_breaks_if_dropped": "Without Fintype A in CDef.bind (instantiated at Option Lambda in wordNext_def), FDef.bind cannot.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.8,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.CookLevin.rawStepAccepts_eq",
+    "informal_claim": "For any multi-stack TM2 program M, capacity S, in-bounds cell index j in Fin.",
+    "key_tactic_idioms": [
+      "intro",
+      "exact",
+      "have",
+      "congr"
+    ],
+    "anti_goodhart_lesson": "Proving both definability (rawStepAccepts_def) and semantic equality (rawStepAccepts_eq) prevents decoupling the printed.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Bound the compiled expression tree depth of wordNext_def directly in terms."
+}

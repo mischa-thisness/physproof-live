@@ -1,0 +1,130 @@
+{
+  "module": "PhysProof.Physics.Classical.VlasovMaxwellBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "d779c582f5e61f9c8b730c782f836b84a0ee847c6a4359f3715d05f10739fd0a",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Thin pure-kernel bridge re-exporting vendored openai-math (OAI.RVM.global_classical_solution) global classical existence, finite-horizon smoothness, and nonnegative-time forward.",
+    "formal_envelope": "1-line re-export scoped to clauses (scope=clauses) over unprojected upstream OAI.RVM predicates (Datum, Admissible.",
+    "proof_engine": "Forwards admissible data directly into the vendored OAI.RVM proof term."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Thin 1-declaration pure-kernel bridge (E0, scope=clauses, AssertNoSorry, AssertPureKernel) directly aliasing vendored OAI.RVM.global_classical_solution."
+  },
+  "literature": {
+    "bib_keys": [
+      "Arnold1989",
+      "OpenAIMath2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Arnold1989",
+        "ref": "Relativistic Hamiltonian particle transport in electrom",
+        "role": "Single-particle relativistic characteristic phase flow underlying collisionless Vlasov transport"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "OAI.RVM",
+        "role": "Upstream Lean 4 formalization of global classical relativistic Vlasov-Maxwell existence, finite-horizon smoothness."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Directly forwards (d : OAI.RVM.Datum) and (hd : OAI.RVM.Admissible d) to OAI.RVM.global_classical_solution without.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 provides Lorentz/inner-product algebra and Sobolev building blocks.",
+      "physlib_physlean": "PhysLean formalizes classical Maxwell tensor kinematics and Lorentz.",
+      "coq_rocq": "No relativistic Vlasov-Maxwell kinetic-electrodynamic PDE formalizations in Coq/Rocq.",
+      "isabelle_afp": "No Vlasov-Maxwell or collisionless relativistic plasma PDE developments.",
+      "other_lean": "Bridges the vendored openai-math OAI.RVM development into PhysProof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Continuum collisionless relativistic Vlasov-Maxwell mean-field kinetic-electrodynamic PDEs for admissible initial data.",
+      "where_idealization_breaks": [
+        "At high plasma density or low temperature where the plasma."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models a collisionless relativistic plasma in which charged particles stream under self-consistent electromagnetic fields, yielding.",
+    "paper_vs_kernel_trap": "Unrestricted 3D large-data relativistic Vlasov-Maxwell global regularity remains open in PDE theory unless extra regime hypotheses.",
+    "key_equation_ascii": "dt f + v(p) . dx f + (E + v(p) x B) . dp f = 0 & Maxwell(E, B; f)  ==>  exists! globa",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "headline-scope-ledger",
+      "blind-lean-audit"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Admissibility constraints (compatibility, regularity, a",
+      "formal_binder": "(hd : OAI.RVM.Admissible d)",
+      "what_breaks_if_dropped": "Dropping (hd : OAI.RVM.Admissible d) removes both Maxwell constraint compatibility (such.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.15,
+    "information_weight": 0.15,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.Classical.VlasovMaxwell.global_classical_relativistic_vlasov_maxwell",
+    "informal_claim": "For every upstream datum d : OAI.RVM.Datum satisfying the opaque admissibility predicate OAI.RVM.Admissible.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Packaging initial-datum restrictions inside an opaque Admissible predicate can silently restrict.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.Physics.Classical.VlasovMaxwell.global_classical_relativistic_vlasov_maxwell",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Audit and expose explicit Mathlib-typed projections for OAI.RVM.Admissible (spatial dimension, Gauss."
+}

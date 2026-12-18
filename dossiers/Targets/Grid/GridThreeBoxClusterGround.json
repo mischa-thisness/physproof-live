@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Targets.Grid.GridThreeBoxClusterGround",
+  "fingerprints": {
+    "decl_sig_sha256": "efcb0ba527f942a4ecd15f3ef18fe645fd0c0ba870fb1e2eec8c281a95a2d81c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs an explicit <=3-local frustration-free gapped parent Hamiltonian for the 9-qubit 3x3 three-box cluster.",
+    "formal_envelope": "Conjugates nine onsite |1><1| penalty projectors by the 3-gate Bell-Bell-CZ unitary.",
+    "proof_engine": "Unitary similarity algebra preserving PosSemidef, idempotence, commutativity, and spectral gap."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 9-qubit 3x3 finite-grid proof (perm_sorry=False, 0 custom axioms, E0 finite."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hastings2007",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hastings2007",
+        "ref": "Sec. 1-2",
+        "role": "Gapped local parent Hamiltonians for shallow-circuit ground states"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Targets.Grid.GridThreeBoxClusterGround",
+        "role": "Direct Lean 4 construction of the conjugated 9-term gapped parent Hamiltonian"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Constructs a concrete 9-qubit 3x3 finite-grid parent Hamiltonian of <=3-site commuting projectors.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Matrix.PosSemidef and unitaryGroup; parent.",
+      "physlib_physlean": "No lattice stabilizer parent Hamiltonian.",
+      "coq_rocq": "None for circuit-conjugated frustration-free grid.",
+      "isabelle_afp": "None for lattice parent Hamiltonians",
+      "other_lean": "Concrete 9-qubit frustration-free parent Hamiltonian."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact frustration-free finite-matrix stabilizer Hamiltonian on a 9-qubit 3x3 square.",
+      "where_idealization_breaks": [
+        "Restriction to purely 2-body interactions (ruled out by gap."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Conjugating nine single-qubit |1><1| penalty projectors by the shallow Bell-Bell-CZ circuit spreads the four.",
+    "paper_vs_kernel_trap": "Papers write cluster parent Hamiltonians as symbolic Pauli stabilizers, whereas the kernel conjugates productOnsite penalty.",
+    "key_equation_ascii": "H_cluster = sum_v U P_v U^dag, H_cluster |cluster> = 0, P_v^2 = P_v >= 0, [P_u, P_v] ",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unitary group membership of preparing circuit",
+      "formal_binder": "(U : Matrix.unitaryGroup (Configuration 3 2) ℂ)",
+      "what_breaks_if_dropped": "Dropping U in Matrix.unitaryGroup loses U^H * U = 1.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.35,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "threeBoxClusterGround_ground_gap",
+    "informal_claim": "Summing the nine Bell-Bell-CZ conjugated onsite penalty projectors on the 9-qubit 3x3.",
+    "key_tactic_idioms": [
+      "rw unitary conjugation h",
+      "decide on finite lightco"
+    ],
+    "anti_goodhart_lesson": "Prove each conjugated term is positive semidefinite, idempotent, commuting, locally.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Contrast this 3-local gapped parent Hamiltonian against the 2-local degeneracy."
+}

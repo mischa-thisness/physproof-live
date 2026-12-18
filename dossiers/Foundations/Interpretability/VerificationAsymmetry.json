@@ -1,0 +1,135 @@
+{
+  "module": "PhysProof.Foundations.Interpretability.VerificationAsymmetry",
+  "fingerprints": {
+    "decl_sig_sha256": "2f59667456d3a572e84b85da8986640a588c1c0847b5cb977a012e9c8f934b9c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Packages Mathlib recursion-theoretic verification asymmetry over Nat.Partrec.Code: step-bounded evaluation evaln is computable.",
+    "formal_envelope": "Unbounded Turing computability and undecidability over Mathlib Nat.Partrec.Code (wrapping primrec_evaln.to_comp.",
+    "proof_engine": "Bounded evaln computability, halting diagonalization reductions, and decidable."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Interpretability.certificate_search_uncomputable",
+      "PhysProof.Interpretability.export_equivalence_undecidable"
+    ],
+    "audit_notes": "Pure-kernel recursion-theoretic wrappers over Mathlib.Computability.Halting (Nat.Partrec.Code) plus elementary Finset decidability."
+  },
+  "literature": {
+    "bib_keys": [
+      "Mathlib4",
+      "Tegmark2026IPAM"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Mathlib4",
+        "ref": "Mathlib.Computability.PartrecCode",
+        "role": "Godel numbering of partial recursive codes, computable evaln, and halting problem uncomputability"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Tegmark2026IPAM",
+        "ref": "Verification Asymmetry in Formal AI Synthesis",
+        "role": "Needle-and-haystack contrast between undecidable synthesis/equivalence search and computable kernel verification"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces AI proof-synthesis narratives contrasting open-ended proof search against fast.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Directly leverages Mathlib Computability.PartrecCode evaln.",
+      "physlib_physlean": "No overlap in PhysLean.",
+      "coq_rocq": "Halting and Rice theorems formalized.",
+      "isabelle_afp": "Recursion theory and Rice theorem.",
+      "other_lean": "Packages evaln certificate checking, Rice."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Unbounded Turing-equivalent partial recursive codes under Mathlib Nat.Partrec.Code.",
+      "where_idealization_breaks": [
+        "Finite-memory hardware machines have decidable state spaces."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Checking whether a program produces an output within k steps Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Informal AI verification discussions often conflate check-versus-search asymmetry with polynomial-time NP verification Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "Computable(evaln) /\\ (forall n, not ComputablePred(fun c => (eval c n).Dom))",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "decide",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Non-trivial semantic alternative",
+      "formal_binder": "(hne : ∃ c, Nat.Partrec.Code.eval c ≠ Nat.Partrec.Code.",
+      "what_breaks_if_dropped": "In an abstract programming model where every code computes.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.6,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "verification_asymmetry",
+    "informal_claim": "Step-bounded evaluation Nat.Partrec.Code.evaln of partial recursive codes is a computable.",
+    "key_tactic_idioms": [
+      "simp",
+      "intro",
+      "have",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Do not conflate Turing computability versus undecidability.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "certificate_check_computable",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Complement recursion-theoretic undecidability with resource-bounded circuit or time-hierarchy."
+}

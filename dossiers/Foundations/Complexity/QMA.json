@@ -1,0 +1,137 @@
+{
+  "module": "PhysProof.Foundations.Complexity.QMA",
+  "fingerprints": {
+    "decl_sig_sha256": "99f4ded638ed27d3887b6583f09e458af6b3fd83be67f19095fb94081aeee557",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/MathematicalPhysics/ContinuumCoulomb/Quantum/QuantumVerifier.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure mathematical quantum circuit complexity module without physical Hamiltonian dynamics, defining TM2-uniform {H, T.",
+    "formal_envelope": "Defines SourceSpinBasis, sourceTensor, QMAGate (hadamard, phaseT, controlledNot), prefix-free qmaCircuitCodec, QMACircuit.WellFormed on work.",
+    "proof_engine": "Verifies codec roundtrips and gate identities via cases and norm_num."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical finite-dimensional complex matrix and TM2-uniform complexity specification adapted from OpenAI."
+  },
+  "literature": {
+    "bib_keys": [
+      "Cook1971",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Cook1971",
+        "ref": "Sec. 1",
+        "role": "Polynomial-time witness verification and many-one hardness paradigm"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Complexity.QMA",
+        "role": "TM2-uniform QMACircuit, QuantumVerifier, InQMA, and QMAHard definitions"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Couples exact 2^(work+1) x 2^(work+1) complex matrix evaluation of {H, T, CNOT}.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Introduces TM2-uniform QMA and QMAHard.",
+      "physlib_physlean": "No QMA or uniform quantum.",
+      "coq_rocq": "Complements SQIR unitary gate semantics.",
+      "isabelle_afp": "Extends Isabelle quantum matrix libraries.",
+      "other_lean": "Core promise-QMA interface for local-Hamiltonian."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact noiseless finite-dimensional H, T, and CNOT circuit verification.",
+      "where_idealization_breaks": [
+        "Exact pi/4 phaseT and Hadamard matrices ignore gate calibration."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Merlin provides a unit-norm witness-qubit quantum state psi; Arthur pads the remaining work +.",
+    "paper_vs_kernel_trap": "Pure finite-dimensional matrix complexity without continuous-time or open-system dynamics; a QMACircuit with parameter work actually.",
+    "key_equation_ascii": "yes: exists ||psi||=1, Acc(x, psi) >= c;  no: forall ||psi||=1, Acc(x, psi) <= s  (c ",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "assert-pure-kernel",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Circuit well-formedness wire bounds and distinct CNOT w",
+      "formal_binder": "(c : QMACircuit)",
+      "what_breaks_if_dropped": "Dropping the well-formedness proof (hc : c.WellFormed) breaks qmaInitialState.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.15,
+    "computation_weight": 0.6,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.Complexity.Quantum.InQMA",
+    "informal_claim": "A BitString promise problem P belongs to InQMA when a polynomial-time TM2-uniform.",
+    "key_tactic_idioms": [
+      "cases",
+      "rw",
+      "norm_num",
+      "rcases"
+    ],
+    "anti_goodhart_lesson": "Requiring TM2-computable uniform circuit generation via qmaCircuitCodec forbids non-uniform.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "SourceSpinBasis",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Prove witness-amplification gap boosting for InQMA from inverse-polynomial completeness-soundness separation."
+}

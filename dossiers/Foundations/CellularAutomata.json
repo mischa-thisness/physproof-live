@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Foundations.CellularAutomata",
+  "fingerprints": {
+    "decl_sig_sha256": "cff4a89c732a56c08ab2640e8b6f1b18f0329afc92f5f434123c141cb191f748",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines radius-1 1D deterministic cellular automata over configurations Z -> S and proves.",
+    "formal_envelope": "Elementary function-iteration scaffolding over 1D lattice configurations Z -> S with unused.",
+    "proof_engine": "Structural induction on step count n lifts one-step reversibility."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero sorrys and zero custom axioms; CA_deterministic and bf_tape_is_CA_configuration are synTaut-suppressed rfl."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bennett1973",
+      "Wheeler1990"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bennett1973",
+        "ref": "Sec. 2",
+        "role": "Microstate information conservation under logically reversible transitions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Wheeler1990",
+        "ref": "Sec. 2",
+        "role": "Discrete lattice computational substrate and reversible microstate conservation"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Defines IsReversible solely as Function.Injective ca.globalRule rather than bijectivity or existence.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Function.iterate and Fintype without.",
+      "physlib_physlean": "No discrete cellular-automaton modules.",
+      "coq_rocq": "Coq symbolic dynamics formalizes Hedlund.",
+      "isabelle_afp": "AFP entries formalize Rule 110.",
+      "other_lean": "Imported directly by PhysProof.Wheeler.Discreteness."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Valid for synchronous deterministic 1D integer lattices over finite decidable.",
+      "where_idealization_breaks": [
+        "Infinite synchronous updates assume an idealized global clock without."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Motivated by an infinite 1D chain of discrete lattice sites updating synchronously via nearest-neighbor.",
+    "paper_vs_kernel_trap": "Modeling evolution as a total Lean function makes CA_deterministic a syntactic rfl tautology, and reversible_CA_information_conservation.",
+    "key_equation_ascii": "ca.IsReversible -> Function.Injective (fun c => ca.evolve c n)",
+    "glossary_anchors": [
+      "blind-lean-audit",
+      "landauer-principle",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Single-step reversibility",
+      "formal_binder": "(hrev : ca.IsReversible)",
+      "what_breaks_if_dropped": "Dropping hrev : ca.IsReversible (Function.Injective ca.globalRule) permits dissipative constant rules such.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.45,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "reversible_CA_information_conservation",
+    "informal_claim": "For any 1D cellular automaton ca over state type S whose single-step.",
+    "key_tactic_idioms": [
+      "intro",
+      "exact",
+      "induction",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Reject syntactic rfl lemmas like CA_deterministic as dynamical determinism proofs.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "CellularAutomaton",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Prove the 1D Garden-of-Eden theorem on compact product topologies."
+}

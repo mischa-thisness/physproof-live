@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Targets.Grid.GridCheegerProfile",
+  "fingerprints": {
+    "decl_sig_sha256": "903646c7e903b72a147001634e3b87f88852e512b5de11ae19180a96e03415a0",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves the pure natural-number 1D histogram inequality min(sum a_i, L^2 - sum a_i) <= floor(L/2) * (profileMixedCount L a +.",
+    "formal_envelope": "Defines profileMixedCount L a as the count of indices with 0 < a_i < L and proves profile_cheeger.",
+    "proof_engine": "Complement symmetry L - a_i, extremal case splits on full/empty rows, and omega integer arithmetic."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure natural-number arithmetic over Fin L -> Nat importing only Mathlib finite-sum tactics and AssertPureKernel (0 sorrys, 0."
+  },
+  "literature": {
+    "bib_keys": [
+      "Mathlib4",
+      "PhysProof2026",
+      "Hastings2007"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Mathlib4",
+        "ref": "Mathlib.Algebra.BigOperators.Group.Finset (finite sums ",
+        "role": "Supplies Finset sum algebra over Fin L for natural-number row profiles"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Targets.Grid.GridCheegerProfile",
+        "role": "Isolates the pure arithmetic profile_cheeger lemma for parallel pure-kernel elaboration"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Pure 1D arithmetic over a : Fin L -> Nat with 0 < L and attained extrema m.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Pure arithmetic lemma over Fin L -> N compatible with Mathlib BigOperators.",
+      "physlib_physlean": "Pure integer combinatorics outside PhysLean's physics domain.",
+      "coq_rocq": "Comparable to MathComp bigop integer inequalities, specialized to L x L grid.",
+      "isabelle_afp": "Elementary finite-sum arithmetic specialized for exact floor(L/2) grid edge-cut bounds.",
+      "other_lean": "Imported directly by GridCheeger without pulling heavy matrix or operator dependencies."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for all positive integers L > 0 and all integer sequences a : Fin L.",
+      "where_idealization_breaks": [
+        "Contains no physical observables or geometry until paired with 2D row and column crossing counts."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Viewing L numbers 0 <= a_i <= L as bar lengths, either m = 0 and M < L so.",
+    "paper_vs_kernel_trap": "Natural subtraction in Lean truncates at zero, so proving complement symmetry sum(L - a_i) = L^2 - sum a_i via Finset.sum_tsub_distrib.",
+    "key_equation_ascii": "min(sum a_i, L^2 - sum a_i) <= floor(L/2) * (mixedCount(a) + M - m)",
+    "glossary_anchors": [
+      "omega",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Pointwise profile upper bound",
+      "formal_binder": "(hhi : ∀ i, a i ≤ M)",
+      "what_breaks_if_dropped": "Without the upper cap hhi : forall i, a i <= M, an uncapped entry exceeding M.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.05,
+    "computation_weight": 0.65,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "profile_cheeger",
+    "informal_claim": "For L > 0 and a sequence a : Fin L -> Nat bounded between an attained minimum.",
+    "key_tactic_idioms": [
+      "have",
+      "omega",
+      "simp",
+      "decide"
+    ],
+    "anti_goodhart_lesson": "Guarding Nat subtraction with explicit a_i <= M <= L hypotheses prevents accidental proof success.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize 1D integer profile Cheeger bounds to d-dimensional box histograms on (Fin L)^d."
+}

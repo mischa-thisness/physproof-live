@@ -1,0 +1,166 @@
+{
+  "module": "PhysProof.Foundations.Awareness.Core",
+  "fingerprints": {
+    "decl_sig_sha256": "bb27d4cd7126805fa8da9940c1dc27c08f132407f4e666f3aeba0b320832546f",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "47e31872a42aac9c1805286ebda2e35e324481fa8aa0026e91bfe522adb16b3a"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines the core data structures, five-valued ProofKind inductive.",
+    "formal_envelope": "Pure definitional scaffolding over Type, List, and Real.",
+    "proof_engine": "Record projections, DecidableEq derivation."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure definitional module with zero theorems, zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Jun2014",
+      "PhysProof2026",
+      "Landauer1961"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Jun2014",
+        "ref": "PRL 113, 190601, feedb",
+        "role": "Experimental validation of the k_B T ln 2 per-bit."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Participatory Proof Sec. 3-4, Conditions A1-A4",
+        "role": "Defines PhysicalAwareSystem, ProofKind, and IsAware"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Abstracts conditions A1 through A4 into minimal record.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "absent",
+      "physlib_physlean": "absent",
+      "coq_rocq": "absent",
+      "isabelle_afp": "absent",
+      "other_lean": "absent"
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Substrate ambient temperature T = 295 +/- 5 K.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.AwarenessTest",
+        "validation_theorem": "PhysProof.aware_val_w20_A2_paper_open_margin_and_A4_relative_headroom_matches_derived",
+        "theory_decl": "PhysProof.Awareness.PhysicalAwareSystem.EmpiricallyAnchored",
+        "measurement_decl": "PhysProof.awareness_A2_temperature",
+        "citation_key": "doi:10.1147/rd.53.0183"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "AWARENESS A2 substrate temperature",
+        "bib_key": "Landauer1961",
+        "citation_key": "doi:10.1147/rd.53.0183",
+        "year": 2026,
+        "method_apparatus": "Mischa & Claude, Participatory Proof §4.2 (2026); Landauer 1961",
+        "measured_value": "295",
+        "error_budget": {
+          "stat_1sigma": "combined_only (5)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Room-temperature (295 +/- 5 K) irreversible bit.",
+      "where_idealization_breaks": [
+        "Cryogenic coherent quantum regimes or correlated."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Packages a verification substrate as a composite record carrying a state space Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Core proves no physical theorems and intentionally uses minimal schematic predicates Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "IsAware S eps := A1_Closure S /\\ A2_Landauer S /\\",
+    "glossary_anchors": [
+      "landauer-principle"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Non-negative empirical error tolerance epsilon",
+      "formal_binder": "(ε : ℝ)",
+      "what_breaks_if_dropped": "Core imposes neither 0 <= eps on (eps .",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.3,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "K (substrate temperature) and J = kg m^2",
+    "codata_or_pdg_anchor": "CODATA 2022 k_B = 1.380649e-23 J K^-1",
+    "characteristic_lab_scale": "T = 295 K, Landauer floor k_B T ln 2 approx",
+    "breakdown_scale": "T < 1 K quantum-coherent bath regime",
+    "falsification_protocol": {
+      "observable_inequality": "energyPerBit >= k_B * T * ln(2) with T > 0",
+      "apparatus_class": "Calibrated room-temperature CMOS or colloidal",
+      "refuting_outcome": "Cyclic irreversible bit erasure at 295 K",
+      "executable_check_ref": "PhysProof.aware_val_w20_A2_paper_open_margin_and_A4_relative_headroom_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Awareness.PhysicalAwareSystem.IsAware",
+    "informal_claim": "Defines PhysicalAwareSystem.IsAware S eps.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "A constant classifier labeling everything genuine.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysicalSystem",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Link ThermodynamicGrounding directly."
+}

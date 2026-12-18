@@ -5,61 +5,55 @@
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
-  "coverage_tier": "deep",
+  "coverage_tier": "standard",
   "provenance": {
-    "dossier_version": "research_v2",
+    "dossier_version": "research_v3",
     "code_license": "Apache-2.0",
     "upstream_code": {
       "repo": "https://github.com/google-deepmind/formal-papers-2024",
       "commit": "61ed363f081fb42dc9522c8d155cd0b524d95828",
-      "source_path": "arxiv/2401.05364/Papers/arxiv_2401_05364/PossibleTasks.lean",
+      "source_path": "arXiv:2401.05364 (Gogioso et al.) (see PhysProof/ThirdParty/DeepMind/ConstructorTheory/NOTICE.md)",
       "license": "Apache-2.0"
     }
   },
   "summary": {
-    "plain_thesis": "Formalizes Deutsch's Constructor Theory of possible physical tasks inside symmetric monoidal process categories, proving that possible tasks form a symmetric monoidal subcategory closed under sequential and parallel composition.",
-    "formal_envelope": "Symmetric monoidal process theory C equipped with ChoiceOfSubstrates, state-relation morphisms, constructor-witnessed task achievability, and coherence isomorphisms, ported from Google DeepMind formal-papers-2024 (Gogioso et al., EPTCS 397).",
-    "proof_engine": "Mathlib category-theory monoidal coherence algebra establishing associators, unitors, sequential task composition (comp), and parallel task tensoring (tensor) across 98 declarations (26/81 constructive propositions)."
+    "plain_thesis": "Formalizes process states, choices of substrates, task-inducing processes, and possible tasks inside.",
+    "formal_envelope": "Apache-2.0 Google DeepMind formal-papers port over Mathlib Category, MonoidalCategory, BraidedCategory.",
+    "proof_engine": "Rewrites categorical composition with monoidal unitors, associators."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure kernel (standard axioms only, 0 sorry, 0 native_decide; 98 decls, 81 theorems, 185,171 DAG nodes). Apache-2.0 port from google-deepmind/formal-papers-2024 (Copyright 2026 Google LLC, commit 61ed363f) grounded in categorical process theories."
+    "audit_notes": "Apache-2.0 port from google-deepmind/formal-papers-2024 (commit 61ed363f081fb42dc9522c8d155cd0b524d95828) adapting CC-BY-4.0 arXiv:2401.05364."
   },
   "literature": {
     "bib_keys": [
-      "Deutsch2013",
-      "Gogioso2023"
+      "Wheeler1990",
+      "DeepMindFormalPapers2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Deutsch2013",
-        "ref": "Synthese 190(18), 4331-4359 (2013)",
-        "role": "Proposed Constructor Theory formulating physical laws as counterfactual principles separating possible from impossible state-transformation tasks."
+        "bib_key": "Wheeler1990",
+        "ref": "Information, Physics, Quantum (Counterfactual informati",
+        "role": "Foundational lineage reframing physical law around allowed vs impossible state transformations"
       },
       "direct_formalized_source": {
-        "bib_key": "Gogioso2023",
-        "ref": "EPTCS 397, 144-169 (2023), arXiv:2401.05364 (Google DeepMind formal-papers-2024 port)",
-        "role": "Direct categorical process-theoretic formalization defining substrates, constructor-induced tasks, and symmetric monoidal closure of possible tasks."
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "Papers.arxiv_2401_05364 (PossibleTasks.lean — Construct",
+        "role": "Direct Apache-2.0 Lean 4 formalization of ProcessState, ChoiceOfSubstrates, and IsPossibleTask"
       },
-      "modern_refinements": [
-        {
-          "bib_key": "Gogioso2023",
-          "ref": "EPTCS 397 (2023), sequential and parallel constructor composition",
-          "role": "Resolves informal constructor-reuse ambiguity via explicit monoidal process-theory witnesses."
-        }
-      ]
+      "modern_refinements": []
     },
-    "hypothesis_delta": "Embeds constructor theory inside a concrete symmetric monoidal category with chosen substrate state sets rather than informal set-theoretic attributes, making resource-preserving catalyst/constructor reuse mathematically explicit.",
+    "hypothesis_delta": "Represents process states of H as morphisms from the monoidal.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
-      "mathlib4": "None (Mathlib4 provides symmetric monoidal categories, not Gogioso's constructor-theory possible-tasks subcategory).",
-      "physlib_physlean": "None.",
-      "coq_rocq": "None.",
-      "isabelle_afp": "None.",
-      "other_lean": "Ported verbatim under Apache-2.0 from google-deepmind/formal-papers-2024 (arXiv:2401.05364) into PhysProof."
+      "mathlib4": "Builds directly atop Mathlib CategoryTheory.Monoidal.",
+      "physlib_physlean": "PhysLean focuses on QFT/symmetry structures.",
+      "coq_rocq": "Monoidal categories exist in UniMath/Coq.",
+      "isabelle_afp": "AFP MonoidalCategory formalizes Mac Lane.",
+      "other_lean": "Part of DeepMind's arXiv:2401.05364 Constructor."
     }
   },
   "empirical": {
@@ -70,10 +64,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Abstract categorical metatheory of physical process theories and counterfactual task composition; empirical predictions require instantiating C with a concrete physical theory (e.g., quantum CPTP channels or thermodynamic processes).",
+      "validity_envelope": "Abstract symmetric monoidal process categories C equipped.",
       "where_idealization_breaks": [
-        "Does not encode quantitative error tolerances or thermodynamic dissipation costs unless paired with a concrete metric/entropic substrate theory.",
-        "Exact catalyst/constructor restoration (zero wear) is an asymptotic idealization violated by finite-cycle physical machines."
+        "Captures exact sharpest-sense task realization without asymptotic."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -86,5 +79,47 @@
     "rationale": null,
     "lean_sketch": null
   },
-  "open_next_step": "Instantiate ChoiceOfSubstrates with PhysProof's finite classical/quantum Landauer erasure channels to connect constructor-theoretic impossibility with thermodynamic heat floors."
+  "pedagogy": {
+    "physical_picture": "Motivated by Constructor Theory in categorical process-theory form, physical laws are abstracted Formalized and typechecked directly inside.",
+    "paper_vs_kernel_trap": "In string diagrams on paper, monoidal unitors and associators are suppressed so (H Formalized and typechecked directly inside.",
+    "key_equation_ascii": "applyProcess (f >> g) rho = applyProcess g (applyProcess f rho);  tensorState rho sig",
+    "glossary_anchors": [
+      "constructor-theory",
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Monoidal tensor-closure condition inside ChoiceOfSubstr",
+      "formal_binder": "(S : ChoiceOfSubstrates C) -- mem_stateSet_tensor_iff",
+      "what_breaks_if_dropped": "Without the exact product decomposition stateSet_tensor (mem_stateSet_tensor_iff) together.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.3,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "Papers.arxiv_2401_05364.IsPossibleTask",
+    "informal_claim": "Given a ChoiceOfSubstrates S in a symmetric monoidal category C.",
+    "key_tactic_idioms": [
+      "Monoidal category cohere",
+      "Subtype equivalence tran",
+      "Relational isomorphism l"
+    ],
+    "anti_goodhart_lesson": "Do not assume strict monoidal associativity (A tensor.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Instantiate ChoiceOfSubstrates concretely on PhysProof.QuantumInfo.Channel CPTP maps."
 }

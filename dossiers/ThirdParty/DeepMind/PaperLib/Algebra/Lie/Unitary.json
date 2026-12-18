@@ -1,0 +1,130 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Algebra.Lie.Unitary",
+  "fingerprints": {
+    "decl_sig_sha256": "5964a3128a616587cb690c2fe2965b2459fe790380cb250f293773e573c9d9f1",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Defines real Lie subalgebras u(N) and su(N), proving trace form reductive splittings, imaginary eigenvalues, and nonabelian.",
+    "formal_envelope": "Complex matrices over arbitrary Fintype N with DecidableEq as real Lie subalgebras, adding Nonempty.",
+    "proof_engine": "Conjugate-transpose trace identities, explicit diagonal/off-diagonal generator commutators, and subalgebra center-plus-derived splittings."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "LieAlgebra.Unitary.I_smul_one_notMem_su",
+      "LieAlgebra.Unitary.not_isLieAbelian_su_fin_two",
+      "LieAlgebra.Unitary.one_notMem_u",
+      "LieAlgebra.Unitary.one_notMem_u_fin_two"
+    ],
+    "audit_notes": "Vendored Apache-2.0 DeepMind PaperLib pure-math module (scope none, E0); zero sorrys or custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hall2015",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 2 & Ch. 3",
+        "role": "Skew-Hermitian matrix real Lie algebras u(N) and su(N)"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Algebra.Lie.Unitary",
+        "role": "Lean 4 u(N) and su(N) Lie subalgebras, basis brackets, and reductive splittings"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces positive integer matrix sizes with arbitrary Fintype N and DecidableEq, requiring Nonempty N.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Promotes Mathlib skew-adjoint matrix submodules.",
+      "physlib_physlean": "Complements PhysLean SU(N) representations with.",
+      "coq_rocq": "More flexible over arbitrary Fintype.",
+      "isabelle_afp": "Adds subalgebra center-plus-derived splittings inside.",
+      "other_lean": "Concrete unitary matrix model powering."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure finite-dimensional real matrix Lie subalgebra theory with no physical observable.",
+      "where_idealization_breaks": [
+        "Infinite-dimensional Hilbert spaces where trace is undefined outside trace-class operators"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Skew-Hermitian matrices carry purely imaginary eigenvalues and split under the trace form into central identity multiples.",
+    "paper_vs_kernel_trap": "Multiplying skew-Hermitian matrices by Complex.I yields Hermitian matrices, forcing Lean to type u(N) and su(N) as real.",
+    "key_equation_ascii": "u(N) = {A : A^H = -A}; su(N) = {A in u(N) : tr(A) = 0}; [u(N), u(N)] <= su(N)",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finite index set required for matrix trace definition",
+      "formal_binder": "[Fintype N]",
+      "what_breaks_if_dropped": "Without Fintype N, finite diagonal sums are undefined, breaking Matrix.trace in su(N), cardinality.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.3,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "LieAlgebra.Unitary.I_smul_one_mem_u_and_notMem_su_fin_two",
+    "informal_claim": "For Fin 2 complex matrices, Complex.I times the identity lies in u(2) and its.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "have",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Explicit Fin 2 commutator and trace-separation witnesses prove u(N) and su(N) neither.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Bridge matrix exponential maps on u(N) and su(N) to Mathlib unitaryGroup."
+}

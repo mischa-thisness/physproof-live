@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.BCHZassenhaus.BCHExplicitBounds",
+  "fingerprints": {
+    "decl_sig_sha256": "6d00050bfd9936d081cf8f6e31328795dbfca79faf84fdac187e4987c5e19ff3",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2607.07692 (Arnal, Casas & Ruiz-Benito) (see PhysProof/ThirdParty/DeepMind/BCHZassenhaus/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Proves explicit norm error bounds for order two and order three Baker-Campbell-Hausdorff truncations.",
+    "formal_envelope": "Covers bounded skew-adjoint generators in complete real normed C*-algebras for nonnegative step.",
+    "proof_engine": "Explicit Lie-bracket polynomial decomposition of BCH residuals combined with unitary."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Vendored Apache-2.0 DeepMind formalization with zero sorry and zero custom axioms, proving."
+  },
+  "literature": {
+    "bib_keys": [
+      "Yoshida1990",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Yoshida1990",
+        "ref": "Eq. (2.4) splitting error",
+        "role": "Low-order BCH commutator error structure"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "arXiv:2607.07692 BCHExplicitBounds",
+        "role": "Vendored Lean 4 formalization of sharp order-2 and order-3 BCH bounds"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires CompleteSpace, CStarRing, skewAdjoint memberships, and nonnegative step size t so Banach.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Builds on Mathlib NormedRing, CStarRing.",
+      "physlib_physlean": "Not present in PhysLean.",
+      "coq_rocq": "No explicit C*-algebra third-order BCH.",
+      "isabelle_afp": "Absent from Isabelle AFP operator-norm.",
+      "other_lean": "Specializes general BCHTwoOperators recursion to."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Valid for bounded skew-adjoint elements in complete real-normed C*-algebras.",
+      "where_idealization_breaks": [
+        "Unbounded differential operators on Hilbert spaces lack finite C*-algebra."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Splitting short-time unitary evolution into separate generator exponentials incurs a cubic commutator error Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Informal physics treatments write asymptotic big-O remainders, whereas the Lean kernel requires bounded skew-adjoint C*-algebra.",
+    "key_equation_ascii": "||exp(t*A)*exp(t*B) - exp(Z_2(t))|| <= (t^3/6)||[A,[A,B]]|| + (t^3/12)||[A,[A,B]]+[B,",
+    "glossary_anchors": [
+      "lean4",
+      "decide",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Skew-adjointness of generator A",
+      "formal_binder": "(hA : A ∈ skewAdjoint 𝒜)",
+      "what_breaks_if_dropped": "Without skew-adjointness of A, the generated exponential loses unitarity, allowing exponential.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.4,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "bch_two_err_le_B1",
+    "informal_claim": "For skew-adjoint A and B in a complete real normed C*-algebra.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "norm_num",
+      "decide"
+    ],
+    "anti_goodhart_lesson": "Concrete rational coefficients 1/6 and 1/12 on explicit norm terms.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Instantiate bch_two_err_le_B1 on finite-dimensional spin-chain Pauli sums to certify Trotter."
+}

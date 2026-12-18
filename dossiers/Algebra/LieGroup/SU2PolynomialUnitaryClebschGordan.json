@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.SU2PolynomialUnitaryClebschGordan",
+  "fingerprints": {
+    "decl_sig_sha256": "58d88972de33703aab410414c45d5d3e52aae6d15e53bc3fb4dd445d3e11596c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure mathematical module without physical dynamics upgrading native SU(2) polynomial Clebsch-Gordan injections.",
+    "formal_envelope": "Proves productMatrix unitarity, componentMatrix_equivariant, Schur crossGram orthogonality, two-sided cgMatrix unitarity.",
+    "proof_engine": "Cross-Gram intertwiner orthogonality across distinct irreducible SU(2) degrees."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Every declaration passes assert_pure_kernel cleanly with zero custom axioms, zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "Hall2015",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Sec. 22.4",
+        "role": "Clebsch-Gordan tensor-product decomposition for sl(2)"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hall2015",
+        "ref": "App. C",
+        "role": "Unitary Clebsch-Gordan decomposition and channel orthogonality for SU(2)"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Applies algebraic Schur irreducibility over complex intertwiners crossIntertwiner plus zero-entry.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides concrete unitary SU(2) Clebsch-Gordan.",
+      "physlib_physlean": "Goes beyond fixed low-dimensional spinor.",
+      "coq_rocq": "No constructive arbitrary-(n,m) unitary SU(2).",
+      "isabelle_afp": "AFP lacks arbitrary-spin unitary SU(2).",
+      "other_lean": "Global compact-group unitary CG matrix."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact pure-mathematics theorem for finite-dimensional unitary tensor decompositions.",
+      "where_idealization_breaks": [
+        "Quantum-group SU_q(2) deformations at roots of unity."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Coupling two finite-dimensional SU(2) spin representations decomposes their tensor-product space into mutually Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "paper_vs_kernel_trap": "Raw polynomial injections fail isometry per raw_triplet_not_isometric, requiring Schur crossGram intertwiners and explicit Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "key_equation_ascii": "componentMatrix n m r * normalizedMatrix d U = productMatrix n m U * componentMatrix ",
+    "glossary_anchors": [
+      "mathlib4",
+      "isdefeq",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Special unitary determinant-one constraint on U",
+      "formal_binder": "(U : SU2)",
+      "what_breaks_if_dropped": "For general unitary matrices in U(2) with non-unit determinant.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.3,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "componentMatrix_equivariant",
+    "informal_claim": "For every coupled channel r and element U in SU2.",
+    "key_tactic_idioms": [
+      "matrix extensionality ov",
+      "Schur cross-Gram intertw"
+    ],
+    "anti_goodhart_lesson": "Proving both cgMatrix * cgMatrix^H = 1.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extract closed-form rational-root Wigner 3j matrix entries."
+}

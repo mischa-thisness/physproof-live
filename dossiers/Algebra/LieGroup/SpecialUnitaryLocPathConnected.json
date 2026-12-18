@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.SpecialUnitaryLocPathConnected",
+  "fingerprints": {
+    "decl_sig_sha256": "2beb25c88a7c895e4325c5cbf1e6e1d58319568daa5471b0eab932f6c1e34b32",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure point-set topology theorem without physical dynamics: every finite-dimensional native special unitary group SU(n).",
+    "formal_envelope": "Proves products and two-set open covers preserve LocallyPathConnectedSpace, establishing locPathConnected and open.",
+    "proof_engine": "Covers SU(n+2) by two open first-column punctured-sphere charts homeomorphic."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical topological-group module verified by assert_pure_kernel with zero custom axioms, zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hall2015",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 13",
+        "role": "Manifold chart topology and local path connectedness of SU(n)"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Mathlib4",
+        "ref": "Topology.Connected.PathConnected",
+        "role": "LocallyPathConnectedSpace typeclass and neighborhood basis characterization"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Discharges LocallyPathConnectedSpace (SU n) inductively from two open punctured-sphere first-column charts without.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Defines LocallyPathConnectedSpace and Matrix.specialUnitaryGroup but.",
+      "physlib_physlean": "Assumes Lie-group manifold connectedness hypotheses.",
+      "coq_rocq": "No general-n LocallyPathConnectedSpace proof for.",
+      "isabelle_afp": "Lacks general-n inductive chart proof.",
+      "other_lean": "Discharges the local-path-connectedness hypothesis required."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Subspace topology on finite-dimensional complex matrix groups SU(n) for every.",
+      "where_idealization_breaks": [
+        "Applies to finite-dimensional SU(n); infinite-dimensional unitary groups require norm."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Around any special unitary matrix in SU(n), every open neighborhood contains a smaller open.",
+    "paper_vs_kernel_trap": "Textbooks invoke smooth manifold exponential charts automatically, whereas Lean inductively combines subsingleton SU(0) and SU(1).",
+    "key_equation_ascii": "SU(n+2) = U_north u U_south, U_{north,south} ~=t (S^{2n+3} \\ {pt}) x SU(n+1) ==> Loca",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Openness of covering chart U in the ambient topology",
+      "formal_binder": "(hU : IsOpen U)",
+      "what_breaks_if_dropped": "Without IsOpen U, subtype inclusion is not an open map, so.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.45,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "locPathConnected",
+    "informal_claim": "For every natural number n, the native special unitary group SU(n) forms.",
+    "key_tactic_idioms": [
+      "exact",
+      "have",
+      "intro",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Includes an explicit SU(5) separated path-connected neighborhood around a non-identity.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Register LocallyPathConnectedSpace (Matrix.specialUnitaryGroup (Fin n) C) as a global typeclass."
+}

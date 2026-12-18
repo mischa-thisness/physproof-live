@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Analysis.SpectralGap.MeasureLogSobolev",
+  "fingerprints": {
+    "decl_sig_sha256": "caf68d99f8ecdd2e3d548ea2aa932ca64312f46c9ae989bde651a3b35db6c104",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/MathematicalPhysics/CriticalSK/EntropyBounds.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Probability-measure module bounding variance by squared-function entropy and deriving Poincare inequalities from shift-invariant finite-space.",
+    "formal_envelope": "Covers nonnegative log-integrable L2 functions on general probability spaces and arbitrary real.",
+    "proof_engine": "Integrates a global scalar logarithm convexity bound after shifting signed."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 port adapted from OpenAI math, verified pure-kernel via assert_pure_kernel with zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "HastingsKoma2006"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Ch. X.9",
+        "role": "Logarithmic Sobolev inequalities and Dirichlet-form spectral gaps"
+      },
+      "direct_formalized_source": {
+        "bib_key": "HastingsKoma2006",
+        "ref": "Sec. 2",
+        "role": "Spectral gap / Poincare variance control connected to CorrelationDecay"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts the log-Sobolev Poincare bridge to Fintype probability spaces with shift-invariant Dirichlet.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Has MeasureTheory.variance and Real.log convexity.",
+      "physlib_physlean": "No Markov/Gibbs Dirichlet-form or log-Sobolev.",
+      "coq_rocq": "No formalized log-Sobolev to Poincare.",
+      "isabelle_afp": "Entropy inequalities exist without Dirichlet-form.",
+      "other_lean": "Concrete measure-theoretic instance of PhysProof.LogSobInequality"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Real random variables on finite probability spaces satisfying a shift-invariant.",
+      "where_idealization_breaks": [
+        "Multi-well measures near phase transitions suffer exponentially small LSI."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In statistical probability models, controlling variance through relative entropy shows how logarithmic Sobolev bounds.",
+    "paper_vs_kernel_trap": "Textbooks Taylor-expand perturbed entropy near zero, whereas the kernel integrates global scalar_entropy_lower directly after shifting.",
+    "key_equation_ascii": "Ent_mu((f + c)^2) <= (2/alpha) E(f) => Var_mu(f) <= (2/alpha) E(f)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "linarith"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonnegativity (or positive shift) of random variable",
+      "formal_binder": "(hnonneg : ∀ᵐ x ∂μ, 0 ≤ f x)",
+      "what_breaks_if_dropped": "Without nonnegativity, a balanced plus-one and minus-one variable has unit variance.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.3,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.MeasureLogSobolev.FiniteLSI.poincare",
+    "informal_claim": "On finite measurable-singleton probability spaces, FiniteLSI with constant alpha bounds every real.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "rw",
+      "nlinarith"
+    ],
+    "anti_goodhart_lesson": "Notice why variance_le_entropy_square requires nonnegativity: squaring a symmetric +/-1 variable.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend FiniteLSI to general sigma-finite probability spaces via bounded truncation."
+}

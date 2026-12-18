@@ -1,0 +1,137 @@
+{
+  "module": "PhysProof.Foundations.QuantumCrypto.ClassicalLHL",
+  "fingerprints": {
+    "decl_sig_sha256": "22aaeccf1b632485f3f6d8738b5097562adafb1c8eae1e77f0ba511cd0b8fbc6",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves the pure-kernel classical Leftover Hash Lemma bounding the total-variation distance between a seeded two-universal hash joint distribution and the exact uniform distribution on K.",
+    "formal_envelope": "Holds for finite types K, X, Y with [Fintype K] [Nonempty K] [Fintype X] [DecidableEq X] [Fintype Y] [Nonempty Y] [DecidableEq Y], any.",
+    "proof_engine": "Expands the L2 squared deviation of hashJoint from uniformDist using pairwise two-universal collision cancellation, then bridges L1 total variation to L2."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel probabilistic combinatorics theorem (scope=none, 0 custom axioms, 0 sorrys). Proves strong (seeded) extraction on K x Y directly in terms of multiplicative."
+  },
+  "literature": {
+    "bib_keys": [
+      "Mathlib4",
+      "Deng2026FVQKD",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Mathlib4",
+        "ref": "Finset Cauchy-Schwarz and sum algebra",
+        "role": "Foundational finite-sum inequality machinery"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Deng2026FVQKD",
+        "ref": "arXiv:2610.30645 classical LHL stage",
+        "role": "Direct formal design for finite-distribution strong seeded extraction"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "States the extractor bound directly via multiplicative collisionProb pX as (1/2) * sqrt(|Y| * collisionProb pX) rather than logarithmic Renyi-2 bit lengths, avoiding.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Built purely over Mathlib4 Finset/Fintype algebra without external measure-theory overhead.",
+      "physlib_physlean": "Not covered in PhysLean/HepLean.",
+      "coq_rocq": "Matches the classical L2 collision-entropy extractor stage in Deng and Ji (2026).",
+      "isabelle_afp": "Comparable to Isabelle/AFP universal-hashing leftover hash lemma formalizations.",
+      "other_lean": "Self-contained pure-kernel finite-distribution LHL tailored for zero-sorry QKD composition in PhysProof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact uniform classical hash seed K independent of discrete finite source X with bounded Renyi-2 collision probability.",
+      "where_idealization_breaks": [
+        "Correlated or partially leaked seeds K invalidate the 1/|K| fiber average in hashJoint."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Applying a uniformly seeded two-universal hash mixes a high-entropy discrete source so thoroughly that even revealing the seed K publicly leaves the joint seed-digest pair.",
+    "paper_vs_kernel_trap": "Information-theory papers write the leftover hash lemma via Renyi-2 entropy H2(X) = -log2 collisionProb(pX) or sqrt(|Y| * collisionProb(pX) - 1), whereas classical_leftover_hash_lemma avoids Real.log and keeps.",
+    "key_equation_ascii": "tvDist(hashJoint(h, pX), uniform(K x Y)) <= (1/2) * sqrt(|Y| * collisionProb(pX) - 1)",
+    "glossary_anchors": [
+      "mathlib4",
+      "assert-pure-kernel",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Two-universal collision bound",
+      "formal_binder": "(hu : IsTwoUniversal h)",
+      "what_breaks_if_dropped": "Dropping IsTwoUniversal allows distinct inputs x1 != x2 to collide with probability 1 (for instance under a constant hash when 2 <=.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.35,
+    "information_weight": 0.55,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": [
+      {
+        "target_module": "PhysProof.Foundations.QuantumCrypto.TwoUniversalHash",
+        "mechanism": "Consumes two-universal hash families verified over prime fields."
+      }
+    ]
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Foundations.QuantumCrypto.classical_leftover_hash_lemma",
+    "informal_claim": "For any two-universal hash family h : K -> X -> Y over nonempty finite K, Y and finite decidable X, and any.",
+    "key_tactic_idioms": [
+      "pairwise collision sum r",
+      "Cauchy-Schwarz L1-to-L2 ",
+      "Fintype fiber indicator "
+    ],
+    "anti_goodhart_lesson": "If hashJoint omitted the seed coordinate K and only bounded the marginal distribution on Y, a one-time pad without seed.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.Foundations.QuantumCrypto.classical_leftover_hash_lemma",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Add epsilon-smooth Renyi-2 / min-entropy extraction by bounding total-variation perturbation under nearby auxiliary distributions."
+}

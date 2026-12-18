@@ -1,0 +1,160 @@
+{
+  "module": "PhysProof.Physics.GUT.StandardModelGroup",
+  "fingerprints": {
+    "decl_sig_sha256": "e7b6062c5837363595c27b88cc024702d7e6bcc18861c633de333a8e2fe79ae4",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "7546cf7d97bb4e4062557863db317503706e4184b858ea0d818ebdec00ede03b"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs StandardModelGaugeGroup as the quotient of SU(3) times.",
+    "formal_envelope": "Proves Nat.card SMKernel = 6 and SMKernel normality.",
+    "proof_engine": "Proves exact generator order six via sixth roots."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel matrix-group product and order-six central."
+  },
+  "literature": {
+    "bib_keys": [
+      "CODATA2022"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "CODATA2022",
+        "ref": "Sec. VII, Electroweak ",
+        "role": "Precision electroweak benchmark anchoring downstream."
+      },
+      "direct_formalized_source": {
+        "bib_key": "CODATA2022",
+        "ref": "Sec. 3, SM gauge group and charges",
+        "role": "Direct ITP model for (SU(3)xSU(2)xU(1))/Z6 and rational fermion quantum numbers"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formalizes the static matrix quotient (SU(3) x SU(2) x.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Matrix.specialUnitaryGroup, Circle, Subgroup, and.",
+      "physlib_physlean": "Parallel SM gauge quotient and.",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Weak mixing angle sin^2 theta_W(M_Z) =.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.GUTTest",
+        "validation_theorem": "PhysProof.gut_s998_complement_weinberg_angle_and_mz_running_complement_matches_derived",
+        "theory_decl": "PhysProof.weinbergAngle_GUT",
+        "measurement_decl": "PhysProof.weak_mixing_angle_pdg",
+        "citation_key": "doi:10.1093/ptep/ptaa104"
+      },
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.GUTTest",
+        "validation_theorem": "PhysProof.gut_s994_sm_vs_mssm_beta_slope_ratios_and_weinberg_gap_matches_derived",
+        "theory_decl": "PhysProof.weinbergAngle_GUT",
+        "measurement_decl": "PhysProof.weak_mixing_angle_pdg",
+        "citation_key": "doi:10.1093/ptep/ptaa104"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "Weak mixing angle sin^2 theta_W(M_Z)",
+        "bib_key": "CODATA2022",
+        "citation_key": "doi:10.1093/ptep/ptaa104",
+        "year": 2020,
+        "method_apparatus": "PDG 2020 MS-bar scheme",
+        "measured_value": "23121/100000",
+        "error_budget": {
+          "stat_1sigma": "combined_only (1/25000)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "One-generation (SU(3)xSU(2)xU(1))/Z6 group quotient.",
+      "where_idealization_breaks": [
+        "Static matrix group omits principal bundles."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Color, weak isospin, and hypercharge transformations share a redundant six-element central Formalized and typechecked directly inside the Lean.",
+    "paper_vs_kernel_trap": "Textbooks write the unquotiented SU(3)xSU(2)xU(1) product, whereas Lean quotients by normal Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "StandardModelGaugeGroup = (SU(3) x SU(2) x U(1))",
+    "glossary_anchors": [
+      "empirical-omnibus"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Normality of order-6 central SMKernel",
+      "formal_binder": "[SMKernel.Normal]",
+      "what_breaks_if_dropped": "Without the SMKernel.Normal instance, the coset space.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.15,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless mixing ratio; reference",
+    "codata_or_pdg_anchor": "PDG MS-bar sin^2 theta_W(M_Z) = 0.23121(4)",
+    "characteristic_lab_scale": "Z-pole scale M_Z = 91.1876 GeV (1.461e-8 J)",
+    "breakdown_scale": "GUT threshold M_GUT ~ 1e15-1e16 GeV",
+    "falsification_protocol": {
+      "observable_inequality": "|sin^2 theta_W_obs(M_Z) - 0.23121| <= 5 *",
+      "apparatus_class": "e+e- Z-pole polarization and asymmetry",
+      "refuting_outcome": "Color-singlet particles violating Q = T3 + Y",
+      "executable_check_ref": "PhysProof.gut_s998_complement_weinberg_angle_and_mz_running_complement_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.circle_exp_pi_third_pow_six",
+    "informal_claim": "The unit-circle phase Circle.exp(pi/3) raised.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Proving pow 6 = 1 alone allows degenerate.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Couple StandardModelGaugeGroup to three-generation."
+}

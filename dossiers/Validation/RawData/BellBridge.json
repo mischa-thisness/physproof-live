@@ -1,0 +1,128 @@
+{
+  "module": "PhysProof.Validation.RawData.BellBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "618e68d50744ee87eff1900a7205326a637d1042928ce064110ced3278b758b4",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Bridges MicroKernel integer and dyadic Hensen 2015 Bell statistics.",
+    "formal_envelope": "Pure-kernel Mathlib Q and R bridge (scope=whole, E4.",
+    "proof_engine": "Embeds Boolean LHV vertices via lhvVertexToModel."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel E4 raw-data bridge (scope=whole, 0 custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Tsirelson1980",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Tsirelson1980",
+        "ref": "CHSH Bell correlation ",
+        "role": "Pointwise |S| <= 2 algebraic bound underlying."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "npj Quantum Inf. 2, 16026 (2016)",
+        "role": "Memory-loophole-safe biased binomial-tail and martingale p-value bound for loophole-free Bell experiments"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Drops i.i.d. trial-independence and Gaussian normal.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Bridges Init-only DyadicLBInt integer kernels.",
+      "physlib_physlean": "Not covered in PhysLean/HepLean.",
+      "coq_rocq": "No formal verification of raw.",
+      "isabelle_afp": "No raw experimental Bell-test martingale.",
+      "other_lean": "First end-to-end pure-kernel Lean 4."
+    }
+  },
+  "empirical": {
+    "tier": "E4",
+    "modality": "direct_experiment",
+    "observable": "Hensen et al. (2015) Fig. 4a raw event-ready.",
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Sequential adaptive event-ready Bell trials.",
+      "where_idealization_breaks": [
+        "Excessive physical RNG bias tau approaching 1/8."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In the 245-trial event-ready Hensen 2015 CHSH Bell test summary (196 wins.",
+    "paper_vs_kernel_trap": "Experimental Bell analyses often rely on i.i.d. Gaussian sigma estimates or unverified Formalized.",
+    "key_equation_ascii": "|lhvVertexChshExpr(v)| <= 2 => lhvWinCount(v) <=",
+    "glossary_anchors": [
+      "hensen-bell"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Local-realist 3/4 single-trial win ceiling (no",
+      "formal_binder": "lhvWinCount v ≤ 3 (derived via BellTheorem.ch",
+      "what_breaks_if_dropped": "In lhvVertex_winCount_le_three_via_chsh_pointwise.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Validation.RawData.BellBridge.lhvVertex_winCount_le_three_via_chsh_pointwise",
+      "witness_module": "PhysProof.Validation.RawData.BellBridge"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.35,
+    "information_weight": 0.3,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless discrete trial counts k, n",
+    "codata_or_pdg_anchor": "CODATA 2022 exact speed of light in vacuum c",
+    "characteristic_lab_scale": "n = 245 heralded diamond NV-center",
+    "breakdown_scale": "RNG setting-bias excess tau >= 0.05",
+    "falsification_protocol": {
+      "observable_inequality": "lhvWinCount(v) <= 3 (p_win <= 3/4 + bias) vs",
+      "apparatus_class": "Event-ready distant diamond NV-center",
+      "refuting_outcome": "Raw heralded trial logs failing the directed",
+      "executable_check_ref": null
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Validation.RawData.BellBridge.hensen2015_e4_bell_violation_bridge",
+    "informal_claim": "For every MeasureTheory LocalHiddenVariableModel, its.",
+    "key_tactic_idioms": [
+      "lhvVertexToModel e",
+      "conservatively rou"
+    ],
+    "anti_goodhart_lesson": "Hardcoding 3/4 as an unproved magic number.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend the E4 DyadicLBInt-to-Real binomial."
+}

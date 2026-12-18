@@ -1,0 +1,130 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lie.LeftInvariantForm",
+  "fingerprints": {
+    "decl_sig_sha256": "83ad0ea2a45bd067d1a7482e1b7580bb3658898045e1769dc21e140c0b7e65fb",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Formalizes left-invariant differential forms, symplectic and Frobenius Lie groups, universal-cover holonomy obstructions, Chu derivatives.",
+    "formal_envelope": "Covers smooth left-invariant forms on real Lie groups, linking closed forms.",
+    "proof_engine": "Pullback transport via left translation derivatives, Cartan exterior calculus."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "TauCeti.not_isFrobeniusLieGroup_torusSymplecticForm",
+      "TauCeti.not_isHamiltonianSymplecticLieGroup_of_compactSpace",
+      "TauCeti.not_isHamiltonianSymplecticLieGroup_torusSymplecticForm",
+      "TauCeti.not_isSymplecticLieGroup_zero_torus"
+    ],
+    "audit_notes": "Vendored Apache-2.0 PaperLib module formalizing left-invariant forms and symplectic Lie groups."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Vol. I, Ch. I.4",
+        "role": "Invariant differential forms and Maurer-Cartan calculus on Lie groups"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Geometry.Lie.LeftInvariantForm",
+        "role": "Lean 4 formalization of symplectic Lie groups and momentum cocycles"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Assumes smooth real LieGroup structure over ModelWithCorners, adding FiniteDimensional for form constructors.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Extends Mathlib LieGroup with manifold.",
+      "physlib_physlean": "Matrix Lie algebras present; manifold.",
+      "coq_rocq": "Absent; no Hamiltonian symplectic Lie.",
+      "isabelle_afp": "Manifolds present; symplectic Lie cocycles.",
+      "other_lean": "Vendored TauCeti/DeepMind PaperLib geometry module."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure smooth Lie-group differential geometry over R; models no empirical.",
+      "where_idealization_breaks": [
+        "Infinite-dimensional diffeomorphism or gauge Lie groups lacking finite-dimensional Banach."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pulling back an alternating tensor from the identity via inverse left translation spreads one.",
+    "paper_vs_kernel_trap": "Textbooks silently extend identity alternating tensors globally, whereas Lean requires proving smooth tangent-bundle coordinate dependence.",
+    "key_equation_ascii": "L_g^* phi = phi; SimplyConnected(G) & Symplectic(G) => exists! mu: MomentumCocycle",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Simple connectedness of symplectic Lie group",
+      "formal_binder": "[SimplyConnectedSpace G]",
+      "what_breaks_if_dropped": "Nontrivial holonomy on UniversalCover.projHom.ker prevents the universal cover momentum cocycle.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.35,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "TauCeti.IsSymplecticLieGroup.isHamiltonianSymplecticLieGroup_of_simplyConnectedSpace",
+    "informal_claim": "Every simply connected Hausdorff smooth real symplectic Lie group admits a global.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Requires proving genuine manifold smoothness of left-translated forms via tangent.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect left-invariant momentum cocycles to coadjoint orbit symplectic structures."
+}

@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.KernelTransferJentzsch",
+  "fingerprints": {
+    "decl_sig_sha256": "0b4418615a05dda8d7a5b4b79b4f8b7ce9c3c82f4d409f8557db1b84b7eec1b1",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves symmetric strictly positive continuous kernels on compact finite-measure spaces admit.",
+    "formal_envelope": "Proves kernelOperator_groundState_of_pos, transferL2_eq_kernelOperator, finite-slice Wilson real transfer ground states, complex.",
+    "proof_engine": "Compactness row bounds, Bochner positivity, Jentzsch specialization."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Constructive.KernelTransferJentzsch.boolAnti_not_nonneg",
+      "PhysProof.Constructive.KernelTransferJentzsch.boolSkew_no_norm_eigenvector",
+      "PhysProof.Constructive.KernelTransferJentzsch.not_groundState_of_nonneg_kernel",
+      "PhysProof.Constructive.KernelTransferJentzsch.not_groundState_without_symm",
+      "PhysProof.Constructive.KernelTransferJentzsch.not_groundState_zero_measure"
+    ],
+    "audit_notes": "Pure kernel without sorry or custom axioms; Jentzsch spectral gap."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "OsterwalderSeiler1978"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. IV, Sec. XIII.12",
+        "role": "Establishes Perron-Frobenius-Jentzsch ground-state uniqueness on L2"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2",
+        "role": "Builds the lattice gauge transfer matrix as a symmetric positive integral kernel."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires CompactSpace, T2Space, SecondCountableTopology, BorelSpace, IsFiniteMeasure, and NeZero.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Extends Lp Bochner operators with.",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "Finite-matrix Perron-Frobenius exists; L2 continuous-kernel.",
+      "other_lean": "Unifies TransferMatrixL2, ContinuousKernelCompact, and JentzschSimplicity"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite spatial slice Fin n -> G.",
+      "where_idealization_breaks": [
+        "Jentzsch finite-volume spectral gap can shrink."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Advancing one Euclidean lattice time step integrates slice wavefunctions against a strictly Formalized and typechecked directly inside.",
+    "paper_vs_kernel_trap": "Textbooks invoke finite-matrix Perron-Frobenius by analogy, whereas continuous L2 kernels require proving compactness Formalized and typechecked directly inside.",
+    "key_equation_ascii": "(T_beta f)(U) = integral exp(-beta * S(U, V)) * f(V) d_mu(V)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Kernel symmetry K(y, x) = K(x, y)",
+      "formal_binder": "(hsymm : ∀ x y, K (y, x) = K (x, y))",
+      "what_breaks_if_dropped": "Without kernel symmetry, operator norm exceeds spectral radius.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Constructive.KernelTransferJentzsch.boolSkew_no_norm_eigenvector",
+      "witness_module": "PhysProof.Physics.QFT.Constructive.KernelTransferJentzsch"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.2,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "kernelOperator_groundState_of_pos",
+    "informal_claim": "Symmetric strictly positive continuous kernels on compact Hausdorff nonzero finite-measure.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Pair spectral theorems with finite counterexamples (boolSkew_no_norm_eigenvector, not_groundState_of_nonneg_kernel).",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Combine Jentzsch ground-state uniqueness with WilsonTransferL2SquareRoot reflection positivity."
+}

@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.Quantum.GridLocalityWitness",
+  "fingerprints": {
+    "decl_sig_sha256": "783e2343d2e65497dee6483c25faa6045887037614b16b5d02135ee5d6f5e599",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves nearest-neighbor grid Hamiltonians vanish between configurations differing at two nonadjacent sites, refuting grid locality.",
+    "formal_envelope": "Proves off-support matrix entries vanish and shows the 2-by-2 oppositeCornerBell parent projector admits no.",
+    "proof_engine": "Combines edge-adjacency case analysis on a 2-by-2 qubit grid with explicit matrix-entry."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.GridQuantumState.oppositeCornerBell_parent_not_grid"
+    ],
+    "audit_notes": "Pure-kernel locality obstruction witness (0 sorry, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Tsirelson1980",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Tsirelson1980",
+        "ref": "Sec. 1",
+        "role": "Bipartite Bell correlations across spatially separated subsystems"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "GridLocalityWitness",
+        "role": "Matrix-entry obstruction proving opposite-corner Bell parent projector is non-local"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Provides a concrete matrix-entry falsification criterion separating global rank-one parent projectors from nearest-neighbor square-grid.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Absent",
+      "physlib_physlean": "Absent",
+      "coq_rocq": "Absent",
+      "isabelle_afp": "Absent",
+      "other_lean": "Absent"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact nearest-neighbor IsGridHamiltonian decompositions on finite square lattices.",
+      "where_idealization_breaks": [
+        "Next-nearest-neighbor plaquette Hamiltonians coupling diagonal corners of a 2-by-2 cell"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A sum of onsite and nearest-neighbor bond terms cannot simultaneously flip two nonadjacent opposite corners.",
+    "paper_vs_kernel_trap": "Every state admits a global rank-one parent projector, but assuming that parent Hamiltonian inherits lattice locality fails.",
+    "key_equation_ascii": "SupportedOn H S -> v notin S -> x v != y v -> H x y = 0",
+    "glossary_anchors": [
+      "gate0-anti-goodhart",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Differing site lies outside operator support S",
+      "formal_binder": "(hv : v ∉ S)",
+      "what_breaks_if_dropped": "If the differing site v belongs to S, an operator supported on S.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.1,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "SupportedOn.apply_eq_zero_of_ne",
+    "informal_claim": "An operator supported on S has zero matrix element between any two basis configurations.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp",
+      "have",
+      "norm_num"
+    ],
+    "anti_goodhart_lesson": "Verify locality predicates with concrete counterexample matrices like oppositeCornerBell rather than trusting.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend two-site nonadjacency vanishing to k-local Hamming-distance matrix-entry selection rules."
+}

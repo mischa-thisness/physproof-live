@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareSpinLift",
+  "fingerprints": {
+    "decl_sig_sha256": "c63642eaaeb7c31ae3d2a46e782aa627549c9209e0e30b45917a7dc068b84681",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure topological-group theorem without physical dynamics: uniquely lifts the SU(4) exterior-square SO(6) action.",
+    "formal_envelope": "Proves existence, uniqueness, continuity, multiplicativity, and injectivity of exteriorSpinLift from SU4.",
+    "proof_engine": "Tracks an explicit balanced-circle path in Clifford-algebra Spin(6) to map."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical covering-space group lift verified by assert_pure_kernel with zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hall2015",
+      "BaezHuerta2010",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 13",
+        "role": "Universal covering lift from simply connected SU(4) into Spin(6)"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BaezHuerta2010",
+        "ref": "Sec. 3.2",
+        "role": "Faithful spinor embedding SU(4) -> Spin(6) lifting the exterior-square action"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Imports SU(4) simple and local path connectedness instances to lift globally.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has general covering-map lifting lemmas.",
+      "physlib_physlean": "Uses Spin(6) ~= SU(4) at.",
+      "coq_rocq": "No global topological covering lift.",
+      "isabelle_afp": "No formalization of Spin(6) covering.",
+      "other_lean": "Combines PhysProof Clifford Spin coverings."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Global topological group homomorphism from compact simply connected SU(4).",
+      "where_idealization_breaks": [
+        "Euclidean signature Spin(6) only; Lorentzian conformal Spin(2,4) ~= SU(2,2)."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Because SU(4) is simply connected, its two-to-one exterior-square projection onto SO(6) unfolds uniquely Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Textbooks lift su(4) infinitesimally, whereas Lean requires SimplyConnectedSpace and LocallyPathConnectedSpace instances plus explicit spinCircle tracking.",
+    "key_equation_ascii": "exists! F : SU(4) ->* Spin(6) continuous, pi_6 o F = exteriorSquareAction, ker(F) = {",
+    "glossary_anchors": [
+      "quot-sound",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Continuity of the lifted homomorphism f",
+      "formal_binder": "(hf : Continuous f)",
+      "what_breaks_if_dropped": "Without continuity hf on f in exteriorSpinLift_unique, covering-map uniqueness fails because.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.3,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "existsUnique_pointedLift",
+    "informal_claim": "There exists a unique continuous map from SU(4) to Spin(6) fixing one.",
+    "key_tactic_idioms": [
+      "simp",
+      "exact",
+      "rw",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Uniqueness alone could still allow a non-injective collapse of -I_4.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Pair this continuous injective lift with 15-plane Givens surjectivity."
+}

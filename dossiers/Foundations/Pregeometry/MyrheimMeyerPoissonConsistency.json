@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerPoissonConsistency",
+  "fingerprints": {
+    "decl_sig_sha256": "273d1a819ba79cefb0585beaef265e4d7a891688a7f8a6ab68ea804064d66e26",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that the random-size Poisson ordering fraction on two-dimensional causal diamonds concentrates at 1/2 at high.",
+    "formal_envelope": "Pure-kernel limit theorems decompose Poisson mixtures into vanishing lower-tail probabilities plus O(1/K) Chebyshev slice.",
+    "proof_engine": "Two-regime cutoff splitting, Poisson tail decay, and filter limits."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "100% pure kernel (0 custom axioms, 0 sorry)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Surya2019",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Surya2019",
+        "ref": "Sec. 3-4",
+        "role": "High-density continuum limit of Poisson-sprinkled causal sets"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "MyrheimMeyerPoissonConsistency",
+        "role": "Poisson-mixture cutoff decomposition and high-density ordering-fraction consistency"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Splits random-N 2D diamond Poisson mixtures at any cutoff K >= 2.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Filter.Tendsto and Bochner/Lebesgue mixtures.",
+      "physlib_physlean": "No random-size Poisson causal-set consistency.",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Asymptotic high-intensity or high-density Poisson sprinklings on flat 2D Minkowski causal diamonds.",
+      "where_idealization_breaks": [
+        "At small Poisson intensity r, empty-diamond realizations force deviation probability >=."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "As sprinkling density approaches the continuum limit, empty or tiny causal-diamond realizations become exponentially rare.",
+    "paper_vs_kernel_trap": "At any fixed finite intensity r, the exp(-r) empty-sample weight keeps unconditional E_r[fraction] strictly below 1/2.",
+    "key_equation_ascii": "P_r(|fraction - 1/2| >= eps) <= P_r(N < K) + 64 / (K * eps^2) -> 0 as r -> inf",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly positive deviation tolerance",
+      "formal_binder": "(hε : 0 < ε)",
+      "what_breaks_if_dropped": "For eps <= 0, deviationEvent(eps) = univ has probability 1 for every r.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.2,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.MyrheimMeyerPoissonConsistency.deviation_probability_tendsto",
+    "informal_claim": "The Poisson lower tail P_r(N < K) equals sum_{k < K} exp(-r)*r^k/k.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "apply",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Pair asymptotic consistency theorems with finite_intensity_control so proofs cannot fake convergence.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "lower_tail_formula",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Combine Poisson-size ordering-fraction concentration with clipped inverse continuity to prove in-probability dimension."
+}

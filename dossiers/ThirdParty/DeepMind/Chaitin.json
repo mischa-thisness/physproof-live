@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.Chaitin",
+  "fingerprints": {
+    "decl_sig_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2606.12462 (Coquand) (see PhysProof/ThirdParty/DeepMind/Chaitin/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Top-level umbrella module re-exporting the entire eighteen-module ported DeepMind formalization of Guard PRA, Chaitin incompleteness.",
+    "formal_envelope": "Pure import-only Lean 4 umbrella file containing zero local declarations and transitively exporting all.",
+    "proof_engine": "No local proof terms; delegates all syntax, deduction, coding, and proof-verifier theorems."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure Apache-2.0 umbrella import module with zero local declarations, zero sorry, zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "ShepherdsonSturgis1963",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ShepherdsonSturgis1963",
+        "ref": "J. ACM 10, 217 (1963)",
+        "role": "Foundational computability theory for primitive and partial recursive functions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "Chaitin root module",
+        "role": "Ported Apache-2.0 DeepMind Lean 4 formalization entry import"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Introduces zero local axioms or hypotheses, purely re-exporting all eighteen Guard PRA, CK machine.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Mirrors Mathlib barrel files aggregating.",
+      "physlib_physlean": "None; pure metatheory aggregator outside.",
+      "coq_rocq": "Comparable to top-level collector modules.",
+      "isabelle_afp": "Comparable to root session theories.",
+      "other_lean": "Matches the upstream DeepMind formal-papers."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure compile-time Lean module import boundary with no physical state space.",
+      "where_idealization_breaks": [
+        "Module aggregation is a purely syntactic build-graph boundary without physical."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure mathematical metatheory build aggregator with no physical dynamics, acting solely as the single-import namespace root.",
+    "paper_vs_kernel_trap": "The root Chaitin file declares zero theorems itself, delegating all arithmetic, machine, and incompleteness proofs to imported.",
+    "key_equation_ascii": "import PhysProof.ThirdParty.DeepMind.Chaitin.All",
+    "glossary_anchors": [
+      "import-graph",
+      "computability-bb-ck",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Aggregator import link",
+      "formal_binder": "import PhysProof.ThirdParty.DeepMind.Chaitin.All",
+      "what_breaks_if_dropped": "Dropping the Chaitin.All import severs transitive access to all eighteen ported Guard PRA.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.7,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "none",
+    "informal_claim": "Transitively re-exports all eighteen verified Guard PRA, proof verifier, CK machine, universal evaluator, Chaitin.",
+    "key_tactic_idioms": [
+      "module-reexport"
+    ],
+    "anti_goodhart_lesson": "Do not credit zero-declaration aggregator files with proving headline metatheorems located.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend the root export cone to include Chaitin.Chaitin and UniversalEval alongside Chaitin.All."
+}

@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Physics.CondensedMatter.DiracBerryPhase",
+  "fingerprints": {
+    "decl_sig_sha256": "ed4a88cc51df521a8e53010c3065b6f59e1721a4e08f003eb1685225bece2d3d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "This module formalizes the two-band Dirac-cone Pauli Hamiltonian, proving continuum Berry phase minus pi.",
+    "formal_envelope": "The formalization covers two-by-two Pauli matrices, single-valued normalized spinor gauges, interval-integral Berry.",
+    "proof_engine": "Computes explicit real derivatives of complex spinor components and integrates."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "All exported continuum Berry-phase, massive-cone, and discrete Wilson-loop theorems pass assert_pure_kernel."
+  },
+  "literature": {
+    "bib_keys": [
+      "BratteliRobinson1987",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BratteliRobinson1987",
+        "ref": "U(1) phase gauge transformations and cyclic quantum sta",
+        "role": "Algebraic U(1) ray-space geometry underlying geometric phase holonomy"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Physics.CondensedMatter.DiracBerryPhase, two-",
+        "role": "Explicit single-valued north/south spinor gauges and analytic derivative computation in Lean 4"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The module formalizes linearized two-band K-valley matrices and honeycomb structure-factor zeros directly.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib real/complex calculus (deriv).",
+      "physlib_physlean": "PhysLean covers Lorentz/Pauli kinematics but.",
+      "coq_rocq": "No formalization of Dirac-cone spinor.",
+      "isabelle_afp": "Isabelle Quantum libraries cover discrete.",
+      "other_lean": "First pure-kernel Lean 4 formalization."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Low-energy linear K-valley continuum Dirac cone in 2D massless.",
+      "where_idealization_breaks": [
+        "High-energy trigonal warping away from the K apex distorts."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Parallel transport of an upper-band Dirac pseudospinor around a closed valley momentum circle accumulates.",
+    "paper_vs_kernel_trap": "Textbook half-angle spinors jump sign at two pi, whereas the kernel integrates single-valued normalized gauges.",
+    "key_equation_ascii": "H(theta) = cos(theta)*sigma_x + sin(theta)*sigma_y,   A(theta) = i <psi | d/dtheta ps",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Closed 2*pi periodicity and single-valued spinor gauge ",
+      "formal_binder": "(θ : ℝ)",
+      "what_breaks_if_dropped": "Dropping periodic gauge closure or short-step bounds below pi breaks Wilson-loop.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.25,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CondensedMatter.DiracBerryPhase.berryPhase",
+    "informal_claim": "The single-valued upper-band Dirac-cone spinor yields Berry phase minus pi and discrete.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "Never integrate a multi-valued half-angle spinor naively across [0, 2*pi].",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "phase",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Taylor-expand a two-band honeycomb TightBindingHamiltonian around K and K' valleys."
+}

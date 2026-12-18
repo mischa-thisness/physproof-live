@@ -1,0 +1,107 @@
+{
+  "module": "PhysProof.Validation.ParticlePhysics.GUTTest",
+  "fingerprints": {
+    "decl_sig_sha256": "2218edd58ba0ce06f2a4a994f9c208ddf96dfd276fad75ee6d029339319b92b1",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "aae319b0d777cbb3ac27037b717b7b1b384441319033e6f8cba55770174cdde7"
+  },
+  "coverage_tier": "kernel_only",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Validates GUT candidates against proton decay limits and the.",
+    "formal_envelope": "Checks 39 kernel declarations in GUTTest.",
+    "proof_engine": "Verified via Lean 4 kernel (norm_num, intro)."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.minimal_susy_su5_refuted_by_superk",
+      "PhysProof.su5_minimal_falsified",
+      "PhysProof.su5_prediction_not_in_stability_band",
+      "PhysProof.superK_excludes_5e33_lifetimes",
+      "PhysProof.weinberg_GUT_value_excluded_from_MZ_band"
+    ],
+    "audit_notes": "Deterministic kernel_only harness audit (39 decls, grade=none)."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "GUTTest",
+        "role": "Primary repository formalization"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Validation.ParticlePhysics.GUTTest",
+        "role": "Direct Lean 4 kernel module"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Exact kernel verification harness matching repository specification.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "Distinct PhysProof verification or vendored PDE module.",
+      "physlib_physlean": "Not present in Physlib.",
+      "coq_rocq": "None.",
+      "isabelle_afp": "None.",
+      "other_lean": "In-house PhysProof TCB/Validation."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Compile-time Lean 4.36 kernel verification scope.",
+      "where_idealization_breaks": [
+        "Applies only within declared formal hypothesis regime."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": null,
+  "counterfactuals": [],
+  "unification_pci": {
+    "physics_weight": 0.42,
+    "computation_weight": 0.3,
+    "information_weight": 0.28,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": null,
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "proton_lifetime_limit",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Keep RootGates parity."
+}

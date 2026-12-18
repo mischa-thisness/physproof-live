@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Foundations.QuantumDarwinism.Envariance",
+  "fingerprints": {
+    "decl_sig_sha256": "2cf57316335d4bd614e169e5f7119277f562dadec072344214b4fccdc89c8a99",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves bipartite Gram spectral identities, finite-dimensional Schmidt decomposition existence, uniform permutation-invariant probabilities.",
+    "formal_envelope": "Finite-dimensional complex bipartite inner-product spaces with premise predicates EnvarianceAxiom.",
+    "proof_engine": "Tensor-operator correspondence, Hermitian Gram eigendecomposition, and permutation symmetry."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero sorrys or custom global axioms; EnvarianceAxiom and FineGrainingAxiom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Zurek2009",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Zurek2009",
+        "ref": "Sec. IV",
+        "role": "Entanglement-assisted invariance derivation of Born-rule probabilities."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Foundations.QuantumDarwinism.Envariance",
+        "role": "Pure-kernel Gram Schmidt spectral proofs and envariant Born-rule theorem."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces Zurek ancilla fine-graining and unitary swap deductions with permutation.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib LinearMap.IsSymmetric.eigenvectorBasis and TensorProduct.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "No envariance Born-rule derivation.",
+      "isabelle_afp": "No envariance formalization.",
+      "other_lean": "Standalone in PhysProof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure entangled system-environment Schmidt states obeying operational envariant.",
+      "where_idealization_breaks": [
+        "Mixed global states requiring ancilla purification."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "When a local system swap can be undone by an environment counter-unitary Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Zurek derives unequal Born weights via ancilla fine-graining, whereas FineGrainingAxiom assumes quadratic proportionality Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "(U_S (x) U_E)|Psi> = |Psi> => p_i = |alpha_i|^2 / ||Psi||^2",
+    "glossary_anchors": [
+      "quantum-darwinism",
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonzero Gram eigenvalue condition for Schmidt basis nor",
+      "formal_binder": "(hj : hSym.eigenvalues rfl j ≠ 0)",
+      "what_breaks_if_dropped": "Zero Gram eigenvalues map under T to the zero.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.QuantumDarwinism.T_image_zero_of_eigenvalue_zero",
+      "witness_module": "PhysProof.Foundations.QuantumDarwinism.Envariance"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.1,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "gram_eigenvalue_sum_eq_norm_sq",
+    "informal_claim": "For any bipartite vector viewed as an environment-to-system linear map.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Passing operational probability postulates as explicit premise structures.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "IsEnvariant",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Close irrational-amplitude Born weights by dense rational Schmidt."
+}

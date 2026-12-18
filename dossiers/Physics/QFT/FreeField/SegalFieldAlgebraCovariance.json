@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.SegalFieldAlgebraCovariance",
+  "fingerprints": {
+    "decl_sig_sha256": "380c5d526a4afa987da25900a37de8d6ab20d07bcf783b8b0598f545132de1b0",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves unitary second-quantization and Poincare cover covariance for norm-closed local Segal star-algebras.",
+    "formal_envelope": "Proves second-quantized linear isometry equivalences conjugate Stone Segal unitary groups and map.",
+    "proof_engine": "Intertwines iterated Segal generators on finite-particle analytic vectors, extends."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 proof with zero custom axioms or sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. III.1",
+        "role": "Poincare covariance axiom for Haag-Kastler nets of local bounded operator star-algebras."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "QFT.FreeField.SegalFieldAlgebraCovariance",
+        "role": "Analytic-series intertwining of Stone Segal unitaries and Poincare covariance of free-scalar local."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Derives global Stone group intertwining constructively from local power-series convergence inside half.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has StarSubalgebra; lacks Fock second.",
+      "physlib_physlean": "No Hilbert-space Haag-Kastler local operator.",
+      "coq_rocq": "No Poincare-covariant bosonic Weyl/Segal local.",
+      "isabelle_afp": "No Fock-space Haag-Kastler covariance formalization.",
+      "other_lean": "Unique to PhysProof constructive Wightman-to-AQFT."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Poincare-covariant net of norm-closed Weyl/Segal bounded operator algebras.",
+      "where_idealization_breaks": [
+        "Curved spacetimes lacking global Poincare isometries, requiring functorial local."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Translating and Lorentz-boosting a spacetime measurement region equals conjugating its bounded local field observables.",
+    "paper_vs_kernel_trap": "Textbooks formally conjugate unbounded field exponentials directly, whereas Lean intertwines convergent finite-particle series locally before.",
+    "key_equation_ascii": "map (conjStarAlgEquiv (secondQuantizationEquiv T)) (segalLocalAlgebra K) = segalLocal",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finite-particle domain membership",
+      "formal_binder": "(hΨ : Ψ ∈ finiteParticle h)",
+      "what_breaks_if_dropped": "Without finite-particle membership, iterated Segal field applications escape the core where.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.15,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.BoseFockSpace.segalLocalAlgebra_covariance",
+    "informal_claim": "Conjugating a mode set's norm-closed Segal local algebra by a second-quantized unitary.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "Local analytic-radius in"
+    ],
+    "anti_goodhart_lesson": "Scalar-only algebras are trivially covariant; explicit quarter-turn and translated-mode non-invariance.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Bundle isotony, causal locality, and Poincare covariance of FreeScalarLocalAlgebras."
+}

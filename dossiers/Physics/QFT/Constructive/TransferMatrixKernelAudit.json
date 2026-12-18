@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit",
+  "fingerprints": {
+    "decl_sig_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Build-time audit module with zero local declarations verifying eight imported transferMatrix_squareRoot lemmas use only.",
+    "formal_envelope": "Imports TransferMatrix and AssertPureKernel, executing eight assert_pure_kernel checks restricting transitive axioms.",
+    "proof_engine": "Compile-time AssertPureKernel environment reflection verifying transitive axiom closure equals {propext."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure compile-time verification gate exporting zero local declarations, zero sorrys, and zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Ann. Phys. 110 (1978) 440-471, positive self-adjoint la",
+        "role": "Origin of the transfer-matrix positivity and square-root theorems audited by this certificate."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "TRUST.md and PhysProof.Util.AssertPureKernel pure-kerne",
+        "role": "Defines the exact three-axiom trust boundary verified by this certificate module."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Adds no mathematical hypotheses or proofs, instead inspecting the compiled Lean environment.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Verifies that Mathlib dependencies used.",
+      "physlib_physlean": "Enforces stricter zero-custom-axiom build gates.",
+      "coq_rocq": "Analogous to Coq Print Assumptions.",
+      "isabelle_afp": "Isabelle locales track assumptions structurally.",
+      "other_lean": "Standard PhysProof AssertPureKernel gate pattern."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Build-time Lean 4 kernel environment reflection over the transitive axiom.",
+      "where_idealization_breaks": [
+        "Certifies axiom hygiene only, not statement non-vacuity or physical."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Provides no direct physical dynamics, acting purely as a build-time trust gate for imported.",
+    "paper_vs_kernel_trap": "Zero local declarations is intentional, yet assert_pure_kernel verifies axiom hygiene on only eight square-root lemmas.",
+    "key_equation_ascii": "axioms(TransferMatrix.path_beta_sqrt) subset {propext, Classical.choice, Quot.sound}",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "propext",
+      "classical-choice"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Standard-axiom-only transitive dependency cone",
+      "formal_binder": "[AssertPureKernel transitive axiom check on TransferMat",
+      "what_breaks_if_dropped": "If any of the eight audited TransferMatrix lemmas transitively depends.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.55,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "None",
+    "informal_claim": "The eight listed transferMatrix_squareRoot lemmas in TransferMatrix depend exclusively on propext, Classical.choice.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Prevents silent axiom smuggling through transitive imports: an RL prover.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend pure-kernel build certificates from TransferMatrix path-beta lemmas."
+}

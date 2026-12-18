@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.BerryKeatingDilation.Defs",
+  "fingerprints": {
+    "decl_sig_sha256": "1d78370e0d2487e5a5a092408ba2c31e76c7f03fed3d51de6941c724996c8e4f",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2607.19067 (Liu) (see PhysProof/ThirdParty/DeepMind/BerryKeatingDilation/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Constructs the positive half-line L2 Hilbert space, dense smooth test inclusion, isometric shift algebra, and bounded.",
+    "formal_envelope": "Defines HalfLineL2 and dense injective testDomainToL2, proves rightShift is isometric and shiftDiff injective.",
+    "proof_engine": "Measure restriction equivalences, ambientToLp coercions, and Hilbert adjoint identities."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Vendored Apache-2.0 DeepMind formal-papers module verified with zero sorry declarations, zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Conway1990",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Conway1990",
+        "ref": "Ch. II & VIII",
+        "role": "Hilbert L2 spaces, isometries, and bounded shift adjoints"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "BerryKeatingDilation.Defs",
+        "role": "Vendored Lean 4 BBM half-line core"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Models the core domain via compactly supported smooth test functions on the open positive.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Adds BBM half-line shift-difference and.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "Absent in Coq/Rocq.",
+      "isabelle_afp": "Absent in Isabelle AFP.",
+      "other_lean": "Vendored from DeepMind Formal Papers."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Complex L2 space on (0, infinity) and smooth compactly supported half-line test.",
+      "where_idealization_breaks": [
+        "Pointwise evaluation at x = 0 is undefined on HalfLineL2 classes."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Functions supported strictly inside the positive half-line extend smoothly by zero under unit right shifts, generating.",
+    "paper_vs_kernel_trap": "Unlike unbounded operators, bbmMetricOp is bounded on all HalfLineL2, while dense TestDomain embedding requires measure-preserving subtype comap.",
+    "key_equation_ascii": "M_BBM = Delta^* Delta = 2 I - T - T^* on L^2(0, inf)",
+    "glossary_anchors": [
+      "rh-quantum-chaos",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Smooth compactly supported half-line test function",
+      "formal_binder": "(ψ : TestDomain)",
+      "what_breaks_if_dropped": "Dropping compact support strictly inside (0, infinity) breaks both L2 integrability in testDomainToL2.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.25,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "number-theory-zeta",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "continuous_testDomainToL2",
+    "informal_claim": "The canonical linear inclusion testDomainToL2 mapping smooth compactly supported positive half-line test functions.",
+    "key_tactic_idioms": [
+      "Measure.restrict ae equi",
+      "TestFunction.ambientToLp",
+      "Shift adjoint algebra"
+    ],
+    "anti_goodhart_lesson": "Never conflate pointwise functions R -> C with L2 classes; enforce explicit.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend shift-difference metric operators to multiplicative Dirichlet-convolution shifts on weighted half-line L2."
+}

@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Targets.NeuralControl.DuffingCert.Shard04",
+  "fingerprints": {
+    "decl_sig_sha256": "5bdb75df9c38028e087f22f0afe7c869f0e82ee9e0d14af1061eba9b0082f727",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves pure-kernel Boolean CROWN branch-and-bound decrease and sublevel-exclusion certificate acceptance checkCertTree on sub-box shardBox04.",
+    "formal_envelope": "Proves checkCertTree duffingSpec shardBox04 shardTree04 = true over x in [393216, 786432].",
+    "proof_engine": "Deterministic kernel term reduction via decide gated by AssertPureKernel."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel decide proof gated by AssertPureKernel with zero sorrys, zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Chiu2025SDPCrown",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Chiu2025SDPCrown",
+        "ref": "Sec. 2, affine bound propagation",
+        "role": "Provides the CROWN linear relaxation framework adapted to Q4.11 fixed-point arithmetic."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Targets.NeuralControl.DuffingCert.Shard04",
+        "role": "Certifies shardBox04 and shardTree04 against duffingSpec via kernel Boolean reflection."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Substitutes exact integer fixed-point CROWN affine interval checks inside the Lean kernel.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Zero-Mathlib integer arithmetic evaluated purely.",
+      "physlib_physlean": "No verified neural feedback or.",
+      "coq_rocq": "Comparable to Coq computational reflection.",
+      "isabelle_afp": "Comparable to AFP interval enclosure.",
+      "other_lean": "Pure-kernel Lake shard 04 replaying."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact outward-rounded Q4.11 affine CROWN verification across phase-space sub-box 04.",
+      "where_idealization_breaks": [
+        "Omits continuous-time inter-sample trajectories, actuator saturation lag, and unmodeled."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "On outer phase-space tile 04, recursive dyadic subdivision isolates crossing controller ReLUs so each.",
+    "paper_vs_kernel_trap": "Although framed around nonlinear Duffing stabilization, this module executes only a finite Boolean decide check.",
+    "key_equation_ascii": "checkCertTree duffingSpec shardBox04 shardTree04 = true",
+    "glossary_anchors": [
+      "lyapunov-crown",
+      "heartbeats",
+      "decide"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Velocity-split midpoint containment across shardTree04 ",
+      "formal_binder": "shardTree04 : CertTree",
+      "what_breaks_if_dropped": "shard04_ok has no theorem binders; a splitV midpoint in concrete constant.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.65,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.NeuralControl.DuffingCert.shard04_ok",
+    "informal_claim": "Pure-kernel evaluation of checkCertTree duffingSpec shardBox04 shardTree04 returns true across all split.",
+    "key_tactic_idioms": [
+      "decide"
+    ],
+    "anti_goodhart_lesson": "Ensure outsideSublevel leaves check strict outward-rounded lower bounds above.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prune redundant sibling leaves in shardTree04 where quadratic sublevel exclusion."
+}

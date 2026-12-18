@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.GapCorrectness",
+  "fingerprints": {
+    "decl_sig_sha256": "7a7904081ae594198f99b3f75e849d41324fec221dd11068bccd1889365d6cb1",
+    "axiom_closure_sha256": "2a860a176b49cbfebd3831b4f2b826e1507c8bb718094de566619828a21af1fe",
+    "empirical_links_sha256": "f29cea29c00d217a1862fe4d96db009b59f0ea155abf2014c0cfb6a870628bac"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves within an explicit toy-model scope (finite natural-number.",
+    "formal_envelope": "Toy-model verification (scope=toy_model) proving.",
+    "proof_engine": "Combines foldl min/max list lemmas with symbolic."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "toy_model",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": true,
+    "adversarial_guards": [],
+    "audit_notes": "Zero sorrys (verified by 11 assert_no_sorry checks)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Ringer2019",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Ringer2019",
+        "ref": "Sec. 3-4 (Mechanized f",
+        "role": "Verification paradigm connecting low-level loop."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.ItFromBit.GapCorrectness (PP-0017)",
+        "role": "Proves gapDetectorUnary_correct, gapDetectorBitmap_correct, and representation independence unary_bitmap_agree"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Establishes linear fuel sufficiency ((encodeUnary.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "Uses basic List.foldl Nat.min/Nat.max properties.",
+      "physlib_physlean": "No tape-machine program verification in.",
+      "coq_rocq": "Low-level imperative correctness proofs exist.",
+      "isabelle_afp": "AFP verifies IMP and Turing.",
+      "other_lean": "Culminates the four-file GapCorrectness split."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact fuel-bounded execution of gapDetectorUnaryAST.",
+      "where_idealization_breaks": [
+        "Models a toy pre-discretized List Nat rather."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Given a finite list of natural numbers encoded either as a unary-length Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Never confuse FiniteSpectrum here with a quantum Hilbert-space spectrum (scope=toy_model) Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "fuel >= 25 * |encodeUnary(spec)| + 1200 => bfRunO",
+    "glossary_anchors": [
+      "headline-scope-ledger"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Byte-range upper bound e < 256",
+      "formal_binder": "(hbound : forall e in spec, e < 256)",
+      "what_breaks_if_dropped": "encodeBitmap builds a fixed 32-byte (256-bit) bitset.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.05,
+    "computation_weight": 0.75,
+    "information_weight": 0.2,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.gapDetectorUnary_correct",
+    "informal_claim": "For every finite list of natural numbers spec and any.",
+    "key_tactic_idioms": [
+      "Symbolic tape-fram",
+      "Inductive List.fol"
+    ],
+    "anti_goodhart_lesson": "Grand type aliases like FiniteSpectrum for List Nat.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [
+      "gap_detector_bitmap_pure",
+      "it_from_bit_gap"
+    ],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.gapDetectorUnary_correct",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Replace List Nat integer spectra with dyadic."
+}

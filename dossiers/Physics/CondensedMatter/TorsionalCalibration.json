@@ -1,0 +1,136 @@
+{
+  "module": "PhysProof.Physics.CondensedMatter.TorsionalCalibration",
+  "fingerprints": {
+    "decl_sig_sha256": "fc5e7126199b705f3f2d1e3323a9c978c4fca0644fbd373f972c71708b586698",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "fb2e03b4f05844d7cb1906568a94bee348e7d615e04090f504e6cb82468e6960"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes deterministic worst-case interval error bounds.",
+    "formal_envelope": "Real tuples of inertia, spring constant, lever arm.",
+    "proof_engine": "Exact rational quotient-difference identity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Seven theorems are verified axiom-clean and sorry-free."
+  },
+  "literature": {
+    "bib_keys": [
+      "Taylor1997",
+      "CODATA2022"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Taylor1997",
+        "ref": "Ch. 3, quotient and po",
+        "role": "Physical measurement error propagation framework"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Taylor1997",
+        "ref": "CondensedMatter.TorsionalCalibration",
+        "role": "Certified non-asymptotic torsional gradient calibration error bounds"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces first-order linearized Gaussian error.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses exact ordered-field inequalities in.",
+      "physlib_physlean": "Not in PhysLean; addresses micromechanical.",
+      "coq_rocq": "Coq Flocq/Interval certify general arithmetic.",
+      "isabelle_afp": "No torsional Casimir force-gradient calibration.",
+      "other_lean": "Validated in CasimirCalibrationBridge against Lamoreaux."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Calibrated Casimir force-gradient uncertainty.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.CondensedMatter.CasimirCalibrationBridge",
+        "validation_theorem": "PhysProof.CasimirCalibrationBridge.cas_cal_s991_error_bound_scaling_and_qft_consistency_matches_derived",
+        "theory_decl": "PhysProof.TorsionalCalibration.gradient",
+        "measurement_decl": "PhysProof.casimir_force_decca",
+        "citation_key": "doi:10.1103/physrevlett.91.050402"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Small-amplitude high-Q torsional resonance.",
+      "where_idealization_breaks": [
+        "Lever tolerance approaching nominal lever arm."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Inferring a surface force gradient divides spring-minus-inertial stiffness shifts by squared Formalized Formalized.",
+    "paper_vs_kernel_trap": "Linearized lab error budgets omit quadratic delta^2 terms and positive denominator floors Formalized Formalized.",
+    "key_equation_ascii": "|gradient(a) - gradient(c)| <= errorBound(c, e, c",
+    "glossary_anchors": [
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly positive certified lever floor",
+      "formal_binder": "(hb : e.lever < c.lever)",
+      "what_breaks_if_dropped": "Without e.lever < c.lever, admissible perturbations.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.TorsionalCalibration.zero_lever_control",
+      "witness_module": "PhysProof.Physics.CondensedMatter.TorsionalCalibration"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.25,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "N m^-1 (force gradient, kg s^-2); m (lever",
+    "codata_or_pdg_anchor": "CODATA 2022 hbar*c = 3.16152677e-26 J m",
+    "characteristic_lab_scale": "MEMS torsional balance with lever b ~ 100",
+    "breakdown_scale": "Effective lever arm b <= e.lever where",
+    "falsification_protocol": {
+      "observable_inequality": "|gradient(actual) - gradient(nominal)| <=",
+      "apparatus_class": "High-vacuum MEMS torsional oscillator",
+      "refuting_outcome": "Electrostatic and Casimir gradient residuals",
+      "executable_check_ref": "PhysProof.CasimirCalibrationBridge.cas_cal_s991_error_bound_scaling_and_qft_consistency_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.TorsionalCalibration.calibration_error_certified",
+    "informal_claim": "When actual readouts lie Within tolerance and e.lever <.",
+    "key_tactic_idioms": [
+      "omega",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Retains exact quadratic delta^2 perturbation terms.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Combine readout calibration errorBound."
+}

@@ -1,0 +1,135 @@
+{
+  "module": "PhysProof.Analysis.ComplexAnalysis.ForwardConeLaplaceOpenSet",
+  "fingerprints": {
+    "decl_sig_sha256": "6578a98dfb02c771b3a460b7762453fdef495a40228cc13c7e8483a046223562",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Complex-analytic uniqueness module proving finite 4D forward-cone measures are determined by Euclidean Laplace values.",
+    "formal_envelope": "For finite closedForwardCone measures, equality of Euclidean Laplace transforms on any nonempty.",
+    "proof_engine": "Propagates equality from U across the star-convex forward tube."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ForwardConeLaplaceOpenSet.open_set_uniqueness_empty_false",
+      "PhysProof.ForwardConeLaplaceOpenSet.open_set_uniqueness_nonopen_false",
+      "PhysProof.ForwardConeLaplaceOpenSet.open_set_uniqueness_outside_cone_false"
+    ],
+    "audit_notes": "Pure-kernel verified via AssertPureKernel (0 sorry, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "GelfandVilenkin1964",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GelfandVilenkin1964",
+        "ref": "Vol. 4, Ch. I-III harmonic analysis of positive measure",
+        "role": "Measure determination from transform restrictions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Ch. IX tube connectedness and analytic continu",
+        "role": "Identity principle across connected tube domains"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Localizes global forward-cone Laplace uniqueness to arbitrary nonempty open subsets of openForwardCone.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib StarConvex and analytic.",
+      "physlib_physlean": "Supplies analytic continuation uniqueness absent.",
+      "coq_rocq": "Absent from Coq/Rocq complex and.",
+      "isabelle_afp": "No multi-variable tube star-convexity or.",
+      "other_lean": "Unique in Lean 4 for."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite positive Borel measures on R^4 carried almost everywhere.",
+      "where_idealization_breaks": [
+        "Thin lower-dimensional subsets such as a single 1D time."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In Wick-rotation reconstruction, matching Euclidean Laplace transforms on any small open forward-cone window uniquely.",
+    "paper_vs_kernel_trap": "Because purely imaginary Euclidean slices lack complex-space interior, the kernel first lifts equality along complex.",
+    "key_equation_ascii": "(forall y in U, L_mu(i*y) = L_nu(i*y)) -> mu = nu for nonempty open U subset V+",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonemptiness of the Euclidean sampling open set",
+      "formal_binder": "(hUne : U.Nonempty)",
+      "what_breaks_if_dropped": "When U is empty, Euclidean Laplace equality on U holds vacuously.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ForwardConeLaplaceOpenSet.open_set_uniqueness_empty_false",
+      "witness_module": "PhysProof.Analysis.ComplexAnalysis.ForwardConeLaplaceOpenSet"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.2,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ForwardConeLaplaceOpenSet.measure_eq_of_euclideanLaplace_eqOn_open",
+    "informal_claim": "Two finite 4D closed-forward-cone measures are equal whenever their Euclidean Laplace transforms.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "rw",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Dropping openness, nonemptiness, or cone-inclusion on U invites vacuous.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "openForwardCone",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Generalize open-subcone uniqueness from single 4D measures to n-point difference-variable."
+}

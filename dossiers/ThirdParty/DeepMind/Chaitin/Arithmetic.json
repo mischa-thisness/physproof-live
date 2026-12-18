@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.Chaitin.Arithmetic",
+  "fingerprints": {
+    "decl_sig_sha256": "0892d70fe16d7049256277d9174d7dca9115a4ec4007e837ea8b0d57110740ae",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2606.12462 (Coquand) (see PhysProof/ThirdParty/DeepMind/Chaitin/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Constructs Guard PRA combinators for predecessor, addition, truncated subtraction, conditionals, step iteration, and Cantor-encoded.",
+    "formal_envelope": "Covers 120 pure-kernel Guard PRA combinator definitions, internal Hilbert Deriv deduction trees.",
+    "proof_engine": "Builds explicit Hilbert Deriv trees via primitive recursion combinators, induction."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified pure-kernel Apache-2.0 port across all 120 declarations with zero sorry, zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "ShepherdsonSturgis1963",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ShepherdsonSturgis1963",
+        "ref": "J. ACM 10, 217 (1963)",
+        "role": "Primitive recursive arithmetic combinator and register computability foundations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "Chaitin.Arithmetic",
+        "role": "Ported Apache-2.0 DeepMind Guard PRA arithmetic combinator library"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Encodes multi-argument primitive recursive operations as single-argument Cantor-paired Fun combinators proved internally.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Mathlib.Computability.Primrec proves meta-level primitiveness on.",
+      "physlib_physlean": "None; pure formal arithmetic metatheory.",
+      "coq_rocq": "Coq Hydras and Undecidability libraries.",
+      "isabelle_afp": "AFP Goedel_Incompleteness formalizes arithmetic over.",
+      "other_lean": "Foundation formalizes first-order Peano Arithmetic."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Unconditional syntactic and denotational theorems over arbitrary natural numbers.",
+      "where_idealization_breaks": [
+        "Unbounded unary successor numerals and Cantor pairs ignore finite."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure mathematical metatheory with no physical dynamics, building verified arithmetic, iteration, and list-lookup combinators.",
+    "paper_vs_kernel_trap": "Paper proofs freely invoke arithmetic identities, whereas the kernel requires explicit object-level Deriv induction trees.",
+    "key_equation_ascii": "evalFun addComb (cantorPair a b) = a + b  &  Deriv (eq (app addComb (pair x y)) (app ",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "curry-howard",
+      "constructivity"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Non-zero guard in predecessor inversion",
+      "formal_binder": "(.neg (.eq t .zero))",
+      "what_breaks_if_dropped": "Without the non-zero guard in dZeroOrSuccPred, setting t to zero yields.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.85,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "dAddComm",
+    "informal_claim": "Constructs an internal Guard PRA Hilbert derivation dAddComm proving commutativity of addComb.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "simp",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Proving evalFun addComb commutes in Lean Nat does not suffice.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extract explicit complexity bounds on Deriv tree depth for primitive."
+}

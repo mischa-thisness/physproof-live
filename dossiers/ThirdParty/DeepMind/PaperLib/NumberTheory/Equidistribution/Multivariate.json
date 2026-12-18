@@ -1,0 +1,128 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.NumberTheory.Equidistribution.Multivariate",
+  "fingerprints": {
+    "decl_sig_sha256": "6a003c92e6db88ecc1faded0ab886c4a36f65219f921e2ad40bae84973a3c0c5",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure harmonic analysis module establishing the multivariate Weyl equidistribution criterion and characterizing.",
+    "formal_envelope": "This module equates torus Cesaro integration with vanishing nonzero mFourier.",
+    "proof_engine": "Stone-Weierstrass span density of mFourier modes reduced."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "UnitAddTorus.not_denseRange_torusMk_sqrt_two_diag"
+    ],
+    "audit_notes": "This vendored Apache-2.0 PaperLib module compiles with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Fourier Series on Tori",
+        "role": "Multivariate Fourier character completeness and uniform approximation on compact tori."
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib Equidistribution.Multivariate",
+        "role": "Direct Lean 4 formalization of multivariate Weyl equidistribution and polynomial torus density."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Torus theorems quantify over arbitrary Fintype index types d using.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Extends Mathlib mFourier and Haar.",
+      "physlib_physlean": "Not formalized in PhysLean.",
+      "coq_rocq": "Not formalized in MathComp or.",
+      "isabelle_afp": "AFP lacks multivariate Weyl polynomial.",
+      "other_lean": "Unifies PaperLib KroneckerClosure with Equidistribution.Polynomial."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact Cesaro and orbit-density equivalences on UnitAddTorus d.",
+      "where_idealization_breaks": [
+        "Infinite-time density gives no mixing rate; integer."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Geometrically, discrete points fill a multidimensional torus uniformly precisely when every nonzero Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Textbooks equate unit tori with half-open cubes and shift sum indices, whereas Lean Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "(forall F in C((R/Z)^d, C), (1/N) sum_{m<N} F(x_m) -> integral F) <-> (forall k != 0,",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Integer-lattice nonresonance of polynomial tuple",
+      "formal_binder": "(hP : ∀ k : d → ℤ, k ≠ 0 → ∃ l : ℕ, 1 ≤ l ∧ Irrational ",
+      "what_breaks_if_dropped": "If some nonzero integer vector k eliminates all irrational.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "UnitAddTorus.not_denseRange_torusMk_sqrt_two_diag",
+      "witness_module": "PhysProof.ThirdParty.DeepMind.PaperLib.NumberTheory.Equidistribution.Multivariate"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.35,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "UnitAddTorus.tendsto_cesaro_continuousMap_iff_tendsto_mFourier",
+    "informal_claim": "Cesaro averages of all continuous complex functions along a torus.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Quantifying over all F in C(UnitAddTorus d, C).",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend multivariate torus equidistribution to quantitative Erdos-Turan-Koksma discrepancy."
+}

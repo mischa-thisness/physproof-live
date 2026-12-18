@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Foundations.Metatheory.TheoPhysEvalGemini",
+  "fingerprints": {
+    "decl_sig_sha256": "90fd9c774f8ad5f50135a7bb792bb82e17293e1d9d3f0fe6b4178e6555e57826",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Verifies decidable score invariants of the hardcoded 50-row TheoPhysEval benchmark matrix across five AI agents, alongside.",
+    "formal_envelope": "Decidable 50-row TheoPhysEvalRow matrix totals and dominance checks, function-congruence non-existence on R -> R.",
+    "proof_engine": "Decidable evaluation via decide alongside ring and linarith."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Metatheory.TheoPhysEvalGemini.autonomous_ode_no_opposite_sign_deriv_at_equal_values"
+    ],
+    "audit_notes": "Pure kernel (perm_sorry=False, 0 custom axioms; the 50-row benchmark score matrix, 16-entry integer lists."
+  },
+  "literature": {
+    "bib_keys": [
+      "TheoPhysEval2026",
+      "Krippendorf2026SU5Lean",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "TheoPhysEval2026",
+        "ref": "arXiv:2610.16733",
+        "role": "50-problem autonomous theoretical physics benchmark across five AI agents"
+      },
+      "direct_formalized_source": {
+        "bib_key": "TheoPhysEval2026",
+        "ref": "Tables 1-2 and Appendix B",
+        "role": "Agent score matrix, delay cancellation, Seiberg dual rank, and dispersion sum"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Extracts decidable score-matrix invariants and elementary algebraic or function-congruence sub-identities rather than formalizing.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Finset.sum telescoping and ring.",
+      "physlib_physlean": "PhysLean formalizes gauge group structures.",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for the frozen 50-row arXiv:2610.16733 score matrix and four isolated scalar.",
+      "where_idealization_breaks": [
+        "Static binary pass/fail scores depend on prompt harness, repository context."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In a one-dimensional autonomous relation f'(t) = G(f(t)), the rate is a single-valued function.",
+    "paper_vs_kernel_trap": "Problem IDs and classifyTheoPhysEvalClaim verdicts are static literals checked by rfl or decide rather than full physics.",
+    "key_equation_ascii": "f(t1) = f(t2) & f'(t1) < 0 < f'(t2) => not exists G, forall t, f'(t) = G(f(t))",
+    "glossary_anchors": [
+      "citation-laundering",
+      "decide",
+      "linarith"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Equal visited state value",
+      "formal_binder": "(heq : f t₁ = f t₂)",
+      "what_breaks_if_dropped": "Without heq : f t1 = f t2, distinct state values f t1.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.4,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "autonomous_ode_no_opposite_sign_deriv_at_equal_values",
+    "informal_claim": "For any two functions f, f' : R -> R (without requiring f'.",
+    "key_tactic_idioms": [
+      "decide",
+      "have",
+      "linarith",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "Audits raw 50-problem score matrices and bibliography invariants directly in Lean so.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend Seiberg duality certificates from rank involution to full SU(Nc) ’t Hooft."
+}

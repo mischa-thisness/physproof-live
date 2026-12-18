@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+  "fingerprints": {
+    "decl_sig_sha256": "5ddf5c6cd64050d793422044f0d4a0fcaebed45e9bdad405de619663a56a8fd4",
+    "axiom_closure_sha256": "b459d2453733cbb8999d5f25cdd264b6b76c03398e84827276a78d28bea22eed",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves Cauchy convergence and algebraic OS transfers for exponentially converging Schwinger families.",
+    "formal_envelope": "Assumes uniform exponential step bounds across all test functions.",
+    "proof_engine": "Geometric-series Cauchy completeness in R, pointwise functional limits."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Contains zero sorrys, with pure-kernel Cauchy and DeepMind spin proofs."
+  },
+  "literature": {
+    "bib_keys": [
+      "Fredenhagen1985Clustering",
+      "OsterwalderSchrader1973",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Fredenhagen1985Clustering",
+        "ref": "Commun. Math. Phys. 97 (1985) 461-463, mass gap and exp",
+        "role": "Conceptual link between uniform spectral mass gaps and exponential spatial clustering."
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSchrader1973",
+        "ref": "Commun. Math. Phys. 31 (1973) 83-112, Euclidean Green's",
+        "role": "Target Euclidean Schwinger functional framework for normalization, linearity, and uniform bound transfer."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Assumes one exponential step constant independent of test functions instead.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides Cauchy completeness of R.",
+      "physlib_physlean": "Lacks constructive infinite-volume limit theorems.",
+      "coq_rocq": "No infinite-volume Schwinger functional Cauchy.",
+      "isabelle_afp": "No Osterwalder-Schrader Schwinger thermodynamic-limit formalization.",
+      "other_lean": "Bridges PhysProof constructive Schwinger families."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Massive/high-temperature gapped regime m > 0 where finite-volume.",
+      "where_idealization_breaks": [
+        "At first-order phase transitions or critical points."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In gapped lattice models, enlarging box size L exponentially suppresses boundary effects Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Early existential theorems trivially return L=1 without limits, test-uniform C forces linear functionals Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "|S_L(f) - S_{L+1}(f)| <= C * exp(-m*L) (m > 0)  ==>  |S_L(f) - S_inf(f)| <= (C / (1 -",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "aqft-wightman",
+      "mathlib-linter"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly positive spatial correlation-decay mass parame",
+      "formal_binder": "(hm : 0 < m)",
+      "what_breaks_if_dropped": "When m <= 0, the geometric ratio exp(-m).",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.15,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "schwinger_cauchy",
+    "informal_claim": "If consecutive Schwinger values for positive L decay exponentially.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Contrasts existential thermodynamic_limit_preserves_gap (trivially witnessable at L =.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Discharge mathlib_debt_limit_temperedness and feed strong-coupling cluster-expansion volume-difference bounds."
+}

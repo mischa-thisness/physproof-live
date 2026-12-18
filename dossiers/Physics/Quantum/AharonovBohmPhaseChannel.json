@@ -1,0 +1,136 @@
+{
+  "module": "PhysProof.Physics.Quantum.AharonovBohmPhaseChannel",
+  "fingerprints": {
+    "decl_sig_sha256": "ba7c013968b759b09d955b94fbdecd9fdd333003dffba8352dedbb19df052953",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "143e046978c87298faef0e3248571d49b57a5901a1d87ee98a95cab5de0f4f40"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes a finite random-phase dephasing CPTP channel.",
+    "formal_envelope": "Finite normalized PhaseLaw ensembles over TauCeti MState.",
+    "proof_engine": "Square-root weight Kraus completeness, isometric."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified via assert_pure_kernel with zero sorry and zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Zurek2009",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Zurek2009",
+        "ref": "Sec. I-II",
+        "role": "Dephasing as entanglement with unread environment records"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "AharonovBohmPhaseChannel.lean",
+        "role": "Finite PhaseLaw CPTP channel and recordIsometry traceRight equivalence"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Models random phase noise via finite nonnegative.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Real.sqrt and Matrix only; no.",
+      "physlib_physlean": "Absent in PhysLean",
+      "coq_rocq": "Related finite CPTP channels in.",
+      "isabelle_afp": "No random-phase Stinespring AB dilation.",
+      "other_lean": "Integrates with TauCeti CPTPMap, MState."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Reduced path coherence and fringe visibility.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmPhaseChannelBridge",
+        "validation_theorem": "PhysProof.AharonovBohmPhaseChannelBridge.ab_chan_w3_reduced_path_coherence_and_fringe_complement_matches_derived",
+        "theory_decl": "PhysProof.AharonovBohmPhaseChannel.recordB",
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Discrete ensemble of classical flux kicks.",
+      "where_idealization_breaks": [
+        "Arm-asymmetric photon or electron loss adds."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Averaging a two-path state over random phase kicks yields the exact reduced Formalized and typechecked directly.",
+    "paper_vs_kernel_trap": "Papers equate phase averaging and decoherence verbally, whereas the kernel proves traceRight Formalized and typechecked directly inside.",
+    "key_equation_ascii": "(recordChannel R rho).traceRight = phaseChannel R",
+    "glossary_anchors": [
+      "hong-ou-mandel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finite decidable phase-record alphabet",
+      "formal_binder": "[Fintype κ] [DecidableEq κ]",
+      "what_breaks_if_dropped": "Dropping Fintype or DecidableEq on kappa prevents finite.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.15,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless complex coherence magnitude",
+    "codata_or_pdg_anchor": "CODATA 2022 flux quantum Phi_0 = h/(2e) =",
+    "characteristic_lab_scale": "Two-path electron or photonic interferometer",
+    "breakdown_scale": "Arm-asymmetric absorption exceeding",
+    "falsification_protocol": {
+      "observable_inequality": "|P_path_marginal(record_dilated)",
+      "apparatus_class": "Two-path interferometer with controllable",
+      "refuting_outcome": "Local path POVM distinguishing unread ancilla",
+      "executable_check_ref": "PhysProof.AharonovBohmPhaseChannelBridge.ab_chan_w3_reduced_path_coherence_and_fringe_complement_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.AharonovBohmPhaseChannel.every_path_readout",
+    "informal_claim": "For every two-path state rho and path POVM M, measuring.",
+    "key_tactic_idioms": [
+      "ext",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Quantifies universally over every POVM instrument M.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend PhaseLaw from finite Fintype distributions."
+}

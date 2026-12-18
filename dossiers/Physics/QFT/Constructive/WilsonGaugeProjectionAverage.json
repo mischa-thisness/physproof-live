@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonGaugeProjectionAverage",
+  "fingerprints": {
+    "decl_sig_sha256": "f715be9c8ce272c9475ab4ac804315eaee32c7fe1da70d5d0e3a9dcecfabdc2e",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Identifies spatial-slice L2 orthogonal gauge projection on finite periodic SU(N) tori.",
+    "formal_envelope": "Covers pure-kernel theorems on complex L2 spatial-slice Hilbert spaces.",
+    "proof_engine": "Pairs Hilbert inner products against gauge-invariant states."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.WilsonGaugeProjectionAverage.not_forall_gaugeProjection_toLp_eq_self"
+    ],
+    "audit_notes": "Pure-kernel proofs use zero custom axioms or sorrys and include."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Ch. IX",
+        "role": "Unitary Hilbert-space representations and Bochner operator integration"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Constructive.WilsonGaugeProjectionAverage",
+        "role": "Bochner Haar representation of spatial-slice L2 gauge projection"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Identifies abstract Mathlib Hilbert orthogonal projection with explicit site-Haar Bochner.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides orthogonal subspace projection and.",
+      "physlib_physlean": "No L2 spatial-slice lattice gauge.",
+      "coq_rocq": "No Hilbert-space lattice Gauss-law Haar.",
+      "isabelle_afp": "No Bochner group-averaging Hilbert projection.",
+      "other_lean": "Unique to PhysProof constructive QFT."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Complex L2 Hilbert space of finite periodic spatial-slice.",
+      "where_idealization_breaks": [
+        "Finite spatial torus only; continuum Gauss-law projection."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In transfer-matrix lattice gauge theory, averaging spatial wavefunctions over local SU(N) site Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "paper_vs_kernel_trap": "Textbooks identify pointwise wavefunction averaging with L2 projection directly, whereas Lean requires strong Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "key_equation_ascii": "gaugeProjection f = integral (gaugeOp g f) d(configMeasure) = toLp(orbitAverage F)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Target vector membership in gauge-invariant subspace",
+      "formal_binder": "(hh : h ∈ gaugeInvariantSubspace N ds L)",
+      "what_breaks_if_dropped": "Against a noninvariant state such as an SU(2) single-link.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.WilsonGaugeProjectionAverage.inner_linkEntry_fluctuation_ne_zero",
+      "witness_module": "PhysProof.Physics.QFT.Constructive.WilsonGaugeProjectionAverage"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.15,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.WilsonGaugeProjectionAverage.gaugeProjection_eq_integral",
+    "informal_claim": "On any finite periodic SU(N) spatial slice, orthogonal L2 projection.",
+    "key_tactic_idioms": [
+      "rw",
+      "exact",
+      "have",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Identifying Hilbert subspace projection with pointwise averaging only.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Restrict the temporal Wilson transfer operator."
+}

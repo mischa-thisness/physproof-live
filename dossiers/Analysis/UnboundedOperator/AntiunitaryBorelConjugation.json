@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.AntiunitaryBorelConjugation",
+  "fingerprints": {
+    "decl_sig_sha256": "280348557672aafc2bbb9be4c44f912ad799761b549fde8a996c16cb9b4bd63a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Lifts antiunitary involution conjugation to Borel spectral measures and links time-reversed unitary groups.",
+    "formal_envelope": "Defines Commutes and conjBorelPVM, proves representsBW_conjBorelPVM, fixes Borel spectral projections on nontrivial.",
+    "proof_engine": "Complex-conjugated off-diagonal Borel integration, bounded-transform uniqueness, and Stone generator differentiation."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel Borel-grade proofs with zero sorrys, zero custom axioms, and scope=none; spectralMeasureB_conjProj_fixed."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Schmudgen2012"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Thm. VIII.7-VIII.8",
+        "role": "Stone theorem and spectral projections of self-adjoint generators"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Schmudgen2012",
+        "ref": "Ch. 4-5",
+        "role": "Borel spectral measure uniqueness and conjugation invariance"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires explicit domain-preservation witnesses in Commutes and a Nontrivial Hilbert-space instance.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Lacks antiunitary Borel PVM conjugation.",
+      "physlib_physlean": "Absent; discrete symmetries lack unbounded.",
+      "coq_rocq": "Absent from MathComp-Analysis",
+      "isabelle_afp": "Absent from Complex_Bounded_Operators",
+      "other_lean": "Unique to PhysProof spectral theory"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Nontrivial complete complex Hilbert spaces with self-adjoint operators and involutive.",
+      "where_idealization_breaks": [
+        "Fermionic Kramers time reversal with Theta^2 = -1"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "When an involutive time-reversal symmetry reverses unitary time evolution, antilinearity cancels the imaginary generator.",
+    "paper_vs_kernel_trap": "Textbooks formally differentiate exponential operators, whereas commutes_generator must conjugate punctured-neighborhood difference quotients at zero.",
+    "key_equation_ascii": "Theta U(t) = U(-t) Theta -> Commutes Theta G.generator & Theta E(S) Theta = E(S)",
+    "glossary_anchors": [
+      "cpt-theorem",
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Time-reversed unitary conjugation",
+      "formal_binder": "(hconj : ∀ (t : ℝ) (v : H), Θ.toFun ((G.U t).toClm v) =",
+      "what_breaks_if_dropped": "Without negating the time parameter t, antilinear conjugation of the imaginary.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.2,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "spectralMeasureB_conjProj_fixed",
+    "informal_claim": "On any nontrivial complex Hilbert space, every Borel spectral projection.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "intro",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Conjugating real symbols without tracking complex conjugation on off-diagonal sesquilinear.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize antiunitary Borel conjugation from involutions with Theta^2 = 1."
+}

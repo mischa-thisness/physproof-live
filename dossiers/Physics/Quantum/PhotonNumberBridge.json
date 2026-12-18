@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.Quantum.PhotonNumberBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "923dc38f7106f85d8430991a8c5e537fc5e68e3c0fe956236aa71ad311a3480d",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Re-exports the vendored openai/math pure-kernel n-mode bosonic Entropy-Photon-Number Inequality and its entropy-closed.",
+    "formal_envelope": "Direct pure-kernel re-export across all n >= 1 modes, transmittance.",
+    "proof_engine": "Forwards the vendored multi-mode bosonic EPNI proof."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel pass-through re-export (scope=whole, 0 custom axioms, 0 sorrys) forwarding."
+  },
+  "literature": {
+    "bib_keys": [
+      "Okamoto2008",
+      "OpenAIMath2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Okamoto2008",
+        "ref": "New J. Phys. 10, 073033 (2008) multi-photon beam-splitt",
+        "role": "Physical bosonic multi-photon beam-splitter mixing and quantum optical information limits"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "Upstream n-mode bosonic EPNI formalization",
+        "role": "Vendored Lean 4 proof of the exact Guha-Erkmen-Shapiro bosonic Entropy-Photon-Number Inequality"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves the full unconditional n-mode bosonic Entropy-Photon-Number Inequality (not merely.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib4 real analysis and.",
+      "physlib_physlean": "Not covered in PhysLean/HepLean.",
+      "coq_rocq": "No infinite-dimensional bosonic Entropy-Photon-Number Inequality.",
+      "isabelle_afp": "No continuous-variable bosonic beam-splitter entropy.",
+      "other_lean": "Re-exports the complete vendored openai/math."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Arbitrary finite-energy n-mode continuous-variable bosonic optical or microwave.",
+      "where_idealization_breaks": [
+        "Kerr chi^(3) optical nonlinearities inside waveguides distort."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Mixing two independent n-mode bosonic beams across a lossless transmittance-eta beam splitter Formalized.",
+    "paper_vs_kernel_trap": "Bosonic EPNI is strictly sharper than the exp(S/n) Quantum Entropy Power Inequality Formalized and typechecked.",
+    "key_equation_ascii": "eta in [0,1] /\\ FiniteEnergy(rhoA, rhoB) => eta * gInv(S(rhoA)/n) + (1 - eta) * gInv(",
+    "glossary_anchors": [
+      "hong-ou-mandel",
+      "assert-pure-kernel",
+      "headline-scope-ledger"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finite mean photon-number energy constraint",
+      "formal_binder": "(hA : FiniteEnergy ρA) (hB : FiniteEnergy ρB)",
+      "what_breaks_if_dropped": "Without FiniteEnergy hypotheses (hρ, hσ in epni_entropy_closed; hA, hB.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Quantum.PhotonNumber.epni_entropy_closed",
+      "witness_module": "PhysProof.Physics.Quantum.PhotonNumberBridge"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.1,
+    "information_weight": 0.45,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Quantum.PhotonNumber.entropy_photon_number_inequality",
+    "informal_claim": "For n >= 1 bosonic modes, transmittance eta in [0.",
+    "key_tactic_idioms": [
+      "exact upstream EPNI forw",
+      "monotone bosonic thermal"
+    ],
+    "anti_goodhart_lesson": "Restricting inputs to Gaussian thermal states would reduce.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive the exact classical capacity of multi-mode phase-insensitive."
+}

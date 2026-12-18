@@ -1,0 +1,128 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Topology.CompactGroup.Defs",
+  "fingerprints": {
+    "decl_sig_sha256": "21a0087d34ef3c8b2561f1d0ab7b87da781dfc2662040d3c3483850f1ea6b392",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure topological group library formalizing the connected center subgroup, semisimple connected compact groups.",
+    "formal_envelope": "Defines centerConnectedComponent, proves totally disconnected normal subgroups of preconnected groups are central.",
+    "proof_engine": "Connected-component preservation under continuous automorphisms and constancy of connected conjugation."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "TopologicalGroup.not_isSemisimpleConnectedCompact_circle",
+      "TopologicalGroup.not_isSemisimpleConnectedCompact_of_nontrivial_comm"
+    ],
+    "audit_notes": "Verified Apache-2.0 PaperLib pure mathematics port with E0 empirical and B0 bridge."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hall2015",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 13, Compact Lie group centers and coverings",
+        "role": "Discrete central normal subgroups and connected center splittings"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "Topology.CompactGroup.Defs",
+        "role": "Apache-2.0 Lean 4 connected center and Birkhoff automorphism group"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Distinguishes centerConnectedComponent in the center subspace topology from the ambient identity component.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Has Subgroup.center and connectedComponentOfOne; lacks.",
+      "physlib_physlean": "Absent",
+      "coq_rocq": "Absent for general topological compact.",
+      "isabelle_afp": "Absent",
+      "other_lean": "Foundational subgroup layer for PaperLib."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact pure-mathematical topological group structure and Birkhoff automorphism quotients.",
+      "where_idealization_breaks": [
+        "Models no Yang-Mills gauge dynamics or 1-form confinement order."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In a connected symmetry group, continuous conjugation orbits inside any totally disconnected normal subgroup.",
+    "paper_vs_kernel_trap": "Informal notes conflate the subspace connected center with central elements inside the ambient identity component.",
+    "key_equation_ascii": "Z(G)_0 <= Z(G) cap G_0,  Z(SU2)_0 = {1} < {1, -1} = Z(SU2) cap SU2_0",
+    "glossary_anchors": [
+      "mathlib4",
+      "grind"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Preconnectedness of ambient topological group",
+      "formal_binder": "[PreconnectedSpace G]",
+      "what_breaks_if_dropped": "Without PreconnectedSpace G, every discrete non-abelian group is normal and totally.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.45,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "le_center_of_normal_of_isTotallyDisconnected",
+    "informal_claim": "Every normal totally disconnected subgroup of a preconnected topological group is contained.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "grind",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Computing connectedComponent in ambient G instead of the subspace topology.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove the compact Levi-Malcev covering decomposition G = (Z(G)_0 x."
+}

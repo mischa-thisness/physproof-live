@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.SU2PolynomialTensorIntertwiners",
+  "fingerprints": {
+    "decl_sig_sha256": "a267680769ae2522bada16b34c5ca850c2b1e1d278ac0aa30e7c372070c063c5",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure-kernel algebra module constructing injective SU2-equivariant polynomial tensor intertwiners from invariant determinants.",
+    "formal_envelope": "Defines biHomogeneous and tensorCoordinates, proves delta_invariant and polarization_natural, and establishes.",
+    "proof_engine": "Finsupp monomial coefficient extraction, bilinear tensor universal properties."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel representation module verified by assert_pure_kernel across all declarations."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hall2015",
+      "BaezHuerta2010",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 4, Sec. 4.6",
+        "role": "Homogeneous polynomial realizations of SU(2) representations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hall2015",
+        "ref": "Sec. 4.6 & App. C",
+        "role": "Two-block bihomogeneous polynomial model for SU(2) tensor products"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces differential polarization operators with algebraic generating-series coefficient extraction.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Extends Mathlib4 Polynomial and TensorProduct.",
+      "physlib_physlean": "PhysLean uses index-tensor spinors rather.",
+      "coq_rocq": "No equivalent bihomogeneous SU(2) determinant-polarization.",
+      "isabelle_afp": "AFP Lie algebra entries lack.",
+      "other_lean": "Concrete matrix-substituted polynomial model rather."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact pure-mathematics algebra over finite-degree bihomogeneous complex polynomials.",
+      "where_idealization_breaks": [
+        "Infinite-dimensional non-compact SL(2,R) unitary series exceed finite."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Algebraic spin-coupling kinematics represents composite spin sectors inside two independent spinor polynomial Formalized and typechecked directly inside.",
+    "paper_vs_kernel_trap": "Pure representation algebra: textbooks equate tensor products with bihomogeneous polynomials, whereas Lean requires Formalized and typechecked directly inside.",
+    "key_equation_ascii": "tensorCoordinates n m (v (x) w) = pair (encode n v) (encode m w); biSubstitute U delt",
+    "glossary_anchors": [
+      "mathlib4",
+      "isdefeq",
+      "omega"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Separate block homogeneity on factors",
+      "formal_binder": "(hp : p ∈ biHomogeneous n m) (hq : q ∈ biHomogeneous a ",
+      "what_breaks_if_dropped": "Without separate inner and outer block homogeneity, mixed-bidegree terms.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.3,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "biDecode_biEncode",
+    "informal_claim": "Encoding a bivariate complex coefficient table into BiHomogeneous polynomials.",
+    "key_tactic_idioms": [
+      "simp and ring coefficien",
+      "omega exponent arithmeti"
+    ],
+    "anti_goodhart_lesson": "Proving tensorCoordinates_tmul on explicit pure tensors prevents vacuous.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend two-block determinant intertwiners to three-block SU(2) Wigner."
+}

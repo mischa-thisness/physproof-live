@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.LinearAlgebra.FreeAlgebra.FormalSeries",
+  "fingerprints": {
+    "decl_sig_sha256": "93756aa72d35d28b7071ecd358d692efbd5e2e11a53247e832ee802b3f88fc8c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure noncommutative algebra module embedding FreeAlgebra into TauCeti WordSeries with degree truncations, formal exp-log.",
+    "formal_envelope": "Embeddings hold over CommSemiring R, FreeAlgebra truncations add Finite X, and formal.",
+    "proof_engine": "Universal FreeAlgebra lifts, finite-support subalgebra equivalences, homogeneous degree projections."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Vendored Apache-2.0 DeepMind PaperLib algebra module with zero sorry declarations, zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. V",
+        "role": "Free associative embeddings and formal Lie-series completions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib FreeAlgebra.FormalSeries",
+        "role": "Direct Lean 4 FreeAlgebra-to-WordSeries embedding and exp/log calculus"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces analytic convergence with vanishing constantCoeff over CommRing Q-algebras so every word.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Bridges Mathlib FreeAlgebra and PowerSeries.",
+      "physlib_physlean": "Supplies formal noncommutative series algebra.",
+      "coq_rocq": "Comparable to Rocq formal noncommutative.",
+      "isabelle_afp": "Extends AFP Formal_Power_Series to noncommutative.",
+      "other_lean": "Couples DeepMind PaperLib directly to."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact formal algebra on noncommutative word series with nilpotent/zero constant.",
+      "where_idealization_breaks": [
+        "Unbounded Hilbert-space operators where formal BCH series diverge outside."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Finite noncommutative polynomials close under multiplication, whereas formal exponentials and logarithms require completing FreeAlgebra.",
+    "paper_vs_kernel_trap": "Paper derivations apply exp directly to FreeAlgebra elements, whereas Lean embeds into WordSeries and requires.",
+    "key_equation_ascii": "range(toWordSeries R X) = {f : WordSeries X R | Finite(support(coeff f))}",
+    "glossary_anchors": [
+      "mathlib4",
+      "grind"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finite word-support condition for FreeAlgebra range mem",
+      "formal_binder": "(hf : (Function.support fun w ↦ coeff w f).Finite)",
+      "what_breaks_if_dropped": "Without finite word support, series like exp of a generator carry.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.15,
+    "computation_weight": 0.6,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "FreeAlgebra.toWordSeries_injective",
+    "informal_claim": "The canonical R-algebra homomorphism toWordSeries from FreeAlgebra R X into TauCeti WordSeries.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "have",
+      "grind"
+    ],
+    "anti_goodhart_lesson": "Check rational degree-2 coefficients of exp(X0)*exp(X1) against exp(X0 + X1).",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Characterize group-like and Lie-primitive word series via the shuffle/concatenation coproduct."
+}

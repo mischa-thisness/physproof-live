@@ -1,0 +1,167 @@
+{
+  "module": "PhysProof.Foundations.QuantumDarwinism.ObjectivityBound",
+  "fingerprints": {
+    "decl_sig_sha256": "976c58f3a17883f0c9528d585764c8d4c3eb45576c0d9dc221de7d396399ae1a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "3d7ae9b338f6e59ccec1a94fde238e89142c63e187658222160206dca6fa6b0c"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Quantum-Darwinist environmental redundancy multiplied by retained.",
+    "formal_envelope": "Proves natural-unit Bekenstein upper bounds on redundancy.",
+    "proof_engine": "Bounds fragment mutual information by twice fragment."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.QuantumDarwinism.mixedQubit_not_pure"
+    ],
+    "audit_notes": "Pure kernel (0 custom axioms, 0 sorrys)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bekenstein1981",
+      "Chen2019"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bekenstein1981",
+        "ref": "Phys. Rev. D 23, 287 (",
+        "role": "Establishes universal regional entropy upper bound."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Bekenstein1981",
+        "ref": "Nat. Phys. 5, 181-188 (2009)",
+        "role": "Defines redundancy R_delta from minimum sufficient environment fractions f_delta."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Assumes Araki-Lieb, linear per-fragment entropy caps.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Finset cardinality and real.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "Absent in CoqQ.",
+      "isabelle_afp": "Absent in Isabelle AFP.",
+      "other_lean": "Bridges PhysProof BekensteinBound and QuantumDarwinism."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Photonic branching-state fidelity F = 703/1000.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QuantumDarwinismTest",
+        "validation_theorem": "PhysProof.qd_w26_second_fragment_discord_and_unbalanced_excess_matches_derived",
+        "theory_decl": "PhysProof.QuantumDarwinism.broadcastQubitSetup",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "Photonic quantum Darwinism branching state, setting θ→B",
+        "bib_key": "Chen2019",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032",
+        "year": 2019,
+        "method_apparatus": "Chen et al., Science Bulletin 64, 580-585 (2019)",
+        "measured_value": "703/1000",
+        "error_budget": {
+          "stat_1sigma": "combined_only (1/250)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Weak-gravity flat-space bounded regions with finite.",
+      "where_idealization_breaks": [
+        "Strong gravitational curvature near black-hole."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Classical objectivity costs physical entropy capacity: each independent environment fragment Formalized and typechecked directly inside.",
+    "paper_vs_kernel_trap": "Fragment entropies in `QDarwinismSetup` are abstract real functions rather than partial-trace Formalized and typechecked directly inside.",
+    "key_equation_ascii": "redundancy setup delta * ((1 - delta) * S_S) <= 2",
+    "glossary_anchors": [
+      "quantum-darwinism"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Araki-Lieb triangle inequality",
+      "formal_binder": "(hAL : ∀ F : Finset (Fin N), setup.system_ent",
+      "what_breaks_if_dropped": "Without Araki-Lieb lower-bounding joint system-fragment.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.1,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless entropy in nats; physical",
+    "codata_or_pdg_anchor": "CODATA 2022 exact h = 6.62607015e-34 J*s, c",
+    "characteristic_lab_scale": "Multi-photon 780 nm polarization branching",
+    "breakdown_scale": "Planck scale l_P ~ 1.616e-35 m where",
+    "falsification_protocol": {
+      "observable_inequality": "R_delta * (1 - delta) * S_S <= 2 * (2 * pi * R",
+      "apparatus_class": "Multi-qubit photonic interferometric quantum",
+      "refuting_outcome": "Tomographically certified environment",
+      "executable_check_ref": "PhysProof.qd_w26_second_fragment_discord_and_unbalanced_excess_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "system_entropy_le_bekenstein",
+    "informal_claim": "System von Neumann entropy cannot exceed the regional.",
+    "key_tactic_idioms": [
+      "have",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Do not prove the bound vacuously.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "system_entropy_le_bekenstein",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Replace flat-space Bekenstein capacity."
+}

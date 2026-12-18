@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.Basic",
+  "fingerprints": {
+    "decl_sig_sha256": "4b9dbc607d81c66cee090feaa7a20c986a0fe540a0d5cb0274c55e796798805b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines densely defined linear operators on complete complex inner product spaces alongside their graphs, closure predicates.",
+    "formal_envelope": "Defines UnboundedOperator, graph, IsClosed, IsClosable, IsCore, IsExtensionOf, restrict, and ofContinuousLinearMap, and proves graph extensionality.",
+    "proof_engine": "Product-space submodule geometry, graph set equality, and topological closure implications."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure Mathlib operator-definition module containing zero sorrys, zero custom axioms, and an explicit assert_no_sorry."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Schmudgen2012"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Ch. VIII.1",
+        "role": "Densely defined unbounded Hilbert operators, graphs, closures, and cores"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Schmudgen2012",
+        "ref": "Ch. 1.1-1.2",
+        "role": "Graph submodule characterization of closedness, closability, and extensions"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Embeds domain density directly inside the UnboundedOperator structure without assuming continuity or closedness, unlike.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has LinearMap and ContinuousLinearMap; lacks.",
+      "physlib_physlean": "Absent; focuses on finite-dimensional symmetries.",
+      "coq_rocq": "Partial bounded operator support; lacks.",
+      "isabelle_afp": "Complex_Bounded_Operators covers bounded maps only",
+      "other_lean": "Absent in PrimeNumberTheoremAnd and FormalConjectures"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Arbitrary complete complex inner product spaces with densely defined linear operator domains.",
+      "where_idealization_breaks": [
+        "Non-densely defined singular form perturbations"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Motivates quantum observables like momentum that map only a dense smooth subspace into the Hilbert space.",
+    "paper_vs_kernel_trap": "Textbooks apply T to arbitrary vectors with informal caveats, whereas Lean types toFun on subtype T.domain requiring.",
+    "key_equation_ascii": "graph(T) = { (x, T x) | x in domain(T) }, S = T <-> graph(S) = graph(T)",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Dense restriction subspace",
+      "formal_binder": "(hS_dense : Dense (S : Set H))",
+      "what_breaks_if_dropped": "Dropping hS_dense prevents UnboundedOperator.restrict from inhabiting the domain_dense field, because submodules.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.25,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "UnboundedOperator",
+    "informal_claim": "Bundles a dense complex submodule of a complete complex inner product space together.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Zero-extending an unbounded map outside its domain to avoid subtype witnesses destroys.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove the Hellinger-Toeplitz theorem showing any symmetric UnboundedOperator with domain top."
+}

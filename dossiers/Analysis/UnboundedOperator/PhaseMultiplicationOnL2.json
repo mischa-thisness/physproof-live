@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.PhaseMultiplicationOnL2",
+  "fingerprints": {
+    "decl_sig_sha256": "9ea8c80b6d98051e0e050247d2a39d768bc357f5ccba3c785645256973284bdd",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves in pure kernel that pointwise oscillatory phase multiplication defines a strongly continuous invertible isometry group.",
+    "formal_envelope": "Holds on complex L2 over any measure space with measurable real frequencies, plus bounded.",
+    "proof_engine": "Dominated convergence on L2 norm squares via uniform pointwise symbol bounds."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Every theorem passes AssertPureKernel with zero sorrys or custom axioms, including unbounded real frequency."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Pazy1983"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. I-II, Ch. VIII.3",
+        "role": "Unitary multiplication groups exp(-i t omega) and Stone theorem in spectral representation."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Pazy1983",
+        "ref": "Ch. 1, Sec. 1.2",
+        "role": "Strong continuity of one-parameter multiplication groups on L2 via dominated convergence."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Generalizes strong multiplier continuity to first countable parameter spaces under global pointwise bounds, without.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib constructs Lp spaces and.",
+      "physlib_physlean": "Not present in PhysLean.",
+      "coq_rocq": "Not formalized in Coquelicot or.",
+      "isabelle_afp": "AFP complex L2 developments do.",
+      "other_lean": "Core concrete unitary-group witness feeding."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Complex L2 spaces over arbitrary measure spaces driven by real-valued measurable frequency.",
+      "where_idealization_breaks": [
+        "Complex frequencies with nonzero imaginary part violate unit modulus and break."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In spectral or momentum space, free wavepackets evolve continuously by rotating each mode phase without altering.",
+    "paper_vs_kernel_trap": "Unbounded real frequencies break uniform operator norm continuity, so strong per vector L2 continuity requires dominated convergence.",
+    "key_equation_ascii": "(phaseL2 omega t f)(x) = exp(i*t*omega(x)) * f(x),  ||phaseL2 omega t f|| = ||f||",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Uniform pointwise modulus bound on the multiplier famil",
+      "formal_binder": "(hM : ∀ t x, ‖φ t x‖ ≤ M)",
+      "what_breaks_if_dropped": "Without a uniform bound M independent of parameter t, square integrable domination fails.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.25,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "continuous_phaseL2_apply",
+    "informal_claim": "For any measurable real frequency function on an arbitrary measure space, pointwise phase multiplication.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "rw",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Proving continuity of t |-> U(t)f for unbounded omega rules out fake.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Identify the infinitesimal generator of phaseL2 with the maximal unbounded multiplication operator."
+}

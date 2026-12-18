@@ -1,0 +1,109 @@
+{
+  "module": "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test",
+  "fingerprints": {
+    "decl_sig_sha256": "a556906e31725bfc7063bc1509cfc1058651c6b71e25b48dee0c77f4db2ddc98",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "27661d5bd9c5b0c42eece71aca34a33c93bd82c300f6bd66eefd206b2b6d8e18"
+  },
+  "coverage_tier": "kernel_only",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "experiment resolves the Rydberg approximation — The 2026.",
+    "formal_envelope": "Checks 47 kernel declarations in Hydrogen2026Test.",
+    "proof_engine": "Verified via Lean 4 kernel (norm_num, have)."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.hydrogen2026_excludes_common_rydberg_scale",
+      "PhysProof.hydrogen2026_excludes_dirac_scale",
+      "PhysProof.hydrogen2026_excludes_radial_model",
+      "PhysProof.hydrogen2026_excludes_real_scale",
+      "PhysProof.hydrogen2026_refutes_dirac_band",
+      "PhysProof.hydrogen2026_refutes_leading_band",
+      "PhysProof.hydrogen_refutes_finite_mass_band"
+    ],
+    "audit_notes": "Deterministic kernel_only harness audit (47 decls, grade=none)."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "Hydrogen2026Test",
+        "role": "Primary repository formalization"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test",
+        "role": "Direct Lean 4 kernel module"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Exact kernel verification harness matching repository specification.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "Distinct PhysProof verification or vendored PDE module.",
+      "physlib_physlean": "Not present in Physlib.",
+      "coq_rocq": "None.",
+      "isabelle_afp": "None.",
+      "other_lean": "In-house PhysProof TCB/Validation."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Compile-time Lean 4.36 kernel verification scope.",
+      "where_idealization_breaks": [
+        "Applies only within declared formal hypothesis regime."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": null,
+  "counterfactuals": [],
+  "unification_pci": {
+    "physics_weight": 0.42,
+    "computation_weight": 0.3,
+    "information_weight": 0.28,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": null,
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "hydrogen_2s_6p_2026",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Keep RootGates parity."
+}

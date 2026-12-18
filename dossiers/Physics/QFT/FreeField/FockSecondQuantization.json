@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FockSecondQuantization",
+  "fingerprints": {
+    "decl_sig_sha256": "075f4e6b54eef1a0eafee11135b36b3a9f4c521bc36430abc5b85c8bfa73b550",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs the functorial bosonic second-quantization operator lifting any one-particle complex linear isometry.",
+    "formal_envelope": "Applies to arbitrary complete complex inner-product spaces, non-surjective linear isometries, completed n-particle.",
+    "proof_engine": "Preserves inner products on finitely supported pure-tensor sums, extends."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel proof with zero sorrys or custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Haag1996"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sec. X.7",
+        "role": "Functorial second quantization Gamma(T) on symmetric Fock space"
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sec. X.7",
+        "role": "Isometric lift of one-particle maps and ladder-operator covariance"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Lifts general non-surjective linear isometries without assuming invertibility, recovering sector maps.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has LinearIsometry and ContinuousLinearMap, without.",
+      "physlib_physlean": "No completed infinite-dimensional bosonic second-quantization.",
+      "coq_rocq": "No completed bosonic Fock second-quantization.",
+      "isabelle_afp": "Lacks functorial second quantization on.",
+      "other_lean": "First Lean 4 formalization of."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact Hilbert-space functoriality theorem for non-interacting bosonic multiparticle kinematics.",
+      "where_idealization_breaks": [
+        "Particle-creating Bogoliubov squeezings do not factorize as second quantization."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Applying an isometric single-particle evolution independently to identical non-interacting bosons preserves total multiparticle norm.",
+    "paper_vs_kernel_trap": "Because pure Fock tensors are linearly dependent, the kernel extends a free Finsupp map.",
+    "key_equation_ascii": "Gamma(S o T) = Gamma(S) o Gamma(T),   <Gamma(T) x, Gamma(T) y> = <x, y>",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "One-particle isometric norm preservation",
+      "formal_binder": "(T : h →ₗᵢ[ℂ] h)",
+      "what_breaks_if_dropped": "Without one-particle isometry, n-particle norms scale exponentially with particle number.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.15,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "secondQuantization_isometry",
+    "informal_claim": "Every one-particle complex linear isometry lifts via secondQuantization to a distance-preserving continuous.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Quarter-turn phase controls verify multiplicative n-particle phase accumulation, catching bug-prone.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend the second-quantization functor to contractive linear maps with operator."
+}

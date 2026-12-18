@@ -1,0 +1,127 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.UnboundedOperator.Multiplication",
+  "fingerprints": {
+    "decl_sig_sha256": "717ecf916227bc9494e23efb487e1a8dc33d1e9fda7b31d03d7dbde0d85588c8",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure mathematical operator theory defining maximal unbounded L2 multiplication and l2 diagonal operators.",
+    "formal_envelope": "Covers AEMeasurable multipliers on Lp 2 over arbitrary measures, sigma-finite self-adjointness characterizations.",
+    "proof_engine": "Norm-cutoff indicators prove domain density; L2 pairing identifies the adjoint."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "MeasureTheory.not_isSelfAdjoint_l2MultOp_I_mul_real",
+      "MeasureTheory.not_isSelfAdjoint_lpDiagonalOp_pair"
+    ],
+    "audit_notes": "Pure mathematical DeepMind PaperLib module under Apache-2.0 with zero custom axioms, zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sec. VIII.3 & X.1",
+        "role": "Classical L2 multiplication operator domain, adjoint, and self-adjointness theory"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Analysis.UnboundedOperator.Multiplication",
+        "role": "Apache-2.0 Lean 4 formalization of unbounded L2 and l2 diagonal multiplication operators"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Drops SigmaFinite for domain density, adjoints, closedness, and sufficiency under AEMeasurable.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Extends LinearPMap and MeasureTheory.Lp beyond.",
+      "physlib_physlean": "Supplies closed unbounded L2 position.",
+      "coq_rocq": "Exceeds Coquelicot and MathComp-Analysis, which.",
+      "isabelle_afp": "Extends beyond bounded CBLinfun operators.",
+      "other_lean": "Vendored Apache-2.0 DeepMind PaperLib module."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Maximal L2 domain of a.e.-measurable complex functions over an arbitrary.",
+      "where_idealization_breaks": [
+        "Dirac delta and singular distributional potentials lie outside point-multiplier."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models quantum position and spectral observables multiplying square-integrable wavefunctions by unbounded real functions Formalized.",
+    "paper_vs_kernel_trap": "Textbooks treat L2 elements pointwise, whereas Lean lifts products through MemLp.toLp using AEMeasurable.mk representatives.",
+    "key_equation_ascii": "(T_phi)^* = T_{conj(phi)}, and IsSelfAdjoint(T_phi) <-> Im(phi) = 0 a.e.",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4",
+      "e-tiers"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Almost-everywhere vanishing imaginary part of multiplie",
+      "formal_binder": "(hreal : ∀ᵐ x ∂μ, (φ x).im = 0)",
+      "what_breaks_if_dropped": "When the multiplier has nonzero imaginary part on positive sigma-finite measure.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.2,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "MeasureTheory.isSelfAdjoint_l2MultOp_of_ae_im_eq_zero",
+    "informal_claim": "For any almost everywhere measurable complex multiplier whose imaginary part vanishes almost.",
+    "key_tactic_idioms": [
+      "sublevel norm-cutoff ind",
+      "almost-everywhere congru"
+    ],
+    "anti_goodhart_lesson": "Unbounded multipliers must carry their exact maximal MemLp subdomain.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect l2MultOp via Fourier unitary equivalence to the Sobolev first-derivative."
+}

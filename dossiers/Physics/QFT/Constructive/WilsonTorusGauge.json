@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonTorusGauge",
+  "fingerprints": {
+    "decl_sig_sha256": "6c0c733c414d711a6045030bde4afdf8a4bc4fe95e0cd7c35dd3a8bf4073527e",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines local SU(N) site gauge actions on periodic torus links and proves plaquette holonomy conjugation, observable.",
+    "formal_envelope": "Gauge invariance and four-edge locality hold for arbitrary N, d, and positive L, paired.",
+    "proof_engine": "Telescopes internal corner gauge factors around oriented plaquette loops and applies matrix."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel formalization with zero sorrys. Covers exact kinematics, locality, and action gauge invariance."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "Balaban1984"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2",
+        "role": "Lattice regularization preserving exact local non-abelian gauge symmetry"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2",
+        "role": "Local SU(N) site gauge transformations and Wilson plaquette action invariance"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Models periodic torus sites as functions Fin d to ZMod L and proves four-edge.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib matrix traces and.",
+      "physlib_physlean": "Focuses on continuum/perturbative structures rather.",
+      "coq_rocq": "No non-abelian Wilson plaquette gauge.",
+      "isabelle_afp": "No SU(N) lattice gauge kinematics.",
+      "other_lean": "Complements continuum gauge kinematics with."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Discrete periodic torus (ZMod L)^d with exact local SU(N) parallel-transport link variables.",
+      "where_idealization_breaks": [
+        "Discrete hypercubic lattice breaks continuous rotational and Lorentz symmetry"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Local lattice gauge transformations rotate colour frames independently at every site while parallel-transport links transform.",
+    "paper_vs_kernel_trap": "Informal proofs cancel corner gauge factors tacitly, whereas Lean requires explicit shift commutativity shiftBy_comm before group.",
+    "key_equation_ascii": "U^g(x,mu) = g(x) U(x,mu) g(x+e_mu)^-1 => S_W(U^g) = S_W(U)",
+    "glossary_anchors": [
+      "lean4",
+      "decide"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive periodic torus side length",
+      "formal_binder": "[NeZero L]",
+      "what_breaks_if_dropped": "At L=0, ZMod 0 is infinite and lacks Fintype, preventing construction.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.15,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "wilsonGibbsAction_siteGauge",
+    "informal_claim": "For any positive periodic side length L, the torus Wilson Gibbs action is invariant.",
+    "key_tactic_idioms": [
+      "decide",
+      "rw",
+      "simp",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Defining gauge invariance abstractly without actual endpoint multiplication on oriented periodic edges.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Lift pointwise site gauge invariance of the Wilson action to measure preservation."
+}

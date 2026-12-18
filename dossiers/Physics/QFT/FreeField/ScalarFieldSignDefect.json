@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect",
+  "fingerprints": {
+    "decl_sig_sha256": "aeb55109a02c318beff07276ccbed05c272d3c6dba92d39a75c65b998112c15f",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that the earlier forward Fourier free scalar axiom bundle contradicts relativistic spectral positivity.",
+    "formal_envelope": "Differentiates one-particle mass-shell time-shift phase orbits in L2 norm against Schwartz smearings.",
+    "proof_engine": "Uses dominated convergence on temperate mass-shell difference quotients and explicit."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.FreeScalarSignDefect.massShellRestrictionFn_not_forwardPhase",
+      "PhysProof.FreeScalarSignDefect.pre_s919_free_scalar_axioms_inconsistent"
+    ],
+    "audit_notes": "Pure-kernel CC0-1.0 metatheoretic audit record verified by AssertPureKernel with zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sec. X.7",
+        "role": "Free Klein-Gordon Fourier conventions, mass-shell L2 norms, and time-translation generators."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "QFT.FreeField.ScalarFieldSignDefect",
+        "role": "Pure-kernel refutation of mismatched Fourier phase signs in pre-constructive free-scalar axiom bundles."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Converts an informal Fourier sign warning into a kernel-checked impossibility theorem using.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has SchwartzMap and dominated convergence.",
+      "physlib_physlean": "Does not verify strong Hilbert-space.",
+      "coq_rocq": "No formalized QFT axiom-inconsistency proof.",
+      "isabelle_afp": "No mass-shell Schwartz QFT sign-consistency.",
+      "other_lean": "Unique to PhysProof epistemic chronicle."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Mathematical consistency audit of Fourier time-shift phase signs for free.",
+      "where_idealization_breaks": [
+        "Euclidean Wick-rotated path integrals replacing oscillatory phases by real."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Flipping one minus sign in the spacetime Fourier transform inverts time-translation phases and drives.",
+    "paper_vs_kernel_trap": "Textbooks switch Fourier sign conventions freely without tracking active time shifts, whereas the kernel exposes.",
+    "key_equation_ascii": "lim_{t -> 0} || ((exp(i * sigma * omega * t) - 1)/t - i * sigma * omega) * G ||_{L2} ",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "assert-pure-kernel",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Time-translation Fourier phase intertwining",
+      "formal_binder": "(hshift : ∀ (t : ℝ) (f : SchwartzSpace4) (p : Euclidean",
+      "what_breaks_if_dropped": "Without intertwining spacetime time shifts with mass-shell phase multiplication, the L2.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.3,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FreeScalarSignDefect.L2_quot_tendsto",
+    "informal_claim": "The mass-shell L2 difference quotient of time-shifted Schwartz test functions converges.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "Dominated convergence on"
+    ],
+    "anti_goodhart_lesson": "Axiomatizing fields without constructing an inhabitant risks hidden contradiction where.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend automated phase-sign and inhabitedness consistency checks to Dirac spinor."
+}

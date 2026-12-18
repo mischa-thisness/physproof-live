@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Analysis.ModularTheory.ModularCovariance",
+  "fingerprints": {
+    "decl_sig_sha256": "887f399dd3b663b1ce8a468721cb413a5d650db4d61e0c7ad0009609e5b1c3aa",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Analysis/ModularRecovery/ModularCovariance.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Proves abstract Tomita-Takesaki covariance: antiunitary conjugation exchanges a von Neumann algebra with its commutant.",
+    "formal_envelope": "Complete complex Hilbert space H with StandardModularData H acting on bounded operators.",
+    "proof_engine": "Spatial identification of normalized Fourier operators on a positive-kernel time."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 OpenAI math BoundedRecovery port proving pure mathematical modular covariance with zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Takesaki1970",
+      "RieffelVanDaele1977"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Takesaki1970",
+        "ref": "Thm. 10.1",
+        "role": "Main theorem of Tomita-Takesaki modular conjugation and automorphism group"
+      },
+      "direct_formalized_source": {
+        "bib_key": "RieffelVanDaele1977",
+        "ref": "Sec. 4, Thm. 4.3",
+        "role": "Bounded-operator Fourier proof of JMJ = M' and modular automorphism invariance"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Establishes modular invariance locally where kernelFourier has positive real part, then extends.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "First full Lean proof of.",
+      "physlib_physlean": "Absent in PhysLean/HepLean.",
+      "coq_rocq": "No machine-checked proof of Tomita-Takesaki.",
+      "isabelle_afp": "Absent in Isabelle AFP.",
+      "other_lean": "Core milestone of the Apache-2.0."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure mathematical von Neumann algebra theory on complex Hilbert spaces.",
+      "where_idealization_breaks": [
+        "Singular states lacking separating vectors fail to induce."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In algebraic quantum theory, antiunitary conjugation maps observables into the commutant while modular flow.",
+    "paper_vs_kernel_trap": "Textbook proofs analytically continue unbounded modular powers, whereas the kernel identifies bounded Fourier operators.",
+    "key_equation_ascii": "jConjugate M = M'  and  (sigma t a in M <-> a in M)",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive Fourier transform window near zero",
+      "formal_binder": "(ht : 0 < (kernelFourier t).re)",
+      "what_breaks_if_dropped": "Without positive real part of kernelFourier t, normalizedFourier loses multiplicativity.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.15,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "modular_covariance_iff",
+    "informal_claim": "For all real t, modular flow sigma t a belongs to M.",
+    "key_tactic_idioms": [
+      "dense subspace continuit",
+      "positive-window spatial ",
+      "Archimedean step iterati"
+    ],
+    "anti_goodhart_lesson": "Proving sigma t a in M only on the small.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Link modular_covariance_iff and jConjugate duality to local Rindler-wedge Haag duality."
+}

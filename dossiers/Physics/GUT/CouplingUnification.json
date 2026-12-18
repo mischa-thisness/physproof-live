@@ -1,0 +1,192 @@
+{
+  "module": "PhysProof.Physics.GUT.CouplingUnification",
+  "fingerprints": {
+    "decl_sig_sha256": "6273a82a57c8703dfb3df4a351a5ea51d25bc3999981edf978f2c336d1107e3f",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "dd5e6b24674fc8e6078b7770af52a4ca3db26bda5b5fe068c2cb3f86bf640375"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes one-loop coupling running, proving the 3/8 GUT Weinberg.",
+    "formal_envelope": "Covers rational beta signs, real inverse coupling.",
+    "proof_engine": "Uses exact rational-real arithmetic via simp."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.mssm_couplings_do_not_unify_exactly",
+      "PhysProof.sm_couplings_do_not_unify"
+    ],
+    "audit_notes": "Pure-kernel real/rational one-loop RG algebra certified."
+  },
+  "literature": {
+    "bib_keys": [
+      "CODATA2022",
+      "PDG2022"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "CODATA2022",
+        "ref": "Fundamental electrowea",
+        "role": "Metrological constant baseline"
+      },
+      "direct_formalized_source": {
+        "bib_key": "CODATA2022",
+        "ref": "SU(5) GUT unification framework",
+        "role": "GUT normalization and sin^2(theta_W)=3/8 limit"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Assumes integrated linear running in log(mu/mu_0).",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Real.log calculus only; no RG.",
+      "physlib_physlean": "Complements SU(5) group scans with.",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Inverse MS-bar SM gauge couplings.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.FundamentalConstantsTest",
+        "validation_theorem": "PhysProof.measuredCouplings_inside_pdg_bands",
+        "theory_decl": "PhysProof.measuredCouplings",
+        "measurement_decl": "PhysProof.alpha1_inv_mz",
+        "citation_key": "doi:10.1093/ptep/ptac097"
+      },
+      {
+        "validation_module": "PhysProof.Validation.FundamentalConstantsTest",
+        "validation_theorem": "PhysProof.measuredCouplings_inside_pdg_bands",
+        "theory_decl": "PhysProof.measuredCouplings",
+        "measurement_decl": "PhysProof.alpha2_inv_mz",
+        "citation_key": "doi:10.1093/ptep/ptac097"
+      },
+      {
+        "validation_module": "PhysProof.Validation.FundamentalConstantsTest",
+        "validation_theorem": "PhysProof.measuredCouplings_inside_pdg_bands",
+        "theory_decl": "PhysProof.measuredCouplings",
+        "measurement_decl": "PhysProof.alpha3_inv_mz",
+        "citation_key": "doi:10.1103/physrevd.110.030001"
+      },
+      {
+        "validation_module": "PhysProof.Validation.FundamentalConstantsTest",
+        "validation_theorem": "PhysProof.fc_w7_weinberg_scheme_and_gut_limit_matches_derived",
+        "theory_decl": "PhysProof.weinbergAngle_at_GUT",
+        "measurement_decl": "PhysProof.alpha1_inv_mz",
+        "citation_key": "doi:10.1093/ptep/ptac097"
+      },
+      {
+        "validation_module": "PhysProof.Validation.FundamentalConstantsTest",
+        "validation_theorem": "PhysProof.fc_w7_weinberg_scheme_and_gut_limit_matches_derived",
+        "theory_decl": "PhysProof.weinbergAngle_running",
+        "measurement_decl": "PhysProof.alpha2_inv_mz",
+        "citation_key": "doi:10.1093/ptep/ptac097"
+      },
+      {
+        "validation_module": "PhysProof.Validation.CrossValidation",
+        "validation_theorem": "PhysProof.xval_s989_sm_gauge_couplings_and_cdf_tension_matches_derived",
+        "theory_decl": "PhysProof.weinbergAngle_running",
+        "measurement_decl": "PhysProof.w_boson_mass_cms",
+        "citation_key": "doi:10.48550/arxiv.2412.13872"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "Inverse U(1) coupling α₁⁻¹(M_Z)",
+        "bib_key": "PDG2022",
+        "citation_key": "doi:10.1093/ptep/ptac097",
+        "year": 2022,
+        "method_apparatus": "derived from PDG 2022 EW parameters (α̂(M_Z), sin²θ̂_W; LEP EWWG data)",
+        "measured_value": "59",
+        "error_budget": {
+          "stat_1sigma": "combined_only (1/50)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "One-loop logarithmic MS-bar running between M_Z =.",
+      "where_idealization_breaks": [
+        "Two-loop and GUT/SUSY threshold corrections."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Quantum vacuum polarization shifts the three inverse gauge couplings linearly with logarithmic Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Popular accounts claim exact one-loop MSSM unification, whereas the kernel disproves exact Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "alpha_i^-1(mu) = alpha_i^-1(mu_0) + (b_i / (2*pi)",
+    "glossary_anchors": [
+      "e-tiers"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positivity of unified inverse coupling",
+      "formal_binder": "(hα : α_inv > 0)",
+      "what_breaks_if_dropped": "When alpha_inv vanishes, Lean real division evaluates.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.15,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless inverse couplings and sin^2",
+    "codata_or_pdg_anchor": "PDG EW Z-pole: alpha_1^-1(M_Z) = 59.00 +",
+    "characteristic_lab_scale": "M_Z = 91.1876 GeV (~1.461e-8 J, LEP/LHC",
+    "breakdown_scale": "Lambda_QCD ~ 0.2 GeV (IR confinement)",
+    "falsification_protocol": {
+      "observable_inequality": "0.231 <= weinbergAngle_running(59.0, 29.57) <=",
+      "apparatus_class": "e+e- Z-pole collider (LEP/SLD/FCC-ee)",
+      "refuting_outcome": "Z-pole MS-bar sin^2(theta_W) outside [0.2310",
+      "executable_check_ref": "PhysProof.measuredCouplings_inside_pdg_bands"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.weinbergAngle_at_GUT",
+    "informal_claim": "Equal positive GUT-normalized U(1) and SU(2) inverse.",
+    "key_tactic_idioms": [
+      "simp",
+      "norm_num"
+    ],
+    "anti_goodhart_lesson": "Proves both near-agreement of MSSM crossing logs.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add coupled two-loop beta matrices and heavy."
+}

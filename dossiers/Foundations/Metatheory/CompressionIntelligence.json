@@ -1,0 +1,128 @@
+{
+  "module": "PhysProof.Foundations.Metatheory.CompressionIntelligence",
+  "fingerprints": {
+    "decl_sig_sha256": "bbeb1ba29ac32296548849e73b4ff90736d17d17a99aed2861ae13e780c76b50",
+    "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
+    "empirical_links_sha256": "3248c26b63cc2892cd2d85428e5f92dc172ef53f73e49e957e75aff051fdc34c"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Compiles seventeen claims from a two-part.",
+    "formal_envelope": "Two finite enum lookup tables (classifyEntropyClaim over 8.",
+    "proof_engine": "Decidable enum filtering via decide paired."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": true,
+    "permanent_e3_ceiling": true,
+    "adversarial_guards": [],
+    "audit_notes": "Carries perm_sorry=True via three guarded."
+  },
+  "literature": {
+    "bib_keys": [
+      "Duda2013",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Duda2013",
+        "ref": "arXiv:1311.2540, Entro",
+        "role": "Shannon expected-surprisal, Kraft code-length."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "arXiv:0812.4360, Compression Progress and Intelligence ",
+        "role": "Algorithmic and Bayesian compression-as-intelligence thesis subjected to formal disposition sorting"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Sorts seventeen prose claims equating compression.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "Imports in-house FinDist Shannon/KL/Kraft proofs.",
+      "physlib_physlean": "No overlap in PhysLean.",
+      "coq_rocq": "Shannon and Kraft inequalities exist.",
+      "isabelle_afp": "Source coding and Kolmogorov complexity.",
+      "other_lean": "First Lean 4 epistemic register-sort."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite enum claim-disposition tables over imported.",
+      "where_idealization_breaks": [
+        "Carries perm_sorry=True in."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure E0 discrete information-theory and metatheoretic ledger with zero physical or neural Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "The audit theorems compression_claims_audit, part2_claims_audit, and series_claims_audit only Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "H(p) <= H(p, q) = H(p) + D_KL(p || q); |provenInH",
+    "glossary_anchors": [
+      "permanent-sorry-registry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Non-singleton distribution space",
+      "formal_binder": "(∃ r₀ : FinDist α, r₀ ≠ p)",
+      "what_breaks_if_dropped": "The hypothesis (exists r0 : FinDist alpha, r0 !=.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.4,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "compression_claims_audit",
+    "informal_claim": "Filtering the 8-element allEntropyClaims enum list.",
+    "key_tactic_idioms": [
+      "decide",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Existentially quantifying an unconstrained predicate.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "EntropyClaim",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Replace existential predicate placeholders."
+}

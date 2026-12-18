@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Targets.Grid.GridThreeBoxBellControls",
+  "fingerprints": {
+    "decl_sig_sha256": "aea93aebf807b592c5598b97b0848f3b5c6ceec2e053c2744fb80ff3171481b2",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs a concrete 3 by 3 qubit four-region partition (F, G, H, K) and two-dimer Bell.",
+    "formal_envelope": "On State 3 2, exhibits three distinct proper boxes Box1, Box2, Box3 missing row.",
+    "proof_engine": "Exact Bell-layer crossing counts from GridBellLayerEntropy and finite-grid decide/norm_num checks."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel non-vacuity control model on State 3 2 (0 sorrys, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "LiebRuskai1973",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LiebRuskai1973",
+        "ref": "Sec. I-II (strong subadditivity and conditional mutual ",
+        "role": "Defines multipartite mutual and conditional mutual information evaluated on the 4-party 3x3."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Targets.Grid.GridThreeBoxBellControls",
+        "role": "3x3 four-region Bell-dimer witness certifying positive entropies under three distinct proper-box constraints"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Fixes L = 3 and q = 2 with an explicit two-dimer bellLayerState.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses decidable Finset geometry on.",
+      "physlib_physlean": "No 2D lattice multipartite mutual-information.",
+      "coq_rocq": "No comparable 3x3 lattice non-vacuity.",
+      "isabelle_afp": "No 2D grid multipartite quantum.",
+      "other_lean": "Complements GridBoxSupportObstruction and baselines GridThreeBoxGHZControls."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact 9-qubit 3 by 3 grid partition (F, G, H, K).",
+      "where_idealization_breaks": [
+        "Disjoint Bell pairs have factorized bipartite structure lacking genuine 4-party cluster."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "On a 3 by 3 qubit board, the outer 5-site L-border F = Box1^c meets every.",
+    "paper_vs_kernel_trap": "Multi-region grid inequalities combining a row-and-column-spanning region F (with F^c = Box1) alongside distinct proper sub-boxes G.",
+    "key_equation_ascii": "S(F) = 2 log 2, S(G) = S(H) = log 2; I(F : G u H) = 4 log 2 > 0",
+    "glossary_anchors": [
+      "gate0-anti-goodhart",
+      "decide"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Vertex disjointness of the two Bell edges",
+      "formal_binder": "(bellEdges_disjoint : [firstBellEdge, secondBellEdge].P",
+      "what_breaks_if_dropped": "If the two Bell edges shared an endpoint, bellEdges_disjoint would fail, preventing construction.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.3,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "threeBoxBell_mutualInformation",
+    "informal_claim": "For the two-dimer Bell state threeBoxBellState on the 3 by 3 qubit partition (F.",
+    "key_tactic_idioms": [
+      "decide",
+      "norm_num",
+      "rw",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Every complex multi-hypothesis theorem family should ship with an explicit concrete witness.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Contrast factorized two-dimer Bell correlations against genuine four-party connected entanglement in GridThreeBoxClusterControls."
+}

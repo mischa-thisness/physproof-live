@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.MetrologyConfidence",
+  "fingerprints": {
+    "decl_sig_sha256": "95c3847ef5fc776b09db9406fab43f337ddb366c1227b81d1e0f51eeaf4a23e0",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Establishes non-asymptotic Chebyshev confidence-set coverage for finite binary trials under bounded calibration error, paired.",
+    "formal_envelope": "Exact finite sums over recursive Boolean sample tuples of length n.",
+    "proof_engine": "Combines exact click-frequency variance p(1-p)/n with Markov-Chebyshev finite-sum domination."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel finite discrete probability verified by assert_pure_kernel with zero custom axioms, zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "NielsenChuang2010",
+      "Okamoto2008"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "NielsenChuang2010",
+        "ref": "Quantum phase estimation statistics",
+        "role": "Finite-trial measurement estimation framing"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Okamoto2008",
+        "ref": "Eq. 1 binary fringe inversion",
+        "role": "Non-injective sinusoidal response curve motivating alias sets"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces asymptotic Fisher-Cramer-Rao Gaussian approximations with exact finite-n Chebyshev coverage under bounded.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "General variance exists; finite recursive.",
+      "physlib_physlean": "Absent in PhysLean",
+      "coq_rocq": "Infotheo has Chebyshev; metrology alias.",
+      "isabelle_afp": "Concentration bounds exist; fringe confidence.",
+      "other_lean": "Absent in other Lean quantum."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite i.i.d. Bernoulli click sequences with calibration error bounded.",
+      "where_idealization_breaks": [
+        "Correlated trial-to-trial drift violates product Bernoulli weights"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Real interferometers yield finitely many detector clicks from an imperfectly calibrated fringe curve Formalized and typechecked.",
+    "paper_vs_kernel_trap": "Experimental papers assume asymptotic Gaussian errors and injective calibration, whereas the kernel widens intervals.",
+    "key_equation_ascii": "|p - q(truth)| <= delta -> P(truth in confidenceSet) >= 1 - 1/(4*n*eps^2)",
+    "glossary_anchors": [
+      "gate0-anti-goodhart",
+      "e-tiers"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Bounded calibration discrepancy",
+      "formal_binder": "(hcal : |p - q truth| ≤ delta)",
+      "what_breaks_if_dropped": "Uncompensated discrepancy between true click rate p and model q(truth) can.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.MetrologyConfidence.wrong_calibration_control",
+      "witness_module": "PhysProof.Physics.Quantum.MetrologyConfidence"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.25,
+    "information_weight": 0.55,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.MetrologyConfidence.calibrated_coverage",
+    "informal_claim": "Across n independent Bernoulli trials satisfying |p-q(truth)| <= delta, the widened confidence.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "apply",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Companion counterexamples copied_bit_confidence_failure and wrong_calibration_control reject vacuous or universal confidence.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Tighten the 1/(4*n*eps^2) Chebyshev tail to a Hoeffding exponential bound."
+}

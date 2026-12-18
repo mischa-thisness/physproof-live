@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastQuantumCriterion",
+  "fingerprints": {
+    "decl_sig_sha256": "84886361b37de150378033f7279744df0681fe618894c79f415104998df71ec3",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Characterizes finite-dimensional fixed-pointer Spectrum Broadcast Structure via exact local pointer readout and vanishing quantum.",
+    "formal_envelope": "Proves inner_cfc_spectral, Umegaki entropy faithfulness, tripartite total-correlation factorization, and quantum_sbs_iff_perfect_readout on finite-dimensional.",
+    "proof_engine": "Reduces functional calculus trace inner products across eigenbases to discrete."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel finite-dimensional verification under CC0-1.0 with zero sorrys and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Zurek2009",
+      "HorodeckiKorbiczHorodecki2015"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Zurek2009",
+        "ref": "Nat. Phys. 5, 181 (2009)",
+        "role": "Introduces Quantum Darwinism and redundant environment pointer records."
+      },
+      "direct_formalized_source": {
+        "bib_key": "HorodeckiKorbiczHorodecki2015",
+        "ref": "Phys. Rev. A 91, 032122",
+        "role": "Defines Spectrum Broadcast Structure via orthogonal conditional records."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts to finite dimensions, fixed classical-quantum pointer blocks, exact three-fragment readout.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Hermitian spectral theorem and functional.",
+      "physlib_physlean": "No Quantum Darwinism or SBS.",
+      "coq_rocq": "CoqQ has density operators and.",
+      "isabelle_afp": "Quantum libraries lack doubly stochastic.",
+      "other_lean": "Extends PhysProof QuantumInfo relative entropy."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional density matrices satisfying kernel domination and exact pointer-record orthogonality.",
+      "where_idealization_breaks": [
+        "Approximate pointer dephasing with nonzero overlap tails requires Fannes-Audenaert."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Objective classical records emerge when conditional environment states for distinct pointer branches are orthogonal.",
+    "paper_vs_kernel_trap": "Textbooks take matrix logarithms on full rank states and treat pointer bases as dynamically emergent.",
+    "key_equation_ascii": "W_ij = |<u_i,v_j>|^2, <A.cfc(f),B.cfc(g)> = sum_{i,j} f(a_i)g(b_j)W_ij",
+    "glossary_anchors": [
+      "quantum-darwinism",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Reference kernel contained in target kernel",
+      "formal_binder": "(h : σ.M.ker ≤ ρ.M.ker)",
+      "what_breaks_if_dropped": "Target support can overlap the reference kernel, breaking spectral absolute continuity.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.1,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "inner_cfc_spectral",
+    "informal_claim": "The Hilbert-Schmidt inner product of functional-calculus Hermitian matrices equals the transformed eigenvalue.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Testing relative entropy only on commuting diagonal matrices misses basis.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend exact zero-entropy product factorization to approximate trace-distance SBS bounds."
+}

@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Foundations.Cognition.AppraisalSurprisal",
+  "fingerprints": {
+    "decl_sig_sha256": "889b7b91442efc4a92ea7c9aaaf17c699620a579cdf0f7f9e25d738abce0aec4",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves elementary discrete probability identities on finite distributions FinDist alpha: point-surprisal expectation equals Shannon.",
+    "formal_envelope": "Pure-kernel identities and inequalities over finite probability distributions FinDist alpha ([Fintype alpha]).",
+    "proof_engine": "Finite sum algebraic simplification, log antitonicity, and Cauchy-Schwarz / AM-GM."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero sorrys on all 7 verified theorems (checked via assert_no_sorry) and standard."
+  },
+  "literature": {
+    "bib_keys": [
+      "Schmidhuber2009",
+      "LairdLebiereRosenbloom2017",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Schmidhuber2009",
+        "ref": "arXiv:0812.4360 (2009), Sec. 2",
+        "role": "Links probabilistic surprisal and belief updates to cognitive novelty and intrinsic valuation."
+      },
+      "direct_formalized_source": {
+        "bib_key": "LairdLebiereRosenbloom2017",
+        "ref": "AI Magazine 38(4), 13-26 (2017)",
+        "role": "Frames probabilistic metadata and valuation signals in Common Model cognitive modules."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Models cognitive expectedness and belief-shift discussions strictly as two standalone discrete-distribution constructs.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides Real.log and BigOperators; FinDist.",
+      "physlib_physlean": "No discrete f-divergence or cognitive.",
+      "coq_rocq": "Infotheo covers discrete Shannon entropy.",
+      "isabelle_afp": "Information theory entries cover discrete.",
+      "other_lean": "Complements PhysProof FinDist CrossEntropyKL subtree."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Normalized discrete probability distributions FinDist alpha over finite outcome spaces.",
+      "where_idealization_breaks": [
+        "Continuous belief densities require Radon-Nikodym derivatives and differential entropy."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "On a finite outcome space, positive outcome probabilities map antitonicly to logarithmic point surprisal.",
+    "paper_vs_kernel_trap": "Cognitive appraisal literature invokes agent goals, causal attribution, belief updating, and affective valence Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "sum_i p(i) * infoContent(p, i) = H(p); 0 <= hellingerSq(p, q) <= 1",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strict positivity of outcome probability",
+      "formal_binder": "(hp : 0 < d.prob i)",
+      "what_breaks_if_dropped": "In Lean/Mathlib, Real.log 0 = 0 by totalized definition, so weakening.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.05,
+    "computation_weight": 0.25,
+    "information_weight": 0.7,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Cognition.hellingerSq_mem_Icc",
+    "informal_claim": "For any finite type alpha and any two finite probability distributions p.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "simp",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Requiring 0 < d.prob i in appraisal_antitone avoids exploiting Mathlib's.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "expected_appraisal_eq_entropy",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Prove two-sided Pinsker and Hellinger-KL inequalities linking hellingerSq to CrossEntropyKL."
+}

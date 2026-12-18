@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Foundations.Complexity.CookLevin.UnaryLoops",
+  "fingerprints": {
+    "decl_sig_sha256": "826cc793bfbcf4d34f10c2eb7da31156246efdda6a580f182262d8ebd22d4497",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Computability/DirectedFeedback/Machines/MachineSubdivisionRows.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure computational TM2 control-flow formalization without physical dynamics verifying unary counter-guard dispatch, counted-loop trace.",
+    "formal_envelope": "Proves guardStep_succ, guardStep_zero, loopTrace, loopTrace_framed, countdownTrace, and loopInTime bounding total loop steps.",
+    "proof_engine": "Inducts on loop counter n composing BodyTraces via rw."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical TM2 counted-loop trace proof adapted from openai/math (Apache-2.0) with zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Minsky1961",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Minsky1961",
+        "ref": "Sec. 2",
+        "role": "Counter-controlled loop iteration on multi-stack automata"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CookLevin.UnaryLoops",
+        "role": "Counted unary TM2 loop-guard and trace composition theorems"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Separates reusable 1-step unary guard-pop dispatch from body-specific execution via an explicit.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Adds structured counted-loop trace composition.",
+      "physlib_physlean": "No Turing loop-control formalization",
+      "coq_rocq": "Parallels Coq Undecidability Library While.",
+      "isabelle_afp": "Parallels Isabelle AFP Cook_Levin bounded.",
+      "other_lean": "Drives outer tally iteration in."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact bounded-iteration TM2 control-flow semantics over false-delimited unary counter stacks.",
+      "where_idealization_breaks": [
+        "Unary loop counters require linear stack space proportional."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "An abstract multi-stack TM2 counter tape stores n true tallies followed by a false.",
+    "paper_vs_kernel_trap": "Pure discrete TM2 control-flow without physical dynamics: loopTrace composes caller-supplied BodyTraces rather than verifying.",
+    "key_equation_ascii": "totalSteps(n + 1) = 1 + bodySteps(n) + totalSteps(n);  totalSteps(0) = 1",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "constructivity"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Program instruction binding at loop guard label",
+      "formal_binder": "(atGuard : program guardLabel = guard counter bodyLabel",
+      "what_breaks_if_dropped": "Without atGuard : program guardLabel = guard counter bodyLabel exitLabel, program.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.85,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.CookLevin.Machines.MachineCountedLoop.loopInTime",
+    "informal_claim": "Given a TM2 program whose guardLabel holds the unary counter guard.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "exact",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Requiring an explicit BodyTraces bundle prevents circularly assuming termination.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add nested double-loop step-bound combinators for direct 2D tableau grid."
+}

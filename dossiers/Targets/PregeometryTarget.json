@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Targets.PregeometryTarget",
+  "fingerprints": {
+    "decl_sig_sha256": "431a358acd8ea2fa04bde7bd67f03535fefd447b03f243491d98de5af09be3dd",
+    "axiom_closure_sha256": "7ba00ed8252c853f0663f1cffa09e5f746f4cac53a4d5f88c93f3eed3871f1d9",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Umbrella pregeometry target module contrasting six opaque placeholder-axiom conjectures and six degenerate.",
+    "formal_envelope": "Declares six opaque Prop targets discharged by custom .placeholder axioms.",
+    "proof_engine": "Cross-module witness conjunctions via refine, ring, intro."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "0 sorry, 6 custom placeholder axioms (PregeometryThesisHolds.placeholder, BitsToGeometryHolds.placeholder, GeometryToGravityHolds.placeholder, GravityToMatterHolds.placeholder."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wheeler1990",
+      "Surya2019"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wheeler1990",
+        "ref": "p. 5 (Information, Physics, Quantum)",
+        "role": "Original it-from-bit pregeometry manifesto"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Wheeler1990",
+        "ref": "Sec. 1-3 (It from Bit)",
+        "role": "Three-stage emergence thesis from binary information to geometry, gravity, and matter"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Leaves Wheeler's full continuum emergence conjectures as six uninterpreted opaque.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Elementary finite arithmetic and propositional.",
+      "physlib_physlean": "No multi-approach pregeometry synthesis in.",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Umbrella architectural synthesis of discrete pregeometric kinematic witnesses.",
+      "where_idealization_breaks": [
+        "Emergence of Standard Model chiral gauge matter."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Wheeler's it-from-bit program proposes a three-stage emergence from discrete information to spacetime Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Three distinct traps coexist here: first, the six headline theorems (pregeometry_thesis, bits_to_geometry, geometry_to_gravity Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "Bits -> Geometry (CausalSet / TensorNetwork) -> Gravity (BD / Regge / CDT) -> Matter ",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "custom-axiom",
+      "headline-scope-ledger"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Custom placeholder axiom for overarching pregeometry th",
+      "formal_binder": "(PregeometryThesisHolds.placeholder : PregeometryThesis",
+      "what_breaks_if_dropped": "Removing the six custom .placeholder axioms makes pregeometry_thesis, bits_to_geometry.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.2,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.PregeometryTarget.bits_to_geometry_unconditional",
+    "informal_claim": "Every CausalSet C admits a FaithfulEmbedding into a LorentzianManifold record.",
+    "key_tactic_idioms": [
+      "refine",
+      "ring",
+      "intro",
+      "decide"
+    ],
+    "anti_goodhart_lesson": "Never present opaque placeholder targets (pregeometry_thesis, bits_to_geometry).",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Replace BitsToGeometryHolds.placeholder with a concrete pure-kernel specification bundling."
+}

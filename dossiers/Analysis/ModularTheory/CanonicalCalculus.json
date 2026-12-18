@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Analysis.ModularTheory.CanonicalCalculus",
+  "fingerprints": {
+    "decl_sig_sha256": "788f278b5686ca03683bd313d8b510b8a1cb28e7160afd8cb7b41d7798fa8093",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Analysis/ModularRecovery/CanonicalCalculus.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Constructs the unit-interval continuous functional calculus and nondegenerate real-line logarithmic star-algebra functional calculus.",
+    "formal_envelope": "Abstract CyclicSeparatingData positive contractions A with dense-range weight operator K = A(1-A).",
+    "proof_engine": "Continuous star-algebra functional calculus composed with weighted logit pullbacks removing."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 upstream-adapted operator-algebra module using Mathlib continuous functional calculus with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "Takesaki1970",
+      "RieffelVanDaele1977"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Takesaki1970",
+        "ref": "Ch. 3-4, Modular Operator",
+        "role": "Tomita-Takesaki modular operator and modular automorphism functional calculus"
+      },
+      "direct_formalized_source": {
+        "bib_key": "RieffelVanDaele1977",
+        "ref": "Sec. 3-4",
+        "role": "Bounded operator functional calculus on [0,1] replacing unbounded modular powers via logit."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces unbounded spectral calculus of (1-A)/A with damped unit-interval continuous functional calculus.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Has continuous functional calculus for.",
+      "physlib_physlean": "Not formalized",
+      "coq_rocq": "No Tomita-Takesaki modular functional calculus",
+      "isabelle_afp": "Bounded operators formalized; Tomita-Takesaki modular.",
+      "other_lean": "First Lean 4 bounded-operator Tomita-Takesaki."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Valid on any complete complex Hilbert space equipped.",
+      "where_idealization_breaks": [
+        "Non-separating states introduce nontrivial kernel projections at endpoints 0."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Logit rescaling maps the open unit-interval spectrum of A onto real modular frequencies Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Monographs invoke unbounded Borel spectral measures immediately, whereas Lean damps logit pullbacks by r(1-r).",
+    "key_equation_ascii": "weightedPullback(f)(r) = r * (1 - r) * f(log(r / (1 - r)))",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Interior point exclusion for unweighted logit",
+      "formal_binder": "(h0 : r ≠ 0)",
+      "what_breaks_if_dropped": "At zero, unweighted intervalLogit suffers a logarithmic singularity where Lean junk.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.2,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.ModularTheory.BoundedRecovery.CyclicSeparatingData.logCalculus_nondegenerate",
+    "informal_claim": "Images of vectors under the logarithmic functional calculus of compactly supported bounded.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Proving nondegeneracy from injectivity of K = A(1-A) prevents collapsing.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Lift the nondegenerate weighted logarithmic calculus to the strongly continuous."
+}

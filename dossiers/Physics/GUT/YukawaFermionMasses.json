@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.GUT.YukawaFermionMasses",
+  "fingerprints": {
+    "decl_sig_sha256": "4bf46f295a52c181a71ec92235b7715f94adf50ccaf2e65e0e80f8f2cc7ddf50",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes Higgs doublet charge conjugation, SU(2)xU(1) invariance of up-type and down-type Yukawa terms, unitary-gauge.",
+    "formal_envelope": "Covers single-generation complex two-vector Yukawa algebra and rational mass-ratio bounds without Grassmann.",
+    "proof_engine": "Proves symplectic SU(2) equivariance and hypercharge cancellation by componentwise complex."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel tree-level complex two-vector Yukawa invariance and rational fermion mass-hierarchy inequalities, omitting."
+  },
+  "literature": {
+    "bib_keys": [
+      "CODATA2022",
+      "PhysLean2024"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "CODATA2022",
+        "ref": "Table XXXIII, Lepton and electroweak constants",
+        "role": "Reference mass scales motivating certified fermion Yukawa hierarchy inequalities"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysLean2024",
+        "ref": "Sec. 3.2, Higgs and Yukawa sector",
+        "role": "Direct Lean 4 vector representation of Higgs doublets and gauge-invariant Yukawa terms"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces anticommuting chiral Dirac spinor fields with commuting complex doublets and singlets.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses complex Fin 2 vectors.",
+      "physlib_physlean": "Complements PhysLean Higgs doublet definitions.",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Tree-level classical SU(2)xU(1) doublet-singlet complex inner products and unitary-gauge mass.",
+      "where_idealization_breaks": [
+        "Commuting complex numbers omit chiral Dirac spinor Lorentz structure."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "One complex Higgs doublet generates down-type fermion masses directly and up-type masses through its.",
+    "paper_vs_kernel_trap": "Textbooks contract anticommuting chiral Dirac spinor fields, whereas the kernel models fermion doublets and singlets.",
+    "key_equation_ascii": "Phi_c = (Phi_1*, -Phi_0*), Y(Phi_c) = -Y(Phi), m_f = y_f * v / sqrt(2)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "SU(2) symplectic determinant-1 relation on U",
+      "formal_binder": "(hU : IsSU2Symplectic U)",
+      "what_breaks_if_dropped": "Without IsSU2Symplectic, chargeConjDoublet no longer commutes with su2Action, because non-unit-determinant U(2).",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.2,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.YukawaFermionMasses.chargeConjDoublet_su2Action",
+    "informal_claim": "For any 2x2 complex matrix U satisfying IsSU2Symplectic, Higgs doublet charge conjugation.",
+    "key_tactic_idioms": [
+      "norm_num",
+      "have",
+      "simp",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "Checking mass generation only in unitary gauge hides hypercharge phase.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend diagonal single-generation Yukawa scalars to 3x3 complex biunitary SVD."
+}

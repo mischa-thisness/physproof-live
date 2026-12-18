@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.QuantumSpinKMS.Defs",
+  "fingerprints": {
+    "decl_sig_sha256": "d935299acf4dd9f9ffc382f670a4393f4a9fb6f17a5e5f5e52730818ac093ed5",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2025",
+      "commit": "dbf4993261a477ad5c76c1189d1617b5ef27e5e4",
+      "source_path": "arXiv:2508.15907 (Adhikari et al.) (see PhysProof/ThirdParty/DeepMind/QuantumSpinKMS/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Defines finite-volume Z^D quantum spin *-algebras, finite-range Hamiltonians, partition functions, Gibbs expectations.",
+    "formal_envelope": "Constructs LocalAlg, single-site *-isomorphisms siteOp, onSiteTerm, H0, interior range-R interaction.",
+    "proof_engine": "Star-algebra equivalence submatrix transport, Finset disjoint-union additivity rewrites."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 vendored DeepMind formal-papers specification and base-algebra module (Papers.arxiv_2508_15907, 73."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. I & V local lattice spin *-algebras and finite-volu",
+        "role": "Foundational algebraic quantum statistical mechanics framework for net inclusions of finite-region spin."
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "Papers.arxiv_2508_15907 (QuantumSpinKMS.Defs)",
+        "role": "Defines LocalAlg, siteOp, H0, V, H, Z0, Z, IsGappedOnSite, and IsRelFormBounded."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "IsGappedOnSite normalizes each on-site Hamiltonian h(x) to ground energy 0.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Builds on Mathlib4 StarAlgEquiv, Matrix.PosSemidef.",
+      "physlib_physlean": "Not present in PhysLean/HepLean.",
+      "coq_rocq": "No formalization of Z^D finite-range.",
+      "isabelle_afp": "Absent from Isabelle AFP.",
+      "other_lean": "Foundational algebra and hypothesis layer."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-volume regions Lambda subset Z^D of q-dimensional quantum.",
+      "where_idealization_breaks": [
+        "Heisenberg or Kitaev spin liquids with zero."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Each finite lattice region Lambda in Z^D carries a q-level tensor-product matrix Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "paper_vs_kernel_trap": "This module establishes only finite-volume algebras, Hamiltonians, Gibbs expectations, and quadratic-form inclusion lemmas Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "key_equation_ascii": "H(Lambda) = H0(Lambda) + V(Lambda),  Z(Lambda) = Tr(exp(-beta * H(Lambda))),  IsGappe",
+    "glossary_anchors": [
+      "import-graph",
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Uniform on-site spectral gap IsGappedOnSite",
+      "formal_binder": "IsGappedOnSite (h x) (positive spectral gap of unpertur",
+      "what_breaks_if_dropped": "If h(x) = 0, H0 h (latticeBall R x).",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.2,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "Papers.arxiv_2508_15907.LocalAlg",
+    "informal_claim": "Defines finite-volume Z^D quantum spin matrix *-algebras LocalAlg, single-site *-isomorphisms.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "exact",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Formalizing weak perturbation solely via small operator norm.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Bridge Papers.arxiv_2508_15907.LocalAlg on finite rectangles of Z^2."
+}

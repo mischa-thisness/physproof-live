@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Wheeler.Architecture",
+  "fingerprints": {
+    "decl_sig_sha256": "c0a770b7fb94e1a749dee4dbdec6b5c1adfa413fff4c31462d5f67fcc0047e68",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Encodes elementary discrete-iteration and finite product-space wrappers motivated by Wheeler's computer-architecture metaphors.",
+    "formal_envelope": "Pure-kernel Mathlib wrappers over Function.iterate, Fintype.card_fun, Fintype.card_pi, and Function.update_comm.",
+    "proof_engine": "Proves serialRun_add and parallelRun_iterate by induction, product cardinalities."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel verified (7 theorems via assert_pure_kernel plus rfl lemma ofParallel_globalStep)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wheeler1990",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wheeler1990",
+        "ref": "Sec. 1–2",
+        "role": "Universe-as-computer architectural metaphors (serial, parallel, network)"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Wheeler.Architecture",
+        "role": "Serial, parallel, and decoupled-network formalization of Wheeler metaphors 1–6 and 13"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Reduces Wheeler's prose computer-architecture metaphors (1-7 and 13) to elementary.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Thin interpretive wrapper around Mathlib.",
+      "physlib_physlean": "No Wheeler computer-metaphor modules.",
+      "coq_rocq": "Elementary Function.iterate and finite product.",
+      "isabelle_afp": "Elementary iteration and product-space lemmas.",
+      "other_lean": "Summarized in PhysProof.Wheeler.Catalogue and reused."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact discrete function-iteration and finite product-cardinality identities.",
+      "where_idealization_breaks": [
+        "Strictly decoupled LocalUpdates omit causal neighbor interactions."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure discrete combinatorics without physical dynamics: n independent finite registers have product Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "paper_vs_kernel_trap": "Despite the graph-flavored structure NetworkMachine (with field adj : iota -> iota -> Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "key_equation_ascii": "M.LocalUpdates -> i != j -> M.asyncStep i (M.asyncStep j s) = M.asyncStep j (M.asyncS",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "headline-scope-ledger",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Site-decoupled update independence",
+      "formal_binder": "(hM : M.LocalUpdates)",
+      "what_breaks_if_dropped": "Without hM : M.LocalUpdates, M.update i can depend.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.65,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "NetworkMachine.asyncStep_comm",
+    "informal_claim": "For any NetworkMachine M satisfying M.LocalUpdates (each site's update depends.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "have",
+      "decide"
+    ],
+    "anti_goodhart_lesson": "Inspect predicate definitions behind physics-flavored names: NetworkMachine.LocalUpdates enforces.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize LocalUpdates to graph-distance disjoint neighborhoods so spacelike-separated."
+}

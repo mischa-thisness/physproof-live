@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Foundations.Cognition.A2Constraint",
+  "fingerprints": {
+    "decl_sig_sha256": "e4d32075d4ddb55499477c238a701a6e2c39c19e2ec87e76160b4e78df17b5fd",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Wraps an assumed algebraic Landauer power-rate inequality on three-field real records and Heine-Borel compact.",
+    "formal_envelope": "Two-predicate wrapper ADLConstraint over unconstrained real triples MeteredAgentState (power_W, temp_K, eraseRate).",
+    "proof_engine": "Nonlinear real arithmetic (nlinarith) over rational ln 2 brackets."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero sorrys on all 10 module declarations (verified via assert_no_sorry) and standard."
+  },
+  "literature": {
+    "bib_keys": [
+      "LairdLebiereRosenbloom2017",
+      "CODATA2022"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LairdLebiereRosenbloom2017",
+        "ref": "AI Magazine 38(4), 13-26 (2017)",
+        "role": "Defines the Common Model architectural specification framework augmented here with thermodynamic guards."
+      },
+      "direct_formalized_source": {
+        "bib_key": "CODATA2022",
+        "ref": "Rev. Mod. Phys. 97, 025002 (2025), exact k_B",
+        "role": "Provides exact rational factor 1380649/10^29 inside the metered ADL Landauer guard."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces CogArch-ADL grammar parsing with a minimal two-field Lean Prop record (guard.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Supplies PseudoMetricSpace compactness and nlinarith.",
+      "physlib_physlean": "No cognitive or biophysical architecture.",
+      "coq_rocq": "No cognitive architecture thermodynamic constraint.",
+      "isabelle_afp": "No Common Model / Landauer.",
+      "other_lean": "Unique to PhysProof Foundations.Cognition subtree."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Macroscopic steady-state cognitive substrates at positive Kelvin temperature T.",
+      "where_idealization_breaks": [
+        "Biological cortex operates ~8-10 orders of magnitude above bare."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Under an assumed Landauer dissipation floor per bit erased at exact CODATA Boltzmann constant.",
+    "paper_vs_kernel_trap": "Two traps matter: first, ADLConstraint State is merely a pair of predicates (guard, assert_ .",
+    "key_equation_ascii": "eraseRate <= power_W / (kB * temp_K * l) < 6.8e21 ops/s at 20 W, 310 K",
+    "glossary_anchors": [
+      "landauer-principle",
+      "linarith"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strict positivity of temperature and log-2 bracket",
+      "formal_binder": "(hT : 0 < T) (hl : 0 < l)",
+      "what_breaks_if_dropped": "If T = 0 or l = 0, the denominator (1380649.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.35,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Cognition.a2LandauerAt_entailed_by_physics",
+    "informal_claim": "For any real power P, positive temperature T > 0, positive log-2.",
+    "key_tactic_idioms": [
+      "rw",
+      "obtain",
+      "have",
+      "nlinarith"
+    ],
+    "anti_goodhart_lesson": "Guarding state power and temperature bounds explicitly inside ADLConstraint.guard prevents.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "ADLConstraint",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Connect MeteredAgentState erasure ceilings to modular architectural overhead multipliers."
+}

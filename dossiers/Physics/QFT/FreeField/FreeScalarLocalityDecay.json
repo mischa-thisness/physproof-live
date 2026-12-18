@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityDecay",
+  "fingerprints": {
+    "decl_sig_sha256": "697d8213e77cf8fe1a054ed010c32eee4f24e93d434cf865cd8988f319ba0605",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves explicit operator-norm exponential decay of connected free-scalar vacuum correlations as a function of coordinate-time causal.",
+    "formal_envelope": "Requires positive scalar mass m, positive collar radius r, bounded regionAlgebra operators, and time-shifted.",
+    "proof_engine": "Composes real-axis analytic gluing across (-r, r) with cut-plane conformal strip decay."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Kernel-pure CC0-1.0 proof with zero sorrys and zero axioms; instantiates explicit operator-norm decay."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "HastingsKoma2006"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. II.5.2",
+        "role": "Fredenhagen-Araki-Haag exponential clustering in massive local nets"
+      },
+      "direct_formalized_source": {
+        "bib_key": "HastingsKoma2006",
+        "ref": "Sec. 2",
+        "role": "Operator-norm correlation decay from spectral gap and complex-time analyticity"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Assumes an explicit coordinate-time causal collar on the free scalar net to prove.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses C*-subalgebra norms and complex.",
+      "physlib_physlean": "No Haag-Kastler operator-norm clustering theorems.",
+      "coq_rocq": "None known for quantitative QFT.",
+      "isabelle_afp": "None known for C*-algebraic vacuum.",
+      "other_lean": "Unique constant-explicit AQFT correlation decay."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Free massive scalar vacuum net (m > 0) on flat 4D Minkowski.",
+      "where_idealization_breaks": [
+        "Massless fields m -> 0 where Compton decay scale 1/m diverges"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Positive scalar mass opens a spectral energy gap while microcausal commutativity across a real time window.",
+    "paper_vs_kernel_trap": "Literature bounds often hide prefactors or use unbounded smeared fields, whereas Lean bounds operator norms explicitly.",
+    "key_equation_ascii": "|<A B>_0 - <A>_0 <B>_0| <= exp(-2 * pi * m * r) * ||A|| * ||B||",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly positive time-collar radius",
+      "formal_binder": "(hr : 0 < r)",
+      "what_breaks_if_dropped": "When collar radius r is nonpositive, the open real gluing interval becomes empty.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "vacuum_covariance_le_norms",
+    "informal_claim": "Under a radius r causal time collar, connected vacuum covariance is at most operator.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "norm_num",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "The local_pair_decay_control witness exhibits zero-mean box operators with strictly positive self-correlation, ruling.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Apply collar-radius exponential decay to cross-time-bounded shapes and Poincare-transformed bounded boxes."
+}

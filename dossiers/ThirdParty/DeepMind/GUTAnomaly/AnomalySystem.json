@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.GUTAnomaly.AnomalySystem",
+  "fingerprints": {
+    "decl_sig_sha256": "f1b63338ac998e660712110c397c12c84a6fa4cb3d97500e88214c080afc0b7b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2022",
+      "commit": "f1da17ed750fed9c44eb42691a62e7c37c955608",
+      "source_path": "arXiv:2205.03428 (Podo & Revello) (see PhysProof/ThirdParty/DeepMind/GUTAnomaly/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "This module formalizes algebraic gauge and gravitational anomaly-cancellation equations for chiral G x U(1).",
+    "formal_envelope": "The formalization covers finite-dimensional matrix Lie-algebra representations and integer Podo-Revello Section 2.",
+    "proof_engine": "Skew-Hermitian block-matrix trace identities, conjugate-representation cubic-trace cancellation, and extensional matrix."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "This vendored Apache-2.0 DeepMind module has zero sorrys or custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "GeorgiGlashow1974",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GeorgiGlashow1974",
+        "ref": "Chiral GUT anomaly freedom",
+        "role": "Foundational chiral multiplet gauge anomaly cancellation paradigm"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "arXiv:2205.03428 Sec. 2 AnomalySystem",
+        "role": "Vendored Lean 4 formalization of G x U(1) x G_SM anomaly cancellation"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Grounds Podo-Revello integer Diophantine anomaly equations directly in skew-Hermitian Lie-algebra homomorphisms.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Builds on Mathlib LieAlgebra and.",
+      "physlib_physlean": "Complements PhysLean U(1)/SM charge polynomials.",
+      "coq_rocq": "No chiral GUT Dynkin-index anomaly.",
+      "isabelle_afp": "Absent from Isabelle AFP.",
+      "other_lean": "Instantiated by ConcreteReps for explicit."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact algebraic consistency system for finite-dimensional unitary representations of G.",
+      "where_idealization_breaks": [
+        "Captures perturbative local triangle anomalies only, omitting global Witten."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Consistent chiral gauge theories require one-loop triangle anomalies to vanish, reducing local gauge consistency.",
+    "paper_vs_kernel_trap": "Physics papers derive anomalies from one-loop fermion triangle integrals, whereas the kernel formalizes algebraic trace.",
+    "key_equation_ascii": "Tr(conjRep(rho)(x)^3) = -Tr(rho(x)^3); sum_i T(R_i)*q_i = 0",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Skew-Hermitian unitary Lie algebra membership",
+      "formal_binder": "(hA : A ∈ u V)",
+      "what_breaks_if_dropped": "Without membership in u V, general complex matrices fail skew-Hermitian antisymmetry.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.2,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "conj_mem_u",
+    "informal_claim": "Entrywise complex conjugation preserves membership in the skew-Hermitian unitary Lie algebra u(V).",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "have",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Deriving integer anomaly equations from genuine unitary matrix representations prevents.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Couple local perturbative IsGaugeAnomalyFree predicates with mod-2 Witten SU(2) global."
+}

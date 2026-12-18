@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Combinatorics.SimpleGraph.ConnectedSubsets",
+  "fingerprints": {
+    "decl_sig_sha256": "014add9be8e042671d2f76fe679d22fb3a8918205d7dcbe5881b2339308e67e2",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure graph-combinatorics module bounding the number of rooted connected induced vertex subsets in finite.",
+    "formal_envelope": "Establishes combinatorial binomial and strict exponential upper bounds on rooted connected induced.",
+    "proof_engine": "Constructs an injective breadth-first-search child-subset encoder and decoder reducing connected."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Vendored Apache-2.0 PaperLib graph combinatorics module with zero sorry, zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hastings2007",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hastings2007",
+        "ref": "Sec. II-III",
+        "role": "Cluster counting on bounded-degree quantum lattice graphs"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Combinatorics.SimpleGraph.ConnectedSubsets",
+        "role": "Lean 4 BFS injection and (e*d)^w connected-subset bound"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts public cluster bounds to finite vertex types with uniform degree bound.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Adds rooted connected induced-subset enumeration.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "Graph libraries cover trees and.",
+      "isabelle_afp": "AFP graph entries lack BFS-encoded.",
+      "other_lean": "Vendored DeepMind PaperLib in Lean."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for arbitrary SimpleGraph instances whose neighbor lists satisfy.",
+      "where_idealization_breaks": [
+        "Power-law long-range dipolar or Coulomb couplings violate strict finite-degree."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Motivates downstream spin-lattice cluster expansions and locality bounds by controlling exponential growth of connected.",
+    "paper_vs_kernel_trap": "One-line lattice-animal heuristics hide an explicit injective breadth-first encoding into fixed child slots and fail.",
+    "key_equation_ascii": "#{W ni u : |W| = w, G[W] connected} <= C(d*w, w-1) < (exp(1) * d)^w",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4",
+      "constructivity"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Uniform vertex degree bound",
+      "formal_binder": "(hL_len : ∀ x, (L x).length ≤ d)",
+      "what_breaks_if_dropped": "Dropping the uniform vertex degree bound lets larger star graphs admit.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.5,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "SimpleGraph.card_filter_connected_induce_lt_exp_mul_pow",
+    "informal_claim": "In any finite graph with positive degree bound d, fewer than (e*d)^w.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Includes concrete 4-cycle enumeration ncard_setOf_connected_induce_cycleGraph_four_two to rule out vacuous connectedness.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Couple rooted connected-subset bounds to convergent cluster-expansion series for gapped."
+}

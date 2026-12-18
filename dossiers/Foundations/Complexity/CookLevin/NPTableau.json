@@ -1,0 +1,138 @@
+{
+  "module": "PhysProof.Foundations.Complexity.CookLevin.NPTableau",
+  "fingerprints": {
+    "decl_sig_sha256": "1cf913be7b1197aa0492b3f1f67e79ff2f2c33eaa19bb4f056b9c344bdb4df14",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Computability/DirectedFeedback/CookLevin/NPTableau.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Reduces polynomial-time multi-stack NPVerifier acceptance to satisfiability of an Atom-alphabet LocalCSP computation tableau (NPTableau.tests_satisfiable_iff).",
+    "formal_envelope": "Formalizes Option-padded infinite stacks (Words), statement causal cones (InCone, AgreeCone), bounded-capacity Window.",
+    "proof_engine": "Causal-cone locality induction on TM2.Stmt paired with FiniteCodec bijection."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 upstream port from OpenAI math (CookLevin/NPTableau.lean, commit adc7f124); pure computational complexity."
+  },
+  "literature": {
+    "bib_keys": [
+      "Cook1971",
+      "Minsky1961",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Cook1971",
+        "ref": "Thm. 1",
+        "role": "Reduction of bounded Turing acceptance to local propositional constraints"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Cook1971",
+        "ref": "Thm. 1",
+        "role": "Spacetime computation tableau encoding of nondeterministic polynomial-time acceptors"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Adapts Cook (1971) from flat single-tape plus-or-minus-1 head shifts to Mathlib Turing.TM2.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Targets Mathlib Turing.TM2 compound tree.",
+      "physlib_physlean": "No computation-tableau or CSP formalization.",
+      "coq_rocq": "Coq Undecidability reduces single-tape 1-step.",
+      "isabelle_afp": "AFP Cook_Levin constructs multi-tape head-position.",
+      "other_lean": "Core spacetime-to-CSP engine audited by."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact algebraic equivalence between polynomial-horizon multi-stack FinTM2 execution histories.",
+      "where_idealization_breaks": [
+        "Materializing horizon-by-capacity spacetime grids quadratically inflates variable counts relative."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Unrolls a multi-stack FinTM2 run into an (H + 1) by (S + 1).",
+    "paper_vs_kernel_trap": "Textbook single-tape Cook-Levin checks contiguous 2x3 cell windows, whereas a single Mathlib TM2.Stmt tree can.",
+    "key_equation_ascii": "wordStepAux q v (wordsOfLists S) = WordCfg.ofCfg (TM2.stepAux q v S)  /\\  ((C.boolean",
+    "glossary_anchors": [
+      "mathlib4",
+      "omega",
+      "constructivity"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Causal-cone agreement up to statement radius r + 1",
+      "formal_binder": "(h : AgreeCone (r+1) j S R)",
+      "what_breaks_if_dropped": "In agreeCone_head, agreeCone_push, agreeCone_pop (binder h : AgreeCone (r + 1).",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.65,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.CookLevin.LocalCSP.booleanize_satisfiable_iff",
+    "informal_claim": "For any LocalCSP C over alphabet A and any left-invertible binary codec.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp",
+      "have",
+      "omega"
+    ],
+    "anti_goodhart_lesson": "Assuming single-cell stack shifts fails for Mathlib TM2 statements containing.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "Words",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Optimize FiniteCodec binary bit-width from one-hot or padded unary codes."
+}

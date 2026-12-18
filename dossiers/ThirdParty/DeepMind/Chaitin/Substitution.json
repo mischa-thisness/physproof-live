@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.Chaitin.Substitution",
+  "fingerprints": {
+    "decl_sig_sha256": "954773bc049a3af76f45f9b35e3021d3535492fa94537a463a91b9c0fe9fc93d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2606.12462 (Coquand) (see PhysProof/ThirdParty/DeepMind/Chaitin/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Wraps the two-stack substitution machine in bounded first-hit search to obtain total object-level term.",
+    "formal_envelope": "Proves linear double-code step bounds, unique first-hit halting derivations, symbolic numeral invariance.",
+    "proof_engine": "Bounded first-hit uniqueness derivations in system T paired with structural."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 DeepMind Formal Papers port with zero sorrys, zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "ShepherdsonSturgis1963",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ShepherdsonSturgis1963",
+        "ref": "J. ACM 10 (1963)",
+        "role": "Primitive recursive simulation of bounded syntactic transformations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "arXiv:2606.12462, Substitution",
+        "role": "Bounded first-hit substitution combinators and meta-level exactness theorems"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Makes explicit that substitution halts within twice the Cantor-paired Goedel code, certifying.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "No object-level Goedel-coded substitution combinator.",
+      "physlib_physlean": "None; pure formal logic infrastructure.",
+      "coq_rocq": "Goedel-code substitution reflection exists in.",
+      "isabelle_afp": "HF substitution reflection in AFP.",
+      "other_lean": "DeepMind formal-papers arXiv:2606.12462 Substitution module."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure syntactic reflection between object-level combinators and meta-level AST substitution.",
+      "where_idealization_breaks": [
+        "Exact natural-number code reflection assumes error-free unbounded arithmetic evaluation."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Bounded first-hit search runs the deterministic two-stack machine up to twice the code size.",
+    "paper_vs_kernel_trap": "Pure mathematical metatheory without physical dynamics: paper proofs equate coded and meta-level substitution, whereas Lean.",
+    "key_equation_ascii": "evalFun substFormComb <codeFormula A, <v, codeTerm u>> = codeFormula (A.subst v u)",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "isdefeq"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Bounded step-count certificate",
+      "formal_binder": "(htLe : Deriv (.eq (.app subComb (.pair t (.app doubleC",
+      "what_breaks_if_dropped": "Without proving run length t stays within bound via htLe, firstHitComb.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.7,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.ThirdParty.DeepMind.Chaitin.evalFun_substFormComb",
+    "informal_claim": "Evaluating substFormComb on Cantor-paired Goedel codes of a formula, variable index.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "simp",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Defining an object-level substitution combinator is insufficient without proving meta-level.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Apply concrete substitution equations to numeral specialization of Kolmogorov complexity."
+}

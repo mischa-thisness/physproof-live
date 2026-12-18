@@ -1,0 +1,130 @@
+{
+  "module": "PhysProof.Foundations.QuantumCrypto.ZeroKeyBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "8c9555d2871daaa50a6a106747d30118041e65bc2b6f1cbbd2c3a1c8cc95d483",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Re-exports from vendored OAI.ZeroKey.Explicit an explicit finite-dimensional entangled bipartite quantum state with identically zero distillable.",
+    "formal_envelope": "Universe-polymorphic pure-kernel bridge (scope=whole, 0 custom axioms, 0 sorrys) re-exporting OAI.ZeroKey.Explicit.MainClaim.{u} and unpacking.",
+    "proof_engine": "Direct kernel projection and conjunction unpacking from vendored OAI.ZeroKey verified."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Thin pure-kernel bridge (scope=whole, 0 custom axioms, 0 sorrys) forwarding third-party openai/math OAI.ZeroKey.Explicit.main.{u}."
+  },
+  "literature": {
+    "bib_keys": [
+      "Deng2026FVQKD",
+      "OpenAIMath2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Deng2026FVQKD",
+        "ref": "Formal quantum secret-key security semantics",
+        "role": "Cryptographic secret-key distinguishability context in formal verification"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "OAI.ZeroKey.Explicit.MainClaim",
+        "role": "Upstream Lean 4 construction of an explicit entangled state with zero distillable."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Matches upstream OAI.ZeroKey.Explicit.MainClaim.{u} verbatim and unpacks all five explicit clauses on rhoFin: Density.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib4 linear algebra foundations via upstream OAI.ZeroKey.",
+      "physlib_physlean": "Not covered in PhysLean/HepLean.",
+      "coq_rocq": "Rocq FVQKD formalizes positive QKD key rates.",
+      "isabelle_afp": "No bound-entangled secret-key distillation theory in Isabelle/AFP.",
+      "other_lean": "Re-exports the vendored openai/math OAI.ZeroKey explicit zero-distillable-secret-key formalization."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite-dimensional bipartite density matrix rhoFin under asymptotic local quantum operations.",
+      "where_idealization_breaks": [
+        "Experimental preparation errors can perturb a boundary PPT/bound-entangled state."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Not every entangled state yields private key: certain bound-entangled bipartite states remain genuinely non-separable yet.",
+    "paper_vs_kernel_trap": "Early QKD literature conjectured all entangled states yield secret key; because this module is a thin.",
+    "key_equation_ascii": "Density(rhoFin) /\\ ~Separable(rhoFin) /\\ distillableSecretKey(rhoFin) = 0",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "headline-scope-ledger",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Genuine bipartite entanglement (non-separability)",
+      "formal_binder": "¬ OAI.ZeroKey.Separable OAI.ZeroKey.Explicit.rhoFin",
+      "what_breaks_if_dropped": "Non-separability is a proved conclusion conjunct rather than an input hypothesis: omitting.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Foundations.QuantumCrypto.ZeroKey.explicit_zero_key_clauses",
+      "witness_module": "PhysProof.Foundations.QuantumCrypto.ZeroKeyBridge"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.2,
+    "information_weight": 0.55,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Foundations.QuantumCrypto.ZeroKey.explicit_zero_distillable_secret_key",
+    "informal_claim": "Re-exports the upstream OAI.ZeroKey theorem that the explicit finite-dimensional bipartite state rhoFin.",
+    "key_tactic_idioms": [
+      "exact universe-polymorph",
+      "conjunction clause unpac"
+    ],
+    "anti_goodhart_lesson": "A buggy formalization of distillableSecretKey as an infimum instead.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.Foundations.QuantumCrypto.ZeroKey.explicit_zero_distillable_secret_key",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Bridge OAI.ZeroKey.Density rhoFin onto PhysProof.QuantumInfo.MState to connect zero-key bound entanglement."
+}

@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QFT.Axioms.ForwardConeLaplaceW3",
+  "fingerprints": {
+    "decl_sig_sha256": "92a25644ab1236dee4824ba67de6775ca29abdf6a611f3c0bffb20d290e1ce69",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Equates Minkowski Lorentz forms with ForwardConeLaplace definitions to transport forward-tube Laplace analyticity.",
+    "formal_envelope": "Proves Lorentz cone and tube equalities plus forward-tube differentiability, analyticity.",
+    "proof_engine": "Signature dictionary translation transporting Bochner-Laplace analyticity and dominated."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "All twelve theorems pass AssertPureKernel without sorrys; WightmanAxioms enters solely."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Haag1996"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Sec. IX.10, Fourier-Laplace transforms on cones",
+        "role": "Complex-analysis engine converting cone support into tube analyticity"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. II.2, Wightman functions analytic in the forward tu",
+        "role": "Links the W3 energy-momentum spectrum condition to forward-tube holomorphy"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts spectral measures to finite positive Borel measures supported almost.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Builds on Mathlib AnalyticOn, HasFDerivAt.",
+      "physlib_physlean": "PhysLean formalizes Lorentz kinematics without.",
+      "coq_rocq": "No multivariable relativistic forward-tube Laplace.",
+      "isabelle_afp": "Isabelle complex analysis lacks four-dimensional.",
+      "other_lean": "Connects PhysProof ForwardConeLaplace directly to."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Relativistic quantum field theories in flat spacetime satisfying.",
+      "where_idealization_breaks": [
+        "Curved dynamical spacetimes lacking global time-translation invariance."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Forward-lightcone four-momenta acquire exponential damping when spacetime coordinates shift into the imaginary Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Both modules share mostly-plus signature without sign flip, but separate cone definitions Formalized and typechecked directly inside the Lean 4 kernel.",
+    "key_equation_ascii": "ae q in forwardLightCone -> AnalyticOn C (coneLaplace mu) forwardTube",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Almost-everywhere forward-lightcone spectral support",
+      "formal_binder": "(hμ : ∀ᵐ q ∂μ, q ∈ forwardLightCone)",
+      "what_breaks_if_dropped": "Without forward-lightcone support almost everywhere, negative-energy or spacelike momenta.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.15,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "lorentzInner_self_eq_minkowskiSq",
+    "informal_claim": "For every real four-vector, its Lorentz self-inner product equals.",
+    "key_tactic_idioms": [
+      "rw",
+      "exact",
+      "ext",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Metric signature flips between (-,+,+,+) and (+,-,-,-) silently.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend finite-measure forward-tube analyticity to polynomially bounded tempered."
+}

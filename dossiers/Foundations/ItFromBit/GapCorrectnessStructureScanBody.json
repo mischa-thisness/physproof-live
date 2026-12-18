@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanBody",
+  "fingerprints": {
+    "decl_sig_sha256": "effa36a3471d16b291bcc1424bbc312f94f2f54e80fd3c7a0f2048a89b4f0c0f",
+    "axiom_closure_sha256": "ac4118bc32a745b5dd2ffdcfb780f94602584d4236efde88f26dff90eb9772a9",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Verifies a single iteration of the bitmap gap-detector Brainfuck scan loop (scanBody), factoring it.",
+    "formal_envelope": "Operational Brainfuck verification of scanBody over binary latches c8, c9, c10 in {0, 1}.",
+    "proof_engine": "Factors scanBody into scanBodyPrefix and scanBodySuffix, applies static bfProgBounds excursion bounds."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero sorrys; assert_pure_kernel is verified on scanBody_bfProgBounds, scanBody_tape_outside, and scanBody_wideTape_extract (which leaves _hc8, _hc9."
+  },
+  "literature": {
+    "bib_keys": [
+      "Ringer2019",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Ringer2019",
+        "ref": "Sec. 5",
+        "role": "Decomposing monolithic step proofs into parallelizable sub-certificates"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.ItFromBit.GapCorrectnessStructureScanBody",
+        "role": "Prefix/suffix decomposition and bounded-excursion scan-body verification"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Factors scanBody into scanBodyPrefix (containing the lone input instruction) and scanBodySuffix (proved BFProg.noInput) so.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Specialized Brainfuck loop-body verification outside.",
+      "physlib_physlean": "No loop-body operational verification.",
+      "coq_rocq": "Prefix/suffix I/O splitting analogous to.",
+      "isabelle_afp": "Imperative loop-body frame and post-state.",
+      "other_lean": "Feeds GapCorrectnessStructureScanChecks and GapCorrectnessStructure."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact pure-kernel single-iteration invariant across all binary flags, counters 1..31, and 256.",
+      "where_idealization_breaks": [
+        "Models idealized noiseless 8-bit modulo-256 tape arithmetic."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models one cycle of an 8-bit tape automaton scanning a 32-byte bitmap stream: the head.",
+    "paper_vs_kernel_trap": "Because scanBody_postState_single is proved from a finite table over singleton inputBuf = [v], lifting one iteration.",
+    "key_equation_ascii": "scanBody = scanBodyPrefix ++ scanBodySuffix /\\ BFProg.noInput scanBodySuffix /\\ (1 <=",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "heartbeats",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Active loop counter range 1..31",
+      "formal_binder": "(hctr : 1 ≤ counter.toNat ∧ counter.toNat ≤ 31)",
+      "what_breaks_if_dropped": "In scanBody_postState_single, dropping 1 <= counter.toNat <= 31 breaks the finite table lookup.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.05,
+    "computation_weight": 0.75,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "scanBody_postState_single",
+    "informal_claim": "For binary flags c8, c9, c10 in {0, 1}, loop counter 1 <= counter.toNat.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "rw",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Factor single-input-opcode loop bodies into an input prefix and I/O-free suffix so.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extract a general prefix-read / pure-compute loop-body combinator for multi-byte streaming Brainfuck."
+}

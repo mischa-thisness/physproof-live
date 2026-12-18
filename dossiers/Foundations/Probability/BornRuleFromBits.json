@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.Probability.BornRuleFromBits",
+  "fingerprints": {
+    "decl_sig_sha256": "1a3017a653b55c2e3d6ca2abf08bc3ba5a16b046fb2c42ff1add9116f19912aa",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "2bbd9814d7a1ec308f1eed4eb237305232cd3d1d9eea4fff0c343fd04b8b5b0b"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines Hilbert-space norm-squared transition weight bornProbability, proves basic properties, Sorkin third-order interference.",
+    "formal_envelope": "Complex complete inner-product space definition bornProbability phi psi = ||inner.",
+    "proof_engine": "Sesquilinear norm algebra proves sorkin_third_order_vanishes, while born_rule_from_algorithmic_probability substitutes."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero sorrys and zero custom axioms (assert_no_sorry checked on 6."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wheeler1990",
+      "NielsenChuang2010"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wheeler1990",
+        "ref": "Sec. 1",
+        "role": "It-from-bit program linking quantum probabilities to information-theoretic priors"
+      },
+      "direct_formalized_source": {
+        "bib_key": "NielsenChuang2010",
+        "ref": "Ch. 2, Postulate 3",
+        "role": "Hilbert-space inner-product Born probability and unitary survival invariance"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves Sorkin third-order interference cancellation unconditionally for arbitrary unnormalized Hilbert-space.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib InnerProductSpace C sesquilinearity.",
+      "physlib_physlean": "No Born-rule or Sorkin third-order.",
+      "coq_rocq": "QWIRE/CoqQ formalize Born-rule measurement traces.",
+      "isabelle_afp": "AFP Quantum_Computation covers projective measurement.",
+      "other_lean": "Links HilbertSpaceQM to AlgorithmicProbability inside."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact sesquilinear inner-product identities on complex Hilbert spaces.",
+      "where_idealization_breaks": [
+        "Assumes exact quadratic Born rule without nonlinear."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Because quantum transition weights are quadratic in complex inner-product amplitudes, three-branch superpositions Formalized Formalized.",
+    "paper_vs_kernel_trap": "Despite the module title BornRuleFromBits, born_rule_from_algorithmic_probability does not derive p = |psi|^2 Formalized and typechecked.",
+    "key_equation_ascii": "P(A+B+C) - P(A+B) - P(A+C) - P(B+C) + P(A) + P(B) + P(C) = 0 where P(psi) = |<phi, ps",
+    "glossary_anchors": [
+      "blind-lean-audit",
+      "gate0-anti-goodhart",
+      "headline-scope-ledger"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Assumed computable Born-probability measure equality",
+      "formal_binder": "(h_born : ∀ i, μ.prob (encode i) = Complex.normSq (ampl",
+      "what_breaks_if_dropped": "Without h_born : forall i, mu.prob (encode i) =.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.3,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "sorkin_third_order_vanishes",
+    "informal_claim": "For any Hilbert-space state phi and three branch vectors psiA.",
+    "key_tactic_idioms": [
+      "simp",
+      "positivity",
+      "have",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Inspect theorem premises for circular target assumptions: born_rule_from_algorithmic_probability.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove Zurek envariance (equal-amplitude entanglement swap invariance)."
+}

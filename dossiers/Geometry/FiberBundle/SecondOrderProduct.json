@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.SecondOrderProduct",
+  "fingerprints": {
+    "decl_sig_sha256": "acce0e928cc8385700790d33e0679ec030041b000769d4b6c5d90afbd3a67f89",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Establishes quantitative second-order normed-ring product error bounds for two and four factors, lowering composite remainder floors.",
+    "formal_envelope": "Bounds two-factor and four-factor quadratic approximations in NormedRing via ten-term budget prodErr2 and compares.",
+    "proof_engine": "Algebraic residual telescoping, submultiplicative norm inequalities, and explicit polynomial floor identities."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Kernel-pure via AssertPureKernel with zero sorrys or custom axioms; pure Banach-algebra perturbation arithmetic without."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Vol. I, Ch. II, §8",
+        "role": "Second-order loop holonomy composition"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "road-002 U6b-ii",
+        "role": "Second-order product error budget lowering four-edge floor from quadratic to cubic"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Abstracts manifold loop holonomy into pure normed-ring algebra, replacing qualitative asymptotic big-O estimates.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Replaces qualitative Asymptotics.IsBigO with quantitative.",
+      "physlib_physlean": "PhysLean does not formalize lattice/loop.",
+      "coq_rocq": "Coquelicot asymptotic libraries do not.",
+      "isabelle_afp": "AFP Landau symbols focus on.",
+      "other_lean": "Unique quantitative four-factor non-commutative cubic-floor."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Normed rings with explicit linear, quadratic, and cubic-remainder norm bounds on four.",
+      "where_idealization_breaks": [
+        "Finite-size lattice plaquettes where eps >= 1 makes higher-degree eps^6 terms."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Resolving order-epsilon-squared plaquette curvature from four approximate edge transports requires keeping quadratic models so product errors.",
+    "paper_vs_kernel_trap": "Big-O notation hides that first-order prodErr leaves a quadratic cross-product floor, requiring X * Y inside.",
+    "key_equation_ascii": "||x*y - (1 + (X+Y) + (Q+R+X*Y))|| <= prodErr2(rx, mx, qx, ry, my, qy) = O(eps^3)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Quadratic model norm bound",
+      "formal_binder": "(hQ : ‖Q‖ ≤ qx)",
+      "what_breaks_if_dropped": "Dropping hQ leaves residual products Q * Y, Q * R, and Q.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.4,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "prodErr2",
+    "informal_claim": "Defines ten-term error polynomial prodErr2 bounding two-factor second-order product residuals and achieving a cubic.",
+    "key_tactic_idioms": [
+      "have",
+      "refine",
+      "rw",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Explicit floor identities prove first-order prodErr stalls at eps^2 while prodErr2 reaches.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Instantiate prodErr2 with second-order Dyson transport bounds along the four edges."
+}

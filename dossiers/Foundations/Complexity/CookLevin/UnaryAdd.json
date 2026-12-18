@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Foundations.Complexity.CookLevin.UnaryAdd",
+  "fingerprints": {
+    "decl_sig_sha256": "06fc6f9b55d14e3c75427acc3b0dc327b524c5eeaf286e3c227c9a5285d9711b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Computability/DirectedFeedback/Machines/MachineUnaryAdd.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure discrete multi-stack TM2 arithmetic formalization without physical dynamics proving an exact (a + 1)-step false-delimited.",
+    "formal_envelope": "Defines MachineUnaryAddAt.loop and unaryTapes, proving addTrace, addFromTapes, addInTime, and addInTime_steps: for distinct source.",
+    "proof_engine": "Inducts on natural number a using inline tape-update lemmas and simp."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel-verified discrete TM2 unary addition proof (assert_pure_kernel addTrace and addInTime, zero sorrys, zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Minsky1961",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Minsky1961",
+        "ref": "Sec. 2",
+        "role": "Unary tally addition on multi-tape machines"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CookLevin.UnaryAdd",
+        "role": "Delimited (a+1)-step TM2 unary adder"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires distinct : source != destination, program lookup atLoop, and framed tape equations sourceInput.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Provides suffix-safe timed unary addition.",
+      "physlib_physlean": "No Turing unary arithmetic formalization",
+      "coq_rocq": "Parallels Coq Undecidability Library unary.",
+      "isabelle_afp": "Parallels Isabelle AFP Cook_Levin unary.",
+      "other_lean": "Supports PolynomialMachine evaluation in the."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact (a+1)-step tally addition for false-delimited unary naturals on distinct TM2 stacks.",
+      "where_idealization_breaks": [
+        "Unary representation scales exponentially worse in space than binary adders"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure discrete stack-machine tally transfer without physical dynamics: each loop iteration pops a bit from source.",
+    "paper_vs_kernel_trap": "Pure discrete TM2 tally semantics without physical dynamics, with a key framing subtlety: loop does not drain.",
+    "key_equation_ascii": "add(encodeWord a ++ s1, encodeWord b ++ s2) -> (encodeWord 0 ++ s1, encodeWord (a+b) ",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Distinct source and destination stacks",
+      "formal_binder": "(distinct : source ≠ destination)",
+      "what_breaks_if_dropped": "If source = destination (dropping distinct), popping a true tally from the shared.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.85,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.CookLevin.Machines.MachineUnaryAddAt.addInTime",
+    "informal_claim": "Given distinct source and destination stacks initialized to encodeWord a ++ sourceSuffix and encodeWord.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "by_cases",
+      "funext"
+    ],
+    "anti_goodhart_lesson": "Explicitly carrying arbitrary sourceSuffix and destinationSuffix lists prevents implementations that overwrite.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Provide a non-destructive three-stack unary adder composing copyInTime with addInTime."
+}

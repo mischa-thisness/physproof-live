@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.QFT.Axioms.CausalStructure",
+  "fingerprints": {
+    "decl_sig_sha256": "532c88766398ee0807c86fd0fa143321e35df3cc3c08ce7b26a838d00ac92233",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines an abstract reflexive-transitive causal preorder typeclass on arbitrary types and derives pointwise.",
+    "formal_envelope": "Proves symmetry and irreflexivity of pointwise separation, region symmetry, subset monotonicity, empty-region.",
+    "proof_engine": "First-order preorder logic, contradiction from reflexivity, and universal set-membership transport."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.not_spacelikeSeparated_self"
+    ],
+    "audit_notes": "Pure-kernel order-theoretic scaffolding verified by AssertPureKernel and AssertNoSorry with zero sorrys, zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. I-II, causal independence and local observables",
+        "role": "Establishes spacelike separation as the domain of microcausality"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "QFT.Axioms.CausalStructure",
+        "role": "Abstracts causal precedence into a coordinate-free Lean 4 typeclass"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Assumes only a reflexive, transitive causal preorder without antisymmetry or smooth manifold.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mirrors Mathlib Preorder design in.",
+      "physlib_physlean": "PhysLean focuses on concrete manifolds.",
+      "coq_rocq": "No standalone AQFT causal-preorder region.",
+      "isabelle_afp": "Isabelle relativity developments do not.",
+      "other_lean": "Root causal interface beneath MinkowskiCausal."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Abstract relativistic and pregeometric regimes where causal influence forms.",
+      "where_idealization_breaks": [
+        "Topologies with closed timelike curves collapsing global acausal separation"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Abstracts causal influence to a bare reflexive-transitive reachability relation where two events or regions.",
+    "paper_vs_kernel_trap": "Informal texts tacitly restrict regions to nonempty open sets, whereas the kernel proves empty sets.",
+    "key_equation_ascii": "SpacelikeSeparatedRegions O O <-> O = empty",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "assert-pure-kernel",
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Subregion inclusion for spacelike monotonicity",
+      "formal_binder": "(h₁ : P₁ ⊆ O₁)",
+      "what_breaks_if_dropped": "Without subset inclusion of P1 inside O1, points outside O1 can.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.2,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "HasCausalOrder",
+    "informal_claim": "Typeclass equipping any carrier type with a reflexive and transitive binary causal-precedence.",
+    "key_tactic_idioms": [
+      "exact",
+      "intro",
+      "by_contra",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Empty regions vacuously satisfy pairwise separation; proving self-separation equals emptiness.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Instantiate HasCausalOrder on discrete causal sets and curved Bernal-Sanchez globally."
+}

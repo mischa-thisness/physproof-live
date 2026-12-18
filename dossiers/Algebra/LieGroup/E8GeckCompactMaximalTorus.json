@@ -1,0 +1,135 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.E8GeckCompactMaximalTorus",
+  "fingerprints": {
+    "decl_sig_sha256": "5619285b9dcfa95f8f4ab1a0d2ce6b811352203023b56e8279f0c2fe79809362",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves the constructed eight-circle Cartan torus subgroup of compact E8 is maximal among connected.",
+    "formal_envelope": "Establishes torus closure, connectedness, nontriviality, local centralizer rigidity, maximality among connected abelian.",
+    "proof_engine": "Combines Banach-space local exponential injectivity bounds with infinitesimal Cartan fixed-point."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.E8GeckCompactMaximalTorus.torus_not_open"
+    ],
+    "audit_notes": "Pure-kernel topological Lie-group proof certifying maximal connected abelian rank-eight torus structure."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "Hall2015",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. II",
+        "role": "Rank-8 Cartan subalgebra root decomposition controlling commuting generators"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 11",
+        "role": "Maximal tori in compact connected Lie groups as maximal connected abelian subgroups"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Derives subgroup maximality constructively from local chart exponential injectivity, isometric adjoint norm.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has topological subgroups and Cartan.",
+      "physlib_physlean": "Formalizes GUT charge lattices without.",
+      "coq_rocq": "No mechanized maximal torus theorem.",
+      "isabelle_afp": "No compact E8 maximal connected.",
+      "other_lean": "Specializes abstract maximal-torus concepts from."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact topological and Lie-group theorem on the constructed rank-8 compact.",
+      "where_idealization_breaks": [
+        "Pure group-theoretic rank-8 abelian subgroup structure without dynamical symmetry-breaking."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A maximal torus isolates eight simultaneously commuting phase rotations in compact E8 so adding.",
+    "paper_vs_kernel_trap": "Informal proofs jump directly from Cartan subalgebra maximality to tori, whereas Lean requires local exponential.",
+    "key_equation_ascii": "g in torusSubgroup <-> exists a : Fin 8 -> R, cartanExp(a) = g",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Local exponential injectivity radius bound",
+      "formal_binder": "(hx : ‖x‖ < r)",
+      "what_breaks_if_dropped": "Without the small-norm bound inside the exponential injectivity radius, commuting.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.45,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.E8GeckCompactMaximalTorus.maximal_connected_abelian",
+    "informal_claim": "Every connected abelian subgroup of the compact E8 identity component containing.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "apply",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Pairs maximal_connected_abelian with torus_ne_bot, torus_ne_top, and torus_not_open to rule out.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "torusSubgroup",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Prove Weyl-group conjugation transitivity across all maximal tori."
+}

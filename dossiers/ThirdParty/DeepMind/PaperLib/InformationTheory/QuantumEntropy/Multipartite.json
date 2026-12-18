@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.InformationTheory.QuantumEntropy.Multipartite",
+  "fingerprints": {
+    "decl_sig_sha256": "4329f38a98b0ddcd30b68bf51a6d731b39710dc064ba41668982b2225eb1a549",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "This finite matrix library formalizes multipartite Kronecker products, site permutations, subsystem lifts, partial trace marginals.",
+    "formal_envelope": "Covers matrices over finite decidable product indices, proving matrix exponential, functional calculus, marginal positivity.",
+    "proof_engine": "Dependent product equivalences, submatrix reindexing, continuous functional calculus, and matrix extensionality."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Vendored Apache 2.0 DeepMind PaperLib module with concrete finite witnesses, verified free of sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bhatia1997",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bhatia1997",
+        "ref": "Ch. I-II",
+        "role": "Finite-dimensional matrix tensor and positivity calculus"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib QuantumEntropy.Multipartite",
+        "role": "Direct Lean 4 multipartite matrix and support library"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces abstract Hilbert tensor spaces with concrete dependent product matrices requiring Fintype and DecidableEq.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Extends Mathlib Kronecker products to.",
+      "physlib_physlean": "Adds positivity and cfc log/exp.",
+      "coq_rocq": "Parallels CoqQ finite multipartite operator.",
+      "isabelle_afp": "Parallels AFP Quantum_Computation tensor reindexing",
+      "other_lean": "Couples with PaperLib Gibbs entropy."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact pure linear algebra on finite-dimensional multipartite matrices over R or C.",
+      "where_idealization_breaks": [
+        "Infinite-dimensional bosonic modes lacking finite trace"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "On a finite qudit lattice, isolating one site reindexes coordinates while local marginals confine global states.",
+    "paper_vs_kernel_trap": "Textbook proofs silently permute tensor factors, whereas dependent Pi matrices require explicit submatrix reindexing through piSplitRight.",
+    "key_equation_ascii": "exp(sum_i lift_i(H_i)) = prod_otimes_i exp(H_i)",
+    "glossary_anchors": [
+      "mathlib4",
+      "isdefeq"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Off-target site condition in coordinate split",
+      "formal_binder": "(hj : j ≠ i)",
+      "what_breaks_if_dropped": "Dropping hj prevents constructing the complement subtype index, because at j equal.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.3,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "Matrix.exp_multiKroneckerSum",
+    "informal_claim": "For finite decidable multipartite matrices over RCLike scalars, the exponential of multiKroneckerSum equals.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "have",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Do not conflate binary Kronecker products with dependent N-partite Pi-indexed matrices; transport.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect multipartite marginals and support isometries to strong subadditivity of von Neumann."
+}

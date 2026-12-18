@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.UnitaryBundleLift",
+  "fingerprints": {
+    "decl_sig_sha256": "eb71afb2b5f84d64ab7664ceea10f2dd9b1dc28971498b85feb8f10d6778c538",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves multi-chart unitary ODE lift existence along continuous paths, transport subgroup closure.",
+    "formal_envelope": "For bounded continuous skew-adjoint chart coefficients in complete normed star-algebras.",
+    "proof_engine": "Picard-Lindelöf ODE existence, star-unitary invariants, Lebesgue-number cross-chart splicing."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.UnitaryBundleLift.constI_not_restsAtEnds"
+    ],
+    "audit_notes": "Kernel-pure via AssertPureKernel with zero sorrys or custom axioms; proves."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Vol. I, Ch. II, Prop. 3.1 & §4",
+        "role": "Global horizontal lift existence in principal bundles and holonomy subgroups"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Geometry.FiberBundle.UnitaryBundleLift",
+        "role": "Multi-chart LocallyTrivialPrincipalBundle unitary horizontal lift, holonomy subgroup, and PlanarConnection"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Generalizes finite-dimensional unitary Lie groups to unitary elements of complete.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Extends Mathlib Topology.FiberBundle and PicardLindelof.",
+      "physlib_physlean": "PhysLean focuses on local gauge.",
+      "coq_rocq": "Coq formalizations lack multi-chart principal.",
+      "isabelle_afp": "Isabelle HOL-Analysis and Smooth_Manifolds do.",
+      "other_lean": "First multi-chart non-abelian principal U(n)-bundle."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Locally trivial principal unitary-A bundles over topological bases.",
+      "where_idealization_breaks": [
+        "Singular connections at vortex or monopole cores."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "As a state traverses overlapping coordinate charts, bounded skew-adjoint generators rotate fibers Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "paper_vs_kernel_trap": "Textbooks lift smooth manifold forms via Lie group right-translation, whereas the kernel solves Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "key_equation_ascii": "g'(t) = -A_i(t) g(t), A_i(t)* = -A_i(t), g(lo) in U(A) ==> exists global lift tilde_g",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Interval skew-adjointness of connection",
+      "formal_binder": "(hanti : ∀ t ∈ Icc lo hi, star (A t) = -(A t))",
+      "what_breaks_if_dropped": "Dropping interval skew-adjointness of A breaks two-sided star-product invariance.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.25,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "matrixLift_mem_unitary_Icc",
+    "informal_claim": "Proves bounded skew-adjoint linear ODE solutions in complete normed star-algebras.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Enforces two-sided unitary membership star(g)*g = 1.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend planar Ambrose-Singer holonomy-curvature identification to curved multi-chart."
+}

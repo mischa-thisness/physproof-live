@@ -1,0 +1,127 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.Matrix.HermitianInverse",
+  "fingerprints": {
+    "decl_sig_sha256": "6ecda06ba8fbf234150389900ef4611a00e405ba19fd9a21f0d65cb4a8f92eb6",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Proves finite Hermitian extremal eigenvalue bounds, Weyl L2 spectral stability, positive-definite inverse norm bounds.",
+    "formal_envelope": "Covers finite Hermitian and positive-definite matrices over RCLike scalars, with real dot-product.",
+    "proof_engine": "Combines Courant-Fischer ascending eigenvalues from Interlacing with Rayleigh-quotient inequalities."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "Matrix.hermitianInverse_sharp_perturbation_witness_fin_two"
+    ],
+    "audit_notes": "Pure-kernel Apache-2.0 DeepMind PaperLib module with zero sorrys and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bhatia1997",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bhatia1997",
+        "ref": "Ch. III, Sec. III.2, Weyl Perturbation Theorem",
+        "role": "Weyl eigenvalue perturbation and extremal Rayleigh bounds"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Analysis.Matrix.HermitianInverse",
+        "role": "Direct Apache-2.0 Lean 4 formalization of Weyl stability and Hermitian inverse bounds"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires Fintype and DecidableEq indices over RCLike scalars, adding Nonempty only where.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Adds Weyl L2 spectral stability.",
+      "physlib_physlean": "PhysLean treats small fixed gauge.",
+      "coq_rocq": "MathComp diagonalizes Hermitian matrices without.",
+      "isabelle_afp": "Spectral diagonalization exists in AFP.",
+      "other_lean": "Builds directly on PaperLib Matrix.Interlacing."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite-dimensional real or complex Hermitian matrix spectral perturbation.",
+      "where_idealization_breaks": [
+        "Non-normal matrices violate linear Weyl perturbation bounds due."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Perturbing a Hermitian matrix shifts each ordered real eigenvalue by at most the L2.",
+    "paper_vs_kernel_trap": "Textbooks index eigenvalues from 1 to n implicitly, whereas Lean requires Nonempty for zero-indexed Fin.",
+    "key_equation_ascii": "|hA.eigenvaluesInc i - hB.eigenvaluesInc i| <= ||A - B||_op",
+    "glossary_anchors": [
+      "mathlib4",
+      "linarith"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Hermitian self-adjointness",
+      "formal_binder": "(hA : A.IsHermitian)",
+      "what_breaks_if_dropped": "Without IsHermitian, ordered real eigenvalue projections are undefined in Lean.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.35,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "Matrix.IsHermitian.abs_eigenvaluesInc_sub_le_l2_opNorm",
+    "informal_claim": "For finite Hermitian matrices over RCLike scalars, corresponding ascending eigenvalues differ.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Bounds ordered Courant-Fischer eigenvalues rather than an existential spectral permutation.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend Weyl eigenvalue stability to Davis-Kahan sin-theta eigenspace perturbation bounds."
+}

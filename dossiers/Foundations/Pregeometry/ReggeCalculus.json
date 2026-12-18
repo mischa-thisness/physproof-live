@@ -1,0 +1,138 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.ReggeCalculus",
+  "fingerprints": {
+    "decl_sig_sha256": "21c39c1205128b52b5818f0caab2e0117e9cfafb21720120bce5dc012caf9c83",
+    "axiom_closure_sha256": "4d039015ee25627a4dfe119d367bbba31960d6b0de3a129e338c2a11fcd16aa3",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes discrete Regge calculus kinematics on d-dimensional simplicial meshes, proving flatness vanishing of deficit angles and additive Regge.",
+    "formal_envelope": "Constructs inhabited SimplicialMesh and Hinge types, defines Heron and Cayley-Menger hinge areas, proves d=2 vertex hinge.",
+    "proof_engine": "Uses Finset algebraic rewrites (intro, rw, simp, exact, omega) for flatness and disjoint-union additivity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Contains 0 sorrys and 2 custom placeholder axioms (CheegerMullerSchraderHolds.placeholder and ReggeParallelsWilsonHolds.placeholder) asserting parameterless opaque Props (scope=none)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Witten2022CrossedProduct",
+      "Surya2019",
+      "Jensen2023GeneralizedEntropy",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Witten2022CrossedProduct",
+        "ref": "Sec. 1–2 (Semiclassical gravitational action and horizo",
+        "role": "Continuum Einstein-Hilbert action backdrop discretized by Regge hinge-area times deficit-angle sums"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Surya2019",
+        "ref": "Sec. 1–2 (Piecewise-flat simplicial quantum gravity vs ",
+        "role": "Discrete quantum-gravity framing of piecewise-flat simplicial meshes, codimension-two hinges, and deficit-angle curvature"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Models SimplicialMesh as an unconstrained pairwise squared-distance function on a Fintype, stores Hinge.dihedralAngles independently of edgeLengthSq.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib Matrix.det and Finset sums; Regge hinges, deficit angles, and discrete gravitational actions are absent.",
+      "physlib_physlean": "Not present in PhysLean.",
+      "coq_rocq": "Simplicial homology exists in Coq, without Regge deficit-angle gravitational actions or Cayley-Menger.",
+      "isabelle_afp": "Isabelle AFP includes Cayley-Menger determinants for Euclidean simplices, without Regge calculus gravitational.",
+      "other_lean": "No Regge calculus formalization in other public Lean 4 repositories."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite simplicial complexes with prescribed squared edge lengths, Cayley-Menger simplex volumes, and explicit hinge.",
+      "where_idealization_breaks": [
+        "Dihedral angles on Hinge are supplied as independent fields rather than computed."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Regge calculus replaces smooth spacetime metrics with flat simplices glued along shared faces: curvature concentrates entirely on codimension-two.",
+    "paper_vs_kernel_trap": "Standard Regge calculus derives dihedral angles from edge lengths and proves continuum convergence; here Hinge stores free dihedralAngles lists.",
+    "key_equation_ascii": "S_Regge = sum_{h in hinges} A(h) * (2*pi - sum_{sigmasupset h} theta_{h,sigma})",
+    "glossary_anchors": [
+      "custom-axiom",
+      "omega",
+      "blind-lean-audit"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Pointwise hinge flatness condition",
+      "formal_binder": "(hflat : ∀ h ∈ hinges, deficitAngle h = 0)",
+      "what_breaks_if_dropped": "Without hflat, hinge summands hingeArea h * deficitAngle h need not vanish (e.g., singleton trivialHinge.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.25,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": [
+      {
+        "target_module": "PhysProof.Foundations.Pregeometry.SpinNetwork",
+        "mechanism": "Connects classical codimension-two simplicial hinge areas to quantized SU(2) spin-network puncture area eigenvalues."
+      }
+    ]
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.reggeAction_of_flat",
+    "informal_claim": "If every hinge in a finite collection on a d-dimensional simplicial mesh has zero deficit angle.",
+    "key_tactic_idioms": [
+      "Finset.sum_eq_zero point",
+      "Finset.sum_disjUnion act",
+      "Index-cast injectivity v"
+    ],
+    "anti_goodhart_lesson": "Guard against two traps: Hinge stores dihedralAngles directly as list data rather than deriving.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "SimplicialMesh",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Couple dihedral angles to Cayley-Menger cofactor inner products of edge lengths and prove."
+}

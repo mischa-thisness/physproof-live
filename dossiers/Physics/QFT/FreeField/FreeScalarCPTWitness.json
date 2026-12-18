@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FreeScalarCPTWitness",
+  "fingerprints": {
+    "decl_sig_sha256": "e12427376acae6ee7f8f9fe5706162032a96cc06ae4a5179a36e2e9691d541e6",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Packages mass-shell Fock antiunitary conjugation into a concrete CPTOperator witness for the free massive.",
+    "formal_envelope": "Defines operator on ScalarFockSpace for positive mass and proves vacuum fixation, scalarFPDomain.",
+    "proof_engine": "Lifts one-particle mass-shell L2 complex conjugation sector-by-sector across the completed."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel construction verified by assert_pure_kernel across nine declarations with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "BisognanoWichmann1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Ch. X.7",
+        "role": "Segal field operators and finite-particle invariant domains on Bose Fock space"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BisognanoWichmann1975",
+        "ref": "Sec. II",
+        "role": "Second-quantized antiunitary CPT conjugation on the massive scalar mass shell"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Wraps FockAntiunitary mass-shell conjugation on scalarFPDomain with Schwartz test reflection rather.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Supports antilinear maps; lacks symmetric.",
+      "physlib_physlean": "Covers finite-dimensional Lorentz matrices without.",
+      "coq_rocq": "None known.",
+      "isabelle_afp": "None known.",
+      "other_lean": "None known."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Free massive real scalar Bose Fock space and finite-particle Segal.",
+      "where_idealization_breaks": [
+        "Interacting non-Fock representations via Haag's theorem"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Spacetime coordinate reflection conjugates plane-wave phases on the positive-energy mass shell while leaving Lorentz.",
+    "paper_vs_kernel_trap": "Textbooks write formal pointlike CPT formulas on creation operators whereas Lean restricts unbounded segalFieldFn reflection.",
+    "key_equation_ascii": "Theta(i * Omega) = -i * Omega and Theta(segalFieldFn(f) x) = segalFieldFn(reflect f) ",
+    "glossary_anchors": [
+      "cpt-theorem",
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finite-particle common domain membership",
+      "formal_binder": "(hx : x ∈ scalarFPDomain m hm)",
+      "what_breaks_if_dropped": "Dropping membership hypothesis hx in scalarFPDomain blocks field_reflection because massShell_segalFieldFn requires.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FreeScalarCPT.exists_operational_witness",
+    "informal_claim": "Every positive-mass scalar Fock space admits a concrete antiunitary CPT involution preserving.",
+    "key_tactic_idioms": [
+      "norm_num",
+      "obtain",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "imaginary_vacuum_control proves Theta(i * Omega) = -i * Omega, ruling.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect the Fock CPT witness to Bisognano-Wichmann modular conjugation."
+}

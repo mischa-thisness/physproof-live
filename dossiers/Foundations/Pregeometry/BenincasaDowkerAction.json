@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.BenincasaDowkerAction",
+  "fingerprints": {
+    "decl_sig_sha256": "4bcfbd9b391b6b1e534c4d1cfa46c889eb0a2972bc91609a1b65c652a3255fdf",
+    "axiom_closure_sha256": "a744bea1a3436b1fc93027940a77b80afbf4e1502dbf2096cb249d3d72cc4bf4",
+    "empirical_links_sha256": "2316ed7ae7828a0117962fbed390a8b042ee78153809e03e84c609d1a179a5e1"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines finite open-interval subset counts and a finite Benincasa-Dowker-style sum on Fintype causal sets.",
+    "formal_envelope": "Proves benincasaDowkerAction = 0 under IsEmpty C (in the misnamed bdAction_singleton).",
+    "proof_engine": "Finset filtering, finite sum evaluation, and explicit witness construction."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Contains 1 custom placeholder axiom (BDActionContinuumLimitHolds.placeholder) inhabiting an unparameterized opaque Prop; bdAction_singleton."
+  },
+  "literature": {
+    "bib_keys": [
+      "BenincasaDowker2010",
+      "Surya2019",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BenincasaDowker2010",
+        "ref": "PRL 104, 181301",
+        "role": "Original Benincasa-Dowker causal-set action"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BenincasaDowker2010",
+        "ref": "Eq. (3)-(7)",
+        "role": "2D and d-dimensional discrete causal-set scalar curvature action coefficients"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts to finite decidable Fintype causal sets, defines orderIntervalCount as k-subset counts.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Builds on Finset order filtering.",
+      "physlib_physlean": "No causal-set pregeometry in PhysLean.",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite decidable causal sets with truncated order-interval sum cutoff maxK.",
+      "where_idealization_breaks": [
+        "Finite Poisson sprinklings exhibit large variance without non-local smearing."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In causal-set quantum gravity, alternating sums of finite order-interval abundances approximate the Einstein-Hilbert scalar-curvature.",
+    "paper_vs_kernel_trap": "Three kernel traps appear here: BDActionContinuumLimitHolds is an unparameterized opaque Prop detached from benincasaDowkerAction.",
+    "key_equation_ascii": "S_BD(C, d) = alpha_d * |C| + beta_d * sum_{k} c_{d,k} * N_k(C)",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "custom-axiom"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Empty causal-set carrier",
+      "formal_binder": "[IsEmpty C]",
+      "what_breaks_if_dropped": "Without IsEmpty C, benincasaDowkerAction does not vanish in general.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.bdAction_2d_chain_example",
+      "witness_module": "PhysProof.Foundations.Pregeometry.BenincasaDowkerAction"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.3,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.bdAction_2d_chain_example",
+    "informal_claim": "On finite decidable causal sets, benincasaDowkerAction vanishes when C is empty.",
+    "key_tactic_idioms": [
+      "simp",
+      "have",
+      "rw",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Inspect theorem binders and axioms: bdAction_continuum_limit is an opaque placeholder.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "openCausalInterval",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Discharge BDActionContinuumLimitHolds.placeholder on 2D flat Minkowski diamonds using the PoissonSpatial."
+}

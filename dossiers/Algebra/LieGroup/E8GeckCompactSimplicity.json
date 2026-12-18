@@ -1,0 +1,135 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.E8GeckCompactSimplicity",
+  "fingerprints": {
+    "decl_sig_sha256": "a9387552a1529048a7af4f15f373b7b32733875cd7a6e874678a17e0a29fa11b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that the constructed compact real E8 Lie algebra is simple by classifying all.",
+    "formal_envelope": "Establishes complex adjoint scalar rigidity, Killing complement ideal projections, real ideal dichotomy.",
+    "proof_engine": "Splits complex adjoint endomorphisms into real and imaginary centroid parts."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.E8GeckCompactSimplicity.product_not_simple"
+    ],
+    "audit_notes": "Pure kernel Lie algebraic proof without axioms or sorrys establishing simplicity."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "Hall2015",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. II, Sec. 5-8",
+        "role": "Killing orthogonal complements of Lie ideals and Schur-centroid scalar rigidity"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 7",
+        "role": "Passage between compact real forms and complexified simple Lie algebras"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Derives compact real E8 simplicity directly from the split scalar centroid.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has LieIdeal.killingCompl and abstract IsSimple.",
+      "physlib_physlean": "Treats gauge generators without proving.",
+      "coq_rocq": "No mechanized proof of compact.",
+      "isabelle_afp": "No formal proof of real.",
+      "other_lean": "Provides the concrete E8 simplicity."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact real and complex linear-algebraic theorem on the 248-dimensional compact.",
+      "where_idealization_breaks": [
+        "Pure finite-dimensional Lie ideal dichotomy without renormalization-group coupling running."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Simplicity ensures the compact real E8 algebra admits no nontrivial proper ideals, so any.",
+    "paper_vs_kernel_trap": "Paper proofs invoke complex E8 simplicity, whereas the kernel transports real Killing projections across complexification.",
+    "key_equation_ascii": "IsCompl(I, I.killingCompl) -> (I = bot \\/ I = top)",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Idempotence of the ideal projection endomorphism",
+      "formal_binder": "(hT : ∀ u, T (T u) = T u)",
+      "what_breaks_if_dropped": "Dropping idempotence hT allows arbitrary complex scalar multiples on SplitComplex, breaking.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.5,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.E8GeckCompactSimplicity.ideal_dichotomy",
+    "informal_claim": "Every Lie ideal of the constructed compact real E8 Lie algebra equals.",
+    "key_tactic_idioms": [
+      "simp",
+      "have",
+      "rw",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Verifies split_root_nonzero and cartan_generator_ideal_control so scalar eigenvalue extraction z^2 =.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "ComplexAdjointEnd",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Lift Lie-algebra ideal simplicity via the adjoint exponential action."
+}

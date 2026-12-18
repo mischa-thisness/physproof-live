@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Physics.QFT.HKClustering.FredenhagenSharp",
+  "fingerprints": {
+    "decl_sig_sha256": "0c28e257047714e39dc5ba8fdefb2da5abd89e2eb4d46fa5c1f46f0503e00094",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that the exponential decay rate 2*pi*m in Fredenhagen's cluster bound is sharp.",
+    "formal_envelope": "Characterizes free scalar GappedVacuum thresholds as positive M at most 2*pi*m.",
+    "proof_engine": "Combines PVM gap monotonicity with single-particle mass-shell rate lower bounds."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.FredenhagenSharp.free_not_gappedVacuum_above",
+      "PhysProof.FredenhagenSharp.support_load_bearing"
+    ],
+    "audit_notes": "Pure kernel (0 custom axioms, perm_sorry=False, scope=none)."
+  },
+  "literature": {
+    "bib_keys": [
+      "BisognanoWichmann1975",
+      "HastingsKoma2006",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BisognanoWichmann1975",
+        "ref": "Sec. II",
+        "role": "Massive free scalar local region algebras and vacuum two-point functions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "HastingsKoma2006",
+        "ref": "Sec. 2",
+        "role": "Connection between lowest spectral excitation and optimal correlation length"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Complements Fredenhagen's upper bound with an exact converse proving no decay rate.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "No QFT Fock mass-shell rate.",
+      "physlib_physlean": "Absent",
+      "coq_rocq": "Absent",
+      "isabelle_afp": "Absent",
+      "other_lean": "Absent"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Constructed 4D massive free scalar Bose Fock net with rest.",
+      "where_idealization_breaks": [
+        "Multi-particle bound-state regimes below two-particle continuum in interacting theories"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Single-particle excitations near zero spatial momentum carry energy arbitrarily close to the rest mass.",
+    "paper_vs_kernel_trap": "Covariance upper bounds could hold vacuously at inflated decay rates unless separated local observables refute.",
+    "key_equation_ascii": "GappedVacuum(energyPVM(m), M, vacuum) <-> (0 < M /\\ M <= 2*pi*m)",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Decay rate not exceeding mass threshold 2*pi*m",
+      "formal_binder": "(hM : 2 * Real.pi * m < M)",
+      "what_breaks_if_dropped": "When M exceeds 2*pi*m, collar rate lower bounds refute both GappedVacuum.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.FredenhagenSharp.support_load_bearing",
+      "witness_module": "PhysProof.Physics.QFT.HKClustering.FredenhagenSharp"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.15,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FredenhagenSharp.free_gappedVacuum_iff",
+    "informal_claim": "The massive free scalar energy PVM satisfies GappedVacuum at threshold M precisely.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "rw",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Always pair exponential upper bounds with rate-optimality refutations above.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Establish analogous two-particle threshold sharpness 4*pi*m for odd-parity Z2-even composite."
+}

@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonAxisTwoPoint",
+  "fingerprints": {
+    "decl_sig_sha256": "2c115bc9215879a7cb3211e035cf61b6ab63783dcd2279142dbffecf651adefd",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves strong-coupling exponential covariance decay and translation invariance for axis-separated plaquette observables on finite four-dimensional periodic.",
+    "formal_envelope": "Uniform in rank N on 4D L-tori for positive beta < 1/80 with separation.",
+    "proof_engine": "Cyclic torus sup-distance bounds combined with replica-swap cancellation and union-path decay."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Every exported theorem passes assert_no_sorry and assert_pure_kernel, including an explicit L = 16 strong-coupling."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "HastingsKoma2006"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Thm. 3.1",
+        "role": "Strong-coupling exponential decay of lattice plaquette correlations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "HastingsKoma2006",
+        "ref": "Sec. 2",
+        "role": "Explicit lattice distance and exponential correlation-decay envelope"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces asymptotic lattice estimates with explicit finite-torus constants: beta < 1/80, half-torus cap 2*n.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Combines ZMod cyclic distances with.",
+      "physlib_physlean": "First verified 4D non-Abelian lattice.",
+      "coq_rocq": "No 4D lattice gauge correlation.",
+      "isabelle_afp": "No lattice gauge covariance decay.",
+      "other_lean": "Continuous-group analogue of DeepMind QuantumSpinKMS."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "4D periodic torus Site 4 L in deep strong coupling 0 <.",
+      "where_idealization_breaks": [
+        "Continuum 4D Yang-Mills requires weak coupling beta -> infinity"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In strong coupling, correlations between axis-displaced plaquette loops decay exponentially with lattice distance up.",
+    "paper_vs_kernel_trap": "Periodic ZMod L coordinates wrap around above L/2, and unit-plaquette edge supports subtract four lattice steps before.",
+    "key_equation_ascii": "|Cov(W_(x,pi), W_(x+n*e_mu,pi))| <= C * r(beta)^k for 2*k+4 <= n, 2*n <= L, 0 < beta ",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "omega",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "4D strong-coupling ceiling",
+      "formal_binder": "(hβsmall : β < 1 / 80)",
+      "what_breaks_if_dropped": "Once beta >= 1/80, twenty times activationBound(2*beta) can reach one, making the geometric.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.625,
+    "computation_weight": 0.125,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "abs_axisTwoPoint_exponential",
+    "informal_claim": "For positive beta below 1/80 with 2*k+4 <= n <= L/2 on 4D tori.",
+    "key_tactic_idioms": [
+      "have",
+      "norm_num",
+      "omega",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Never conflate strong-coupling lattice decay (beta < 1/80) with the continuum beta.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect uniform finite-torus axis decay to transfer-matrix spectral gaps via reflection positivity."
+}

@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonLinkReflectionBounds",
+  "fingerprints": {
+    "decl_sig_sha256": "823244f67a0ba0bcc365e08a24130ffa30db4db496e150faefabec11b1a029c2",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Combines site doubling and link reflection Cauchy-Schwarz estimates to prove extent four Wilson loop lower bounds.",
+    "formal_envelope": "Through extent four on the 4x4x4x4 periodic torus, strip bounds use nonnegative beta while box bounds.",
+    "proof_engine": "Chains matrix-pairing Cauchy-Schwarz estimates on extended staples with polynomial exponent arithmetic."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel with zero sorrys and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "AthenodorouTeper2020"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2-3",
+        "role": "Combining site and link reflection positivity for Wilson loop expectations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 3",
+        "role": "Reflection-positivity Cauchy-Schwarz inequalities for rectangular Wilson loops"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Specializes Osterwalder-Seiler reflection bounds to extents through four on the 4x4x4x4 torus, proving full rectangular box.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib real power inequalities; no lattice Wilson loop bounds.",
+      "physlib_physlean": "Absent; PhysLean does not include Osterwalder-Seiler Wilson loop bounds.",
+      "coq_rocq": "No Wilson loop reflection bound formalization.",
+      "isabelle_afp": "No lattice gauge theory entry.",
+      "other_lean": "Standalone constructive Wilson loop bound module in PhysProof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Four-dimensional periodic torus of side four with extents I, J at most four, nonnegative.",
+      "where_idealization_breaks": [
+        "Loop extents exceeding four wrap around the side-four periodic torus."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Site reflection doubles loop widths to even extents, while midpoint link reflection interpolates odd extent three from adjacent.",
+    "paper_vs_kernel_trap": "Informal arguments divide w2 squared by w1 directly, whereas the kernel handles vanishing w1 separately and requires positive beta.",
+    "key_equation_ascii": "0 < W(1, 1)^(I * J) <= W(I, J)   for 1 <= I, J <= 4, beta > 0, N = 2",
+    "glossary_anchors": [
+      "omega",
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Ferromagnetic coupling nonnegativity",
+      "formal_binder": "(hβ : 0 ≤ β)",
+      "what_breaks_if_dropped": "At negative beta, link-crossing Boltzmann kernels lose reflection positivity, breaking both odd-strip nonnegativity.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.15,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "cubic_lower_of_reflection",
+    "informal_claim": "For nonnegative real numbers w1 and w3, inequalities w1^2 <= w2 and w2^2 <= w1 *.",
+    "key_tactic_idioms": [
+      "omega",
+      "exact",
+      "have",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Canceling w1 from w1^4 <= w1 * w3 without handling w1 = 0 separately.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize rectangular Wilson loop lower bounds from side-four tori to arbitrary even-side tori."
+}

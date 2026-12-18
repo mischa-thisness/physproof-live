@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Targets.Grid.GridThreeBoxClusterCoherentRegionReadout",
+  "fingerprints": {
+    "decl_sig_sha256": "7ea42abbb8cf1378ba686e73f8711954b7bafe5df45140909b5a62b622051ebb",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs an explicit two-outcome TauCeti POVM on any eligible subset A of the 3 by 3.",
+    "formal_envelope": "Defines threeBoxClusterCoherentRegionReadout on RegionConfiguration 2 A via priority-routed Hermitian effects (1/2) * (1 +/.",
+    "proof_engine": "Rank-1 Bell-projector PSD decompositions and diagonal bit-phase matrices via simp, rw."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel constructive POVM synthesis and exact discriminability characterization across all subsets of the finite."
+  },
+  "literature": {
+    "bib_keys": [
+      "Pastawski2015",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Pastawski2015",
+        "ref": "Sec. 2 (logical operator decoding on arbitrary erasing ",
+        "role": "Motivates adaptive decoder selection depending on which logical support survives erasure"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Targets.Grid.GridThreeBoxClusterCoherentRegio",
+        "role": "Constructs priority-routed bitPhase and Bell-phase Q POVMs with exact (1,0) and (0,1)."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces abstract stabilizer-cleaning existence arguments (Pastawski et al.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Proves Matrix.PosSemidef for rank-1 Bell.",
+      "physlib_physlean": "No multi-region adaptive stabilizer POVM.",
+      "coq_rocq": "No dependent-subregion adaptive Bell-phase POVM.",
+      "isabelle_afp": "No multi-qubit subregion POVM synthesis.",
+      "other_lean": "Directly powers log 2 Shannon."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Every eligible subset A of the 3 by 3 grid containing (1,2).",
+      "where_idealization_breaks": [
+        "The HK fallback branch requires a joint two-qubit Bell-basis measurement rather."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "To decode the coherent cluster bit ((|0000> + |0011>)/sqrt(2) versus (|1100> - |1111>)/sqrt(2) on active sites.",
+    "paper_vs_kernel_trap": "On paper, the HK fallback measurement is written as the two-qubit Bell projector (|00> +/- |11>)(<00| +/.",
+    "key_equation_ascii": "E_+ = (I + Z_F)/2 | (I + Z_G)/2 | (|Phi+><Phi+|_HK + R_A/2); E_+ + E_- = I",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Inclusion of site H for distinct branch labels",
+      "formal_binder": "(hH : (0, 1) ∈ A)",
+      "what_breaks_if_dropped": "In two_labels_ne, dropping hH : (0, 1) in A removes the witness distinguishing.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.35,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "diagonal_decomposition",
+    "informal_claim": "For any subset A of the 3 by 3 grid Vertex 3 whose restricted.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "rw",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Padding subspace projectors with an explicit PSD remainder guarantees POVM completeness.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Factor two-qubit HK Bell-phase readout into a local CNOT-plus-Hadamard circuit followed."
+}

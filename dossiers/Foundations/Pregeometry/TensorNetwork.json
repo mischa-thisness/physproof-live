@@ -1,0 +1,128 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.TensorNetwork",
+  "fingerprints": {
+    "decl_sig_sha256": "e66bc507abf4a318bab9bfdc5aac282e6a4e0fef26a98a965ad2d927b085f4df",
+    "axiom_closure_sha256": "b3180e3bc4002ed185eef3308cfff55dd272f8540b4060c2ce803a0b1666f457",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines combinatorial TensorNetwork, MERA, and HaPPYCode scaffolds, re-exports the pure-kernel DeepMind/TauCeti 6-leg.",
+    "formal_envelope": "Pure-kernel re-exports from ThirdParty.DeepMind.HaPPYPerfectTensor establish IsPerfectHaPPY.qubit_six_leg (via wheelFiveQubitState, with _numBoundary.",
+    "proof_engine": "SU(2) unitary representation theory and ring arithmetic."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Mixed epistemic surface (2 custom axioms, 0 sorry): no_su2_invariant_perfect_qubit_code, IsPerfectHaPPY.qubit_six_leg."
+  },
+  "literature": {
+    "bib_keys": [
+      "Pastawski2015",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Pastawski2015",
+        "ref": "JHEP 06 (2015) 149",
+        "role": "HaPPY holographic perfect-tensor quantum error-correcting codes"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "HaPPYPerfectTensor.NoQubitCodes, Cor. 5.2",
+        "role": "Lean 4 formalization of no SU(2)-invariant perfect qubit codes for n >=."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Re-exports the representation-theoretic pure-kernel proof of no_invariant_perfect_qubit_code (for n-leg qubit.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses TauCeti SU(2) continuous unitary.",
+      "physlib_physlean": "No HaPPY holographic tensor-network codes.",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "Bridges DeepMind HaPPYPerfectTensor.NoQubitCodes directly into."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite graph tensor-network records and continuous unitary SU(2).",
+      "where_idealization_breaks": [
+        "Higher local dimensions (such as qutrits d."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Holographic tensor networks model bulk-to-boundary quantum error correction by placing perfect Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "While no_su2_invariant_perfect_qubit_code and IsPerfectHaPPY.qubit_six_leg are pure-kernel re-exports from ThirdParty.DeepMind.HaPPYPerfectTensor, IsPerfectHaPPY ignores _numBoundary Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "n >= 3 ==> not exists SU(2)-invariant 2n-qubit perfect tensor code",
+    "glossary_anchors": [
+      "holographic-entropy",
+      "custom-axiom"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "At least six tensor legs (2n with n >= 3)",
+      "formal_binder": "(hn : 3 ≤ n)",
+      "what_breaks_if_dropped": "Here n indexes the total number of qubit legs.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.3,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.no_su2_invariant_perfect_qubit_code",
+    "informal_claim": "For any n >= 3 and any family of unitary.",
+    "key_tactic_idioms": [
+      "ring"
+    ],
+    "anti_goodhart_lesson": "Distinguish the pure-kernel SU(2) representation no-go proof (no_su2_invariant_perfect_qubit_code).",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "TensorNetwork",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Replace underscored HaPPYCode.holographicEntropy and MERA placeholders with actual."
+}

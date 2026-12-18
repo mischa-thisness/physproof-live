@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastInformationLoss",
+  "fingerprints": {
+    "decl_sig_sha256": "df16bae52e44a2a4acb040159c765ed6c9852fe38b80b8572fa8df34834e26f4",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves quantum mutual information loss under projective pointer dephasing is nonnegative via a pointer-copying.",
+    "formal_envelope": "Proves informationLoss_identity, pointer_measurement_information_le, and coherent_product_loss on finite bipartite and multipartite MState states.",
+    "proof_engine": "Constructive CNOT-style copyEquiv permutation dilation, strong subadditivity on copiedState marginals."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "CC0-1.0, 0 sorrys, pure-kernel (3 standard axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "LiebRuskai1973",
+      "LeOlayaCastro2019"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LiebRuskai1973",
+        "ref": "J. Math. Phys. 14, 1938-1941 (1973)",
+        "role": "Strong subadditivity driving qMutualInfo(pointerDephase rho) <= qMutualInfo(rho)."
+      },
+      "direct_formalized_source": {
+        "bib_key": "LeOlayaCastro2019",
+        "ref": "Phys. Rev. Lett. 122, 010403 (2019)",
+        "role": "Zero local discord / zero pointer measurement information loss in Strong Quantum."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Constructs the pointer measurement dilation explicitly via a swap-based index equivalence copyEquiv.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Equiv.swap permutations; quantum entropy.",
+      "physlib_physlean": "No quantum discord or measurement.",
+      "coq_rocq": "No constructive Stinespring pointer-dephasing mutual-information.",
+      "isabelle_afp": "No quantum discord or projective.",
+      "other_lean": "Clean-room CNOT-permutation proof of projective."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional bipartite and tripartite pointer-environment mixed states.",
+      "where_idealization_breaks": [
+        "Unsharp weak pointer measurements that are not rank-1 projective."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Measuring a quantum pointer copies its basis label into a pure ancilla register Formalized and typechecked directly inside the Lean.",
+    "paper_vs_kernel_trap": "Papers invoke general CPTP data processing for mutual information without constructing the Stinespring ancilla.",
+    "key_equation_ascii": "infoLoss(rho) = I(S:E)_rho - I(S:E)_{Dephase(rho)} = dephasingGap(rho) - pointerMargi",
+    "glossary_anchors": [
+      "quantum-darwinism",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Fiducial pointer basis index initializing the ancilla c",
+      "formal_binder": "(i0 : ι)",
+      "what_breaks_if_dropped": "Without a fiducial index i0, neither the ancilla state Ket.basis i0.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.2,
+    "information_weight": 0.55,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "entropy_product",
+    "informal_claim": "Constructs an explicit pointer-copying permutation dilation using additive product entropy to prove.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "have",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Vanishing single-fragment measurement loss does not imply global classicality; coherentProduct.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend pointer_measurement_information_le from rank-1 pointer dephasing to arbitrary coarse-grained projective."
+}

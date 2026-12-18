@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Analysis.ComplexAnalysis.Residues.RoucheRectangle",
+  "fingerprints": {
+    "decl_sig_sha256": "533b2fc3776b104a8bb3de62ea2b46bfa29088d1cd5001f0fa03e6b444dfe024",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves Rouché's zero-counting theorem with multiplicity on ordered and unordered axis-parallel complex rectangles.",
+    "formal_envelope": "Covers complex functions f and g analytic on a neighborhood of Rectangle.",
+    "proof_engine": "Maps 1 + g/f into the slit plane along."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.RoucheRectangle.not_rectangleIntegral_logDeriv_eq_zero_of_ne_zero",
+      "PhysProof.RoucheRectangle.not_rouche_rectangle_of_le"
+    ],
+    "audit_notes": "CC0-1.0 pure-kernel module with zero sorrys, zero custom axioms, concrete multiplicity-two check."
+  },
+  "literature": {
+    "bib_keys": [
+      "Conway1990",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Conway1990",
+        "ref": "Argument principle and Rouché theorem",
+        "role": "Slit-plane logarithm proof of zero-multiplicity invariance under small perturbations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Analysis.ComplexAnalysis.Residues.RoucheRecta",
+        "role": "Clean-room Lean 4 Rouché theorem on axis-parallel rectangles"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Specializes smooth-contour winding-number Rouché hypotheses to axis-parallel rectangles under AnalyticOnNhd, covering both.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Lacks rectangular Rouché zero-counting theorem",
+      "physlib_physlean": "Not formalized",
+      "coq_rocq": "Not in standard Coquelicot",
+      "isabelle_afp": "Rouché theorem exists for smooth/winding.",
+      "other_lean": "Extends PrimeNumberTheoremAnd rectangular argument principle."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure mathematical theorem valid on any closed axis-parallel rectangle.",
+      "where_idealization_breaks": [
+        "Border equality ||g|| = ||f|| permits boundary zeros."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Walking a path f around a rectangle with perturbation g shorter than f's distance.",
+    "paper_vs_kernel_trap": "Textbooks invoke smooth winding numbers, whereas the kernel maps 1 + g/f into slitPlane so.",
+    "key_equation_ascii": "forall p in Border(z,w), ||g(p)|| < ||f(p)|| => sum_{p in Rect(z,w)} ord_p(f+g) = sum",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strict norm domination on rectangle border",
+      "formal_binder": "(hlt : ∀ p ∈ RectangleBorder z w, ‖g p‖ < ‖f p‖)",
+      "what_breaks_if_dropped": "Relaxing strict border domination to non-strict allows g = -f.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.RoucheRectangle.not_rouche_rectangle_of_le",
+      "witness_module": "PhysProof.Analysis.ComplexAnalysis.Residues.RoucheRectangle"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.6,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "number-theory-zeta",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.RoucheRectangle.rouche_rectangle",
+    "informal_claim": "Under neighborhood analyticity on an ordered rectangle and strict border domination.",
+    "key_tactic_idioms": [
+      "slitPlane inclusion from",
+      "horizontal and vertical ",
+      "finsum multiplicity cast"
+    ],
+    "anti_goodhart_lesson": "Testing multiplicity conservation on s^2 + 1/2 (splitting a double.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "continuousOn_logDeriv_rectangleBorder",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Pair rouche_rectangle with validated interval-arithmetic border bounds to certify individual."
+}

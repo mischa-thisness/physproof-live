@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.MatrixHorizontalLift",
+  "fingerprints": {
+    "decl_sig_sha256": "c7a1745708d0c0e4a43f0f981d71f972a2c69d21f3d498ead42390d8d643e57b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure mathematical linear-ODE formalization on compact intervals proving normed-algebra existence, uniqueness, star-unitarity, complex matrix.",
+    "formal_envelope": "On compact intervals [0, T], bounded continuous skew-Hermitian normed star-algebra paths preserve.",
+    "proof_engine": "Chained Picard-Lindelof steps combined with star-algebra product derivatives and Liouville."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel formalization verified by explicit assert_pure_kernel and assert_no_sorry checks across all exported."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "Hall2015"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Ch. II, Sec. 3",
+        "role": "Linear horizontal-lift differential equations in matrix Lie group bundles"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 2, Prop. 2.3",
+        "role": "Skew-Hermitian and traceless Lie algebra criteria preserving U(m) and SU(m) trajectories"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces smooth Lie-group manifolds with right-sided HasDerivWithinAt on normed star-algebras, linfty-normed Fintype.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 has local Picard-Lindelof and.",
+      "physlib_physlean": "PhysLean defines matrix Lie groups.",
+      "coq_rocq": "Coquelicot and MathComp treat scalar.",
+      "isabelle_afp": "AFP ODE libraries lack star-ring.",
+      "other_lean": "Connects Picard contraction and determinant."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure mathematical linear matrix ODEs with continuous, bounded, skew-Hermitian, traceless.",
+      "where_idealization_breaks": [
+        "Unbounded Hilbert-space generators requiring Stone's theorem instead of norm-Lipschitz."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Driving a moving algebraic frame by a skew-Hermitian generator performs infinitesimal isometric rotations Formalized.",
+    "paper_vs_kernel_trap": "Unlike finite-dimensional paper proofs, normed star-algebra right-unitarity requires a separate conjugation-ODE uniqueness proof, while matrix.",
+    "key_equation_ascii": "g'(t) = -A(t)*g(t), A*=-A, tr(A)=0 => g(t) in SU(m)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Tracelessness of complex matrix generator A(t)",
+      "formal_binder": "(htrace : ∀ t ∈ Ico (0 : ℝ) T, Matrix.trace (A t) = 0)",
+      "what_breaks_if_dropped": "Without tracelessness, the determinant derivative equals minus trace(A(t)) times det(g(t)), breaking.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.3,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "isPicardLindelof_neg_mulLeft",
+    "informal_claim": "Over complete real normed algebras, continuous bounded negative left multiplication satisfies IsPicardLindelof.",
+    "key_tactic_idioms": [
+      "have",
+      "intro",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Proving star(g) * g = 1 alone does not ensure.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Couple chained SU(m) matrix lifts with second-order Dyson plaquette expansions."
+}

@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.CertifiedSuperoptimization",
+  "fingerprints": {
+    "decl_sig_sha256": "d78162ba71b5ab2e27c919ff1c92e357db6ce8fa11b4c5731e4a5f0a1a08081a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes a decidable finite-domain certification wrapper (accept.",
+    "formal_envelope": "Pure Lean 4 verification importing ShortGapDetector.",
+    "proof_engine": "Proves check_iff decidable soundness, inducts."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ItFromBit.CertifiedSuperoptimization.counterexamples_nonempty_iff",
+      "PhysProof.ItFromBit.CertifiedSuperoptimization.not_no_correct_move",
+      "PhysProof.ItFromBit.CertifiedSuperoptimization.not_no_correct_path",
+      "PhysProof.ItFromBit.CertifiedSuperoptimization.tiny_rejected_off_image"
+    ],
+    "audit_notes": "Zero sorrys and zero custom axioms, verified in-file."
+  },
+  "literature": {
+    "bib_keys": [
+      "Ringer2019",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Ringer2019",
+        "ref": "Found. Trends Program.",
+        "role": "Foundational paradigm separating untrusted heuristic."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.ItFromBit.CertifiedSuperoptimization",
+        "role": "Formalizes cost-monotone certified search, CEGIS counterexample refinement bounds, and ShortGapDetector instantiation"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Separates arbitrary untrusted candidate lists (proposals.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib Finset cardinality and.",
+      "physlib_physlean": "No program synthesis or superoptimization.",
+      "coq_rocq": "CompCert uses translation validation in.",
+      "isabelle_afp": "Isabelle AFP verifies peephole optimizations.",
+      "other_lean": "Certifies ShortGapDetector tiny-program compression inside."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Fuel-bounded deterministic evaluators P.run.",
+      "where_idealization_breaks": [
+        "Exhaustive boolean evaluation check scales."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B3",
+    "status": "verified",
+    "target_layer": "silicon",
+    "target_symbol": "PhysProofSoC.LandauerTile",
+    "rationale": "Verified proof-to-silicon chain into PhysProofSoC.LandauerTile recorded in SiliconScopeLedger / soc.json.",
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "An untrusted AI or stochastic mutator may propose arbitrarily wild candidate programs Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Local-search superoptimizers often assume one can morph an initial correct program Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "Passes(domain, inc) => Passes(domain, search(inc,",
+    "glossary_anchors": [
+      "cegis-superopt"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Initial incumbent correctness premise",
+      "formal_binder": "(h : Passes P P.domain incumbent)",
+      "what_breaks_if_dropped": "If (h : Passes P P.domain incumbent) is dropped.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.75,
+    "information_weight": 0.25,
+    "unification_role": "dyadic_bridge",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ItFromBit.CertifiedSuperoptimization.accept_preserves",
+    "informal_claim": "Given an incumbent program that passes exhaustive.",
+    "key_tactic_idioms": [
+      "Boolean-to-Prop re",
+      "Finset cardinality"
+    ],
+    "anti_goodhart_lesson": "Testing candidates only on a partial test suite.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect CertifiedSuperoptimization's CEGIS."
+}

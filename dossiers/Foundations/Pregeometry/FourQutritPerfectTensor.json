@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.FourQutritPerfectTensor",
+  "fingerprints": {
+    "decl_sig_sha256": "bc067c64f7c038742264b2b6d191f7445b56679881ae6457652a05fe038a16fd",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs the explicit four-qutrit perfect tensor over ZMod 3 and proves uniform marginals, maximal.",
+    "formal_envelope": "Pure-kernel zero-axiom proofs certify uniform two-qutrit and single-qutrit marginals, von Neumann entropies.",
+    "proof_engine": "Orthogonal Latin-square equivalences over ZMod 3, partial traces, and norm_num."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "100% pure kernel (assert_pure_kernel on all declarations: 0 custom axioms, 0 sorry)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Pastawski2015",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Pastawski2015",
+        "ref": "JHEP 06 (2015) 149",
+        "role": "HaPPY holographic quantum error-correcting codes from perfect tensors"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Pastawski2015",
+        "ref": "Appendix A / Sec. 2.1",
+        "role": "Explicit four-qutrit perfect tensor from orthogonal Latin squares over Z_3"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Constructs the single four-qutrit [[4,0,3]]_3 perfect-tensor state in finite ZMod 3 density-matrix.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses ZMod 3 and Matrix.",
+      "physlib_physlean": "No holographic tensor-network states in.",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "Complements DeepMind HaPPY qubit no-go."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite-dimensional four-qutrit Hilbert space over local dimension d =.",
+      "where_idealization_breaks": [
+        "Four-party perfect tensors do not exist for qubits (d."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A four-qutrit perfect tensor defines a pure four-party quantum state over ZMod 3 Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "This module certifies a single four-qutrit vertex state (uniform 1- and 2-qutrit marginals, entropies.",
+    "key_equation_ascii": "psi(a, b, a+b, a+2b) = 1/3 over ZMod 3,  S_vN(rho_AB) = S_vN(rho_AC) = S_vN(rho_AD) =",
+    "glossary_anchors": [
+      "holographic-entropy",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Orthogonal Latin-square pair bijection",
+      "formal_binder": "(e : Pair ≃ Pair)",
+      "what_breaks_if_dropped": "Replacing the Latin-square pair bijection ket with factorized productState breaks uniform.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.FourQutritPerfectTensor.product_not_uniform",
+      "witness_module": "PhysProof.Foundations.Pregeometry.FourQutritPerfectTensor"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.3,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FourQutritPerfectTensor.cut_state",
+    "informal_claim": "The normalized four-qutrit state with amplitude 1/3 on (a, b, a +.",
+    "key_tactic_idioms": [
+      "simp",
+      "norm_num",
+      "rw",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Include negative controls like productState (product_not_uniform) alongside permutationKet to ensure.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "Qutrit",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Extend single-bond contraction in TwoPerfectTensorContraction to multi-tensor hyperbolic tilings satisfying."
+}

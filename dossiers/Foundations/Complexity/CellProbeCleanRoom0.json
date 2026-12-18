@@ -1,0 +1,139 @@
+{
+  "module": "PhysProof.Foundations.Complexity.CellProbeCleanRoom0",
+  "fingerprints": {
+    "decl_sig_sha256": "7fc87221823811272b4a33f30ed0b7c591c2efda32070970d2c92b462ddf3bf0",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Zero-axiom CIC_0 clean-room cell-probe micro-kernel proving general-L mutable-to-read-once decision-tree compilation, d=1 OneProbeScheme0 pigeonhole word-domain lower.",
+    "formal_envelope": "Zero-axiom CIC_0 proof (assert_zero_axioms, scope=special_case) over Mem0, MutProbeTree0, ReadOnlyTree0, HasProbeBudget0 L, ReadDepthLe0 1.",
+    "proof_engine": "Uses pure structural induction on MutProbeTree0, constructive boolean Fin equality finEq."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "special_case",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Complexity.CellProbeCleanRoom0.false_ne_true0",
+      "PhysProof.Complexity.CellProbeCleanRoom0.nat_not_succ_le_self",
+      "PhysProof.Complexity.CellProbeCleanRoom0.oneProbe_binary_memory_incomplete_of_lt",
+      "PhysProof.Complexity.CellProbeCleanRoom0.oneProbe_word_lt_four_incomplete_of_lt",
+      "PhysProof.Complexity.CellProbeCleanRoom0.some_ne_none0"
+    ],
+    "audit_notes": "Verified pure CIC_0 via assert_zero_axioms (0 axioms, 0 quotients, 0 sorrys)."
+  },
+  "literature": {
+    "bib_keys": [
+      "NielsenChuang2010",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "NielsenChuang2010",
+        "ref": "Ch. 3.2 (Query and decision-tree complexity models)",
+        "role": "Foundational bounded-probe decision-tree abstraction underlying cell-probe lower bounds"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.Complexity.CellProbeCleanRoom0 (PP-0210)",
+        "role": "Zero-axiom CIC_0 constructive formalization of mutable cell-probe trees, epoch flips, and d=1."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Eliminates Mathlib Fintype, Classical.choice, funext, and propext entirely, encoding cell addresses via constructive.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib lacks Yao cell-probe decision-tree complexity; this module.",
+      "physlib_physlean": "No cell-probe or data-structure complexity models in PhysLean.",
+      "coq_rocq": "Decision-tree query bounds exist in Coq complexity libraries.",
+      "isabelle_afp": "AFP Decision_Tree formalizes static query trees over classical.",
+      "other_lean": "Serves as the zero-axiom computational leaf feeding SpaceBoundedCellProbeThermo."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Deterministic finite-address read-write cell-probe decision trees within explicit inductive probe budgets.",
+      "where_idealization_breaks": [
+        "Multi-probe adaptive or randomized data structures (d >= 2) require."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Any L-probe read-write memory transaction compiles into a depth-L read-once decision tree without extra probes.",
+    "paper_vs_kernel_trap": "Paper cell-probe reductions freely invoke function extensionality and classical pigeonhole arguments, whereas zero-axiom CIC_0 forbids funext.",
+    "key_equation_ascii": "HasProbeBudget0(1, tree) => single-cell dependency (d=1 lower bound); EpochFlipsFrom0",
+    "glossary_anchors": [
+      "cic0",
+      "constructivity",
+      "headline-scope-ledger"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unit probe budget constraint on OneProbeScheme0",
+      "formal_binder": "(HasProbeBudget0 1 tree)",
+      "what_breaks_if_dropped": "Relaxing ReadDepthLe0 1 (in readDepthOne_to_oneProbe0) to depth >= 2 breaks reduction.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.05,
+    "computation_weight": 0.8,
+    "information_weight": 0.15,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Complexity.CellProbeCleanRoom0.cellProbe0_master_certificate",
+    "informal_claim": "In zero-axiom CIC_0, L-probe mutable cell-probe trees compile soundly to depth-L read-once trees.",
+    "key_tactic_idioms": [
+      "Structural induction on ",
+      "Constructive case-splitt",
+      "Pointwise MemEq0 congrue"
+    ],
+    "anti_goodhart_lesson": "Calling simp or decide lemmas that silently pull in propext.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [
+      "cell_probe_cic0"
+    ],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.Complexity.CellProbeCleanRoom0.cellProbe0_master_certificate",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Extend the clean-room cell-probe tree model from d=1 to chronogram-based d."
+}

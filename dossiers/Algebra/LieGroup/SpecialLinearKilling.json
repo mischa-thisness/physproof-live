@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.SpecialLinearKilling",
+  "fingerprints": {
+    "decl_sig_sha256": "755a5d044ca401321e3b20bfaaac35738b9a6e071248afd95c626b0c5d6a3b44",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure kernel Lie algebra module without physical dynamics deriving explicit Killing forms and exact.",
+    "formal_envelope": "Proves killingForm_matrix_apply, degeneracy theorem not_isKilling_matrix, ideal equivalence slEquivIdeal, trace formula killingForm_sl_apply, field.",
+    "proof_engine": "Standard matrix basis coordinate expansion of ad(X) ad(Y) traces."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.SpecialLinearKilling.not_isKilling_matrix",
+      "PhysProof.SpecialLinearKilling.not_isKilling_sl_three_zmod_three",
+      "PhysProof.SpecialLinearKilling.not_isKilling_sl_two_zmod_two",
+      "PhysProof.SpecialLinearKilling.trace_orthogonal_counterexample_zmod_two"
+    ],
+    "audit_notes": "All thirty-six exported declarations pass assert_pure_kernel verification using standard Lean foundations."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "Hall2015",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Sec. 5.1",
+        "role": "Cartan criterion and Killing form radical of Lie algebras"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. II, Sec. 5.1 & Ex. 5.3",
+        "role": "Explicit Killing form 2n tr(XY) and nondegeneracy criterion on sl(n)"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Evaluates full matrix Killing forms over commutative rings, restricts to sl(n).",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Evaluates Mathlib4 abstract killingForm explicitly.",
+      "physlib_physlean": "Supplies verified Cartan-Killing nondegeneracy underlying.",
+      "coq_rocq": "No intrinsic LinearMap.trace Killing form.",
+      "isabelle_afp": "AFP Lie algebra formalizations lack.",
+      "other_lean": "Derives 2n tr(XY) from Mathlib4."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact pure-mathematics theorem over commutative rings/PIDs and fields where 2.",
+      "where_idealization_breaks": [
+        "In positive characteristic dividing 2n, the Killing form 2n."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Although no physical fields or dynamics appear here, nondegenerate Killing traces on sl(n) Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Textbooks assume characteristic zero, whereas killingForm_sl_apply requires PID ideal restriction and nondegeneracy fails above dimension.",
+    "key_equation_ascii": "B_gl(X,Y) = 2n tr(XY) - 2 tr(X) tr(Y); B_sl(X,Y) = 2n tr(XY); IsKilling K (sl n K) <-",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4",
+      "isdefeq"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Tracelessness restriction to sl(n)",
+      "formal_binder": "(hX : X.trace = 0)",
+      "what_breaks_if_dropped": "Dropping tracelessness enlarges sl(n) to full matrices where the identity matrix.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.SpecialLinearKilling.not_isKilling_matrix",
+      "witness_module": "PhysProof.Algebra.LieGroup.SpecialLinearKilling"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.25,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "killingForm_sl_apply",
+    "informal_claim": "Over any commutative principal ideal domain, the Killing form on sl(n, R).",
+    "key_tactic_idioms": [
+      "LinearMap.trace evaluati",
+      "off-diagonal elementary "
+    ],
+    "anti_goodhart_lesson": "Checking modular edge cases like sl(2, ZMod 3) and gl(n).",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compute closed-form intrinsic Killing forms (n - 2) tr(XY)."
+}

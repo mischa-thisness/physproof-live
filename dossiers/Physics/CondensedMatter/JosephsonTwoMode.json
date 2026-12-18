@@ -1,0 +1,135 @@
+{
+  "module": "PhysProof.Physics.CondensedMatter.JosephsonTwoMode",
+  "fingerprints": {
+    "decl_sig_sha256": "916e2970fd6eb2be94d3ea32ebc3b805db49c8db19c5f91c1e9f33c95bc4bce4",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "This module formalizes linear two-mode Josephson tunneling ODEs, proving population conservation, sinusoidal phase current.",
+    "formal_envelope": "The formalization covers pointwise differentiable complex amplitudes with real energies and coupling.",
+    "proof_engine": "Real and imaginary derivative projections, polar coherence algebra, and complex."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.CondensedMatter.JosephsonTwoMode.imbalance_counterexample",
+      "PhysProof.CondensedMatter.JosephsonTwoMode.unconditional_affine_phase_fails"
+    ],
+    "audit_notes": "All thirteen exported Josephson current, conservation, phase-drift, and counterexample theorems pass assert_pure_kernel."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, two-state Schrodinger dynamics",
+        "role": "Coupled complex amplitude evolution baseline"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CondensedMatter.JosephsonTwoMode",
+        "role": "Pure-kernel two-mode Josephson current and phase ODEs"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The formalization replaces global polar angles with pointwise slitPlane membership and explicit.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Extends Mathlib4 complex HasDerivAt and.",
+      "physlib_physlean": "Not in PhysLean, which focuses.",
+      "coq_rocq": "No equivalent two-mode Josephson slit-plane.",
+      "isabelle_afp": "No direct Josephson two-mode phase-current.",
+      "other_lean": "Standalone in PhysProof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Coherent two-mode weakly coupled condensates or superconducting islands away.",
+      "where_idealization_breaks": [
+        "Mode depletion or negative-real branch crossings of Complex.arg"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Two linearly coupled quantum modes exchange population across a tunneling barrier with sinusoidal phase.",
+    "paper_vs_kernel_trap": "Textbook derivations differentiate polar phase unconditionally, ignoring both the slitPlane branch cut and the population-imbalance.",
+    "key_equation_ascii": "d/dt(|a|^2) = -transferCurrent(h, K, a, b); d/dt(|a|^2 + |b|^2) = 0",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Slit-plane phase differentiability",
+      "formal_binder": "(hc : a t ∈ slitPlane)",
+      "what_breaks_if_dropped": "At zero amplitude or along the negative real branch cut, Complex.arg.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.05,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CondensedMatter.JosephsonTwoMode.population_transfer",
+    "informal_claim": "Under CoupledAt dynamics, left and right mode populations have equal and opposite.",
+    "key_tactic_idioms": [
+      "simp",
+      "ring",
+      "have",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Derives transferCurrent from imaginary mode coherence rather than defining current.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "velocity",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Lift pointwise slit-plane phase derivatives to continuous unwrapped phase functions."
+}

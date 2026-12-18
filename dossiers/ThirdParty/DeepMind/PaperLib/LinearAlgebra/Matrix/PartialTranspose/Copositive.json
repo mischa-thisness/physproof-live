@@ -1,0 +1,130 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.LinearAlgebra.Matrix.PartialTranspose.Copositive",
+  "fingerprints": {
+    "decl_sig_sha256": "97fd7d61f448b131c42d44e5afd58aa7a340705e75ea35fb495e14c648354d77",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Formalizes matrix block amplifications, completely positive, copositive, and PPT map cones, transposed Choi criteria.",
+    "formal_envelope": "Covers Fin d amplified map cones over ordered star rings plus transposed.",
+    "proof_engine": "Pointwise product-index extensionality combined with partial-transpose commutation and positive-semidefinite matrix."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PaperLib.Matrix.not_isKCopositive_linearMapId_finTwo",
+      "PaperLib.Matrix.not_isKPositive_traceShiftSub_finTwo",
+      "PaperLib.Matrix.not_isKPositive_transposeLinearMap_finTwo"
+    ],
+    "audit_notes": "Vendored Apache-2.0 DeepMind PaperLib module proved cleanly from standard foundations with zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bhatia1997",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bhatia1997",
+        "ref": "Ch. 2-3, Positive Matrix Maps",
+        "role": "Foundational matrix analysis of block positivity and completely positive maps."
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib PartialTranspose.Copositive",
+        "role": "Direct Lean 4 formalization of block amplification, copositive, and PPT cones."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Defines block amplification for arbitrary functions between matrices over star rings, adding.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Extends Mathlib Matrix.PosSemidef with partial.",
+      "physlib_physlean": "Not formalized in PhysLean.",
+      "coq_rocq": "FVQKD covers basic CP maps.",
+      "isabelle_afp": "AFP tensor libraries lack complete.",
+      "other_lean": "Builds on PaperLib PartialTranspose.Basic and."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact algebraic and positive-semidefinite identities for finite-dimensional product-indexed matrices.",
+      "where_idealization_breaks": [
+        "Infinite-dimensional Hilbert spaces require trace-class or C*-algebraic tensor topologies."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Applying a matrix map to one subsystem alongside ancilla partial transposition separates completely positive.",
+    "paper_vs_kernel_trap": "Lean defines IsCompletelyPos via Fin d slicewise blockAmp rather than Kronecker products, lifting to Finite.",
+    "key_equation_ascii": "blockAmpCopositive Phi m A = partialTransposeLeft (blockAmp Phi m A)",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "isdefeq"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Complete positivity of inner map in copositive composit",
+      "formal_binder": "(hΦ : IsCompletelyPos Φ)",
+      "what_breaks_if_dropped": "Weakening complete positivity to positivity fails on Fin 2, since composing.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.3,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PaperLib.Matrix.IsCompletelyCopositive.comp_isCompletelyPos",
+    "informal_claim": "Composing a completely copositive matrix map after a completely positive matrix map.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "have",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Universe-polymorphic ancilla quantification over m prevents faking complete copositivity.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect completely copositive and PPT cones to entanglement witnesses."
+}

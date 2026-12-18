@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
+  "fingerprints": {
+    "decl_sig_sha256": "1f6d6d29c5fbdd1e523e010ee64964117d8a08fa7b8604fcf7090a05f2ee9f4f",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs the unbounded identity PVM operator from continuous symmetric clamp truncations and defines SpectralMeasure.",
+    "formal_envelope": "Proves clampIntegral norm monotonicity and Cauchy convergence on dense clampDomain, constructs clampedIntegralUnbounded.",
+    "proof_engine": "Derives real-part inequalities on symmetric truncations to force monotone norm."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel continuous clamp calculus and spectral specification structures verified by assert_no_sorry."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Schmudgen2012"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. I-II, unbounded spectral theorem",
+        "role": "Functional calculus for unbounded self-adjoint generators"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Schmudgen2012",
+        "ref": "Ch. 4, Sec. 4.3-4.4",
+        "role": "Bounded truncation approximation of unbounded PVM integrals on natural domains"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces Borel Lebesgue integration of the identity symbol with continuous clampId limits.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Bounded CFC only; lacks unbounded.",
+      "physlib_physlean": "None",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Symmetric continuous truncations of the identity symbol integrated.",
+      "where_idealization_breaks": [
+        "General measurable unbounded symbols beyond the identity require full."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "An unbounded observable can be reconstructed on finite-variance states as the strong limit Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Paper proofs integrate unbounded symbols directly against Borel spectral measures, whereas Lean proves clampIntegral norms.",
+    "key_equation_ascii": "clampDomain E = {x | BddAbove (range (N |-> ||clampIntegral E N x||))}",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Uniform upper bound on clamped integral norms",
+      "formal_binder": "(hx : BddAbove (Set.range (fun N : ℕ => ‖clampIntegral ",
+      "what_breaks_if_dropped": "Without a uniform upper bound on clampIntegral norms, the monotone norm-squared.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.3,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "cauchySeq_clampIntegrals",
+    "informal_claim": "For any vector whose clamped identity PVM integrals have uniformly bounded norms.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Defining an unbounded PVM integral honestly requires proving Cauchy convergence.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect continuous-route clamped identity operators to general measurable symbols."
+}

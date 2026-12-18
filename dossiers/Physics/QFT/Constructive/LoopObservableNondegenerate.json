@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.LoopObservableNondegenerate",
+  "fingerprints": {
+    "decl_sig_sha256": "2631a6bcf18644fd740e7091e51c5f9c819db0fa0c38d216406514ac2805859c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves the Wilson loop observable is non-degenerate under product SU(N) Haar measure, yielding a strictly positive.",
+    "formal_envelope": "Establishes loopObservable_one for 0 < N, suHaar_isOpenPosMeasure, integral_pos_of_continuous_nonneg, and integral_sq_exp_loopObservable_pos for finite edge sets.",
+    "proof_engine": "Identity-configuration evaluation, continuous open-ball lower bounds, and Haar open-positivity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel, zero sorry, zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2",
+        "role": "Uses Haar measure positivity on open neighborhoods of the identity configuration"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "road-003 U4b(ii)",
+        "role": "Discharges g'(beta) > 0 for HaarMomentDerivative via identity evaluation and Haar open-positivity"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Holds for arbitrary oriented edge lists including open, backtracking, or self-intersecting paths over any.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Combines Measure.IsOpenPosMeasure with continuous Bochner.",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "Supplies strict-derivative positivity for HaarMomentDerivative."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite edge set [Fintype E], SU(N) rank parameter N >= 1, arbitrary.",
+      "where_idealization_breaks": [
+        "Product Haar compactness requires finite edge index [Fintype E] and does."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Near the identity gauge configuration continuity keeps the normalized loop trace positive on an open neighborhood.",
+    "paper_vs_kernel_trap": "Character orthogonality branches on backtracking and self-intersecting loops, whereas the kernel avoids Peter-Weyl decomposition via continuity.",
+    "key_equation_ascii": "loopObservable(l, 1) = 1  ==>  integral loopObservable(l, U)^2 * exp(beta * loopObser",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive matrix dimension 0 < N",
+      "formal_binder": "(hN : 0 < N)",
+      "what_breaks_if_dropped": "At N equal to zero total division gives one over zero equals zero.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.15,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "integral_sq_exp_loopObservable_pos",
+    "informal_claim": "Proves the product-Haar integral of squared loopObservable times exp of beta times loopObservable.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "simp",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Guard normalized traces (1/N) * tr(U) with 0 < N because Lean.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive explicit quantitative lower bounds on the Haar variance as a function."
+}

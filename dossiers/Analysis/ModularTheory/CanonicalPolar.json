@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Analysis.ModularTheory.CanonicalPolar",
+  "fingerprints": {
+    "decl_sig_sha256": "ef134541b6740c8a45f6a5c91ec30bd4cfe7da8900e52223bcf11e7c995f79a1",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Analysis/ModularRecovery/CanonicalPolar.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Restricts complex bounded operators to real scalars and constructs positive modulus Q and antiunitary modular conjugation.",
+    "formal_envelope": "Covers real-scalar continuous functional calculus on complete complex Hilbert spaces and canonical polar recovery.",
+    "proof_engine": "Propagates real commutativity through continuous functional calculus square roots and injective self-adjoint."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 upstream port from OpenAI math verified purely in the Lean kernel with zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Takesaki1970",
+      "RieffelVanDaele1977"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Takesaki1970",
+        "ref": "Sec. 3",
+        "role": "Polar factorization of the Tomita involution into J and modular modulus."
+      },
+      "direct_formalized_source": {
+        "bib_key": "RieffelVanDaele1977",
+        "ref": "Sec. 2",
+        "role": "Bounded construction of K = A(1-A), modulus Q, and antiunitary J."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Avoids unbounded polar decomposition by extending B across the dense range of bounded square.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Uses Mathlib4 CFC and CLM.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "No Tomita-Takesaki modular theory library.",
+      "isabelle_afp": "Bounded operators exist; modular polar.",
+      "other_lean": "Part of PhysProof Apache-2.0 BoundedRecovery."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Valid for all complete complex Hilbert spaces carrying bounded cyclic-separating projection data.",
+      "where_idealization_breaks": [
+        "Broken-symmetry or non-faithful states where the reference vector fails to be."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Modular conjugation J emerges as the unique antiunitary isometry matching the antilinear graph block B against.",
+    "paper_vs_kernel_trap": "Mathlib continuous functional calculus assumes complex-linear commutants, requiring explicit realRestriction induction to commute square root Q.",
+    "key_equation_ascii": "S.K = S.A * (1 - S.A); realRestriction S.K = S.B * S.B",
+    "glossary_anchors": [
+      "mathlib4",
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Injectivity in selfAdjoint_denseRange",
+      "formal_binder": "(hinj : Function.Injective a)",
+      "what_breaks_if_dropped": "Without injectivity, a self-adjoint operator can have non-dense range, preventing extendOfNorm from extending.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.15,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "realRestriction",
+    "informal_claim": "Scalar restriction embeds complex continuous linear operators on H into real continuous linear operators.",
+    "key_tactic_idioms": [
+      "rw",
+      "exact",
+      "apply",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Defining Q as an abstract positive operator without proving real-restriction square-root commutativity.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect bounded polar conjugation J directly to type-III local wedge duality algebras."
+}

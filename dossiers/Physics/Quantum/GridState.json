@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.Quantum.GridState",
+  "fingerprints": {
+    "decl_sig_sha256": "6be1546625bb2f1dfca9c7725caee8418693b190a254fe2e6c5940132ed67d1b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/MathematicalPhysics/PEPSFilters/Basic.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Foundational specification module defining finite L-by-L square-grid qudit Hilbert spaces, region-lifted local.",
+    "formal_envelope": "Defines Vertex, ForwardAdjacent, Edge, Configuration, State, Operator, liftLocal, SupportedOn, Hamiltonian.",
+    "proof_engine": "Constructive finite-type definitions over Mathlib matrices and Euclidean."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Foundational Apache-2.0 specification module (0 PhysProof imports, 0 sorrys, E0)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. I-II local observables and region-supported operato",
+        "role": "Conceptual foundation for associating local operator algebras to bounded spatial regions."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Physics.Quantum.GridState specification layer",
+        "role": "Defines the common 2D square-grid Hilbert-space, lifted-operator, gapped-Hamiltonian, and reduced-density surface."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Defines open-boundary L-by-L square-grid kinematics via ForwardAdjacent directed edges.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Built directly atop Mathlib4 EuclideanSpace.",
+      "physlib_physlean": "Not present in PhysLean/HepLean.",
+      "coq_rocq": "Coq QWIRE/SQIR models 1D register.",
+      "isabelle_afp": "Isabelle AFP lacks 2D square-grid.",
+      "other_lean": "Parallels finite-volume TauCeti/QuantumSpinKMS LocalAlg on."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite open-boundary L-by-L two-dimensional square lattices of q-dimensional.",
+      "where_idealization_breaks": [
+        "Open-boundary Fin L x Fin L adjacency."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "An L-by-L open square grid of q-level qudits defines a finite tensor-product Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "This module is purely definitional kinematics plus reducedDensity_isHermitian: predicates such as IsGridHamiltonian, UniqueGround Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "H = sum_v h_v + sum_{e=(v,w)} h_e,  rho_A = M_A * (M_A)^H = (rho_A)^H  (on (C^q)^(x L",
+    "glossary_anchors": [
+      "import-graph",
+      "mathlib4",
+      "blind-lean-audit"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strict locality of vertex and nearest-neighbor edge ter",
+      "formal_binder": "(S : Finset (Vertex L)) in SupportedOn a S / liftLocal ",
+      "what_breaks_if_dropped": "Nothing in GridState breaks directly because IsGridHamiltonian is purely.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.25,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.GridQuantumState.reducedDensity_isHermitian",
+    "informal_claim": "Defines finite open L-by-L square-grid qudit states, region-lifted local operators.",
+    "key_tactic_idioms": [
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Misdefining local operator lifting, edge adjacency, or spectral-gap.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Build a bidirectional equivalence functor connecting GridState.Operator L."
+}

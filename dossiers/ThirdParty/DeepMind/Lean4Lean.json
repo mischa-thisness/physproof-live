@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.Lean4Lean",
+  "fingerprints": {
+    "decl_sig_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2024",
+      "commit": "61ed363f081fb42dc9522c8d155cd0b524d95828",
+      "source_path": "arXiv:2403.14064 (Carneiro) (see PhysProof/ThirdParty/DeepMind/Lean4Lean/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Apache-2.0 umbrella barrel module with zero local declarations that re-exports the four ported DeepMind.",
+    "formal_envelope": "Pure four-import aggregation barrel re-exporting PhysProof.ThirdParty.DeepMind.Lean4Lean.{Syntax, Typing, Metatheory, Conjectures} from the google-deepmind/formal-papers-2024.",
+    "proof_engine": "Pure Lean 4 import aggregation checked under PhysProof compile-time linters."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 umbrella barrel file containing zero local declarations, zero local axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Ringer2019",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Ringer2019",
+        "ref": "Section 4, Kernel and Metatheory Verification",
+        "role": "Frames mechanized proof-assistant kernel specification and metatheory engineering"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "Lean4Lean root module",
+        "role": "Supplies the Apache-2.0 umbrella aggregating Syntax, Typing, Metatheory, and Conjectures"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Introduces no local definitions or theorems; serves purely as a PhysProof namespace.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Absent from core Mathlib4",
+      "physlib_physlean": "Absent",
+      "coq_rocq": "MetaCoq formalizes PCUIC syntax, typing.",
+      "isabelle_afp": "Partial dependent type-theory fragments in.",
+      "other_lean": "Ported from DeepMind formal-papers Lean4Lean."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Static compile-time transitive import closure across the four declarative Lean4Lean.",
+      "where_idealization_breaks": [
+        "Does not verify Lean's production C++ runtime kernel implementation."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure metatheoretic software-architecture barrel (zero physical content): acts as a single import entrypoint bundling.",
+    "paper_vs_kernel_trap": "Importing an umbrella target named Lean4Lean does not certify full soundness of Lean 4's production.",
+    "key_equation_ascii": "Lean4Lean := Syntax + Typing + Metatheory + Conjectures",
+    "glossary_anchors": [
+      "import-graph",
+      "lean4",
+      "isdefeq"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Inclusion of Conjectures leaf in umbrella barrel import",
+      "formal_binder": "import PhysProof.ThirdParty.DeepMind.Lean4Lean.Conjectu",
+      "what_breaks_if_dropped": "Because this barrel file contains zero local declarations, omitting import PhysProof.ThirdParty.DeepMind.Lean4Lean.Conjectures.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.8,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "none",
+    "informal_claim": "Zero-declaration barrel module that transitively re-exports all four ported Lean4Lean submodules: Syntax.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "A zero-declaration barrel file provides import closure only; epistemic credit.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Link the declarative VEnv typing umbrella to an executable algorithmic."
+}

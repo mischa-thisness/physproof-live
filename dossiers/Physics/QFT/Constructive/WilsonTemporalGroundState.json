@@ -1,0 +1,127 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonTemporalGroundState",
+  "fingerprints": {
+    "decl_sig_sha256": "c95811fe6629a1ce487664afcaad440abf81f1839b40b17f8d35fa97c87b34ea",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves finite-lattice Wilson transfer compactness and establishes a unique positive real L2 Jentzsch ground state.",
+    "formal_envelope": "Covers finite periodic slices with positive side length, nonnegative beta for complex compactness.",
+    "proof_engine": "Embeds the continuous slice kernel into compact integral operators and applies Jentzsch."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.WilsonTemporalGroundState.no_orthogonal_topEigenvectors",
+      "PhysProof.WilsonTemporalGroundState.not_ae_false",
+      "PhysProof.WilsonTemporalGroundState.not_isPositivityImproving_zero",
+      "PhysProof.WilsonTemporalGroundState.not_negative_gapBound",
+      "PhysProof.WilsonTemporalGroundState.not_uniformBound_without_orthogonality",
+      "PhysProof.WilsonTemporalGroundState.realSliceState_not_line"
+    ],
+    "audit_notes": "Pure-kernel proofs with zero sorrys establish a finite-volume real L2 Jentzsch gap, not."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2",
+        "role": "Transfer operator construction for compact lattice gauge groups"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2",
+        "role": "Finite-volume transfer matrix compactness and unique Perron-Frobenius vacuum"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Obtains uniform kernel positivity by slice compactness on real L2 rather than complex gauge-invariant.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Combines Mathlib compact operators with.",
+      "physlib_physlean": "No spectral analysis of lattice.",
+      "coq_rocq": "No Jentzsch transfer-matrix ground-state uniqueness.",
+      "isabelle_afp": "No compact integral lattice gauge.",
+      "other_lean": "Unique to PhysProof constructive QFT."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite spatial periodic lattice with compact SU(N) slice manifold and continuous positive.",
+      "where_idealization_breaks": [
+        "Kernel lower bound c > 0 decays exponentially with spatial lattice."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "On a finite spatial SU(N) lattice, strict positivity of the continuous one-step Euclidean transfer kernel forces.",
+    "paper_vs_kernel_trap": "Finite-lattice Jentzsch gaps stem purely from compact-slice kernel minima and become vacuous at zero spatial dimension where.",
+    "key_equation_ascii": "K_beta(U,V) >= c > 0 => T_beta compact, unique ground state v_0 > 0",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "probe-degenerate"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonnegative coupling for norm contraction",
+      "formal_binder": "(hβ : 0 ≤ β)",
+      "what_breaks_if_dropped": "Negative beta lets temporalKernel exceed one on center slices, falsifying the unit kernel.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.1,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "temporalTransfer_isCompactOperator",
+    "informal_claim": "For positive lattice side length and nonnegative coupling beta, the complex temporal Wilson transfer.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "exact",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Omitting orthogonality to the ground state or allowing ds = 0 collapses.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Lift real Jentzsch ground-state simplicity to complex slice L2 and verify gauge."
+}

@@ -1,0 +1,128 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.Spectral.LebesgueDecomposition.SelfAdjoint",
+  "fingerprints": {
+    "decl_sig_sha256": "06c33d2dde8ac8ca63ef8f8ccc5510e7c0fa05af7d2484bccb5f25692c4651c4",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure mathematical operator theory constructing real Borel spectral measures for bounded self-adjoint operators alongside.",
+    "formal_envelope": "Identifies singleton spectral projections of bounded self-adjoint operators with eigenspaces, characterizes pure-point.",
+    "proof_engine": "Pushes spectrum-indexed normal PVMs onto R via real-part embeddings."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "TauCeti.ProjValMeasure.not_isPurelyAbsolutelyContinuousOn_dirac_univ",
+      "TauCeti.ProjValMeasure.not_isPurelyAtomicOn_mulIndicator_volume_univ"
+    ],
+    "audit_notes": "Pure-kernel Apache-2.0 port from DeepMind formal-papers with zero custom axioms, zero sorries."
+  },
+  "literature": {
+    "bib_keys": [
+      "Conway1990",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Conway1990",
+        "ref": "Ch. IX, Sec. 2, Spectral theorem for bounded self-adjoi",
+        "role": "Real-supported spectral measures and point-atom eigenspace identification"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Analysis.Spectral.LebesgueDecomposition.SelfAd",
+        "role": "Direct Lean 4 formalization of realSpectralPVM and canonical Dirac/indicator PVMs"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts operator spectral measures to bounded self-adjoint continuous linear maps on complete.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Mathlib4 has continuous functional calculus.",
+      "physlib_physlean": "Not in PhysLean.",
+      "coq_rocq": "Coq lacks Borel PVM eigenspace-to-pure-point.",
+      "isabelle_afp": "AFP Complex_Bounded_Operators lacks Borel PVM.",
+      "other_lean": "Vendored from Apache-2.0 DeepMind PaperLib."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for bounded self-adjoint operators on complete complex Hilbert spaces.",
+      "where_idealization_breaks": [
+        "Unbounded self-adjoint differential Hamiltonians lie outside ContinuousLinearMap and require."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In Hilbert-space spectral geometry, bounded self-adjoint operators concentrate spectral measure on the real line.",
+    "paper_vs_kernel_trap": "Constructs real spectral measures only for bounded continuous linear operators via compact spectrum pushforwards, excluding.",
+    "key_equation_ascii": "ker(T - mu I) = ran(E_T({mu})), H_pp(T) = cl(span_{mu in R} ker(T - mu I))",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Self-adjointness ensuring real spectrum for real-line P",
+      "formal_binder": "(hT : IsSelfAdjoint T)",
+      "what_breaks_if_dropped": "For merely normal operators with nonreal eigenvalues, projecting spectrum onto real.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.2,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "ContinuousLinearMap.purePointSubspace_realSpectralPVM",
+    "informal_claim": "For bounded self-adjoint operators on complex Hilbert spaces, the pure-point spectral subspace.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "have",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Prevents vacuous spectral purity predicates by exhibiting concrete Hilbert-space PVMs.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Lift realSpectralPVM from bounded self-adjoint operators to unbounded self-adjoint operators."
+}

@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.LatticeLimit",
+  "fingerprints": {
+    "decl_sig_sha256": "b59c92889af778c86f829146e9a9db4d103ee106cda4e89de638c9d62196f5cc",
+    "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves elementary real-order positivity from a uniform lower bound alongside an unproved sorry stub.",
+    "formal_envelope": "Proves latticeGapSurvivesContinuumLimit for abstract real functions and leaves latticeGapSurvivesContinuumLimit_unconditional as an unproved.",
+    "proof_engine": "Linear real arithmetic via intro, linarith, and constant existential witnesses."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Not sorry-free: latticeGapSurvivesContinuumLimit uses pure linear arithmetic, whereas latticeGapSurvivesContinuumLimit_unconditional depends on sorryAx."
+  },
+  "literature": {
+    "bib_keys": [
+      "Balaban1984",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Balaban1984",
+        "ref": "Sec. 1",
+        "role": "Frames uniform mass-gap persistence across shrinking lattice spacings a -> 0"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "HeadlineScopeLedger",
+        "role": "Preserves the legacy unpinned stub paired with LatticeLimitStatementAudit and Rung-4 replacement"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Leaves latticeGap as an unpinned real function without transfer-matrix dynamics, continuum filter.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Reduces directly to strict-weak real.",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "Audited by LatticeLimitStatementAudit and superseded."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Elementary real-order implication over a > 0 for an abstract.",
+      "where_idealization_breaks": [
+        "Unpinned existential witness fun _ => 1 ignores compact."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In lattice field theory a continuum mass gap requires spacing-independent positive spectral bounds, here.",
+    "paper_vs_kernel_trap": "Naming latticeGapSurvivesContinuumLimit_unconditional over compact group _G suggests gauge dynamics, yet _G is unused, latticeGap.",
+    "key_equation_ascii": "0 < gapBound <= latticeGap(a)  ==>  0 < latticeGap(a)  (for all a > 0)",
+    "glossary_anchors": [
+      "gate0-anti-goodhart",
+      "headline-scope-ledger",
+      "linarith"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Uniform spacing-independent lower bound huniform",
+      "formal_binder": "(huniform : ∀ (a : ℝ), 0 < a → gapBound ≤ latticeGap a)",
+      "what_breaks_if_dropped": "Without huniform, latticeGap is completely unconstrained and can take zero.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.4,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "latticeGapSurvivesContinuumLimit",
+    "informal_claim": "Shows any real function uniformly bounded below by a positive constant remains.",
+    "key_tactic_idioms": [
+      "linarith",
+      "intro",
+      "norm_num"
+    ],
+    "anti_goodhart_lesson": "Unused binders (_G) and unpinned existential functions reduce grand physics.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Route all continuum-limit survival claims exclusively through the RG-pinned Rung4Shape."
+}

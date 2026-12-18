@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareAction",
+  "fingerprints": {
+    "decl_sig_sha256": "cbb6bd1110e7df37053f4efe7e25b23cf6c2a5b1e659bd73dc6aa2d37a6ea1af",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure mathematical representation module without physical dynamics constructing the continuous real exterior square group.",
+    "formal_envelope": "Restricts the 6x6 complex second compound matrix to its Hodge invariant real.",
+    "proof_engine": "Uses Hodge-like pairing-matrix conjugation, Pfaffian-determinant compound identities, and explicit balanced-circle."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical Lie group representation without physical dynamics, verified free of custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bhatia1997",
+      "BaezHuerta2010"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bhatia1997",
+        "ref": "Ch. 1",
+        "role": "Second compound exterior-square matrix representation on wedge products"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BaezHuerta2010",
+        "ref": "Sec. 3.2",
+        "role": "Six-dimensional real exterior-square representation Lambda^2(C^4) giving SU(4) -> SO(6)"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Constructs the 6x6 real orthogonal matrix explicitly via Hodge subspace projection.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has abstract ExteriorPower modules but.",
+      "physlib_physlean": "Treats Pati-Salam representations schematically without.",
+      "coq_rocq": "No concrete real exterior-square homomorphism.",
+      "isabelle_afp": "No formalization of the SU(4).",
+      "other_lean": "First stage of PhysProof's constructive."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite-dimensional representation of native 4x4 special unitary matrices.",
+      "where_idealization_breaks": [
+        "Pure kinematic group representation without Pati-Salam gauge bosons, fermion."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Antisymmetric pairs of four complex coordinates admit an antilinear Hodge involution whose fixed six.",
+    "paper_vs_kernel_trap": "Pure mathematical representation theory where textbooks identify complex bivectors with real six space implicitly.",
+    "key_equation_ascii": "Lambda^2(U) * J = J * conj(Lambda^2(U)) for U in SU(4) ==> exteriorSquareAction : SU(",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unit determinant inside SU(4) rather than general U(4)",
+      "formal_binder": "(U : SU4)",
+      "what_breaks_if_dropped": "Relaxing unit determinant to general U(4) matrices scales the pairing matrix.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.3,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "compound_real_structure",
+    "informal_claim": "For every matrix U in SU(4), its 6x6 second compound matrix intertwines.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "ext",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Explicit SU(3)-color and balanced-circle control theorems verify nontrivial six-dimensional rotation.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect this concrete 6x6 compound representation to Mathlib's abstract ExteriorPower.map."
+}

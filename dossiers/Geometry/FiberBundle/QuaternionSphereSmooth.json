@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.QuaternionSphereSmooth",
+  "fingerprints": {
+    "decl_sig_sha256": "5dd7d64461972cc05b9b1df77dc50e3de4b94f81babce426c9f7683c28ea5c47",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves C-infinity manifold smoothness of the planar quaternion connection one-form on the full tangent.",
+    "formal_envelope": "Defines product inclusion totalInclude into R^2 x H, computes totalInclude_derivative, and proves.",
+    "proof_engine": "Pulls smooth ambient bilinear connection maps back along ContMDiff.tangentMap."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel C-infinity regularity proof for totalConnectionForm on Mathlib's TangentBundle; zero axioms, zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "Nakahara2003"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Ch. II, Sec. 1",
+        "role": "Smoothness requirement for connection forms on TP"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Nakahara2003",
+        "ref": "Def. 10.1",
+        "role": "Smooth Lie-algebra-valued one-form on principal bundle tangent space"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Specializes principal connection smoothness on TP to the trivial planar R^2 x.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has ContMDiff.tangentMap, without packaged smooth.",
+      "physlib_physlean": "Does not formalize ContMDiff smoothness.",
+      "coq_rocq": "No C-infinity TangentBundle smoothness proof.",
+      "isabelle_afp": "No TangentBundle ContMDiff connection one-form.",
+      "other_lean": "Smoothness certificate consumed by QuaternionSphereCurve."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "C-infinity planar quaternion connections evaluated on TangentBundle totalModel Total; zero.",
+      "where_idealization_breaks": [
+        "C-infinity smoothness excludes distributional or lattice-discretized gauge configurations."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Embedding planar R^2 x S^3 inside flat R^2 x H lets smooth ambient forms.",
+    "paper_vs_kernel_trap": "Paper proofs restrict ambient smooth forms implicitly, whereas Lean composes contMDiff_tangentMap with contMDiff_tangentBundleModelSpaceHomeomorph and rewrites.",
+    "key_equation_ascii": "totalConnectionForm(P) = ambientEval o tangentMap(totalInclude)",
+    "glossary_anchors": [
+      "mathlib4",
+      "elaboration"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "C-infinity base connection regularity",
+      "formal_binder": "(P : SmoothPlanarConnection (Quaternion ℝ))",
+      "what_breaks_if_dropped": "Dropping SmoothPlanarConnection removes P.form_smooth on R^2 x H, preventing ContMDiff composition.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.25,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.UnitaryBundleLift.QuaternionSphere.totalConnectionForm_smooth",
+    "informal_claim": "For every smooth planar quaternion connection P, totalConnectionForm P is C-infinity ContMDiff.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Prove ContMDiff regularity on the actual TangentBundle manifold model rather.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Differentiate totalConnectionForm P smoothly on TangentBundle to define the intrinsic."
+}

@@ -1,0 +1,137 @@
+{
+  "module": "PhysProof.Physics.Gravity.PhotonSphere",
+  "fingerprints": {
+    "decl_sig_sha256": "e880d7f3545e3dfd4b6bef7c67c7116a22891472fa6ec13080f83bcbd6b11a91",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e924f8096e7ea5a1e9fa05af1653fc3fdac081ba16451fdadac303e48594dc45"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves from the 1D Schwarzschild radial null effective.",
+    "formal_envelope": "Proves schwarzschildLapse_at_horizon at r = 2*M.",
+    "proof_engine": "Pure-kernel real analysis."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel formalization verified."
+  },
+  "literature": {
+    "bib_keys": [
+      "Witten2022CrossedProduct",
+      "PhysProof2026",
+      "CODATA2022"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Witten2022CrossedProduct",
+        "ref": "Sec. 2 (Static Schwarz",
+        "role": "Schwarzschild lapse geometry generating the 1D."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Physics.Gravity.PhotonSphere & Validation.Uni",
+        "role": "First-principles formalization of Schwarzschild null effective potential, r_ph = 3M global maximum."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Starts directly from the G = c = 1 reduced.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib HasDerivAt calculus; relativistic.",
+      "physlib_physlean": "Not present in PhysLean.",
+      "coq_rocq": "No black-hole photon-sphere or shadow.",
+      "isabelle_afp": "No Schwarzschild null geodesic effective-potential.",
+      "other_lean": "First pure-kernel Lean 4 derivation."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Dimensionless Schwarzschild critical.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.Unified",
+        "validation_theorem": "PhysProof.schwarzschild_geodesic_photon_sphere_extremum_matches_derived",
+        "theory_decl": "PhysProof.Physics.Gravity.PhotonSphere.criticalImpactParameter",
+        "measurement_decl": "PhysProof.kerr_shadow_radius_coefficient",
+        "citation_key": "doi:10.1093/mnras/131.3.463"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Geometric-optics null rays in vacuum.",
+      "where_idealization_breaks": [
+        "Rapid Kerr black-hole spin deforms."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In the 1D Schwarzschild null effective potential, centrifugal barrier repulsion Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Textbooks often check only vanishing first derivative at r = 3*M; in addition Formalized and typechecked directly inside.",
+    "key_equation_ascii": "V_eff(r) = (1 - 2*M/r)/r^2 <= V_eff(3*M)",
+    "glossary_anchors": [
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strict displacement from",
+      "formal_binder": "(hne : r ≠ photonSphereRadius M)",
+      "what_breaks_if_dropped": "At r = 3*M, the squared factor (r .",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.Gravity.PhotonSphere.schwarzschildNullPotential_at_photonSphere",
+      "witness_module": "PhysProof.Physics.Gravity.PhotonSphere"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "m for r_ph = 3GM/c^2 and b_c = 3√3",
+    "codata_or_pdg_anchor": "CODATA 2022 G = 6.67430(15)e-11 m^3",
+    "characteristic_lab_scale": "230 GHz (1.3 mm) EHT VLBI",
+    "breakdown_scale": "Near-extremal spin |a/M| -> 1",
+    "falsification_protocol": {
+      "observable_inequality": "|θ_sh · D · c^2 / (2 G M) - 3√3| <= 2",
+      "apparatus_class": "Millimeter/sub-millimeter Very Long",
+      "refuting_outcome": "Statistically significant deviation",
+      "executable_check_ref": "PhysProof.schwarzschild_geodesic_photon_sphere_extremum_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.Gravity.PhotonSphere.schwarzschildNullPotential_lt_peak_of_ne",
+    "informal_claim": "For M > 0 and r > 0 with r.",
+    "key_tactic_idioms": [
+      "Mathlib HasDerivAt",
+      "Exact rational pea"
+    ],
+    "anti_goodhart_lesson": "Checking f'(3M) = 0 alone does not prove.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive the radial null effective."
+}

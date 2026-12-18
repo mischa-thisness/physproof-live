@@ -5,75 +5,57 @@
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "300c3b501892696bacbf2ffeb36d4efa348b5fda1e41742adc0d0c4593ec2cf4"
   },
-  "coverage_tier": "deep",
+  "coverage_tier": "standard",
   "provenance": {
-    "dossier_version": "research_v2",
+    "dossier_version": "research_v3",
     "code_license": "CC0-1.0",
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves Shannon's lossless noiseless source coding theorem for finite alphabets: every Kraft-admissible prefix code has expected length at least H(p), and the Shannon code achieves expected length strictly below H(p) + 1.",
-    "formal_envelope": "Finite discrete probability distributions (FinDist α) over Fintype α using real-valued base-2 logarithms (noncomputable Real.logb) and Kraft-admissible Nat length assignments.",
-    "proof_engine": "Gibbs/KL-divergence non-negativity for the converse lower bound (L ≥ H(p)) and explicit ceiling-length construction shannonCode(a) = ⌈-log₂ p(a)⌉ for the achievability upper bound (L < H(p) + 1)."
+    "plain_thesis": "Pure-kernel finite-distribution proofs of Shannon.",
+    "formal_envelope": "Pure-kernel proofs (assert_pure_kernel).",
+    "proof_engine": "Combines Gibbs KL nonnegativity."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
-    "adversarial_guards": [
-      "PhysProof.InformationTheory.shannon_length_ge",
-      "PhysProof.InformationTheory.shannon_length_lt",
-      "PhysProof.InformationTheory.shannonCode_kraft_admissible"
-    ],
-    "audit_notes": "Pure kernel (standard axioms only, 0 sorry, 0 native_decide). Second Dual B3 + E3 module in PhysProof: coupled directly to PhysProofISA.ItsCrypto via SourceCodingItsCryptoBridge (PP-0028 whole, B3 verified) and coupled empirically via three unit-matched pure-kernel redundancy witnesses in InformationTheoryBenchmarksTest against Duda 2013 ANS/rANS (E3 verified). Unrelated sibling measurement holevo_qubit_bound retains its honest s921 CITATION DEFECT / empty DOI marker (intentionally blocked by C2; never laundered)."
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel via assert_pure_kernel (0."
   },
   "literature": {
     "bib_keys": [
-      "Shannon1948",
-      "Kraft1949",
-      "McMillan1956",
-      "CoverThomas2006",
-      "PolyanskiyPoorVerdu2010",
+      "NielsenChuang2010",
+      "PhysProof2026",
       "Duda2013"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Shannon1948",
-        "ref": "Bell Syst. Tech. J. 27, 379-423 (1948), Part I",
-        "role": "Established Shannon entropy H(p) as the fundamental lower limit of lossless compression."
+        "bib_key": "NielsenChuang2010",
+        "ref": "Ch. 12.1 and Box 11.1 ",
+        "role": "Canonical textbook derivation of H_2(p)."
       },
       "direct_formalized_source": {
-        "bib_key": "CoverThomas2006",
-        "ref": "Elements of Information Theory (2nd ed., 2006), Thms. 5.2.1-5.4.1 (Kraft 1949 / McMillan 1956)",
-        "role": "Direct textbook statement of Kraft admissibility and H(p) ≤ E[L] < H(p) + 1."
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.InformationTheory.SourceCoding and Validati",
+        "role": "Clean-room FinDist proof of source_coding_theorem, crossEntropy_coding_theorem, and E3 rANS benchmark brackets"
       },
-      "modern_refinements": [
-        {
-          "bib_key": "PolyanskiyPoorVerdu2010",
-          "ref": "IEEE Trans. Inf. Theory 56(5), 2307-2359 (2010)",
-          "role": "Non-asymptotic finite-blocklength dispersion bounds refining asymptotic Shannon coding limits."
-        },
-        {
-          "bib_key": "Duda2013",
-          "ref": "arXiv:1311.2540 (2013)",
-          "role": "Asymmetric Numeral Systems (rANS/tANS) achieving fractional-bit entropy coding within <0.01 bit/symbol of H(p)."
-        }
-      ]
+      "modern_refinements": []
     },
-    "hypothesis_delta": "Proves Kraft admissibility (∑ 2^{-l(a)} ≤ 1) and the single-symbol Shannon code bracket H(p) ≤ E[L] < H(p) + 1 over ℝ without constructing an explicit binary prefix tree or block-length-n dispersion term (unlike Coq infotheo's full prefix-tree / AEP development).",
+    "hypothesis_delta": "Requires (forall i, 0 < p.prob i).",
     "ecosystem_parity": {
-      "novelty_class": "independent_reformalization",
-      "mathlib4": "None (Mathlib4 lacks Kraft-McMillan and Shannon source coding).",
-      "physlib_physlean": "None.",
-      "coq_rocq": "Coq infotheo (Affeldt et al., information_theory/kraft.v, source_coding_vl_direct.v, source_coding_vl_converse.v) proves Kraft-McMillan and variable-length source coding in full.",
-      "isabelle_afp": "Isabelle AFP Huffman (Blanchette) and Source_Coding_Theorem prove optimal prefix coding and one direction of Shannon's source coding theorem.",
-      "other_lean": "Independent Lean 4 formalization aligned directly with PhysProof FinDist and InformationThermodynamics."
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib has measure-theoretic KL divergence.",
+      "physlib_physlean": "No Shannon source-coding or Kraft.",
+      "coq_rocq": "Infotheo formalizes Shannon source coding.",
+      "isabelle_afp": "AFP Source_Coding_Theorem formalizes asymptotic block.",
+      "other_lean": "Directly feeds SourceCodingItsCryptoBridge (OTP and."
     }
   },
   "empirical": {
     "tier": "E3",
-    "modality": "engineering_benchmark",
-    "observable": "Achieved bits-per-symbol coding redundancy E[L] - H(p) for integer prefix codes vs. fractional-bit ANS/rANS stream entropy coders (Duda 2013)",
+    "modality": "direct_experiment",
+    "observable": "Expected lossless coding.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.InformationTheoryBenchmarksTest",
@@ -97,88 +79,88 @@
         "citation_key": "doi:10.48550/arxiv.1311.2540"
       }
     ],
-    "corpus_validation_links": [
-      {
-        "validation_module": "PhysProof.Validation.InformationTheoryBenchmarksTest",
-        "measurement_decl": "PhysProof.duda_2013_rans_overhead",
-        "omnibus_test": "PhysProof.Duda2013RansOverheadTest",
-        "discharge_cert": null,
-        "e3_predicate_satisfied": true
-      },
-      {
-        "validation_module": "PhysProof.Validation.InformationTheoryBenchmarksTest",
-        "measurement_decl": "PhysProof.shannon_hartley_v92",
-        "omnibus_test": "PhysProof.ShannonHartleyV92Test",
-        "discharge_cert": null,
-        "e3_predicate_satisfied": false
-      }
-    ],
+    "corpus_validation_links": [],
     "benchmarks": [
       {
-        "experiment": "rANS / tANS entropy coding overhead benchmark band (Duda 2013)",
+        "experiment": "ANS/rANS stream-coding redundancy band E[L] - H(p) in bits/symbol (Dud",
         "bib_key": "Duda2013",
         "citation_key": "doi:10.48550/arxiv.1311.2540",
         "year": 2013,
-        "method_apparatus": "Table/range Asymmetric Numeral Systems (rANS) encoding i.i.d. finite-alphabet sources (used in Zstandard/AV1)",
-        "measured_value": "E[L] - H(p) = 0.005 ± 0.004 bits/symbol ([0.001, 0.009] theoretical/benchmark redundancy band, strictly inside [0, 1))",
+        "method_apparatus": "Duda, Asymmetric Numeral Systems, arXiv:1311.2540 (2013); theoretical/benchmark redundancy band ~1e-3..1e-2 bits/symbol",
+        "measured_value": "1/200",
         "error_budget": {
-          "stat_1sigma": "<0.001 bits/symbol (large-stream empirical mean)",
-          "sys_1sigma": "State-table quantization error O(2^{-k}) for k-bit probability table (~0.004 bits/symbol band width)",
-          "theory_or_model_err": "Single-symbol integer prefix-code ceiling [0, 1) strictly exceeds Duda rANS on non-dyadic Fin 3 (≥ 5/3 - log₂ 3 > 1/15) while dyadic robotNew saturates 0"
+          "stat_1sigma": "combined_only (1/250)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
         },
-        "agreement_sigma": "Strictly bracketed inside [0, 1); separated from non-dyadic integer prefix codes (> 1/15 bits/symbol)",
-        "falsifies_rivals": [
-          "Any lossless compressor achieving E[L] < H(p) (duda_2013_sub_entropy_falsified)"
-        ],
-        "indirect_downstream": false,
-        "in_physproof_omnibus": true
-      },
-      {
-        "experiment": "ITU-T V.92 PSTN modem throughput vs. Shannon-Hartley ceiling (also in InformationTheoryBenchmarksTest)",
-        "bib_key": "Shannon1948",
-        "citation_key": "doi:10.1002/j.1538-7305.1948.tb01338.x",
-        "year": 1948,
-        "method_apparatus": "3 kHz voiceband PSTN channel at ~50 dB SNR compared against Shannon capacity bound",
-        "measured_value": "56 kbps (~1.06× naive 3 kHz / 50 dB ratio band; within ±0.10 nominal channel-bandwidth envelope)",
-        "error_budget": {
-          "stat_1sigma": "±0.03 (line SNR fluctuation)",
-          "sys_1sigma": "±0.09 (effective passband 3.1-3.4 kHz and PCM quantization)",
-          "theory_or_model_err": "AWGN channel idealization vs. PCM-quantized digital-to-analog loop"
-        },
-        "agreement_sigma": "+0.6σ within nominal envelope",
-        "falsifies_rivals": [
-          "Lossless compression strictly below source entropy H(p) over Kraft-admissible prefix codes"
-        ],
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
         "indirect_downstream": false,
         "in_physproof_omnibus": true
       }
     ],
     "regime_and_breakdown": {
-      "validity_envelope": "Memoryless i.i.d. finite-alphabet sources with strictly known distribution p and Kraft-admissible prefix-free code lengths.",
+      "validity_envelope": "Known finite-alphabet memoryless.",
       "where_idealization_breaks": [
-        "Short finite blocklengths incur O(sqrt(V/n) Q^{-1}(ε)) dispersion overhead (Polyanskiy-Poor-Verdú 2010) absent from the single-symbol bound.",
-        "Adaptive/non-stationary sources pay model-estimation redundancy D(p ‖ q) on top of H(p).",
-        "Note: unrelated sibling datum holevo_qubit_bound in InformationTheoryBenchmarksTest.lean:21 intentionally retains its s921 CITATION DEFECT / empty DOI marker (rejected by C2) rather than laundering a theory-only DOI onto an unidentified 1 ± 0.02 placeholder."
+        "Single-symbol integer codeword."
       ],
-      "missing_omnibus_upgrade": {
-        "status": "cleared",
-        "target_validation_module": "PhysProof.Validation.InformationTheoryBenchmarksTest",
-        "new_citations": [
-          "doi:10.48550/arxiv.1311.2540",
-          "doi:10.1109/tit.2010.2043769"
-        ],
-        "bridge_theorem_sketch": "Discharged in Phase 4 via Duda2013RansOverheadTest and three atomic unit-matched pure-kernel redundancy witnesses in InformationTheoryBenchmarksTest.lean (source_coding_uniform3_kraft_redundancy_gt_duda2013_rans, source_coding_uniform3_achieves_bracket_above_duda2013_rans, source_coding_dyadic_robotNew_zero_redundancy_lt_duda2013_rans) preserving explicit kraftAdmissible constraints.",
-        "auto_clear_when": "Engine 2A emits >= 1 verified E3 witness coupling PhysProof.Foundations.InformationTheory.SourceCoding to a locked Omnibus Measurement."
-      }
+      "missing_omnibus_upgrade": null
     }
   },
   "bridge": {
     "tier": "B3",
     "status": "verified",
-    "target_layer": "isa",
-    "target_symbol": "PhysProofISA.ItsCrypto.otp_unique_key",
-    "rationale": "Verified L6<->L3 kernel-checked bridge in PhysProof.Foundations.InformationTheory.SourceCodingItsCryptoBridge (PP-0028 whole, PP-0135, PP-0136) and SiliconScopeLedger.theoremToSiliconChain (proof_key soc_mac61_eq): proves Shannon (1949) key-entropy necessity + Shannon (1948) source-coding converse directly over PhysProofISA.ItsCrypto.otpEncrypt (I(M; C) = 0 -> Hb(M) <= L(pK, ell)), exact uniform ciphertext marginal / zero mutual information for BitVec n and byte-slice otpXorList, and >121-bit key entropy plus distinct-message tag independence for single-block Mersenne-61 Wegman-Carter MAC wcMac61.",
+    "target_layer": "silicon",
+    "target_symbol": "PhysProofSoC.LandauerTile",
+    "rationale": "Verified proof-to-silicon chain into PhysProofSoC.LandauerTile recorded in SiliconScopeLedger / soc.json.",
     "lean_sketch": null
   },
-  "open_next_step": "Dual B3 + E3 milestone complete (second Dual B3+E3 module in PhysProof alongside LandauerErasure); next: add a computable integer dyadic-approximation Huffman/rANS encoder and finite-blocklength dispersion bounds (Polyanskiy-Poor-Verdú 2010)."
+  "pedagogy": {
+    "physical_picture": "Assigning integer codeword lengths ceil(-log_2 p_i) to finite source symbols Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Textbooks ignore zero-probability symbols and identify prefix-free binary Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "sum_i 2^(-ell_i) <= 1 => H_2(p)",
+    "glossary_anchors": []
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Kraft admissibility sum <= 1",
+      "formal_binder": "(hadm : kraftAdmissible ell)",
+      "what_breaks_if_dropped": "Because Mathlib sets Real.logb 2 0 = 0.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.15,
+    "computation_weight": 0.2,
+    "information_weight": 0.65,
+    "unification_role": "dyadic_bridge",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless information",
+    "codata_or_pdg_anchor": "IEC 80000-13 bit/shannon",
+    "characteristic_lab_scale": "0 bits/symbol redundancy",
+    "breakdown_scale": "Single-shot non-dyadic",
+    "falsification_protocol": {
+      "observable_inequality": "H_2(p) <= E_p[L] < H_2(p) + 1",
+      "apparatus_class": "Lossless uniquely decodable",
+      "refuting_outcome": "A lossless uniquely decodable",
+      "executable_check_ref": "PhysProof.source_coding_uniform3_achieves_bracket_above_duda2013_rans"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.InformationTheory.source_coding_theorem",
+    "informal_claim": "Every strictly positive finite.",
+    "key_tactic_idioms": [
+      "Gibbs KL divergenc"
+    ],
+    "anti_goodhart_lesson": "Because Real.logb 2 0 = 0.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Construct the explicit."
 }

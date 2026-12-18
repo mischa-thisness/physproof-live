@@ -1,0 +1,134 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.BerryKeatingDilation.Deficiency",
+  "fingerprints": {
+    "decl_sig_sha256": "69031657158da075646836adbb57942bab60e1cbd416d94e9fe38e26fa718903",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2607.19067 (Liu) (see PhysProof/ThirdParty/DeepMind/BerryKeatingDilation/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Proves minimal and formal Bender-Brody-Mueller core operators have infinite von Neumann deficiency.",
+    "formal_envelope": "Constructs linearly independent HalfLineL2 deficiency families, proves aleph0 lower bounds.",
+    "proof_engine": "Verifies square-integrability near zero and infinity, period-one differential."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ThirdParty.DeepMind.BerryKeatingDilation.not_finiteDimensional_deficiencyMinus_formalBbmCoreOp",
+      "PhysProof.ThirdParty.DeepMind.BerryKeatingDilation.not_finiteDimensional_deficiencyMinus_transportedMinimalOp",
+      "PhysProof.ThirdParty.DeepMind.BerryKeatingDilation.not_finiteDimensional_deficiencyPlus_formalBbmCoreOp",
+      "PhysProof.ThirdParty.DeepMind.BerryKeatingDilation.not_finiteDimensional_deficiencyPlus_transportedMinimalOp",
+      "PhysProof.ThirdParty.DeepMind.BerryKeatingDilation.not_hasUniqueSelfAdjointExtension_formalBbmCoreOp",
+      "PhysProof.ThirdParty.DeepMind.BerryKeatingDilation.not_hasUniqueSelfAdjointExtension_transportedMinimalOp",
+      "PhysProof.ThirdParty.DeepMind.BerryKeatingDilation.not_isEssentiallySelfAdjoint_formalBbmCoreOp",
+      "PhysProof.ThirdParty.DeepMind.BerryKeatingDilation.not_isEssentiallySelfAdjoint_transportedMinimalOp"
+    ],
+    "audit_notes": "Apache-2.0 Google DeepMind port adapting Liu arXiv:2607.19067 under CC."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Section X.1 von Neumann deficiency indices and self-adj",
+        "role": "Foundational von Neumann theory of deficiency subspaces ker(T^* +- i)"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "BerryKeatingDilation.Deficiency",
+        "role": "Explicit L2 deficiency eigenmodes and aleph0 lower bound on BBM deficiency indices"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces heuristic Bender-Brody-Mueller boundary uniqueness assumptions with explicit L2 deficiency.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Extends Mathlib4 Lp and intervalIntegral.",
+      "physlib_physlean": "Absent; rigorous unbounded operator functional.",
+      "coq_rocq": "Infinite von Neumann deficiency index.",
+      "isabelle_afp": "Bounded operators exist in AFP.",
+      "other_lean": "Vendored Apache-2.0 Google DeepMind BerryKeatingDilation."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Unbounded symmetric operators on HalfLineL2 = L^2((0, inf).",
+      "where_idealization_breaks": [
+        "Infinite deficiency indices (inf, inf) show."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In unbounded operator theory, period-one residuals leave infinitely many independent boundary modes Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Heuristic papers treat formal differential expressions as uniquely self-adjoint, whereas Lean proves formalBbmCoreOp Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "f_n(x) = (1 - exp(2*pi*i*n*x))/x in ker(T^* - i) => n_+(T), n_-(T) >= aleph0",
+    "glossary_anchors": [
+      "rh-quantum-chaos",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Pointwise continuity of L2 mode representatives",
+      "formal_binder": "(hf_cont : forall i, ContinuousOn (f i) (Set.Ioi (0 : R",
+      "what_breaks_if_dropped": "Without ContinuousOn on positive reals, eqOn_zero_of_sum_toLp_eq_zero cannot upgrade L2.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.25,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "number-theory-zeta",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "aleph0_le_deficiencyIndices_formalBbmCoreOp",
+    "informal_claim": "Both plus-i and minus-i von Neumann deficiency indices of formalBbmCoreOp.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "exact",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Constructing pointwise algebraic solutions to (T^* - i)f.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Parameterize self-adjoint BBM extensions via unitary isometries between."
+}

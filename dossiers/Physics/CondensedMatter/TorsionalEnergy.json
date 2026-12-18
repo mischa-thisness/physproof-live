@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Physics.CondensedMatter.TorsionalEnergy",
+  "fingerprints": {
+    "decl_sig_sha256": "5909e201c49bf99049ff6a11e4be0723aec528260276d0e0b09dead90685ac57",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes nonlinear 1D undamped torsional dynamics on positive separation gaps, proving local ODE existence, energy conservation.",
+    "formal_envelope": "Undamped 1D torsional ODE trajectories in GapDomain b z with 0 < z.",
+    "proof_engine": "Picard-Lindelof local C^1 vector-field flow, fundamental theorem of calculus potentials, and intermediate-value."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Seven theorems are verified axiom-clean and sorry-free via assert_pure_kernel using Mathlib ODE existence, interval."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, conservative potential-well dynamics",
+        "role": "Energy conservation and potential-barrier confinement baseline"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CondensedMatter.TorsionalEnergy",
+        "role": "Positive-gap nonlinear torsional ODE flow, energy conservation, and barrier trapping"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts angles to GapDomain b z with 0 < z for potential integrals, proving.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Combines Mathlib4 ContDiffAt local ODE.",
+      "physlib_physlean": "Not in PhysLean; formalizes nonlinear.",
+      "coq_rocq": "No Picard-verified MEMS positive-gap pull-in.",
+      "isabelle_afp": "Isabelle AFP has general ODE.",
+      "other_lean": "Dynamical foundation for TorsionalPotentialError and."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "High-vacuum undamped single-mode torsional motion inside the open positive-separation domain 0 <.",
+      "where_idealization_breaks": [
+        "Viscous gas or thermoelastic damping violating exact energy conservation"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Attractive surface forces compete with spring restoration, trapping undamped oscillations inside amplitude A whenever initial energy.",
+    "paper_vs_kernel_trap": "Integrating singular forces like -C/d^n requires proving segment uIcc 0 x stays inside GapDomain b z.",
+    "key_equation_ascii": "d/dt(I*v^2/2 + U(q)) = 0; E(0) < min(U(-A), U(A)) => |q(t)| < A",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive initial separation in GapDomain",
+      "formal_binder": "(hg : 0 < z - b * q₀)",
+      "what_breaks_if_dropped": "If z - b*q0 <= 0, initial separation exits Ioi 0, breaking ContDiffAt.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.TorsionalEnergy.barrier_confinement",
+    "informal_claim": "Any positive-inertia GapDomain trajectory with positive z, |q(0)| < A, and energy below both.",
+    "key_tactic_idioms": [
+      "have",
+      "intro",
+      "exact",
+      "nlinarith"
+    ],
+    "anti_goodhart_lesson": "Proves local ODE trajectory existence via C^1 vector-field regularity separately rather.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "GapDomain",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Prove global all-time ODE existence on R whenever barrier_confinement traps the trajectory."
+}

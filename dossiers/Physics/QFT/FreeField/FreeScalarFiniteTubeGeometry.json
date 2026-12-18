@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FreeScalarFiniteTubeGeometry",
+  "fingerprints": {
+    "decl_sig_sha256": "e6acb08909b44c2d08b8adc0e4b988d6a57168f547993b5fa618277f247262da",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs explicit bounded open Minkowski timelike tubes with growing Lorentz separation from box whose causal diamonds.",
+    "formal_envelope": "For T at least 8, proves tube openness, boundedness, Lorentz separation exceeding T.",
+    "proof_engine": "Combines coordinate-margin inequalities, L1-to-Euclidean spatial norm bounds, and quadratic Lorentz forms."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.FreeScalarFiniteTubeGeometry.center_not_mem_tube"
+    ],
+    "audit_notes": "Pure kernel four-dimensional Minkowski coordinate geometry with zero sorrys, zero custom axioms, and no."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "Witten2018QFTEntanglement"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. I.1-II.4",
+        "role": "Minkowski causal complements, double cones, and timelike-tube completions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Witten2018QFTEntanglement",
+        "ref": "Sec. II",
+        "role": "Timelike tube whose causal envelope encloses a displaced spatial diamond"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces general double-cone geometry with an explicit coordinate family tube(T) for T at least.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has quadratic forms; lacks 4D.",
+      "physlib_physlean": "Covers Lorentz matrices without non-convex.",
+      "coq_rocq": "None known.",
+      "isabelle_afp": "None known.",
+      "other_lean": "None known."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Flat 4D Minkowski causal geometry and Lorentzian interval separation",
+      "where_idealization_breaks": [
+        "Cosmological horizons truncating long timelike tube durations"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Shifting and lengthening a Minkowski timelike tube increases spacelike separation from box while keeping separatedBox inside.",
+    "paper_vs_kernel_trap": "Unlike Euclidean hulls, receding tubes exclude separatedCenter once T reaches 9 yet still enclose separatedBox inside their.",
+    "key_equation_ascii": "T >= 8 ==> ((a - q)^2 > T on box x tube(T)) and separatedBox subset Diamond(pastEndpo",
+    "glossary_anchors": [
+      "causal-firewall",
+      "linarith"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Minimum tube duration/offset threshold T >= 8",
+      "formal_binder": "(hT : 8 ≤ T)",
+      "what_breaks_if_dropped": "For T below 8, the tube duration fails the diamond_margin inequality enclosing separatedBox.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.1,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FreeScalarFiniteTubeGeometry.separatedBox_in_diamond",
+    "informal_claim": "For every T at least 8, every point of separatedBox lies timelike after pastEndpoint(T).",
+    "key_tactic_idioms": [
+      "have",
+      "linarith",
+      "rw",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Proving tube_nonempty, tube_bounded, and center_not_mem_tube prevents empty-region or whole-spacetime geometric degeneracies.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend finite timelike-tube diamond-enclosure bounds to curved globally hyperbolic Lorentzian spacetimes."
+}

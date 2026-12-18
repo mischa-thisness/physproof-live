@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.CoulombCharge",
+  "fingerprints": {
+    "decl_sig_sha256": "ef2351922784697291fa5a3c8c6e238309e89e08d237f7c48d197befcca374be",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "This module proves that coulombOperator is injective in nuclear charge Z and equals freeKinetic.",
+    "formal_envelope": "Non-vacuity and injectivity audit over all real charges Z in R.",
+    "proof_engine": "Evaluates operator equality against an explicit smooth control wavefunction supported."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel verified (0 sorry, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "GlimmJaffe1987",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "Coulomb perturbations of the free Laplacian",
+        "role": "Operator-perturbation theory distinguishing Coulomb Hamiltonians from the free Laplacian"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Physics.Quantum.CoulombCharge",
+        "role": "Direct Lean 4 proof of coulombOperator_charge_injective and coulombOperator_eq_free_iff"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Applies to all real couplings Z in R (both attractive and repulsive.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "No unbounded Coulomb Hamiltonian or.",
+      "physlib_physlean": "No L^2(R^3) Coulomb operator charge-injectivity.",
+      "coq_rocq": "No unbounded 3D Coulomb operator.",
+      "isabelle_afp": "No 3D Schrodinger Coulomb operator.",
+      "other_lean": "Serves as PhysProof anti-collapse witness."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Nonrelativistic 3D point-Coulomb operator family H(Z) = H_0 - Z/|x|.",
+      "where_idealization_breaks": [
+        "Screened Yukawa potentials exp(-mu*|x|)/|x| in dense plasmas as mu."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Coulomb Hamiltonians with different nuclear charges are distinct operators because probing them Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Informal proofs evaluate H(Z) pointwise, whereas Lean must upgrade Lp almost-everywhere equality to open-set pointwise.",
+    "key_equation_ascii": "coulombOperator Z_1 = coulombOperator Z_2 <=> Z_1 = Z_2; H(0) = H_free",
+    "glossary_anchors": [
+      "gate0-anti-goodhart",
+      "blind-lean-audit"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Vanishing nuclear charge for free-kinetic equivalence",
+      "formal_binder": "(Z : ℝ)",
+      "what_breaks_if_dropped": "For any nonzero real charge Z != 0, coulombOperator Z disagrees.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.HydrogenForm.coulombOperator_charge_injective",
+      "witness_module": "PhysProof.Physics.Quantum.CoulombCharge"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.2,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.HydrogenForm.coulombOperator_eq_free_iff",
+    "informal_claim": "The realized unbounded Coulomb operator coulombOperator Z equals the free kinetic operator.",
+    "key_tactic_idioms": [
+      "have",
+      "intro",
+      "rw",
+      "norm_num"
+    ],
+    "anti_goodhart_lesson": "Always pair abstract operator existence proofs with parameter-injectivity theorems.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove strong-resolvent continuity of coulombOperator Z -> freeKinetic as Z."
+}

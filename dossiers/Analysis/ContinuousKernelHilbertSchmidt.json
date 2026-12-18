@@ -1,0 +1,136 @@
+{
+  "module": "PhysProof.Analysis.ContinuousKernelHilbertSchmidt",
+  "fingerprints": {
+    "decl_sig_sha256": "718759aa4667a066f85dcdf73f1331b5ef2296fa3ab804b61c1aee52864e08db",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure functional analysis module proving continuous kernels on compact finite Borel spaces define Hilbert-Schmidt.",
+    "formal_envelope": "Requires compact finite Borel measure spaces without T2Space, proving RCLike Parseval identities.",
+    "proof_engine": "Combines row-wise Parseval identities with uniform monotone convergence on compact."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ContinuousKernelHilbertSchmidt.not_isHilbertSchmidt_id_circle",
+      "PhysProof.ContinuousKernelHilbertSchmidt.not_sum_norm_sq_le_half",
+      "PhysProof.ContinuousKernelHilbertSchmidt.not_sum_norm_sq_le_of_not_orthonormal",
+      "PhysProof.ContinuousKernelHilbertSchmidt.not_t2Space_indiscrete2"
+    ],
+    "audit_notes": "Verified via 25 assert_pure_kernel checks with zero sorrys, proving circle identity fails."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Thm. VI.23",
+        "role": "Characterization of Hilbert-Schmidt operators by L2 integral kernels"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Mathlib4",
+        "ref": "Analysis.InnerProductSpace.l2Space",
+        "role": "HilbertBasis Parseval sums and uniform convergence on compact spaces"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Specializes Reed-Simon joint L2 Hilbert-Schmidt kernel theory to continuous kernels on compact.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides HilbertBasis and Lp but.",
+      "physlib_physlean": "No infinite-dimensional Hilbert-Schmidt operator theory",
+      "coq_rocq": "No general Borel-measure Hilbert-Schmidt kernel.",
+      "isabelle_afp": "Finite matrix norms exist without.",
+      "other_lean": "Includes kernel counterexamples ruling out."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Continuous kernels on compact Borel measure spaces with finite total.",
+      "where_idealization_breaks": [
+        "Identity operator on the circle fails Hilbert-Schmidt summability."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure operator-theoretic scaffolding showing summed transition amplitudes of a continuous kernel across any orthonormal.",
+    "paper_vs_kernel_trap": "Informal proofs swap countable basis sums with Fubini integrals, whereas Lean uses Dini uniform convergence.",
+    "key_equation_ascii": "sum_i ||T_K(b_i)||^2 = int_X int_X ||K(x,y)||^2 dmu(y) dmu(x)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Orthonormality of vector family v",
+      "formal_binder": "(hv : Orthonormal 𝕜 v)",
+      "what_breaks_if_dropped": "Without Orthonormal, repeated unit vectors violate the Bessel upper bound.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ContinuousKernelHilbertSchmidt.not_sum_norm_sq_le_of_not_orthonormal",
+      "witness_module": "PhysProof.Analysis.ContinuousKernelHilbertSchmidt"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.35,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ContinuousKernelHilbertSchmidt.hasSum_norm_sq_kernelOperator_eq_integral_kernel",
+    "informal_claim": "Across any Hilbert basis of L2, the squared norms of a continuous.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Do not restrict Hilbert-Schmidt norms to Fintype bases; prove basis.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "norm_incl_sq_eq_integral",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Relax kernel continuity to joint L2(X x X) measurability."
+}

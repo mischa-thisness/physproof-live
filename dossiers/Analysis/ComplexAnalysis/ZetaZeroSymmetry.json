@@ -1,0 +1,134 @@
+{
+  "module": "PhysProof.Analysis.ComplexAnalysis.ZetaZeroSymmetry",
+  "fingerprints": {
+    "decl_sig_sha256": "3011cb675e8cb110910e6e147b3bc8ce03b6575a62728e83c9fc35d216049784",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves critical-strip zero reflection, bounded-height finiteness, off-line quartet distinctness, Hardy-Z zero criteria.",
+    "formal_envelope": "Covers complex zeros with real part strictly between zero.",
+    "proof_engine": "Proves functional-equation Gamma-cosine factors never vanish on 0."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ZetaZeroSymmetry.negativity_fails_below_neg_two",
+      "PhysProof.ZetaZeroSymmetry.not_nodup_of_re_eq_half"
+    ],
+    "audit_notes": "CC0-1.0 pure-kernel module verified via AssertPureKernel with zero sorrys, zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "PrimeNumberTheoremAnd",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PrimeNumberTheoremAnd",
+        "ref": "Zeta functional equation and critical-strip symmetry",
+        "role": "Classical reflection and conjugation quartet structure of nontrivial zeros"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Analysis.ComplexAnalysis.ZetaZeroSymmetry",
+        "role": "Clean-room Lean 4 critical-zero quartet symmetry, height finiteness, and Hardy-Z criteria"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Extends Mathlib4 HardyZ and ZetaZeros, proving zero-reflection equivalence requires both.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has functional equation, lacked critical-zero.",
+      "physlib_physlean": "Not formalized",
+      "coq_rocq": "Not formalized",
+      "isabelle_afp": "Functional equation exists; Hardy-Z sign-change.",
+      "other_lean": "Links Mathlib4 riemannZeta to constructive."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure mathematical theorem valid across the open critical.",
+      "where_idealization_breaks": [
+        "Outside 0 < Re(s) < 1, vanishing."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Geometrically, reflection across one-half and conjugation across the real axis split any Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Informal proofs assume functional-equation symmetry preserves zeros everywhere, whereas Lean requires nonvanishing Gamma-cosine Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "s in criticalZeros /\\ Re(s) != 1/2 => Nodup [s, conj s, 1 - s, 1 - conj s]; hardyZ(0)",
+    "glossary_anchors": [
+      "rh-quantum-chaos",
+      "assert-pure-kernel",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Off-critical-line real-part condition",
+      "formal_binder": "(hre : s.re ≠ 1 / 2)",
+      "what_breaks_if_dropped": "When s.re = 1 / 2, reflection equals conjugation.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ZetaZeroSymmetry.not_nodup_of_re_eq_half",
+      "witness_module": "PhysProof.Analysis.ComplexAnalysis.ZetaZeroSymmetry"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.5,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "number-theory-zeta",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ZetaZeroSymmetry.offLine_criticalZero_four_distinct",
+    "informal_claim": "Every critical-strip zero of riemannZeta outside real part one-half generates.",
+    "key_tactic_idioms": [
+      "Gamma and cosine prefact",
+      "compactness plus isolate",
+      "Hardy-Z intermediate val"
+    ],
+    "anti_goodhart_lesson": "Proving forall_nodup_iff_not_exists_zero_on_critical_line exposes that assuming universal 4-tuple distinctness.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": "zeta",
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "criticalZeros",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Prove hardyZ t >= 0 near t =."
+}

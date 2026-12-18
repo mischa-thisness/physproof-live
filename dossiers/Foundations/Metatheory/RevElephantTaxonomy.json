@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.Metatheory.RevElephantTaxonomy",
+  "fingerprints": {
+    "decl_sig_sha256": "757ee7e0590c3ce5f61fc0d5ce609598655eae2326fb0627dbc681220512feca",
+    "axiom_closure_sha256": "81657e02572e4cc2b5ba3b117b03dd405fea9e270a1dee0c62fd634d81ff744c",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Encodes a five-element enum bijection between PhysProof's ProofKind tags and a five-constructor Phenomenon taxonomy.",
+    "formal_envelope": "Defines the 5-constructor inductive type Phenomenon, the lookup map classifyPhenomenon : ProofKind.",
+    "proof_engine": "Proves surjectivity, injectivity, and phantom witness existence by exhaustive five-case."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure 5-element enum bijection proved by rfl and exhaustive finite case split."
+  },
+  "literature": {
+    "bib_keys": [
+      "Ringer2019",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Ringer2019",
+        "ref": "Sec. 6, Verification failure modes and specification ga",
+        "role": "Foundational survey of proof-engineering failure taxonomies"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.Metatheory.RevElephantTaxonomy",
+        "role": "Five-constructor ProofKind-to-Phenomenon correspondence theorems"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Augments the four verification failure-or-success phenomena of The In-Verse Elephant Section 5.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "none",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure E0 finite five-element bijection formalizing Section 5.",
+      "where_idealization_breaks": [
+        "Assigning an actual Lean theorem to its true ProofKind."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Provides a one-to-one lookup table relabeling five formalization status buckets (genuine, specified, axiomDischarged, vacuous.",
+    "paper_vs_kernel_trap": "Despite the declaration name five_to_four_correspondence and the reference to the paper's taxonomy, Phenomenon actually declares.",
+    "key_equation_ascii": "classifyPhenomenon : ProofKind <-> Phenomenon  (4 primary modes + unclassified <-> ph",
+    "glossary_anchors": [
+      "gate0-anti-goodhart",
+      "blind-lean-audit",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Inclusion of phantom target for ProofKind.unclassified",
+      "formal_binder": "(k : ProofKind)",
+      "what_breaks_if_dropped": "five_to_four_correspondence is a closed proposition with no (k : ProofKind) hypothesis.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.5,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "five_to_four_correspondence",
+    "informal_claim": "The total tag-mapping function classifyPhenomenon : ProofKind -> Phenomenon is both surjective.",
+    "key_tactic_idioms": [
+      "cases",
+      "exact",
+      "intro",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Proving a bijection between epistemic tag enums validates the taxonomy.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect classifyPhenomenon directly to automated RootGates linter outputs so declaration."
+}

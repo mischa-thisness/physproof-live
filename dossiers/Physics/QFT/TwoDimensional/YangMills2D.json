@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.TwoDimensional.YangMills2D",
+  "fingerprints": {
+    "decl_sig_sha256": "5153b57508affd197ece77f1f747c94e2ceef449485b61db8c29f1b01912463a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Algebraic and analytic verification of integer-spin 2D SU(2) Casimir formulas, partition series summability.",
+    "formal_envelope": "Pure kernel arithmetic and real series summability over explicit integer-spin formulas.",
+    "proof_engine": "Strict Casimir monotonicity, exponential comparison bounds for summability, and ring."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero sorrys and zero custom axioms; all quantities are explicit real formulas."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 3-5",
+        "role": "Character-expansion transfer matrix and exact strong-coupling lattice gauge gap."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "QFT.TwoDimensional.YangMills2D",
+        "role": "Closed-form 2D SU(2) and SU(N) Casimir gap, transfer eigenvalue, and partition summability."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Starts after character expansion from explicit integer-spin eigenvalues and scalar SU(N) gap.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has Real.exp and Summable; no.",
+      "physlib_physlean": "No 1+1D Migdal-Rusakov Yang-Mills spectrum.",
+      "coq_rocq": "No 2D Yang-Mills spectral model.",
+      "isabelle_afp": "No 2D Yang-Mills character-expansion model.",
+      "other_lean": "Standalone benchmark imported by ConstructiveProofChain."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure 1+1D non-Abelian SU(N) Yang-Mills gauge theory without dynamical matter.",
+      "where_idealization_breaks": [
+        "In 1+1D, Gauss's law removes transverse propagating gluons, rendering."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In two spacetime dimensions pure gauge fields lack transverse propagating modes, reducing partition functions.",
+    "paper_vs_kernel_trap": "Paper derivations require Peter-Weyl character integration, whereas this module postulates explicit eigenvalues and proves partition.",
+    "key_equation_ascii": "Z_SU2(g) = sum_{j>=0} (2j+1)^2 exp(-g^2 j(j+1)/2);  Delta_SU2(g) > 0",
+    "glossary_anchors": [
+      "lean4",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Non-trivial irreducible representation excitation index",
+      "formal_binder": "(hj : 0 < j)",
+      "what_breaks_if_dropped": "Dropping positivity of j admits the trivial singlet representation at zero.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.TwoDimensional.quadraticCasimir_SU2_zero",
+      "witness_module": "PhysProof.Physics.QFT.TwoDimensional.YangMills2D"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.15,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "casimir_gap_SU2",
+    "informal_claim": "In the integer-spin SU(2) Casimir formula, the difference between adjoint level one.",
+    "key_tactic_idioms": [
+      "simp",
+      "have",
+      "apply",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "Defining massGap_2D_SUN directly as a closed-form positive formula must not.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive transferMatrixEigenvalue_SU2 by integrating SU(2) characters against the single-plaquette WilsonGibbsMeasure."
+}

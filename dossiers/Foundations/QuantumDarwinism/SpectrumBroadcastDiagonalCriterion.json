@@ -1,0 +1,137 @@
+{
+  "module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion",
+  "fingerprints": {
+    "decl_sig_sha256": "d3e5ffb57d6689316de2e7f03351cb7dfbcdc5c545154a2d6c51fd83644ab9b0",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "49b166dd7847717a2584d65670fa1036e00bce1fd6e65b7b02fed27e80553713"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Characterizes exact three-fragment fixed-pointer Spectrum Broadcast.",
+    "formal_envelope": "Proves diagonal_totalCorrelation_eq_zero_iff and.",
+    "proof_engine": "Support-guarded Gibbs inequality, cross-entropy."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.parity_not_sbs"
+    ],
+    "audit_notes": "CC0-1.0, 0 sorrys, pure-kernel (3 standard axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "LeOlayaCastro2019"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LeOlayaCastro2019",
+        "ref": "Phys. Rev. Lett. 122, ",
+        "role": "Equivalence of zero conditional correlation."
+      },
+      "direct_formalized_source": {
+        "bib_key": "LeOlayaCastro2019",
+        "ref": "Phys. Rev. A 91, 032122 (2015), Def. 1",
+        "role": "Exact FixedPointerSBS3 factorization and orthogonal record structure."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts record orthogonality and three-fragment.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Finset probability sums and.",
+      "physlib_physlean": "No quantum Darwinism empirical benchmarks.",
+      "coq_rocq": "No SBS characterization or photonic.",
+      "isabelle_afp": "No SBS diagonal characterization in.",
+      "other_lean": "First Lean 4 SBS criterion."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Pointer-basis relative-entropy coherence.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QuantumDarwinismTest",
+        "validation_theorem": "PhysProof.sbs_dephasingGap_mem_qdPhotonicPointerCoherenceA",
+        "theory_decl": "PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.FixedPointerSBS3",
+        "measurement_decl": "PhysProof.qdPhotonicPointerCoherenceA",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional multi-qubit photonic star-network.",
+      "where_idealization_breaks": [
+        "Partial decoherence angles where residual."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "For pointer-diagonal states, three environment fragments hold independent objective copies.",
+    "paper_vs_kernel_trap": "Textbook proofs treat vanishing KL divergence as unconditional equality of distributions.",
+    "key_equation_ascii": "FixedPointerSBS3(p, q) <-> ActiveOrthogonalRecord",
+    "glossary_anchors": [
+      "quantum-darwinism"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Support dominance of target distribution p",
+      "formal_binder": "(hs : ∀ a, q.prob a = 0 → p.prob a = 0)",
+      "what_breaks_if_dropped": "Without support dominance hs, Lean total division.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion.kl_support_essential",
+      "witness_module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.1,
+    "information_weight": 0.55,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless relative-entropy coherence",
+    "codata_or_pdg_anchor": "CODATA 2022 exact Planck constant h =",
+    "characteristic_lab_scale": "Near-infrared ~780-808 nm SPDC multi-photon",
+    "breakdown_scale": "Weak system-environment coupling theta <<",
+    "falsification_protocol": {
+      "observable_inequality": "|C_exp(rho_S) - 0| <= 2 * sigma_exp (sigma_exp",
+      "apparatus_class": "Multi-photon linear-optical star-network",
+      "refuting_outcome": "Measured pointer-basis coherence C_exp(rho_S)",
+      "executable_check_ref": "PhysProof.sbs_dephasingGap_mem_qdPhotonicPointerCoherenceA"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "diagonal_sbs_iff",
+    "informal_claim": "Proves that a finite diagonal classical-quantum state.",
+    "key_tactic_idioms": [
+      "simp",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Orthogonality over zero-weight pointer branches.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend FixedPointerSBS3 empirical validation."
+}

@@ -1,0 +1,128 @@
+{
+  "module": "PhysProof.Foundations.Cognition.AwarenessBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "88f9fb0ef0942a33d4700a7b7066ed8356a4bad4aa19d33c87dc23a38233f408",
+    "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
+    "empirical_links_sha256": "3248c26b63cc2892cd2d85428e5f92dc172ef53f73e49e957e75aff051fdc34c"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Encodes a hardcoded four-condition lookup census of Common Model.",
+    "formal_envelope": "Hardcoded finite enumerations (AwarenessCondition.",
+    "proof_engine": "Decidable finite case evaluation, Heine-Borel finite."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": true,
+    "permanent_e3_ceiling": true,
+    "adversarial_guards": [],
+    "audit_notes": "Protected permanent-sorry module."
+  },
+  "literature": {
+    "bib_keys": [
+      "LairdLebiereRosenbloom2017",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LairdLebiereRosenbloom2017",
+        "ref": "AI Magazine 38(4), 13-",
+        "role": "Defines the Common Model of Cognition framework audited."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.Cognition.AwarenessBridge",
+        "role": "Encodes CMCB condition-arrival tables, compact epsilon-net bit bounds, reflexivity separation, and permanent."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Represents qualitative literature-survey counts.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "Supplies IsCompact.elim_finite_subcover underlying finitePrecision_finite_net.",
+      "physlib_physlean": "No cognitive architecture or metric-entropy.",
+      "coq_rocq": "Metric compactness exists in Coquelicot/MathComp-Analysis.",
+      "isabelle_afp": "Metric covering finitude is standard.",
+      "other_lean": "Unique to PhysProof Cognition-Awareness bridge."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Compact pseudo-metric representation spaces observed.",
+      "where_idealization_breaks": [
+        "High-dimensional state spaces suffer exponential."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "No physical dynamics are formalized: the module pairs a static literature-count table Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Two traps matter: first, smm_convergence_unexhibited, boxological_alignment_not_verification Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "conditionArrivals(a2Thermodynamic) = 0; S subset",
+    "glossary_anchors": [
+      "permanent-sorry-registry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Compactness of state subset S",
+      "formal_binder": "(hK : IsCompact S)",
+      "what_breaks_if_dropped": "Dropping (hK : IsCompact S).",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.35,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Cognition.finitePrecision_finite_net",
+    "informal_claim": "For every compact subset S of a pseudo-metric space X.",
+    "key_tactic_idioms": [
+      "refine",
+      "decide"
+    ],
+    "anti_goodhart_lesson": "selfRelated_not_selfRepresenting separates trivial.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "AwarenessCondition",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Quantify explicit metric-entropy bit growth."
+}

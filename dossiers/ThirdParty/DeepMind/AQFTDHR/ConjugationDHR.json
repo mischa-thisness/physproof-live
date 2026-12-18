@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.AQFTDHR.ConjugationDHR",
+  "fingerprints": {
+    "decl_sig_sha256": "c65d5b081314d30b28cf950f20101b1cd2c2e3e8d02a1be12a1aaff781ba07a6",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2023",
+      "commit": "817f46184552b72ec77ee6943dfce191d9fe96c6",
+      "source_path": "arXiv:2306.08449 (Ciolli, Ruzzi & Vasselli) (see PhysProof/ThirdParty/DeepMind/AQFTDHR/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Constructs DHR conjugate cocycles for finite-statistics sectors and equips FiniteStatCocycle.",
+    "formal_envelope": "Proves signed-projector swap compression, irreducible and finite-statistics conjugate pairs, SymmetricCategory.",
+    "proof_engine": "Combines parastatistics signed antisymmetrizer vanishing and determinant subobjects."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Kernel-pure Apache-2.0 capstone module from DeepMind formal-papers with zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "DoplicherHaagRoberts1971",
+      "CiolliRuzziVasselli2024"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "DoplicherHaagRoberts1971",
+        "ref": "Commun. Math. Phys. 23 (1971) & II (1974)",
+        "role": "Derived antiparticle charge conjugation and Bose/Fermi/para statistics from local observables"
+      },
+      "direct_formalized_source": {
+        "bib_key": "CiolliRuzziVasselli2024",
+        "ref": "Commun. Math. Phys. 405 (2024), Sec. 3.6",
+        "role": "Constructed DHR conjugates and the symmetric rigid tensor C*-category Z^1_{c,f}(A_K)"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Discharges Nontrivial H by classical case-splits in category theorems.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Integrates Mathlib symmetric monoidal and.",
+      "physlib_physlean": "No DHR antiparticle conjugation or.",
+      "coq_rocq": "No formalization of DHR charge.",
+      "isabelle_afp": "General monoidal categories only; no.",
+      "other_lean": "Capstone categorical theorem of the."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "3+1D-type spacelike-connected causal posets where braid statistics collapses.",
+      "where_idealization_breaks": [
+        "In 1+1D or 2+1D topologically ordered phases."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Within algebraic quantum field theory, every localized covariant cocycle sector with finite Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "paper_vs_kernel_trap": "Paper proofs implicitly assume nontrivial Hilbert spaces and local algebras, whereas Lean splits Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "key_equation_ascii": "(rbar^* tensor id_X) o (id_X tensor r) = id_X; (r^* tensor id_Xbar) o (id_Xbar tensor",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finite DHR statistics",
+      "formal_binder": "(hfin : X.HasFiniteStatistics)",
+      "what_breaks_if_dropped": "Without HasFiniteStatistics, no finite signed antisymmetrizer vanishes, so swap.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.15,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "CovariantCocycle.IsIrreducible.hasConjugate",
+    "informal_claim": "Every irreducible covariant 1-cocycle with finite DHR statistics admits.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Without [Nontrivial H], zero-dimensional Hilbert spaces collapse every.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Apply Doplicher-Roberts Tannaka-Krein reconstruction to recover the compact."
+}

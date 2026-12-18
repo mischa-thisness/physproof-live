@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.PauliJordanCausalSupport",
+  "fingerprints": {
+    "decl_sig_sha256": "fcaf36bc68e9688d04cf6317754f083e1cc5485bb1b8c7b636c0951828e5443d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves testwise causal support of the massive Pauli-Jordan distribution and spacelike vanishing.",
+    "formal_envelope": "Pure-kernel theorems for mass m > 0 over spacelike-supported 4D Schwartz tests.",
+    "proof_engine": "Combines finite propagation of spatial time kernels on closed balls."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel climax of the Pauli-Jordan microcausality chain with zero custom axioms, zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "BisognanoWichmann1975",
+      "Haag1996"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BisognanoWichmann1975",
+        "ref": "Sec. II",
+        "role": "Spacelike locality and commutator vanishing for free Hermitian scalar fields"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. II.2",
+        "role": "Microcausality of the free scalar field from causal support of the Pauli-Jordan."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves spacelike vanishing constructively through Klein-Gordon finite propagation on spatial time slices.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Lacks Minkowski causal cones, wave.",
+      "physlib_physlean": "No formalized proofs of distributional.",
+      "coq_rocq": "None known",
+      "isabelle_afp": "None known",
+      "other_lean": "None known"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Smeared free massive scalar observables (m > 0) localized.",
+      "where_idealization_breaks": [
+        "Timelike or null separated supports inside."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Two free massive scalar field measurements localized at spacelike separation cannot signal each other.",
+    "paper_vs_kernel_trap": "Standard lectures boost individual spacelike vectors to equal time pointwise, whereas the kernel integrates spatial.",
+    "key_equation_ascii": "(forall x y, f(x)!=0 -> g(y)!=0 -> (x-y)^2 > 0) => Im(<f_shell, g_shell>) = 0",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "causal-firewall",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "strictly spacelike test support",
+      "formal_binder": "(hspace : ∀ z : Position, f z ≠ 0 → lorentzInner (WithL",
+      "what_breaks_if_dropped": "Allowing timelike or null support points lets spatial slices turn nonzero.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.15,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.PauliJordan.distribution_eq_zero_of_spacelike",
+    "informal_claim": "For any positive mass, the Pauli-Jordan distribution vanishes on every real 4D.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Pair implication-guarded vanishing theorems with an explicit inhabited compact-support witness.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend PDE-cone distributional microcausality to higher-spin free fields (Proca vector."
+}

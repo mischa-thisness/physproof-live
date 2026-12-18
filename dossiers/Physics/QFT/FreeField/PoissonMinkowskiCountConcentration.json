@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCountConcentration",
+  "fingerprints": {
+    "decl_sig_sha256": "2c56bd50eb73eed0356d6508c67171474c9ede5235bb37026f4553a56a4cff50",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Establishes exact variance and Chebyshev concentration bounds for event counts and empirical density errors.",
+    "formal_envelope": "Proves L2 membership, variance equal to density times four-volume, Chebyshev density-error bounds, and convergence.",
+    "proof_engine": "Pushes second moments through the earned regional Poisson distribution law and applies."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel L2 variance and Chebyshev tail formalization (scope=none, perm_sorry=false, zero custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "BrunettiFredenhagenVerch2003",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BrunettiFredenhagenVerch2003",
+        "ref": "Sec. 2",
+        "role": "Local covariant spacetime subregions motivating discrete-to-continuum volume matching"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCountCo",
+        "role": "Pure-kernel variance and Chebyshev density-error bounds for Minkowski Poisson sprinkling"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Derives square-integrability, exact variance, and Chebyshev tail bounds from the shellwise Minkowski Poisson law.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "General variance and Markov inequalities.",
+      "physlib_physlean": "None",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Bounded measurable four-dimensional Minkowski regions of positive Lebesgue volume under stationary Poisson.",
+      "where_idealization_breaks": [
+        "Sub-Planckian regions where expected event counts fall well below unity"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In a sprinkled Minkowski region, count variance equals expected count so empirical event density concentrates around.",
+    "paper_vs_kernel_trap": "Textbooks quote Poisson variance and divide freely, whereas the kernel proves L2 integrability and enforces positive volume.",
+    "key_equation_ascii": "P(|N(A)/vol(A) - rho| >= eps) <= rho / (eps^2 * vol(A))",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "mathlib4",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly positive region four-volume",
+      "formal_binder": "(hV : 0 < volume.real A)",
+      "what_breaks_if_dropped": "On zero-volume sets division by volume evaluates to zero in Lean real arithmetic.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.2,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "density_error_bound",
+    "informal_claim": "Density error on bounded measurable positive-volume Minkowski regions exceeds positive epsilon with probability bounded.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Because Lean maps division by zero to zero, concentration identities normalized.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Upgrade polynomial Chebyshev bounds to exponential Bennett-Chernoff concentration tails via exponential moment."
+}

@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.QuantumInfo.Ket",
+  "fingerprints": {
+    "decl_sig_sha256": "d81a846e4e9fe43bd366b78ff5395a23295957e09bed073cf2771632b8f7cf4c",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "This module formalizes finite-dimensional normalized pure state kets, computational bases, tensor products, and entanglement.",
+    "formal_envelope": "Complex vectors over Fintype basis types certified by unit squared-norm sum without axioms.",
+    "proof_engine": "Finite sum algebra, Cauchy-Schwarz/normalization identities, and witness refutation of product factorization."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "This pure-kernel formalization uses zero sorry and zero custom axioms, modeling finite-dimensional complex unit."
+  },
+  "literature": {
+    "bib_keys": [
+      "WoottersZurek1982",
+      "NielsenChuang2010",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "WoottersZurek1982",
+        "ref": "p. 802",
+        "role": "Superposition and tensor-product pure-state linearity in quantum information."
+      },
+      "direct_formalized_source": {
+        "bib_key": "NielsenChuang2010",
+        "ref": "Ch. 2.2",
+        "role": "Computational basis, tensor-product kets, and maximally entangled states."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces separable Hilbert rays modulo U(1) phase with concrete Fintype-indexed unit vectors.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 provides InnerProductSpace and EuclideanSpace.",
+      "physlib_physlean": "PhysLean focuses on Lorentz/gauge tensors.",
+      "coq_rocq": "CoqQ and SQIR model pure.",
+      "isabelle_afp": "Isabelle_Marries_Dirac formalizes finite column-vector kets.",
+      "other_lean": "Aligned with Lean-QuantumInfo/TauCeti finite Fintype."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional discrete Hilbert registers with exact l2 unit normalization.",
+      "where_idealization_breaks": [
+        "Infinite-dimensional continuous-variable wavefunctions requiring L2 measure integration."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A pure quantum state assigns complex probability amplitudes to a finite register of basis outcomes.",
+    "paper_vs_kernel_trap": "Physics textbooks identify pure states up to global phase as rays, whereas Ket.ext equates underlying complex vectors.",
+    "key_equation_ascii": "sum_x |psi(x)|^2 = 1; MES_d(x,y) = delta_{x,y} / sqrt(|d|)",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nontrivial local dimension for MES entanglement",
+      "formal_binder": "[Nontrivial d]",
+      "what_breaks_if_dropped": "Without Nontrivial d, empty types fail MES nonemptiness, while singleton types factor MES.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.25,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "Ket.MES_isEntangled",
+    "informal_claim": "The canonical maximally entangled state over any finite nontrivial basis type is genuinely entangled.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "rw",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Defining IsEntangled without proving MES_isEntangled under Nontrivial d would leave vacuous entanglement.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Quotient Ket d by global U(1) phase equivalence to recover projective ray."
+}

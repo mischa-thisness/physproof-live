@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.MatrixLieGroup",
+  "fingerprints": {
+    "decl_sig_sha256": "e1bf7f310da4f8da018e35cd6513d0987d164ac6459aa96c0a6371ca57abb3a8",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes the special unitary matrix group SU(n), its real Lie algebra dimension, exponential surjectivity.",
+    "formal_envelope": "Proves compactness, real dimension n squared minus one, surjective matrix exponential, connectedness.",
+    "proof_engine": "Entrywise real linear equivalences paired with unitary diagonalization, diagonal determinant-trace."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Kernel-pure with zero custom axioms and zero sorrys, using subtype topology without."
+  },
+  "literature": {
+    "bib_keys": [
+      "YangMills1954",
+      "Hall2015",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "YangMills1954",
+        "ref": "Sec. II, Isotopic gauge transformations",
+        "role": "Introduces compact SU(2) matrix gauge symmetries and generator commutators in physics"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 2-3, Matrix Lie groups and exponential map",
+        "role": "Blueprint for dim su(n) = n^2 - 1, det(exp X) = exp(tr."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces smooth manifold chart machinery with explicit finite basis indexing SUBasisIndex.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Defines Matrix.specialUnitaryGroup and NormedSpace.exp, lacking.",
+      "physlib_physlean": "Formalizes selected SM gauge representations.",
+      "coq_rocq": "MathComp analyzes unitary matrices without.",
+      "isabelle_afp": "Matrix exponential exists in AFP.",
+      "other_lean": "Provides the concrete matrix gauge-group."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for finite-dimensional n x n complex unitary matrices.",
+      "where_idealization_breaks": [
+        "Noncompact groups such as SL(2,C) fail single-exponential surjectivity because."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Every finite-dimensional special unitary matrix symmetry arises continuously by exponentiating a single traceless skew-Hermitian.",
+    "paper_vs_kernel_trap": "Physics texts exponentiate iH for Hermitian H, whereas LieAlg uses skew-Hermitian matrices and shifts one.",
+    "key_equation_ascii": "dim_R su(n) = n^2 - 1, det(exp(diag v)) = exp(sum_i v_i), expMap(su(n)) = SU(n)",
+    "glossary_anchors": [
+      "mathlib4",
+      "noncomputable",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Tracelessness of skew-Hermitian generator",
+      "formal_binder": "(htr : X.trace = 0)",
+      "what_breaks_if_dropped": "Without zero trace, skewHerm_traceless_last fails, adding one extra diagonal imaginary degree.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.25,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.SpecialUnitaryGroup.expMap_surjective",
+    "informal_claim": "Every n by n special unitary matrix equals the matrix exponential.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Surjectivity onto SU(n) fails if principal-branch eigenvalues are lifted naively.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Instantiate Mathlib SmoothManifoldWithCorners charts via local matrix-logarithm coordinates to discharge."
+}

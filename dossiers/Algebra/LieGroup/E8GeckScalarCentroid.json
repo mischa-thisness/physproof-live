@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.E8GeckScalarCentroid",
+  "fingerprints": {
+    "decl_sig_sha256": "cf2fd98ac0790100fc849c2d7c4c39d6b6bde2f54f221392ff67fa8377fdb9d2",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves every adjoint Lie-module endomorphism of the split real E8 Geck algebra.",
+    "formal_envelope": "Establishes one-dimensional root-space invariance, exists_scalar, scalar_action_injective, unique_scalar, idempotent_dichotomy, and the non-idempotent counterexample.",
+    "proof_engine": "Restricts an endomorphism to a one-dimensional root space and propagates."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.E8GeckScalarCentroid.two_scalar_not_idempotent"
+    ],
+    "audit_notes": "Pure-kernel verification with zero sorrys or custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. II, Sec. 6",
+        "role": "Schur lemma and scalar centralizer on irreducible root-decomposed modules"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Mathlib4",
+        "ref": "LieModuleHom",
+        "role": "Adjoint Lie-module endomorphisms and Lie-ideal kernel invariance"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Works directly over R without complexification by extracting a real scalar.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Specializes Schur-centroid rigidity over R.",
+      "physlib_physlean": "Not formalized in PhysLean, which.",
+      "coq_rocq": "No real Lie centroid formalization.",
+      "isabelle_afp": "Not present in Isabelle AFP.",
+      "other_lean": "Sharpens compact Killing-form uniqueness arguments."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact real Lie-module endomorphism theorem for split E8 with zero.",
+      "where_idealization_breaks": [
+        "Non-split real simple Lie algebras with complex centroid admit."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure Lie-module rigidity theorem showing that any adjoint-equivariant linear operator on split real E8.",
+    "paper_vs_kernel_trap": "Over R, Schur irreducibility allows division algebras C or H, so the kernel pins.",
+    "key_equation_ascii": "forall T in End_{ad}(E8), exists! t in R, T = t * id",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Idempotence hypothesis in adjoint dichotomy",
+      "formal_binder": "(h : ∀ x, T (T x) = T x)",
+      "what_breaks_if_dropped": "Without idempotence h, arbitrary real multiples remain valid adjoint endomorphisms.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.E8GeckScalarCentroid.two_scalar_control",
+      "witness_module": "PhysProof.Algebra.LieGroup.E8GeckScalarCentroid"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.35,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.E8GeckScalarCentroid.unique_scalar",
+    "informal_claim": "Every adjoint Lie-module endomorphism of the concrete split real E8 Geck Lie.",
+    "key_tactic_idioms": [
+      "Cartan equivariance conf",
+      "kernel of (T - t * id) a",
+      "non-vacuity check via tw"
+    ],
+    "anti_goodhart_lesson": "Proving exists_scalar on a trivial algebra leaves scalars non-unique; proving.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "AdjointEnd",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Deduce uniqueness up to real scalar multiple of every adjoint-invariant."
+}

@@ -1,0 +1,139 @@
+{
+  "module": "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral",
+  "fingerprints": {
+    "decl_sig_sha256": "5bcddf6d22f94499660827a5d7fb8be4ac00f52ed71fa149f0d5a97ed8ddc878",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs computable rational Gershgorin-bracket dyadic bisection for rational symmetric matrices, proves convergence to real eigenvalues.",
+    "formal_envelope": "Finite-dimensional rational symmetric matrices (RatHermitian n), computable rational Gershgorin bisection sequences, certified Sturm.",
+    "proof_engine": "Combines dyadic rational interval halving with Courant-Fischer interlacing invariants and explicit."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.bisectLimit_is_eigenvalue_hypothesis_yields_false",
+      "PhysProof.bisectNth_converges_to_ith_hypothesis_yields_false",
+      "PhysProof.hminors_forall_threshold_unsatisfiable",
+      "PhysProof.neg_one_notMem_spectrum_sturm",
+      "PhysProof.no_eigenvalue_labelling_matches_countEigsBelow",
+      "PhysProof.sturmCounterexample_not_unreducedTridiagonal"
+    ],
+    "audit_notes": "Pure-kernel spectral theory (E0, AssertPureKernel, AssertNoSorry). RatHermitian.computableEigenvalues computes Cauchy approximations over Q without."
+  },
+  "literature": {
+    "bib_keys": [
+      "Mathlib4",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Mathlib4",
+        "ref": "LinearAlgebra.Matrix.Hermitian and Courant-Fischer min-",
+        "role": "Provides real and complex Hermitian spectrum foundations against which rational bisection limits."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpect",
+        "role": "Computable rational Hermitian eigenvalue bisection plus formal vacuity refutations for naive universal."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Refutes universal rational-shift minor-nonvanishing as inconsistent (yields False), proves leading principal minors fail.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 defines Matrix.IsHermitian.eigenvalues noncomputably via Classical.choice rather.",
+      "physlib_physlean": "PhysLean does not formalize computable rational matrix eigenvalue.",
+      "coq_rocq": "Coq MathComp formalizes real closed fields and Cauchy.",
+      "isabelle_afp": "Isabelle AFP Sturm-Tarski counts real polynomial roots; PhysProof.",
+      "other_lean": "Provides constructive rational spectral approximations paired with permanent."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact arbitrary-precision rational symmetric matrices of finite dimension n with certified.",
+      "where_idealization_breaks": [
+        "Infinite-dimensional operators with continuous or essential spectra cannot be bracketed."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Gershgorin disks enclose every eigenvalue of a finite rational symmetric matrix inside an explicit rational.",
+    "paper_vs_kernel_trap": "Assuming shifted leading principal minors never vanish for any threshold sounds harmless on paper, yet.",
+    "key_equation_ascii": "width(bisectInterval(A, i, lo, hi, s)) = (hi - lo) / 2^s;  forall_t_minors_nonzero(A)",
+    "glossary_anchors": [
+      "classical-choice",
+      "constructivity",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Ordered initial bisection bracket",
+      "formal_binder": "(hle : lo ≤ hi)",
+      "what_breaks_if_dropped": "If lo > hi (dropping hle : lo <= hi), the interval.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.5,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.bisectLimit_is_eigenvalue_hypothesis_yields_false",
+    "informal_claim": "Requiring every rational-shifted leading principal minor of a nonempty rational matrix to be.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "simp",
+      "omega"
+    ],
+    "anti_goodhart_lesson": "An automated prover can effortlessly prove any spectral convergence claim if.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.bisectLimit_is_eigenvalue_hypothesis_yields_false",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Implement computable Givens or Householder rational tridiagonalization with certified error radii."
+}

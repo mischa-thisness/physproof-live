@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Physics.Quantum.PhaseCovariantCloning",
+  "fingerprints": {
+    "decl_sig_sha256": "3a828a8426d1e36e80039337b12bfc24bf278d2a198d056d85f4d48e3d3ee3b5",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes the explicit symmetric three-output phase-covariant qubit cloner from W superpositions and derives its exact Bloch.",
+    "formal_envelope": "Proves marginal permutation symmetry, equatorial phase-invariant fidelity 5/6, polar fidelity 2/3, and explicit Bloch.",
+    "proof_engine": "Explicit Fin 2^3 complex amplitude contractions, reduced marginal traces, and algebraic Bloch."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Quantum.PhaseCovariantCloning.not_forall_half_cloneFidelity_eq_five_sixths",
+      "PhysProof.Quantum.PhaseCovariantCloning.not_forall_unit_cloneFidelity_eq_five_sixths",
+      "PhysProof.Quantum.PhaseCovariantCloning.not_universal_at_werner"
+    ],
+    "audit_notes": "Pure kernel proof verified by AssertPureKernel with zero custom axioms or sorrys, modeling ideal."
+  },
+  "literature": {
+    "bib_keys": [
+      "WoottersZurek1982",
+      "BarnumKnill2002"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "WoottersZurek1982",
+        "ref": "No-cloning theorem",
+        "role": "Linearity obstruction motivating approximate cloning"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BarnumKnill2002",
+        "ref": "Symmetric state-dependent reversal bounds",
+        "role": "Restricted-ensemble vs universal fidelity tradeoff"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Specializes general phase-covariant cloning to three-qubit ancilla-free W superpositions on pure inputs with unit.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib Fin 2 complex.",
+      "physlib_physlean": "Not covered in PhysLean.",
+      "coq_rocq": "CoqQ/QWIRE prove exact no-cloning, not.",
+      "isabelle_afp": "AFP proves exact no-cloning only.",
+      "other_lean": "Extends PhysProof BuzekHillery 1-to-2 cloner."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Noiseless three-qubit symmetric W/W-bar cloning isometry on normalized pure single-qubit inputs.",
+      "where_idealization_breaks": [
+        "Gate or beam-splitter asymmetry breaking marginal permutation symmetry"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Equatorial phase information lets a symmetric three-output W cloner achieve 5/6 fidelity, beating the 7/9 universal.",
+    "paper_vs_kernel_trap": "Papers normalize W kets by root three and cite Haar averages, whereas Lean normalizes marginals by three.",
+    "key_equation_ascii": "F_eq(1->3) = 5/6 > F_univ(1->3) = 7/9 > F_pole = 2/3",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unit-norm input qubit state",
+      "formal_binder": "(h : Complex.normSq a + Complex.normSq b = 1)",
+      "what_breaks_if_dropped": "Output squared norm departs from three, breaking unit marginal trace and invalidating.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.2,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "cloneFidelity_equatorial",
+    "informal_claim": "For every equatorial qubit state whose two complex amplitudes each have squared norm 1/2.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "norm_num",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Deriving 5/6 from an explicit trace-preserving three-qubit state prevents claiming optimal fidelity.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize the W-state construction to arbitrary odd 1-to-(2k+1) symmetric Dicke-state phase-covariant cloners."
+}

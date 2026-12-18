@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FreeScalarSubregionClustering",
+  "fingerprints": {
+    "decl_sig_sha256": "09cf4eea10720d346e3d69346a639a270af6a26d22328ca4f70d04101e424728",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Extends Lorentz-invariant exponential clustering to off-center subregions via isometric C*-subalgebra inclusions and pairwise Lorentz bounds.",
+    "formal_envelope": "Covers arbitrary nonempty subregions of Poincare-transformed boxes in the non-interacting 3+1D massive free scalar.",
+    "proof_engine": "Bounds pairwise Lorentz squares by (L + 2)^2 + 8 and transfers."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel Lean 4 theorem; 0 sorrys, 0 custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "HastingsKoma2006"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. III.1",
+        "role": "Isotony and covariance of local C*-subalgebra nets"
+      },
+      "direct_formalized_source": {
+        "bib_key": "HastingsKoma2006",
+        "ref": "Sec. 2",
+        "role": "Transferring parent-region decay bounds to local subalgebras"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Tracks exact StarSubalgebra inclusion isometries and off-center Lorentz-distance slack exp(16*pi*m) across all Poincare frames.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib StarSubalgebra inclusions and.",
+      "physlib_physlean": "No isotopic C*-net subregion bounds.",
+      "coq_rocq": "None for Poincare-covariant subregion nets.",
+      "isabelle_afp": "None for C*-subalgebra isotony clustering.",
+      "other_lean": "Bridges box-level and shape-free clustering."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact Lorentz-invariant subregion covariance bound for 3+1D free massive scalar fields (m.",
+      "where_idealization_breaks": [
+        "Unbounded wedge regions with infinite diameter"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Small measurement subregions tucked inside boosted or translated parent boxes can sit slightly farther apart.",
+    "paper_vs_kernel_trap": "Off-center subregion separation can exceed box shift L, so the kernel proves d <= L + 4.",
+    "key_equation_ascii": "|Cov(A,B)| <= exp(16*pi*m) * ||A|| * ||B|| * exp(-2*pi*m*d)",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonnegative parent-box shift",
+      "formal_binder": "(hL : 0 ≤ L)",
+      "what_breaks_if_dropped": "For negative shifts L < 0, the coordinate bound in box_pair_upper fails.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.FreeScalarSubregionClustering.center_bound_negative_control",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.FreeScalarSubregionClustering"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.05,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "subregion_distance_bound",
+    "informal_claim": "Nonempty subregions inside Poincare-transformed separated boxes satisfy Lorentz-invariant exponential covariance decay with explicit prefactor.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Refutes the naive inequality d <= L via center_bound_negative_control before proving.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Remove parent-box containment by parameterizing arbitrary shapes solely via cross-time width."
+}

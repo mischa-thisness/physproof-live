@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.DiagonalAdjointOnHilbertBasis",
+  "fingerprints": {
+    "decl_sig_sha256": "830026318ccb42efc07c1ccc32b6e34edfde99738c1289c42c03aba9095a53df",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure Hilbert-space operator algebra proving bounded l2 multiplication adjoints conjugate the symbol and real diagonal basis.",
+    "formal_envelope": "Covers uniformly bounded complex sequences over nonempty index types on l2 and complex Hilbert.",
+    "proof_engine": "Evaluates l2 inner products termwise under complex conjugation and transports self-adjointness."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero-sorry Mathlib Hilbert-space formalization with zero custom axioms, proving five bounded adjoint, self-adjointness."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bhatia1997",
+      "Conway1990",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bhatia1997",
+        "ref": "Ch. I, diagonal and Hermitian operators",
+        "role": "Conjugate-transpose diagonalization paradigm"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Conway1990",
+        "ref": "Ch. II, Sec. 2; Ch. VIII",
+        "role": "Adjoints of l2 diagonal operators and real spectrum of self-adjoint operators"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires Nonempty on the index type without countability or separability, plus a uniform norm.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has ContinuousLinearMap.adjoint and HilbertBasis; lacks.",
+      "physlib_physlean": "None",
+      "coq_rocq": "Finite Hermitian matrices in MathComp.",
+      "isabelle_afp": "Bounded operators formalized without generic.",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Uniformly bounded complex and real multiplier sequences acting diagonally on orthonormal bases.",
+      "where_idealization_breaks": [
+        "Unbounded eigenvalue sequences leave ContinuousLinearMap.adjoint and require unbounded graph adjoints."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In an orthonormal eigenbasis, taking the Hermitian adjoint conjugates bounded eigenvalues, making real-eigenvalue observables self-adjoint.",
+    "paper_vs_kernel_trap": "Textbooks identify a Hilbert space with l2 implicitly, whereas Lean explicitly proves the basis representation adjoint equals.",
+    "key_equation_ascii": "(mulLp c)* = mulLp (star c),  (forall i, star (c i) = c i) ==> spectrum C (diagOnBasi",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Termwise reality of the diagonal multiplier sequence",
+      "formal_binder": "(hreal : ∀ i, star (c i) = c i)",
+      "what_breaks_if_dropped": "Dropping termwise reality star (c i) = c i makes mulLp_adjoint produce distinct.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.2,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "mulLp_adjoint",
+    "informal_claim": "The Hilbert-space adjoint of a uniformly bounded l2 sequence-multiplication operator is multiplication.",
+    "key_tactic_idioms": [
+      "rw",
+      "intro",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Proving self-adjointness of an abstract diagonal operator requires showing the basis representation.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend diagonal adjoint characterization to unbounded real sequences on their natural l2."
+}

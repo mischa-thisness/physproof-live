@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonBlockConditionalExpectation",
+  "fingerprints": {
+    "decl_sig_sha256": "f98c0faa4ae84850ad3ef4379db617a01b7ff89da16a7cd64d5e769b98e1701c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Identifies finite-lattice Wilson block heat-bath resampling almost everywhere with Mathlib conditional expectation for uniformly bounded measurable.",
+    "formal_envelope": "Holds for rank N, finite edges Fintype E, finite plaquette sets P, blocks B.",
+    "proof_engine": "Comap outside sigma-algebra via identity link replacement and set-integral uniqueness."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Sixteen assert_pure_kernel checks pass without sorry, including retained_origin_condExp and weighted_not_plainHaar separating Gibbs conditional expectation."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2",
+        "role": "Local conditional Gibbs distributions on finite gauge lattices"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Mathlib4",
+        "ref": "MeasureTheory.Function.ConditionalExpectation.Unique",
+        "role": "Set-integral uniqueness of conditional expectation"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Pulls back the exterior link sigma-algebra along identity-replacement self-map outsideProjection rather than projecting.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Instantiates ae_eq_condExp_of_forall_setIntegral_eq on Haar link.",
+      "physlib_physlean": "No DLR or heat-bath conditional.",
+      "coq_rocq": "No lattice gauge heat-bath condExp.",
+      "isabelle_afp": "No non-Abelian gauge block conditioning.",
+      "other_lean": "Underpins L2 projections in WilsonBlockL2."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite lattice edge blocks B and plaquette actions P at real beta.",
+      "where_idealization_breaks": [
+        "Unbounded non-integrable observables fall outside hbound"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Freezing gauge links outside block B and thermally resampling interior links averages bounded observables over conditional.",
+    "paper_vs_kernel_trap": "Mathlib condExp requires a sub-sigma-algebra on the ambient ConfigSpace, which comap along self-map outsideProjection supplies via outsideSigma_le.",
+    "key_equation_ascii": "heatBath P B beta F =_[ae wilsonGibbs P beta] (wilsonGibbs P beta)[F | outsideSigma B",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Uniform observable bound",
+      "formal_binder": "(hbound : ∀ U, |F U| ≤ M)",
+      "what_breaks_if_dropped": "Dropping the uniform bound |F U| <= M breaks MemLp.of_bound integrability and blocks.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.25,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "heatBath_ae_eq_condExp",
+    "informal_claim": "For any measurable observable F uniformly bounded by nonnegative M, block heatBath equals conditional.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "simp",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Define complement sub-sigma-algebras via a self-map (outsideProjection) on the ambient type so.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend heatBath_ae_eq_condExp from uniformly bounded observables to general L1-integrable functions."
+}

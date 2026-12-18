@@ -1,0 +1,136 @@
+{
+  "module": "PhysProof.Combinatorics.PlaneColoring.Metric",
+  "fingerprints": {
+    "decl_sig_sha256": "d0990b8035ed77c2046cb3505ed89b7755b937085f85f5577e062354ccc870b4",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Geometry/PlaneColoring/Metric.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Embeds a four-fifths scaled triangular lattice in the Euclidean plane, proving rational 7/15 covering bounds.",
+    "formal_envelope": "Defines triangularLattice on Plane and proves quadratic norm at least seven implies distance above.",
+    "proof_engine": "Expands two-dimensional Euclidean norms via coordinate algebra, ring identities, and rational square."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 port from OpenAI math with zero sorry and zero custom axioms, verified."
+  },
+  "literature": {
+    "bib_keys": [
+      "DeGrey2018ChromaticPlane",
+      "OpenAIMath2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "DeGrey2018ChromaticPlane",
+        "ref": "Section 1 hexagon diameter slightly below 1 in 7-colori",
+        "role": "Classical admissible scale window between 1/sqrt(3) covering and sqrt(7) separation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "PlaneColoring.Metric",
+        "role": "Rationalized 4/5 lattice scaling and 7/15 radius bounds on EuclideanSpace R (Fin."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces existentially chosen irrational scale factors with explicit rational lattice scale 4/5 and rational.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Uses Mathlib4 EuclideanSpace Fin 2.",
+      "physlib_physlean": "Absent; pure Euclidean metric algebra.",
+      "coq_rocq": "No equivalent rationalized 4/5 hexagonal.",
+      "isabelle_afp": "Absent as a dedicated unit-distance.",
+      "other_lean": "Vendored Apache-2.0 rationalized metric layer."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact Euclidean L2 metric on Plane = EuclideanSpace R (Fin 2); zero.",
+      "where_idealization_breaks": [
+        "Scale factor s must stay strictly inside (sqrt(3)/2, 1/sqrt(7/4)."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In Euclidean geometry, scaling honeycomb spacing by four-fifths shrinks covering balls to radius 7/15 while keeping.",
+    "paper_vs_kernel_trap": "Textbook proofs compare irrational square roots directly, whereas rescaling by 4/5 converts both 112/25 above 4.",
+    "key_equation_ascii": "r = 7/15 < 1/2 and (16/25)*7 = 112/25 > 4 => dist > 2 > 1 + 2*r",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Quadratic norm separation >= 7",
+      "formal_binder": "(h : 7 <= (a-c)^2 + (a-c)*(b-d) + (b-d)^2)",
+      "what_breaks_if_dropped": "Without the quadratic norm bound seven, adjacent lattice sites have quadratic norm one.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.55,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "number-theory-zeta",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "triangularLattice_dist_gt_two",
+    "informal_claim": "In the four-fifths scaled triangular lattice, integer pairs with quadratic norm difference at least.",
+    "key_tactic_idioms": [
+      "simp",
+      "have",
+      "rw",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "Picking lattice scale too large violates covering diameter 2*r < 1.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "triangularLattice",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Formalize the full open interval of valid lattice scales s in (sqrt(3)/(sqrt(21)-2)?."
+}

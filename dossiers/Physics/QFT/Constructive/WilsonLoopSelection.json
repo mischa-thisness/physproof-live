@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonLoopSelection",
+  "fingerprints": {
+    "decl_sig_sha256": "55a067fbaa569717ecd0f721a10fcdfe028e1bea1401291807a5059ff713ce6e",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that SU(2) Wilson loop expectations vanish whenever the loop traverses an action-unused edge an odd.",
+    "formal_envelope": "Covers SU(2) configurations over arbitrary finite decidable edge types, finite partial plaquette sets, all.",
+    "proof_engine": "Applies single-edge minus-identity center flips preserving the partial Wilson action while negating."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.WilsonLoopSelection.selection_not_all_rectangle_pos"
+    ],
+    "audit_notes": "Pure kernel with zero sorrys and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "AthenodorouTeper2020"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2",
+        "role": "Constructive Wilson lattice gauge measure on compact group products"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2-4",
+        "role": "Haar invariance and link-variable integration in Wilson lattice expectations"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formalizes single-edge SU(2) center flips on partial plaquette actions omitting that edge, whereas full.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib Haar measure invariance.",
+      "physlib_physlean": "Absent; PhysLean does not formalize.",
+      "coq_rocq": "No lattice gauge center selection.",
+      "isabelle_afp": "No lattice gauge theory entry.",
+      "other_lean": "Standalone clean-room center-symmetry selection theorem."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite SU(2) edge configuration spaces with partial plaquette action sets P omitting.",
+      "where_idealization_breaks": [
+        "On the full periodic torus action every edge belongs to incident."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Multiplying one uncoupled SU(2) link by minus identity preserves the partial Wilson action and Haar measure.",
+    "paper_vs_kernel_trap": "Positive single-plaquette expectation at positive beta does not make all rectangles positive under partial actions, where.",
+    "key_equation_ascii": "(forall p in P, e notin p) /\\ Odd(hits(l, e)) ==> E_{P, beta}[W(l)] = 0",
+    "glossary_anchors": [
+      "decide",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Odd edge-traversal parity",
+      "formal_binder": "(hodd : Odd (hits l e))",
+      "what_breaks_if_dropped": "Without odd traversal parity, an even-hit backtracking walk across an unused edge cancels.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.WilsonLoopSelection.loopExpectation_backtrack",
+      "witness_module": "PhysProof.Physics.QFT.Constructive.WilsonLoopSelection"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.2,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "loopExpectation_eq_zero_of_unused_edge",
+    "informal_claim": "Under any finite SU(2) partial-plaquette Wilson-Gibbs measure, a loop traversing an unused edge.",
+    "key_tactic_idioms": [
+      "decide",
+      "rw",
+      "exact",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Contrasting W(1,1) > 0 against W(2,1) = 0 under a single-plaquette action.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend Z2 single-link center selection to ZN phase selection rules for general."
+}

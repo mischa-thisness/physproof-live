@@ -1,0 +1,136 @@
+{
+  "module": "PhysProof.Analysis.CoulombForm.FormDomain.TrialSmoothTest",
+  "fingerprints": {
+    "decl_sig_sha256": "ca4dffb7b01dbda9957215586b15438b3ff1ba473e7910a7a1fd7707d3a2def9",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Analysis/CoulombIonization/FormDomain/TrialSmoothTest.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Constructs normalized smooth compactly supported antisymmetric N-electron trial states proving the Coulomb quadratic-form domain and energy.",
+    "formal_envelope": "Holds for any finite electron count N and real nuclear charge Z in dimensionless.",
+    "proof_engine": "Antisymmetrizes separated bump functions avoiding nuclear and pairwise collision loci so singular."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 non-vacuity module adapted from OpenAI math with zero sorrys and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sec. X.2",
+        "role": "Smooth compactly supported fermionic form cores for N-body Coulomb Hamiltonians"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "CoulombForm.FormDomain.TrialSmoothTest",
+        "role": "Explicit antisymmetrized ContDiffBump witness proving formDomain_nonempty"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Places configuration bump centers four units apart along one axis with unit outer radius.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Has ContDiffBump but no antisymmetrized.",
+      "physlib_physlean": "Not covered",
+      "coq_rocq": "No N-fermion antisymmetric bump domain.",
+      "isabelle_afp": "No N-electron Coulomb form nonemptiness.",
+      "other_lean": "Apache-2.0 formal-papers Coulomb suite"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Arbitrary finite fermion number N in three-dimensional Euclidean configuration space with spin-half.",
+      "where_idealization_breaks": [
+        "Pure existence witness using artificially separated wavepackets rather than realistic atomic."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Places N electrons inside disjoint unit-radius spatial pockets spaced four units apart so nuclear and pairwise.",
+    "paper_vs_kernel_trap": "Informal proofs assume antisymmetric test states exist, whereas Lean requires proving antisymmetrization stays nonzero because Real.sInf defaults.",
+    "key_equation_ascii": "antisymmetrize g (x o sigma) = sign(sigma) * antisymmetrize g x",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "e-tiers"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Support separation from singular denominator locus",
+      "formal_binder": "(hb : ∀ x, f x ≠ 0 → ε ≤ k x)",
+      "what_breaks_if_dropped": "Without the uniform lower bound epsilon on denominator k across the support.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.35,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "smoothForm_admissible",
+    "informal_claim": "Smooth compactly supported antisymmetric normalized N-electron functions supported uniformly away from nuclear and pairwise.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Without constructing an explicit nonzero antisymmetric state, variational lower bounds over FormAdmissible.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "integrable_norm_sq_div_of_support",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Prove density of smoothForm states inside the full H1 antisymmetric form domain."
+}

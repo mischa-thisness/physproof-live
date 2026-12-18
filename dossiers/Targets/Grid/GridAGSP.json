@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Targets.Grid.GridAGSP",
+  "fingerprints": {
+    "decl_sig_sha256": "aecba8a459973d4840359c66653b01e9d5cc0c8a0a075c1b09c066d0a9c0d0fd",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Develops pure-kernel iterated Richardson spectral filters, bipartite (A, A^c) operator and state Schmidt-rank predicates.",
+    "formal_envelope": "Proves the 3 L^2 J grid Hamiltonian norm bound, m-step Richardson contraction.",
+    "proof_engine": "Finite-dimensional continuous linear maps, Weyl-style eigenvalue perturbation, and Fannes-type entropy."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.GridAreaLaw.not_hasCutSchmidtRankLe_rowSwapOperator",
+      "PhysProof.GridAreaLaw.not_isCutOperatorAGSP_identity_of_delta_lt_one",
+      "PhysProof.GridAreaLaw.not_isCutOperatorAGSP_rowSwapOperator",
+      "PhysProof.GridAreaLaw.zero_hamiltonian_not_gapped"
+    ],
+    "audit_notes": "Pure-kernel finite-dimensional L x L qudit AGSP infrastructure (0 sorrys, 0 custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hastings2007",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hastings2007",
+        "ref": "Sec. II-III (spectral projections and Schmidt truncatio",
+        "role": "Originated spectral-gap filter approximations controlling entanglement across lattice cuts"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Targets.Grid.GridAGSP",
+        "role": "Pure-kernel Richardson polynomial filter, cut Schmidt rank, and AGSP-to-entropy stability bounds"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces Hastings (2007) 1D Chebyshev polynomial truncations with explicit first-order affine Richardson.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Builds on Mathlib ContinuousLinearMap and.",
+      "physlib_physlean": "No lattice many-body spectral filters.",
+      "coq_rocq": "No comparable many-body Approximate Ground.",
+      "isabelle_afp": "AFP covers finite matrices and.",
+      "other_lean": "Extends TauCeti quantum states toward."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for arbitrary finite L by L open square grids.",
+      "where_idealization_breaks": [
+        "Contraction ratio 1 - Delta / (E_max - E_0)."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Iterating a shifted, rescaled Hamiltonian filter fixes the ground state while exponentially damping excited.",
+    "paper_vs_kernel_trap": "Paper AGSP arguments divide by spectral width informally, whereas the kernel guards total real inversion.",
+    "key_equation_ascii": "||K|psi> - <Omega|psi>|Omega>|| <= gamma ||psi||, S_A(Omega) <= log D + f(eps)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Bounded local grid interaction strength",
+      "formal_binder": "(hH : IsGridHamiltonian J hv he)",
+      "what_breaks_if_dropped": "Dropping (hH : IsGridHamiltonian J hv he) loses both the per-vertex/per-edge.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.2,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "agsp_normalized_state_approx",
+    "informal_claim": "Applying a cut-operator AGSP (IsCutOperatorAGSP with contraction factor delta) to a sufficiently.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Proving single-step Richardson contraction is sound infrastructure, not a proof.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Upgrade first-order Richardson steps to Chebyshev polynomial filters and interaction-picture."
+}

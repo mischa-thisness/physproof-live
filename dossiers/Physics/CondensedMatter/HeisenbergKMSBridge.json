@@ -1,0 +1,137 @@
+{
+  "module": "PhysProof.Physics.CondensedMatter.HeisenbergKMSBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "81558e243085d238eed2e910a17c1626efb5ca79153654ad39f4336687d1a5b3",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Re-exports the pure-kernel vendored OAI.Heisenberg theorem (scope=clauses) establishing convergent lattice dynamics and low-temperature translation-invariant KMS states with spontaneous.",
+    "formal_envelope": "Covers spatial dimensions d >= 3, model parameter ell >= 1, and inverse temperatures beta >=.",
+    "proof_engine": "Direct pure-kernel projection of the vendored OAI.Heisenberg dynamics and KMS existence theorem verified."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel bridge (scope=clauses, 0 custom axioms, 0 sorrys) aliasing OAI.Heisenberg.spontaneous_magnetization under AssertPureKernel."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "OpenAIMath2026",
+      "Adhikari2025",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Local Quantum Physics KMS equilibrium theory",
+        "role": "Operator-algebraic Kubo-Martin-Schwinger characterization of infinite-volume thermal equilibrium and symmetry breaking"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "OAI.Heisenberg KMS ordering and dynamics",
+        "role": "Vendored Lean 4 proof of convergent lattice dynamics and low-temperature ferromagnetic KMS."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Verbatim pure-kernel projection of OAI.Heisenberg.spontaneous_magnetization for d >= 3, ell >= 1, and beta >= beta_0.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib4 C*-algebra/analysis foundations via upstream OAI.Heisenberg; no quantum lattice KMS theory in Mathlib4.",
+      "physlib_physlean": "Not covered in PhysLean/HepLean.",
+      "coq_rocq": "No infinite-volume quantum spin-system KMS phase transitions formalized in Rocq/Coq.",
+      "isabelle_afp": "No operator-algebraic KMS spontaneous magnetization proofs in Isabelle/AFP.",
+      "other_lean": "Bridges the vendored openai/math OAI.Heisenberg convergent dynamics and KMS ordering proof into PhysProof pure-kernel."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Infinite-volume d-dimensional (d >= 3) translation-invariant quantum Heisenberg lattice systems in thermal KMS equilibrium.",
+      "where_idealization_breaks": [
+        "Real ferromagnetic crystals possess dipolar demagnetizing fields and magnetocrystalline spin-orbit anisotropy that break."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In three or more spatial dimensions below a critical Curie temperature, quantum spin-wave fluctuations remain bounded.",
+    "paper_vs_kernel_trap": "Unconditional nearest-neighbor spin-1/2 3D Heisenberg ferromagnet spontaneous magnetization remains a famous open problem; scope=clauses flags that this theorem holds.",
+    "key_equation_ascii": "d >= 3 /\\ ell >= 1 => DynamicsConverges(d, ell) /\\ exists beta_0 > 0, forall beta >= ",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "headline-scope-ledger",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Spatial lattice dimension at least three",
+      "formal_binder": "(hd : 3 ≤ d)",
+      "what_breaks_if_dropped": "In dimensions d = 1 and d = 2, the Mermin-Wagner-Hohenberg theorem forbids continuous SU(2).",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.1,
+    "information_weight": 0.15,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": [
+      {
+        "target_module": "PhysProof.Physics.CondensedMatter.HardSphereBECBridge",
+        "mechanism": "Pairs 3D lattice thermal KMS spontaneous symmetry breaking with 3D continuum zero-temperature bosonic ground-state."
+      }
+    ]
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.CondensedMatter.HeisenbergKMS.spontaneous_magnetization",
+    "informal_claim": "For every spatial dimension d >= 3 and integer parameter ell >= 1 in OAI.Heisenberg, lattice.",
+    "key_tactic_idioms": [
+      "exact upstream KMS state",
+      "assert_pure_kernel axiom"
+    ],
+    "anti_goodhart_lesson": "Proving KMS state existence without a nonzero spontaneous magnetization order parameter would trivially succeed.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.Physics.CondensedMatter.HeisenbergKMS.spontaneous_magnetization",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Connect OAI.Heisenberg.DynamicsConverges to native PhysProof Lieb-Robinson locality velocity bounds on finite-range lattice spin algebras."
+}

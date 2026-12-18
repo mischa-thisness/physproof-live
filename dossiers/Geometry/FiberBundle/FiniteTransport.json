@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.FiniteTransport",
+  "fingerprints": {
+    "decl_sig_sha256": "afdc3a9e7f22b727b2440e9c426e59f2ec7feef0da73d444204f0dc21d9c0363",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes abstract ordered interval transport systems and dependent piece chains over arbitrary real-indexed type.",
+    "formal_envelope": "Proves chain ordering, degenerate-interval identity eval_refl, subdivision-independent evaluation eval_eq, concatenation law eval_append.",
+    "proof_engine": "Structural induction on inductive transport chains with dependent HEq transport."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel dependent-type order combinatorics verified via AssertPureKernel on eval_eq and exists_prefix."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Ch. II, Prop. 3.2",
+        "role": "Piecewise concatenation and subdivision invariance of parallel transport"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Geometry.FiberBundle.FiniteTransport",
+        "role": "Inductive dependent Chain separating finite interval gluing from local ODE integration"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Abstracts local differential-equation integration into axiomatic ordered interval pieces satisfying restriction, reflexivity.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has Path.trans on topological spaces.",
+      "physlib_physlean": "Not covered.",
+      "coq_rocq": "Path groupoid composition exists in.",
+      "isabelle_afp": "Piecewise path concatenation exists; non-dependent.",
+      "other_lean": "No equivalent dependent interval-chain transport."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite ordered subdivisions of compact real parameter intervals with subdivision-compatible.",
+      "where_idealization_breaks": [
+        "Rough or stochastic paths lacking finite chart subdivisions."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Long-time transport across a compact parameter interval is glued uniquely from overlapping local evolution.",
+    "paper_vs_kernel_trap": "Paper proofs identify F(a) and F(b) silently when a equals b, whereas Lean requires heterogeneous.",
+    "key_equation_ascii": "(q.append r).eval z = r.eval (q.eval z)  [a <= b <= c]",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "isdefeq"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Intermediate time bounds in exists_prefix",
+      "formal_binder": "(h1 : a ≤ t) (h2 : t ≤ b)",
+      "what_breaks_if_dropped": "For t below a, Chain.ordered forbids any chain.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.45,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.IntervalTransportSystem.Chain.eval_append",
+    "informal_claim": "Evaluating two concatenated interval transport chains on an initial fiber element equals.",
+    "key_tactic_idioms": [
+      "induction",
+      "exact",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Dependent fiber equality across a = b cannot be assumed.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Instantiate IntervalTransportSystem directly from Picard-Lindelof local solutions over normed base."
+}

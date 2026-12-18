@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.InformationTheory.BayesMixture",
+  "fingerprints": {
+    "decl_sig_sha256": "9731071878ffb752e800a248a5e85441a61244e8e07b52486222f65742666629",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes finite Bayesian mixture joints, positive-evidence posterior updates, KL information gain, Bayesian surprise, Lindley's expected information-gain.",
+    "formal_envelope": "Exact Fintype identities over FinDist priors, discrete observation channels, mixture joints, conditional posteriors, KL.",
+    "proof_engine": "Reduction to KL divergence and joint marginal sums via rw, have."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "CC0-1.0 AssertPureKernel finite Bayesian probability infrastructure; zero sorrys and zero custom axioms across all."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wheeler1990",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wheeler1990",
+        "ref": "Sec. 2",
+        "role": "Discrete observer-measurement information update framing"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "InformationTheory.BayesMixture",
+        "role": "Finite-distribution Bayes update, surprise, and Lindley zero-set theorems"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires explicit outcome-level positivity binders (h : 0 < evidence w K x).",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Probability.Bayes",
+      "physlib_physlean": "none",
+      "coq_rocq": "Infotheo",
+      "isabelle_afp": "Discrete_Probability",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite discrete prior and observation spaces on positive-evidence outcomes.",
+      "where_idealization_breaks": [
+        "Zero-probability conditioning events requiring regular conditional distributions"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models discrete Bayesian inference coupling a finite hypothesis prior w with a discrete observation channel K.",
+    "paper_vs_kernel_trap": "Textbooks write conditional posteriors globally without zero-evidence guards, whereas FinDist.sum_one requires an explicit proof (h : 0.",
+    "key_equation_ascii": "bayesUpdate(w, K, x)(theta) = w(theta)*K(theta)(x) / evidence(w, K, x)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly positive marginal evidence",
+      "formal_binder": "(h : 0 < evidence w K x)",
+      "what_breaks_if_dropped": "Without 0 < evidence w K x, zero-evidence outcomes trigger real division.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.15,
+    "computation_weight": 0.15,
+    "information_weight": 0.7,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.InformationTheory.Bayes.bayesUpdate_eq_prior_of_const_on_support",
+    "informal_claim": "For any positive-evidence observation x, if the likelihood (K theta).prob x equals a constant.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Carry explicit positive-evidence binders on conditional distributions rather than returning dummy priors.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove iterated Bayes-update commutativity for conditionally independent multi-sensor observations."
+}

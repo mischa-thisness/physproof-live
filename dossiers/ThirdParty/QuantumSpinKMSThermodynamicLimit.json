@@ -5,61 +5,55 @@
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
-  "coverage_tier": "deep",
+  "coverage_tier": "standard",
   "provenance": {
-    "dossier_version": "research_v2",
+    "dossier_version": "research_v3",
     "code_license": "Apache-2.0",
     "upstream_code": {
       "repo": "https://github.com/google-deepmind/formal-papers-2025",
       "commit": "dbf4993261a477ad5c76c1189d1617b5ef27e5e4",
-      "source_path": "arxiv/2508.15907/Papers/arxiv_2508_15907/ThermodynamicLimit.lean",
+      "source_path": "arXiv:2508.15907 (Adhikari et al.) (see PhysProof/ThirdParty/DeepMind/QuantumSpinKMS/NOTICE.md)",
       "license": "Apache-2.0"
     }
   },
   "summary": {
-    "plain_thesis": "Proves existence, uniqueness, exponential decay of correlations, local indistinguishability, and the exact Kubo-Martin-Schwinger (KMS) equilibrium condition for the thermodynamic-limit Gibbs state of weakly interacting quantum lattice spin systems.",
-    "formal_envelope": "D-dimensional integer lattice quasi-local C*-algebra of q-level spins with finite-range R weakly coupled interactions at arbitrary inverse temperature β > 0, ported from Google DeepMind formal-papers-2025 (arXiv:2508.15907).",
-    "proof_engine": "Cluster-expansion Cauchy convergence over finite-volume exhaustions establishing thermodynamicLimitState_unique, exponential decay (thermodynamicLimitState_DoC), local indistinguishability (thermodynamicLimitState_LI), and isKMSState_thermodynamicLimitState."
+    "plain_thesis": "Proves Filter.atTop net convergence of finite-volume Gibbs states to an infinite-volume limit state.",
+    "formal_envelope": "Assuming [NeZero q], IsGappedOnSite (h x), IsRelFormBounded R h v (liA D.",
+    "proof_engine": "Combines local-indistinguishability Cauchy-net estimates over growing lattice balls, positive-map extension."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure kernel (standard axioms only, 0 sorry, 0 native_decide; 30 decls, 27 theorems, 97,811 DAG nodes). Apache-2.0 port from google-deepmind/formal-papers-2025 (Copyright 2026 Google LLC, commit dbf49932) giving uniform-in-temperature KMS uniqueness."
+    "audit_notes": "Apache-2.0 vendored DeepMind formal-papers capstone module (Papers.arxiv_2508_15907, 30 local declarations, 0 sorrys."
   },
   "literature": {
     "bib_keys": [
-      "BratteliRobinson1987",
-      "Adhikari2025"
+      "Haag1996",
+      "DeepMindFormalPapers2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "BratteliRobinson1987",
-        "ref": "Operator Algebras and Quantum Statistical Mechanics, Vol. 1-2 (Springer, 1987/1997)",
-        "role": "Foundational C*-algebraic framework defining quasi-local spin algebras, thermodynamic limits, and the KMS thermal equilibrium condition."
+        "bib_key": "Haag1996",
+        "ref": "Ch. V KMS condition, quasi-local C*-dynamics, and therm",
+        "role": "Foundational algebraic quantum statistical mechanics formulation of infinite-volume thermal equilibrium."
       },
       "direct_formalized_source": {
-        "bib_key": "Adhikari2025",
-        "ref": "arXiv:2508.15907 (2025), Corollary on Thermodynamic Limit & KMS State (Google DeepMind formal-papers-2025 port)",
-        "role": "Direct source establishing uniform-in-temperature locality, exponential correlation decay, and unique KMS thermodynamic-limit Gibbs states."
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "Papers.arxiv_2508_15907 (QuantumSpinKMS.ThermodynamicLi",
+        "role": "Direct Lean 4 proof of thermodynamic-limit Gibbs state convergence, uniform LI, uniform."
       },
-      "modern_refinements": [
-        {
-          "bib_key": "Adhikari2025",
-          "ref": "arXiv:2508.15907v1, Theorems on Local Indistinguishability & Decay of Correlations (2025)",
-          "role": "Extends high-temperature cluster expansions to uniform-in-temperature weak-interaction locality bounds."
-        }
-      ]
+      "modern_refinements": []
     },
-    "hypothesis_delta": "Requires finite-range interactions with coupling strength below the uniform-in-temperature analyticity threshold relative to the gapped unperturbed on-site Hamiltonian; excludes strongly coupled phase-transition regimes.",
+    "hypothesis_delta": "Identifies thresholds docA D q R = liA D q R.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
-      "mathlib4": "None (Mathlib4 lacks quasi-local C*-algebra spin lattices and KMS equilibrium states).",
-      "physlib_physlean": "None.",
-      "coq_rocq": "None.",
-      "isabelle_afp": "None.",
-      "other_lean": "Ported verbatim under Apache-2.0 from google-deepmind/formal-papers-2025 (arXiv:2508.15907) into PhysProof."
+      "mathlib4": "Extends far beyond Mathlib4 C*-algebra.",
+      "physlib_physlean": "Not present in PhysLean/HepLean.",
+      "coq_rocq": "No formalization of infinite-volume C*-algebraic.",
+      "isabelle_afp": "Absent from Isabelle AFP.",
+      "other_lean": "Landmark DeepMind formal-papers Lean 4."
     }
   },
   "empirical": {
@@ -70,10 +64,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Weakly interacting finite-range quantum lattice spin Hamiltonians on Z^D with gapped non-degenerate on-site terms in the single-phase analytic regime.",
+      "validity_envelope": "Infinite-volume thermodynamic limit on Z^D of finite-range R quantum spin.",
       "where_idealization_breaks": [
-        "Strong coupling beyond the cluster-expansion radius permits spontaneous symmetry breaking, multiple extremal KMS states, and power-law critical correlations.",
-        "Long-range power-law interactions (e.g., dipolar 1/r^3 or Coulomb forces) lie outside the finite-range R interaction assumption."
+        "Strongly coupled quantum magnets crossing a quantum critical point."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -86,5 +79,48 @@
     "rationale": null,
     "lean_sketch": null
   },
-  "open_next_step": "Connect isKMSState_thermodynamicLimitState with PhysProof's in-house Tomita-Takesaki modular KMS theorems in Analysis/ModularTheory."
+  "pedagogy": {
+    "physical_picture": "When local interactions between gapped lattice spins are sufficiently weak relative to the on-site.",
+    "paper_vs_kernel_trap": "The kernel proves existence of a beta-KMS state (exists omega, Formalized and typechecked directly inside.",
+    "key_equation_ascii": "omega_Lambda^beta --> omega_{Z^D}^beta (KMS_beta),  |omega(A B) - omega(A) omega(B)| ",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "pp-pillars",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Interaction form-bound below threshold liA D q R = docA",
+      "formal_binder": "(hfb : IsRelFormBounded R h v (liA D q R))",
+      "what_breaks_if_dropped": "Dropping hfb breaks the thm_LI_explicit call inside norm_gibbsExp_sub_le_of_ball_subset (for R >=.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.2,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "Papers.arxiv_2508_15907.cor_thermodynamic_limit",
+    "informal_claim": "For any dimension D, spin multiplicity q >= 1, and interaction range.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Proving existence of a thermodynamic-limit Gibbs state via compactness (Banach-Alaoglu.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect uniform-in-temperature LocalIndistinguishability and exponential correlation decay as beta ->."
 }

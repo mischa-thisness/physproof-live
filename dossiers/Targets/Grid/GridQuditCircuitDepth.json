@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Targets.Grid.GridQuditCircuitDepth",
+  "fingerprints": {
+    "decl_sig_sha256": "178b0f969bc941da571168bceba00cf16180cce71c82c7f993b05e5b144ec298",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves linear circuit-depth and quadratic gate-crossing lower bounds for preparing half-grid maximal-cut qudit states on 2n by 2n.",
+    "formal_envelope": "For q >= 2 on a 2n by 2n qudit grid, preparing maximalCutState (halfGrid n) e.",
+    "proof_engine": "Divides 2 n^2 log q half-grid entropy by per-layer equator capacity via rw, norm_num."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel qudit circuit-depth and crossing-count lower bounds on State (2 * n) q (0 sorrys, 0."
+  },
+  "literature": {
+    "bib_keys": [
+      "LiebRuskai1973",
+      "PhysProof2026",
+      "Hastings2007"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LiebRuskai1973",
+        "ref": "Sec. II (subadditivity bounding entanglement generation",
+        "role": "Caps bipartite entropy increase per nearest-neighbor two-qudit unitary at 2 log q"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Targets.Grid.GridQuditCircuitDepth",
+        "role": "Proves crossingCount, linear depth, and depth-D impossibility for 2D qudit grids."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Generalizes GridCircuitDepthLowerBound from qubits (q = 2) to all qudit dimensions q >= 2 while allowing.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Combines Mathlib Real.log cancellation with integer ceiling arithmetic.",
+      "physlib_physlean": "No quantum circuit-depth lower bounds on 2D lattices in PhysLean.",
+      "coq_rocq": "SQIR and QWIRE prove circuit correctness upper bounds rather than geometric depth.",
+      "isabelle_afp": "No 2D nearest-neighbor circuit-depth impossibility theorems in Isabelle AFP.",
+      "other_lean": "Generalizes GridCircuitDepthLowerBound to all qudit dimensions q >= 2 and feeds GridCircuitDepthRobustness."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact unitary preparation by nearest-neighbor two-qudit EdgeLayers starting from any half-grid tensor-product state.",
+      "where_idealization_breaks": [
+        "All-to-all ion-trap or neutral-atom shuttling connectivity prepares n^2 pairs in depth 1"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Each parallel nearest-neighbor layer crosses at most 2n equator bonds and adds at most 2 log q entanglement.",
+    "paper_vs_kernel_trap": "Paper proofs divide 2 n^2 log q <= 4 n D log q by 2 n log q informally.",
+    "key_equation_ascii": "2 n^2 log q <= (2 * depth) * (2 n) * log q -> n <= 2 * depth (for q >= 2)",
+    "glossary_anchors": [
+      "omega",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nontrivial local qudit dimension",
+      "formal_binder": "(hq : 2 ≤ q)",
+      "what_breaks_if_dropped": "At q = 1, Real.log 1 = 0 blocks canceling Real.log q in the entropy.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.45,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "exists_qudit_state_not_preparable_in_depth",
+    "informal_claim": "Preparing a 2n by 2n half-grid maximal-cut qudit state (for q >= 2) from any half-grid.",
+    "key_tactic_idioms": [
+      "have",
+      "norm_num",
+      "omega",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Quantifying over all half-grid product inputs |psi> x |xi> prevents trivial bypasses via pre-entangled.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove matching O(n) SWAP-network upper bounds preparing maximalCutState (halfGrid n) in exact linear depth."
+}

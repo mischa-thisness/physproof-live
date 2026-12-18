@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FreeScalarSpatialClustering",
+  "fingerprints": {
+    "decl_sig_sha256": "be4f0d5a0709c29002ecd466dfea437834d45e4ad305b93eb8afc6b0ca2ceddd",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves cocompact 3D spatial translations on the free-scalar Fock space converge weakly to vacuum expectation factorization.",
+    "formal_envelope": "Holds for all vectors and local observables in the non-interacting 3+1D massive free scalar.",
+    "proof_engine": "Applies 3D Riemann-Lebesgue decay to one-particle mass-shell densities and lifts through dense."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel Lean 4 theorem; 0 sorrys, 0 custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "DoplicherHaagRoberts1971",
+      "Haag1996",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "DoplicherHaagRoberts1971",
+        "ref": "Sec. 1",
+        "role": "Local observable vacuum net covariance"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. II.4",
+        "role": "Asymptotic spatial cluster factorization in vacuum sectors"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves full cocompact 3-momentum/3-space weak factorization concretely on second-quantized Bose Fock space.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib cocompact filters, Lp.",
+      "physlib_physlean": "No Fock-space weak-mixing or clustering.",
+      "coq_rocq": "None for Fock-space cocompact spatial.",
+      "isabelle_afp": "None for AQFT vacuum cluster.",
+      "other_lean": "Constructive weak-clustering proof for PhysProof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact weak-mixing theorem for 3+1D free massive scalar Bose Fock space along.",
+      "where_idealization_breaks": [
+        "Degenerate symmetry-broken vacua failing cluster factorization"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Shifting a local quantum measurement infinitely far away in three-dimensional space washes out multi-particle phase interference.",
+    "paper_vs_kernel_trap": "Papers apply Riemann-Lebesgue decay directly to Fock states, whereas the kernel transfers mass-shell measure densities to 3D.",
+    "key_equation_ascii": "lim_{|a|->inf} <u, U(0,a) v> = <u, Omega> * <Omega, v>",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive particle number sector",
+      "formal_binder": "(hn : 0 < n)",
+      "what_breaks_if_dropped": "At n = 0 the vacuum vector is fixed by all spatial translations.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.FreeScalarSpatialClustering.spatialOperator_vacuum",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.FreeScalarSpatialClustering"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.05,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "spatial_weakMixing",
+    "informal_claim": "Matrix elements of spatial translations on Bose Fock space converge along cocompact 3-space translations.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Pairs weak clustering with no_norm_decay_control so weak convergence is sharply distinguished.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend cocompact weak spatial clustering to arbitrary spacelike cones in Minkowski space."
+}

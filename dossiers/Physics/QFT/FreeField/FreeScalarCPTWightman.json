@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FreeScalarCPTWightman",
+  "fingerprints": {
+    "decl_sig_sha256": "33b8f849280d50c1ad5fa944d3054da636f0db6d6a7560b0f576735a531ad0f8",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Instantiates conditional Wightman CPT theorems unconditionally on the constructed free massive neutral.",
+    "formal_envelope": "Proves vacuum fixation, commonDomain invariance, Poincare translation reversal, field reflection.",
+    "proof_engine": "Identifies the public Wightman Poincare representation and energy."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.FreeScalarCPTWightman.naive_intertwine_false"
+    ],
+    "audit_notes": "Pure kernel proof verified by assert_pure_kernel across twenty-two theorems."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "BisognanoWichmann1975",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. II.5.1",
+        "role": "Wightman-axiom antiunitary CPT symmetry and translation-reversal intertwining"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BisognanoWichmann1975",
+        "ref": "Sec. II",
+        "role": "Antiunitary CPT action on a Hermitian massive scalar Wightman field"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Supplies an explicit Fock-space CPT witness for freeScalarField rather.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Lacks Wightman axioms, unbounded quantum.",
+      "physlib_physlean": "Covers finite-dimensional Lorentz kinematics without.",
+      "coq_rocq": "None known.",
+      "isabelle_afp": "None known.",
+      "other_lean": "None known."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Free massive neutral scalar Wightman field on 4D.",
+      "where_idealization_breaks": [
+        "Curved spacetimes lacking global Poincare symmetry"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Antiunitary spacetime reflection reverses translation generators so positive-energy massive scalar states retain Formalized and typechecked directly.",
+    "paper_vs_kernel_trap": "Conditional CPT theorems risk vacuity without model inhabitation, and Fourier conventions place Formalized and typechecked directly inside.",
+    "key_equation_ascii": "Theta (U(a, Lambda) v) = U(-a, Lambda) (Theta v) and Theta (Phi(f) x) = Phi(reflect f",
+    "glossary_anchors": [
+      "cpt-theorem",
+      "aqft-wightman",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Translation sign reversal under antiunitary CPT",
+      "formal_binder": "(a : MinkowskiSpace) (v : ScalarFockSpace m hm)",
+      "what_breaks_if_dropped": "Dropping translation sign reversal asserts unreversed translation commutation.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.FreeScalarCPTWightman.naive_intertwine_false",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.FreeScalarCPTWightman"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FreeScalarCPTWightman.cpt_conclusion_freeScalarField",
+    "informal_claim": "The constructed free massive scalar Wightman field admits an antiunitary.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Proving both cpt_theorem_hypotheses_satisfiable_freeScalarField and naive_intertwine_false rules out vacuous.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend Wightman CPT model inhabitation to charged complex."
+}

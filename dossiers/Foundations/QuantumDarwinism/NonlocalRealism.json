@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Foundations.QuantumDarwinism.NonlocalRealism",
+  "fingerprints": {
+    "decl_sig_sha256": "4860f0f34810a52d8a050c0a8da11a11d7acc08a4b3d002f7d446bfe06b4ef09",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Record-bundling composition module pairing an imported singlet Bell hidden-variable refutation with uncoupled.",
+    "formal_envelope": "Packages finite-dimensional Hilbert-space chain structures with redundancy at least two.",
+    "proof_engine": "Projects imported CHSH inequality contradictions and redundancy bounds."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.wheeler_bit_not_hidden_variable",
+      "PhysProof.wheeler_survives_bell"
+    ],
+    "audit_notes": "Pure kernel (0 custom axioms, 0 sorrys)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wheeler1990",
+      "Zurek2009"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wheeler1990",
+        "ref": "Proc. 3rd Int. Symp. Foundations of Quantum Mechanics (",
+        "role": "Formulates it-from-bit emergence of classical outcomes without pre-existing hidden variables."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Zurek2009",
+        "ref": "Nat. Phys. 5, 181-188 (2009)",
+        "role": "Defines the envariance, einselection, and redundancy chain yielding emergent classicality."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Bundles decoherence, envariance, singlet Bell refutation, and redundancy thresholds.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses InnerProductSpace; physics structures are.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "CHSH formalized separately; no Quantum.",
+      "isabelle_afp": "Bell inequalities exist; no Darwinist.",
+      "other_lean": "Composes PhysProof BellTheorem and QuantumDarwinism."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional bipartite/multipartite Hilbert spaces combining idealized singlet CHSH.",
+      "where_idealization_breaks": [
+        "Loophole-free Bell tests require finite-sample statistical P-values."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Objective classical records require no local hidden values: singlet correlations exclude local Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Informal essays present it-from-bit emergence as one unified dynamical derivation, whereas the kernel Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "~Exists(LHV matching singlet CHSH) /\\ ObjectiveQuantumToClassicalChain.redundancy >= ",
+    "glossary_anchors": [
+      "quantum-darwinism",
+      "hensen-bell"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Local hidden-variable singlet realization",
+      "formal_binder": "(h : ∃ (model : LocalHiddenVariableModel), model.correl",
+      "what_breaks_if_dropped": "Assuming a local hidden-variable model matches the four singlet.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.wheeler_survives_bell",
+      "witness_module": "PhysProof.Foundations.QuantumDarwinism.NonlocalRealism"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.1,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "wheeler_survives_bell",
+    "informal_claim": "No local hidden-variable model simultaneously reproduces the four singlet quantum.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Do not conflate structure bundling of compatible theorems.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "QuantumBitSource",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Instantiate ObjectiveQuantumToClassicalChain on an explicit spin-star CNOT branching."
+}

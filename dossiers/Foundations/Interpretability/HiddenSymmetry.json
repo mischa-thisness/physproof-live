@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Foundations.Interpretability.HiddenSymmetry",
+  "fingerprints": {
+    "decl_sig_sha256": "c8f48c8ecd9df761dd30159e136121a1a61df0a550c3e5c8a326a87dda0175d7",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves as a pure 2x2 real matrix congruence identity that conjugating the Schwarzschild (t, r) matrix block by an explicit.",
+    "formal_envelope": "Pointwise 2x2 real matrix algebra over Matrix (Fin 2) (Fin 2) R; gp_pullback requires 0 < M.",
+    "proof_engine": "Explicit 2x2 matrix multiplication, rational cancellation, norm_num, and linarith."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel 2x2 real matrix algebra over Matrix (Fin 2) (Fin 2) R with zero custom axioms and zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "Tegmark2026IPAM",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Vol. I, Chapter I, Metric Pullback Under Frame Change",
+        "role": "Bilinear metric transformation J^T g J under coordinate Jacobians"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Tegmark2026IPAM",
+        "ref": "AI Feynman 2.0 Hidden Symmetry Discovery: Gullstrand-Pa",
+        "role": "Discovering coordinate transformations that flatten spatial slices and remove apparent horizon singularities"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Reduces 4D Lorentzian metric pullback along an integrated Gullstrand-Painleve coordinate transformation to pointwise 2x2 real matrix congruence J^T.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib 2x2 Matrix multiplication, transpose, and determinant over R.",
+      "physlib_physlean": "Lorentz tensors exist in PhysLean, but not this Gullstrand-Painleve horizon pullback identity.",
+      "coq_rocq": "2x2 matrix congruence routine; no Gullstrand-Painleve pullback template packaged.",
+      "isabelle_afp": "Schwarzschild geodesics appear in AFP projects; this file isolates the 2x2 hidden-symmetry.",
+      "other_lean": "None known for AI Feynman Gullstrand-Painleve hidden-symmetry matrix benchmark."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact 2x2 real bilinear matrix congruence for M > 0 and r > 2M in G.",
+      "where_idealization_breaks": [
+        "Omits the 2-sphere angular block r^2 dOmega^2 and full 4D pseudo-Riemannian differential geometry."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In Schwarzschild coordinates the radial metric component 1 / (1 - 2 * M / r) grows without bound.",
+    "paper_vs_kernel_trap": "Relativity textbooks derive Gullstrand-Painleve coordinates on 4D Lorentzian manifolds solving the vacuum Einstein equations by integrating the differential time shift dt_GP.",
+    "key_equation_ascii": "J(M,r)^T * g_Schw(M,r) * J(M,r) = g_GP(M,r), det J = 1, g_GP(2M) = [[0,1],[1,1]]",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "linarith",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly outside horizon",
+      "formal_binder": "(hr : 2 * M < r)",
+      "what_breaks_if_dropped": "At r = 2 * M (with 0 < M), 1 - 2 * M / r.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.2,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "gp_pullback",
+    "informal_claim": "For real scalars M > 0 and r > 2 * M, multiplying the 2x2 diagonal Schwarzschild matrix.",
+    "key_tactic_idioms": [
+      "rw",
+      "norm_num",
+      "linarith",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Verifying 2x2 matrix pullback algebra away from r = 2M must not be overstated.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "schwarzschildTR",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Lift the pointwise 2x2 matrix congruence to smooth manifold charts across r = 2M."
+}

@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.Chaitin.ListAppend",
+  "fingerprints": {
+    "decl_sig_sha256": "4025812ca5c4730957e937bf71e56da68162ed035fec1ef5a9e707aa5371a325",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2606.12462 (Coquand) (see PhysProof/ThirdParty/DeepMind/Chaitin/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Constructs object level list length, drop, append, stack framing, and bounded first hit search combinators.",
+    "formal_envelope": "Covers 55 pure kernel declarations proving list append associativity, bounded minimal witness search.",
+    "proof_engine": "Bounds list iteration fuel by list code magnitude and proves induction invariants."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "All 55 Apache licensed ported declarations compile cleanly in the Lean kernel with zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "ShepherdsonSturgis1963",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ShepherdsonSturgis1963",
+        "ref": "J. ACM 10, 217 (1963)",
+        "role": "Bounded minimalization and primitive recursive sequence manipulation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "Chaitin.ListAppend",
+        "role": "Ported Apache-2.0 DeepMind PRA list-append, stack-framing, and first-hit search combinators"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces inductive list recursion with primitive recursive numeric iteration bounded by Cantor pair code.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Mathlib.Data.List.Basic and Nat.find operate on.",
+      "physlib_physlean": "None; pure combinator data-structure metatheory.",
+      "coq_rocq": "Coq Undecidability encodes lists via.",
+      "isabelle_afp": "AFP Goedel_Incompleteness uses built-in HF.",
+      "other_lean": "Self-contained quantifier-free PRA realization of."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Valid across all natural-number Cantor-encoded lists and bounded primitive recursive predicates.",
+      "where_idealization_breaks": [
+        "Iterating l steps where l is the numeric Gödel code."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure computational metatheory modeling fuel bounded list traversal, linear witness scanning, and isolated stack frames without.",
+    "paper_vs_kernel_trap": "Paper proofs recurse structurally on lists, whereas system T lacks inductive lists and iterates lenStepComb using Cantor.",
+    "key_equation_ascii": "Deriv (eq (app lenComb (consTerm h t)) (succ (app lenComb t)))",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "curry-howard",
+      "constructivity"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Cons-cell structure in dLenCons and dDropConsSucc",
+      "formal_binder": "(h t : Term)",
+      "what_breaks_if_dropped": "Without the nonzero consTerm h t structure, dIfZeroSucc cannot fire and lenComb evaluates.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.85,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "dAppendAssoc",
+    "informal_claim": "Constructs an explicit derivation in Guard recursive arithmetic T proving associativity of appendComb.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "refine",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "First-hit search must prove minimality alongside soundness so deterministic Berry diagonalization uniquely.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove tighter logarithmic fuel bounds for balanced tree stacks inside Guard PRA."
+}

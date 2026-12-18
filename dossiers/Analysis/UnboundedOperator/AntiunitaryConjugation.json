@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.AntiunitaryConjugation",
+  "fingerprints": {
+    "decl_sig_sha256": "6d319070ce677a421063aba4e73a4877e29ee12e247d8a0f1a8042f359e9ae7a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines involutive antiunitary inner-product symmetries and lifts their conjugation action to bounded operators, orthogonal.",
+    "formal_envelope": "Establishes AntiunitaryInvolution algebraic and isometry laws, constructs conjCLM, conjProj, and conjPVM.",
+    "proof_engine": "Antilinear scalar conjugation, norm-preserving involution identities, and ContinuousLinearMap construction."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel formalization with zero sorrys, zero custom axioms, and scope=none; captures."
+  },
+  "literature": {
+    "bib_keys": [
+      "BratteliRobinson1987",
+      "Schmudgen2012",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BratteliRobinson1987",
+        "ref": "Ch. 3.2",
+        "role": "Antiunitary symmetries and operator conjugation on complex Hilbert spaces"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Schmudgen2012",
+        "ref": "Ch. 4.1",
+        "role": "Projection-valued measure axioms and orthogonal projection conjugation"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Specializes general antiunitary symmetries to involutive maps satisfying the involution axiom so.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has semilinear maps; lacks antiunitary.",
+      "physlib_physlean": "Absent; no Hilbert-space PVM conjugation",
+      "coq_rocq": "Absent from MathComp-Analysis",
+      "isabelle_afp": "Absent from Complex_Bounded_Operators",
+      "other_lean": "Unique to PhysProof"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Complex inner product and Hilbert spaces equipped with an antilinear.",
+      "where_idealization_breaks": [
+        "Half-integer spin time-reversal operators squaring to -I"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Sandwiching a complex-linear quantum observable between two applications of an antilinear CPT-type involution restores.",
+    "paper_vs_kernel_trap": "Because AntiunitaryInvolution is antilinear rather than a ContinuousLinearMap, conjCLM must cancel two starRingEnd conjugations manually.",
+    "key_equation_ascii": "conjCLM(A) x = Theta(A(Theta x)), conjPVM(E)(S) = Theta E(S) Theta",
+    "glossary_anchors": [
+      "cpt-theorem",
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Antilinear scalar conjugation",
+      "formal_binder": "Θ.toFun (c • x) = starRingEnd ℂ c • Θ.toFun x",
+      "what_breaks_if_dropped": "Replacing scalar complex conjugation with ordinary complex linearity contradicts the reversed.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.2,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "AntiunitaryInvolution",
+    "informal_claim": "Bundles an antilinear involution on a complex inner-product space that reverses inner-product.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "ext",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Modeling CPT-like operators as complex-linear unitaries instead of conjugate-linear involutions.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend AntiunitaryInvolution to signed antiunitaries with a Z2 phase covering."
+}

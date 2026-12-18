@@ -1,0 +1,130 @@
+{
+  "module": "PhysProof.Analysis.Matrix.KroneckerMulVec",
+  "fingerprints": {
+    "decl_sig_sha256": "b0cb6c529f1030f8296c56f1a72b76fd85db68a2b03fdccdc865c872e6e5f2c6",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that Kronecker product matrix-vector multiplication factors cleanly across product vectors as pure algebra without physical.",
+    "formal_envelope": "Pairs of finite square matrices of independent dimensions over arbitrary commutative semirings acting.",
+    "proof_engine": "Pointwise extensionality and Fintype double-sum redistribution over CommSemiring distributivity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Single-lemma pure Mathlib algebraic glue module verified by AssertNoSorry with zero sorrys and zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bhatia1997",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bhatia1997",
+        "ref": "Sec. I.5, Tensor Products",
+        "role": "Action of Kronecker matrix products on elementary product vectors"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Mathlib4",
+        "ref": "Mathlib.Data.Matrix.Kronecker",
+        "role": "KroneckerMap and mulVec definitions over Fintype-indexed matrices"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Generalizes Kronecker matrix-vector factorization from complex vector spaces to arbitrary Fintype-indexed square matrices.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Defines Matrix.kroneckerMap and Matrix.mulVec separately.",
+      "physlib_physlean": "Uses tensor index contractions rather.",
+      "coq_rocq": "Available in MathComp tensor and.",
+      "isabelle_afp": "Available in Tensor_Product_Code and Jordan_Normal_Form",
+      "other_lean": "Upstream-ready atomic glue lemma in."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for all finite square matrices over commutative semirings acting on separable.",
+      "where_idealization_breaks": [
+        "Noncommutative base rings break cross-factor multiplication reordering"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Algebraically, applying a Kronecker product matrix to a separable two-index vector factors into independent matrix-vector multiplications.",
+    "paper_vs_kernel_trap": "Informal proofs treat tensor action on product vectors definitionally, whereas Lean expands Fintype product sums via Finset.sum_mul_sum.",
+    "key_equation_ascii": "((A (x) B) *v (a (x) b))(i, j) = (A *v a)(i) * (B *v b)(j)",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Commutativity of scalar semiring",
+      "formal_binder": "[CommSemiring R]",
+      "what_breaks_if_dropped": "Over a noncommutative semiring, commuting the middle scalar factors B k l.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.4,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Analysis.Matrix.mulVec_kronecker_prod",
+    "informal_claim": "Multiplying the Kronecker product of two square matrices by a factorized vector equals.",
+    "key_tactic_idioms": [
+      "ext",
+      "simp",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Stating the identity polymorphically over CommSemiring prevents brittle dimension-specific or complex-only proofs.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "mulVec_kronecker_prod",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Upstream mulVec_kronecker_prod directly to Mathlib.Data.Matrix.Kronecker alongside rectangular matrix generalizations."
+}

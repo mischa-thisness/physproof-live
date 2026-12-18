@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.Chaitin.Parser",
+  "fingerprints": {
+    "decl_sig_sha256": "10d9a872f3a93d85fd00364acb3c175fc8a31b1dd5041d38e230bdc5ff072efb",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2606.12462 (Coquand) (see PhysProof/ThirdParty/DeepMind/Chaitin/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Formalizes postfix ternary program encoding and an object level stack parser for Basic Recursive Functions inside.",
+    "formal_envelope": "Proves ternary digit bounds, linear code length bounds, round trip parser evaluation evalFun_parseComb_encodeProg.",
+    "proof_engine": "Structural induction on combinator ASTs combined with base-three arithmetic via omega."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache licensed DeepMind Formal Papers module compiling in the Lean kernel with zero sorry."
+  },
+  "literature": {
+    "bib_keys": [
+      "McMillan1956",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "McMillan1956",
+        "ref": "IRE Trans. Inf. Theory 2 (1956)",
+        "role": "Unique decipherability foundations for compact finite-alphabet codes"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "arXiv:2606.12462, Sec. 7.1",
+        "role": "Postfix ternary program encoding and object-level stack parser in T"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces informal string concatenation with sentinel base three integer encodings parsed by a three.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Encodable and Primrec exist; no.",
+      "physlib_physlean": "None; pure metamathematical computability module.",
+      "coq_rocq": "Binary prefix codes in Coq.",
+      "isabelle_afp": "Goedel numbering in AFP Incompleteness.",
+      "other_lean": "DeepMind formal-papers arXiv:2606.12462 Section 7.1."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure deductive metatheory of postfix ternary program codes over natural numbers.",
+      "where_idealization_breaks": [
+        "Unbounded natural-number program integers abstract away physical memory limits and thermodynamic."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure computational metatheory modeling a postfix bytecode stack deserializer over base three integers inside arithmetic T.",
+    "paper_vs_kernel_trap": "Paper proofs parse ternary strings structurally, whereas parseComb iterates a three mode div3Comb and mod3Comb stack machine.",
+    "key_equation_ascii": "progLen(encodeProg f) <= 2 * astSize(f)  and  evalFun parseComb (encodeProg f) = code",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "omega"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Ternary digit bound",
+      "formal_binder": "(hd : d < 3)",
+      "what_breaks_if_dropped": "Without d less than three, division and remainder modulo three misread digit d.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.55,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.ThirdParty.DeepMind.Chaitin.parseStep_funToTrits",
+    "informal_claim": "Iterating evalFun parseStepComb across funToTrits f leaves the encoded suffix intact while pushing codeFun.",
+    "key_tactic_idioms": [
+      "simp",
+      "omega",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Proving length bounds on funToTrits alone does not verify prefix-free decodability; parseStep_funToTrits.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Internalize parser soundness inside system T so object-level Kolmogorov upper bounds compose."
+}

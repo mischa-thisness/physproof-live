@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.E8GeckCompactTorusCentralizer",
+  "fingerprints": {
+    "decl_sig_sha256": "fbfa98b30f97f83bb0704bcacc3d477d8958bda854adcd28e6703458d75ae071",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that the rank-8 torus subgroup of the connected compact E8 automorphism group equals.",
+    "formal_envelope": "Shows centralizing automorphisms fix Cartan elements pointwise, rotate simple-root planes, and belong.",
+    "proof_engine": "Forces simple-root eigenvalues onto the unit circle via plane brackets."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel group-theoretic proof with zero custom axioms establishing self-centralization and maximal abelianity."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "Hall2015",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. II, Sec. 8",
+        "role": "One-dimensionality of simple root spaces and Cartan self-normalizing properties"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 11, Thm. 11.36",
+        "role": "Self-centralization of maximal tori in connected compact Lie groups"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Constructively proves group-level torus self-centralization via local exponential injectivity, simple-root plane norms.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has Lie-algebraic Cartan self-normalizing properties.",
+      "physlib_physlean": "No global compact E8 torus.",
+      "coq_rocq": "No mechanized proof that the.",
+      "isabelle_afp": "No compact Lie-group maximal torus.",
+      "other_lean": "Upgrades connected maximality from E8GeckCompactMaximalTorus."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact global group-theoretic theorem on the identity component.",
+      "where_idealization_breaks": [
+        "Pure group centralizer rigidity without non-perturbative instanton sectors."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Within the connected compact E8 automorphism group, no element outside the rank-8 torus commutes.",
+    "paper_vs_kernel_trap": "Lie-algebraic torus maximality rules out larger connected tori, but excluding disconnected abelian subgroup extensions requires.",
+    "key_equation_ascii": "[X_i, Y_i] = 2 * h'_i != 0 /\\ (Centralizes(g) <-> g in torusSubgroup)",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Pointwise Cartan subalgebra invariance",
+      "formal_binder": "(hf : ∀ h : Cartan, f (embedding h) = embedding h)",
+      "what_breaks_if_dropped": "Without pointwise Cartan fixation hf, f need not preserve each simple-root.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.45,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.E8GeckCompactTorusCentralizer.centralizes_iff_mem",
+    "informal_claim": "Every connected compact E8 automorphism in IdentityAut centralizes torusSubgroup if and only.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Includes noncentralizing_control and plane_bracket_ne_zero so self-centralization is verified against genuine.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "Centralizes",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Construct the normalizer of torusSubgroup modulo torusSubgroup and prove its."
+}

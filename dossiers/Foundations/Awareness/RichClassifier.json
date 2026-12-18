@@ -1,0 +1,135 @@
+{
+  "module": "PhysProof.Foundations.Awareness.RichClassifier",
+  "fingerprints": {
+    "decl_sig_sha256": "6765dad876b6b5476c023e959dfeb7ee8c2ac787352b589c8406933ac8a2690d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Implements the finite-fuel Brainfuck byte classifier bfClassify, proves five-bucket ProofKind surjectivity via decide +kernel.",
+    "formal_envelope": "Computable UInt8 Brainfuck classifier sorting decoded byte programs into five ProofKind constructors.",
+    "proof_engine": "Concrete byte-list witnesses verified by kernel decide and five-way ProofKind."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Awareness.stub_classifier_not_surjective",
+      "PhysProof.Awareness.stub_fails_A3Rich"
+    ],
+    "audit_notes": "Pure-kernel verified with zero sorrys and zero native_decide: all five byte-witness lemmas."
+  },
+  "literature": {
+    "bib_keys": [
+      "Ringer2019",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Ringer2019",
+        "ref": "Sec. 4, formal specification defect taxonomy",
+        "role": "Motivates fine-grained epistemic taxonomy beyond binary pass/fail"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Participatory Proof A3Rich BF classifier",
+        "role": "Defines bfClassify and proves five-bucket surjectivity plus stub_fails_A3Rich"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Upgrades Core's single-witness HonestlyClassifies requirement (existence of one ProofKind.genuine witness) to A3Rich.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "absent",
+      "physlib_physlean": "absent",
+      "coq_rocq": "absent",
+      "isabelle_afp": "absent",
+      "other_lean": "absent"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Deterministic finite-fuel execution of UInt8 BF byte programs on diagnostic.",
+      "where_idealization_breaks": [
+        "Genuine BF programs exceeding bfClassifyFuel fall into unclassified due."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models epistemic self-classification as a discrete behavioral test harness that executes candidate Brainfuck byte.",
+    "paper_vs_kernel_trap": "Do not confuse bfClassify with PhysProof's actual Lean environment linters or a proof checker; bfClassify.",
+    "key_equation_ascii": "(forall k : ProofKind, exists d : List UInt8, bfClassify d = k) /\\ ~A3Rich physproofS",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "decide",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Five-bucket surjectivity requirement A3Rich",
+      "formal_binder": "(h : A3Rich S)",
+      "what_breaks_if_dropped": "Weakening A3Rich (surjectivity onto all five ProofKind constructors) back to Core's.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Awareness.stub_fails_A3Rich",
+      "witness_module": "PhysProof.Foundations.Awareness.RichClassifier"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.5,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Awareness.bfClassify_surjective",
+    "informal_claim": "The executable fuel-bounded Brainfuck byte classifier bfClassify surjectively hits all five ProofKind.",
+    "key_tactic_idioms": [
+      "decide",
+      "cases",
+      "exact",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Proving stub_fails_A3Rich demonstrates how upgrading a weak existential spec.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "bfClassifyFuel",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Reflect a miniature CIC typechecker in Lean so A3Rich classifies."
+}

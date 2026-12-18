@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.InformationTheory.CompassionateDecisionAudit",
+  "fingerprints": {
+    "decl_sig_sha256": "cd0b419dbe60e017fface58cb19bde9ee09247f69b997d6976590cce5982bb5c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines an elaboration-time CommandElabM constant-dependency walker and 31-root target manifest auditing CompassionateDecision, Bayes, and CuriosityRewards against Lean.collectAxioms, proving.",
+    "formal_envelope": "Elaboration-time partial def walk over Environment.checked, 31-name manifest targets, and a run_cmd axiom-hygiene check.",
+    "proof_engine": "Compile-time environment inspection and simple term evaluation via exact and simp."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "CC0-1.0 CommandElabM metaprogramming audit utility wrapping Environment.checked and cross-checking Lean.collectAxioms across 31 theorem roots; contains zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Ringer2019",
+      "PhysProof2026",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Ringer2019",
+        "ref": "Sec. 2",
+        "role": "Trust-base and transitive dependency auditing in proof assistants"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "InformationTheory.CompassionateDecisionAudit",
+        "role": "Environment constant-graph walker for CompassionateDecision"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Executes an elaboration-time partial def traversal over compiled ConstantInfo metadata in CommandElabM rather than proving.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Lean.Util.FoldConsts",
+      "physlib_physlean": "none",
+      "coq_rocq": "Print Assumptions",
+      "isabelle_afp": "none",
+      "other_lean": "lean4checker"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Static Lean 4 environment constant-dependency traversal.",
+      "where_idealization_breaks": [
+        "Only audits declarations explicitly listed in targets"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure proof-assistant metaprogramming utility (no physical model): walks the transitive ConstantInfo dependency DAG of 31 listed theorem roots.",
+    "paper_vs_kernel_trap": "Never mistake an elaboration-time run_cmd walker for a kernel theorem: partial def walk runs in CommandElabM outside the Lean.",
+    "key_equation_ascii": "targets : List Lean.Name",
+    "glossary_anchors": [
+      "blind-lean-audit",
+      "expr-dag",
+      "escape-hatches"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Complete target enumeration",
+      "formal_binder": "targets : List Name",
+      "what_breaks_if_dropped": "Root theorems omitted from targets (and not transitively referenced by another listed target) escape walk.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.85,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CompassionateDecisionAudit.targets",
+    "informal_claim": "Enumerates the 31 declaration names across CompassionateDecision, InformationTheory.Bayes, and InformationTheory.CuriosityRewards audited as roots by the uncached.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Verify that audit target manifests cover every exported claim rather than trusting green build.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Cross-check walk output against external nanoda_lib kernel export closures."
+}

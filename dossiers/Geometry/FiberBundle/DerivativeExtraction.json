@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.DerivativeExtraction",
+  "fingerprints": {
+    "decl_sig_sha256": "b44b446ad89aa28e815f14ed4837d043b1f374ef9768a112ea11d86ef4f6a816",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves an epsilon-delta planar box bound extracting the origin curl d2A1(0,0) - d1A2(0,0).",
+    "formal_envelope": "Pure-kernel normed star-algebra calculus on small planar boxes, paired with exact constant-connection.",
+    "proof_engine": "Fundamental Theorem of Calculus along coordinate slices with uniform box."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified in pure Lean kernel via AssertPureKernel and AssertNoSorry with zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "YangMills1954",
+      "OsterwalderSeiler1978",
+      "KobayashiNomizu1963"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "YangMills1954",
+        "ref": "Eq. (4)",
+        "role": "Linear curl derivative half d2A1 - d1A2 of field strength"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2",
+        "role": "Plaquette circulation limit yielding continuum derivative curl"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces manifold differential two-forms and Stokes theorem with one-dimensional interval Fundamental Theorem.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides 1D FTC interval integrals.",
+      "physlib_physlean": "No analytic small-plaquette curl limit.",
+      "coq_rocq": "No Banach-algebra plaquette curl extraction.",
+      "isabelle_afp": "FTC exists without normed star-algebra.",
+      "other_lean": "Pairs directly with BracketExtraction to."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "C1 planar connections valued in complete normed star-algebras over small.",
+      "where_idealization_breaks": [
+        "Classical C1 smoothness excludes singular vortex cores and unregularized."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Integrating opposing parallel edges of a small planar loop subtracts shifted gauge potentials Formalized and typechecked directly inside.",
+    "paper_vs_kernel_trap": "Paper proofs invoke two-dimensional Stokes theorem, whereas the kernel integrates one-dimensional coordinate slices via integral_eq_sub_of_hasDerivAt.",
+    "key_equation_ascii": "|| firstOrderTerm(S, T) - S*T*(d2A1(0,0) - d1A2(0,0)) || <= eps*S*T",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Joint continuity of partial derivatives",
+      "formal_binder": "(hg : Continuous (Function.uncurry g))",
+      "what_breaks_if_dropped": "Without joint continuity of uncurried partial derivatives at the origin, modulus.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.25,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.UnitaryBundleLift.PlanarConnectionC1.firstOrderTerm_extraction",
+    "informal_claim": "For every positive epsilon, sufficiently small nonnegative side lengths S and T.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "exact",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Include both exact-zero constant witnesses and nonzero sinShear_quat_extraction_ne_zero checks so.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Combine DerivativeExtraction and BracketExtraction under curved surface pullbacks for coordinate-free."
+}

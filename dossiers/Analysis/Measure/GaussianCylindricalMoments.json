@@ -1,0 +1,129 @@
+{
+  "module": "PhysProof.Analysis.Measure.GaussianCylindricalMoments",
+  "fingerprints": {
+    "decl_sig_sha256": "fe5b4fd1bf0cc0802014803fe62229a4227251a86932438b7b614d316060d047",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure-kernel formalization of moments, finite-p integrability, Mathlib IsGaussian, and L2 Wiener maps for WeakDual.",
+    "formal_envelope": "Proves zero mean, bilinear covariance integrals, finite exponent MemLp, top MemLp failure.",
+    "proof_engine": "Pushes WeakDual evaluations to 1D gaussianReal laws, polarizes squares."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.CylindricalMeasure.not_finiteDimensional_L2_whiteNoise",
+      "PhysProof.CylindricalMeasure.not_forall_integral_eval_mul_eval_eq",
+      "PhysProof.CylindricalMeasure.not_forall_memLp_eval_top_whiteNoise",
+      "PhysProof.CylindricalMeasure.not_forall_norm_wienerMap_eq_variance",
+      "PhysProof.CylindricalMeasure.not_forall_norm_wienerMap_whiteNoise_eq_weightLp_one",
+      "PhysProof.CylindricalMeasure.not_memLp_eval_top_of_extends_gaussian",
+      "PhysProof.GaussianCylindricalMoments.not_memLp_id_top_gaussianReal"
+    ],
+    "audit_notes": "Kernel-pure via AssertPureKernel with zero sorrys or custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "GelfandVilenkin1964",
+      "Bogachev1998"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GelfandVilenkin1964",
+        "ref": "Vol. 4, Ch. IV, Sec. 3",
+        "role": "Two-point correlation recovery and L2 Hilbert embedding of generalized Gaussian fields"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Bogachev1998",
+        "ref": "Ch. 2, Sec. 2.2 & 2.10 measurable linear functionals an",
+        "role": "Finite-p integrability, strong-dual evaluation characterisation, and isometric Wiener map"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Represents every StrongDual functional on WeakDual R E as point evaluation.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Defines IsGaussian on Banach/topological spaces.",
+      "physlib_physlean": "No rigorously integrated two-point Schwinger-moment.",
+      "coq_rocq": "No Wiener L2 isometry on.",
+      "isabelle_afp": "No infinite-dimensional Gaussian Hilbert space.",
+      "other_lean": "Connects PhysProof Minlos Gaussians directly."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Holds for any WeakDual extension of CylindricalMeasure.gaussian across all finite.",
+      "where_idealization_breaks": [
+        "Unbounded Gaussian tails violate L-infinity essential boundedness whenever B(f,f)."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pairing a WeakDual Gaussian random distribution with test functions yields centered real Gaussians Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Informal arguments equate dual functionals with test probes implicitly, whereas Lean requires WeakDual evaluation surjectivity.",
+    "key_equation_ascii": "integral w(f)*w(g) d(nu) = B(f,g);  <wienerMap u, wienerMap v>_L2(nu) = <u, v>_H",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "aqft-wightman",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finite Lp exponent",
+      "formal_binder": "(hp : p ≠ ∞)",
+      "what_breaks_if_dropped": "At exponent p equal to infinity, any probe f with nonzero.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.2,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CylindricalMeasure.integral_eval_mul_eval_of_extends_gaussian",
+    "informal_claim": "Every WeakDual extension of a centered Gaussian cylindrical measure integrates paired evaluations.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "exact",
+      "norm_num"
+    ],
+    "anti_goodhart_lesson": "Pair finite-p MemLp theorems with explicit L-infinity failure proofs.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Build higher Wiener-Ito chaos orthogonal decompositions in L2(WeakDual, nu) atop."
+}

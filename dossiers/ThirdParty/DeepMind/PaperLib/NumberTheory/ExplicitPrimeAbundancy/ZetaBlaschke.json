@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.NumberTheory.ExplicitPrimeAbundancy.ZetaBlaschke",
+  "fingerprints": {
+    "decl_sig_sha256": "5765e3cf74e63c90bd9aa47b3b0380321a560bbf9caed523a5d66ff38ffa7cbb",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure complex analytic module proving critical-strip zero confinement and finite-disk Blaschke logarithmic-derivative bounds.",
+    "formal_envelope": "Proves zetaEntireCompletion(1/2) is nonzero, confines zeros to 0 < Re(rho) < 1.",
+    "proof_engine": "Shifted entire xi symmetry paired with MeromorphicOn.divisor disk factoring."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Vendored Apache-2.0 DeepMind PaperLib module ported with TauCeti imports, verified free."
+  },
+  "literature": {
+    "bib_keys": [
+      "BerryKeating1999",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BerryKeating1999",
+        "ref": "Sec. 1-2, Completed Riemann xi symmetry and zeros",
+        "role": "Reviews functional symmetry xi(1/2+w) = xi(1/2-w) and critical-strip nontrivial zeros."
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib ExplicitPrimeAbundancy.ZetaBlaschke",
+        "role": "Direct Lean 4 formalization of xiShifted symmetries, critical-strip confinement, and finite-disk logDeriv."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Avoids infinite Hadamard products by choosing a zero-free circle above R0 >=.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Extends Mathlib riemannZeta and MeromorphicOn.divisor.",
+      "physlib_physlean": "Not formalized in PhysLean.",
+      "coq_rocq": "Not formalized in Coquelicot or.",
+      "isabelle_afp": "AFP PNT covers Re(s) >=.",
+      "other_lean": "Combines TauCeti zetaEntireCompletion with PaperLib."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Unconditional complex-analytic theorems for zetaEntireCompletion on C and nontrivial zeros.",
+      "where_idealization_breaks": [
+        "Proves unconditional critical-strip confinement 0 < Re(rho) < 1."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Taking the logarithmic derivative converts completed-zeta zeros inside radius R into multiplicity-weighted simple poles.",
+    "paper_vs_kernel_trap": "Kernel divisor factorization requires proving xiShifted is nonvanishing at zero for finite multiplicities and selecting.",
+    "key_equation_ascii": "zetaEntireCompletion rho = 0 -> 0 < Re(rho) < 1 /\\ riemannZeta rho = 0",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "rh-quantum-chaos"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive real part when lifting riemannZeta zero to com",
+      "formal_binder": "(hre : 0 < ρ.re)",
+      "what_breaks_if_dropped": "Without positive Re(rho), trivial riemannZeta zeros at negative even integers cancel.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.15,
+    "computation_weight": 0.5,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "ExplicitPrimeAbundancy.exists_finite_blaschke_logDeriv_zetaEntireCompletion",
+    "informal_claim": "Above radius four, some zero-free disk approximates logDeriv of zetaEntireCompletion around 1/2.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Proving zetaEntireCompletion(1/2) != 0 prevents vacuous zero-order factorizations caused.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Combine finite-disk Blaschke log-derivative bounds with Jensen's formula for explicit."
+}

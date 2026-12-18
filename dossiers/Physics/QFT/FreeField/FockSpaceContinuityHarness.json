@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness",
+  "fingerprints": {
+    "decl_sig_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Provides a zero-declaration import harness verifying ContinuousLinearMap signatures and sorry-free status of upstream sectorwise bosonic ladder.",
+    "formal_envelope": "Declares zero new definitions or theorems, checking four sector-operator ContinuousLinearMap examples and two assert_no_sorry.",
+    "proof_engine": "Delegates all sector-wise ladder boundedness and continuous-linear-map verification directly to the upstream."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Acts as a zero-declaration regression shim without independent novelty, checking four ContinuousLinearMap examples."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sec. X.7",
+        "role": "Sectorwise sqrt(n+1) norm bounds for bosonic creation and annihilation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "QFT.FreeField.FockSpace",
+        "role": "Upstreamed ContinuousLinearMap ladder upgrades re-exported by this harness"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Introduces zero local mathematical hypotheses, acting purely as an internal regression shim over upstream.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Imports uniform-space completion infrastructure wrapped.",
+      "physlib_physlean": "Internal PhysProof refactor shim with.",
+      "coq_rocq": "Internal module-graph compatibility shim rather.",
+      "isabelle_afp": "Internal build-graph harness with no.",
+      "other_lean": "Repository-internal import harness preserved for."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure Lean 4 module-import compatibility shim carrying no physical dynamics or standalone.",
+      "where_idealization_breaks": [
+        "Carries zero local proofs and cannot substitute for direct auditing."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Restricting bosonic creation and annihilation operators to a fixed n-particle sector yields bounded continuous linear maps.",
+    "paper_vs_kernel_trap": "Despite its continuity-focused module name, this kernel file proves nothing locally and only typechecks four upstream ContinuousLinearMap.",
+    "key_equation_ascii": "import HilbertTensorProduct + FockSpace  (0 local decls)",
+    "glossary_anchors": [
+      "import-graph",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Fixed n-particle sector cutoff",
+      "formal_binder": "(n : ℕ)",
+      "what_breaks_if_dropped": "Without restricting ladder operators to a fixed n-particle sector, creation and annihilation become.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.4,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "None",
+    "informal_claim": "This compatibility harness declares zero local theorems, verifying only that upstream sectorwise ladder maps.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Explicitly auditing declaration counts exposes empty refactor shims so corpus metrics never.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prune or inline remaining downstream imports of this compatibility harness into FockSpace."
+}

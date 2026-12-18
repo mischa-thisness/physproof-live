@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Foundations.QuantumDarwinism.DiagonalEntropy",
+  "fingerprints": {
+    "decl_sig_sha256": "3d59c0a88619e2ff27fb0e4029b849dd6eb19460456a08b67699e560121ae82f",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Embeds finite probability distributions as diagonal density operators, proving von Neumann entropy equals Shannon.",
+    "formal_envelope": "Finite complex EuclideanSpace of dimension n and nondegenerate binary priors with positive.",
+    "proof_engine": "Characteristic polynomial root-multiset matching on negMulLog sums and arithmetic."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified in the pure kernel via AssertPureKernel with zero sorrys, bridging spectral."
+  },
+  "literature": {
+    "bib_keys": [
+      "NielsenChuang2010",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "NielsenChuang2010",
+        "ref": "Theorem 11.8",
+        "role": "Equivalence of von Neumann entropy and Shannon entropy on orthogonal mixtures."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Foundations.QuantumDarwinism.DiagonalEntropy",
+        "role": "Characteristic-polynomial proof of S_vN(diag(p)) = H(p) and general-prior broadcast redundancy."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves diagonal entropy equality for arbitrary finite dimension n, while casBroadcastSetupH restricts.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib Matrix.diagonal, LinearMap.charpoly, and.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "Present in finite-dimensional quantum entropy.",
+      "isabelle_afp": "Present in Quantum_Information diagonal matrix.",
+      "other_lean": "Complements TauCeti MState.ofClassical on EuclideanSpace."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-alphabet classical mixtures embedded orthogonally in finite-dimensional Hilbert spaces.",
+      "where_idealization_breaks": [
+        "Non-orthogonal ensemble states where von Neumann entropy is strictly."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Embedding a classical probability distribution along orthogonal basis states makes the density-operator spectrum match.",
+    "paper_vs_kernel_trap": "Although diagonal entropy looks immediate on paper, the kernel must align unordered symmetric-operator eigenvalues.",
+    "key_equation_ascii": "S_vN(diagonalDensityOperator(p)) = -sum_i p_i log(p_i) = H(p)",
+    "glossary_anchors": [
+      "quantum-darwinism",
+      "mathlib4",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly positive pointer Shannon entropy",
+      "formal_binder": "(hH : 0 < H p)",
+      "what_breaks_if_dropped": "When Shannon entropy vanishes, the empty fragment already meets the zero.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.15,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "vonNeumannEntropy_diagonal",
+    "informal_claim": "The von Neumann entropy of the diagonal density operator constructed from any.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Deriving mixedQubit entropy via characteristic polynomial roots confirms the spectral.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "diagonalOp",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Generalize casBroadcastSetupH from binary FinDist (Fin 2) priors to d-ary."
+}

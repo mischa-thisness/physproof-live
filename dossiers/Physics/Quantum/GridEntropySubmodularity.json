@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.Quantum.GridEntropySubmodularity",
+  "fingerprints": {
+    "decl_sig_sha256": "399255fc4ff78acb856fd2f6558ee9af7e8852ac1fe3771dfbcb476e57d2db5b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves set submodularity of von Neumann entropy across arbitrary overlapping finite-grid regions by transporting tripartite matrix strong subadditivity.",
+    "formal_envelope": "For normalized Omega and any Finsets A, B, proves S(A union B) + S(A inter B).",
+    "proof_engine": "Glues three disjoint Venn regions via associative configuration equivalences."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel proof with zero sorry and zero custom axioms, transporting TauCeti matrix strong subadditivity."
+  },
+  "literature": {
+    "bib_keys": [
+      "LiebRuskai1973",
+      "PhysProof2026",
+      "Bao2015EntropyCone"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LiebRuskai1973",
+        "ref": "Thm. 1",
+        "role": "Original proof of quantum strong subadditivity"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "GridEntropySubmodularity",
+        "role": "Triple-gluing transport of strong subadditivity to overlapping grid regions"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Translates tripartite Hilbert-space SSA into arbitrary overlapping Finset submodularity via explicit three-way configuration equivalences.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Submodular set definitions exist; no quantum SSA",
+      "physlib_physlean": "Absent",
+      "coq_rocq": "No dependent-lattice strong subadditivity transport",
+      "isabelle_afp": "No quantum strong subadditivity formalization",
+      "other_lean": "Lifts TauCeti tripartite MState SSA to arbitrary overlapping lattice Finsets"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact set submodularity for arbitrary finite subregions of normalized qudit-grid pure states.",
+      "where_idealization_breaks": [
+        "Continuum overlapping regions where S(A) and S(B) diverge without renormalization"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Splitting overlapping regions into A \\ B, A inter B, and B \\ A reduces set submodularity.",
+    "paper_vs_kernel_trap": "Papers treat H_(A union B) as definitionally equal to a three-factor tensor product Formalized and typechecked directly inside.",
+    "key_equation_ascii": "S_Omega(A union B) + S_Omega(A inter B) <= S_Omega(A) + S_Omega(B)",
+    "glossary_anchors": [
+      "holographic-entropy",
+      "isdefeq"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Normalized global state vector",
+      "formal_binder": "(hΩ : ‖Ω‖ = 1)",
+      "what_breaks_if_dropped": "Unnormalized global kets do not induce valid trace-one MStates on A union B, blocking tripartite.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.2,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.GridQuantumState.vonNeumannEntropy_submodular",
+    "informal_claim": "For any normalized grid state, overlapping region entropies satisfy S(A union B) + S(A inter B).",
+    "key_tactic_idioms": [
+      "simp",
+      "have",
+      "ext",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Discharge the dependent triple-gluing coherence diagram rather than axiomatizing associativity of partial traces.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect finite-grid submodularity to Mathlib polymatroid structures and holographic monogamy counterexamples."
+}

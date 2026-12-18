@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationError",
+  "fingerprints": {
+    "decl_sig_sha256": "db3bf5f68ef24e45cebc4330a0d8f6670cbd5f49e84c057034dd114236ed9a99",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines optimal norm-budgeted finite-tube vacuum error bestError and proves a strictly positive eventual lower bound.",
+    "formal_envelope": "Holds for nonnegative norm budgets on massive free-scalar finite-tube local algebras under an explicit.",
+    "proof_engine": "Identifies covariance differences with Euclidean connected inner products and bounds Real.sInf."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel Lean 4 theorem; 0 sorrys, 0 custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "Witten2018QFTEntanglement"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. II.5",
+        "role": "Local algebra state approximation on the QFT vacuum"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Witten2018QFTEntanglement",
+        "ref": "Sec. II.B",
+        "role": "Norm-bounded local approximation limits for separated vacuum states"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces sequence-level impossibility theorems with an explicit uniform infimum distance floor bestError.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib Real.sInf, BddBelow, and.",
+      "physlib_physlean": "No variational operator-algebra approximation theorems.",
+      "coq_rocq": "None for variational AQFT vacuum.",
+      "isabelle_afp": "None for norm-constrained Reeh-Schlieder bounds.",
+      "other_lean": "Variational error-floor endpoint of PhysProof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact variational error lower bound for norm-budgeted finite-tube operators in 3+1D free.",
+      "where_idealization_breaks": [
+        "Zero-gap critical theories without exponential clustering"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Under sub-exponential norm budgets, the optimal vacuum approximation from receding finite tubes stays uniformly bounded away.",
+    "paper_vs_kernel_trap": "Defining an infimum error via Real.sInf in Lean requires proving errorSet nonemptiness with the zero operator.",
+    "key_equation_ascii": "bestError(D,K,n) >= (|Cov(A,D)| - C*||A||*K*exp(-Delta*sep_n)) / ||A||",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonzero target vacuum covariance",
+      "formal_binder": "(hne : vacuumCovariance m hm A D ≠ 0)",
+      "what_breaks_if_dropped": "At D = 0 target covariance vanishes and bestError equals 0 identically.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.FreeScalarTubeApproximationError.bestError_zero_target",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationError"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.2,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "eventually_bestError_pos_of_weighted_budget",
+    "informal_claim": "Assuming BoundedCovarianceEstimate and nonzero target covariance, bestError stays eventually above a positive constant whenever.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Proves errorSet nonemptiness, boundedness below, and zero-budget exactness so sInf never defaults.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive upper bounds on bestError using truncated spectral filter approximations to bracket."
+}

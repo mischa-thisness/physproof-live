@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Targets.NeuralControl.DuffingCert.Shard15",
+  "fingerprints": {
+    "decl_sig_sha256": "d2c8d812ae5fa78d3807bd04994e7f5ff1bb755a2ef3b89dc385709372e69424",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Discharges pure-kernel Boolean acceptance checkCertTree duffingSpec shardBox15 shardTree15 = true via decide.",
+    "formal_envelope": "Defines fixed integer sub-box shardBox15 ([360448, 786432] x [65536, 1048576] at scale.",
+    "proof_engine": "Deterministic pure-kernel Boolean reduction via decide enforced by AssertPureKernel."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel decide reduction gated by assert_pure_kernel shard15_ok with zero sorrys, zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Chiu2025SDPCrown",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Chiu2025SDPCrown",
+        "ref": "Sec. 2, affine CROWN bound propagation",
+        "role": "Provides linear relaxation propagation rules across piecewise-linear ReLU controllers."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Targets.NeuralControl.DuffingCert.Shard15",
+        "role": "Proves shard15_ok on shardBox15 and shardTree15 via pure-kernel Boolean reflection."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces floating-point regional neural Lyapunov checks on sub-box 15 with exact outward-rounded.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Zero-Mathlib integer dyadic verifier evaluated.",
+      "physlib_physlean": "No verified neural Lyapunov control.",
+      "coq_rocq": "Comparable to Coq reflective interval.",
+      "isabelle_afp": "Comparable to AFP rigorous interval.",
+      "other_lean": "Final pure-kernel decide shard 15."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Outward-rounded Q4.11 integer CROWN branch-and-bound verification on sub-box 15.",
+      "where_idealization_breaks": [
+        "Discrete ZOH stepping omits continuous-time inter-sample ODE trajectories, parametric."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models discrete-time ZOH neural stabilization on upper-right phase-space tile 15 by recursively bisecting position.",
+    "paper_vs_kernel_trap": "Even on the sixteenth tile shardBox15, shard15_ok proves only the concrete Boolean equality checkCertTree duffingSpec.",
+    "key_equation_ascii": "checkCertTree duffingSpec shardBox15 shardTree15 = true",
+    "glossary_anchors": [
+      "lyapunov-crown",
+      "dyadic-lb-int",
+      "decide"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Outer boundary sub-box 15 sublevel containment and spli",
+      "formal_binder": "shardBox15 : QBox2",
+      "what_breaks_if_dropped": "Theorem shard15_ok has no formal binders; altering shardBox15 so a split.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.65,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.NeuralControl.DuffingCert.shard15_ok",
+    "informal_claim": "Pure-kernel evaluation of checkCertTree on duffingSpec, shardBox15, and the 12-leaf tree shardTree15.",
+    "key_tactic_idioms": [
+      "decide"
+    ],
+    "anti_goodhart_lesson": "Pair the sixteenth regional shard with a gap-free domain-covering proof.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize the 16-shard 2D Duffing BSP tiling architecture to 4D."
+}

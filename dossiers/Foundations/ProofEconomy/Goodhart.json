@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Foundations.ProofEconomy.Goodhart",
+  "fingerprints": {
+    "decl_sig_sha256": "0d32aea861fe0f714e527e285c537cc0eb2a0cf0868f4f75144e615b8b757d58",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes Goodhart proxy-goal divergence via set-theoretic maximization predicates (AlignedOn, FaithfulProxy) and a 1D piecewise-linear.",
+    "formal_envelope": "Order-alignment predicate AlignedOn, IsMaxOn-based FaithfulProxy impossibility lemmas over arbitrary types S.",
+    "proof_engine": "IsMaxOn order unfolding, piecewise case splits, simp, and norm_num."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ProofEconomy.goals_have_no_common_max_on_extended",
+      "PhysProof.ProofEconomy.no_faithful_proxy_of_no_common_optimum"
+    ],
+    "audit_notes": "Pure kernel (perm_sorry=False, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Tao2026ICM",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Tao2026ICM",
+        "ref": "Math 2.0 proxy misalignment",
+        "role": "Thesis that optimizing narrow problem-solving proxies diverges from mathematical understanding"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "ProofEconomy.Goodhart",
+        "role": "AlignedOn, FaithfulProxy impossibility lemma, and unbounded decoupling witness"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Models Goodhart breakdown statically via domain expansion from naturalRegime = Icc 0.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib IsMaxOn; Goodhart proxy-alignment.",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for deterministic real-valued objective families maximized over subsets.",
+      "where_idealization_breaks": [
+        "Omits Pareto-frontier trade-offs where weighted scalarizations replace strict simultaneous."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Analogy to a linear sensor calibrated only within a safe operating window [0, 1].",
+    "paper_vs_kernel_trap": "goodhart_decoupling does not model reinforcement-learning or statistical optimization dynamics—it exhibits the static real witness x.",
+    "key_equation_ascii": "forall B, exists x, countProxy(x) > B & regimeValue(x) < -B",
+    "glossary_anchors": [
+      "gate0-anti-goodhart",
+      "assert-pure-kernel",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Confinement to the calibrated natural regime",
+      "formal_binder": "(hx : x ∈ naturalRegime)",
+      "what_breaks_if_dropped": "In regimeValue_eq_on_natural, dropping hx : x ∈ naturalRegime (Icc 0 1).",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.5,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "no_faithful_proxy_of_no_common_optimum",
+    "informal_claim": "If an indexed family of target objectives G i : S ->.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "norm_num"
+    ],
+    "anti_goodhart_lesson": "Proves why optimizing raw declaration counts or build proxies without.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize distributional Goodhart regress under sub-Gaussian measurement noise on finite."
+}

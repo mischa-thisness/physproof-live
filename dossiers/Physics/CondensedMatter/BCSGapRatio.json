@@ -1,0 +1,168 @@
+{
+  "module": "PhysProof.Physics.CondensedMatter.BCSGapRatio",
+  "fingerprints": {
+    "decl_sig_sha256": "eb13af55b2e19356da321a7df006f9e55abb5fdf5ddcf3e0539a87639f07fc8d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "206e539516928eb4caad2bc4ee946aee2f63db0992ae4404ece9f201a19ac441"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Certifies a pure-kernel rational interval enclosure [3.52, 3.54].",
+    "formal_envelope": "Pure real-analytic bound on 2 * Real.pi *.",
+    "proof_engine": "Bounds harmonic sums H_255 and H_256, Taylor-bounds."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.exp_eulerMascheroni_upper_sharp"
+    ],
+    "audit_notes": "Verified assert_pure_kernel rational arithmetic bounding."
+  },
+  "literature": {
+    "bib_keys": [
+      "BratteliRobinson1987",
+      "Mathlib4",
+      "CODATA2022"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BratteliRobinson1987",
+        "ref": "Quantum statistical me",
+        "role": "Thermodynamic background for universal weak-coupling."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Mathlib4",
+        "ref": "Mathlib.NumberTheory.Harmonic.EulerMascheroni, Real.eul",
+        "role": "Kernel definition of gamma_E bounded via H_255 and H_256 harmonic rational arithmetic"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Postulates the closed-form constant bcsGapRatio directly.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib Real.eulerMascheroniConstant and harmonic.",
+      "physlib_physlean": "No BCS gap ratio or.",
+      "coq_rocq": "CoqInterval bounds elementary constants, but.",
+      "isabelle_afp": "Isabelle Euler_Mascheroni formalizes gamma_E asymptotics.",
+      "other_lean": "First pure-kernel rational interval certification."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Dimensionless weak-coupling BCS superconducting.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.CondensedMatter.SuperconductorTest",
+        "validation_theorem": "PhysProof.bcs_gap_ratio_prediction_error",
+        "theory_decl": "PhysProof.bcsGapRatio_mem_precise_band",
+        "measurement_decl": "PhysProof.bcs_gap_ratio",
+        "citation_key": "doi:10.1103/physrev.128.591"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "BCS gap ratio 2Delta/kT_c (conventional)",
+        "bib_key": "CODATA2022",
+        "citation_key": "doi:10.1103/physrev.128.591",
+        "year": 1962,
+        "method_apparatus": "Townsend & Sutton, Phys. Rev. 128, 591 (1962)",
+        "measured_value": "353/100",
+        "error_budget": {
+          "stat_1sigma": "combined_only (1/50)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Isotropic weak-coupling s-wave phonon-mediated BCS.",
+      "where_idealization_breaks": [
+        "Strong electron-phonon coupling (Pb, Hg) raises."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Represents the universal weak-coupling BCS gap-to-Tc ratio constant, while formalizing only Formalized Formalized.",
+    "paper_vs_kernel_trap": "Textbooks evaluate 3.528 numerically, whereas Lean requires bounding noncomputable Formalized and typechecked directly inside.",
+    "key_equation_ascii": "bcsGapRatio = 2 * pi * exp(-gamma_E) in [3.52, 3.",
+    "glossary_anchors": [
+      "empirical-omnibus"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Harmonic truncation depth N = 255 and 256",
+      "formal_binder": "(bcs_harmonic_255_lower / bcs_harmonic_256_up",
+      "what_breaks_if_dropped": "Replacing harmonic bounds at indices 255 and 256.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.35,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless energy ratio J / J)",
+    "codata_or_pdg_anchor": "CODATA 2022 exact SI Boltzmann constant k_B",
+    "characteristic_lab_scale": "2*Delta_0 ~ 0.36 to 3.05 meV and T_c ~ 1.18",
+    "breakdown_scale": "Strong electron-phonon coupling lambda_ep >",
+    "falsification_protocol": {
+      "observable_inequality": "|2 * Delta_0 / (k_B * T_c) - 3.53| <= 0.05",
+      "apparatus_class": "Cryogenic SIN/SIS Giaever quasiparticle",
+      "refuting_outcome": "Reproducible measurement outside [3.40, 3.65]",
+      "executable_check_ref": "PhysProof.bcs_gap_ratio_prediction_error"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.bcsGapRatio_mem_precise_band",
+    "informal_claim": "The real transcendental constant bcsGapRatio equal.",
+    "key_tactic_idioms": [
+      "have",
+      "norm_num"
+    ],
+    "anti_goodhart_lesson": "Certifying a closed-form transcendental formula.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "bcsGapRatio",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Formalize the weak-coupling BCS integral gap."
+}

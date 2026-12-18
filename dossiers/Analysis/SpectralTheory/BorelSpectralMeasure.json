@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure",
+  "fingerprints": {
+    "decl_sig_sha256": "c047594aafd9d9975184789b6dfe7e8438299f8642cc31b6cadb450fcfd34af3",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves univariate Borel spectral measure existence, subsingleton uniqueness, and witness-independent gap predicates while defining.",
+    "formal_envelope": "Establishes existence and subsingleton uniqueness of SpectralMeasureB on nontrivial complex Hilbert spaces.",
+    "proof_engine": "Combines bounded-transform existence with resolvent-based Borel uniqueness and marginal preimage."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "All eight univariate theorems and four-variable marginal definitions pass assert_no_sorry, while JointSpectralMeasureB."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Schmudgen2012"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Ch. VIII",
+        "role": "Borel spectral decomposition of unbounded self-adjoint generators."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Schmudgen2012",
+        "ref": "Ch. 5, Thm. 5.7",
+        "role": "Existence and uniqueness of canonical Borel spectral measures for unbounded self-adjoint operators."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts PVM projections from arbitrary subsets to MeasurableSet witnesses and requires explicit.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 lacks unbounded self-adjoint Borel.",
+      "physlib_physlean": "PhysLean does not formalize unbounded.",
+      "coq_rocq": "No unbounded self-adjoint Borel spectral-measure.",
+      "isabelle_afp": "AFP lacks unbounded Borel spectral-gap.",
+      "other_lean": "Canonical Borel-grade target interface for."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Nontrivial complex Hilbert spaces with unbounded self-adjoint operators and four-component.",
+      "where_idealization_breaks": [
+        "Finite-volume lattice cutoffs discretize spectra everywhere, requiring infinite-volume thermodynamic."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Motivated by quantum Hamiltonians, HasGap requires positive Delta, vanishing spectral projections strictly between zero.",
+    "paper_vs_kernel_trap": "Restricting projections to Borel sets avoids total-subset overconstraint, but dependent MeasurableSet arguments require explicit proj_congr.",
+    "key_equation_ascii": "HasMassGapB(T, E, Delta) <==> Delta > 0 and E((0, Delta)) = 0,  with E_1 = E_2",
+    "glossary_anchors": [
+      "mathlib4",
+      "aqft-wightman",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nontrivial Hilbert space",
+      "formal_binder": "[Nontrivial H]",
+      "what_breaks_if_dropped": "Without Nontrivial H, identity and zero projections coincide on a zero-dimensional.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.25,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.hasMassGapB_witness_independent",
+    "informal_claim": "On any nontrivial complex Hilbert space, HasMassGapB for a self-adjoint unbounded operator.",
+    "key_tactic_idioms": [
+      "obtain",
+      "rw",
+      "exact",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Proving subsingleton uniqueness of SpectralMeasureB guarantees HasMassGapB depends only.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Construct joint four-variable spectral uniqueness for commuting unbounded spacetime translation."
+}

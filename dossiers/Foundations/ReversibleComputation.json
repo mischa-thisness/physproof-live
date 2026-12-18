@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.ReversibleComputation",
+  "fingerprints": {
+    "decl_sig_sha256": "c5b3375ba7fce5719c5004a546a750a2e783f3086f1fe700072956ee45346ea7",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes 3-bit Fredkin and Toffoli reversible logic gates (proving bijectivity, involutivity, and Fredkin Hamming-weight.",
+    "formal_envelope": "Truth-table functions on 3-bit Boolean triples (Bool x Bool x Bool).",
+    "proof_engine": "Finite 8-case Boolean analysis discharges gate properties, while bennett_reversibility constructs."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero sorrys and zero custom axioms, but bennett_reversibility is a warrant-empty zero-step."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bennett1973",
+      "NielsenChuang2010"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bennett1973",
+        "ref": "Sec. 2",
+        "role": "Logical reversibility of computation via bijective history-preserving transitions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "NielsenChuang2010",
+        "ref": "Sec. 1.4.1 & Sec. 3.2.5",
+        "role": "Toffoli and Fredkin reversible gate definitions, involutivity, and conservative bit-count invariance"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves 3-bit Toffoli and Fredkin bijectivity, involutivity, and Fredkin bit-count conservation.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Elementary Bool combinatorics and LinearIsometryEquiv.bijective.",
+      "physlib_physlean": "No classical reversible gate modules.",
+      "coq_rocq": "QWIRE and SQIR formalize reversible.",
+      "isabelle_afp": "AFP reversible-circuit and quantum-gate entries.",
+      "other_lean": "Imported directly by PhysProof.Wheeler.Reversibility."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact combinatorial identities on 3-bit reversible logic gates and complex.",
+      "where_idealization_breaks": [
+        "Ideal bijective gates omit physical dissipation from finite-time switching."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Reversible logic gates permute 3-bit configurations one-to-one without merging distinct inputs or erasing logical.",
+    "paper_vs_kernel_trap": "Despite its name, bennett_reversibility not only quantifies over arbitrary uncomputable functions f : Nat ->.",
+    "key_equation_ascii": "let (c', a', b') := fredkinGate (c, a, b); c.toNat + a.toNat + b.toNat = c'.toNat + a",
+    "glossary_anchors": [
+      "landauer-principle",
+      "blind-lean-audit",
+      "headline-scope-ledger"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Invertible linear isometry (unitary equivalence)",
+      "formal_binder": "U : H ≃ₗᵢ[ℂ] H",
+      "what_breaks_if_dropped": "Weakening the invertible linear isometric equivalence binder U : LinearIsometryEquiv.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.55,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "fredkinGate_conservative",
+    "informal_claim": "For all Boolean inputs c, a, and b, applying fredkinGate preserves.",
+    "key_tactic_idioms": [
+      "cases",
+      "simp",
+      "intro",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Audit quantifier order in reversibility theorems: allowing steps x.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove uniform Bennett compute-copy-uncompute compilation from arbitrary irreversible Boolean circuits."
+}

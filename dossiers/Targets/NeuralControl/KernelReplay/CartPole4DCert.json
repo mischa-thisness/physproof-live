@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Targets.NeuralControl.KernelReplay.CartPole4DCert",
+  "fingerprints": {
+    "decl_sig_sha256": "c8b7c9ae965434420f2e8a432fb4bc4b614e47c1cc9402473dd6a7bb3ba8b56c",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Certifies pure-CIC_0 (zero axioms, zero Quot, zero opaque, zero native_decide) 4D CartPole.",
+    "formal_envelope": "Exact integer Q20/Q4.11 fixed-point verification over Vec4/QBox4 with 2,199 tree-geometry.",
+    "proof_engine": "Structural kernel reduction over ZeroAxiomKit integer interval arithmetic."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.NeuralControl.KernelReplay.CartPole4DCert.cartpole_tightest_leaf_ok"
+    ],
+    "audit_notes": "Stratum-0 Pure-CIC_0 replay certificate (#104 Wasm closure cartpole4d_crown_e4, 0 axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Arnold1989",
+      "Chiu2025SDPCrown",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Arnold1989",
+        "ref": "Lyapunov sublevel trapping for nonlinear mechanical sys",
+        "role": "Discrete-time Lyapunov contraction and trapping-ball stability principle"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Chiu2025SDPCrown",
+        "ref": "Oblique-parallelotope CROWN neural Lyapunov verificatio",
+        "role": "Branch-and-bound linear relaxation of quantized closed-loop neural feedback"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Eliminates floating-point solver trust and Lean.ofReduceBool by replaying Q4.11 4D.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Imports only ZeroAxiomKit and AssertPureKernel.",
+      "physlib_physlean": "No quantized neural Lyapunov or.",
+      "coq_rocq": "Avoids external LP/MIP oracle axioms.",
+      "isabelle_afp": "Provides executable zero-axiom structural fixed-point.",
+      "other_lean": "Extends 2D Duffing Q4.11 certificates."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Holds across all models satisfying the explicit Lean.",
+      "where_idealization_breaks": [
+        "Fails outside the formalized domain and regularity."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Checks a 2,199-box oblique partition of 4D CartPole state space for geometric.",
+    "paper_vs_kernel_trap": "Numerical neural-Lyapunov papers rely on float64 SDP/MIP solvers that can violate soundness.",
+    "key_equation_ascii": "32 * rhoQ20 = 31 * qScale  &  checkTreeGeometry4(ballZ, domainZ, tree_2199) = true",
+    "glossary_anchors": [
+      "lyapunov-crown",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Untampered Q4.11 controller weights and active feedback",
+      "formal_binder": "cartpoleSpec (vs cartpoleTampered1LSBWeightSpec / cartp",
+      "what_breaks_if_dropped": "Perturbing a single weight or bias by 1 LSB.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.NeuralControl.KernelReplay.CartPole4DCert.cartpole_1lsb_weight_tamper_rejected",
+      "witness_module": "PhysProof.Targets.NeuralControl.KernelReplay.CartPole4DCert"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.58,
+    "computation_weight": 0.3,
+    "information_weight": 0.12,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.NeuralControl.KernelReplay.CartPole4DCert.cartpole4d_crown_e4_certificate",
+    "informal_claim": "In pure CIC_0 with zero axioms, cartpoleSpec satisfies 4x4 SPD.",
+    "key_tactic_idioms": [
+      "pure-CIC_0 structural rf",
+      "Bool.noConfusion negativ",
+      "assert_zero_axioms gate"
+    ],
+    "anti_goodhart_lesson": "A certificate checker that returned true unconditionally would.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Bridge CartPole4DCert integer Q20 contraction inequalities."
+}

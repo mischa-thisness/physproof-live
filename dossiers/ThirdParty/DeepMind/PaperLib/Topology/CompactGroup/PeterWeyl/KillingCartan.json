@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Topology.CompactGroup.PeterWeyl.KillingCartan",
+  "fingerprints": {
+    "decl_sig_sha256": "c509bf87b0c54d41038dc1cf881ae3ee72d4b2bc5c505a00705588d62e268a57",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Formalizes Birkhoff automorphism Lie differentials, negated Killing-form positive-definiteness on centerless compact Lie algebras.",
+    "formal_envelope": "Proves bAutLieEquiv functoriality and exponential naturality, two-plane adjoint rotations, centerless compact Killing-form.",
+    "proof_engine": "Differentiates Birkhoff automorphisms on left-invariant derivations, complexifies via C tensor_R."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-mathematical vendored DeepMind PaperLib module under Apache 2 license with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. II & Ch. III, Killing form and Cartan-Weyl roots",
+        "role": "Algebraic Killing-form definiteness and root reflections"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "Topology.CompactGroup.PeterWeyl.KillingCartan",
+        "role": "Apache-2.0 Lean 4 Birkhoff Lie differential and compact Weyl reflection formalization"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Upgrades continuous BirkhoffAut maps via automatic smoothness on finite-dimensional real Lie groups.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Has algebraic LieAlgebra.IsKilling and CartanSubalgebra.",
+      "physlib_physlean": "Uses concrete su(3)/su(2) generators without.",
+      "coq_rocq": "Absent for smooth compact Lie.",
+      "isabelle_afp": "Smooth manifolds formalized; lacks compact.",
+      "other_lean": "Bridges PaperLib CompactLieAlgebra to smooth."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact pure-mathematical smooth finite-dimensional real Lie groups and centerless compact.",
+      "where_idealization_breaks": [
+        "Models no physical Grand Unified gauge Lagrangian, beta-function running."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Exponentiating root vectors in a compact Lie group rotates two-planes orthogonally under an invariant.",
+    "paper_vs_kernel_trap": "Textbooks expand exponential power series, whereas Lean proves two-plane Ad rotations by showing the invariant.",
+    "key_equation_ascii": "phi(exp X) = exp(bAutLieEquiv(phi) X),  -B_Killing(x,x) > 0 (x != 0)",
+    "glossary_anchors": [
+      "mathlib4",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Trivial center of compact real Lie algebra",
+      "formal_binder": "(hcent : LieAlgebra.center ℝ 𝔤 = ⊥)",
+      "what_breaks_if_dropped": "Without a trivial center, nonzero central elements have vanishing adjoint action.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.45,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "killingForm_neg_posDef_and_aut_invariant",
+    "informal_claim": "Every centerless compact real Lie algebra is Killing, with a symmetric, strictly.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Compactness of a Lie algebra permits abelian U(1) summands where.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove finiteness of Out(G) for connected centerless compact Lie groups."
+}

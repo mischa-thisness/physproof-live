@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumProjectiveDiscord",
+  "fingerprints": {
+    "decl_sig_sha256": "1700fe6859bce66d71faad218daca48ead323af4d426422648855e2241b229ab",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Optimized projective quantum discord on finite bipartite states attains its exact minimum over all.",
+    "formal_envelope": "Defines basis-rotated projective measurement information and proves nonnegativity, mutual-information upper bounds, unitary.",
+    "proof_engine": "Combines norm compactness of the finite unitary group with continuity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel (0 custom axioms, 0 sorrys)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Zurek2009",
+      "LeOlayaCastro2019"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Zurek2009",
+        "ref": "Nat. Phys. 5, 181-188 (2009)",
+        "role": "Splits quantum mutual information into accessible classical correlation and quantum discord."
+      },
+      "direct_formalized_source": {
+        "bib_key": "LeOlayaCastro2019",
+        "ref": "Phys. Rev. Lett. 122, 010403 (2019)",
+        "role": "Characterizes Strong Quantum Darwinism via optimized projective information and vanishing discord."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves topological attainment of the optimal unitary measurement basis via compactness.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses topological compactness on Matrix.unitaryGroup.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "Absent in CoqQ.",
+      "isabelle_afp": "Absent in Isabelle AFP.",
+      "other_lean": "Builds on PhysProof.QuantumInfo.VonNeumann."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional bipartite mixed states optimized over local rank-one projective unitary.",
+      "where_idealization_breaks": [
+        "General POVM discord can be strictly smaller than rank-one."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Quantum discord measures bipartite correlations lost under local projective readout, attained here by sweeping.",
+    "paper_vs_kernel_trap": "Informal definitions write a minimum over rank-one projectors without proving attainment or zero-probability continuity.",
+    "key_equation_ascii": "projectiveDiscord rho = qMutualInfo rho - sup_{U in U(a)} projectiveInformation rho U",
+    "glossary_anchors": [
+      "quantum-darwinism",
+      "noncomputable"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finite pointer dimension for unitary compactness",
+      "formal_binder": "[Fintype a] [DecidableEq a]",
+      "what_breaks_if_dropped": "In infinite dimensions the unitary group is not norm-compact, so projective.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.1,
+    "information_weight": 0.6,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "projectiveInformation_born",
+    "informal_claim": "Basis-rotated projective measurement information equals the unmeasured marginal von Neumann entropy minus.",
+    "key_tactic_idioms": [
+      "simp",
+      "have",
+      "rw",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Do not replace the infimum over Matrix.unitaryGroup with a fixed.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "liftedUnitary",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Extend optimization from rank-one unitary bases to extremal rank-one POVMs."
+}

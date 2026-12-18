@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.Foundations.Complexity.CookLevin.TableauQueries",
+  "fingerprints": {
+    "decl_sig_sha256": "c86bfc73b136d5defd4e88dcdc58c23c48bfe214a330077c66f5eeea466e9333",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Computability/DirectedFeedback/Main.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure computational complexity formalization without physical dynamics proving that the flattened wire-address queries of the Cook-Levin tableau CSP.",
+    "formal_envelope": "Defines coordinate-pair definability AddrDef and raw Nat address functions rawCell, rawInitialQuery, rawStepQuery, rawTableauQuery, and rawQuery, proving.",
+    "proof_engine": "Case-splits over StepSlot sums using rcases, simp, and congr."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical query-address definability proof adapted from OpenAI math (Apache-2.0) with zero sorrys and zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Cook1971",
+      "PhysProof2026",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Cook1971",
+        "ref": "Thm. 1",
+        "role": "Polynomial-time computability of clause literal indices"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CookLevin.TableauQueries",
+        "role": "AddrDef closure and correctness of rawQuery"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces Fin-typed equivalence compositions with explicit Nat division, modulo, and row-major arithmetic in BoundedExpr, proving.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Supplies missing TM2-computable tableau address arithmetic over Mathlib Nat",
+      "physlib_physlean": "No tableau address-query formalization",
+      "coq_rocq": "Parallels Coq Undecidability Library polynomial-time clause index computation",
+      "isabelle_afp": "Parallels Isabelle AFP Cook_Levin TM computation of variable positions",
+      "other_lean": "Bridges StepDefinability and TableauIndexing into TableauAcceptance"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact natural-number stencil address arithmetic for bounded-radius 2D computation tableaux.",
+      "where_idealization_breaks": [
+        "Truncated arithmetic assumes exact random-access indexing without pointer-chasing latency"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure discrete stencil addressing (no physical dynamics): to emit a CNF clause for event e and query slot.",
+    "paper_vs_kernel_trap": "Cell index 0 is reserved as an out-of-bounds sentinel while valid stack positions i < S shift to i.",
+    "key_equation_ascii": "rawTableauQuery tm H S e.val s = (t.val, cell.val)",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "constructivity"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "DSL definability of spatial capacity bound S",
+      "formal_binder": "(hS : Def S)",
+      "what_breaks_if_dropped": "Without a BoundedExpr definability witness hS : Def S for spatial capacity S, neither.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.8,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.CookLevin.NPTableau.rawQuery_correct",
+    "informal_claim": "For every NP verifier V, input x, in-bounds event e in Fin (canonicalVerifier V x).events.",
+    "key_tactic_idioms": [
+      "exact",
+      "rcases",
+      "simp",
+      "congr"
+    ],
+    "anti_goodhart_lesson": "Simultaneous proof of rawQuery_def and rawQuery_correct ensures the machine-computed addresses match semantic Fin projections.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Factor AddrDef into reusable 2D grid stencil combinators for cellular-automaton reductions."
+}

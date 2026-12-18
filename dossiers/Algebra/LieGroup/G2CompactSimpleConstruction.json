@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.G2CompactSimpleConstruction",
+  "fingerprints": {
+    "decl_sig_sha256": "7aff291ab314d77eaa6ce6a8e0950e788c56d5830e7720dddb40e0939324b80f",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs a pure-kernel CompactSimpleLieGroup structure and trivial-center theorem for exceptional group G2 realized.",
+    "formal_envelope": "Proves G₂_compactSimple_constructed across all seven CompactSimpleLieGroup fields together with finite-center theorem G₂_center_finite_constructed.",
+    "proof_engine": "Record synthesis discharging all seven CompactSimpleLieGroup obligations from upstream octonion."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified by assert_pure_kernel and assert_not_axiom excluding placeholder instCompactSimpleLieGroupG₂, with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. 19, Exceptional simple Lie algebras",
+        "role": "Classification of G2 as the rank-2 centerless exceptional simple type"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Algebra.LieGroup.G2CompactSimpleConstruction",
+        "role": "Seven-field topological Lie group synthesis from Cayley-Dickson octonion automorphisms"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Certifies G2 simplicity at the global compact topological group level via NoSmallSubgroups.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Contains abstract Killing/Cartan Lie-algebra theory.",
+      "physlib_physlean": "Does not construct exceptional compact.",
+      "coq_rocq": "No verified proof that Aut(O).",
+      "isabelle_afp": "Octonions exist in AFP without.",
+      "other_lean": "Supplies the concrete G2 witness."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact global group-theoretic theorem for the real division-algebra automorphism group.",
+      "where_idealization_breaks": [
+        "G2 has only real representations, so un-Higgsed pure G2."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Just as three-dimensional rotations preserve quaternion multiplication, G2 is the compact simple symmetry group.",
+    "paper_vs_kernel_trap": "Papers treat G2 as a smooth 14-dimensional manifold, whereas CompactSimpleLieGroup encodes Lie structure topologically.",
+    "key_equation_ascii": "G2 := Aut(O), Center(G2) = {1}, CompactSimpleLieGroup(G2)",
+    "glossary_anchors": [
+      "lean4",
+      "assert-pure-kernel",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Connectedness of candidate normal subgroup",
+      "formal_binder": "[ConnectedSpace N]",
+      "what_breaks_if_dropped": "Although G2 is centerless, Octonion.normal_connected_eq_bot_or_top requires explicit argument hconn of type.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.25,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.G₂_compactSimple_constructed",
+    "informal_claim": "The concrete automorphism group of the real octonions satisfies all seven CompactSimpleLieGroup.",
+    "key_tactic_idioms": [
+      "refine",
+      "rw",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "The non-commutativity and nontriviality witnesses inside CompactSimpleLieGroup explicitly exhibit non-commuting.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove finrank R (Der(O)) = 14 for the derivation Lie."
+}

@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.OctonionQuaternionCommutator",
+  "fingerprints": {
+    "decl_sig_sha256": "bd35dcd4240bf7aae2e19e588d8a116e9f40185845c89931a6d2e381bf64013f",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure topological algebra proving every nontrivial connected normal subgroup of octonion automorphisms.",
+    "formal_envelope": "Proves setwise quaternion-preserving automorphisms normalize the pointwise fixer, classifies fixer.",
+    "proof_engine": "Evaluates Cayley-Dickson pair actions, unit-quaternion centralizers, and path-connected."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified pure-kernel Cayley-Dickson commutator algebra and path-connectedness proofs with zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "BaezHuerta2010",
+      "Hall2015",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BaezHuerta2010",
+        "ref": "Sec. 4, octonions and exceptional Lie groups",
+        "role": "Establishes the octonionic quaternion-subalgebra decomposition of G2."
+      },
+      "direct_formalized_source": {
+        "bib_key": "BaezHuerta2010",
+        "ref": "Sec. 4.1, Cayley-Dickson doubling and SU(2) inside G2",
+        "role": "Motivates Cayley-Dickson pair actions of quaternion-preserving automorphisms."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces Lie-algebra bracket arguments with explicit group commutators, double-centralizer cube.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Builds atop Mathlib4 Subgroup.normalizer, Commute.",
+      "physlib_physlean": "No G2 octonion stabilizer commutator.",
+      "coq_rocq": "No Cayley-Dickson octonion automorphism commutator.",
+      "isabelle_afp": "Not present in Isabelle AFP.",
+      "other_lean": "First Lean 4 proof of."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact Cayley-Dickson real octonion automorphism group algebra.",
+      "where_idealization_breaks": [
+        "Split octonion algebras over indefinite signatures where."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In octonion automorphism geometry, preserving a quaternion subalgebra normalizes its unit-quaternion fixer Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "paper_vs_kernel_trap": "Subgroup intersections need not inherit connectedness, so the kernel pushes fixer paths Formalized and typechecked directly inside the Lean 4 kernel without unverified domain.",
+    "key_equation_ascii": "[g, h] in N inf quaternionSubalgebraFixer /\\ exists k != 1, Joined 1 k",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Setwise preservation of the quaternion subalgebra",
+      "formal_binder": "(hH : ∀ x : Space, (equiv g x).2 = 0 ↔ x.2 = 0)",
+      "what_breaks_if_dropped": "Without setwise preservation of the quaternion subalgebra, conjugation.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.45,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Octonion.exists_joined_ne_one_quaternion_inter",
+    "informal_claim": "Every nontrivial connected normal subgroup of real octonion automorphisms contains.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "rw",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Do not assume group intersection preserves connectedness; construct.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Show the path-joined intersection element yields a noncentral."
+}

@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.Quantum.FreeKineticCore",
+  "fingerprints": {
+    "decl_sig_sha256": "cc9f25c6bb65d3c77c32618698de13381b5c5b5b7191f528bf8ac97e78caaed1",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that L2-embedded Schwartz test functions form an operator core for the unbounded free.",
+    "formal_envelope": "Covers inverse Fourier Schwartz intertwining, product-space graph closure, and UnboundedOperator.IsCore.",
+    "proof_engine": "Transports KineticMultiplierCore graph density across the product L2 Fourier homeomorphism."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel operator-core proof with zero custom axioms and zero sorrys, transporting momentum-multiplier."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Methods of Modern Mathematical Physics Vol. II, Thm. IX",
+        "role": "Proves Schwartz space S(R^n) is an essential self-adjointness core for the free."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof Quantum.FreeKineticCore",
+        "role": "Proves freeKineticTestGraph_closure and freeKinetic_schwartz_isCore via inverse Fourier transport"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Transports momentum-space graph closure from KineticMultiplierCore to position-space freeKinetic.graph through the product.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has topological closure and Fourier.",
+      "physlib_physlean": "No Schwartz essential-self-adjointness core proof.",
+      "coq_rocq": "No unbounded Laplacian Schwartz-core graph.",
+      "isabelle_afp": "No unbounded Schrödinger essential-self-adjointness core.",
+      "other_lean": "Allows PhysProof perturbation estimates proved."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Free non-relativistic particle on full Euclidean space without boundary walls.",
+      "where_idealization_breaks": [
+        "Punctured domains R^3 \\ {0} or cavities admit distinct."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Every finite-kinetic-energy L2 wavepacket can be approximated simultaneously in state norm and kinetic-energy action.",
+    "paper_vs_kernel_trap": "Mere L2 density of Schwartz functions is insufficient, whereas proving UnboundedOperator.IsCore requires graph closure.",
+    "key_equation_ascii": "closure { (iota f, iota(-(1/2)*Laplacian f)) | f in S(R^d) } = graph(freeKinetic)",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4",
+      "blind-lean-audit"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Invariance of Schwartz test space under inverse Fourier",
+      "formal_binder": "fourierInv_kineticSymbolTest (f : SchwartzMap Space ℂ)",
+      "what_breaks_if_dropped": "Replacing Schwartz space with compactly supported smooth functions breaks Fourier invariance.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.2,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.HydrogenForm.freeKinetic_schwartz_isCore",
+    "informal_claim": "Proves that the L2-embedded Schwartz subspace is an operator core whose graph.",
+    "key_tactic_idioms": [
+      "ext",
+      "rw",
+      "exact",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Verify UnboundedOperator.IsCore (closure in the H x H graph norm).",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Lift Hardy and Coulomb relative-bound inequalities from Schwartz test functions."
+}

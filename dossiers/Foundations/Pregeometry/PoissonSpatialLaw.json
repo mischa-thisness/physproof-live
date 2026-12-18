@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.PoissonSpatialLaw",
+  "fingerprints": {
+    "decl_sig_sha256": "308d4ea5918dfa5b2cb1b5e67fa38320584a0b2a68f6340a3576471cf16533b5",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that counting points of a finite-intensity spatial Poisson sample inside any measurable subregion.",
+    "formal_envelope": "Pure-kernel characteristic-function proof under finite rate r : NNReal, [IsProbabilityMeasure mu].",
+    "proof_engine": "Unit-disk complex Poisson power series and univariate charFun injectivity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "100% pure kernel (0 custom axioms, 0 sorry)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Surya2019",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Surya2019",
+        "ref": "Sec. 3, Eq. (1)",
+        "role": "Regional Poisson number distribution of causal-set sprinklings"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Pregeometry.PoissonSpatialLaw",
+        "role": "Characteristic-function proof of regional Poisson thinning countIn_law"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Establishes regional Poisson thinning under [IsProbabilityMeasure mu] and r : NNReal.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib4 Measure.ext_of_charFun and Complex.exp.",
+      "physlib_physlean": "None",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Single-region thinning of finite-intensity spatial Poisson samples across any measurable.",
+      "where_idealization_breaks": [
+        "Single-region marginal laws do not capture multi-region correlations."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Retaining only sampled points that land inside a measurable subregion A thins a rate-r.",
+    "paper_vs_kernel_trap": "Because Mathlib's charFun and Measure.ext_of_charFun act on Measure R while poissonMeasure lives on Measure Nat.",
+    "key_equation_ascii": "charFun(countIn A)(t) = exp(r * mu(A) * (exp(i*t) - 1)) ==> countIn A ~ Poisson(r * m",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Measurability of thinned region A",
+      "formal_binder": "(hA : MeasurableSet A)",
+      "what_breaks_if_dropped": "Without MeasurableSet A, both A.indicator 1 and countIn A fail measurability.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.2,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.PoissonSpatial.countIn_law",
+    "informal_claim": "For any measurable set A in a probability space (X, mu).",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Prove the full distributional identity countIn_law (Measure.map equality), not merely.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "integrable_poisson_power",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Extend univariate characteristic-function thinning to joint multi-region independence in PoissonSpatialIndependence."
+}

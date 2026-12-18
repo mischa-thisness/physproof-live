@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.EuclideanSpinCompact",
+  "fingerprints": {
+    "decl_sig_sha256": "c4a60a22f9e8150584f06f803074fc82f06c3c3c8aeb7f432f7cd6e54b1aad87",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves topological compactness of Mathlib's Euclidean Spin(n) group in every natural dimension via bounded-length.",
+    "formal_envelope": "Factors every Spin(n) element into an even unit-vector word of length.",
+    "proof_engine": "Exhibits Spin(n) as a finite union of continuous images."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.EuclideanSpin.odd_axis_not_boundedWordRanges"
+    ],
+    "audit_notes": "Pure topological algebra in the Lean kernel with zero sorrys or custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hall2015",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hall2015",
+        "ref": "Sec. 1.2.4",
+        "role": "Compactness of classical matrix and Spin groups"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Mathlib4",
+        "ref": "CliffordAlgebra.spinGroup",
+        "role": "Submonoid-generated Spin carrier in real Clifford algebra"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Mathlib defines CliffordAlgebra.spinGroup by unbounded submonoid closure, requiring an explicit n+2 Cartan-Dieudonne.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Defines CliffordAlgebra.spinGroup algebraically without topology.",
+      "physlib_physlean": "Assumes matrix topologies; lacks general-n.",
+      "coq_rocq": "SO(n) compactness in MathComp; no.",
+      "isabelle_afp": "Lacks CompactSpace theorem for general-n.",
+      "other_lean": "Bridges Mathlib's algebraic Spin subgroup."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact point-set compactness in the canonical finite-dimensional real Clifford algebra.",
+      "where_idealization_breaks": [
+        "Positive-definite Euclidean metric only; non-compact Lorentzian Spin(1,3) lacks unit-sphere."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Compactness of Euclidean Spin(n) provides the topological foundation needed for normalized Haar integration Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Textbooks deduce Spin(n) compactness from proper covering maps over SO(n), whereas the kernel lifts reflections.",
+    "key_equation_ascii": "Spin(n) = U_{k <= n+2, k even} unitVectorWord((S^{n-1})^k) => CompactSpace(Spin(n))",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Even word-length parity in unit-sphere parameterization",
+      "formal_binder": "(hk : Even k)",
+      "what_breaks_if_dropped": "Dropping Even k admits odd Pin(n) reflection generators lying outside CliffordAlgebra.spinGroup.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.EuclideanSpin.odd_axis_not_boundedWordRanges",
+      "witness_module": "PhysProof.Algebra.LieGroup.EuclideanSpinCompact"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.35,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.EuclideanSpin.isCompact_spinCarrier",
+    "informal_claim": "For every natural dimension n, the carrier set of CliffordAlgebra.spinGroup.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "rw",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Proves compactness on Mathlib's actual CliffordAlgebra.spinGroup via explicit n+2 word.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Equip compact Spin(n) with normalized Haar measure to formalize Weyl."
+}

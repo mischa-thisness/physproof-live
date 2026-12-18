@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FreeScalarCompactSmearingApproximation",
+  "fingerprints": {
+    "decl_sig_sha256": "ee2cbe8a26cd3308c76391f96fea00c80e1d22ad06bd8af6444a5f430b5a327c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves finite products of massive free scalar Segal unitaries in any region admit strong-star.",
+    "formal_envelope": "For positive mass on 4D Schwartz tests, proves mass-shell restriction continuity.",
+    "proof_engine": "Chains support-preserving Schwartz cutoff limits with strong continuity of unitary."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel proof with zero sorrys and zero custom axioms, scoped."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Haag1996"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Ch. X.7",
+        "role": "Strong continuity of Weyl-Segal unitaries under one-particle Hilbert convergence"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. II.2",
+        "role": "Exhaustion of unbounded-region algebras by bounded compactly smeared subregions"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves strong-star cutoff convergence on finite massive Segal unitary words directly, stopping.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has SchwartzMap seminorms; extended here.",
+      "physlib_physlean": "Does not formalize Weyl-algebra exhaustion.",
+      "coq_rocq": "None known.",
+      "isabelle_afp": "None known.",
+      "other_lean": "None known."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Weyl-Segal unitary local algebras of the free massive scalar field.",
+      "where_idealization_breaks": [
+        "Operator-norm topology where Weyl unitaries fail to vary continuously."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Products of field unitaries smeared across an unbounded region act arbitrarily close on every.",
+    "paper_vs_kernel_trap": "Papers swap Schwartz and compact tests freely, whereas Lean requires Schwartz mass-shell continuity and uniform.",
+    "key_equation_ascii": "supp(f) subset O ==> generator(cutoff_n f, t) in Alg(boundedRegion(O, n)) and ->_SOT ",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Schwartz smearing support inside region O",
+      "formal_binder": "(hf : Function.support f ⊆ O)",
+      "what_breaks_if_dropped": "Without test support inside region O, cutoff smearings spill outside.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.15,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FreeScalarCompactSmearingApproximation.bounded_word_approximation",
+    "informal_claim": "Finite products of massive free scalar Segal unitaries in O admit norm-one.",
+    "key_tactic_idioms": [
+      "exact",
+      "rw",
+      "simp",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Using uniform unitary norm 1 in tendsto_apply_isometries avoids false operator-norm.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Lift bounded-word strong approximation to Kaplansky density across weak closures."
+}

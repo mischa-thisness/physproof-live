@@ -1,0 +1,139 @@
+{
+  "module": "PhysProof.Analysis.ComplexAnalysis.Residues.Rectangle",
+  "fingerprints": {
+    "decl_sig_sha256": "e4996d775f7102fcf9feea91007c1d88f63649c1cf6054fac1bb3d638ebe4203",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/patches/PrimeNumberTheoremAnd-lean4341.patch (Erdos970/Rectangle.lean) via https://github.com/openai/math",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Formalizes axis-parallel rectangle borders, centered closed squares, punctured-rectangle inclusion lemmas, and square neighborhood bases.",
+    "formal_envelope": "Covers planar sets Rectangle, RectangleBorder, and Square in C for arbitrary unordered.",
+    "proof_engine": "Identifies complex product segments with four-vertex real convex hulls."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ComplexAnalysis.RectangleResidues.Set.left_not_mem_uIoo",
+      "PhysProof.ComplexAnalysis.RectangleResidues.Set.right_not_mem_uIoo",
+      "PhysProof.ComplexAnalysis.RectangleResidues.not_mem_rectangleBorder_of_rectangle_mem_nhds"
+    ],
+    "audit_notes": "Apache-2.0 pure-kernel geometry module adapted from the OpenAI math Erdos970 PrimeNumberTheoremAnd patch."
+  },
+  "literature": {
+    "bib_keys": [
+      "PrimeNumberTheoremAnd",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PrimeNumberTheoremAnd",
+        "ref": "Rectangle contour calculus geometry",
+        "role": "Unordered axis-parallel rectangles and pole-excising small squares"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PrimeNumberTheoremAnd",
+        "ref": "RectangleResidues geometry layer",
+        "role": "Apache-2.0 Lean 4 rectangle, border, and square neighborhood-basis lemmas"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Extends Mathlib unordered-interval rectangles with RectangleBorder and Square definitions, avoiding corner-ordering hypotheses.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Has circles and reProdIm sets.",
+      "physlib_physlean": "Not formalized",
+      "coq_rocq": "Basic interval products only",
+      "isabelle_afp": "Box contour primitives exist in.",
+      "other_lean": "Adapted from PrimeNumberTheoremAnd RectangleResidues"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure mathematical geometry valid for all complex corner pairs z.",
+      "where_idealization_breaks": [
+        "Degenerate rectangles with z.re = w.re or z.im =."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Closed axis-parallel rectangles and small centered squares provide nested planar regions for excising interior.",
+    "paper_vs_kernel_trap": "Diagrams assume ordered corners, whereas Lean unordered uIcc rectangles allow flipped or degenerate sides.",
+    "key_equation_ascii": "Rectangle(z, w) = [[z.re, w.re]] x_C [[z.im, w.im]] = convexHull_R {z, (z.re,w.im), (",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Real convexity of ambient planar set",
+      "formal_binder": "(U_convex : Convex ℝ U)",
+      "what_breaks_if_dropped": "Without real convexity of U, a punctured region or annulus can.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.15,
+    "computation_weight": 0.65,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "number-theory-zeta",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.ComplexAnalysis.RectangleResidues.Complex.nhds_hasBasis_square",
+    "informal_claim": "Closed axis-parallel squares Square p c of positive real half-width c form.",
+    "key_tactic_idioms": [
+      "product topology pullbac",
+      "uIcc and uIoo unordered ",
+      "simp and refine set-memb"
+    ],
+    "anti_goodhart_lesson": "Defining rectangles via unordered intervals prevents silent corner-orientation bugs during.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "symm",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Add automated tiling and interior-disjointness lemmas for finite subdivisions."
+}

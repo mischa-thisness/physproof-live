@@ -1,0 +1,130 @@
+{
+  "module": "PhysProof.Analysis.ComplexAnalysis.PortChecks",
+  "fingerprints": {
+    "decl_sig_sha256": "7d349e1379cb41c44a206a5bfb02fd3fbecff05a316ac685d5a5cfa30fa72e0f",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Provides an integration smoke check instantiating ported Hadamard factorization on the identity map, rectangle.",
+    "formal_envelope": "Restricted to concrete smoke tests on the complex identity map at order.",
+    "proof_engine": "Discharges order-one growth bounds via real logarithm estimates, norm_num, positivity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "CC0-1.0 integration wrapper exercising ported Hadamard and residue theorems with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "PrimeNumberTheoremAnd",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PrimeNumberTheoremAnd",
+        "ref": "Hadamard factorization port interface",
+        "role": "Provides the imported genus-one entire factorization theorem tested here"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Analysis.ComplexAnalysis.PortChecks",
+        "role": "Clean-room instantiation and pure-kernel axiom audit for the complex-analysis port"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Discharges abstract differentiability, nonvanishing witness, and order-rho logarithmic growth premises of hadamard_factorization_of_growth.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Exercises Hadamard canonical product definitions.",
+      "physlib_physlean": "Not formalized",
+      "coq_rocq": "Not applicable",
+      "isabelle_afp": "Not applicable",
+      "other_lean": "Validates PhysProof integration of PrimeNumberTheoremAnd."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure mathematical kernel sanity check valid globally on C.",
+      "where_idealization_breaks": [
+        "Identically zero function violates the non-vanishing hypothesis of Hadamard."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Serves as a mathematical calibration check feeding the complex identity function into imported factorization.",
+    "paper_vs_kernel_trap": "Ported formal libraries can compile while hiding unsatisfiable premises or unintended axioms, so concrete witness.",
+    "key_equation_ascii": "z = exp(P(z)) * z^{ord_0(id)} * prod_1(id, z), deg(P) <= 1",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Order-one growth domination across all complex argument",
+      "formal_binder": "(z : ℂ)",
+      "what_breaks_if_dropped": "Replacing growth exponent one with zero makes the upper bound constant.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.7,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ComplexAnalysis.identity_factorization",
+    "informal_claim": "The complex identity map admits a genus-one Hadamard canonical product representation.",
+    "key_tactic_idioms": [
+      "refine witness instantia",
+      "positivity and norm_num ",
+      "linarith logarithmic gro"
+    ],
+    "anti_goodhart_lesson": "Concrete witness instantiation on a known entire function catches broken.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "identity_growth",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Add an order-one non-polynomial test such as sin(pi z)."
+}

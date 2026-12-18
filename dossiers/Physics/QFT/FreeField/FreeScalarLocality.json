@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FreeScalarLocality",
+  "fingerprints": {
+    "decl_sig_sha256": "04d0e03dca0465449f77802985516043835fe101c95a5c5a4c8dc26f03164e75",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves microcausal commutativity of smeared Segal scalar field actions on the finite-particle Fock domain.",
+    "formal_envelope": "Holds for positive mass m, SchwartzSpace4 tests with strictly spacelike-separated nonvanishing points.",
+    "proof_engine": "Composes Pauli-Jordan causal-ball distribution vanishing with the finite-particle Fock canonical."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Kernel-pure CC0-1.0 proof with zero sorrys and zero axioms; includes explicit compact."
+  },
+  "literature": {
+    "bib_keys": [
+      "DoplicherHaagRoberts1971",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "DoplicherHaagRoberts1971",
+        "ref": "Sec. 1",
+        "role": "Spacelike commutativity of relativistic local observables"
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Thm. X.41",
+        "role": "Free scalar Fock-domain commutativity from Pauli-Jordan causal support"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Establishes segalFieldFn commutativity on the invariant finite-particle domain scalarFPDomain under pointwise spacelike.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides SchwartzMap and Hilbert spaces.",
+      "physlib_physlean": "Formalizes classical/perturbative kinematics, not Fock-domain.",
+      "coq_rocq": "None known for Wightman microcausality.",
+      "isabelle_afp": "None known for smeared relativistic.",
+      "other_lean": "Unique constructive axiom-free Wightman locality."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Free relativistic spin-0 scalar Wightman field of mass m >.",
+      "where_idealization_breaks": [
+        "Non-local higher-derivative effective theories violating microcausality"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Smeared scalar field operations localized in spacelike-separated regions act in either order on finite-particle.",
+    "paper_vs_kernel_trap": "Textbooks write formal point-field commutators, whereas Lean smears with SchwartzSpace4 tests and restricts total segalFieldFn.",
+    "key_equation_ascii": "supp(f) spacelike supp(g) -> [phi(f), phi(g)] psi = 0 on finite-particle Fock states",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "causal-firewall"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "All-pairs spacelike support separation",
+      "formal_binder": "(f g : SchwartzSpace4)",
+      "what_breaks_if_dropped": "When test supports admit timelike or lightlike separation, the Pauli-Jordan imaginary.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "freeScalarField_locality_constructed",
+    "informal_claim": "Smeared free massive scalar Segal field actions commute on every finite-particle Fock.",
+    "key_tactic_idioms": [
+      "have",
+      "norm_num",
+      "rw",
+      "nlinarith"
+    ],
+    "anti_goodhart_lesson": "The compact-control witness constructs explicit nonzero spacelike-separated Schwartz bumps, preventing.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Exponentiate finite-particle domain commutativity to bounded Segal Weyl unitaries generating."
+}

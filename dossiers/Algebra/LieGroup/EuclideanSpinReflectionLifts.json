@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.EuclideanSpinReflectionLifts",
+  "fingerprints": {
+    "decl_sig_sha256": "5699c1edb46ac6fceafaaec77bab75e36f833399ce9ac7fb663a12cdb6bad3d6",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that every special orthogonal matrix in SO(n) lifts to a Euclidean Spin(n) element under Clifford.",
+    "formal_envelope": "Normalizes nonzero Euclidean reflection normals into reflectionPairLift and proves exists_spin_lift_even_reflections and exists_spin_lift_specialOrthogonal across all.",
+    "proof_engine": "Normalizes nonzero normals in SO(n) even Cartan-Dieudonne reflection words and cancels pair."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel linear and Clifford algebra formalization verified with assert_pure_kernel using zero sorrys and zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "Hall2015",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. 1",
+        "role": "Hyperplane reflections generating orthogonal transformations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hall2015",
+        "ref": "Prop. 1.20",
+        "role": "Cartan-Dieudonne lift of even hyperplane reflection products to Spin(n)"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Bridges Mathlib WithLp 2 EuclideanSpace norms and orthogonal submodule reflections to bare Fin n.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has Cartan-Dieudonne on linear isometries.",
+      "physlib_physlean": "Lacks general-n Cartan-Dieudonne lift into.",
+      "coq_rocq": "Reflections in MathComp lack general-n.",
+      "isabelle_afp": "Lacks Cartan-Dieudonne Spin(n) surjectivity lift",
+      "other_lean": "Bridges Mathlib WithLp 2 reflections."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite-dimensional real Euclidean geometry for all natural dimensions n.",
+      "where_idealization_breaks": [
+        "Assumes positive-definite Euclidean norm where every nonzero vector has positive length."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Every proper Euclidean rotation factors into even pairs of hyperplane reflections whose normalized normals multiply inside.",
+    "paper_vs_kernel_trap": "Untwisted Clifford conjugation reflects along line u rather than orthogonal hyperplane, so opposing signs cancel only.",
+    "key_equation_ascii": "A = R_{v_1}...R_{v_{2k}} in SO(n) => exists g = (u_1 u_2)...(u_{2k-1} u_{2k}) in Spin",
+    "glossary_anchors": [
+      "mathlib4",
+      "isdefeq"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonzero reflection normal vector (v != 0) for unit norm",
+      "formal_binder": "(hv : v ≠ 0)",
+      "what_breaks_if_dropped": "When v equals zero, Lean total inverse gives unitNormal 0 equal to 0.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.4,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.EuclideanSpin.exists_spin_lift_specialOrthogonal",
+    "informal_claim": "Every special orthogonal matrix A in SO(n) admits an element g in Spin(n).",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "have",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Handles WithLp 2 vs Fin n -> R transport and line-vs-hyperplane reflection.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend reflection lifts to indefinite non-null vectors (Q(v) = +/- 1)."
+}

@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.PauliJordanLocalEnergy",
+  "fingerprints": {
+    "decl_sig_sha256": "43c6c1df9c469de2c77a130a2a444bad291bd29e9ea262a73c38a09a6a81d75e",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines pointwise real spacetime energy density and momentum flux for the classical Pauli-Jordan solution.",
+    "formal_envelope": "Pure-kernel smooth Fréchet jet, symmetric spacetime Hessian, nonnegative local energy density, causal.",
+    "proof_engine": "Transfers second directional Fréchet derivatives to the Klein-Gordon identity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel classical Klein-Gordon local energy conservation and flux bound under CC0-1.0."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "BrunettiFredenhagenVerch2003"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sec. X.13",
+        "role": "Positive-definite Klein-Gordon Hamiltonian energy density and local flux conservation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BrunettiFredenhagenVerch2003",
+        "ref": "Sec. 2",
+        "role": "Pointwise stress-energy conservation for real classical Klein-Gordon solutions"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Derives symmetry of second spacetime partials and the Klein-Gordon Hessian equation intrinsically.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides fderiv and symmetric second.",
+      "physlib_physlean": "Lacks analytic PDE Fréchet-derivative proofs.",
+      "coq_rocq": "None known",
+      "isabelle_afp": "None known",
+      "other_lean": "None known"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Smooth real classical Klein-Gordon solutions (m > 0) in flat.",
+      "where_idealization_breaks": [
+        "Unregularized quantum field operators where coinciding point products u(z)^2."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "At every spacetime point, the classical Klein-Gordon wave stores nonnegative energy from kinetic motion.",
+    "paper_vs_kernel_trap": "Informal proofs commute mixed time-space partials silently, whereas Lean explicitly proves Fréchet Hessian symmetry.",
+    "key_equation_ascii": "e = ((d_t u)^2 + |grad_x u|^2 + (2*pi*m*u)^2)/2 >= 0,  d_t e - div_x(d_t u * grad_x u",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "mathlib4",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "strictly positive mass restoring term",
+      "formal_binder": "(hm : 0 < m)",
+      "what_breaks_if_dropped": "Dropping strictly positive mass breaks the massive classicalSolution input and removes.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.2,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.PauliJordan.localEnergy_conservation",
+    "informal_claim": "For strictly positive mass and real spatial Schwartz data, the time derivative.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "rw",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "Prove localEnergy_compact_positive alongside localEnergy_nonneg and conservation so a zeroed-out field.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend the Fréchet fieldHessian framework to the full symmetric 4x4."
+}

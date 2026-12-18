@@ -5,62 +5,55 @@
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
-  "coverage_tier": "deep",
+  "coverage_tier": "standard",
   "provenance": {
-    "dossier_version": "research_v2",
+    "dossier_version": "research_v3",
     "code_license": "Apache-2.0",
     "upstream_code": {
       "repo": "https://github.com/google-deepmind/formal-papers-2023",
       "commit": "817f46184552b72ec77ee6943dfce191d9fe96c6",
-      "source_path": "arxiv/2306.08449/Papers/arxiv_2306_08449/Parastatistics.lean",
+      "source_path": "arXiv:2306.08449 (Ciolli, Ruzzi & Vasselli) (see PhysProof/ThirdParty/DeepMind/AQFTDHR/NOTICE.md)",
       "license": "Apache-2.0"
     }
   },
   "summary": {
-    "plain_thesis": "Formalizes the Doplicher-Haag-Roberts (DHR) parastatistics classification for covariant cohomological superselection sectors, proving quantization of statistical phase (±1) and positive-integer statistical dimension d via signed tensor-power projectors.",
-    "formal_envelope": "Covariant 1-cocycles (CovariantCocycle) over nets of local operator algebras with finite statistics and normalized positive left inverses, ported under Apache-2.0 from Google DeepMind formal-papers-2023 (arXiv:2306.08449).",
-    "proof_engine": "Symmetric monoidal C*-category and left-inverse tensor-power calculus proving unitary invariance of statistical phase/dimension, vanishing of the (d+1)-fold antisymmetric projector, and determinant subobject existence (exists_simple_det_subobject)."
+    "plain_thesis": "Formalizes Doplicher-Haag-Roberts parastatistics and determinant subobjects for irreducible finite-statistics covariant cocycles.",
+    "formal_envelope": "Over an abstract ObservableNet K P H on a CausalPoset.",
+    "proof_engine": "Decomposes Fin (n + 1) permutations into cycle-ranges."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure kernel (standard axioms only, 0 sorry, 0 native_decide; 93 decls, 80 theorems, 125,416 DAG nodes). Apache-2.0 port from google-deepmind/formal-papers-2023 (Copyright 2026 Google LLC, commit 817f4618) preserving Lean 4.36 module structure verbatim."
+    "audit_notes": "Vendored Apache-2.0 pure-kernel formalization from google-deepmind/formal-papers-2023 (adapting Ciolli, Ruzzi."
   },
   "literature": {
     "bib_keys": [
       "DoplicherHaagRoberts1971",
-      "Haag1996",
-      "CiolliRuzziVasselli2024"
+      "DeepMindFormalPapers2026"
     ],
     "lineage": {
       "origin": {
         "bib_key": "DoplicherHaagRoberts1971",
-        "ref": "Commun. Math. Phys. 23, 199-230 (1971)",
-        "role": "Original DHR superselection theory classifying particle statistics into integer-order para-Bose and para-Fermi sectors in d >= 3+1 dimensions."
+        "ref": "Sections IV-V, permutation representations of localized",
+        "role": "Original discovery proving that relativistic locality quantizes particle statistics into para-Bose."
       },
       "direct_formalized_source": {
-        "bib_key": "CiolliRuzziVasselli2024",
-        "ref": "Commun. Math. Phys. 405 (2024), arXiv:2306.08449 (Google DeepMind formal-papers-2023 port)",
-        "role": "Direct source formalizing covariant-cohomology DHR cocycles, statistical dimension quantization, and determinant subobjects."
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "Papers.arxiv_2306_08449 Section 3.6 Parastatistics.lean",
+        "role": "Direct vendored Apache-2.0 Lean 4 formalization of cocycle tensor powers, signed projectors."
       },
-      "modern_refinements": [
-        {
-          "bib_key": "Haag1996",
-          "ref": "Local Quantum Physics, 2nd ed. (Springer, 1996), Ch. IV",
-          "role": "Canonical algebraic QFT monograph unifying DHR superselection sectors, braid/permutation statistics, and Doplicher-Roberts reconstruction."
-        }
-      ]
+      "modern_refinements": []
     },
-    "hypothesis_delta": "Formulates DHR superselection theory via covariant 1-cocycles on curved/general spacetime posets rather than flat Minkowski double-cone localized endomorphisms, enabling cohomology-based parastatistics without global Haag duality.",
+    "hypothesis_delta": "Formalizes DHR71 statistics over covariant 1-cocycles on an abstract CausalPoset.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
-      "mathlib4": "None (Mathlib4 lacks algebraic QFT nets and DHR superselection statistics).",
-      "physlib_physlean": "None.",
-      "coq_rocq": "None.",
-      "isabelle_afp": "None.",
-      "other_lean": "Ported verbatim under Apache-2.0 from google-deepmind/formal-papers-2023 (arXiv:2306.08449) into PhysProof's Lean 4.36 corpus."
+      "mathlib4": "Uses Mathlib4 Equiv.Perm, Fin cycleRange.",
+      "physlib_physlean": "Not covered in HepLean/PhysLean.",
+      "coq_rocq": "No Doplicher-Haag-Roberts superselection or parastatistics.",
+      "isabelle_afp": "No Haag-Kastler superselection-sector or DHR.",
+      "other_lean": "Landmark DeepMind formal-papers Lean 4."
     }
   },
   "empirical": {
@@ -71,10 +64,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Abstract algebraic quantum field theory in >= 3+1 spacetime dimensions where permutation-group symmetry governs sector braiding; no direct laboratory observable encoded here.",
+      "validity_envelope": "Local relativistic quantum field theories in spacetime dimension.",
       "where_idealization_breaks": [
-        "In 1+1D and 2+1D topological phases, braid-group representations replace the symmetric group, allowing fractional anyonic statistics outside integer para-Bose/para-Fermi quantization.",
-        "Assumes finite-statistics covariant cocycles; infinite-statistics infraparticle sectors (e.g., QED Gauss-law tail) violate finite statistical dimension."
+        "Fails in 1+1D and 2+1D spacetimes where."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -87,5 +79,46 @@
     "rationale": null,
     "lean_sketch": null
   },
-  "open_next_step": "Bridge DHR statistical dimension d = 1 (ordinary Bose/Fermi sectors) to PhysProof's in-house free Fock space CCR/CAR classification."
+  "pedagogy": {
+    "physical_picture": "Physically corresponding to 3+1D (and higher) relativistic nets where contractible double spacelike Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Paper proofs invoke the Coxeter presentation of S_n implicitly and treat tensor powers Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "Phi_X(epsilon_X) = (kappa_X / d_X) * 1 with kappa_X in {+1, -1} and d_X in N_{>0}",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "omega",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finite-statistics guard excluding infinite-statistics s",
+      "formal_binder": "(hX : X.HasFiniteStatistics)",
+      "what_breaks_if_dropped": "Without HasFiniteStatistics (passed as hX_fin or hfin.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.2,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "Papers.arxiv_2306_08449.CovariantCocycle.map_braiding_eq_statPhase_div_statDim",
+    "informal_claim": "For any irreducible covariant DHR 1-cocycle X with finite statistics.",
+    "key_tactic_idioms": [
+      "Fin (n + 1) permutation ",
+      "inductive tensor-power l"
+    ],
+    "anti_goodhart_lesson": "Deriving quantized statistics +/- 1 / d.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize Doplicher-Roberts Tannaka-Krein reconstruction upgrading finite-statistics symmetric tensor."
 }

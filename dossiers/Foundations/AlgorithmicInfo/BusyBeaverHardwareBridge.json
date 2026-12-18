@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Foundations.AlgorithmicInfo.BusyBeaverHardwareBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "5043aa9ff46dd0ddddb89f156fe3951fbb6c0a4131c0dd684f6535930e02605a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Couples Busy Beaver halting-fuel dominance to B-bit-projected Stage3Isa user-mode and four-phase SocCore RTL execution, proving.",
+    "formal_envelope": "Whole-scope pure-kernel proof (assert_pure_kernel) of BitVec B reachability < 2^B, U-mode 4-phase SocCore.",
+    "proof_engine": "Transports Fintype.card (BitVec B) = 2^B pigeonhole orbit revisits across Equiv."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.BusyBeaverHardwareBridge.counterLoopSoc_tight_3bit_horizon"
+    ],
+    "audit_notes": "Pure-kernel verified (three standard Lean axioms via assert_pure_kernel, zero sorrys, scope=whole)."
+  },
+  "literature": {
+    "bib_keys": [
+      "NielsenChuang2010",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "NielsenChuang2010",
+        "ref": "Ch. 3.1 (Finite-state automata periodicity vs universal",
+        "role": "Theoretical distinction between bounded-memory periodic state spaces and unbounded halting functions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.AlgorithmicInfo.BusyBeaverHardwareBridge (P",
+        "role": "Bridges PhysProof BusyBeaver theory directly to Stage3Isa U-mode orbits and SocCore four-phase."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Factors Stage3Isa U-mode orbits through an explicit B-bit projection Stage3UmodeFactorsThrough and requires initial.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Combines Mathlib Fintype pigeonhole arguments with BitVec equivalences.",
+      "physlib_physlean": "No hardware ISA/RTL or computability watchdog bridges.",
+      "coq_rocq": "Kami verifies RISC-V RTL pipelines in Coq without.",
+      "isabelle_afp": "AFP formalizes ISA models and Turing machines separately.",
+      "other_lean": "Uniquely couples L6 computability metatheory in PhysProof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Deterministic synchronous Stage3Isa U-mode and four-phase SocCore RTL execution with fixed.",
+      "where_idealization_breaks": [
+        "External MMIO inputs, DMA writes, or asynchronous timer interrupts break."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B3",
+    "status": "verified",
+    "target_layer": "silicon",
+    "target_symbol": "PhysProofSoC.LandauerTile",
+    "rationale": "Verified proof-to-silicon chain into PhysProofSoC.LandauerTile recorded in SiliconScopeLedger / soc.json.",
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A deterministic processor whose user-mode observable factors through B state bits visits at most 2^B.",
+    "paper_vs_kernel_trap": "Paper models treat one instruction as one clock tick on a finite state set, whereas SocCore.",
+    "key_equation_ascii": "card(BitVec B) = 2^B => min_reach_step < 2^B (4 * 2^B RTL cycles); eventually BBFuelS",
+    "glossary_anchors": [
+      "physproof-soc",
+      "computability-bb-ck",
+      "pmp"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Active non-halted and non-trapped guard in RTL phase ad",
+      "formal_binder": "(hH : (st.arch.halted || st.arch.trapped) = false)",
+      "what_breaks_if_dropped": "When halted or trapped is true, rtlRun becomes a phase-preserving no-op.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.75,
+    "information_weight": 0.15,
+    "unification_role": "dyadic_bridge",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.BusyBeaverHardwareBridge.soc_umode_bitvec_horizon_and_watchdog_bound",
+    "informal_claim": "Any target predicate on a B-bit-factored Stage3Isa U-mode orbit reachable on 4-phase SocCore.",
+    "key_tactic_idioms": [
+      "Fintype pigeonhole cycle",
+      "Function.iterate conjuga",
+      "Four-phase SocState fetc"
+    ],
+    "anti_goodhart_lesson": "Proving an upper bound without a concrete tight witness risks loose.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": "silicon",
+    "soc_block": "landauer_tile",
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.BusyBeaverHardwareBridge.soc_umode_bitvec_horizon_and_watchdog_bound",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Couple the SocCore RTL cycle watchdog bound with LandauerTile cumulative bit-erasure."
+}

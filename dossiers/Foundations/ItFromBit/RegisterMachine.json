@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.RegisterMachine",
+  "fingerprints": {
+    "decl_sig_sha256": "023c5db1c4037217c15e468d808710d4a0410e48cb9464d841905fbf014ba47b",
+    "axiom_closure_sha256": "81657e02572e4cc2b5ba3b117b03dd405fea9e270a1dee0c62fd634d81ff744c",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines Minsky-style finite-register counter machines (RMInstruction, RegisterMachine, RMState), fuel-bounded execution (rmStep, rmRun).",
+    "formal_envelope": "Inductive RMInstruction syntax (inc, decBranch, halt), Fin numRegs -> Nat state vectors.",
+    "proof_engine": "Case analysis on fuel and rmStep establishes trace invariant projections."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero sorrys and zero custom axioms; consists solely of inductive/structural definitions."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bennett1973",
+      "LiVitanyi2019",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bennett1973",
+        "ref": "Sec. 2",
+        "role": "Minimalist register and tape models of discrete computation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "LiVitanyi2019",
+        "ref": "Ch. 1, Sec. 1.7",
+        "role": "Counter/register machine model of universal discrete computation"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Augments standard unbounded-Nat Minsky counter-machine operational definitions with an explicit step-indexed 8-bit.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Complements Mathlib.Computability.Partrec and TuringMachine with.",
+      "physlib_physlean": "No register-machine computation models.",
+      "coq_rocq": "Coq Library of Undecidability Problems.",
+      "isabelle_afp": "AFP Minsky_Machines formalizes register-machine undecidability.",
+      "other_lean": "Source IR compiled to Brainfuck."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact operational model for deterministic finite-register Minsky machines with fuel-bounded.",
+      "where_idealization_breaks": [
+        "Unbounded Nat registers require arbitrary memory growth, whereas single-byte."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Computational model: a register machine represents discrete state evolution over finitely many natural-number counters.",
+    "paper_vs_kernel_trap": "Classic Minsky universality assumes unbounded Nat counters, whereas single-cell UInt8 Brainfuck cells wrap modulo 256.",
+    "key_equation_ascii": "rmTraceSmall rm s (fuel + 1) -> rmStep rm s = some s' -> (forall i, s.regs i < 256) /",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "headline-scope-ledger",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "8-bit bounded register trace invariant (< 256)",
+      "formal_binder": "(hts : rmTraceSmall rm s (fuel + 1))",
+      "what_breaks_if_dropped": "If hts : rmTraceSmall rm s (fuel + 1) is dropped.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.05,
+    "computation_weight": 0.8,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "rmTraceSmall_tail",
+    "informal_claim": "If an execution trace from state s satisfies the 8-bit register bound.",
+    "key_tactic_idioms": [
+      "exact",
+      "cases",
+      "have",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Track register bit-width invariants (rmTraceSmall < 256) explicitly when compiling.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Implement unary or multi-cell radix-256 register allocation in Compiler.lean."
+}

@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.GUT.ElitzurInequality",
+  "fingerprints": {
+    "decl_sig_sha256": "d873d041881579227e206b25b6ad8081bb61becead5d4e2412792222e5fc20bb",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves a quantitative finite Gibbs Elitzur bound showing local gauge noninvariant expectations vanish uniformly.",
+    "formal_envelope": "Covers finite permutation and group actions on finite state spaces, Z2 link.",
+    "proof_engine": "Relabels finite Gibbs partition sums across gauge orbits and bounds."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ElitzurInequality.tiltedAction_not_gaugeInvariant"
+    ],
+    "audit_notes": "Pure kernel finite Gibbs measure formalization with zero sorry and zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Balaban1984",
+      "OsterwalderSeiler1978"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Balaban1984",
+        "ref": "Sec. 1-2 Lattice gauge transformations and local symmet",
+        "role": "Rigorous lattice gauge analysis lineage"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Lattice gauge invariance and gauge-invariant observable",
+        "role": "Constructive lattice gauge measure framework"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves an explicit finite-source exponential bound for Fintype group actions and Z2.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Finset Gibbs sums and MulAction.",
+      "physlib_physlean": "No lattice Elitzur bound in.",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-volume lattice Gibbs ensembles with finite local gauge symmetry group.",
+      "where_idealization_breaks": [
+        "Gauge-fixed actions explicitly break Sinv invariance"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Because a local gauge transformation flips only links incident to one vertex, its action.",
+    "paper_vs_kernel_trap": "Elitzur's 1975 paper integrates over continuous compact gauge groups after thermodynamic limits, whereas the kernel.",
+    "key_equation_ascii": "|<O>_J| <= M * (exp(|J| * B) - 1) -> 0 as J -> 0 (uniform in volume)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Gauge invariance of base action Sinv",
+      "formal_binder": "(hinv : ∀ (k : K) ω, Sinv (k • ω) = Sinv ω)",
+      "what_breaks_if_dropped": "Orbit relabeling fails to cancel numerator weights, allowing nonzero expectation.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ElitzurInequality.control_noninvariant_action",
+      "witness_module": "PhysProof.Physics.GUT.ElitzurInequality"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.15,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ElitzurInequality.elitzur_bound",
+    "informal_claim": "When finite group K preserves Sinv with B-bounded source shifts, any M-bounded.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "simp",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Includes explicit negative controls (noninvariant action, gauge-invariant observable, source polarization).",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend finite-sum orbit averaging to compact topological groups using Mathlib."
+}

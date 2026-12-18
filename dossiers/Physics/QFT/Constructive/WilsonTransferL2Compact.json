@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonTransferL2Compact",
+  "fingerprints": {
+    "decl_sig_sha256": "54879c33a9b0b9a3c2511c170db545c1866383ec5bbc4d1f4cac3193a8c0c9ea",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that the complex and real reflection-glued Wilson L2 transfer operators on the fixed.",
+    "formal_envelope": "Holds on the fixed 4^4 SU(N) half-torus, requiring nonnegative beta for complex.",
+    "proof_engine": "Identifies the bespoke Wilson integral operator with ContinuousKernelCompact.kernelOperator via continuous-map."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel proofs verified by seven AssertPureKernel gates with zero sorrys or custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Ann. Phys. 110 (1978), Sec. 3",
+        "role": "Finite-volume lattice transfer compactness prior to thermodynamic limits."
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. I-II, Compact integral operators",
+        "role": "Continuous kernels on compact probability spaces induce compact L2 operators."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Bridges the bespoke MemLp Wilson operator to ContinuousKernelCompact.kernelOperator over bundled continuous maps.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Defines IsCompactOperator and continuous map.",
+      "physlib_physlean": "No compact spectral theory for.",
+      "coq_rocq": "No compact integral-operator formalization for.",
+      "isabelle_afp": "Has compact operator theory without.",
+      "other_lean": "Unique to PhysProof constructive QFT."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite 4x4^3 periodic torus where HalfConfig is a compact finite.",
+      "where_idealization_breaks": [
+        "In infinite spatial volume, configuration space loses compactness."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Because the finite 4^4 lattice hosts finitely many compact SU(N) links, the continuous Boltzmann.",
+    "paper_vs_kernel_trap": "Textbooks deduce finite-lattice transfer compactness immediately, whereas Lean must prove almost-everywhere extensionality equating transfer.",
+    "key_equation_ascii": "transfer(nu, beta) = kernelOperator(halfMeasure, kernelCMComplex(nu, beta)) => IsComp",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonnegative coupling for unit norm bound",
+      "formal_binder": "(hβ : 0 ≤ β)",
+      "what_breaks_if_dropped": "While realKernelOperator stays compact for all real beta, dropping nonnegative beta.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.25,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.WilsonTransferL2.transfer_isCompactOperator",
+    "informal_claim": "For any SU(N) rank, reflection axis nu, and nonnegative coupling beta.",
+    "key_tactic_idioms": [
+      "rw",
+      "norm_num",
+      "exact",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Do not assert operator compactness by redefining transfer; prove extensional.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Clean the residual staged-file header tag and extend compactness equivalence."
+}

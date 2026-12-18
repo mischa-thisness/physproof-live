@@ -1,0 +1,135 @@
+{
+  "module": "PhysProof.Foundations.Awareness.Separation",
+  "fingerprints": {
+    "decl_sig_sha256": "bb87781d62d2d0c9945b3060566ff50d77eb1c4b4e5c5ab0632d08fa52a2ca2d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that DecoratedSystem.IsAware (at epsilon = 0.03) is independent of an uncoupled.",
+    "formal_envelope": "Product-record Bool orthogonality over DecoratedSystem (PhysicalAwareSystem paired with an unconstrained.",
+    "proof_engine": "Two-valued Bool witnesses on physproofSystem and conjunction rearrangement."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Awareness.isAware_does_not_imply_not_valence",
+      "PhysProof.Awareness.isAware_does_not_imply_valence"
+    ],
+    "audit_notes": "The four separation and factorization theorems pass assert_no_sorry and assert_pure_kernel."
+  },
+  "literature": {
+    "bib_keys": [
+      "LairdLebiereRosenbloom2017",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LairdLebiereRosenbloom2017",
+        "ref": "Operational architecture vs phenomenal valence",
+        "role": "Motivates keeping operational cognitive models agnostic on subjective valence"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Participatory Proof Sec. 6, separation and falsifiabili",
+        "role": "Proves valence underdetermination and (A1,A3)-(A2,A4) decomposition"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Models subjective valence solely as an unconstrained Bool tag.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "uses Mathlib classical real order.",
+      "physlib_physlean": "absent",
+      "coq_rocq": "absent",
+      "isabelle_afp": "absent",
+      "other_lean": "absent"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Logical factorization of IsAware into internal syntactic.",
+      "where_idealization_breaks": [
+        "Decidable instances over ℝ invoke Classical.choice."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Operational awareness splits logically into an internal formal audit pair (AlphabetizationClosure Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Two kernel traps apply: first, decidableThermodynamicGrounding and decidableEmpiricallyAnchored are noncomputable classical instances Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "IsAware S eps <-> (A1 S /\\ A3 S) /\\ (A2 S /\\ A4 S eps)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "classical-choice",
+      "decide"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Independent Bool valence field in DecoratedSystem",
+      "formal_binder": "(valence : Bool field on DecoratedSystem)",
+      "what_breaks_if_dropped": "If CarriesValence were defined as a predicate of D.sys.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Awareness.isAware_underdetermines_valence",
+      "witness_module": "PhysProof.Foundations.Awareness.Separation"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.35,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Awareness.isAware_iff_core_and_witnessed",
+    "informal_claim": "For every PhysicalAwareSystem S and tolerance epsilon, IsAware S epsilon.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp",
+      "intro",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Classical Decidable instances over real numbers hide noncomputable.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "DecoratedSystem",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Add computable Rat-valued Decidable instances for A2."
+}

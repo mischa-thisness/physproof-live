@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.CStarAlgebra.QuasiLocalSpinExt",
+  "fingerprints": {
+    "decl_sig_sha256": "385c835691da4ccd682d7e8c66105225a166422774c90f9dbfe9a27f6ec48f8a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Constructs the quasi-local spin C*-algebra via direct-limit completion and proves lifted finite-volume Gibbs states.",
+    "formal_envelope": "Covers decidable lattice types with finite nonempty decidable spin alphabets and lifted.",
+    "proof_engine": "Lifts matrix star-operations and operator norms across direct-limit quotients, proving."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel Apache-2.0 DeepMind PaperLib module with zero sorrys and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "BratteliRobinson1987",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BratteliRobinson1987",
+        "ref": "Vol. 2, Sec. 6.2.1",
+        "role": "Quasi-local C*-algebra construction for quantum lattice spin systems"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Analysis.CStarAlgebra.QuasiLocalSpinExt",
+        "role": "Direct Apache-2.0 Lean 4 inductive-limit spin C*-algebra construction"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Makes site and spin decidability plus Nonempty S explicit so dependent matrix.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Provides UHF and quasi-local matrix.",
+      "physlib_physlean": "PhysLean focuses on finite-dimensional kinematics.",
+      "coq_rocq": "No infinite-volume quasi-local quantum spin.",
+      "isabelle_afp": "Finite quantum tensor products exist.",
+      "other_lean": "Serves as the kinematical spin-lattice."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Kinematical operator-algebraic framework for discrete quantum spin lattices with finite.",
+      "where_idealization_breaks": [
+        "Unbounded bosonic lattice oscillators have infinite on-site dimension requiring."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Finite-patch spin matrix observables embed isometrically into a completed quasi-local C*-algebra supporting lifted finite-volume.",
+    "paper_vs_kernel_trap": "Paper proofs suppress identity-tensor padding, whereas Lean requires explicit subset inclusions across distinct dependent matrix.",
+    "key_equation_ascii": "Disjoint Lambda_1 Lambda_2 -> Commute (ofLocal Lambda_1 x) (ofLocal Lambda_2 y) /\\ ||",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finite on-site spin alphabet",
+      "formal_binder": "[Fintype S]",
+      "what_breaks_if_dropped": "Dropping Fintype S destroys finiteness of regional configuration types, breaking matrix.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.2,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "CStarAlgebra.LocalSpinAlgebra.commute_ofLocal",
+    "informal_claim": "Matrix observables supported on disjoint finite lattice regions commute when embedded.",
+    "key_tactic_idioms": [
+      "rw",
+      "exact",
+      "simp",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Proves exact isometric norm preservation across subset inclusions rather.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Equip QuasiLocalSpinExt with finite-range lattice potentials to construct global C*-automophism."
+}

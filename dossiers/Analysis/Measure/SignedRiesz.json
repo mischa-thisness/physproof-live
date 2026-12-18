@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Analysis.Measure.SignedRiesz",
+  "fingerprints": {
+    "decl_sig_sha256": "2851b8ea0c209e2c5e0ba34ff0c2ebd855faf8723c4dc85919cee18662d5c84d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs the Riesz-Kantorovich functional decomposition on C(K, R) and proves unique signed Riesz-Markov-Kakutani measure representation.",
+    "formal_envelope": "Covers continuous linear functionals on C(K, R) for compact Hausdorff locally compact Borel spaces.",
+    "proof_engine": "Defines constrained cone suprema, proves Riesz lattice additivity, and extends by lattice."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "CC0-1.0 pure Mathlib measure analysis module with zero sorrys and zero custom axioms, verified."
+  },
+  "literature": {
+    "bib_keys": [
+      "Conway1990",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Conway1990",
+        "ref": "Ch. III & App. C",
+        "role": "Riesz-Kantorovich Jordan decomposition of bounded functionals on C(K)"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "SignedRiesz",
+        "role": "Lean 4 continuous-linear positive and negative part operators on C(K, R)"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Carries explicit pointwise nonnegativity witnesses on cone suprema and assumes LocallyCompactSpace K plus PseudoMetrizableSpace.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Closes the Jordan functional decomposition.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "Positive Riesz representation in MathComp-Analysis.",
+      "isabelle_afp": "Primarily positive Radon functional formalizations.",
+      "other_lean": "Standalone Mathlib-ready continuous linear Jordan."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Operator-norm-bounded real continuous linear functionals on C(K, R).",
+      "where_idealization_breaks": [
+        "Unbounded algebraic functionals lack finite operator-norm bounds on [0, f], causing."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Like splitting a signed charge density into positive and negative charges, any bounded linear observable functional.",
+    "paper_vs_kernel_trap": "Real sSup defaults to zero on empty or unbounded sets, forcing explicit bddPosPartSet_nonempty and bddPosPartSet_bddAbove witnesses everywhere.",
+    "key_equation_ascii": "phi(f) = phi^+(f) - phi^-(f), with phi^+(f) = sup { phi(g) : 0 <= g <= f } for f >= 0",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4",
+      "noncomputable"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonnegativity on the cone stage",
+      "formal_binder": "(hf : ∀ x, 0 ≤ f x)",
+      "what_breaks_if_dropped": "Any negative value of f makes bddPosPartSet empty, breaking bddPosPartSet_nonempty and collapsing.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.25,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.SignedRiesz.bddPosPart_add",
+    "informal_claim": "For any continuous linear functional phi on C(K, R), the positive-part functional bddPosPart.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Subadditivity requires Riesz lattice splitting of 0 <= h <= f +.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Pair bddPosPartExtCLM and bddNegPartExtCLM with Mathlib positive Riesz representation to construct signed."
+}

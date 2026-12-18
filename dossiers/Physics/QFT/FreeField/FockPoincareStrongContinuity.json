@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FockPoincareStrongContinuity",
+  "fingerprints": {
+    "decl_sig_sha256": "d4b2d339b4f755230cc0c0737f0165dadfe9e7916b5aad8911f9f2139d91dea3",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves strong orbit continuity of the second-quantized SL(2,C) Poincare cover and restricted Lorentz actions on massive.",
+    "formal_envelope": "Covers strictly positive scalar mass on completed scalar Fock space with Euclidean translation, matrix-subtype.",
+    "proof_engine": "Establishes local finiteness and inner regularity of the mass-shell measure for L2."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel proof with zero sorrys or custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Haag1996"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sec. X.7",
+        "role": "Strong continuity of second-quantized Poincare and translation groups"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. I.3-II.1",
+        "role": "Wightman strong-continuity axiom for relativistic Poincare representations"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Discharges local finiteness and compact inner regularity of the positive-mass hyperboloid measure via Mathlib.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides InnerRegularCompactLTTop and Lp compact-support.",
+      "physlib_physlean": "Covers algebraic Lorentz group structures.",
+      "coq_rocq": "No proof of strong continuity.",
+      "isabelle_afp": "Lacks strongly continuous Wigner-Fock Poincare.",
+      "other_lean": "First Lean 4 proof discharging."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact topological representation theorem for free massive scalar fields in four-dimensional Minkowski.",
+      "where_idealization_breaks": [
+        "Uniform operator-norm continuity fails because high-momentum phases oscillate arbitrarily fast."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Infinitesimal spacetime translations or relativistic boosts deform any massive free-boson multiparticle state vector continuously in Fock.",
+    "paper_vs_kernel_trap": "Composing momentum-phase translations with Lorentz shell pullbacks requires inner regularity of the mass-shell measure plus joint Lipschitz.",
+    "key_equation_ascii": "lim_{g -> g0} ||U(g) x - U(g0) x||_Fock = 0  for all x in ScalarFockSpace",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly positive scalar mass",
+      "formal_binder": "(hm : 0 < m)",
+      "what_breaks_if_dropped": "At zero mass, the relativistic energy loses smoothness at zero momentum.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "continuous_poincare",
+    "informal_claim": "For every vector in completed positive-mass scalar Fock space, the orbit map.",
+    "key_tactic_idioms": [
+      "exact",
+      "have",
+      "intro",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Pairs vacuum orbit continuity with a moved compact-support wavepacket witness so strong.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Apply Stone theorem to strongly continuous one-parameter Poincare subgroups to extract self-adjoint."
+}

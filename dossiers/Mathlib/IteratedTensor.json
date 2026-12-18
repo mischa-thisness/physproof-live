@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Mathlib.IteratedTensor",
+  "fingerprints": {
+    "decl_sig_sha256": "66409036c712be1c494066582cb4a7f6a31ea3d4de870dc5acfc974a23e8edd5",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure pre-Hilbert algebra module constructing n-fold iterated tensor powers, proving factorized inner products, Gram permanent.",
+    "formal_envelope": "Defines IterTensor over RCLike inner-product spaces, proves elementary, symmetric, and antisymmetric overlap formulas, Gram.",
+    "proof_engine": "Universe-lifted inductive bundling over binary tensor inner products and symmetric-group permutation sums."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Kernel-pure CC0-1.0 linear-algebra development over RCLike inner-product spaces with zero sorrys and zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Bhatia1997"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Multiparticle tensor preliminaries",
+        "role": "Bosonic permanent and fermionic Slater-determinant inner products"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Bhatia1997",
+        "ref": "Ch. I",
+        "role": "Positivity of symmetric permanent and antisymmetric determinant Gram forms"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Bundles NormedAddCommGroup and InnerProductSpace inside a private structure TensorWithIPS, recursing over binary tensor products.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 has binary tensor inner.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "Finite-dimensional matrix determinants and permanents.",
+      "isabelle_afp": "Binary Hilbert tensor products exist.",
+      "other_lean": "Core pre-Hilbert Fock algebra foundation."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact algebraic identities for any inner product space over R or C.",
+      "where_idealization_breaks": [
+        "Algebraic tensor power is not metrically complete when dim h."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Algebraically underpins multiparticle Fock sectors: symmetrized tensor sums yield permanent overlaps, while antisymmetrized sums yield determinant.",
+    "paper_vs_kernel_trap": "Mathlib equips binary TensorProduct rather than PiTensorProduct with InnerProductSpace, so recursive n-fold synthesis requires bundling group.",
+    "key_equation_ascii": "<elemTensor f, elemTensor g> = prod_{i < n} <f i, g i>",
+    "glossary_anchors": [
+      "mathlib4",
+      "elaboration",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Distinct slot indices in Pauli exclusion lemma",
+      "formal_binder": "(hij : i ≠ j)",
+      "what_breaks_if_dropped": "Without index distinctness hij in antiTensor_eq_zero_of_eq, f i = f i holds trivially.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.2,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "TensorWithIPS",
+    "informal_claim": "Bundling group and inner-product structures in TensorWithIPS equips iterated RCLike tensor powers with factorized.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Derive Gram permanent and determinant positivity from genuine inner-product norms ||sum c_i.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Upstream an InnerProductSpace instance directly on Mathlib PiTensorProduct to eliminate the binary."
+}

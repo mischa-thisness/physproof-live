@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lorentzian.WickMetric",
+  "fingerprints": {
+    "decl_sig_sha256": "102826002eb4cd35bd378459bb45c81d38cd493c02bf8f48977a343e6443e9df",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Formalizes Lorentzian gradients, smooth, steep, and h-steep temporal.",
+    "formal_envelope": "Establishes IsTemporalFunction.grad_timelike.",
+    "proof_engine": "Pure-kernel Apache-2.0 TauCeti/PaperLib."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel Apache-2.0 TauCeti/PaperLib."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. I (Causal ordering",
+        "role": "Relativistic causality backdrop requiring strictly."
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Geometry.Lorentzian.WickMetric (Temporal funct",
+        "role": "Direct Apache-2.0 Lean 4 source for lorentzGrad, IsTemporalFunction, IsSteepTemporalFunction, IsHSteepTemporalFunction, Wick norm."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Separates IsTemporalFunction (sufficient for wickMetric.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Extends Mathlib smooth manifolds and.",
+      "physlib_physlean": "Not present in PhysLean.",
+      "coq_rocq": "No Lorentzian temporal functions, h-steepness.",
+      "isabelle_afp": "No smooth-manifold temporal functions or.",
+      "other_lean": "Core TauCeti / DeepMind PaperLib."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Smooth finite-dimensional Lorentzian manifolds.",
+      "where_idealization_breaks": [
+        "Spacetimes containing closed causal curves (such."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Because its negated gradient lies strictly inside the future light cone Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "In signature (n, 1), IsTemporalFunction requires -lorentzGrad (not +lorentzGrad) to be Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "g(grad_g(tau), grad_g(tau)) < 0,   g_Wick(u, v) =",
+    "glossary_anchors": [
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Everywhere strictly timelike gradient",
+      "formal_binder": "(hτ : IsTemporalFunction τ_or τ) requiring g(",
+      "what_breaks_if_dropped": "Dropping future-timelikeness of -lorentzGrad breaks.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.15,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "TauCeti.Manifold.IsTemporalFunction.mvfderiv_pos_of_isFutureCausalVector",
+    "informal_claim": "On a smooth finite-dimensional time-oriented Lorentzian.",
+    "key_tactic_idioms": [
+      "Musical-isomorphis",
+      "Reverse Lorentzian"
+    ],
+    "anti_goodhart_lesson": "Do not confuse this geometric Wick metric.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Combine h-steep temporal functions and complete."
+}

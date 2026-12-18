@@ -1,0 +1,190 @@
+{
+  "module": "PhysProof.Physics.Quantum.CoulombDiracQuantization",
+  "fingerprints": {
+    "decl_sig_sha256": "bbee2d6a39ec18d57f9c4281289735ed390f0c5951c588360da3705ac4659970",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "d40ce806b5d7864af95f7d9b81eea6d5ea07bc3c1a3c667562dca600a317485c"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "This module derives the Sommerfeld-Dirac relativistic energy formula.",
+    "formal_envelope": "The formalization covers algebraic polynomial quantization.",
+    "proof_engine": "Extracts top-degree and degree-zero polynomial."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel verified (0 sorry, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "GlimmJaffe1987",
+      "PhysProof2026",
+      "CODATA2022"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "Relativistic and atomi",
+        "role": "Quantum bound-state differential-equation quantization."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Physics.Quantum.CoulombDiracQuantization",
+        "role": "Direct Lean 4 derivation of Dirac-Coulomb energy from RadialPolynomialSystem"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Rather than proving series termination from L2.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides Polynomial derivative and Real.sqrt.",
+      "physlib_physlean": "Lorentz/Dirac spinor algebra exists; lacks.",
+      "coq_rocq": "No Dirac-Coulomb radial quantization proof.",
+      "isabelle_afp": "No relativistic hydrogen Sommerfeld-Dirac spectrum.",
+      "other_lean": "Upstream foundation for Hydrogen2026Test and."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Dimensionless relativistic Dirac-Coulomb.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test",
+        "validation_theorem": "PhysProof.hydrogen_dirac_first_transition_fittable",
+        "theory_decl": "PhysProof.CoulombDirac.energy",
+        "measurement_decl": "PhysProof.hydrogen_1s_2s",
+        "citation_key": "doi:10.1103/physrevlett.110.230801"
+      },
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test",
+        "validation_theorem": "PhysProof.hydrogen2026_excludes_radial_model",
+        "theory_decl": "PhysProof.CoulombDirac.RegularPolynomialLevel.energy_eq",
+        "measurement_decl": "PhysProof.hydrogen_1s_2s",
+        "citation_key": "doi:10.1103/physrevlett.110.230801"
+      },
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test",
+        "validation_theorem": "PhysProof.hydrogen2026_excludes_radial_model",
+        "theory_decl": "PhysProof.CoulombDirac.RegularPolynomialLevel.energy_eq",
+        "measurement_decl": "PhysProof.hydrogen_2s_6p_2026",
+        "citation_key": "doi:10.1038/s41586-026-10124-3"
+      },
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.HydrogenRecoilTest",
+        "validation_theorem": "PhysProof.hydrogen_finite_mass_certificate",
+        "theory_decl": "PhysProof.CoulombDirac.RegularPolynomialLevel",
+        "measurement_decl": "PhysProof.hydrogen_1s_2s",
+        "citation_key": "doi:10.1103/physrevlett.110.230801"
+      },
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.HydrogenRecoilTest",
+        "validation_theorem": "PhysProof.hydrogen_finite_mass_certificate",
+        "theory_decl": "PhysProof.CoulombDirac.RegularPolynomialLevel",
+        "measurement_decl": "PhysProof.hydrogen_2s_6p_2026",
+        "citation_key": "doi:10.1038/s41586-026-10124-3"
+      },
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test",
+        "validation_theorem": "PhysProof.hydrogen2026_excludes_dirac_scale",
+        "theory_decl": "PhysProof.CoulombDirac.energy",
+        "measurement_decl": "PhysProof.hydrogen_1s_2s",
+        "citation_key": "doi:10.1103/physrevlett.110.230801"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "Hydrogen 1S-2S transition (Matveev 2013)",
+        "bib_key": "CODATA2022",
+        "citation_key": "doi:10.1103/physrevlett.110.230801",
+        "year": 2013,
+        "method_apparatus": "Matveev et al., Phys. Rev. Lett. 110, 230801 (2013)",
+        "measured_value": "2466061413187018",
+        "error_budget": {
+          "stat_1sigma": "combined_only (11)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Stationary infinite-mass point-nucleus Dirac.",
+      "where_idealization_breaks": [
+        "2S_1/2 - 2P_1/2 Lamb shift (~1.058 GHz."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "For a relativistic electron in a Coulomb field, terminating radial polynomial wavefunctions Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Theorem energy_neg_k proves energy depends only on kappa squared, so pure Dirac theory Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "E(a,N,k) = (N + sqrt(k^2 - a^2)) / sqrt((N + sqrt",
+    "glossary_anchors": [
+      "empirical-omnibus"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonzero leading radial polynomial coefficient",
+      "formal_binder": "(hlead : p.coeff N ≠ 0)",
+      "what_breaks_if_dropped": "Without p.coeff N != 0, the trivial pair p.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.2,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (rest-mass-normalized energy E / m_e c^2",
+    "codata_or_pdg_anchor": "CODATA 2022 alpha^-1 = 137.035999177(21); H",
+    "characteristic_lab_scale": "Hydrogen gross transitions (~0.73-2.47 PHz)",
+    "breakdown_scale": "~1 GHz Lamb shift (lifts j-degeneracy)",
+    "falsification_protocol": {
+      "observable_inequality": "energy a N (-k) = energy a N k and E(a,N,k) =",
+      "apparatus_class": "Frequency-comb UV/optical hydrogen laser",
+      "refuting_outcome": "Sub-kHz 1S-2S and 2S-6P measurements refuting",
+      "executable_check_ref": "PhysProof.hydrogen_dirac_first_transition_fittable"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CoulombDirac.polynomial_energy",
+    "informal_claim": "Any degree-N RadialPolynomialSystem solution.",
+    "key_tactic_idioms": [
+      "have",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Linear homogeneous eigenvalue systems always admit.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove that square-integrability of formal."
+}

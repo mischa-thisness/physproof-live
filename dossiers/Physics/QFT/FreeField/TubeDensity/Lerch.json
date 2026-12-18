@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.TubeDensity.Lerch",
+  "fingerprints": {
+    "decl_sig_sha256": "1d852af5ad04e6ebbb474856d966f1870bb6440c1e035c17682e93b39a079655",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves a radial Titchmarsh-Lerch theorem on Euclidean space E3 forcing ball integrals below.",
+    "formal_envelope": "For continuous Gaussian-integrable functions on E3 with decay rate D squared, every.",
+    "proof_engine": "Approximates radial ball indicators using Phragmen-Lerch alternating exponential series."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified pure-kernel radial Titchmarsh-Lerch real-analysis module on E3 with seven declarations, zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "BisognanoWichmann1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Ch. IX",
+        "role": "Laplace-transform asymptotic decay and Titchmarsh-Lerch support theorems."
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Ch. IX.1",
+        "role": "Real-variable exponential-series step-kernel method for rapid Laplace-transform decay."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Adapts the classic 1D Phragmen-Mikusinski-Lerch exponential-series proof directly to radial Gaussian weights.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Builds on Mathlib HasSum and.",
+      "physlib_physlean": "absent",
+      "coq_rocq": "absent",
+      "isabelle_afp": "absent",
+      "other_lean": "absent"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Continuous functions on R^3 with Gaussian-integrable tails and O(exp(-l *.",
+      "where_idealization_breaks": [
+        "Critical boundary radius R = D without interior margin."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "When centered Gaussian spatial averages of a continuous profile decay faster than threshold D.",
+    "paper_vs_kernel_trap": "Radial Gaussian decay constrains only origin-centered ball integrals rather than forcing non-radial functions on E3.",
+    "key_equation_ascii": "(|int exp(-l*||x||^2) g(x) dx| <= K*exp(-l*D^2) for l>=l0) & 0<=R<D => int_{||x||<=R}",
+    "glossary_anchors": [
+      "mathlib4",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Gaussian-weighted Bochner integrability",
+      "formal_binder": "(hint : ∀ l : ℝ, 0 < l → Integrable (fun x => Real.exp ",
+      "what_breaks_if_dropped": "In Mathlib, Bochner integrals of non-integrable functions evaluate to zero.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.25,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "closedBall_integral_eq_zero_of_gaussian_decay",
+    "informal_claim": "Continuous Gaussian-integrable functions on E3 with rate D squared Gaussian decay integrate.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "Guard against Mathlib Bochner junk-zero integrals: always require explicit Integrable.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extract a dimension-independent radial Lerch theorem over general finite-dimensional inner-product."
+}

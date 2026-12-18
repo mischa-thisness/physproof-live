@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Foundations.Complexity.CookLevin.CSPWriter",
+  "fingerprints": {
+    "decl_sig_sha256": "cacd1281aa0643541a728474c842c182a6ca84eaeaecdcd18aff1445ba66d6d6",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Synthesizes a finite-alphabet polynomial-time TM2 CNF printer for fixed-width local Boolean CSP verifier families.",
+    "formal_envelope": "Defines NumberedCSP and CSPWriter.Family over BoundedExpr witnesses, proving formula_eq, satisfiable_iff, computation (TM2ComputableInPolyTime).",
+    "proof_engine": "Combines BoundedExpr filtered-list counting, OutDef flatMap composition, and CNFExpansion semantic."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical reduction module with zero physical dynamics, zero sorrys, and zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Cook1971",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Cook1971",
+        "ref": "Thm. 1",
+        "role": "Polynomial-time reduction from local computation-tableau constraints to CNF-SAT"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CookLevin.CSPWriter",
+        "role": "Verified polynomial-time CNF writer for parameterized NumberedCSP families"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Factors Cook-Levin CNF emission through a reusable NumberedCSP and CSPWriter.Family interface equipped.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Produces Mathlib Turing.TM2ComputableInPolyTime; CSP-to-SAT machine.",
+      "physlib_physlean": "No constraint-satisfaction or NP-completeness formalization.",
+      "coq_rocq": "Comparable local-constraint to SAT reduction.",
+      "isabelle_afp": "AFP Cook_Levin encodes tableau windows.",
+      "other_lean": "Central reduction engine turning NPTableau."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact equisatisfiability and polynomial-time TM2 execution for any fixed-width NumberedCSP.",
+      "where_idealization_breaks": [
+        "Runtime polynomial constant scales with 2^k per event."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "For each local constraint event, the writer scans all 2^k bit patterns, first summing.",
+    "paper_vs_kernel_trap": "Prefix-free CNFSerialization.encode headers require knowing the total clause count before streaming any clause bits, forcing.",
+    "key_equation_ascii": "(F.formula x).Satisfiable <-> (F.verifier x).constraints.Satisfiable  /\\  TM2Computab",
+    "glossary_anchors": [
+      "mathlib4",
+      "constructivity",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "BoundedExpr definability of pattern-filter predicates",
+      "formal_binder": "(hb : ∀ v, FDef (b v))",
+      "what_breaks_if_dropped": "Without FDef definability (hb : forall v, FDef (b v)).",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.7,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CookLevin.CSPWriter.Family.satisfiable_iff",
+    "informal_claim": "Define NumberedCSP for fixed-width local Boolean constraint systems and compile BoundedExpr-definable CSPWriter.Family.",
+    "key_tactic_idioms": [
+      "simp",
+      "congr",
+      "intro",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Separating the TM2 printer from the semantic compiler risks drift.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "NumberedCSP",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Instantiate CSPWriter.Family directly on booleanized NPTableau constraints to complete."
+}

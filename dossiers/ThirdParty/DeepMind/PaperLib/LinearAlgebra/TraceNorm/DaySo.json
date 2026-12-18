@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.LinearAlgebra.TraceNorm.DaySo",
+  "fingerprints": {
+    "decl_sig_sha256": "3183b5dd620077c826bae5ba5f0cbb5618fe17c4b68fa0f4f316d917577f15a8",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure matrix analysis module formalizing the nuclear norm, positive semidefinite zero-diagonal rigidity.",
+    "formal_envelope": "For Fintype matrices over RCLike scalars, proves nuclear-norm additivity holds.",
+    "proof_engine": "TauCeti Ky Fan singular-value sums paired with polar."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Vendored Apache-2.0 PaperLib port renaming traceNorm to nuclearNorm, proved."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bhatia1997",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bhatia1997",
+        "ref": "Ch. IV, Unitarily Invariant Norms",
+        "role": "Establishes trace/nuclear norm, Ky Fan singular-value sums, and polar decomposition."
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib TraceNorm.DaySo",
+        "role": "Direct Lean 4 formalization of PSD zero-diagonal rigidity and Day-So nuclear-norm additivity."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Defines Matrix.nuclearNorm on Fintype matrices over RCLike via Matrix.toEuclideanLin.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Mathlib lacks matrix nuclear norm.",
+      "physlib_physlean": "Not formalized in PhysLean.",
+      "coq_rocq": "FVQKD formalizes trace norm for.",
+      "isabelle_afp": "AFP matrix libraries lack nuclear-norm.",
+      "other_lean": "Bridges Mathlib Matrix.PosSemidef with TauCeti."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite-dimensional matrix identities and inequalities over real.",
+      "where_idealization_breaks": [
+        "Infinite-dimensional trace-class operators require compact singular-value series."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In finite-dimensional operator analysis, nuclear-norm triangle equality saturates exactly when one shared Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Textbooks identify matrices with operators directly, whereas Lean routes through Matrix.toEuclideanLin and reindexes Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "nuclearNorm(A+B) = nuclearNorm A + nuclearNorm B <-> exists unitary U, PSD P Q, A = U",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "noncomputable"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive-semidefiniteness in zero-diagonal row and colu",
+      "formal_binder": "(hA : A.PosSemidef)",
+      "what_breaks_if_dropped": "Without A.PosSemidef, indefinite Hermitian matrices like Pauli X have.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.3,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "Matrix.nuclearNorm_add_eq_iff_exists_unitary_posSemidef",
+    "informal_claim": "Two square RCLike matrices satisfy nuclear-norm additivity if and only.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Bidirectional equivalence forces constructing the joint unitary polar.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Apply nuclear-norm additivity rigidity to Helstrom state-discrimination saturation."
+}

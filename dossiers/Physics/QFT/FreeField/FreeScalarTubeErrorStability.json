@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorStability",
+  "fingerprints": {
+    "decl_sig_sha256": "bca1b773e31b1017d1354131f15d690f7c30bb9adaed2d6dfbcaef3b4d47ea1f",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves joint 1-Lipschitz continuity, budget antitonicity, and positive error-floor persistence under perturbations for norm-budgeted.",
+    "formal_envelope": "Bounded target operators on massive free-scalar Fock space evaluated across nonnegative norm.",
+    "proof_engine": "Combines Hilbert triangle inequalities on vacuum images with radial rescaling."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.FreeScalarTubeErrorStability.zero_budget_stability_sharp"
+    ],
+    "audit_notes": "Pure-kernel CC0-1.0 stability module with zero sorrys and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Ch. II",
+        "role": "Metric non-expansiveness of distance functions on Hilbert spaces"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "QFT.FreeField",
+        "role": "Joint target-and-budget Lipschitz stability and asymptotic positive-floor persistence for tube approximation"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Adds explicit radial operator-rescaling to prove 1-Lipschitz continuity in the norm budget.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has 1-Lipschitz Metric.infDist in the.",
+      "physlib_physlean": "No operator-norm-budgeted AQFT approximation stability.",
+      "coq_rocq": "No joint target-budget Lipschitz bounds.",
+      "isabelle_afp": "Has metric distance Lipschitz lemmas.",
+      "other_lean": "Provides quantitative perturbation robustness for."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for all bounded operators on massive free-scalar Fock space.",
+      "where_idealization_breaks": [
+        "Negative budgets where feasible operator balls become empty"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Perturbing either the target vacuum state or the local norm budget changes the best.",
+    "paper_vs_kernel_trap": "Target Lipschitz bounds use triangle inequalities, whereas budget sensitivity requires isolating zero budgets before radially.",
+    "key_equation_ascii": "|bestError(D, K, n) - bestError(E, L, n)| <= ||(D - E)(Omega)|| + |K - L|",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "linarith"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Perturbation strictly smaller than error floor",
+      "formal_binder": "(hsmall : δ < a)",
+      "what_breaks_if_dropped": "When perturbation delta reaches or exceeds floor a, strict positivity fails.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.FreeScalarTubeErrorStability.zero_budget_stability_sharp",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorStability"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.15,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FreeScalarTubeErrorStability.abs_bestError_sub_le_target_budget",
+    "informal_claim": "The absolute change in best finite-tube vacuum error is bounded.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "linarith",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Includes zero_budget_stability_sharp achieving equality 1 = 1 so the Lipschitz.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Feed asymptotic budget-sequence floor persistence into finite-tube incompatibility theorems."
+}

@@ -1,0 +1,129 @@
+{
+  "module": "PhysProof.Foundations.Complexity.CookLevin.EnvelopeRoundTrip",
+  "fingerprints": {
+    "decl_sig_sha256": "f1430c7fd20c9a82eb575100d6f938c750fcba9767cca9949fa42e89090cd12a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Composes certificate envelope padding and total frame decoding into a verified finite-alphabet polynomial-time TM2.",
+    "formal_envelope": "Constructs computableInPolyTime via Complexity.tm2PolyTimeComp and CertificatePadding.decode_pad, restricts stack alphabets in finiteComputation.",
+    "proof_engine": "Chains PaddingMachine and FrameDecoderMachine via FiniteComposition and restricts reachable work."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical TM2 composition audit with zero physical dynamics, zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "Cook1971",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Cook1971",
+        "ref": "Thm. 1",
+        "role": "Polynomial-time certificate framing and extraction on Turing machines"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CookLevin.EnvelopeRoundTrip",
+        "role": "Operational TM2 composition of PaddingMachine and FrameDecoderMachine"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Upgrades the data-level CertificatePadding.decode_pad identity into an actual composed polynomial-time TM2 machine.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib Turing.TM2ComputableInPolyTime; end-to-end envelope.",
+      "physlib_physlean": "No Turing-machine composition checks.",
+      "coq_rocq": "Coq Undecidability composes multi-tape encoders.",
+      "isabelle_afp": "AFP Cook_Levin composes tape padding.",
+      "other_lean": "Integration canary coupling PaddingMachine, FrameDecoderMachine."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact polynomial-time TM2 operational composition over all natural-number bounds.",
+      "where_idealization_breaks": [
+        "Materializing intermediate padded envelopes on unbounded stacks ignores physical."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Given an encoded pair (bound, certificate), PaddingMachine writes the unary-framed envelope onto the shared.",
+    "paper_vs_kernel_trap": "Data-level decode_pad inversion does not by itself verify that two separate TM2 machines agree.",
+    "key_equation_ascii": "TM2ComputableInPolyTime PaddingMachine.inputBits FrameDecoderMachine.outputBits (fun ",
+    "glossary_anchors": [
+      "gate0-anti-goodhart",
+      "mathlib4",
+      "constructivity"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Explicit unary bound paired with certificate bitstring",
+      "formal_binder": "(p : ℕ × List Bool)",
+      "what_breaks_if_dropped": "Without the Nat bound component in (p : Nat x List.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.75,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CookLevin.Machines.EnvelopeRoundTrip.finiteAlphabet",
+    "informal_claim": "Compose PaddingMachine.computableInPolyTime and FrameDecoderMachine.computableInPolyTime via tm2PolyTimeComp and decode_pad into computableInPolyTime computing fun.",
+    "key_tactic_idioms": [
+      "have"
+    ],
+    "anti_goodhart_lesson": "Proving a data-level round-trip theorem does not verify that two.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "computableInPolyTime",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Compose MarkerParserMachine with FrameDecoderMachine to obtain an end-to-end unframed witness-extraction."
+}

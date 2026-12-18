@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Targets.TheoryCerts.Contract",
+  "fingerprints": {
+    "decl_sig_sha256": "d6a76c8dabc03667215b422175fc393a25a285ebb1387708575eb38d6d7d2310",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines an Init-only zero-Mathlib scaled-integer TheoryCert contract.",
+    "formal_envelope": "Proves four Boolean conjunction projections.",
+    "proof_engine": "Pure CIC_0 integer polynomial evaluation, Boolean."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Init-only zero-Mathlib CIC_0 contract verified."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysLean2024",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysLean2024",
+        "ref": "Sec. 3, Standard Model",
+        "role": "Establishes algebraic chiral fermion."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Targets.TheoryCerts.Contract",
+        "role": "wait"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts WeylFermionSpec irreps to SU(3) singlets.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Zero-Mathlib CIC_0 integer implementation exportable.",
+      "physlib_physlean": "PhysLean formalizes SM/U(1) hypercharge anomaly.",
+      "coq_rocq": "No chiral gauge anomaly or.",
+      "isabelle_afp": "No Standard Model anomaly-cancellation or.",
+      "other_lean": "Complements Krippendorf-Tooby-Smith SU(5) and PhysLean."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact scaled-integer chiral gauge anomaly.",
+      "where_idealization_breaks": [
+        "Omits global Witten SU(2) parity anomalies."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A candidate chiral gauge extension is screened by requiring all triangle-diagram gauge Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Rather than formalizing 4D chiral path integrals, Lie-algebra representation theory Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "checkContract spec = true -> checkAnomalies /\\ ch",
+    "glossary_anchors": [
+      "cic0"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Cancellation of chiral SU(3), SU(2), U(1)",
+      "formal_binder": "checkAnomalies spec.fermions = true",
+      "what_breaks_if_dropped": "Appending an uncompensated chiral color-triplet.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.TheoryCerts.chiralColorTriplet_anomaly_rejected",
+      "witness_module": "PhysProof.Targets.TheoryCerts.Contract"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.5,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.TheoryCerts.checkContract_implies_anomalies",
+    "informal_claim": "For any TheoryCertContract record c, if the composite.",
+    "key_tactic_idioms": [
+      "positivity",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Require every VerifiedTheoryBundle to refute.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add mod-2 Witten SU(2) global doublet-parity."
+}

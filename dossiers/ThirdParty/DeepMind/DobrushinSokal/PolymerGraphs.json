@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.DobrushinSokal.PolymerGraphs",
+  "fingerprints": {
+    "decl_sig_sha256": "176e9680239ab912ae3d1baaa479026d42493da2b6b0a26021d2750d802fb7e7",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2606.29404 (Neumann) (see PhysProof/ThirdParty/DeepMind/DobrushinSokal/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Proves subset polymer potentials are simple, reduce Boltzmann and Ursell sums to overlap graphs.",
+    "formal_envelope": "Quantifies over arbitrary site types X, finitely supported configurations of nonempty finite.",
+    "proof_engine": "Reduces hypergraph cluster sums to pairwise overlap graphs and proves."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified in pure Lean 4 kernel using classical decidability, with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "Fredenhagen1985Clustering",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Fredenhagen1985Clustering",
+        "ref": "Sec. 1",
+        "role": "Connected-cluster Ursell structure"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "arxiv:2606.29404",
+        "role": "Polymer overlap graphs and Ursell alternating-sign theorem"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Establishes connected subgraph alternating sign nonnegativity via classical edge deletion and contraction.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Uses SimpleGraph connectedness; edge-contraction Ursell.",
+      "physlib_physlean": "Not in PhysLean.",
+      "coq_rocq": "Tutte chromatic deletion-contraction exists, not.",
+      "isabelle_afp": "Graph theory exists without polymer.",
+      "other_lean": "Vendored DeepMind formal-papers (Apache-2.0)."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact combinatorial identities for hard-core pairwise-exclusion polymer potentials on arbitrary.",
+      "where_idealization_breaks": [
+        "Soft-core partial-repulsion polymers where Mayer bonds lie strictly inside."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Hard-core subset polymers interact purely through pairwise site exclusion, assigning zero Boltzmann weight whenever.",
+    "paper_vs_kernel_trap": "Paper proofs merge contracted endpoints in place, whereas Lean shifts vertex types to Option subtypes.",
+    "key_equation_ascii": "(-1)^(|J|-1) * phi_poly(P_J) = |phi_poly(P_J)| >= 0",
+    "glossary_anchors": [
+      "mathlib4",
+      "classical-choice"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Non-pair cardinality guard on vanishing polymer potenti",
+      "formal_binder": "(hn : configCard n ≠ 2)",
+      "what_breaks_if_dropped": "When configuration cardinality equals two, overlapping or repeated polymer pairs assign.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.45,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "Papers.arxiv_2606_29404.alternating_clusterUrsellTuple_polymerPotential_eq_norm",
+    "informal_claim": "For any nonempty finite tuple of subset polymers, the alternating sign times.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Treating edge contraction on SimpleGraph without tracking vertex-type cardinality shifts.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Link alternating_connectedGraphs_subgraphs_nonneg to chromatic-polynomial and reliability-polynomial Tutte invariants in Mathlib."
+}

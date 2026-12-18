@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Foundations.Complexity.CookLevin.EmbeddingChecks",
+  "fingerprints": {
+    "decl_sig_sha256": "10a489c8a1bae8d17ea473ffc767ca2f0f6ecdea3c9214ec7948cef7cf7453c8",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Audits TM2 machine embedding and halt redirection by coupling WordLengthMachine with an extra Boolean.",
+    "formal_envelope": "Proves lengthTrace in bits.length + 2 steps preserving any marker : List.",
+    "proof_engine": "Instantiates MachineEmbedding lifting lemmas and discharges the post-halt continuation step."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical verification-audit module with zero physical dynamics, zero sorrys, and zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Minsky1961",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Minsky1961",
+        "ref": "Sec. 2",
+        "role": "Submachine halt-redirection into sequential continuation control blocks"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CookLevin.EmbeddingChecks",
+        "role": "Concrete WordLengthMachine embedding regression test with nonempty extra tape"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Instantiates abstract MachineEmbedding sum-alphabet lifting and halt redirection on concrete WordLengthMachine runs.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Tests extensions built over Mathlib.",
+      "physlib_physlean": "No Turing-machine verification checks.",
+      "coq_rocq": "Coq Undecidability verifies sequential machine.",
+      "isabelle_afp": "AFP Cook_Levin tests sequential composition.",
+      "other_lean": "Epistemic non-vacuity canary for MachineEmbedding."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact discrete step-count trace over arbitrary Boolean input and marker.",
+      "where_idealization_breaks": [
+        "Idealized sum-type tape isolation has no crosstalk or shared-memory."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Embed a word-length counting submachine alongside an untouched auxiliary marker stack: it computes natBits.",
+    "paper_vs_kernel_trap": "Abstract machine-lifting theorems can hide dead-code halt redirections or implicit empty-stack assumptions; proving continuedLengthTrace.",
+    "key_equation_ascii": "Trace (TM2.step program) (bits.length + 3) (placed (init bits) marker) (finished (hal",
+    "glossary_anchors": [
+      "gate0-anti-goodhart",
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Arbitrary nonempty extra marker stack",
+      "formal_binder": "(marker : List Bool)",
+      "what_breaks_if_dropped": "Specializing (marker : List Bool) to the empty list [] instead.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.85,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CookLevin.Machines.EmbeddingChecks.continuedLengthTrace",
+    "informal_claim": "Define the sum-indexed embedded stack Alphabet and prove that embedded WordLengthMachine preserves.",
+    "key_tactic_idioms": [
+      "cases",
+      "exact",
+      "congr",
+      "funext"
+    ],
+    "anti_goodhart_lesson": "Abstract simulation theorems without concrete trace instantiations risk unsatisfiable premises.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "Alphabet",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Add a nested two-level embedding check verifying associative composition."
+}

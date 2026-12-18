@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Physics.Classical.Maxwell",
+  "fingerprints": {
+    "decl_sig_sha256": "cedb1467818d8470778e93f748d00aaeed4fb6399a7e158852adc85bc6f8c966",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Realizes flat-Minkowski classical electromagnetism as Lie-algebra-level abelian Yang-Mills theory over R with vanishing Lie bracket, proving.",
+    "formal_envelope": "Globally C^infinity four-potentials A : ElectromagneticPotential (GaugeField R on Fin 4 -> R).",
+    "proof_engine": "Specialization of Yang-Mills fieldStrength, Schwarz second-derivative symmetry, and Fin 4 index splitting."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "CC0-1.0 zero-sorry, zero-custom-axiom flat-Minkowski U(1) gauge module."
+  },
+  "literature": {
+    "bib_keys": [
+      "YangMills1954",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "YangMills1954",
+        "ref": "Sec. I",
+        "role": "Abelian U(1) electromagnetic gauge invariance baseline"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Physics.Classical.Maxwell",
+        "role": "U(1) Yang-Mills specialization, Bianchi identity, and 3+1 electric/magnetic laws"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Encodes ElectromagneticPotential as GaugeField R on flat Fin 4 -> R with bundled global.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Analysis.Calculus.FDeriv.Symmetric",
+      "physlib_physlean": "Electromagnetism.Basic",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "PhysLean"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Classical macroscopic electromagnetism on flat 4D Minkowski space derived from global C^2.",
+      "where_idealization_breaks": [
+        "Single-photon quantum electrodynamics and vacuum polarization"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Exhibits classical flat-space electromagnetism as the abelian limit of Yang-Mills gauge theory: replacing a non-abelian Lie.",
+    "paper_vs_kernel_trap": "On paper dF = d(dA) = 0 is justified by C^2 partial-derivative symmetry and the U(1) action.",
+    "key_equation_ascii": "F_{mu nu} = d_mu A_nu - d_nu A_mu;  d_mu F_{nu rho} + cyc = 0",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Vanishing abelian Lie bracket",
+      "formal_binder": "u1Bracket_eq_zero : ∀ a b : ℝ, u1Bracket a b = 0",
+      "what_breaks_if_dropped": "u1Bracket_eq_zero is a proved theorem on u1LieAlgebra = R rather than an extra.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.electromagneticTensor_eq_fieldStrength",
+      "witness_module": "PhysProof.Physics.Classical.Maxwell"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.85,
+    "computation_weight": 0.05,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.maxwellAction_eq_yangMills",
+    "informal_claim": "For any smooth electromagnetic four-potential A : ElectromagneticPotential on Fin 4 -> R, maxwellAction.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Verify 3+1 Gauss and Ampère equations arise from the covariant tensor F_mu_nu.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "U1",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Derive covariant four-current conservation d_mu J^mu = 0 from antisymmetry of F^{mu."
+}

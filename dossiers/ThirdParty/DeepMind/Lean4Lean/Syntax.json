@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.Lean4Lean.Syntax",
+  "fingerprints": {
+    "decl_sig_sha256": "9ae106521cab7e132bef6c2fb57e457bd78f4143359898662f87a5ad35f191e5",
+    "axiom_closure_sha256": "df8c3ee969e85abbaf2577cde74711dda2f67339f8f6753331869bfefbb252b9",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2024",
+      "commit": "61ed363f081fb42dc9522c8d155cd0b524d95828",
+      "source_path": "arXiv:2403.14064 (Carneiro) (see PhysProof/ThirdParty/DeepMind/Lean4Lean/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Formalizes Lean4Lean Section 2.1 core syntax—universe levels (VLevel) with impredicative imax and nameless de.",
+    "formal_envelope": "Covers VLevel evaluation, parameter-bound well-formedness (VLevel.WF), semantic equivalence (VLevel.Equiv), and list instantiation.",
+    "proof_engine": "Pure-kernel structural recursion on syntax trees and omega arithmetic."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 upstream port from DeepMind formal-papers-2024 (arXiv:2403.14064 Section 2.1) importing Mathlib.Data.List.Forall2."
+  },
+  "literature": {
+    "bib_keys": [
+      "Ringer2019",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Ringer2019",
+        "ref": "Section 4.1, Binder and Syntax Representation",
+        "role": "Surveys nameless de Bruijn syntax design in mechanized kernel metatheory"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "Lean4Lean Section 2.1 (main.tex:144-185)",
+        "role": "Defines VLevel, VExpr, lifting, instantiation, context lookup, and closedness predicates"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Makes paper-implicit syntactic side conditions total and explicit: VLevel.natIMax encodes asymmetric zero-collapse.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Absent from Mathlib4",
+      "physlib_physlean": "Absent",
+      "coq_rocq": "MetaCoq Ast/Univ modules formalize Coq.",
+      "isabelle_afp": "De Bruijn binder libraries exist.",
+      "other_lean": "Ported from DeepMind formal-papers Lean4Lean."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite tree-structured de Bruijn expressions VExpr and universe-level terms VLevel.",
+      "where_idealization_breaks": [
+        "Omits literal primitives, projection expressions, metadata annotations, and hash-consed."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure metatheoretic syntax: defines the nameless de Bruijn expression trees and universe-level algebra manipulated.",
+    "paper_vs_kernel_trap": "On paper, universe maximum and variable substitution look symmetric and alpha-transparent, whereas in the kernel.",
+    "key_equation_ascii": "eval(v, imax(l1, l2)) = 0 if eval(v, l2) = 0 else max(eval(v, l1), eval(v, l2))",
+    "glossary_anchors": [
+      "expr-dag",
+      "omega",
+      "cic0"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Universe parameter arity bound in level well-formedness",
+      "formal_binder": "(h₁ : l₁.WF n)",
+      "what_breaks_if_dropped": "In VLevel.WF.max and VLevel.WF.imax, dropping (h₁ : l₁.WF n) removes.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.85,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "VLevel",
+    "informal_claim": "Inductive universe-level syntax (VLevel) with zero, succ, max, impredicative imax, and indexed.",
+    "key_tactic_idioms": [
+      "simp",
+      "omega",
+      "have",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Relational specs Lookup and InstN cross-check recursive lift and instantiation.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Relate tree-structured VExpr substitution to hash-consed expression-DAG sharing used."
+}

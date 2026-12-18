@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonActivatedConnectivity",
+  "fingerprints": {
+    "decl_sig_sha256": "9bd4254173e5b205bc371195514822b32beb1b2b46b5cf00732b385338bd3b9e",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes combinatorial active-plaquette link reachability, plaquette-closed link clusters, boundary dichotomy, and simple plaquette-path equivalence on finite.",
+    "formal_envelope": "Covers purely combinatorial link-plaquette incidence geometry over Edge d L and finite subsets.",
+    "proof_engine": "Reflexive-transitive link steps, least plaquette-closed hulls, and active boundary dichotomy."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.WilsonActivatedConnectivity.isolated_link_not_connected",
+      "PhysProof.WilsonActivatedConnectivity.not_connected_empty_left",
+      "PhysProof.WilsonActivatedConnectivity.not_connected_empty_right"
+    ],
+    "audit_notes": "Verifies pure-kernel finite-torus incidence combinatorics with zero custom axioms, including single-site torus checks."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 3",
+        "role": "Plaquette connectivity in strong-coupling gauge expansions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Constructive Wilson M2",
+        "role": "Plaquette-closed link clusters and boundary dichotomy on tori"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Separates 1-cell link reachability from 2-cell plaquette walks and proves disjoint link connectivity extracts.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Finset/Set closure idioms for.",
+      "physlib_physlean": "No lattice cell-complex cluster geometry.",
+      "coq_rocq": "2-edge graphs only; no 4-link.",
+      "isabelle_afp": "No 2-cell plaquette activation closures.",
+      "other_lean": "Feeds WilsonActivatedSwap and WilsonActivatedConnectionBound."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Arbitrary finite periodic hypercubic torus of dimension d and side L.",
+      "where_idealization_breaks": [
+        "Pure incidence geometry lacks gauge-group rank or coupling weights"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In strong-coupling lattice expansions, each active plaquette welds its incident boundary links into connected clusters bridging.",
+    "paper_vs_kernel_trap": "Reflexive LinkReach connects overlapping link sets without active plaquettes, so extracting an active Walk.IsPath requires Disjoint.",
+    "key_equation_ascii": "Active C p -> (plaqEdges p subset Cluster C S) OR Disjoint (plaqEdges p) (Cluster C S",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Plaquette activation membership",
+      "formal_binder": "(hp : Active C p)",
+      "what_breaks_if_dropped": "Without Active C p, Cluster C S lacks closure across plaqEdges p, so.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.375,
+    "computation_weight": 0.375,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "active_wholly_inside_or_disjoint",
+    "informal_claim": "For every active plaquette p in C, plaqEdges p is either wholly contained.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp",
+      "intro",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Model clusters at the 1-cell link level with 4-edge plaquette closure rather.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Relate LinkReach cluster diameters directly to WilsonLatticeSeparation sup-norm distances in arbitrary dimension."
+}

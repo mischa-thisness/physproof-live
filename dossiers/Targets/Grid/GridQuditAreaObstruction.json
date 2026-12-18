@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Targets.Grid.GridQuditAreaObstruction",
+  "fingerprints": {
+    "decl_sig_sha256": "e5eb7e4138bf9db21ea61edff806e2c093b94febfe28834c69b088e3e6eb6d7c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Refutes uniform all-state 2D linear boundary bounds on von Neumann entropy and disjoint mutual information for every local.",
+    "formal_envelope": "Proves I(A : A^c) = 2 * |A| * log q for maximalCutState under NeZero q.",
+    "proof_engine": "Qudit maximal-cut pairings combined with GridHalfCut quadratic isoperimetry via norm_num, rw, and obtain."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.GridAreaLaw.not_uniform_all_state_qudit_linear_entropy_bound",
+      "PhysProof.GridAreaLaw.not_uniform_all_state_qudit_linear_mutualInfo_bound"
+    ],
+    "audit_notes": "Pure-kernel qudit obstruction suite (0 sorrys, 0 custom axioms) refuting uniform all-state linear boundary bounds."
+  },
+  "literature": {
+    "bib_keys": [
+      "LiebRuskai1973",
+      "PhysProof2026",
+      "Hastings2007"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LiebRuskai1973",
+        "ref": "Sec. I-II (quantum entropy and mutual information)",
+        "role": "Defines bipartite quantum mutual information whose pure-state complement value doubles S(A)"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Targets.Grid.GridQuditAreaObstruction",
+        "role": "Refutes uniform linear boundary bounds on qudit entropy and disjoint mutual information."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Generalizes maximal-cut and half-grid quadratic saturation to all q >= 1 and refutes uniform linear entropy.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib Real.log positivity for q >= 2 and Archimedean growth.",
+      "physlib_physlean": "No qudit lattice entanglement or mutual-information obstruction theorems in PhysLean.",
+      "coq_rocq": "No qudit 2D lattice mutual-information area-law counterexamples in Coq/Rocq.",
+      "isabelle_afp": "No qudit many-body lattice entropy scaling theorems in Isabelle AFP.",
+      "other_lean": "Directly feeds GridGapOnlyAreaObstruction for all local dimensions q >= 2."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "All local qudit dimensions q >= 2 across unbounded even grid sizes L =.",
+      "where_idealization_breaks": [
+        "At q = 1, log 1 = 0 makes all entropies and mutual."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pairing every upper-half qudit of an open 2n by 2n grid maximally with a lower-half partner yields 2n^2.",
+    "paper_vs_kernel_trap": "On pure states I(A : A^c) = 2 S(A) looks automatic, yet the kernel requires explicit unit-norm witnesses.",
+    "key_equation_ascii": "I(A : A^c) = 2 |A| log q; S(halfGrid n) = (log q / 2) * |d(halfGrid n)|^2",
+    "glossary_anchors": [
+      "gate0-anti-goodhart",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "At least two local levels",
+      "formal_binder": "(hq : 2 ≤ q)",
+      "what_breaks_if_dropped": "At q = 1, Real.log 1 = 0 forces all cut entropies and mutual informations.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.15,
+    "information_weight": 0.55,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "not_uniform_all_state_qudit_linear_mutualInfo_bound",
+    "informal_claim": "For any local dimension q >= 1 and region A admitting a configuration bijection between A^c.",
+    "key_tactic_idioms": [
+      "norm_num",
+      "rw",
+      "have",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Testing mutual information alongside single-region entropy prevents loopholes where purity assumptions fail on mixed.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compare pure-state complement saturation against Gibbs thermal states of local Hamiltonians where mutual information."
+}

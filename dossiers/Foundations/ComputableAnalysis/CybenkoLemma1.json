@@ -1,0 +1,138 @@
+{
+  "module": "PhysProof.Foundations.ComputableAnalysis.CybenkoLemma1",
+  "fingerprints": {
+    "decl_sig_sha256": "34321396c1f566d633196b9b299596e839426fc6407941ed3da05b4571e887a7",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves the pure-mathematical ReLU discriminatory property (Cybenko Lemma 1): vanishing affine ReLU ramp integrals on a compactly supported.",
+    "formal_envelope": "Signed Borel measures on Fin n -> R whose positive and negative Jordan parts vanish outside.",
+    "proof_engine": "Approximates half-space indicators pointwise by scaled ReLU ramp differences bounded in magnitude by 1."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel measure-theoretic analysis (E0, AssertPureKernel, AssertNoSorry, zero custom axioms, zero physical dynamics); despite the legacy identifier."
+  },
+  "literature": {
+    "bib_keys": [
+      "Mathlib4",
+      "PhysProof2026",
+      "Chiu2025SDPCrown"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Mathlib4",
+        "ref": "MeasureTheory.Measure.SignedMeasure and Topology.Algebr",
+        "role": "Provides Jordan decomposition, dominated convergence, and finite-dimensional dual basis expansions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Foundations.ComputableAnalysis.CybenkoLemma1 ",
+        "role": "In-house pure-kernel proof of ReLU ramp indicator convergence and half-space Jordan measure."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Adapts Cybenko 1989 Lemma 1 from bounded sigmoids on the unit cube to linearly growing ReLU.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 supplies SignedMeasure Jordan decomposition and dominated convergence but lacks neural discriminatory measure lemmas.",
+      "physlib_physlean": "No neural approximation or discriminatory measure theory in PhysLean.",
+      "coq_rocq": "Coq UAT developments typically construct explicit step-function meshes rather than proving signed.",
+      "isabelle_afp": "Isabelle AFP UAT entries route through Stone-Weierstrass or constructive sigmoids rather.",
+      "other_lean": "Discharges the ReLU signed-measure half-space prerequisite in pure-kernel Lean 4 without external axioms."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact real-valued Lebesgue integration for Borel signed measures with compactly supported Jordan parts.",
+      "where_idealization_breaks": [
+        "Unbounded domains without compact support or finite first moments break integrability of unbounded."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Subtracting two parallel ReLU hinges shifted by unit offset creates a continuous ramp of height one.",
+    "paper_vs_kernel_trap": "Paper proofs integrate unbounded test functions against compactly supported signed measures informally, whereas Lean SignedMeasure requires explicit K-complement vanishing.",
+    "key_equation_ascii": "forall w b, int relu(w . x + b) dmu(x) = 0  ==>  mu_pos({L(x) >= c}) = mu_neg({L(x) >",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Compact support of Jordan positive and negative parts",
+      "formal_binder": "(hK : IsCompact K) (hKpos : μ.toJordanDecomposition.pos",
+      "what_breaks_if_dropped": "Without compact support on both Jordan parts (hK, hKpos, hKneg), linearly growing affine ReLU ramps.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.6,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": [
+      {
+        "target_module": "PhysProof.Targets.NeuralVerification",
+        "mechanism": "Supplies the ReLU discriminatory measure theorem backing universal neural gap detection bridges."
+      }
+    ]
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CybenkoLemma1.jordan_parts_eq_on_halfspace",
+    "informal_claim": "If a signed measure on Fin n -> R whose positive and negative Jordan parts vanish.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Naming a theorem relu_discriminatory_axiom tempts an automated prover to declare an axiom or restrict.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.CybenkoLemma1.jordan_parts_eq_on_halfspace",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Connect half-space Jordan equality to full Borel measure extensionality via pi-system generation so Hahn-Banach."
+}

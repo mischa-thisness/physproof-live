@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.GridEntropyConditionerStability",
+  "fingerprints": {
+    "decl_sig_sha256": "dd417c90dc4c2be086740d6b97766d57a0e06c4e4df1bbcf1611a96a617016bf",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Bounds conditional mutual information drift under conditioning-region perturbations for pure finite-grid states, without Hamiltonian.",
+    "formal_envelope": "Proves abs_vonNeumannEntropy_cmi_conditioner_sub_le_sum_singleton and abs_vonNeumannEntropy_cmi_conditioner_sub_le_card, bounding CMI conditioner drift by 2 |C symmDiff.",
+    "proof_engine": "Telescopes single-site insertions via antitone strong-subadditivity increments."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel (0 sorry, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "LiebRuskai1973",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LiebRuskai1973",
+        "ref": "Thm. 1",
+        "role": "Strong subadditivity driving antitone single-site increments"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "GridEntropyConditionerStability",
+        "role": "Finite-grid CMI conditioner stability via single-site increments"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Specializes strong subadditivity to normalized pure finite-grid qudit states while allowing arbitrary.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "No quantum von Neumann entropy",
+      "physlib_physlean": "No lattice entropy inequalities",
+      "coq_rocq": "No lattice CMI conditioner bounds",
+      "isabelle_afp": "Basic gates only; no lattice.",
+      "other_lean": "Extends TauCeti MState SSA to."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact kinematic inequality for normalized pure vectors on finite discrete.",
+      "where_idealization_breaks": [
+        "Continuum QFT subregions with UV boundary divergences"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Conditioning quantum correlations between lattice regions A and B on environment C shifts boundedly.",
+    "paper_vs_kernel_trap": "Informal proofs telescope site insertions without tracking overlap cancellation between C and C' Formalized.",
+    "key_equation_ascii": "|I(A:B|C) - I(A:B|C')| <= 2 * |C symmDiff C'| * log(q)",
+    "glossary_anchors": [
+      "holographic-entropy",
+      "linarith"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unit-norm global grid state",
+      "formal_binder": "(hΩ : ‖Ω‖ = 1)",
+      "what_breaks_if_dropped": "Unnormalized vectors fail the trace-one density contract required for strong subadditivity.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.15,
+    "information_weight": 0.55,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.GridQuantumState.abs_vonNeumannEntropy_cmi_conditioner_sub_le_card",
+    "informal_claim": "Perturbing conditioner C to C' shifts pure-state grid conditional mutual information.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "linarith",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Require arbitrary overlapping conditioners C and C' rather than nested.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect near-zero CMI conditioner stability to approximate quantum Markov chain."
+}

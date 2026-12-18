@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonActivatedTwoCopy",
+  "fingerprints": {
+    "decl_sig_sha256": "e13fce48621cffd9f1c3353a98c4712e4f446c4e6073e98f2a43c5c9c45aa534",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs the finite lattice two-copy Wilson union activation probability law for nonnegative beta and bounds cylinder.",
+    "formal_envelope": "Holds for arbitrary matrix rank N, finite edge types Fintype E, finite plaquette sets.",
+    "proof_engine": "Powerset union-fiber factorization into arithmetic-mean plaquette activities bounded by 1 - exp(-4*beta)."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Every theorem passes assert_pure_kernel without sorry or custom axioms, backed by explicit SU(2) anchor."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 3",
+        "role": "Replica representation of lattice gauge covariances"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Constructive Wilson M2",
+        "role": "Exact union-mark marginal density and 2*beta activity bound"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Rewrites exact two-copy union activity at beta as single-copy activity at doubled coupling 2*beta.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses product measures, pushforwards, and.",
+      "physlib_physlean": "No replica random-cluster couplings.",
+      "coq_rocq": "No two-copy graphical Gibbs laws.",
+      "isabelle_afp": "No replica-coupled matrix Gibbs measures.",
+      "other_lean": "Links WilsonActivatedDomination to WilsonActivatedConnectionBound."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite lattice link pairs and finite plaquette families P at nonnegative inverse.",
+      "where_idealization_breaks": [
+        "Doubled coupling 2*beta halves the strong-coupling convergence radius"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Superimposing two independent activated Wilson snapshots merges active plaquettes into one union mark governed by effective.",
+    "paper_vs_kernel_trap": "Collapsing the union fiber requires set-difference powerset reindexing plus beta >= 0 so ENNReal.ofReal commutes with finite.",
+    "key_equation_ascii": "unionActivity beta p (U,V) = activity (2*beta) ((plaqAction p U + plaqAction p V)/2) ",
+    "glossary_anchors": [
+      "mathlib4",
+      "noncomputable"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonnegative coupling for union activity",
+      "formal_binder": "(hβ : 0 ≤ β)",
+      "what_breaks_if_dropped": "For beta < 0, activationBound(2*beta) and unionActivity turn negative, falsifying unionActivity_le_bound at centerFlip.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.125,
+    "information_weight": 0.375,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "unionActivity_le_bound",
+    "informal_claim": "For any beta >= 0, plaquette p, and link pair W, unionActivity never exceeds.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "apply",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Factor the 3^|C| union-fiber sum algebraically into single-copy activity at 2*beta rather.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend replica-union activation laws to 4-copy cumulants for connected four-plaquette correlators."
+}

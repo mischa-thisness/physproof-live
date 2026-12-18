@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.QFT.HKClustering.FredenhagenFinal",
+  "fingerprints": {
+    "decl_sig_sha256": "4839361f0e118c61c8e61d7a54d82d35045e50d31b5d401027ab3a4ec4552857",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Integrates the pure-kernel Fredenhagen cluster suite on the non-interacting massive free scalar Bose Fock net.",
+    "formal_envelope": "Links self-adjoint free Hamiltonian spectral premises, analytic collar decay, and local region-algebra covariance bounds.",
+    "proof_engine": "Combines Borel PVM spectral calculus, complex vertical-strip analytic gluing, and Fock-space locality."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.FredenhagenFinal.free_net_sharpens_legs"
+    ],
+    "audit_notes": "Pure kernel (0 custom axioms, perm_sorry=False, scope=none)."
+  },
+  "literature": {
+    "bib_keys": [
+      "BrunettiFredenhagenVerch2003",
+      "HastingsKoma2006",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BrunettiFredenhagenVerch2003",
+        "ref": "Sec. 2",
+        "role": "Algebraic QFT causal locality and Fredenhagen cluster lineage"
+      },
+      "direct_formalized_source": {
+        "bib_key": "HastingsKoma2006",
+        "ref": "Sec. 2",
+        "role": "Spectral-gap to exponential correlation-decay analytic framework"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Unifies unbounded self-adjoint free Hamiltonian spectral premises with Borel-PVM collar commutativity, sharpened leg bounds.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Hilbert space and Borel measure.",
+      "physlib_physlean": "Absent",
+      "coq_rocq": "Absent",
+      "isabelle_afp": "Absent",
+      "other_lean": "Absent"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Minkowski massive free scalar local net with m > 0 and coordinate-time.",
+      "where_idealization_breaks": [
+        "Massless m -> 0 regime where correlations decay algebraically"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In the massive free scalar field theory, local observables separated by a coordinate-time causal collar exhibit.",
+    "paper_vs_kernel_trap": "Papers switch informally between unbounded Hamiltonians and unitary groups, whereas the kernel explicitly bridges energyPVM to freeHamiltonian.",
+    "key_equation_ascii": "||Cov_Omega(A, B)|| <= C * exp(-2*pi*m * r) * ||A|| * ||B||",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive time-collar radius",
+      "formal_binder": "(hr : 0 < r)",
+      "what_breaks_if_dropped": "When r <= 0, the time-collar condition |t| < r is empty, so.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.15,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FredenhagenFinal.free_net_sharpens_legs",
+    "informal_claim": "Massive free scalar observables separated by a width-r time collar have vacuum covariance bounded.",
+    "key_tactic_idioms": [
+      "linarith",
+      "obtain",
+      "exact",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Pair abstract operator cluster bounds with an explicit non-vacuity witness on separated.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend the self-adjoint collar-clustering capstone from free Bose Fock nets to constructive."
+}

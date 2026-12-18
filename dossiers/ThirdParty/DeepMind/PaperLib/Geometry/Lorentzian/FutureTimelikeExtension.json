@@ -1,0 +1,127 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lorentzian.FutureTimelikeExtension",
+  "fingerprints": {
+    "decl_sig_sha256": "8f9e7d4075a58fb64ee08ad2b129634af53eab5cf7a0a55f27020cc37d479877",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Proves existence of smooth Riemannian-unit-speed future-causal integral curves globally under auxiliary Riemannian.",
+    "formal_envelope": "Applies to finite-dimensional, boundaryless, Hausdorff, preconnected smooth manifolds.",
+    "proof_engine": "Smooth vector-field normalization, manifold Picard-Lindelof maximal integral curves."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "TauCeti.Manifold.not_tendsto_atTop_of_unitTimeField_isMIntegralCurve"
+    ],
+    "audit_notes": "Pure-kernel Apache-2.0 manifold ODE formalization ported from DeepMind PaperLib."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Vol. I, Ch. I.1",
+        "role": "Smooth vector fields, maximal integral curves, and global flows on complete manifolds"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Geometry.Lorentzian.FutureTimelikeExtension",
+        "role": "Lean 4 construction of Riemannian unit-speed future-timelike integral curve extensions"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Takes an explicit caller-supplied auxiliary Riemannian metric rather than constructing.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Builds on Mathlib manifold maximal.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "Absent; no manifold-level timelike ODE.",
+      "isabelle_afp": "Euclidean ODE flows exist in.",
+      "other_lean": "Used across GerochTime and CausalStability."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure smooth vector-field ODE flow theory on manifolds.",
+      "where_idealization_breaks": [
+        "Manifolds with boundary or conical singular strata."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Rescaling a time-orientation vector field to unit auxiliary Riemannian speed prevents finite-parameter Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "paper_vs_kernel_trap": "Textbooks extend timelike curves indefinitely without normalization, overlooking that unnormalized vector fields can Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "key_equation_ascii": "U(x) = tau(x) / ||tau(x)||_{g_R}; gamma'(t) = U(gamma(t)) => ||gamma'(t)||_{g_R} = 1",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Boundarylessness of spacetime manifold",
+      "formal_binder": "[I.Boundaryless]",
+      "what_breaks_if_dropped": "On manifolds with boundary, maximal future-timelike integral curves can.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.3,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "TauCeti.Manifold.exists_unitSpeed_futureTimelike_curve_of_complete",
+    "informal_claim": "Given a time-oriented metric and complete auxiliary Riemannian metric, every.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "rw",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Proving non-convergence at parameter infinity alongside unit speed.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compare Riemannian unit-speed kinematic observer flows against proper-time."
+}

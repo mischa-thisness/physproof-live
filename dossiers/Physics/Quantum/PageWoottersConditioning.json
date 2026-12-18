@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Physics.Quantum.PageWoottersConditioning",
+  "fingerprints": {
+    "decl_sig_sha256": "cd60410b4e29bcb7dc0a67ea46381512c52351019d6b025509a1cb2ef29233bf",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "cdf9b4e73a95b391990cde45d555f6e3838e55119b5eef442da0bb38a08e0b1c"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes Moreva et al.'s finite two-qubit Page-Wootters.",
+    "formal_envelope": "Proves single-qubit hamiltonian Hermiticity.",
+    "proof_engine": "Pure-kernel complex matrix-amplitude."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel 2x2 complex-matrix formalization."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wheeler1990",
+      "Moreva2014"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wheeler1990",
+        "ref": "Sec. 3 (Timeless Wheel",
+        "role": "Conceptual quantum-gravity problem of time."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Wheeler1990",
+        "ref": "Sec. II & Fig. 1 (Two-photon polarization singlet Page-",
+        "role": "Direct theoretical and experimental blueprint for C^2 x C^2 singlet conditioning, conditional."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Represents two-qubit C^2 x C^2 states directly.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib Complex, Real.sin/cos, and.",
+      "physlib_physlean": "Not present in PhysLean.",
+      "coq_rocq": "Two-qubit Bell states exist in.",
+      "isabelle_afp": "Bell-state formalizations exist in AFP.",
+      "other_lean": "First formal verification of the."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Two-photon SPDC singlet conditional.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.PageWoottersConditioningBridge",
+        "validation_theorem": "PhysProof.PageWoottersConditioningBridge.pw_cond_w26_v_branch_parity_and_supplementary_angle_symmetry_matches_derived",
+        "theory_decl": "PhysProof.Quantum.PageWoottersConditioning.singlet_prob_H",
+        "measurement_decl": "PhysProof.moreva_2014_external_visibility",
+        "citation_key": "doi:10.1103/physreva.89.052122"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Two-qubit degenerate polarization-entangled.",
+      "where_idealization_breaks": [
+        "A two-dimensional qubit clock."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Although the two-photon singlet is globally stationary under joint polarization Formalized and typechecked directly inside the Lean 4 kernel without.",
+    "paper_vs_kernel_trap": "Continuous Page-Wootters models invoke improper L^2(R) clock eigenstates Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "(H_C x I - I x H_S)|Psi> = 0,   |<clock(",
+    "glossary_anchors": []
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Initial clock-system quantum",
+      "formal_binder": "Entangled singlet state Ψ = singlet ",
+      "what_breaks_if_dropped": "Replacing the entangled singlet.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Quantum.PageWoottersConditioning.productEigen_factorized",
+      "witness_module": "PhysProof.Physics.Quantum.PageWoottersConditioning"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.15,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "Dimensionless conditional",
+    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h =",
+    "characteristic_lab_scale": "808 nm polarization-entangled SPDC",
+    "breakdown_scale": "Multi-pair SPDC pump regimes",
+    "falsification_protocol": {
+      "observable_inequality": "|P_cond(V | θ) - cos^2(θ)| <= 2 σ_exp",
+      "apparatus_class": "Polarization-entangled two-photon SPDC",
+      "refuting_outcome": "Observation of phase-dependent",
+      "executable_check_ref": "PhysProof.PageWoottersConditioningBridge.pw_cond_w26_v_branch_parity_and_supplementary_angle_symmetry_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Quantum.PageWoottersConditioning.conditional_schrodinger",
+    "informal_claim": "For every clock angle theta : R and basis index.",
+    "key_tactic_idioms": [
+      "Componentwise Fin "
+    ],
+    "anti_goodhart_lesson": "An emergent conditional rotation alone.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize two-qubit Page-Wootters."
+}

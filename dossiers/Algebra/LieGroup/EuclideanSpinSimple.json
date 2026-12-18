@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.EuclideanSpinSimple",
+  "fingerprints": {
+    "decl_sig_sha256": "2d1cf17d35c7da4b7c531b5cd56c9952a4d250f2f05921271030952fd99cfd05",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves Spin(n) has no proper nontrivial connected closed normal subgroups for dimensions n >=.",
+    "formal_envelope": "Proves continuous_toSpecialOrthogonal, spin_connected_closed_normal_eq_bot_or_top for 3 <= n and n != 4, spin10_compactSimple.",
+    "proof_engine": "Projects N into SO(n), applies SO(n) normal simplicity, and rules."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.EuclideanSpin.spin10_kernel_not_connected_control"
+    ],
+    "audit_notes": "Pure-kernel topological Lie simplicity proof with zero sorrys, zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "Hall2015",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. 3",
+        "role": "Simplicity of B_n / D_n series excluding D_2 = A_1 x A_1."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 1-2",
+        "role": "Compact connected Lie groups with finite discrete center"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Encodes compact Lie simplicity topologically through CompactSpace, ConnectedSpace, T2Space, and NoSmallSubgroups rather.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has abstract LieAlgebra.IsSimple; lacks global.",
+      "physlib_physlean": "Discusses so(10) algebra; lacks global.",
+      "coq_rocq": "Finite simple groups in MathComp.",
+      "isabelle_afp": "Lacks global Spin(n) (n >=.",
+      "other_lean": "Crowns the concrete Clifford Spin(10)."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Holds for all dimensions n >= 3 with n !=.",
+      "where_idealization_breaks": [
+        "Certifies mathematical group simplicity without formalizing RG beta-functions, coupling."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Because Spin(n) covers SO(n) with a discrete sign kernel, every nontrivial connected normal deformation.",
+    "paper_vs_kernel_trap": "Calling Spin(10) a simple Lie group still permits its discrete two-element center, so kernel simplicity.",
+    "key_equation_ascii": "n >= 3, n != 4, N <| Spin(n) closed & connected => N = {1} or N = Spin(n)",
+    "glossary_anchors": [
+      "mathlib4",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Connectedness of normal subgroup N in Spin(n) Lie-simpl",
+      "formal_binder": "(hconnected : ConnectedSpace N)",
+      "what_breaks_if_dropped": "Without ConnectedSpace N, the discrete sign kernel containing minusOne 0 forms.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.EuclideanSpin.spin10_kernel_nontrivial_proper_control",
+      "witness_module": "PhysProof.Algebra.LieGroup.EuclideanSpinSimple"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.25,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.EuclideanSpin.spin10_compactSimple",
+    "informal_claim": "Concrete Euclidean Clifford spin group Spin(10) satisfies all seven topological and algebraic.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "rw",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Requires ConnectedSpace N rather than abstract group simplicity—which fails.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Pair CompactSimpleLieGroup (Spin 10) with principal-bundle Ehresmann connections to type-check."
+}

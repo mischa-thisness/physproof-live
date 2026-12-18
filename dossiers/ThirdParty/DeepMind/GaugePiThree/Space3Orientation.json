@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.GaugePiThree.Space3Orientation",
+  "fingerprints": {
+    "decl_sig_sha256": "b21a6cadd853c8b1705d129e21ddbb8029555097b4b727b23695b71fbde3be0e",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2025",
+      "commit": "dbf4993261a477ad5c76c1189d1617b5ef27e5e4",
+      "source_path": "arXiv:2502.16151 (Borsboom & Posthuma) (see PhysProof/ThirdParty/DeepMind/GaugePiThree/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Defines the canonical right-handed real vector-space orientation on three-dimensional Euclidean space used to orient.",
+    "formal_envelope": "Applies strictly to the three-dimensional real Euclidean vector space EuclideanSpace R (Fin.",
+    "proof_engine": "Unfolds directly from the canonical Fin 3 coordinate basis orientation."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Vendored Apache-2.0 DeepMind formal-papers 2-declaration carrier module with zero sorrys and zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Nakahara2003",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Nakahara2003",
+        "ref": "Ch. 7 (Orientations and Integration of Differential For",
+        "role": "Role of consistent manifold and induced boundary orientations in Stokes theorem."
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "GaugePiThree.Space3Orientation (arXiv:2502.16151, Sec. ",
+        "role": "Shared Euclidean R^3 orientation carrier for Yang-Mills bulk and boundary integrals."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Explicitly pins the canonical Fin 3 coordinate basis orientation ray on Space3.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Thin specialization of Mathlib Module.Basis.orientation.",
+      "physlib_physlean": "PhysLean uses explicit Lorentz/Euclidean index.",
+      "coq_rocq": "Standard determinant-sign basis orientation exists.",
+      "isabelle_afp": "Isabelle Analysis includes standard Euclidean.",
+      "other_lean": "Shared orientation leaf imported by."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Three-dimensional real Euclidean vector space orientation for orientable 3-manifold volume.",
+      "where_idealization_breaks": [
+        "Non-orientable spatial 3-manifolds such as twisted Klein-bottle topologies where."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure linear-algebraic scaffolding fixing a handedness convention on three-dimensional Euclidean space so downstream surface.",
+    "paper_vs_kernel_trap": "Physics texts implicitly assume a right-handed spatial orientation everywhere, whereas Lean requires an explicit Orientation.",
+    "key_equation_ascii": "stdSpace3Orientation = (EuclideanSpace.basisFun (Fin 3) R).toBasis.orientation",
+    "glossary_anchors": [
+      "mathlib4",
+      "import-graph"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Three-dimensional spatial index cardinality",
+      "formal_binder": "(Fin 3)",
+      "what_breaks_if_dropped": "Replacing Fin 3 fails kernel typechecking immediately because Space3 and its.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.3,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "stdSpace3Orientation_def",
+    "informal_claim": "The standard orientation stdSpace3Orientation on three-dimensional Euclidean space equals the orientation induced.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Deriving stdSpace3Orientation directly from Mathlib standard basisFun orientation rather.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect flat Euclidean Space3 orientation to Riemannian metric volume forms."
+}

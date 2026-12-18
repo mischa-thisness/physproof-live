@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.GaugePiThree.MomentumMapVariation",
+  "fingerprints": {
+    "decl_sig_sha256": "4fb0e0271c6e71033b3a5f52a06845296d7877a56e7429fbedfbaaf492627f72",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2025",
+      "commit": "dbf4993261a477ad5c76c1189d1617b5ef27e5e4",
+      "source_path": "arXiv:2502.16151 (Borsboom & Posthuma) (see PhysProof/ThirdParty/DeepMind/GaugePiThree/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Defines the Yang-Mills phase-space symplectic 2-form and proves infinitesimal gauge transformations Hamiltonian-generate directional variations.",
+    "formal_envelope": "Applies to smooth Lie-algebra 1-form potentials, 2-form electric fields, and variations.",
+    "proof_engine": "Differentiates bilinear bulk wedge integrals in one real parameter."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Vendored Apache-2.0 DeepMind formal-papers module with zero sorrys and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "YangMills1954",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "YangMills1954",
+        "ref": "Phys. Rev. 96, 191 (1954)",
+        "role": "Defined infinitesimal gauge variations D_A xi of potentials and adjoint rotations [E."
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "GaugePiThree.MomentumMapVariation (arXiv:2502.16151, Se",
+        "role": "Formalizes ymSymplecticForm, infGaugeGen, and the exact momentum-pairing variation identity."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces formal Fréchet exterior derivatives on infinite-dimensional field space with rigorous one-parameter.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Combines Mathlib HasDerivAt calculus with.",
+      "physlib_physlean": "Not formalized in PhysLean.",
+      "coq_rocq": "No classical Yang-Mills phase-space symplectic.",
+      "isabelle_afp": "Isabelle AFP lacks directional Hamiltonian.",
+      "other_lean": "Formalizes Section 4.1 symplectic variation."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Smooth classical Yang-Mills phase-space perturbations (delta A, delta E).",
+      "where_idealization_breaks": [
+        "Radiative boundary conditions with non-vanishing symplectic flux leaking."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Vector potentials and chromoelectric 2-forms form canonical conjugate coordinates on classical Yang-Mills phase space.",
+    "paper_vs_kernel_trap": "Papers write functional exterior derivatives on field space, whereas Lean differentiates real-parameter affine perturbations.",
+    "key_equation_ascii": "d/dt <J(A + t dA, E + t dE), xi>|_{t=0} = Omega_YM((dA, dE), (D_A xi, [E, xi]))",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Symmetry of Lie-fiber bilinear pairing",
+      "formal_binder": "(hsym : ∀ x y, κ x y = κ y x)",
+      "what_breaks_if_dropped": "Without symmetric kappa, commuting 1-forms and 2-forms in bulkWedgePairing fails, breaking.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.15,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "hasDerivAt_momentumPairing",
+    "informal_claim": "Along any affine perturbation of the gauge potential and electric two-form.",
+    "key_tactic_idioms": [
+      "rw",
+      "ring",
+      "simp",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Proving a 1-parameter HasDerivAt identity linking momentumPairing to ymSymplecticForm contracted.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove closedness of ymSymplecticForm across two-parameter smooth field families."
+}

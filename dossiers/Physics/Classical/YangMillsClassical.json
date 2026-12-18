@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Physics.Classical.YangMillsClassical",
+  "fingerprints": {
+    "decl_sig_sha256": "dd2c853bf5cd98b99d3d74a3ff1b4b84b22fefaa677a817b1ce549ffaa5cef4a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines smooth flat-space gauge fields on Fin 4 -> R, non-abelian field strength, covariant derivatives.",
+    "formal_envelope": "C^infinity gauge potentials (Fin 4 -> R) -> (Fin 4 -> gAlg) valued.",
+    "proof_engine": "Fréchet Schwarz symmetry and Jacobi cancellation via rw, have, and simp."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "CC0-1.0 AssertPureKernel flat-space classical gauge module with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "YangMills1954",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "YangMills1954",
+        "ref": "Eqs. (4)-(9)",
+        "role": "Non-abelian gauge field strength and isotopic gauge action"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Physics.Classical.YangMillsClassical",
+        "role": "Flat-space fieldStrength, Bianchi identity, Yang-Mills action, and AdjointRep triviality witness"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Works on a single global flat chart Fin 4 -> R rather than principal.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Algebra.Lie.Basic",
+      "physlib_physlean": "GaugeTheory",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Classical smooth Lie-algebra connections on flat 4D Minkowski space.",
+      "where_idealization_breaks": [
+        "Quantum non-perturbative confinement and glueball mass gap"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Extends abelian electromagnetic four-potentials on flat 4D spacetime to Lie-algebra-valued potentials A_mu(x) whose field strength F_{mu.",
+    "paper_vs_kernel_trap": "Over-constraining an abstract representation structure silently collapses non-abelian gauge symmetry: because AdjointRep.bracket_equivariant universally quantifies over every binary.",
+    "key_equation_ascii": "F_{mu nu} = d_mu A_nu - d_nu A_mu + [A_mu, A_nu];  D_mu F_{nu rho} + cyc = 0",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "blind-lean-audit",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Skew-symmetric Lie bracket",
+      "formal_binder": "(bracket_skew : ∀ a b : gAlg, bracket a b = -bracket b ",
+      "what_breaks_if_dropped": "Without bracket_skew (forall a b : gAlg, bracket a b = -bracket b.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.fieldStrength_antisymm",
+      "witness_module": "PhysProof.Physics.Classical.YangMillsClassical"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.85,
+    "computation_weight": 0.1,
+    "information_weight": 0.05,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.bianchi_identity",
+    "informal_claim": "For any smooth gauge field A on Fin 4 -> R valued.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Prove witness theorems like AdjointRep.eq_trivial during audits to expose when abstract structure.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "YMGaugeGroup",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Replace the legacy AdjointRep structure in yangMillsAction_gauge_invariant with trace-pairing invariance over unitaryGaugeTransform."
+}

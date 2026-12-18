@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.TransferMatrix",
+  "fingerprints": {
+    "decl_sig_sha256": "75191673c05f6c0879ce21befe39f342154d34c0ecd6786d9528ef743fb4a20b",
+    "axiom_closure_sha256": "464f995401cd96bd1e650efe76bdd2eedc44d89cabaef346cb9c360b4fc0b4ec",
+    "empirical_links_sha256": "f29cea29c00d217a1862fe4d96db009b59f0ea155abf2014c0cfb6a870628bac"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves pointwise Boltzmann-kernel identities, finite-sum OS.",
+    "formal_envelope": "Defines SpatialLatticeHilbert as raw complex functions.",
+    "proof_engine": "Uses real and complex exponential algebra."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "toy_model",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": true,
+    "adversarial_guards": [],
+    "audit_notes": "Graded toy_model in HeadlineScopeLedger (PP-0007)."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Section 3, reflection ",
+        "role": "Originates the spatial-temporal Wilson kernel."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PP-0007 Boltzmann kernel lemmas, 2D SU(N) eigenvalue br",
+        "role": "Formalizes kernel exponential identities, 2D spectral gap exports, and the TransferMatrixSquareRootProperty interface"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces Osterwalder-Seiler L^2(G^E, Haar) Peter-Weyl.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "Mathlib4 provides Bochner integrals and.",
+      "physlib_physlean": "Not covered in HepLean/PhysLean.",
+      "coq_rocq": "No lattice-gauge transfer-matrix formalization in.",
+      "isabelle_afp": "No Wilson lattice transfer-matrix or.",
+      "other_lean": "Combines genuine pointwise Boltzmann-kernel and."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite spatial-volume Euclidean lattice gauge.",
+      "where_idealization_breaks": [
+        "Breaks down at real nonzero baryon chemical."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Slicing a Euclidean spacetime lattice into spatial layers represents one imaginary-time step Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Pointwise Boltzmann positivity exp(-beta S(U, V)) > 0 does not imply Hilbert-space operator Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "K(U, V) = exp(-beta * S_temp(U, V)) > 0; T = A^*",
+    "glossary_anchors": [
+      "custom-axiom"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Time-reversal symmetry of the inter-slice",
+      "formal_binder": "(hsymm : ∀ U V, temporalAction U V = temporal",
+      "what_breaks_if_dropped": "Without hsymm, an asymmetric temporal action.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.2,
+    "information_weight": 0.15,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Constructive.transferMatrix_positive_unconditional",
+    "informal_claim": "Proves that transferMatrix factors as functional.",
+    "key_tactic_idioms": [
+      "real-to-complex ex",
+      "OS spatial-diagona"
+    ],
+    "anti_goodhart_lesson": "Pointwise positivity K(U, V) > 0.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove integral-operator positivity."
+}

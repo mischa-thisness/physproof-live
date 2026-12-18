@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.QuaternionSphereFrame",
+  "fingerprints": {
+    "decl_sig_sha256": "95189fbd8222fdca42875690914aa653439ab12fbf90d059ff3368be03854776",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Differentiates smooth planar left unitary frame changes on R^2 x S^3 and proves intrinsic.",
+    "formal_envelope": "Proves frameFiber_smooth, Leibniz pushforward dInclude_dFrameFiber, gauge invariance connectionForm_frame, and origin witness rotating_frame_derivative.",
+    "proof_engine": "ContMDiff product differentials through sphere inclusion and quaternion star-algebra cancellation."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Four pure-kernel theorems connect intrinsic dFrameFiber on R^2 x S^3 to ambient."
+  },
+  "literature": {
+    "bib_keys": [
+      "YangMills1954",
+      "Nakahara2003",
+      "KobayashiNomizu1963"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "YangMills1954",
+        "ref": "Sec. II, Eq. (4)",
+        "role": "Inhomogeneous derivative term in SU(2) gauge transformations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Nakahara2003",
+        "ref": "Sec. 10.1.3",
+        "role": "Local gauge transformation from moving bundle frames"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts moving-frame gauge transformations to global smooth planar unitary frames on R^2.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has fderiv and mfderiv product.",
+      "physlib_physlean": "Symbolic gauge algebra without ContMDiff.",
+      "coq_rocq": "No smooth manifold moving-frame SU(2).",
+      "isabelle_afp": "No manifold tangent Leibniz proof.",
+      "other_lean": "Supplies dFrameFiber underlying QuaternionBundleGeometry and."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "C-infinity planar unitary quaternion frames and smooth connections on R^2.",
+      "where_idealization_breaks": [
+        "Global planar smooth frames cannot represent singular monopole."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Switching to a spatially varying planar SU(2) frame shifts fiber velocities by a derivative.",
+    "paper_vs_kernel_trap": "Paper calculations expand d(u*g) ambiently, whereas Lean bridges chart-modeled totalModel tangents into ambient quaternions using.",
+    "key_equation_ascii": "dInclude(u(x)*g)(dFrameFiber(u,x,g)(v,w)) = fderiv(u,x)(v)*g + u(x)*dInclude(g)(w)",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Smooth unit-norm moving frame",
+      "formal_binder": "(u : SmoothUnitaryFrame (Quaternion ℝ))",
+      "what_breaks_if_dropped": "Without C-infinity smoothness and unitarity of u, u(x) * g leaves.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.15,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.UnitaryBundleLift.QuaternionSphere.connectionForm_frame",
+    "informal_claim": "Evaluating the gauged connection form u.gauge P at frame-shifted point frameFiber along.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Include a spatially varying witness like rotating_frame_derivative = quatI so.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend global planar SmoothUnitaryFrame differentials to open-domain frames over punctured."
+}

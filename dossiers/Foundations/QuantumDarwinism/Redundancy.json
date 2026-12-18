@@ -1,0 +1,165 @@
+{
+  "module": "PhysProof.Foundations.QuantumDarwinism.Redundancy",
+  "fingerprints": {
+    "decl_sig_sha256": "e577c16ab8bf79d10567e9a8daf1c7e5c851e80a5fcce7d176eb93fdc317291f",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "b86ac748906760b920a76a0743a4edd57cb39098023522111c98440ae29a7e91"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes quantitative quantum Darwinism redundancy across N.",
+    "formal_envelope": "Defines QDarwinismSetup, fragmentMutualInfo.",
+    "proof_engine": "Combines finite subset infima over sufficient."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel (0 custom axioms, 0 sorrys)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Zurek2009",
+      "Chen2019"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Zurek2009",
+        "ref": "Nat. Phys. 5, 181-188 ",
+        "role": "Foundational quantitative formulation of Quantum."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Zurek2009",
+        "ref": "Nat. Phys. 5, 181-188 (2009), Eqs. (4)-(7)",
+        "role": "Defines fragment mutual information, f_delta, redundancy R_delta, and pure-state complementary antisymmetry."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Axiomatizes subadditivity and pure-bipartition entropy.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Finset complement arithmetic and.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "Absent in CoqQ.",
+      "isabelle_afp": "Absent in Isabelle AFP.",
+      "other_lean": "Core quantitative backbone of PhysProof."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Fragment mutual-information plateau and photonic.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QuantumDarwinismTest",
+        "validation_theorem": "PhysProof.qd_w26_second_fragment_discord_and_unbalanced_excess_matches_derived",
+        "theory_decl": "PhysProof.QuantumDarwinism.fragmentMutualInfo",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "Photonic quantum Darwinism branching state, setting θ→B",
+        "bib_key": "Chen2019",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032",
+        "year": 2019,
+        "method_apparatus": "Chen et al., Science Bulletin 64, 580-585 (2019)",
+        "measured_value": "703/1000",
+        "error_budget": {
+          "stat_1sigma": "combined_only (1/250)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite N-fragment environments with pure or tracked.",
+      "where_idealization_breaks": [
+        "Unmonitored loss into inaccessible bath modes."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Small environment fractions independently reach nearly the full classical plateau entropy Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "QDarwinismSetup stores fragment entropies as abstract real-valued functions rather Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "I(S : F) + I(S : F^c) = 2 * S_S  ;  R_delta = 1 /",
+    "glossary_anchors": [
+      "quantum-darwinism"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Pure global system-environment state",
+      "formal_binder": "(hpure : PureGlobalState setup)",
+      "what_breaks_if_dropped": "Without PureGlobalState complement equalities, fragment.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.1,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless mutual information in nats",
+    "codata_or_pdg_anchor": "CODATA 2022 exact Boltzmann constant k_B =",
+    "characteristic_lab_scale": "Multi-photon CNOT branching simulator (N =",
+    "breakdown_scale": "Non-Markovian scrambling baths where",
+    "falsification_protocol": {
+      "observable_inequality": "I(S : F) + I(S : F^c) = 2 * H_S (within 2",
+      "apparatus_class": "Multi-photon interferometric quantum Darwinism",
+      "refuting_outcome": "Verified pure global state violating",
+      "executable_check_ref": "PhysProof.qd_w26_second_fragment_discord_and_unbalanced_excess_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "complementary_redundancy",
+    "informal_claim": "For any pure global system-environment state, the mutual.",
+    "key_tactic_idioms": [
+      "have",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Do not hide plateau assumptions inside.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "QDarwinismSetup",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Derive the singleton plateau premise."
+}

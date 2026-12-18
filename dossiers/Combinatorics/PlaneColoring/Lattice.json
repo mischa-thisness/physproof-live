@@ -1,0 +1,136 @@
+{
+  "module": "PhysProof.Combinatorics.PlaneColoring.Lattice",
+  "fingerprints": {
+    "decl_sig_sha256": "9266abf248fe15309dc7d2ce95d51f50221d5660b19afcd5fb44ead0d3a82b93",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Geometry/PlaneColoring/Lattice.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Formalizes integer and ZMod 7 arithmetic for the seven-color triangular lattice, proving distinct monochromatic pairs satisfy.",
+    "formal_envelope": "Defines normSq, color in ZMod 7, and colorFin in Fin 7, proving same_color_separation bounds.",
+    "proof_engine": "Uses modular divisibility algebra and integer nonlinear arithmetic to bound nonzero multiples."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 port from OpenAI math with zero sorry and zero custom axioms, using pure."
+  },
+  "literature": {
+    "bib_keys": [
+      "DeGrey2018ChromaticPlane",
+      "OpenAIMath2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "DeGrey2018ChromaticPlane",
+        "ref": "Section 1 classical 7-color hexagonal superlattice",
+        "role": "Classical sqrt(7) monochromatic center separation in hexagonal 7-coloring"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "PlaneColoring.Lattice",
+        "role": "Elementary Z and ZMod 7 formalization of Eisenstein norm-7 sublattice separation"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces Eisenstein quotient ring ideals with elementary integer divisibility of a plus 3b.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Uses Mathlib4 ZMod 7 and.",
+      "physlib_physlean": "Absent; pure modular lattice arithmetic.",
+      "coq_rocq": "Elementary Z divisibility exists; specific.",
+      "isabelle_afp": "Eisenstein integer norms exist in.",
+      "other_lean": "Vendored Apache-2.0 algebraic core of."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact integer arithmetic over Z and ZMod 7; no physical observable.",
+      "where_idealization_breaks": [
+        "Prime modulus 7 is essential because 7 splits in Eisenstein integers."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure geometric lattice model where stepping along integer honeycomb coordinates modulo seven spaces identical colors.",
+    "paper_vs_kernel_trap": "Informal proofs inspect nearby hexagons visually, whereas Lean proves global separation for all distinct integer pairs.",
+    "key_equation_ascii": "7 | (a + 3*b) and (a,b) != (0,0) => a^2 + a*b + b^2 >= 7",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Distinct lattice sites",
+      "formal_binder": "(hne : (a, b) != (c, d))",
+      "what_breaks_if_dropped": "Dropping hne allows equal pairs where color equality holds trivially, yet normSq.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.55,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "number-theory-zeta",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "same_color_separation",
+    "informal_claim": "Any two distinct integer pairs assigned the same ZMod 7 color have difference coordinates.",
+    "key_tactic_idioms": [
+      "have",
+      "nlinarith",
+      "apply",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Omitting distinctness (a, b) != (c, d) collapses the minimum monochromatic quadratic.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "normSq",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Generalize norm-p sublattice colorings to all primes p congruent to 1 modulo."
+}

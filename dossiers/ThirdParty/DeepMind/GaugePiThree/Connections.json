@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.GaugePiThree.Connections",
+  "fingerprints": {
+    "decl_sig_sha256": "a6c0c1371c36f7014a70e166ee5ea1c80d7a53555f0f4370d27444b75f20e6ac",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2025",
+      "commit": "dbf4993261a477ad5c76c1189d1617b5ef27e5e4",
+      "source_path": "arXiv:2502.16151 (Borsboom & Posthuma) (see PhysProof/ThirdParty/DeepMind/GaugePiThree/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Formalizes left Maurer-Cartan forms, smooth principal bundle gauge groups, and horizontality of connection differences.",
+    "formal_envelope": "Applies to smooth Banach or finite-dimensional Lie groups and principal fiber bundles.",
+    "proof_engine": "Combines manifold Fréchet derivative chain rules, local tangent trivializations."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Vendored Apache-2.0 DeepMind formalization with zero sorrys and zero custom axioms, proving."
+  },
+  "literature": {
+    "bib_keys": [
+      "YangMills1954",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "YangMills1954",
+        "ref": "Phys. Rev. 96, 191 (1954)",
+        "role": "Introduced local non-Abelian gauge transformations and inhomogeneous connection transformation laws."
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "GaugePiThree.Connections (arXiv:2502.16151, Sec. 2-3)",
+        "role": "Direct Lean 4 formalization of smooth gauge groups and Maurer-Cartan cocycle identities."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces informal matrix-group differentials g^-1 dg with explicit chart-trivialized manifold Fréchet derivatives.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Extends Mathlib LieGroup and ContMDiff.",
+      "physlib_physlean": "PhysLean models matrix gauge representations.",
+      "coq_rocq": "No equivalent smooth manifold Maurer-Cartan.",
+      "isabelle_afp": "Isabelle AFP lacks infinite-smoothness Banach.",
+      "other_lean": "Vendored from DeepMind formal-papers atop."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Classical C-infinity principal fiber bundles and smooth Banach or finite-dimensional.",
+      "where_idealization_breaks": [
+        "Distributional or lattice-regularized quantum gauge fields lacking pointwise C-infinity."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A smooth gauge transformation rotates internal group frames across space while fixing base points.",
+    "paper_vs_kernel_trap": "Physics papers write g-inverse dg using matrix multiplication, whereas general Lie groups require tangent trivializations.",
+    "key_equation_ascii": "d(omega_MC)(v, w) + [omega_MC(v), omega_MC(w)] = 0;  (g*h)^* omega_MC = Ad(h^-1) g^* ",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Banach completeness of Lie model space",
+      "formal_binder": "[CompleteSpace EG]",
+      "what_breaks_if_dropped": "Without Banach completeness of EG, Cartan exterior derivative evaluation, invariant vector-field.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.2,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "contMDiffAt_mfderiv_inv_mul_comp_symmL_mc",
+    "informal_claim": "Composing the manifold Fréchet derivative of left inverse multiplication with local tangent.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Proving the Maurer-Cartan identity d omega + [omega, omega] =.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect horizontal connection differences and curvature 2-forms to a classical."
+}

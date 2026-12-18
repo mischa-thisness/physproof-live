@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.DobrushinSokal.PoissonConvolution",
+  "fingerprints": {
+    "decl_sig_sha256": "2c548c62bf163f343e7bb1512a8428a71125165d6c2e19e2316fc6c018b2cc34",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2606.29404 (Neumann) (see PhysProof/ThirdParty/DeepMind/DobrushinSokal/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "This module establishes multivariate Finsupp Poisson convolution algebra, multinomial factorial identities, shift derivations.",
+    "formal_envelope": "Theorems quantify over arbitrary index types, finite label types, semiring Finsupp configurations.",
+    "proof_engine": "Uses single-particle Dirac configuration induction, multinomial factorial cancellations, and absolutely."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "All algebraic multinomial identities and infinite-series superposition theorems are proved in pure."
+  },
+  "literature": {
+    "bib_keys": [
+      "Balaban1988",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Balaban1988",
+        "ref": "Sec. 2",
+        "role": "Combinatorial cluster algebra foundations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "arxiv:2606.29404",
+        "role": "Multivariate Poisson convolution and superposition algebra"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Combinatorial identities hold unconditionally on Finsupp antidiagonals, whereas analytic superposition and shift.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Extends Finsupp antidiagonals with multivariate.",
+      "physlib_physlean": "Not in PhysLean.",
+      "coq_rocq": "Univariate formal power series exist.",
+      "isabelle_afp": "Multivariate polynomials exist without ENNReal.",
+      "other_lean": "Vendored DeepMind formal-papers (Apache-2.0)."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite-antidiagonal convolution algebra and absolutely summable exponential-weighted Poisson pairings.",
+      "where_idealization_breaks": [
+        "Conditionally convergent oscillatory series where Fubini rearrangement fails"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In grand-canonical statistical mechanics, superposing two independent Poisson particle ensembles corresponds algebraically to adding.",
+    "paper_vs_kernel_trap": "Paper proofs rearrange infinite-variable exponential series formally, whereas Lean requires ENNReal absolute summability and sigmaPoissonAntidiagEquiv.",
+    "key_equation_ascii": "(f * g)(n) = sum_{k + l = n} (n! / (k! * l!)) * f(k) * g(l)",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Sub-configuration dominance for multiChoose factorial c",
+      "formal_binder": "(h : k ≤ n)",
+      "what_breaks_if_dropped": "Without dominance, multiChoose returns zero via its conditional guard while configFactorial.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.35,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "Papers.arxiv_2606_29404.configPow_add_eq_poissonConv",
+    "informal_claim": "Evaluating configuration monomial powers on a pointwise sum of activity functions equals.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Using Nat subtraction without explicit dominance k <= n corrupts.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize convolution exponential and logarithm inversion from Finsupp configurations."
+}

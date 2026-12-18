@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.RealResolventCriterion",
+  "fingerprints": {
+    "decl_sig_sha256": "d71a923d5d6fc5bc549d329e6719d2e36f1077e39d98f1a8dd186c545d411e66",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves in pure kernel axioms that any symmetric unbounded Hilbert-space operator with one surjective real scalar.",
+    "formal_envelope": "Covers symmetric unbounded operators S on a complex Hilbert space H where S.shiftByScalar.",
+    "proof_engine": "Adjoint-domain collapse pairing any adjoint vector with a domain preimage via surjectivity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified by assert_pure_kernel with zero sorrys on a single theorem, inheriting dense domain directly."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Schmudgen2012"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Thm. X.1 / Ch. VIII.2",
+        "role": "Basic criterion for self-adjointness and deficiency-index collapse on real resolvent points."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Schmudgen2012",
+        "ref": "Prop. 3.11",
+        "role": "A symmetric operator with ran(S - r I) = H for one."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Bypasses complex deficiency-index subspaces by proving adjointDomain inclusion directly from IsSymmetric, bundled domain density.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib covers bounded IsSelfAdjoint operators.",
+      "physlib_physlean": "Not formalized in PhysLean.",
+      "coq_rocq": "Not present in standard Coq.",
+      "isabelle_afp": "AFP bounded operator libraries lack.",
+      "other_lean": "Reusable one-shot self-adjointness criterion for."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Densely defined symmetric linear operators on complex Hilbert spaces possessing at least.",
+      "where_idealization_breaks": [
+        "Inapplicable when real spectrum covers all of R (such as 1D."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In quantum mechanics, proving H minus rI is onto at one real energy gap certifies unambiguous.",
+    "paper_vs_kernel_trap": "Non-real von Neumann criteria require surjectivity at both plus and minus i, whereas Complex.conj_ofReal lets one real.",
+    "key_equation_ascii": "S.IsSymmetric /\\ Surjective(S - r*I) (r in R) ==> dom(S*) = dom(S) /\\ S.IsSelfAdjoint",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Real-valuedness of the scalar shift r",
+      "formal_binder": "(r : ℝ)",
+      "what_breaks_if_dropped": "Replacing real r with a non-real complex scalar breaks Complex.conj_ofReal symmetry, allowing unequal.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.35,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "isSelfAdjoint_of_surjective_real_shift",
+    "informal_claim": "Every symmetric densely defined unbounded operator on a complex Hilbert space with a surjective.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "obtain",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Prevents conflating symmetric (Hermitian on a core) with self-adjoint (dom(S) = dom(S*)).",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Apply real-shift surjectivity to Friedrichs extensions of semibounded differential and lattice Hamiltonians."
+}

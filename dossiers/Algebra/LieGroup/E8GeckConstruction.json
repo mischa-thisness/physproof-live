@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.E8GeckConstruction",
+  "fingerprints": {
+    "decl_sig_sha256": "1d60c313732ae533c90df2a71ec0c2e16205e62816216ce98c58f5b6d6149e44",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Instantiates Mathlib GeckConstruction on the explicit E8 root base to build a real matrix.",
+    "formal_envelope": "Proves complementary E8 Cartan determinant one via tree-sign conjugation, yielding a rank-8.",
+    "proof_engine": "Uses bipartite Dynkin-tree determinant-1 sign conjugation to instantiate Mathlib's LieAlgebra.Basis."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel E8 instantiation of Mathlib RootPairing.GeckConstruction discharging complementary Cartan nondegeneracy and proving."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. VII, Sec. 25",
+        "role": "Chevalley basis structure-constant sign problem for simply-laced E8 root systems"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Mathlib4",
+        "ref": "Algebra.Lie.CartanMatrix",
+        "role": "CartanMatrix.E₈, LieAlgebra.Basis, and LieModule irreducibility predicates"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Discharges the complementary Cartan determinant hypothesis required by Mathlib RootPairing.GeckConstruction using bipartite.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Defines abstract CartanMatrix.E₈ free quotient.",
+      "physlib_physlean": "Contains classical and Spin(10) matrix.",
+      "coq_rocq": "No concrete 248-dimensional E8 matrix.",
+      "isabelle_afp": "No concrete 248-dimensional E8 Lie.",
+      "other_lean": "Anchors PhysProof's constructive E8 hierarchy."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite-dimensional real matrix algebra theorem over R^248 (8 Cartan.",
+      "where_idealization_breaks": [
+        "Pure split-real algebraic realization without chiral complex fermion branching."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Instead of tabulating 240 E8 root commutator signs manually, Geck generators act as concrete.",
+    "paper_vs_kernel_trap": "Mathlib GeckConstruction avoids abstract quotient collapse only after discharging complementary Cartan matrix nondegeneracy, proved here.",
+    "key_equation_ascii": "diag(treeSign) * A_E8 * diag(treeSign) = 4*I - A_E8, dim_R(DefiningSpace) = 248",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Bipartite Dynkin-tree alternating sign vector",
+      "formal_binder": "treeSign : Fin 8 → ℤ",
+      "what_breaks_if_dropped": "Replacing bipartite treeSign with uniform signs breaks treeSign_conjugation, preventing the determinant-one.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.5,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.E8GeckConstruction.defining_action_irreducible",
+    "informal_claim": "The real E8 Geck matrix Lie algebra acts irreducibly on its 248-dimensional.",
+    "key_tactic_idioms": [
+      "rw",
+      "norm_num",
+      "simp",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Proves defining_dimension = 248, cartan_dimension = 8, and actual_cartan_matrix =.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "treeSign",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Prove directly that the 248-dimensional defining module is isomorphic."
+}

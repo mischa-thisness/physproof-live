@@ -1,0 +1,136 @@
+{
+  "module": "PhysProof.Physics.Classical.Symplectic.BallPackingBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "0e1d6c17cc79a8ac27fcb1ccf85496c8ef58d1e9dcfb71129c934793eafebd15",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure-kernel bridge re-exporting upstream OAI.HigherDimensionalBallPacking: for complex dimension n >= 3 (real dimension 2n >= 6), k closed balls pack symplectically.",
+    "formal_envelope": "Quantifies n >= 3, k >= 1, R > 0, and r : Fin k -> (0, inf), asserting.",
+    "proof_engine": "Forwards explicit dimension and positivity binders into the vendored OAI.HigherDimensionalBallPacking equivalence under AssertPureKernel."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Thin pure-kernel bridge (E0, scope=whole, AssertPureKernel) forwarding explicit binders (3 <= n, 1 <= k, 0 < R, 0."
+  },
+  "literature": {
+    "bib_keys": [
+      "Arnold1989",
+      "OpenAIMath2026",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Arnold1989",
+        "ref": "Canonical transformations, Liouville phase-space volume",
+        "role": "Classical phase-space conservation foundation that symplectic capacities and ball-packing obstructions refine beyond."
+      },
+      "direct_formalized_source": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "OAI.HigherDimensionalBallPacking",
+        "role": "Upstream Lean 4 proof of the volume plus pairwise-capacity characterization for symplectic."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires complex dimension n >= 3 (real phase-space dimension 2n >= 6), where higher-dimensional symplectic flexibility makes strict total-volume.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 has alternating bilinear forms and manifolds but no Gromov non-squeezing or symplectic ball-packing theorems.",
+      "physlib_physlean": "No symplectic capacity or ball-packing obstructions in PhysLean.",
+      "coq_rocq": "No formalizations of Gromov width or higher-dimensional symplectic ball packings in Coq/Rocq.",
+      "isabelle_afp": "No symplectic embedding or capacity formalizations in Isabelle AFP.",
+      "other_lean": "Pairs with SymmetricPolarBridge in PhysProof to surface vendored symplectic capacity and packing theorems."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure mathematical symplectic embeddings of k closed Euclidean balls into an open ball in standard symplectic R^(2n).",
+      "where_idealization_breaks": [
+        "In real dimension 4 (2-DOF Hamiltonian systems, n = 2), intermediate ECH and J-holomorphic curve obstructions."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Symplectic embeddings preserve both 2n-dimensional Liouville volume and 2D symplectic cross-sections; in six or more real dimensions, any finite family.",
+    "paper_vs_kernel_trap": "Binder n denotes complex dimension (so hn : 3 <= n means real dimension 2n >= 6, not R^3), and HasPacking plus.",
+    "key_equation_ascii": "n >= 3: HasPacking(n, k, R, r)  <==>  sum_i r_i^(2n) < R^(2n) & forall i!=j, r_i^2 + ",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "headline-scope-ledger",
+      "blind-lean-audit"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Higher complex dimension threshold n >= 3 (real dimensi",
+      "formal_binder": "(hn : 3 ≤ n)",
+      "what_breaks_if_dropped": "At n = 2 (symplectic R^4), volume and pairwise two-ball capacity bounds remain necessary, but sufficiency (PackingInequalities ->.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.15,
+    "information_weight": 0.3,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": [
+      {
+        "target_module": "PhysProof.Physics.Classical.Symplectic.Basic",
+        "mechanism": "Extends linear canonical symplectic form preservation in R^(2n) to nonlinear symplectic ball-packing obstructions."
+      }
+    ]
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Symplectic.BallPacking.higher_dim_symplectic_ball_packing",
+    "informal_claim": "For n >= 3, k >= 1, R > 0, and positive radii r_1, ..., r_k, k disjoint closed.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Defining HasPacking as synonymous with PackingInequalities would render the biconditional tautological; upstream definition audits must verify HasPacking.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.Symplectic.BallPacking.higher_dim_symplectic_ball_packing",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Bridge OAI.HigherDimensionalBallPacking symplectic embeddings to PhysProof.Symplectic.IsSymplecticMap on EuclideanSpace R (Fin n) x EuclideanSpace R (Fin n)."
+}

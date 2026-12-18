@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.AQFTDHR.Cocycle",
+  "fingerprints": {
+    "decl_sig_sha256": "740e28f26bc34db45f02a6fd18923e960e10825365260cd3ba6ffe3c07fc311d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2023",
+      "commit": "817f46184552b72ec77ee6943dfce191d9fe96c6",
+      "source_path": "arXiv:2306.08449 (Ciolli, Ruzzi & Vasselli) (see PhysProof/ThirdParty/DeepMind/AQFTDHR/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Formalizes covariant cocycles over causal observable nets, homotopy-invariant path transporters, and their C*-category.",
+    "formal_envelope": "Defines CovariantCocycle, roberts, evalPath, transporter, and Intertwiner over ObservableNet K P H.",
+    "proof_engine": "Inducts over simplicial CausalPath steps and elementary 2-simplex homotopy deformations."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified Apache-2.0 port from DeepMind formal-papers covering Sections 3.1 and 3.2."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "CiolliRuzziVasselli2024"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. IV & Roberts net cohomology",
+        "role": "Introduced Roberts local 1-cohomology for superselection sectors in algebraic QFT"
+      },
+      "direct_formalized_source": {
+        "bib_key": "CiolliRuzziVasselli2024",
+        "ref": "Commun. Math. Phys. 405 (2024), Sec. 3.1-3.2",
+        "role": "Defined symmetry-covariant 1-cocycles and the C*-category Z^1_c(A_K)"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Generalizes symmetry to Monoid P, uses CausalPoset simple connectedness k7 for path-independent.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Extends Mathlib unitary submonoids and.",
+      "physlib_physlean": "No Roberts net cohomology or.",
+      "coq_rocq": "No non-abelian AQFT 1-cocycle C*-category.",
+      "isabelle_afp": "No operator-algebraic Roberts 1-cohomology",
+      "other_lean": "Core object layer for the."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Kinematic superselection cohomology of local quantum nets over arbitrary causal.",
+      "where_idealization_breaks": [
+        "Assumes sharp regional von Neumann subalgebras without ultraviolet cutoff."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Parallel transport of a localized quantum charge along causal region chains via local unitaries.",
+    "paper_vs_kernel_trap": "Paper presentations separate Roberts 1-cocycles from symmetry cocycles, whereas CovariantCocycle.op unifies both in one two-argument.",
+    "key_equation_ascii": "Z(sigma * g, d1 c) = autInv_g(Z(sigma, d0 c)) * Z(g, d2 c); roberts(b) = Z(1, b) in U",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "2-simplex non-abelian cocycle identity",
+      "formal_binder": "(hcocycle : ∀ (c : Simplex2 K) (σ g : P), ...)",
+      "what_breaks_if_dropped": "Without cocycle_eq, roberts_cocycle fails on 2-simplices, so evalPath loses invariance.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.15,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "CovariantCocycle",
+    "informal_claim": "Packages a family of local unitary operators indexed by monoid elements.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "have",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Without local support membership in net.alg(b.supp), global unitaries trivially solve.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect non-contractible loop evaluations evalPath to fundamental-group representations."
+}

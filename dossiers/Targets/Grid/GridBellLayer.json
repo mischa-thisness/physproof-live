@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Targets.Grid.GridBellLayer",
+  "fingerprints": {
+    "decl_sig_sha256": "7fa0ea4cc19e03dc21af12cf63161d12fdf315b03b5d5df48c96b297d51957c7",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs a single-depth layer of canonical Bell dimers across pairwise vertex-disjoint grid edges and proves its.",
+    "formal_envelope": "Defines bellEdgeLayer and bellLayerState on L by L qubit grids, proves disjoint local gates.",
+    "proof_engine": "Inductive disjoint-support partial-trace invariance and unitary conjugation from GridLayerGround."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel constructive model (0 sorrys, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "LiebRuskai1973",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LiebRuskai1973",
+        "ref": "Sec. II (partial trace and subsystem von Neumann entrop",
+        "role": "Foundation for subsystem reduced density matrices and single-endpoint log 2 Bell entropy"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Targets.Grid.GridBellLayer",
+        "role": "Constructs bellEdgeLayer, exact two-site Bell marginals, and layer-dressed gapped parent Hamiltonians"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires strict vertex disjointness of selected lattice edges (a matching) so single-layer Bell gates.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib List.Pairwise and Finset.Disjoint.",
+      "physlib_physlean": "No lattice valence-bond or Bell-dimer.",
+      "coq_rocq": "QWIRE verifies single Bell circuits.",
+      "isabelle_afp": "AFP formalizes 2-qubit Bell states.",
+      "other_lean": "Supplies exact dimer marginals to."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for any finite L by L qubit grid and any matching.",
+      "where_idealization_breaks": [
+        "Resonating valence-bond superpositions where overlapping dimer coverings fail pairwise disjointness"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Laying non-overlapping two-qubit Bell dominoes across an L by L qubit grid locks each covered edge.",
+    "paper_vs_kernel_trap": "Tensor diagrams treat parallel disjoint gates as order-free and invisible to outside partial traces, whereas runEdgeLayers executes.",
+    "key_equation_ascii": "rho_{e}(bellLayerState es) = |Phi+_e><Phi+_e|; S({v}) = log 2",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Pairwise edge-endpoint disjointness",
+      "formal_binder": "(hd : es.Pairwise (fun e f => Disjoint (EdgeSites e) (E",
+      "what_breaks_if_dropped": "Without pairwise vertex disjointness hd, EdgeLayer L 2 cannot be constructed, sequential Bell.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.3,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "bellLayerState_endpoint_entropies",
+    "informal_claim": "For every edge e in a pairwise vertex-disjoint list es of grid edges, each.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "exact",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Verifies subsystem entropies directly on the executed global state vector rather.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend single-layer disjoint dimer marginals to multi-layer brickwall circuits with bounded light-cone."
+}

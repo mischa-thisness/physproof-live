@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.ProofEconomy.ExpositionChannel",
+  "fingerprints": {
+    "decl_sig_sha256": "c909b353e8a29373c19cf84a31095854b5a91328bf0a8b35fbaffc02d0cc6992",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Models proof reading cost as discrete cross-entropy readingCost d a := crossEntropy d a between finite.",
+    "formal_envelope": "Cross-entropy alias readingCost d a := crossEntropy d a on FinDist alpha [Fintype alpha].",
+    "proof_engine": "Gibbs inequality reduction, logarithm algebra, simp, and linarith."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel (perm_sorry=False, 0 custom axioms; noncomputable discrete cross-entropy wrappers over FinDist and Real.log/Real.exp)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Duda2013",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Duda2013",
+        "ref": "Section 1 cross-entropy coding",
+        "role": "Expected code-length excess D_KL(d || a) under mismatched symbol probabilities"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Proof Indigestion Section 5",
+        "role": "Reading-cost channel, uniform flattening loss, and slick-emphasis blowup"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Models exposition purely via static finite probability vectors FinDist alpha (no Markov transition channel.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 has measure-theoretic klDiv; this.",
+      "physlib_physlean": "none",
+      "coq_rocq": "InfoTheo covers discrete KL divergence.",
+      "isabelle_afp": "AFP Shannon_Entropy proves Gibbs inequality.",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for finite-support difficulty distributions scored by additive logarithmic cross-entropy surprisal.",
+      "where_idealization_breaks": [
+        "Human working-memory limits depend on sequential dependency depth rather than memoryless."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Information-theoretic coding analogy (no physical dynamics): matching explanation share a to step-difficulty share d achieves minimal.",
+    "paper_vs_kernel_trap": "Because Mathlib defines Real.log 0 = 0 rather than -infinity, zero attention mass collapses -d.prob i *.",
+    "key_equation_ascii": "readingCost(d, a) - H(d) = D_KL(d || a) >= 0",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "linarith",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly positive allocated emphasis",
+      "formal_binder": "(ha : ∀ i, 0 < a.prob i)",
+      "what_breaks_if_dropped": "Dropping ha : forall i, 0 < a.prob i allows zero-mass allocations such.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.3,
+    "information_weight": 0.7,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "slick_exposition_unbounded",
+    "informal_claim": "For any real bound B, there exists an interior emphasis weight eps in (0.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "linarith",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Enforces explicit positivity hypotheses 0 < a.prob i so proofs cannot exploit.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend memoryless FinDist step costs to Markov conditional entropy over directed proof."
+}

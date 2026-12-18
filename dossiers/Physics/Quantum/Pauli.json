@@ -1,0 +1,190 @@
+{
+  "module": "PhysProof.Physics.Quantum.Pauli",
+  "fingerprints": {
+    "decl_sig_sha256": "cdab832961ba55a3e0b1f3f6f32c8ab245db56f37a3b2c248e7cc2ff13816b98",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "8fe6286a9598f68e853b0a2672d9c71c27425853762c36af3cded09bb5bc1004"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs the single-qubit Pauli matrices as concrete 2x2 complex.",
+    "formal_envelope": "Establishes Hermiticity, zero trace, involutivity, pairwise.",
+    "proof_engine": "Componentwise Fin 2 matrix extensionality."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel matrix algebra with zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Tsirelson1980",
+      "PhysProof2026",
+      "Hensen2015"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Tsirelson1980",
+        "ref": "Sec. 1",
+        "role": "Spin-1/2 involutive observables in Bell correlators"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Sec. 2.1.3, Eqs. 2.25-2.30",
+        "role": "2x2 Pauli definitions and commutator algebra"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Fixes dimensionless Matrix (Fin 2) (Fin 2) C entries.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Built on Mathlib Matrix (Fin.",
+      "physlib_physlean": "PhysLean defines Lorentz Pauli matrices.",
+      "coq_rocq": "Comparable to QWIRE and CoqQ.",
+      "isabelle_afp": "Comparable to AFP Quantum-Computation 2x2.",
+      "other_lean": "Complements TauCeti density-state primitives with."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Dichotomous ±1 spin-1/2 projective correlators.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.CrossValidation",
+        "validation_theorem": "PhysProof.xval_s989_bell_2015_triple_intersection_and_tsirelson_matches_derived",
+        "theory_decl": "PhysProof.Quantum.Pauli.σZ",
+        "measurement_decl": "PhysProof.hensen2015",
+        "citation_key": "doi:10.1038/nature15759"
+      },
+      {
+        "validation_module": "PhysProof.Validation.CrossValidation",
+        "validation_theorem": "PhysProof.xval_s989_bell_2015_triple_intersection_and_tsirelson_matches_derived",
+        "theory_decl": "PhysProof.Quantum.Pauli.σY",
+        "measurement_decl": "PhysProof.giustina2015",
+        "citation_key": "doi:10.1103/physrevlett.115.250401"
+      },
+      {
+        "validation_module": "PhysProof.Validation.CrossValidation",
+        "validation_theorem": "PhysProof.xval_s989_bell_2015_triple_intersection_and_tsirelson_matches_derived",
+        "theory_decl": "PhysProof.Quantum.Pauli.σY",
+        "measurement_decl": "PhysProof.aspect1982",
+        "citation_key": "doi:10.1103/physrevlett.49.1804"
+      },
+      {
+        "validation_module": "PhysProof.Validation.CrossValidation",
+        "validation_theorem": "PhysProof.xval_s989_bell_2015_triple_intersection_and_tsirelson_matches_derived",
+        "theory_decl": "PhysProof.Quantum.Pauli.σY",
+        "measurement_decl": "PhysProof.shalm2015",
+        "citation_key": "doi:10.1103/physrevlett.115.250402"
+      },
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.BellTest",
+        "validation_theorem": "PhysProof.bell_w18_squared_tsirelson_headroom_and_disjoint_aspect_loophole_free_matches_derived",
+        "theory_decl": "PhysProof.Quantum.Pauli.σY",
+        "measurement_decl": "PhysProof.shalm2015",
+        "citation_key": "doi:10.1103/physrevlett.115.250402"
+      },
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.BellTest",
+        "validation_theorem": "PhysProof.bell_w18_squared_tsirelson_headroom_and_disjoint_aspect_loophole_free_matches_derived",
+        "theory_decl": "PhysProof.Quantum.Pauli.σY",
+        "measurement_decl": "PhysProof.hensen2015",
+        "citation_key": "doi:10.1038/nature15759"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "Hensen 2015 loophole-free Bell test",
+        "bib_key": "Hensen2015",
+        "citation_key": "doi:10.1038/nature15759",
+        "year": 2015,
+        "method_apparatus": "Hensen et al., Nature 526, 682-686 (2015)",
+        "measured_value": "121/50",
+        "error_budget": {
+          "stat_1sigma": "combined_only (1/5)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Isolated two-level spin-1/2 or polarization qubit.",
+      "where_idealization_breaks": [
+        "Leakage into higher spin or orbital manifolds"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Three orthogonal spin-half axes form a noncommuting triad where sharpness along one Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Physics texts rescale spin generators by hbar over two, whereas the kernel formalizes Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "sigmaX^2 + sigmaY^2 + sigmaZ^2 = 3 * I_2",
+    "glossary_anchors": [
+      "hensen-bell"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Imaginary off-diagonal phase in sigmaY",
+      "formal_binder": "(σY : Matrix (Fin 2) (Fin 2) ℂ)",
+      "what_breaks_if_dropped": "Restricting to real symmetric 2x2 matrices allows only.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.25,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless ±1 Pauli eigenvalues",
+    "codata_or_pdg_anchor": "CODATA 2022 hbar = 1.054571817e-34 J*s",
+    "characteristic_lab_scale": "GHz NV-center microwave spin control and 1.3",
+    "breakdown_scale": "Drive exceeding qubit anharmonicity gap",
+    "falsification_protocol": {
+      "observable_inequality": "2 < S_exp <= 2 * sqrt(2) from anticommuting ±1",
+      "apparatus_class": "Loophole-free spin or polarization Bell-CHSH",
+      "refuting_outcome": "Loophole-free dichotomous correlator S_exp >",
+      "executable_check_ref": "PhysProof.xval_s989_bell_2015_triple_intersection_and_tsirelson_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "casimir_spin_half",
+    "informal_claim": "The sum of squares of the three 2x2 complex Pauli.",
+    "key_tactic_idioms": [
+      "simp",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Concrete Fin 2 entries prove commutators.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Lift single-qubit Pauli matrices to n-qubit Pauli."
+}

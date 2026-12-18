@@ -1,0 +1,136 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.SpinNetwork",
+  "fingerprints": {
+    "decl_sig_sha256": "6e72adecf432b57af90afcb2cea5ef52fd71c85bcfa02eaf9961408bcfaae020",
+    "axiom_closure_sha256": "487667bc9044939883afbce21099ec238296b9339498eff3c072ed12bc455abb",
+    "empirical_links_sha256": "2c14a59ece84069045330f86f985fedeb0f1fd371826a17e7ee8fdf7ae13a06d"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines SU(2)-edge-labeled graphs, proves algebraic Casimir area-gap positivity, discrete.",
+    "formal_envelope": "Proves areaEigenvalue_nonneg, area_gap_pos, areaSpectrum_discrete for SpinLabel lists.",
+    "proof_engine": "Combines list induction over SU(2) Casimir square-root summands."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Contains 0 sorrys and 3 custom placeholder axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "CODATA2022"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Ch. X (Self-adjointnes",
+        "role": "Operator-theoretic background for discrete geometric spectra and self-adjointness."
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "PhysProof.Foundations.Pregeometry.SpinNetwork & SpinNet",
+        "role": "Direct specification of finite SU(2) spin networks, Casimir area eigenvalues, positive area."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Omits vertex intertwiners, defines areaEigenvalue and a length-thresholded toy.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Builds on finite graph types and Real.sqrt; SU(2).",
+      "physlib_physlean": "PhysLean covers Lie-group representations for particle physics without.",
+      "coq_rocq": "No Loop Quantum Gravity spin-network or area-gap formalization.",
+      "isabelle_afp": "No LQG spin-network kinematics or Barbero-Immirzi area spectrum.",
+      "other_lean": "No LQG spin-network formalization in other Lean 4."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Dimensionless LQG minimum area gap ΔA / l_P^2 calibrated.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.QuantumGravity.SpinNetworkTest",
+        "validation_theorem": "PhysProof.spin_net_w5_dimensionless_area_gap_matches_derived",
+        "theory_decl": "PhysProof.Pregeometry.area_gap",
+        "measurement_decl": "PhysProof.lqg_barbero_immirzi_parameter",
+        "citation_key": "doi:10.1088/0264-9381/21/22/015"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Kinematic LQG area eigenvalues for transverse isolated punctures without.",
+      "where_idealization_breaks": [
+        "Does not construct the Ashtekar-Lewandowski Haar measure."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Loop Quantum Gravity models quantum spatial geometry via graphs with SU(2)-spin-labeled edges, where.",
+    "paper_vs_kernel_trap": "Full LQG derives self-adjoint area and volume operators on L^2 of SU(2) graph holonomies.",
+    "key_equation_ascii": "A(gamma_lP2, {j_e}) = 8*pi*gamma_lP2 * sum_e sqrt(j_e*(j_e + 1)) >= 4*pi*s",
+    "glossary_anchors": [
+      "custom-axiom"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Existence of a nonzero-spin surface puncture",
+      "formal_binder": "(hne : ∃ j ∈ edges, (j : ℝ) > 0)",
+      "what_breaks_if_dropped": "Dropping hne allows either the empty list [].",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.areaEigenvalue_empty",
+      "witness_module": "PhysProof.Foundations.Pregeometry.SpinNetwork"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.15,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "m^2 for physical area A = γ l_P^2 · 8π ∑ √(j(j+1)) (dimensionless",
+    "codata_or_pdg_anchor": "CODATA 2022 Planck length l_P = √(ℏG/c^3) = 1.616255(18)e-35 m (l_P^2",
+    "characteristic_lab_scale": "ΔA_min = 4π√3 γ l_P^2 ≈ 5.17 l_P^2 ≈ 1.35e-69 m^2 at Meissner γ = 19/8",
+    "breakdown_scale": "Macroscopic curvature radii R >> l_P (~1.6e-35 m) where discrete area",
+    "falsification_protocol": {
+      "observable_inequality": "ΔA_min(γ) = 4π√3 γ l_P^2 > 0 with γ = 19/80 ± 1/1000 matching S_BH =",
+      "apparatus_class": "Isolated-horizon Bekenstein-Hawking state-counting consistency paired",
+      "refuting_outcome": "Inconsistency of positive real γ state counting with semiclassical",
+      "executable_check_ref": "PhysProof.spin_net_w5_dimensionless_area_gap_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.areaSpectrum_discrete",
+    "informal_claim": "For any positive Planck-Immirzi area scale gamma_lP2 > 0 and any.",
+    "key_tactic_idioms": [
+      "List induction ove",
+      "Real.sqrt monotoni"
+    ],
+    "anti_goodhart_lesson": "Distinguish genuinely proved algebraic Casimir-sum bounds (area_gap_pos.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Discharge SpinNetworkHolonomyHolds by defining cylindrical functions."
+}

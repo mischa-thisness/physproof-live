@@ -1,0 +1,138 @@
+{
+  "module": "PhysProof.Physics.Quantum.ClassicalTeleportationBound",
+  "fingerprints": {
+    "decl_sig_sha256": "6943b1a54203a63b048cbe5d8335fef74bcd83d87ca6ed73abc7fc87ca74da3d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "d3e2f228ef297bfbb36b1b188e599f80fb58c004f04725a4fe90a12f103c4f83"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves the sharp 2/3 six-state and universal pure-state fidelity.",
+    "formal_envelope": "Covers arbitrary Fintype-indexed qubit POVMs paired.",
+    "proof_engine": "Uses the six-state Pauli second-moment trace."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Quantum.ClassicalTeleportation.ceiling_below_two_thirds_rejected"
+    ],
+    "audit_notes": "Pure-kernel verified (0 sorry, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "BarnumKnill2002",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BarnumKnill2002",
+        "ref": "Classical vs quantum c",
+        "role": "Foundational CPTP and classical recovery fidelity theory"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Physics.Quantum.ClassicalTeleportationBound",
+        "role": "Direct Lean 4 proof of the 2/3 measure-and-prepare six-state qubit fidelity bound."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces continuous Bloch-sphere Haar integration.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides 2x2 complex matrices and.",
+      "physlib_physlean": "No quantum teleportation classical fidelity.",
+      "coq_rocq": "Teleportation circuits exist in SQIR/QWIRE.",
+      "isabelle_afp": "Ideal teleportation formalized; lacks general.",
+      "other_lean": "Complements TauCeti CPTP structures with."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Six-state average qubit teleportation fidelity.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.TeleportationTest",
+        "validation_theorem": "PhysProof.tele_val_bound_floor_matches_derived",
+        "theory_decl": "PhysProof.Quantum.ClassicalTeleportation.pauliChannel_sixStateFidelity",
+        "measurement_decl": "PhysProof.teleportation_fidelity",
+        "citation_key": "doi:10.1038/nature23675"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Two-level qubit systems transmitted solely.",
+      "where_idealization_breaks": [
+        "Shared EPR entanglement enabling quantum."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Without entanglement, measuring an unknown qubit and classically preparing a replacement state.",
+    "paper_vs_kernel_trap": "Papers derive the 2/3 classical threshold via Haar integrals, whereas Lean proves Formalized.",
+    "key_equation_ascii": "F_6(C) = (1/6) * sum_i (Tr(E_i) + Tr(E_i * rho_i)",
+    "glossary_anchors": [
+      "empirical-omnibus"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Universal pure-input quantification",
+      "formal_binder": "(hF : ∀ P : QMatrix, IsPureInput P → F ≤ fide",
+      "what_breaks_if_dropped": "Restricting evaluation to a single known pure state.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Quantum.ClassicalTeleportation.individual_input_can_exceed_ceiling",
+      "witness_module": "PhysProof.Physics.Quantum.ClassicalTeleportationBound"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.2,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless quantum state overlap",
+    "codata_or_pdg_anchor": "Omnibus Micius 2017 satellite teleportation",
+    "characteristic_lab_scale": "Single-photon polarization qubits",
+    "breakdown_scale": "Quantum entanglement threshold F = 2/3",
+    "falsification_protocol": {
+      "observable_inequality": "sixStateFidelity C <= 2/3",
+      "apparatus_class": "Six-state Pauli polarization source, classical",
+      "refuting_outcome": "Measuring certified six-state fidelity > 2/3",
+      "executable_check_ref": "PhysProof.tele_val_bound_floor_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Quantum.ClassicalTeleportation.sixStateFidelity_le",
+    "informal_claim": "For every finite qubit measure-and-prepare channel C.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Include constructive saturation (pauliChannel = 2/3).",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove equivalence between finite."
+}

@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.PlanarConnectionC1",
+  "fingerprints": {
+    "decl_sig_sha256": "66a1efa2a0e36f42a266c0a7417cd450affb0e9de043ab64f294add30c583da4",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines planar skew-adjoint connections with continuous cross-partial derivatives and evaluates their scalar.",
+    "formal_envelope": "Introduces PlanarConnectionC1 and PlanarConnectionC1.F over complete normed real star-algebras.",
+    "proof_engine": "Evaluates partial derivatives and noncommutative quaternion commutators."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel CC0-1.0 mathematical formalization verified by assert_no_sorry and assert_pure_kernel."
+  },
+  "literature": {
+    "bib_keys": [
+      "YangMills1954",
+      "KobayashiNomizu1963"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "YangMills1954",
+        "ref": "Eq. (4)",
+        "role": "Non-Abelian gauge field-strength tensor F_{mu nu} combining curl and commutator"
+      },
+      "direct_formalized_source": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Ch. II, Sec. 5 (Structure Equation)",
+        "role": "Cartan curvature 2-form F = dA + A wedge A"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts general non-Abelian curvature two-forms to bounded planar potentials.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Extends Mathlib calculus and normed.",
+      "physlib_physlean": "Provides the analytic C1 field-strength.",
+      "coq_rocq": "No Banach star-algebra non-Abelian planar.",
+      "isabelle_afp": "No non-Abelian gauge curvature holonomy.",
+      "other_lean": "Entry point U2 of PhysProof's."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "C1-differentiable skew-adjoint planar connections with bounded partial derivatives.",
+      "where_idealization_breaks": [
+        "Distributional vortex or shock connections lacking C1."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Planar non-Abelian field strength sums spatial cross-derivative curl and algebraic potential noncommutativity Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Omitting either cross-partial curl or algebraic commutator still typechecks, so constPlanarC1 and sinShear Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "F(s, t) = d_1 A_2(s, t) - d_2 A_1(s, t) + A_1(s, t) * A_2(s, t) - A_2(s, t) * A_1(s, ",
+    "glossary_anchors": [
+      "lean4",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Skew-adjointness of constant generator",
+      "formal_binder": "(ha : star a = -a)",
+      "what_breaks_if_dropped": "Dropping star a = -a prevents PlanarConnection.constPlanar from discharging.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.3,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.UnitaryBundleLift.constPlanarC1_F",
+    "informal_claim": "Every spatially constant planar connection with skew-adjoint components.",
+    "key_tactic_idioms": [
+      "rw",
+      "intro",
+      "have",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Testing curvature only on Abelian U(1) fields misses.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize PlanarConnectionC1.F to coordinate-free continuous alternating bilinear 2-forms."
+}

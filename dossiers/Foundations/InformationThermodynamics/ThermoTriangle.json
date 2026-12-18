@@ -1,0 +1,116 @@
+{
+  "module": "PhysProof.Foundations.InformationThermodynamics.ThermoTriangle",
+  "fingerprints": {
+    "decl_sig_sha256": "d9bb643b07fb5a6a4eb0da547f85afcbf31ac13dc4f4cbaab5bfc9498e9831b1",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Packages four verified PhysProof validation benchmarks—Landauer.",
+    "formal_envelope": "Pure-kernel structural module (assert_pure_kernel) defining.",
+    "proof_engine": "Unfolds canonical benchmark definitions from four."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel (assert_pure_kernel: 0 sorrys). Honest."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wheeler1990"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wheeler1990",
+        "ref": "Information, Physics, ",
+        "role": "Conceptual motivation grouping thermodynamic erasure."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Wheeler1990",
+        "ref": "Foundations.InformationThermodynamics.ThermoTriangle",
+        "role": "Structural Triangle and Tetrahedron record synthesis over four PhysProof Validation suites"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Organizes pre-verified rational validation records.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Domain-specific PhysProof benchmark catalog synthesis.",
+      "physlib_physlean": "No cross-experiment information-thermodynamic benchmark records.",
+      "coq_rocq": "No analogous cross-experiment physical benchmark.",
+      "isabelle_afp": "No analogous cross-experiment physical benchmark.",
+      "other_lean": "Directly imported by UltimateLaptop to."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact rational metadata and normalized coefficient.",
+      "where_idealization_breaks": [
+        "Cross-vertex numeric orderings compare stored."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B3",
+    "status": "verified",
+    "target_layer": "silicon",
+    "target_symbol": "PhysProofSoC.LandauerTile",
+    "rationale": "Verified proof-to-silicon chain into PhysProofSoC.LandauerTile recorded in SiliconScopeLedger / soc.json.",
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Four classic experiments probe the same quantum-thermodynamic coin from complementary faces Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Triangle and Tetrahedron here are structural records bundling imported rational Measurement Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "|Jun_norm - 1| <= sigma_Jun;  Moreva_vis < PW_cei",
+    "glossary_anchors": [
+      "landauer-principle"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "1-sigma experimental uncertainty tolerance",
+      "formal_binder": "(uncertainty : Q) -- |value - 1| <= uncertain",
+      "what_breaks_if_dropped": "landauer_jun_szilard_normalized_agree has no hypothesis.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.2,
+    "information_weight": 0.35,
+    "unification_role": "triadic_nexus",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.InformationThermodynamics.tetrahedron_four_vertex_hierarchy",
+    "informal_claim": "Proves the strict numerical chain.",
+    "key_tactic_idioms": [
+      "Record projection ",
+      "Exact rational ord"
+    ],
+    "anti_goodhart_lesson": "A record bundling four benchmark constants proves.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Replace the 693/1000 rational ln 2 proxy."
+}

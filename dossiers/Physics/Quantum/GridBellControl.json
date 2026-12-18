@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.Quantum.GridBellControl",
+  "fingerprints": {
+    "decl_sig_sha256": "939a926ff52ca54006227d5c081bc3bf44ae0eda0524b0264801165f72f2cc00",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Embeds a Bell pair on one edge of a 2x2 qubit grid, proving single-site entropy increases.",
+    "formal_envelope": "Covers 2x2 qubit grid configurations, singleton region equivalences, and partial-trace entropy differences.",
+    "proof_engine": "Uses singletonConfigurationEquiv reindexing, GridRegionState partial trace, decide, and rw."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel concrete 2x2 qubit non-vacuity control with zero custom axioms and zero sorrys, contrasting."
+  },
+  "literature": {
+    "bib_keys": [
+      "LiebRuskai1973",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LiebRuskai1973",
+        "ref": "J. Math. Phys. 14, 1938 (1973)",
+        "role": "Establishes single-site reduced von Neumann entropy log 2 for a maximally entangled."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof Quantum.GridBellControl",
+        "role": "Embeds an explicit Bell pair on State 2 2 and proves Delta."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Evaluates general arbitrary-grid partial trace and von Neumann entropy definitions on an explicit 2x2.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "No 2D qubit lattice partial-trace.",
+      "physlib_physlean": "No concrete lattice edge Bell-pair.",
+      "coq_rocq": "2-qubit Bell states exist in.",
+      "isabelle_afp": "Bell states formalized; lacks 2D.",
+      "other_lean": "Concrete non-zero-entropy regression witness for."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Four-qubit 2x2 square plaquette with one nearest-neighbor bond in a maximally entangled.",
+      "where_idealization_breaks": [
+        "Stray inter-qubit couplings to the two spectator sites entangle the bond."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Placing a Bell pair across one edge of a 2x2 qubit plaquette while zeroing spectator sites.",
+    "paper_vs_kernel_trap": "Physicists identify site {(0,1)} directly with C^2, whereas Lean represents RegionConfiguration 2 {(0,1)} as a subtype function.",
+    "key_equation_ascii": "S_vN(bellGridState, {(0,1)}) - S_vN(productGround, {(0,1)}) = log(2) > 0",
+    "glossary_anchors": [
+      "gate0-anti-goodhart",
+      "decide",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Singleton vertex region hypothesis",
+      "formal_binder": "(hA : A = {v})",
+      "what_breaks_if_dropped": "When A is empty or multi-site, RegionConfiguration q A has size q^|A|, preventing.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.15,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.GridQuantumState.bellGridState_nonzero_change",
+    "informal_claim": "Proves embedding a Bell pair on a 2x2 qubit grid edge raises site {(0,1)}.",
+    "key_tactic_idioms": [
+      "rw",
+      "exact",
+      "have",
+      "decide"
+    ],
+    "anti_goodhart_lesson": "Evaluate abstract vonNeumannEntropy definitions on both a zero-entropy productGround state.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove that preparing bellGridState from productGround requires at least one entangling two-qubit."
+}

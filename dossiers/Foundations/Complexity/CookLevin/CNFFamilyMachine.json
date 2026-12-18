@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Foundations.Complexity.CookLevin.CNFFamilyMachine",
+  "fingerprints": {
+    "decl_sig_sha256": "a6d6bab47afb3c32962806cc88bf6729ee3ef33058f8a37981144e771ee78d85",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Compiles BoundedExpr-definable CNF formula families into finite-alphabet polynomial-time TM2 bitstream printers as pure complexity.",
+    "formal_envelope": "Bundles BoundedExpr Def and FDef witnesses for clause count, clause width, variable.",
+    "proof_engine": "Composes OutputDefinability loop/append combinators with lossless CNFSerialization round-trip decoding."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical compiler module with zero physical dynamics, zero sorrys, and zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Cook1971",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Cook1971",
+        "ref": "Thm. 1",
+        "role": "Polynomial-time Turing generation of SAT formula encodings"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CookLevin.CNFFamilyMachine",
+        "role": "Declarative CNF family printer compiled via OutDef to Mathlib TM2"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Decouples declarative CNF formula specification from low-level TM2 tape manipulation by requiring.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Outputs Mathlib Turing.TM2ComputableInPolyTime; declarative CNF.",
+      "physlib_physlean": "No CNF reduction or Turing-machine.",
+      "coq_rocq": "Coq Undecidability constructs reduction machines.",
+      "isabelle_afp": "AFP Cook_Levin builds imperative multi-tape.",
+      "other_lean": "Connects TauCeti OutputDefinability to PhysProof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact polynomial-time TM2 bit-emission guarantee for any CNF family carrying.",
+      "where_idealization_breaks": [
+        "Unary variable-index serialization quadratically enlarges bit-stream length compared."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Supply four polynomial-bounded expressions specifying how many clauses to emit, each clause's width Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Paper reductions conclude a CNF family is polynomial-time constructible merely by bounding formula size.",
+    "key_equation_ascii": "F : Family ==> TM2ComputableInPolyTime id CNFSerialization.encode F.formula /\\ decode",
+    "glossary_anchors": [
+      "mathlib4",
+      "constructivity",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Bundled BoundedExpr definability witnesses in Family",
+      "formal_binder": "(F : Family)",
+      "what_breaks_if_dropped": "An arbitrary function List Bool -> Formula Nat lacking Family's polynomial-bounded.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.75,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CookLevin.CNFFamilyMachine.Family.bits_def",
+    "informal_claim": "Define the Family structure bundling clause-count, clause-width, variable-index, and literal-polarity functions.",
+    "key_tactic_idioms": [
+      "simp",
+      "apply",
+      "congr",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Proving polynomial formula length without constructing the bit-emitting machine skips.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "Family",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Specialize CNFFamilyMachine to 3-CNF families with binary variable indexing."
+}

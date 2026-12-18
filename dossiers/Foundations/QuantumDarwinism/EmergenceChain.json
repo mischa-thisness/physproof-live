@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Foundations.QuantumDarwinism.EmergenceChain",
+  "fingerprints": {
+    "decl_sig_sha256": "a5e47349a64d5d10d959ea6eef0c5142c6cc57e693af1ee2f8d9ad5df5eb09a0",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Bundles a Quantum Darwinism setup with Jacobson horizon data into a composition-grade record yielding.",
+    "formal_envelope": "Uncoupled product record inhabited by a flat zero-tensor vacuum probe; does not.",
+    "proof_engine": "Record projection into ObjectivityBound and JacobsonDerivation plus bilinear ring checks."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel verified via AssertPureKernel with zero sorrys; honest composition-grade product structure inhabited."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wheeler1990",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wheeler1990",
+        "ref": "Sec. 1",
+        "role": "It-from-Bit program linking emergent quantum information records to spacetime physics."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Foundations.QuantumDarwinism.EmergenceChain",
+        "role": "Composition-grade ClassicalityToGravityChain record and flatChainProbe non-vacuity witness."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Juxtaposes independent setup and JacobsonData fields in one structure without deriving Clausius.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib real algebra and.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "No Quantum Darwinism to Jacobson.",
+      "isabelle_afp": "No emergent-gravity thermodynamic formalization.",
+      "other_lean": "Standalone architectural composition in PhysProof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Algebraic composition of finite-fragment Quantum Darwinism and pointwise R^4 bilinear-form.",
+      "where_idealization_breaks": [
+        "Lacks a dynamical coupling identifying decoherence entanglement entropy."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Quantum Darwinism accounts for objective classical records while Jacobson thermodynamics derives spacetime curvature equations.",
+    "paper_vs_kernel_trap": "Do not overclaim classicality_and_gravity as deriving gravity from decoherence because ClassicalityToGravityChain stores Quantum Darwinism.",
+    "key_equation_ascii": "HasQuantumDarwinism(setup, delta, R_0) /\\ (Ric = 8*pi*G*T + f*eta)",
+    "glossary_anchors": [
+      "quantum-darwinism",
+      "headline-scope-ledger",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Clausius null-horizon thermodynamic constraint in Jacob",
+      "formal_binder": "(c : ClassicalityToGravityChain N)",
+      "what_breaks_if_dropped": "Without the Clausius constraint hClausius, Ricci minus scaled stress-energy need not.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.1,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "classicality_and_gravity",
+    "informal_claim": "Every ClassicalityToGravityChain simultaneously witnesses Quantum Darwinism redundancy objectivity and Ricci-to-stress-energy proportionality up.",
+    "key_tactic_idioms": [
+      "intro",
+      "ring",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Explicitly labeling composition-grade product records prevents misrepresenting side-by-side theorem conjunctions.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "ClassicalityToGravityChain",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Introduce an explicit entropy-identification constraint equating Rindler wedge entanglement entropy."
+}

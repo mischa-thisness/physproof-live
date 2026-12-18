@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Topology.FiberBundle.PrincipalEquiv.Basic",
+  "fingerprints": {
+    "decl_sig_sha256": "331e2a4f265352b6fe2dcb4d4ee6926a5bc82482e4e85320e0bd9691ce03c8fc",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Proves continuous equivariant morphisms between topological principal bundles over a shared base are automatically.",
+    "formal_envelope": "Establishes fiberwise bijectivity from torsor division, automatic inverse continuity over topological groups.",
+    "proof_engine": "Constructs explicit inverses from torsor division and local trivializations."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel vendored DeepMind PaperLib topology module under Apache 2 license with zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hall2015",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 1-2, topological and Lie group torsor actions",
+        "role": "Classical free-transitive group action invertibility on fibers"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Topology.FiberBundle.PrincipalEquiv.Basic",
+        "role": "Vendored Lean 4 formalization of topological principal bundle equivalences"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces smooth Lie manifold assumptions with PrincipalBundle torsor division, requiring IsTopologicalGroup only.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Has FiberBundle and VectorBundle; lacks.",
+      "physlib_physlean": "Covers matrix gauge actions; lacks.",
+      "coq_rocq": "MathComp covers finite group actions.",
+      "isabelle_afp": "Smooth_Manifolds covers charts; lacks principal.",
+      "other_lean": "Vendored from DeepMind Formal Papers."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact pure-mathematics theorem for all topological groups and principal bundles.",
+      "where_idealization_breaks": [
+        "Lacks smooth connection forms, curvature, or Yang-Mills dynamics required."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Because each principal-bundle fiber is a free transitive group torsor, fixing one image point.",
+    "paper_vs_kernel_trap": "Lean encodes right actions via MulOpposite and proves inverse total-space continuity by composing local trivialization.",
+    "key_equation_ascii": "phi b (op g . p) = op g . phi b p ==> Bijective (phi b) & Continuous phi_inv",
+    "glossary_anchors": [
+      "mathlib4",
+      "grind"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Fiberwise right G-equivariance",
+      "formal_binder": "(hϕ : ∀ b (p : P b) (g : G), ϕ b (op g • p) = op g • ϕ ",
+      "what_breaks_if_dropped": "Without right G-equivariance, a constant fiberwise map collapses nontrivial torsor fibers.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.25,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "surjective_of_equivariant",
+    "informal_claim": "Every fiberwise map from an action fiber bundle to a principal G-bundle.",
+    "key_tactic_idioms": [
+      "simp",
+      "grind",
+      "ext",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Never bake bijectivity into the principal bundle morphism definition; automatic.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Equip smooth principal G-bundles with Ehresmann connection 1-forms and prove."
+}

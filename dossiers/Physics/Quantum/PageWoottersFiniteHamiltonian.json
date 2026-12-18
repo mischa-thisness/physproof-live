@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.Quantum.PageWoottersFiniteHamiltonian",
+  "fingerprints": {
+    "decl_sig_sha256": "39782f9cb8acd7a5ada3077c91cfe79368668667ca53fb2d847546eb5aec4336",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves finite-dimensional Page-Wootters relational dynamics where clock-conditioned states of a zero-energy bipartite.",
+    "formal_envelope": "Rectangular complex amplitude matrices over finite clock and system types.",
+    "proof_engine": "Intertwines left clock and right transposed system Hamiltonians."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Quantum.PageWoottersFiniteHamiltonian.constraint_is_needed"
+    ],
+    "audit_notes": "Pure-kernel finite matrix-exponential proof with zero custom axioms and zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wheeler1990",
+      "Moreva2014"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wheeler1990",
+        "ref": "Relational time from timeless quantum constraints",
+        "role": "Stationary universe constraint motivation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Moreva2014",
+        "ref": "Eq. 1-6 finite-dimensional Page-Wootters model",
+        "role": "Discrete clock-system Hamiltonian constraint realization"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces continuum improper time eigenstates with finite rectangular complex amplitude.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses NormedSpace.exp on matrices; relational.",
+      "physlib_physlean": "Absent in PhysLean",
+      "coq_rocq": "Absent in Coq quantum repos",
+      "isabelle_afp": "Matrix exponentials exist; Page-Wootters intertwining.",
+      "other_lean": "Absent in other Lean repos"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional clock and system Hilbert spaces with Hermitian.",
+      "where_idealization_breaks": [
+        "Finite-dimensional clocks are quasi-periodic and lack."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A closed bipartite universe obeying the Wheeler-DeWitt zero-energy constraint never changes globally Formalized Formalized and typechecked directly inside.",
+    "paper_vs_kernel_trap": "Continuum papers assume improper time eigenstates, whereas this kernel formalization uses finite complex Formalized.",
+    "key_equation_ascii": "HC * Psi + Psi * HS^T = 0 -> conditioned(Psi, exp(-i*t*HC) c0) = exp(-i*t*HS) conditi",
+    "glossary_anchors": [
+      "lean4",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Wheeler-DeWitt zero-energy matrix constraint",
+      "formal_binder": "(hconstraint : HC * Ψ + Ψ * HS.transpose = 0)",
+      "what_breaks_if_dropped": "Dropping the bipartite zero-energy matrix constraint breaks clock-system intertwining.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Quantum.PageWoottersFiniteHamiltonian.constraint_is_needed",
+      "witness_module": "PhysProof.Physics.Quantum.PageWoottersFiniteHamiltonian"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.15,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Quantum.PageWoottersFiniteHamiltonian.conditioned_evolves",
+    "informal_claim": "For Hermitian HC obeying the transposed constraint, conditioning.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "have",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Explicit inhabited entangled examples plus constraint_is_needed and conditioned_zero_of_clockMass_zero.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize finite matrix exponentials to strongly continuous Stone."
+}

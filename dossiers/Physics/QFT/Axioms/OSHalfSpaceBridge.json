@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.QFT.Axioms.OSHalfSpaceBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "66791de3ff40ef33d1f7315bb124e7a62755f697f8cbd403eb93d4cd754ee1d2",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Unifies the ReflectionPositivity and OsterwalderSchrader positive time half spaces as one open.",
+    "formal_envelope": "Establishes coordinate set equality, pointwise support equivalence, reflection sign inversion.",
+    "proof_engine": "Set extensionality, coordinate evaluation on Euclidean four-vectors."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.zero_notMem_positiveHalfSpace"
+    ],
+    "audit_notes": "Pure kernel coordinate vocabulary bridge verified via AssertPureKernel with zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSchrader1973",
+      "GlimmJaffe1987"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSchrader1973",
+        "ref": "Sec. 2-3, Euclidean positive-time test functions and re",
+        "role": "Introduces open positive-time support for OS reflection positivity"
+      },
+      "direct_formalized_source": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "Ch. 6.1, reflection positivity on open positive-time ha",
+        "role": "Standard constructive QFT treatment of Euclidean time reflection"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces smooth Schwartz topological support closure inside positive time.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib EuclideanSpace coordinates and.",
+      "physlib_physlean": "PhysLean does not formalize Euclidean.",
+      "coq_rocq": "No Osterwalder-Schrader positive-time half-space formalization.",
+      "isabelle_afp": "Isabelle AFP lacks constructive Euclidean.",
+      "other_lean": "Eliminates definition drift between PhysProof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Wick-rotated Euclidean quantum field theories on flat four-dimensional.",
+      "where_idealization_breaks": [
+        "Non-static curved spacetimes lacking a global time-reflection."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Euclidean time reflection flips the zeroth coordinate across the zero time hyperplane Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Separate Lean modules defining positive Euclidean time create distinct set constants requiring explicit Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "ReflPos.positiveTimeHalfSpace = positiveHalfSpace = {x in R^4 | 0 < x_0}",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "assert-pure-kernel",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strict open positive-time support excluding zero-time h",
+      "formal_binder": "(f : EuclideanSpace4 → ℝ)",
+      "what_breaks_if_dropped": "Relaxing strict time positivity to nonnegativity admits the origin.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.originIndicator_closed_not_supportedInPositiveTime",
+      "witness_module": "PhysProof.Physics.QFT.Axioms.OSHalfSpaceBridge"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.2,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "mem_positiveTimeHalfSpace_iff",
+    "informal_claim": "A point in four dimensional Euclidean space lies in positiveTimeHalfSpace.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "have",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Duplicate definitions across analysis and physics namespaces create.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Lift the pointwise half-space support bridge to Schwartz."
+}

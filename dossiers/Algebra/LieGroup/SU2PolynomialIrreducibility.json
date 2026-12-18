@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.SU2PolynomialIrreducibility",
+  "fingerprints": {
+    "decl_sig_sha256": "8aa22e56ed0c8f0e99222906c971312554e52a0338bbb1f79a04984bb5e7d2fe",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves pure-algebraic irreducibility of the native SU(2) representation on degree-n complex homogeneous polynomial coordinate.",
+    "formal_envelope": "Establishes invariant-submodule dichotomy and Mathlib representation irreducibility for all degrees n.",
+    "proof_engine": "Isolates weight coordinates with Lagrange polynomials of one circle element."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.SU2PolynomialIrreducibility.mixer_leaves_highestLine"
+    ],
+    "audit_notes": "Verified kernel-pure via AssertPureKernel (zero custom axioms, perm_sorry=False, scope=none)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "Hall2015"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. II, Sec. 7.2",
+        "role": "Finite-dimensional sl(2,C) weight-space irreducibility"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 4, Sec. 4.2-4.3",
+        "role": "Irreducibility of degree-n complex two-variable polynomial SU(2) representations"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces Lie-algebra differentiation with Lagrange coordinate projectors on one circle rotation.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has abstract Lie algebra sl(2).",
+      "physlib_physlean": "Covers Lorentz and SL(2,C) tensor.",
+      "coq_rocq": "No equivalent constructive SU(2) polynomial.",
+      "isabelle_afp": "Lie group basics exist without.",
+      "other_lean": "Standalone constructive group-level proof in."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact algebraic dichotomy for all non-negative integer polynomial degrees n.",
+      "where_idealization_breaks": [
+        "Infinite-dimensional L2(SU(2)) spaces decompose into countable direct sums."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models how group rotations mix all weight coordinates of a degree-n spinor polynomial multiplet.",
+    "paper_vs_kernel_trap": "Textbooks differentiate SU(2) curves into ladder operators, whereas Lean projects coordinates via Lagrange polynomials.",
+    "key_equation_ascii": "Invariant n W -> (W = bot \\/ W = top), via P_k(circleOperator n) v = Pi.single k (v k",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Full SU(2) invariance rather than diagonal U(1) invaria",
+      "formal_binder": "(hW : Invariant n W)",
+      "what_breaks_if_dropped": "Restricting full SU(2) invariance to the diagonal circle subgroup leaves highestLine.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.SU2PolynomialIrreducibility.diagonal_only_control",
+      "witness_module": "PhysProof.Algebra.LieGroup.SU2PolynomialIrreducibility"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.25,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "invariant_dichotomy",
+    "informal_claim": "Every complex subspace of degree-n polynomial coordinates invariant under SU(2) is either.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "intro",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Do not define irreducibility merely as absence of coordinate-aligned subspaces.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove Peter-Weyl exhaustion showing every finite-dimensional continuous irreducible unitary representation."
+}

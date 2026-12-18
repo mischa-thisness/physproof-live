@@ -1,0 +1,137 @@
+{
+  "module": "PhysProof.Physics.CondensedMatter.LaughlinFockBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "b576362ff8bb3e6733661cae48c88eaa580c15efc0dabd3199bb83aacc23cb01",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Re-exports the pure-kernel vendored OAI.LaughlinFock theorem establishing the asymptotic large-flux quadratic Fock-space operator inequality FockInequality Q.toNat gamma (H_Q^2.",
+    "formal_envelope": "Covers every 0 < gamma < OAI.LaughlinFock.gammaStar with a gamma-dependent integer flux threshold Q_gamma >= 1.",
+    "proof_engine": "Direct pure-kernel projection of the vendored OAI.LaughlinFock spectral inequality verified via AssertPureKernel."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel namespace bridge (scope=clauses, 0 custom axioms, 0 sorrys) forwarding vendored OAI.LaughlinFock under AssertPureKernel."
+  },
+  "literature": {
+    "bib_keys": [
+      "GlimmJaffe1987",
+      "OpenAIMath2026",
+      "Hastings2007",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "Quantum Physics Fock-space operator methods",
+        "role": "Foundational Fock-space second-quantized operator inequality methodology"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "OAI.LaughlinFock.FockInequality",
+        "role": "Vendored Lean 4 proof of the large-flux Haldane-pseudopotential Fock-space quadratic gap inequality"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Forwards the upstream OAI.LaughlinFock FockInequality Q.toNat gamma for 0 < gamma < gammaStar and Q >=.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Relies on Mathlib4 real/operator algebra foundations via upstream OAI.LaughlinFock; no FQH physics in Mathlib4.",
+      "physlib_physlean": "Not covered in PhysLean/HepLean.",
+      "coq_rocq": "No fractional quantum Hall or Haldane pseudopotential spectral-gap formalizations in Rocq/Coq.",
+      "isabelle_afp": "No Landau-level Fock-space spectral-gap inequalities in Isabelle/AFP.",
+      "other_lean": "Re-exports the vendored openai/math OAI.LaughlinFock quadratic Fock spectral-gap inequality under PhysProof pure-kernel gates."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Lowest-Landau-level projected bosonic/fermionic Fock spaces governed by truncated short-range Haldane two-body pseudopotential parent Hamiltonians.",
+      "where_idealization_breaks": [
+        "Experimental 2D electron gases in GaAs or graphene interact via unscreened 1/r Coulomb."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Projecting strongly interacting planar electrons onto the lowest Landau level with short-range Haldane repulsion penalizes close pairs.",
+    "paper_vs_kernel_trap": "Establishing a uniform thermodynamic-limit spectral gap for the fixed-filling nu = 1/3 Laughlin parent Hamiltonian remains notoriously subtle because.",
+    "key_equation_ascii": "0 < gamma < gammaStar => exists Q_gamma >= 1, forall Q >= Q_gamma, H_Q^2 >= gamma * H",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "headline-scope-ledger",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Sub-threshold spectral gap bound gamma < gammaStar",
+      "formal_binder": "(hγStar : γ < OAI.LaughlinFock.gammaStar)",
+      "what_breaks_if_dropped": "Because Q_gamma depends on gamma < gammaStar, dropping gamma < gammaStar fails at gamma =.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.1,
+    "information_weight": 0.15,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": [
+      {
+        "target_module": "PhysProof.Physics.Quantum.GridSubvolumeBridge",
+        "mechanism": "Links gapped 2D many-body Hamiltonian structure to 2D lattice ground-state subvolume entanglement bounds."
+      }
+    ]
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.CondensedMatter.LaughlinFock.laughlin_fock_spectral_gap_inequality",
+    "informal_claim": "For every real target gamma satisfying 0 < gamma < OAI.LaughlinFock.gammaStar, there exists an integer flux.",
+    "key_tactic_idioms": [
+      "exact upstream Fock-ineq",
+      "assert_pure_kernel axiom"
+    ],
+    "anti_goodhart_lesson": "An operator inequality H_Q^2 >= gamma * H_Q holds vacuously on the zero subspace.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.Physics.CondensedMatter.LaughlinFock.laughlin_fock_spectral_gap_inequality",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Prove explicit kernel non-triviality of both ker(H_Q) (Laughlin zero-mode subspace) and its orthogonal complement."
+}

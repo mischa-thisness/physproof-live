@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction",
+  "fingerprints": {
+    "decl_sig_sha256": "12a37ecbd11323fa09f1ece61b4f8cc24f2d172802596efc5f300226b9be0239",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves unconditionally that the axiom-free constructive free massive scalar Wightman theory possesses a positive mass gap.",
+    "formal_envelope": "Supplies an unconditional nonzero mass-shell witness and lowers the angular frequency gap threshold.",
+    "proof_engine": "Combines unconditional one-particle inhabitedness on the mass shell with downward threshold monotonicity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 theorem with zero custom axioms or sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sec. X.7",
+        "role": "Constructive Fock-space realization and mass-gap spectrum of the free massive Klein-Gordon field."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "QFT.FreeField.ScalarMassGapConstruction",
+        "role": "Unconditional hasMassGap certificate for the axiom-free freeScalarField WightmanTheory structure."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Bridges the two-pi Fourier convention of Schwartz distributions to the unit-convention Wightman hasMassGap predicate.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "No Wightman QFT structures or.",
+      "physlib_physlean": "Lacks an axiom-free Hilbert-space WightmanTheory.",
+      "coq_rocq": "No constructive four-dimensional Wightman free-field.",
+      "isabelle_afp": "No Wightman QFT inhabitant or.",
+      "other_lean": "First pure-kernel axiom-free Wightman free-scalar."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Free linear massive Klein-Gordon scalar field with m > 0 in flat.",
+      "where_idealization_breaks": [
+        "Massless radiation fields m = 0 with gapless continuous spectrum down."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In a free massive relativistic scalar field, no state has total energy strictly between zero vacuum.",
+    "paper_vs_kernel_trap": "Fourier two-pi conventions scale spectral thresholds to two pi m, so the kernel explicitly lowers the certified.",
+    "key_equation_ascii": "0 < m -> (freeScalarField m hm).hasMassGap m",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "headline-scope-ledger"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly positive scalar rest mass",
+      "formal_binder": "(hm : 0 < m)",
+      "what_breaks_if_dropped": "Without strictly positive mass, the mass hyperboloid degenerates to the gapless light cone.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.15,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.freeScalarField_massGap_unconditional",
+    "informal_claim": "For every strictly positive mass m, the constructed axiom-free free scalar Wightman field unconditionally.",
+    "key_tactic_idioms": [
+      "refine",
+      "exact",
+      "Downward BorelPVM gap mo"
+    ],
+    "anti_goodhart_lesson": "Proving implications from unconstructed axioms risks vacuity; discharging mass gap.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect the free-scalar spectral gap to exponential spatial correlation decay and Haag-Ruelle."
+}

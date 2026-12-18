@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.PlanarPathLift",
+  "fingerprints": {
+    "decl_sig_sha256": "b17f7731c47cec008aa8df587ef287f4d7ff8da726b5d26f7a8efcd845e9ac22",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves existence and uniqueness of unitary horizontal lifts along planar C1 curves in complete.",
+    "formal_envelope": "Formalizes BoundedC1Path, compact-interval C1PathOn, velocity-contracted skew-adjoint planar connections, unitary horizontal lift existence.",
+    "proof_engine": "Picard-Lindelof ODE flows, Gronwall uniqueness, and star-algebra norm estimates."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.UnitaryBundleLift.C1PathOn.parabola_velocity_unbounded",
+      "PhysProof.UnitaryBundleLift.ContinuousPlanarConnection.not_horizontalAlong_of_ne",
+      "PhysProof.UnitaryBundleLift.PlanarConnection.not_horizontalAlong_of_ne",
+      "PhysProof.UnitaryBundleLift.linearConnection_noncommuting",
+      "PhysProof.UnitaryBundleLift.linearConnection_unbounded"
+    ],
+    "audit_notes": "Pure kernel Banach-algebra ODE transport formalization verified by assert_pure_kernel with zero sorry."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "Nakahara2003"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Ch. II, Prop. 3.1",
+        "role": "Horizontal lift existence and uniqueness along curves"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Nakahara2003",
+        "ref": "Ch. 10.2",
+        "role": "Parallel-transport ODE along base trajectories"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Specializes principal-bundle horizontal lifts to planar C1 curves on compact intervals Icc.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has Picard-Lindelof ODEs, without horizontal.",
+      "physlib_physlean": "Algebraic gauge kinematics only, no.",
+      "coq_rocq": "No Banach-algebra unitary horizontal lift.",
+      "isabelle_afp": "ODE libraries exist without unitary.",
+      "other_lean": "Couples PhysProof planar lifts to."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Classical C1 planar curves and continuous skew-adjoint Banach-algebra connections; zero.",
+      "where_idealization_breaks": [
+        "Distributional quantum gauge fields and rough path-integral trajectories lack."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Parallel transport along a planar curve rotates a unitary fiber element at a rate.",
+    "paper_vs_kernel_trap": "Global velocity bounds exclude simple parabolas on R, whereas compact-interval C1PathOn recovers ODE transport bounds.",
+    "key_equation_ascii": "dg/dt = -(vx(t)*A1(gamma(t)) + vy(t)*A2(gamma(t))) * g(t)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Globally bounded curve velocity",
+      "formal_binder": "(γ : BoundedC1Path)",
+      "what_breaks_if_dropped": "Dropping BoundedC1Path destroys the uniform global norm bound PlanarConnection.along_bound over R.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.UnitaryBundleLift.C1PathOn.parabola_velocity_unbounded",
+      "witness_module": "PhysProof.Geometry.FiberBundle.PlanarPathLift"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.2,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.UnitaryBundleLift.ContinuousPlanarConnection.exists_horizontalAlong_from",
+    "informal_claim": "Over complete normed star-algebras, every continuous skew-adjoint planar connection admits a unitary.",
+    "key_tactic_idioms": [
+      "simp",
+      "have",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Contract connection forms against actual curve velocity rather than hardcoding.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Relate general C1 closed-loop planar holonomy to the nonabelian Stokes."
+}

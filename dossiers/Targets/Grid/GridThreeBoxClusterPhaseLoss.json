@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Targets.Grid.GridThreeBoxClusterPhaseLoss",
+  "fingerprints": {
+    "decl_sig_sha256": "af9664a429e2cd006f1bf6aeafa4f9bf785d279826971c2e1fb77b5e6a7671da",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Establishes the exact regional subset iff condition on the 9-qubit 3x3 grid under which partial-trace cross.",
+    "formal_envelope": "Proves both ordered partial-trace cross-coefficient matrices between threeBoxClusterCoherentPlus and threeBoxClusterCoherentMinus vanish on A iff.",
+    "proof_engine": "Trace duality against supported local operators and sesquilinear reduced-density expansion."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 9-qubit 3x3 finite-grid proof (perm_sorry=False, 0 custom axioms, E0 static partial-trace algebra)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Almheiri2015QEC",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Almheiri2015QEC",
+        "ref": "Sec. 3",
+        "role": "Complementary subregion decoherence of logical off-diagonal coherences"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Targets.Grid.GridThreeBoxClusterPhaseLoss",
+        "role": "Direct Lean 4 iff theorem for partial-trace cross-term vanishing and marginal dephasing"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Specializes subregion decoherence of off-diagonal code coherences to a fixed 4-branch 9-qubit 3x3 cluster.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Matrix.trace and conjTranspose; partial-trace.",
+      "physlib_physlean": "No spatial partial-trace decoherence formalization",
+      "coq_rocq": "None for exact regional partial-trace.",
+      "isabelle_afp": "None for multi-qubit spatial dephasing.",
+      "other_lean": "Sharp 512-region spatial dephasing iff."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact spatial partial-trace cross-term vanishing for coherent superpositions on a 9-qubit 3x3.",
+      "where_idealization_breaks": [
+        "Regions containing F, G, and H or K where full coherence."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Whenever a 3x3 grid subregion A omits F = (1, 2), omits G = (1, 1).",
+    "paper_vs_kernel_trap": "Single-site orthogonality arguments handle regions missing F or G, whereas the 7-site complement missing only H.",
+    "key_equation_ascii": "not(F,G in A and (H in A or K in A)) <=> rho_A(a|p> + b|m>) = |a|^2 rho_A(p) + |b|^2 ",
+    "glossary_anchors": [
+      "lean4",
+      "quantum-darwinism"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Failure of full three-box quantum recovery criterion on",
+      "formal_binder": "(hA : ¬ ((1, 2) ∈ A ∧ (1, 1) ∈ A ∧ ((0, 1) ∈ A ∨ (0, 0)",
+      "what_breaks_if_dropped": "When A contains (1, 2), (1, 1), and either (0, 1) or (0.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.25,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "threeBoxClusterCoherent_cross_reducedDensity_zero_iff",
+    "informal_claim": "On the 9-qubit 3x3 grid, both ordered partial-trace cross matrices between threeBoxClusterCoherentPlus and threeBoxClusterCoherentMinus.",
+    "key_tactic_idioms": [
+      "decide on 7-site configu",
+      "rw trace duality inner_l"
+    ],
+    "anti_goodhart_lesson": "Verify cross-matrix vanishing on all non-recovery subsets including the 7-site region omitting.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Lift marginal cross-term vanishing to a measure-and-prepare CPTP dephasing channel characterization."
+}

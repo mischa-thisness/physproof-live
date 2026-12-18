@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonActivatedConnectionBound",
+  "fingerprints": {
+    "decl_sig_sha256": "ed66729ce2d6eff3f4cf66a4ff50f7d2544be607a35bed21119b9bd85d248765",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves geometric path-tail upper bounds on active-plaquette cluster connection probabilities under the finite-torus two-copy.",
+    "formal_envelope": "Covers finite periodic d-tori with nonzero L, nonnegative beta, subcritical two-copy branching.",
+    "proof_engine": "Covering connectivity by simple active plaquette paths and summing dominated."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verifies pure-kernel finite-torus unionJoint connection bounds, four-dimensional specialization, degenerate boundary controls."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 3",
+        "role": "Strong-coupling cluster decay in lattice gauge theory"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Constructive Wilson M2/M3",
+        "role": "Two-copy union-activation path-tail bound on periodic tori"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces signed polymer cluster expansions with nonnegative simple-path union bounds.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Combines SimpleGraph.Walk.IsPath with ENNReal measure.",
+      "physlib_physlean": "No strong-coupling lattice cluster bounds.",
+      "coq_rocq": "No lattice gauge percolation bounds.",
+      "isabelle_afp": "Walk libraries lack Gibbs random-cluster.",
+      "other_lean": "Graphical alternative to DeepMind Dobrushin-Sokal."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite periodic d-torus with beta >= 0 and degreeBound d.",
+      "where_idealization_breaks": [
+        "Percolation breakdown at larger beta"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "At small inverse coupling beta, active plaquettes are sparse, so connecting separated link sets.",
+    "paper_vs_kernel_trap": "Arbitrary walks revisit plaquettes and spoil power bounds, so the kernel restricts to Walk.IsPath simple.",
+    "key_equation_ascii": "unionJoint(Connected S T) <= |touching S| * sum_{k>=0} (degreeBound d)^(m+k) * activa",
+    "glossary_anchors": [
+      "mathlib4",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Subcritical path-branching bound",
+      "formal_binder": "(hsmall : (degreeBound d : ℝ) * activationBound (2 * β)",
+      "what_breaks_if_dropped": "Without hsmall, summable_pathWeight_tail and pathWeight_tail_le fail because the geometric path-weight series.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.25,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "unionJoint_connection_probability_le",
+    "informal_claim": "For nonnegative subcritical beta and disjoint link sets at plaquette distance m.",
+    "key_tactic_idioms": [
+      "have",
+      "apply",
+      "exact",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Do not apply product domination to walks with repeated plaquettes.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Sharpen plaquette-graph branching constants via non-backtracking walk counts to widen."
+}

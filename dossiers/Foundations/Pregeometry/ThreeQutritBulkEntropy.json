@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.ThreeQutritBulkEntropy",
+  "fingerprints": {
+    "decl_sig_sha256": "491b40207bb374072d1d2e09dedbf71094902a8c5ced246b08eb633f6616d572",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves the exact discrete generalized-entropy minimization formula across all eight boundary subsets.",
+    "formal_envelope": "Pure-kernel density-matrix proofs compute the reduced von Neumann entropy on every boundary.",
+    "proof_engine": "Isometric partial traces, spectrum-broadcast entropy lemmas, and decide."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ThreeQutritBulkEntropy.no_input_independent_pair_entropy"
+    ],
+    "audit_notes": "100% pure kernel (0 custom axioms, 0 sorry); exact finite-dimensional 3-qutrit star-graph."
+  },
+  "literature": {
+    "bib_keys": [
+      "Almheiri2019Islands",
+      "Pastawski2015"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Almheiri2019Islands",
+        "ref": "Eq. (1.1)",
+        "role": "Quantum extremal surface minimization of area plus bulk entanglement-wedge entropy"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Pastawski2015",
+        "ref": "Sec. 2.1 & Sec. 4",
+        "role": "Boundary subregion entropy with bulk logical inputs in the three-qutrit holographic code"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Specializes the quantum-extremal-surface generalized-entropy prescription to an exact finite-dimensional 3-qutrit isometric code.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses density-matrix von Neumann entropy.",
+      "physlib_physlean": "No holographic generalized-entropy or QES.",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite-dimensional 3-qutrit isometric holographic code over arbitrary mixed single-qutrit.",
+      "where_idealization_breaks": [
+        "Exact flat-spectrum perfect tensors have zero subleading O(1/G_N) entanglement."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "On the single-bulk-qutrit star graph, a single boundary qutrit has maximally mixed marginal entropy.",
+    "paper_vs_kernel_trap": "Continuum Faulkner-Lewkowycz-Maldacena and Quantum Extremal Surface formulas evaluate semiclassical saddle points over smooth bulk surfaces.",
+    "key_equation_ascii": "S_vN(rho_r) = min_{bulkInside in {0,1}} (cut_star(r, bulkInside) * log 3 + bulkInside",
+    "glossary_anchors": [
+      "holographic-entropy",
+      "quantum-darwinism"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Minimization over bulk vertex wedge inclusion",
+      "formal_binder": "(bulkInside : Bool)",
+      "what_breaks_if_dropped": "In entropy_eq_min_generalizedCost, bulkInside : Bool is minimized over false and true.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.3,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ThreeQutritBulkEntropy.entropy_eq_min_generalizedCost",
+    "informal_claim": "For every boundary subregion r : Region of the three-qutrit holographic erasure.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "decide",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Test mixed logical inputs (S_vN rho > 0) rather.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "Region",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Extend discrete generalized-entropy minimization from the single-bulk-qutrit star graph."
+}

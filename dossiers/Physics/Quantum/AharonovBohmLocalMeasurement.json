@@ -1,0 +1,190 @@
+{
+  "module": "PhysProof.Physics.Quantum.AharonovBohmLocalMeasurement",
+  "fingerprints": {
+    "decl_sig_sha256": "0485568ad2ab1b367108c0723147f422c1f99d6f809fd830cb085dd5dec7004a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "151e2a0b44d9a1c9d0eb2af5231acfb3b4b21007036b7492808fd835c36e263d"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs commuting local Z-path and X-record Kraus projectors.",
+    "formal_envelope": "Finite 4x4 complex matrices over Qubit and Pair.",
+    "proof_engine": "Matrix extensionality, conjugate-transpose projector."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified via assert_pure_kernel with zero sorry and zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Zurek2009",
+      "PhysProof2026",
+      "CODATA2022"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Zurek2009",
+        "ref": "Sec. II",
+        "role": "System-environment branch correlation and pointer readout"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "AharonovBohmLocalMeasurement.lean",
+        "role": "Commuting local path-record Kraus projectors and five-copy agreement"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Instantiates bipartite local readout as concrete 4x4.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Matrix conjTranspose only; no Kraus.",
+      "physlib_physlean": "Absent in PhysLean",
+      "coq_rocq": "Related two-qubit projectors in CoqQ",
+      "isabelle_afp": "Projective measurements in AFP; no.",
+      "other_lean": "Extends TauCeti CPTPMap and MState."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Paired local path-record coincidence.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
+        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_s1004_recordZ_branch_odds_ratio_and_linear_entropy_matches_derived",
+        "theory_decl": "PhysProof.AharonovBohmLocalMeasurement.Qubit",
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
+        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_s992_recordZ_parity_erasure_and_marginal_conservation_matches_derived",
+        "theory_decl": "PhysProof.AharonovBohmLocalMeasurement.Qubit",
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
+        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_w3_five_copy_likelihood_ratio_and_error_sum_matches_derived",
+        "theory_decl": "PhysProof.AharonovBohmLocalMeasurement.Qubit",
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
+        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_s1000_paired_total_variation_and_single_copy_odds_ratio_matches_derived",
+        "theory_decl": "PhysProof.AharonovBohmLocalMeasurement.Qubit",
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
+        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_w6_wrong_basis_diagonal_probabilities_matches_derived",
+        "theory_decl": "PhysProof.AharonovBohmLocalMeasurement.Qubit",
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
+        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_s1000_recordZ_asymmetry_and_five_copy_specificity_matches_derived",
+        "theory_decl": "PhysProof.AharonovBohmLocalMeasurement.Qubit",
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "Aharonov-Bohm relative phase ratio (measured/predicted)",
+        "bib_key": "CODATA2022",
+        "citation_key": "doi:10.1103/physrevlett.56.792",
+        "year": 1986,
+        "method_apparatus": "Tonomura, Osakabe, Matsuda et al., Phys. Rev. Lett. 56, 792 (1986)",
+        "measured_value": "1",
+        "error_budget": {
+          "stat_1sigma": "combined_only (3/100)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Subsystem-factorized projective readout of binary.",
+      "where_idealization_breaks": [
+        "Detector cross-talk couples path and ancilla."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Projecting the path qubit along Z and the record qubit along X Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Informal arguments equate sequential local measurements with joint readout, whereas the kernel Formalized and typechecked directly inside the Lean 4 kernel.",
+    "key_equation_ascii": "recordK(b) * pathK(a) = jointK(a, b) = pathK(a) *",
+    "glossary_anchors": [
+      "e-tiers"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Factorized tensor-subsystem Kraus action",
+      "formal_binder": "(a b : Qubit)",
+      "what_breaks_if_dropped": "Replacing Kronecker-factorized pathK and recordK.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.2,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless joint branch probability",
+    "codata_or_pdg_anchor": "CODATA 2022 flux quantum Phi_0 = h/(2e) =",
+    "characteristic_lab_scale": "Two-qubit path-ancilla interferometry",
+    "breakdown_scale": "Polarizer extinction below 20 dB or sub-ns",
+    "falsification_protocol": {
+      "observable_inequality": "|P_path_then_record(a,b)",
+      "apparatus_class": "Bipartite path-ancilla interferometer",
+      "refuting_outcome": "Order-dependent joint probabilities between",
+      "executable_check_ref": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_s1004_recordZ_branch_odds_ratio_and_linear_entropy_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.AharonovBohmLocalMeasurement.local_products",
+    "informal_claim": "For every qubit outcome pair (a, b), multiplying pathK.",
+    "key_tactic_idioms": [
+      "ext",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Verifies Kraus sum completeness and projector.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize commuting two-qubit Kraus projectors."
+}

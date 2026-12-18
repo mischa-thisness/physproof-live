@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.KillingForm",
+  "fingerprints": {
+    "decl_sig_sha256": "3c21e6971ef5932a3a5a162c2414336bff20d1a4d01f3de51ec3d55d6c7515a6",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines the adjoint-trace Killing function on eight-component real vectors and computes three exact Cartan generator pairings.",
+    "formal_envelope": "Evaluates explicit Fin 8 coordinate sums over gellMann structure constants on basis vectors T3.",
+    "proof_engine": "Finite-dimensional sum expansion over Fin 8 structure constants discharged by symbolic arithmetic."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel algebraic computation (0 sorrys, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "Hall2015",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. II, Sec. 5.1",
+        "role": "Killing form trace(ad X o ad Y) and Cartan subalgebra orthogonality"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 7, Sec. 7.7",
+        "role": "Explicit su(3) Cartan generators and adjoint trace evaluation"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Specializes abstract Lie-algebra trace forms to concrete Fin 8 sum expansion on two rational-rescaled.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 defines abstract LieModule.traceForm without.",
+      "physlib_physlean": "PhysLean focuses on anomaly charge.",
+      "coq_rocq": "No standard Coq package pins.",
+      "isabelle_afp": "AFP covers abstract Lie algebras.",
+      "other_lean": "Pins exact structure-constant normalization for."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite-dimensional real linear algebra on the eight-dimensional rescaled su(3) Lie algebra.",
+      "where_idealization_breaks": [
+        "Infinite-dimensional loop algebras where finite matrix traces diverge"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In su(3) color gauge algebra, the Killing trace sets generator metric normalization and confirms orthogonality between.",
+    "paper_vs_kernel_trap": "Orthonormal physics conventions give equal -3 Cartan norms, whereas rational gellMann rescaling avoids square roots and yields.",
+    "key_equation_ascii": "K(X,Y) = tr(ad_X o ad_Y); K(T3,T3)=-3, K(e7,e7)=-9, K(T3,e7)=0",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Compact su(3) rescaled Cartan vectors T3 and e7",
+      "formal_binder": "(X Y : Fin 8 → ℝ)",
+      "what_breaks_if_dropped": "Replacing compact gellMann structure constants or assuming unit normalization destroys the negative diagonal.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.25,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "killingForm_cartan_diagonal",
+    "informal_claim": "On the rescaled Fin 8 gellMann algebra, killingForm yields -3 on T3, -9.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "norm_num"
+    ],
+    "anti_goodhart_lesson": "Pinning both negative diagonal norms and off-diagonal orthogonality simultaneously prevents a zero.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend Cartan-plane evaluations to full 8x8 negative-definiteness and ad-invariance across all Fin."
+}

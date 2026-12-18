@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.CStarCategory.Ideal",
+  "fingerprints": {
+    "decl_sig_sha256": "5a4a097c48e17d7504924a1dc5eb3579a27eabf67d20113e682f807961337d04",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Formalizes pure mathematical C* subcategories, closed two sided C* ideals, essential ideals, induced relative.",
+    "formal_envelope": "Covers general complex C* categories for ideals and relative topologies, while requiring.",
+    "proof_engine": "Uses endomorphism continuous functional calculus and polar naturality to normalize."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel Apache 2.0 DeepMind PaperLib formalization with zero sorrys, zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Conway1990",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Conway1990",
+        "ref": "Ch. VIII, Ideals and Polar Decomposition",
+        "role": "Closed C*-ideals, essential ideals, and unitary polar normalization"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Analysis.CStarCategory.Ideal",
+        "role": "Direct Apache-2.0 Lean 4 formalization of C*-ideals and unitary equivalence"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Defines relativeTopology via induced topological pullbacks along left and right composition against.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Extends Mathlib4 ring ideals and.",
+      "physlib_physlean": "No C*-ideal lattices or categorical.",
+      "coq_rocq": "Absent from Coq and MathComp.",
+      "isabelle_afp": "Absent from Isabelle/AFP.",
+      "other_lean": "Supports uniqueness up to unitary."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure operator-categorical ideal theory, relative multiplier topologies, and unitary equivalence.",
+      "where_idealization_breaks": [
+        "Non-closed algebraic ideals need not be star-closed without topological."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Purely mathematical operator categorical ideal theory motivating compact operator embeddings, witnessed concretely here Formalized.",
+    "paper_vs_kernel_trap": "Papers normalize invertible natural isomorphisms into unitaries immediately, whereas Lean proves polar naturality across distinct.",
+    "key_equation_ascii": "Nonempty (CStarEquivalence A B) <-> Nonempty (A.UnitaryEquivalence B)",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Norm closure of endomorphism ideal slice",
+      "formal_binder": "(isClosed_end : IsClosed (hom x x : Set (A.Hom x x)))",
+      "what_breaks_if_dropped": "Unclosed hom submodules lose Banach completeness and continuous functional calculus square.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.45,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "CStarCategory.nonempty_unitaryEquivalence_iff_nonempty_cstarEquivalence",
+    "informal_claim": "Two complex C* categories equipped with HasIdentities admit a star functor C*.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "rw",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Proves polar decomposition naturality across distinct object hom-spaces rather.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize quotient C*-categories modulo closed two-sided C*-ideals and prove quotient."
+}

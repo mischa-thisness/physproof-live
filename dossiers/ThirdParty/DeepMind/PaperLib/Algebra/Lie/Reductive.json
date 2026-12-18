@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Algebra.Lie.Reductive",
+  "fingerprints": {
+    "decl_sig_sha256": "e3851f94be2eb4a75d86db8824bfb919fede4cfc0c3398638735508c8caad2c5",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Formalizes Killing complement quotients, reductive derived-and-center product splittings, ideal-invariant module and derivation decompositions.",
+    "formal_envelope": "Covers finite-dimensional IsKilling Lie algebras over arbitrary fields, plus HasCentralRadical reductive splittings.",
+    "proof_engine": "Killing-form orthogonal complements, direct-sum Lie equivalences, and centralizer central-radical inheritance."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Vendored Apache-2.0 DeepMind PaperLib pure-math module (scope none, E0); zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. II, Sec. 5-6 & Ch. V",
+        "role": "Killing ideal complements, semisimple quotients, and sl(2) triples"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Algebra.Lie.Reductive",
+        "role": "Lean 4 reductiveProdEquiv, centralizer reductivity, and commuting sl(2) triples"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Assumes HasCentralRadical in characteristic zero for reductive splittings while proving Killing-complement quotient.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Extends Mathlib IsKilling and sl(2).",
+      "physlib_physlean": "Formalizes abstract semisimple-plus-abelian splitting behind.",
+      "coq_rocq": "Not formalized at this generality.",
+      "isabelle_afp": "Adds centralizer reductivity and commuting.",
+      "other_lean": "Underpins DeepMind PaperLib Compact and."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure algebraic decomposition of finite-dimensional Killing and reductive Lie algebras.",
+      "where_idealization_breaks": [
+        "Non-reductive solvable algebras such as the Diamond algebra where."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A reductive symmetry algebra decomposes into a perfect semisimple derived ideal and a decoupled.",
+    "paper_vs_kernel_trap": "Textbooks equate L internally with derived and central ideals, whereas Lean inverts coercion addition.",
+    "key_equation_ascii": "L ~= [L, L] x Z(L); L / I ~= I^{perp_Killing}",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Killing nondegeneracy ensuring complementary ideal spli",
+      "formal_binder": "[LieAlgebra.IsKilling K L]",
+      "what_breaks_if_dropped": "Without IsKilling nondegeneracy, an ideal can nontrivially intersect its Killing orthogonal.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.35,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "LieAlgebra.reductiveProdEquiv",
+    "informal_claim": "Every finite-dimensional HasCentralRadical Lie algebra over a characteristic-zero field is canonically isomorphic.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Concrete gl(2) and sl(2) projection witnesses verify reductiveProdEquiv performs non-trivial.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect reductive splittings to Levi decompositions and Whitehead representation complete."
+}

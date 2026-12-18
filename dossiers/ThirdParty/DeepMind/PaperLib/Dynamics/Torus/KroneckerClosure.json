@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Dynamics.Torus.KroneckerClosure",
+  "fingerprints": {
+    "decl_sig_sha256": "5c91ae47eb7edb66320e0a998b7d91459588fee7cec7d05cece6b703dd53b5f4",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure topological dynamics module proving finite-dimensional Kronecker-Weyl equidistribution and characterizing primitive integer.",
+    "formal_envelope": "Proves Cesaro equidistribution for nonresonant torus translations, primitive line containment.",
+    "proof_engine": "Combines UnitAddCircle product quotient maps, Z-relation submodules."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "Dynamics.not_exists_line_subset_closure_modZOrbitSet_of_forall_rat",
+      "Module.not_isUnimodular_int_two_nsmul",
+      "Module.not_isUnimodular_zero",
+      "UnitAddTorus.not_isNonResonantModZ_zero",
+      "ZLattice.not_isLatticePeriodic_zmultiples_one_id"
+    ],
+    "audit_notes": "Vendored Apache-2.0 PaperLib module using Mathlib and TauCeti on finite-dimensional."
+  },
+  "literature": {
+    "bib_keys": [
+      "Nakahara2003",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Nakahara2003",
+        "ref": "Ch. 2, Quotient Tori",
+        "role": "Quotient torus topology and group-orbit closures"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Dynamics.Torus.KroneckerClosure",
+        "role": "Lean 4 lifted Z-orbit closures and SNF non-resonant reduction"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Weakens full nonresonance to a single irrational coordinate via Smith.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Builds UnitAddTorus quotient maps, Z-relation.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "Lacks Smith-normal-form reduction of partially.",
+      "isabelle_afp": "Lacks lifted Z-orbit primitive line-containment.",
+      "other_lean": "Vendored DeepMind PaperLib in Lean."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for finite-dimensional Euclidean spaces projecting onto UnitAddTorus.",
+      "where_idealization_breaks": [
+        "Nonlinear mode coupling in physical oscillators creates."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Lifting a torus translation with one irrational coordinate to Euclidean space accumulates Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Informal proofs implicitly change torus coordinates by unimodular matrices, whereas Lean uses Smith Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "exists primitive line in closure(Z*theta + Z^d) <-> not (forall i, theta_i in Q)",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4",
+      "quot-sound"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "At least one irrational coordinate",
+      "formal_binder": "(¬ ∀ i, ∃ q : ℚ, θ i = q)",
+      "what_breaks_if_dropped": "When every coordinate is rational, a common denominator keeps.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "Dynamics.not_exists_line_subset_closure_modZOrbitSet_of_forall_rat",
+      "witness_module": "PhysProof.ThirdParty.DeepMind.PaperLib.Dynamics.Torus.KroneckerClosure"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.4,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "Dynamics.kronecker_line_closure_modZOrbitSet_tfae",
+    "informal_claim": "For finite real vectors, having one irrational coordinate is equivalent.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "rw",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Proves full TFAE equivalence alongside closed rational-orbit counterexamples.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize unique Haar-measure ergodicity of non-resonant translations."
+}

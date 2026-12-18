@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Targets.Grid.GridThreeBoxClusterTwoBody",
+  "fingerprints": {
+    "decl_sig_sha256": "a5d26756185f7f778bfd084bf57490b5a28be8a60fec96ff3740023b8e96d31c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves on the 9-qubit 3x3 grid that no finite sum of operators supported on at most.",
+    "formal_envelope": "For any index type iota, s : Finset iota, and operators T i supported.",
+    "proof_engine": "Linearity of two-site expectation equality paired with gapped parent-Hamiltonian contradiction."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.GridAreaLaw.threeBoxClusterGround_no_twoBody_decomposition",
+      "PhysProof.GridAreaLaw.threeBoxCluster_twoBody_not_uniqueGround"
+    ],
+    "audit_notes": "Pure-kernel CC0-1.0 9-qubit 3x3 finite-grid proof with zero sorry and zero custom axioms, gated."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hastings2007",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hastings2007",
+        "ref": "Sec. 1",
+        "role": "Interaction locality constraints for gapped quantum ground states"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Targets.Grid.GridThreeBoxClusterTwoBody",
+        "role": "Direct Lean 4 proof excluding arbitrary all-to-all two-body parent Hamiltonians and decompositions"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Removes all lattice-adjacency and fixed-index restrictions from the 2-body obstruction for threeBoxClusterState.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Finset.sum and Hermitian inner.",
+      "physlib_physlean": "No many-body k-local parent Hamiltonian.",
+      "coq_rocq": "None for k-local parent-Hamiltonian no-decomposition.",
+      "isabelle_afp": "None for two-body quantum spin.",
+      "other_lean": "Polymorphic all-to-all 2-body parent-Hamiltonian exclusion."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact operator-algebraic and variational ground-state no-go theorem for arbitrary all-to-all 2-qubit interactions.",
+      "where_idealization_breaks": [
+        "Three-body and four-body stabilizer interactions"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Even if arbitrary long-range pairwise interactions between distant qubits on the 9-qubit 3x3 grid are permitted.",
+    "paper_vs_kernel_trap": "Nearest-neighbor edge checks leave open long-range non-adjacent two-qubit couplings (such as {(0, 0), (0, 2)}) and repeated.",
+    "key_equation_ascii": "(forall i in s, |S_i| <= 2 and SupportedOn(T_i, S_i)) => sum_i T_i != H_clusterGround",
+    "glossary_anchors": [
+      "lean4",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Two-site support cardinality ceiling on each Hamiltonia",
+      "formal_binder": "(hS : ∀ i ∈ s, (S i).card ≤ 2)",
+      "what_breaks_if_dropped": "Relaxing the support bound (S i).card <= 2 to permit higher-body stabilizer terms.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.25,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "threeBoxClusterGround_no_twoBody_decomposition",
+    "informal_claim": "For any index type iota and finite index set s : Finset iota.",
+    "key_tactic_idioms": [
+      "simp distributing inner ",
+      "exact and have deriving "
+    ],
+    "anti_goodhart_lesson": "Quantify over arbitrary finite index types iota and arbitrary non-adjacent two-site supports.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Establish quantitative perturbation bounds showing how close any gapped 2-body ground state."
+}

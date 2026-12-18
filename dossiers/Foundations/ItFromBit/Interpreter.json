@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.Interpreter",
+  "fingerprints": {
+    "decl_sig_sha256": "2a72f5931f7e98cfb36f3150beb312b30133554ee363bc267330fc3acd430aca",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines the fuel-bounded Brainfuck evaluator bfRun, proves one-way operational soundness into relational small-step semantics.",
+    "formal_envelope": "Pure-kernel option-valued evaluator over unbounded Int -> UInt8 tapes (BFState) with inductive.",
+    "proof_engine": "Induction on fuel links bfRun to BFMultiStep, while explicit witness."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.nonneg_window_impl_agreement_yields_false"
+    ],
+    "audit_notes": "Zero sorrys and zero custom axioms; assert_pure_kernel explicitly certifies bfRunOnInput_bfNegCellWitness, bfRunOnInputImplFast_ne_bfRunOnInput."
+  },
+  "literature": {
+    "bib_keys": [
+      "Ringer2019",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Ringer2019",
+        "ref": "Sec. 3",
+        "role": "Connecting executable functional evaluators to relational operational semantics"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.ItFromBit.Interpreter",
+        "role": "Fuel-bounded Brainfuck evaluator, BFStep soundness, and BFStateFast divergence witness"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves one-way fuel-bounded small-step soundness (bfRun_agrees_with_step, without converse completeness) and adds.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Self-contained Brainfuck interpreter soundness and.",
+      "physlib_physlean": "No operational interpreter semantics.",
+      "coq_rocq": "Classic fuel-interpreter to inductive small-step.",
+      "isabelle_afp": "Standard functional-evaluator versus inductive-semantics correspondence.",
+      "other_lean": "Used across all ItFromBit and."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact operational soundness between executable bfRun and inductive BFMultiStep.",
+      "where_idealization_breaks": [
+        "Real silicon RAM has finite address bounds, matching."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Computational analogy: bfRun acts as a step-counted discrete simulator over a bilateral integer-indexed tape.",
+    "paper_vs_kernel_trap": "Replacing bfRunOnInput at runtime with the 4096-cell nonnegative ByteArray runner bfRunOnInputImplFast via implemented_by would introduce.",
+    "key_equation_ascii": "(bfRun prog s fuel = some s' -> exists n <= fuel, BFMultiStep n (prog, s) ([], s')) /",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "escape-hatches",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unbounded bilateral integer tape domain",
+      "formal_binder": "s : BFState (tape : Int -> UInt8)",
+      "what_breaks_if_dropped": "Replacing unbounded Int -> UInt8 tapes with a fixed 4096-byte nonnegative.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.bfRunOnInputImplFast_ne_bfRunOnInput",
+      "witness_module": "PhysProof.Foundations.ItFromBit.Interpreter"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.05,
+    "computation_weight": 0.8,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "bfRun_agrees_with_step",
+    "informal_claim": "Whenever fuel-bounded bfRun prog s fuel halts with some finalState, there exists.",
+    "key_tactic_idioms": [
+      "simp",
+      "exact",
+      "rw",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Never attach @[implemented_by] to replace an unbounded mathematical state type.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove conditional equivalence between BFStateFast and BFState whenever static."
+}

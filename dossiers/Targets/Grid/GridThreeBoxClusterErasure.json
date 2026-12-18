@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Targets.Grid.GridThreeBoxClusterErasure",
+  "fingerprints": {
+    "decl_sig_sha256": "4a86b3ad9b62d2a8110d294722a6cbbccfeb4dd459329a5efc8ea7cd2dac6f08",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that omitting either repeated-bit site F or G on the 3x3 qubit grid completely erases.",
+    "formal_envelope": "Proves identical 9-qubit 3x3 reduced density matrices, POVM distributions, and 1/2 binary success.",
+    "proof_engine": "Finite basis matrix expansion and reduction to marginal density equality."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 Lean 4 proof (perm_sorry=False, zero custom axioms) for a fixed 4-active-site cluster."
+  },
+  "literature": {
+    "bib_keys": [
+      "Almheiri2015QEC",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Almheiri2015QEC",
+        "ref": "Sec. 2-3",
+        "role": "Operator erasure and subregion privacy in quantum error correction"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Targets.Grid.GridThreeBoxClusterErasure",
+        "role": "Direct Lean 4 proof of single-site-omission erasure on the 3x3 cluster pair"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves exact marginal equality and 1/2 binary POVM discrimination on any up-to-8-site subregion omitting.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses finite matrix inner products.",
+      "physlib_physlean": "No quantum erasure or POVM.",
+      "coq_rocq": "None for regional lattice POVM.",
+      "isabelle_afp": "None for multi-qubit marginal erasure.",
+      "other_lean": "Couples GridAreaLaw states to finite."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite-dimensional marginal and POVM statistics on subsets of a 9-qubit lattice.",
+      "where_idealization_breaks": [
+        "Regions containing both F and G plus H or K"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Sites F=(1,2) and G=(1,1) carry an identical repeated bit across all four branches, so tracing out.",
+    "paper_vs_kernel_trap": "Paper sketches equate vanishing cross-expectations with erasure informally, whereas Lean lifts local expectation equality to reducedDensity equality.",
+    "key_equation_ascii": "(1,2) notin A or (1,1) notin A => binarySuccess(rho_cluster(A), rho_partner(A), Lambd",
+    "glossary_anchors": [
+      "lean4",
+      "decide"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Omission of repeated-bit site F or G",
+      "formal_binder": "(hA : (1, 2) ∉ A ∨ (1, 1) ∉ A)",
+      "what_breaks_if_dropped": "Dropping hA permits 3-site regions containing both (1,2) and (1,1) (such as FGH).",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.25,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "threeBoxCluster_binarySuccess_eq_half_of_missing_site",
+    "informal_claim": "On a 9-qubit 3x3 grid, any region A omitting (1,2) or (1,1) has identical.",
+    "key_tactic_idioms": [
+      "decide on finite Vertex ",
+      "simp reduction from Supp"
+    ],
+    "anti_goodhart_lesson": "Do not stop at expectation-value equality; verify identical outcome distributions across arbitrary.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Combine missing-site erasure with the 7-site HK-omitting witness to classify all distinguishing."
+}

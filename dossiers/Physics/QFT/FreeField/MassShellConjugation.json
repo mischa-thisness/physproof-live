@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.MassShellConjugation",
+  "fingerprints": {
+    "decl_sig_sha256": "8bef5273a38885e6490ebeca55608edae60648dda6cbf69854d5d62c30b6ea76",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs the antiunitary conjugation involution on the massive one-particle mass-shell L2 space, proving translation.",
+    "formal_envelope": "Completed L2 space OneParticleSpace over the positive mass-shell measure for mass m.",
+    "proof_engine": "Lifts pointwise complex conjugation to Lp equivalence classes, verifies AntiunitaryInvolution."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 formalization with zero sorrys and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "BisognanoWichmann1975",
+      "Haag1996",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BisognanoWichmann1975",
+        "ref": "Sec. II",
+        "role": "Antiunitary CPT reflection reversing real spacetime translations on Hermitian scalar fields"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. II.5",
+        "role": "One-particle mass-shell antiunitary involution and Fourier intertwining with spacetime reflection"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Operates on Mathlib Lp equivalence classes via compLpL rather than smooth representatives.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides star/conj on Lp spaces.",
+      "physlib_physlean": "Covers finite-dimensional Lorentz matrices; lacks.",
+      "coq_rocq": "No relativistic one-particle mass-shell antiunitary.",
+      "isabelle_afp": "No mass-shell L2 antiunitary involution.",
+      "other_lean": "One-particle seed for PhysProof's Fock-space."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for free neutral relativistic spin-0 particles of mass m.",
+      "where_idealization_breaks": [
+        "Charged fields where CPT swaps particle and antiparticle sectors."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Reflecting all four spacetime coordinates of a real scalar wavepacket conjugates its mass-shell momentum.",
+    "paper_vs_kernel_trap": "Paper proofs treat L2 conjugation pointwise, whereas Lean Lp quotients require lifting starL via compLpL.",
+    "key_equation_ascii": "<J u, J v> = <v, u>,  J(U_mu(t) u) = U_mu(-t)(J u),  J(restrict(f)) = restrict(reflec",
+    "glossary_anchors": [
+      "cpt-theorem",
+      "aqft-wightman",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly positive mass parameter for mass-shell Hilbert",
+      "formal_binder": "(hm : 0 < m)",
+      "what_breaks_if_dropped": "Without 0 < m, OneParticleSpace and massShellMeasure lose their everywhere-positive energy.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.85,
+    "computation_weight": 0.05,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.MassShellConjugation.conjugate_coordinateTranslation",
+    "informal_claim": "Conjugating a coordinate-translated one-particle mass-shell state by displacement t equals translating.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Includes compact_imaginary_control proving J u != u on imaginary-part states.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Second-quantize the one-particle mass-shell involution onto symmetric BoseFockSpace to reverse."
+}

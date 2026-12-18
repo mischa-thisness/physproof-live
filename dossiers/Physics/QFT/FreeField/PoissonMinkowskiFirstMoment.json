@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiFirstMoment",
+  "fingerprints": {
+    "decl_sig_sha256": "44a6604e0f8a84ede0296e77b8e041a8d5afd186e1c4c43e630a24859e484180",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that the lower Lebesgue expectation of regional counting mass and extended distinct-point count.",
+    "formal_envelope": "Holds unconditionally for every measurable Minkowski set and nonnegative density, deriving real-valued.",
+    "proof_engine": "Decomposes arbitrary measurable sets across radial shells and applies monotone."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.PoissonMinkowskiFirstMoment.timeLattice_unbounded",
+      "PhysProof.PoissonMinkowskiFirstMoment.unboundedWindow_unbounded"
+    ],
+    "audit_notes": "Pure-kernel regional first-moment identity in extended nonnegative reals across all measurable sets."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. I.1",
+        "role": "Four-dimensional Minkowski Lebesgue volume serving as the translation-invariant intensity measure"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiFirstMo",
+        "role": "Pure-kernel extended-real first-moment identity for Minkowski Poisson counting and distinct-point measures"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Introduces extendedDistinctCount in ENNReal to establish the exact regional intensity formula.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Tonelli-monotone lintegral theorems exist; no.",
+      "physlib_physlean": "None",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "All Borel-measurable subsets of four-dimensional Minkowski spacetime at arbitrary nonnegative.",
+      "where_idealization_breaks": [
+        "Signed or oscillatory observables requiring finite-volume L1 Bochner integrability."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Across every measurable Minkowski region, whether compact, filamentary, null, or infinite, average sprinkled point.",
+    "paper_vs_kernel_trap": "Real Bochner integrals and Set.ncard collapse infinity to zero in Lean, requiring ENNReal Lebesgue integration.",
+    "key_equation_ascii": "lintegral omega, extendedDistinctCount(A, omega) d(samplingLaw rho) = rho * vol(A)",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "mathlib4",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finite four-volume for real-valued Bochner expectation",
+      "formal_binder": "(hv : volume A ≠ ∞)",
+      "what_breaks_if_dropped": "On infinite-volume sets at positive density, intersections are almost surely infinite.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.2,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "expected_extendedDistinctCount",
+    "informal_claim": "For every nonnegative sprinkling density and measurable Minkowski region, the lower Lebesgue.",
+    "key_tactic_idioms": [
+      "rw",
+      "exact",
+      "have",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Never state unrestricted infinite-volume expectation identities via Lean toReal projections.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize the indicator-function intensity identity to full Campbell integration."
+}

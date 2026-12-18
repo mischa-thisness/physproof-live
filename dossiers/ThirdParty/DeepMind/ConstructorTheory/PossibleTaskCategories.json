@@ -1,0 +1,127 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.ConstructorTheory.PossibleTaskCategories",
+  "fingerprints": {
+    "decl_sig_sha256": "3f62577a6fb55027c13fb654e8a9948d66784d71d5b035206d074d818eba8037",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2024",
+      "commit": "61ed363f081fb42dc9522c8d155cd0b524d95828",
+      "source_path": "arXiv:2401.05364 (Gogioso et al.) (see PhysProof/ThirdParty/DeepMind/ConstructorTheory/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Formalizes Section 3 of Gogioso et al.",
+    "formal_envelope": "Apache-2.0 categorical construction over any abstract symmetric monoidal category C equipped.",
+    "proof_engine": "Composes and tensors catalyst witnesses across monoidal associators, unitors."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 DeepMind formal-papers port (Papers.arxiv_2401_05364) with zero sorrys and zero custom domain."
+  },
+  "literature": {
+    "bib_keys": [
+      "DeutschMarletto2015Info",
+      "Gogioso2023",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "DeutschMarletto2015Info",
+        "ref": "Sec. 2, Principle I",
+        "role": "Closure of possible tasks under serial and parallel network composition"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Gogioso2023",
+        "ref": "Sec. 3, Thm. 3.6 (arXiv:2401.05364v1)",
+        "role": "Symmetric monoidal category (C, Sigma, Gamma)^check of possible tasks and concrete subcategories"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formalizes exact single-catalyst closure of possible tasks into a symmetric monoidal category.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Synthesizes Category, MonoidalCategory, BraidedCategory, and.",
+      "physlib_physlean": "No symmetric-monoidal possible-task categories.",
+      "coq_rocq": "No Rocq formalization of PossibleTaskCat.",
+      "isabelle_afp": "No Isabelle AFP formalization of.",
+      "other_lean": "Depends on PossibleTasks and feeds."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact categorical theorem for any symmetric monoidal process category C.",
+      "where_idealization_breaks": [
+        "Assumes exact catalyst attribute restoration without epsilon-error accumulation."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Because catalyst-realizable tasks compose in series via composite catalysts, compose in parallel via independent.",
+    "paper_vs_kernel_trap": "Paper proofs identify composite substrate state spaces St(H tensor K) with St(H) x St(K).",
+    "key_equation_ascii": "(f >> g).task = f.task >> g.task /\\ (f tensor_m g).task = iso.inv >> (f.task tensor_m",
+    "glossary_anchors": [
+      "constructor-theory",
+      "mathlib4",
+      "elaboration"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Symmetric braiding on ambient process category C",
+      "formal_binder": "[SymmetricCategory C] (S : ChoiceOfSubstrates C)",
+      "what_breaks_if_dropped": "Without SymmetricCategory C, imported IsPossibleTask tensor and braiding closure lemmas.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.35,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "comp_task",
+    "informal_claim": "For composable morphisms f : H -> K and g : K.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "have",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Verify all symmetric monoidal coherence axioms (pentagon, triangle, braiding).",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend PossibleTaskCat to metric-enriched approximate task possibility so asymptotic multi-copy."
+}

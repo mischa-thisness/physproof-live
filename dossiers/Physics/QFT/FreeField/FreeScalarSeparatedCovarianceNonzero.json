@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FreeScalarSeparatedCovarianceNonzero",
+  "fingerprints": {
+    "decl_sig_sha256": "71e1e8236304447b6cc7db9b2b8e71ed1cd00168dffbf92435a79d03ea719cb2",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves nonzero future-tube free-scalar correlations cannot vanish identically across any nonempty open real spacelike.",
+    "formal_envelope": "Holds for bounded-region observables of the non-interacting 3+1D massive free scalar net.",
+    "proof_engine": "Combines futureTube convexity, complex identity propagation on open convex sets."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel Lean 4 theorem; 0 sorrys, 0 custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "BisognanoWichmann1975",
+      "Witten2018QFTEntanglement"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BisognanoWichmann1975",
+        "ref": "Sec. II",
+        "role": "Scalar field analytic continuation in tube domains"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Witten2018QFTEntanglement",
+        "ref": "Sec. II",
+        "role": "Tube holomorphicity and persistent spacelike vacuum correlations"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Constructs explicit separated boxes with spacelike Lorentz square at least 400 witnessing.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib convexity and complex.",
+      "physlib_physlean": "No complex future-tube correlation analyticity.",
+      "coq_rocq": "None for complexified Minkowski future-tube.",
+      "isabelle_afp": "None for Wightman tube holomorphicity.",
+      "other_lean": "Anti-vacuity backbone of PhysProof free-scalar."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact analyticity theorem for free massive scalar local algebras.",
+      "where_idealization_breaks": [
+        "Compactified or horizon-truncated spacetimes lacking global tubes"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Because vacuum correlations extend holomorphically into the convex forward tube, nontrivial local observables cannot.",
+    "paper_vs_kernel_trap": "Analytic continuation arguments often invoke edge-of-the-wedge uniqueness heuristically, whereas the kernel explicitly proves future-tube convexity.",
+    "key_equation_ascii": "(exists z in T_+, F(z) != 0) => not (forall x in W_open, Cov(A, U(x)B U(x)*) = 0)",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Complex holomorphicity on convex tube domain",
+      "formal_binder": "(hf : DifferentiableOn ℂ f D)",
+      "what_breaks_if_dropped": "Smooth non-holomorphic functions can vanish on open subsets without vanishing identically.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.1,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "convex_futureTube",
+    "informal_claim": "The complexified Minkowski forward future tube is convex, enabling holomorphic identity propagation.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Proves concrete separated boxes have strictly nonzero covariance so clustering.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove quantitative lower bounds on separated free-scalar vacuum covariance matching."
+}

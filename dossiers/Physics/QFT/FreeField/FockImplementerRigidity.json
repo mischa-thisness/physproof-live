@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FockImplementerRigidity",
+  "fingerprints": {
+    "decl_sig_sha256": "8f57ac8d8fe8d724fc27695e54a1736892d21681132be797823ad21636a939e0",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Any bounded Fock operator transporting Segal words over a dense label span preserves particle.",
+    "formal_envelope": "Applies to bounded complex linear operators on BoseFockSpace h transporting Segal words.",
+    "proof_engine": "Extracts top-sector factorial norm growth against a uniform operator-norm bound."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.BoseFockSpace.no_bounded_doubling_implementer"
+    ],
+    "audit_notes": "Pure kernel proof with zero sorrys or custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Haag1996"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sec. X.7",
+        "role": "Factorial n-particle Fock norms and Bogoliubov implementability bounds"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. II.1-III.2",
+        "role": "Implementability rigidity of field-algebra automorphisms on Fock space"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Assumes only bounded linear Segal word transport over a complex span dense.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Lacks bosonic Fock spaces and.",
+      "physlib_physlean": "No Fock implementability or Bogoliubov.",
+      "coq_rocq": "No formal proof of bounded.",
+      "isabelle_afp": "Lacks second-quantized operator rigidity and.",
+      "other_lean": "Novel kernel formalization deriving one-particle."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact operator-theoretic rigidity theorem for bosonic CCR Fock representations.",
+      "where_idealization_breaks": [
+        "Fermionic CAR fields are norm-bounded on Fock space, where."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Bosonic ladder states stay nonzero for all n, so any single particle norm amplification.",
+    "paper_vs_kernel_trap": "Repeated Segal field words mix lower particle sectors via Wick contractions, requiring closed cutoff filtration.",
+    "key_equation_ascii": "||U|| < inf  and  U(Word(f^n)) = Word((a f)^n)  ==>  ||a f|| <= ||f||",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Operator boundedness on completed Fock space",
+      "formal_binder": "(U : BoseFockSpace h →L[ℂ] BoseFockSpace h)",
+      "what_breaks_if_dropped": "Dropping continuous operator boundedness removes closed particle cutoff extension.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.BoseFockSpace.no_bounded_doubling_implementer",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.FockImplementerRigidity"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.15,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "no_bounded_doubling_implementer",
+    "informal_claim": "No bounded complex linear operator on one mode bosonic Fock space maps.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Refutes amplitude-doubling implementers directly in the kernel, proving that boundedness.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Combine one-particle isometric extraction with FockIsometricIntertwiner to upgrade reversible bounded."
+}

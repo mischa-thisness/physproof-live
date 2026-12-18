@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.HolonomyRateSharp",
+  "fingerprints": {
+    "decl_sig_sha256": "1ac59755899ac0019b15f257bf901d2253a6356fe91f7d7644d07ce7cbfdb937",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Evaluates closed form quaternion rectangle holonomy for fixed orthogonal generators quatI and quatJ.",
+    "formal_envelope": "Proves exact quaternion holonomy distance for all real sides, establishes plaquette_quat_lower_bound.",
+    "proof_engine": "Euler quaternion exponential identities, trigonometric ring normalization, and Jordan sine."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "All nine theorems pass AssertNoSorry and AssertPureKernel for the concrete quaternion generators."
+  },
+  "literature": {
+    "bib_keys": [
+      "YangMills1954",
+      "Hall2015",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "YangMills1954",
+        "ref": "Sec. II",
+        "role": "Orthogonal SU(2) isospin generators and finite noncommuting gauge rotations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 1-2, SU(2) & Quaternions",
+        "role": "Closed-form Euler exponential cos(S) + sin(S)i on imaginary unit quaternions"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Computes exact holonomy norms for all real sides on quatI and quatJ.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has QuaternionAlgebra and NormedSpace.exp; lacks.",
+      "physlib_physlean": "No closed-form quaternion plaquette holonomy.",
+      "coq_rocq": "Quaternions exist; no closed-form SU(2).",
+      "isabelle_afp": "Quaternions formalized; lacks exponential group-commutator.",
+      "other_lean": "Unique exact SU(2) plaquette benchmark."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite-area rectangular loops in spatially uniform orthogonal su(2) quaternion.",
+      "where_idealization_breaks": [
+        "Position-dependent potentials requiring path-ordered Dyson exponentials instead of closed."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Along orthogonal unit quaternion axes modeling constant noncommuting SU2 rotations, finite rectangular loops accumulate.",
+    "paper_vs_kernel_trap": "Mathlib quaternion exponentials divide sin of norm by norm, requiring explicit zero and negative sign.",
+    "key_equation_ascii": "||rectHolonomy quatI quatJ S T - 1|| = 2*|sin S|*|sin T| >= (8/pi^2)*S*T",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Small-side cap in plaquette_quat_lower_bound",
+      "formal_binder": "(hS1 : S ≤ 1) (hT1 : T ≤ 1)",
+      "what_breaks_if_dropped": "Dropping the unit upper bound allows side length pi, where sine.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.25,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.UnitaryBundleLift.Identification.norm_rectHolonomy_quat_sub_one",
+    "informal_claim": "For unit quaternions quatI and quatJ and arbitrary real sides, rectangle holonomy.",
+    "key_tactic_idioms": [
+      "ring",
+      "simp",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Proving an explicit lower bound (8/pi^2)*S*T certifies non-vanishing quadratic curvature.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compute the exact O(eps^3) remainder constant on quatI, quatJ."
+}

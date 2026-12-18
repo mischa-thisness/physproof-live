@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WickRotation",
+  "fingerprints": {
+    "decl_sig_sha256": "209922d50eafdc0f969e4d259f83e501c5d857327471f4d7de925b216645ec15",
+    "axiom_closure_sha256": "953dfdef0720111d4db41ca2f196ca77ec5c52a7c8ac05fa4f805fae35adc76f",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves pure-kernel gapped Laplace decay on Borel spectral measures while leaving Wightman and Osterwalder-Schrader.",
+    "formal_envelope": "Pure-kernel Borel PVM Laplace decay holds for nonnegative tau on gapped vectors.",
+    "proof_engine": "Dyadic spectral gap cells, orthogonal projection sums, uniform Borel step."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "SpectralLaplaceBrick passes assert_pure_kernel, whereas WickTwoPointCompatible is opaque with custom axiom WickTwoPointCompatible.placeholder."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSchrader1973",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSchrader1973",
+        "ref": "Sec. 3-4",
+        "role": "Euclidean Green function axioms and Wick rotation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Ch. VIII",
+        "role": "Spectral Laplace bounds on projection-valued measures"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves single-generator Borel PVM Laplace decay in kernel on gapped subspaces.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Adds dyadic Borel PVM Laplace.",
+      "physlib_physlean": "Kinematics only; no PVM Laplace.",
+      "coq_rocq": "No Wightman-OS spectral gap bridge.",
+      "isabelle_afp": "No PVM Laplace QFT bridge.",
+      "other_lean": "Links internal Wightman and OS."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Axiomatic gapped Hilbert-space QFT with spectral gap Delta > 0.",
+      "where_idealization_breaks": [
+        "Massless theories (Delta = 0) exhibit power-law decay"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Rotating Minkowski time into Euclidean time converts oscillatory quantum phases into exponentially decaying spectral.",
+    "paper_vs_kernel_trap": "Textbooks analytically continue multi-point Wightman functions across forward tubes, whereas Lean proves dyadic PVM Laplace.",
+    "key_equation_ascii": "||laplaceKernel tau (dyadicVal n k)|| <= exp(-Delta * tau + tau / 2^n)",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "custom-axiom",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonnegative Euclidean time",
+      "formal_binder": "(hτ : 0 ≤ τ)",
+      "what_breaks_if_dropped": "Dropping nonnegative tau makes the Laplace exponential unbounded on positive spectrum.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.625,
+    "computation_weight": 0.125,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "laplaceKernel_le_on_gapCell",
+    "informal_claim": "For nonnegative tau and nonempty dyadic gapCell above Delta, endpoint laplaceKernel norm.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Audit theorem axiom cones directly: top-level Wick bridge theorems rely.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Discharge WickTwoPointCompatible.placeholder by constructing two-point Schwinger kernels from spectralLaplaceB matrix."
+}

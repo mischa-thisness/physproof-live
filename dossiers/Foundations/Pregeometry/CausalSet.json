@@ -1,0 +1,137 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.CausalSet",
+  "fingerprints": {
+    "decl_sig_sha256": "84710e13aca4fcc7f5025f84b720d005668803f98008b96166c248d80aa5740f",
+    "axiom_closure_sha256": "de537de43ad1bdafc15cfdc6fc6d9e298d7cc5ce98f950aa8dc410b042d52f39",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Wraps countable locally finite partial orders with Finset.Icc causal intervals, counting volumes, links, chains, antichains, and finite cones.",
+    "formal_envelope": "Extends PartialOrder, LocallyFiniteOrder, and Countable with Finset.Icc volume monotonicity, singleton volume 1, finite causal cones.",
+    "proof_engine": "Discharges order-interval and cardinality lemmas directly over Mathlib Finset.Icc operations using simp, rw, intro."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Contains 0 sorrys and 2 custom axioms (order_plus_number_eq_geometry and bekenstein_constrains_causet_size over parameterless opaque Props), scope=none; all."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wheeler1990",
+      "Surya2019",
+      "Jensen2023GeneralizedEntropy",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wheeler1990",
+        "ref": "Sec. 1–3 (It from Bit and discrete pregeometry)",
+        "role": "Conceptual pregeometric origin linking discrete event counting to Bekenstein information limits"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Surya2019",
+        "ref": "Sec. 2, Defs. 1–4 (Locally finite posets, causal interv",
+        "role": "Direct mathematical specification of causal sets, causal diamonds, irreducible links, chains, antichains."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Extends Mathlib PartialOrder and LocallyFiniteOrder with Countable C, requires Fintype and DecidableLE for global causalPast.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Directly extends Mathlib PartialOrder and LocallyFiniteOrder with causal-set domain terminology and link/cone lemmas.",
+      "physlib_physlean": "Not covered in PhysLean, which focuses on continuum Lorentz symmetry and gauge/particle physics.",
+      "coq_rocq": "General posets exist in Coq/MathComp, without causal-set link, volume, and Bekenstein pregeometry.",
+      "isabelle_afp": "AFP formalizes locally finite posets and incidence algebras, without causal-set spacetime domain.",
+      "other_lean": "No standalone causal-set quantum gravity library outside PhysProof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact order-theoretic combinatorics for arbitrary locally finite partial orders, plus finite past/future cone constructions.",
+      "where_idealization_breaks": [
+        "Provides no Poisson sprinkling dynamics, quantum path-integral measure, or Benincasa-Dowker discrete d'Alembertian action."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In causal set quantum gravity, continuum spacetime is replaced by discrete events ordered solely by causal precedence: causal.",
+    "paper_vs_kernel_trap": "Literature treats Order plus Number equals Geometry and Bekenstein causet bounds as physical spacetime theorems; this module only proves.",
+    "key_equation_ascii": "causalVolume(x, y) = |[x, y]|,   IsLink(x, y) <=> x < y and |[x, y]| = 2",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Local finiteness of causal intervals",
+      "formal_binder": "[CausalSet C] (extending LocallyFiniteOrder C)",
+      "what_breaks_if_dropped": "On a dense continuum partial order such as Minkowski spacetime, order intervals [x, y] contain.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.2,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": [
+      {
+        "target_module": "PhysProof.Foundations.Pregeometry.FaithfulEmbedding",
+        "mechanism": "Supplies the CausalSet typeclass and discrete counting-volume primitives tested for order and volume embeddings."
+      }
+    ]
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.causalVolume_mono",
+    "informal_claim": "In any causal set (locally finite partial order), expanding the lower and upper endpoints.",
+    "key_tactic_idioms": [
+      "Finset.Icc_subset_Icc mo",
+      "Finset.card_le_card inte",
+      "LocallyFiniteOrder order"
+    ],
+    "anti_goodhart_lesson": "Do not mistake abstract Prop definitions such as CausalSetDeterminesGeometry or BekensteinConstrainsCausetSize for proved manifold-reconstruction.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "CausalSet",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Formalize the Myrheim-Meyer dimension estimator and discrete Benincasa-Dowker causal-set action over finite causal intervals."
+}

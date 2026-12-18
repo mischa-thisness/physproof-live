@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.Analysis.Measure.MinlosProjection",
+  "fingerprints": {
+    "decl_sig_sha256": "649edef0bee7891acac07a0faaec37cb7813011252369a80727d8965640c1a5c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/mrdouglasny/bochner",
+      "commit": "58405ecd328cf8383a1c0b53d37605fe61a0b3f6",
+      "source_path": "Minlos/MeasurableModification.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Constructs a cylinder-measurable projection from path space onto the continuous dual preserving continuous characteristic.",
+    "formal_envelope": "Covers separable nonempty real Hilbert-nuclear spaces and path-space probability measures matching.",
+    "proof_engine": "Extends rational-linear seminorm-bounded paths uniformly from dense points while preserving."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 pure mathematical measure-theory module with zero sorrys and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "GelfandVilenkin1964",
+      "DouglasBochner2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GelfandVilenkin1964",
+        "ref": "Vol. 4, Ch. IV, Sec. 2",
+        "role": "Countably-Hilbert dual extension for Minlos theorem"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DouglasBochner2026",
+        "ref": "Minlos dual projection",
+        "role": "Lean 4 measurable dual retraction via rational-linear paths"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Assumes separable nonempty IsHilbertNuclear spaces and an existing path-space probability measure realizing.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Extends Mathlib WeakDual without upstream.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "Absent in Rocq.",
+      "isabelle_afp": "Absent in Isabelle AFP.",
+      "other_lean": "Adapted and hardened from Douglas."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Separable nonempty countably-Hilbert nuclear spaces over the reals.",
+      "where_idealization_breaks": [
+        "Infinite-dimensional Banach spaces lack nuclear trace-summable transitions, breaking path."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In probability motivation, rough sample paths on test functions concentrate almost surely on linear.",
+    "paper_vs_kernel_trap": "Textbooks treat the continuous dual as a path subset, whereas Lean embeds WeakDual separately.",
+    "key_equation_ascii": "charFunctional (mu.map measurableProjection) f = charFunctional mu (eval f)",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Countable dense probe sequence",
+      "formal_binder": "(hd : DenseRange d)",
+      "what_breaks_if_dropped": "Without a dense countable probe range, restricted neighborhood filters fail nontriviality.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.2,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.charFunctional_map_projection",
+    "informal_claim": "Pushing a path-space probability measure with continuous joint characteristic functional along measurableProjection.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "rw",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Characteristic-functional preservation pins pushforward marginals almost everywhere, ruling out degenerate.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Instantiate measurableProjection on continuum Schwartz spaces for Euclidean scalar field."
+}

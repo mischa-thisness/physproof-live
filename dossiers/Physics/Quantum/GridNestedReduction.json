@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.GridNestedReduction",
+  "fingerprints": {
+    "decl_sig_sha256": "a328073723ae69265e570fd6efceb0d5ef804c300495274229556516628cb3c6",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Commutes nested partial traces on finite qudit grids and bounds region-A entropy differences when.",
+    "formal_envelope": "Proves nestedReducedMState_traceLeft for subregion S of A and bounds region-A entropy change.",
+    "proof_engine": "Constructs nested configuration equivalences commuting partial traces and applies bipartite."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel nested partial-trace bound (0 sorry, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "LiebRuskai1973",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LiebRuskai1973",
+        "ref": "Thm. 2",
+        "role": "Subadditivity and triangle inequalities constraining bipartite entropy increments"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "GridNestedReduction",
+        "role": "Nested configuration equivalences and small-subregion entropy increment bound"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Bridges abstract bipartite marginal-agreement entropy bounds from LocalEntropyChange to nested spatial Finset.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Finset set-difference algebra without nested.",
+      "physlib_physlean": "Absent",
+      "coq_rocq": "Absent",
+      "isabelle_afp": "Absent",
+      "other_lean": "Applies abstract LocalEntropyChange to concrete."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite qudit grids with nested subregions S subset.",
+      "where_idealization_breaks": [
+        "Approximate marginal closeness requiring Fannes-Audenaert continuity corrections"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Fixing the reduced state on A minus S restricts any change in region-A entropy.",
+    "paper_vs_kernel_trap": "Sequential partial traces over nested subsets look associative on paper, but Lean requires explicit dependent.",
+    "key_equation_ascii": "rho_Omega(A \\ S) = rho_Psi(A \\ S) -> |S_vN(Omega, A) - S_vN(Psi, A)| <= 2 |S| log q",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Identical reduced density matrices on A minus S",
+      "formal_binder": "(h : reducedMState Ω hΩ (A \\ S) = reducedMState Ψ hΨ (A",
+      "what_breaks_if_dropped": "Without matching marginals on A minus S, region-A entropy differences can.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.1,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "abs_grid_entropy_sub_le_of_remainder_eq",
+    "informal_claim": "Normalized grid states agreeing on A minus subregion S differ in region-A.",
+    "key_tactic_idioms": [
+      "simp",
+      "funext",
+      "by_cases",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Do not axiomatize sequential partial-trace associativity across set differences; construct.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend exact remainder-equality entropy bounds to trace-distance-perturbed remainders via Audenaert-Fannes."
+}

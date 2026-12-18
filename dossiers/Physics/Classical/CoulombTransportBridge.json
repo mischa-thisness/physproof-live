@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Physics.Classical.CoulombTransportBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "a5d978f227e5b17b695e0faf5b93b5c76cd67d3fe6ae9b7c7d909d60dbb0da0b",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure-kernel bridge re-exporting upstream OAI.Problem356 existence of a 3D density satisfying HasFullCoulombConclusion (no optimal Monge.",
+    "formal_envelope": "Single existential term alias over OAI.Problem356.E3 -> R bundling all density regularity, Monge.",
+    "proof_engine": "Imports the vendored upstream construction directly and enforces three-axiom kernel purity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.Classical.CoulombTransport.coulomb_counterexample_and_equal_infima"
+    ],
+    "audit_notes": "Thin pure-kernel bridge (E0, scope=whole, AssertPureKernel) aliasing OAI.Problem356.coulomb_counterexample_and_equal_infima with zero local lemmas; primary."
+  },
+  "literature": {
+    "bib_keys": [
+      "Defenu2023LongRangeRMP",
+      "OpenAIMath2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Defenu2023LongRangeRMP",
+        "ref": "Long-range 1/r Coulomb interaction energetics in correl",
+        "role": "Physical backdrop for repulsive long-range Coulomb variational problems and strictly correlated particles"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "OAI.Problem356",
+        "role": "Upstream Lean 4 proof of the 3D multi-marginal Coulomb Monge counterexample."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Captures 3D repulsive Coulomb multi-marginal failure of Monge-map attainment while proving equality between.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 has Borel measure foundations but lacks multi-marginal.",
+      "physlib_physlean": "No strictly-correlated-electron or Coulomb optimal transport formalizations.",
+      "coq_rocq": "No multi-marginal Coulomb Monge-vs-Kantorovich counterexamples formalized in Coq/Rocq.",
+      "isabelle_afp": "No multi-marginal Coulomb optimal transport entries in Isabelle.",
+      "other_lean": "Bridges the vendored openai-math OAI.Problem356 development into PhysProof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Zero-kinetic-energy strictly correlated classical limit of N-particle 3D repulsive Coulomb systems.",
+      "where_idealization_breaks": [
+        "At finite Planck constant in real atoms and molecules, quantum."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In strictly correlated 3D Coulomb systems, minimizing mutual repulsion for certain single-particle charge densities requires.",
+    "paper_vs_kernel_trap": "The local theorem exposes only the opaque bundled predicate OAI.Problem356.HasFullCoulombConclusion on E3 -> R; verifying L1.",
+    "key_equation_ascii": "exists rho on R^3: inf_Monge E_Coulomb(rho) = inf_Kantorovich E_Coulomb(rho) & no Mon",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "headline-scope-ledger",
+      "blind-lean-audit"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Bundled non-atomic density regularity, Monge non-attain",
+      "formal_binder": "OAI.Problem356.HasFullCoulombConclusion rho",
+      "what_breaks_if_dropped": "HasFullCoulombConclusion rho is the sole existential conclusion predicate, not an input binder.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.15,
+    "information_weight": 0.2,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.Classical.CoulombTransport.coulomb_counterexample_and_equal_infima",
+    "informal_claim": "There exists a 3D scalar density rho : E3 -> R satisfying OAI.Problem356.HasFullCoulombConclusion.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Bundling a multi-clause theorem into a single HasFullCoulombConclusion predicate hides hypothesis.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.Physics.Classical.CoulombTransport.coulomb_counterexample_and_equal_infima",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Project the bundled OAI.Problem356 conclusion into separate unbundled PhysProof theorems."
+}

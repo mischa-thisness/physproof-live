@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QFT.HKClustering.ZeroMomentumGeometry",
+  "fingerprints": {
+    "decl_sig_sha256": "10b31f3175076acf62b1986b46f22f712bf6705ff35342afd4618cd062f158a0",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs the momentum-space measure, Lorentz-invariant mass-gap band, piecewise four-momentum map, and unitary Poincare representation.",
+    "formal_envelope": "Operates on L2 of R^4 under Lebesgue measure plus a Dirac origin.",
+    "proof_engine": "Verifies orthochronous Lorentz invariance of the timelike band and builds."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.WightmanTie.ZeroMomentumModel.zero_not_mem_band"
+    ],
+    "audit_notes": "Kernel-pure CC0-1.0 mathematical counterexample geometry with zero sorrys and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "BisognanoWichmann1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sec. IX.8",
+        "role": "L2 momentum-space multiplier and unitary Poincare representations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BisognanoWichmann1975",
+        "ref": "Sec. II",
+        "role": "Restricted Lorentz invariance of forward timelike mass bands"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Collapses four-momentum q(Delta, p) identically to zero outside the timelike mass band.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Supplies volume and Measure.dirac without.",
+      "physlib_physlean": "Finite Lorentz matrices without infinite-dimensional.",
+      "coq_rocq": "No Lorentz-invariant Lebesgue-plus-Dirac counterexample geometry",
+      "isabelle_afp": "No Poincare cover L2 multiplier.",
+      "other_lean": "First Lean 4 construction decoupling."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure measure-theoretic and representation-theoretic counterexample geometry on R^4 testing independence.",
+      "where_idealization_breaks": [
+        "Artificial piecewise collapse q(p) = 0 outside the mass."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Continuum R^4 gains a point atom at zero while every wavepacket mode outside Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Informal intuition equates zero four-momentum with the origin, whereas the indicator map q assigns zero.",
+    "key_equation_ascii": "meas = volume + dirac(0); q(Delta, p) = p if p in band(Delta) else 0",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly positive mass-gap threshold",
+      "formal_binder": "(hΔ : 0 < Δ)",
+      "what_breaks_if_dropped": "Dropping positive Delta lets zero enter band(0) or admits negative-energy points.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.15,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.WightmanTie.ZeroMomentumModel.band_map",
+    "informal_claim": "For strictly positive Delta, the forward timelike mass-gap band in R^4.",
+    "key_tactic_idioms": [
+      "Minkowski quadratic form",
+      "orthochronous timelike s",
+      "sigma-finite Lebesgue-pl"
+    ],
+    "anti_goodhart_lesson": "Constructing explicit counterexample geometries prevents axiomatic definitions from harbouring unexamined.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Assemble the L2 Hilbert space and boost-wandering uniqueness proof."
+}

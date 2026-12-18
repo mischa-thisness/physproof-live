@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.GridBellGate",
+  "fingerprints": {
+    "decl_sig_sha256": "cdd5055437d6957c2b15c4092e7191269bb669a516b908d2538221439ffca33e",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Prepares an adjacent-edge Bell pair on a two-by-two qubit grid via a local Hadamard-CNOT gate.",
+    "formal_envelope": "Proves bellEdgeGate_prepares, bellEdgeGate_entropy_change equal to log 2, and bellGrid_ground_gap with J equal to 2.",
+    "proof_engine": "Reindexes two-qubit Qubit unitaries onto RegionConfiguration and applies single-edge Hamiltonian conjugation."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel finite matrix construction on State 2 2 verified by assert_pure_kernel with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hastings2007",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hastings2007",
+        "ref": "J. Stat. Mech. (2007) P08024",
+        "role": "Relates local gapped ground states to short-range bond entanglement across cuts."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Physics.Quantum.GridBellGate",
+        "role": "Concrete Hadamard-CNOT edge gate, log 2 entropy jump, and gapped parent Hamiltonian."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Constructs a single dressed bond on a four-qubit square rather than multi-scale tensor networks.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides Matrix.unitaryGroup and Kronecker products.",
+      "physlib_physlean": "No finite-grid Bell circuit or.",
+      "coq_rocq": "QWIRE and SQIR verify Bell.",
+      "isabelle_afp": "Bell-state circuit proofs exist without.",
+      "other_lean": "Connects TauCeti Ket.MES and PhysProof.QuantumInfo.Qubit."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Idealized two-qubit unitary gate synthesis and parent Hamiltonian spectrum on a four-qubit.",
+      "where_idealization_breaks": [
+        "Gate synthesis omits finite pulse duration, crosstalk, and spontaneous emission decoherence."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Unlike opposite corners, adjacent square-grid sites share a lattice edge, allowing a two-qubit gate and local.",
+    "paper_vs_kernel_trap": "Paper notation applies two-qubit gates directly to sites, whereas the kernel reindexes Fin 2 × Fin 2.",
+    "key_equation_ascii": "S(U_edge |0000>, {(0,1)}) - S(|0000>, {(0,1)}) = log(2),  Delta = 1",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Column alignment with local reference configuration",
+      "formal_binder": "(hc : ∀ x, a x (fun v => c v.val) = ψ.vec x)",
+      "what_breaks_if_dropped": "Without column alignment hc on region A, lifting local matrix a to productGround.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.35,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "bellGrid_ground_gap",
+    "informal_claim": "Prepared by bellEdgeGate on State 2 2, bellGridState is the unique zero-energy ground state.",
+    "key_tactic_idioms": [
+      "unitary group transport ",
+      "zero-column evaluation a",
+      "conjugation specializati"
+    ],
+    "anti_goodhart_lesson": "Do not postulate an abstract entangled vector by axiom; prepare bellGridState.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compose parallel disjoint edge Bell gates into a constant-depth dimer layer."
+}

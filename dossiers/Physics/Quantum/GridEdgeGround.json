@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.GridEdgeGround",
+  "fingerprints": {
+    "decl_sig_sha256": "66479a351b6fec158d17638fec8f5239a433670261031d3439ccaaeca4434a55",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that conjugating an onsite product Hamiltonian by a single-edge unitary yields a gapped.",
+    "formal_envelope": "Defines edgeDressedOnsite and edgeDressedInteraction, proving edgeDressed_total, edgeDressed_isGrid with norm bound 2.",
+    "proof_engine": "Absorbs the two conjugated endpoint onsite terms onto the active."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel finite-lattice Hamiltonian dressing proof on State L q with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "HastingsKoma2006",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "HastingsKoma2006",
+        "ref": "Commun. Math. Phys. 265, Sec. 2",
+        "role": "Norm-bounded local lattice Hamiltonian structure and spectral-gap hypotheses."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Physics.Quantum.GridEdgeGround",
+        "role": "Nearest-neighbor regrouping, norm bound J = 2, and unit-gap transport for single-edge."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formalizes exact single-edge unitary dressing preserving two-site support, whereas overlapping gate layers.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides Finset sums and unitary.",
+      "physlib_physlean": "No local-unitary parent Hamiltonian formalization.",
+      "coq_rocq": "No 2D lattice parent-Hamiltonian locality.",
+      "isabelle_afp": "Matrix conjugation preserves eigenvalues without.",
+      "other_lean": "Builds on PhysProof GridLocalSupport and."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact unitary conjugation of finite onsite frustration-free projector Hamiltonians.",
+      "where_idealization_breaks": [
+        "Overlapping multi-layer nearest-neighbor unitaries expand single-site terms to larger."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Dressing a product ground state with one bond unitary merges its two endpoint onsite.",
+    "paper_vs_kernel_trap": "Conjugating endpoint onsite penalties expands their support across both bond vertices, requiring explicit zeroing.",
+    "key_equation_ascii": "H_dressed = U_e H_prod U_e^*,  IsGridHamiltonian(2, H_dressed),  Delta = 1",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Single-edge support of dressing unitary",
+      "formal_binder": "(hU : SupportedOn U.val (EdgeSites e))",
+      "what_breaks_if_dropped": "If U acts outside EdgeSites e, disjoint onsite terms fail.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.25,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "edgeDressed_ground_gap",
+    "informal_claim": "Conjugating the onsite product grid Hamiltonian by a unitary supported on edge.",
+    "key_tactic_idioms": [
+      "finite-sum support closu",
+      "linearity of unitary con",
+      "endpoint onsite-to-edge "
+    ],
+    "anti_goodhart_lesson": "Verify that the conjugated Hamiltonian genuinely satisfies IsGridHamiltonian with explicit.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend edgeDressed_isGrid from a single edge to any pairwise vertex-disjoint."
+}

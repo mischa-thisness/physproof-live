@@ -1,0 +1,137 @@
+{
+  "module": "PhysProof.Foundations.QuantumCrypto.CQTraceDistance",
+  "fingerprints": {
+    "decl_sig_sha256": "f9444945fbc1a28306c0f97d9c8ff9c678235ef75a547f423daabd8bc55432fe",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves exact equality between Schatten-1 quantum trace distance on diagonal MState.ofClassical states and classical total-variation distance, transporting.",
+    "formal_envelope": "Holds for finite decidable types [Fintype d] [DecidableEq d] and FinDist d (plus [Nonempty K] [Nonempty.",
+    "proof_engine": "Computes the Schatten-1 trace norm of real diagonal complex matrices as the L1 sum."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel metric bridge (scope=none, 0 custom axioms, 0 sorrys) equating FinDist total-variation distance with Schatten-1 TrDistance."
+  },
+  "literature": {
+    "bib_keys": [
+      "Mathlib4",
+      "Deng2026FVQKD",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Mathlib4",
+        "ref": "Matrix.diagonal and L1 norm algebra",
+        "role": "Underlying linear-algebraic diagonal matrix infrastructure"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Deng2026FVQKD",
+        "ref": "arXiv:2610.30645 classical-quantum trace distance lift",
+        "role": "Direct blueprint linking classical LHL total variation to quantum MState trace distance"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts the CQ trace-distance lift of Deng2026FVQKD to single-register classical distributions embedded diagonally via MState.ofClassical, omitting.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib4 complex matrix and Fintype sum machinery; Schatten-1 quantum state distance lives in PhysProof.QuantumInfo.",
+      "physlib_physlean": "Not covered in PhysLean/HepLean.",
+      "coq_rocq": "Analogous diagonal classical-to-quantum trace-norm bridge appears in Deng and Ji (2026) FVQKD.",
+      "isabelle_afp": "Isabelle quantum libraries treat trace norm on finite matrices separately from cryptographic.",
+      "other_lean": "Bridges PhysProof cryptographic FinDist extractors directly into Lean-QuantumInfo-style MState.ofClassical trace distance."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional quantum registers completely decohered in a fixed orthonormal computational basis.",
+      "where_idealization_breaks": [
+        "Residual off-diagonal basis coherence invalidates classical L1 diagonal norm reduction and requires full."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Classical probability distributions correspond to completely decohered diagonal density matrices in a fixed orthonormal basis, where quantum Helstrom.",
+    "paper_vs_kernel_trap": "Textbook QKD proofs silently identify total variation with classical-register trace distance, whereas Lean defines TrDistance via Matrix.traceNorm on complex.",
+    "key_equation_ascii": "TrDistance(MState.ofClassical(p), MState.ofClassical(q)) = tvDist(p, q) = (1/2) * sum",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Commuting diagonal basis embedding",
+      "formal_binder": "MState.ofClassical diagonal embedding (commuting states",
+      "what_breaks_if_dropped": "When a = b, pointDist a and pointDist b coincide, so TrDistance between their diagonal.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.2,
+    "information_weight": 0.6,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": [
+      {
+        "target_module": "PhysProof.QuantumInfo.TraceDistance",
+        "mechanism": "Connects cryptographic FinDist extractors to general quantum Schatten-1 state distinguishability."
+      }
+    ]
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Foundations.QuantumCrypto.trDistance_ofClassical_eq_tvDist",
+    "informal_claim": "Schatten-1 quantum trace distance between diagonal mixed states MState.ofClassical p and MState.ofClassical q equals classical total-variation.",
+    "key_tactic_idioms": [
+      "diagonal matrix spectral",
+      "FinDist to ProbDistribut",
+      "extensional sum rewritin"
+    ],
+    "anti_goodhart_lesson": "Defining quantum trace distance on classical states as an alias for tvDist would make.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.Foundations.QuantumCrypto.trDistance_ofClassical_eq_tvDist",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Extend diagonal embedding to tensor-product classical-quantum states sum_x p(x) |x><x| tensor rho_x for quantum-side-information."
+}

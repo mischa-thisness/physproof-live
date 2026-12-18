@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Targets.NeuralControl.DuffingCert.Shard11",
+  "fingerprints": {
+    "decl_sig_sha256": "83ab7ab1621421204f6192a5c7ba52fe855277c6c09ce38ba7bd4904b1a4e567",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves by decide that checkCertTree accepts duffingSpec on fixed-point sub-box shardBox11 and shardTree11.",
+    "formal_envelope": "Closed Boolean equality checkCertTree duffingSpec shardBox11 shardTree11 = true over one insideBall leaf.",
+    "proof_engine": "In-kernel Boolean reflection via decide gated by AssertPureKernel."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel decide proof gated by assert_pure_kernel with zero sorrys, custom axioms, or native_decide."
+  },
+  "literature": {
+    "bib_keys": [
+      "Chiu2025SDPCrown",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Chiu2025SDPCrown",
+        "ref": "Sec. 2, linear bound propagation",
+        "role": "Establishes CROWN affine relaxation propagation across ReLU layers."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Targets.NeuralControl.DuffingCert.Shard11",
+        "role": "Discharges shard11_ok on shardBox11 and shardTree11 via pure-kernel decide."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces external floating-point solver checks on box 11 with closed in-kernel decide evaluation.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Zero-Mathlib integer dyadic verifier replayed.",
+      "physlib_physlean": "No verified neural control or.",
+      "coq_rocq": "Comparable to Coq reflective interval.",
+      "isabelle_afp": "Comparable to AFP executable interval.",
+      "other_lean": "Pure-kernel decide shard 11 of."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Outward-rounded Q4.11 integer CROWN branch-and-bound verification on phase-space tile 11.",
+      "where_idealization_breaks": [
+        "Discrete-time ZOH update omits continuous inter-sample ODE trajectories, friction uncertainty."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Splitting box 11 at x = 65536 separates the central insideBall square from outer dyadic cells.",
+    "paper_vs_kernel_trap": "Proves only Boolean tree acceptance on integer box shardBox11; real soundness and full domain union live outside.",
+    "key_equation_ascii": "checkCertTree duffingSpec shardBox11 shardTree11 = true",
+    "glossary_anchors": [
+      "lyapunov-crown",
+      "assert-pure-kernel",
+      "decide"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Cubic Duffing gradient affine enclosure soundness on ti",
+      "formal_binder": "duffingSpec : LyapCertSpec",
+      "what_breaks_if_dropped": "Theorem shard11_ok has no binders; omitting the x = 65536 insideBall split.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.65,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.NeuralControl.DuffingCert.shard11_ok",
+    "informal_claim": "In-kernel Boolean reduction confirms checkCertTree duffingSpec shardBox11 shardTree11 evaluates to true.",
+    "key_tactic_idioms": [
+      "decide"
+    ],
+    "anti_goodhart_lesson": "Guard against underflow or sign-flip bugs in cubic restoring-force affine squaring.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add bounded disturbance-input radii to duffingZOHStepAff and regenerate shardTree11 for robust input-to-state."
+}

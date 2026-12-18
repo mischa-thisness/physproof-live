@@ -1,0 +1,137 @@
+{
+  "module": "PhysProof.Physics.CondensedMatter.RadialTransitionBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "1276b8c117071e9a7b4bacd7c61b80d9b91951239863c499e12e8ce48efdb194",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure-kernel bridge module witnessing the existence of a bounded, continuous, algebraically decaying, thermodynamically stable radial pair potential exhibiting.",
+    "formal_envelope": "Re-exports OAI.RadialTransition.main under AssertPureKernel, witnessing p > 0 with IsPackingDensity p, bounded continuous potential phi, constants.",
+    "proof_engine": "Thin wrapper discharging the existential conjunctive theorem from vendored OAI.RadialTransition via exact, simp."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel term-level bridge (PP-0204, scope=whole, E0, 0 sorrys, AssertPureKernel)."
+  },
+  "literature": {
+    "bib_keys": [
+      "GlimmJaffe1987",
+      "OpenAIMath2026",
+      "Defenu2023LongRangeRMP",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "Classical and quantum statistical mechanics phase trans",
+        "role": "Foundational rigorous characterization of phase transitions via thermodynamic free-energy derivative singularities."
+      },
+      "direct_formalized_source": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "OAI.RadialTransition phase-transition theorem",
+        "role": "Upstream Lean 4 construction of a continuous radial algebraically decaying pair potential."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Zero hypothesis delta relative to upstream OAI.RadialTransition.main: re-exports the exact closed existential witness covering packing density.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib4 continuity and real analysis; continuum statistical-mechanics ensembles reside outside Mathlib4.",
+      "physlib_physlean": "Not covered in PhysLean/HepLean.",
+      "coq_rocq": "No formalization of continuum pair-potential phase transitions or Ruelle thermodynamic free-energy limits.",
+      "isabelle_afp": "Absent from Isabelle AFP.",
+      "other_lean": "Bridges the vendored openai/math OAI.RadialTransition Lean 4 proof into PhysProof under AssertPureKernel."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Classical continuum canonical ensemble in the infinite-volume thermodynamic limit at fixed packing density p.",
+      "where_idealization_breaks": [
+        "Constructive tailored pair potential is an existential mathematical model rather than an ab."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Proving a genuine first-order phase transition in a continuum particle system with a smooth, isotropic, purely pair-wise potential.",
+    "paper_vs_kernel_trap": "This theorem is an existential mathematical construction wrapped from OAI.RadialTransition: it proves that some admissible continuous radial pair potential.",
+    "key_equation_ascii": "exists p > 0, phi continuous bounded stable radial, beta_c : D^- f(beta_c) != D^+ f(b",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "headline-scope-ledger",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Thermodynamic stability, continuity, and boundedness of",
+      "formal_binder": "OAI.RadialTransition.IsBoundedPotential φ ∧ Continuous ",
+      "what_breaks_if_dropped": "The theorem has no input binders because all conditions sit inside the existential conclusion.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.15,
+    "information_weight": 0.15,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": [
+      {
+        "target_module": "PhysProof.Physics.CondensedMatter.TriangularLatticeBridge",
+        "mechanism": "Complements zero-temperature planar Bravais crystallization optimality with positive-temperature continuum free-energy non-analyticity."
+      }
+    ]
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.CondensedMatter.RadialTransition.radial_pair_potential_phase_transition",
+    "informal_claim": "There exist a positive packing density p, a bounded continuous radial pair potential with positive Ruelle.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Constructing a discontinuous hard-core step potential or a thermodynamically unstable collapse potential makes free-energy.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.Physics.CondensedMatter.RadialTransition.radial_pair_potential_phase_transition",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Complement this continuum first-order canonical free-energy corner witness with a high-temperature virial/cluster expansion uniqueness."
+}

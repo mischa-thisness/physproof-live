@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.Analysis.ModularTheory.KernelContinuity",
+  "fingerprints": {
+    "decl_sig_sha256": "3c7eda7b1c8d18347b0b738bf44874d2831a566866d94b4b8b488883acff0320",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Analysis/ModularRecovery/KernelContinuity.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Proves exponential decay, Lipschitz regularity, and integrability of kernelScalar plus uniform norm bounds, strong.",
+    "formal_envelope": "Covers real scalar kernelScalar bounds, supremum norm continuity of translatedKernel, and StandardModularData.",
+    "proof_engine": "Uses explicit derivative bounds for Lipschitz control, Laplace-tail domination."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical functional analysis module adapted from OpenAI math under Apache license."
+  },
+  "literature": {
+    "bib_keys": [
+      "Takesaki1970",
+      "RieffelVanDaele1977",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Takesaki1970",
+        "ref": "Sec. 7",
+        "role": "Resolvent-parametrized scalar and operator kernels for the modular operator."
+      },
+      "direct_formalized_source": {
+        "bib_key": "RieffelVanDaele1977",
+        "ref": "Sec. 3",
+        "role": "Hyperbolic-secant scalar kernel decay, Lipschitz regularity, and modular resolvent differences."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Derives supremum norm continuity of translatedKernel from global Lipschitz derivative bounds.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Uses Mathlib4 HasDerivAt, LipschitzWith, and.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "No modular resolvent continuity library.",
+      "isabelle_afp": "Real calculus exists; operator modular.",
+      "other_lean": "Provides continuity and L1 integrability."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Valid for all real spectral shifts r and StandardModularData commutant.",
+      "where_idealization_breaks": [
+        "Unbounded non-Lipschitz singular kernels whose translates fail uniform norm."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Exponential decay and uniform slope bounds on the scalar sech kernel ensure smooth spectral.",
+    "paper_vs_kernel_trap": "Pointwise continuity of scalar translates does not yield BoundedContinuousFunction norm continuity without proving a uniform.",
+    "key_equation_ascii": "kernelScalar r <= exp(-|r| / 2); ||S.modularKernel r b|| <= 8 * ||b||",
+    "glossary_anchors": [
+      "mathlib4",
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Commutant C*-subalgebra input in norm_modularKernel_le",
+      "formal_binder": "(b : S.M.commutant.toStarSubalgebra)",
+      "what_breaks_if_dropped": "Without commutant subalgebra membership of b, fourfold positive decomposition for norm_modularKernel_le.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.15,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "continuous_kernelScalar",
+    "informal_claim": "The real scalar modular kernel function kernelScalar is globally continuous.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "apply",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Proving only pointwise continuity of translatedKernel without supremum-norm Lipschitz control.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Integrate strongly continuous modularKernel paths against Gaussian Fourier weights."
+}

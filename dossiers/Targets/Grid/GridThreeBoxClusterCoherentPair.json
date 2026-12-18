@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Targets.Grid.GridThreeBoxClusterCoherentPair",
+  "fingerprints": {
+    "decl_sig_sha256": "da4221ea652a3c63030f085e20f35f4c9d1bb17a49b9396519142e578439528b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs a single-site unitary Z-phase gate at vertex (1, 2) on the 3-by-3 qubit.",
+    "formal_envelope": "Defines localPhase and threeBoxClusterPhaseGate supported on {(1, 2)} in State 3 2.",
+    "proof_engine": "Explicit four-basis vector expansions on Fin 4, diagonal unitary matrix."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel finite-size structural obstruction module on State 3 2 (0 sorrys, E0)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Pastawski2015",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Pastawski2015",
+        "ref": "Local indistinguishability of encoded stabilizer/tensor",
+        "role": "Frames local reduced-density indistinguishability versus logical operator action on finite lattice spin."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Targets.Grid.GridThreeBoxClusterCoherentPair",
+        "role": "Constructs the explicit single-site unitary phase gate and +/-1 coherent eigenstates exchanging."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Instantiates an explicit 4-basis-vector superposition inside the 2^9-dimensional 3-by-3 qubit space State.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib4 Matrix.unitaryGroup, diagonal matrices.",
+      "physlib_physlean": "Not present in PhysLean/HepLean.",
+      "coq_rocq": "Coq stabilizer/ZX-calculus developments formalize small.",
+      "isabelle_afp": "Absent from Isabelle AFP.",
+      "other_lean": "First Lean 4 explicit 3-by-3."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite-dimensional 9-qubit Hilbert space (3-by-3 square grid, q =.",
+      "where_idealization_breaks": [
+        "Dephasing noise at active cluster sites collapses coherent plus/minus."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A single-site Pauli-Z phase flip at vertex (1, 2) negates two of the four.",
+    "paper_vs_kernel_trap": "This module is a concrete finite-size 3-by-3 qubit counterexample and structural obstruction witness on State.",
+    "key_equation_ascii": "Z_(1,2) |cluster> = |partner>,  |psi_+-> = (|cluster> +- |partner>)/sqrt(2),  Z_(1,2)",
+    "glossary_anchors": [
+      "gate0-anti-goodhart",
+      "blind-lean-audit",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Active cluster-box site placement (1, 2) for single-sit",
+      "formal_binder": "support := ({(1, 2)} : Finset (Vertex 3)) in threeBoxCl",
+      "what_breaks_if_dropped": "Moving the single-site Z-phase gate from active vertex (1, 2) (where.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.35,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.GridAreaLaw.threeBoxClusterCoherent_phase_eigen_expectation",
+    "informal_claim": "On the 3-by-3 qubit grid State 3 2, the single-site unitary Z-phase.",
+    "key_tactic_idioms": [
+      "apply",
+      "rw",
+      "simp",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Assuming two-site reduced density matrices uniquely determine ground states.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize the 3-by-3 four-box cluster coherent pair to an arbitrary."
+}

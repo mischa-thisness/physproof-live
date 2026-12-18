@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.SpecialUnitaryTwoPlaneGeneration",
+  "fingerprints": {
+    "decl_sig_sha256": "0180aa1442cab3b3cd03356d5a550e5a6b1067470b9a3758219f72821dd5508c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure matrix algebra proving diagonal SU(n+1) elements factor into SU(2) phases, so normal two-plane.",
+    "formal_envelope": "Formalizes pivot-zero coordinate SU(2) phase products, diagonal subgroup membership, normal subgroup fullness.",
+    "proof_engine": "Chains pivot-zero pairwise phase gates and applies spectral unitary diagonalization."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel matrix proof verified by assert_pure_kernel across eight declarations with zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hall2015",
+      "Bhatia1997",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 11 & Ch. 13",
+        "role": "Maximal torus of SU(n) and generation by root SU(2) subgroups"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Bhatia1997",
+        "ref": "Ch. I",
+        "role": "Spectral unitary diagonalization and two-level phase matrix factorization"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Assumes subgroup normality and n >= 2 so diagonal phase products plus.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has spectral diagonalization of normal.",
+      "physlib_physlean": "Does not formalize global group.",
+      "coq_rocq": "Lacks pure-kernel proof that normal.",
+      "isabelle_afp": "Covers matrix diagonalization without SU(2).",
+      "other_lean": "Closes the maximal-torus step of."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite-dimensional special unitary matrix groups SU(n) for n >=.",
+      "where_idealization_breaks": [
+        "Full unitary U(n) matrices with det != 1 cannot."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure mathematical matrix factorization, interpretable as decomposing any unit-product diagonal phase matrix into pairwise.",
+    "paper_vs_kernel_trap": "Despite the generation title, normal_eq_top_of_all_twoPlane assumes N is normal with n >= 2 instead.",
+    "key_equation_ascii": "diag(f_0,...,f_n) = prod_{j=1..n} embed_(0,j)(diag(conj f_j, f_j))  (when prod f_i = ",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unit determinant product of diagonal phases",
+      "formal_binder": "(hdet : ∏ i, f i = 1)",
+      "what_breaks_if_dropped": "Without unit product hdet, coordinate zero accumulates the conjugate product.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.35,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.SpecialUnitaryTwoPlaneGeneration.normal_eq_top_of_all_twoPlane",
+    "informal_claim": "For n >= 2, any normal subgroup of SU(n) containing every embedded.",
+    "key_tactic_idioms": [
+      "simp",
+      "have",
+      "rw",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Includes an explicit non-identity SU(3) complex-phase witness ensuring the maximal-torus.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend two-plane phase factorization with explicit 2x2 Givens elimination."
+}

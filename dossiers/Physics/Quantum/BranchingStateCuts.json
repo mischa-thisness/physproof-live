@@ -1,0 +1,136 @@
+{
+  "module": "PhysProof.Physics.Quantum.BranchingStateCuts",
+  "fingerprints": {
+    "decl_sig_sha256": "ed3f6947515fb2afd9c8d6828cad1929c11298a88bf27e5c2bfd74afcca2d1f3",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "f9e8b81a8008a470b6af7edaee826a4c684756d2260f8bfe415e84cd6ef83aa5"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs multi-qubit branching states with explicit cut.",
+    "formal_envelope": "Operates on finite n-qubit complex EuclideanSpace registers.",
+    "proof_engine": "Product-sum exchange, computational-basis."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel verified with zero sorry and zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Zurek2009",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Zurek2009",
+        "ref": "Sec. II",
+        "role": "Singly-branching system-environment states in quantum."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "BranchingStateCuts.lean",
+        "role": "All-cut product factorization and biseparable mixture fidelity ceilings"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Supports heterogeneous site-dependent rotation angles.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "EuclideanSpace and Finset prod only.",
+      "physlib_physlean": "Absent in PhysLean",
+      "coq_rocq": "Multi-qubit tensors in CoqQ; no.",
+      "isabelle_afp": "No multipartite branching biseparability witness.",
+      "other_lean": "Builds on GHZBipartitionMap and BranchingStateFidelity"
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Multi-photon branching-state fidelity exceeding.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDBiseparableBridge",
+        "validation_theorem": "PhysProof.Validation.QDBiseparableBridge.qd_bis_w22_all_cut_product_gap_and_zero_product_excess_matches_derived",
+        "theory_decl": "PhysProof.BranchingStateCuts.zeroVector",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Coherent n-qubit star-topology controlled-rotation.",
+      "where_idealization_breaks": [
+        "Pointer dephasing degrades superposition toward."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Superposing the all-zero state with site-rotated qubits containing one orthogonal pointer site Formalized Formalized and typechecked.",
+    "paper_vs_kernel_trap": "Paper proofs permute qubit indices informally, whereas Lean transports amplitudes Formalized and typechecked directly inside.",
+    "key_equation_ascii": "<zeroVector, rotatedProduct(theta)> = prod_i cos(",
+    "glossary_anchors": [
+      "quantum-darwinism"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonnegative per-site cosine overlaps",
+      "formal_binder": "(h0 : ∀ i, 0 ≤ Real.cos (θ i))",
+      "what_breaks_if_dropped": "Negative site cosines invalidate overlap nonnegativity.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.15,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless state overlap fidelity",
+    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h =",
+    "characteristic_lab_scale": "Multi-photon polarization branching circuits",
+    "breakdown_scale": "System dephasing exceeding biseparable gap",
+    "falsification_protocol": {
+      "observable_inequality": "F_meas(rho_prep, psi_branch) <=",
+      "apparatus_class": "Multi-photon controlled-rotation branching",
+      "refuting_outcome": "State failing to exceed the all-cut ceiling",
+      "executable_check_ref": "PhysProof.Validation.QDBiseparableBridge.qd_bis_w22_all_cut_product_gap_and_zero_product_excess_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.BranchingStateCuts.cut_productVector",
+    "informal_claim": "For every subset S of an n-qubit register, cutIsometry S.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Quantifies universally over all nontrivial Finset.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Link all-cut branching fidelity bounds to Holevo."
+}

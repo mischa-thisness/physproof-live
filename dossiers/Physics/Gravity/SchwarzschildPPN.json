@@ -1,0 +1,138 @@
+{
+  "module": "PhysProof.Physics.Gravity.SchwarzschildPPN",
+  "fingerprints": {
+    "decl_sig_sha256": "85a9793a45fd41a5b5576ec70a902e7009e9992f54b486f05741dc8c4ee71291",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "63fb3056f24ad508c6f8a27290de6151421fc0807d7e15e80e37e0c36d969527"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves the exterior isotropic-to-Schwarzschild radial coordinate.",
+    "formal_envelope": "Pure-kernel 1D real calculus (HasDerivAt) and filter.",
+    "proof_engine": "Filter little-o coefficient uniqueness, HasDerivAt."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.Gravity.SchwarzschildPPN.brans_dicke_omega_zero_excluded"
+    ],
+    "audit_notes": "100% pure kernel (assert_pure_kernel verified on all 52."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "CODATA2022"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Vol. I (Riemannian/pse",
+        "role": "Coordinate pullback and conformal spatial metric."
+      },
+      "direct_formalized_source": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Physics.Gravity.SchwarzschildPPN",
+        "role": "Isotropic Schwarzschild metric PPN little-o coefficient extraction and first-law thermodynamics"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Works on closed-form 1D scalar radial functions.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib4 Asymptotics.IsLittleO and HasDerivAt.",
+      "physlib_physlean": "No isotropic Schwarzschild PPN asymptotic.",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "PPN light-deflection/Shapiro parameter gamma = 1.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.CosmologyGravity.PPNSchwarzschildCassiniTie",
+        "validation_theorem": "PhysProof.PPNSchwarzschildCassiniTie.cassini_does_not_force_schwarzschild",
+        "theory_decl": "PhysProof.Physics.Gravity.SchwarzschildPPN.ppnSpatial",
+        "measurement_decl": "PhysProof.ppn_gamma",
+        "citation_key": "doi:10.1038/nature01997"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Static spherically symmetric vacuum exterior rho >.",
+      "where_idealization_breaks": [
+        "At the isotropic horizon rho = M/2."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Re-expressing the exterior Schwarzschild radial coordinate r > 2M in isotropic radius Formalized Formalized and typechecked directly inside.",
+    "paper_vs_kernel_trap": "Two kernel subtleties matter: (1) instead of informal Taylor truncations, the kernel proves Formalized.",
+    "key_equation_ascii": "r(rho) = rho * (1 + M/(2*rho))^2,  N(rho)^2 = 1 -",
+    "glossary_anchors": [
+      "empirical-omnibus"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonzero black-hole mass M",
+      "formal_binder": "(hM : M ≠ 0)",
+      "what_breaks_if_dropped": "At M = 0, deriv horizonArea 0 = 0.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Physics.Gravity.SchwarzschildPPN.first_law_fails_at_zero_mass",
+      "witness_module": "PhysProof.Physics.Gravity.SchwarzschildPPN"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless PPN parameters gamma",
+    "codata_or_pdg_anchor": "CODATA 2022 G = 6.67430(15)e-11 m^3 kg^-1",
+    "characteristic_lab_scale": "Solar limb grazing Cassini link",
+    "breakdown_scale": "Isotropic horizon rho = G*M/(2*c^2) (~1.48",
+    "falsification_protocol": {
+      "observable_inequality": "|gamma - 1| <= 4.6e-5 and |beta - 1| <=",
+      "apparatus_class": "Dual-frequency X/Ka-band spacecraft Shapiro",
+      "refuting_outcome": "Statistically significant solar-system",
+      "executable_check_ref": "PhysProof.PPNSchwarzschildCassiniTie.cassini_does_not_force_schwarzschild"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.Gravity.SchwarzschildPPN.first_law",
+    "informal_claim": "For any nonzero mass M != 0 in geometric units.",
+    "key_tactic_idioms": [
+      "have",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Extract PPN parameters via little-o asymptotic.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive the isotropic Schwarzschild lapse."
+}

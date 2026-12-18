@@ -1,0 +1,135 @@
+{
+  "module": "PhysProof.Analysis.ComplexAnalysis.Hadamard.Summability",
+  "fingerprints": {
+    "decl_sig_sha256": "bc91aea58b80bce0f134ae46eb6b4779c85efa7aca403669c3072b9739ce9fca",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/patches/PrimeNumberTheoremAnd-lean4341.patch (SiegelZeros/Summability.lean) via https://github.com/openai/math",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Proves summability of inverse norm powers over multiplicity-indexed nonzero zeros for entire functions not.",
+    "formal_envelope": "Covers complex differentiable functions with a nonvanishing point and global order-rho bound.",
+    "proof_engine": "Partitions divisor zero indices into dyadic norm shells, bounding shell."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 module adapted from the OpenAI math SiegelZeros Summability patch for PrimeNumberTheoremAnd."
+  },
+  "literature": {
+    "bib_keys": [
+      "Conway1990",
+      "PrimeNumberTheoremAnd"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Conway1990",
+        "ref": "Entire-function growth and zero-density theory",
+        "role": "Classical Jensen zero-counting and dyadic shell summability"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PrimeNumberTheoremAnd",
+        "ref": "Hadamard summability module",
+        "role": "Apache-2.0 Lean 4 dyadic shell divisor-index summability formalization"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces asymptotic exponential order prose with an explicit global bound on shifted.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Has tsum and meromorphic primitives.",
+      "physlib_physlean": "Not formalized",
+      "coq_rocq": "Not in MathComp-Analysis",
+      "isabelle_afp": "Jensen bounds exist without general-order.",
+      "other_lean": "Adapted from PrimeNumberTheoremAnd Hadamard library"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure mathematical theorem valid for non-identically-zero entire complex functions.",
+      "where_idealization_breaks": [
+        "Identically zero entire function lacks isolated zero separation"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Logarithmic growth caps zero counts across dyadic annuli, ensuring inverse-modulus powers above order rho.",
+    "paper_vs_kernel_trap": "Textbooks sort zeros into an ordered sequence, whereas Lean indexes multiplicity via unordered divisorZeroIndex0 subtypes.",
+    "key_equation_ascii": "sum_{p in divisorZeroIndex0(f)} ||p||^{-tau} < infinity (0 <= rho < tau)",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Existential non-vanishing witness",
+      "formal_binder": "(hnot : ∃ z : ℂ, f z ≠ 0)",
+      "what_breaks_if_dropped": "Dropping hnot blocks ruling out top analytic order at zero, preventing.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.5,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "number-theory-zeta",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.ComplexAnalysis.HadamardSupport.Complex.Hadamard.summable_norm_inv_rpow_divisorZeroIndex₀_of_growth",
+    "informal_claim": "For any entire function not vanishing identically with logarithmic growth order rho.",
+    "key_tactic_idioms": [
+      "dyadic shell partition v",
+      "geometric series majoriz",
+      "have and exact inequalit"
+    ],
+    "anti_goodhart_lesson": "Indexing zeros with multiplicity via divisorZeroIndex0 prevents trivializing summability.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.ComplexAnalysis.HadamardSupport.Complex.Hadamard.card_ball_le_divisorMassClosedBall₀",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Specialize order-one zero-divisor summability to the completed Riemann xi function."
+}

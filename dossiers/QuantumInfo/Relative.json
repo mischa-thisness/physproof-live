@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.QuantumInfo.Relative",
+  "fingerprints": {
+    "decl_sig_sha256": "d89378f236146ba7c5ceee1a231c4c5eab79c8524db0ae68dfc11ccf60013adc",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes Lieb's concavity theorem via parallel-sum resolvent integrals and proves joint convexity of finite-dimensional.",
+    "formal_envelope": "Positive-definite and positive-semidefinite complex matrices and convex mixtures of finite-dimensional MState states.",
+    "proof_engine": "Left-right multiplication superoperators, matrix parallel sums, Bochner integral representations."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 formalization with zero sorry and zero custom axioms, extending PosDef."
+  },
+  "literature": {
+    "bib_keys": [
+      "LiebRuskai1973",
+      "NielsenChuang2010",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LiebRuskai1973",
+        "ref": "Sec. 2",
+        "role": "Application of Lieb's 1973 concavity theorem to quantum relative and conditional entropies."
+      },
+      "direct_formalized_source": {
+        "bib_key": "NielsenChuang2010",
+        "ref": "Ch. 11.3 & App. 6",
+        "role": "Finite-dimensional proof architecture for Lieb's theorem and joint convexity of relative entropy."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Bridges singular PosSemidef density matrices to invertible PosDef superoperators via A +.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 lacks Lieb's matrix concavity.",
+      "physlib_physlean": "Absent from PhysLean.",
+      "coq_rocq": "No complete proof of Lieb.",
+      "isabelle_afp": "Not formalized in Isabelle AFP.",
+      "other_lean": "Landmark pure-kernel Lean 4 formalization."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional positive-semidefinite operators and mixed states satisfying kernel support containment.",
+      "where_idealization_breaks": [
+        "Type-III QFT local algebras where density matrices do not."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Mixing two pairs of quantum states can never increase their Umegaki relative entropy distinguishability.",
+    "paper_vs_kernel_trap": "Papers invoke matrix inverses and logarithms as if all density matrices were full rank.",
+    "key_equation_ascii": "D(rho || sigma) = Tr(rho (ln rho - ln sigma)); (A,B) |-> Tr(K^H A^t K B^{1-t}) concav",
+    "glossary_anchors": [
+      "holographic-entropy",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strict positive definiteness for matrix inversion and r",
+      "formal_binder": "(hM : M.PosDef)",
+      "what_breaks_if_dropped": "Rank-deficient PosSemidef matrices fail posDef_isUnit, making unregularized L_op/R_op parallel-sum inverses undefined.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.15,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "lieb_concavity",
+    "informal_claim": "Lieb's matrix concavity holds via parallel-sum superoperator integrals, yielding joint convexity.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Assuming full-rank positive-definite density matrices avoids singular kernel boundary cases.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend finite-dimensional Umegaki relative entropy to Petz-Renyi alpha-divergences and modular."
+}

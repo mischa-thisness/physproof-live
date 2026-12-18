@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.BCHZassenhaus.BCHDynkin",
+  "fingerprints": {
+    "decl_sig_sha256": "590a80f053905543e76f12676452c436b4e91efb985cdb1059109a7bb550789d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2607.07692 (Arnal, Casas & Ruiz-Benito) (see PhysProof/ThirdParty/DeepMind/BCHZassenhaus/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure algebraic formalization of Dynkin's explicit Baker-Campbell-Hausdorff commutator formula and its equivalence to recursive homogeneous BCH.",
+    "formal_envelope": "Proved over arbitrary real associative algebras and two-letter rational word series without physical dynamics.",
+    "proof_engine": "Combinatorial pair-tuple indexing mapped to right-nested Boolean Lie words via dynkinEval homomorphisms."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Kernel-pure vendored Apache-2.0 DeepMind formalization (zero sorry, zero custom axioms); pure algebraic combinatorics."
+  },
+  "literature": {
+    "bib_keys": [
+      "Yoshida1990",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Yoshida1990",
+        "ref": "Sec. 2 Lie series",
+        "role": "Explicit BCH commutator series in operator splitting"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "arXiv:2607.07692 BCHDynkin",
+        "role": "Vendored Lean 4 proof equating recursive BCH and Dynkin formulas"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formally separates finite rational word-series evaluation from analytic Banach-algebra convergence assumptions.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Extends Mathlib Lie algebras with.",
+      "physlib_physlean": "Not covered in PhysLean gauge.",
+      "coq_rocq": "No Dynkin BCH right-nested equivalence.",
+      "isabelle_afp": "Not present in Isabelle AFP.",
+      "other_lean": "Builds on TauCeti WordSeries formal."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact algebraic identity over arbitrary CommSemiring word series and real associative algebras.",
+      "where_idealization_breaks": [
+        "Formal algebraic series lack norm convergence guarantees on unbounded Hilbert-space operators."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Combining two non-commuting symmetry generators yields nested Lie brackets whose degree-n homogeneous commutator sum matches Dynkin's.",
+    "paper_vs_kernel_trap": "Textbook proofs re-index infinite series informally, whereas Lean enforces degree filtration ideals, nonempty Boolean words, and nonzero.",
+    "key_equation_ascii": "bchPhi n A B = dynkinBchPhi n A B (n >= 1)",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "omega"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Dynkin pair-tuple membership constraint",
+      "formal_binder": "(hts : ts ∈ dynkinPairTuples k n)",
+      "what_breaks_if_dropped": "Without the dynkinPairTuples filter, bounded nonnegative integer pairs need not sum to n.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.5,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "dynkinBchExpr_deg",
+    "informal_claim": "For every n at least one, each right-nested Lie word emitted in dynkinBchExpr n.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "have",
+      "omega"
+    ],
+    "anti_goodhart_lesson": "Proving degree homogeneity across all emitted Dynkin pair-tuples prevents vacuous empty-list.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect Dynkin right-nested words to minimal Hall or Lyndon basis reductions."
+}

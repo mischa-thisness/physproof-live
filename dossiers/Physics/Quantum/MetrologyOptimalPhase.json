@@ -1,0 +1,189 @@
+{
+  "module": "PhysProof.Physics.Quantum.MetrologyOptimalPhase",
+  "fingerprints": {
+    "decl_sig_sha256": "7af1ec670cf2c1e04c611c9e4731f8267ce661d18b7585343ecd2293a097f2d5",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "ad53f1e59329c6897d5b44d0ebe0295db9619feb6ef23ed265ab72c95374c5eb"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Derives the exact global maximum and optimal bias phase.",
+    "formal_envelope": "Global optimization of real sinusoidal binary fringe score.",
+    "proof_engine": "Algebraic sum-of-squares certificate over sin(N*phi)."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel algebraic optimization and dark-port filter."
+  },
+  "literature": {
+    "bib_keys": [
+      "NielsenChuang2010",
+      "CODATA2022"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "NielsenChuang2010",
+        "ref": "Interferometric phase ",
+        "role": "Quantum metrology bias-point optimization"
+      },
+      "direct_formalized_source": {
+        "bib_key": "NielsenChuang2010",
+        "ref": "Eq. 1-4 phase sensitivity optimization",
+        "role": "Effective N-photon lossy binary fringe Fisher information"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces formal derivative root-finding with an exact.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Real.arcsin and IsGreatest; fringe.",
+      "physlib_physlean": "Absent in PhysLean",
+      "coq_rocq": "Absent in Coq libraries",
+      "isabelle_afp": "Absent in AFP",
+      "other_lean": "Absent in other Lean repos"
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Optimal phase-biased per-photon Fisher gain.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.MetrologyOptimalPhaseBridge",
+        "validation_theorem": "PhysProof.MetrologyOptimalPhaseBridge.optimized_gain_bounds",
+        "theory_decl": "PhysProof.MetrologyOptimalPhase.information_at_optimal_phase",
+        "measurement_decl": "PhysProof.nagata_four_photon_visibility",
+        "citation_key": "doi:10.1126/science.1138007"
+      },
+      {
+        "validation_module": "PhysProof.Validation.MetrologyOptimalPhaseBridge",
+        "validation_theorem": "PhysProof.MetrologyOptimalPhaseBridge.met_opt_s991_optimal_sine_enclosure_and_visibility_consistency_matches_derived",
+        "theory_decl": "PhysProof.MetrologyOptimalPhase.excessB",
+        "measurement_decl": "PhysProof.nagata_four_photon_visibility",
+        "citation_key": "doi:10.1126/science.1138007"
+      },
+      {
+        "validation_module": "PhysProof.Validation.MetrologyOptimalPhaseBridge",
+        "validation_theorem": "PhysProof.MetrologyOptimalPhaseBridge.metrology_optimal_gain_matches_derived",
+        "theory_decl": "PhysProof.MetrologyOptimalPhase.optimalPhase",
+        "measurement_decl": "PhysProof.nagata_four_photon_visibility",
+        "citation_key": "doi:10.1126/science.1138007"
+      },
+      {
+        "validation_module": "PhysProof.Validation.MetrologyOptimalPhaseBridge",
+        "validation_theorem": "PhysProof.MetrologyOptimalPhaseBridge.met_opt_s987_global_phase_dominance_and_unit_efficiency_matches_derived",
+        "theory_decl": "PhysProof.MetrologyOptimalPhase.information_le_maximum",
+        "measurement_decl": "PhysProof.nagata_four_photon_visibility",
+        "citation_key": "doi:10.1126/science.1138007"
+      },
+      {
+        "validation_module": "PhysProof.Validation.MetrologyOptimalPhaseBridge",
+        "validation_theorem": "PhysProof.MetrologyOptimalPhaseBridge.met_opt_s987_excess_coefficients_and_negative_bias_matches_derived",
+        "theory_decl": "PhysProof.MetrologyOptimalPhase.excessA",
+        "measurement_decl": "PhysProof.nagata_four_photon_visibility",
+        "citation_key": "doi:10.1126/science.1138007"
+      },
+      {
+        "validation_module": "PhysProof.Validation.MetrologyOptimalPhaseBridge",
+        "validation_theorem": "PhysProof.MetrologyOptimalPhaseBridge.met_opt_s1003_optimal_improvement_over_quadrature_enclosure_matches_derived",
+        "theory_decl": "PhysProof.MetrologyOptimalPhase.maximumInformation",
+        "measurement_decl": "PhysProof.nagata_four_photon_visibility",
+        "citation_key": "doi:10.1126/science.1138007"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "Nagata 2007 four-entangled-photon NOON visibility",
+        "bib_key": "CODATA2022",
+        "citation_key": "doi:10.1126/science.1138007",
+        "year": 2007,
+        "method_apparatus": "Nagata, Okamoto, O'Brien, Sasaki, Takeuchi, Science 316, 726 (2007)",
+        "measured_value": "41/50",
+        "error_budget": {
+          "stat_1sigma": "combined_only (3/50)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Single-parameter binary sinusoidal fringe with 0 <.",
+      "where_idealization_breaks": [
+        "Unit visibility V = 1 exhibits."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Unit detection efficiency places optimal phase sensitivity at mid-fringe quadrature Formalized and typechecked directly inside.",
+    "paper_vs_kernel_trap": "Calculus-based papers set derivatives to zero and cancel 0/0 at unit-visibility dark ports Formalized and typechecked directly.",
+    "key_equation_ascii": "eta < 1 & 0 < V < 1 -> optimalSine(eta,V) < 0; ma",
+    "glossary_anchors": [
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Sub-unity fringe visibility",
+      "formal_binder": "(hv1 : V < 1)",
+      "what_breaks_if_dropped": "At unit visibility, dark-port information jumps.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.MetrologyOptimalPhase.dark_limit_differs_from_value",
+      "witness_module": "PhysProof.Physics.Quantum.MetrologyOptimalPhase"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.2,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "rad (optimalPhase) and rad^-2",
+    "codata_or_pdg_anchor": "Nagata 2007 four-photon NOON visibility V =",
+    "characteristic_lab_scale": "N = 4 optical NOON Mach-Zehnder fringe scan",
+    "breakdown_scale": "Dark-count floor exceeding (1 - V) dark-port",
+    "falsification_protocol": {
+      "observable_inequality": "informationPerPhoton(N, eta, V, phi) <=",
+      "apparatus_class": "Phase-scanned N-photon Mach-Zehnder",
+      "refuting_outcome": "Calibrated binary sinusoidal fringe exceeding",
+      "executable_check_ref": "PhysProof.MetrologyOptimalPhaseBridge.optimized_gain_bounds"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.MetrologyOptimalPhase.information_global_maximum",
+    "informal_claim": "For positive N, efficiency in (0, 1], and visibility.",
+    "key_tactic_idioms": [
+      "have",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Proving both global upper bound and attainment.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Combine dark-count noise floors."
+}

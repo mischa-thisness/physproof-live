@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Targets.NeuralControl.DuffingCert.Shard03",
+  "fingerprints": {
+    "decl_sig_sha256": "d76d09268b7b2a2a97c53f4bfff4b8750e133cafb885d1d23cf72330292e8261",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves pure-kernel Boolean CROWN branch-and-bound Lyapunov decrease certificate acceptance checkCertTree on phase-space tile shardBox03.",
+    "formal_envelope": "Proves checkCertTree duffingSpec shardBox03 shardTree03 = true over x in [0, 393216].",
+    "proof_engine": "Kernel Boolean reduction via decide enforced by AssertPureKernel without native_decide."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified pure-kernel via AssertPureKernel and decide with zero sorrys, zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Chiu2025SDPCrown",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Chiu2025SDPCrown",
+        "ref": "Sec. 2, CROWN linear relaxation",
+        "role": "Establishes affine bound propagation across piecewise-linear ReLU controllers."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Targets.NeuralControl.DuffingCert.Shard03",
+        "role": "Discharges checkCertTree on shardBox03 and shardTree03 via pure-kernel decide."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces floating-point external solver bounds on region 03 with exact integer fixed-point.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Zero-Mathlib Int arithmetic replay reduced.",
+      "physlib_physlean": "No neural control or CROWN.",
+      "coq_rocq": "Comparable to reflective interval-partition proofs.",
+      "isabelle_afp": "Comparable to AFP rigorous interval.",
+      "other_lean": "Parallel pure-kernel shard 03 discharging."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Outward-rounded Q4.11 integer CROWN branch-and-bound verification on phase-space tile 03.",
+      "where_idealization_breaks": [
+        "Fixed-step zero-order-hold discretization omits inter-sample continuous ODE overshoot."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Across near-origin tile 03, deeply bisecting position and velocity intervals tightens linear ReLU relaxations.",
+    "paper_vs_kernel_trap": "Proving shard03_ok establishes only finite Boolean acceptance checkCertTree duffingSpec shardBox03 shardTree03 = true on quantized.",
+    "key_equation_ascii": "checkCertTree duffingSpec shardBox03 shardTree03 = true",
+    "glossary_anchors": [
+      "lyapunov-crown",
+      "dyadic-lb-int",
+      "decide"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Position-split midpoint inclusion inside box 03 bounds",
+      "formal_binder": "shardTree03 : CertTree",
+      "what_breaks_if_dropped": "shard03_ok has no theorem binders; placing any splitX midpoint in concrete.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.65,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.NeuralControl.DuffingCert.shard03_ok",
+    "informal_claim": "Pure-kernel evaluation of checkCertTree duffingSpec shardBox03 shardTree03 returns true across all binary.",
+    "key_tactic_idioms": [
+      "decide"
+    ],
+    "anti_goodhart_lesson": "Replay certificate trees with pure-kernel decide rather than native_decide so.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Adopt asymmetric Alpha-CROWN lower slopes on crossing ReLU nodes."
+}

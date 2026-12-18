@@ -1,0 +1,127 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonTransferL2Real",
+  "fingerprints": {
+    "decl_sig_sha256": "fb57c89c0e15d16ca11710fba85bd463526c721b1968d738be6659ae76a84c6a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs the real L2 glued Wilson transfer operator on the 4^4 SU(N) torus and proves contractivity.",
+    "formal_envelope": "Holds for any SU(N) rank, axis nu, and nonnegative beta on the fixed 4^4.",
+    "proof_engine": "Uses extreme-value lower bounds on compact configuration space, Haar positivity of nonzero."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.WilsonTransferL2Real.not_ae_false",
+      "PhysProof.WilsonTransferL2Real.not_isPositivityImproving_zero",
+      "PhysProof.WilsonTransferL2Real.realTransfer_neg_one_not_pos",
+      "PhysProof.WilsonTransferL2Real.realTransfer_zero_not_pos",
+      "PhysProof.WilsonTransferL2Real.zero_not_coeFn_integral"
+    ],
+    "audit_notes": "Verified by AssertPureKernel and AssertNoSorry gates with zero sorrys, explicit probability measure non-vacuity guards."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Ann. Phys. 110 (1978), Sec. 3",
+        "role": "Strict positivity of finite-coupling Wilson lattice transfer kernels."
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. IV, Sec. XIII.12, Positivity-improving kernels",
+        "role": "Strictly positive continuous kernels map nonzero nonnegative L2 states to strictly positive."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Extracts an explicit compact-space positive minimum for the continuous 4^4 Wilson kernel to prove.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides compact extreme-value theorems and.",
+      "physlib_physlean": "No real-L2 positivity-improving lattice transfer.",
+      "coq_rocq": "No formalization of positivity-improving real.",
+      "isabelle_afp": "No infinite-dimensional positivity-improving integral kernels.",
+      "other_lean": "Unique to PhysProof constructive QFT."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite 4x4^3 periodic torus over real L2 half-configurations at finite nonnegative coupling.",
+      "where_idealization_breaks": [
+        "At infinite beta = +infinity (classical zero-coupling limit), the Boltzmann kernel."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Because the Boltzmann kernel has a positive minimum on compact configurations, one transfer step makes every.",
+    "paper_vs_kernel_trap": "Authors infer positivity-improving action from pointwise kernel positivity, whereas Lean requires a uniform compact minimum, positive integral.",
+    "key_equation_ascii": "f >= 0, f != 0 in L2_R => (realTransfer f)(X) >= c * integral f dY > 0 a.e.",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4",
+      "blind-lean-audit"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonnegative coupling for contractive real operator",
+      "formal_binder": "(hβ : 0 ≤ β)",
+      "what_breaks_if_dropped": "Although kernel_ge_of_compact holds for all real beta, dropping nonnegative beta breaks norm_kernel_le_one.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.2,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.WilsonTransferL2Real.isPositivityImproving_of_coeFn",
+    "informal_claim": "For nonnegative coupling beta, any continuous real L2 operator almost everywhere equal.",
+    "key_tactic_idioms": [
+      "rw",
+      "exact",
+      "apply",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Guard against trivializing gauge rank N <= 1 where SU(N).",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Link realTransfer directly to uniform lower bounds on the positivity floor."
+}

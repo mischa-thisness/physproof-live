@@ -1,0 +1,127 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.LinearAlgebra.Matrix.DiagDominant",
+  "fingerprints": {
+    "decl_sig_sha256": "77fc6d863e6ab22fb48403713edfe1c25c8a23e6d7474fe8778e4ddbeb26c199",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure finite matrix analysis module formalizing diagonal dominance, Levy-Desplanques invertibility, Varah bounds, Taussky reachability.",
+    "formal_envelope": "Finite square matrices using Norm or SeminormedAddCommGroup for dominance, NormedField for invertibility.",
+    "proof_engine": "Extremal-entry contradiction arguments, graph-reachability induction, quadratic-form sum-of-squares splittings, and block."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "Matrix.not_offDiagAdj_self"
+    ],
+    "audit_notes": "Vendored Apache-2.0 DeepMind PaperLib module proved cleanly over Mathlib with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bhatia1997",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bhatia1997",
+        "ref": "Ch. I-II",
+        "role": "Gershgorin discs, diagonal dominance, and positive definiteness"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib Matrix.DiagDominant",
+        "role": "Direct Lean 4 Levy-Desplanques, Taussky, Varah, and Schur-stability module"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces matrix-permutation irreducibility with directed off-diagonal graph reachability via Relation.ReflTransGen OffDiagAdj.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Adds Varah bounds, Taussky graph.",
+      "physlib_physlean": "Supplies discrete stiffness/Laplacian positivity absent.",
+      "coq_rocq": "Extends MathComp Levy-Desplanques results with.",
+      "isabelle_afp": "Extends AFP Gershgorin_Circles with Varah.",
+      "other_lean": "Standalone matrix-stability foundation in PaperLib"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact pure numerical linear algebra for finite square matrices.",
+      "where_idealization_breaks": [
+        "Unbounded infinite-dimensional differential operators where row sums do not."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Geometrically, strict diagonal dominance keeps every Gershgorin disc away from zero so off-diagonal couplings.",
+    "paper_vs_kernel_trap": "Textbooks permute reducible matrices into block-triangular form, whereas Lean avoids permutations by propagating maximal vector-entry.",
+    "key_equation_ascii": "forall i, sum_{j != i} ||A_{ij}|| < ||A_{ii}||  ==>  IsUnit(A)",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strict row dominance margin for Levy-Desplanques invert",
+      "formal_binder": "(hA : A.IsStrictlyRowDiagDominant)",
+      "what_breaks_if_dropped": "Relaxing strictness to weak row dominance admits singular matrices with zero.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.6,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "Matrix.IsStrictlyRowDiagDominant.isUnit_schurComplement₁₁",
+    "informal_claim": "If a finite two-by-two block matrix over a normed field is strictly.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "rw",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Formulate Taussky irreducibility via directed graph reachability rather than Fin-indexed.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Couple Varah inverse-norm bounds with interval-arithmetic linear-system condition certificates."
+}

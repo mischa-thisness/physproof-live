@@ -1,0 +1,127 @@
+{
+  "module": "PhysProof.Physics.QFT.Axioms.SchwartzMassiveControl",
+  "fingerprints": {
+    "decl_sig_sha256": "70580dd6ac094285f674c18dd166639d5bb3b0312bfc52e67a70ac4dfb2d3a47",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Establishes Euclidean Schwartz time kinematics, constructs a massive Gaussian witness satisfying OS.",
+    "formal_envelope": "Proves two-point OS mass-gap satisfiability via an anisotropic O(4)-breaking Gaussian.",
+    "proof_engine": "Continuous linear map evaluation, coordinate basis rewriting."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Physics.QFT.Axioms.not_schwartzOSMassGapHypotheses_integralProduct",
+      "PhysProof.Physics.QFT.Axioms.not_schwartzOSMassGapHypotheses_zero",
+      "PhysProof.Physics.QFT.Axioms.not_schwartzTwoPointTie_integralProduct",
+      "PhysProof.Physics.QFT.Axioms.not_schwartzTwoPointTie_zero"
+    ],
+    "audit_notes": "Verified pure-kernel via AssertPureKernel with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSchrader1973",
+      "GlimmJaffe1987",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSchrader1973",
+        "ref": "Section 4",
+        "role": "Time-translation semigroup on positive-time Schwartz functions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "Chapter 6, Section 6.2",
+        "role": "Positive-time Schwartz support and Euclidean time-shift decay mechanics"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts full O(4)-invariant Osterwalder-Schrader axioms to two-point reflection positivity.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Extends Mathlib SchwartzMap and ContinuousLinearMap.",
+      "physlib_physlean": "No tempered Schwartz Euclidean reflection-positivity.",
+      "coq_rocq": "No four-dimensional Schwartz positive-time OS.",
+      "isabelle_afp": "Distributions partially covered without Euclidean.",
+      "other_lean": "Unique to PhysProof Schwartz OS."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Four-dimensional Euclidean Schwartz test-function kinematics and massive two-point.",
+      "where_idealization_breaks": [
+        "Massless critical theories exhibiting algebraic power-law decay."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Splitting Euclidean spacetime into imaginary time and space isolates exponential two-point correlation Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "paper_vs_kernel_trap": "Lean requires WithLp continuous linear projections and temperate-growth seminorm bounds, while factorized massive Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "key_equation_ascii": "coord0(timeReflect(x)) = -coord0(x); ||x||^2 = sum_{mu=0..3} coord_mu(x)^2",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strict positive-time support on Schwartz test function",
+      "formal_binder": "(hf : PositiveTimeSupported f)",
+      "what_breaks_if_dropped": "Dropping PositiveTimeSupported lets test functions survive at nonpositive Euclidean.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.15,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "coord0_timeReflect",
+    "informal_claim": "Applying single-point Euclidean time reflection to a four-dimensional spacetime vector.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Coordinate projections on Schwartz space must be bundled.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Discharge the two-point massive OS-to-Wightman spectral-gap transfer."
+}

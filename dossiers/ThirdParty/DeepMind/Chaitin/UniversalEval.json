@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.Chaitin.UniversalEval",
+  "fingerprints": {
+    "decl_sig_sha256": "18ba72a2110c92df694dac533f86c74c237d204248462a4fee4b051a1dc2ee9a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2606.12462 (Coquand) (see PhysProof/ThirdParty/DeepMind/Chaitin/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Constructs the step-indexed universal interpreter evalUComb and bounded Kolmogorov complexity predicates inside system T.",
+    "formal_envelope": "Proves object-level monotonicity and first-hit completeness for evalUComb alongside semantic equivalences.",
+    "proof_engine": "Object-level CK abstract-machine simulation derivations combined with bounded minimization."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Ported from DeepMind Formal Papers under Apache-2.0 with Coquand paper attribution, zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Minsky1961",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Minsky1961",
+        "ref": "Ann. Math. 74 (1961)",
+        "role": "Universal step-indexed machine simulation inside arithmetic"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "arXiv:2606.12462, UniversalEval",
+        "role": "Fuel-bounded universal interpreter evalUComb and bounded Kolmogorov combinators in T"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Internalizes partial evaluation and Kolmogorov lower bounds inside total system T using.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Nat.Partrec.Code.evaln provides meta-level fuel evaluation.",
+      "physlib_physlean": "None; pure algorithmic information metatheory.",
+      "coq_rocq": "Step-indexed universal machines exist in.",
+      "isabelle_afp": "Universal Turing machines and Kolmogorov.",
+      "other_lean": "DeepMind formal-papers arXiv:2606.12462 UniversalEval module."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure computability and algorithmic-complexity metatheory inside quantifier-free recursive arithmetic.",
+      "where_idealization_breaks": [
+        "Fuel-indexed abstract execution treats arbitrary step counts uniformly without."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure computability construction where an outer step-indexed state machine repeatedly restarts inner fuel-bounded CK.",
+    "paper_vs_kernel_trap": "Pure computability without physics: evalUComb shifts halted outputs by one to separate zero timeouts, keeping.",
+    "key_equation_ascii": "readU(runCK(cf, fuel)) = y + 1  ==>  evalU(q, fuel') = y + 1  (for fuel' >= firstHit)",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "constructivity"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Explicit fuel budget",
+      "formal_binder": "(k : Term)",
+      "what_breaks_if_dropped": "Dropping inner fuel tracker k from muRunTerm prevents stepUComb from restarting.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.5,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.ThirdParty.DeepMind.Chaitin.dEvalUFirstHitComplete",
+    "informal_claim": "Inside system T, once a parsed program first halts with nonzero CK.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "simp",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Returning zero for both non-halting runs and halted zero outputs.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Combine universal evaluation monotonicity with proof-verifier soundness to formalize Chaitin's."
+}

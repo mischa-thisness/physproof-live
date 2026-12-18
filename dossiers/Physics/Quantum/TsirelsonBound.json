@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.Quantum.TsirelsonBound",
+  "fingerprints": {
+    "decl_sig_sha256": "5d4dbe80dc05c3d69265ddc148a835ba471ed7a0f9c48d8c9fe055353baabb04",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves the abstract C*-algebraic Tsirelson ceiling 2*sqrt(2) on the CHSH operator norm for four.",
+    "formal_envelope": "Any nontrivial unital C*-algebra with four self-adjoint involutions and pairwise Alice-Bob commutativity.",
+    "proof_engine": "Landau squaring identity expressing CHSH^2 via double commutators and C*-norm."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure C*-algebraic proof with zero custom axioms or sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "Tsirelson1980",
+      "BratteliRobinson1987"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Tsirelson1980",
+        "ref": "Theorem 1, quantum CHSH ceiling 2*sqrt(2)",
+        "role": "Original squaring derivation of the 2*sqrt(2) quantum correlation bound"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BratteliRobinson1987",
+        "ref": "Ch. 2, C*-algebras and operator norms",
+        "role": "Abstract C*-norm infrastructure enabling state-free operator-norm bound"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves Tsirelson's operator-norm ceiling in an arbitrary nontrivial C*-algebra under commuting-operator hypotheses.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib4 CStarRing norm-square law.",
+      "physlib_physlean": "Not formalized in PhysLean.",
+      "coq_rocq": "Coq proofs typically target finite-dimensional.",
+      "isabelle_afp": "AFP Tsirelson entries use finite-dimensional.",
+      "other_lean": "Reusable state-free C*-algebra operator core."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Bounded dichotomic (+/-1) self-adjoint observables satisfying exact microcausal commutativity [a_i.",
+      "where_idealization_breaks": [
+        "Signaling cross-talk violates [a_i, b_j] = 0 and allows."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Squaring the CHSH Bell operator cancels cross terms between commuting laboratories, leaving four times.",
+    "paper_vs_kernel_trap": "Informal proofs assume any operator squaring to the identity has norm one Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "B^2 = 4*1 - [a0, a1]*[b0, b1]  ==>  ||B|| <= sqrt(4 + 2*2) = 2*sqrt(2)",
+    "glossary_anchors": [
+      "hensen-bell",
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Pairwise Alice-Bob microcausal commutativity",
+      "formal_binder": "(h₀₀ : Commute a₀ b₀)",
+      "what_breaks_if_dropped": "Without commutativity between Alice and Bob observables, cross terms in B^2.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.25,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Tsirelson.chsh_tsirelson_ceiling",
+    "informal_claim": "In any nontrivial C*-algebra, four self-adjoint involutions with pairwise commuting Alice.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "norm_num",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Hardcoding 2x2 Pauli matrices proves only one representation; quantifying.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect commuting-operator C*-bounds to Navascues-Pironio-Acin semidefinite hierarchies for general nonlocal."
+}

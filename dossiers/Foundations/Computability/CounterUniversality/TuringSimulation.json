@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.Foundations.Computability.CounterUniversality.TuringSimulation",
+  "fingerprints": {
+    "decl_sig_sha256": "165da1be680f28398f83ffe9ae4e373ac48b84301e680906223ac18662156f78",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/NumberTheory/SingleFold/TuringSimulation.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Simulates PartrecToTM2 four-symbol, four-stack machines on macro counter machines via base-5 stack packing, input loading, and subtype restriction.",
+    "formal_envelope": "PartrecToTM2 K' stacks over 4-symbol Gamma' packed in base 5 (digits 1..4), Fin n input loading, and closed-subtype.",
+    "proof_engine": "Stepwise bisimulation and subtype retraction proofs driven by simp, rw, and cases."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 OpenAI SingleFold port of PartrecToTM2-to-macro counter simulation and subtype restriction; zero sorrys, no Diophantine layer."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bausch2020SpectralGap1D",
+      "PhysProof2026",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bausch2020SpectralGap1D",
+        "ref": "Sec. II",
+        "role": "Radix stack encoding of multi-tape Turing machines into counters"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CounterUniversality.TuringSimulation",
+        "role": "Base-5 packing of Mathlib TM2 stacks into MacroMachine"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts TM2 to PartrecToTM2 4-symbol Gamma' on 4 stacks K' using nonzero base-5 digits 1..4, and requires hM.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Computability.TM2",
+      "physlib_physlean": "none",
+      "coq_rocq": "Undecidability TM-to-MM",
+      "isabelle_afp": "Minsky_Machines",
+      "other_lean": "TauCeti CounterUniversality"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact base-5 integer packing of arbitrarily long discrete symbol stacks.",
+      "where_idealization_breaks": [
+        "Register values grow exponentially as 5^L in stack depth L"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Packs each PartrecToTM2 symbol stack into one radix-5 counter: pushing maps x to 5*x + d for digit d.",
+    "paper_vs_kernel_trap": "Assigning digit 0 to a tape symbol conflates bottom-of-stack symbols with empty-stack zero under integer division by 5.",
+    "key_equation_ascii": "pack (s :: l) = 5 * pack l + digit s",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Invariant subset closure",
+      "formal_binder": "Instr.Within",
+      "what_breaks_if_dropped": "Without hM : forall q, p q -> (M q).Within p, retract p q0 maps out-of-subset targets.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.CounterUniversality.Macro.restrict_eval_dom",
+      "witness_module": "PhysProof.Foundations.Computability.CounterUniversality.TuringSimulation"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.85,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.CounterUniversality.Macro.restrict_eval_dom",
+    "informal_claim": "Restricting a macro counter machine to a transition-closed state subtype preserves its halting domain under state inclusion.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "cases"
+    ],
+    "anti_goodhart_lesson": "Ensure stack-to-integer encodings reserve zero exclusively for empty stacks to prevent leading-zero collisions.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize explicit space-complexity bounds relating TM2 tape length to base-5 register bit width."
+}

@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Wheeler.Reversibility",
+  "fingerprints": {
+    "decl_sig_sha256": "d7af13db7a9656921fa3bad9875ba760b14dc54488d21c091fcc8f779c8da207",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Repackages Mathlib's finite endomorphism equivalence between injectivity, surjectivity, and bijectivity, re-exports 3-bit Fredkin and Toffoli gate.",
+    "formal_envelope": "Pure-kernel finite-type pigeonhole equivalences on endomorphisms [Finite S] (f : S -> S), re-exported.",
+    "proof_engine": "Applies Mathlib Finite pigeonhole equivalences for finite_reversible_trichotomy and relational uniqueness unfolding."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel verified via assert_pure_kernel on finite_reversible_trichotomy, fredkin_surjective_via_trichotomy, asyncStep_eq_of_ne, and funRel_deterministic with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wheeler1990",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wheeler1990",
+        "ref": "Sec. 2",
+        "role": "Mechanical, deterministic, and reversible computer metaphors (item 16)"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Wheeler.Reversibility",
+        "role": "Finite-state reversibility trichotomy and relational determinism for Wheeler mechanism metaphors"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts Wheeler's informal reversible-mechanism metaphor to finite-type endomorphisms via Mathlib's [Finite S] typeclass, requires.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Direct application of Mathlib Finite.injective_iff_bijective.",
+      "physlib_physlean": "No discrete finite-reversibility trichotomy wrappers.",
+      "coq_rocq": "Standard finType injective/surjective/bijective equivalence in.",
+      "isabelle_afp": "Standard endo_inj_surj equivalence on finite.",
+      "other_lean": "Connects Foundations.ReversibleComputation to Wheeler.Catalogue."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact set-theoretic theorem for endomorphisms on Finite types and relational transitions NondetStep.",
+      "where_idealization_breaks": [
+        "Fails on infinite-dimensional Hilbert spaces or unbounded shift tapes where isometries."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "On a finite discrete state space, a deterministic transition rule that never merges two distinct states.",
+    "paper_vs_kernel_trap": "The equivalence Injective f <-> Bijective f and Surjective f <-> Bijective f requires both that f.",
+    "key_equation_ascii": "[Finite S] -> ((Injective f <-> Bijective f) /\\ (Surjective f <-> Bijective f))",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "landauer-principle",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finiteness of state domain S",
+      "formal_binder": "[Finite S] (f : S → S)",
+      "what_breaks_if_dropped": "Without [Finite S], an endomorphism on S = Nat can be injective without.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.5,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "finite_reversible_trichotomy",
+    "informal_claim": "For every self-map f : S -> S on a finite type S, f.",
+    "key_tactic_idioms": [
+      "simp",
+      "intro",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Test dynamical determinism on relational step predicates (NondetStep S) rather than total.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add relational time-reversal (converse determinism) on NondetStep S and prove Deterministic R."
+}

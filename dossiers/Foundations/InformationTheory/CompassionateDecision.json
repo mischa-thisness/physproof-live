@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.InformationTheory.CompassionateDecision",
+  "fingerprints": {
+    "decl_sig_sha256": "25af34d6a4d7d43a41dd214470f2d654b809a8151b31c5973b61bc03fea2b4c4",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves finite decision-theoretic relations linking mutual information, belief revision, value of information, total-variation risk.",
+    "formal_envelope": "Exact Fintype inequalities over FinDist joint distributions, deterministic policies E ->.",
+    "proof_engine": "Fintype risk minimization, KL positivity, pigeonhole cardinality bounds, and total-variation."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "CC0-1.0 pure-kernel finite probability, decision-theory, and state-cardinality module; zero sorrys and zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "PolyanskiyPoorVerdu2010",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PolyanskiyPoorVerdu2010",
+        "ref": "Sec. II",
+        "role": "Finite-alphabet mutual information and total-variation hypothesis bounds"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "InformationTheory.CompassionateDecision",
+        "role": "Finite probability and welfare-directed decision-value theorems"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires [Fintype E] [DecidableEq E] [Fintype A] [Nonempty A] so Finset.univ.inf' attains.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Probability.Kernel",
+      "physlib_physlean": "none",
+      "coq_rocq": "Infotheo",
+      "isabelle_afp": "Markov_Models",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite cue, world-state, and action sets under bounded real loss.",
+      "where_idealization_breaks": [
+        "Infinite-horizon continuous POMDPs"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models a discrete decision-maker observing finite cues to choose actions under a loss function.",
+    "paper_vs_kernel_trap": "Informal arguments conflate certainty or positive mutual information with decision value (refuted here by certain_belief_with_zero_information.",
+    "key_equation_ascii": "0 <= minRisk(priorRisk) - minRisk(policyRisk)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "gate0-anti-goodhart",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Posterior belief change",
+      "formal_binder": "(hchange : condSnd q e he ≠ q.snd)",
+      "what_breaks_if_dropped": "Without hchange : condSnd q e he != q.snd, independent product.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.CompassionateDecision.certain_belief_with_zero_information",
+      "witness_module": "PhysProof.Foundations.InformationTheory.CompassionateDecision"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.05,
+    "computation_weight": 0.25,
+    "information_weight": 0.7,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CompassionateDecision.belief_change_requires_mutual_information",
+    "informal_claim": "If a cue outcome e with positive marginal probability 0 < q.fst.prob.",
+    "key_tactic_idioms": [
+      "apply",
+      "rw",
+      "norm_num"
+    ],
+    "anti_goodhart_lesson": "Pair implication theorems with converse counterexample witnesses so necessary conditions.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect finite value-of-information bounds to Landauer thermodynamic cost of cue."
+}

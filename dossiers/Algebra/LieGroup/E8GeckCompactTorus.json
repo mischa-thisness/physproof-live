@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.E8GeckCompactTorus",
+  "fingerprints": {
+    "decl_sig_sha256": "69d0b6e59cafe636cbfb91f5f9b16f653794b7f395e0aad9a45880475391ab2a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs the compact rank 8 torus action on compact E8 and proves its closed.",
+    "formal_envelope": "Proves simple plane endomorphism rigidity, unimodular Cartan period lattice equivalence, half turn.",
+    "proof_engine": "Lifts compact Lie endomorphisms to complexified split Chevalley generators."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel Lie group construction without axioms or sorrys proving period lattice."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "Hall2015",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. IV, Sec. 14",
+        "role": "Generation of simple complex Lie algebras from simple-root Chevalley triples"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 11-12",
+        "role": "Adjoint torus rotations on real root planes and integral period lattices"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Derives exact two pi coordinate periods via complexified Chevalley generator spans.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has abstract root spaces and.",
+      "physlib_physlean": "Encodes U(1) charges directly rather.",
+      "coq_rocq": "No formalized compact E8 8-torus.",
+      "isabelle_afp": "No compact E8 torus rotation.",
+      "other_lean": "Bridges compact Cartan exponentials to."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact Lie-automorphism and trigonometric periodicity theorem on the rank-8 compact.",
+      "where_idealization_breaks": [
+        "Pure algebraic period quantization of the adjoint E8 torus."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Exponentiating the eight Cartan coordinates rotates the eight simple root planes by angles coupled.",
+    "paper_vs_kernel_trap": "Informal proofs check periodicity only on simple roots, whereas the kernel proves simple root plane.",
+    "key_equation_ascii": "(forall i, f(X_i) = X_i /\\ f(Y_i) = Y_i) -> forall x, f(x) = x",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Invariance of symmetric simple-root plane generators",
+      "formal_binder": "(hY : ∀ i, f (compactSymmetricGenerator i) = compactSym",
+      "what_breaks_if_dropped": "Dropping hY leaves complexified symmetric combinations unconstrained, permitting the Chevalley involution.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.45,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.E8GeckCompactTorus.determined_by_simple_planes",
+    "informal_claim": "Any real Lie endomorphism of the compact E8 algebra fixing all eight.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Proves half_turn_ne_one alongside full_turn so periodicity cannot collapse.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "complexHom",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Identify the quotient of the 8-torus period lattice."
+}

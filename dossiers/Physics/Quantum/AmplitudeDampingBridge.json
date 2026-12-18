@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.Quantum.AmplitudeDampingBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "bd75295668401c6d9b6384ebae9117d5ce13638042d837d38f724e8ecb5dc713",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "3bb5cde9a6d2a409c47e99a71588f45e88eb81959f0c8953fa37395847f7c6a8"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Bridges the complete pure-kernel solution for the classical capacity of qubit Generalized.",
+    "formal_envelope": "Holds across all damping and thermal parameters gamma, nu.",
+    "proof_engine": "Forwards the vendored OAI.GAD multi-letter Holevo additivity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel bridge (scope=whole, 0 custom axioms, 0 sorrys) forwarding vendored."
+  },
+  "literature": {
+    "bib_keys": [
+      "LiebRuskai1973",
+      "OpenAIMath2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LiebRuskai1973",
+        "ref": "Strong subadditivity and entropy concavity",
+        "role": "Entropic foundation underlying Holevo information bounds for noisy quantum channels"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "OAI.GAD single-letter Holevo additivity and capacity",
+        "role": "Upstream Lean 4 proof resolving Holevo additivity and classical capacity for qubit."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Covers the entire two-parameter thermal damping square (gamma, nu).",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib4 convex analysis and.",
+      "physlib_physlean": "Not covered in PhysLean/HepLean.",
+      "coq_rocq": "No single-letter classical capacity proof.",
+      "isabelle_afp": "No multi-shot Holevo additivity or.",
+      "other_lean": "Re-exports the complete vendored openai/math."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Memoryless i.i.d. tensor powers of single-qubit Generalized Amplitude.",
+      "where_idealization_breaks": [
+        "Correlated non-Markovian bath memory across consecutive channel."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A qubit relaxing toward a thermal bath via emission and absorption achieves Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Unlike zero-temperature amplitude damping (nu = 0 or nu = 1), thermal Generalized Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "forall gamma, nu in [0,1], n >= 1: holevo(gamma, nu, n) = n * holevo(gamma, nu, 1) /\\",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "headline-scope-ledger",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Physical CPTP parameter square gamma, nu in [0, 1]",
+      "formal_binder": "(hγ : γ ∈ Set.Icc (0 : ℝ) 1) (hν : ν ∈ Set.Icc (0 : ℝ) ",
+      "what_breaks_if_dropped": "Outside [0, 1]^2, the GAD channel parameters leave.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Quantum.AmplitudeDamping.holevo_additive",
+      "witness_module": "PhysProof.Physics.Quantum.AmplitudeDampingBridge"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.15,
+    "information_weight": 0.55,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Quantum.AmplitudeDamping.gad_capacity_complete",
+    "informal_claim": "For every qubit Generalized Amplitude Damping parameter pair gamma, nu.",
+    "key_tactic_idioms": [
+      "exact upstream Holevo-ad",
+      "conjunction packaging of"
+    ],
+    "anti_goodhart_lesson": "Defining channel capacity directly as the single-letter Holevo.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Construct a Kraus-operator isomorphism between OAI.GAD and PhysProof.QuantumInfo."
+}

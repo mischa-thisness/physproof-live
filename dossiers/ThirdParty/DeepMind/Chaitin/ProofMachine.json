@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.Chaitin.ProofMachine",
+  "fingerprints": {
+    "decl_sig_sha256": "90ba953e534b13c04759d31d75e9ce2352d1d5ff35ebe3a33cf1b75f2d3f133f",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2606.12462 (Coquand) (see PhysProof/ThirdParty/DeepMind/Chaitin/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Defines an object-level strict tree-stack proof-checker machine and internal consistency formula for Basic Recursive.",
+    "formal_envelope": "Proves command-term substitution lemmas, defines strict stack proof-checking combinators and conFormula.",
+    "proof_engine": "Compositional object-level derivations in system T paired with meta-level term-substitution."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Ported under Apache-2.0 from DeepMind Formal Papers with zero sorrys, zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Minsky1961",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Minsky1961",
+        "ref": "Ann. Math. 74 (1961)",
+        "role": "Arithmetic simulation of formal deduction and machine transitions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "arXiv:2606.12462, ProofMachine",
+        "role": "Strict tree-stack proof checker and consistency formula conFormula for T"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces existential proof-sequence quantifiers with a deterministic five-opcode stack machine in quantifier-free.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "No internalized Hilbert proof-checker machine.",
+      "physlib_physlean": "None; pure metamathematical proof theory.",
+      "coq_rocq": "First-order provability predicates formalized; no.",
+      "isabelle_afp": "Swierczkowski HF provability in AFP.",
+      "other_lean": "DeepMind formal-papers arXiv:2606.12462 proof-machine layer."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure formal proof-checking metatheory inside quantifier-free Basic Recursive Arithmetic.",
+      "where_idealization_breaks": [
+        "Cantor-encoded theorem stacks grow super-exponentially in numerical magnitude, abstracting."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Picture a strict stack-based bytecode verifier for Hilbert-style arithmetic proofs: a command stack schedules.",
+    "paper_vs_kernel_trap": "Pure metatheory without physical dynamics where kernel derivations must explicitly prove non-error frame commutation.",
+    "key_equation_ascii": "(pCmdMPTerm cA cB).subst v u = pCmdMPTerm (cA.subst v u) (cB.subst v u)",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "curry-howard"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Closed-opcode variable independence",
+      "formal_binder": "(v : Nat)",
+      "what_breaks_if_dropped": "If proof-command opcode numerals were not closed under arbitrary variable substitution.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.7,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.ThirdParty.DeepMind.Chaitin.dRunProofFrame",
+    "informal_claim": "Inside system T, any non-zero t-step proof run from state st commutes.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "simp",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "A permissive proof machine that ignores malformed intermediate frames can.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove meta-level completeness and Hilbert-Lob derivability closure combinators."
+}

@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.TubeDensity.Pieces",
+  "fingerprints": {
+    "decl_sig_sha256": "a9f5ea40af6beb251daf19f575e79590fe1bdce2cbe77a35fdfbf5919273f4e9",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that any continuous linear functional on SchwartzSpace4 vanishing on uniform closed balls around S annihilates compactly supported.",
+    "formal_envelope": "Applies to continuous real linear functionals on SchwartzSpace4 with positive radius r and compactly supported tests.",
+    "proof_engine": "Extracts a finite open-ball subcover by compactness and inducts over finite center sets."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 analytic lemma (0 sorrys, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Haag1996",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Ch. IX",
+        "role": "Localization of tempered distributions via finite ball covers"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. II.1",
+        "role": "Local test-function support decomposition in spacetime smearing"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires explicit HasCompactSupport g and uniform radius r > 0 over EuclideanSpace R (Fin 4).",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides SchwartzSpace and partitions of unity; lacks this ball-cover localization lemma.",
+      "physlib_physlean": "No tempered-distribution localization theorems.",
+      "coq_rocq": "No 4D Schwartz distribution localization library.",
+      "isabelle_afp": "General topological partitions exist; no 4D AQFT Schwartz adapter.",
+      "other_lean": "Specific to PhysProof AQFT tube-density stack."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for continuous linear functionals on 4D real Schwartz tests with compact support inside.",
+      "where_idealization_breaks": [
+        "Schwartz tests with noncompact tails inside unbounded S require an auxiliary cutoff approximation."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "If a spacetime test functional vanishes on uniform balls around S, smooth bump decomposition forces zero response.",
+    "paper_vs_kernel_trap": "Textbook distribution proofs equate vanishing on small balls around S with vanishing on all Schwartz tests supported in S.",
+    "key_equation_ascii": "(forall y in S, tsupport f <= closedBall(y,r) -> L f = 0) -> tsupport g <= S -> L g =",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive ball radius",
+      "formal_binder": "(hr : 0 < r)",
+      "what_breaks_if_dropped": "At r = 0 closed balls collapse to singletons supporting only the zero smooth test.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.3,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "eq_zero_of_local",
+    "informal_claim": "Any continuous real linear functional on SchwartzSpace4 vanishing on radius r closed balls about S annihilates.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Without HasCompactSupport and strictly positive radius r > 0, local ball annihilation holds vacuously.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend via smooth cutoff approximation from compactly supported tests to arbitrary Schwartz functions vanishing."
+}

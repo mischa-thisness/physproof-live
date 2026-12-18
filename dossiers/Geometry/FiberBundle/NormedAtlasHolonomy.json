@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.NormedAtlasHolonomy",
+  "fingerprints": {
+    "decl_sig_sha256": "abee0a202aeb0e74a0a47d4a407fb47db19a88d3ba52760a5657d0183a585283",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure mathematical bundle geometry formalization proving right-equivariant multi-chart parallel transport, PathChain holonomy subgroups, nontrivial quaternion holonomy.",
+    "formal_envelope": "Over real normed bases with complete normed star-algebra fibers, covered C1 paths induce right-equivariant.",
+    "proof_engine": "Glued horizontal section uniqueness paired with overlap cocycle cancellation and explicit four-dimensional."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel formalization verified by explicit assert_pure_kernel checks with zero sorrys and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "Nakahara2003"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Ch. II, Prop. 3.2 & Sec. 4",
+        "role": "Right-equivariance of parallel transport and holonomy composition"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Nakahara2003",
+        "ref": "Ch. 9, Sec. 9.4",
+        "role": "Chart-independent right structure-group action and piecewise holonomy loops"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces smooth manifold loop spaces with inductive nil-and-cons PathChain lists of covered [0, 1].",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 defines fiber bundles and.",
+      "physlib_physlean": "PhysLean models local gauge symmetries.",
+      "coq_rocq": "No multi-chart non-Abelian principal-bundle holonomy.",
+      "isabelle_afp": "AFP lacks multi-chart normed-base unitary.",
+      "other_lean": "Builds compositional PathChain holonomy and."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure mathematical kinematics for finite chains of atlas-covered C1 paths over real.",
+      "where_idealization_breaks": [
+        "Fractal curves lacking finite C1 segment decompositions"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Carrying an internal fiber frame around a chained multi-chart loop rotates local coordinates while commuting.",
+    "paper_vs_kernel_trap": "Dependent fibers require explicit cast and HEq glue across segments, while left cocycles make right multiplication chart-independent.",
+    "key_equation_ascii": "transport(gamma, rmul(z, h)) = rmul(transport(gamma, z), h)",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finite open-chart itinerary covering base path",
+      "formal_binder": "(hcov : B.Covers γ)",
+      "what_breaks_if_dropped": "Without atlas coverage hcov, path points can leave every chart domain, preventing chart.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.25,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "transport_spec",
+    "informal_claim": "With complete fiber star-algebras, parallel transport of z over [a, b] along covered paths.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Swapping left and right fiber actions silently breaks gauge covariance across chart.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Relate closed-loop PathChain holonomy operators to small-plaquette Ambrose-Singer curvature asymptotics."
+}

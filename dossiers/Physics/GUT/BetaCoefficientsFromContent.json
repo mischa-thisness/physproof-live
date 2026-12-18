@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.GUT.BetaCoefficientsFromContent",
+  "fingerprints": {
+    "decl_sig_sha256": "f64f28923c23e013e55409047a1b9a132f5d1cca761b59896807a43106d81ee2",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Derives one-loop Standard Model and MSSM rational beta coefficients from explicit multiplet representations.",
+    "formal_envelope": "Covers exact rational assembly over SMFieldType, Higgs hypercharge consistency, supermultiplet reduction.",
+    "proof_engine": "Discharges generator trace-Casimir equivalences and multiplet sums via simp, rw."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel rational and finite complex matrix algebra (0 sorry, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "AthenodorouTeper2020",
+      "PhysLean2024"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "AthenodorouTeper2020",
+        "ref": "Sec. 1 SU(3) pure-Yang-Mills UV asymptotic freedom cont",
+        "role": "Non-Abelian asymptotic freedom baseline"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysLean2024",
+        "ref": "SM multiplet quantum-number tables",
+        "role": "Field-content charge assignments"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Postulates the rational one-loop polynomial nonAbelianB directly rather than deriving its prefactors.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides Matrix.trace and Lie brackets.",
+      "physlib_physlean": "PhysLean covers SM charges; distinct.",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One-loop perturbative gauge theory in 3+1 dimensions with massless multiplets.",
+      "where_idealization_breaks": [
+        "Two-loop Yukawa and gauge mixing corrections"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Non-Abelian gauge bosons antiscreen color and weak charges, while chiral fermion generations and Higgs.",
+    "paper_vs_kernel_trap": "Textbook derivations extract beta prefactors from dimensional-regularization loop poles, whereas the kernel defines nonAbelianB algebraically.",
+    "key_equation_ascii": "b = (11/3)*C2(G) - (2/3)*S_W - (1/3)*S_S",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Tracelessness in adjoint Casimir equivalence",
+      "formal_binder": "(hX : X.trace = 0)",
+      "what_breaks_if_dropped": "Without tracelessness, double commutators annihilate the identity matrix and falsify.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.25,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.BetaFromContent.smBetaFromContent_eq_betaCoeff_SM",
+    "informal_claim": "Summing Dynkin indices and GUT-normalized hypercharges across three chiral generations plus one.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "have",
+      "norm_num"
+    ],
+    "anti_goodhart_lesson": "Prevents hardcoding textbook beta numbers by deriving SM and MSSM.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive the 11/3, -2/3, and -1/3 prefactors from background-field heat-kernel."
+}

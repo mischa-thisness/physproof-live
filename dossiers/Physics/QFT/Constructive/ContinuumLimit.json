@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.ContinuumLimit",
+  "fingerprints": {
+    "decl_sig_sha256": "d915ea20a4850a47c4d7278b71507e9e80e28be687109733a0337d85b65a3d60",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "f29cea29c00d217a1862fe4d96db009b59f0ea155abf2014c0cfb6a870628bac"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines a toy-model scalar scaffold for 1-loop running-coupling.",
+    "formal_envelope": "Defines scalar records RGFlow, oneLoopRGFlow (inhabiting.",
+    "proof_engine": "Uses elementary real positivity, logarithm."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "toy_model",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": true,
+    "adversarial_guards": [],
+    "audit_notes": "Scope is explicitly toy_model in HeadlineScopeLedger."
+  },
+  "literature": {
+    "bib_keys": [
+      "Balaban1984",
+      "JaffeWitten2000"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Balaban1984",
+        "ref": "Section 1, block-spin ",
+        "role": "Originates rigorous multiscale lattice gauge."
+      },
+      "direct_formalized_source": {
+        "bib_key": "JaffeWitten2000",
+        "ref": "Sections 2-5, Millennium Problem formulation of 4D Yang",
+        "role": "Motivates the asymptotic-freedom and positive-gap interface types abstracted here into a toy-model."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces 4D constructive lattice-to-continuum Yang-Mills.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "Uses standard Mathlib4 Real.log, Real.sqrt.",
+      "physlib_physlean": "Not covered in HepLean/PhysLean.",
+      "coq_rocq": "No constructive 4D lattice-to-continuum gauge.",
+      "isabelle_afp": "No constructive continuum-limit gauge-theory formalization.",
+      "other_lean": "Lightweight scalar RG and gap."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Closed-form 1-loop perturbative ultraviolet.",
+      "where_idealization_breaks": [
+        "One-loop running hits a Landau pole."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Motivates continuum-limit scaling in asymptotically free gauge theories—where shrinking Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Despite the Millennium-style theorem name yang_mills_continuum_limit_unconditional Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "g_1loop(a) = 1 / sqrt(2 * beta_0 * ln(1/a)) for 0",
+    "glossary_anchors": [
+      "headline-scope-ledger"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive one-loop beta-function coefficient",
+      "formal_binder": "(hβ₀ : 0 < β₀)",
+      "what_breaks_if_dropped": "When beta_0 <= 0 on 0 < a <.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.25,
+    "information_weight": 0.15,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Constructive.yang_mills_continuum_limit_unconditional",
+    "informal_claim": "For any unused compact topological group _G, exhibits.",
+    "key_tactic_idioms": [
+      "piecewise positivi",
+      "nhdsWithin right-h"
+    ],
+    "anti_goodhart_lesson": "Prime benchmark specimen for definition-surface.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Replace the scalar ContinuumMassGap <-> 0 < Delta."
+}

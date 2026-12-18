@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.TubeDensity.GaussianDecay",
+  "fingerprints": {
+    "decl_sig_sha256": "2117cc8f4a5078ace85074cf724299d973a0b0ee7bcc325d04be070b4fcc5934",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure analytical estimate proving exponential decay in l for tilted spatial Gaussian integrals from local cylinder.",
+    "formal_envelope": "Holds for any uniformly bounded function on R x E3 satisfying GaussianTransmutation, positive cylinder.",
+    "proof_engine": "Splits spatial and temporal Gaussian integrals and bounds exterior cylinder tails."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel analytical decay estimate (1 theorem, E0, B0, zero custom axioms, zero sorry)."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "BisognanoWichmann1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Ch. IX & Sec. X.12",
+        "role": "Gaussian integral subordination connecting hyperbolic finite propagation speed to exponential spatial decay."
+      },
+      "direct_formalized_source": {
+        "bib_key": "BisognanoWichmann1975",
+        "ref": "Sec. II",
+        "role": "Local spacetime cylinder vanishing input for massive Klein-Gordon one-particle unique continuation."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Incorporates arbitrary linear exponential tilts directly by completing the square to shift the spatial.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib Gaussian Bochner bounds.",
+      "physlib_physlean": "absent",
+      "coq_rocq": "absent",
+      "isabelle_afp": "absent",
+      "other_lean": "absent"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Uniformly bounded real spacetime functions satisfying GaussianTransmutation inside an open temporal collar.",
+      "where_idealization_breaks": [
+        "Zero-duration sharp equal-time data (T' = 0) or unbounded unregularized distributions."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Under wave-to-Gaussian transmutation, vanishing inside a narrow spatial cylinder forces tilted spatial Gaussian averages to decay.",
+    "paper_vs_kernel_trap": "Distributional Klein-Gordon functionals are not pointwise bounded, so the kernel requires an explicit uniform bound C.",
+    "key_equation_ascii": "u = 0 on (-T',T') x B(c0,eps) & |t| < T' => |int exp(-l*||x-c0||^2 + <a,x>) u dx| <= ",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "linarith"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Time slice strictly inside vanishing collar",
+      "formal_binder": "(ht : |t| < T')",
+      "what_breaks_if_dropped": "When |t| >= T', tau = 0 exits the vanishing interval (-T', T').",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.25,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "gaussian_decay_of_cylinder",
+    "informal_claim": "Any bounded profile satisfying GaussianTransmutation and vanishing on (-T', T') x B(c0, eps) has.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "positivity",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Ensure quantitative tail bounds explicitly track both the remaining temporal collar margin.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Relax uniform global boundedness |u t x| <= C to polynomial growth."
+}

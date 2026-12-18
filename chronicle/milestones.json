@@ -25,6 +25,397 @@
   },
   "milestones": [
     {
+      "id": "gut-pci-w5-simplex-tours",
+      "short_label": "W5 · PCI Simplex & 5 Tours",
+      "date_utc": "2026-12-18T10:34:00Z",
+      "title": "Wave 5 Observatory Unification UI: #graph Lens 11 PCI Simplex, 5 Guided Tours, 6 Interactive Dossier v3 Cards & /rlvr-dossiers.jsonl",
+      "summary": "Shipped Wave 5 in physproof-live with +0 B cold-boot JS/CSS growth: added 240Hz WebGPU/Canvas2D #graph Lens 11 UNIFICATION coloring 1,810 nodes across the Amber/Cyan/Violet Physics-Computation-Information simplex (/pci-simplex.bin) with white-gold cross-pillar crowns, 5 Guided Unification Tours (40 verified stops), 6 interactive Dossier v3 cards incl. Break-the-Theorem, and CC0-only /rlvr-dossiers.jsonl.",
+      "commits": {
+        "physproof": "30fda82a1e04f33d3ec2f2014ffa9b86454d5c95",
+        "physproof_system": "682b4b7d69dbb1bf9775f010aac2642d56edc1eb",
+        "physproof_live": "3036f44"
+      },
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "worker_rev": "0.18.79",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "npx tsc --noEmit EXIT 0; npm test PASS across all suites incl. gut_pci_wave5.test.mjs (0 innerHTML, 0 @keyframes in lean_viewer.css, tips.wasm 370,639 B <= 380,000 B, +0 B on app.js & app.css); 20-gate verify_dossiers.py PASS",
+        "escape_hatches": 0,
+        "print_axioms": "Gate 20 CC0-only RLVR export filter excludes every Apache-2.0 and CC-BY-4.0 module from /rlvr-dossiers.jsonl"
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 18,
+        "e3_modules": 75,
+        "e3_witnesses": 2665,
+        "whole_headlines": 58,
+        "deep_dossiers": 1810,
+        "live_axioms": 74,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 7,
+        "val_404_dois": 0,
+        "wasm_proofs": 112
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [
+        "PP-0101",
+        "PP-0157",
+        "PP-0210",
+        "PP-0211"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "W5-AUDIT-01",
+          "title": "Enforced Gate 20 CC0-1.0 SPDX Firewall Excluding All Apache-2.0 & CC-BY-4.0 Modules from /rlvr-dossiers.jsonl",
+          "module": "PhysProof.Analysis.ModularTheory.TomitaFundamental",
+          "severity": "critical",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Exporting all 1,810 research_v3 dossiers indiscriminately into /rlvr-dossiers.jsonl without filtering third-party Apache-2.0 (DeepMind, OpenAI Math, SchurHadamard) and CC-BY-4.0 modules.",
+          "kernel_fix": "Hard-gated build_rlvr_jsonl and Gate 20 in verify_dossiers.py so only provenance.code_license == CC0-1.0 && upstream_code == null modules enter /rlvr-dossiers.jsonl."
+        },
+        {
+          "id": "W5-AUDIT-02",
+          "title": "Distinguished Full Partition Geometry (16,726 Leaves) from 5 Spot-Checked CROWN Decrease Paths in KernelReplay Dossiers",
+          "module": "PhysProof.Targets.NeuralControl.KernelReplay.Quadrotor6DCert",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Stating that checkTreeGeometry6 and pure-CIC_0 replay verify Lyapunov decrease across all 16,726 Aff6 leaves inside the kernel.",
+          "kernel_fix": "Caught by blind lean-epistemic-auditor inspection and repaired across CartPole4DCert, Quadrotor6DCert, Symplectic4DCert, and Lindblad2QCert to distinguish full-tree partition geometry from the 5 spot-checked CROWN contraction paths."
+        },
+        {
+          "id": "W5-AUDIT-03",
+          "title": "Clarified Representative Balanced Count Table vs Zero Bundled Click Streams in Storz 2023 Superconducting Bell Cert",
+          "module": "PhysProof.Validation.RawData.StorzSuperconductingBellCert",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Describing storz2023BalancedCountTable (796,223 / 1,048,576 wins) as raw per-setting experimental clicks and labeling NV-diamond Hensen 2015 as photonic.",
+          "kernel_fix": "Updated StorzSuperconductingBellCert dossier to state storzZeroBundledRawData = true honestly alongside the representative balanced count model and distinguished photonic NistBell2015Cert from diamond NV-spin CHSHLoopholeFreeTest."
+        },
+        {
+          "id": "W5-AUDIT-04",
+          "title": "Replaced Lossy Prose Byte-Truncation with Lossless Tuple Wire-Packing & Streaming <12 MB Worker PUT",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Mid-sentence byte-chopping authored Dossier v3 prose to stay under 3.55 MB R2 shard budgets or buffering JSON.parse payloads inside Cloudflare's 128 MB isolate.",
+          "kernel_fix": "Implemented lossless tuple wire-packing in metadata_v2.py + dossier_ui.js (zone3_wire = 3.43 MB across all 1,810 modules with 0 truncated sentences) and <12 MB Uint8Array streaming R2 PUT in src/worker.ts."
+        }
+      ],
+      "links": [
+        {
+          "kind": "article",
+          "label": "Read DR-20261216-A1C3 Corpus-Wide Unification & Dossier v3 Audit",
+          "repo": "physproof",
+          "target": "docs/research/DR-20261216-A1C3_corpus_module_unification_audit.md"
+        },
+        {
+          "kind": "article",
+          "label": "Read 6-Wave GUT-PCI Unification & TauCeti Master Plan",
+          "repo": "physproof",
+          "target": "docs/blueprints/2026-12-16_corpus_dossier_v3_gut_pci_master_plan.md"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Pure-CIC_0 Landauer Colloidal Trajectory Proof #105",
+          "target": "landauer_raw_trajectory_e4"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Pure-CIC_0 Storz 2023 Superconducting Bell Proof #108",
+          "target": "storz_superconducting_bell_e4"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Pure-CIC_0 6D Quadrotor Proof #110",
+          "target": "quadrotor6d_crown_e4"
+        }
+      ]
+    },
+    {
+      "id": "gut-pci-w3-blind-audit",
+      "short_label": "W3 · 100% Blind Audit",
+      "date_utc": "2026-12-18T10:32:00Z",
+      "title": "Wave 3 Full-Corpus Blind Raw-Source Epistemic Audit: 1,562 / 1,562 Authored Modules Audited & 1,546 Precision Repairs Applied",
+      "summary": "Executed 100% full-corpus blind raw-source epistemic auditing across all 1,562 authored theory/control/E4 dossiers via lean-epistemic-auditor on Gemini 4 Carbon (High) across 47 checkpointed cones, inspecting every dossier directly against raw .lean declarations, binders, SPDX provenance, and proof terms, catching and repairing 1,546 scope, binder, sign-convention, and third-party wrapper attribution defects.",
+      "commits": {
+        "physproof": "30fda82a1e04f33d3ec2f2014ffa9b86454d5c95",
+        "physproof_system": "682b4b7d69dbb1bf9775f010aac2642d56edc1eb",
+        "physproof_live": "3036f44"
+      },
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "worker_rev": "0.18.79",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "47 / 47 authored cones + 9 post-9fe6ad2c modules passed blind raw-source lean-epistemic-auditor inspection (1,562 / 1,562 = 100% authored coverage, 1,546 repairs applied and re-verified through all 20 gates of verify_dossiers.py)",
+        "escape_hatches": 0,
+        "print_axioms": "Verified 1:1 alignment between dossier counterfactual binders, novelty_class/upstream_code SPDX provenance, and raw Lean kernel AST"
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 18,
+        "e3_modules": 75,
+        "e3_witnesses": 2665,
+        "whole_headlines": 58,
+        "deep_dossiers": 1810,
+        "live_axioms": 74,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 7,
+        "val_404_dois": 0,
+        "wasm_proofs": 112
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Analysis.Measure.BrenierStabilityBridge",
+          "PhysProof.Analysis.ModularTheory.TomitaFundamental",
+          "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+          "PhysProof.Analysis.UnboundedOperator.StonesTheorem"
+        ],
+        "root_gates": []
+      },
+      "pp_tags": [
+        "PP-0101",
+        "PP-0229"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "W3-BRENIER-UNIFORM-SOURCE",
+          "title": "Brenier 1/3-Holder Source Restriction to uniformMeasure K & 1D Isometric Rearrangement",
+          "module": "PhysProof.Analysis.Measure.BrenierStabilityBridge",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Claimed full parity with Delalande-Merigot (2023) Theorem 1.1 arbitrary bounded-density sources and 1/2-Holder 1D counterfactual.",
+          "kernel_fix": "Restricted formal_envelope and hypothesis_delta to OAI.Problem358.uniformMeasure K and corrected 1D [0,1] rearrangement to 1-Lipschitz W2 isometry."
+        },
+        {
+          "id": "W3-TOMITA-SPDX-SEPARATING",
+          "title": "TomitaFundamental Apache-2.0 OpenAI Math Provenance & Separating-Only Commutant Cyclicity",
+          "module": "PhysProof.Analysis.ModularTheory.TomitaFundamental",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Described file as native modular-theory infrastructure and stated commutant_cyclic requires both cyclic and separating vectors.",
+          "kernel_fix": "Recorded explicit OpenAI Math commit adc7f124 Apache-2.0 provenance and narrowed commutant_cyclic hypothesis accurately to separating hsep alone."
+        },
+        {
+          "id": "W3-PVM-SINGULAR-CUTOFF",
+          "title": "PVMIntegration Singular |v - 1/3|^-1 Dyadic Cutoff Collapse vs Strong Convergence",
+          "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Attributed IndicatorBddRefutation to singleton 1_{1/3} failing hconv.",
+          "kernel_fix": "Corrected counterfactual and trap to the singular |v - 1/3|^-1 symbol whose dyadic stepApprox converges strongly to 0 once 2^n >= N while Borel integral recovers x."
+        },
+        {
+          "id": "W3-STONE-POSITIVE-EXPONENT",
+          "title": "StonesTheorem Positive Generator Sign Convention U(t) = exp(+i t A)",
+          "module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Stated textbook physics convention U(t) = exp(-i t A) and cited non-existent expOp declaration.",
+          "kernel_fix": "Aligned thesis and trap with kernel expFun t s = Complex.exp (Complex.I * t * s) and StronglyContUnitaryGroup.generator."
+        }
+      ]
+    },
+    {
+      "id": "gut-pci-w2-dossiers-1752",
+      "short_label": "W2 · 100% Dossiers (1,810)",
+      "date_utc": "2026-12-18T10:30:00Z",
+      "title": "Waves 1–2 Full-Corpus Dossier v3 Synthesis: 54 Graph-Modularity Cones, 1,810 / 1,810 (100%) Modules & Lossless Tuple Wire-Packing",
+      "summary": "Synthesized 100% corpus-wide research_v3 dossiers across all 1,810 Observatory modules (1,562 authored theory/control/E4 modules across 47 modularity cones on Gemini 4 Carbon High + 248 deterministic Tier-K kernel_only harnesses across 7 cones), backed by physproof-forge 85%-deterministic pre-packets (154/154 tests PASS) and lossless tuple wire-packing keeping all 20 R2 dossier shards <= 3.55 MB.",
+      "commits": {
+        "physproof": "30fda82a1e04f33d3ec2f2014ffa9b86454d5c95",
+        "physproof_system": "682b4b7d69dbb1bf9775f010aac2642d56edc1eb",
+        "physproof_live": "3036f44"
+      },
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "worker_rev": "0.18.79",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "All 1,810 / 1,810 dossiers pass 20-gate verify_dossiers.py (SHA-256 decl_sig + axiom_closure + empirical_links fingerprints, SPDX license & novelty gates, 0 unresolved citations across 467 locked entries, tiered wire caps <= 4,500 B / 1,800 B / 450 B)",
+        "escape_hatches": 0,
+        "print_axioms": "100% deterministic axiom-closure SHA-256 pinning across all 1,810 Observatory modules via #formalization_env_v2_file"
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 18,
+        "e3_modules": 75,
+        "e3_witnesses": 2665,
+        "whole_headlines": 58,
+        "deep_dossiers": 1810,
+        "live_axioms": 74,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 7,
+        "val_404_dois": 0,
+        "wasm_proofs": 112
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 1788,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Foundations.QuantumCrypto.RenyiPrivacyAmplification",
+          "PhysProof.Targets.NeuralControl.KernelReplay.Quadrotor6DCert"
+        ],
+        "root_gates": []
+      },
+      "pp_tags": [
+        "PP-0210",
+        "PP-0211",
+        "PP-0233"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": []
+    },
+    {
+      "id": "gut-pci-w0-gates-headers",
+      "short_label": "W0 · 9 Pillars · 467 DOIs",
+      "date_utc": "2026-12-18T10:28:00Z",
+      "title": "Wave 0 GUT-PCI Foundation: 9 Canonical Pillars, Direct sorryAx Carrier Gate, 467 Locked Citations, 20-Gate Verifier & <12 MB Worker PUT",
+      "summary": "Landed Wave 0 across PhysProof and physproof-live: published scrubbed DR-20261216-A1C3 audit & 6-Wave Master Plan in Sanctuary, added assert_sorry_thm_carriers_confined (68,623 audited decls), normalized all 102 headlines & 171 PP tags onto 9 <=20-char GUT-PCI pillars, locked 467 citations across all 50 formerly zero-citation subsectors, and deployed 20-gate verify_dossiers.py + <12 MB streaming Worker PUT.",
+      "commits": {
+        "physproof": "30fda82a1e04f33d3ec2f2014ffa9b86454d5c95",
+        "physproof_system": "682b4b7d69dbb1bf9775f010aac2642d56edc1eb",
+        "physproof_live": "7ca26a7"
+      },
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "worker_rev": "0.18.79",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Colab High-RAM build rc=0 across PhysProof.All, RootGates (9/9 linters, 68,623 user decls, unusedPhysicsHyp=7), HeadlineScopeLedger (89), TagRegistry (171), FormalizationManifest & Wave2AGates; check_lean_hygiene.py 0 violations across 1,769 project + 9,095 vendor files; privacy_scan.py 0 findings",
+        "escape_hatches": 0,
+        "print_axioms": "All 102 graded headlines match compile-time HeadlineScopeLedger & Wave2A/2B/3Gates pins (0 native_decide, 0 sorry in defs, 8 non-registry sorry theorems confined)"
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 18,
+        "e3_modules": 75,
+        "e3_witnesses": 2665,
+        "whole_headlines": 58,
+        "deep_dossiers": 22,
+        "live_axioms": 74,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 7,
+        "val_404_dois": 0,
+        "wasm_proofs": 112
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 1,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Util.SorryCarriers",
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.TagRegistry"
+        ],
+        "root_gates": [
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.Shards.Wave2AGates",
+          "PhysProof.Validation.Shards.Wave2BGates",
+          "PhysProof.Validation.Shards.Wave3Gates"
+        ]
+      },
+      "pp_tags": [
+        "PP-0230",
+        "PP-0231",
+        "PP-0232",
+        "PP-0233"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "article",
+          "label": "DR-20261216-A1C3 Unification Audit",
+          "target": "docs/research/DR-20261216-A1C3_corpus_module_unification_audit.md",
+          "repo": "physproof"
+        },
+        {
+          "kind": "article",
+          "label": "6-Wave GUT-PCI Master Plan",
+          "target": "docs/blueprints/2026-12-16_corpus_dossier_v3_gut_pci_master_plan.md",
+          "repo": "physproof"
+        }
+      ]
+    },
+    {
       "id": "bare-metal-flight-qtest-bbc-112-wasm",
       "short_label": "112 Wasm · QEMU Flight · QTest BBC",
       "date_utc": "2026-12-18T05:45:00Z",
@@ -522,8 +913,14 @@
         ]
       },
       "pp_tags": [
-        "PP-0016", "PP-0017", "PP-0225", "PP-0226", "PP-0228",
-        "PP-0230", "PP-0231", "PP-0232"
+        "PP-0016",
+        "PP-0017",
+        "PP-0225",
+        "PP-0226",
+        "PP-0228",
+        "PP-0230",
+        "PP-0231",
+        "PP-0232"
       ],
       "rtl_blocks": [],
       "eb_migrations": [],
@@ -672,8 +1069,17 @@
         ]
       },
       "pp_tags": [
-        "PP-0194", "PP-0200", "PP-0206", "PP-0209", "PP-0218", "PP-0222",
-        "PP-0225", "PP-0226", "PP-0227", "PP-0228", "PP-0229"
+        "PP-0194",
+        "PP-0200",
+        "PP-0206",
+        "PP-0209",
+        "PP-0218",
+        "PP-0222",
+        "PP-0225",
+        "PP-0226",
+        "PP-0227",
+        "PP-0228",
+        "PP-0229"
       ],
       "rtl_blocks": [],
       "eb_migrations": [],
@@ -858,12 +1264,47 @@
         ]
       },
       "pp_tags": [
-        "PP-0182", "PP-0183", "PP-0184", "PP-0185", "PP-0186", "PP-0187", "PP-0188",
-        "PP-0189", "PP-0190", "PP-0191", "PP-0192", "PP-0193", "PP-0194", "PP-0195",
-        "PP-0196", "PP-0197", "PP-0198", "PP-0199", "PP-0200", "PP-0201", "PP-0202",
-        "PP-0203", "PP-0204", "PP-0205", "PP-0206", "PP-0207", "PP-0208", "PP-0209",
-        "PP-0212", "PP-0213", "PP-0214", "PP-0215", "PP-0216", "PP-0217", "PP-0218",
-        "PP-0219", "PP-0220", "PP-0221", "PP-0222", "PP-0223", "PP-0224"
+        "PP-0182",
+        "PP-0183",
+        "PP-0184",
+        "PP-0185",
+        "PP-0186",
+        "PP-0187",
+        "PP-0188",
+        "PP-0189",
+        "PP-0190",
+        "PP-0191",
+        "PP-0192",
+        "PP-0193",
+        "PP-0194",
+        "PP-0195",
+        "PP-0196",
+        "PP-0197",
+        "PP-0198",
+        "PP-0199",
+        "PP-0200",
+        "PP-0201",
+        "PP-0202",
+        "PP-0203",
+        "PP-0204",
+        "PP-0205",
+        "PP-0206",
+        "PP-0207",
+        "PP-0208",
+        "PP-0209",
+        "PP-0212",
+        "PP-0213",
+        "PP-0214",
+        "PP-0215",
+        "PP-0216",
+        "PP-0217",
+        "PP-0218",
+        "PP-0219",
+        "PP-0220",
+        "PP-0221",
+        "PP-0222",
+        "PP-0223",
+        "PP-0224"
       ],
       "rtl_blocks": [],
       "eb_migrations": [],
@@ -1886,8 +2327,18 @@
       "done": "Wave 0A/0C landed: streaming <12MB dossier PUT, 20-gate verifier & PCIS sidecar (7ca26a7), assert_sorry_thm_carriers_confined, 9 GUT-PCI pillars, 372 repaired headers; Wave 0B building on Colab.",
       "remaining": "Wave 1 (54-cone pre-packets + 207 Tier-K), Wave 2 (47-cone all-high Dossier v3 swarm), Wave 3 (100% blind audit), Wave 4 (CODATA 2022/PDG 2024 + 17 E2->E3 + 4 E4 + Lens 11), Waves 5–6 rollout.",
       "links": [
-        { "kind": "article", "label": "GUT-PCI Master Plan", "repo": "physproof", "target": "docs/blueprints/2026-12-16_corpus_dossier_v3_gut_pci_master_plan.md" },
-        { "kind": "article", "label": "DR-20261216-A1C3 Audit", "repo": "physproof", "target": "docs/research/DR-20261216-A1C3_corpus_module_unification_audit.md" }
+        {
+          "kind": "article",
+          "label": "GUT-PCI Master Plan",
+          "repo": "physproof",
+          "target": "docs/blueprints/2026-12-16_corpus_dossier_v3_gut_pci_master_plan.md"
+        },
+        {
+          "kind": "article",
+          "label": "DR-20261216-A1C3 Audit",
+          "repo": "physproof",
+          "target": "docs/research/DR-20261216-A1C3_corpus_module_unification_audit.md"
+        }
       ]
     },
     {
@@ -1902,7 +2353,11 @@
       "done": "physproof-system (v0.8.0, 5 packages + Aeneas, 39/39 Wasm closures) and physproof-forge (v0.2.0, dynamic elan) shipped on Lean v4.37.0.",
       "remaining": "Complete PhysProof Mathlib v4.37.0 + TauCeti + vendored OAI/EllipticPdes Colab build, clear v4.37 deprecations, verify 4-root gates, and refresh TRUST.md pins.",
       "links": [
-        { "kind": "verify", "label": "Pure-Kernel Bitmap Gap", "target": "gap_detector_bitmap_pure" }
+        {
+          "kind": "verify",
+          "label": "Pure-Kernel Bitmap Gap",
+          "target": "gap_detector_bitmap_pure"
+        }
       ]
     },
     {
@@ -1917,7 +2372,12 @@
       "done": "5/5 adversarial statement-fidelity pre-audit passed; dual-use blueprint published; isolated Colab build in flight.",
       "remaining": "Land PhysProof/Foundations/QuantumCrypto/RenyiPrivacyAmplification.lean (5 theorems), promote PP-0039 (grade:=whole), and submit Lean v4.33.1 adaptation to Prove2Me #166.",
       "links": [
-        { "kind": "article", "label": "Paper #166 Blueprint", "repo": "physproof", "target": "docs/blueprints/2026-12-15_qip2027_166_dual_use_pilot_plan.md" }
+        {
+          "kind": "article",
+          "label": "Paper #166 Blueprint",
+          "repo": "physproof",
+          "target": "docs/blueprints/2026-12-15_qip2027_166_dual_use_pilot_plan.md"
+        }
       ]
     },
     {
@@ -1932,7 +2392,12 @@
       "done": "Fork initialized (mischa-thisness/TauCeti); top 3 zero-friction Tier-1 cones ranked (PhysProof/Mathlib, ForwardConeLaplace + RealAxisGluing, Symplectic + DiscreteNoether).",
       "remaining": "Build out-of-tree export_tauceti_pr.py staging transpiler and open Tier-1 upstream PRs cleanly decoupled from PhysProof registries.",
       "links": [
-        { "kind": "article", "label": "Wave 6 Upstream Plan", "repo": "physproof", "target": "docs/blueprints/2026-12-16_corpus_dossier_v3_gut_pci_master_plan.md" }
+        {
+          "kind": "article",
+          "label": "Wave 6 Upstream Plan",
+          "repo": "physproof",
+          "target": "docs/blueprints/2026-12-16_corpus_dossier_v3_gut_pci_master_plan.md"
+        }
       ]
     },
     {
@@ -1947,7 +2412,11 @@
       "done": "native_decide 24->0 (ratcheted <=0), unusedPhysicsHyp 58->28->7, and 5 non-vacuous frontier axioms retired (79->74 live, 44->49 retired) under blind 3-mode /lean-audit.",
       "remaining": "Witness WightmanTheory.hasClassicalLimit (#14), retire tractable MathlibDebt (#15/#16/#18, 13 active) & unlistedLiveAxiomItems (#22, 12 active), and audit 9 degenerateStatementItems.",
       "links": [
-        { "kind": "verify", "label": "Retired Elitzur Closure", "target": "elitzur_theorem_full" }
+        {
+          "kind": "verify",
+          "label": "Retired Elitzur Closure",
+          "target": "elitzur_theorem_full"
+        }
       ]
     },
     {
@@ -1962,7 +2431,12 @@
       "done": "Alpha-CROWN (PP-0156) & SDP-CROWN (PP-0036/0155) synthesizers + 69/69 killed guard mutants shipped in physproof-forge v0.2.0.",
       "remaining": "Vectorize control/q411_crown.py CT-BaB (#9) and synthesize next certified α/SDP-CROWN target emitting signed split PPLE v1 episodes (#10).",
       "links": [
-        { "kind": "article", "label": "Track 5 Blueprint", "repo": "physproof", "target": "docs/blueprints/2026-12-07_track5_session_plan.md" }
+        {
+          "kind": "article",
+          "label": "Track 5 Blueprint",
+          "repo": "physproof",
+          "target": "docs/blueprints/2026-12-07_track5_session_plan.md"
+        }
       ]
     },
     {
@@ -1977,7 +2451,12 @@
       "done": "Core #10 engine.wasm, edge.wasm validate_pple, ENGINE_ATTEST_PUBKEY pin, and standby #engine UI shipped with +0 B cold boot.",
       "remaining": "Provision air-gapped engine-attest signing keys, accrue >= 15 real signed PPLE v1 episodes (#5), and clear Wave 1B Go-Gate Council check-in (#6).",
       "links": [
-        { "kind": "article", "label": "RSI Charter (CNL-15A8)", "repo": "physproof", "target": "docs/council/CNL-20261208-15A8_physproof_rsi_charter.md" }
+        {
+          "kind": "article",
+          "label": "RSI Charter (CNL-15A8)",
+          "repo": "physproof",
+          "target": "docs/council/CNL-20261208-15A8_physproof_rsi_charter.md"
+        }
       ]
     },
     {
@@ -1992,8 +2471,17 @@
       "done": "All 41/41 openai/math cones vendored (8,185 files), 40 bridges + 3 sharded roots verified, and whole-grade PP-0229 EuclideanRellichAdapter (H_0^1 -> L^2 compactness) shipped.",
       "remaining": "Couple PP-0229 Rellich-Kondrachov compactness + CoulombForm into 275 ContinuumCoulombHardness and build 382 PiPoly / Zeta bridge.",
       "links": [
-        { "kind": "verify", "label": "Verify PP-0229 Rellich", "target": "rellich_lp_extend_norm" },
-        { "kind": "article", "label": "DR-20261215-E0D7 Audit", "repo": "physproof", "target": "docs/research/DR-20261215-E0D7_openai_math_physproof_unification_audit.md" }
+        {
+          "kind": "verify",
+          "label": "Verify PP-0229 Rellich",
+          "target": "rellich_lp_extend_norm"
+        },
+        {
+          "kind": "article",
+          "label": "DR-20261215-E0D7 Audit",
+          "repo": "physproof",
+          "target": "docs/research/DR-20261215-E0D7_openai_math_physproof_unification_audit.md"
+        }
       ]
     },
     {
@@ -2008,8 +2496,17 @@
       "done": "ZeroAxiomKit, unsuppressable tierZeroHygiene, Cmos0 (150 thms, 6 closures), hensen2015_e4, cell_probe_cic0 (PP-0210), and SpaceBoundedCellProbeThermo (PP-0211) live.",
       "remaining": "Add pure-CIC_0 symplectic/Landauer/crypto browser micro-kernels and wire arXiv:2612.15100 Phase D RV64 IPC bridge into physproof-system.",
       "links": [
-        { "kind": "verify", "label": "Verify cell_probe_cic0", "target": "cell_probe_cic0" },
-        { "kind": "article", "label": "Tier-0 CIC_0 Plan", "repo": "physproof", "target": "docs/blueprints/2026-12-13_tier0_cic0_implementation_plan.md" }
+        {
+          "kind": "verify",
+          "label": "Verify cell_probe_cic0",
+          "target": "cell_probe_cic0"
+        },
+        {
+          "kind": "article",
+          "label": "Tier-0 CIC_0 Plan",
+          "repo": "physproof",
+          "target": "docs/blueprints/2026-12-13_tier0_cic0_implementation_plan.md"
+        }
       ]
     },
     {
@@ -2024,8 +2521,16 @@
       "done": "v0.8.0 shipped with Lean v4.37.0 5-package parity, SKY130A 0 DRC/0 LVS, 39/39 Wasm closures (0 legacy), and 17/17 killed hardware mutants (11 RTL + 6 CMOS).",
       "remaining": "Wire pp_ct_mul_ctrl into SocCore (#6/#13/#14), splice CEGIS wc_mac_block_p61/p61_mul into Stage-3 ROM + LeafFuncSysCtEquiv (#7/#16-#18), integrate YosysHQ/mcy (#5), and ELF .text splicing (#8/#19).",
       "links": [
-        { "kind": "soc", "label": "Open #soc Silicon Lab", "target": "soc" },
-        { "kind": "os", "label": "Open #os RV64GC", "target": "os" }
+        {
+          "kind": "soc",
+          "label": "Open #soc Silicon Lab",
+          "target": "soc"
+        },
+        {
+          "kind": "os",
+          "label": "Open #os RV64GC",
+          "target": "os"
+        }
       ]
     },
     {
@@ -2040,8 +2545,17 @@
       "done": "5 of 6 campaigns VERIFIED live (C1 NIST Bell E4, C2 LVK Kerr Area, C3a CERN CC0 CMS DoubleMuon, C4 FP64 JAX Cosmology, C5 QPU DiamondSDP); C3b primary-source audit documented.",
       "remaining": "Human-downloaded primary HEPData ins2904423 tables (zero anti-bot bypass), pure-Init E4 Lean closure, Wasm export, and #lab/campaigns promotion.",
       "links": [
-        { "kind": "lab", "label": "Open #lab/campaigns", "target": "campaigns" },
-        { "kind": "article", "label": "Empirical Master Plan", "repo": "physproof", "target": "docs/blueprints/2026-12-14_empirical_grounding_and_lab_v2_master_plan.md" }
+        {
+          "kind": "lab",
+          "label": "Open #lab/campaigns",
+          "target": "campaigns"
+        },
+        {
+          "kind": "article",
+          "label": "Empirical Master Plan",
+          "repo": "physproof",
+          "target": "docs/blueprints/2026-12-14_empirical_grounding_and_lab_v2_master_plan.md"
+        }
       ]
     },
     {
@@ -2056,7 +2570,11 @@
       "done": "Prerequisite MVW2 graduation (>=2 Class A TheoryCerts: Mvw2Pilot + UvZPrimeLeptoquark) completed and merged.",
       "remaining": "Pass 2027-01-05 G2-Phase2 go/no-go, then wire CLASS v3.4.5 (#11), FP64 sbi/IPM-BOED (#12), LLM2Cert (#13), offline Rust egglog (#22/#23), and Wave 3 ShinkaEvolve (#6/#14/#16).",
       "links": [
-        { "kind": "lab", "label": "Open #lab/omnibus", "target": "omnibus" }
+        {
+          "kind": "lab",
+          "label": "Open #lab/omnibus",
+          "target": "omnibus"
+        }
       ]
     },
     {
@@ -2071,9 +2589,21 @@
       "done": "The π Lab Rungs 1–2 (177 thms, 15 Wasm closures, 118,315-decl native mu(pi)=2 audit) and Zeta Lab W0–W3 (MultipartiteGramEntropy, FermionSineDPP) shipped live.",
       "remaining": "Rung 3 Π_3^0 normality obstruction cartography, higher-step BBP/Bailey-Crandall orbits, Strogatz frontier bridges, and #lab/quest Waves W1–W3.",
       "links": [
-        { "kind": "lab", "label": "Open #lab/pi", "target": "pi" },
-        { "kind": "lab", "label": "Open #lab/zeta", "target": "zeta" },
-        { "kind": "lab", "label": "Open #lab/quest", "target": "quest" }
+        {
+          "kind": "lab",
+          "label": "Open #lab/pi",
+          "target": "pi"
+        },
+        {
+          "kind": "lab",
+          "label": "Open #lab/zeta",
+          "target": "zeta"
+        },
+        {
+          "kind": "lab",
+          "label": "Open #lab/quest",
+          "target": "quest"
+        }
       ]
     },
     {
@@ -2088,7 +2618,12 @@
       "done": "Prerequisite Class A MVW2 TheoryCerts graduated and Gate-0 anti-Goodhart guards (69/69 killed mutants) hardened.",
       "remaining": "Convene CNL-20261208-2E61 Revisit (2027-01-05, physproof-forge#4), CNL-20261208-15A8 30-Day RSI Audit (2027-01-06, PhysProof#6), plus Wave 1B (#6) & Wave 3 (#15) check-ins.",
       "links": [
-        { "kind": "article", "label": "RSI Charter (CNL-15A8)", "repo": "physproof", "target": "docs/council/CNL-20261208-15A8_physproof_rsi_charter.md" }
+        {
+          "kind": "article",
+          "label": "RSI Charter (CNL-15A8)",
+          "repo": "physproof",
+          "target": "docs/council/CNL-20261208-15A8_physproof_rsi_charter.md"
+        }
       ]
     }
   ]

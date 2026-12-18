@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.PlaquetteExpectation",
+  "fingerprints": {
+    "decl_sig_sha256": "3d50444424b0b46472f35444dc43ceeb879ba8a96517e639b093d7f1598ea969",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs the normalized plaquette trace observable and its Bochner expectation against the finite-volume Wilson-Gibbs.",
+    "formal_envelope": "Covers arbitrary natural rank N, finite edge sets E, and four-edge tuples.",
+    "proof_engine": "Combines unitary matrix trace bounds, compactness continuity, and probability measure."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel finite-volume construction verified by AssertNoSorry and AssertPureKernel with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "AthenodorouTeper2020",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Ann. Phys. 110 (1978) 440-471",
+        "role": "Foundational rigorous formulation of compact lattice gauge field measures and expectations."
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2, finite-volume Euclidean lattice gauge measure a",
+        "role": "Direct mathematical specification of the normalized real trace plaquette expectation against."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Abstracts lattices to arbitrary finite edge types where plaquettes are unconstrained four-edge.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Supplies Haar measure, matrix trace.",
+      "physlib_physlean": "Covers continuum gauge kinematics without.",
+      "coq_rocq": "No constructive non-abelian Wilson-Gibbs plaquette.",
+      "isabelle_afp": "Isabelle/HOL probability libraries lack compact.",
+      "other_lean": "Standalone constructive Yang-Mills observable layer."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-volume SU(N) lattice gauge configurations ConfigSpace N E at arbitrary.",
+      "where_idealization_breaks": [
+        "Finite edge-set integration does not by itself construct."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A lattice plaquette measures local magnetic curl around an elementary square loop of four.",
+    "paper_vs_kernel_trap": "Bochner integrals default to zero without integrability, so meaningful bounds require proving observable continuity, unit.",
+    "key_equation_ascii": "plaqObservable p U = (1/N) Re tr(U_p),  |E_{P,beta}[plaqObservable p]| <= 1",
+    "glossary_anchors": [
+      "mathlib4",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unitary SU(N) matrix constraint",
+      "formal_binder": "(g : GaugeGroup N)",
+      "what_breaks_if_dropped": "Without unitary group membership, diagonal matrix entries lose the UnitaryGroupCompact unit-norm.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.15,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "abs_plaqExpectation_le_one",
+    "informal_claim": "Proves the Wilson-Gibbs plaquette expectation has absolute value at most one.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Defining plaqExpectation as an uninterpreted function bounded by an axiom.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend single-plaquette positivity and Schwinger-Dyson integration-by-parts identities to arbitrary finite."
+}

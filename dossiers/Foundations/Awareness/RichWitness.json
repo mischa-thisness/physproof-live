@@ -1,0 +1,137 @@
+{
+  "module": "PhysProof.Foundations.Awareness.RichWitness",
+  "fingerprints": {
+    "decl_sig_sha256": "3ed6b42a21a912f3d1b485aefd435465e4bb3add1dafda70304525512d94da83",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Wires a fuel-bounded Brainfuck unary list-gap detector into bfAlphabetizer, proves closure and non-degeneracy lemmas.",
+    "formal_envelope": "Defines bfInterp, NonDegenerate, and A1Rich; proves decodeProgram_gapCode, bfInterp_gapCode_closure, bfAlphabetizer_closure, stub_fails_A1Rich, and bf_unrestrictedSRT_false.",
+    "proof_engine": "Combines executable UInt8 decoding via decide with imported GapCorrectness theorems."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Awareness.bf_unrestrictedSRT_false",
+      "PhysProof.Awareness.not_nonDegenerate_of_constant_f",
+      "PhysProof.Awareness.stub_fails_A1Rich",
+      "PhysProof.Awareness.stub_not_nonDegenerate"
+    ],
+    "audit_notes": "Pure-kernel (0 sorry, 0 custom axioms), zero physical dynamics; links fueled bfInterp."
+  },
+  "literature": {
+    "bib_keys": [
+      "Rado1962",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Rado1962",
+        "ref": "Diagonalization and non-computable bounding functions",
+        "role": "Classical computability lineage underlying diagonal self-reference impossibility arguments."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "The Participatory Proof, Rich A1 Witness and PP-0123",
+        "role": "Specifies bfAlphabetizer, A1Rich, stub_fails_A1Rich, and bf_unrestrictedSRT_false."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces the constant char stub of Awareness.PhysProof with a verified executable BF gap-detector.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 provides UInt8/Char/List primitives and Computability.Partrec, whereas BF.",
+      "physlib_physlean": "No executable bytecode transducers or self-reference impossibility theorems.",
+      "coq_rocq": "Rocq formalizations include Turing/register-machine diagonalization, but not.",
+      "isabelle_afp": "AFP formalizes universal Turing machines and Rice/diagonal theorems.",
+      "other_lean": "Distinctive to PhysProof ItFromBit-to-Awareness pipeline bridging verified BF."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "E0 deterministic fuel-bounded bytecode evaluation over unary-encoded FiniteSpectrum lists.",
+      "where_idealization_breaks": [
+        "Finite bfFuelPolicy truncates non-halting or super-budget loops rather than solving."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Replaces an inert constant sensor with a concrete byte-stream transducer that executes a finite-fuel program.",
+    "paper_vs_kernel_trap": "FiniteSpectrum is a unary List Nat on static bfSubstrate (evolution = id), not a quantum Hamiltonian.",
+    "key_equation_ascii": "bfInterp(gapCode, encodeUnary(spec)) = gapOutput(spec) /\\ ~A1Rich(physproofSystem) /\\",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "probe-degenerate",
+      "decide"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Non-constant alphabetizer discrimination",
+      "formal_binder": "NonDegenerate S (distinct-output requirement inside A1R",
+      "what_breaks_if_dropped": "Dropping NonDegenerate reduces A1Rich to AlphabetizationClosure, letting constant-[] physproofSystem pass closure.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Awareness.stub_fails_A1Rich",
+      "witness_module": "PhysProof.Foundations.Awareness.RichWitness"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.45,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Awareness.bf_unrestrictedSRT_false",
+    "informal_claim": "bfAlphabetizer satisfies closure and non-degeneracy over unary lists, constant physproofSystem fails A1Rich.",
+    "key_tactic_idioms": [
+      "decide",
+      "rw",
+      "have",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Proving stub_fails_A1Rich alongside bfInterp_gapCode_closure demonstrates how adding a NonDegenerate distinct-output witness.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.Awareness.bf_unrestrictedSRT_false",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Extend A1Rich from unary FiniteSpectrum lists to rational dyadic interval spectra."
+}

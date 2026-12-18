@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.Analysis.ModularTheory.FourierLocalization",
+  "fingerprints": {
+    "decl_sig_sha256": "4183ce6155eb430f5b702e552b8cac00b0d80e4361cf70d2c7aa7c47cd114166",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Analysis/ModularRecovery/FourierLocalization.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Bounds polar-cutoff vector errors via fourth moments and constructs Schwartz-bump modular Fourier filters with width-independent L1.",
+    "formal_envelope": "Proves polarCutoff vector bounds for positive K and builds ContDiffBump modular bandFilter operators.",
+    "proof_engine": "Links spectral calculus to integrated modular unitaries via compact-support Fubini pairing."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified Apache-2.0 pure-kernel formalization with zero sorrys and zero custom axioms over Mathlib Hilbert."
+  },
+  "literature": {
+    "bib_keys": [
+      "Takesaki1970",
+      "RieffelVanDaele1977",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Takesaki1970",
+        "ref": "Sec. 10",
+        "role": "Smearing modular automorphisms against Schwartz test functions to localize modular spectrum."
+      },
+      "direct_formalized_source": {
+        "bib_key": "RieffelVanDaele1977",
+        "ref": "Sec. 4",
+        "role": "Fourier localization of modular spectral support inside M."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Constructs explicit ContDiffBump Schwartz multipliers whose rescaled Fourier kernels preserve a bandwidth-independent L1 norm.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Uses Mathlib4 ContDiffBump and SchwartzMap.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "No Schwartz-bump modular spectral localization.",
+      "isabelle_afp": "Smooth bump functions exist; von.",
+      "other_lean": "Bridges FourthMoments to narrow-band modular."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Valid for positive truncation cutoffs K > 0, L1 kernels k.",
+      "where_idealization_breaks": [
+        "Sharp discontinuous spectral projections whose Fourier kernels fail L1 integrability."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Integrating a bounded operator along its modular automorphism orbit against a smooth Schwartz kernel isolates.",
+    "paper_vs_kernel_trap": "Sharp frequency indicators have non-integrable Fourier tails, so Lean lifts ContDiffBump into SchwartzMap to secure an integrable.",
+    "key_equation_ascii": "||S.fourierFilter k hk a|| <= (integral_t ||k t||) * ||a||; S.fourierFilter k hk a S.",
+    "glossary_anchors": [
+      "mathlib4",
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "L1 integrability of kernel k in fourierFilter",
+      "formal_binder": "(hk : Integrable k)",
+      "what_breaks_if_dropped": "Without Integrable k, strongIntegral cannot integrate the bounded modular orbit or commute.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.2,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "polarCutoff_vector_error_sq",
+    "informal_claim": "For positive K, squared vector error of polarCutoff z K on xi is bounded.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Using a width-dependent L1 bound on bandFilter would blow up operator norms.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Apply narrow-band representatives to Arveson spectral subspaces and Connes invariant S spectrum."
+}

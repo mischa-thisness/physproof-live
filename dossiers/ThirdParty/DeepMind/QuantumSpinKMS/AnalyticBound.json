@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.QuantumSpinKMS.AnalyticBound",
+  "fingerprints": {
+    "decl_sig_sha256": "d9a2f5b53b82dcaa95359ce9da0fb9470122c64432ca170a25b54e639edf6e58",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2025",
+      "commit": "dbf4993261a477ad5c76c1189d1617b5ef27e5e4",
+      "source_path": "arXiv:2508.15907 (Adhikari et al.) (see PhysProof/ThirdParty/DeepMind/QuantumSpinKMS/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "This module proves inclusion-exclusion cluster expansions of finite-volume Boltzmann matrix exponentials and temperature-uniform Yarotsky.",
+    "formal_envelope": "Covers finite lattice spin regions with gapped Hermitian site terms, form-bounded finite-range.",
+    "proof_engine": "Finset powerset inclusion-exclusion, Euclidean quadratic-form matrix exponential estimates, and multivariate."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel DeepMind formalization of Adhikari et al."
+  },
+  "literature": {
+    "bib_keys": [
+      "HastingsKoma2006",
+      "Adhikari2025",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "HastingsKoma2006",
+        "ref": "Commun. Math. Phys. 265 (2006)",
+        "role": "Foundational locality and correlation bounds for gapped quantum spin systems"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Adhikari2025",
+        "ref": "arXiv:2508.15907, Sec. 3.2",
+        "role": "Yarotsky-style analyticity and trace-norm bounds for cluster operators"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formalizes Yarotsky semigroup and complex Schwarz lemma bounds on finite-dimensional local matrix.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Extends Mathlib matrix exponentials and.",
+      "physlib_physlean": "Not present in PhysLean",
+      "coq_rocq": "No quantum spin cluster analyticity.",
+      "isabelle_afp": "No quantum lattice Yarotsky cluster.",
+      "other_lean": "Vendored from DeepMind formal-papers over."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-volume finite-range quantum spin lattices with lower-bounded quadratic forms.",
+      "where_idealization_breaks": [
+        "Unbounded bosonic local Hilbert spaces violate finite matrix norm."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Canceling free spectator partition functions isolates local interaction clusters whose normalized traces decay exponentially.",
+    "paper_vs_kernel_trap": "Paper proofs identify subvolume matrix algebras implicitly, whereas Lean requires explicit TauCeti inclusion embeddings.",
+    "key_equation_ascii": "exp(-beta * H_Lambda) = sum_{I subset int_R(Lambda)} T_op(I, Lambda)",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Non-negative inverse temperature",
+      "formal_binder": "(hβ : 0 ≤ β)",
+      "what_breaks_if_dropped": "For negative beta, positive-energy modes amplify exponentially instead of decaying, violating.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.15,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "exp_neg_beta_H_eq_sum_T_op",
+    "informal_claim": "Decomposes the finite-volume thermal Boltzmann matrix exponential into a sum of inclusion-exclusion.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Prevents bypassing subvolume tensor embeddings by enforcing typed region-interior subset.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend polydisk analyticity cluster bounds from finite-range interactions to exponentially."
+}

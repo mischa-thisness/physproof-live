@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.NormedBasePullback",
+  "fingerprints": {
+    "decl_sig_sha256": "7aef08417c55b98c2c733ffc88f52c47101dfda726f5b316263593c8904f5dde",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes pure differential-geometry connection pullbacks and base-path pushforwards along globally smooth maps between real.",
+    "formal_envelope": "Establishes contravariant pullback functoriality, horizontal-curve equivalence along mapped paths, quaternion product-bundle tangent.",
+    "proof_engine": "Applies the Frechet chain rule, manifold tangent-map identities, and explicit."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 mathematical formalization (0 sorry, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "Nakahara2003"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Ch. II, Prop. 6.2",
+        "role": "Pullback of principal connections and preservation of horizontal lifts under bundle morphisms"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Nakahara2003",
+        "ref": "Sec. 9.2 & 10.1",
+        "role": "Induced bundle maps and coordinate Jacobian pullback of gauge connection 1-forms"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formulates connection pullback for open target domains under globally smooth maps between.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Combines Mathlib fderiv and tangentMap.",
+      "physlib_physlean": "Supplies smooth coordinate/base-map pullback of.",
+      "coq_rocq": "No normed-space principal connection pullback.",
+      "isabelle_afp": "No bundle-morphism connection pullback in.",
+      "other_lean": "First Lean 4 proof of."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Smooth C-infinity maps between real normed spaces pulling back open-domain.",
+      "where_idealization_breaks": [
+        "Piecewise-linear or non-differentiable base maps lacking classical Frechet derivatives"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Smoothly mapping one parameter space into another pulls back a connection one-form by pushing.",
+    "paper_vs_kernel_trap": "Coordinate papers contract Jacobian indices informally, whereas Lean composes continuous linear forms with fderiv.",
+    "key_equation_ascii": "(f^* P).form(x)(v) = P.form(f(x))(Df(x)(v)); Horizontal(f^* P, gamma, g) <-> Horizont",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Smoothness of the base map",
+      "formal_binder": "(hf : ContDiff ℝ ⊤ f)",
+      "what_breaks_if_dropped": "Without smoothness hf, preimage openness of P.domain, smoothness of fderiv.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.35,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.UnitaryBundleLift.OpenBaseConnection.horizontal_pullback_iff",
+    "informal_claim": "A star-algebra curve is horizontal for the pulled-back connection if and only.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "exact",
+      "norm_num"
+    ],
+    "anti_goodhart_lesson": "Identity-only tests miss Jacobian mixing; ShearExample proves a linear shear.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove pullback naturality of the curvature 2-form f^*(F_P) = F_{f^*."
+}

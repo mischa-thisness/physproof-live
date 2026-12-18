@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.GridOrthogonalGapFidelity",
+  "fingerprints": {
+    "decl_sig_sha256": "7c9616c950e133c09d82c9051af268b08d3950a829ceb198c6e2fee95e16c49c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves quantitative infidelity and scalar-rescaled squared-distance lower bounds separating a gapped finite-grid eigenstate from any orthogonal.",
+    "formal_envelope": "For Hermitian finite-grid operators with positive gap parameter and bounded opNorm, bounds state infidelity.",
+    "proof_engine": "Combines Bessel two-state overlap bounds, Rayleigh energy-excess estimates, and nonlinear real arithmetic."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel spectral fidelity bound (0 sorry, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "BarnumKnill2002",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BarnumKnill2002",
+        "ref": "Sec. II",
+        "role": "Quantum state fidelity and subspace overlap bounds"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "GridOrthogonalGapFidelity",
+        "role": "Phase-invariant infidelity and projective squared-distance bounds from orthogonal equal-energy partners"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Derives an explicit non-asymptotic infidelity lower bound from Hermitian operator norm, positive spectral gap.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Inner-product projection identities without spectral-gap.",
+      "physlib_physlean": "Absent",
+      "coq_rocq": "Absent",
+      "isabelle_afp": "Absent",
+      "other_lean": "Absent"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Bounded Hermitian operators on finite-dimensional grid Hilbert spaces with positive spectral gap.",
+      "where_idealization_breaks": [
+        "Thermodynamic limits where total Hamiltonian opNorm diverges extensively with system volume"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Two mutually orthogonal normalized states with equal energy expectation cannot achieve arbitrarily high overlap.",
+    "paper_vs_kernel_trap": "Raw vector distance depends on global phase, whereas the kernel bounds phase-invariant infidelity and squared distance.",
+    "key_equation_ascii": "1 - |<Psi, Omega>|^2 >= Delta / (Delta + 2 ||H||)",
+    "glossary_anchors": [
+      "linarith",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Orthogonality of equal-energy partner state",
+      "formal_binder": "(horth : inner ℂ Ω Ξ = 0)",
+      "what_breaks_if_dropped": "Without orthogonality, Omega and Xi can both coincide with the exact eigenstate Psi.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.1,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "infidelity_lower_bound_of_orthogonal_equal_energy",
+    "informal_claim": "A normalized gapped Hermitian eigenstate has strictly positive infidelity against any normalized grid state.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "nlinarith",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Certify state separation via phase-invariant infidelity and scalar-multiplied norm distance rather.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Replace global Hamiltonian opNorm dependence with local interaction-term bounds independent of total."
+}

@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.Convention",
+  "fingerprints": {
+    "decl_sig_sha256": "1d70709e1da82805d84bddc4cfa318bdc11f66a6d9e15a692cf39665efa1f172",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines Fin 4 Minkowski indices, mostly-plus metric (-1,1,1,1), Lorentz inner form, mulVec index maps, and leviCivita4 as pure.",
+    "formal_envelope": "Real 4x4 diagonal minkowskiMetric proving symmetry, signature, and eta * eta = 1, plus definitions.",
+    "proof_engine": "Direct Fin 4 coordinate extensionality and matrix simplification via ext and simp."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "CC0-1.0 elementary Mathlib Matrix.diagonal convention wrapper (not novel over PhysLean Lorentz.RealVector); zero sorrys, no leviCivita4."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "PhysProof2026",
+      "PhysLean2024"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Ch. I",
+        "role": "Tensor index and multilinear form conventions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.Convention",
+        "role": "Corpus-wide Fin 4 mostly-plus Minkowski metric conventions"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Fixes concrete Fin 4 -> R vectors and a top-level diagonal matrix over R rather.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Data.Matrix.Basic",
+      "physlib_physlean": "Lorentz.RealVector",
+      "coq_rocq": "none",
+      "isabelle_afp": "Minkowski",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Global inertial Cartesian charts on flat 4D Minkowski space.",
+      "where_idealization_breaks": [
+        "Curved general-relativistic spacetimes"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Sets a flat 4D Cartesian coordinate sign convention on R^4, assigning weight -1 to index 0 (time).",
+    "paper_vs_kernel_trap": "Paper notation separates upper and lower indices, whereas raiseIndex and lowerIndex here share type (Fin 4 -> R) ->.",
+    "key_equation_ascii": "eta = diag(-1, 1, 1, 1), eta * eta = 1",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unit-magnitude diagonal metric",
+      "formal_binder": "minkowskiMetric : Matrix (Fin 4) (Fin 4) ℝ",
+      "what_breaks_if_dropped": "minkowskiMetric_sq_eq_one takes no hypothesis binders; changing the diagonal of minkowskiMetric away from +/-1 falsifies minkowskiMetric.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.minkowskiMetric_sq_eq_one",
+      "witness_module": "PhysProof.Foundations.Convention"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.minkowskiMetric_sq_eq_one",
+    "informal_claim": "Multiplying the 4x4 diagonal Minkowski metric matrix diag(-1,1,1,1) by itself yields the 4x4 identity matrix.",
+    "key_tactic_idioms": [
+      "ext",
+      "simp",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Prove metric involutivity and signature from concrete matrix definitions rather than axiomatizing tensor rules.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove full S4 antisymmetry and determinant contraction identities for leviCivita4."
+}

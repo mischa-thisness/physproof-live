@@ -1,0 +1,190 @@
+{
+  "module": "PhysProof.QuantumInfo.HermitianMat",
+  "fingerprints": {
+    "decl_sig_sha256": "5d7cbfe35b2054c68cc1df8066025c2323c1312283d4493c703fde6f1c322bf5",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "3008bd45162002e316666fb32ecb738e789f6ee7c1a7558e267c6b8ce54d759a"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "HermitianMat develops finite-dimensional Hermitian matrices.",
+    "formal_envelope": "HermitianMat wraps finite Fintype Hermitian matrices.",
+    "proof_engine": "Unitary eigenvector diagonalization, Fintype product."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "This pure-kernel formalization introduces zero sorry."
+  },
+  "literature": {
+    "bib_keys": [
+      "NielsenChuang2010",
+      "Mathlib4",
+      "Chen2019"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "NielsenChuang2010",
+        "ref": "Ch. 2.1-2.4, Hermitian",
+        "role": "Foundational finite-dimensional quantum operator."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Mathlib4",
+        "ref": "Mathlib.LinearAlgebra.Matrix.Spectrum & PosDef",
+        "role": "Underlying finite-dimensional Hermitian eigenvector basis wrapped into HermitianMat CFC"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "HermitianMat wraps Matrix.IsHermitian.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Wraps Mathlib4 Matrix.IsHermitian with real.",
+      "physlib_physlean": "Broader finite-matrix spectral and partial-trace.",
+      "coq_rocq": "Parallels MathComp-Analysis Hermitian spectral and.",
+      "isabelle_afp": "Comparable to AFP finite Hermitian.",
+      "other_lean": "Core matrix engine supporting all."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Real Hilbert-Schmidt Born-rule fragment fidelity.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDRepeatedWitnessBridge",
+        "validation_theorem": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w7_heterogeneous_and_boundary_forty_trial_matches_derived",
+        "theory_decl": "HermitianMat.instInnerProductSpaceRealComplex",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDReadoutBridge",
+        "validation_theorem": "PhysProof.Validation.QDReadoutBridge.qd_ro_w18_interval_biased_retention_band_and_center_matches_derived",
+        "theory_decl": "HermitianMat.instInnerProductSpaceRealComplex",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDRepeatedWitnessBridge",
+        "validation_theorem": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w4_high_power_witness_and_center_forty_trial_matches_derived",
+        "theory_decl": "HermitianMat.instInnerProductSpaceRealComplex",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDAttemptedTrialsBridge",
+        "validation_theorem": "PhysProof.Validation.QDAttemptedTrialsBridge.qd_att_w30_center_fair_raw_outcomes_and_conservation_matches_derived",
+        "theory_decl": "HermitianMat.instInnerProductSpaceRealComplex",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDRepeatedWitnessBridge",
+        "validation_theorem": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w18_flipped_target_all_trials_zero_and_center_single_step_matches_derived",
+        "theory_decl": "HermitianMat.instInnerProductSpaceRealComplex",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDAttemptedTrialsBridge",
+        "validation_theorem": "PhysProof.Validation.QDAttemptedTrialsBridge.qd_att_w7_interval_fair_retention_and_boundary_matches_derived",
+        "theory_decl": "HermitianMat.instInnerProductSpaceRealComplex",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "Photonic quantum Darwinism branching state, setting θ→B",
+        "bib_key": "Chen2019",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032",
+        "year": 2019,
+        "method_apparatus": "Chen et al., Science Bulletin 64, 580-585 (2019)",
+        "measured_value": "703/1000",
+        "error_budget": {
+          "stat_1sigma": "combined_only (1/250)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional discrete-mode polarization.",
+      "where_idealization_breaks": [
+        "Unbounded continuous-variable operators require."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Quantum observables and density matrices are Hermitian operators, guaranteeing real Formalized and typechecked directly inside the Lean 4 kernel without.",
+    "paper_vs_kernel_trap": "Informal proofs treat Hermitian product traces as real and partial traces as positive Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "<<A, B>>_R = Re(Tr(A * B)),   Tr(Tr_A(M)) = Tr(M)",
+    "glossary_anchors": [
+      "quantum-darwinism"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonempty traced-out index type",
+      "formal_binder": "[Nonempty b]",
+      "what_breaks_if_dropped": "When b is empty and a is nonempty, M.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.3,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless real Hilbert-Schmidt trace",
+    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h =",
+    "characteristic_lab_scale": "780-810 nm multi-photon polarization",
+    "breakdown_scale": "Accidental coincidence dark-count fractions",
+    "falsification_protocol": {
+      "observable_inequality": "|<<P_target, Tr_env(rho)>> - F_meas| <= 2 *",
+      "apparatus_class": "Multi-photon polarization branching",
+      "refuting_outcome": "Calibrated coincidence fidelity outside [0, 1]",
+      "executable_check_ref": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w7_heterogeneous_and_boundary_forty_trial_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "HermitianMat.cfc_conj_unitary",
+    "informal_claim": "Continuous functional calculus on a finite-dimensional.",
+    "key_tactic_idioms": [
+      "have",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Defining functional calculus via fragile eigenvalue.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add Frechet matrix-function derivatives of log."
+}

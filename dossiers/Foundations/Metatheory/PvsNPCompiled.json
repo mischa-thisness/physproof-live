@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Foundations.Metatheory.PvsNPCompiled",
+  "fingerprints": {
+    "decl_sig_sha256": "7b2a85efc14b424a0ffb5df4421a3d930624199b2ea05b6e8d245a0d922729a9",
+    "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
+    "empirical_links_sha256": "3248c26b63cc2892cd2d85428e5f92dc172ef53f73e49e957e75aff051fdc34c"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Compiles a 24-claim complexity ledger across seven PvsNPVerdict.",
+    "formal_envelope": "Audits 24 PvsNPClaim tags; re-exports TM2 P subseteq NP, InP.",
+    "proof_engine": "Combines finite decidable ledger audits via decide."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": true,
+    "permanent_e3_ceiling": true,
+    "adversarial_guards": [],
+    "audit_notes": "15 pure-kernel theorems plus 3 intentional."
+  },
+  "literature": {
+    "bib_keys": [
+      "Rado1962",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Rado1962",
+        "ref": "Uncomputable growth vs",
+        "role": "Origin of the unbounded verification-versus-search."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "The Polynomial Haystack, Compiled register-sort module",
+        "role": "Defines PvsNPClaim, PvsNPVerdict, classifyPvsNPClaim, and unified complexity-haystack theorems."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Unifies TM2 P subseteq NP, partrec asymmetry, random.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "Builds directly on Mathlib4 Computability.TMComputable.",
+      "physlib_physlean": "No Turing-machine complexity classes or.",
+      "coq_rocq": "Forster-Kunze-Smolka formalize Cook-Levin over L/TM.",
+      "isabelle_afp": "AFP contains Cook-Levin and AKL.",
+      "other_lean": "Complements standalone Lean complexity repos."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "E0 formal complexity register-sort combining Mathlib.",
+      "where_idealization_breaks": [
+        "First-moment upper bound 2^n (7/8)^m ~ 5.197n."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B3",
+    "status": "verified",
+    "target_layer": "silicon",
+    "target_symbol": "PhysProofSoC.LandauerTile",
+    "rationale": "Verified proof-to-silicon chain into PhysProofSoC.LandauerTile recorded in SiliconScopeLedger / soc.json.",
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Maps the exponential 2^n certificate haystack against polynomial verification and the ~10^120 Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "classifyPvsNPClaim is a pure enum table (.closureProperties is .outOfScope despite Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "InP(L) -> InNP(L) /\\ satProb(n, m) <= 2^n * (7/8)",
+    "glossary_anchors": [
+      "computability-bb-ck"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Non-empty boolean variable alphabet in random",
+      "formal_binder": "hn : 0 < n (variable count positivity in firs",
+      "what_breaks_if_dropped": "For n <= 398, 2^n <= 2^398 < 10^120.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.55,
+    "information_weight": 0.25,
+    "unification_role": "triadic_nexus",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Metatheory.PvsNPCompiled.PvsNPClaim",
+    "informal_claim": "Classifies 24 P-vs-NP claims across 7 epistemic buckets.",
+    "key_tactic_idioms": [
+      "decide",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Bundling open conjectures alongside proved lemmas.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize the Cook-Levin TM2-to-3SAT tableau."
+}

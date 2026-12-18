@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.Complexity.CookLevin.SerializedTableau",
+  "fingerprints": {
+    "decl_sig_sha256": "582c97d2d23ca2f489c967a1013733c82642276847269d6770f1f477d23450f3",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure computational complexity formalization without physical dynamics compiling an NPVerifier computation into a polynomial-size.",
+    "formal_envelope": "Proves natural-indexed CNF satisfiability iff verifier acceptance (formula_satisfiable_iff), lossless CNF bit decoding.",
+    "proof_engine": "Chains finite equivalences, indexed LocalCSP expansion, and CNFSerialization via simp."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical Cook-Levin CNF serialization proof with zero sorrys, zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Cook1971",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Cook1971",
+        "ref": "Thm. 1",
+        "role": "Computation tableau to CNF satisfiability mapping"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CookLevin.SerializedTableau",
+        "role": "Indexed LocalCSP expansion and Boolean CNF serialization"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces implicit textbook variable numbering and formula encoding with explicit Fin index.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides missing CNF tableau serialization.",
+      "physlib_physlean": "No Boolean satisfiability or tableau.",
+      "coq_rocq": "Parallels Coq Undecidability Library TM-to-SAT.",
+      "isabelle_afp": "Parallels Isabelle AFP Cook_Levin CNF.",
+      "other_lean": "Bridges abstract LocalCSP satisfiability to."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact Boolean CNF compilation and unary-indexed literal serialization for bounded.",
+      "where_idealization_breaks": [
+        "Unary variable indices incur quadratic bit overhead compared."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Think of a bounded computation grid where each spacetime cell is encoded into one-hot.",
+    "paper_vs_kernel_trap": "Pure discrete complexity mathematics without physical dynamics; whereas textbook Cook-Levin proofs treat CNF variable numbering.",
+    "key_equation_ascii": "(formula V input).Satisfiable <-> V.Accepts input",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Bundled finite-alphabet polynomial-time NP verifier",
+      "formal_binder": "(V : NPVerifier)",
+      "what_breaks_if_dropped": "Without the finite nonempty alphabet instances and polynomial witnessBound and computation.time.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.7,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CookLevin.SerializedTableau.formula_satisfiable_iff",
+    "informal_claim": "For any bundled NPVerifier V and Boolean input list, the natural-indexed CNF.",
+    "key_tactic_idioms": [
+      "simp",
+      "exact",
+      "rw",
+      "cases"
+    ],
+    "anti_goodhart_lesson": "Coupling formula_satisfiable_iff with decode_bits prevents trivializing serialization into a non-injective.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive explicit clause-width and clause-count bounds when lowering serialized CNF."
+}

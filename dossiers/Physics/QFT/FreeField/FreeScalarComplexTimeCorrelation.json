@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FreeScalarComplexTimeCorrelation",
+  "fingerprints": {
+    "decl_sig_sha256": "3619aaf1ecd8de56157cd062f63753b6b54a576456bda213d9ee9b308feaaa8d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs upper-half-plane holomorphic complex-time two-point correlations with mass-gap exponential decay for the massive free scalar field.",
+    "formal_envelope": "For positive mass, proves open half-plane analyticity, closed half-plane continuity, real-time boundary limits.",
+    "proof_engine": "Differentiates bounded Borel spectral integrals of exp(i z E) above the mass."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel proof with zero sorrys and zero custom axioms, covering connected single-time two-point."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSchrader1973",
+      "Haag1996"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSchrader1973",
+        "ref": "Sec. 3",
+        "role": "Laplace-Fourier continuation of real-time correlations into imaginary time"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. II.2.2",
+        "role": "Upper-half-plane holomorphic time continuation from positive energy spectrum"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Integrates thresholded exponential symbols against the massive Fock energy PVM for two-point correlations, unlike.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has parametric integral derivatives; lacks.",
+      "physlib_physlean": "Does not formalize spectral PVM.",
+      "coq_rocq": "None known.",
+      "isabelle_afp": "None known.",
+      "other_lean": "None known."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Upper-half-plane complex-time two-point correlations of the free massive scalar vacuum state",
+      "where_idealization_breaks": [
+        "Lower-half-plane Im z < 0 where high-energy modes grow exponentially"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Subtracting the vacuum removes zero energy, leaving excitations above the particle mass threshold that decay exponentially.",
+    "paper_vs_kernel_trap": "Papers differentiate spectral integrals at real time directly, whereas Lean requires uniform derivative bounds on positive imaginary-time.",
+    "key_equation_ascii": "Im(z) >= 0 ==> |correlation(u, v, z)| <= exp(-2*pi*m * Im(z)) * ||centered u|| * ||ce",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive imaginary-time margin Im z >= a > 0",
+      "formal_binder": "(ha : 0 < a)",
+      "what_breaks_if_dropped": "Without positive strip margin a, the energy factor grows unboundedly at real time.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.1,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FreeScalarComplexTimeCorrelation.norm_correlation_le",
+    "informal_claim": "For nonnegative Im z, massive connected correlation norms are bounded by exp(-2 pi m.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Bounding derivativeSymbol uniformly by 1 / a on Im z >=.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend upper-half-plane spectral continuation to finite-temperature periodic KMS strips."
+}

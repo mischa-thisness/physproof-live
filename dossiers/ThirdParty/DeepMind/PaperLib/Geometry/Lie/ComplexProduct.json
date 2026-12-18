@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lie.ComplexProduct",
+  "fingerprints": {
+    "decl_sig_sha256": "ea2eccc22f53cf746e5e693c1f9b816efe4d66b54694056eb0d6d658aa173325",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure linear and Lie algebra module formalizing Nijenhuis torsion, complex, para-complex, pseudo-Riemannian, and symplectic.",
+    "formal_envelope": "Defines Nijenhuis torsion, complex-product endomorphisms, Koszul Levi-Civita predicates, and symplectic Chu products.",
+    "proof_engine": "Uses coordinate-free bilinear map combinators, eigenspace linear equivalences, and left-symmetric."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Vendored Apache-2.0 DeepMind PaperLib module formalizing Nijenhuis torsion and symplectic Chu Lie."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Vol. II, Ch. IX",
+        "role": "Nijenhuis torsion tensor and complex integrability"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Geometry.Lie.ComplexProduct",
+        "role": "Lean 4 Nijenhuis torsion, complex-product, and symplectic Chu Lie algebras"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Works coordinate-freely over arbitrary commutative rings rather than real manifolds, isolating field.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Adds Nijenhuis torsion, complex/para-complex structures.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "Lacks coordinate-free Nijenhuis torsion, para-complex.",
+      "isabelle_afp": "Lacks complex-product and symplectic left-symmetric.",
+      "other_lean": "Vendored DeepMind PaperLib in Lean."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for modules and bilinear brackets over commutative rings.",
+      "where_idealization_breaks": [
+        "Left-invariant homogeneous geometries miss spatially varying curvature and non-homogeneous."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Left-invariant complex, para-complex, flat pseudo-Riemannian, and symplectic geometries on Lie groups reduce purely Formalized and typechecked directly inside.",
+    "paper_vs_kernel_trap": "Papers implicitly invert two and compare dimensions, whereas the kernel uses two-scaled Koszul relations.",
+    "key_equation_ascii": "N_A(u,v) = [Au,Av] - A[Au,v] - A[u,Av] + A^2[u,v]; IsComplex(J) <-> J^2 = -I and N_J ",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4",
+      "elaboration"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Vanishing Nijenhuis torsion",
+      "formal_binder": "(nijenhuisTorsion bracket J = 0)",
+      "what_breaks_if_dropped": "Without vanishing Nijenhuis torsion, an endomorphism squaring to negative identity remains.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.35,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "LinearMap.IsChuProduct.isLeftSymmetric",
+    "informal_claim": "Every symplectic Chu product determined by a nondegenerate closed alternating form.",
+    "key_tactic_idioms": [
+      "simp",
+      "have",
+      "ext",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Defines Nijenhuis torsion and Chu products over arbitrary bilinear brackets.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect symplectic complex-product Lie structures to Jacobson invertible-derivation nilpotency theorems."
+}

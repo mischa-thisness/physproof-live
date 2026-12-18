@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.Quantum.FiniteMetrologyEstimator",
+  "fingerprints": {
+    "decl_sig_sha256": "788b7ae72ae1b555860f84e72e17560c359ff482bdd9b3f7150ea4ee1ace4ae6",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes a finite-sample calibrated linear phase estimator on binary click sequences, proving.",
+    "formal_envelope": "Covers n-shot Bernoulli samples, locally calibrated affine count estimators.",
+    "proof_engine": "Discharges finite-sample expectation identities using rw, ring."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel discrete statistical estimator model verified via assert_pure_kernel with zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Okamoto2008",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Okamoto2008",
+        "ref": "New J. Phys. 10, 073033 (2008)",
+        "role": "Analyzes N-photon interferometric phase sensitivity from finite-count fringes and multi-fold aliasing"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof Quantum.FiniteMetrologyEstimator",
+        "role": "Formalizes linearEstimator, exact finite-n MSE, reference Fisher saturation, and aliasing risk bounds"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces informal differential error-propagation formulas with an explicit finite-n sequence.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has general variance lemmas; lacks.",
+      "physlib_physlean": "No finite-sample interferometric phase-estimator MSE.",
+      "coq_rocq": "Discrete probability libraries exist; lacks.",
+      "isabelle_afp": "Asymptotic statistics fragments exist; no.",
+      "other_lean": "Pairs MetrologyDetectionChannel with an explicit."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Independent n-shot binary detection near a non-extremal interferometric.",
+      "where_idealization_breaks": [
+        "Near fringe peaks where slope0 -> 0."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "An interferometer estimates phase by counting binary detector clicks over n shots Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Metrology papers quote differential error propagation abstractly, whereas the Lean kernel evaluates exact Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "MSE(theta) = p*(1-p)/(n*slope0^2) + (ref + (p-q0)/slope0 - theta)^2",
+    "glossary_anchors": [
+      "hong-ou-mandel",
+      "gate0-anti-goodhart",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonzero local fringe calibration slope",
+      "formal_binder": "(hs : slope0 ≠ 0)",
+      "what_breaks_if_dropped": "When slope0 = 0, Lean division by zero collapses.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.FiniteMetrologyEstimator.zero_slope_control",
+      "witness_module": "PhysProof.Physics.Quantum.FiniteMetrologyEstimator"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.2,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FiniteMetrologyEstimator.reference_mse_information",
+    "informal_claim": "At the calibrated reference point, the n-shot linear estimator mean.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "ring",
+      "norm_num"
+    ],
+    "anti_goodhart_lesson": "Pair local Fisher-information saturation at the reference point.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compose linearEstimator with N-photon NOON-state detection fringes."
+}

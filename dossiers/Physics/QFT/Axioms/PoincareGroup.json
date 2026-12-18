@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QFT.Axioms.PoincareGroup",
+  "fingerprints": {
+    "decl_sig_sha256": "8a6da542baf33604195e6e7d84dfd62b1317507f0498966b9f729b7577bd6aef",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes real Minkowski space, restricted Lorentz and Poincare groups, the SL(2,C) cover map.",
+    "formal_envelope": "Proves discrete matrix Group instances, algebraic PoincareCover representations, and Jost path continuity.",
+    "proof_engine": "Explicit four-by-four and two-by-two matrix algebra, determinant identities, and polynomial."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified pure kernel matrix group and complex path proofs with zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "PhysLean2024"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Chapter I, Section 1.2.1",
+        "role": "Poincare symmetry and restricted Lorentz group foundations in QFT"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Haag1996",
+        "ref": "Chapter I, Section 1.2.2",
+        "role": "Hermitian 2x2 Pauli matrix realization of Minkowski vectors and SL(2,C) double cover"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formalizes discrete matrix groups and algebraic PoincareRep unitarity while omitting SL(2,C) double-cover.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Builds on Mathlib Matrix and.",
+      "physlib_physlean": "PhysLean formalizes Lorentz group and.",
+      "coq_rocq": "Partial 4x4 matrix formalizations exist.",
+      "isabelle_afp": "Minkowski spacetime intervals formalized in.",
+      "other_lean": "Complements HepLean/PhysLean Lorentz modules with."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Special-relativistic flat four-dimensional Minkowski spacetime kinematics and spinor transformations.",
+      "where_idealization_breaks": [
+        "Curved general-relativistic manifolds requiring local frame bundles"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Relativistic quantum symmetry combines spacetime translations with proper orthochronous Lorentz transformations lifted to SL(2,C).",
+    "paper_vs_kernel_trap": "Proving orthochronous product closure in Lean requires inverting the metric relation for row-zero norms.",
+    "key_equation_ascii": "(Lambda^T * eta * Lambda = eta, det Lambda = 1, Lambda_00 > 0) => (Lambda_1 * Lambda_",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unit determinant condition for proper Lorentz transform",
+      "formal_binder": "(hd : Λ.det = 1)",
+      "what_breaks_if_dropped": "Dropping unit determinant admits improper spatial parity reflections and removes.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "RestrictedLorentzGroup.mul_val",
+    "informal_claim": "Projecting a product in the restricted Lorentz group subtype to real matrices.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "rw",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Subgroup closure of orthochronous Lorentz matrices cannot be assumed definitionally.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove strong continuity properties and Wigner mass-spin Casimir invariants."
+}

@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.SecondOrderTransport",
+  "fingerprints": {
+    "decl_sig_sha256": "02bafe846f5a79f591290801a3b38c22be25e6b4f0b475b0b7c5e6855c81bc0b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves cubic second-order Dyson remainder bounds, star-adjoint reversal, and noncommutative ring identities for one-dimensional.",
+    "formal_envelope": "For globally continuous norm-bounded Banach star-algebra curves solving g' = -A g.",
+    "proof_engine": "Iterated interval Bochner calculus, skew-adjoint star algebra, and compact-window continuity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Kernel-pure via AssertPureKernel with zero sorrys or custom axioms; pure Banach-algebra ODE."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Vol. I, Ch. II, §3–§8",
+        "role": "Parallel-transport ODE expansion along curves"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "road-002 U6b-i",
+        "role": "Two-step Dyson Bochner expansion, cubic transport bound, and star reversal"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces smooth manifold principal-bundle geometry with one-dimensional Banach star-algebra ODE curves assuming.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Builds two-step Picard/Dyson Bochner integral.",
+      "physlib_physlean": "PhysLean omits Bochner-integral Dyson series.",
+      "coq_rocq": "Coq analysis libraries lack Banach.",
+      "isabelle_afp": "Isabelle ODE libraries cover Picard.",
+      "other_lean": "First Lean 4 formalization of."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Continuous norm-bounded Banach star-algebra curves solving g' = -A*g.",
+      "where_idealization_breaks": [
+        "Rough stochastic gauge potentials requiring Itô/Stratonovich or regularity-structure renormalization."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models the second-order path-ordered integral along a single gauge-link parameter so non-commuting commutator terms.",
+    "paper_vs_kernel_trap": "Paper arguments assume global uniform continuity and commute integrals, whereas Lean restricts perturbation bounds.",
+    "key_equation_ascii": "||g(T) - (1 - int_0^T A + int_0^T A(t)(int_0^t A(u)du)dt)|| <= (C*T)^3 / 2",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Skew-adjoint generator condition",
+      "formal_binder": "(hanti : ∀ t, star (A t) = -A t)",
+      "what_breaks_if_dropped": "Without skew-adjointness, the two sign flips in star_dysonSecond fail to cancel.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.3,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "dysonSecond",
+    "informal_claim": "Defines the second-order iterated interval Bochner integral dysonSecond in a complete real.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "ring",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Includes sinShift_no_global_modulus to refute false global uniform-continuity shortcuts and force.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Combine dysonSecond and dysonPair bounds with CornerTaylor estimates to extract."
+}

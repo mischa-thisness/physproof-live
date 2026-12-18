@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.HKClustering.FredenhagenBounded",
+  "fingerprints": {
+    "decl_sig_sha256": "0a1331c5286adfc3564def1ece1ebedc5644533d477d76e3a321ad6f28a96796",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves an anti-vacuity no-go theorem showing bounded-above gapped energy spectra force zero.",
+    "formal_envelope": "Applies to any complex Hilbert-space Borel PVM satisfying GappedVacuum E.",
+    "proof_engine": "Shows compact spectral support [m, M] yields entire."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Metatheoretic no-go theorem on bounded-spectrum Borel PVMs proving nontrivial witnesses."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "HastingsKoma2006"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Ch. IX, Compact-spectrum entire transforms",
+        "role": "Paley-Wiener entire analyticity of compactly supported spectral measures"
+      },
+      "direct_formalized_source": {
+        "bib_key": "HastingsKoma2006",
+        "ref": "Sec. 2, Lattice Lieb-Robinson vs exact lightcone",
+        "role": "Clarifies why bounded-spectrum systems cannot satisfy exact open-interval commutation with nonzero correlation"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves compact spectral support on [m, M] upgrades half-plane continuations.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Differentiable ℂ under finite-measure.",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Any complex Hilbert-space Borel PVM with GappedVacuum E.",
+      "where_idealization_breaks": [
+        "Unbounded relativistic QFT Hamiltonians have spectrum [m."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "With finite energy ceiling M, complex-time correlations become entire on C, extending Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Instantiating Fredenhagen clustering on finite matrices or bounded Hamiltonians silently forces zero covariance Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "E((M, inf)) = 0 & CommutesOnCollar(tau > 0) => covariance_Omega(A, B) = 0",
+    "glossary_anchors": [
+      "gate0-anti-goodhart",
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Upper spectral cutoff E((M, infinity)) = 0",
+      "formal_binder": "(hbdd : E.proj (Ioi M) measurableSet_Ioi = OrthogonalPr",
+      "what_breaks_if_dropped": "Without the upper cutoff M, continuations are analytic only.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.FredenhagenBounded.bounded_generator_forces_zero",
+      "witness_module": "PhysProof.Physics.QFT.HKClustering.FredenhagenBounded"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.25,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FredenhagenBounded.bounded_generator_forces_zero",
+    "informal_claim": "If a gapped Borel PVM vanishes above finite energy M.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "rw",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Finite-dimensional witnesses silently trivialize theorems whose premises force.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Cross-link bounded_generator_forces_zero with unbounded free-scalar Fock space witnesses."
+}

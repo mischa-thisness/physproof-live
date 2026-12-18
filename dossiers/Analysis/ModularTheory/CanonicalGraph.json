@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Analysis.ModularTheory.CanonicalGraph",
+  "fingerprints": {
+    "decl_sig_sha256": "a6693c2fed11b237e4b03dd3d8ee382a15153e3345ec26c27598e19d2311ce7a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Analysis/ModularRecovery/CanonicalGraph.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Constructs the closed real-linear Tomita graph and extracts its injective positive complex block A and real-symmetric.",
+    "formal_envelope": "Applies to any complete complex Hilbert space carrying a von Neumann algebra.",
+    "proof_engine": "Real-Hilbert orthogonal projection onto the closed Tomita graph with swap, twist."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 upstream port from OpenAI math proved purely in the Lean kernel with zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Takesaki1970",
+      "RieffelVanDaele1977"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Takesaki1970",
+        "ref": "Ch. 1-3, Tomita Involution",
+        "role": "Closability of the antilinear Tomita star-involution from a cyclic separating vector"
+      },
+      "direct_formalized_source": {
+        "bib_key": "RieffelVanDaele1977",
+        "ref": "Sec. 2",
+        "role": "Real-linear orthogonal projection onto the closed Tomita graph and bounded 2x2 block."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces unbounded antilinear Tomita operator domains with the orthogonal projection onto a closed real.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Has real orthogonal projections on.",
+      "physlib_physlean": "Not formalized",
+      "coq_rocq": "No Tomita-Takesaki closed graph or.",
+      "isabelle_afp": "Closed operator graphs partially studied.",
+      "other_lean": "First Lean 4 formalization of."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact on any complete complex Hilbert space where the reference vector.",
+      "where_idealization_breaks": [
+        "Dropping the separating property allows nonzero vertical pairs (0, y)."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Instead of manipulating an unbounded antilinear involution directly, orthogonal projection onto its closed graph yields bounded.",
+    "paper_vs_kernel_trap": "Because the Tomita graph is only real-linear, Lean restricts scalars for real orthogonal projection before restoring complex.",
+    "key_equation_ascii": "G = closure {(a xi, a^* xi) | a in M}, <b xi, y> = <x, b^* xi>",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Commutant membership in graph duality pairing",
+      "formal_binder": "(hb : b ∈ S.M.commutant)",
+      "what_breaks_if_dropped": "Without commutant membership, b need not commute with algebra elements in M, breaking.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.2,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.ModularTheory.BoundedRecovery.CyclicSeparatingData.graph_isClosed",
+    "informal_claim": "For any cyclic separating von Neumann data, the canonical real-linear Tomita graph.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Proving both horizontal and vertical slice triviality prevents degenerate closed subspaces.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect the bounded graph block operators directly to algebraic Reeh-Schlieder vacuum cyclic-separating."
+}

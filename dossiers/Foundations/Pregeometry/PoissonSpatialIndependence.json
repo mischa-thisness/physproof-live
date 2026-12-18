@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.PoissonSpatialIndependence",
+  "fingerprints": {
+    "decl_sig_sha256": "f770150d1cbf8a2a80dd665eca51db146a46fbbd389471367b6584d9ec49dfc6",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Establishes statistical independence and product-Poisson joint law of point counts in two disjoint measurable regions.",
+    "formal_envelope": "Pure-kernel bivariate charFunDual proof for finite rate r : NNReal, [IsProbabilityMeasure mu], and disjoint.",
+    "proof_engine": "Bivariate charFunDual evaluation, complex exponential series, and measure injectivity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "100% pure kernel (0 custom axioms, 0 sorry)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Surya2019",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Surya2019",
+        "ref": "Sec. 3",
+        "role": "Disjoint-region statistical independence of Poisson sprinklings"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Pregeometry.PoissonSpatialIndependence",
+        "role": "Bivariate charFunDual factorization for disjoint regional Poisson counts"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves two-region Poisson count independence on a probability space [IsProbabilityMeasure mu] with finite rate.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Bridges Mathlib4 charFunDual on R.",
+      "physlib_physlean": "None",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pairs of disjoint measurable subsets A, B under finite-intensity spatial Poisson law.",
+      "where_idealization_breaks": [
+        "Conditioning on fixed sample size N = n destroys independence due."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Fixed-size sampling negatively correlates counts in two disjoint regions, but averaging fixed-size powers over a Poisson(r).",
+    "paper_vs_kernel_trap": "Textbook Poisson-thinning proofs reindex discrete PMF double sums; the kernel instead averages fixed-size bivariate charFunDual powers.",
+    "key_equation_ascii": "charFunDual(countIn A, countIn B) = charFun(Poisson(r*mu A)) * charFun(Poisson(r*mu B",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Disjointness of regions A and B",
+      "formal_binder": "(hAB : Disjoint A B)",
+      "what_breaks_if_dropped": "When Disjoint A B is dropped (for example A = B with r.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.2,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.PoissonSpatial.countIn_indepFun_of_disjoint",
+    "informal_claim": "For any two disjoint measurable sets A and B in a probability space (X.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Verify non-trivial concrete realizations like fairBoolean_both_one_pos alongside abstract IndepFun proofs to guarantee.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "charFunDual_real_eq_charFun",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Generalize bivariate StrongDual (R x R) factorization to arbitrary finite product spaces."
+}

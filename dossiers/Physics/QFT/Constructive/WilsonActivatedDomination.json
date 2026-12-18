@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonActivatedDomination",
+  "fingerprints": {
+    "decl_sig_sha256": "0232684cfa85f1369eaf53613113747e6755ec9a85568d3190f4997f145c4760",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves prescribed-plaquette cylinder and marginal probability upper bounds for the finite-lattice activated Wilson joint measure.",
+    "formal_envelope": "Covers finite edge types E, finite plaquette families P, measurable link events S.",
+    "proof_engine": "Pointwise activity inequalities, Finset powerset complement sums, and density integration."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verifies pure-kernel prescribed cylinder and marginal bounds on activatedJoint for nonnegative beta, plus zero-coupling."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2-3",
+        "role": "Plaquette Boltzmann factor decomposition at strong coupling"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Constructive Wilson U4",
+        "role": "Single-copy prescribed-plaquette activation domination"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Bounds correlated plaquette-subset activation probabilities conditionally on measurable link events and fixed outside marks.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Pairs Finset.powerset algebra with Measure.withDensity.",
+      "physlib_physlean": "No constructive Boltzmann domination bounds.",
+      "coq_rocq": "No random-cluster domination for matrix.",
+      "isabelle_afp": "No lattice gauge Fortuin-Kasteleyn bounds.",
+      "other_lean": "Template lifted to two copies."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite link/plaquette hypergraphs with U(N) or SU(N) matrices and nonnegative coupling beta.",
+      "where_idealization_breaks": [
+        "As beta grows large, activationBound approaches 1 and loses path-entropy control"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Decomposing each plaquette Boltzmann weight into baseline plus excess caps each conditional activation ratio uniformly.",
+    "paper_vs_kernel_trap": "Adjacent plaquettes share links, so the kernel proves Finset.powerset complement bijections pointwise in U before integrating.",
+    "key_equation_ascii": "activity beta s <= activationBound beta * (1 + activity beta s), activationBound beta",
+    "glossary_anchors": [
+      "mathlib4",
+      "linarith"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonnegative inverse coupling",
+      "formal_binder": "(hβ : 0 ≤ β)",
+      "what_breaks_if_dropped": "For negative beta, activationBound beta becomes negative, collapsing ENNReal.ofReal to zero and breaking.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.125,
+    "information_weight": 0.375,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "activatedJoint_prescribed_outside",
+    "informal_claim": "For nonnegative beta and measurable S, activating R subset P given outside B scales.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Prove explicit Finset powerset bijections (A \\\\ R = B <->.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend plaquette activity domination to character-expanded or Villain gauge actions."
+}

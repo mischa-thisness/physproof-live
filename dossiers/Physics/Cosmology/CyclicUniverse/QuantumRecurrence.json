@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.Cosmology.CyclicUniverse.QuantumRecurrence",
+  "fingerprints": {
+    "decl_sig_sha256": "511fb87a3b72701d3643a6da675e917d102487389b04dd8ba326c98b61695b4f",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves quantitative finite-dimensional quantum Poincare recurrence across diagonal eigenstate evolutions, continuous observables.",
+    "formal_envelope": "Proves pigeonhole Dirichlet M^D phase and state bounds, exact-return equivalence.",
+    "proof_engine": "Pigeonhole simultaneous Dirichlet approximation, metric continuity transport."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.CyclicUniverse.psi_recurrence_eps_zero_false"
+    ],
+    "audit_notes": "Pure-kernel via AssertPureKernel (0 sorrys, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "CarrollDiachenkoDulani2026",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "CarrollDiachenkoDulani2026",
+        "ref": "Section II",
+        "role": "Contrasts exact periodic cycles under commensurable spectra against quasi-periodic recurrence under generic."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CyclicUniverse.QuantumRecurrence",
+        "role": "Proves Dirichlet state/SQB recurrence, populated-mode exact-return equivalence, and bridges to DeepMind random-Hamiltonian."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces full-spectrum Commensurable E omega with commensurability restricted to populated.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Proves simultaneous Dirichlet pigeonhole approximation.",
+      "physlib_physlean": "Absent from PhysLean",
+      "coq_rocq": "No Rocq formalization of quantum.",
+      "isabelle_afp": "AFP lacks quantum recurrence and.",
+      "other_lean": "Unifies PhysProof's CyclicUniverse suite directly."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Isolated finite-dimensional unitary evolution on C^D with continuous.",
+      "where_idealization_breaks": [
+        "Infinite-dimensional continuous scattering spectra where wavepackets disperse."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A D-dimensional state evolves linearly on a compact phase D-torus; pigeonhole Dirichlet Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Papers often claim incommensurable spectra never return exactly, overlooking zero-amplitude eigenstates; the kernel Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "exists t in [K, M^D * K], ||psi(t)_k - alpha_k|| <= 2*pi*||alpha_k|| / M; exists_freq",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strict positivity of recurrence tolerance epsilon",
+      "formal_binder": "(hε : 0 < ε)",
+      "what_breaks_if_dropped": "At eps = 0, any state with two populated.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.CyclicUniverse.psi_recurrence_eps_zero_false",
+      "witness_module": "PhysProof.Physics.Cosmology.CyclicUniverse.QuantumRecurrence"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.25,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "SQB_recurrence_frequently",
+    "informal_claim": "For any finite-dimensional state alpha : Fin D -> C.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "obtain",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Enforces t >= T_0 or Filter.Frequently atTop so.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect exponential random-Hamiltonian recurrence lower bounds directly."
+}

@@ -1,0 +1,136 @@
+{
+  "module": "PhysProof.Combinatorics.PlaneColoring.Assembly",
+  "fingerprints": {
+    "decl_sig_sha256": "e40ba89475d9fa186f206a74f4d738ffd8caba12ac32ff5705c7ec819a792263",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Geometry/PlaneColoring/Assembly.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Proves that a separated sub-half-radius ball cover induces a proper unit-distance coloring on any pseudo-metric space.",
+    "formal_envelope": "Assumes closed balls of radius r below one-half cover X while distinct same-colored centers.",
+    "proof_engine": "Assigns covering centers by choice and applies triangle inequality linear arithmetic."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 upstream port from OpenAI math with zero sorrys, zero custom axioms, using classical."
+  },
+  "literature": {
+    "bib_keys": [
+      "DeGrey2018ChromaticPlane",
+      "OpenAIMath2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "DeGrey2018ChromaticPlane",
+        "ref": "Section 1 classical Hadwiger-Nelson 7-coloring backgrou",
+        "role": "Historical Euclidean unit-distance tiling paradigm"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "PlaneColoring.Assembly",
+        "role": "Abstract pseudo-metric center-cover coloring assembly lemma"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Generalizes Euclidean hexagonal tilings to arbitrary pseudo-metric spaces covered by overlapping closed balls.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Builds on Mathlib4 PseudoMetricSpace; unit-distance.",
+      "physlib_physlean": "Absent; pure metric combinatorics.",
+      "coq_rocq": "Absent from standard Rocq metric.",
+      "isabelle_afp": "No equivalent abstract pseudo-metric unit-distance.",
+      "other_lean": "Vendored Apache-2.0 modularization of the."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Arbitrary PseudoMetricSpace X with classical choice; zero physical dynamics.",
+      "where_idealization_breaks": [
+        "Non-constructive choice yields colorings that need not be Borel measurable."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Geometrically, covering space with disks narrower than unit diameter prevents unit steps inside one disk.",
+    "paper_vs_kernel_trap": "Paper tiling proofs partition half-open polygon boundaries manually, whereas Lean assigns overlapping closed-ball centers cleanly via classical.",
+    "key_equation_ascii": "2*r < 1 and dist(c_i, c_j) > 1 + 2*r => dist(x, y) != 1",
+    "glossary_anchors": [
+      "classical-choice",
+      "linarith"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strict sub-unit ball diameter",
+      "formal_binder": "(hdiam : 2 * r < 1)",
+      "what_breaks_if_dropped": "When 2 * r >= 1, a single closed ball can contain two.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.55,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "number-theory-zeta",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "exists_unit_distance_coloring_of_center_cover",
+    "informal_claim": "Every PseudoMetricSpace covered by closed balls with 2r < 1 and separated monochromatic centers.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "linarith",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Allowing weak inequality 2*r <= 1 instead of strict 2*r < 1.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "exists_unit_distance_coloring_of_center_cover",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Instantiate on higher-dimensional Euclidean lattice covers to bound unit-distance chromatic numbers."
+}

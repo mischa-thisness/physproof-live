@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Foundations.Computability.CounterUniversality.RecursiveEnumeration",
+  "fingerprints": {
+    "decl_sig_sha256": "00f8f538d618b188367959119de07bf7766d5accf13e792c185b489e72b4fa03",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/NumberTheory/SingleFold/RecursiveEnumeration.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Finitizes TM2 macro control states and proves every recursively enumerable predicate on natural-number n-tuples has.",
+    "formal_envelope": "Classical noncomputable Fintype control subtype FiniteState via BLabel surjection, compiling REPred predicates on Fin.",
+    "proof_engine": "Closure invariants on TM2.SupportsStmt and retraction equivalence using simp, rw, and exact."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 upstream-ported computability theorem with zero sorrys; purely mathematical recursion-theory reduction with no physical."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bausch2020SpectralGap1D",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bausch2020SpectralGap1D",
+        "ref": "Sec. II",
+        "role": "Finite-state counter universality for undecidable Hamiltonian problems"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CounterUniversality.RecursiveEnumeration",
+        "role": "Lean 4 reduction from Partrec predicates to finite counter machines"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves FiniteState finite via surjection from inductive BLabel over Finset (Stmt Lambda), then derives.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Computability.TMToPartrec",
+      "physlib_physlean": "none",
+      "coq_rocq": "Undecidability Minsky reductions",
+      "isabelle_afp": "Minsky_Machines",
+      "other_lean": "TauCeti CounterUniversality"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Recursively enumerable predicates on finite tuples of unbounded natural numbers.",
+      "where_idealization_breaks": [
+        "Unbounded counter magnitudes required to pack arbitrary TM2 stacks"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Prunes a compiled TM2 program to a finite closed statement set and loads natural-number tuple inputs.",
+    "paper_vs_kernel_trap": "Informal proofs treat Turing control tables as automatically finite, whereas Mathlib PartrecToTM2 labels are infinite continuation trees.",
+    "key_equation_ascii": "Good A (forget A q) = True",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "mathlib4",
+      "constructivity"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finite support closure",
+      "formal_binder": "(hS : ∀ l ∈ S, TM2.SupportsStmt S (M l))",
+      "what_breaks_if_dropped": "BLabel and FiniteState still typecheck via Macro.restrict fallback, but goto targets can escape.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.85,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.CounterUniversality.TM2Macro.Good",
+    "informal_claim": "Holds on macro labels whose embedded TM2 statement lies in a given Finset.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Prove Fintype on the compiled control state type rather than leaving state.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Specialize the n-ary counter machine construction to two-counter Minsky universality via prime-exponent."
+}

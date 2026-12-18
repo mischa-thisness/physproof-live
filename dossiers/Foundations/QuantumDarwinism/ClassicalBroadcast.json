@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Foundations.QuantumDarwinism.ClassicalBroadcast",
+  "fingerprints": {
+    "decl_sig_sha256": "0b97130d189e9ebfbee62576a795727c214e670c8d06dda6f63964884ff7a9f6",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "6549e34343eaf79f519f8ab5dce962c4907147ce2401cd63a8b1c5e642ab7697"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Instantiates an N-fragment classical broadcast setup where every nonempty fragment saturates system entropy, yielding.",
+    "formal_envelope": "Arbitrary natural N (N >= 1 for redundancy); mixed classical model, explicitly.",
+    "proof_engine": "Empty versus nonempty Finset case splits and linear arithmetic."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified in the pure kernel via AssertPureKernel with zero sorrys, explicitly proving."
+  },
+  "literature": {
+    "bib_keys": [
+      "Zurek2009",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Zurek2009",
+        "ref": "Eq. (2)-(4)",
+        "role": "Definition of mutual-information plateau, f_delta, and redundancy R_delta."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Foundations.QuantumDarwinism.ClassicalBroadca",
+        "role": "General-N QDarwinismSetup instance with redundancy N and non-purity proof."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Models classical mixed global copying where I(S:univ) = H_S instead of pure-state.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib Finset cardinality and.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "No Quantum Darwinism setup formalization.",
+      "isabelle_afp": "No redundancy plateau formalization.",
+      "other_lean": "Standalone in PhysProof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Noise-free classical N-copy broadcast channels with perfect single-fragment correlation.",
+      "where_idealization_breaks": [
+        "Pure global quantum states where Finset.univ must reach 2."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A classical broadcast source copies a maximally mixed qubit across N receivers, giving every.",
+    "paper_vs_kernel_trap": "Because global joint entropy equals mixedQubit entropy rather than zero, casBroadcast_not_pure refutes PureGlobalState using strictly.",
+    "key_equation_ascii": "F != empty => I(S : F) = H_S, f_delta = 1/N, R_delta = N",
+    "glossary_anchors": [
+      "quantum-darwinism",
+      "linarith",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonempty environment fragment condition",
+      "formal_binder": "(hFe : F ≠ ∅)",
+      "what_breaks_if_dropped": "For the empty fragment, casBroadcast_I_empty proves fragment mutual information vanishes rather.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.QuantumDarwinism.casBroadcast_I_empty",
+      "witness_module": "PhysProof.Foundations.QuantumDarwinism.ClassicalBroadcast"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.2,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "casBroadcast_redundancy",
+    "informal_claim": "For positive fragment count N and nonnegative deficit delta strictly below one.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Proving casBroadcast_not_pure alongside casBroadcast_redundancy exposes that flat all-fragment plateaus violate.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "casBroadcastSetup",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Construct a pure-global N+1-fragment GHZ QDarwinismSetup matching the plateau."
+}

@@ -1,0 +1,162 @@
+{
+  "module": "PhysProof.Physics.Quantum.HongOuMandel",
+  "fingerprints": {
+    "decl_sig_sha256": "e1c3092e0ec2cbd3e3321eb7107fc7fc1f51b276a87951f642f6303970761c2d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "ca938c13849cc1fdf0dad8bbdabe5b2970ec8f164f1a47ad6bc31922af0c9abb"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes two-photon Hong-Ou-Mandel beam-splitter interference.",
+    "formal_envelope": "Models two-particle spatial and polarized amplitudes.",
+    "proof_engine": "Expands finite mode sums, enforces t^2 + r^2."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel module certified by AssertPureKernel."
+  },
+  "literature": {
+    "bib_keys": [
+      "Okamoto2008",
+      "PhysProof2026",
+      "CODATA2022"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Okamoto2008",
+        "ref": "New J. Phys. 10, 07303",
+        "role": "Multi-photon two-mode beam-splitter interference algebra."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof Physics.Quantum.HongOuMandel (2026)",
+        "role": "Formalizes beam-splitter unitarity, bosonic dip cancellation, antisymmetric bunching reversal, and full visibility."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Models two photons in ordered two-particle coordinates.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib finite Matrix conjugate-transpose.",
+      "physlib_physlean": "Adds concrete two-photon interferometry and.",
+      "coq_rocq": "Complements SQIR unitary circuits with.",
+      "isabelle_afp": "Adds bosonic, distinguishable, and antisymmetric.",
+      "other_lean": "Links pure-kernel two-photon matrix algebra."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Two-photon output coincidence probability.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.HOMDipTest",
+        "validation_theorem": "PhysProof.hom_s1002_polarization_endpoint_bands_and_uncertainty_ratio_matches_derived",
+        "theory_decl": "PhysProof.Quantum.HongOuMandel.polarizedCoincidence",
+        "measurement_decl": "PhysProof.hom_dip_hom_1987",
+        "citation_key": "doi:10.1103/physrevlett.59.2044"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.HOMDipTest",
+        "validation_theorem": "PhysProof.hom_s998_polarization_match_1987_and_modern_central_matches_derived",
+        "theory_decl": "PhysProof.Quantum.HongOuMandel.polarizedCoincidence",
+        "measurement_decl": "PhysProof.hom_dip_hom_1987",
+        "citation_key": "doi:10.1103/physrevlett.59.2044"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "HOM dip visibility (Hong-Ou-Mandel 1987)",
+        "bib_key": "CODATA2022",
+        "citation_key": "doi:10.1103/physrevlett.59.2044",
+        "year": 1987,
+        "method_apparatus": "Hong, Ou & Mandel, PRL 59, 2044 (1987)",
+        "measured_value": "83/100",
+        "error_budget": {
+          "stat_1sigma": "combined_only (1/20)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Lossless two-port linear beam splitter (t^2 + r^2.",
+      "where_idealization_breaks": [
+        "Multi-pair SPDC emissions at high pump power."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "When two indistinguishable photons enter opposite ports of a balanced beam splitter Formalized and typechecked directly.",
+    "paper_vs_kernel_trap": "Optics papers use bosonic creation operator commutators, whereas the Lean kernel evolves Formalized and typechecked directly inside.",
+    "key_equation_ascii": "P_coinc(t, r; bosonic) = (t^2 - r^2)^2 = 0 at t^2",
+    "glossary_anchors": [
+      "hong-ou-mandel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Lossless beam-splitter energy conservation",
+      "formal_binder": "(h : t ^ 2 + r ^ 2 = 1)",
+      "what_breaks_if_dropped": "Without t^2 + r^2 = 1, beamSplitter loses unitarity.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.2,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless coincidence probability",
+    "codata_or_pdg_anchor": "CODATA 2022 speed of light c = 299792458 m/s",
+    "characteristic_lab_scale": "700-810 nm SPDC twin photons over ~10-100 um",
+    "breakdown_scale": "Path delays exceeding ~30-100 um photon",
+    "falsification_protocol": {
+      "observable_inequality": "|V_meas - V_theory(theta)| <= 2 * sigma_comb",
+      "apparatus_class": "Balanced 50:50 beam splitter with SPDC",
+      "refuting_outcome": "Coincidence probability P_coinc > 1/2",
+      "executable_check_ref": "PhysProof.hom_s1002_polarization_endpoint_bands_and_uncertainty_ratio_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Quantum.HongOuMandel.boson_coincidence",
+    "informal_claim": "Normalized symmetric bosonic photon pairs entering.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Proving distinguishable_coincidence (1/2).",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Lift discrete mode amplitudes to continuous."
+}

@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.OctonionAutomorphism",
+  "fingerprints": {
+    "decl_sig_sha256": "a48e71a84c7200c4b7a5b479ef9e12a516a9baa885be53aaef89105668e685d2",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs the eight-dimensional real octonion division algebra by doubling quaternions and formalizes its non-commutative.",
+    "formal_envelope": "Proves bilinearity, norm multiplicativity, nonzero inverses, left and right alternativity, non-associativity.",
+    "proof_engine": "Componentwise quaternion reduction with ring and extensionality tactics over continuous."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Octonion.not_associative",
+      "PhysProof.Octonion.not_commutative"
+    ],
+    "audit_notes": "Verified kernel-pure via AssertPureKernel and AssertNoSorry with zero custom axioms, zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "BaezHuerta2010",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BaezHuerta2010",
+        "ref": "Sec. 2.2, Cayley-Dickson construction and octonions",
+        "role": "Exposition of octonions as doubled quaternions with conjugation, norm, alternativity, and Aut(O)"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Algebra.LieGroup.OctonionAutomorphism",
+        "role": "Quaternion R x Quaternion R octonion carrier and continuous linear automorphism subgroup"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Encodes octonions as real quaternion pairs with explicit mul and defines Aut.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Formalizes QuaternionAlgebra without non-associative Cayley-Dickson.",
+      "physlib_physlean": "No octonion division-algebra or Aut(O).",
+      "coq_rocq": "Standalone Cayley-Dickson scripts exist without.",
+      "isabelle_afp": "AFP Octonions formalizes normed division-algebra.",
+      "other_lean": "Root carrier module for the."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact algebraic and topological identities over the real octonion division.",
+      "where_idealization_breaks": [
+        "Complexified bioctonions C tensor O lose the division-algebra property."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Cayley-Dickson doubling of real quaternions sacrifices associative multiplication while preserving multiplicative Euclidean norms, division.",
+    "paper_vs_kernel_trap": "Textbooks use ring notation for octonions, whereas Lean Ring requires associative multiplication, forcing an explicit.",
+    "key_equation_ascii": "dim_R(O) = 8, mul(x, conj(x)) = normSq(x) * 1, cycleAut * halfTurnAut != halfTurnAut ",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Real scalar restriction in scalar-multiplication associ",
+      "formal_binder": "(r : ℝ)",
+      "what_breaks_if_dropped": "Replacing central real scalars r in smul_mul with quaternion multipliers breaks.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.3,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Octonion.left_alternative",
+    "informal_claim": "For all real octonions x and y, repeated left multiplication satisfies.",
+    "key_tactic_idioms": [
+      "simp",
+      "ext",
+      "ring",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Expanding Cayley-Dickson quaternion pairs exposes non-commuting quaternion conjugates.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Expose right alternativity, Moufang identities, and norm multiplicativity normSq (mul."
+}

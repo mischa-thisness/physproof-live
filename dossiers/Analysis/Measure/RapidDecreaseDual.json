@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Analysis.Measure.RapidDecreaseDual",
+  "fingerprints": {
+    "decl_sig_sha256": "6f380578e141ee5eeefb373bcbdc67d8bf16edefd912977fbc17dcbe92c955cc",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Identifies WeakDual RapidDecrease linearly with polynomially tempered sequences via slowlyIncreasingEquiv and proves.",
+    "formal_envelope": "Covers continuous real linear functionals on RapidDecrease, proving unique unitSeq.",
+    "proof_engine": "Uses weighted l2 Cauchy-Schwarz tail bounds, seminorm continuity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.RapidDecreaseDual.halfPow_not_mem_span_unitSeq",
+      "PhysProof.RapidDecreaseDual.not_exists_weakDual_coord_two_pow"
+    ],
+    "audit_notes": "CC0-1.0 pure-kernel module verified by assert_pure_kernel with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "GelfandVilenkin1964",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GelfandVilenkin1964",
+        "ref": "Vol. 4, Ch. I",
+        "role": "Duality between rapid decrease s and polynomial growth s-prime"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "RapidDecreaseDual",
+        "role": "Pure-kernel tempered dual characterization and coordinate sigma-algebra equality"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Pairs continuous WeakDual duality with explicit kernel counterexamples for discontinuous.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib lacks the nuclear sequence.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "Absent in Rocq.",
+      "isabelle_afp": "Absent in Isabelle AFP.",
+      "other_lean": "First complete topological and measurable."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Continuous real linear functionals on RapidDecrease under polynomial-weighted.",
+      "where_idealization_breaks": [
+        "Discontinuous Hamel-basis linear functionals outside finite support."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Rapidly decaying mode amplitudes pair convergently against polynomially growing generalized coordinates, including Formalized and typechecked directly.",
+    "paper_vs_kernel_trap": "Texts identify dual elements with coordinate sequences informally, whereas Lean proves seminorm series Formalized and typechecked directly.",
+    "key_equation_ascii": "omega(f) = sum_n f_n * omega(e_n), with |omega(e_n)| <= C * (n + 1)^k",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "gate0-anti-goodhart",
+      "classical-choice"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Topological continuity of the linear functional",
+      "formal_binder": "(ω : WeakDual ℝ RapidDecrease)",
+      "what_breaks_if_dropped": "Without continuity, an algebraic linear functional can vanish.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.RapidDecreaseDual.exists_linearMap_coord_expansion_fails",
+      "witness_module": "PhysProof.Analysis.Measure.RapidDecreaseDual"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.25,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.RapidDecreaseDual.exists_polyBound_of_weakDual",
+    "informal_claim": "Every continuous real linear functional on RapidDecrease satisfies a polynomial.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Paired with the in-file discontinuous algebraic counterexample, any.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize the Hermite-basis topological isomorphism between Schwartz space."
+}

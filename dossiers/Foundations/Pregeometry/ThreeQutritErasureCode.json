@@ -1,0 +1,134 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.ThreeQutritErasureCode",
+  "fingerprints": {
+    "decl_sig_sha256": "76850eaf8e4ae84a3defbd748671d6e5c0e9eb1017f7b478afca3834217ecea5",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes the [[3,1,2]]_3 three-qutrit quantum erasure code from the sqrt 3-rescaled four-qutrit perfect tensor.",
+    "formal_envelope": "Pure-kernel ZMod 3 density-matrix proofs establish encoder isometry (encoder.conjTranspose * encoder =.",
+    "proof_engine": "ZMod 3 coordinate bijections, complex matrix multiplication, and ring."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ThreeQutritErasureCode.no_single_share_decoder"
+    ],
+    "audit_notes": "100% pure kernel (0 custom axioms, 0 sorry); finite-dimensional [[3,1,2]]_3 qutrit erasure."
+  },
+  "literature": {
+    "bib_keys": [
+      "Pastawski2015",
+      "Almheiri2019Islands",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Pastawski2015",
+        "ref": "Eq. (2.3)-(2.6)",
+        "role": "Isometric 1-to-3 qutrit encoder from the 4-qutrit perfect tensor"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Pastawski2015",
+        "ref": "Sec. 2.1 (Cleve-Gottesman-Lo 3-qutrit code)",
+        "role": "Canonical 3-qutrit AdS/CFT entanglement-wedge reconstruction toy model"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formalizes the Cleve-Gottesman-Lo [[3,1,2]]_3 qutrit erasure code used in Pastawski et al.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses ZMod 3 equivalences and.",
+      "physlib_physlean": "No quantum erasure/secret-sharing holographic codes.",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact [[3,1,2]]_3 quantum threshold erasure channel with known erasure location.",
+      "where_idealization_breaks": [
+        "Erasing two of the three boundary qutrits leaves."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Encoding one bulk logical qutrit into three boundary qutrits hides all quantum information Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Flattening the unit-normalized four-qutrit state permutationKet abCD across a 1-to-3 leg split does not directly.",
+    "key_equation_ascii": "encoder(x_0, a + x_0, a + 2*x_0; a) = 1 / sqrt(3),  decoded_k(encode(rho)) = rho x (I",
+    "glossary_anchors": [
+      "holographic-entropy",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Access to two complementary boundary shares (Pair)",
+      "formal_binder": "(k : Fin 3)",
+      "what_breaks_if_dropped": "The binder (k : Fin 3) selects which boundary qutrit.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ThreeQutritErasureCode.no_single_share_decoder",
+      "witness_module": "PhysProof.Foundations.Pregeometry.ThreeQutritErasureCode"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.4,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ThreeQutritErasureCode.decoded_eq_prod",
+    "informal_claim": "For every erased boundary index k : Fin 3 and every mixed.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "have",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "Verify both exact two-share recovery (decoded_eq_prod) and single-share impossibility (no_single_share_decoder).",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "Triple",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Use the reversible pair decoders to pull back bulk observables."
+}

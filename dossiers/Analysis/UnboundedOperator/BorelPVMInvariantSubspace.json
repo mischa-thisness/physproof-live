@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.BorelPVMInvariantSubspace",
+  "fingerprints": {
+    "decl_sig_sha256": "88944b0ddfc30777101056ae981f04454bbf14f672c507bbcf8719a9ea93d761",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that any closed complex Hilbert subspace invariant under all real-time spectral exponentials.",
+    "formal_envelope": "Establishes subspaceProjection, commutation with expOp via negative-time adjoints, projection_mem_of_expOp_invariant through unitary reflections.",
+    "proof_engine": "Negative-time adjoint invariance yielding projection commutation with expOp, followed."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Imports AssertPureKernel with zero sorrys, zero custom axioms, and scope=none; ships Two/axis."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Schmudgen2012"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Thm. VIII.5",
+        "role": "Equivalence of unitary-group commutation and spectral-projection commutation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Schmudgen2012",
+        "ref": "Prop. 5.15",
+        "role": "Reducing subspaces of self-adjoint operators and Borel PVM invariance"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires subspace invariance for all real times rather than nonnegative times so.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has Submodule.starProjection; lacks Borel PVM.",
+      "physlib_physlean": "Absent; no infinite-dimensional reducing-subspace spectral.",
+      "coq_rocq": "Absent from MathComp-Analysis",
+      "isabelle_afp": "Absent from Complex_Bounded_Operators",
+      "other_lean": "Unique to PhysProof"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Closed complex linear subspaces of complete Hilbert spaces evolving.",
+      "where_idealization_breaks": [
+        "Forward-only dissipative semigroups t >= 0 where Lperp need."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A closed state sector preserved under both forward and backward unitary time evolution Formalized and typechecked directly inside the Lean 4 kernel without.",
+    "paper_vs_kernel_trap": "Because orthogonal projections are not unitary, the kernel lifts starProjection to unitary projectionReflection and routes.",
+    "key_equation_ascii": "(forall t in R, expOp(t)(L) subset L) & IsClosed(L) -> forall Borel S, E(S)(L) subset",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Topological closedness of subspace",
+      "formal_binder": "(hL : IsClosed (L : Set K))",
+      "what_breaks_if_dropped": "Dropping hL prevents synthesizing CompleteSpace L via IsClosed.completeSpace_coe, so Mathlib starProjection.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.25,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "projection_mem_of_expOp_invariant",
+    "informal_claim": "Every closed complex Hilbert subspace invariant under E.expOp t for all real.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "rw",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Included Controls.axis_proper and Controls.axis_evolution_nonidentity prevent vacuous proofs holding only.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Apply reducing-subspace spectral invariance to vacuum orthogonal complements in mass-gap."
+}

@@ -1,0 +1,116 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.StonesTheorem",
+  "fingerprints": {
+    "decl_sig_sha256": "43b7a858166e97965461b4a5fc3c2c17c7f57b58d76a23841857d5cf2a027ce7",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Native pure-kernel milestone (scope=whole, E0 Hilbert-space operator.",
+    "formal_envelope": "Constructs UnitaryOp, StronglyContUnitaryGroup.",
+    "proof_engine": "Proves bidirectional generator-to-L2-domain equality."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Native pure-kernel CC0-1.0 flagship module (scope=whole."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. I Ch. VIII.4 & Vo",
+        "role": "Canonical mathematical-physics formulation linking."
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Ch. 6.1 (Unitary Groups and Stone's Theorem)",
+        "role": "Direct blueprint for Borel PVM construction of exp(-i t A), difference-quotient L2."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves the full unconditional equivalence on arbitrary.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 defines NormedSpace.exp for bounded.",
+      "physlib_physlean": "Not formalized in PhysLean/HepLean.",
+      "coq_rocq": "No formalization of Stone's theorem.",
+      "isabelle_afp": "Isabelle AFP formalizes finite-dimensional matrix.",
+      "other_lean": "Native PhysProof pure-kernel unconditional proof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure mathematical Hilbert-space operator theory (E0.",
+      "where_idealization_breaks": [
+        "Open dissipative quantum channels governed."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Reversible inner-product-preserving evolution over all real times t forms a strongly Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Physics texts write exp(-i t H) as a formal power series, which diverges Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "U(t) = int_R exp(-i*t*s) dE_A(s)  <==>  A x = lim",
+    "glossary_anchors": [
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strong operator continuity of t -> U(t) x on H",
+      "formal_binder": "strong_cont : ∀ x : H, Continuous (fun t : ℝ ",
+      "what_breaks_if_dropped": "Without strong_continuity : forall (x : H), Continuous.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.2,
+    "information_weight": 0.25,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.stones_theorem_unconditional",
+    "informal_claim": "Establishes on any complete complex inner product space.",
+    "key_tactic_idioms": [
+      "have",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Defining StronglyContUnitaryGroup.generator.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Couple stones_theorem_unconditional with."
+}

@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Physics.Classical.YangMillsMatrixGaugeCovariance",
+  "fingerprints": {
+    "decl_sig_sha256": "3289bfdc1d49b4164af4cb393859007d3a373b00517b36dde3063d80d8409f14",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves non-abelian unitary and U(n) matrix gauge covariance F[A^g] = g F[A] g* and D[A^g](g omega.",
+    "formal_envelope": "Associative ring conjugation identities under h * g = 1 lifted to C^infinity unitary.",
+    "proof_engine": "Non-commutative ring cancellation, unitary star Fréchet derivatives, and SU(2) matrix evaluation."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.YangMillsMatrixGauge.twoId_not_mem_unitaryGroup"
+    ],
+    "audit_notes": "CC0-1.0 AssertPureKernel non-abelian gauge-covariance module with zero sorrys and zero custom axioms across all."
+  },
+  "literature": {
+    "bib_keys": [
+      "YangMills1954",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "YangMills1954",
+        "ref": "Eqs. (5)-(7)",
+        "role": "Non-abelian isotopic spin connection transformation and F' = S^-1 F S covariance"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Physics.Classical.YangMillsMatrixGaugeCovariance",
+        "role": "Algebraic conjugation cores, unitary star-derivative lemma, and SU(2) non-triviality proofs"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Factors pure associative-ring cancellation (fieldStrength_conj_core and covariant_conj_core under hhg : h * g =.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "LinearAlgebra.Matrix.UnitaryGroup",
+      "physlib_physlean": "GaugeTheory",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Classical C^infinity non-abelian U(n) and SU(n) matrix gauge fields on flat 4D.",
+      "where_idealization_breaks": [
+        "Rough distributional H^s connections below classical C^1 differentiability"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Demonstrates the core cancellation of non-abelian gauge theory: although A'_mu = g A_mu g* - (d_mu.",
+    "paper_vs_kernel_trap": "Lean's ring tactic requires CommSemiring and fails on non-commutative rings and matrices; the kernel proof right-associates expanded.",
+    "key_equation_ascii": "A'_mu = g A_mu g* - (d_mu g) g*  =>  F'_{mu nu} = g F_{mu nu} g*",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "gate0-anti-goodhart",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Left-inverse unitary cancellation",
+      "formal_binder": "(hhg : h * g = 1)",
+      "what_breaks_if_dropped": "Without hhg : h * g = 1, adjacent h * g factors.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.YangMillsMatrixGauge.fieldStrength_conj_core",
+      "witness_module": "PhysProof.Physics.Classical.YangMillsMatrixGaugeCovariance"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.85,
+    "computation_weight": 0.1,
+    "information_weight": 0.05,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.YangMillsMatrixGauge.fieldStrength_unitaryGaugeTransform",
+    "informal_claim": "Under any C^infinity unitary gauge transformation g on flat Fin 4 -> R valued.",
+    "key_tactic_idioms": [
+      "simp",
+      "have",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Prove an explicit SU(2) witness where F' != F (fieldStrength_su2_transform_ne) to confirm.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "fieldStrength_conj_core",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Connect trace-normed matrix fieldStrength conjugation to gauge invariance of the U(n)."
+}

@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralGap",
+  "fingerprints": {
+    "decl_sig_sha256": "1a3de814b2b4577eb62e1564baba39d8750e6b6df4a0e3c8164dc5014242f3ba",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that the constructed free-scalar energy spectral measure exhibits a genuine non-vacuous spectral gap.",
+    "formal_envelope": "Proves positive-particle sectors lie entirely at or above threshold while the nonzero.",
+    "proof_engine": "Combines n-particle mass-shell lower bounds with one-particle pure-tensor isometric embedding."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 proof with zero custom axioms or sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sec. X.7",
+        "role": "Free massive bosonic Hamiltonian spectrum with isolated vacuum and continuum threshold."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "QFT.FreeField.ScalarJointSpectralGap",
+        "role": "Non-vacuous BorelPVM HasGap certificate at angular frequency threshold 2*pi*m on Bose Fock."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires an explicit nonzero spectral projection at or above threshold inside HasGap.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "No Fock-space energy PVMs or.",
+      "physlib_physlean": "No Hilbert-space Fock energy spectral.",
+      "coq_rocq": "No formalized Fock-space Borel PVM.",
+      "isabelle_afp": "No relativistic Fock-space mass-gap PVM.",
+      "other_lean": "Unique to PhysProof constructive Wightman."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Free massive real scalar Bose Fock space with positive rest.",
+      "where_idealization_breaks": [
+        "Massless limit m -> 0 where soft infrared modes."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Every massive boson carries energy at least its rest mass threshold, leaving an empty.",
+    "paper_vs_kernel_trap": "Defining a mass gap merely by vanishing spectral weight on the open gap interval allows.",
+    "key_equation_ascii": "0 < m -> f != 0 -> ((pvm m).marginalPVMB 0).HasGap (2 * pi * m)",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly positive particle number",
+      "formal_binder": "(hn : 0 < n)",
+      "what_breaks_if_dropped": "At particle number zero, the above-threshold energy projection on the vacuum.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ScalarJointSpectralGap.vacuum_sector_above_threshold_zero",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralGap"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.15,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ScalarJointSpectralGap.hasGap_of_oneParticle_ne_zero",
+    "informal_claim": "Given positive mass and any nonzero one-particle state, the Fock energy marginal.",
+    "key_tactic_idioms": [
+      "have",
+      "apply",
+      "Pure-tensor isometric no"
+    ],
+    "anti_goodhart_lesson": "Without proving both nonzero vacuum and nonzero above-threshold projection.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Supply an unconditional nonzero one-particle mass-shell witness to certify."
+}

@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FreeScalarKleinGordonRegularization",
+  "fingerprints": {
+    "decl_sig_sha256": "8280e85803e30ab0dd2a23df3eb6ce8406164fa549560349a8577e3fbaf2fe44",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pairs any one-particle mass-shell vector with translated real Schwartz test functions to produce.",
+    "formal_envelope": "Holds for positive mass m, arbitrary OneParticleSpace vectors, real SchwartzSpace4 test functions.",
+    "proof_engine": "Establishes all-order on-shell energy moment integrability from Schwartz decay."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Kernel-pure CC0-1.0 module with zero sorrys and zero axioms; pure linear PDE."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Haag1996"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Sec. IX.8",
+        "role": "Schwartz convolution regularization of distributional PDE solutions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. II.1",
+        "role": "Mass-shell Hilbert pairings with translated local Schwartz tests"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves all-order smoothness directly from on-shell Schwartz energy-moment integrability against L2 representatives.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses SchwartzMap and ContDiff; no.",
+      "physlib_physlean": "No constructive mass-shell Hilbert space.",
+      "coq_rocq": "None known for mass-shell Schwartz.",
+      "isabelle_afp": "None known for distributional Klein-Gordon.",
+      "other_lean": "Unique to PhysProof free-scalar tube."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Linear relativistic Klein-Gordon one-particle dynamics for mass m > 0.",
+      "where_idealization_breaks": [
+        "Nonlinear self-interacting wave equations where convolution alters PDE solutions"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Translating a smooth localized Schwartz detector across Minkowski spacetime converts any rough one-particle state.",
+    "paper_vs_kernel_trap": "Informal proofs differentiate freely under mass-shell integrals, whereas Lean proves all-order energy-moment integrability before differentiating.",
+    "key_equation_ascii": "regularizedCoefficient m hm v f z = Re <v, massShellRestriction(translate_z f)>",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Rapid Schwartz decay of smearing probe",
+      "formal_binder": "(f : SchwartzSpace4)",
+      "what_breaks_if_dropped": "Without rapid Schwartz decay of f, higher powers of onShellEnergy leave.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.15,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "contDiff_coefficientFourier",
+    "informal_claim": "For positive mass, pairing any mass-shell Hilbert vector with a Schwartz restriction.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Positive mode controls ensure regularized coefficients are non-identically zero.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Combine smooth Klein-Gordon regularization with timelike-tube unique continuation to establish."
+}

@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.AntiunitaryFunctionalCalculus",
+  "fingerprints": {
+    "decl_sig_sha256": "e28144364373f58b6c711835c0fb81c7d1e15b2f94b2db3c676d325623e12e2b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that antiunitary conjugation of the bounded continuous PVM functional calculus conjugates both.",
+    "formal_envelope": "Establishes PVM and symbol congruence, stepApprox_conj, conjCLM_integralBoundedContinuous, fixed-measure conjugation, and pointwise antiunitary.",
+    "proof_engine": "Dyadic step-function conjugation passed through uniform operator-norm Cauchy limits."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Imports AssertPureKernel with zero sorrys, zero custom axioms, and scope=none; restricted."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Conway1990"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Thm. VII.1",
+        "role": "Continuous functional calculus via spectral projection limits"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Conway1990",
+        "ref": "Ch. IX.2",
+        "role": "Step-function norm approximation of bounded spectral integrals"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts symbols to continuous functions with explicit uniform norm bounds integrated.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has C*-algebra CFC; lacks antiunitary.",
+      "physlib_physlean": "Absent; no Hilbert-space PVM functional.",
+      "coq_rocq": "Absent from MathComp-Analysis",
+      "isabelle_afp": "Absent from Complex_Bounded_Operators",
+      "other_lean": "Unique to PhysProof"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Bounded continuous complex functions integrated against projection-valued measures on complete.",
+      "where_idealization_breaks": [
+        "Discontinuous Borel indicator cutoffs requiring BorelGradeCalculus"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Conjugating a bounded continuous function of an invariant energy observable by an antiunitary symmetry.",
+    "paper_vs_kernel_trap": "Because integralBoundedContinuous embeds boundedness and continuity proof terms, rewriting requires explicit stepApprox_conj limits and proof-irrelevant.",
+    "key_equation_ascii": "Theta (int f(t) dE(t)) Theta = int conj(f(t)) d(Theta E(t) Theta)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "cpt-theorem",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Real-valued symbol for commutation",
+      "formal_binder": "(hreal : ∀ t, starRingEnd ℂ (f t) = f t)",
+      "what_breaks_if_dropped": "Dropping the real-valued symbol hypothesis leaves the integrand complex-conjugated under starRingEnd.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.25,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "conjCLM_integralBoundedContinuous",
+    "informal_claim": "Antiunitary operator conjugation of integralBoundedContinuous for symbol f against measure E equals.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Rewriting across integrals carrying dependent boundedness and continuity proofs requires.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Lift antiunitary functional-calculus conjugation from bounded continuous symbols to bounded."
+}

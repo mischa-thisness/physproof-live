@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.DobrushinSokal.HypergraphPartition",
+  "fingerprints": {
+    "decl_sig_sha256": "1137b40dc25aa4f9a95444829e3dc6b58b922dc10732309df0d68577f0d9ec11",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2606.29404 (Neumann) (see PhysProof/ThirdParty/DeepMind/DobrushinSokal/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Proves hypergraph connected-component partition factorizations, finite-tuple combinatorial identities, and boolean-interval partition schemes for conditional.",
+    "formal_envelope": "Holds for Fintype vertex sets U and V, CommSemiring or CommMonoid weights.",
+    "proof_engine": "Factors hyperedge products across connected partition blocks and constructs canonical."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel Lean 4 combinatorial theorems with zero sorrys and zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Fredenhagen1985Clustering",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Fredenhagen1985Clustering",
+        "ref": "Sec. 1",
+        "role": "Algebraic cluster decomposition structure"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "arxiv:2606.29404",
+        "role": "Hypergraph cluster decomposition and spanning partition scheme"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Generalizes Penrose boolean-interval partitions to conditional spanning hypergraphs non-constructively via classical WellOrderingRel.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Setoid partitions exist; spanning-hypergraph partition.",
+      "physlib_physlean": "Not in PhysLean.",
+      "coq_rocq": "Graph partitions exist, not hypergraph.",
+      "isabelle_afp": "Hypergraph basics exist without Penrose-type.",
+      "other_lean": "Vendored DeepMind formal-papers (Apache-2.0)."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite-tuple algebraic identities valid for all finite particle clusters.",
+      "where_idealization_breaks": [
+        "Infinite-tuple limits without absolute summability guards"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Grouping multi-body interaction hyperedges into connected particle clusters factors Boltzmann expansions across blocks Formalized and typechecked directly inside the Lean 4 kernel without.",
+    "paper_vs_kernel_trap": "Paper proofs treat block restriction as plain subset inclusion, whereas Lean requires explicit pullSubtypeEdge.",
+    "key_equation_ascii": "exp(-V(x_V)) = sum_{P in Part(V)} prod_{B in P} phi_cluster(x_B)",
+    "glossary_anchors": [
+      "mathlib4",
+      "classical-choice"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Hyperedge containment within partition block B",
+      "formal_binder": "(he : e ⊆ B)",
+      "what_breaks_if_dropped": "Without e contained in B, map_pullSubtypeEdge discards out-of-block vertices and breaks.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.4,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "Papers.arxiv_2606_29404.exists_spanningHypergraph_partition_scheme",
+    "informal_claim": "Conditional spanning hypergraphs over finite vertex sets admit a pairwise-disjoint boolean-interval partition.",
+    "key_tactic_idioms": [
+      "rw",
+      "exact",
+      "rcases",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Assuming pairwise graph trees instead of general hypergraph partition schemes.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extract a standalone Penrose tree-partition inequality for simple graphs."
+}

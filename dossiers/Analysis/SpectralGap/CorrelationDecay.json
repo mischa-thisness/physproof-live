@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Analysis.SpectralGap.CorrelationDecay",
+  "fingerprints": {
+    "decl_sig_sha256": "6d9d458a1340b93c138331c131c0d18a25b74892893728cf43d70e2a564b192c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves Hilbert space connected correlation factorization, norm bounds, PVM mass gap monotonicity, and conditional.",
+    "formal_envelope": "Covers bounded operators on complex Hilbert spaces; SpatialSeparation only asserts positive distance.",
+    "proof_engine": "Projects observables orthogonally onto the vacuum-complement subspace and applies Cauchy-Schwarz."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.pvm_disjoint_not_both_id"
+    ],
+    "audit_notes": "Zero sorrys or custom axioms, though SpatialSeparation ignores both operators, ExcitedDecayBound."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "HastingsKoma2006"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Spectral Theory",
+        "role": "Unbounded self-adjoint Hamiltonians, vacuum projection, and Hilbert-space correlators"
+      },
+      "direct_formalized_source": {
+        "bib_key": "HastingsKoma2006",
+        "ref": "Thm. 2.1",
+        "role": "Spectral gap implies exponential decay of connected vacuum correlations"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formalizes Hilbert-space excited-subspace factorization and conditional decay or Log-Sobolev interfaces rather.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has ContinuousLinearMap and inner products.",
+      "physlib_physlean": "No unbounded-Hamiltonian mass-gap or correlation-decay.",
+      "coq_rocq": "No formalized Hastings-Koma correlation decay.",
+      "isabelle_afp": "Projective measurements exist in AFP.",
+      "other_lean": "Connects PVM unbounded-operator spectral gaps."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Gapped quantum states on complex Hilbert spaces with bounded observables.",
+      "where_idealization_breaks": [
+        "Critical gapless systems (Delta = 0) exhibit algebraic power-law."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Subtracting vacuum expectation values removes the ground-state projection so connected two-point correlations propagate strictly.",
+    "paper_vs_kernel_trap": "Despite citing Hastings-Koma, SpatialSeparation ignores operator supports to check only positive distance d, and ExcitedDecayBound.",
+    "key_equation_ascii": "<Omega, B A Omega> - <Omega,B Omega><Omega,A Omega> = <Omega, B (I - |Omega><Omega|) ",
+    "glossary_anchors": [
+      "blind-lean-audit",
+      "headline-scope-ledger"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unit normalization of vacuum state Omega",
+      "formal_binder": "(hΩ : ‖Omega‖ = 1)",
+      "what_breaks_if_dropped": "Without unit norm on Omega, identity correlations fail to vanish.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.2,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.connectedCorrelation_excited_subspace",
+    "informal_claim": "Rewrites the connected correlation of A and B as Omega paired.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "rw",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Inspect marker typeclasses like SpatialSeparation with unused parameters to distinguish.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Instantiate SpatialSeparation and ExcitedDecayBound from finite-range lattice Lieb-Robinson bounds."
+}

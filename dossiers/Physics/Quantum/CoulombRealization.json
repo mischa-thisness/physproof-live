@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.CoulombRealization",
+  "fingerprints": {
+    "decl_sig_sha256": "16fd9a05042246079c3e07c15668eda04331406dec4f21229ce60a3e1f325f5d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves existence and uniqueness of a self-adjoint realization of the dimensionless non-relativistic.",
+    "formal_envelope": "Holds for any real charge parameter Z on complex square-integrable.",
+    "proof_engine": "Transports free-kinetic Schwartz graph density through a continuous."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel proof (perm_sorry=False, zero custom axioms) of essential self-adjointness."
+  },
+  "literature": {
+    "bib_keys": [
+      "GlimmJaffe1987",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "Ch. 1, Kato essential self-adjointness",
+        "role": "Essential self-adjointness of non-relativistic Coulomb Hamiltonians on smooth cores"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Physics.Quantum.CoulombRealization",
+        "role": "Graph-closure essential self-adjointness and Z=2 vs Z=1 charge control"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Characterizes essential self-adjointness via graph-closure equality from coulombSchwartzOperator to coulombOperator.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Lacks concrete 3D Coulomb Hamiltonian.",
+      "physlib_physlean": "Focuses on algebraic symmetries rather.",
+      "coq_rocq": "No unbounded 3D Coulomb essential.",
+      "isabelle_afp": "Bounded operators formalized; no 3D.",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Single-particle dimensionless non-relativistic Coulomb Hamiltonian on L2(R^3).",
+      "where_idealization_breaks": [
+        "Relativistic Dirac Coulomb Hamiltonians lose essential self-adjointness."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A singular attraction at the nucleus could conceivably require extra boundary conditions Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Physics texts write the Coulomb differential expression and tacitly assume unique unitary evolution Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "closure(Graph(H_Z|_S)) = Graph(H_Z),  exists! T, IsSelfAdjoint T /\\ RealizesCoulomb Z",
+    "glossary_anchors": [
+      "mathlib4",
+      "blind-lean-audit"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Self-adjointness of candidate realization",
+      "formal_binder": "(hsa : T.IsSelfAdjoint)",
+      "what_breaks_if_dropped": "Without self-adjointness, unclosed restrictions like coulombSchwartzOperator Z also satisfy.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.2,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.HydrogenForm.coulomb_realization_exists_unique",
+    "informal_claim": "For every real nuclear charge Z, there exists a unique.",
+    "key_tactic_idioms": [
+      "exact",
+      "apply",
+      "rw",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Includes coulombOperator_charge_control proving Z=2 differs from Z=1, preventing.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compose the unique self-adjoint Coulomb operator with StonesTheorem."
+}

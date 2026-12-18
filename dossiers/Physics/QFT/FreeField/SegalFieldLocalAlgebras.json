@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.SegalFieldLocalAlgebras",
+  "fingerprints": {
+    "decl_sig_sha256": "63ea05e8bf5d5da764fcd3ee3f662db328a1794109394273a59bc982305ca1b8",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs norm-closed local star-algebras of Stone Segal unitaries and proves isotony, non-scalar.",
+    "formal_envelope": "Adjoins and norm-closes Stone Segal unitary groups over mode sets.",
+    "proof_engine": "Lifts strong commutation under vanishing symplectic inner product."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 construction with zero custom axioms or sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. III.1",
+        "role": "Haag-Kastler axioms of isotony and spacelike microcausal commutativity for bounded local algebras."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "QFT.FreeField.SegalFieldLocalAlgebras",
+        "role": "Norm-closed StarSubalgebras of Stone Segal unitaries with Pauli-Jordan spacelike locality and non-scalar."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Lifts Stone unitary commutation from self-adjoint Segal closures to norm-closed.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides StarSubalgebra.topologicalClosure; lacks Weyl/Segal Fock.",
+      "physlib_physlean": "No bounded Hilbert-space local C*-subalgebras.",
+      "coq_rocq": "No constructively earned Wightman-to-Haag-Kastler local.",
+      "isabelle_afp": "No bosonic Fock Stone-unitary local.",
+      "other_lean": "First pure-kernel bridge from unbounded."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Spacelike-separated bounded spacetime regions for a free massive.",
+      "where_idealization_breaks": [
+        "Timelike or null-connected regions where nonvanishing Pauli-Jordan."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Exponentiating smeared scalar fields into bounded unitaries turns unbounded field operators Formalized and typechecked directly inside the Lean 4 kernel.",
+    "paper_vs_kernel_trap": "Trivial scalar algebras automatically satisfy isotony and locality, so the kernel proves off-diagonal Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "(forall f in K, g in L, Im <f, g> = 0) -> A in segalLocalAlgebra K -> B in segalLocal",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "causal-firewall",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Vanishing symplectic inner product (spacelike separatio",
+      "formal_binder": "(hKL : ∀ f ∈ K, ∀ g ∈ L, (@inner ℂ h _ f g).im = 0)",
+      "what_breaks_if_dropped": "When the imaginary inner product is nonzero across timelike.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.1,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.BoseFockSpace.segalLocalAlgebra_commute",
+    "informal_claim": "If all mode pairs from K and L have vanishing.",
+    "key_tactic_idioms": [
+      "apply",
+      "exact",
+      "Closure induction liftin"
+    ],
+    "anti_goodhart_lesson": "Trivial scalar algebras commute everywhere; proving off-diagonal vacuum.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Combine local star-algebra commutativity with second-quantized Poincare intertwining."
+}

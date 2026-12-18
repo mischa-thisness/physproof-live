@@ -1,0 +1,189 @@
+{
+  "module": "PhysProof.QuantumInfo.Prob",
+  "fingerprints": {
+    "decl_sig_sha256": "309e685ec994f1ee98c2093859ded2b7cc78ca4c8d2f3561fd58a79241cd0c28",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "566b37464e225663942c00a6373191d408cad0d90cb8c9afc8e5d0e772e42a62"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes unit-interval scalar probabilities, finite probability.",
+    "formal_envelope": "Subtype Set.Icc 0 1 of real scalar probabilities.",
+    "proof_engine": "Real convexity inequalities, natural-logarithm."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 formalization with zero sorry."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wheeler1990",
+      "Chen2019"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wheeler1990",
+        "ref": "Sec. 1-2",
+        "role": "Discrete outcome probability and information-theoretic."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Wheeler1990",
+        "ref": "Ch. 11.1",
+        "role": "Discrete Shannon entropy nonnegativity, binary coin formula, and log-cardinality upper bound."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Uses natural logarithm (nats) over Fintype alphabets.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 provides ProbabilityTheory.Measure and Real.negMulLog.",
+      "physlib_physlean": "Not covered in PhysLean.",
+      "coq_rocq": "Infotheo in Coq formalizes discrete.",
+      "isabelle_afp": "Source_Coding_Theorem and Information_Theory in AFP.",
+      "other_lean": "Core finite probability and Shannon."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Multi-copy binomial dominance, total-variation.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDRepeatedWitnessBridge",
+        "validation_theorem": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w7_heterogeneous_and_boundary_forty_trial_matches_derived",
+        "theory_decl": "ProbDistribution.instFunLikeElemRealProb",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
+        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_s1004_recordZ_branch_odds_ratio_and_linear_entropy_matches_derived",
+        "theory_decl": "ProbDistribution.instFunLikeElemRealProb",
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDRepeatedWitnessBridge",
+        "validation_theorem": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w18_high_power_one_and_two_trial_dominance_matches_derived",
+        "theory_decl": "Prob",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
+        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_s992_recordZ_parity_erasure_and_marginal_conservation_matches_derived",
+        "theory_decl": "ProbDistribution.instFunLikeElemRealProb",
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
+        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_w3_five_copy_likelihood_ratio_and_error_sum_matches_derived",
+        "theory_decl": "Prob",
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
+        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_s1000_paired_total_variation_and_single_copy_odds_ratio_matches_derived",
+        "theory_decl": "ProbDistribution.instFunLikeElemRealProb",
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "Photonic quantum Darwinism branching state, setting θ→B",
+        "bib_key": "Chen2019",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032",
+        "year": 2019,
+        "method_apparatus": "Chen et al., Science Bulletin 64, 580-585 (2019)",
+        "measured_value": "703/1000",
+        "error_budget": {
+          "stat_1sigma": "combined_only (1/250)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Independent identically distributed finite-alphabet.",
+      "where_idealization_breaks": [
+        "Continuous random variables where differential."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Discrete measurement outcomes form a normalized probability simplex whose Shannon entropy Formalized and typechecked directly inside the Lean.",
+    "paper_vs_kernel_trap": "Information-theory papers usually write Shannon entropy in base-two bits over countable Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "H_s(p) = -sum_x p(x) ln p(x), 0 <= H_s(p) <= ln(|",
+    "glossary_anchors": [
+      "e-tiers"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unit-interval upper bound on scalar probability",
+      "formal_binder": "(h1 : p ≤ 1)",
+      "what_breaks_if_dropped": "Without the Prob subtype upper bound p.2.2 ≤ 1.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.3,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless probability in [0, 1]",
+    "codata_or_pdg_anchor": "CODATA 2022 exact Boltzmann constant k_B =",
+    "characteristic_lab_scale": "Repeated single-photon witness trials (N =",
+    "breakdown_scale": "Sub-k_B T ln 2 coherent or non-equilibrium",
+    "falsification_protocol": {
+      "observable_inequality": "0 <= H_s(p_hat) <= ln(|Omega|) and multi-copy",
+      "apparatus_class": "Calibrated finite-alphabet photon coincidence",
+      "refuting_outcome": "Empirical multi-copy discrimination error",
+      "executable_check_ref": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w7_heterogeneous_and_boundary_forty_trial_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "Hₛ_le_log_card",
+    "informal_claim": "The natural-logarithm Shannon entropy Hₛ of any.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Leaving log(0) undefined or omitting p <= 1.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Bridge finite ProbDistribution and Hₛ to Mathlib."
+}

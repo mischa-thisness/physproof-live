@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Physics.Quantum.EntangledGames",
+  "fingerprints": {
+    "decl_sig_sha256": "99ab4fdd20b63ef4bc386a510b9fc512253e8ef1b34ce2d859ac8686982434bb",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Probability/EntangledGames/Model.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Defines two-player nonlocal games, finite-dimensional POVM quantum strategies, Born-rule outcome probabilities, and single-shot or k-round repeated.",
+    "formal_envelope": "Covers finite question-answer alphabets, tensor-product strategy structures, and k-round win-count suprema.",
+    "proof_engine": "Uses exact and simp solely inside definitional obligations."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure definitional Apache-2.0 interface with zero theorems, zero custom axioms, and zero sorrys, defining."
+  },
+  "literature": {
+    "bib_keys": [
+      "Tsirelson1980",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Tsirelson1980",
+        "ref": "Lett. Math. Phys. 4, 93 (1980)",
+        "role": "Established quantum correlation bounds for bipartite nonlocal inequalities"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof Quantum.EntangledGames",
+        "role": "Formalizes Game, Strategy.born, entangledValue, and repeated thresholdValue"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts local Hilbert spaces and game alphabets to finite types and supplies definitions only.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "No nonlocal quantum games or.",
+      "physlib_physlean": "No nonlocal game or Born-strategy.",
+      "coq_rocq": "CHSH fragments exist; no general.",
+      "isabelle_afp": "CHSH inequality in AFP; lacks.",
+      "other_lean": "Clean Apache-2.0 definitional interface for."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Idealized non-signaling two-player games with noiseless local projective or POVM measurements.",
+      "where_idealization_breaks": [
+        "Player cross-talk breaks tensor-product measurement factorization"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Two spatially separated players receive classical questions and measure a shared entangled quantum state without communicating.",
+    "paper_vs_kernel_trap": "Do not assume Tsirelson bounds or parallel-repetition decay are proved here, because this Apache-2.0 module contains definitions.",
+    "key_equation_ascii": "entangledValue(G) = sup_S E_{x,y}[ sum_{a,b} V(x,y,a,b) * S.born(x,y,a,b) ]",
+    "glossary_anchors": [
+      "hensen-bell",
+      "noncomputable",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finite answer alphabets on quantum strategy",
+      "formal_binder": "[Fintype A] [Fintype B]",
+      "what_breaks_if_dropped": "Without Fintype instances on answer types A and B, the finite POVM completeness.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.35,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.EntangledGames.entangledValue",
+    "informal_claim": "Defines the single-shot entangled value of a two-player nonlocal game as the supremum.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Do not confuse a noncomputable supremum definition of entangledValue with a proved.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove classical-to-entangled value monotonicity and the CHSH Tsirelson 2*sqrt(2) correlation bound against."
+}

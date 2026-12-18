@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.CompilerIOFree",
+  "fingerprints": {
+    "decl_sig_sha256": "f27e7e620a8c5e2ef299c933f41a629a30974812e652a56b22750d433a9d1a0d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Certifies that PhysProof's register-machine-to-Brainfuck compiler emits zero .input or .output instructions, preserving an empty.",
+    "formal_envelope": "Inductive syntactic predicate NoIO/NoIOL over BFInstruction lists, fuel-bounded operational invariance over bfExecOne/bfRun/bfRunOnInput.",
+    "proof_engine": "Structural induction over compiler primitives and execution steps proves outputBuf."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.no_compiled_machine_witnesses_byte_family",
+      "PhysProof.not_noIOL_ioShim",
+      "PhysProof.not_noIO_input",
+      "PhysProof.not_noIO_output"
+    ],
+    "audit_notes": "Zero sorrys and zero custom axioms; all eight headline operational, impossibility."
+  },
+  "literature": {
+    "bib_keys": [
+      "Ringer2019",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Ringer2019",
+        "ref": "Sec. 4",
+        "role": "Specification auditing of observable compiler interfaces"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.ItFromBit.CompilerIOFree",
+        "role": "Syntactic and operational I/O-freeness certificate for Compiler.lean"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Certifies exact syntactic absence of .input and .output across all compiled RegisterMachine.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib TuringMachine models tape configurations.",
+      "physlib_physlean": "No compiler verification modules.",
+      "coq_rocq": "Analogous to CompCert silent-trace preservation.",
+      "isabelle_afp": "AFP register-machine developments mutate tapes.",
+      "other_lean": "Audits the observable-output boundary of."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact syntactic and operational invariant for all compiled register-machine Brainfuck.",
+      "where_idealization_breaks": [
+        "Models pure functional output lists without hardware MMIO."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A pure arithmetic compute core mutates internal tape registers silently; until coupled Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Saying a register-machine compiler targets Brainfuck can mislead readers into writing observable-output specs Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "NoIOL p -> (bfRunOnInput p inp k = none \\/ bfRunOnInput p inp k = some [])",
+    "glossary_anchors": [
+      "blind-lean-audit",
+      "gate0-anti-goodhart",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Syntactic absence of I/O opcodes",
+      "formal_binder": "(hp : NoIOL p)",
+      "what_breaks_if_dropped": "Dropping hp : NoIOL p falsifies noIOL_output_free: wrapping haltRM in ioShim.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ioShim_halt_echoes",
+      "witness_module": "PhysProof.Foundations.ItFromBit.CompilerIOFree"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.05,
+    "computation_weight": 0.7,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "compile_output_free",
+    "informal_claim": "For every RegisterMachine rm, input byte list inp, and fuel bound k.",
+    "key_tactic_idioms": [
+      "simp",
+      "exact",
+      "obtain",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Audit compiler specs for observable I/O coupling: internal tape simulation.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compose ioShim prologue and epilogue wrappers with RegisterMachine simulation."
+}

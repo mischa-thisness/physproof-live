@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.Complexity.CookLevin.UnaryPadding",
+  "fingerprints": {
+    "decl_sig_sha256": "24a5641e1746dc310e6870fe46c3d38bf295dd39a1aa636ace5d32fd4a967160",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure computational TM2 padding-arithmetic formalization without physical dynamics implementing linear-time saturating unary subtraction and 2 * n false-bit.",
+    "formal_envelope": "Proves subtractTrace computing natBits (a - b) in b + 1 steps while preserving stack suffixes.",
+    "proof_engine": "Inducts on unary tally counts via cases, funext, and congr."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical TM2 certificate-padding arithmetic proof with zero sorrys and zero custom axioms, verified via assert_pure_kernel."
+  },
+  "literature": {
+    "bib_keys": [
+      "Minsky1961",
+      "PhysProof2026",
+      "Cook1971"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Minsky1961",
+        "ref": "Sec. 2",
+        "role": "Truncated monus tally subtraction on counter machines"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CookLevin.UnaryPadding",
+        "role": "Timed saturating unary subtraction and 2*n zero-padding TM2 traces"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves exact (b + 1)-step TM2 traces over arbitrary trailing stack suffixes leftSuffix and rightSuffix.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Supplies timed TM2 truncated subtraction and 2*n zero generation over Mathlib Turing.TM2",
+      "physlib_physlean": "No Turing padding-machine formalization",
+      "coq_rocq": "Parallels Coq Undecidability Library unary Sub and pad machines",
+      "isabelle_afp": "Parallels Isabelle AFP Cook_Levin certificate padding subroutines",
+      "other_lean": "Supports fixed-length certificate envelope construction in PhysProof Cook-Levin"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact linear-step saturating unary subtraction and 2*n false-bit padding on 2-stack TM2 machines.",
+      "where_idealization_breaks": [
+        "Escaped zero-pair padding doubles bit bandwidth for every padded certificate cell"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In abstract 2-stack TM2 tape manipulation, subtractProgram pops one tally per step from the bound stack while popping.",
+    "paper_vs_kernel_trap": "Pure discrete TM2 padding mechanics without physical dynamics: because TM2 inspection pops the top stack bit, hitting zero.",
+    "key_equation_ascii": "subtract(natBits a ++ s1, natBits b ++ s2) -> (natBits (a - b) ++ s1, s2) in b + 1 st",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Delimited natBits unary encoding on minuend and subtrah",
+      "formal_binder": "(a b : ℕ)",
+      "what_breaks_if_dropped": "If the left stack held raw unary tallies without the trailing false delimiter of natBits.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.75,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CookLevin.Machines.UnaryPadding.subtractTrace",
+    "informal_claim": "In b + 1 TM2 steps, subtractProgram reduces (natBits a ++ leftSuffix, natBits b ++ rightSuffix).",
+    "key_tactic_idioms": [
+      "congr",
+      "cases",
+      "funext",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Testing saturating subtraction when b > a catches buggy implementations that consume the left.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Bundle subtractProgram and zeroMachine into a single end-to-end certificate-envelope padder PolyProgram."
+}

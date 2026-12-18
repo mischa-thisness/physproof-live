@@ -168,8 +168,8 @@ DEFAULT_STATIC_METADATA: dict[str, Any] = {
         },
         {
             "id": "https://github.com/Timeroot/Lean-QuantumInfo",
-            "relationship": "builds-on",
-            "note": "Vendored transitive closure in vendor/lean-quantuminfo/ (MIT).",
+            "relationship": "independent",
+            "note": "Retired archival baseline (replaced by clean-room CC0-1.0 PhysProof/QuantumInfo/, 15 files, 0 sorry, 0 axioms).",
         },
         {
             "id": "https://github.com/alejandro-soto-franco/EllipticPDE",
@@ -199,7 +199,7 @@ DEFAULT_STATIC_METADATA: dict[str, Any] = {
         {
             "id": "https://github.com/openai/math",
             "relationship": "adapts",
-            "note": "Adapted Coulomb form, plane coloring, complexity, quantum, and measure modules (Apache-2.0, see NOTICE.md).",
+            "note": "Adapted Coulomb form, plane coloring, complexity, quantum, and measure modules plus vendored vendor/openai-pi-exponent/ (869 files) and vendor/openai-math/ (8,185 module-sealed files across all 41 unification cones, commit d8a83e95; Apache-2.0, see NOTICE.md).",
         },
         {
             "id": "https://github.com/mrdouglasny/bochner",
@@ -279,10 +279,12 @@ DEFAULT_STATIC_METADATA: dict[str, Any] = {
         ),
     },
     "acknowledgements": (
-        "Builds on Mathlib4, TauCeti, vendored Lean-QuantumInfo (MIT), and vendored zero-MIT EllipticPDE "
-        "A1c (Apache-2.0); adapts verified components from AxiomMath/Stacks, google-deepmind/formal-papers*, "
-        "openai/math, mrdouglasny/bochner, PrimeNumberTheoremAnd, and Batteries under Apache-2.0 as "
-        "detailed in NOTICE.md and LICENSES/third-party-manifest.json."
+        "Builds on Mathlib4, TauCeti, physproof-system (MIT), vendored zero-MIT EllipticPDE A1c "
+        "(41 files, Apache-2.0), vendored openai/math OAI.NumberTheory.PiExponent (869 files, Apache-2.0), "
+        "and vendored openai/math OAIMath unification cones (8,185 files across 41 cones, Apache-2.0); "
+        "adapts verified components from AxiomMath/Stacks, google-deepmind/formal-papers*, openai/math, "
+        "mrdouglasny/bochner, PrimeNumberTheoremAnd, and Batteries under Apache-2.0 as detailed in "
+        "NOTICE.md and LICENSES/third-party-manifest.json."
     ),
 }
 

@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Physics.CondensedMatter.TightBinding",
+  "fingerprints": {
+    "decl_sig_sha256": "af9f5a40062ff22eda33bf5a5301e8cb8dd9aa17185d675ad079f39a01cf8d12",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes finite Hermitian hopping matrices and the Su-Schrieffer-Heeger chain definition, proving UnboundedOperator self-adjointness, isometric.",
+    "formal_envelope": "Finite N-by-N complex Hermitian hopping matrices with real onsite potentials, lifted.",
+    "proof_engine": "Hermitian matrix adjointness, bounded-to-unbounded operator lifting, and finite-dimensional Fredholm kernel-surjectivity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Eight declarations are checked sorry-free via Mathlib assert_no_sorry rather than assert_pure_kernel."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bhatia1997",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bhatia1997",
+        "ref": "Ch. I-III, Hermitian matrix eigenvalues",
+        "role": "Finite-dimensional Hermitian spectral baseline"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CondensedMatter.TightBinding",
+        "role": "TightBindingHamiltonian, sshModel, and UnboundedOperator spectral parity"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Promotion via toCLM works for any N, whereas lifting to toUnboundedOperator requires.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Bridges Mathlib4 Matrix.IsHermitian and EuclideanSpace.",
+      "physlib_physlean": "Not in PhysLean, which focuses.",
+      "coq_rocq": "No direct SSH tight-binding bridge.",
+      "isabelle_afp": "Finite matrices and bounded operators.",
+      "other_lean": "Connects lattice models to PhysProof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Single-particle non-interacting modes on a finite N-site tight-binding lattice.",
+      "where_idealization_breaks": [
+        "Thermodynamic crystal limit N -> infinity with continuous Bloch."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Single-particle quantum states occupy N discrete sites with real onsite energies and conjugate-symmetric complex.",
+    "paper_vs_kernel_trap": "Equating UnboundedOperator spectrum with matrix eigenvalues requires proving graph closedness and finite-dimensional injectivity-surjectivity equivalence.",
+    "key_equation_ascii": "spectrum(H.toUnboundedOperator) = { z : C | exists v != 0, H.toCLM v = z * v }",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Non-empty lattice site count",
+      "formal_binder": "[Fact (0 < N)]",
+      "what_breaks_if_dropped": "Without Fact (0 < N), EuclideanSpace C (Fin N) lacks Nontriviality.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.2,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.TightBindingHamiltonian.spectrum_eq_eigenvalues",
+    "informal_claim": "For any TightBindingHamiltonian with 0 < N, the UnboundedOperator spectrum equals.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "rw",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Proves equivalence against the general UnboundedOperator resolvent complement rather.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "TightBindingHamiltonian",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Prove chiral sublattice symmetry and topological zero-mode edge localization bounds."
+}

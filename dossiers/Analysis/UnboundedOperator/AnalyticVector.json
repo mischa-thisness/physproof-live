@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.AnalyticVector",
+  "fingerprints": {
+    "decl_sig_sha256": "61d2c2a716ec1f4f3303b2d3d9afcdd98f7ac32876e998389ecd485e16a54811",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes analytic orbits, analytic-vector subspaces, local exponential series, and Nelson's essential self-adjointness theorem.",
+    "formal_envelope": "Defines AnalyticOrbit, analyticSubmodule, uniformAnalyticSubmodule, and expOrbit, culminating in nelson_from_route proving symmetric operators.",
+    "proof_engine": "Factorial power-series domination, Cauchy antidiagonal bilinear rearrangements, and norm continuity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel development with zero sorrys, zero custom axioms, and scope=none; proves abstract."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Schmudgen2012"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Thm. X.39",
+        "role": "Analytic vectors and Nelson criterion for essential self-adjointness"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Schmudgen2012",
+        "ref": "Ch. 7.4",
+        "role": "Analytic orbit radius bounds, subspace closure, and local exponential series"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Packages an explicit sequence seq in T.domain satisfying stepwise operator recurrence seq_step.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Lacks unbounded analytic vectors and.",
+      "physlib_physlean": "Absent; no unbounded Hilbert self-adjointness.",
+      "coq_rocq": "Absent from MathComp-Analysis and Coquelicot",
+      "isabelle_afp": "Absent; AFP covers bounded operators.",
+      "other_lean": "Absent in PrimeNumberTheoremAnd and FormalConjectures"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Complete complex inner product spaces with densely defined unbounded linear.",
+      "where_idealization_breaks": [
+        "Self-adjoint operators lacking a dense analytic core on singular."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "An analytic state admits a convergent short-time Taylor series within its positive radius, ensuring.",
+    "paper_vs_kernel_trap": "Textbooks write iterated powers casually, whereas Lean restricts T.toFun to T.domain and requires explicit seq_in_domain.",
+    "key_equation_ascii": "sum_{n>=0} (||seq_n|| * R^n / n!) < infinity, seq_{n+1} = T(seq_n)",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive convergence radius",
+      "formal_binder": "(hR : 0 < R)",
+      "what_breaks_if_dropped": "Allowing zero radius empties the open convergence disk of expOrbit, collapsing.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.25,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "AnalyticOrbit",
+    "informal_claim": "Bundles an iterative T.domain orbit sequence starting at x whose norms satisfy.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Defining analyticity without the step-by-step domain witness seq_in_domain silently collapses.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Instantiate dense analytic vectors on concrete harmonic-oscillator Fock bases."
+}

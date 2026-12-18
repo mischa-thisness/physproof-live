@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Targets.NeuralControl.KernelReplay.Dyadic",
+  "fingerprints": {
+    "decl_sig_sha256": "9e7a7d8966f1b581fa45cefdaf8ff902a63d4ab680b4dd801ffd65b0e021b909",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines zero-Mathlib integer intervals (QBox1, QBox2) and 2D fixed-point affine forms (Aff2 at scale.",
+    "formal_envelope": "Defines executable Int operations on QBox1, QBox2, and Aff2 (qScale = 2^20.",
+    "proof_engine": "Pure-kernel integer linear arithmetic via omega, decide, and structural rewrites."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero-Mathlib pure-kernel module with all eight Int division and QBox1 lemmas verified."
+  },
+  "literature": {
+    "bib_keys": [
+      "Chiu2025SDPCrown",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Chiu2025SDPCrown",
+        "ref": "Sec. 2, affine bound propagation",
+        "role": "Defines linear upper and lower relaxation propagation through nonlinear activations."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Targets.NeuralControl.KernelReplay.Dyadic",
+        "role": "Implements QBox1, QBox2, Aff2, outward division, affMul, affSq, and affReLU."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces floating-point affine CROWN primitives with executable 2^20-scaled integer definitions using Euclidean.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Zero-Mathlib Int implementation tailored for.",
+      "physlib_physlean": "No dyadic interval or affine.",
+      "coq_rocq": "Comparable to Coq Interval library.",
+      "isabelle_afp": "Comparable to AFP Affine Arithmetic.",
+      "other_lean": "Zero-dependency Q4.11 affine CROWN arithmetic."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact outward-rounded Q4.11 integer interval and 2D affine form arithmetic.",
+      "where_idealization_breaks": [
+        "Unbounded Lean Int avoids 32-bit hardware overflow unless separately."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure zero-Mathlib integer interval and 2-variable affine-form arithmetic scaffolding (with axes labeled x Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Numerical CROWN papers use floating-point tensors or prove real-valued linear relaxation bounds, whereas Dyadic.lean only.",
+    "key_equation_ascii": "affLower rx rv a <= a.c0 + a.cx*dx + a.cv*dv <= affUpper rx rv a",
+    "glossary_anchors": [
+      "dyadic-lb-int",
+      "omega",
+      "nanoda-lib"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Outward-directed integer division slack in affine scali",
+      "formal_binder": "edivFloor / edivCeil rounding slack",
+      "what_breaks_if_dropped": "Dropping the positivity premise hs : 0 < s on edivFloor_mul_le.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.05,
+    "computation_weight": 0.8,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.NeuralControl.KernelReplay.affReLU",
+    "informal_claim": "Executable definition affReLU propagates a 2-variable integer affine form Aff2 at scale.",
+    "key_tactic_idioms": [
+      "omega",
+      "have",
+      "decide",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Account explicitly for truncation slack via outward floor and ceiling.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove explicit Int64 machine-word overflow absence across all Q4.11 Aff2."
+}

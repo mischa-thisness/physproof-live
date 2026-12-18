@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonReflectedRectangle",
+  "fingerprints": {
+    "decl_sig_sha256": "010d23da691b289868a97cf6dc278a672a5ffc4455d0def0d89391c39a34c8e7",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Glues an open lattice staple with its reflected partner across a torus hyperplane to recover rectangular.",
+    "formal_envelope": "Staple reflection holds on arbitrary nonzero periodic tori, whereas positive link localization requires side.",
+    "proof_engine": "Proves shiftBy and backBy commutation with reflectSite, normal-leg holonomy inversion, and finite-measure."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.WilsonReflectedRectangle.height_three_not_local"
+    ],
+    "audit_notes": "Pure kernel lattice walk, staple gluing, and torus translation module verified with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "Balaban1984"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2-3, reflection of Wilson contours across hyperpla",
+        "role": "Introduces half-space open gauge paths contracted across reflection planes."
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 3, staple factorization of rectangular Wilson loop",
+        "role": "Splits a rectangular Wilson loop across a site-reflection hyperplane into two paired."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Models periodic ZMod wraparound explicitly, proving height three staples escape ClosedPositiveLinks on a torus.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides ZMod and matrix groups.",
+      "physlib_physlean": "No discrete torus staple reflection.",
+      "coq_rocq": "No formalization of reflected lattice.",
+      "isabelle_afp": "Graph walk libraries exist without.",
+      "other_lean": "First Lean 4 formalization of."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Discrete periodic torus Site d L for GaugeGroup N configurations, with half-space.",
+      "where_idealization_breaks": [
+        "Periodic side-four torus limits half-torus staple height to a <= 2."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Cutting a rectangular Wilson loop along a reflection plane splits the contour into two open staples.",
+    "paper_vs_kernel_trap": "Gluing reflected staples yields an inverted rectangle holonomy conjugated by a normal leg, requiring trace invariance.",
+    "key_equation_ascii": "stapleHolonomy(x, mu, nu, I, a) = U(leg_nu(a)) * U(leg_mu(I)) * U(leg_nu(a))^-1",
+    "glossary_anchors": [
+      "lean4",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Distinct tangential and reflection directions",
+      "formal_binder": "(hμ : μ ≠ ν)",
+      "what_breaks_if_dropped": "When mu equals nu, reflection negates and reverses steps along mu instead.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.3,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "legHolonomy_reflect_normal",
+    "informal_claim": "Reflecting a gauge configuration across axis nu maps a normal leg holonomy.",
+    "key_tactic_idioms": [
+      "simp",
+      "by_cases",
+      "funext",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Never hard-code open-staple reflection without tracking reversed link orientation along the normal.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Lift half-torus staple localization and height bounds from L = 4."
+}

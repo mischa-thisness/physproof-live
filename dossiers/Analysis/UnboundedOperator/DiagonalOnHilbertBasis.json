@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.DiagonalOnHilbertBasis",
+  "fingerprints": {
+    "decl_sig_sha256": "ab4622a7ad9030925c9e6ca9a0d69065d8d64a616260aa508670ae5601240d30",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines the bounded diagonal continuous linear operator along an explicit HilbertBasis over a nonempty.",
+    "formal_envelope": "Applies to complex inner-product spaces equipped with a HilbertBasis over a nonempty.",
+    "proof_engine": "Conjugates bounded lp multiplication mulLp by the linear isometry equivalence."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel Mathlib HilbertBasis.repr conjugation wrapper around mulLp over nonempty index types."
+  },
+  "literature": {
+    "bib_keys": [
+      "Schmudgen2012",
+      "Conway1990",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Schmudgen2012",
+        "ref": "Ch. 1, Bounded and unbounded multiplication operators",
+        "role": "Classical Hilbert-space diagonal operator framework"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Conway1990",
+        "ref": "Ch. II, Sec. 1-2, Bounded linear operators and diagonal",
+        "role": "Standard construction and operator-norm bound <= sup |c_i|"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires Nonempty iota and an explicit real bound M with forall i.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Extends Mathlib HilbertBasis.repr and lp.",
+      "physlib_physlean": "No infinite-dimensional HilbertBasis diagonal CLM.",
+      "coq_rocq": "MathComp-Analysis treats finite and sequence.",
+      "isabelle_afp": "Isabelle Complex_Bounded_Operators covers finite/l2 cases.",
+      "other_lean": "Standalone spectral-building-block infrastructure specific to."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Any complex Hilbert space with an explicit HilbertBasis and uniformly.",
+      "where_idealization_breaks": [
+        "Unbounded observables such as momentum or number operators exceed."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure mathematical basis-transport scaffolding showing bounded coordinatewise multiplication on l2 transfers across any orthonormal.",
+    "paper_vs_kernel_trap": "Textbooks identify H with l2 implicitly, whereas Lean conjugates mulLp via HilbertBasis.repr and uses Nonempty.",
+    "key_equation_ascii": "(b.repr (diagOnBasis b c M hM x))_i = c_i * (b.repr x)_i,   ||diagOnBasis b c M hM|| ",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Uniform supremum bound on complex multipliers",
+      "formal_binder": "(hM : ∀ i, ‖c i‖ ≤ M)",
+      "what_breaks_if_dropped": "Dropping uniform bound hM lets unbounded multipliers map l2 coordinates outside.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.35,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.UnboundedOperator.diagOnBasis",
+    "informal_claim": "Every complex sequence bounded by M on a nonempty HilbertBasis induces.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "have",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Transporting diagonal multiplication to abstract Hilbert spaces must preserve operator.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Couple diagOnBasis with DiagonalSpectrumOnHilbertBasis to transport full Banach-algebra spectra."
+}

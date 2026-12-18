@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.Spectrum",
+  "fingerprints": {
+    "decl_sig_sha256": "2da8ea8e746810005246744ae52d1a17973055c47aa8fbe12acedeb2e97f9951",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves resolvent openness, closed-graph bounded inverses, three-part spectrum decomposition, and real spectra without residual.",
+    "formal_envelope": "General, closed, symmetric, and self-adjoint unbounded linear operators defined on dense subdomains.",
+    "proof_engine": "Closed-graph bounded-inverse lifting, Neumann-series resolvent perturbation, imaginary-part inner-product coercivity |Im(z)|*||x||."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure functional-analytic core (0 sorrys, standard axioms, 22 declarations); explicitly gates spectrum_eq_union."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Schmudgen2012"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. I, Ch. VIII.1-VIII.2",
+        "role": "Resolvent set, closed-graph bounded inverse, first resolvent identity, and three-part spectrum."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Schmudgen2012",
+        "ref": "Ch. 2, Sec. 2.1-2.2 & Prop. 3.10",
+        "role": "Point, continuous, and residual spectrum partition for closed operators and real non-residual."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Explicitly threads (hclosed : T.IsClosed) into closed_bijective_boundedInverse and spectrum_eq_union rather than tacitly.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib defines Banach-algebra spectrum for.",
+      "physlib_physlean": "Not formalized in PhysLean.",
+      "coq_rocq": "Not present at general closed.",
+      "isabelle_afp": "AFP normed-algebra spectra cover bounded.",
+      "other_lean": "Root spectral infrastructure imported across."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Unbounded linear operators on complete complex Hilbert spaces, with full.",
+      "where_idealization_breaks": [
+        "Unclosed operators can be algebraically bijective onto H."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Driving a quantum generator at complex frequency z yields bounded linear response throughout Formalized.",
+    "paper_vs_kernel_trap": "Membership in resolventSet demands an explicit ContinuousLinearMap inverse, so lifting algebraic bijectivity of shiftByScalar requires.",
+    "key_equation_ascii": "T.IsClosed ==> spec(T) = spec_pt(T) U spec_cont(T) U spec_res(T);  T.IsSelfAdjoint ==",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Closedness of the unbounded operator graph",
+      "formal_binder": "(hclosed : T.IsClosed)",
+      "what_breaks_if_dropped": "Without closedness hclosed, a bijective shifted operator shiftByScalar z can have.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.25,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "spectrum_eq_union",
+    "informal_claim": "For any closed unbounded operator T on a complete complex inner-product space.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Requiring T.IsClosed in closed_bijective_boundedInverse prevents broken unbounded-spectrum definitions that silently.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize the Weyl criterion characterizing essential spectrum via singular Weyl."
+}

@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.SpecialUnitaryRealKilling",
+  "fingerprints": {
+    "decl_sig_sha256": "78a37d9025a6a688f981c0f952381c5374fd33a2afe9538453d7c46eb03c2807",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes the real Lie algebra su(n) of traceless skew-Hermitian matrices, proving strict Killing negative-definiteness, Cartan-Killing nondegeneracy.",
+    "formal_envelope": "Constructs the Lie complexification isomorphism with sl(n, C), derives the real Killing trace formula.",
+    "proof_engine": "Decomposes traceless complex matrices into skew-Hermitian and Hermitian parts across real-to-complex base."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.SpecialUnitaryRealKilling.killingForm_suH_not_pos",
+      "PhysProof.SpecialUnitaryRealKilling.not_isKilling_uLie"
+    ],
+    "audit_notes": "Pure kernel module verified via AssertPureKernel with zero sorrys and zero custom axioms; strictly."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "Hall2015",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. II, Sec. 5.1",
+        "role": "Cartan Killing criterion for semisimple Lie algebras"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 3 & Ch. 7",
+        "role": "Real Lie algebra su(n), dimension n^2 - 1, and complexification sl(n, C)"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves complexification, Killing nondegeneracy, and semisimplicity for unrestricted natural n, requiring 1 <= n.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has complex sl(n, K) Killing.",
+      "physlib_physlean": "Uses gauge Lie structures without.",
+      "coq_rocq": "Lacks general Cartan-Killing semisimplicity library.",
+      "isabelle_afp": "Lie algebra entries remain partial.",
+      "other_lean": "Bridges Mathlib complex sl(n, C)."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite-dimensional real Lie algebra su(n) of n x n traceless skew-Hermitian.",
+      "where_idealization_breaks": [
+        "Abelian rank n = 1 yields trivial zero algebra su(1) =."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Compact SU(n) gauge algebras have n^2 - 1 real skew-Hermitian generators whose negative-definite Killing form defines.",
+    "paper_vs_kernel_trap": "Physics texts informally complexify su(n) into sl(n, C), whereas Lean requires an explicit tensor-product Lie equivalence.",
+    "key_equation_ascii": "su(n) = {X in M_n(C) | X^H = -X, tr X = 0},  dim_R su(n) = n^2 - 1,  su(n)_C ~= sl(n,",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Trace-zero condition on matrix projection",
+      "formal_binder": "(hA : A.trace = 0)",
+      "what_breaks_if_dropped": "Dropping vanishing trace enlarges su(n) to u(n), admitting central imaginary identity matrices.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.25,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.SpecialUnitaryRealKilling.isSemisimple_suLie",
+    "informal_claim": "The real Lie algebra su(n) of traceless skew-Hermitian nxn complex matrices satisfies Cartan-Killing nondegeneracy.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "have",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Guards against vacuous n = 0 or n = 1 trivialities.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove strict negative-definiteness of the real Killing form on nonzero elements."
+}

@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.GaugeQuotient",
+  "fingerprints": {
+    "decl_sig_sha256": "967f6b4db5364c1d8d9ececc497ba9539340a74ea3889ed7b3a8339db42972e5",
+    "axiom_closure_sha256": "00b23c1a5b56aa554336332928ba2802e9f79839f8b04a275b3fd9da115522c3",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Wraps imported gauge equivalence of principal-bundle connection forms into a Lean Setoid and defines.",
+    "formal_envelope": "Contains two noncomputable definitions packaging GaugeEquivalent and gaugeEquivalent_equiv into gaugeSetoid and Quotient.",
+    "proof_engine": "Direct Setoid bundling via simp and exact from GaugeTransformation equivalence."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Two-definition Setoid and Quotient wrapper over imported GaugeTransformation declarations with zero tactic."
+  },
+  "literature": {
+    "bib_keys": [
+      "YangMills1954",
+      "Nakahara2003",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "YangMills1954",
+        "ref": "Sec. II, p. 192",
+        "role": "Gauge-orbit equivalence of physically indistinguishable gauge potentials"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Nakahara2003",
+        "ref": "Ch. 10, Sec. 10.5",
+        "role": "Configuration space A/G of connections modulo the gauge group"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Defines only the bare set-theoretic Quotient type of connections modulo gauge equivalence.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides core Setoid and Quotient.",
+      "physlib_physlean": "Covers finite gauge group actions.",
+      "coq_rocq": "General setoid quotients only; no.",
+      "isabelle_afp": "Quotient types exist; no gauge.",
+      "other_lean": "Complements DeepMind GaugePiThree concrete U(1)."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Set-theoretic orbit space of connection forms modulo continuous principal-bundle automorphisms.",
+      "where_idealization_breaks": [
+        "Non-Abelian Gribov horizons obstructing global continuous gauge-fixing sections."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Gauge potentials connected by a principal-bundle gauge transformation represent one physical configuration class inside.",
+    "paper_vs_kernel_trap": "Physics texts treat A/G as a stratified infinite-dimensional orbifold, whereas GaugeQuotientSpace is strictly an unequipped.",
+    "key_equation_ascii": "GaugeQuotientSpace PB := Quotient (gaugeSetoid PB)  [A / G]",
+    "glossary_anchors": [
+      "quot-sound",
+      "class-a-vs-c"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Continuous torsor division inside PrincipalBundle",
+      "formal_binder": "(PB : PrincipalBundle G P M)",
+      "what_breaks_if_dropped": "Dropping the PrincipalBundle parameter PB leaves ConnectionForm, GaugeEquivalent, and gaugeEquivalent_equiv ill-typed.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.25,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.gaugeSetoid",
+    "informal_claim": "Packages the imported GaugeEquivalent relation and gaugeEquivalent_equiv equivalence proof into a Setoid.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Defining A/G as a bare Quotient type certifies orbit partitioning.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Endow GaugeQuotientSpace with the quotient topology and prove well-definedness."
+}

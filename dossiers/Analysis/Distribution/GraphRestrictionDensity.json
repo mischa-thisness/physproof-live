@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Analysis.Distribution.GraphRestrictionDensity",
+  "fingerprints": {
+    "decl_sig_sha256": "1b8b95aef82370724b2c950b949c2cc7865bf1fc198681e07893dbde889d80e0",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Every smooth compactly supported complex function on a real normed space extends to a Schwartz function.",
+    "formal_envelope": "Extension of smooth compactly supported complex maps on arbitrary real normed spaces to product-space.",
+    "proof_engine": "Extreme-value bounds on compact support let a flat vertical ContDiffBump tensor."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel smooth extension lemma verified via AssertPureKernel with nonlinear_graph_nonzero_control witness; pure Schwartz geometry without."
+  },
+  "literature": {
+    "bib_keys": [
+      "GelfandVilenkin1964",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GelfandVilenkin1964",
+        "ref": "Vol. 4, Ch. I",
+        "role": "Test-function restriction and extension on submanifolds"
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Ch. IX",
+        "role": "Schwartz test-function extensions and mass-shell restriction arguments"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Assumes only continuity rather than smoothness of the graph map while restricting extension inputs.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Builds on Mathlib SchwartzMap and.",
+      "physlib_physlean": "absent",
+      "coq_rocq": "absent",
+      "isabelle_afp": "absent",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional real normed vector spaces with continuous real graph maps and smooth.",
+      "where_idealization_breaks": [
+        "Non-compactly supported profiles along superlinearly growing graphs require graph smoothness rather."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Because a continuous graph stays bounded over compact support, one wide unshifted vertical bump equals unity.",
+    "paper_vs_kernel_trap": "Shifting a bump vertically by a merely continuous graph breaks smoothness, whereas an unshifted wide plateau avoids.",
+    "key_equation_ascii": "exists F in S(R x E), forall x, F(a(x), x) = g(x)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Compact support of base profile g",
+      "formal_binder": "(hg : HasCompactSupport g)",
+      "what_breaks_if_dropped": "Without compact base support, the continuous graph can grow unboundedly, preventing any single.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.2,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "exists_schwartz_extension",
+    "informal_claim": "Every smooth compactly supported complex map on a real normed space equals some product.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "obtain",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Trivial zero profiles satisfy graph restriction vacuously; nonlinear_graph_nonzero_control enforces a nontrivial parabolic.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "exists_schwartz_extension",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Combine graph-restriction extensions with SchwartzCutoffApproximation to prove dense range of mass-shell restriction."
+}

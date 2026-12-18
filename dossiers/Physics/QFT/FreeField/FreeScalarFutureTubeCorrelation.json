@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FreeScalarFutureTubeCorrelation",
+  "fingerprints": {
+    "decl_sig_sha256": "d2bb0238fcd7d05415a90913f0a8746b3febf63f46f83256c304738657b73194",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs four-dimensional complex-spacetime future-tube contraction operators and holomorphic connected two-point correlations.",
+    "formal_envelope": "For two-point centered correlations, proves closed-tube continuity, real-boundary translation recovery.",
+    "proof_engine": "Integrates massive-band phase symbols against the four-variable joint."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel proof with zero sorrys and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "BisognanoWichmann1975",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. II.2.2",
+        "role": "Spectrum condition and holomorphic continuation into the forward tube R^4 + i."
+      },
+      "direct_formalized_source": {
+        "bib_key": "BisognanoWichmann1975",
+        "ref": "Sec. II",
+        "role": "Forward-tube analyticity and Lorentz-invariant decay of massive scalar correlations"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Constructs two-point future-tube correlations directly by integrating massiveBand-cut phase symbols.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has Fréchet derivatives; lacks 4D.",
+      "physlib_physlean": "Covers real Lorentz kinematics without.",
+      "coq_rocq": "None known.",
+      "isabelle_afp": "None known.",
+      "other_lean": "None known."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Four-dimensional complex-spacetime forward-tube correlations of the free massive.",
+      "where_idealization_breaks": [
+        "Imaginary shifts outside the forward lightcone where."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Positive-mass four-momenta pair positively with future-timelike imaginary spacetime shifts, turning oscillatory translation Formalized and typechecked directly inside.",
+    "paper_vs_kernel_trap": "Extending imaginary-time damping to four-dimensional futureTube holomorphy requires explicit massiveBand indicator cutoffs Formalized and typechecked directly inside the Lean.",
+    "key_equation_ascii": "q in massiveBand(m) and ||vec y|| <= y_0 ==> 2*pi*m * sqrt(-y.y) <= phasePairing(q, y",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Joint momentum support inside massiveBand m",
+      "formal_binder": "(hq : q ∈ massiveBand m)",
+      "what_breaks_if_dropped": "Without massiveBand momentum support, negative or spacelike phase pairings.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.1,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FreeScalarFutureTubeCorrelation.analyticOnNhd_observable_line",
+    "informal_claim": "Connected two-point correlations of free massive scalar observables are complex-analytic.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Multiplying the complex phase by a massiveBand indicator.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend forward-tube analyticity under complex Lorentz transformations."
+}

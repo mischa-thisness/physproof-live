@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.SegalSmearingStrongContinuity",
+  "fingerprints": {
+    "decl_sig_sha256": "a75de171d963f5a405143631f35cb7f76c3321712892c0150cf1f0d6ffc95633",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure mathematical Fock-space module proving strong vectorwise continuity of bosonic Weyl unitary operators with respect.",
+    "formal_envelope": "Holds for all real times and completed Fock states without uniform operator-norm assumptions.",
+    "proof_engine": "Combines fixed-cutoff operator bounds with a uniform local analytic radius on closed."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel strong smearing continuity proof on completed bosonic Fock space with zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "BrunettiFredenhagenVerch2003"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Sec. X.7",
+        "role": "Cutoff operator bounds and regular representations of the canonical commutation relations."
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Thm. X.41(d)",
+        "role": "Strong vectorwise continuity of Weyl unitaries under convergence of one-particle smearings."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Avoids Trotter-Kato resolvent machinery by proving uniform Weierstrass power-series bounds on closed smearing balls.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib continuous linear maps.",
+      "physlib_physlean": "absent",
+      "coq_rocq": "absent",
+      "isabelle_afp": "absent",
+      "other_lean": "absent"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Strong operator topology on completed bosonic Fock space over any complex Hilbert.",
+      "where_idealization_breaks": [
+        "Uniform C*-norm topology on Weyl algebras where ||U_f(t) - U_g(t)|| =."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Deforming a field's one-particle smearing profile slightly produces a continuous change in the resulting unitarily displaced.",
+    "paper_vs_kernel_trap": "Weyl unitaries lack operator-norm continuity in the smearing vector, so the kernel proves vectorwise continuity via closed-ball.",
+    "key_equation_ascii": "||Phi(f)|_{N}|| <= 2*sqrt(N+1)*||f|| => f |-> U_f(t) Psi continuous on h",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Closed-ball norm bound on smearing",
+      "formal_binder": "(hf : ‖f‖ ≤ R)",
+      "what_breaks_if_dropped": "Without a norm ceiling R, segalAnalyticRadius f shrinks toward zero as ||f|| grows.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.2,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "continuous_smearing",
+    "informal_claim": "For every fixed real parameter t and completed Fock vector Psi, the Weyl displacement.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "intro",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Never demand operator-norm continuity for Weyl maps f |-> U_f(t).",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Combine strong smearing continuity with Poincare one-particle orbits to deduce strong Poincare."
+}

@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareSurjective",
+  "fingerprints": {
+    "decl_sig_sha256": "49a564e4a1ea569c98321c976aa917f6529d5cbe3d905c99a90bef873b2b5440",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure mathematical group-topology theorem without physical dynamics: establishes a global group isomorphism and homeomorphism.",
+    "formal_envelope": "Constructs fifteen half-angle SU(4) pencils lifting all SO(6) Givens rotations to prove.",
+    "proof_engine": "Combines explicit 15-plane polynomial rotation identities, Givens generation, and compact."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.SpecialUnitaryExteriorSquareSurjective.single_reflection_excluded"
+    ],
+    "audit_notes": "Pure mathematical global isomorphism SU(4) to Spin(6) verified by assert_pure_kernel with zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hall2015",
+      "BaezHuerta2010",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 13",
+        "role": "Global group isomorphism SU(4) ~= Spin(6)"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BaezHuerta2010",
+        "ref": "Sec. 3.2",
+        "role": "Explicit Pati-Salam and GUT identification of SU(4) with Spin(6)"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces Lie-algebra dimension counting and exponential surjectivity arguments with fifteen explicit skew-Hermitian.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Does not contain the global.",
+      "physlib_physlean": "Uses su(4) ~= so(6) algebraically.",
+      "coq_rocq": "No constructive global group and.",
+      "isabelle_afp": "No formal proof of SU(4).",
+      "other_lean": "Completes PhysProof's constructive A_3 ~=."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact global group and topological isomorphism between compact matrix group.",
+      "where_idealization_breaks": [
+        "Pure group-theoretic identity; physical Pati-Salam unification additionally requires chiral."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Every planar Givens rotation among six real coordinates arises from a half-angle SU(4) matrix.",
+    "paper_vs_kernel_trap": "Textbooks deduce surjectivity from fifteen-dimensional Lie algebras, whereas Lean verifies fifteen concrete 4x4 compound matrix.",
+    "key_equation_ascii": "exteriorSpinEquiv : SU(4) ~=* Spin(6) and exteriorSpinHomeomorph : SU(4) ~=t Spin(6)",
+    "glossary_anchors": [
+      "quot-sound",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Full index set of all fifteen coordinate rotation plane",
+      "formal_binder": "(k : Fin 15)",
+      "what_breaks_if_dropped": "Omitting any k in Fin 15 leaves uncovered coordinate planes.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.3,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "exteriorSpinLift_surjective",
+    "informal_claim": "The continuous exterior-square Spin lift homomorphism exteriorSpinLift from SU(4) into Spin(6).",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "ext",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Constructing all 15 explicit skew-Hermitian pencils and verifying both central.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Embed SU(4) ~= Spin(6) alongside Spin(4) ~= SU(2) x SU(2)."
+}

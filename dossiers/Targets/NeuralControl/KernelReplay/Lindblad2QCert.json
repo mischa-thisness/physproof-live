@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Targets.NeuralControl.KernelReplay.Lindblad2QCert",
+  "fingerprints": {
+    "decl_sig_sha256": "75afd9a3089dc25df7d35864d3e71738b3c745890829054a5c8f8fb769b545d1",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Certifies pure-CIC_0 (zero axioms, zero Quot, zero opaque, zero native_decide) 1,670-leaf partition.",
+    "formal_envelope": "Exact integer Q20/Q4.11 4D error-coordinate replay (lindblad2qStepAff) over a 4->8->2.",
+    "proof_engine": "Factored subtree geometry/statistics congruence proofs and structural rfl."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.NeuralControl.KernelReplay.Lindblad2QCert.lindblad_tightest_leaf_ok"
+    ],
+    "audit_notes": "Stratum-0 Pure-CIC_0 quantum-control replay certificate (#112 Wasm closure lindblad2q_crown_e4, 0."
+  },
+  "literature": {
+    "bib_keys": [
+      "NielsenChuang2010",
+      "Chiu2025SDPCrown",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "NielsenChuang2010",
+        "ref": "Ch. 8 Markovian open-system master equation (Lindblad 1",
+        "role": "Open-quantum dissipative evolution motivating the reduced 4D deviation step"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Chiu2025SDPCrown",
+        "ref": "Quantized Q4.11 CROWN Lyapunov certificate for reduced ",
+        "role": "Pure-CIC_0 1,670-leaf partition geometry and spot-checked leaf-path contraction replay"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Certifies 1,670-leaf partition geometry, ball trapping, and spot-checked discrete-time Q4.11.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Zero Mathlib imports (ZeroAxiomKit only).",
+      "physlib_physlean": "No open-quantum Lindblad feedback stabilization.",
+      "coq_rocq": "Provides a self-contained integer Lyapunov.",
+      "isabelle_afp": "Complements abstract operator-algebraic Markov semigroup.",
+      "other_lean": "Bridges PhysProof's open-system Lindblad theory."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Holds across all models satisfying the explicit Lean.",
+      "where_idealization_breaks": [
+        "Fails outside the formalized domain and regularity."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models dissipative drift away from a target 2-qubit Bell neighborhood.",
+    "paper_vs_kernel_trap": "Without active feedback (u = 0) or under a 1-LSB quantization corrupting controller.",
+    "key_equation_ascii": "16 * rhoQ20 = 15 * qScale  &  lindbladCertTree.stats = <1670, 1504, 165, 1, 16>",
+    "glossary_anchors": [
+      "lyapunov-crown",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Untampered Q4.11 quantum feedback policy",
+      "formal_binder": "lindbladSpec (vs lindbladTampered1LSBBiasSpec / lindbla",
+      "what_breaks_if_dropped": "Dropping feedback (u = 0) or shifting the tightest.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.NeuralControl.KernelReplay.Lindblad2QCert.lindblad_passive_u0_rejected",
+      "witness_module": "PhysProof.Targets.NeuralControl.KernelReplay.Lindblad2QCert"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.58,
+    "computation_weight": 0.3,
+    "information_weight": 0.12,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.NeuralControl.KernelReplay.Lindblad2QCert.lindblad2q_crown_e4_certificate",
+    "informal_claim": "In pure CIC_0 with zero axioms, lindbladSpec satisfies 4x4 SPD.",
+    "key_tactic_idioms": [
+      "factored 9-subtree stats",
+      "ZeroAxiomKit exact integ",
+      "assert_zero_axioms pure-"
+    ],
+    "anti_goodhart_lesson": "Decoherence without control could trivially shrink purity toward.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect the 4D reduced polynomial deviation map."
+}

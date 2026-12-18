@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Foundations.Complexity.FiniteMachineTrace",
+  "fingerprints": {
+    "decl_sig_sha256": "d2a0d79a290633577cddfa4b63cdfa145c19b636615c2108b480850628e2bb89",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Combinatorics/KMedian/Binary/BooleanMachine.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure mathematical transition-system kernel without physical dynamics formalizing step-indexed deterministic partial execution traces, equivalence with Mathlib.",
+    "formal_envelope": "Defines the step-indexed inductive relation Trace f n a b for partial step maps.",
+    "proof_engine": "Structural induction on step counts and polynomials via rw."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical transition-trace and Polynomial Nat monotonicity kernel adapted under Apache-2.0 from OpenAI math."
+  },
+  "literature": {
+    "bib_keys": [
+      "Minsky1961",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Minsky1961",
+        "ref": "Ch. 6",
+        "role": "Step-counted deterministic configuration sequences"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Complexity.FiniteMachineTrace",
+        "role": "Inductive step-indexed Trace and EvalsToInTime equivalence"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces direct manipulation of iterated monadic bind (flip bind f)^[n] (some a) = some.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Bridges inductive step traces cleanly.",
+      "physlib_physlean": "No discrete transition-trace formalization",
+      "coq_rocq": "Parallels step-indexed star transition relations.",
+      "isabelle_afp": "Parallels step-counted execution relations in.",
+      "other_lean": "Foundational trace primitive underlying FiniteComposition."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact step-count algebra for deterministic partial transition functions and monotone natural polynomials.",
+      "where_idealization_breaks": [
+        "Option-valued deterministic steps exclude nondeterministic or probabilistic branching"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A discrete deterministic state trajectory advances tick by tick through partial Option-valued transitions, halting whenever.",
+    "paper_vs_kernel_trap": "Pure discrete operational metatheory without physical dynamics: in Lean, inverting (flip bind f)^[n + 1] (some.",
+    "key_equation_ascii": "Trace f n a b -> Trace f m b c -> Trace f (n + m) a c;  a <= b -> p.eval a <= p.eval ",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Forward single-step simulation homomorphism",
+      "formal_binder": "(he : ∀ a b, f a=some b → g (e a)=some (e b))",
+      "what_breaks_if_dropped": "Without the step-wise simulation hypothesis (he : ∀ a b, f a =.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.9,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.Complexity.Binary.Trace.trans",
+    "informal_claim": "Deterministic step-indexed partial execution traces compose transitively by adding step counts: Trace f n.",
+    "key_tactic_idioms": [
+      "induction",
+      "exact",
+      "rw",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Bidirectional equivalence with Mathlib EvalsToInTime guarantees custom Trace proofs compile down.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add trace-determinism uniqueness and prefix-splitting lemmas for time-hierarchy diagonalization proofs."
+}

@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.Quantum.FreeKinetic",
+  "fingerprints": {
+    "decl_sig_sha256": "c4161edd9f1ad8e35da4c778faf567c9e6e69438f55c328a4cdbf18e5034e55a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs the self-adjoint free quantum kinetic operator on L2 space via Fourier conjugation.",
+    "formal_envelope": "Covers momentum symbol 2*pi^2*||p||^2, L2 unitary Fourier transport, Schwartz domain inclusion.",
+    "proof_engine": "Transports maximal multiplication self-adjointness across Lp.fourierTransformₗᵢ via UnitaryConjugation."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel unbounded operator construction (zero custom axioms, zero sorrys); kineticSymbol equals 2*pi^2*||p||^2."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Methods of Modern Mathematical Physics Vol. II, Sec. IX",
+        "role": "Proves self-adjointness of -(1/2) Laplacian on L2 via Plancherel Fourier unitary equivalence"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof Quantum.FreeKinetic",
+        "role": "Constructs self-adjoint freeKinetic via UnitaryConjugation and proves RealizesCoulomb 0"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Adapts Reed-Simon's Fourier convention to Mathlib's unitary exp(-2*pi*i*x.p) transform on 3D Space.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has Lp.fourierTransformₗᵢ and SchwartzMap; lacks.",
+      "physlib_physlean": "No unbounded L2 self-adjoint free.",
+      "coq_rocq": "Bounded operator theory exists; lacks.",
+      "isabelle_afp": "Bounded operators formalized; no unbounded.",
+      "other_lean": "Establishes the Z = 0."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Non-relativistic spinless free particle on Euclidean space in atomic units.",
+      "where_idealization_breaks": [
+        "Relativistic momenta comparable to m*c require Dirac or square-root."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "For a free non-relativistic particle, wavefunction curvature measures kinetic energy, and unitary L2 Fourier.",
+    "paper_vs_kernel_trap": "Physics texts identify -(1/2) Laplacian with p^2/2 informally, whereas Mathlib's exp(-2*pi*i*x.p) Fourier transform yields symbol.",
+    "key_equation_ascii": "F(-(1/2) * Laplacian f)(p) = (2 * pi^2 * ||p||^2) * F(f)(p)",
+    "glossary_anchors": [
+      "mathlib4",
+      "noncomputable",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Smooth rapidly decaying Schwartz test vector",
+      "formal_binder": "(f : SchwartzMap Space ℂ)",
+      "what_breaks_if_dropped": "For general L2 vectors outside SchwartzMap, classical Laplacian derivatives need not.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.15,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.HydrogenForm.freeKinetic_isSelfAdjoint",
+    "informal_claim": "Proves that the free quantum kinetic energy unbounded operator constructed via unitary.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "apply",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Do not conflate symmetric action on Schwartz test functions.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Combine freeKinetic_isSelfAdjoint with relative Coulomb bounds to prove Kato-Rellich self-adjointness."
+}

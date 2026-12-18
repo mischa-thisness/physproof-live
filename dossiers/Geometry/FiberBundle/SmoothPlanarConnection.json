@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.SmoothPlanarConnection",
+  "fingerprints": {
+    "decl_sig_sha256": "383dbc0717fb0716f1d47005335d02fdc03640641b4ac0bcbc617cbf85c9cdf5",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes smooth planar Ehresmann unitary connection forms over real planes and inhomogeneous local gauge.",
+    "formal_envelope": "Proves joint smoothness, vertical reproduction, unitary right equivariance, horizontal lift compatibility.",
+    "proof_engine": "Fréchet calculus on normed algebras, continuous linear maps, Banach-algebra exponentials."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure Lean 4 kernel proofs with zero sorrys or custom axioms; formalizes."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Vol. I, Ch. II, §1, Prop. 1.1",
+        "role": "Ehresmann connection 1-form vertical and equivariance axioms"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Geometry.FiberBundle.SmoothPlanarConnection",
+        "role": "Ambient normed-algebra Ehresmann 1-form and inhomogeneous unitary frame transformation"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces finite dimensional Lie group manifold charts with planar potentials.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Adds smooth Ehresmann connection 1-forms.",
+      "physlib_physlean": "PhysLean treats algebraic gauge transformations.",
+      "coq_rocq": "Coq differential geometry developments do.",
+      "isabelle_afp": "Isabelle Smooth_Manifolds covers tangent bundles.",
+      "other_lean": "First kernel-verified Ehresmann unitary connection."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "C-infinity planar gauge potentials taking skew-adjoint values in a normed.",
+      "where_idealization_breaks": [
+        "Non-trivial base topologies like S^2 monopoles requiring multi-chart transition."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "An Ehresmann connection decomposes bundle motion into vertical fiber rotations and horizontal parallel transport.",
+    "paper_vs_kernel_trap": "Textbooks restrict connection forms implicitly to unitary tangent spaces, whereas the ambient normed algebra form.",
+    "key_equation_ascii": "omega_(x,g)(v,w) = g* (A_x(v) g + w),   omega_(x,gk)(v,wk) = k* omega_(x,g)(v,w) k",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unitary tangent-space membership",
+      "formal_binder": "(hw : IsUnitaryTangent g w)",
+      "what_breaks_if_dropped": "Without IsUnitaryTangent g w, ambient fiber vectors transverse to the unitary.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.25,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "SmoothPlanarConnection",
+    "informal_claim": "Constructs smooth planar Ehresmann unitary connection forms in normed star algebras.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "rw",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Proves SmoothUnitaryFrame.derivative_term_essential so an agent cannot drop the inhomogeneous dg*g*.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Define the exterior covariant curvature 2-form d_omega + omega wedge."
+}

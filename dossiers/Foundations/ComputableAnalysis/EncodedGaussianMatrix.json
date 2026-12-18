@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Foundations.ComputableAnalysis.EncodedGaussianMatrix",
+  "fingerprints": {
+    "decl_sig_sha256": "c37cde5077d799493395e6791286396cce6478b3889cfaf761a70f0ebbf11a24",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes flat integer-pair list encodings Data = Nat x List (Int x.",
+    "formal_envelope": "Establishes bijections between Int x Int codes and Mathlib GaussianInt.",
+    "proof_engine": "Explicit pair arithmetic, finite permutation enumeration, and Mathlib."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.EncodedGaussianMatrix.nonHermitian_control"
+    ],
+    "audit_notes": "Pure-kernel discrete matrix algebra and primitive-recursive computability verified under assert_pure_kernel."
+  },
+  "literature": {
+    "bib_keys": [
+      "Mathlib4",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Mathlib4",
+        "ref": "NumberTheory.Zsqrtd.GaussianInt and Computability.Primr",
+        "role": "Supplies GaussianInt ring structure and primitive-recursive combinators."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.ComputableAnalysis.EncodedGaussianMatrix",
+        "role": "Proves Primrec ring operations, decidable Hermiticity, and determinant correspondence for flat Gaussian."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces dependently typed Fin n-indexed complex matrices with flat zero-padded.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Bridges flat integer-pair lists with.",
+      "physlib_physlean": "No primitive-recursive matrix encoding layer.",
+      "coq_rocq": "Comparable to Mathematical Components finite.",
+      "isabelle_afp": "Comparable to AFP Jordan Normal.",
+      "other_lean": "Provides Primrec-certified complex-integer matrix operations."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact primitive-recursive arithmetic and determinant evaluation on finite-dimensional.",
+      "where_idealization_breaks": [
+        "Factorial permutation-list determinant specification scales only."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure mathematical encoding layer allowing finite rational-Gaussian matrices (such as denominator-cleared finite Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Complexity papers treat finite matrix determinants and principal-minor shifts as black-box computable subroutines Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "Hermitian d <-> (toMatrix d)^H = toMatrix d",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Conjugate-transpose Hermiticity of encoded matrix data",
+      "formal_binder": "(hH : Hermitian d)",
+      "what_breaks_if_dropped": "No theorem in EncodedGaussianMatrix takes a (hH : Hermitian.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.EncodedGaussianMatrix.nonHermitian_control",
+      "witness_module": "PhysProof.Foundations.ComputableAnalysis.EncodedGaussianMatrix"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.75,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.EncodedGaussianMatrix.hermitian_iff",
+    "informal_claim": "A flat-encoded Gaussian-integer matrix d satisfies the decidable entrywise Hermiticity.",
+    "key_tactic_idioms": [
+      "simp",
+      "apply",
+      "exact",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Include explicit non-Hermitian and shifted negative controls so.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "Code",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Prove equivalence between factorial permutation determinants and fraction-free."
+}

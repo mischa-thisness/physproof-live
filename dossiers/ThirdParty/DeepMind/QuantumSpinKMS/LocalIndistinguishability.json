@@ -1,0 +1,128 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.QuantumSpinKMS.LocalIndistinguishability",
+  "fingerprints": {
+    "decl_sig_sha256": "794906981cbea41e894d16e5f3f6bfa6eeb6123adab4d3e0214bc43591afabff",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2025",
+      "commit": "dbf4993261a477ad5c76c1189d1617b5ef27e5e4",
+      "source_path": "arXiv:2508.15907 (Adhikari et al.) (see PhysProof/ThirdParty/DeepMind/QuantumSpinKMS/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Proves uniform-in-temperature local indistinguishability of finite-volume Gibbs states for gapped on-site spin systems.",
+    "formal_envelope": "Finite-volume integer-lattice spin Hamiltonians with gapped on-site terms, relative form-bounded interactions, R-connected.",
+    "proof_engine": "Spatial interaction truncation to region interiors, unperturbed product-trace decoupling, swapping-trick."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "Papers.arxiv_2508_15907.not_isRConnectedSets_mono"
+    ],
+    "audit_notes": "Axiom-clean Apache-2.0 DeepMind formalization of Adhikari, Henheik, Lemm, and Wessel (2025, Theorem."
+  },
+  "literature": {
+    "bib_keys": [
+      "HastingsKoma2006",
+      "Adhikari2025",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "HastingsKoma2006",
+        "ref": "Commun. Math. Phys. 265 (2006)",
+        "role": "Locality of gapped quantum spin correlations motivating thermal stability"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Adhikari2025",
+        "ref": "arXiv:2508.15907, Theorem 2.5 (thm:LI)",
+        "role": "Uniform-in-temperature local indistinguishability of Gibbs states"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces implicit subvolume comparison with explicit full-volume vTrunc embeddings, positive local dimension.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "First thermal quantum local-indistinguishability theorem.",
+      "physlib_physlean": "Not present in PhysLean",
+      "coq_rocq": "No quantum Gibbs local-indistinguishability formalization",
+      "isabelle_afp": "No quantum lattice thermal truncation.",
+      "other_lean": "Vendored from DeepMind formal-papers over."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Weakly interacting gapped on-site quantum spin lattices at arbitrary non-negative.",
+      "where_idealization_breaks": [
+        "Topologically ordered or symmetry-broken phases allow boundary conditions."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Perturbing or removing weak interactions far from a local observable changes its thermal expectation.",
+    "paper_vs_kernel_trap": "Paper proofs compare Gibbs states across distinct Hilbert spaces, whereas Lean embeds observables via explicit.",
+    "key_equation_ascii": "|gibbsExp_Lambda(O) - gibbsExp_Lambda'(O)| <= C1 * ||O|| * |Omega| * exp(-dist(Omega,",
+    "glossary_anchors": [
+      "lean4",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Observable containment in truncated subvolume",
+      "formal_binder": "(hYΛ' : Y ⊆ Λ')",
+      "what_breaks_if_dropped": "Without support containment inside the subvolume, the subvolume algebra inclusion fails.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.25,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "gibbsExp_vTrunc_eq",
+    "informal_claim": "Proves that truncating interactions outside a subvolume equates the full-volume and subvolume.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "positivity"
+    ],
+    "anti_goodhart_lesson": "Prevents type-mismatch shortcuts between distinct tensor-product Hilbert spaces by proving.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Lift uniform local indistinguishability to prove uniqueness of the infinite-volume."
+}

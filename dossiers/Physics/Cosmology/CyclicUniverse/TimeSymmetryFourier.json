@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.Cosmology.CyclicUniverse.TimeSymmetryFourier",
+  "fingerprints": {
+    "decl_sig_sha256": "f819895fca72b537ae38d0eda50a6fb581a0c0d740de757bf8dbe773475eb8e0",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Establishes exact Bohr-frequency Fourier criteria for time-reversal evenness of finite-dimensional macrostate probabilities.",
+    "formal_envelope": "Covers finite Hilbert dimension D and m-macrostate Hermitian coarse-grainings C.",
+    "proof_engine": "Multiplicative character injectivity, Artin-style character linear independence."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel verified via assert_pure_kernel and assert_no_sorry across all 15 public."
+  },
+  "literature": {
+    "bib_keys": [
+      "CarrollDiachenkoDulani2026",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "CarrollDiachenkoDulani2026",
+        "ref": "Section IV, Eq. (25)",
+        "role": "States Fourier reality conditions for time-symmetric macrostate probabilities and Boltzmann entropy"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CyclicUniverse.TimeSymmetryFourier",
+        "role": "Proves exact iff characterizations pa_even_iff_eq25 and SQB_even_iff plus separation witness SQB_even_without_eq25"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Lifts the real-gauge assumption of TimeSymmetry.lean to general complex amplitudes.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Proves real-time exponential character linear.",
+      "physlib_physlean": "Absent from PhysLean",
+      "coq_rocq": "No counterpart in Rocq",
+      "isabelle_afp": "No counterpart in Isabelle AFP",
+      "other_lean": "Original PhysProof epistemic refinement of."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact Bohr-frequency decomposition for arbitrary finite-dimensional spectra.",
+      "where_idealization_breaks": [
+        "Infinite-dimensional continuous spectra requiring spectral-measure Fourier integrals."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Under stationary finite-spectrum phase evolution, macrostate weights pa(t) decompose over Bohr difference.",
+    "paper_vs_kernel_trap": "Carroll-Diachenko-Dulani Eq. (25) gives modewise vanishing Im(freqCoeff) = 0, which suffices for SQB(-t).",
+    "key_equation_ascii": "(forall t, S_QB(-t) = S_QB(t)) <-> forall omega, sum_a log(dim_a) * Im(freqCoeff(a, o",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "blind-lean-audit",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Modewise vanishing of imaginary Bohr-frequency coeffici",
+      "formal_binder": "(h : ∀ a ω, (freqCoeff C α E a ω).im = 0)",
+      "what_breaks_if_dropped": "When (freqCoeff C alpha E a omega).im != 0.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.CyclicUniverse.SQB_even_without_eq25",
+      "witness_module": "PhysProof.Physics.Cosmology.CyclicUniverse.TimeSymmetryFourier"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.25,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "SQB_even_iff",
+    "informal_claim": "For any finite-dimensional Hermitian coarse-graining C : Coarsegraining D m.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "have",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Constructs plusMinusCoarsegraining to prevent conflating sufficient modewise probability.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove quantitative finite-window approximate character independence via trigonometric."
+}

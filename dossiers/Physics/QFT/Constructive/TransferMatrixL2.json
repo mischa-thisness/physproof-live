@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.TransferMatrixL2",
+  "fingerprints": {
+    "decl_sig_sha256": "e0376630882257567d2f7295c3db277af01e6a5540da1d3574743737a81f1c7f",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs bounded self-adjoint L2 integral transfer operators with unique positive square roots for finite-volume.",
+    "formal_envelope": "Covers continuous real kernels on compact second-countable Borel probability L2 spaces.",
+    "proof_engine": "A.e. equivalence-class lifting, Bochner integral pairings, and C*-algebra isometric continuous."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Constructive.TransferMatrixL2.kernelOp_boolAntiKernel_no_positive_sqrt",
+      "PhysProof.Constructive.TransferMatrixL2.kernelOp_boolAntiKernel_not_isPositive",
+      "PhysProof.Constructive.TransferMatrixL2.not_forall_kernelOp_isPositive_of_sandwich_without_h₀",
+      "PhysProof.Constructive.TransferMatrixL2.not_forall_symmetric_kernelOp_isPositive",
+      "PhysProof.Constructive.TransferMatrixL2.wilsonKineticAction_not_separated"
+    ],
+    "audit_notes": "Every declaration passes assert_pure_kernel with zero sorrys, zero custom axioms, and explicit."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "OsterwalderSeiler1978"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, bounded Hilbert-Schmidt/integral operators on ",
+        "role": "Operator-theoretic foundation for bounded integral kernels and unique positive square roots."
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Ann. Phys. 110 (1978) 440-471, Sec. 2 bounded self-adjo",
+        "role": "Direct source of the sandwiched spatial-weight and temporal-link integral kernel decomposition."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formalizes pure-gauge temporal SU(N) slices with continuous spatial weights on compact second-countable.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Builds directly on Mathlib Lp.",
+      "physlib_physlean": "Lacks measure-theoretic L^2 transfer-matrix integral.",
+      "coq_rocq": "No L^2 equivalence-class lattice gauge.",
+      "isabelle_afp": "Isabelle AFP lacks C*-algebra continuous.",
+      "other_lean": "Upgrades PhysProof TransferMatrix from raw."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-volume spatial lattice slice configurations X carrying compact product-Haar probability.",
+      "where_idealization_breaks": [
+        "In infinite spatial volume L -> infinity, product-Haar slice."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Advancing one Euclidean lattice time slice applies an integral transfer operator whose positive square.",
+    "paper_vs_kernel_trap": "Paper proofs conflate pointwise functions with L2 classes, whereas Lean Lp quotients require explicit MemLp.",
+    "key_equation_ascii": "(T f)(x) = int_Y k(x,y) f(y) dnu(y) on Lp C 2 nu,  T = T* >= 0  ==>  exists! S >= 0, ",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Bounded continuous real integral kernel on compact conf",
+      "formal_binder": "(k : C(X × X, ℝ))",
+      "what_breaks_if_dropped": "Dropping continuity on compact X x X loses uniform kernel bounds.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.2,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "applyFn_eq_integral",
+    "informal_claim": "On compact Borel probability space X, applyFn evaluates continuous real kernel k.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Working on raw function types X -> C avoids quotienting.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Combine TransferMatrixL2 positive square-root decomposition with WilsonGramPerronFrobenius compactness and Jentzsch."
+}

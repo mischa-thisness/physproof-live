@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.QuantumInfo.SSA",
+  "fingerprints": {
+    "decl_sig_sha256": "a5eb0e71619d030afd62d952c9abc1ba41002afe88cba416bcc25dad303e5661",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves finite-dimensional von Neumann strong subadditivity, conditional mutual information nonnegativity, bipartite subadditivity.",
+    "formal_envelope": "Bipartite and tripartite MState density matrices over finite Fintype DecidableEq product types.",
+    "proof_engine": "Relative-entropy data-processing inequality against maximally mixed product references with explicit."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 formalization (0 sorry, 0 custom axioms); finite-dimensional tripartite product types."
+  },
+  "literature": {
+    "bib_keys": [
+      "LiebRuskai1973",
+      "NielsenChuang2010"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LiebRuskai1973",
+        "ref": "Thm. 1-2",
+        "role": "Original proof of strong subadditivity of quantum-mechanical von Neumann entropy."
+      },
+      "direct_formalized_source": {
+        "bib_key": "NielsenChuang2010",
+        "ref": "Ch. 11.4",
+        "role": "Reduction of SSA, conditional mutual information nonnegativity, and Araki-Lieb to relative-entropy monotonicity."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Encodes tripartite states over finite right-associated product types d₁ × d₂ ×.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Not present in Mathlib4.",
+      "physlib_physlean": "Absent from PhysLean.",
+      "coq_rocq": "Not formalized in Coq/Rocq quantum.",
+      "isabelle_afp": "Classical Shannon SSA exists in.",
+      "other_lean": "Complete pure-kernel Lean 4 proof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional multipartite tensor-product Hilbert spaces with well-defined reduced density operators.",
+      "where_idealization_breaks": [
+        "Infinite-entropy QFT local subregions where bare subsystem entropies UV-diverge."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Discarding a quantum subsystem never increases mutual information, equivalently ensuring quantum conditional mutual information.",
+    "paper_vs_kernel_trap": "Textbooks treat tripartite marginals symmetrically and ignore supports, whereas Lean requires explicit product reassociation.",
+    "key_equation_ascii": "S(ABC) + S(B) <= S(AB) + S(BC)  <=>  I(A : C | B) >= 0",
+    "glossary_anchors": [
+      "holographic-entropy",
+      "quantum-darwinism",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonempty subsystem alphabet for uniform reference state",
+      "formal_binder": "[Nonempty a]",
+      "what_breaks_if_dropped": "Without Nonempty a, an empty alphabet has zero cardinality so MState.uniform.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.15,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "Sᵥₙ_strong_subadditivity",
+    "informal_claim": "Tripartite von Neumann entropy satisfies S(ABC) + S(B) <= S(AB) + S(BC).",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Applying relative-entropy monotonicity without proving ker_uniform_prod_traceLeft_le risks unsound division/logarithm assumptions.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Characterize SSA equality saturation (qcmi ρ = 0) via Hayden-Jozsa-Petz-Winter."
+}

@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.SegalFieldBounds",
+  "fingerprints": {
+    "decl_sig_sha256": "40e596fc641fdcaf076c0ab5ce0df4d91ea10ad3d19a01b6a1cd6d3e75265096",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Establishes sharp square-root sector norm bounds and finite particle-cutoff estimates for bosonic.",
+    "formal_envelope": "Proves that Fock vectors vanishing from particle sector N upward.",
+    "proof_engine": "Derives creation-annihilation Pythagorean norm identities on symmetric n-particle."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.BoseFockSpace.complex_creation_sharp_control",
+      "PhysProof.BoseFockSpace.creationH_sharp_control"
+    ],
+    "audit_notes": "Pure-kernel CC0-1.0 proof with zero custom axioms or sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sec. X.7",
+        "role": "Bosonic creation/annihilation sqrt(n+1) estimates on finite-particle Fock vectors for Nelson analyticity."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "QFT.FreeField.SegalFieldBounds",
+        "role": "Completed Fock-space particle-cutoff bounds and sharp DomainEscaper saturation witnesses."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Transfers creation bounds to annihilation bounds via adjoint Cauchy-Schwarz estimates.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has l2 series norms; lacks.",
+      "physlib_physlean": "Algebraic normal ordering without completed.",
+      "coq_rocq": "No completed Bose Fock space.",
+      "isabelle_afp": "No completed bosonic Fock-space Nelson.",
+      "other_lean": "Foundational analytic-vector engine for PhysProof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Completed bosonic Fock space over any complex Hilbert.",
+      "where_idealization_breaks": [
+        "Coherent or thermal infinite-tail states requiring bounded."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Creating a boson in an n-particle sector produces Bose amplitude enhancement proportional Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Informal QFT manipulates unbounded ladder operators algebraically, whereas Lean lifts norm identities Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "(forall n >= N, Psi_n = 0) -> ||segalField f Psi|| <= 2 * sqrt(N) * ||f|| * ||Psi||",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finite particle-number cutoff",
+      "formal_binder": "(hΨ : ∀ n, N ≤ n → Ψ.1 n = 0)",
+      "what_breaks_if_dropped": "Without a finite sector cutoff N, symmetric tensor witnesses.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.BoseFockSpace.creationH_sharp_control",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.SegalFieldBounds"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.15,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.BoseFockSpace.segalField_norm_le_cutoff",
+    "informal_claim": "On Fock states vanishing from sector N upward, the Segal.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "CCR Pythagorean norm ide"
+    ],
+    "anti_goodhart_lesson": "Zeroing creation operators outside a core could fake.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Iterate the single-step particle-cutoff bound to prove factorial."
+}

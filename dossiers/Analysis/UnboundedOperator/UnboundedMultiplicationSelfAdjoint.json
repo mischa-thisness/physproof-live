@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationSelfAdjoint",
+  "fingerprints": {
+    "decl_sig_sha256": "36b5e92c1dbc4fafc70dd15b4c22460b3d61fc30251619c316c9a8e8c0b799c3",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves the adjoint of an unbounded L2 multiplication operator is conjugate-symbol multiplication, establishing self-adjointness.",
+    "formal_envelope": "Mathlib LinearPMap operators on complex L2 over arbitrary measure spaces without sigma-finiteness.",
+    "proof_engine": "Monotone sublevel-indicator exhaustion with uniform L2 norm bounds."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure Lean kernel proof with zero sorrys, zero custom axioms, and seven."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Schmudgen2012"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sec. VIII.3, Prop. 1",
+        "role": "Self-adjointness of maximal real multiplication operators on L2"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Schmudgen2012",
+        "ref": "Ch. 1, Prop. 1.7 & Ex. 1.3",
+        "role": "Truncation proof of the converse adjoint inclusion M_phi* <= M_conj(phi)"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Avoids sigma-finiteness and Radon-Nikodym duality by testing adjoint functional continuity directly against.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Defines LinearPMap.adjoint, but lacks unbounded.",
+      "physlib_physlean": "No unbounded operator adjoint domain.",
+      "coq_rocq": "No unbounded L2 multiplication self-adjointness.",
+      "isabelle_afp": "No general unbounded L2 multiplier.",
+      "other_lean": "First Lean 4 proof certifying."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Arbitrary measure spaces and measurable almost-everywhere real symbols on complex.",
+      "where_idealization_breaks": [
+        "Differential operators on bounded regions require explicit boundary conditions."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Symmetry merely ensures real expectation values, whereas closing the converse adjoint domain inclusion provides.",
+    "paper_vs_kernel_trap": "Physics texts equate real multipliers with self-adjointness immediately, whereas Lean requires bounding sublevel-truncated adjoint witnesses.",
+    "key_equation_ascii": "(M_phi)* = M_{conj(phi)}, phi = conj(phi) a.e. => (M_phi)* = M_phi",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Uniform L2 norm bound across exhausting indicators",
+      "formal_binder": "(hbound : ∀ n, eLpNorm ((S n).indicator f) 2 μ ≤ C)",
+      "what_breaks_if_dropped": "Without a cutoff-independent norm ceiling C, stagewise finite truncations can diverge.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.25,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "unbdMulOp_isSelfAdjoint",
+    "informal_claim": "Every maximal L2 multiplication operator with a measurable almost-everywhere real symbol.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "exact",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Never conflate IsSymmetric with IsSelfAdjoint on unbounded domains; closing.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Embed unbdMulOp into UnboundedOperator and equate its operator spectrum."
+}

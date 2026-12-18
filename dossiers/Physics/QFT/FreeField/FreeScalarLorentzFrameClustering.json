@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FreeScalarLorentzFrameClustering",
+  "fingerprints": {
+    "decl_sig_sha256": "f31b794e68cd3dad677c605261ac2e18ac51a9bbcc513354858910d681d1d48a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves simultaneous Poincare transformations of a canonical box and its spatial translate.",
+    "formal_envelope": "Applies to positive-mass free-scalar Fock observables in box and translatedBox.",
+    "proof_engine": "Combines Lorentz-invariant interval squares, comoving frame-time causal collars."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.FreeScalarLorentzFrameClustering.no_common_frame_time_collar",
+      "PhysProof.FreeScalarLorentzFrameClustering.no_common_unit_time_collar"
+    ],
+    "audit_notes": "Pure-kernel CC0-1.0 theorem (0 sorrys, E0, scope=none) on the concrete."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "HastingsKoma2006"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. II.4 & V.1",
+        "role": "Poincare covariance and spacelike vacuum clustering in local algebraic QFT"
+      },
+      "direct_formalized_source": {
+        "bib_key": "HastingsKoma2006",
+        "ref": "Sec. 2",
+        "role": "Exponential correlation decay from mass gap transported across boosted frames"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Transports spatial box clustering across PoincareCover frames via vacuum invariance.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has quadratic forms and normed.",
+      "physlib_physlean": "Formalizes finite-dimensional Lorentz group kinematics.",
+      "coq_rocq": "No constructive 4D Poincare-covariant AQFT.",
+      "isabelle_afp": "Contains special-relativity kinematics, without quantum.",
+      "other_lean": "Unique to PhysProof's constructive free-scalar."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Non-interacting real scalar quantum field with strictly positive.",
+      "where_idealization_breaks": [
+        "Massless m -> 0 limit where exponential."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Boosting two comoving detectors together preserves their rest-frame separation L and exponential Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Informal arguments boost arbitrary spacelike pairs into one equal-time slice, which fails Formalized and typechecked directly inside the Lean 4 kernel.",
+    "key_equation_ascii": "|Cov_vac(U(g) A U(g)*, U(g) B U(g)*)| <= ||A|| * ||B|| * exp(-2*pi*m*(L - 4))",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "causal-firewall",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Frame-comoving timelike collar direction instead of a f",
+      "formal_binder": "(g : PoincareCover)",
+      "what_breaks_if_dropped": "Replacing comoving box geometry with arbitrary spacelike sets destroys.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.FreeScalarLorentzFrameClustering.no_common_frame_time_collar",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.FreeScalarLorentzFrameClustering"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.05,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "frameCovariance_le_exp",
+    "informal_claim": "Under simultaneous Poincare action g on box observables, frameCovariance satisfies.",
+    "key_tactic_idioms": [
+      "rw with unitary covarian",
+      "norm_num on Minkowski me",
+      "have-chained quadratic L"
+    ],
+    "anti_goodhart_lesson": "Pairs the upper bound with nontrivial_frame_control and no_common_frame_time_collar.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend Poincare-covariant exponential clustering from simultaneously boosted parallel."
+}

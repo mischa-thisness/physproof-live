@@ -1,0 +1,145 @@
+{
+  "module": "PhysProof.Physics.CondensedMatter.BKTUniversalJump",
+  "fingerprints": {
+    "decl_sig_sha256": "132bbc952395a03baaea893a7fc6c729815387eb1a63a9303ebebe8744ec1b2d",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "c2d611328522fc22b6e9b4736a71c7bbb0657582cbf5d25e03d3cc8e17b41449"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes the continuous Kosterlitz-Thouless renormalization-group ODE flow invariants.",
+    "formal_envelope": "Proves (x ell)^2 - (y ell)^2 invariance for HasDerivAt solutions.",
+    "proof_engine": "Combines Mathlib real derivative calculus (HasDerivAt mean-value constancy)."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel analytical and SI-bridged formalization (PP-0225, scope=clauses, E3."
+  },
+  "literature": {
+    "bib_keys": [
+      "NelsonKosterlitz1977",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "NelsonKosterlitz1977",
+        "ref": "Phys. Rev. Lett. 39, 1",
+        "role": "Discovered the universal 2/pi superfluid stiffness jump in two-dimensional."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Mathlib4",
+        "ref": "Phys. Rev. Lett. 39, 1201 (1977), Eqs. (3)-(7)",
+        "role": "Primary derivation of the Kosterlitz-Thouless RG stiffness jump K_c = 2/pi."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Starts from continuous planar KT RG ODEs HasDerivAt x (-y^2).",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib4 HasDerivAt calculus and real exponential asymptotics.",
+      "physlib_physlean": "Not present in PhysLean/HepLean.",
+      "coq_rocq": "No formalization of Kosterlitz-Thouless RG flows or universal.",
+      "isabelle_afp": "Isabelle AFP has ODE library primitives but no.",
+      "other_lean": "First Lean 4 formalization combining Kosterlitz-Thouless RG ODE."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Two-dimensional superfluid helium-4 film areal density jump divided.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.CondensedMatter.BKTBishopReppyTest",
+        "validation_theorem": "PhysProof.bkt_wrong_stiffness_half_refuted",
+        "theory_decl": "PhysProof.Physics.CondensedMatter.BKTUniversalJump.nelsonKosterlitzJumpFromHbar",
+        "measurement_decl": "PhysProof.bishop_reppy_1978_universal_jump_si",
+        "citation_key": "doi:10.1051/jphyscol:19786151"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Macroscopic thin-film 2D superfluids and planar O(2) XY systems.",
+      "where_idealization_breaks": [
+        "Finite torsional-oscillator frequency dynamically broadens the sharp."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In two-dimensional superfluids, thermal fluctuations prevent true long-range order, yet bound vortex-antivortex pairs.",
+    "paper_vs_kernel_trap": "Formalizes analytical invariants and explicit superfluid/separatrix solutions of the continuous Kosterlitz-Thouless RG Formalized Formalized.",
+    "key_equation_ascii": "x'(l) = -y^2, y'(l) = -x*y ==> x^2 - y^2 = const, K_c = 2/pi, rho_s(T_KT^-",
+    "glossary_anchors": [
+      "e-tiers"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Ordered superfluid cone initial condition |y(0)| < x(0)",
+      "formal_binder": "(hsup : |y 0| < x 0)",
+      "what_breaks_if_dropped": "Dropping hsup : |y 0| < x 0 breaks kt_superfluid_phase_bound.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.2,
+    "information_weight": 0.15,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "kg m^-2 K^-1",
+    "codata_or_pdg_anchor": "CODATA 2022 / 2019 SI exact h = 6.62607015e-34 J s, k_B =",
+    "characteristic_lab_scale": "rho_s(T_KT^-)/T_KT = 3.50e-8 kg m^-2 K^-1 in adsorbed He-4 films near",
+    "breakdown_scale": "Film thickness below ~2 atomic layers (substrate pinning), thick films",
+    "falsification_protocol": {
+      "observable_inequality": "|rho_s(T_KT^-) / T_KT - (2 / pi) * k_B * m_He4^2 / hbar^2| <= 2 *",
+      "apparatus_class": "High-Q torsional oscillator measuring period shift and dissipation of",
+      "refuting_outcome": "Zero-frequency extrapolated superfluid jump matching half (1/pi)",
+      "executable_check_ref": "PhysProof.bkt_wrong_stiffness_half_refuted"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.CondensedMatter.BKTUniversalJump.bkt_universal_jump_and_essential_singularity",
+    "informal_claim": "Continuous Kosterlitz-Thouless RG trajectories preserve x^2 - y^2, converge.",
+    "key_tactic_idioms": [
+      "have",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Encoding K_c = 2/pi as a bare constant definition.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [
+      "bkt_essential_singularity",
+      "bkt_rg_hyperbola"
+    ],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": []
+  },
+  "open_next_step": "Formalize the Villain approximation and 2D Coulomb-gas duality mapping."
+}

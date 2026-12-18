@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Analysis.ModularTheory.StrongIntegrals",
+  "fingerprints": {
+    "decl_sig_sha256": "087386de83ed0dbad0a228e160b0daa0e923edda225fd701c51f38c2f85e4527",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Analysis/ModularRecovery/StrongIntegrals.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Constructs Banach-space strong operator integrals against integrable scalar kernels and proves positivity of bounded.",
+    "formal_envelope": "Covers strongly continuous bounded operator families on complex normed spaces and continuous.",
+    "proof_engine": "Pointwise Bochner integrability bounds, simple-function approximations of continuous positive kernels."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified Apache-2.0 port from OpenAI math ModularRecovery proving E0 operator and Gaussian."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "RieffelVanDaele1977"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Ch. VIII",
+        "role": "Strong integrals of unitary groups against L1 test functions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "RieffelVanDaele1977",
+        "ref": "Sec. 4",
+        "role": "Strong operator Fourier-Gaussian integrals along modular unitary orbits"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces unitary groups with explicit uniform operator norm bounds and requires second-countable.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Combines Mathlib Bochner integral, LinearMap.mkContinuous.",
+      "physlib_physlean": "Absent in PhysLean/HepLean.",
+      "coq_rocq": "No Bochner strong-operator unitary smearing.",
+      "isabelle_afp": "Bochner integration exists in AFP.",
+      "other_lean": "Analytic integration layer of the."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure mathematical Banach-space strong operator integration and Gaussian positive-definite analysis.",
+      "where_idealization_breaks": [
+        "Tempered distribution kernels outside L1(R) require smooth test-function domain."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Weighting a strongly continuous bounded operator orbit by an integrable scalar envelope produces Formalized and typechecked directly inside the Lean.",
+    "paper_vs_kernel_trap": "Strong continuity does not yield operator-norm Bochner measurability, so Lean integrates vector evaluations pointwise.",
+    "key_equation_ascii": "(strongIntegral k F) h = int k(t) F(t) h dt,  ||strongIntegral k F|| <= ||k||_1 * C",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "L1 integrability of scalar smearing kernel k",
+      "formal_binder": "(hk : Integrable k)",
+      "what_breaks_if_dropped": "Dropping Integrable k prevents proving orbit integrability, breaking integral_add linearity.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.2,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "norm_strongIntegral_le",
+    "informal_claim": "For strongly continuous operators bounded by nonnegative C, strongIntegral has operator norm.",
+    "key_tactic_idioms": [
+      "pointwise Bochner Linear",
+      "simple-function Riemann-",
+      "gaussianReal difference-"
+    ],
+    "anti_goodhart_lesson": "Requiring norm continuity Continuous F instead of strong continuity forall.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend strongIntegral to Paley-Wiener entire test functions to construct Tomita-Takesaki."
+}

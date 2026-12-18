@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.SymmetryRecovery",
+  "fingerprints": {
+    "decl_sig_sha256": "df5ecf837666f041605c293f4d030de5d7f85a343d56ed07b0c98926545893ba",
+    "axiom_closure_sha256": "0b260998ac93706652e6ac4a9ac55845416ab0e1c76eec06a7e67ac0eba7a7c5",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves exact lattice gauge invariance and matrix BCH classical plaquette limits while axiomatizing quantum.",
+    "formal_envelope": "Proves finite-lattice gauge invariance, constant skew-adjoint matrix plaquette limits, and scalar OS1.",
+    "proof_engine": "Skew-adjoint C*-algebra exponential Lipschitz bounds, DeepMind BCH explicit remainders."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Mixed trust surface: gauge invariance, matrix BCH limits, and OS1 rate."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Ann. Phys. 110 (1978) 440-471, exact local lattice gaug",
+        "role": "Origin of exact discrete gauge symmetry vs broken hypercubic rotational symmetry."
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "BCHZassenhaus.BCHExplicitBounds, explicit second- and t",
+        "role": "Supplies the explicit Banach-algebra BCH remainder estimates instantiated on four-link plaquette products."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces interacting path-integral rotational recovery with constant skew-adjoint matrix BCH bounds, scalar.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides NormedRing matrix exponentials and.",
+      "physlib_physlean": "Covers gauge group definitions without.",
+      "coq_rocq": "No non-abelian matrix BCH Wilson-plaquette.",
+      "isabelle_afp": "No skew-adjoint matrix BCH plaquette.",
+      "other_lean": "Combines DeepMind BCHZassenhaus explicit bounds."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact gauge invariance at all lattice spacings a > 0.",
+      "where_idealization_breaks": [
+        "Rough quantum gauge fields in path integrals fluctuate."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Hypercubic lattices break continuous rotations to discrete hypercubic symmetries while preserving exact local gauge.",
+    "paper_vs_kernel_trap": "Quantum Poincare recovery is an uninterpreted opaque axiom here; only constant-matrix classical plaquette limits.",
+    "key_equation_ascii": "1 - (1/N) Re tr(U_p) = (1/(2N)) ||U_p - I||_F^2,  ||exp(aA)exp(aB)exp(-aA)exp(-aB) - ",
+    "glossary_anchors": [
+      "custom-axiom",
+      "headline-scope-ledger"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Skew-adjoint Lie-algebra link generators",
+      "formal_binder": "(hA : Aᴴ = -A) (hB : Bᴴ = -B)",
+      "what_breaks_if_dropped": "Without skew-adjointness of A and B, link exponentials lose unitarity, breaking.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.15,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "plaquette_bch_bound",
+    "informal_claim": "For skew-adjoint complex matrices A and B, plaquette U(a) approximates exp(a^2*[A,B]).",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "ring",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Separates proved O(a^3) matrix BCH plaquette bounds from unproved quantum.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Eliminate custom axiom ContinuumLimitImpliesPoincareHolds.placeholder by linking OS1 rotational-violation decay."
+}

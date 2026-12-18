@@ -1,0 +1,130 @@
+{
+  "module": "PhysProof.Validation.RawData.MicroKernel",
+  "fingerprints": {
+    "decl_sig_sha256": "0c96cc41ddabdfa4ad4f1894d42be9058571c8c7015b2a4dd596d16889937de6",
+    "axiom_closure_sha256": "81657e02572e4cc2b5ba3b117b03dd405fea9e270a1dee0c62fd634d81ff744c",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Implements an Init-only zero-axiom micro-kernel for downward-rounded.",
+    "formal_envelope": "Proves DyadicLBInt.mulLB_le, DyadicLBInt.powLB32_le.",
+    "proof_engine": "Constructive CIC_0 Nat binary exponentiation."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Validation.RawData.MicroKernel.negControl_bell16_inadmissible_bet_rejected"
+    ],
+    "audit_notes": "Init-only ZeroAxiomKit micro-kernel with 0 sorry and 0."
+  },
+  "literature": {
+    "bib_keys": [
+      "ElkoussWehner2016",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ElkoussWehner2016",
+        "ref": "Theorem 1 optimal mart",
+        "role": "Theoretical foundation for memory-robust non-i.i.d."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Figure 4a 245-trial heralded NV-center loophole-free Be",
+        "role": "Primary experimental trial dataset certified at E4 by hensen2015_e4_certificate."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces measure-theoretic supermartingale filtrations.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Deliberately avoids Mathlib4 measure theory.",
+      "physlib_physlean": "PhysLean contains no Bell-experiment martingale.",
+      "coq_rocq": "Rocq quantum-information developments prove abstract.",
+      "isabelle_afp": "AFP formalizes CHSH algebraic/quantum bounds.",
+      "other_lean": "First zero-axiom Init-only Lean 4."
+    }
+  },
+  "empirical": {
+    "tier": "E4",
+    "modality": "direct_experiment",
+    "observable": "Heralded spacelike-separated CHSH and 16-state.",
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite sequential Bell experiments with arbitrary.",
+      "where_idealization_breaks": [
+        "Readout durations exceeding L / c (~4.27."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models a sequential Bell test as a finite-horizon betting game against any Formalized and typechecked directly inside.",
+    "paper_vs_kernel_trap": "Does not compute an exact real Ville p-value or formalize measure-theoretic filtrations Formalized and typechecked directly inside the Lean.",
+    "key_equation_ascii": "W_LB <= prod_{t=1}^N f(a_t, b_t, x_t, y_t) = W_ex",
+    "glossary_anchors": [
+      "dyadic-lb-int"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly downward-rounded dyadic mantissa",
+      "formal_binder": "Bell16Factors.leBet (downward factor inequali",
+      "what_breaks_if_dropped": "Bell16Counts.wealthLB_sound and.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Validation.RawData.MicroKernel.Bell16Counts.wealthLB_sound",
+      "witness_module": "PhysProof.Validation.RawData.MicroKernel"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.35,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless trial counts N, rational",
+    "codata_or_pdg_anchor": "CODATA 2022 exact speed of light in vacuum c",
+    "characteristic_lab_scale": "L = 1.28 km Delft campus separation (L / c =",
+    "breakdown_scale": "Spin/photon readout windows >= L / c = 4.27",
+    "falsification_protocol": {
+      "observable_inequality": "W_LB >= 1 / alpha (certified",
+      "apparatus_class": "Spacelike-separated heralded diamond",
+      "refuting_outcome": "Achieving W_LB >= 1/alpha",
+      "executable_check_ref": null
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Validation.RawData.MicroKernel.hensen2015_e4_certificate",
+    "informal_claim": "Proves in Init-only zero-axiom Lean 4 that 64/128-bit.",
+    "key_tactic_idioms": [
+      "rw",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Floating-point or nearest-rounded log-likelihood.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend DyadicLBInt streaming fold combinators."
+}

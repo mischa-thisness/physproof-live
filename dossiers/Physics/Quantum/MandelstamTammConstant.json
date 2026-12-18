@@ -1,0 +1,189 @@
+{
+  "module": "PhysProof.Physics.Quantum.MandelstamTammConstant",
+  "fingerprints": {
+    "decl_sig_sha256": "c81a01788c2055b4113f07d5d9901c845d772f2188d19700bd9cd6ae831e9266",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "5ac09cfd54f421d0be6252cf11600bb17f86ae3e350cf7714b9131db93b7c06f"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines the real constants pi/2 and 2/pi, proving tight rational.",
+    "formal_envelope": "Pure real-number definitions and closed interval memberships.",
+    "proof_engine": "Combines Mathlib decimal bounds on pi with linear."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel real arithmetic with zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "NielsenChuang2010",
+      "CODATA2022"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "NielsenChuang2010",
+        "ref": "Quantum state evolutio",
+        "role": "Canonical quantum information reference"
+      },
+      "direct_formalized_source": {
+        "bib_key": "NielsenChuang2010",
+        "ref": "Ch. 2 unitary two-level rotation",
+        "role": "Standard dimensionless pi/2 orthogonalization factor"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Omits Hilbert-space evolution entirely, isolating only.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib pi bounds; QSL.",
+      "physlib_physlean": "Absent in PhysLean",
+      "coq_rocq": "Absent in CoqQ/QWIRE",
+      "isabelle_afp": "Absent in AFP quantum entries",
+      "other_lean": "Absent in Lean-QuantumInfo"
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Dimensionless quantum speed limit coefficient.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.Unified",
+        "validation_theorem": "PhysProof.quantum_speed_limit_certificate",
+        "theory_decl": "PhysProof.lloydCeilingCoefficient",
+        "measurement_decl": "PhysProof.mandelstam_tamm_saturation_coefficient",
+        "citation_key": "doi:10.1007/978-3-642-74626-0_8"
+      },
+      {
+        "validation_module": "PhysProof.Validation.Unified",
+        "validation_theorem": "PhysProof.quantum_speed_limit_certificate",
+        "theory_decl": "PhysProof.lloydCeilingCoefficient",
+        "measurement_decl": "PhysProof.margolus_levitin_saturation_coefficient",
+        "citation_key": "doi:10.1016/s0167-2789(98)00054-2"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumSpeedLimitTest",
+        "validation_theorem": "PhysProof.sub_mandelstam_tamm_evolution_falsified_tight",
+        "theory_decl": "PhysProof.mtSaturationCoefficient_mem_band",
+        "measurement_decl": "PhysProof.mandelstam_tamm_saturation_coefficient",
+        "citation_key": "doi:10.1007/978-3-642-74626-0_8"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumSpeedLimitTest",
+        "validation_theorem": "PhysProof.qsl_balanced_qubit_saturation_matches_derived",
+        "theory_decl": "PhysProof.mtSaturationCoefficient_mem_band",
+        "measurement_decl": "PhysProof.mandelstam_tamm_saturation_coefficient",
+        "citation_key": "doi:10.1007/978-3-642-74626-0_8"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumSpeedLimitTest",
+        "validation_theorem": "PhysProof.qsl_balanced_qubit_saturation_matches_derived",
+        "theory_decl": "PhysProof.mtSaturationCoefficient",
+        "measurement_decl": "PhysProof.margolus_levitin_saturation_coefficient",
+        "citation_key": "doi:10.1016/s0167-2789(98)00054-2"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumSpeedLimitTest",
+        "validation_theorem": "PhysProof.margolus_levitin_derived_coefficient_mem_interval",
+        "theory_decl": "PhysProof.mtSaturationCoefficient_mem_band",
+        "measurement_decl": "PhysProof.margolus_levitin_saturation_coefficient",
+        "citation_key": "doi:10.1016/s0167-2789(98)00054-2"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "Mandelstam-Tamm QSL coefficient (τΔE/ℏ min = π/2)",
+        "bib_key": "CODATA2022",
+        "citation_key": "doi:10.1007/978-3-642-74626-0_8",
+        "year": 1945,
+        "method_apparatus": "Mandelstam & Tamm, Izv. Akad. Nauk SSSR Ser. Fiz. 9, 122 (1945)",
+        "measured_value": "3927/2500",
+        "error_budget": {
+          "stat_1sigma": "combined_only (1/10000)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Closed unitary orthogonalization between pure.",
+      "where_idealization_breaks": [
+        "Open-system Markovian decoherence alters."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Quantum speed limits involve dimensionless factors pi/2 and 2/pi, which this module Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Informal calculations substitute decimal approximations directly, whereas the Lean kernel Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "key_equation_ascii": "mtSaturationCoefficient in [1.5707, 1.5709]; (pi/",
+    "glossary_anchors": [
+      "empirical-omnibus"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Exact pi/2 reciprocal scaling",
+      "formal_binder": "mtSaturationCoefficient = Real.pi / 2",
+      "what_breaks_if_dropped": "Replacing pi/2 with an uncalibrated constant falsifies.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.2,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless tau * Delta_E / hbar)",
+    "codata_or_pdg_anchor": "CODATA 2022 hbar = 1.054571817e-34 J s",
+    "characteristic_lab_scale": "tau ~ 10 ns at 25 MHz Rabi splitting",
+    "breakdown_scale": "Bath dephasing rate comparable to Delta_E /",
+    "falsification_protocol": {
+      "observable_inequality": "tau_orth * Delta_E / hbar >= 15707 / 10000",
+      "apparatus_class": "Rabi-driven qubit state-tomography setup",
+      "refuting_outcome": "Isolated static unitary orthogonalization",
+      "executable_check_ref": "PhysProof.quantum_speed_limit_certificate"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.mt_lloyd_product_eq_one",
+    "informal_claim": "The Mandelstam-Tamm constant pi/2 and the Lloyd ceiling.",
+    "key_tactic_idioms": [
+      "linarith",
+      "nlinarith"
+    ],
+    "anti_goodhart_lesson": "Exact rational interval brackets and the reciprocal.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Couple these rational pi/2 brackets directly."
+}

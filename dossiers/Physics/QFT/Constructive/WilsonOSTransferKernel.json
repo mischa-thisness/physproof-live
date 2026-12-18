@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonOSTransferKernel",
+  "fingerprints": {
+    "decl_sig_sha256": "0272c179ff9787f495fac3b402a1d381a16fd5392d50808884bbfd471726c460",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves complex Gram nonnegativity of the SU(N) link-reflected Wilson Boltzmann kernel for finite configuration sums.",
+    "formal_envelope": "Covers SU(N) links on side-four and d-dimensional even periodic tori at nonnegative beta.",
+    "proof_engine": "Decomposes the glued action into symmetric half-actions plus exponential dot-product kernels expanded."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel with zero sorrys and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2",
+        "role": "Euclidean transfer matrix construction for Wilson lattice gauge fields"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2-3",
+        "role": "Positivity of the lattice gauge transfer matrix from link reflection"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves finite-sum Schur series positivity and bounded-measurable even-torus Haar Gram positivity without constructing.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib exponential series and.",
+      "physlib_physlean": "Absent; PhysLean does not formalize.",
+      "coq_rocq": "No Wilson transfer-matrix positivity formalization.",
+      "isabelle_afp": "No lattice gauge transfer kernel.",
+      "other_lean": "Standalone constructive Osterwalder-Seiler transfer kernel."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite test-configuration Gram sums for SU(N) link-reflected Wilson kernels on side-four.",
+      "where_idealization_breaks": [
+        "Negative coupling beta < 0 destroys Schur exponential positivity."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Splitting the Euclidean Boltzmann weight across a reflection cut absorbs one-sided spatial actions into test amplitudes.",
+    "paper_vs_kernel_trap": "Papers invoke a Hilbert-space transfer operator directly, whereas the kernel proves unquotiented link-reflection Gram positivity and explicitly.",
+    "key_equation_ascii": "0 <= sum_{x, y} conj(psi(x)) * K_beta(glue(x, y)) * psi(y)   (beta >= 0)",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonnegative exponential coupling parameter",
+      "formal_binder": "(ht : 0 ≤ t)",
+      "what_breaks_if_dropped": "When coupling t is negative, odd exponential Taylor terms carry negative coefficients, destroying.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.2,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "sum_dotKernel_pow",
+    "informal_claim": "A finite quadratic form over the n-th power of a finite dot-product kernel equals.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Verifying kinetic-action nontriviality with an explicit witness configuration ensures the transfer kernel.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Integrate finite-sum Gram positivity against half-space Haar measure to certify positive self-adjointness."
+}

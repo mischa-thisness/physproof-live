@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.UnitaryConjugation",
+  "fingerprints": {
+    "decl_sig_sha256": "252a41b6b8f051dbae43348b904bda7ff028645c7c6d0364efe0bf8b807944f8",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Conjugates densely defined unbounded operators across complex linear isometric equivalences, preserving closedness, adjoint domains.",
+    "formal_envelope": "Applies to arbitrary densely defined unbounded operators on a complex Hilbert space.",
+    "proof_engine": "Domain comap pullbacks, product-isometry graphs, and shifted-range equivalences."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified in the pure Lean kernel with zero sorrys, zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Schmudgen2012"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. I-II, Sec. VIII.1-VIII.3",
+        "role": "Unitary equivalence preserves self-adjointness and spectral properties"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Schmudgen2012",
+        "ref": "Ch. 1-2, Sec. 1.2 & Prop. 2.2",
+        "role": "Graph, adjoint, resolvent, and spectral subdivision invariance under unitary equivalence"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces single-space unitary operators with Mathlib LinearIsometryEquiv between distinct complex Hilbert spaces.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has LinearIsometryEquiv for ContinuousLinearMap, but.",
+      "physlib_physlean": "No unbounded operator unitary spectral.",
+      "coq_rocq": "No full point/continuous/residual unbounded spectrum.",
+      "isabelle_afp": "Bounded unitary equivalence only; no.",
+      "other_lean": "First complete unbounded spectral-partition transport."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Surjective complex linear isometries between complex Hilbert spaces acting.",
+      "where_idealization_breaks": [
+        "Non-unitary similarity transforms preserve algebraic eigenvalues on cores."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Unitary basis changes between quantum representations, like position and momentum space, preserve observable spectra.",
+    "paper_vs_kernel_trap": "Paper proofs treat unitary conjugation as relabeling, whereas Lean requires Submodule comap pullbacks, conjugateMk subtype.",
+    "key_equation_ascii": "T_e = e T e^{-1}, D(T_e) = e(D(T)) => sigma(T_e) = sigma(T)",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Surjective linear isometric equivalence between H and K",
+      "formal_binder": "(e : H ≃ₗᵢ[ℂ] K)",
+      "what_breaks_if_dropped": "Dropping surjectivity of e destroys image domain density in K.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.25,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "conjugate_spectrum",
+    "informal_claim": "Conjugating any densely defined unbounded operator on H by a complex linear.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "exact",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Do not prove only point-spectrum invariance; unbounded operators require separate.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compose conjugate with the L2 Fourier-Plancherel equivalence to deduce momentum."
+}

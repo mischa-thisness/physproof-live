@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.AQFTDHR.LatticeWitnesses",
+  "fingerprints": {
+    "decl_sig_sha256": "464205df4135f19ca0d4aed4cb4cc8950d8a25c1c2ce49dbef5f118623db5cd5",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2023",
+      "commit": "817f46184552b72ec77ee6943dfce191d9fe96c6",
+      "source_path": "arXiv:2306.08449 (Ciolli, Ruzzi & Vasselli) (see PhysProof/ThirdParty/DeepMind/AQFTDHR/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Constructs an infinite-dimensional translation-covariant observable net over Euclidean balls satisfying the Borchers.",
+    "formal_envelope": "Proves closedBall_sdiff_equiv and borchers_closedBall over imported LatticeHilbert, defines latticeNet.",
+    "proof_engine": "Uses continuum cardinality bijections on ball annuli."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Kernel-pure Apache-2.0 non-vacuity witness ported from DeepMind formal-papers with zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "DoplicherHaagRoberts1971",
+      "CiolliRuzziVasselli2024"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "DoplicherHaagRoberts1971",
+        "ref": "Commun. Math. Phys. 23 (1971)",
+        "role": "Specified Borchers property, duality, and nontrivial superselection sector axioms"
+      },
+      "direct_formalized_source": {
+        "bib_key": "CiolliRuzziVasselli2024",
+        "ref": "Commun. Math. Phys. 405 (2024), Sec. 2-3",
+        "role": "Axiomatized ObservableNet and CovariantCocycle hypotheses witnessed here"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Discharges abstract ObservableNet, Borchers, simplicity, finite-statistics, and direct-sum hypotheses simultaneously.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Combines Mathlib cardinal arithmetic (#R^3.",
+      "physlib_physlean": "No concrete infinite-dimensional DHR superselection.",
+      "coq_rocq": "No verified non-trivial DHR superselection.",
+      "isabelle_afp": "No operator-algebraic DHR model instantiation",
+      "other_lean": "Eliminates vacuity risk across the."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact mathematical witness for Z_2 parity superselection charges.",
+      "where_idealization_breaks": [
+        "Kinematic Z_2 Pauli-Z phase cocycle models discrete."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Conjugating local observables by localPauliZ at ball centers flips local transition operators Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Abstract AQFT structures compile even if only vacuum sectors exist, requiring explicit continuum Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "localPauliZ(x) |f> = (-1)^{f(x)} |f>; Hom_unitary(unitCocycle, latticePhaseCocycle) =",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "gate0-anti-goodhart",
+      "blind-lean-audit"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strict causal inclusion between concentric or enclosing",
+      "formal_binder": "(hoa : CausalPoset.strictRel o a)",
+      "what_breaks_if_dropped": "Without strict causal inclusion hoa, the annular difference between.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.2,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "borchers_closedBall",
+    "informal_claim": "Under strict ball inclusion hoa, every nonzero inner regionVN star.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "End-to-end non-vacuity requires exhibiting at least two unitarily.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend latticePhaseCocycle from Z_2 to a non-abelian finite."
+}

@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Foundations.Complexity.CookLevin.UnaryMultiply",
+  "fingerprints": {
+    "decl_sig_sha256": "2d65dc313140b9f9a7c467168f9679889ef2dc6c3307bcf38089bde8b49bbbfe",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Computability/DirectedFeedback/Machines/MachineAffineLookup.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure computational TM2 arithmetic formalization without physical dynamics implementing polynomial-time non-destructive unary multiplication on 5 embedded.",
+    "formal_envelope": "Defines the 9-label 5-stack MachineUnaryMultiply TM2 program and proves multiplyTrace, multiplyInTime, multiplyFrame, steps_le_timePolynomial.",
+    "proof_engine": "Composes loopInTime and transduceCopyInTime traces using simp, rw, and decide."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical 9-label 5-stack TM2 unary multiplication proof adapted from openai/math (Apache-2.0) with zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Minsky1961",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Minsky1961",
+        "ref": "Sec. 2",
+        "role": "Repeated non-destructive tally copy for unary multiplication"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CookLevin.UnaryMultiply",
+        "role": "9-label 5-stack polynomial-time TM2 unary multiplier"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Embeds 5 working stacks injectively into any ambient stack index type K via slots.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Builds verified polynomial-time unary multiplication.",
+      "physlib_physlean": "No Turing multiplication machine formalization",
+      "coq_rocq": "Parallels Coq Undecidability Library unary.",
+      "isabelle_afp": "Parallels Isabelle AFP Cook_Levin quadratic.",
+      "other_lean": "Powers arbitrary natural polynomial evaluation."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact quadratic-step unary multiplication on 5-stack finite-control Boolean Turing machines.",
+      "where_idealization_breaks": [
+        "O(a*b) unary tally time is exponentially slower than O(log a *."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "An abstract 5-stack TM2 first forks the multiplier b from slots 1 into counter stack slots.",
+    "paper_vs_kernel_trap": "Pure discrete TM2 tally arithmetic without physical dynamics: because stack reads pop symbols destructively, the kernel proof.",
+    "key_equation_ascii": "resultTapes slots base (a * b) (slots 2) = encodeWord (a * b) ++ base (slots 2)",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "decide"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Injective 5-stack workspace embedding",
+      "formal_binder": "(slots : Fin 5 ↪ K)",
+      "what_breaks_if_dropped": "If slots : Fin 5 ↪ K were not injective, pairwise distinctness proofs.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.85,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.CookLevin.Machines.MachineUnaryMultiply.Label",
+    "informal_claim": "A 9-label 5-stack TM2 control automaton (indexed by Label) non-destructively multiplies delimited unary naturals.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "rw",
+      "decide"
+    ],
+    "anti_goodhart_lesson": "The injective stack-slot embedding Fin 5 into K forces all five working.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Factor monomial power evaluation x^k as iterated UnaryMultiply to streamline high-degree polynomial."
+}

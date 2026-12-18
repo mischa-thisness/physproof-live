@@ -1,0 +1,107 @@
+{
+  "module": "PhysProof.Validation.ParticlePhysics.MuonicHydrogenProtonRadius",
+  "fingerprints": {
+    "decl_sig_sha256": "3c1eb8886929d4098c4e3da8d15220b79d9756affb048075021c3b73f7a7bc9a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "ebf27996ca2e7371ad317f5df8fbb0eb303fa3edcc3f7e6bc0560fb6319ff3c9"
+  },
+  "coverage_tier": "kernel_only",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Computes the leading finite-size coefficient of the.",
+    "formal_envelope": "Checks 111 kernel declarations in MuonicHydrogenProtonRadius.",
+    "proof_engine": "Verified via Lean 4 kernel (have, rw)."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.MuonicHydrogen.leadingOrderRadius_not_mem_codata2022",
+      "PhysProof.MuonicHydrogen.robust_codata2022_inclusion_fails",
+      "PhysProof.muonic_lamb_shift_refutes_codata2010_radius",
+      "PhysProof.muonic_lamb_shift_refutes_leading_order_theory",
+      "PhysProof.proton_radius_codata2010_outside_muonic_band"
+    ],
+    "audit_notes": "Deterministic kernel_only harness audit (111 decls, grade=none)."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "MuonicHydrogenProtonRadius",
+        "role": "Primary repository formalization"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Validation.ParticlePhysics.MuonicHydrogenProtonRadius",
+        "role": "Direct Lean 4 kernel module"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Exact kernel verification harness matching repository specification.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "Distinct PhysProof verification or vendored PDE module.",
+      "physlib_physlean": "Not present in Physlib.",
+      "coq_rocq": "None.",
+      "isabelle_afp": "None.",
+      "other_lean": "In-house PhysProof TCB/Validation."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Compile-time Lean 4.36 kernel verification scope.",
+      "where_idealization_breaks": [
+        "Applies only within declared formal hypothesis regime."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": null,
+  "counterfactuals": [],
+  "unification_pci": {
+    "physics_weight": 0.42,
+    "computation_weight": 0.3,
+    "information_weight": 0.28,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": null,
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "muonic_hydrogen_lamb_shift_2013",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Keep RootGates parity."
+}

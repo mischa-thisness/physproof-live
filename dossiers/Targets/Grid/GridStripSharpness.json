@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Targets.Grid.GridStripSharpness",
+  "fingerprints": {
+    "decl_sig_sha256": "7a5820dbd296fcbce9dea05ad80e9bae8cf6955579b770ef687dcd92bc1efe82",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines width-k horizontal row-prefix strips on open L by L qudit grids and proves exact boundary size L (for 0 < k <.",
+    "formal_envelope": "Proves (rowPrefix L k).card = k * L for k <= L, boundary (rowPrefix L k) = L and S <=.",
+    "proof_engine": "Fin cut equivalences and GridArbitraryCut states via omega and simp."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel extremal strip geometry and entropy-saturation witness on State L q (0 sorrys, 0 custom axioms), supplying sharpness up to k."
+  },
+  "literature": {
+    "bib_keys": [
+      "LiebRuskai1973",
+      "PhysProof2026",
+      "Bao2015EntropyCone"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LiebRuskai1973",
+        "ref": "Sec. II (maximal subsystem entropy min(|A|, |A^c|) log ",
+        "role": "Guarantees maximal-rank subsystem density matrices achieve entropy k L log q when."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Targets.Grid.GridStripSharpness",
+        "role": "Constructs rowPrefix strips with boundary L and proves exact k * log."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Generalizes balanced even half-grids (L = 2n, k = n) to horizontal strips of any minority width 0 < k.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Builds explicit subtype equivalences Fin k x Fin L and Fin L for strip vertices.",
+      "physlib_physlean": "No 2D lattice strip geometry or qudit entropy saturation witnesses in PhysLean.",
+      "coq_rocq": "No comparable odd-and-even 2D grid Cheeger saturation strips in Coq/Rocq.",
+      "isabelle_afp": "No quantum lattice strip entanglement saturation theorems in Isabelle AFP.",
+      "other_lean": "Supplies the converse sharpness witness for all_state_entropy_boundary_iff in GridCheeger."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Open L by L qudit grids with strip width 0 < k < L (and 2k <= L.",
+      "where_idealization_breaks": [
+        "At k = 0 or k = L the strip is empty or full, dropping boundary from L."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A horizontal strip of k rows (with 0 < k and 2k <= L) on an open L by L qudit grid cuts.",
+    "paper_vs_kernel_trap": "On odd-width grids a strip of k <= floor(L / 2) rows is strictly smaller than its complement (kL < (L - k)L), so.",
+    "key_equation_ascii": "boundary(rowPrefix L k) = L (0 < k < L); S(rowPrefix L k) = k * L * log q (2k <= L)",
+    "glossary_anchors": [
+      "omega",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Minority-side strip width",
+      "formal_binder": "(hhalf : 2 * k ≤ L)",
+      "what_breaks_if_dropped": "For 2k > L (with k < L and q >= 2), the complement has only (L - k)L <.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.3,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "exists_rowPrefix_entropy_mutualInfo_saturation",
+    "informal_claim": "For any local dimension q > 0, strip width k > 0, and grid width L >= 2k, there exists.",
+    "key_tactic_idioms": [
+      "omega",
+      "norm_num",
+      "simp",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Handling odd L via 2k <= L avoids parity gaps that would leave floor(L/2) unverified on odd-width lattices.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Characterize uniqueness of horizontal and vertical strips among all subsets achieving the floor(L/2) Cheeger ratio."
+}

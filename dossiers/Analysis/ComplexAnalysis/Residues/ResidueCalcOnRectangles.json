@@ -1,0 +1,139 @@
+{
+  "module": "PhysProof.Analysis.ComplexAnalysis.Residues.ResidueCalcOnRectangles",
+  "fingerprints": {
+    "decl_sig_sha256": "531467a3c20d03db8e93020a301b391d768e31943ac80ad64e862b4f8ac0ec5d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/patches/PrimeNumberTheoremAnd-lean4341.patch (Erdos970/ResidueCalcOnRectangles.lean) via https://github.com/openai/math",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure complex-analysis module (no physical dynamics) formalizing horizontal, vertical, U-contour, and rectangular contour integrals, Riemann's.",
+    "formal_envelope": "Covers Banach-valued horizontal, vertical, U-shaped, and rectangular contour integrals (including removable-singularity extension, Cauchy.",
+    "proof_engine": "Decomposes contours into interval integrals, excises small squares around isolated simple."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ComplexAnalysis.RectangleResidues.horizontalPath_not_eventuallyConst",
+      "PhysProof.ComplexAnalysis.RectangleResidues.verticalPath_not_eventuallyConst"
+    ],
+    "audit_notes": "Apache-2.0 pure complex-analysis module adapted from OpenAI math (Erdos970/ResidueCalcOnRectangles.lean patch for PrimeNumberTheoremAnd); zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Conway1990",
+      "PrimeNumberTheoremAnd"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Conway1990",
+        "ref": "Ch. IV–V, Cauchy's Theorem, Removable Singularities, an",
+        "role": "Foundational complex-analytic contour decomposition and removable-singularity theory."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PrimeNumberTheoremAnd",
+        "ref": "ResidueCalcOnRectangles.lean (Kontorovich-Tao PrimeNumb",
+        "role": "Direct Apache-2.0 Lean 4 source for HIntegral, VIntegral, UpperUIntegral, LowerUIntegral, and simple-pole."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Keeps contour integrals, removable-singularity extension, Cauchy vanishing, and single-pole square excision polymorphic.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Builds on Mathlib interval integrals and Cauchy rectangle.",
+      "physlib_physlean": "No overlap; pure complex contour and Banach-valued holomorphic.",
+      "coq_rocq": "Coq lacks a comparable vertical-strip U-contour and rectangular.",
+      "isabelle_afp": "Isabelle AFP Prime_Number_Theorem uses general path-homotopy Cauchy theorems.",
+      "other_lean": "Direct Lean v4.36.0 integration of the Apache-2.0 PrimeNumberTheoremAnd."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure complex contour calculus for Banach-valued holomorphic maps and complex functions.",
+      "where_idealization_breaks": [
+        "Higher-order poles violate HasSimplePolesOn and require Laurent residue extensions beyond."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Shifting a vertical Perron or Mellin contour across a strip in the complex plane trades.",
+    "paper_vs_kernel_trap": "Paper residue proofs deform smooth curves implicitly and ignore point values at removable singularities; Lean 4.",
+    "key_equation_ascii": "VerticalIntegral f sigma' - VerticalIntegral f sigma - RectangleIntegral f (sigma - I",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4",
+      "e-tiers"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Punctured neighborhood norm boundedness in removable si",
+      "formal_binder": "(hb : BddAbove (norm ∘ f '' (s \\ {c})))",
+      "what_breaks_if_dropped": "Without punctured norm boundedness hb on s \\ {c}, functions holomorphic.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.5,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "number-theory-zeta",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.ComplexAnalysis.RectangleResidues.RectangleIntegral'_eq_sumResiduesIn",
+    "informal_claim": "For f : C -> C meromorphic on an axis-aligned rectangle Rectangle z.",
+    "key_tactic_idioms": [
+      "rectangular grid subdivi",
+      "SmallSquareInRectangle p",
+      "codiscreteWithin interva"
+    ],
+    "anti_goodhart_lesson": "Bochner interval integrals return zero on non-integrable functions in Lean 4.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "HIntegral",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Extend RectangleIntegral'_eq_sumResiduesIn from HasSimplePolesOn to arbitrary finite-order meromorphic poles via Cauchy."
+}

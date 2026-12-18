@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.QuantumSpinKMS.DecayOfCorrelations",
+  "fingerprints": {
+    "decl_sig_sha256": "71150a7bcc485f688b2428bf46d7c059a9faa5934716050880ad1818d35de8dd",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2025",
+      "commit": "dbf4993261a477ad5c76c1189d1617b5ef27e5e4",
+      "source_path": "arXiv:2508.15907 (Adhikari et al.) (see PhysProof/ThirdParty/DeepMind/QuantumSpinKMS/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "This module proves temperature-uniform exponential decay of finite-volume Gibbs covariances for gapped quantum spin.",
+    "formal_envelope": "This bound requires finite lattice regions, nonnegative inverse temperature, gapped site Hamiltonians.",
+    "proof_engine": "Combines WLOG non-positive interaction shifting, supercluster slice resummation, Yarotsky trace."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "This Apache-2.0 DeepMind port formalizes Adhikari, Henheik, Lemm, and Wessel (2025) correlation."
+  },
+  "literature": {
+    "bib_keys": [
+      "HastingsKoma2006",
+      "Adhikari2025",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "HastingsKoma2006",
+        "ref": "Commun. Math. Phys. 265 (2006)",
+        "role": "Established ground-state exponential decay of correlations from spectral gaps"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Adhikari2025",
+        "ref": "arXiv:2508.15907, Theorem 2.3 (thm:DoC)",
+        "role": "Uniform-in-temperature exponential decay of Gibbs correlations"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The formalization witnesses existential constants via explicit formulas docA, docC1, docC2.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "First uniform-in-temperature quantum spin correlation-decay.",
+      "physlib_physlean": "Not present in PhysLean",
+      "coq_rocq": "No quantum thermal correlation-decay theorem",
+      "isabelle_afp": "No quantum spin Gibbs clustering.",
+      "other_lean": "Vendored from DeepMind formal-papers over."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Weakly coupled gapped on-site spin lattices below the explicit cluster-convergence.",
+      "where_idealization_breaks": [
+        "Gapless critical phases exhibit algebraic power-law correlations rather."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Standard high-temperature expansions diverge near zero temperature, whereas combining local spectral gaps with relative.",
+    "paper_vs_kernel_trap": "Paper proofs ignore empty observable supports and zero interaction range, whereas Lean discharges empty supports.",
+    "key_equation_ascii": "|gibbsCov(A, B)| <= C1 * ||A|| * ||B|| * min(|X|, |Y|) * exp(-dist(X, Y) / xi)",
+    "glossary_anchors": [
+      "lean4",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Relative form-bound subcriticality",
+      "formal_binder": "(ha1 : a < 1)",
+      "what_breaks_if_dropped": "When the relative form-bound parameter reaches unity, perturbations can close.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.1,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "norm_covTerm_le",
+    "informal_claim": "This lemma bounds each cluster-pair covariance term by operator norms times.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Requires explicit tracking of coupling-threshold inequalities rather than existential unspecified.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Pass the uniform finite-volume covariance decay bound through weak-star limits."
+}

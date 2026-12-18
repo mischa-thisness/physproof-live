@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Riemannian.BonnetMyers",
+  "fingerprints": {
+    "decl_sig_sha256": "782d33a67cae03d3dc3ab2c4f1e7f161dddb698add5057adeadf351ce87b5396",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Proves Bonnet-Myers diameter bounds, compactness, and finite fundamental groups under uniformly positive.",
+    "formal_envelope": "Boundaryless finite-dimensional smooth Riemannian manifolds of dimension at least two.",
+    "proof_engine": "Sums Synge's geodesic index form across parallel transverse."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel Apache licensed DeepMind PaperLib formalization on TauCeti Riemannian geometry."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Vol. I, Ch. VIII & Note 15",
+        "role": "Classical second-variation proof of Myers diameter and compactness theorem"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Geometry.Riemannian.BonnetMyers",
+        "role": "Lean 4 Bonnet-Myers diameter, compactness, and finite fundamental group"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves Bonnet-Myers under both metric completeness and single-point geodesic completeness.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "First full Riemannian Bonnet-Myers theorem.",
+      "physlib_physlean": "Supplies global curved-manifold comparison geometry.",
+      "coq_rocq": "No n-dimensional smooth Riemannian Bonnet-Myers.",
+      "isabelle_afp": "No n-dimensional Riemannian Bonnet-Myers formalization.",
+      "other_lean": "Flagship comparison geometry theorem in."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Complete smooth Riemannian manifolds of dimension at least.",
+      "where_idealization_breaks": [
+        "Complete manifolds with positive Ricci curvature decaying."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Uniformly positive Ricci curvature forces average inward focusing across orthogonal variations, preventing Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Textbooks assume parallel orthogonal frames along geodesics, whereas Lean must promote geodesicParallelSection Formalized and typechecked directly inside the Lean 4 kernel.",
+    "key_equation_ascii": "Ric(v,v) >= (n-1) k ||v||^2 (k > 0, n >= 2) => diam(M) <= pi/sqrt(k), |pi_1(M)| < inf",
+    "glossary_anchors": [
+      "mathlib4",
+      "classical-choice"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly positive Ricci lower bound",
+      "formal_binder": "(hk : 0 < k)",
+      "what_breaks_if_dropped": "Relaxing positive curvature bound k to zero destroys compactness.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "TauCeti.completeSpace_and_ricciTensor_eq_zero_and_not_compactSpace_euclideanSpace",
+      "witness_module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Riemannian.BonnetMyers"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.25,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "TauCeti.Manifold.compactSpace_of_completeSpace_of_ricciTensor_ge",
+    "informal_claim": "Every complete boundaryless finite-dimensional smooth Riemannian manifold of dimension.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Verify both round-sphere diameter sharpness and flat Euclidean.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize Cheng maximal-diameter rigidity showing saturation of pi."
+}

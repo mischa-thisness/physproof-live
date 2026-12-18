@@ -1,0 +1,134 @@
+{
+  "module": "PhysProof.Analysis.ComplexAnalysis.Residues.ZetaZeroCounting",
+  "fingerprints": {
+    "decl_sig_sha256": "921aa9fda6444c8991880a79c4a81182ca8f6ab7cd0376d86751b88cfdfbeacd",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves global meromorphy of riemannZeta and exact rectangular logarithmic-derivative contour formulas counting.",
+    "formal_envelope": "Covers ordered axis-parallel complex rectangles whose borders exclude both.",
+    "proof_engine": "Applies the rectangular argument principle to riemannZeta, separating."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ZetaZeroCounting.not_analyticAt_riemannZeta_one",
+      "PhysProof.ZetaZeroCounting.not_forall_rectangleIntegral'_logDeriv_riemannZeta_eq_zeros"
+    ],
+    "audit_notes": "CC0-1.0 pure-kernel module with zero sorrys, zero custom axioms, explicit."
+  },
+  "literature": {
+    "bib_keys": [
+      "PrimeNumberTheoremAnd",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PrimeNumberTheoremAnd",
+        "ref": "Rectangular argument principle",
+        "role": "Provides RectangleIntegral' and meromorphic logarithmic-derivative residue summation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Analysis.ComplexAnalysis.Residues.ZetaZeroCou",
+        "role": "Clean-room Lean 4 rectangular zero-counting specialization for riemannZeta"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces abstract border meromorphic-order vanishing with explicit border pole.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Defines riemannZeta, lacks rectangular zero-counting.",
+      "physlib_physlean": "Not formalized",
+      "coq_rocq": "Not formalized",
+      "isabelle_afp": "PNT covers zero-free regions; explicit.",
+      "other_lean": "Connects PrimeNumberTheoremAnd argument principle directly."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure mathematical identity valid on ordered axis-parallel rectangles.",
+      "where_idealization_breaks": [
+        "When s = 1 or a zeta."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Normalized logarithmic-derivative contour integration around a rectangle measures net phase winding, counting Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Mathlib totalizes riemannZeta to a nonzero value at one, so border nonvanishing alone Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "(1 / 2pi i) oint_{Rect(z,w)} (zeta'/zeta)(s) ds = sum_{rho in Rect(z,w)} ord_rho(zeta",
+    "glossary_anchors": [
+      "rh-quantum-chaos",
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Exclusion of simple pole s = 1 from rectangle interior ",
+      "formal_binder": "(h1 : (1 : ℂ) ∉ Rectangle z w)",
+      "what_breaks_if_dropped": "Allowing one inside the rectangle makes small zero-free squares.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ZetaZeroCounting.not_forall_rectangleIntegral'_logDeriv_riemannZeta_eq_zeros",
+      "witness_module": "PhysProof.Analysis.ComplexAnalysis.Residues.ZetaZeroCounting"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.5,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "number-theory-zeta",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ZetaZeroCounting.rectangleIntegral'_logDeriv_riemannZeta",
+    "informal_claim": "On ordered rectangles whose borders avoid one and zeta zeros.",
+    "key_tactic_idioms": [
+      "WithTop Int meromorphic-",
+      "compact-inter-isolated f",
+      "half-plane Re(s) > 1 zer"
+    ],
+    "anti_goodhart_lesson": "Proving both Re(s) > 1 integral = 0.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": "zeta",
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "meromorphicOn_riemannZeta",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Combine rectangleIntegral'_logDeriv_riemannZeta with Stirling Gamma estimates on [-1."
+}

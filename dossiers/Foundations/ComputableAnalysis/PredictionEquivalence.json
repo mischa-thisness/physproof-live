@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Foundations.ComputableAnalysis.PredictionEquivalence",
+  "fingerprints": {
+    "decl_sig_sha256": "33db882d34e48ef243a35d3567fe4c82f1bb8518f691da5a0273c31bfd186568",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves an Archimedean rational-approximation wrapper for the ComputableReal spectral gap of a finite rational.",
+    "formal_envelope": "Defines PhysicalPrediction as a finite RatHermitian matrix (dim >= 2) with positive.",
+    "proof_engine": "Direct composition of computable finite-matrix gap witnesses with linear arithmetic."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero sorrys in file; assert_no_sorry checks physicalPrediction_nonempty and physical_predictions_are_computable, while assert_pure_kernel."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bekenstein1981",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bekenstein1981",
+        "ref": "Eq. 1, entropy-to-energy bound",
+        "role": "Introduces the 2*pi*R*E upper bound on entropy and distinguishable states."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.ComputableAnalysis.PredictionEquivalence",
+        "role": "Conjoins computable finite-matrix gap extraction with Landauer and Bekenstein positivity statements."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces general continuum or quantum-field observables with finite-dimensional rational symmetric matrices (RatHermitian.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Builds atop Mathlib rational matrices.",
+      "physlib_physlean": "No computable matrix spectral gap.",
+      "coq_rocq": "No analogous computable spectral gap.",
+      "isabelle_afp": "No analogous physical prediction synthesis.",
+      "other_lean": "Internal PhysProof capstone conjunction joining."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional rational Hermitian matrix gap approximation paired with algebraic positivity.",
+      "where_idealization_breaks": [
+        "Does not model infinite-dimensional continuum quantum fields, curved spacetime."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models an idealized finite-dimensional toy readout in which a pre-packaged computable spectral gap Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Despite the module header claiming that every physical prediction is computable, the Lean code restricts.",
+    "key_equation_ascii": "exists gap n, |gap.toReal - gap.approx n| <= pred.precision /\\ 0 < bekensteinBound R ",
+    "glossary_anchors": [
+      "landauer-principle",
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strict positivity of bounding radius and total energy",
+      "formal_binder": "(hR : 0 < R) (hE : 0 < E)",
+      "what_breaks_if_dropped": "In the standalone wrapper bekenstein_limits_prediction_precision (which is uncoupled from PhysicalPrediction), dropping.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.5,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.physical_predictions_are_computable",
+    "informal_claim": "For every PhysicalPrediction consisting of a finite rational symmetric matrix of dimension.",
+    "key_tactic_idioms": [
+      "have",
+      "refine",
+      "linarith",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Audit structure definitions and unused underscore binders so grand philosophical.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysicalPrediction",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Couple target rational precision directly to Bekenstein bit-capacity bounds."
+}

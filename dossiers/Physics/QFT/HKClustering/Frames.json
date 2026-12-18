@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QFT.HKClustering.Frames",
+  "fingerprints": {
+    "decl_sig_sha256": "ec4ad28819707aae74ddd9c778892b4b4b81e5a2a8090cadfa7bcd5059f591be",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that the Poincare double cover acts transitively via SL(2,C) boosts on all future-directed.",
+    "formal_envelope": "Covers purely kinematic 4D Minkowski and 2x2 complex SL(2,C) spinor matrix algebra.",
+    "proof_engine": "Exhibits an explicit 2x2 determinant-one Hermitian matrix square root."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified kinematic 4D Minkowski and 2x2 SL(2,C) spinor algebra with zero axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "BisognanoWichmann1975",
+      "BrunettiFredenhagenVerch2003",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BisognanoWichmann1975",
+        "ref": "Sec. II, Proper orthochronous Lorentz cover",
+        "role": "SL(2,C) spinor congruence representation of orthochronous Lorentz boosts"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BrunettiFredenhagenVerch2003",
+        "ref": "Sec. 2, Inertial observer frames",
+        "role": "Frame-transitivity requirement for transporting lab-frame locality collars to arbitrary observers"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Constructs explicit Hermitian determinant-one SL(2,C) boost matrices mapping the laboratory time axis.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses 2x2 complex Matrix.det and.",
+      "physlib_physlean": "Parallel SL(2,C)-to-Lorentz homomorphism exists in.",
+      "coq_rocq": "none",
+      "isabelle_afp": "Limited 4D Lorentz vector algebra.",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact 3+1D special-relativistic SL(2,C) double-cover congruence action on future unit.",
+      "where_idealization_breaks": [
+        "Flat Minkowski SL(2,C) transitivity does not apply globally."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Every inertial observer unit clock vector on the future hyperboloid is reached from rest.",
+    "paper_vs_kernel_trap": "Relativistic papers invoke Lorentz invariance informally, whereas the kernel requires an explicit determinant-one SL(2,C) matrix.",
+    "key_equation_ascii": "lorentzInner(u, u) = -1 & u_0 > 0 => exists g : PoincareCover, frameTime(g) = u",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Future time-orientation sign u_0 > 0",
+      "formal_binder": "(hu0 : 0 < u 0)",
+      "what_breaks_if_dropped": "Past-directed unit timelike vectors with u_0 < 0 cannot be reached.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.2,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CommFrames.frameTime_surjective",
+    "informal_claim": "Every future-directed unit timelike vector in 4D Minkowski space equals frameTime g.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "simp",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "Lorentz norm lorentzInner u u = -1 has two disconnected.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Combine frameTime_surjective with Poincare group covariance to transport lab-collar clustering."
+}

@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiWindowLaw",
+  "fingerprints": {
+    "decl_sig_sha256": "3d5042510593026164b008d107f345c83653352362cc95d615321b71b63ba208",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Identifies the restriction of the infinite-volume Minkowski Poisson sample to any bounded measurable window.",
+    "formal_envelope": "Maps global spacetime samples into finite measures on bounded Borel sets.",
+    "proof_engine": "Combines finite radial-shell overlap of bounded windows with regional Poisson."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 proof with zero custom axioms or sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. I.2",
+        "role": "Bounded Minkowski spacetime regions as relativistic observation domains."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "QFT.FreeField.PoissonMinkowskiWindowLaw",
+        "role": "Identification of restricted infinite-volume shell samples with finite-measure regional Poisson window laws."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Separates positive-volume conditional placement laws on typed finite measures from null-volume windows.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides FiniteMeasure; lacks infinite-volume to.",
+      "physlib_physlean": "No regional spacetime Poisson measure.",
+      "coq_rocq": "No infinite-to-bounded spacetime Poisson restriction.",
+      "isabelle_afp": "No multi-shell Minkowski Poisson window.",
+      "other_lean": "Unique to PhysProof Minkowski Poisson."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Bounded Borel observation windows in flat Minkowski spacetime sampled.",
+      "where_idealization_breaks": [
+        "Unbounded causal cones or infinite time slabs with almost-sure."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Constructing an infinite random universe shell by concentric shell leaves no seams when cropping.",
+    "paper_vs_kernel_trap": "Informal arguments divide by window volume without guarding null sets, whereas the kernel splits positive-volume.",
+    "key_equation_ascii": "sampleWindowLaw rho W hW hbW = windowLaw rho W h0 hfin",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonzero window four-volume",
+      "formal_binder": "(h0 : volume W ≠ 0)",
+      "what_breaks_if_dropped": "On zero-volume windows conditional uniform placement fails probability normalization.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.PoissonMinkowskiWindowLaw.sampleWindowLaw_of_null",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiWindowLaw"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.15,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.PoissonMinkowskiWindowLaw.countingMeasureLaw_restrict_bounded",
+    "informal_claim": "Restricting the global Minkowski Poisson counting-measure law to any bounded measurable window.",
+    "key_tactic_idioms": [
+      "rw",
+      "apply",
+      "Finite shell-overlap dec"
+    ],
+    "anti_goodhart_lesson": "Testing only single-shell windows could hide partition seams; the explicit.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Lift bounded-window Lorentz covariance through Giry restriction extensionality to prove."
+}

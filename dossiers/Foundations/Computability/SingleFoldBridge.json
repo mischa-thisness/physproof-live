@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.Computability.SingleFoldBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "0188a32d51076fcaa9ad93e2772acc5c6b4d92dd581a093c052ba49bce9b7914",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Thin pure-kernel bridge over upstream TauCeti certifying that every recursively enumerable relation.",
+    "formal_envelope": "Whole-scope pure-kernel wrapper (assert_pure_kernel) proving OAI.SingleFold.MainStatement and compiling any REPred.",
+    "proof_engine": "Projects upstream TauCeti single-fold Diophantine compiler theorems."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified pure-kernel via assert_pure_kernel (propext, Classical.choice, Quot.sound; zero sorrys, zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Mathlib4",
+      "OpenAIMath2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Mathlib4",
+        "ref": "Computability.Partrec (REPred recursively enumerable pr",
+        "role": "Supplies the foundational Lean 4 definition of recursively enumerable predicates over natural-number."
+      },
+      "direct_formalized_source": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "OAI.SingleFold (MainStatement and Compiler.SF)",
+        "role": "Upstream TauCeti formalization of exponential-free single-fold Diophantine compilation"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Strengthens classical existential Diophantine universality (exists w, P(x,w) = 0).",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib Archive proves classical existential.",
+      "physlib_physlean": "No Diophantine or computability formalizations.",
+      "coq_rocq": "Larchey-Wendling and Forster formalized DPRM.",
+      "isabelle_afp": "AFP DPRM_Theorem formalizes classical existential.",
+      "other_lean": "Bridges TauCeti's single-fold compiler directly."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Unbounded natural-number polynomial equations representing recursively enumerable predicates.",
+      "where_idealization_breaks": [
+        "Compiled Diophantine polynomials incur large degree."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Every halting computation trace can be frozen into a single polynomial equation Formalized.",
+    "paper_vs_kernel_trap": "Matiyasevich's single-fold Diophantine conjecture was historically one of computability theory's hardest open problems Formalized.",
+    "key_equation_ascii": "REPred(p) => exists polynomial P, (p(x) <-> exists! w : Nat^m, P(x, w) = 0)  (Compile",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "assert-pure-kernel",
+      "blind-lean-audit"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Recursively enumerable predicate hypothesis on p",
+      "formal_binder": "(hp : REPred p)",
+      "what_breaks_if_dropped": "Every Diophantine relation is recursively enumerable by dovetailed witness.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.9,
+    "information_weight": 0.1,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Foundations.Computability.SingleFold.single_fold_diophantine_universality",
+    "informal_claim": "Every recursively enumerable n-ary relation over natural numbers compiles.",
+    "key_tactic_idioms": [
+      "Direct upstream OAI.Sing",
+      "Mathlib REPred binder sp",
+      "Compile-time assert_pure"
+    ],
+    "anti_goodhart_lesson": "Any Diophantine universality claim must be audited upstream.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Unfold OAI.SingleFold.Compiler.SF into an explicit MvPolynomial Int =."
+}

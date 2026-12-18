@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Targets.NeuralControl.SDPCrown.EllipsoidTheory",
+  "fingerprints": {
+    "decl_sig_sha256": "5d542ad0c004e8012b90c15d97a3e610d68439378c311453375e3776e5b638a1",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes the single-layer n-neuron ReLU relaxation theory of SDP-CROWN (arXiv:2506.06665): L2-ball dual.",
+    "formal_envelope": "Single-layer n-neuron weighted ReLU sums over L2 balls and axis-aligned.",
+    "proof_engine": "Completes squares coordinatewise across positive and zero ReLU."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.NeuralControl.SDPCrown.sdpCrown_ext_counterexample_without_crossing_box"
+    ],
+    "audit_notes": "Clean-room pure-kernel proof of single-layer SDP-CROWN (arXiv:2506.06665, E0, scope=whole, AssertPureKernel."
+  },
+  "literature": {
+    "bib_keys": [
+      "Mathlib4",
+      "Chiu2025SDPCrown"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Mathlib4",
+        "ref": "Data.Real.Sqrt and Finset sum quadratic inequalities",
+        "role": "Real algebra and square-root foundations supporting coordinatewise square completion and L2 boundary."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Chiu2025SDPCrown",
+        "ref": "arXiv:2506.06665, Theorems 4.1, 5.2, 5.3, and Appendix ",
+        "role": "Primary paper source for closed-form single-parameter dual SDP-CROWN L2-ball and ellipsoid-box ReLU."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formalizes axis-aligned ellipsoid and squared-box pre-activation sets at fixed dual.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 provides Cauchy-Schwarz, Real.sqrt, and.",
+      "physlib_physlean": "No semidefinite neural bound propagation.",
+      "coq_rocq": "No formalization of SDP-CROWN or.",
+      "isabelle_afp": "No formalization of SDP-CROWN or.",
+      "other_lean": "First mechanized proof of SDP-CROWN."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact real-arithmetic ReLU layer linear-combination lower bounds.",
+      "where_idealization_breaks": [
+        "L_infinity perturbation specifications without natural L2/ellipsoidal pre-activation."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Coupling n ReLU neurons through a shared quadratic Lagrangian multiplier restricts worst-case Formalized.",
+    "paper_vs_kernel_trap": "Appendix Theorem C.1 of SDP-CROWN (arXiv:2506.06665) implicitly assumes each coordinate box crosses zero Formalized.",
+    "key_equation_ascii": "||x - xhat||_2 <= rho & lam > 0  ==>  g . x + sdpH(c, xhat, g, rho, lam) <= sum_i c_i",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "lyapunov-crown",
+      "linarith"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Origin-crossing condition 0 in [xtilde_i - rhoTilde_i, ",
+      "formal_binder": "(hcross : ∀ i, |xtilde i| ≤ rhoTilde i)",
+      "what_breaks_if_dropped": "When [xtilde i - rhoTilde i, xtilde i +.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.NeuralControl.SDPCrown.sdpCrown_ext_counterexample_without_crossing_box",
+      "witness_module": "PhysProof.Targets.NeuralControl.SDPCrown.EllipsoidTheory"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.15,
+    "computation_weight": 0.65,
+    "information_weight": 0.2,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.NeuralControl.SDPCrown.sdpCrown_ball_lb",
+    "informal_claim": "For any dual multiplier lam > 0 and pre-activation vector.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "linarith",
+      "nlinarith"
+    ],
+    "anti_goodhart_lesson": "Translating paper Theorem C.1 literally without testing boundary.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compose sdpCrown_ellipsoid_box_lb recursively across multi-layer ellipsoid-inter-box propagation."
+}

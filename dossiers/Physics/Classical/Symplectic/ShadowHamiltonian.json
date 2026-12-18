@@ -1,0 +1,139 @@
+{
+  "module": "PhysProof.Physics.Classical.Symplectic.ShadowHamiltonian",
+  "fingerprints": {
+    "decl_sig_sha256": "8294015a16c668eff9f782d5c80050bcd62f0f3bcd9a5fe84a787f5aad043b29",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves exact quadratic shadow-Hamiltonian invariance for 1-DOF harmonic-oscillator Stormer-Verlet, uniform all-time energy bounds under |h * omega| <.",
+    "formal_envelope": "1-DOF unit-mass linear harmonic oscillator on R x R: unrestricted real omega, h for shadow invariance.",
+    "proof_engine": "Constructs hoShadowHamiltonian algebraically, proves one-step invariance by ring identities, sandwiches true energy against shadow."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "In-house pure-kernel development (E0, scope=whole, AssertPureKernel, 33 local declarations): proves exact 1-DOF HO shadow-Hamiltonian invariance, uniform."
+  },
+  "literature": {
+    "bib_keys": [
+      "Arnold1989",
+      "Yoshida1990",
+      "Mathlib4",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Arnold1989",
+        "ref": "Harmonic oscillator phase flow and canonical quadratic ",
+        "role": "Exact continuous-time harmonic oscillator Hamiltonian dynamics benchmarked against discrete Verlet steps"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Yoshida1990",
+        "ref": "Modified/shadow Hamiltonian conservation for symplectic",
+        "role": "Theoretical basis for modified shadow Hamiltonian invariance and bounded long-time energy oscillation"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves an exact closed-form quadratic shadow invariant on the 1-DOF linear harmonic oscillator rather than Yoshida's.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 supplies trigonometric calculus and real inequalities but no symplectic shadow Hamiltonians or all-time Verlet energy.",
+      "physlib_physlean": "PhysLean formalizes quantum/classical harmonic oscillator kinematics without numerical Verlet shadow-Hamiltonian bounds.",
+      "coq_rocq": "Coq formalizes harmonic-oscillator trigonometric identities and ODE Taylor bounds without closed-form Störmer-Verlet.",
+      "isabelle_afp": "Isabelle AFP formalizes finite-horizon ODE interval enclosures rather than infinite-horizon symplectic shadow.",
+      "other_lean": "Pairs directly with Symplectic.Integrators and Symplectic.NegativeControls to complete PhysProof's geometric integration triad."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact real-arithmetic Störmer-Verlet integration of the linear harmonic oscillator on R x R within.",
+      "where_idealization_breaks": [
+        "Nonlinear anharmonic oscillators (such as cubic/quartic Duffing potentials) admit only formal asymptotic BCH."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "When |h * omega| < 2, symmetric Stormer-Verlet advances 1-DOF harmonic-oscillator states along axis-aligned shadow ellipses (with rescaled.",
+    "paper_vs_kernel_trap": "General anharmonic shadow Hamiltonians are divergent asymptotic BCH series that only bound energy over finite horizons, whereas hoShadowHamiltonian.",
+    "key_equation_ascii": "|h*w| < 2  ==>  |E(Verlet^k z) - E(z)| <= ((h*w)^2 / (4 - (h*w)^2)) * E(z)  for all k",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "linarith",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Linear stability step-size threshold |h * omega| < 2",
+      "formal_binder": "(hstab : |h * ω| < 2)",
+      "what_breaks_if_dropped": "At |h * omega| = 2, the denominator 4 - (h * omega)^2 vanishes, hoShadowHamiltonian.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.3,
+    "information_weight": 0.1,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": [
+      {
+        "target_module": "PhysProof.Physics.Classical.Symplectic.Integrators",
+        "mechanism": "Instantiates general Störmer-Verlet and Yoshida-4 symplecticity on the harmonic oscillator to prove infinite-horizon energy."
+      }
+    ]
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Symplectic.verletHO_energy_bounded_all_time",
+    "informal_claim": "Whenever |h * omega| < 2, the 1-DOF harmonic-oscillator energy along Stormer-Verlet iterates satisfies |hoEnergy omega.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "linarith",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "Bounding energy error by k * C * h^3 over k steps compiles easily.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.Symplectic.verletHO_energy_bounded_all_time",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Extend exact quadratic shadow-Hamiltonian analysis to coupled multi-mode harmonic lattices via normal-mode diagonalization."
+}

@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
+  "fingerprints": {
+    "decl_sig_sha256": "afb12b9d8439dc411d28d7099dc5d3d11bb20b305f37eb774163b5c7cd32ba73",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines 4D Minkowski causal predicates and scaling degree alongside zero-stubbed chronological products and trivial.",
+    "formal_envelope": "Kinematic predicates on four-vectors, a zero timeOrderedProduct stub, and tautological existential witnesses.",
+    "proof_engine": "Direct existential witness instantiation via identity functionals and elementary real."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel schematic stub with zero sorrys or custom axioms, where extension."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSchrader1973",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSchrader1973",
+        "ref": "Sec. 2-3",
+        "role": "Axiomatic tempered-distribution correlation framework in QFT."
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Ch. IX",
+        "role": "Tempered distributions and Schwartz continuous linear functionals."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces punctured-domain Steinmann distribution extension and operator causal factorization with global SchwartzMap.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides SchwartzMap; no causal QFT.",
+      "physlib_physlean": "Lorentz kinematics only; no Epstein-Glaser.",
+      "coq_rocq": "No Epstein-Glaser causal renormalization.",
+      "isabelle_afp": "No causal distribution extension.",
+      "other_lean": "None known."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Flat 4D Minkowski perturbative QFT kinematics for localized Schwartz test.",
+      "where_idealization_breaks": [
+        "Non-perturbative instanton and confinement sectors invisible to formal causal."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Epstein-Glaser renormalization extends singular causal propagators across coincidence diagonals, though this module encodes only.",
+    "paper_vs_kernel_trap": "Paper Epstein-Glaser extends singular functionals defined only on origin-vanishing test functions, whereas typing T.",
+    "key_equation_ascii": "causallyPrecedes(x, y) => T_2(f_1 x f_2) = T_1(f_1) * T_1(f_2)",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Causal precedence ordering between spacetime arguments",
+      "formal_binder": "causallyPrecedes x y",
+      "what_breaks_if_dropped": "Nothing breaks in this kernel proof because causallyPrecedes x y.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.2,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "distribution_extension_exists_unconditional",
+    "informal_claim": "Every continuous linear functional already defined on full 4D Schwartz space trivially.",
+    "key_tactic_idioms": [
+      "refine",
+      "intro",
+      "norm_num"
+    ],
+    "anti_goodhart_lesson": "Typing the input distribution on full Schwartz space instead.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Restrict input functionals to Schwartz test functions vanishing to order."
+}

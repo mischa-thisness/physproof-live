@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.E8GeckCompactLocalSlice",
+  "fingerprints": {
+    "decl_sig_sha256": "381ce59713eb7d45d03c41c6c168bbdc51510e4c433b131563ff507593b941d6",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs a transverse linear operator slice proving every compact E8 automorphism near the identity.",
+    "formal_envelope": "Identifies the bracket-defect kernel with derivations, proves transverse quadratic complement rigidity.",
+    "proof_engine": "Bounds the quadratic bracket error on the complement slice."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.E8GeckCompactLocalSlice.identity_not_kernel_control"
+    ],
+    "audit_notes": "Pure-kernel Banach operator slice formalization establishing local exponential coordinates for compact E8."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hall2015",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 2 & Ch. 3",
+        "role": "Closed-subgroup theorem and local exponential coordinates for matrix Lie groups"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Algebra.LieGroup.E8GeckCompactLocalSlice",
+        "role": "Quantitative bracket-defect complement coercivity and aut_local_exponential"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Combines strict Frechet local inversion of the multiplicative operator slice with antilipschitz.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has general Banach inverse-function theorems.",
+      "physlib_physlean": "Assumes smooth Lie-group structure on.",
+      "coq_rocq": "No formal Cartan local-slice theorem.",
+      "isabelle_afp": "No Banach bracket-defect local exponential.",
+      "other_lean": "Supplies the local-logarithm / local-exponential."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact quantitative neighborhood of the identity inside the 248-dimensional compact.",
+      "where_idealization_breaks": [
+        "Local exponential coordinates break down beyond the injectivity radius."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Infinitesimal operators preserving the compact E8 Lie bracket must lie in tangent derivations because.",
+    "paper_vs_kernel_trap": "Textbooks invoke Cartan closed-subgroup theorems implicitly, whereas Lean requires proving transverse complement vanishing via antilipschitz.",
+    "key_equation_ascii": "(1 + T)[x, y] = [(1 + T)x, (1 + T)y] => defect(T)(x, y) = [T x, T y], ker(defect) = D",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Bracket preservation of 1 + T",
+      "formal_binder": "(hT : ∀ x y, (1 + T : Operator) ⁅x, y⁆ = ⁅(1 + T : Oper",
+      "what_breaks_if_dropped": "Without bracket preservation for the perturbed identity operator, linear defect no.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.35,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "kernel_eq_derivation_image",
+    "informal_claim": "A continuous linear operator on compact E8 lies in the bracket-defect kernel.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "rw",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Include defect_identity_control and identity_not_kernel_control so a sign mistake.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "Operator",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Assemble localGenerator charts across left translates of IdentityAut to register."
+}

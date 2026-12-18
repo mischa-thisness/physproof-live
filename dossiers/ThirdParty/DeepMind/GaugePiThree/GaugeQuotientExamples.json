@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.GaugePiThree.GaugeQuotientExamples",
+  "fingerprints": {
+    "decl_sig_sha256": "a6bc222dd47e71d74a5fc325afc2054e0e8cab09d7050380c2944c68cef05a9b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2025",
+      "commit": "dbf4993261a477ad5c76c1189d1617b5ef27e5e4",
+      "source_path": "arXiv:2502.16151 (Borsboom & Posthuma) (see PhysProof/ThirdParty/DeepMind/GaugePiThree/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Proves the physical gauge quotient splits into third-homotopy winding sectors times global group rotations.",
+    "formal_envelope": "Requires a finite-dimensional, boundaryless, path-connected smooth Lie group acting on the compactified.",
+    "proof_engine": "Proves commutators with constants lie in the exponential subgroup, then."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Vendored Apache-2.0 DeepMind formal-papers module with zero sorrys and zero custom physical."
+  },
+  "literature": {
+    "bib_keys": [
+      "YangMills1954",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "YangMills1954",
+        "ref": "Phys. Rev. 96, 191 (1954)",
+        "role": "Introduced SU(2) isotopic-spin non-Abelian gauge symmetry."
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "GaugePiThree.GaugeQuotientExamples (arXiv:2502.16151, S",
+        "role": "Formalizes the direct-product physical gauge quotient and concrete U(1) and SU(2) instantiations."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Makes path-connectedness and boundarylessness explicit so constant commutators are nullhomotopic, and constructs.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Combines Mathlib HomotopyGroup and unit.",
+      "physlib_physlean": "PhysLean defines SU(2) algebraically without.",
+      "coq_rocq": "No formalization of pi_3(SU(2)) physical.",
+      "isabelle_afp": "Isabelle AFP lacks third homotopy.",
+      "other_lean": "Culminating theorem of the DeepMind."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Classical smooth boundary-constant gauge transformation groups on compactified 3D Euclidean.",
+      "where_idealization_breaks": [
+        "Disconnected gauge groups with discrete parity or charge-conjugation components."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Gauge transformations approaching a constant at spatial infinity carry two physical labels: rigid global.",
+    "paper_vs_kernel_trap": "Papers assert direct-product splitting and SU(2) winding informally, whereas Lean requires proving constant commutators vanish.",
+    "key_equation_ascii": "G^I / G^infty_0 ~=* pi_3(G, 1) x G;  U(1) -> S^1,  SU(2) -> Z x SU(2)",
+    "glossary_anchors": [
+      "quot-sound",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Path-connectedness of gauge Lie group",
+      "formal_binder": "[PathConnectedSpace G]",
+      "what_breaks_if_dropped": "Without path-connectedness, constants in other components lack paths from the identity.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.2,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "boundaryConstantModExpEquivPiThreeProd",
+    "informal_claim": "For a finite-dimensional, boundaryless, path-connected smooth Lie group, the boundary-constant quotient modulo.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "ext",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Instantiating the abstract quotient equivalence concretely for both U(1).",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend concrete third-homotopy gauge quotient instantiations from SU(2) to SU(3)."
+}

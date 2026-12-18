@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.DirichletBox",
+  "fingerprints": {
+    "decl_sig_sha256": "f524c4883e44e3da3b3735ba3a4337a0298faa1dfc2fe4d6d4cac98e77169446",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Derives wavenumber quantization and the pi over L frequency floor from the one-dimensional harmonic ODE.",
+    "formal_envelope": "Covers globally C2 real harmonic ODE solutions on R vanishing at 0 and positive.",
+    "proof_engine": "Applies zero-derivative constancy to classify ODE solutions against sine modes and constructs."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel ODE derivation certified by AssertPureKernel with zero custom axioms or sorrys and explicit."
+  },
+  "literature": {
+    "bib_keys": [
+      "GlimmJaffe1987",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "Finite-volume Dirichlet Laplacian eigenmodes",
+        "role": "Box-confinement discrete spectrum and pi/L infrared wavenumber floor"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Physics.Quantum.DirichletBox",
+        "role": "Continuum ODE derivation of Dirichlet wavenumber quantization and sinMode saturation"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Imposes ContDiff R 2 regularity and the harmonic ODE globally on R alongside positive.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Supplies HasDerivAt, ContDiff, and Real.sin.",
+      "physlib_physlean": "Often indexes discrete Fourier modes.",
+      "coq_rocq": "Coquelicot covers 1D calculus without.",
+      "isabelle_afp": "ODE libraries exist; this self-contained.",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One-dimensional twice continuously differentiable real standing-wave eigenmodes between ideal nodal walls.",
+      "where_idealization_breaks": [
+        "Real metallic cavity walls have finite plasma frequency and skin depth."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pinning a standing wave to zero at walls separated by L forbids arbitrarily long wavelengths.",
+    "paper_vs_kernel_trap": "Many formalizations bake quantized wavenumbers n*pi/L directly into a discrete mode-sum definition, rendering the frequency floor tautological.",
+    "key_equation_ascii": "f''(x) = -k^2 * f(x), f(0) = f(L) = 0, f != 0 on [0,L]  ==>  pi / L <= |k|",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nontrivial eigenfunction amplitude inside [0, L]",
+      "formal_binder": "(hne : ∃ x ∈ Set.Icc 0 L, f x ≠ 0)",
+      "what_breaks_if_dropped": "Without a nonzero witness, the zero function satisfies the ODE and boundary conditions.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.25,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.dirichlet_mode_wavenumber_ge",
+    "informal_claim": "Every box-nontrivial globally C2 harmonic solution vanishing at 0 and positive L has absolute.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Derives quantization k*L = n*pi from the continuum differential equation and exhibits.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove L2 orthogonality and completeness of the sinMode family on [0, L]."
+}

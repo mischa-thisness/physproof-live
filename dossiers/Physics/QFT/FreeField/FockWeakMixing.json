@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FockWeakMixing",
+  "fingerprints": {
+    "decl_sig_sha256": "e79dec6a64211e78afd1442d4f920c216f62d7769bed89ba896bffd2d1a520d6",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves vacuum uniqueness up to scalar multiples on completed Bose Fock space from weakly.",
+    "formal_envelope": "Requires a NeBot filter, span-dense test set, one-particle linear isometries with vanishing.",
+    "proof_engine": "Lifts one-particle matrix-coefficient decay across pure Fock sectors via uniform."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.FockWeakMixing.identity_not_mixing_control",
+      "PhysProof.FockWeakMixing.one_particle_not_vacuum_control",
+      "PhysProof.FockWeakMixing.vacuum_coefficient_not_zero_limit_control"
+    ],
+    "audit_notes": "Pure kernel proof with zero sorrys or custom axioms, establishing abstract filter."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Haag1996"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Ch. X",
+        "role": "Second-quantized Fock operators and dense-subspace weak convergence"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. II.2",
+        "role": "Vacuum uniqueness from weakly mixing one-particle translations"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces concrete translation groups with an abstract NeBot filter and checks weak.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has InnerProductSpace and Filter.Tendsto; lacks.",
+      "physlib_physlean": "Covers perturbation kinematics, not Fock.",
+      "coq_rocq": "None known.",
+      "isabelle_afp": "None known.",
+      "other_lean": "None known."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Symmetric Bose Fock space kinematics under isometric one-particle symmetries",
+      "where_idealization_breaks": [
+        "Degenerate superselection sectors with multiple vacua"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "When asymptotic symmetry shifts disperse every single-particle wavepacket to zero overlap, no nonzero multiparticle.",
+    "paper_vs_kernel_trap": "Closing from finite-particle spans to completed Fock vectors requires uniform isometric norm bounds, adjoint-annihilation induction.",
+    "key_equation_ascii": "(<f, T(a) g> -> 0 on span-dense S and U(a) psi = psi) ==> exists c, psi = c * Omega",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "One-particle weak mixing on spanning modes",
+      "formal_binder": "(hmix : ∀ f ∈ S, ∀ g ∈ S, Tendsto (fun a => inner ℂ f (",
+      "what_breaks_if_dropped": "Without one-particle weak mixing, the identity operator fixes normalized one-particle Fock.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.FockWeakMixing.mixing_needed_control",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.FockWeakMixing"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FockWeakMixing.eq_smul_vacuum_of_weakMixing_covariance",
+    "informal_claim": "Any completed Bose Fock vector fixed by a vacuum-preserving, weakly mixing Segal-covariant.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Pairing uniqueness with mixing_needed_control prevents vacuous satisfaction via trivial filters.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend weak-mixing vacuum uniqueness to fermionic antisymmetric CAR Fock spaces."
+}

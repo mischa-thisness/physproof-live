@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Foundations.Computability.CounterUniversality.MacroMachine",
+  "fingerprints": {
+    "decl_sig_sha256": "ada66de93d42e36c7672064faf473bb1831b54fd0c9099d75c2bc684423c2919",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/NumberTheory/SingleFold/MacroMachine.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Compiles base-5 multiply-add and radix-2/5 division macro machines into primitive counter machines and equates partial-evaluation termination.",
+    "formal_envelope": "Compiler from Macro.Instr to Counter.Machine over Reg J = J ⊕ Bool (one scratch.",
+    "proof_engine": "Simulation invariants across multi-step grow, copy, quotient, and restore phases using simp."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 upstream-ported compiler layer with zero sorrys or custom axioms; pure discrete register arithmetic."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bausch2020SpectralGap1D",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bausch2020SpectralGap1D",
+        "ref": "Sec. II",
+        "role": "Arithmetic macro primitives for universal counter-machine encodings"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CounterUniversality.MacroMachine",
+        "role": "Verified compilation of muladd and div macros to primitive counters"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires DecidableEq J for Function.update in macro simulation, and also DecidableEq Q in halts_iff_exists.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Computability.Partrec",
+      "physlib_physlean": "none",
+      "coq_rocq": "Undecidability Minsky compiler",
+      "isabelle_afp": "Minsky_Machines",
+      "other_lean": "TauCeti CounterUniversality"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact unbounded natural-number division and multiply-add compilation.",
+      "where_idealization_breaks": [
+        "Exponential unary-loop runtime per macro arithmetic step"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Compiles base-5 multiply-add, radix-2 or radix-5 division, and non-destructive zero tests into unit counter increments.",
+    "paper_vs_kernel_trap": "Textbooks assert that counter machines simulate multiplication and division by a constant using scratch counters.",
+    "key_equation_ascii": "(eval step c).Dom <-> Halts M d",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "omega",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Decidable register equality",
+      "formal_binder": "[DecidableEq J]",
+      "what_breaks_if_dropped": "Macro register updates cannot compute whether unmodified counters retain prior values during next.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.9,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.CounterUniversality.Counter.eval_dom_iff_halts",
+    "informal_claim": "Partial-step evaluation terminates on an initial counter configuration if and only if the counter.",
+    "key_tactic_idioms": [
+      "simp",
+      "cases",
+      "omega"
+    ],
+    "anti_goodhart_lesson": "Prove bidirectional halting equivalence so a compiled machine cannot trivially halt early.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Bound the unary step overhead of compileInstr in terms of register bit-length."
+}

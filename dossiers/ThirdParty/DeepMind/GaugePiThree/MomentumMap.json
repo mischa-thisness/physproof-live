@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.GaugePiThree.MomentumMap",
+  "fingerprints": {
+    "decl_sig_sha256": "aa4d2fd23c0eeee15ed930c0e8e2b2b6721e3f747a72920a16427dd0e76e2c76",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2025",
+      "commit": "dbf4993261a477ad5c76c1189d1617b5ef27e5e4",
+      "source_path": "arXiv:2502.16151 (Borsboom & Posthuma) (see PhysProof/ThirdParty/DeepMind/GaugePiThree/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Formalizes symplectic momentum maps with a non-trivial U(1) witness alongside Ad-invariant Lie.",
+    "formal_envelope": "Covers smooth finite-dimensional symplectic group actions and smooth Lie-valued differential.",
+    "proof_engine": "Connects paper moment-map axioms to TauCeti equivariant moment."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Vendored Apache-2.0 DeepMind formal-papers module with zero sorrys and zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "YangMills1954",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "YangMills1954",
+        "ref": "Phys. Rev. 96, 191 (1954)",
+        "role": "Introduced gauge-covariant derivatives of Lie-algebra-valued field tensors."
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "GaugePiThree.MomentumMap (arXiv:2502.16151, Sec. 2.2 & ",
+        "role": "Formalizes IsPaperMomentMap, U(1) witness, Ad-invariant pairings, and covariant Stokes identity."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Verifies the paper moment map on Circle rotations while formulating.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Extends Mathlib Circle.exp andmanifold calculus.",
+      "physlib_physlean": "PhysLean does not formalize manifold.",
+      "coq_rocq": "No manifold symplectic moment-map and.",
+      "isabelle_afp": "Isabelle AFP lacks smooth Lie-group.",
+      "other_lean": "Formalizes Section 2 and Section."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Smooth finite-dimensional symplectic Lie-group actions and smooth Lie-valued.",
+      "where_idealization_breaks": [
+        "Singular point-charge electric fields where Stokes integration."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Symplectic momentum maps translate continuous symmetries into conserved phase-space generators, like oscillator Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Formalizing infinite-dimensional Fréchet manifolds of smooth gauge fields lacks Banach chart instances, requiring Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "mu_{U(1)}(z)(1) = -||z||^2 / 2;  int_B <E, D_A xi> = -int_B <D_A E, xi> + int_dB <E, ",
+    "glossary_anchors": [
+      "blind-lean-audit",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Adjoint invariance of Lie-fiber bilinear pairing",
+      "formal_binder": "IsAdInvariantPairing IG G κ",
+      "what_breaks_if_dropped": "Without Ad-invariance, associative Lie-bracket invariance of kappa fails, preventing.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.15,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "circle_complex_momentMap_nontrivial",
+    "informal_claim": "The equivariant momentum map for Circle phase rotations.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "have",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Proving circle_complex_momentMap_nontrivial guarantees the paper moment-map definition admits.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend finite-dimensional equivariant moment-map non-vacuity witnesses from U(1)."
+}

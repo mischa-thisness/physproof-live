@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Analysis.OrthogonalizingSpectralEvolution",
+  "fingerprints": {
+    "decl_sig_sha256": "2005783272a0c333e8849f72802f662b83839393e2b2f62449ffb9b2311aea39",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves strongly continuous unitary phase evolution on L2(mu), two-level saturation witnesses, and the pure-kernel.",
+    "formal_envelope": "Proves all L2(mu) phase group laws, two-level witnesses, and margolus_levitin_action_lower_bound_axiom as pure-kernel.",
+    "proof_engine": "Multiplicative phase rotation on L2(mu) gives strong continuity; two-point measures."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.OrthogonalizingSpectralEvolution.not_witness_zero_time"
+    ],
+    "audit_notes": "CC0-1.0 pure-kernel module with zero sorrys and zero custom axioms, where margolus_levitin_action_lower_bound_axiom."
+  },
+  "literature": {
+    "bib_keys": [
+      "MargolusLevitin1998",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "MargolusLevitin1998",
+        "ref": "Physica D 120 (1998) 188–195",
+        "role": "Quantum speed limit tau >= pi * hbar / (2 * E)"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "OrthogonalizingSpectralEvolution",
+        "role": "L2(mu) phase group, two-level witness, and OrthogonalizingEvolution interface"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces discrete eigenstate sums with arbitrary Borel probability measures supported almost everywhere.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib lacks spectral-measure quantum speed.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "Absent in Rocq.",
+      "isabelle_afp": "Absent in Isabelle AFP.",
+      "other_lean": "Links continuous-measure L2 phase evolution."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Closed unitary evolution from Borel probability measures on [0, infinity).",
+      "where_idealization_breaks": [
+        "Spectra unbounded below permit arbitrarily fast orthogonalization at fixed."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In a state-induced spectral energy measure mu, the initial wavefunction is constant one Formalized.",
+    "paper_vs_kernel_trap": "Dynamics act directly on L2(mu) equivalence classes for given spectral measures rather than deriving spectral.",
+    "key_equation_ascii": "amplitude(mu, hbar, tau) = integral exp(-i * eps * tau / hbar) dmu(eps) = 0  ==>  E *",
+    "glossary_anchors": [
+      "custom-axiom",
+      "assert-pure-kernel",
+      "headline-scope-ledger"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonzero elapsed evolution time",
+      "formal_binder": "(τ : ℝ)",
+      "what_breaks_if_dropped": "At tau = 0 every phase equals one, so the probability.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.OrthogonalizingSpectralEvolution.not_witness_zero_time",
+      "witness_module": "PhysProof.Analysis.OrthogonalizingSpectralEvolution"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.3,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.OrthogonalizingSpectralEvolution.evolution_stronglyContinuous",
+    "informal_claim": "For any measure mu on R, real constant hbar, and vector f.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "exact",
+      "norm_num"
+    ],
+    "anti_goodhart_lesson": "Strong continuity on L2(mu) cannot assume bounded energy support.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Discharge margolus_levitin_action_lower_bound_axiom via Stone theorem and spectral projection measures."
+}

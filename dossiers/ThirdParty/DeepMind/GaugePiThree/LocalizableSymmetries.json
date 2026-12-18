@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.GaugePiThree.LocalizableSymmetries",
+  "fingerprints": {
+    "decl_sig_sha256": "1c6c78371522722fecb117fbc0782faa9c8b2af2e5360803f18f5a78cb49a20a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2025",
+      "commit": "dbf4993261a477ad5c76c1189d1617b5ef27e5e4",
+      "source_path": "arXiv:2502.16151 (Borsboom & Posthuma) (see PhysProof/ThirdParty/DeepMind/GaugePiThree/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Proves infinitesimal localizable gauge symmetries coincide with boundary-vanishing generators, establishing Lie-algebra and group boundary.",
+    "formal_envelope": "Holds for smooth gauge algebras and groups on the closed Euclidean 3-ball.",
+    "proof_engine": "Uses smooth cutoff separation on disjoint closures, north-pole boundary evaluation."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Vendored Apache-2.0 DeepMind formal-papers module with zero sorrys and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "YangMills1954",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "YangMills1954",
+        "ref": "Phys. Rev. 96, 191 (1954)",
+        "role": "Motivated promotes of rigid global isotopic symmetries to spatially localized gauge transformations."
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "GaugePiThree.LocalizableSymmetries (arXiv:2502.16151, S",
+        "role": "Proves localizableLieIdeal = boundaryZeroLieIdeal and constructs boundary Lie/group quotients and G^infty_0."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formalizes spatial localizability via explicit disjoint-closure Urysohn smooth cutoffs on CompactSpace3.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Uses Mathlib LieIdeal, LieSubalgebra quotients.",
+      "physlib_physlean": "Absent from PhysLean, which treats.",
+      "coq_rocq": "No formalization of localizable Lie-algebra.",
+      "isabelle_afp": "Isabelle AFP does not formalize.",
+      "other_lean": "Formalizes Section 4.3 lines 513-544."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Smooth Lie-algebra gauge generators and boundary-constant gauge subgroups.",
+      "where_idealization_breaks": [
+        "Real-analytic or holomorphic gauge restrictions where smooth bump-function spatial."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A boundary-vanishing infinitesimal gauge symmetry is localizable because its action on separated spatial regions.",
+    "paper_vs_kernel_trap": "Physics papers invoke smooth cutoff functions informally to equate localizable symmetries with boundary-vanishing generators.",
+    "key_equation_ascii": "IsLocalizable(xi) <-> xi|_{dB^3} = 0;  g^I / g_0 ~= Lie(G);  G^I / G^infty ~=* G",
+    "glossary_anchors": [
+      "lean4",
+      "quot-sound"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Disjoint closures of localized spatial regions",
+      "formal_binder": "Disjoint (closure U) (closure V)",
+      "what_breaks_if_dropped": "Touching open regions with overlapping closures admit no smooth cutoff function.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.2,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "boundaryConstantQuotientLieEquiv",
+    "informal_claim": "Evaluating boundary-constant gauge generators at the north pole induces a Lie-algebra isomorphism.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "exact",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Defining IsLocalizable by disjoint-closure spatial cutoff interpolation and proving equality.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend disjoint-closure Lie-algebra localizability from the closed 3-ball to general."
+}

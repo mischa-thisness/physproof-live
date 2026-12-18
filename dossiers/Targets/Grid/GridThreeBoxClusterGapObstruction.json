@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Targets.Grid.GridThreeBoxClusterGapObstruction",
+  "fingerprints": {
+    "decl_sig_sha256": "ff7ae12653fffdecea338d86831c97a7bfba0c9c5cd12c6fc11d7ee9afc9ba2f",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves the 9-qubit 3x3 three-box cluster state cannot be the unique ground state or have.",
+    "formal_envelope": "Constructs a unit orthogonal partner matching all <=2-site operator expectations on the 9-qubit 3x3.",
+    "proof_engine": "Off-diagonal basis cross-term cancellation combined with variational ground-state uniqueness contradiction."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.GridAreaLaw.threeBoxCluster_not_uniqueGround"
+    ],
+    "audit_notes": "Pure-kernel CC0-1.0 9-qubit 3x3 finite-grid proof (perm_sorry=False, 0 custom axioms, E0 finite variational matrix."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hastings2007",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hastings2007",
+        "ref": "Sec. 1",
+        "role": "Gapped local lattice Hamiltonians and ground-state entanglement motivation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Targets.Grid.GridThreeBoxClusterGapObstruction",
+        "role": "Direct Lean 4 proof of the 3x3 cluster 2-local spectral-gap obstruction"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves <=2-site expectation degeneracy for arbitrary complex 9-qubit operators and refutes UniqueGround and Delta.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Hermitian inner-product algebra; grid.",
+      "physlib_physlean": "No lattice spin-Hamiltonian spectral gap.",
+      "coq_rocq": "None for 2D grid Hamiltonian.",
+      "isabelle_afp": "None for local Hamiltonian spectral-gap.",
+      "other_lean": "Standalone finite-grid spectral gap obstruction."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite-dimensional Hermitian Rayleigh-quotient and eigenvalue algebra for 2-local Hamiltonians.",
+      "where_idealization_breaks": [
+        "Three-body and four-body plaquette parent Hamiltonians"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Flipping the relative sign between the FG=00 and FG=11 branches produces an orthogonal unit state.",
+    "paper_vs_kernel_trap": "Paper arguments jump from equal 2-local expectations to ground-state degeneracy, whereas Lean explicitly cancels nonvanishing {F,G} cross-entries.",
+    "key_equation_ascii": "|S| <= 2 and SupportedOn(T, S) => <cluster, T cluster> = <partner, T partner> => gap ",
+    "glossary_anchors": [
+      "lean4",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "At-most-two-site operator support bound",
+      "formal_binder": "(hS : S.card ≤ 2)",
+      "what_breaks_if_dropped": "Allowing 3-site supports (card <= 3 on FGH and GHK) distinguishes the branch.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.2,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "threeBoxCluster_not_uniqueGround",
+    "informal_claim": "No Hermitian onsite-and-nearest-neighbor 3x3 grid Hamiltonian (IsGridHamiltonian) admits threeBoxClusterState as a unique ground state.",
+    "key_tactic_idioms": [
+      "decide for finite config",
+      "have and rw cancelling 8"
+    ],
+    "anti_goodhart_lesson": "Quantify over every onsite and nearest-neighbor grid Hamiltonian IsGridHamiltonian rather than testing.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend the nearest-neighbor obstruction to arbitrary finite sums of non-adjacent two-body operators."
+}

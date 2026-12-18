@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.HKClustering.FredenhagenFreeNet",
+  "fingerprints": {
+    "decl_sig_sha256": "9ef69037afdff5f262190751c65b4f197f321ec3ee6e2096a0da0f604bb22a46",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Instantiates Fredenhagen's exponential cluster theorem on the constructed massive free scalar local algebra net over Bose.",
+    "formal_envelope": "Proves the energy-PVM vacuum gap 2*pi*m, time-collar commutativity from causal complements, and non-vacuous exponential.",
+    "proof_engine": "Identifies energy PVM exponentials with Poincare time translations and constructs explicit separated."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel (0 custom axioms, perm_sorry=False, scope=none)."
+  },
+  "literature": {
+    "bib_keys": [
+      "BisognanoWichmann1975",
+      "HastingsKoma2006"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BisognanoWichmann1975",
+        "ref": "Sec. II",
+        "role": "Hermitian free scalar field local operator algebras and Poincare action"
+      },
+      "direct_formalized_source": {
+        "bib_key": "HastingsKoma2006",
+        "ref": "Thm. 2.1",
+        "role": "Exponential clustering from gapped energy PVM and local commutators"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Instantiates abstract Borel-PVM gapped-vacuum hypotheses on constructed Weyl/bounded region algebras with explicit box geometry.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Fock and Minkowski geometry absent.",
+      "physlib_physlean": "Lorentz kinematics only; no Fock.",
+      "coq_rocq": "Absent",
+      "isabelle_afp": "Absent",
+      "other_lean": "Absent"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Massive free scalar net on 4D Minkowski space with positive mass m.",
+      "where_idealization_breaks": [
+        "Lightcone-touching regions with zero time-collar margin r = 0"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Two bounded spacetime measurement boxes shifted apart beyond their lightcone diameter retain local commutativity.",
+    "paper_vs_kernel_trap": "Informal AQFT proofs assume non-empty spacelike-separated local algebras exist automatically; the kernel constructs explicit finite boxes.",
+    "key_equation_ascii": "|t| < R - 9/2 => timeShift(t, box + far(R)) subset causalComplement(box)",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "causal-firewall"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Sufficient spatial box separation",
+      "formal_binder": "(hR : 9 / 2 < R)",
+      "what_breaks_if_dropped": "For smaller spatial shifts R <= 9/2, time-shifted unit boxes intersect causal lightcones.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.15,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FredenhagenFreeNet.free_net_fredenhagen",
+    "informal_claim": "Bounded observables in Minkowski regions separated by a width-r time collar exhibit vacuum covariance.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Construct concrete translated spacetime boxes at distance R > 9/2 to prove.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Couple the distant-box collar geometry to Lorentz-boosted wedge subregions for modular Bisognano-Wichmann."
+}

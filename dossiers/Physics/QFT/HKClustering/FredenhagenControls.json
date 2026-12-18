@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.QFT.HKClustering.FredenhagenControls",
+  "fingerprints": {
+    "decl_sig_sha256": "ae970aa33af96e9278783a427c30a6edd23c20eca52cd84831a2da86a8426f41",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs two-level quantum control models proving collar commutativity and vacuum nondegeneracy.",
+    "formal_envelope": "Finite two-dimensional complex Hilbert-space counterexample and control suite with discrete.",
+    "proof_engine": "Evaluates explicit two-point Dirac spectral measures, self-adjoint state-flip."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.FredenhagenControls.not_gappedVacuum_mass_two",
+      "PhysProof.FredenhagenControls.not_gappedVacuum_wrong_vector"
+    ],
+    "audit_notes": "Finite two-dimensional C^2 control and counterexample suite auditing premise necessity."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "HastingsKoma2006"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Ch. VII, Finite-rank spectral projections",
+        "role": "Dirac point-spectrum PVM construction for discrete two-level Hamiltonians"
+      },
+      "direct_formalized_source": {
+        "bib_key": "HastingsKoma2006",
+        "ref": "Sec. 2, Vacuum uniqueness and commutator premises",
+        "role": "Source hypotheses audited here for strict necessity via two-level countermodels"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Adds verified qubit counterexamples proving CommutesOnCollar and vacuum nondegeneracy.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses two-point Dirac Borel measures.",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact two-level (C^2, energies 0 and 1).",
+      "where_idealization_breaks": [
+        "Finite-dimensional systems cannot simultaneously satisfy CommutesOnCollar."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A two-level qubit state-flip operator carries unit connected vacuum covariance, violating exponential Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Abstract theorems can hide redundant or vacuous premises, so these qubit witnesses certify Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "GappedVacuum(pvm, 1, vac) & ~CommutesOnCollar(flip) & (cov = 1 > exp(-tau))",
+    "glossary_anchors": [
+      "gate0-anti-goodhart",
+      "blind-lean-audit"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Collar commutativity CommutesOnCollar on (-tau, tau)",
+      "formal_binder": "(hcomm : CommutesOnCollar pvm τ flip flip)",
+      "what_breaks_if_dropped": "Without CommutesOnCollar, the gapped two-level flip operator attains unit.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.FredenhagenControls.commutation_load_bearing",
+      "witness_module": "PhysProof.Physics.QFT.HKClustering.FredenhagenControls"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.3,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FredenhagenControls.commutation_load_bearing",
+    "informal_claim": "On the gapped two-level PVM with unit gap, the flip.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Every flagship theorem needs kernel countermodels certifying.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add a gapless continuous-spectrum counterexample on L^2(0,1) demonstrating."
+}

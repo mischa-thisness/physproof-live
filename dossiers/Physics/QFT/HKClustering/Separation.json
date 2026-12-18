@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.QFT.HKClustering.Separation",
+  "fingerprints": {
+    "decl_sig_sha256": "af54bb3876bbfc7650d604508cf0a8151dd8e38f3a2acd6ee3bc8d0f550c94e3",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves full logical independence between global commutation clustering and the local-region HKTheory.hasMassGap.",
+    "formal_envelope": "Constructs scalarHK satisfying hasMassGap without commutation clustering and causally completed.",
+    "proof_engine": "Exploits scalar local embeddings inside a two-point global."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Commutation.complete_not_imp_clustering"
+    ],
+    "audit_notes": "Pure kernel (0 custom axioms, perm_sorry=False, scope=none)."
+  },
+  "literature": {
+    "bib_keys": [
+      "BrunettiFredenhagenVerch2003",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BrunettiFredenhagenVerch2003",
+        "ref": "Sec. 2",
+        "role": "Local algebra nets, embeddings, and causal-complement completion geometry"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "HKClustering",
+        "role": "Bidirectional independence audit of formal AQFT clustering predicates"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Demonstrates that without quasilocal global generation and bounded-diamond region restrictions.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Absent",
+      "physlib_physlean": "Absent",
+      "coq_rocq": "Absent",
+      "isabelle_afp": "Absent",
+      "other_lean": "Absent"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Metatheory of arbitrary Lean HKTheory records prior.",
+      "where_idealization_breaks": [
+        "Concrete quasilocal Wightman realizations where scalarHK pathologies."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Trivial scalar subregions inside a fluctuating two-point global algebra satisfy local decay.",
+    "paper_vs_kernel_trap": "Region-indexed truncated decay and global collar-commutator clustering appear interchangeable informally, yet neither implies.",
+    "key_equation_ascii": "~(forall hk, hk.hasMassGap(D) -> HasCommClust(hk, D)) /\\ ~(forall hk, HasCommClust(hk",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "gate0-anti-goodhart",
+      "probe-degenerate"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Quasilocal generation of global algebra by local embedd",
+      "formal_binder": "hk.hasMassGap Δ → HasCommutationClustering hk Δ",
+      "what_breaks_if_dropped": "Without quasilocal density, scalarHK embeds only constants locally.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Commutation.hasMassGap_not_imp_clustering",
+      "witness_module": "PhysProof.Physics.QFT.HKClustering.Separation"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.3,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Commutation.clustering_hasMassGap_independent",
+    "informal_claim": "For every positive rate Delta, general HKTheory records exist satisfying.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "refine",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Construct bidirectional separating countermodels whenever two formal definitions.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Characterize the exact quasilocality plus bounded-region regularity条件."
+}

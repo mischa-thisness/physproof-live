@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonPositiveKernel",
+  "fingerprints": {
+    "decl_sig_sha256": "6268bace4fc1986d5deeefe56559df84924319289a69fbd85b056c9def858368",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves product-measure integral positivity for exponential finite-feature dot-product kernels and finite sums of GaugeGroup.",
+    "formal_envelope": "Holds on IsFiniteMeasure product spaces for nonnegative coupling t, bounded measurable test.",
+    "proof_engine": "Expands the exponential in power series and factors feature powers."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified pure-kernel across all declarations via assert_pure_kernel with zero sorrys, zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "Balaban1984"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Thm. 2.1",
+        "role": "Osterwalder-Seiler reflection positivity via exponential expansion of crossing-plaquette traces"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2, Eq. (2.6)-(2.9)",
+        "role": "Power-series positivity of exp(beta * Re Tr(U V^*)) across the reflection plane"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Abstracts lattice Haar integrals to arbitrary IsFiniteMeasure spaces while factoring GaugeGroup N.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has exponential series and Fubini.",
+      "physlib_physlean": "Covers kinematic gauge structures without.",
+      "coq_rocq": "No formalized lattice gauge reflection-positivity.",
+      "isabelle_afp": "No constructive lattice gauge Osterwalder-Seiler.",
+      "other_lean": "Core analytical engine powering WilsonEvenTorusReflection."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite measure spaces, bounded measurable observables, compact GaugeGroup N matrices.",
+      "where_idealization_breaks": [
+        "Antiferromagnetic coupling t < 0 breaks kernel positive-semidefiniteness."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models reflection positivity of Wilson plaquettes straddling a Euclidean reflection plane by proving exponential.",
+    "paper_vs_kernel_trap": "Papers freely swap exponential Taylor series with product integrals, whereas Lean proves dominated convergence using.",
+    "key_equation_ascii": "t >= 0 => int_{X x X} f(x) f(y) exp(t * sum_j Re Tr(A_j(x) A_j(y)^*)/N) d(mu x mu) >=",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonnegative ferromagnetic coupling t >= 0",
+      "formal_binder": "(ht : 0 ≤ t)",
+      "what_breaks_if_dropped": "For negative coupling t, odd Taylor terms flip sign and signFeature_integral_neg.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.WilsonPositiveKernel.signFeature_integral_neg",
+      "witness_module": "PhysProof.Physics.QFT.Constructive.WilsonPositiveKernel"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.25,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.WilsonPositiveKernel.integral_exp_sum_normalizedTrace_nonneg",
+    "informal_claim": "For nonnegative t on finite measure spaces, bounded measurable functions have nonnegative.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "apply",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Pair positivity proofs at t >= 0 with explicit antisymmetric.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend exponential trace kernel positivity to higher-representation character expansions."
+}

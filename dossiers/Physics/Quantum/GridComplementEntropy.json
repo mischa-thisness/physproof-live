@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.GridComplementEntropy",
+  "fingerprints": {
+    "decl_sig_sha256": "294640f05a10889d2965e072c921c85397cb6122bc9d0095220e39ab098772a9",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves pure-state bipartition symmetry on finite quantum grids, showing any region and its complement.",
+    "formal_envelope": "Defines doubleComplementConfiguration and proves joinConfigurations_compl, reducedMState_compl_eq_traceLeft, and vonNeumannEntropy_compl for unit vectors Ω.",
+    "proof_engine": "Identifies the complement marginal with the left partial trace."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel four-declaration structural lemma on State L q with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "LiebRuskai1973",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LiebRuskai1973",
+        "ref": "J. Math. Phys. 14, 1938, Sec. II",
+        "role": "Pure-state purification and complementary marginal entropy identities in quantum entropy inequalities."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Physics.Quantum.GridComplementEntropy",
+        "role": "Explicit double-complement configuration equivalence and complement entropy symmetry on State L q."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Specializes abstract bipartite pure-state marginal entropy equality to Finset-indexed lattice configurations.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Supplies Finset.compl involutivity without partial.",
+      "physlib_physlean": "No lattice partial-trace or complement-entropy.",
+      "coq_rocq": "Bipartite Schmidt symmetry exists on.",
+      "isabelle_afp": "Finite tensor trace lemmas lack.",
+      "other_lean": "Transports TauCeti pure bipartite trace."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact pure unit-norm vectors in finite-dimensional tensor-product lattice Hilbert spaces.",
+      "where_idealization_breaks": [
+        "Global decoherence or finite-temperature Gibbs mixing breaks equality between."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "When a finite lattice occupies a global pure state, uncertainty inside any region comes.",
+    "paper_vs_kernel_trap": "Physicists equate a subset with its double complement, whereas Lean subtypes require doubleComplementConfiguration to reindex.",
+    "key_equation_ascii": "||Omega|| = 1  ==>  S(Omega, A^c) = S(Omega, A)",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Pure unit-norm global grid vector",
+      "formal_binder": "(hΩ : ‖Ω‖ = 1)",
+      "what_breaks_if_dropped": "Without unit normalization on Ω, splitKet cannot form a valid pure.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.15,
+    "information_weight": 0.55,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "vonNeumannEntropy_compl",
+    "informal_claim": "For any normalized pure state on a finite qudit grid, any spatial.",
+    "key_tactic_idioms": [
+      "subtype double-complemen",
+      "gluing commutation via j",
+      "bipartite pure-state tra"
+    ],
+    "anti_goodhart_lesson": "Prove complement entropy equality from actual left-versus-right partial traces.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Combine complement entropy symmetry with tripartite purifications to derive Araki-Lieb."
+}

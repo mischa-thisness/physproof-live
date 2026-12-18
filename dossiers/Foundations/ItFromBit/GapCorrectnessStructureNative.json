@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessStructureNative",
+  "fingerprints": {
+    "decl_sig_sha256": "25466cbd0c71bb76813a711f8dea60f8410b6b3fa691909cdce3a011412e9ead",
+    "axiom_closure_sha256": "e0a36410ad57f635d75b9cfbcd090c0e79f82530ebec25d41bf2cd8116f39b29",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Decomposes gapDetectorBitmapAST into phases, proves agreeModInput input-buffer independence for no-input subprograms, and verifies 256-byte.",
+    "formal_envelope": "Stepwise BFState.agreeModInput preservation for BFProg.noInput programs, cell10AfterScan latching, and boolean run certificates.",
+    "proof_engine": "Combines decidable finite-range checks (all_positions_match, all_ones_match) with step-by-step preservation."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero sorrys (enforced by assert_no_sorry), zero custom axioms, and zero native_decide; uses."
+  },
+  "literature": {
+    "bib_keys": [
+      "Ringer2019",
+      "Bursuc2025"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Ringer2019",
+        "ref": "Sec. 5.2",
+        "role": "Separating slow ground-reduction shards from fast interactive proof scripts"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Bursuc2025",
+        "ref": "Sec. 2",
+        "role": "Finite-case canonical witness calibration paired with input-equivalence lemmas"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Establishes AST phase splits, single-bit tail position equivalence, and agreeModInput invariance.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Project-specific Brainfuck bitmap state-equivalence shard.",
+      "physlib_physlean": "No low-level interpreter verification modules.",
+      "coq_rocq": "Analogous to reflection-based finite calibration.",
+      "isabelle_afp": "Analogous to pre-evaluated finite case.",
+      "other_lean": "Imported by GapCorrectnessStructureTapeBounds as the."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact operational theorems for 32-byte Brainfuck bitmap inputs and I/O-free.",
+      "where_idealization_breaks": [
+        "Covers fixed 32-byte UInt8 encodings rather than arbitrary-precision."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Once the initial input instruction consumes byte0, input-free Brainfuck phases evolve tape, pointer Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Despite Native in the module name, no theorem uses native_decide: 256x31 checks rewrite List.all_eq_true.",
+    "key_equation_ascii": "k < 31 -> bfRunOnInput gapDetectorBitmapAST (byte0 :: singleNonzeroTail k) 22000 = so",
+    "glossary_anchors": [
+      "olean-cache",
+      "heartbeats",
+      "native-decide"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Valid 31-byte tail position bound",
+      "formal_binder": "(hk : k < 31)",
+      "what_breaks_if_dropped": "For k >= 31, truncating Nat subtraction sets 30 - k.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.05,
+    "computation_weight": 0.75,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "all_positions_match",
+    "informal_claim": "Across all 256 initial bytes and all 31 single-nonzero tail positions k.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "have",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Isolate finite single-position calibration lemmas cleanly without claiming 31*256 test.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Replace remaining 256-case ground sweeps on bitmapPhases14 with symbolic bit-extraction."
+}

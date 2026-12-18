@@ -1,0 +1,127 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded",
+  "fingerprints": {
+    "decl_sig_sha256": "eebdd700b047078a7142a639cabe6bb2aa61704b3749f27cae98e15a88350a3b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Native pure-kernel module (E0 pure spectral math, perm_sorry=False) constructing the unbounded Borel functional calculus.",
+    "formal_envelope": "Constructs unbOperatorB E f hf on unbDomainB E f for every complex.",
+    "proof_engine": "Forms strong Cauchy limits of amplitude truncations symTrunc using tail-integral."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.BorelPVM.iIdℂ_not_real",
+      "PhysProof.BorelPVM.inner_unbOpB_y_arbitrary_false",
+      "PhysProof.BorelPVM.unbOperatorB_dirac_iIdℂ_not_selfAdjoint",
+      "PhysProof.BothSlotsControl.not_integrable_fsq",
+      "PhysProof.BothSlotsControl.yC_not_mem"
+    ],
+    "audit_notes": "Native pure-kernel CC0-1.0 module (scope=none full theorem, perm_sorry=False, E0 pure operator theory)."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Schmudgen2012"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. I Ch. VIII.3 & Vol. II",
+        "role": "Classical mathematical-physics formulation of unbounded self-adjoint projection-valued spectral representations."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Schmudgen2012",
+        "ref": "Ch. 4.3 & Ch. 5 (Unbounded Borel Functional Calculus & ",
+        "role": "Primary mathematical blueprint for constructing int f dE via amplitude truncations."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves exact domain-and-action equality T = unbOperatorB E idℂ idℂ_measurable for every.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 provides bounded C*-algebraic continuous.",
+      "physlib_physlean": "Not formalized in PhysLean/HepLean.",
+      "coq_rocq": "No unbounded Borel PVM functional.",
+      "isabelle_afp": "Isabelle AFP covers bounded continuous.",
+      "other_lean": "Native PhysProof pure-kernel culmination combining."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure mathematical unbounded operator calculus on arbitrary complete complex Hilbert.",
+      "where_idealization_breaks": [
+        "Distributional symbols (such as Dirac delta functions delta(E ."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Applying an unbounded measurable symbol f to a spectral decomposition E clips f Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Textbooks assert D(f(T)) linearity in one line and write weak inner-product integrals with arbitrary test.",
+    "key_equation_ascii": "D(int f dE) = {x in H | int_R |f(t)|^2 d<x, E(t)x> < inf} ;  T = int_R t dE_T(t)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4",
+      "noncomputable"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "L2 square-integrability of symbol f against scalar spec",
+      "formal_binder": "(hx : x ∈ unbDomainB E f)",
+      "what_breaks_if_dropped": "Without hx : x in unbDomainB E f (L2 integrability.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.3,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.BorelPVM.spectral_theoremB_operator",
+    "informal_claim": "Constructs the unbounded Borel functional calculus unbOperatorB E f hf on unbDomainB.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Including explicit Dirac PVM calibration controls (idOp_eq_unbOperatorB_dirac_one, idOp_ne_unbOperatorB_dirac_neg, iIdC_not_real) alongside.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend unbOpB to prove the full Borel spectral mapping."
+}

@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.LocalEntropyChange",
+  "fingerprints": {
+    "decl_sig_sha256": "f1790eb80077a71c2609545a26070c4a4f0b14d16053f2622a65f205523a3f7b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Bounds bipartite von Neumann entropy changes when the second marginal or its entropy is fixed, paired.",
+    "formal_envelope": "Applies to finite-dimensional bipartite mixed states MState (A x B) under equal traceLeft entropy.",
+    "proof_engine": "Combines subadditivity and Araki-Lieb triangle inequalities with maximum marginal entropy log |A|."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Certified pure kernel module with zero sorrys and a nonzero log 2 witness nonzero_change_control."
+  },
+  "literature": {
+    "bib_keys": [
+      "LiebRuskai1973",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LiebRuskai1973",
+        "ref": "J. Math. Phys. 14, 1938 (1973)",
+        "role": "Subadditivity and Araki-Lieb triangle inequalities governing bipartite von Neumann entropies"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof Physics.Quantum.LocalEntropyChange (2026)",
+        "role": "Cancels matched complement marginal entropies across subadditivity and Araki-Lieb inequalities to bound."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires Fintype and DecidableEq instances on both factors so partial traces and the logarithmic.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Builds on finite-dimensional density-matrix partial.",
+      "physlib_physlean": "Adds bipartite von Neumann marginal-perturbation.",
+      "coq_rocq": "Extends InfoTheo classical conditional-entropy bounds.",
+      "isabelle_afp": "Moves beyond pure-state entanglement to.",
+      "other_lean": "Extends TauCeti/PhysProof MState entropy theorems."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional bipartite mixed states MState (A x B) whose untouched B marginal.",
+      "where_idealization_breaks": [
+        "In continuum QFT subregions log |A| diverges without UV cutoffs, requiring."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Modifying subsystem A while keeping subsystem B fixed shifts total entropy by at most twice.",
+    "paper_vs_kernel_trap": "TauCeti names partial traces by the discarded factor, so traceLeft returns marginal B while traceRight returns marginal.",
+    "key_equation_ascii": "S(rho_B) = S(sigma_B) ==> |S(rho_AB) - S(sigma_AB)| <= S(rho_A) + S(sigma_A) <= 2 log",
+    "glossary_anchors": [
+      "linarith",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Equal complement marginal von Neumann entropy",
+      "formal_binder": "(h : Sᵥₙ ρ.traceLeft = Sᵥₙ σ.traceLeft)",
+      "what_breaks_if_dropped": "Without matching second-marginal entropies, setting A to Unit forces a zero bound.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.15,
+    "information_weight": 0.55,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.LocalEntropyChange.abs_entropy_sub_le_of_marginal_entropy_eq",
+    "informal_claim": "Two bipartite states with equal traceLeft von Neumann entropy differ in total entropy.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Pairing the upper bound with nonzero_change_control proves S_vN genuinely varies by log.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove sharpness of 2 log |A| when |B| >= |A| by contrasting."
+}

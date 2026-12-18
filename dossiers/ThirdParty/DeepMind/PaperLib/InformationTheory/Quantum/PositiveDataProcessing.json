@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.InformationTheory.Quantum.PositiveDataProcessing",
+  "fingerprints": {
+    "decl_sig_sha256": "33f56d6b2eb26d9a2ce673b36d4514e09a52ee77af709132f2f379b075e6c6b5",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "This module proves Sandwiched Renyi and Umegaki relative-entropy data processing for positive trace-preserving maps.",
+    "formal_envelope": "The formalization covers finite-dimensional complex matrix algebras on positive-definite operators and density.",
+    "proof_engine": "Differentiates sandwiched Renyi traces via Daleckii-Krein matrix-log calculus and regularizes."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel Apache-2.0 DeepMind PaperLib module with zero custom axioms and zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "BratteliRobinson1987",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BratteliRobinson1987",
+        "ref": "Ch. 2 & Ch. 3",
+        "role": "Positive linear maps and states on finite and operator algebras"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.InformationTheory.Quantum.PositiveDataProcessi",
+        "role": "Lean 4 Sandwiched Renyi and Umegaki data processing for positive matrix maps"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "This module proves Sandwiched Renyi and Umegaki relative-entropy monotonicity for positive trace-preserving.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Establishes quantum relative-entropy and Sandwiched.",
+      "physlib_physlean": "Adds operator-monotone quantum entropy inequalities.",
+      "coq_rocq": "No positive-map Sandwiched Renyi and.",
+      "isabelle_afp": "Goes far beyond basic density-matrix.",
+      "other_lean": "Built atop DeepMind PaperLib Daleckii-Krein."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional complex matrix algebras under positive trace-preserving linear maps.",
+      "where_idealization_breaks": [
+        "Infinite-dimensional Hilbert spaces requiring trace-class and Tomita-Takesaki modular operator."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Coarse-graining two quantum states through any positive trace-preserving linear map cannot increase their Umegaki.",
+    "paper_vs_kernel_trap": "Textbooks assume complete positivity for Stinespring dilation, whereas the kernel uses Hadamard three-lines interpolation.",
+    "key_equation_ascii": "D(Phi(rho) || Phi(sigma)) <= D(rho || sigma); beta Delta<H> >= -Delta S",
+    "glossary_anchors": [
+      "landauer-principle",
+      "holographic-entropy",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Trace preservation of positive map",
+      "formal_binder": "(hΦt : IsTracePreservingMap Φ)",
+      "what_breaks_if_dropped": "Without trace preservation, positive scaling maps such as doubling the identity.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.25,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "Matrix.IsDensityMatrix.relativeEntropy_map_le",
+    "informal_claim": "Every positive trace-preserving linear map between finite-dimensional complex matrix algebras monotonically contracts.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Extend from full-rank PosDef matrices to singular density matrices.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend positive-map relative-entropy contraction to Petz recovery-map remainder bounds."
+}

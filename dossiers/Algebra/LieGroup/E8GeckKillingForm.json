@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.E8GeckKillingForm",
+  "fingerprints": {
+    "decl_sig_sha256": "67ce9c996517d1fa87980436dd07c1cd5c069f6ac90da26887ee0ee424a77d9f",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves Killing-form nondegeneracy, semisimplicity, and Cartan-dagger twisted positivity on the constructed real E8 Geck.",
+    "formal_envelope": "Establishes LieAlgebra.IsKilling, LieAlgebra.IsSemisimple, strict dagger-twisted Killing positivity, positivity on symmetricSpace, negativity.",
+    "proof_engine": "Combines Gram-adjoint stability and trivial center with weighted Hilbert-Schmidt trace."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel Lie-algebraic proof establishing E8 Killing nondegeneracy, semisimplicity, dagger-twisted inner-product positivity."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "Hall2015",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. II, Sec. 5",
+        "role": "Cartan's criterion for semisimplicity via nondegeneracy of the Killing form"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 7",
+        "role": "Cartan involution positivity -K(theta(x), x) > 0 and compact skew subalgebra negativity"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Bypasses general Cartan solvability criteria by deducing Killing nondegeneracy and semisimplicity directly.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Defines killingForm, LieAlgebra.IsKilling, and IsSemisimple.",
+      "physlib_physlean": "Assumes positive-definite gauge kinetic metrics.",
+      "coq_rocq": "No mechanized proof of E8.",
+      "isabelle_afp": "No formal proof of 248-dimensional.",
+      "other_lean": "Supplies strict negativity on skew."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite-dimensional real trace-form theorem on the 248-dimensional split real.",
+      "where_idealization_breaks": [
+        "Pure algebraic Killing signature (+128, -120) on split E8."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "On the split real E8 algebra, raw Killing squares are positive on symmetric generators.",
+    "paper_vs_kernel_trap": "Negative-definite Killing conventions fail on split real E8, holding only on compact skewAlgebra or after.",
+    "key_equation_ascii": "K(dagger(x), x) >= 0 /\\ (K(dagger(x), x) = 0 <-> x = 0)",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Cartan dagger twist in the first Killing argument",
+      "formal_binder": "dagger x",
+      "what_breaks_if_dropped": "Dropping dagger from killing_dagger_nonneg makes the raw split Killing form strictly.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.E8GeckKillingForm.untwisted_negative_control",
+      "witness_module": "PhysProof.Algebra.LieGroup.E8GeckKillingForm"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.45,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.E8GeckKillingForm.isSemisimple",
+    "informal_claim": "The constructed real E8 Geck matrix Lie algebra has a nondegenerate Killing.",
+    "key_tactic_idioms": [
+      "exact",
+      "have",
+      "intro",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Proves both untwisted_indefinite and untwisted_negative_control so Killing positivity cannot hold.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "adjoint_stable",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Compute the exact split-E8 Killing signature dimensions (120 compact skew."
+}

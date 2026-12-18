@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Analysis.ModularTheory.StoneBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "6d59846fe60c57ee06c72fc262bbc6c72d9b092a1c5a73bcfee4a4dd52178458",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Bridges CyclicSeparatingData modular flow to StonesTheorem, proving self-adjointness of modularGenerator and von.",
+    "formal_envelope": "Maps CyclicSeparatingData H to StronglyContUnitaryGroup H, proves modularGenerator.IsSelfAdjoint and modularFlow_preserves_algebra.",
+    "proof_engine": "Transfers RealSpectralCalculus continuity and covariance into Stone's theorem."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "CC0-1.0 native PhysProof bridge verified by assert_pure_kernel with zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Takesaki1970",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Takesaki1970",
+        "ref": "Ch. 10",
+        "role": "Modular unitary flow and log-modular Hamiltonian from cyclic separating vectors"
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Thm. VIII.8",
+        "role": "Stone bijection between strongly continuous unitary groups and self-adjoint generators"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Packages RealSpectralCalculus unitary maps with inner-product preservation, surjectivity, and strong.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "First pure-kernel Lean 4 bridge.",
+      "physlib_physlean": "Absent in PhysLean/HepLean.",
+      "coq_rocq": "No bridge from Tomita-Takesaki cyclic-separating.",
+      "isabelle_afp": "Absent in Isabelle AFP.",
+      "other_lean": "Connects Apache-2.0 TauCeti CanonicalTomita to."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure mathematical bridge on complex Hilbert spaces connecting.",
+      "where_idealization_breaks": [
+        "States without separating property fail to define."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Connects the algebra-preserving modular unitary flow of a cyclic separating vector Formalized and typechecked directly inside the Lean 4 kernel without unverified domain.",
+    "paper_vs_kernel_trap": "Physics papers write modular unitary flow as an immediate exponential, whereas Lean discharges Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "key_equation_ascii": "(modularGenerator S).IsSelfAdjoint /\\ (U(t) * a * U(-t) in S.M)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "aqft-wightman",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Algebra membership of evolved operator",
+      "formal_binder": "(ha : a ∈ S.M)",
+      "what_breaks_if_dropped": "If operator a lies outside S.M, modular conjugation fails.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.15,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "CyclicSeparatingData.modularGenerator_selfAdjoint",
+    "informal_claim": "Every von Neumann algebra with a cyclic separating unit vector.",
+    "key_tactic_idioms": [
+      "StronglyContUnitaryGroup",
+      "Stone theorem generator ",
+      "non-vacuous scalarCyclic"
+    ],
+    "anti_goodhart_lesson": "Proving modularGenerator_selfAdjoint without instantiating a concrete CyclicSeparatingData witness.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove the KMS analytic strip boundary condition."
+}

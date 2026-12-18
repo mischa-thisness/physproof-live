@@ -1,0 +1,135 @@
+{
+  "module": "PhysProof.Foundations.Holography.KerrAreaSpinBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "826c105e32de46a7ea11cd6271fde144bbb435b8361959fa7aa21488924a4959",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes closed-form physical-unit Kerr horizon area, Set.Icc window-disjointness gates, finite Malmquist inverse-pDet reweighting.",
+    "formal_envelope": "Pure-kernel proofs establish Kerr area spin anti-monotonicity (for G, c, M !=.",
+    "proof_engine": "Nonlinear real arithmetic nlinarith, square-root monotonicity, and interval disjointness."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Holography.KerrAreaSpinBridge.full_imr_identical_window_refutes_disjoint_gate",
+      "PhysProof.Holography.KerrAreaSpinBridge.full_imr_shared_window_refutes_disjoint_gate"
+    ],
+    "audit_notes": "Pure kernel (0 custom axioms, 0 sorry); GW250114 campaign theorems evaluate closed-form."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bekenstein1981",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bekenstein1981",
+        "ref": "Sec. I",
+        "role": "Physical-unit black-hole horizon area and entropy scaling"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.Holography.KerrAreaSpinBridge",
+        "role": "Physical-unit Kerr area monotonicity, disjoint time-window gate, and Malmquist reweighting bounds"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Analyzes closed-form Kerr area algebra, Set.Icc interval disjointness, finite Fintype inverse-pDet sums.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Real interval disjointness and sqrt.",
+      "physlib_physlean": "No spinning Kerr horizon area.",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Stationary asymptotic Kerr initial/remnant states with |chi| <= 1.",
+      "where_idealization_breaks": [
+        "Strong-field merger transients are non-stationary and require dynamical apparent-horizon."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Testing Hawking area growth on spinning black hole mergers requires the spin-dependent Kerr horizon-area.",
+    "paper_vs_kernel_trap": "No gravitational-wave strain data or Bayesian posteriors are processed in Lean: the GW250114 campaign theorems.",
+    "key_equation_ascii": "A_Kerr(G,c,M,chi) = 8*pi*(G*M/c^2)^2 * (1 + sqrt(1 - chi^2))",
+    "glossary_anchors": [
+      "kerr-area",
+      "gate0-anti-goodhart",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Sub-extremal Kerr spin bound",
+      "formal_binder": "(hle : |χ₂| ≤ 1)",
+      "what_breaks_if_dropped": "Without |chi_2| <= 1 in kerrAreaPhysical_strictAnti_spin, Mathlib Real.sqrt clamps 1 .",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.2,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Holography.KerrAreaSpinBridge.kerrAreaPhysical_strictAnti_spin",
+    "informal_claim": "For nonzero G, c, M and sub-extremal spins |chi_1| < |chi_2| <=.",
+    "key_tactic_idioms": [
+      "have",
+      "norm_num",
+      "rw",
+      "nlinarith"
+    ],
+    "anti_goodhart_lesson": "schwarzschild_proxy_passes_while_spinning_kerr_fails proves naive M-squared proxies can falsely pass while true.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "kerrAreaPhysical",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Connect DisjointInspiralRingdownGate to verified interval-arithmetic integration over full two-dimensional (M."
+}

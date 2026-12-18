@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.E8GeckCompactDual",
+  "fingerprints": {
+    "decl_sig_sha256": "2974b6707e0fc80edb693bd7534c7df45c93b55c623134b687f37551b5c5f008",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs the real block-matrix compact dual of Geck's split E8 Lie algebra with a strictly negative-definite.",
+    "formal_envelope": "Proves block Lie-subalgebra closure, R-linear equivalence with split E8, trivial center, semisimplicity, and negative-definite.",
+    "proof_engine": "Decomposes split matrices under the Chevalley dagger involution and verifies real 2x2."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel real block-matrix construction of the compact E8 Lie algebra verified with zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. VII, Sec. 25",
+        "role": "Chevalley basis involution and compact real form construction"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Algebra.LieGroup.E8GeckCompactDual",
+        "role": "Real 2x2 block-matrix realization [[k, -p], [p, k]] of compact E8"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Avoids complexification over C by embedding skew and symmetric split-E8 subspaces into doubled real.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has general matrix Lie algebras.",
+      "physlib_physlean": "Formalizes classical gauge Lie algebras.",
+      "coq_rocq": "No concrete real matrix realization.",
+      "isabelle_afp": "No construction of the 248-dimensional.",
+      "other_lean": "Core bridge turning Geck's split."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact 248-dimensional real matrix Lie algebra structure for the compact form E8(-248).",
+      "where_idealization_breaks": [
+        "Doubling the ambient matrix space to 496x496 real matrices realizes."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Replaces the imaginary unit in Weyl's unitary trick with real two-by-two block matrices flipping Cartan Killing.",
+    "paper_vs_kernel_trap": "Paper proofs complexify the split Chevalley algebra, whereas the kernel uses doubled real block matrices and doubleGram.",
+    "key_equation_ascii": "[block(k, p), block(l, q)] = block([k, l] - [p, q], [k, q] + [p, l])",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "constructivity",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Symmetric-space parity on p",
+      "formal_binder": "(hp : p ∈ symmetricSpace)",
+      "what_breaks_if_dropped": "Without symmetricSpace membership on p and q, [p, q] leaves skewAlgebra, breaking compactAlgebra.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.3,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "block_lie",
+    "informal_claim": "For arbitrary split-E8 elements k, p, l, q, the commutator of block k p.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "rw",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Verify non-trivial commutator witnesses and trivial center on a custom matrix LieSubalgebra.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "Doubled",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Embed Spin(16)/Z2 and E7 x SU(2) maximal compact subalgebras explicitly inside."
+}

@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.ProofEconomy.FilterPrecision",
+  "fingerprints": {
+    "decl_sig_sha256": "ed78e2e79da029936725e292f0f1edae0eb41a0961b9791abb440eba6a675347",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes closed-form real algebraic formulas for binary filter precision, acceptance rate, benchmark reporting bias, k-trial search.",
+    "formal_envelope": "Real rational identities, strict order equivalences, Set.InjOn and Function.Injective results, and Filter.Tendsto limits.",
+    "proof_engine": "Field algebraic rewriting, cross-multiplication inequalities, linarith, and norm_num."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel (perm_sorry=False, 0 custom axioms). Unifies proof verification, selective reporting, and literature curation."
+  },
+  "literature": {
+    "bib_keys": [
+      "Tao2026ICM",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Tao2026ICM",
+        "ref": "Math 2.0 verification and curation",
+        "role": "Distinction between mechanical soundness checks, reporting bias, and literature curation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "ProofEconomy.FilterPrecision",
+        "role": "Unified precision, accept-rate injectivity, rare-signal collapse, and k-trial limits"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Models verification, reporting, and curation via deterministic real parameters (base rate p, sensitivity c.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib Filter.Tendsto; verification-curation Bayes.",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for binary signal-noise filtering and independent k-trial search with fixed scalar.",
+      "where_idealization_breaks": [
+        "Kernel soundness gives epsilon = 0 for proof checking, yet autoformalization."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Analogy to a two-channel signal detector: sensitivity c scales true-signal detections while false-positive rate epsilon admits.",
+    "paper_vs_kernel_trap": "Setting epsilon = 0 models a sound verifier rather than proving kernel type soundness, and in Lean.",
+    "key_equation_ascii": "precision(p, c, eps) = p * c / (p * c + (1 - p) * eps)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "linarith",
+      "blind-lean-audit"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive false-positive rate in rare-signal limit",
+      "formal_binder": "(hε : 0 < ε)",
+      "what_breaks_if_dropped": "Dropping hε : 0 < ε in precision_tendsto_zero_of_rare allows ε = 0; when.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.5,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "precision_ge_iff",
+    "informal_claim": "For 0 < p < 1, sensitivity c > 0, false-positive rate ε >=.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "linarith",
+      "norm_num"
+    ],
+    "anti_goodhart_lesson": "Positivity guards on p, 1 - p, c, and pi prevent degenerate.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Replace i.i.d. search trials with beta-mixture success probabilities to capture heavy-tailed proof-search."
+}

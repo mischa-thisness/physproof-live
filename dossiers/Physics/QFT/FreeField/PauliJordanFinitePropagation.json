@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.PauliJordanFinitePropagation",
+  "fingerprints": {
+    "decl_sig_sha256": "39763eb2ee80156f63c63b84338185a3560b8664d94cab5e183a42820f103daa",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves exact unit-speed finite propagation for the classical massive Pauli-Jordan solution across all positive, zero.",
+    "formal_envelope": "Pure-kernel theorem proving classicalSolution vanishes at (t, x0) for positive mass whenever SpatialSchwartz data.",
+    "proof_engine": "Sends the smooth cone margin epsilon -> 0+ via continuity of initial."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel hyperbolic finite-propagation theorem (CC0-1.0, zero custom axioms, zero sorry)."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "BrunettiFredenhagenVerch2003"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sec. X.13",
+        "role": "Finite propagation speed and domain of dependence for linear Klein-Gordon equations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BrunettiFredenhagenVerch2003",
+        "ref": "Sec. 2",
+        "role": "Causal ball support control of the classical Klein-Gordon commutator propagator"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Closes the smooth cone margin down to closedBall x0 |t| using temporal continuity.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "No wave-equation or Klein-Gordon domain-of-dependence.",
+      "physlib_physlean": "No formalized PDE finite propagation.",
+      "coq_rocq": "None known",
+      "isabelle_afp": "None known",
+      "other_lean": "None known"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Classical massive Klein-Gordon evolution (m > 0, c = 1) on R.",
+      "where_idealization_breaks": [
+        "Nonrelativistic Schrodinger dispersion where infinite phase speeds erase sharp causal balls"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A massive Klein-Gordon wave at (t, x0) depends exclusively on initial disturbances inside the closed causal.",
+    "paper_vs_kernel_trap": "Smooth cone cutoffs require zero data on an inflated ball, so temporal continuity from prior times recovers.",
+    "key_equation_ascii": "(forall y in closedBall(x0, |t|), h(y) = 0) => u_m(h; t, x0) = 0",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "causal-firewall",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "initial vanishing across the full closed light-cone bal",
+      "formal_binder": "(hzero : ∀ y ∈ Metric.closedBall x₀ |t|, h y = 0)",
+      "what_breaks_if_dropped": "Nonzero data inside closedBall x0 |t| make initial cone-localized energy positive, preventing energy.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.15,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.PauliJordan.classicalSolution_eq_zero_of_initial_closedBall",
+    "informal_claim": "For positive mass, the classical Pauli-Jordan solution at (t, x0) vanishes whenever initial SpatialSchwartz.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Do not stop at t >= 0 or at an epsilon-inflated ball.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove Huygens sharp hollow-light-cone support in (3+1)D in the m -> 0+."
+}

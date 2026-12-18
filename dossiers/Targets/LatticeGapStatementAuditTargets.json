@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Targets.LatticeGapStatementAuditTargets",
+  "fingerprints": {
+    "decl_sig_sha256": "abda4b6aa4e8cb1f93189e3c19b59570387d326a168485cf8aa1a9d8893bd33a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves for fixed N and beta that bounding latticeMassGap uniformly on positive spacings below.",
+    "formal_envelope": "Proves a single pure kernel algebraic equivalence unfolding latticeMassGap as C divided.",
+    "proof_engine": "Definitional unfolding of near-continuum target predicates and algebraic simplification."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel verified via AssertPureKernel with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Section 2-3",
+        "role": "Compact Lie group lattice gauge theory and transfer-matrix mass gap"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Physics.QFT.Constructive.LatticeLimitStatementAudit",
+        "role": "Kernel-executed statement ladder auditing continuum-limit gap formulations"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Holds lattice volume N and coupling beta fixed outside the spacing quantifier.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib topological/compact group and.",
+      "physlib_physlean": "PhysLean has no lattice gauge.",
+      "coq_rocq": "No lattice gauge continuum-limit statement.",
+      "isabelle_afp": "No lattice gauge theory continuum-scaling.",
+      "other_lean": "Unique kernel-verified statement-ladder audit pattern."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Formal statement-equivalence audit of four-dimensional compact-group Wilson lattice near-continuum predicates.",
+      "where_idealization_breaks": [
+        "Does not establish non-perturbative renormalization-group trajectory convergence."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Physical continuum limits scale coupling beta with spacing a, whereas fixed coupling makes latticeMassGap.",
+    "paper_vs_kernel_trap": "Fixing N and beta outside the spacing quantifier makes the transfer matrix log ratio independent.",
+    "key_equation_ascii": "TargetsNearContinuum(G, N, beta, trace) <-> AuditedRegimePredicate(G, N, beta, trace)",
+    "glossary_anchors": [
+      "gate0-anti-goodhart",
+      "assert-pure-kernel",
+      "headline-scope-ledger"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Compact simple Lie group instances on lattice gauge gro",
+      "formal_binder": "[CompactSpace G] [PhysProof.CompactSimpleLieGroup G]",
+      "what_breaks_if_dropped": "Compactness only typechecks transferMatrix definitions, whereas dropping positivity of cutoff a0.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.35,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "targets_near_continuum_iff",
+    "informal_claim": "For fixed N, beta, and positive a0, uniform positivity of latticeMassGap.",
+    "key_tactic_idioms": [
+      "have",
+      "intro",
+      "simp",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "Proving an explicit logical equivalence for a continuum-limit target statement.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect the audited near-continuum regime equivalence to HeadlineScopeLedger scope classifications."
+}

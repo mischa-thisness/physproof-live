@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Targets.NeuralControl.KernelReplay.MLP",
+  "fingerprints": {
+    "decl_sig_sha256": "364e98276d1d026116db817822dc218883d2cca75a2735a22c32f2eaa220cb03",
+    "axiom_closure_sha256": "81657e02572e4cc2b5ba3b117b03dd405fea9e270a1dee0c62fd634d81ff744c",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines zero-Mathlib executable 2D integer affine propagation through feedforward ReLU MLPs, symmetric.",
+    "formal_envelope": "Defines DyadicLayer, DyadicMLP, QuadLyap, DuffingZOHParams, Q4.11 weight-grid predicates (isQ4_11MLP), evalMLPAff.",
+    "proof_engine": "Pure-kernel list recursion over integer affine forms discharged."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero-Mathlib pure-kernel definition module whose sole theorem evalMLPAff_zeroMLP (proved."
+  },
+  "literature": {
+    "bib_keys": [
+      "Chiu2025SDPCrown",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Chiu2025SDPCrown",
+        "ref": "Sec. 2, layerwise CROWN propagation",
+        "role": "Supplies layer-by-layer affine bound propagation across feedforward ReLU networks."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Targets.NeuralControl.KernelReplay.MLP",
+        "role": "Defines DyadicMLP, QuadLyap, DuffingZOHParams, evalMLPAff, and duffingZOHStepAff."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces continuous-time Duffing ODE dynamics and real neural controllers.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Zero-Mathlib integer implementation enabling standalone.",
+      "physlib_physlean": "No nonlinear oscillator control or.",
+      "coq_rocq": "Comparable to Coq verified fixed-point.",
+      "isabelle_afp": "Comparable to AFP affine-arithmetic discrete.",
+      "other_lean": "Zero-Mathlib coupled ReLU MLP, actuator."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Outward-rounded Q4.11 affine propagation across arbitrary-depth ReLU MLPs.",
+      "where_idealization_breaks": [
+        "Discrete ZOH stepping omits continuous-time inter-sample ODE."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models one digital zero-order-hold control step of a shifted-equilibrium cubic Duffing oscillator Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "paper_vs_kernel_trap": "Physical Duffing control papers analyze continuous-time ODE trajectories and dimension-checked matrix products Formalized and typechecked directly inside the Lean 4 kernel without unverified domain.",
+    "key_equation_ascii": "(x', v') = duffingZOHStepAff rx rv params x v (affClamp bound (evalMLPAff net x v))",
+    "glossary_anchors": [
+      "lyapunov-crown",
+      "dyadic-lb-int",
+      "nanoda-lib"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Well-formed layer dimensions and Q4.11 weight quantizat",
+      "formal_binder": "isQ4_11MLP net = true",
+      "what_breaks_if_dropped": "Predicate isQ4_11MLP is neither a binder of evalMLPAff_zeroMLP.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.6,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.NeuralControl.KernelReplay.evalMLPAff_zeroMLP",
+    "informal_claim": "Evaluating evalMLPAff on the empty zero-bias network zeroMLP produces center.",
+    "key_tactic_idioms": [
+      "decide"
+    ],
+    "anti_goodhart_lesson": "Propagate actuator clamping and cubic Duffing restoring terms.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add dimension-indexed vector types or length-equality preconditions."
+}

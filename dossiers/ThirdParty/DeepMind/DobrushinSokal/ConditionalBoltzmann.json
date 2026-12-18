@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.DobrushinSokal.ConditionalBoltzmann",
+  "fingerprints": {
+    "decl_sig_sha256": "79604ada1695be38518320e0ea8bd5bd39a0bd80de99ad08527ab7c0f8cad1df",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2606.29404 (Neumann) (see PhysProof/ThirdParty/DeepMind/DobrushinSokal/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Proves exact Poisson convolution exponential identities linking finite-configuration Boltzmann factors, conditional Boltzmann.",
+    "formal_envelope": "Covers canonical Finsupp configuration tuples, conditional Boltzmann cocycles, connected-hypergraph Ursell.",
+    "proof_engine": "Finsupp antidiagonal bijections, set-partition combinatorics, and formal convolution-exponential."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "This Apache-2.0 DeepMind Formal Papers port compiles with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "Fredenhagen1985Clustering",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Fredenhagen1985Clustering",
+        "ref": "Commun. Math. Phys. 97 (1985)",
+        "role": "Connected cluster and truncated correlation foundations in mathematical physics"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "arXiv:2606.29404, ConditionalBoltzmann",
+        "role": "Canonical configuration tuples, conditional Boltzmann cocycles, and Ursell convolution-exponential theorems"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces informal multiset-to-tuple identifications with the canonical sigma fiber type.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Finsupp and Finset.Partition exist; no.",
+      "physlib_physlean": "No classical polymer/Ursell cluster-expansion identities.",
+      "coq_rocq": "No general Finsupp Poisson-convolution Ursell-Boltzmann.",
+      "isabelle_afp": "Formal power series exist in.",
+      "other_lean": "DeepMind formal-papers arXiv:2606.29404 Dobrushin-Sokal cluster."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite-configuration algebraic identities for classical grand-canonical Boltzmann.",
+      "where_idealization_breaks": [
+        "Finite multi-configuration algebra alone does not guarantee."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Finite-particle Boltzmann weights factorize into Poisson convolution exponentials of connected Ursell clusters Formalized and typechecked directly inside.",
+    "paper_vs_kernel_trap": "Proves formal pointwise identities on finite Finsupp configurations for WithTop Complex potentials, deferring Formalized and typechecked directly inside.",
+    "key_equation_ascii": "boltzmannFactor(V) = convExp(ursellFun(V))  and  condBoltzmann V (m + n) b = condBolt",
+    "glossary_anchors": [
+      "mathlib4",
+      "e-tiers"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finite particle-label finiteness",
+      "formal_binder": "[Fintype J]",
+      "what_breaks_if_dropped": "Without Fintype J on tuple theorems, tupleConfig, univPartitions.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.15,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "Papers.arxiv_2606_29404.boltzmannFactor_eq_convExp_ursellFun",
+    "informal_claim": "For any interaction potential V over arbitrary species X, boltzmannFactor.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Equating Boltzmann factors with convExp of Ursell functions.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Couple conditional Boltzmann-Ursell convolution identities with tree-graph decay."
+}

@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCausalSet",
+  "fingerprints": {
+    "decl_sig_sha256": "2a4c4e38a812238ab40db42806c6c595cf961a18f264fc602a841a194bc40168",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs locally finite causal sets from distinct retained locations of the Minkowski Poisson process.",
+    "formal_envelope": "Covers compact four-dimensional Minkowski causal diamonds, distinct-location causal sets, almost-sure sample-measure matching.",
+    "proof_engine": "Combines temporal coordinate bounds for diamond compactness with distinct-location counting."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel kinematic construction (scope=none, perm_sorry=false, zero custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. I.1-I.2",
+        "role": "Minkowski causal double-cone geometry and Poincare-invariant four-volume baseline"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCausalS",
+        "role": "Pure-kernel distinct-location Minkowski causal-set construction and diamond expectation proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Instantiates abstract causal sets as distinct retained-location subtypes of shellwise Minkowski Poisson.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Lebesgue volume and Bochner.",
+      "physlib_physlean": "Lorentz kinematics present; no Poisson.",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Kinematic Poisson sprinkling on flat four-dimensional Minkowski coordinates at arbitrary.",
+      "where_idealization_breaks": [
+        "Curved Lorentzian geometries with conjugate points or non-compact causal."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Sprinkling random events at uniform density into flat four-dimensional Minkowski spacetime produces a locally.",
+    "paper_vs_kernel_trap": "Informal papers treat Poisson realizations as simple point sets, whereas the kernel uses distinct retained.",
+    "key_equation_ascii": "E[distinctCount(diamond(x, y))] = rho * vol_4(diamond(x, y))",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "aqft-wightman",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Shellwise noncollision simplicity certificate",
+      "formal_binder": "(hω : GoodSample ω)",
+      "what_breaks_if_dropped": "Duplicate point placements in a shell make sampleMeasure strictly exceed distinctCount.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.15,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "expected_fixed_diamond_count",
+    "informal_claim": "For any nonnegative sprinkling density and fixed Minkowski endpoints, expected distinct event.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Do not index causal-set carriers by raw sample list positions.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove higher-moment concentration and Lorentz-invariant longest-chain asymptotics for causal intervals."
+}

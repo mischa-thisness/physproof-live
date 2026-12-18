@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonBlockOperator",
+  "fingerprints": {
+    "decl_sig_sha256": "972a20170bd9088e876ba8f72e4d2bc07fd4685d54e74747a2c475dc5830f201",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Realizes Wilson block averaging on Lp 2 of wilsonGibbs as a unit-norm self-adjoint positive star-projection aligned.",
+    "formal_envelope": "Covers continuous linear operator blockOperator on Lp 2 of finite-link wilsonGibbs measures, with SU(2).",
+    "proof_engine": "Wraps Mathlib L2 conditional expectation, characterizing range as outsideSubspace, kernel as its."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.WilsonBlockOperator.proper_block_not_strict_contraction"
+    ],
+    "audit_notes": "Pure-kernel proof with zero sorrys and zero custom axioms, wrapping Mathlib condExpL2 projections alongside."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Balaban1984"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II",
+        "role": "Self-adjoint Hilbert-space projections and orthogonal complements"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Balaban1984",
+        "ref": "Sec. 1",
+        "role": "Block-averaging projection operator on finite-volume lattice L2 spaces"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Papers extend smooth block averages by density, whereas Lean defines blockOperator on all Lp.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has abstract orthogonal projections, not.",
+      "physlib_physlean": "No Hilbert-space block-averaging operators for.",
+      "coq_rocq": "None.",
+      "isabelle_afp": "None.",
+      "other_lean": "First interacting lattice gauge L2."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Square-integrable real observables on finite SU(N) configuration spaces weighted by wilsonGibbs P.",
+      "where_idealization_breaks": [
+        "Infinite-volume lattices requiring inductive Hilbert-space limits"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Projecting L2 gauge states onto outsideSigma eliminates intra-block fluctuations while preserving expectations and fixing nonzero outside-block.",
+    "paper_vs_kernel_trap": "Textbooks derive self-adjointness from Boltzmann symmetry, whereas Lean gets IsStarProjection from condExpL2 and bridges pointwise heatBath.",
+    "key_equation_ascii": "P_B^* = P_B, P_B^2 = P_B, ||P_B|| <= 1, ker(P_B) = range(P_B)^perp",
+    "glossary_anchors": [
+      "mathlib4",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Uniform bound for toLp lifting",
+      "formal_binder": "(hbound : ∀ U, |F U| ≤ M)",
+      "what_breaks_if_dropped": "Although blockOperator acts on all Lp 2 states without hbound, dropping this uniform.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.2,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "blockOperator_isStarProjection",
+    "informal_claim": "For any finite link set, plaquette set, block, and coupling, blockOperator forms a star-projection.",
+    "key_tactic_idioms": [
+      "exact",
+      "have",
+      "rw",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Constructs centeredOriginState_ne_zero fixed by a proper block projection so the operator cannot.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Bound operator norms of alternating overlapping block projections for finite-volume Glauber spectral."
+}

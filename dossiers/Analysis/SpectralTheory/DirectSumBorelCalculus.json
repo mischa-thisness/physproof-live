@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Analysis.SpectralTheory.DirectSumBorelCalculus",
+  "fingerprints": {
+    "decl_sig_sha256": "37181cb61d716c974b35986c12c248c2887928b73bbe58707e036cfd752ad15f",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves bounded one-variable Borel functional calculus and exponential operators act coordinatewise across lp H.",
+    "formal_envelope": "Equates direct-sum marginal scalar measures with Measure.sum and identifies coordinatewise sectorCalculus.",
+    "proof_engine": "Lifts uniformly norm-bounded sector operators to lp H 2."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure Mathlib lp H 2 operator analysis verified by assert_pure_kernel with zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Schmudgen2012"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. I/II, Ch. VIII",
+        "role": "Fock-space and superselection-sector decomposition of spectral measures and unitary groups."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Schmudgen2012",
+        "ref": "Ch. 4, Sec. 4.3",
+        "role": "Direct-sum decomposition of bounded Borel functional calculus across reducing sectors."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Lifts sector operators using uniform norm bound C, while sectorCalculus_eq requires bounded.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Extends Mathlib lp 2 spaces.",
+      "physlib_physlean": "Not formalized in PhysLean.",
+      "coq_rocq": "No ell-2 direct-sum Borel PVM.",
+      "isabelle_afp": "AFP lacks direct-sum Borel functional.",
+      "other_lean": "Sectorwise Borel calculus engine for."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Countable or arbitrary indexed ell-2 direct sums lp H 2.",
+      "where_idealization_breaks": [
+        "Unbounded n-particle observables scaling with particle number n violate."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models independent quantum superselection sectors where bounded functions of a marginal momentum component act.",
+    "paper_vs_kernel_trap": "Paper proofs write block-diagonal functional calculus by inspection, whereas Lean requires uniform norm bounds.",
+    "key_equation_ascii": "mu_{directSum(E), x} = sum_i mu_{E_i, x_i},  (f(directSum E) x)_i = f(E_i)(x_i)",
+    "glossary_anchors": [
+      "mathlib4",
+      "aqft-wightman",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Uniform operator-norm bound across sectors",
+      "formal_binder": "(hT : ∀ i x, ‖T i x‖ ≤ C * ‖x‖)",
+      "what_breaks_if_dropped": "Without a uniform operator-norm bound across sectors, coordinatewise images of square-summable.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.3,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.DirectSumBorelCalculus.sectorCalculus_eq",
+    "informal_claim": "Applying bounded one-variable Borel functional calculus coordinatewise across sectors equals offDiagOpB.",
+    "key_tactic_idioms": [
+      "rw",
+      "ext",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Proving sectorCalculus_eq against offDiagOpB verifies that coordinatewise direct-sum operators genuinely.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Lift unbounded sectorwise self-adjoint generators on dense Fock-like cores."
+}

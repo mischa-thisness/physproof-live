@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Analysis.Distribution.TemperedDistribution",
+  "fingerprints": {
+    "decl_sig_sha256": "49c0d0b7910a3ff41587930ee7b3013bd69ab2cbad3ceb5094b51920111843de",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines real Euclidean tempered distributions with Dirac delta, continuous polynomial-growth embeddings, and weak derivatives.",
+    "formal_envelope": "Defines real continuous linear functionals on SchwartzSpace n without proved identities, plus.",
+    "proof_engine": "Binomial Schwartz-seminorm bounds prove continuity of integral pairings while transpose."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Sorry-free real delta, integral embedding, and derivative definitions on SchwartzSpace n, plus."
+  },
+  "literature": {
+    "bib_keys": [
+      "GelfandVilenkin1964",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GelfandVilenkin1964",
+        "ref": "Vol. 4, Ch. I",
+        "role": "Continuous linear functionals and Fourier duality on Schwartz spaces"
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sec. IX.1-IX.2",
+        "role": "Tempered distributions, polynomial-growth embeddings, and Fourier transform duality"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Strengthens textbook locally integrable embeddings to continuous functions with polynomial growth bounded.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Connects custom real TemperedDistribution operations.",
+      "physlib_physlean": "absent",
+      "coq_rocq": "absent",
+      "isabelle_afp": "absent",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Continuous linear functionals on n-dimensional Euclidean Schwartz spaces and polynomially.",
+      "where_idealization_breaks": [
+        "Pointwise multiplication of arbitrary singular distributions such as squared."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Point sources and polynomially growing profiles lack finite L2 norms yet act as continuous.",
+    "paper_vs_kernel_trap": "Textbooks write formal delta integrals, whereas Lean defines delta via evaluation CLMs and proves explicit.",
+    "key_equation_ascii": "<d_i T, phi> = -<T, d_i phi>, F^{-1}(F(T)) = T",
+    "glossary_anchors": [
+      "mathlib4",
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Polynomial growth bound on continuous function f",
+      "formal_binder": "(hf : ∀ x, ‖f x‖ ≤ C * (1 + ‖x‖) ^ N)",
+      "what_breaks_if_dropped": "Without polynomial growth bounds, exponentially growing functions defeat rapid Schwartz decay.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.2,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "TemperedDistribution",
+    "informal_claim": "Constructs real Dirac delta, polynomial-growth integral embeddings, and weak partial derivatives.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "rw",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "Embedding arbitrary continuous functions into tempered distributions fails without polynomial.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "TemperedDistribution",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Prove that Fourier transform of Dirac delta at the origin."
+}

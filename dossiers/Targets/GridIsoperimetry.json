@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Targets.GridIsoperimetry",
+  "fingerprints": {
+    "decl_sig_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Zero-declaration umbrella aggregation module that re-exports the five submodules of the 2D finite open-grid.",
+    "formal_envelope": "Contains zero local definitions, lemmas, theorems, or tactics; imports and re-exports PhysProof.Targets.GridIsoperimetry.Core.",
+    "proof_engine": "Pure Lean module import DAG fan-in enabling concurrent shard elaboration."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure structural umbrella import hub with 0 local declarations, 0 sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hastings2007",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hastings2007",
+        "ref": "Sec. I-II (lattice cut geometry and entanglement scalin",
+        "role": "Foundational lattice area-law context motivating the 2D grid isoperimetry and circuit hierarchy"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Targets.GridIsoperimetry (5-shard DAG split)",
+        "role": "Umbrella import hub uniting Core and four parallel arm shards for fast."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Adds zero local mathematical declarations or hypotheses; purely aggregates the five-submodule finite.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Follows Mathlib umbrella-file convention re-exporting.",
+      "physlib_physlean": "Architectural build-parallelism hub with no.",
+      "coq_rocq": "Analogous to Coq top-level Require.",
+      "isabelle_afp": "Analogous to Isabelle theory-merge entrypoints.",
+      "other_lean": "Imported by GridQuditAreaObstruction, GridStripSharpness, and."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Inherits the finite open L by L qudit-grid regime.",
+      "where_idealization_breaks": [
+        "Contains zero local declarations of its own; modifying child."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure Lean build-graph aggregation hub with no standalone physical dynamics or local declarations: it.",
+    "paper_vs_kernel_trap": "While a paper presents 2D open-grid edge isoperimetry and boundary-squared entanglement bounds as a single.",
+    "key_equation_ascii": "GridIsoperimetry := Core + (CircuitAndFamilies -> SeparateBoxUnions) + (PerturbationS",
+    "glossary_anchors": [
+      "import-graph",
+      "lake"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Complete five-shard import list",
+      "formal_binder": "(import PhysProof.Targets.GridIsoperimetry.AbsorptionAn",
+      "what_breaks_if_dropped": "Dropping any of the four downstream arm imports (CircuitAndFamilies, SeparateBoxUnions, PerturbationStability.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.5,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "None",
+    "informal_claim": "Zero-declaration umbrella module that imports and re-exports all five PhysProof.Targets.GridIsoperimetry shards: Core.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Automated corpus scanners must recognize zero-declaration import hubs honestly rather.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Keep this hub declaration-free while extending child shards to periodic."
+}

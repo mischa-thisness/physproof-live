@@ -1,0 +1,127 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.AQFTDHR.LatticeAlgebra",
+  "fingerprints": {
+    "decl_sig_sha256": "9bf28d30a11ed3b81b67a139a4969b0e7daf08fe7ee466b7a57bab57942b202e",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2023",
+      "commit": "817f46184552b72ec77ee6943dfce191d9fe96c6",
+      "source_path": "arXiv:2306.08449 (Ciolli, Ruzzi & Vasselli) (see PhysProof/ThirdParty/DeepMind/AQFTDHR/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Constructs an l2 Hilbert space over finitely supported continuum spin configurations with regional von.",
+    "formal_envelope": "Defines LatticeSite, LatticeConfig, LatticeHilbert, basisVec, siteOp, and regionVN, proving basis operator extensionality.",
+    "proof_engine": "Uses Mathlib lp-space norm estimates, orthonormal basis matrix-element extensionality."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Kernel-pure Apache-2.0 construction from DeepMind formal-papers built on Mathlib lp spaces."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "CiolliRuzziVasselli2024",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. III.2",
+        "role": "Formulated local von Neumann nets, Haag duality, and Borchers projection equivalence"
+      },
+      "direct_formalized_source": {
+        "bib_key": "CiolliRuzziVasselli2024",
+        "ref": "Commun. Math. Phys. 405 (2024), Sec. 2-3 model underpin",
+        "role": "Motivated concrete infinite-dimensional net realizations satisfying Haag duality and Borchers property"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces heuristic uncountable qubit tensor products with an explicit Mathlib lp Hilbert.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Builds directly on Mathlib lp.",
+      "physlib_physlean": "No infinite-dimensional Haag-dual von Neumann.",
+      "coq_rocq": "No infinite-volume Haag-dual von Neumann.",
+      "isabelle_afp": "No infinite-dimensional local von Neumann.",
+      "other_lean": "Provides the operator-algebraic substrate for."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Kinematic infinite-multiplicity qubit configurations over continuous 3D space supporting translation-covariant.",
+      "where_idealization_breaks": [
+        "Uncountable point-supported spin sites on R^3 yield a non-separable."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Points of three-dimensional Euclidean space host two-level quantum spins with only finitely many sites.",
+    "paper_vs_kernel_trap": "Informal arguments invoke uncountable Pauli tensor products, whereas Lean uses Finsupp basis matrix elements.",
+    "key_equation_ascii": "siteOp(x, m, n) |f> = delta_{f(x), n} |f[x := m]>; (regionVN(B))' = regionVN(B^c)",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4",
+      "noncomputable"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Operator agreement across all finitely supported config",
+      "formal_binder": "(h : ∀ f : LatticeConfig, A (basisVec f) = B (basisVec ",
+      "what_breaks_if_dropped": "Testing operator agreement only on single-site configurations fails to determine operators.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.2,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "clm_ext_basisVec",
+    "informal_claim": "Two continuous linear operators on LatticeHilbert are equal whenever they agree.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Using a finite spatial lattice would make local algebras finite-dimensional.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Construct a separable countable-lattice variant on Z^3 with discrete translation."
+}

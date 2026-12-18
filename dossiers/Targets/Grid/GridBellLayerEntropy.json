@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Targets.Grid.GridBellLayerEntropy",
+  "fingerprints": {
+    "decl_sig_sha256": "a0714195d219a26dd20bf52afc51e0f48b4a0c27f5b91a4daac182e04ba99356",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that on a finite L x L qubit grid, the cut entropy of a disjoint.",
+    "formal_envelope": "Proves single-dimer cut-entropy additivity (bellLayerState_entropy_cons), exact crossing-count equality S_A = (log 2) * edgeCrossingCount.",
+    "proof_engine": "Pure-region tensor decoupling from GridPureRegion combined with list induction over disjoint Bell."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel exact area-law witness family on L x L qubits (0 sorrys, 0 custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hastings2007",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hastings2007",
+        "ref": "Sec. I (boundary bond-counting intuition for area laws)",
+        "role": "Motivated linear boundary scaling from short-range entangled bonds straddling a cut"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Targets.Grid.GridBellLayerEntropy",
+        "role": "Exact proof that disjoint Bell layers yield S(A) = log 2 *."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires pairwise vertex-disjoint qubit (q = 2) Bell gates applied in one layer.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Combines Mathlib real/natural cast arithmetic.",
+      "physlib_physlean": "No exact cut-entropy formulas for.",
+      "coq_rocq": "No formal proof of exact.",
+      "isabelle_afp": "No 2D lattice valence-bond area-law.",
+      "other_lean": "Generalized to arbitrary qudit depth-1."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Any region A on an L by L qubit grid and any.",
+      "where_idealization_breaks": [
+        "Depth-1 SWAP gates on pre-entangled inputs can contribute 2 log 2."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Each disjoint Bell dimer wholly inside or wholly outside region A lies in a pure two-qubit.",
+    "paper_vs_kernel_trap": "On paper one treats disjoint dimers as an explicit tensor product and sums S(A inter e).",
+    "key_equation_ascii": "S_A(bellLayerState es) = (log 2) * crossingCount(es, A) <= (log 2) * boundary(A)",
+    "glossary_anchors": [
+      "holographic-entropy",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Pairwise disjointness of dimer supports",
+      "formal_binder": "(hd : es.Pairwise (fun e f => Disjoint (EdgeSites e) (E",
+      "what_breaks_if_dropped": "Without pairwise disjointness of EdgeSites, subsequent Bell gates entangle earlier dimers with external.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.25,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "bellLayerState_entropy_eq_crossingCount",
+    "informal_claim": "For any list of pairwise vertex-disjoint edges on an L x L qubit grid.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "have",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Constructive equality witnesses guard area-law specifications against trivial zero-entropy product-state models.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compare exact log 2 per-edge saturation on product inputs against 2 log."
+}

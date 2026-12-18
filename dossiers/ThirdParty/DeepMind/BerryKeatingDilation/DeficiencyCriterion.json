@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.BerryKeatingDilation.DeficiencyCriterion",
+  "fingerprints": {
+    "decl_sig_sha256": "676396760ced09d733005cfd6b0ca6fd10f8dc79c96517795a6f3fe31b58e4ca",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2607.19067 (Liu) (see PhysProof/ThirdParty/DeepMind/BerryKeatingDilation/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Characterizes deficiency subspaces of the transported Bender-Brody-Mueller minimal operator through period-one distributional.",
+    "formal_envelope": "Proves g belongs to transportedMinimalOp.deficiencySubspace mu iff weakDilationSub mu g.",
+    "proof_engine": "Pairs compactly supported half-line test functions with continuous."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Vendored Apache-2.0 DeepMind formal-papers module verified with zero sorry declarations."
+  },
+  "literature": {
+    "bib_keys": [
+      "GelfandVilenkin1964",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GelfandVilenkin1964",
+        "ref": "Chapter I generalized functions and translation-invaria",
+        "role": "Distributional pairing and annihilator characterization of difference operators"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "BerryKeatingDilation.DeficiencyCriterion",
+        "role": "Period-one distributional characterization of transported BBM deficiency subspaces"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formulates weak adjoint annihilation via Schwartz distributions on the open.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Builds atop emerging Lean 4.",
+      "physlib_physlean": "Absent; rigorous distributional operator theory.",
+      "coq_rocq": "Locally convex LF-space distributions on.",
+      "isabelle_afp": "Schwartz distributions absent at LF-space.",
+      "other_lean": "Vendored Apache-2.0 Google DeepMind distributional."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Schwartz distributions D'((0, inf), C) and HalfLineL2 unbounded.",
+      "where_idealization_breaks": [
+        "Characterization holds specifically on the minimal compact-support."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Testing an operator residual exclusively against unit-shift differences detects only deviations Formalized and typechecked directly inside the Lean 4 kernel without unverified domain.",
+    "paper_vs_kernel_trap": "Mathlib distributions pair over real test functions, requiring explicit conjugation and complexPairing bridges Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "key_equation_ascii": "(forall phi, R(phi(x) - phi(x-1)) = 0) <-> shiftLeftDistribution(R) = R",
+    "glossary_anchors": [
+      "rh-quantum-chaos",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Compactly supported open half-line test domain",
+      "formal_binder": "(R : D'(posHalfLineOpens, C))",
+      "what_breaks_if_dropped": "Without compact support strictly inside the open positive half-line.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.25,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "number-theory-zeta",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "mem_deficiencySubspace_transportedMinimalOp_iff",
+    "informal_claim": "A half-line L2 vector g lies in the deficiency subspace.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "simp",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Defining unit right-shift on half-line test functions without.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Classify tempered period-one distributions on (0, inf)."
+}

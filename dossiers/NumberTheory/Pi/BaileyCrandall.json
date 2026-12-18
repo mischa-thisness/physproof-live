@@ -1,0 +1,140 @@
+{
+  "module": "PhysProof.NumberTheory.Pi.BaileyCrandall",
+  "fingerprints": {
+    "decl_sig_sha256": "020e725a46c7a39e24c0e3db94a9cf62528cce969bc24447f3858325d1682185",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure number-theory module (no physical dynamics) proving the 1995 Bailey-Borwein-Plouffe base-16 series identity for pi and unconditionally reducing.",
+    "formal_envelope": "Proves exact BBP series convergence to Real.pi and shows equidistribution mod 1 of baileyCrandallOrbit implies base-16.",
+    "proof_engine": "Evaluates integral_bbpIntegrand via explicit antiderivative differentiation, bounds geometric BBP tails, transfers Weyl sums."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "CC0-1.0 pure-kernel number-theory module (tags PP-0164, PP-0165; scope=whole; zero sorrys; zero custom axioms; no physical dynamics."
+  },
+  "literature": {
+    "bib_keys": [
+      "Stoneham1973",
+      "BaileyCrandall2002",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Stoneham1973",
+        "ref": "Base-specific rational series expansions and normal num",
+        "role": "Established the rational-series approach to base-specific digit distribution extended to pi."
+      },
+      "direct_formalized_source": {
+        "bib_key": "BaileyCrandall2002",
+        "ref": "Secs. 2–4, BBP Formula for Pi and Orbit Iteration x_{n+",
+        "role": "Direct source for the Bailey-Crandall recurrence, quartic rational perturbation r_n, and reduction."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves both directions baileyCrandall_equidistributed_iff_borelNormal_16 and base-2 descent baileyCrandall_equidistributed_implies_borelNormal_2 purely via Real.distInt tail bounds and Wall's Weyl-sum.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 provides Real.pi and interval integrals but lacks both bbp_pi_identity and the Bailey-Crandall orbit reduction.",
+      "physlib_physlean": "No overlap; pure transcendental and dynamical number theory.",
+      "coq_rocq": "Coq formalizations include BBP hexadecimal pi formulas in numeric libraries without.",
+      "isabelle_afp": "Isabelle AFP formalizes pi irrationality and series approximations but not the Bailey-Crandall.",
+      "other_lean": "First complete pure-kernel Lean 4 formalization coupling the BBP pi series to the base-16."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure analytic and dynamical number theory over R; unconditionally valid for base-16 and base-2.",
+      "where_idealization_breaks": [
+        "Does not prove baileyCrandallOrbit is equidistributed mod 1, which remains an open conjecture."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Multiplying pi by 16^n in the BBP series isolates a kicked mod-1 recurrence plus a quadratically decaying 8/(15*(n+2)^2).",
+    "paper_vs_kernel_trap": "Popular expositions sometimes conflate the BBP digit-extraction formula with a proof of pi's normality, and paper proofs equate {16^n.",
+    "key_equation_ascii": "pi = sum_{k>=0} 16^(-k) * (4/(8k+1) - 2/(8k+4) - 1/(8k+5) - 1/(8k+6)); Equidist(x_n) ",
+    "glossary_anchors": [
+      "pi-normality",
+      "mathlib4",
+      "linarith"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive index n >= 1 for Bailey-Crandall perturbation ",
+      "formal_binder": "(hn : 1 ≤ n)",
+      "what_breaks_if_dropped": "At n = 0 four negative factors give baileyCrandallR 0 = 16/21 > 0, breaking.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.5,
+    "information_weight": 0.4,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "number-theory-zeta",
+    "cross_pillar_bridges": [
+      {
+        "target_module": "PhysProof.NumberTheory.Pi.BorelNormality",
+        "mechanism": "Imports Wall's equidistribution theorem and base-descent lemmas from BorelNormality."
+      }
+    ]
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.NumberTheory.Pi.bbp_pi_identity",
+    "informal_claim": "Proves the exact 1995 Bailey-Borwein-Plouffe hexadecimal infinite series identity for pi and proves unconditionally that equidistribution.",
+    "key_tactic_idioms": [
+      "explicit antiderivative ",
+      "ring quartic denominator",
+      "Weyl exponential-sum tor"
+    ],
+    "anti_goodhart_lesson": "Pointwise convergence |x_n - fract(16^n pi)| -> 0 fails when 16^n pi nears.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [
+      "pi_bc_orbit_partial",
+      "pi_bc_r_eq_bbp"
+    ],
+    "lab_cockpit": "pi",
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.NumberTheory.Pi.bbp_pi_identity",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Formalize the spigot-style modular exponentiation algorithm extracting the n-th hexadecimal digit of pi directly."
+}

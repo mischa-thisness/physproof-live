@@ -1,0 +1,136 @@
+{
+  "module": "PhysProof.Physics.Classical.Symplectic.SymmetricPolarBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "a5c3a21bb4fdddc571754287f0c732eb5dd8ab713785d53a6c5bcb358ad197ed",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Thin pure-kernel bridge re-exporting the vendored openai-math (OAI.SymmetricPolar) theorem that any centrally symmetric convex body K in dimension.",
+    "formal_envelope": "1-line re-export over upstream OAI.SymmetricPolar types (Position n, IsSymmetricConvexBody K, polarProduct K, gromovWidth, capacityBall n c.",
+    "proof_engine": "Delegates geometric capacity and embedding proofs to the vendored formal-papers library and certifies three-axiom."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Thin 1-declaration pure-kernel wrapper (E0, AssertNoSorry, AssertPureKernel) directly aliasing OAI.SymmetricPolar.symmetric_polar_main from vendored openai-math (OAI.Geometry.PolarProducts.Main, not DeepMind."
+  },
+  "literature": {
+    "bib_keys": [
+      "Arnold1989",
+      "DeepMindFormalPapers2026",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Arnold1989",
+        "ref": "Cotangent phase-space geometry and canonical symplectic",
+        "role": "Classical duality between configuration vectors and conjugate dual covectors generalized by K."
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "Wave 1/2 formal-papers symmetric polar Gromov width for",
+        "role": "Upstream Lean 4 proof that c_G(K x K^o) = 4 with explicit."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Directly forwards n >= 2 and OAI.SymmetricPolar.IsSymmetricConvexBody K to vendored OAI.SymmetricPolar.symmetric_polar_main; all convexity, polar-body, and symplectic-embedding.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 formalizes Convex, Balanced, and polar sets in topological vector spaces, but lacks Gromov width.",
+      "physlib_physlean": "No convex-geometry symplectic capacity theorems in PhysLean.",
+      "coq_rocq": "No formalization of Gromov width or polar convex-body symplectic embeddings in Coq/Rocq.",
+      "isabelle_afp": "Isabelle AFP formalizes convex bodies and support functions without Gromov symplectic capacities.",
+      "other_lean": "Bridges the vendored Wave 1/2 formal-papers symmetric polar Gromov-width proof into PhysProof under AssertPureKernel."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact mathematical symplectic embeddings into Lagrangian polar products K x K^o of centrally symmetric.",
+      "where_idealization_breaks": [
+        "Asymmetric convex bodies lacking K = -K break universal Gromov width 4."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In pure cotangent phase-space geometry on R^n x R^n (n >= 2), pairing an origin-symmetric convex configuration body.",
+    "paper_vs_kernel_trap": "Proving Gromov symplectic width c_G(K x K^o) = 4 must not be conflated with the open Mahler volume conjecture.",
+    "key_equation_ascii": "K = -K convex body in R^n (n >= 2)  ==>  c_G(K x K^o) = 4 & forall 0 < c < 4, B^(2n)(",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "headline-scope-ledger",
+      "blind-lean-audit"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Central symmetry (K = -K) and convex-body regularity of",
+      "formal_binder": "(hK : IsSymmetricConvexBody K)",
+      "what_breaks_if_dropped": "Without IsSymmetricConvexBody K (which bundles convexity, compact non-empty interior, and central symmetry K = -K.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.1,
+    "information_weight": 0.35,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": [
+      {
+        "target_module": "PhysProof.Physics.Classical.Symplectic.BallPackingBridge",
+        "mechanism": "Complements multi-ball symplectic packing capacity equivalences with exact polar-body Gromov width."
+      }
+    ]
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Symplectic.SymmetricPolar.symmetric_polar_gromov_width",
+    "informal_claim": "For every dimension n >= 2 and set K : Set (Position n) satisfying OAI.SymmetricPolar.IsSymmetricConvexBody K.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Defining gromovWidth as a constant function returning 4 on polar products would trivialize.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.Symplectic.SymmetricPolar.symmetric_polar_gromov_width",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Connect upstream IsSymmetricConvexBody and polarProduct definitions directly to Mathlib Convex, Balanced, and NormedSpace unit-ball/dual-ball."
+}

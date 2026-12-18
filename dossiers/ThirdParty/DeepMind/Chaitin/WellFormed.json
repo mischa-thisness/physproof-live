@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.Chaitin.WellFormed",
+  "fingerprints": {
+    "decl_sig_sha256": "f0efd764caf42552ad2f0198ec5d3fd897760074d87033da76edc095bcd95871",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2606.12462 (Coquand) (see PhysProof/ThirdParty/DeepMind/Chaitin/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Constructs bounded stack-machine well-formedness recognizers isFunComb, isTermComb, and isFormulaComb for Cantor-coded syntax trees inside.",
+    "formal_envelope": "Proves task-expansion derivations, wfFrameComb stack framing, dIsWfRun termination, and exact zero-iff characterizations.",
+    "proof_engine": "Object-level stack-framing derivations in system T combined with structural induction."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 DeepMind Formal Papers port adapted from Coquand arXiv:2606.12462 with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "ShepherdsonSturgis1963",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ShepherdsonSturgis1963",
+        "ref": "J. ACM 10 (1963)",
+        "role": "Elementary arithmetic encoding of finite-state stack checks"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "arXiv:2606.12462, WellFormed",
+        "role": "Strict stack-machine recognizers isFunComb, isTermComb, and isFormComb in T"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces prime-power Goedel predicates with bounded Cantor-code stack-machine combinators isFunComb, isTermComb.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Encodable decoding returns Option at.",
+      "physlib_physlean": "None; pure metamathematical syntax validation.",
+      "coq_rocq": "Meta-level syntax decidability standard; no.",
+      "isabelle_afp": "HF term predicates in AFP.",
+      "other_lean": "DeepMind formal-papers arXiv:2606.12462 WellFormed module."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure syntactic decision metatheory over Cantor-encoded AST integers with no.",
+      "where_idealization_breaks": [
+        "Exact tag decoding over arbitrary natural numbers ignores finite."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure syntactic metatheory: because Cantor projections split arbitrary integers into junk pairs, an explicit.",
+    "paper_vs_kernel_trap": "Pure syntactic metatheory: informal proofs assume recursive AST decoding, whereas system T requires explicit linear-time.",
+    "key_equation_ascii": "wfStepComb (succ (consTerm task rest)) = succ (appendComb (delta, rest))  when  wfExp",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "omega"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Non-error task expansion witness",
+      "formal_binder": "(hExp : Deriv (.eq (.app wfExpandComb task) (.succ delt",
+      "what_breaks_if_dropped": "If wfExpandComb returns zero instead of succ delta, wfStepComb enters absorbing.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.75,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.ThirdParty.DeepMind.Chaitin.dIsWfRun",
+    "informal_claim": "Proves inside system T that when isWfComb kind c equals zero, iterating.",
+    "key_tactic_idioms": [
+      "have",
+      "omega",
+      "simp",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Because Cantor pairing is surjective, skipping explicit AST well-formedness checks.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Use object-level term and formula well-formedness guards to validate substitution."
+}

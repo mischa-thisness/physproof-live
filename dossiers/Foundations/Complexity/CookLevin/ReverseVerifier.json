@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.Complexity.CookLevin.ReverseVerifier",
+  "fingerprints": {
+    "decl_sig_sha256": "89bcff423fee9d20d3bd58f1669e0188abcf5247416e9ffefc13d48b5abdb78e",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure computational complexity formalization without physical dynamics proving equivalence between standard TM2-based Complexity.InNP and framed CookLevin.InNP.",
+    "formal_envelope": "Constructs a polynomial-time TM2 verifier unpacking 11-delimited escaped envelopes of exact length 2 *.",
+    "proof_engine": "Composes polynomial-time framed programs with bidirectional certificate decoding via simp and refine."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical TM2 complexity proof with zero sorrys, zero custom axioms, and assert_pure_kernel checks."
+  },
+  "literature": {
+    "bib_keys": [
+      "Cook1971",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Cook1971",
+        "ref": "Thm. 1",
+        "role": "NP verifier certificate framing"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CookLevin.ReverseVerifier",
+        "role": "Explicit TM2 reverse envelope bridge"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces informal third-symbol tape delimiter assumptions with an explicit binary MarkerEnvelope parser and escaped.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Extends Mathlib Turing.TM2ComputableInPolyTime with bidirectional.",
+      "physlib_physlean": "No Turing complexity or NP.",
+      "coq_rocq": "Analogous to Coq Undecidability Library.",
+      "isabelle_afp": "Parallels Isabelle AFP Cook_Levin binary.",
+      "other_lean": "Completes VerifierAssembly inside the PhysProof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact discrete semantics for finite-alphabet multi-stack Turing machines under polynomial step bounds.",
+      "where_idealization_breaks": [
+        "Unbounded tape capacity ignores finite silicon memory limits"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Think of a binary packet decoder stripping a 11 header marker and validating a fixed-length 2.",
+    "paper_vs_kernel_trap": "Pure discrete complexity math without physical dynamics; unlike textbook proofs that separate input and witness.",
+    "key_equation_ascii": "Complexity.InNP L <-> CookLevin.InNP (fun x => L x = true)",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Polynomial-time computability of framed verifier",
+      "formal_binder": "(hV : TM2ComputableInPolyTime pairBits (fun b : Bool =>",
+      "what_breaks_if_dropped": "Without hV : TM2ComputableInPolyTime pairBits (fun b : Bool => [b]) V, envelopeProgram.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.75,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CookLevin.ReverseVerifier.inNP_iff_framed",
+    "informal_claim": "A Boolean decision problem L belongs to standard TM2-based Complexity.InNP if and only if.",
+    "key_tactic_idioms": [
+      "simp",
+      "congr",
+      "refine",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Both directions require actual polynomial-time TM2 constructions rather than existential encoding axioms.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect framed NP equivalence to concrete Karp reductions between encoded 3-SAT."
+}

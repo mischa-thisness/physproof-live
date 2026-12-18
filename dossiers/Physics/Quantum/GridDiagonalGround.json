@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.GridDiagonalGround",
+  "fingerprints": {
+    "decl_sig_sha256": "e37a82862f24b5ab9ed1e87fc7da2e2a9600efe08cd93c1e6c7e9dd979a4b5d8",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves every unique ground state of a diagonal grid operator.",
+    "formal_envelope": "Proves reducedDensity_unit_smul, diagonal_uniqueGround_eq_phase_productGround, and diagonal_uniqueGround_entropy_zero across all regions.",
+    "proof_engine": "Isolates a unique active configuration from diagonal nondegeneracy."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel finite-dimensional spectral proof on State L q with zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hastings2007",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hastings2007",
+        "ref": "J. Stat. Mech. (2007) P08024",
+        "role": "Zero-entropy classical product ground states as the unentangled baseline for quantum area."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Physics.Quantum.GridDiagonalGround",
+        "role": "Characterization of unique diagonal ground states as phased product states with zero."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Covers arbitrary finite-grid configuration-diagonal matrices regardless of interaction locality, requiring.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides Matrix.diagonal without quantum partial.",
+      "physlib_physlean": "No lattice ground-state entanglement-entropy characterization.",
+      "coq_rocq": "Diagonal matrix eigenvector lemmas exist.",
+      "isabelle_afp": "Diagonal spectral facts lack 2D.",
+      "other_lean": "Extends PhysProof GridProductGround zero-entropy baseline."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Nondegenerate ground states of finite-dimensional operators diagonal.",
+      "where_idealization_breaks": [
+        "Spontaneous symmetry breaking in degenerate classical Ising."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Operators diagonal in the lattice configuration basis lack off-diagonal quantum fluctuations, forcing Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Informal proofs quotient out global complex phases implicitly, whereas State L q vectors Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "UniqueGround(diag(d), Omega, E0)  ==>  Omega = exp(i*theta)|c>  and  S(Omega, A) = 0",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Uniqueness of the diagonal ground state",
+      "formal_binder": "(hground : UniqueGround (Matrix.diagonal d) Ω E₀)",
+      "what_breaks_if_dropped": "Dropping uniqueness lets degenerate diagonal operators admit entangled ground-state.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.15,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "diagonal_uniqueGround_entropy_zero",
+    "informal_claim": "Every unique ground state of a configuration-diagonal grid operator equals.",
+    "key_tactic_idioms": [
+      "pointwise diagonal matri",
+      "unit-modulus complex pha",
+      "reduced density invarian"
+    ],
+    "anti_goodhart_lesson": "Do not restrict UniqueGround to positive real eigenvectors.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Perturb a gapped configuration-diagonal Hamiltonian by a small."
+}

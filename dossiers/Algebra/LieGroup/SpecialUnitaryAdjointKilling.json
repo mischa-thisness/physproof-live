@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.SpecialUnitaryAdjointKilling",
+  "fingerprints": {
+    "decl_sig_sha256": "e24ef1f39a2619ce032a8c2a232b37c39e1cfb733c571821ba7e3e05d0fe7fae",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure mathematical Lie algebra bridge lifting SU(n) conjugation to Mathlib Lie automorphisms and reconciling.",
+    "formal_envelope": "Equates in-house matrix commutators with Mathlib LieAlgebra.ad, constructs SU(n) Lie automorphisms.",
+    "proof_engine": "Transports commutator brackets across linear equivalences and verifies trace invariance."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.SpecialUnitaryAdjointKilling.SU2Control.adSuAut_not_injective",
+      "PhysProof.SpecialUnitaryAdjointKilling.SU2Control.adSuRep_not_injective",
+      "PhysProof.SpecialUnitaryAdjointKilling.SU2Control.not_forall_linearEquiv_preserves_killingForm",
+      "PhysProof.SpecialUnitaryAdjointKilling.SU2Control.scaleTwo_not_mem_lieAutSubgroup"
+    ],
+    "audit_notes": "Pure mathematical Lie algebra bridge without physical dynamics, verified free of sorry."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "Hall2015",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. 2",
+        "role": "Killing form as trace of composed adjoint endomorphisms"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 7",
+        "role": "Ad-invariance of the real Killing form on compact su(n)"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Bridges in-house subtype adjoint operators to Mathlib trace Killing forms and proves.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Defines abstract trace Killing form.",
+      "physlib_physlean": "Uses matrix trace conventions without.",
+      "coq_rocq": "No MathComp bridge between concrete.",
+      "isabelle_afp": "No formal equivalence between matrix-trace.",
+      "other_lean": "Eliminates definition-drift risk between in-house."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional real Lie algebras su(n) of special unitary matrix groups.",
+      "where_idealization_breaks": [
+        "Applies solely to finite-dimensional matrix Lie algebras; loop."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Invariant bilinear forms on symmetry algebras ensure coordinate-independent inner products under group conjugation Formalized and typechecked.",
+    "paper_vs_kernel_trap": "Mathlib LieEquiv.trans composes left-to-right so adSuLie_mul reverses factor order, whereas LinearEquiv subgroup multiplication restores covariant.",
+    "key_equation_ascii": "B_{su(n)}(X, Y) = Tr_R(ad_X o ad_Y), B(Ad_g X, Ad_g Y) = B(X, Y)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Bracket-preserving SU(n) Lie automorphism vs general re",
+      "formal_binder": "(g : SpecialUnitaryGroup n)",
+      "what_breaks_if_dropped": "Replacing bracket-preserving SU(n) automorphisms with arbitrary real linear equivalences like scaleTwo.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.SpecialUnitaryAdjointKilling.SU2Control.scaleTwo_changes_killingForm",
+      "witness_module": "PhysProof.Algebra.LieGroup.SpecialUnitaryAdjointKilling"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.35,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "adInHouseLinear_eq",
+    "informal_claim": "The transported in-house matrix commutator map on suLie n equals Mathlib canonical.",
+    "key_tactic_idioms": [
+      "rw",
+      "ext",
+      "simp",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Bridging an in-house definition to Mathlib's canonical LieAlgebra.ad prevents bespoke.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive the exact proportionality constant 2n between the intrinsic su(n)."
+}

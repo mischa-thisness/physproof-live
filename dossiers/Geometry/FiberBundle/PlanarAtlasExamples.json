@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.PlanarAtlasExamples",
+  "fingerprints": {
+    "decl_sig_sha256": "269b4cd0274cdd56f7fb059a934859e0e6e5b07014a54f0f307e810560ba9bd8",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Instantiates a two-chart quaternion planar transport atlas witnessing multi-chart horizontal lifts, inhomogeneous gauge derivatives.",
+    "formal_envelope": "Constructs PlanarTransportAtlas.ofFrames over two overlapping planar half-planes with identity and rotating quaternion.",
+    "proof_engine": "Combines explicit rational-interval norm_num bounds, quaternion algebra counterexamples, and general."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.UnitaryBundleLift.PlanarAtlasExamples.backtrackingClock_not_monotone",
+      "PhysProof.UnitaryBundleLift.PlanarAtlasExamples.no_single_chart"
+    ],
+    "audit_notes": "Pure kernel mathematical non-vacuity suite verified by thirteen assert_pure_kernel checks with zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "Nakahara2003"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Ch. II, Sec. 1-3",
+        "role": "Local frame trivializations and multi-chart horizontal lifts"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Nakahara2003",
+        "ref": "Ch. 10, Ex. 10.1",
+        "role": "Two-patch SU(2)/unit-quaternion gauge overlap and non-Abelian parallel transport"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Trivializes one global planar connection across two overlapping half-planes using Bool-indexed quaternion.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Inhabits abstract star-algebra and quaternion.",
+      "physlib_physlean": "Provides concrete SU(2)/quaternion multi-patch transport.",
+      "coq_rocq": "No kernel-checked multi-chart quaternion parallel-transport.",
+      "isabelle_afp": "No inhabited quaternion multi-chart gauge-transport.",
+      "other_lean": "Serves as the anti-vacuity witness."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Explicit two-chart open planar cover with smooth unit-quaternion gauge frames.",
+      "where_idealization_breaks": [
+        "Planar R^2 base is topologically contractible, unlike S^2 monopole."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A parabolic planar path crosses from a stationary lower frame into a rotating upper.",
+    "paper_vs_kernel_trap": "Single-chart paths leave transition laws untested, and naive pure conjugation without frame derivatives fails.",
+    "key_equation_ascii": "!(connection i).Contains(path); exists! f, atlas.IsHorizontal(path, f) & f(0) = z; qu",
+    "glossary_anchors": [
+      "lean4",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Seam knot inside overlap (1/4, 3/4)",
+      "formal_binder": "(hc : 1 / 4 < c)",
+      "what_breaks_if_dropped": "Dropping 1 / 4 < c invalidates upper-chart containment in itinerary.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.UnitaryBundleLift.PlanarAtlasExamples.no_single_chart",
+      "witness_module": "PhysProof.Geometry.FiberBundle.PlanarAtlasExamples"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.35,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.UnitaryBundleLift.PlanarAtlasExamples.unique_lift",
+    "informal_claim": "For every initial unit quaternion, the two-chart planar atlas admits a unique.",
+    "key_tactic_idioms": [
+      "norm_num",
+      "have",
+      "exact",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Always pair abstract bundle infrastructure with inhabited multi-chart, noncommutative.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Construct a nontrivial S^2 Hopf-fibration two-chart quaternion atlas with nonzero."
+}

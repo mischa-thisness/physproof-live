@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.ClassicalSequentialGrowth",
+  "fingerprints": {
+    "decl_sig_sha256": "9e15e0d5ac3e49d2fb384008c96a2c048179cdbdbfa0bb1ef63048ba9088f544",
+    "axiom_closure_sha256": "8415c9480cbade2f97fd58404c6fbb60ebd80e74e406c60ef6ffbc5f60034fea",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes finite labeled causal-set one-step poset extensions and CSG axiom structures while axiomatizing Rideout-Sorkin.",
+    "formal_envelope": "Proves LabeledCauset nonemptiness and one-step partial-order extension over downward-closed precursor sets (csg_preserves_causet).",
+    "proof_engine": "Finite index casting across Fin, induction, and decidable order checks."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Contains 1 custom placeholder axiom (RideoutSorkinClassificationHolds.placeholder) over an opaque Prop; labeledCauset_nonempty."
+  },
+  "literature": {
+    "bib_keys": [
+      "Surya2019",
+      "BenincasaDowker2010",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Surya2019",
+        "ref": "Sec. 6.1 (Rideout-Sorkin 1999)",
+        "role": "Classical sequential growth dynamics for causal sets"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Surya2019",
+        "ref": "Sec. 6.1",
+        "role": "Review of Rideout-Sorkin classical sequential growth axioms, Bell causality, and general covariance"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Constructively proves one-step poset extension above downward-closed subsets on Fin size, encodes.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Finite partial-order extension over Fin.",
+      "physlib_physlean": "No causal-set sequential growth models.",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Classical Markovian birth-by-birth growth of finite naturally labeled causal sets.",
+      "where_idealization_breaks": [
+        "Classical transition probabilities omit quantum interference between causal-set histories."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Classical sequential growth builds a finite labeled causal set one element at a time.",
+    "paper_vs_kernel_trap": "rideoutSorkinClassification is an uninterpreted opaque Prop axiom rather than the coupling-constant theorem, TransitionRule omits probability.",
+    "key_equation_ascii": "j <= i and i in S -> j in S  ==>  C' = C union {x_n} is a LabeledCauset",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "custom-axiom"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Downward-closed precursor set",
+      "formal_binder": "(hdown : ∀ i j, i ∈ S → C.order j i → j ∈ S)",
+      "what_breaks_if_dropped": "If S contains i without an ancestor j satisfying C.order j.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.4,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.csg_preserves_causet",
+    "informal_claim": "Adjoining a new element above any downward-closed precursor set S.",
+    "key_tactic_idioms": [
+      "simp",
+      "induction",
+      "intro",
+      "decide"
+    ],
+    "anti_goodhart_lesson": "Verify partial-order preservation on growth steps constructively (csg_preserves_causet), while separating.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "LabeledCauset",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Prove the Rideout-Sorkin ratio factorization from BellCausality and GeneralCovariance."
+}

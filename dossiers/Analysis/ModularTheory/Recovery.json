@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Analysis.ModularTheory.Recovery",
+  "fingerprints": {
+    "decl_sig_sha256": "43acbb44e5a96b0098fea7e98f89c84cd8b7bd22ce823a442545bfa14b2adade",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Analysis/ModularRecovery/Recovery.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Proves in bounded_recovery that ScalarCentralizer and positive modular orbit defects yield uniformly bounded algebra.",
+    "formal_envelope": "Given StandardModularData H, ScalarCentralizer, a free Ultrafilter on Nat, and shrinking bands.",
+    "proof_engine": "Four-phase polarization sums, narrow-band fourth-moment bounds, C*-polar cutoffs, and ultrafilter."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 OpenAI math BoundedRecovery capstone module with zero custom axioms, zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "Takesaki1970",
+      "RieffelVanDaele1977"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Takesaki1970",
+        "ref": "Ch. 10-15",
+        "role": "Spectral subspaces of modular automorphism groups and centralizer structure"
+      },
+      "direct_formalized_source": {
+        "bib_key": "RieffelVanDaele1977",
+        "ref": "Sec. 3-4",
+        "role": "Bounded spectral-subspace approximation in Tomita-Takesaki modular theory"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Enforces narrow-band width twice rho at most one for fourth-moment estimates.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Culminating narrow-band bounded modular recovery.",
+      "physlib_physlean": "Absent in PhysLean/HepLean.",
+      "coq_rocq": "No formalization of spectral-band bounded.",
+      "isabelle_afp": "Absent in Isabelle AFP.",
+      "other_lean": "Capstone recovery theorem of the."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure mathematical von Neumann algebra theory on complex Hilbert spaces.",
+      "where_idealization_breaks": [
+        "Algebras with large non-trivial modular centralizers (such as abelian."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Averages modular phases across narrow spectral bands, clips operator norms via polarCutoff, and re-localizes.",
+    "paper_vs_kernel_trap": "Nonlinear amplitude clipping via polarCutoff destroys compact spectral support, requiring explicit bandFilter smoothing that dilates.",
+    "key_equation_ascii": "ScalarCentralizer S /\\ delta_n -> 0 -> RecoveryConclusion S T s delta",
+    "glossary_anchors": [
+      "classical-choice",
+      "mathlib4",
+      "omega"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Scalar modular centralizer hypothesis",
+      "formal_binder": "(hscalar : S.ScalarCentralizer)",
+      "what_breaks_if_dropped": "Without S.ScalarCentralizer, modular time averages fail to collapse to scalar state.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.2,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "bounded_recovery",
+    "informal_claim": "Under ScalarCentralizer and positive ultrafilter-averaged modular orbit defect, extracts uniformly norm-bounded algebra.",
+    "key_tactic_idioms": [
+      "four-phase polarization ",
+      "narrow-band fourth-momen",
+      "C*-polar cutoff tuning w"
+    ],
+    "anti_goodhart_lesson": "Omitting uniform norm control on the recovered algebra sequence.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect scalar-centralizer bounded spectral-band recovery to Connes spectral invariant S(M)."
+}

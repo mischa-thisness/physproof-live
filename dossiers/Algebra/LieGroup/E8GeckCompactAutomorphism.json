@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.E8GeckCompactAutomorphism",
+  "fingerprints": {
+    "decl_sig_sha256": "074a54b12307885e1e1f4f0574e25b932099fe1818f0de11e7a418bddc91bcd8",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Equips the 248-dimensional compact Geck E8 algebra with its negative-Killing inner product and proves its automorphism.",
+    "formal_envelope": "Proves dimension 248, negative-Killing inner-product isometry, compactness and no-small-subgroups for Aut, plus a nontrivial.",
+    "proof_engine": "Embeds bracket-preserving continuous linear units into orthogonal operators on a finite-dimensional Hilbert."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel topological Lie-algebra automorphism construction with zero custom axioms and zero sorrys; also exhibits."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "Hall2015",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. II, Sec. 5",
+        "role": "Killing form invariance under Lie algebra automorphisms"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 1 & Ch. 7",
+        "role": "Compactness of automorphism groups preserving a definite Killing form"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Realizes Aut inside Banach algebra units on Space so product-ball embedding and faithful Banach.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has LieEquiv and killingForm but.",
+      "physlib_physlean": "Does not construct the 248-dimensional.",
+      "coq_rocq": "No formalization of the compact.",
+      "isabelle_afp": "No construction of compact exceptional.",
+      "other_lean": "Bridges Geck's combinatorial E8 algebra."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact 248-dimensional real Hilbert-Lie algebra structure and compact topological group theory.",
+      "where_idealization_breaks": [
+        "Split real form E8(8) has an indefinite Killing form of signature."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "For compact E8, the negative Killing form defines a positive-definite metric forcing every symmetry automorphism.",
+    "paper_vs_kernel_trap": "Because operator units carry product-inverse topology, the kernel bounds both u and u.inv inside closed unit balls.",
+    "key_equation_ascii": "<x, y> = -B(x, y), dim_R(Space) = 248, u in Aut => <u x, u y> = <x, y> and ||u|| <= 1",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "isdefeq",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Lie-bracket homomorphism condition",
+      "formal_binder": "(g : Aut)",
+      "what_breaks_if_dropped": "Dropping Lie-bracket preservation on invertible operators loses Killing-form isometry and norm bounds, enlarging.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.3,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "equiv_inner",
+    "informal_claim": "Every continuous Lie-algebra automorphism of the 248-dimensional compact E8 space preserves the negative-Killing inner.",
+    "key_tactic_idioms": [
+      "rw",
+      "ext",
+      "have",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Verify non-triviality of an automorphism subgroup via an explicit non-identity element such.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "Space",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Determine the index of the connected identity component IdentityAut inside full Aut."
+}

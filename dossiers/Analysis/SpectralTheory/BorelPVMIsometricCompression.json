@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Analysis.SpectralTheory.BorelPVMIsometricCompression",
+  "fingerprints": {
+    "decl_sig_sha256": "30d26aec7cc4d6aae770797492ad89ac9ff1ecc8702caa7252be7863b5091fc7",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pulls back a joint four-variable Borel PVM along a range-invariant linear isometry.",
+    "formal_envelope": "Intertwines compressed joint Borel projections, coordinate marginal scalar measures, marginal.",
+    "proof_engine": "Conjugates ambient projections by the isometry and its."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.BorelPVMIsometricCompression.Controls.axisEmbedding_not_surjective"
+    ],
+    "audit_notes": "All pullback theorems, non-surjective embedding checks, and non-idempotent compression counterexamples."
+  },
+  "literature": {
+    "bib_keys": [
+      "Conway1990",
+      "Schmudgen2012"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Conway1990",
+        "ref": "Ch. II & Ch. IX",
+        "role": "Compression of projections and normal operators to reducing subspaces."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Schmudgen2012",
+        "ref": "Ch. 4, Sec. 4.2",
+        "role": "Restriction and isometric pullback of Borel spectral measures to reducing subspaces."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formulates reducing-subspace restriction via an explicit linear isometry J.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Builds on Mathlib LinearIsometry and.",
+      "physlib_physlean": "Not formalized in PhysLean.",
+      "coq_rocq": "No joint Borel PVM isometric.",
+      "isabelle_afp": "AFP operator theory lacks BorelPVM4.",
+      "other_lean": "Standalone pure-kernel pullback layer for."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Complex Hilbert spaces connected by a linear isometry.",
+      "where_idealization_breaks": [
+        "Open quantum subsystems coupled to an environment."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Motivated by invariant Hilbert sectors, an isometrically embedded subspace preserved by ambient Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Compressing a projection onto an arbitrary subspace yields a non-idempotent contraction unless range Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "E_H(S) = J* E_K(S) J,  J (E_H(S) x) = E_K(S) (J x)  when E_K(S)(ran J) <= ran J",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4",
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Range invariance under ambient spectral projections",
+      "formal_binder": "(hE : ∀ S hS x, (E.proj S hS).toClm (J x) ∈ Set.range J",
+      "what_breaks_if_dropped": "Without range invariance hE, adjoint compression loses idempotence.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.BorelPVMIsometricCompression.Controls.noninvariant_compression_not_idempotent",
+      "witness_module": "PhysProof.Analysis.SpectralTheory.BorelPVMIsometricCompression"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.25,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.BorelPVMIsometricCompression.compress_intertwine",
+    "informal_claim": "Compressing a joint Borel PVM along a range-invariant linear isometry.",
+    "key_tactic_idioms": [
+      "rw",
+      "apply",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Includes an explicit kernel counterexample proving compression.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Combine marginal subspace invariance with isometric compression."
+}

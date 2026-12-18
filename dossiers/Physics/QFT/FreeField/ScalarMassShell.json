@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.ScalarMassShell",
+  "fingerprints": {
+    "decl_sig_sha256": "13b3d77ca1460f1b26aab151dde6b0f2e095c6d75c7710ce0ed9b4e5c3000c9d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Builds the acyclic pure-kernel one-particle mass-shell measure, relativistic dispersion bounds, and separable Hilbert space underlying.",
+    "formal_envelope": "Defines onShellEnergy and massShellMeasure for m > 0, proves multi-particle energy thresholds n *.",
+    "proof_engine": "Bounds the Lorentz-invariant density 1 / (2 E(p)) uniformly by 1 /."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel measure-theoretic and relativistic kinematic foundation (zero custom axioms, zero sorrys, PP-0110)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Chapter I.3, Wigner positive-mass irreducible spin-0 re",
+        "role": "Establishes the positive-mass hyperboloid L^2 space as the fundamental spin-0 relativistic state."
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Section IX.8 and X.7, Lorentz-invariant measure on the ",
+        "role": "Defines the R^3 momentum parametrization, smooth dispersion E(p), and weighted L^2 inner."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Parametrizes the upper mass hyperboloid globally over R^3 via density 1 / (2 E(p)).",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Builds on Mathlib4 MeasureTheory.Lp, ContDiff.",
+      "physlib_physlean": "HepLean covers algebraic Lorentz four-vectors.",
+      "coq_rocq": "No Lorentz-invariant mass-shell L^2 measure.",
+      "isabelle_afp": "Isabelle AFP formalizes Lebesgue/Bochner Lp.",
+      "other_lean": "First pure-kernel 3+1D Lorentz-invariant mass-shell."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Relativistic single-particle and free multi-particle on-shell kinematics E^2 = |p|^2 + m^2.",
+      "where_idealization_breaks": [
+        "Breaks at m = 0 where the mass hyperboloid degenerates."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Every relativistic spinless particle of mass m > 0 lives on an upper momentum hyperboloid E^2.",
+    "paper_vs_kernel_trap": "Textbooks treat d^3p / (2 E_p) informally; the kernel requires m > 0 to dominate massShellMeasure.",
+    "key_equation_ascii": "E(p) = sqrt(|p|^2 + m^2) >= m > 0; dmu_m(p) = dp / (2 E(p)) <= (1 / 2m) dp; sum_{i=1}",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "mathlib4",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly positive rest mass bounding the Lorentz-invari",
+      "formal_binder": "(hm : 0 < m)",
+      "what_breaks_if_dropped": "At m = 0, E(p) = |p| loses smoothness at p = 0.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.2,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.OneParticleSpace.separableSpace",
+    "informal_claim": "For m > 0, the relativistic one-particle Hilbert space L^2(R^3, dp / (2 sqrt(|p|^2.",
+    "key_tactic_idioms": [
+      "uniform Radon-Nikodym de",
+      "smooth hyperboloid graph"
+    ],
+    "anti_goodhart_lesson": "Constructing an L^2 space over a custom Radon-Nikodym measure without proving separability.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend the massive m > 0 mass-shell measure construction to the punctured."
+}

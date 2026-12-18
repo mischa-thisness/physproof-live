@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FockIsometricIntertwiner",
+  "fingerprints": {
+    "decl_sig_sha256": "6eab4c5a0fdf5d3b29a723eb958f2cd828bc57c265746df638d4c09153fa55b7",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Any bounded Fock operator fixing the vacuum and intertwining dense span Segal fields.",
+    "formal_envelope": "Holds on BoseFockSpace h given a complex span dense set S.",
+    "proof_engine": "Inducts on pure-tensor particle number by subtracting lower annihilation contractions."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel proof gated by AssertPureKernel with zero sorrys or custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Haag1996"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sec. X.7",
+        "role": "Uniqueness and isometricity of second-quantized Segal-field implementers"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. II.1-II.2",
+        "role": "Symmetry implementation from vacuum invariance and field covariance"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves isometricity without assuming surjectivity or unitarity of U, requiring only boundedness.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has LinearIsometry and Isometry, without.",
+      "physlib_physlean": "No completed Fock-space symmetry-implementer isometricity.",
+      "coq_rocq": "No formal proof deriving Fock.",
+      "isabelle_afp": "Lacks bosonic Fock-space covariance-to-isometry theorems.",
+      "other_lean": "First Lean 4 proof deriving."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact Hilbert-space theorem for symmetry implementers in free bosonic quantum.",
+      "where_idealization_breaks": [
+        "Spontaneously broken symmetries lack a vacuum-fixing Fock operator despite."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Fixing the vacuum while isometrically transforming single particle field excitations uniquely preserves all multiparticle.",
+    "paper_vs_kernel_trap": "Field covariance alone permits nonisometric scalar multiples like doubling_control, and adding vacuum invariance proves Isometry.",
+    "key_equation_ascii": "U Omega = Omega  and  U Phi(f) = Phi(T f) U  (span S dense)  ==>  ||U x|| = ||x||",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Dense complex span of label set",
+      "formal_binder": "(hS : Dense ((Submodule.span ℂ S) : Set h))",
+      "what_breaks_if_dropped": "Restricting S to zero lets the rank one vacuum projection fix.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.FockIsometricIntertwiner.vacuum_projection_control",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.FockIsometricIntertwiner"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.15,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "isometry_of_covariance",
+    "informal_claim": "Any bounded map on BoseFockSpace h fixing the vacuum and intertwining dense.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "exact",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Pairs the main theorem with vacuum-projection and scalar-doubling counterexamples proving.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Pair covariance isometricity with inverse-element covariance to certify full unitary."
+}

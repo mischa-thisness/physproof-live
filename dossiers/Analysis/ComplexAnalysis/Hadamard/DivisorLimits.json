@@ -1,0 +1,136 @@
+{
+  "module": "PhysProof.Analysis.ComplexAnalysis.Hadamard.DivisorLimits",
+  "fingerprints": {
+    "decl_sig_sha256": "702b85e11361f8e8a96f6c484684ac7eca0d52281f66dcd16ff76e7513b89a3b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/patches/PrimeNumberTheoremAnd-lean4341.patch (SiegelZeros/DivisorLimits.lean) via https://github.com/openai/math",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure complex-analysis module (no physical dynamics) proving genus-m canonical product quotient analyticity, zero-multiplicity matching.",
+    "formal_envelope": "Covers genus-m canonical products under (m + 1)-power reciprocal-zero summability, vanishing-order matching.",
+    "proof_engine": "Uses punctured-neighborhood filter limits, Function.update removable-singularity analyticity, finite-versus-canonical product factorization."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 port from OpenAI math commit adc7f1241b (PrimeNumberTheoremAnd patch SiegelZeros/DivisorLimits.lean); zero sorrys, zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Conway1990",
+      "PrimeNumberTheoremAnd"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Conway1990",
+        "ref": "Ch. XI, Weierstrass-Hadamard Canonical Products",
+        "role": "Establishes uniform convergence, zero-multiplicity preservation, and termwise logarithmic differentiation of canonical products."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PrimeNumberTheoremAnd",
+        "ref": "Hadamard canonical product analyticity and vanishing or",
+        "role": "Lean 4 complex-analytic architecture linking partial products to canonical infinite products."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces informal root-list indexing with fiber cardinality over divisorZeroIndex0 and explicit Function.update punctured.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Extends Mathlib's AnalyticAt, analyticOrderNatAt, and logDeriv APIs.",
+      "physlib_physlean": "No overlap; pure complex function theory without field-theoretic.",
+      "coq_rocq": "No equivalent genus-m canonical Weierstrass-Hadamard divisor product limit.",
+      "isabelle_afp": "Isabelle AFP formalizes Weierstrass factorization on open domains.",
+      "other_lean": "Part of the Apache-2.0 Hadamard factorization complex-analysis chain."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure complex-analytic theorems for entire functions on C with summable reciprocal.",
+      "where_idealization_breaks": [
+        "At z0 = 0 the origin root multiplicity must be."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Factoring an entire function over infinitely many nonzero roots divides out local (z - z0)^k.",
+    "paper_vs_kernel_trap": "Informal complex analysis cancels (z - z0)^k algebraically inside an infinite product; in Lean 4, division.",
+    "key_equation_ascii": "analyticOrderNatAt (divisorCanonicalProduct m f univ) z0 = analyticOrderNatAt f z0 (f",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4",
+      "e-tiers"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Genus-(m + 1) reciprocal-zero summability",
+      "formal_binder": "(h_sum : Summable (fun p : divisorZeroIndex₀ f (Set.uni",
+      "what_breaks_if_dropped": "divisorZeroIndex0 excludes the origin, so at z0 = 0 the canonical product.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.5,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "number-theory-zeta",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.ComplexAnalysis.HadamardSupport.Complex.Hadamard.analyticOrderNatAt_divisorCanonicalProduct_eq_analyticOrderNatAt",
+    "informal_claim": "For entire f on C and any nonzero point z0, if the (m.",
+    "key_tactic_idioms": [
+      "punctured filter limUnde",
+      "simp with analyticOrderA",
+      "finite-complement canoni"
+    ],
+    "anti_goodhart_lesson": "Dividing a canonical product by (z - z0)^k produces totalized division-by-zero.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "differentiableOn_divisorPartialProduct_div_pow_sub",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Combine canonical product vanishing-order matching with Borel-Caratheodory quotient bounds to close."
+}

@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.Analysis.ModularTheory.GaussianAverages",
+  "fingerprints": {
+    "decl_sig_sha256": "ae2e9ec46a0d3cd16f079e5d282535633d58d75b9e8a865dbfdf18a80de01a26",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Analysis/ModularRecovery/GaussianAverages.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Constructs Gaussian Fourier strong integrals of modular kernels mapping commutant operators into the von.",
+    "formal_envelope": "Over complete complex inner product spaces, integrates StandardModularData modular kernels against gaussianFourierWeight.",
+    "proof_engine": "Combines character phase factorization, strong-integral von Neumann closure, and twisted."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical operator algebra module adapted from OpenAI math under Apache license."
+  },
+  "literature": {
+    "bib_keys": [
+      "Takesaki1970",
+      "RieffelVanDaele1977",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Takesaki1970",
+        "ref": "Sec. 5-7",
+        "role": "Resolvent and Fourier integral bridges connecting M' and M."
+      },
+      "direct_formalized_source": {
+        "bib_key": "RieffelVanDaele1977",
+        "ref": "Sec. 3",
+        "role": "Convolution averages of positive modular resolvent kernels landing in M."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces informal operator Fourier integrals with vectorwise strong Bochner integrals against Gaussian.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Uses Mathlib4 Bochner integral on.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "No SOT Bochner modular convolution.",
+      "isabelle_afp": "No operator-valued Gaussian modular kernel.",
+      "other_lean": "Feeds FourierKernels uniform mass bounds."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Valid for all Gaussian cutoff indices n, real frequencies t.",
+      "where_idealization_breaks": [
+        "Operator-norm Bochner integration without strong-topology vectorwise evaluation."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Smearing strongly continuous modular resolvent kernels against an even Gaussian Fourier packet produces bounded.",
+    "paper_vs_kernel_trap": "Because modularKernel is only strongly continuous, operator norm Bochner integration fails, requiring vectorwise strongIntegral construction.",
+    "key_equation_ascii": "(S.kernelAverage n t b) S.xi = S.D.calculus (kernelMultiplier n t) (S.J ((star b) S.x",
+    "glossary_anchors": [
+      "mathlib4",
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Commutant membership of b in kernelAverageOp_mem",
+      "formal_binder": "(b : S.M.commutant.toStarSubalgebra)",
+      "what_breaks_if_dropped": "Without commutant membership of b, modularKernel is undefined and lacks.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.2,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "spectralCharacter_arg_add",
+    "informal_claim": "For fixed real frequency t, spectralCharacter maps real shift addition to pointwise.",
+    "key_tactic_idioms": [
+      "apply",
+      "rw",
+      "intro",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Using asymmetric cutoffs instead of even Gaussian weights would break.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove uniform cutoff-independent L1 norm bounds on kernelMultiplier and kernelAverage."
+}

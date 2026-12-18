@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.ClusterExpansion",
+  "fingerprints": {
+    "decl_sig_sha256": "5fdd81090c214f25322454eae2d0992f0c03de42d7dfb09765034461fd3145d4",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines local polymer interfaces and finite activity-sum bounds alongside unbridged re-exports of vendored DeepMind.",
+    "formal_envelope": "Proves Fin 2 Kotecky-Preiss witnesses, surrogate activity-sum and constant-distance bounds, KP margin.",
+    "proof_engine": "Finite-sum inequalities via simp and apply plus Dobrushin-Sokal theorem specialization."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel without sorry, but local pressure sums |activity|, polymerDistance equals 1."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 3-4",
+        "role": "Applies polymer cluster expansions to strong-coupling lattice gauge theory"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "DobrushinSokal.PolymerGas",
+        "role": "Provides verified Kirkwood-Salsburg, Gruber-Kunz, and Mayer partition theorems"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Local theorems set pressure to sum |activity p| and polymerDistance to 1.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Finset sums and Real.exp.",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "Bridges constructive QFT interfaces to."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Strong-coupling or high-temperature polymer gas regime where activities decay exponentially.",
+      "where_idealization_breaks": [
+        "Diverges near critical phase transitions with unbounded correlation length"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Cluster expansions model sparse excitations as damped polymers, represented locally by activity-sum surrogates alongside.",
+    "paper_vs_kernel_trap": "Textbook pressure uses log partition limits, whereas local pressure sums |activity p| and hardcodes polymerDistance.",
+    "key_equation_ascii": "Z_Lambda = exp(sum_C phi_Ursell(C) * prod_{p in C} activity(p))",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Kotecky-Preiss small-activity condition",
+      "formal_binder": "(kp : KoteckyPreissCondition model)",
+      "what_breaks_if_dropped": "Proof cluster_expansion_convergence never uses kp_bound, needing kp only for sizeFunction_nonneg so.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.2,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "cluster_expansion_convergence",
+    "informal_claim": "Bounds the finite sum of |activity p| termwise by multiplying each nonnegative.",
+    "key_tactic_idioms": [
+      "have",
+      "apply",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Check activity_sum_finite: defining local pressure as sum |activity| makes exp(size).",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Instantiate PolymerGas incompatibility directly on connected plaquette surfaces under WilsonGibbsMeasure."
+}

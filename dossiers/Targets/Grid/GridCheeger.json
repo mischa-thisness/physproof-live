@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Targets.Grid.GridCheeger",
+  "fingerprints": {
+    "decl_sig_sha256": "393ea640baab503623ba50b7e2dd748373f72938993d70d1421b1e0a3b0c4ceb",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves the sharp finite open-grid Cheeger inequality min(|A|, |A^c|) <= floor(L/2) * boundary A and establishes floor(L/2) *.",
+    "formal_envelope": "Proves min(|A|, |A^c|) <= Nat.floor(L/2) * boundary A for all L, deduces S_A(Omega) <= (floor(L/2) *.",
+    "proof_engine": "Row-fiber projections feeding GridCheegerProfile for the upper bound and GridStripSharpness for exact saturation."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel sharp finite-grid Cheeger and entanglement threshold equivalences (0 sorrys, 0 custom axioms), including explicit L."
+  },
+  "literature": {
+    "bib_keys": [
+      "LiebRuskai1973",
+      "PhysProof2026",
+      "Bao2015EntropyCone"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LiebRuskai1973",
+        "ref": "Sec. II (max-rank subsystem entropy and mutual informat",
+        "role": "Connects subsystem cardinality min(|A|, |A^c|) to maximal von Neumann entropy and mutual."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Targets.Grid.GridCheeger",
+        "role": "Sharp iff theorem pinning the finite-grid linear entropy and mutual-information coefficient."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Uses exact Nat floor division L / 2 for sharpness on both even and odd grids.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Extends Mathlib Finset combinatorics with the exact edge-isoperimetric Cheeger constant of open L x L grids.",
+      "physlib_physlean": "No lattice Cheeger or sharp finite-grid entanglement constant characterization in PhysLean.",
+      "coq_rocq": "No comparable iff characterization of finite-grid quantum entropy boundary constants in Coq/Rocq.",
+      "isabelle_afp": "AFP covers basic graphs without open-grid edge Cheeger plus quantum mutual-information saturation.",
+      "other_lean": "Synthesizes GridCheegerProfile and GridStripSharpness into a bidirectional sharpness theorem."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "All normalized pure states on open L by L qudit grids with L >=.",
+      "where_idealization_breaks": [
+        "At q = 1, log 1 = 0 collapses the threshold to C."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Projecting region A onto rows shows that partially filled rows each contain at least one horizontal cut bond.",
+    "paper_vs_kernel_trap": "Continuum Cheeger sketches write real L / 2, which fails sharpness on odd L x L grids where balanced.",
+    "key_equation_ascii": "(forall Omega A, S_A(Omega) <= C * |dA|) <-> floor(L/2) * log q <= C",
+    "glossary_anchors": [
+      "omega",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unit state normalization",
+      "formal_binder": "(hΩ : ‖Ω‖ = 1)",
+      "what_breaks_if_dropped": "Without unit state norm ||Omega|| = 1, reduced density matrices lose unit trace, invalidating.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.25,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "all_state_entropy_boundary_iff",
+    "informal_claim": "For L >= 2, q > 0, and real C, the bound S_A(Omega) <= C *.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "rw",
+      "omega"
+    ],
+    "anti_goodhart_lesson": "Proving both directions of an iff with explicit strip saturation guarantees the constant floor(L/2).",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend open-square Cheeger constants to rectangular L_x by L_y grids and periodic 2D tori."
+}

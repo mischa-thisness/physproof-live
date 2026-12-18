@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.Chaitin.Verifier",
+  "fingerprints": {
+    "decl_sig_sha256": "075361e6f1fab1d4d36e3b1f7b51fe3b502be64de70d7c02d356d1644259a53a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2606.12462 (Coquand) (see PhysProof/ThirdParty/DeepMind/Chaitin/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Proves soundness, derivation compilation, and Hilbert-Bernays rule-closure combinators for the object-level theorem verifier thComb.",
+    "formal_envelope": "Proves object-level closure under axioms, Modus Ponens, substitution, and induction alongside evalFun_thComb_compileDeriv.",
+    "proof_engine": "Stack-state soundness invariants over proof runs paired with structural induction."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 DeepMind Formal Papers port adapted from Coquand arXiv:2606.12462 with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "Minsky1961",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Minsky1961",
+        "ref": "Ann. Math. 74 (1961)",
+        "role": "Effective encoding and verification of formal derivations by machines"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "arXiv:2606.12462, Verifier & Thm. 13",
+        "role": "Object-level proof-builder combinators, Theorem 13, and compileDeriv completeness/soundness"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces existential provability predicates with explicit combinators mkAxComb, mkMPComb, mkSubstComb, and mkIndComb.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "No Hilbert-Bernays derivability conditions or.",
+      "physlib_physlean": "None; pure metamathematical proof verification.",
+      "coq_rocq": "Hilbert-Bernays conditions formalized for PA.",
+      "isabelle_afp": "Paulson AFP proves Hilbert-Bernays conditions.",
+      "other_lean": "DeepMind formal-papers arXiv:2606.12462 Verifier and."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure formal proof-theory reflection and derivability closure over natural numbers.",
+      "where_idealization_breaks": [
+        "Compiled proof integers grow rapidly with derivation depth, abstracting."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure metamathematics without physical dynamics: system T compiles meta-level derivations into step-counted proof scripts.",
+    "paper_vs_kernel_trap": "Pure formal logic: textbooks assume derivability closure implicitly, whereas the kernel requires explicit step budgets.",
+    "key_equation_ascii": "evalFun thComb (compileDeriv d) = codeFormula A  (for d : Deriv A)",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "curry-howard"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Valid axiom-specification witness",
+      "formal_binder": "(hspec : axSpecOf d = some spec)",
+      "what_breaks_if_dropped": "Without a valid axiom specification witness recognized by axComb, proof execution.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.7,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.ThirdParty.DeepMind.Chaitin.evalFun_thComb_compileDeriv",
+    "informal_claim": "Every system T derivation of formula A compiles via compileDeriv.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "simp",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Proving internal closure rules for thComb without meta-level soundness allows.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Feed compileDeriv and internal rule-closure combinators into the Chaitin proof-search."
+}

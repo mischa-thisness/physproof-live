@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Targets.NeuralControl.DuffingCert.Shard07",
+  "fingerprints": {
+    "decl_sig_sha256": "28a40584acd90ca35fe1bd14d1fee57771eefdc536804b6b3e0d9692a0f7ebf5",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves by decide that checkCertTree accepts duffingSpec on fixed-point sub-box shardBox07 and shardTree07.",
+    "formal_envelope": "Closed Boolean equality checkCertTree duffingSpec shardBox07 shardTree07 = true over decrease-only leaves.",
+    "proof_engine": "Lean kernel definitional reduction via decide enforced by AssertPureKernel."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel decide proof gated by assert_pure_kernel with zero sorrys, custom axioms, or native_decide."
+  },
+  "literature": {
+    "bib_keys": [
+      "Chiu2025SDPCrown",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Chiu2025SDPCrown",
+        "ref": "Sec. 2, CROWN bound propagation",
+        "role": "Grounds affine upper and lower bound propagation across ReLU networks."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Targets.NeuralControl.DuffingCert.Shard07",
+        "role": "Verifies shard07_ok on shardBox07 and shardTree07 via pure-kernel decide."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces external floating-point solver logs on box 07 with closed in-kernel decide evaluation.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Zero-Mathlib integer dyadic replay checked.",
+      "physlib_physlean": "No neural control or CROWN.",
+      "coq_rocq": "Comparable to Coq reflective interval.",
+      "isabelle_afp": "Comparable to AFP rigorous numerics.",
+      "other_lean": "Pure-kernel decide shard 07 of."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Outward-rounded Q4.11 integer CROWN branch-and-bound verification on sub-box 07 of the discrete.",
+      "where_idealization_breaks": [
+        "Idealized noiseless ZOH stepping ignores continuous-time inter-sample dynamics and hardware quantization."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Recursive x and v bisections refine sub-box 07 near the target boundary until every leaf passes.",
+    "paper_vs_kernel_trap": "Proves only Boolean tree acceptance on integer box shardBox07; real soundness and full domain union live outside.",
+    "key_equation_ascii": "checkCertTree duffingSpec shardBox07 shardTree07 = true",
+    "glossary_anchors": [
+      "lyapunov-crown",
+      "native-decide",
+      "decide"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Sufficient bisection depth on crossing ReLU leaves in r",
+      "formal_binder": "shardTree07 : CertTree",
+      "what_breaks_if_dropped": "Theorem shard07_ok has no binders; pruning deep splits in shardTree07 leaves coarse boxes.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.65,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.NeuralControl.DuffingCert.shard07_ok",
+    "informal_claim": "In-kernel Boolean reduction confirms checkCertTree duffingSpec shardBox07 shardTree07 evaluates to true.",
+    "key_tactic_idioms": [
+      "decide"
+    ],
+    "anti_goodhart_lesson": "Keep native_decide strictly at zero on numerical certificate shards so kernel soundness.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compress balanced CertTree representations on region 07 using run-length or DAG sharing."
+}

@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Physics.QFT.HKClustering.FredenhagenNet",
+  "fingerprints": {
+    "decl_sig_sha256": "a13620ffdede3966b4604a9a11c50c572a9bc29716dee763dba7f53372cd34a1",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Bridges abstract Haag-Kastler nets to Fredenhagen clustering via Hilbert-space gapped representations.",
+    "formal_envelope": "Defines covariant GappedRepresentation over Borel PVMs, instantiates the unbounded massive.",
+    "proof_engine": "Applies PVM conjugation commutativity for covariance bounds."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.FredenhagenNet.two_no_gappedRepresentation"
+    ],
+    "audit_notes": "Pure kernel (0 custom axioms, perm_sorry=False, scope=none)."
+  },
+  "literature": {
+    "bib_keys": [
+      "BrunettiFredenhagenVerch2003",
+      "HastingsKoma2006",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BrunettiFredenhagenVerch2003",
+        "ref": "Sec. 2",
+        "role": "Haag-Kastler local net axioms and state invariance structure"
+      },
+      "direct_formalized_source": {
+        "bib_key": "HastingsKoma2006",
+        "ref": "Sec. 2",
+        "role": "Hilbert-space PVM covariance bound under collar commutativity"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Supplies the explicit Hilbert-space Borel-PVM gapped representation absent from bare.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "StarAlgHom and ContinuousLinearMap base only.",
+      "physlib_physlean": "Absent",
+      "coq_rocq": "Absent",
+      "isabelle_afp": "Absent",
+      "other_lean": "Absent"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Algebraic local nets represented covariantly on a complex.",
+      "where_idealization_breaks": [
+        "Thermal KMS states lacking a zero-temperature spectral."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Time-translation invariance of an algebraic state does not encode positive energy Formalized and typechecked directly inside the Lean.",
+    "paper_vs_kernel_trap": "Encoding the Haag-Kastler spectral condition merely as state time-invariance admits classical two-point counterexamples Formalized and typechecked directly inside.",
+    "key_equation_ascii": "GappedRepresentation(hk, H) => |hk.vacuum(a*b) - hk.vacuum(a)*hk.vacuum(b)| <= C * ex",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "probe-degenerate",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Hilbert-space gapped PVM representation",
+      "formal_binder": "(R : GappedRepresentation twoHK H)",
+      "what_breaks_if_dropped": "Without GappedRepresentation, bare HKTheory admits the two-point average net.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.FredenhagenNet.two_no_gappedRepresentation",
+      "witness_module": "PhysProof.Physics.QFT.HKClustering.FredenhagenNet"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.2,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FredenhagenNet.GappedRepresentation.covariance_le",
+    "informal_claim": "Any Haag-Kastler net equipped with a time-covariant Hilbert-space GappedRepresentation obeys.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "intro",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Test abstract axiomatic records like HKTheory against finite.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize GNS Hilbert-space reconstruction with Arveson spectral-subspace positivity."
+}

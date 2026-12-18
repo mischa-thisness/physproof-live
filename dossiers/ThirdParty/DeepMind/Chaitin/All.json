@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.Chaitin.All",
+  "fingerprints": {
+    "decl_sig_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2606.12462 (Coquand) (see PhysProof/ThirdParty/DeepMind/Chaitin/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Umbrella import manifest uniting all eighteen ported DeepMind Chaitin formalization submodules from Cantor Pairing through Chaitin.",
+    "formal_envelope": "Pure Lean 4 import-only manifest spanning eighteen submodules from Pairing and Syntax through UniversalEval.",
+    "proof_engine": "Contains no local definitions or tactic proofs; enforces joint compilation."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero local declarations, zero sorry, and zero custom axioms; pure twelve-module import manifest."
+  },
+  "literature": {
+    "bib_keys": [
+      "ShepherdsonSturgis1963",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ShepherdsonSturgis1963",
+        "ref": "J. ACM 10, 217 (1963)",
+        "role": "Classical theory of primitive recursive functions underlying Guard PRA"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "Chaitin.All manifest",
+        "role": "Ported Apache-2.0 DeepMind twelve-module PRA verifier bundle"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Introduces zero local axioms or declarations, strictly aggregating all eighteen ported Guard PRA, machine.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Analogous to Mathlib computability barrel.",
+      "physlib_physlean": "None; pure formal metatheory barrel.",
+      "coq_rocq": "Analogous to Coq Undecidability library.",
+      "isabelle_afp": "Analogous to session root theories.",
+      "other_lean": "Matches upstream DeepMind formal-papers Chaitin.All."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure syntactic import closure in Lean 4 with zero empirical parameters.",
+      "where_idealization_breaks": [
+        "Compilation closure guarantees syntactic typechecking across modules, not physical realizability."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure metatheoretic build-graph aggregator with no physical model, binding eighteen layers of arithmetic, coding, machine.",
+    "paper_vs_kernel_trap": "Chaitin.All includes all eighteen submodules through Chaitin and Sorites, but declares zero local theorems inside the barrel.",
+    "key_equation_ascii": "All := Pairing + Syntax + Deduction + ... + AxiomChecker + ProofMachine + Verifier",
+    "glossary_anchors": [
+      "import-graph",
+      "computability-bb-ck",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Verifier leaf import",
+      "formal_binder": "import PhysProof.ThirdParty.DeepMind.Chaitin.Verifier",
+      "what_breaks_if_dropped": "Dropping any leaf submodule import from Chaitin.All excludes its exported declarations.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.75,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "none",
+    "informal_claim": "Aggregates all eighteen ported Guard PRA, Hilbert verifier, parser, CK machine, universal evaluation, Chaitin.",
+    "key_tactic_idioms": [
+      "module-reexport"
+    ],
+    "anti_goodhart_lesson": "Verify actual import coverage rather than assuming an All barrel file includes.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add a full-closure barrel module extending Chaitin.All through Internalize, CKMachine, UniversalEval."
+}

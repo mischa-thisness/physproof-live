@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.Curvature",
+  "fingerprints": {
+    "decl_sig_sha256": "b98288154ba2b84bd71de2dc9adf4318b97a2fcd62e2217a5aeab9ae60ecce63",
+    "axiom_closure_sha256": "d438f9b7708516b9b1dc3d92f3e1fe4980d37654016bc04c5ec7e46023fb95e3",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves pure-kernel Mathlib LieAlgebra instances for su(2) and su(3) structure constants alongside.",
+    "formal_envelope": "GaugeLieAlgebra verifies ValidSC, epsilon, and Gell-Mann su(3) matrices in pure.",
+    "proof_engine": "Polynomial ring normalization for Jacobi identities plus algebraic."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "GaugeLieAlgebra proves su(2) and su(3) LieAlgebra instances in pure kernel."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "Humphreys1972"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Ch. II.5",
+        "role": "Curvature 2-form Cartan structure equation and Bianchi identity"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. 1",
+        "role": "Structure-constant antisymmetry and Jacobi identity for Lie algebras"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves exact su(2) and su(3) matrix Lie identities, while replacing.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides LieRing and LieAlgebra typeclasses.",
+      "physlib_physlean": "Covers SU(2)/SU(3) Lie algebra matrices.",
+      "coq_rocq": "Finite Lie algebra instances exist.",
+      "isabelle_afp": "Lie algebras exist without principal.",
+      "other_lean": "DeepMind GaugePiThree formalizes smooth manifold."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite-dimensional real Lie algebra structure constants.",
+      "where_idealization_breaks": [
+        "Abstract CurvatureForm lacks manifold exterior differentiation; analytic."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Non-Abelian gauge field strength acquires algebraic self-interaction through finite-dimensional Lie brackets encoded Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "GaugeLieAlgebra genuinely proves Mathlib LieRing and LieAlgebra instances for ValidSC, whereas CurvatureForm, bianchi_identity_bundle Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "F = dA + A /\\ A,  [X, [Y, Z]] + [Y, [Z, X]] + [Z, [X, Y]] = 0  (su(2): f_ijk = eps_ij",
+    "glossary_anchors": [
+      "custom-axiom",
+      "mathlib-linter",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Adjoint equivariance of input connection 1-form",
+      "formal_binder": "(ω : ConnectionForm G P M PB)",
+      "what_breaks_if_dropped": "Because LieAlgebraOf.bracket is defined identically as zero, CurvatureForm.equivariant never.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.25,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.GaugeLieAlgebra.bracketSC_jacobi_of_satisfiesJacobi",
+    "informal_claim": "Any finite-dimensional bilinear bracket defined from structure constants satisfying SatisfiesJacobi.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "have",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "Distinguish genuine ring-proved Jacobi algebra in GaugeLieAlgebra.Su2.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Replace schematic LieAlgebraOf.bracket and LieAlgValued2FormIsSmooth.placeholder with smooth manifold."
+}

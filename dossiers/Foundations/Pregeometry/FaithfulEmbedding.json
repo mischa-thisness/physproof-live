@@ -1,0 +1,134 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.FaithfulEmbedding",
+  "fingerprints": {
+    "decl_sig_sha256": "49fb63f54017108b04663addb2459d515769e02a0b015147860b289401f4393c",
+    "axiom_closure_sha256": "ce0d35b19b3891a864d16b52e9139c958c419268344239530ed43ee07df7db55",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes order-faithful and volume-faithful embeddings of causal sets into abstract causal-volume spacetimes with constructive separation.",
+    "formal_envelope": "Proves causal-order preservation and reflection, constructs counting, floor, Bool, and PUnit toy spacetimes.",
+    "proof_engine": "Combines elementary order-equivalence rewriting and finite counterexample constructions (rw, simp, intro."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Pregeometry.pointSpacetime_no_spacelike_pair"
+    ],
+    "audit_notes": "Contains 0 sorrys and 3 custom placeholder axioms (HauptvermutungHolds.placeholder, MalamentTheoremHolds.placeholder, KleitmanRothschildHolds.placeholder) with unused."
+  },
+  "literature": {
+    "bib_keys": [
+      "BrunettiFredenhagenVerch2003",
+      "Surya2019",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BrunettiFredenhagenVerch2003",
+        "ref": "Sec. 2 (Covariant Lorentzian causal structure and embed",
+        "role": "Lorentzian causal-order background motivating causal-structure-preserving spacetime embeddings"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Surya2019",
+        "ref": "Sec. 3–4 (Faithful embeddings, Hauptvermutung, Malament",
+        "role": "Direct source for order-and-volume faithful embeddings and the three axiomatized frontier statements"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Models LorentzianManifold as an abstract partial-order and set-volume record with an unconstrained dim.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 provides OrderIso and measure theory but no.",
+      "physlib_physlean": "No causal-set embedding theory in PhysLean.",
+      "coq_rocq": "No causal-set faithful-embedding or volume-faithfulness counterexamples formalized.",
+      "isabelle_afp": "No causal-set spacetime embedding or Malament/Hauptvermutung formalization.",
+      "other_lean": "Smooth Lorentzian causality exists in TauCeti/PaperLib."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Order-preserving/reflecting maps and finite volume-mismatch counterexamples over an abstract carrier-order-volume LorentzianManifold.",
+      "where_idealization_breaks": [
+        "LorentzianManifold here is an abstract order-and-volume carrier record, not."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A discrete causal set approximates a continuum spacetime only when embedded events preserve light-cone order.",
+    "paper_vs_kernel_trap": "Theorems hauptvermutung, malament_theorem, and kleitman_rothschild_statement ignore their underscore-prefixed premises and return opaque Props via custom placeholder.",
+    "key_equation_ascii": "x <= y <=> J-(f(x)) subset J-(f(y)),   |f^-1(R)| ~ Vol(R)",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "custom-axiom",
+      "blind-lean-audit"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Volume-proportionality condition on causal embeddings",
+      "formal_binder": "(e : VolumeFaithfulEmbedding C M) extending FaithfulEmb",
+      "what_breaks_if_dropped": "Dropping interval_volume allows order-faithful embeddings into zero-volume spacetimes (such as floorEmbedding.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Pregeometry.floorSpacetime_no_volumeFaithfulEmbedding",
+      "witness_module": "PhysProof.Foundations.Pregeometry.FaithfulEmbedding"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.15,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.floorSpacetime_no_volumeFaithfulEmbedding",
+    "informal_claim": "For any inhabited causal set C with witness x : C, floorSpacetime C.",
+    "key_tactic_idioms": [
+      "Order-isomorphism bidire",
+      "Constructive finite spac",
+      "Contradiction refutation"
+    ],
+    "anti_goodhart_lesson": "Never credit hauptvermutung, malament_theorem, or kleitman_rothschild_statement as proved theorems: each silences.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "LorentzianManifold",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Replace the opaque Malament and Kleitman-Rothschild placeholder axioms with concrete mathematical."
+}

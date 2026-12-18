@@ -1,0 +1,141 @@
+{
+  "module": "PhysProof.Physics.Classical.Symplectic.NegativeControls",
+  "fingerprints": {
+    "decl_sig_sha256": "0d68cf91ab9d41ae6c63dead48c9452f0047db68094042ccbb2731637343477c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves pure-kernel 1-DOF harmonic-oscillator negative controls: explicit Euler energy blowup and non-symplecticity, RK4 strict energy decay and non-symplecticity.",
+    "formal_envelope": "1-DOF linear harmonic-oscillator maps on R x R: explicit Euler for h * omega != 0.",
+    "proof_engine": "Computes exact Fréchet derivatives of 2D maps, applies the unit-determinant criterion a*d - b*c."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Symplectic.adaptiveStormerVerletHO_not_symplectic"
+    ],
+    "audit_notes": "In-house pure-kernel negative controls (E0, AssertPureKernel, 18 local declarations): proves explicit Euler energy blowup and non-symplecticity."
+  },
+  "literature": {
+    "bib_keys": [
+      "Arnold1989",
+      "PhysProof2026",
+      "Yoshida1990",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Arnold1989",
+        "ref": "Phase-space area preservation in planar Hamiltonian sys",
+        "role": "Provides the 2D canonical determinant-one criterion a*d - b*c = 1 violated."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Physics.Classical.Symplectic.NegativeControls",
+        "role": "Pure-kernel negative-control proofs for explicit Euler blowup, RK4 non-symplecticity, and adaptive-step Verlet."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Specializes integrator breakdown to the 1-DOF linear harmonic oscillator on R x R via 2D Frechet.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 provides Fréchet derivatives and Archimedean power growth but no numerical ODE negative controls or RK4.",
+      "physlib_physlean": "No numerical integrator non-symplecticity or adaptive-step breakdown proofs in PhysLean.",
+      "coq_rocq": "Coq ODE libraries prove positive Runge-Kutta convergence bounds rather than formal non-symplecticity.",
+      "isabelle_afp": "Isabelle AFP ODE_Numerics certifies interval enclosures for RK methods without formalizing symplectic.",
+      "other_lean": "Acts as the adversarial definition-fidelity anchor for PhysProof's symplectic integration and neural ZOH control."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact real-arithmetic iteration of explicit Euler, RK4, and position-adaptive Störmer-Verlet on the 1-DOF linear.",
+      "where_idealization_breaks": [
+        "Over ultra-short integration horizons k << (h * omega)^(-6), RK4's sixth-order local accuracy."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Explicit Euler spirals outward exponentially on 1-DOF harmonic-oscillator orbits, fourth-order Runge-Kutta spirals inward via sixth-order numerical damping when.",
+    "paper_vs_kernel_trap": "Positive integrator theorems alone cannot catch a vacuously permissive IsSymplecticMap predicate; proving explicit kernel negations not IsSymplecticMap for explicit.",
+    "key_equation_ascii": "E(Euler^k z) = (1 + (h*w)^2)^k E(z) -> inf;  E(RK4 z) = (1 - (h*w)^6/72 + (h*w)^8/576",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "gate0-anti-goodhart",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Non-zero frequency, non-zero step size, and positive in",
+      "formal_binder": "(hω : ω ≠ 0) (hh : h ≠ 0) (hE : 0 < hoEnergy ω z)",
+      "what_breaks_if_dropped": "If (h * omega)^2 = 0, rk4HO reduces to the symplectic identity (for h =.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.45,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": [
+      {
+        "target_module": "PhysProof.Physics.Classical.Symplectic.ShadowHamiltonian",
+        "mechanism": "Contrasts unbounded Euler blowup and RK4 decay directly against Verlet's all-time bounded shadow energy."
+      }
+    ]
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Symplectic.explicitEulerHO_energy_unbounded",
+    "informal_claim": "For any non-zero frequency omega, non-zero step size h, state z in R x R.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "rw",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "If IsSymplecticMap were accidentally defined as trivial differentiability or zero-map equivalence, all positive integrator.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.Symplectic.explicitEulerHO_energy_unbounded",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Formalize the Poincare/Sundman extended-phase-space time transformation showing how adaptive time-stepping can recover canonical symplecticity."
+}

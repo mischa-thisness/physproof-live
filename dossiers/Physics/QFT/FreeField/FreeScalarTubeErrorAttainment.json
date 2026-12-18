@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorAttainment",
+  "fingerprints": {
+    "decl_sig_sha256": "e20e88e245ca7270ee2405004eb2adf5b2bd7523e02cd98a093b018e7501dc88",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Characterizes universal operator attainment of finite-tube vacuum approximation error as equivalent.",
+    "formal_envelope": "Bounded operators on massive free-scalar Fock space with positive mass.",
+    "proof_engine": "Pairs Hilbert projection onto closed convex sets."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel equivalence formalization proved with zero sorrys, zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Ch. II.3",
+        "role": "Hilbert-space closest-point projection and closedness characterization for convex subsets"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Mathlib4",
+        "ref": "Analysis.InnerProductSpace.Projection",
+        "role": "Metric projection and rank-one continuous linear maps on complex Hilbert spaces"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Characterizes operator-level attainment via topological closedness of budget-feasible vacuum images.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides Hilbert projection onto complete.",
+      "physlib_physlean": "No infinite-dimensional Fock-space variational attainment.",
+      "coq_rocq": "Has Lax-Milgram/Hilbert projection; no AQFT.",
+      "isabelle_afp": "Has Hilbert projection; no local.",
+      "other_lean": "Unique exact closed-image characterization in."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Valid for any norm-bounded ball of a C*-subalgebra.",
+      "where_idealization_breaks": [
+        "Weak-operator-closed von Neumann balls versus norm-closed C*-subalgebra."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Approximating target vacuum states by norm-bounded local tube operators yields an exact Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Informal arguments assume bounded local operator balls have closed vacuum images, conflating C*-subalgebras Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "(forall D, HasLocalMinimizer(D, K, n)) <-> IsClosed(feasibleImages(K, n))",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Closedness of budget-feasible vacuum images",
+      "formal_binder": "(hclosed : IsClosed (feasibleImages m hm K n))",
+      "what_breaks_if_dropped": "Without closedness, a rank-one operator targeting a missing boundary.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.FreeScalarTubeErrorAttainment.isClosed_of_all_targets_have_local_minimizer",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorAttainment"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.15,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FreeScalarTubeErrorAttainment.all_targets_have_local_minimizer_iff_isClosed",
+    "informal_claim": "Every bounded target operator admits a norm-budgeted local minimizer if.",
+    "key_tactic_idioms": [
+      "rw",
+      "exact",
+      "have",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Proving both directions via rank-one vacuum probes prevents.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Investigate weak-operator closure and von Neumann bicommutant extensions."
+}

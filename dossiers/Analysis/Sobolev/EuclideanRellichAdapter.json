@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Analysis.Sobolev.EuclideanRellichAdapter",
+  "fingerprints": {
+    "decl_sig_sha256": "4bc1316c566e477f3e26484317db9211ab8146ac9c892bf48f319572ed5d6e3c",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure-kernel Sobolev analysis adapter (scope=whole, E0, no physical dynamics) wrapping upstream EllipticPdes.",
+    "formal_envelope": "Re-exports IsCompactOperator for EllipticPdes.H1Graph.embL2 (volume : Measure E) Omega.",
+    "proof_engine": "Combines C^1_c Frechet-derivative L^2 translation bounds, isometric zero-extension."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 adapter (12 theorems, scope=whole, perm_sorry=False, E0 pure Sobolev."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sections IX.2 & XIII.4",
+        "role": "Develops Sobolev L2 translation estimates and Rellich compactness criteria yielding discrete spectra."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "EllipticPdes.Spectrum.RellichGeneral & EuclideanRellich",
+        "role": "Adapts the Evans Appendix D Frechet-Kolmogorov and Rellich proof in EllipticPdes."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Isometric zero-extension lemmas (lpExtendByZero_norm_eq, h01_extendByZero_translation_modulus) require only MeasurableSet Omega.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 provides Lp, ContDiff, Haar.",
+      "physlib_physlean": "Not present in PhysLean/HepLean.",
+      "coq_rocq": "Coq/Rocq numerical PDE libraries formalize.",
+      "isabelle_afp": "Isabelle AFP covers Lp spaces.",
+      "other_lean": "Adapts vendored EllipticPdes Evans Appendix."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure mathematical Sobolev embedding theory (E0, no direct.",
+      "where_idealization_breaks": [
+        "Unbounded scattering domains (such as exterior regions."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Confining square-integrable fields to a bounded measurable domain while bounding their Dirichlet Formalized.",
+    "paper_vs_kernel_trap": "Textbooks identify H^1_0(Omega) functions with zero-extended ambient L2 functions implicitly, whereas Lean separates Formalized.",
+    "key_equation_ascii": "||tau_h(ext0 u) - ext0 u||_{L2(R^d)} <= ||h|| * ||u||_{H01(Omega)} ==> embL2(Omega) c",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4",
+      "classical-choice"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Boundedness of spatial domain Omega",
+      "formal_binder": "(hΩb : Bornology.IsBounded Ω)",
+      "what_breaks_if_dropped": "Without hOmegab : Bornology.IsBounded Omega (for example on Omega.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.25,
+    "information_weight": 0.25,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Analysis.Sobolev.rellich_kondrachov_H01_isCompact",
+    "informal_claim": "For any measurable bounded subset Omega of a finite-dimensional real.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Proving IsCompactOperator (EllipticPdes.Sobolev.embL2 Omega) via genuine C^1_c Frechet-derivative.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compose rellich_kondrachov_H01_isCompact with the Dirichlet Laplacian resolvent."
+}

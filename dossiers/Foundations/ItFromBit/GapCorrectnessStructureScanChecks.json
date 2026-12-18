@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks",
+  "fingerprints": {
+    "decl_sig_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Zero-declaration aggregation barrel and verification gate that re-exports TapeBounds, ScanBody, Phases14, and Phase6.",
+    "formal_envelope": "Four-import build-graph fan-in module introducing zero local definitions, theorems, or axioms, executing.",
+    "proof_engine": "Organizes parallelized Lake compilation shards so independent finite-window subproofs elaborate."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero local declarations, zero sorrys, and zero custom axioms; enforces assert_no_sorry."
+  },
+  "literature": {
+    "bib_keys": [
+      "Ringer2019",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Ringer2019",
+        "ref": "Sec. 5.2",
+        "role": "Import-graph refactoring and parallel build decomposition in proof engineering"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.ItFromBit.GapCorrectnessStructureScanChecks",
+        "role": "Zero-declaration parallel build-graph aggregation barrel"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Introduces zero mathematical hypotheses or proofs; fans in four parallel compilation shards.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Matches Mathlib's top-level directory re-export.",
+      "physlib_physlean": "Build-graph barrel only.",
+      "coq_rocq": "Standard export-only barrel file pattern.",
+      "isabelle_afp": "Standard theory-merge node in parallel.",
+      "other_lean": "Fan-in barrel imported directly by."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure module-system import aggregation with zero runtime or mathematical assumptions.",
+      "where_idealization_breaks": [
+        "Build-organization barrel carrying zero independent mathematical or physical content."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure proof-engineering build scaffolding with zero physical dynamics: acts as a compile-time aggregation header.",
+    "paper_vs_kernel_trap": "Counting zero-declaration import barrels as novel theorems inflates corpus metrics, and conflating the barrel's two.",
+    "key_equation_ascii": "ScanChecks := import { TapeBounds, ScanBody, Phases14, Phase6 } (0 local decls)",
+    "glossary_anchors": [
+      "import-graph",
+      "lake",
+      "olean-cache"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Phase 6 shard re-export edge",
+      "formal_binder": "import PhysProof.Foundations.ItFromBit.GapCorrectnessSt",
+      "what_breaks_if_dropped": "Dropping GapCorrectnessStructureTapeBounds or GapCorrectnessStructureScanBody immediately fails the local assert_pure_kernel and assert_no_sorry.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.05,
+    "computation_weight": 0.8,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "None",
+    "informal_claim": "Zero-declaration import-aggregation barrel that re-exports TapeBounds, ScanBody, Phases14, and Phase6 and verifies.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Exclude zero-declaration import barrels from theorem-count and RLVR benchmark pools.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Keep barrel zero-declaration and automatically tag 0-decl re-export modules."
+}

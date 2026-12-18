@@ -1,0 +1,135 @@
+{
+  "module": "PhysProof.Analysis.CoulombForm.Variational.HardySquare",
+  "fingerprints": {
+    "decl_sig_sha256": "9f0ccb7f6c1498ce14fd91bd48581838c44bf6db30a3913f5e053a9aafd072fc",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Analysis/CoulombIonization/Variational/HardySquare.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Transfers pointwise Riccati drift inequalities into L2 potential expectation bounds controlled by smooth.",
+    "formal_envelope": "Weak-derivative form requires finite-dimensional Haar spaces, bounded smooth drifts and drift derivatives.",
+    "proof_engine": "Drops nonnegative completed squares on smooth functions, then extends."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 variational module adapted from OpenAI math CoulombIonization with zero sorrys, zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sec. X.2",
+        "role": "Differential factorization method for Hardy and Kato form bounds"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "CoulombForm.Variational.HardySquare",
+        "role": "Smooth and weak-gradient Riccati potential domination lemmas in Lean 4"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts weak-gradient Riccati domination to continuous nonnegative bounded potentials and uniformly bounded.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "No weak-gradient Riccati potential domination.",
+      "physlib_physlean": "Not covered",
+      "coq_rocq": "No weak-derivative Riccati drift potential.",
+      "isabelle_afp": "No weak-gradient Riccati form inequality",
+      "other_lean": "Apache-2.0 formal-papers Coulomb suite"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Complex L2 functions with L2 directional weak derivatives and smooth.",
+      "where_idealization_breaks": [
+        "Requires bounded drift fields and bounded drift derivatives, so."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Any bounded nonnegative potential weight dominated by drift divergence minus squared drift cannot exceed.",
+    "paper_vs_kernel_trap": "Textbook proofs integrate H1 functions by parts directly, whereas Lean mollifies L2 states with shrinkingBump.",
+    "key_equation_ascii": "V <= sum_i (D_{v_i} b_i - b_i^2)  ==>  integral(V |f|^2) <= sum_i integral(|g_i|^2)",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Square-integrability of directional weak derivatives",
+      "formal_binder": "(hg : ∀ i, MemLp (g i) 2)",
+      "what_breaks_if_dropped": "Dropping L2 integrability of weak derivatives breaks convolution L2 contraction.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.35,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "weak_square_completion_potential_bound",
+    "informal_claim": "For L2 states with L2 weak directional derivatives, bounds expectations of continuous.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Proving potential bounds only on smooth C^infinity wavefunctions leaves general.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "square_completion_potential_bound",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Instantiate weak_square_completion_potential_bound for Pöschl-Teller and harmonic supersymmetric partner potentials."
+}

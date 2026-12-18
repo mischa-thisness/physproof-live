@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.SpecialOrthogonalGivensGeneration",
+  "fingerprints": {
+    "decl_sig_sha256": "3b5483e385dd8284464d22f3abbc699f203ba78d9238141b7c2cde209a96760c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure kernel matrix group module without physical dynamics proving coordinate-plane Givens rotations algebraically generate.",
+    "formal_envelope": "Establishes subgroup generation theorems mem_of_givens_mem and eq_top_of_givens_mem across all dimensions, plus witness.",
+    "proof_engine": "Inductive Givens column elimination reducing SO(m+1) to embedded SO(m) block."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "All three exported theorems pass assert_pure_kernel verification using only standard Lean foundations."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bhatia1997",
+      "Hall2015"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bhatia1997",
+        "ref": "Ch. I",
+        "role": "Givens plane-rotation column elimination for orthogonal matrices"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 1, Prop. 1.14",
+        "role": "Inductive reduction of SO(n+1) to SO(n) via planar coordinate rotations"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Adapts inductive Givens column elimination from topological path connectivity to exact algebraic.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides explicit Givens rotation generation.",
+      "physlib_physlean": "Supplies planar two-axis rotation generators.",
+      "coq_rocq": "MathComp lacks full algebraic Givens.",
+      "isabelle_afp": "AFP QR decomposition entries focus.",
+      "other_lean": "Upgrades topological path-connectivity elimination to."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact pure-mathematics theorem for finite-dimensional real special orthogonal groups SO(n).",
+      "where_idealization_breaks": [
+        "Disconnected full orthogonal group O(n) requires an additional orientation-reversing."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In finite-dimensional Euclidean kinematics without physical dynamics, every proper rigid rotation factors algebraically Formalized and typechecked directly inside the Lean.",
+    "paper_vs_kernel_trap": "Textbooks blur path connectivity with subgroup generation, whereas mem_of_givens_mem requires explicit base dimensions, pi Givens.",
+    "key_equation_ascii": "(forall p q theta, givensSO p q theta in H) -> H = top (in Subgroup (SO(n)))",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Orthogonality of matrix in block reduction",
+      "formal_binder": "(hB : B * B.transpose = 1)",
+      "what_breaks_if_dropped": "Without orthogonality, determinant one upper triangular shears have first column e0.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.4,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "eq_top_of_givens_mem",
+    "informal_claim": "Any subgroup of the real special orthogonal group SO(n) containing every distinct-axis.",
+    "key_tactic_idioms": [
+      "inductive first-column G",
+      "orthogonal first-column "
+    ],
+    "anti_goodhart_lesson": "Proving algebraic subgroup membership eq_top_of_givens_mem rather than mere topological density.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Bound the exact O(n^2) Givens gate count for constructive Reck-Zeilinger."
+}

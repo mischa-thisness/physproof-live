@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.CStarCategory.Basic",
+  "fingerprints": {
+    "decl_sig_sha256": "3410d23d49a7cf446229946a2c84e4341034ee2cb3d2250bf4d593f89feb6e4c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Develops pure mathematical complex Banach and C* categories, proving endomorphism algebra instances, continuous functional.",
+    "formal_envelope": "Covers universe polymorphic complete complex normed hom spaces with submultiplicative involutions, C*.",
+    "proof_engine": "Derives endomorphism non-unital C*-algebra instances, bounded bilinear composition maps, opposite."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel Apache 2.0 DeepMind PaperLib formalization with zero sorrys, zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Conway1990",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Conway1990",
+        "ref": "Ch. VIII, Banach and C*-algebras",
+        "role": "Banach *-algebra axioms and C*-norm identity generalized to categories"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Analysis.CStarCategory.Basic",
+        "role": "Direct Apache-2.0 Lean 4 foundation for non-unital C*-categories"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Isolates object identities into the optional HasIdentities typeclass so nonunital C* categories.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Generalizes Mathlib4 single-object non-unital C*-algebras.",
+      "physlib_physlean": "No Banach star-categories or C*-categories.",
+      "coq_rocq": "No universe-polymorphic non-unital C*-categories in.",
+      "isabelle_afp": "Simple HOL types preclude universe-polymorphic.",
+      "other_lean": "Root foundation of the PaperLib."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure mathematical foundation for universe-polymorphic complex Banach star-categories and C*-categories.",
+      "where_idealization_breaks": [
+        "Unbounded Hilbert-space operators lack global norm bounds and closed."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Purely mathematical generalization of single operator algebras to multiple objects, providing abstract categorical infrastructure.",
+    "paper_vs_kernel_trap": "Textbook definitions assume object identities and morphism positivity implicitly, whereas Lean separates HasIdentities and requires.",
+    "key_equation_ascii": "||A.comp (A.starHom f) f|| = ||f||^2 /\\ (f * g : A.Hom x x) = A.comp f g",
+    "glossary_anchors": [
+      "mathlib4",
+      "grind"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Banach completeness of hom-spaces",
+      "formal_binder": "[CompleteSpace (A.Hom x y)]",
+      "what_breaks_if_dropped": "Endomorphism rings lose Banach completeness needed for continuous functional calculus.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.4,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "BanachStarCategory.compCLM",
+    "informal_claim": "Morphism composition in any complex Banach star category packages into a curried.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "rw",
+      "grind"
+    ],
+    "anti_goodhart_lesson": "Separates BanachStarCategory from CStarCategory so theorems relying on the C*-norm.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add monoidal tensor structure to C*-categories to formalize rigid C*-tensor."
+}

@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.Quantum.GridBellGapObstruction",
+  "fingerprints": {
+    "decl_sig_sha256": "3597cb71fd4759e282010060039d71f1639cf8e8d3fd688c631be04cb77f89db",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves no nearest-neighbor Hamiltonian on a four-qubit square grid admits oppositeCornerBell as a unique.",
+    "formal_envelope": "Defines oppositeCornerBellMinus on State 2 2 and proves oppositeCornerBell_no_positive_gap_local_ground for every nearest-neighbor.",
+    "proof_engine": "Equates onsite and edge expectations across orthogonal Bell partners."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.GridQuantumState.oppositeCornerBell_no_positive_gap_local_ground"
+    ],
+    "audit_notes": "Pure-kernel finite matrix proof on State 2 2 with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "Tsirelson1980",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Tsirelson1980",
+        "ref": "Lett. Math. Phys. 4, Sec. 1",
+        "role": "Foundational quantum Bell-pair correlation structure."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Physics.Quantum.GridBellGapObstruction",
+        "role": "Finite two-by-two grid Bell-partner degeneracy and spectral-gap obstruction."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves an exact four-qubit finite-matrix degeneracy witness rather than infinite-volume exponential clustering.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Supplies finite matrices and inner.",
+      "physlib_physlean": "No lattice spectral-gap or entanglement-obstruction.",
+      "coq_rocq": "No finite lattice spectral-gap obstruction.",
+      "isabelle_afp": "Quantum formalizations cover gate circuits.",
+      "other_lean": "Builds on PhysProof grid locality."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact eigenstates of finite-dimensional nearest-neighbor Hermitian matrix Hamiltonians.",
+      "where_idealization_breaks": [
+        "Next-nearest-neighbor diagonal couplings in real plaquette hardware lift."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Qubits at opposite corners of a four-qubit square share no edge bond, so flipping.",
+    "paper_vs_kernel_trap": "Informal arguments invoke local marginal indistinguishability, whereas the kernel proves off-diagonal matrix elements between nonadjacent.",
+    "key_equation_ascii": "<Bell+, H Bell+> = <Bell-, H Bell->  ==>  Delta <= 0",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "hensen-bell"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nearest-neighbor square-grid locality",
+      "formal_binder": "(hlocal : IsGridHamiltonian J hv he)",
+      "what_breaks_if_dropped": "Dropping IsGridHamiltonian permits direct diagonal couplings across opposite corners that split.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.15,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "oppositeCornerBell_no_positive_gap_local_ground",
+    "informal_claim": "No nearest-neighbor grid Hamiltonian on State 2 2 admits the opposite-corner Bell.",
+    "key_tactic_idioms": [
+      "basis matrix element unf",
+      "orthogonal partner const",
+      "gap contradiction from e"
+    ],
+    "anti_goodhart_lesson": "Never replace IsGridHamiltonian with an abstract operator commuting with phase.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend the opposite-corner degeneracy obstruction to arbitrary non-adjacent vertex pairs."
+}

@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Analysis.Hermitian.CauchyInterlacing",
+  "fingerprints": {
+    "decl_sig_sha256": "bd25b8c1789a8589b6ddc2e583ea61ea268827aecef63dc626365a937fed1f34",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves codimension-one Cauchy eigenvalue interlacing via strict real-threshold eigenvalue counts for leading principal submatrices of complex.",
+    "formal_envelope": "Covers complex Hermitian matrices of size k plus one restricted to their leading size.",
+    "proof_engine": "Dimension bounds on negative-definite subspaces intersected with the last-coordinate kernel hyperplane."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel proof verified by AssertPureKernel with zero sorrys and zero custom axioms; establishes."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bhatia1997",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bhatia1997",
+        "ref": "Ch. III, Cor. III.1.5",
+        "role": "Classical Cauchy eigenvalue interlacing theorem for Hermitian principal submatrices"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Bhatia1997",
+        "ref": "Sec. III.1",
+        "role": "Subspace dimension and Rayleigh-quotient negativity proof of eigenvalue interlacing"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts textbook principal-submatrix interlacing to codimension-one leading submatrices and replaces sorted eigenvalue indexing.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has Hermitian spectrum but lacks.",
+      "physlib_physlean": "Not formalized",
+      "coq_rocq": "Available in MathComp-Analysis for real.",
+      "isabelle_afp": "Formalized in Perron-Frobenius and Jordan.",
+      "other_lean": "Standalone count-based complex Hermitian proof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for all finite-dimensional complex Hermitian matrices over arbitrary real spectral thresholds.",
+      "where_idealization_breaks": [
+        "Non-Hermitian matrices admit complex eigenvalues lacking real order"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Viewing a finite Hermitian matrix as a discrete Hamiltonian, removing one basis state drops at most.",
+    "paper_vs_kernel_trap": "Textbook proofs sort eigenvalues across multiplicities, whereas Mathlib leaves eigenvalues unsorted so the kernel bounds dimensions.",
+    "key_equation_ascii": "countLt(M_k, t) <= countLt(M_{k+1}, t) <= countLt(M_k, t) + 1",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Hermitian symmetry of ambient matrix",
+      "formal_binder": "(hM : M.IsHermitian)",
+      "what_breaks_if_dropped": "Without Hermitian symmetry, matrices lack guaranteed real eigenvalues and the orthonormal eigenvector basis.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.5,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Hermitian.countLt_interlace",
+    "informal_claim": "Restricting a complex Hermitian matrix to its codimension-one leading submatrix decreases strict real-threshold eigenvalue.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Attainment theorems for both zero and unit count gaps block vacuous upper.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "padLin",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Extend codimension-one threshold count interlacing to arbitrary rank-k orthogonal projections of complex."
+}

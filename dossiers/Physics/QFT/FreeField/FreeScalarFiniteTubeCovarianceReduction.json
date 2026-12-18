@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FreeScalarFiniteTubeCovarianceReduction",
+  "fingerprints": {
+    "decl_sig_sha256": "318919e9d6efc62210e91ad7d6f1ad2a93efa2c227f89361d257acd9e7495117",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves conditional incompatibility between uniform norm-bounded finite-tube vacuum approximation and exponential covariance.",
+    "formal_envelope": "For fixed box and separatedBox regions, nonzero vacuum covariance forbids.",
+    "proof_engine": "Combines forward-vacuum covariance continuity with growing raw-tube separation."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.FreeScalarFiniteTubeCovarianceReduction.no_bounded_estimate_of_tube_approximation"
+    ],
+    "audit_notes": "Pure kernel proof with zero sorrys and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "Witten2018QFTEntanglement"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. II.4-II.5",
+        "role": "Causal completions, Borchers timelike-tube theorem, and clustering bounds"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Witten2018QFTEntanglement",
+        "ref": "Sec. II-III",
+        "role": "Timelike-tube envelope reconstruction versus operator-norm growth in QFT"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formalizes conditional exponential operator-norm lower bounds along explicit tubeSequence regions.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Lacks Minkowski causal completions and.",
+      "physlib_physlean": "Does not formalize timelike-tube theorems.",
+      "coq_rocq": "None known.",
+      "isabelle_afp": "None known.",
+      "other_lean": "None known."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Timelike-tube vacuum reconstruction and spatial covariance bounds.",
+      "where_idealization_breaks": [
+        "Unbounded operator-norm budgets allowing exponential amplification."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Approximating a fixed separated-diamond observable on the vacuum from receding timelike tubes.",
+    "paper_vs_kernel_trap": "Informal treatments conflate strong vacuum approximation with bounded-norm approximation and overlook that causal.",
+    "key_equation_ascii": "cov(A, D) != 0 and TubeVacuumApproximation(D, K) ==> not BoundedCovarianceEstimate(De",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "causal-firewall"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonzero vacuum covariance between separated boxes",
+      "formal_binder": "(hne : vacuumCovariance m hm A D ≠ 0)",
+      "what_breaks_if_dropped": "Dropping nonzero covariance lets the zero operator satisfy TubeVacuumApproximation.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.FreeScalarFiniteTubeCovarianceReduction.zero_control",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.FreeScalarFiniteTubeCovarianceReduction"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.1,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FreeScalarFiniteTubeCovarianceReduction.no_bounded_estimate_of_tube_approximation",
+    "informal_claim": "If observables in box and separatedBox have nonzero vacuum covariance.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Pairing actual_pair_incompatibility_control with zero_control certifies both non-vacuity.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive quantitative logarithmic stability rates for norm-budgeted Borchers."
+}

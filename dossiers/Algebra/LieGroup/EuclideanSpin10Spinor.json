@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.EuclideanSpin10Spinor",
+  "fingerprints": {
+    "decl_sig_sha256": "e7adffd5f3e8382898b9524e3bdfbfe1583e280c1b0578d1dc9940b6f29f5088",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs concrete 32D Dirac and inequivalent 16D chiral complex spinor group representations of compact.",
+    "formal_envelope": "Lifts ten Gaussian-integer bit-flip generators to Clifford(10), restricts to Spin(10) on 16D.",
+    "proof_engine": "Combinatorial bit flips, Gaussian integer phase cancellation, universal Clifford lifting."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel Lean 4 construction with zero sorrys or custom axioms, checked."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hall2015",
+      "BaezHuerta2010"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 20, Spin representations",
+        "role": "Complex Dirac and half-spinor modules for even-dimensional orthogonal groups"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BaezHuerta2010",
+        "ref": "Sec. 4, Spin(10) Fock spinors",
+        "role": "Five-bit occupation model of the 32D Dirac and 16D Weyl Spin(10) representations"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces Fock exterior-algebra operators with decidable five-bit flips and Gaussian-integer Jordan-Wigner phases.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 provides abstract CliffordAlgebra but.",
+      "physlib_physlean": "PhysLean encodes SO(10)/SU(5) charge algebra.",
+      "coq_rocq": "No concrete Spin(10) chiral spinor.",
+      "isabelle_afp": "No Spin(10) Clifford half-spinor construction.",
+      "other_lean": "Complements vendored DeepMind CompactLieAlgebra infrastructure."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for the compact Euclidean Spin(10) group and positive-definite 10D.",
+      "where_idealization_breaks": [
+        "Omits Lorentzian Spin(1,3) spacetime coupling, Yang-Mills gauge dynamics."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Five binary occupation sites span 32 complex states like a five-qubit register whose even.",
+    "paper_vs_kernel_trap": "Textbooks define Spin(10) Weyl spinors via Lie algebras, whereas the kernel proves group-level chiral invariance.",
+    "key_equation_ascii": "gamma(i)*gamma(j) + gamma(j)*gamma(i) = 2*delta(i,j)*I_32;  Dirac_32 = Chiral_16(+) (",
+    "glossary_anchors": [
+      "pp-pillars",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Distinct Clifford generator indices",
+      "formal_binder": "hij : i ≠ j",
+      "what_breaks_if_dropped": "For equal indices i = j, gamma i squares.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.25,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.EuclideanSpin10Spinor.dirac_preserves_chiral",
+    "informal_claim": "Every element of Euclidean Spin(10) acting through the 32-dimensional Dirac representation preserves.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "ext",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "An abstract 16D vector space with trivial or SO(10)-factored action.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "BasisIndex",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Restrict the 16-dimensional chiral Spin(10) representation to the Georgi-Glashow SU(5)."
+}

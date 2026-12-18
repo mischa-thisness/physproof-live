@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Dynamics.Torus.KroneckerContinuous",
+  "fingerprints": {
+    "decl_sig_sha256": "870c5944c7f7ef2662db5d9d380c3cec885771e5b61a42d05024a2a324750219",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure Diophantine approximation module proving continuous positive-multiplier Kronecker density and open interval partition hitting.",
+    "formal_envelope": "Proves finite Q-linearly independent real vectors generate dense positive rays in UnitAddTorus.",
+    "proof_engine": "Chooses a positive real multiplier t making (1, t •."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "UnitAddTorus.not_exists_pos_abs_mul_vecCons_one_two_sub_lt",
+      "UnitAddTorus.not_exists_pos_abs_mul_vecCons_zero_sub_half_lt",
+      "UnitAddTorus.not_exists_pos_mem_Ioo_div_mod_one_vecCons_one_two",
+      "UnitAddTorus.not_exists_pos_mem_Ioo_div_mod_one_vecCons_zero",
+      "UnitAddTorus.not_linearIndependent_vecCons_one_two",
+      "UnitAddTorus.not_linearIndependent_vecCons_zero"
+    ],
+    "audit_notes": "Vendored Apache-2.0 PaperLib continuous Kronecker module built on KroneckerApprox and Mathlib cardinality."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Quasi-Periodic Flows",
+        "role": "Continuous-time linear torus flow ergodicity"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Dynamics.Torus.KroneckerContinuous",
+        "role": "Lean 4 continuous positive-ray Kronecker density and Q-bin hitting"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Drops the appended-one independence requirement of discrete Kronecker approximation by choosing.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Extends discrete Kronecker approximation to.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "Lacks continuous positive-ray Kronecker density.",
+      "isabelle_afp": "Lacks positive-multiplier reduction from continuous.",
+      "other_lean": "Vendored DeepMind PaperLib in Lean."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for finite Q-linearly independent real velocity vectors along arbitrarily.",
+      "where_idealization_breaks": [
+        "Waiting times required to hit narrow Q-partition bins grow."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A continuous forward ray on a finite-dimensional torus with rationally independent velocities winds densely.",
+    "paper_vs_kernel_trap": "Informal proofs conflate discrete and continuous Kronecker independence, whereas Lean selects a nonresonant positive step.",
+    "key_equation_ascii": "LinearIndependent Q s -> DenseRange (fun r > 0 => torusMk(r * s))",
+    "glossary_anchors": [
+      "mathlib4",
+      "classical-choice",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Q-linear independence of velocities",
+      "formal_binder": "(hs : LinearIndependent ℚ s)",
+      "what_breaks_if_dropped": "Rationally dependent vectors like zero or the pair one and two.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "UnitAddTorus.not_exists_pos_abs_mul_vecCons_zero_sub_half_lt",
+      "witness_module": "PhysProof.ThirdParty.DeepMind.PaperLib.Dynamics.Torus.KroneckerContinuous"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.35,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "UnitAddTorus.denseRange_pos_smul_torusMk",
+    "informal_claim": "For any finite Q-linearly independent real family, its positive scalar multiples project.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Tests both positive [1, sqrt(2)] rays and negative [0].",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove continuous-time Birkhoff ergodic averages for continuous observables along Q-independent."
+}

@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QFT.HKClustering.FredenhagenOperator",
+  "fingerprints": {
+    "decl_sig_sha256": "647186bc8cbb3160732aa3caa3e04761e15bac5c0f833d17027d27e32559f657",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Establishes exact bidirectional equivalence between Borel-PVM gapped-vacuum premises and textbook unbounded self-adjoint Hamiltonian hypotheses.",
+    "formal_envelope": "Proves spectral-gap support, rank-one zero-energy projection, Stone generator identity, and verbatim Fredenhagen.",
+    "proof_engine": "Matches scalar PVM null sets against operator kernels, resolvent spectra."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel (0 custom axioms, perm_sorry=False, scope=none)."
+  },
+  "literature": {
+    "bib_keys": [
+      "HastingsKoma2006",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "HastingsKoma2006",
+        "ref": "Sec. 2",
+        "role": "Operator-norm exponential correlation bound from Hamiltonian spectral gap"
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Ch. VIII",
+        "role": "Self-adjoint unbounded operators, Stone generator, and Borel spectral projections"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Translates Borel-PVM projection premises into exact equivalences with unbounded self-adjoint operator domain.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "ContinuousLinearMap and inner-product spaces; unbounded.",
+      "physlib_physlean": "Absent",
+      "coq_rocq": "Absent",
+      "isabelle_afp": "Bounded spectral theorem partial; no.",
+      "other_lean": "Absent"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Arbitrary complex Hilbert space with self-adjoint generator T, gap m.",
+      "where_idealization_breaks": [
+        "Spontaneous symmetry breaking with multidimensional zero-energy vacuum manifold"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Whether energy dynamics is expressed via an unbounded self-adjoint generator or spectral projections Formalized and typechecked directly inside the Lean 4 kernel without.",
+    "paper_vs_kernel_trap": "Textbook proofs freely switch between H*Omega = 0 and rank-one spectral projections at zero energy.",
+    "key_equation_ascii": "GappedVacuum(E, m, Omega) <-> m > 0 /\\ spec(T) subset {0} U [m, inf) /\\ ker(T) = span",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "mathlib4",
+      "blind-lean-audit"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Normalized nondegenerate vacuum vector",
+      "formal_binder": "(hΩ : ‖Ω‖ = 1)",
+      "what_breaks_if_dropped": "Without ||Omega|| = 1, rankOne C Omega Omega scales Omega.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.2,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FredenhagenOperator.fredenhagen_1985_verbatim",
+    "informal_claim": "For self-adjoint T with spectrum in {0} U [m, inf) and unique.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "intro",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Prove two-way iff equivalences between convenient PVM definitions and textbook.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect the verbatim unbounded-operator cluster theorem to quadratic-form Friedrichs extensions."
+}

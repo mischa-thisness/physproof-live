@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Targets.Grid.GridThreeBoxClusterCircuit",
+  "fingerprints": {
+    "decl_sig_sha256": "9bd6ee870cb9ef31d42ad706e9fb17a18704b6356fe0b3b0d80d997880472e26",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Compiles an explicit depth-2, 3-gate nearest-neighbor circuit on the 3x3 qubit grid that prepares threeBoxClusterState.",
+    "formal_envelope": "Defines threeBoxClusterCircuit as two nearest-neighbor EdgeLayer 3 2 layers (disjoint Bell gates on G-F.",
+    "proof_engine": "Symbolic Bell-condition amplitude induction and diagonal CZ phase multiplication via simp, rw."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel 3x3 qubit-grid depth-2 circuit synthesis proof (0 sorrys, 0 custom axioms; assert_pure_kernel verified."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hastings2007",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hastings2007",
+        "ref": "Sec. I (constant-depth local circuit preparation of sho",
+        "role": "Situates cluster chains as depth-2 locally preparable states satisfying strict area laws"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Targets.Grid.GridThreeBoxClusterCircuit",
+        "role": "Proves a 2-layer nearest-neighbor Bell + CZ circuit prepares threeBoxClusterState on State."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Whereas Hastings2007 discusses general constant-depth local circuit preparation of short-range entangled lattice states.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Combines Mathlib complex scalar algebra.",
+      "physlib_physlean": "No lattice cluster-state circuit compilation.",
+      "coq_rocq": "SQIR verifies abstract graph-state circuits.",
+      "isabelle_afp": "No 3x3 lattice cluster-state preparation.",
+      "other_lean": "Proves operational circuit preparability of."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact noiseless depth-2 nearest-neighbor unitary execution on a 3 by 3 nine-qubit.",
+      "where_idealization_breaks": [
+        "Spectator-qubit leakage or crosstalk breaks the 5-spectator all-zero invariant"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Layer 1 prepares two independent Bell dimers on G-F and K-H while leaving the 5 spectator.",
+    "paper_vs_kernel_trap": "Brute-forcing 2^9 = 512 amplitudes via explicit 512x512 matrix multiplication on a 9-qubit grid blows up kernel.",
+    "key_equation_ascii": "CZ_{HG} (Bell_{GF} x Bell_{KH}) |0>^9 = (|0000> + |0011> + |1100> - |1111>)_FGHK x |0",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "heartbeats"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Disjoint initial Bell dimers",
+      "formal_binder": "(hd : ∀ f ∈ es, Disjoint (EdgeSites e) (EdgeSites f))",
+      "what_breaks_if_dropped": "Without disjointness (hd : forall f in es, Disjoint (EdgeSites e) (EdgeSites f)).",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.45,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "reverseBellRun_apply",
+    "informal_claim": "For any grid size L and any list es of edges whose endpoint sets.",
+    "key_tactic_idioms": [
+      "simp",
+      "have",
+      "rw",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Symbolic predicate characterization of sparse support beats naive 2^N matrix expansion.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compile the orthogonal partner state and arbitrary 2D cluster-code superpositions via single-qubit."
+}

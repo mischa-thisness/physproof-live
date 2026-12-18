@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.E8GeckCompactTangent",
+  "fingerprints": {
+    "decl_sig_sha256": "c7b5e2f106065e1274d97145179369f11676cd7eb1a5d7509928f92d4685e01c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Identifies the geometric left invariant vector field Lie bracket on the compact E8 group.",
+    "formal_envelope": "Proves identity chart vector field differentiability, operator commutator preservation for geometric brackets.",
+    "proof_engine": "Evaluates geometric VectorField.lieBracket in local exponential chart coordinates via Fréchet."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel differential geometric proof without axioms or sorrys bridging GroupLieAlgebra vector."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "Hall2015",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. I",
+        "role": "Abstract derivation Lie bracket target matched by the geometric tangent algebra"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 3, Sec. 3.7",
+        "role": "Equivalence between left-invariant vector-field Lie brackets and operator commutators"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Computes Mathlib GroupLieAlgebra vector field brackets via exponential chart pullbacks rather.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Defines left-invariant vector-field Lie brackets.",
+      "physlib_physlean": "Works at the matrix representation.",
+      "coq_rocq": "No formalized left-invariant vector-field tangent.",
+      "isabelle_afp": "No manifold tangent Lie bracket.",
+      "other_lean": "Closes the loop from Geck's."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact real-analytic differential-geometric identity on the tangent space at 1.",
+      "where_idealization_breaks": [
+        "Pure tangent-space kinematics on the group manifold without base-spacetime."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Tangent vectors at the identity generate left invariant vector fields whose local commutator flow.",
+    "paper_vs_kernel_trap": "Formalizations often define tangent brackets as matrix commutators, whereas this proof differentiates pulled back left.",
+    "key_equation_ascii": "d_op([v, w]) = d_op(v) * d_op(w) - d_op(w) * d_op(v)",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Extended identity-chart target membership of coordinate",
+      "formal_binder": "(hX : X ∈ (extChartAt 𝓘(ℝ, Model) (1 : Carrier)).target",
+      "what_breaks_if_dropped": "Without hX in the extended chart target, the inverse chart derivative.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.5,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.E8GeckCompactTangent.inclusion_bracket",
+    "informal_claim": "The operator inclusion differential maps the geometric Lie bracket of two tangent.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Uses Mathlib's intrinsic VectorField.lieBracket of left-invariant vector fields rather.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "Tangent",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Pull back the canonical Maurer-Cartan 1-form on the compact E8."
+}

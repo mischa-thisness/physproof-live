@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonReflectionBounds",
+  "fingerprints": {
+    "decl_sig_sha256": "c31c82af27f31e5a2fe472ac2376ff941b77a02a606be8607f44ec8eaff991b0",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Derives site reflection doubling on the side four torus and proves SU(2) dyadic rectangle.",
+    "formal_envelope": "Restricted to the side four 4D torus with half heights at most.",
+    "proof_engine": "Combines scalar site-reflection positivity, matrix-entry Cauchy-Schwarz, axis-swap symmetry, and dyadic."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.WilsonReflectionBounds.zero_coupling_not_strict"
+    ],
+    "audit_notes": "Pure kernel synthesis module with zero sorrys and zero custom axioms, specializing."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "AthenodorouTeper2020"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Thm. 2.1 & Sec. 3, lattice gauge reflection positivity",
+        "role": "Establishes Euclidean reflection positivity as the generator of non-perturbative Wilson loop inequalities."
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 3, reflection Cauchy-Schwarz and iterated Wilson l",
+        "role": "Derives W(I, a+b)^2 <= W(I, 2a) W(I, 2b) and iterates doubling."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts rectangle sides to DyadicExtent values 0, 1, 2, or 4.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "General measure and matrix libraries.",
+      "physlib_physlean": "No constructive Wilson Gibbs loop.",
+      "coq_rocq": "No formalization of reflection-positivity Cauchy-Schwarz.",
+      "isabelle_afp": "No lattice gauge reflection doubling.",
+      "other_lean": "First kernel-checked non-Abelian Wilson loop."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Four-dimensional side-four periodic torus Edge 4 4 with staple half-extents.",
+      "where_idealization_breaks": [
+        "Restricted to dyadic extents {0, 1, 2, 4} reachable."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Repeated reflection across orthogonal torus midplanes doubles staple dimensions step by step, bounding dyadic.",
+    "paper_vs_kernel_trap": "Reflection yields a lower bound rather than a confining upper bound, and exponentiating strip bounds.",
+    "key_equation_ascii": "wilsonW(I, a+b)^2 <= wilsonW(I, 2a) * wilsonW(I, 2b)  ==>  wilsonW(1, 1)^(I*J) <= wil",
+    "glossary_anchors": [
+      "omega",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly positive inverse coupling for strict loop posi",
+      "formal_binder": "(hβ : 0 < β)",
+      "what_breaks_if_dropped": "At zero coupling, Haar integration makes the unit plaquette vanish.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.WilsonReflectionBounds.zero_coupling_not_strict",
+      "witness_module": "PhysProof.Physics.QFT.Constructive.WilsonReflectionBounds"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.2,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "wilsonW_dyadic_box_lower",
+    "informal_claim": "For positive beta and distinct axes, side four 4D dyadic SU(2) Wilson.",
+    "key_tactic_idioms": [
+      "exact",
+      "norm_num",
+      "have",
+      "omega"
+    ],
+    "anti_goodhart_lesson": "Do not conflate the reflection-positivity lower bound W(1,1)^(I*J) <= W(I,J).",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Combine site-reflection and link-reflection Cauchy-Schwarz inequalities on general even tori."
+}

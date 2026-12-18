@@ -1,0 +1,128 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.Chaitin.Chaitin",
+  "fingerprints": {
+    "decl_sig_sha256": "c9235d7dc4f291e2816c4e7c9aec732630e556bc33fce58b6a5345dcdf74d313",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2606.12462 (Coquand) (see PhysProof/ThirdParty/DeepMind/Chaitin/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Proves the internalized Chaitin First Incompleteness Theorem in quantifier-free Primitive Recursive Arithmetic via an explicit proof-transforming.",
+    "formal_envelope": "Covers 40 pure-kernel declarations defining search combinator gStar, bound LStar, proof transformer GComb, chaitin_internal.",
+    "proof_engine": "Converts any proof of K(r) > LStar into a PRA contradiction."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ThirdParty.DeepMind.Chaitin.chaitin_unprovable"
+    ],
+    "audit_notes": "All 40 declarations compile cleanly in the Lean kernel with zero sorry escapes."
+  },
+  "literature": {
+    "bib_keys": [
+      "Minsky1961",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Minsky1961",
+        "ref": "Ann. Math. 74, 437 (1961)",
+        "role": "Effective unsolvability and formal machine simulation foundations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "Chaitin.Chaitin, Sec. 3 & 7.4",
+        "role": "Ported Apache-2.0 DeepMind internalized Chaitin First Incompleteness Theorem in PRA"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Avoids halting-oracle arguments by constructing a primitive recursive combinator GComb that turns complexity-bound proofs.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Mathlib contains neither Kolmogorov complexity.",
+      "physlib_physlean": "None; pure algorithmic-information metatheory.",
+      "coq_rocq": "Coq Undecidability proves Goedel First.",
+      "isabelle_afp": "AFP Formalizing_Chaitin_Incompleteness works at the.",
+      "other_lean": "Landmark Lean 4 formalization of."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure proof-theoretic theorem holding unconditionally across Guard PRA derivations and explicit base-3.",
+      "where_idealization_breaks": [
+        "Unbounded proof-search witnesses w in thComb ignore astronomical search time."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Encodes the Berry paradox via combinator gStar, whose program length is at most LStar while searching.",
+    "paper_vs_kernel_trap": "Informal proofs leave LStar existential, whereas the kernel fixes explicit exponential bound LStar and proves progLen pStar.",
+    "key_equation_ascii": "Con(PRA)  ==>  forall r, not Provable_PRA(K(r) > LStar)",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "constructivity",
+      "omega"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Proof-code witness match in dOutOfKolmCode",
+      "formal_binder": "(.eq (.app thComb w) (kolmGtCodeTerm L r))",
+      "what_breaks_if_dropped": "Without thComb w matching kolmGtCodeTerm for LStar, gStar w can output zero so.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.5,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "chaitin_unprovable",
+    "informal_claim": "For every natural number r, PRA cannot prove the formula kolmGtFormula LStar r asserting.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "rw",
+      "omega"
+    ],
+    "anti_goodhart_lesson": "Never drop the consistency premise or define complexity trivially; the proof transformer.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive Goedel Second Incompleteness for Guard PRA as a corollary of internalized."
+}

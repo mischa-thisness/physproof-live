@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Targets.NeuralControl.KernelReplay.Quadrotor6DCert",
+  "fingerprints": {
+    "decl_sig_sha256": "9f54636457a1f0fa99efed80a0cfae1219187a8fe83920447bda780996eaf16c",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Certifies pure-CIC_0 (zero axioms, zero Quot, zero opaque, zero native_decide) 6D planar.",
+    "formal_envelope": "Exact integer Q20/Q4.11 6-state replay over 6->12->2 neural feedback.",
+    "proof_engine": "DAG-factored congruence lemmas (stats_split_congr, geom_bisect_congr, checkLeafPath6_cached_eq) over ZeroAxiomKit."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.NeuralControl.KernelReplay.Quadrotor6DCert.quadrotor_tightest_box_exact"
+    ],
+    "audit_notes": "Stratum-0 Pure-CIC_0 6D replay certificate (#110 Wasm closure quadrotor6d_crown_e4, 0."
+  },
+  "literature": {
+    "bib_keys": [
+      "Arnold1989",
+      "Chiu2025SDPCrown",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Arnold1989",
+        "ref": "Nonlinear phase-space Lyapunov invariance",
+        "role": "Sublevel trapping and discrete contraction stability foundation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Chiu2025SDPCrown",
+        "ref": "6D planar quadrotor CROWN Lyapunov partition replayed i",
+        "role": "Quantized 6->12->2 neural controller relaxation over oblique 6D boxes"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Scales zero-Mathlib pure-CIC_0 kernel replay to 6D planar quadrotor 16,726-leaf.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Zero Mathlib imports (ZeroAxiomKit only).",
+      "physlib_physlean": "No 6D underactuated aerial vehicle.",
+      "coq_rocq": "Replaces external SMT/MIP oracle axioms.",
+      "isabelle_afp": "Scales constructive fixed-point branch-and-bound tree.",
+      "other_lean": "Largest pure-CIC_0 neural Lyapunov replay."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Holds across all models satisfying the explicit Lean.",
+      "where_idealization_breaks": [
+        "Fails outside the formalized domain and regularity."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Verifies a 16,726-cell 6D phase-space partition and trapping ball for a quantized.",
+    "paper_vs_kernel_trap": "Naively unfolding 16,726-leaf 6D tree geometry or unfactored 6->12->2 tightest-path evaluations blows up.",
+    "key_equation_ascii": "32 * rhoQ20 = 31 * qScale  &  quadrotorCertTree.stats = <16726, 15679, 1046, 1, 24>",
+    "glossary_anchors": [
+      "lyapunov-crown",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Exact Q4.11 feedback gains on tightest 6D leaf",
+      "formal_binder": "quadrotorSpec (vs quadrotorTampered1LSBBiasSpec / quadr",
+      "what_breaks_if_dropped": "A 1-LSB bias or weight perturbation or zeroing control.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.NeuralControl.KernelReplay.Quadrotor6DCert.quadrotor_1lsb_bias_tamper_rejected",
+      "witness_module": "PhysProof.Targets.NeuralControl.KernelReplay.Quadrotor6DCert"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.58,
+    "computation_weight": 0.3,
+    "information_weight": 0.12,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.NeuralControl.KernelReplay.Quadrotor6DCert.quadrotor6d_crown_e4_certificate",
+    "informal_claim": "In pure CIC_0 with zero axioms, quadrotorSpec satisfies 6x6 SPD.",
+    "key_tactic_idioms": [
+      "DAG-factored stats_split",
+      "checkLeafPath6_cached_eq",
+      "assert_zero_axioms pure-"
+    ],
+    "anti_goodhart_lesson": "Three dual-polar falsification theorems (1-LSB bias, 1-LSB weight.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Couple Quadrotor6DCert with bare-metal Stage-0 RV64IM fixed-point execution."
+}

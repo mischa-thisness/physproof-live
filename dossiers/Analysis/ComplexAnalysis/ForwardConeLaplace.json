@@ -1,0 +1,136 @@
+{
+  "module": "PhysProof.Analysis.ComplexAnalysis.ForwardConeLaplace",
+  "fingerprints": {
+    "decl_sig_sha256": "7a4b443ebd327f7b72045d6953e13f8ccb5970dd7c1df19b766e16141ffcfc8d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure harmonic-analysis module proving that finite 4D forward-cone Borel measures have Fourier-Laplace transforms analytic.",
+    "formal_envelope": "For finite measures supported almost everywhere in closedForwardCone, proves forwardTube neighborhood analyticity.",
+    "proof_engine": "Lower-bounds Euclidean inner products via cone margin to obtain locally."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ForwardConeLaplace.closed_tube_derivative_false",
+      "PhysProof.ForwardConeLaplace.naive_norm_bound_false",
+      "PhysProof.ForwardConeLaplace.not_integrable_heavyTail_past",
+      "PhysProof.ForwardConeLaplace.past_side_limit_false"
+    ],
+    "audit_notes": "Pure-kernel verified via AssertPureKernel (0 sorry, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "GelfandVilenkin1964",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GelfandVilenkin1964",
+        "ref": "Vol. 4, Generalized Functions and harmonic analysis of ",
+        "role": "Measure-theoretic Fourier-Laplace framework on cones"
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Ch. IX Fourier-Laplace transforms in tube doma",
+        "role": "Forward-tube analyticity from forward light-cone momentum support"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formalizes finite positive Borel cone measures via Bochner integration rather than unbounded.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Extends Mathlib Bochner integration and.",
+      "physlib_physlean": "Complements algebraic Lorentz kinematics in.",
+      "coq_rocq": "No 4D forward-tube Fourier-Laplace holomorphicity.",
+      "isabelle_afp": "Not present in Isabelle AFP.",
+      "other_lean": "First pure-kernel 4D forward-tube measure."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite measures on 4D momentum space supported in the closed.",
+      "where_idealization_breaks": [
+        "Differentiability fails on the light-cone boundary margin(y) = 0."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Motivated by Wightman spectral positivity, restricting four-momenta to the forward light cone gives exponential.",
+    "paper_vs_kernel_trap": "Differentiating under the Laplace integral fails on the zero-margin boundary, where the finite heavyTail cone.",
+    "key_equation_ascii": "q_0 * margin(y) <= sum_i q_i * y_i for q in closedForwardCone",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Spectral support in the closed 4D forward light cone",
+      "formal_binder": "(hq : q ∈ closedForwardCone)",
+      "what_breaks_if_dropped": "Without closedForwardCone momentum support, the margin lower bound fails and past-directed.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.2,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ForwardConeLaplace.analyticOnNhd_coneLaplace",
+    "informal_claim": "The Fourier-Laplace transform of any finite measure supported almost everywhere.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Relaxing open-tube margin positivity to the closed tube breaks differentiability.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "minkowskiSq",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Extend finite cone-measure Laplace holomorphicity to polynomially tempered spectral measures."
+}

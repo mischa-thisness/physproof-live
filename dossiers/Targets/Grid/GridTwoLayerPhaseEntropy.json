@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Targets.Grid.GridTwoLayerPhaseEntropy",
+  "fingerprints": {
+    "decl_sig_sha256": "458b901c069a68a26111b0ab591b2e65debff662e0f73d662e7a3451e7e67c98",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves the 4x4 two-layer circuit output and its orthogonal phase partner differ.",
+    "formal_envelope": "Constructs the certified single-site unitary twoLayerPhaseGate at {(0, 0)}, proves twoLayerPhaseGate.apply twoLayerOutput.",
+    "proof_engine": "Single-site diagonal unitary synthesis composed with local-unitary entanglement entropy invariance."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 Lean 4 proof on the finite 4x4 16-qubit grid (perm_sorry=False."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hastings2007",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hastings2007",
+        "ref": "Sec. 1-2",
+        "role": "Local unitary invariance of regional entanglement entropy in lattice spin systems"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Targets.Grid.GridTwoLayerPhaseEntropy",
+        "role": "Direct Lean 4 proof of corner-Z partner preparation and universal regional entropy."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Demonstrates explicitly on the 16-qubit 4x4 grid that a certified onsite 1-qubit.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Matrix.diagonal and Real.log; vonNeumannEntropy.",
+      "physlib_physlean": "No lattice entanglement-entropy invariance formalization",
+      "coq_rocq": "None for multi-qubit regional von.",
+      "isabelle_afp": "None for 16-qubit 2D grid.",
+      "other_lean": "Exact 16-qubit universal regional entropy."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact single-site unitary equivalence and universal regional von Neumann entropy.",
+      "where_idealization_breaks": [
+        "Two-site entangling perturbations straddling swapBoundaryCut"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Applying a single Pauli-Z phase flip to corner qubit (0, 0) rotates the 4x4.",
+    "paper_vs_kernel_trap": "Recomputing partial traces and eigenvalue spectra on a 65,536-dimensional partner vector is needless; packaging cornerPhase.",
+    "key_equation_ascii": "Z_{(0,0)} |twoLayerOutput> = |phasePartner> => forall A, S_vN(phasePartner, A) = S_vN",
+    "glossary_anchors": [
+      "holographic-entropy",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unitarity of single-site corner phase matrix at (0,0)",
+      "formal_binder": "cornerPhase_unitary : Matrix.diagonal cornerPhase ∈ Mat",
+      "what_breaks_if_dropped": "Replacing the unitary corner phase diagonal (1, -1) with a non-unitary.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.3,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "twoLayerPhasePartner_cut_entropy",
+    "informal_claim": "The orthogonal phase partner twoLayerPhasePartner of the 4x4 two-layer circuit output has.",
+    "key_tactic_idioms": [
+      "simp and by_cases verify",
+      "rw and exact transportin"
+    ],
+    "anti_goodhart_lesson": "Synthesize twoLayerPhasePartner via a certified 1-site unitary LocalGate at (0,0).",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Analyze coherent superpositions of twoLayerOutput and twoLayerPhasePartner to bound entanglement."
+}

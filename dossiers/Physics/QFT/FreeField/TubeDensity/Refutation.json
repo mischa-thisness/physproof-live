@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.TubeDensity.Refutation",
+  "fingerprints": {
+    "decl_sig_sha256": "651015674cab076ff1bbdda7315dd77bbf3861bfec90b536798bf62a2a96e7dc",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Unconditionally refutes the naive region-algebra hasMassGap predicate on FreeScalarVacuumAlgebraNet for every positive scalar mass.",
+    "formal_envelope": "Discharges WitnessTubeDensity and SymplecticTubeUniqueness for all 0 < m and universally negates.",
+    "proof_engine": "Composes the proven one-particle tube-density witnesses from Density directly."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.TubeDensity.free_scalar_not_hasMassGap",
+      "PhysProof.TubeDensity.free_scalar_not_hasMassGap_via_symplectic",
+      "PhysProof.TubeDensity.free_scalar_not_hasMassGap_via_witness"
+    ],
+    "audit_notes": "Pure-kernel CC0-1.0 theorem (0 sorrys, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "BisognanoWichmann1975",
+      "Haag1996"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BisognanoWichmann1975",
+        "ref": "Sec. II-III",
+        "role": "Hermitian free scalar Weyl net and local region subalgebras"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. II.3",
+        "role": "Time-slice and tube approximation in free scalar local operator algebras"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves universal negation of hasMassGap across every positive mass m and every.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "No QFT Fock nets or.",
+      "physlib_physlean": "Covers classical/perturbative kinematics; no nonperturbative.",
+      "coq_rocq": "No formalization of AQFT local.",
+      "isabelle_afp": "No relativistic QFT Weyl-net formalization.",
+      "other_lean": "Unique machine-checked AQFT specification-refutation theorem."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Unconditional mathematical theorem for the 4D continuum free massive scalar.",
+      "where_idealization_breaks": [
+        "Specific to continuum local Weyl algebras with arbitrarily thin."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Because finite spacetime tubes generate dense one-particle Klein-Gordon states, bounded Weyl observables approximate separated.",
+    "paper_vs_kernel_trap": "Do not misread free_scalar_not_hasMassGap as proving Klein-Gordon gaplessness or interacting Yang-Mills physics; it refutes.",
+    "key_equation_ascii": "forall (m > 0) (Delta : R), not ((FreeScalarVacuumAlgebraNet.theory m hm).hasMassGap ",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "gate0-anti-goodhart",
+      "headline-scope-ledger"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly positive scalar mass",
+      "formal_binder": "(hm : 0 < m)",
+      "what_breaks_if_dropped": "FreeScalarVacuumAlgebraNet.theory requires positive mass m to construct OneParticleSpace and avoid.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.15,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "free_scalar_not_hasMassGap",
+    "informal_claim": "For every positive scalar mass m and every real threshold Delta, FreeScalarVacuumAlgebraNet.theory.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Demonstrates concretely why formal AQFT mass-gap specifications must be audited.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Pair with MassShellSpectrum and FreeScalarLocalityDecay to formulate a time-collared algebraic."
+}

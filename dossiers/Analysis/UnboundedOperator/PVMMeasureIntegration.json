@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.PVMMeasureIntegration",
+  "fingerprints": {
+    "decl_sig_sha256": "a07fc4a88130924acfbcd15ae7135705f374103e955b699af59bd15aa5160595",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Equates Mathlib ENNReal Lebesgue lower integrals of half open interval indicators and finite dyadic.",
+    "formal_envelope": "Covers finite nonnegative ENNReal indicator sums over half open real intervals.",
+    "proof_engine": "Indicator lower-integral evaluation, finite-sum linearity in ENNReal, and monotone dyadic."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Thin Mathlib lintegral wrapper with zero sorrys that leaves its Monotone binder."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Schmudgen2012"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Ch. VII",
+        "role": "Lebesgue-Stieltjes integration against diagonal spectral measures <x, E(.)x>."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Schmudgen2012",
+        "ref": "Ch. 4, Sec. 4.1-4.2",
+        "role": "Integration of indicator and step functions against projection-valued measures."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts integration to finite truncated dyadic step functions in ENNReal via ofReal.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib defines MeasureTheory.lintegral but lacks.",
+      "physlib_physlean": "Not formalized in PhysLean.",
+      "coq_rocq": "MathComp-Analysis formalizes simple-function Lebesgue integration.",
+      "isabelle_afp": "AFP Measure_and_Integration covers simple-function integrals.",
+      "other_lean": "Bespoke glue connecting PhysProof SpectralMeasure."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Diagonal scalar measures mu_x(S) = ||E(S)x||^2 on complex Hilbert spaces.",
+      "where_idealization_breaks": [
+        "ENNReal.ofReal clamps negative symbol values to zero before signed."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Approximates nonnegative quantum observable histograms by summing diagonal spectral bin probabilities weighted by left.",
+    "paper_vs_kernel_trap": "Mathlib lintegral operates in ENNReal, requiring Borel measurability proofs for half open intervals and clamping.",
+    "key_equation_ascii": "lintegral (scalarPVMMeasure E y) (stepFunTrunc f n) = sum_{k < 2n*2^n} ofReal(f(t_{n,",
+    "glossary_anchors": [
+      "mathlib4",
+      "noncomputable"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Countably additive projection-valued measure supplying ",
+      "formal_binder": "(E : ProjectionValuedMeasure H)",
+      "what_breaks_if_dropped": "Without ProjectionValuedMeasure axioms upstream, scalarPVMMeasure is not a countably additive Borel.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.35,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "lintegral_indicator_scalarPVMMeasure",
+    "informal_claim": "The ENNReal Lebesgue lower integral of any finite weighted sum of half.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Bridging custom spectral structures to Mathlib Measure prevents vacuous re-definitions.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend nonnegative ENNReal dyadic step integration to signed and complex."
+}

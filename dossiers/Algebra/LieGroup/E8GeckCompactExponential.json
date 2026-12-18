@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.E8GeckCompactExponential",
+  "fingerprints": {
+    "decl_sig_sha256": "b88674a5060bc61f7b266cbea61a2d477797f20744153f1869c906e02e45c857",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Exponentiates compact E8 derivations into continuous Lie automorphisms and establishes the nontrivial compact connected.",
+    "formal_envelope": "Proves one-parameter group laws, expOperator_lie bracket preservation, norm preservation, adjoint conjugation.",
+    "proof_engine": "Differentiates the pullback bracket curve exp(-s D)[exp(s D)x, exp(s D)y]."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel Banach operator exponential and mean-value constancy proof verified with zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hall2015",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 2, Sec. 2.4",
+        "role": "Exponential of a Lie derivation is a Lie algebra automorphism"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Algebra.LieGroup.E8GeckCompactExponential",
+        "role": "ODE pullback proof of expOperator_lie and connected IdentityAut lifting"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves global real-time bracket preservation via vanishing pullback derivative is_const_of_deriv_eq_zero instead.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has NormedSpace.exp in Banach algebras.",
+      "physlib_physlean": "Uses matrix exponentials heuristically or.",
+      "coq_rocq": "No Banach-ODE proof that derivation.",
+      "isabelle_afp": "Has matrix exponentials for linear.",
+      "other_lean": "Bridges compact E8 derivations to."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact global real-time Banach-operator exponential flows on the 248-dimensional compact.",
+      "where_idealization_breaks": [
+        "Unbounded self-adjoint generators on infinite-dimensional quantum field Hilbert spaces."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Integrating an infinitesimal Lie derivation along real time generates a continuous norm-preserving symmetry flow.",
+    "paper_vs_kernel_trap": "Textbooks multiply double power series, whereas the kernel restricts scalars to Q for NormedSpace.exp.",
+    "key_equation_ascii": "d/ds (exp(-s D) [exp(s D) x, exp(s D) y]) = 0 => exp(t D) [x, y] = [exp(t D) x, exp(t",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "noncomputable",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Derivation structure on generator D",
+      "formal_binder": "(D : Derivation)",
+      "what_breaks_if_dropped": "Without the Leibniz rule D.apply_lie_eq_add on D, the three derivative terms.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.3,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "expOperator_lie",
+    "informal_claim": "For every compact E8 derivation D, real parameter t, and vectors x.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "apply",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Prove global ODE derivative vanishing for the conjugated bracket rather.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "expOperator",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Establish surjectivity of finite products of one-parameter derivation exponentials."
+}

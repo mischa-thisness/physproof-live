@@ -1,0 +1,129 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.InformationTheory.QuantumChannel.Defs",
+  "fingerprints": {
+    "decl_sig_sha256": "0f811859821f092e74890cf7a47aec3d8033be80220e212b2fc89f2eb9faaef4",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Formalizes finite-dimensional ket-bra projectors, sharp and noisy POVMs, Hilbert-Schmidt adjoints, quantum instruments, and measure-and-prepare.",
+    "formal_envelope": "Complex Euclidean spaces and Fintype matrix algebras over complex scalars for meters.",
+    "proof_engine": "Choi complete-positivity characterization, Kraus operator sums, partial traces, and matrix."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "Matrix.exists_qubit_mutuallyUnbiased_sharpPOVMs",
+      "Matrix.isPOVM_uniformNoisyMeter_sharp_iff",
+      "Matrix.uniformNoisyMeter_eq_depolarizingMap_of_sharp"
+    ],
+    "audit_notes": "Pure-kernel Apache-2.0 DeepMind PaperLib module with zero sorry obligations and zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "BratteliRobinson1987",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BratteliRobinson1987",
+        "ref": "Completely positive maps and state-observable duality",
+        "role": "Operator-algebraic foundation of completely positive state transformations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.InformationTheory.QuantumChannel.Defs",
+        "role": "Lean 4 formalization of ket-bra projectors, POVMs, channels, and instruments"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts outcome sets and Hilbert dimensions to Fintype indices with DecidableEq matrix.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Builds EuclideanSpace ket-bra projectors, POVMs.",
+      "physlib_physlean": "No quantum instrument or mutually.",
+      "coq_rocq": "Comparable finite quantum channel types.",
+      "isabelle_afp": "AFP Quantum-Computation formalizes CPTP maps.",
+      "other_lean": "Vendored from Google DeepMind PaperLib."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact algebraic closure laws for finite-outcome meters, instruments, and finite-dimensional.",
+      "where_idealization_breaks": [
+        "Continuous-outcome homodyne detectors require sigma-additive operator-valued measures"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A quantum instrument resolves measurement into outcome-indexed completely positive state updates whose total sum.",
+    "paper_vs_kernel_trap": "Papers identify ket-bra outer products with operators, whereas Lean constructs vecMulVec matrices bridged to EuclideanSpace.",
+    "key_equation_ascii": "IsQuantumInstrument(I) => (forall x, IsCP(I_x)) & IsQuantumChannel(sum_x I_x)",
+    "glossary_anchors": [
+      "mathlib4",
+      "quantum-darwinism"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unit Euclidean norm for pure-state ket-bra density matr",
+      "formal_binder": "(hv : ‖v‖ = 1)",
+      "what_breaks_if_dropped": "Without unit norm, ketBraProj scales its trace and square by squared.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.25,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "Matrix.IsQuantumInstrument.sum_isQuantumChannel",
+    "informal_claim": "Summing all outcome-indexed completely positive maps of a finite-dimensional quantum instrument yields.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "simp",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Do not define quantum instruments solely via Born probabilities without.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize Ozawa dilation representing every finite-dimensional quantum instrument via ancilla."
+}

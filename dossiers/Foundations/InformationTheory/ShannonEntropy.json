@@ -1,0 +1,190 @@
+{
+  "module": "PhysProof.Foundations.InformationTheory.ShannonEntropy",
+  "fingerprints": {
+    "decl_sig_sha256": "3dd71c6ab7885b4e27cbe1b36d271a6a49cda470afdc144d84a8b3351e4970d1",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "1ae73fbf6b87fa23d7f0a846eeb03f85e4b47339aa03951ab4f5c2d13aaab1b1"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines finite probability distributions FinDist over Fintype.",
+    "formal_envelope": "Pure discrete probability over [Fintype α]: FinDist α.",
+    "proof_engine": "Pointwise log inequalities and Fintype cardinality."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "CC0-1.0 AssertPureKernel pure-math discrete Shannon."
+  },
+  "literature": {
+    "bib_keys": [
+      "PolyanskiyPoorVerdu2010",
+      "PhysProof2026",
+      "Hong2016"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PolyanskiyPoorVerdu2010",
+        "ref": "Sec. II",
+        "role": "Discrete Shannon entropy and source-coding bounds."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "InformationTheory.ShannonEntropy",
+        "role": "FinDist structure, H non-negativity, and uniform entropy maximization"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Bundles sum_one inside FinDist over [Fintype α] so.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "InformationTheory.Hamming",
+      "physlib_physlean": "none",
+      "coq_rocq": "Infotheo",
+      "isabelle_afp": "Shannon_Inequality",
+      "other_lean": "PFR Shannon entropy"
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Dimensionless binary entropy ln 2 governing.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.LandauerLadderTest",
+        "validation_theorem": "PhysProof.landauer_hong2016_swap_witness_mem_interval",
+        "theory_decl": "PhysProof.InformationTheory.fairCoin",
+        "measurement_decl": "PhysProof.landauer_hong2016_nanomagnet",
+        "citation_key": "doi:10.1126/sciadv.1501492"
+      },
+      {
+        "validation_module": "PhysProof.Validation.InformationEngineTest",
+        "validation_theorem": "PhysProof.canonical_binary_extraction_in_information_engine_band",
+        "theory_decl": "PhysProof.InformationTheory.FinDist",
+        "measurement_decl": "PhysProof.szilard_theoretical_ceiling",
+        "citation_key": "doi:10.1007/bf01341281"
+      },
+      {
+        "validation_module": "PhysProof.Validation.LandauerLadderTest",
+        "validation_theorem": "PhysProof.landauer_gaudenzi2018_swap_witness_mem_interval",
+        "theory_decl": "PhysProof.InformationTheory.fairCoin",
+        "measurement_decl": "PhysProof.landauer_gaudenzi2018_fe8",
+        "citation_key": "doi:10.1038/s41567-018-0070-7"
+      },
+      {
+        "validation_module": "PhysProof.Validation.InformationTheoryBenchmarksTest",
+        "validation_theorem": "PhysProof.source_coding_uniform3_achieves_bracket_above_duda2013_rans",
+        "theory_decl": "PhysProof.InformationTheory.uniformDist",
+        "measurement_decl": "PhysProof.duda_2013_rans_overhead",
+        "citation_key": "doi:10.48550/arxiv.1311.2540"
+      },
+      {
+        "validation_module": "PhysProof.Validation.LandauerLadderTest",
+        "validation_theorem": "PhysProof.landauer_jun2014_lower_edge_cleared_by_reeb_wolf",
+        "theory_decl": "PhysProof.InformationTheory.fairCoin",
+        "measurement_decl": "PhysProof.landauer_jun2014_asymptotic",
+        "citation_key": "doi:10.1103/physrevlett.113.190601"
+      },
+      {
+        "validation_module": "PhysProof.Validation.InformationTheoryBenchmarksTest",
+        "validation_theorem": "PhysProof.source_coding_uniform3_kraft_redundancy_gt_duda2013_rans",
+        "theory_decl": "PhysProof.InformationTheory.H_uniform_eq_log_card",
+        "measurement_decl": "PhysProof.duda_2013_rans_overhead",
+        "citation_key": "doi:10.48550/arxiv.1311.2540"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "Landauer erasure heat, nanomagnetic memory bits at 300 K (Hong 2016)",
+        "bib_key": "Hong2016",
+        "citation_key": "doi:10.1126/sciadv.1501492",
+        "year": 2016,
+        "method_apparatus": "Hong, Lambson, Dhuey, Bokor, Science Advances 2, e1501492 (2016)",
+        "measured_value": "209/100",
+        "error_budget": {
+          "stat_1sigma": "combined_only (1/2)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Memoryless classical finite-state ensembles coupled.",
+      "where_idealization_breaks": [
+        "Quantum coherence and system-bath entanglement."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure mathematical foundation measuring the expected logarithmic surprisal of a finite discrete Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Textbooks define 0 log 0 = 0 by continuous limits and tacitly assume Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "0 <= H(d) = -sum_i p_i * log(p_i) <= log(|alpha|)",
+    "glossary_anchors": [
+      "landauer-principle"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonempty finite sample space",
+      "formal_binder": "[Nonempty α]",
+      "what_breaks_if_dropped": "Although H_le_log_card d needs no [Nonempty α] binder.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.25,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless nat; J K^-1 under k_B",
+    "codata_or_pdg_anchor": "CODATA 2022 exact k_B = 1.380649e-23 J K^-1",
+    "characteristic_lab_scale": "k_B T ln 2 = 2.87e-21 J per bit erased at T",
+    "breakdown_scale": "Sub-nanosecond non-equilibrium switching tau",
+    "falsification_protocol": {
+      "observable_inequality": "Q_erasure / (k_B * T) >= H(fairCoin)",
+      "apparatus_class": "Isothermal colloidal optical-tweezer",
+      "refuting_outcome": "Statistically significant mean heat",
+      "executable_check_ref": "PhysProof.landauer_hong2016_swap_witness_mem_interval"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.InformationTheory.uniform_maximizes_entropy",
+    "informal_claim": "For every nonempty finite type α ([Fintype α] [Nonempty.",
+    "key_tactic_idioms": [
+      "rw",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Derive FinDist.card_pos from sum_one = 1 rather.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove Khinchin uniqueness axioms characterizing."
+}

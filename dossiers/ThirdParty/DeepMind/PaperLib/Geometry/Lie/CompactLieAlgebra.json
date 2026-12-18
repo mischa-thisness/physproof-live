@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lie.CompactLieAlgebra",
+  "fingerprints": {
+    "decl_sig_sha256": "d6750ed4b2116471c15f80536a724ce5a35586837345790a104a32570246fffd",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure Lie theory module proving that finite-dimensional real Lie algebras are compact.",
+    "formal_envelope": "Proves compact Lie groups yield compact Lie algebras, realizes every.",
+    "proof_engine": "Recharts manifolds via InteriorRechart, integrates centerless derived subalgebras."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Vendored Apache-2.0 DeepMind PaperLib Lie group realization and Ad-invariance counterexample."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. II, Compact & Reductive Algebras",
+        "role": "Reductive center-plus-derived splitting and Killing-form compactness"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Geometry.Lie.CompactLieAlgebra",
+        "role": "Lean 4 Bourbaki compact Lie group realization and Ad-invariance witnesses"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Explicitly recharts Lie groups over arbitrary ModelWithCorners to boundaryless vector.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Integrates abstract compact real Lie.",
+      "physlib_physlean": "PhysLean defines gauge Lie algebras.",
+      "coq_rocq": "Lacks global Lie-group integration of.",
+      "isabelle_afp": "Lacks Bourbaki compact Lie algebra.",
+      "other_lean": "Vendored DeepMind PaperLib in Lean."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for finite-dimensional real Lie algebras and smooth.",
+      "where_idealization_breaks": [
+        "Infinite-dimensional loop, diffeomorphism, and current algebras fail."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Compact symmetry groups preserve a positive-definite invariant inner product on infinitesimal generators Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Textbooks assume Euclidean charts without boundary, whereas Mathlib Lie groups use general ModelWithCorners Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "IsCompactLieAlgebra(g) <-> exists compact connected LieGroup G, Lie(G) ~= g ~= z(g) x",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4",
+      "elaboration"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Compactness / finite connected components",
+      "formal_binder": "[CompactSpace G]",
+      "what_breaks_if_dropped": "Without compactness, the infinite-component dyadic affine Lie group has.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "LieGroup.exists_infinite_components_not_exists_definite_Ad_invariant",
+      "witness_module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lie.CompactLieAlgebra"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.25,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "LieGroup.exists_compact_lieGroup_of_isCompact",
+    "informal_claim": "Every compact real Lie algebra is isomorphic to the Lie.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Constructs universe-clean concrete manifold carriers and tests finite-component.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize Peter-Weyl unitary representation completeness on the realized."
+}

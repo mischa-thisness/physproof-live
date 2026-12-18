@@ -1,0 +1,137 @@
+{
+  "module": "PhysProof.Analysis.ComplexAnalysis.ZetaRealAxisNegative",
+  "fingerprints": {
+    "decl_sig_sha256": "21dde5de10eff23a5766200d47d49cbacd6767425e8ee25f1a547addc89db198",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that the Riemann zeta function is real and strictly negative across every real.",
+    "formal_envelope": "Analytically continues the fractional-part Mellin representation across positive real part excluding one.",
+    "proof_engine": "Identifies the fractional-part remainder with an analytic Mellin transform."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ZetaRealAxisNegative.identity_fails_at_one",
+      "PhysProof.ZetaRealAxisNegative.identity_fails_at_zero",
+      "PhysProof.ZetaRealAxisNegative.negativity_fails_above_one",
+      "PhysProof.ZetaRealAxisNegative.negativity_fails_at_neg_two",
+      "PhysProof.ZetaRealAxisNegative.zeta_limit_aux1_series_form_fails_needs_le_one"
+    ],
+    "audit_notes": "CC0-1.0 pure-kernel module verified by AssertPureKernel with zero sorrys, zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "PrimeNumberTheoremAnd",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PrimeNumberTheoremAnd",
+        "ref": "Euler-Maclaurin fractional-part zeta continuation",
+        "role": "Integral representation continuing zeta across Re(s) > 0 away from s =."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Analysis.ComplexAnalysis.ZetaRealAxisNegative",
+        "role": "Clean-room Lean 4 proof of strict negativity of riemannZeta on [0, 1)"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Connects Mathlib4 riemannZeta to a Mellin fractional-part integral and proves Mathlib4 series.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Defines riemannZeta via Hurwitz-Fourier methods.",
+      "physlib_physlean": "Not formalized",
+      "coq_rocq": "Not formalized",
+      "isabelle_afp": "Zeta continuation exists; explicit [0,1).",
+      "other_lean": "Complements PrimeNumberTheoremAnd zero-free regions with."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure mathematical theorem: fractional-part continuation holds on {Re(s) > 0.",
+      "where_idealization_breaks": [
+        "Simple pole at s = 1 flips real zeta."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Analytically, subtracting the continuous pole term from the discrete sum leaves a positive sawtooth.",
+    "paper_vs_kernel_trap": "Paper proofs manipulate divergent Dirichlet series directly, whereas Lean collapses non-summable tsums to zero.",
+    "key_equation_ascii": "zeta(s) = 1/(s - 1) + 1 - s * int_1^infty {t} t^{-(s+1)} dt < 0 for s in [0, 1)",
+    "glossary_anchors": [
+      "rh-quantum-chaos",
+      "assert-pure-kernel",
+      "linarith"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Half-plane domain excluding the pole at s = 1",
+      "formal_binder": "(hs : 1 < s.re)",
+      "what_breaks_if_dropped": "Dropping 1 < s.re without excluding s = 1 fails.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ZetaRealAxisNegative.identity_fails_at_one",
+      "witness_module": "PhysProof.Analysis.ComplexAnalysis.ZetaRealAxisNegative"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.55,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "number-theory-zeta",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ZetaRealAxisNegative.riemannZeta_neg_of_mem_Ioo",
+    "informal_claim": "For every real sigma in (0, 1), riemannZeta sigma has strictly negative.",
+    "key_tactic_idioms": [
+      "Mellin transform holomor",
+      "analytic continuation fr",
+      "positive real series com"
+    ],
+    "anti_goodhart_lesson": "Because 1 / 0 = 0 in Lean division, explicit.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": "zeta",
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "fractWeight",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Formalize the Dirichlet eta identity (1 - 2^{1-s}) zeta(s) =."
+}

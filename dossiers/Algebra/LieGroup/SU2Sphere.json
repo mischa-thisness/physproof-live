@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.SU2Sphere",
+  "fingerprints": {
+    "decl_sig_sha256": "a8d10de6b51c450bd39e186ad1a09b59e70e636b2bdc4603312fc5230bbebc40",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure topological Lie-group module without physical dynamics proving SpecialUnitaryGroup 2 is homeomorphic and group-isomorphic.",
+    "formal_envelope": "Formalizes homeomorphSphere, simplyConnected, quaternion isomorphism mulEquivSphere, Hopf fibration hopfSU2, Euler-Rodrigues axis-angle rotations.",
+    "proof_engine": "Cramer-det 2x2 unitary row reconstruction, compact-to-Hausdorff homeomorphism, and three-sphere cover."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.SpecialUnitaryGroup.SU2.su2ToSO3Hom_not_injective"
+    ],
+    "audit_notes": "Pure-kernel topological Lie-group module verified by assert_pure_kernel across every declaration with zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hall2015",
+      "YangMills1954",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hall2015",
+        "ref": "Sec. 1.2.4",
+        "role": "Unit quaternion and three-sphere parameterization of SU(2)"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 1, Prop. 1.17 & Sec. 1.5",
+        "role": "First-row homeomorphism SU(2) ~= S^3 and simple connectedness"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Bridges Fin 2 special unitary matrices to unit three-sphere S3 in EuclideanSpace.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Connects matrix unitary groups to.",
+      "physlib_physlean": "Provides global topological pi_1 triviality.",
+      "coq_rocq": "Coq topology libraries lack a.",
+      "isabelle_afp": "AFP quaternion/S^3 entries do not.",
+      "other_lean": "Full pure-kernel proof including Hopf."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact pure-mathematics topological homeomorphism for compact matrix group SU(2).",
+      "where_idealization_breaks": [
+        "Full unitary group U(2) ~= (U(1) x SU(2))/Z_2 has."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Normalized first-row complex coordinates identify 2x2 spinor transformations geometrically with unit quaternions on S3.",
+    "paper_vs_kernel_trap": "Textbooks equate SU(2) and S3 informally, whereas Lean reconstructs the second row via adjugate_fin_two.",
+    "key_equation_ascii": "(A_00.re)^2 + (A_00.im)^2 + (A_01.re)^2 + (A_01.im)^2 = 1; SpecialUnitaryGroup 2 ~=t ",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unit Euclidean norm on four-vector x",
+      "formal_binder": "(hx : ‖x‖ = 1)",
+      "what_breaks_if_dropped": "Without unit norm hx, the reconstructed 2x2 matrix in toR4_surjective_sphere violates.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.2,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "simplyConnected",
+    "informal_claim": "The matrix group SpecialUnitaryGroup 2 is a simply connected topological space.",
+    "key_tactic_idioms": [
+      "2x2 complex matrix entry",
+      "compact-to-Hausdorff con"
+    ],
+    "anti_goodhart_lesson": "Constructing an explicit Homeomorph SpecialUnitaryGroup 2 S3 and transporting SimplyConnectedSpace.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compute pi_1(SO(3)) = Z/2Z directly from the simply connected universal."
+}

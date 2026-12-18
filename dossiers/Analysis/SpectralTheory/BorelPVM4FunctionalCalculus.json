@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Analysis.SpectralTheory.BorelPVM4FunctionalCalculus",
+  "fingerprints": {
+    "decl_sig_sha256": "afc82969f0fa7f14183c968d1690862eefb1d83030226ce7fbc92db6a7ffbf83",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs a bounded Borel functional calculus for joint four-variable projection-valued measures on complex Hilbert.",
+    "formal_envelope": "Maps measurable uniformly bounded complex symbols on four-dimensional real space to continuous.",
+    "proof_engine": "Transports scalar Borel PVM integration via a measurable standard-Borel encode."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Every exported definition and theorem passes assert_pure_kernel using only standard Mathlib Hilbert-space."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Schmudgen2012"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. I/II, Ch. VII–VIII",
+        "role": "Joint spectral functional calculus for commuting self-adjoint generators."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Schmudgen2012",
+        "ref": "Ch. 4, Sec. 4.3",
+        "role": "Multivariate bounded Borel functional calculus via measurable pushforward transport."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces multivariable Stieltjes integration with Mathlib embeddingReal pushforward encoding and measurable decode.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Extends Mathlib continuous functional calculus.",
+      "physlib_physlean": "PhysLean kinematics lacks Hilbert-space joint.",
+      "coq_rocq": "MathComp-Analysis lacks joint four-variable Borel.",
+      "isabelle_afp": "AFP C*-algebra entries do not.",
+      "other_lean": "Unique to PhysProof Borel-grade relativistic."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Complex Hilbert spaces equipped with a four-component Borel projection-valued measure.",
+      "where_idealization_breaks": [
+        "Unbounded energy-momentum observables or indefinite-metric Krein spaces in covariant."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Motivated by quantum observables with four commuting spectral coordinates, this purely mathematical layer integrates.",
+    "paper_vs_kernel_trap": "Textbooks build multivariable Stieltjes product measures directly, whereas Lean pushes BorelPVM4 to R via embeddingReal.",
+    "key_equation_ascii": "<u, boundedOp(E, f) v> = integral_{R^4} f(q) d<u, E(q) v>,  ||boundedOp(E, f)|| <= C",
+    "glossary_anchors": [
+      "mathlib4",
+      "aqft-wightman",
+      "noncomputable"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Uniform symbol bound",
+      "formal_binder": "(hb : ∀ q, ‖f q‖ ≤ C)",
+      "what_breaks_if_dropped": "Dropping the uniform pointwise bound allows unbounded measurable symbols that fail.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.3,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.BorelPVM4.norm_boundedOp_le",
+    "informal_claim": "If a measurable complex symbol on four-dimensional real space is bounded pointwise.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "exact",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Proving measurable left-inverse retraction decode_code prevents circular product-measure axioms.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend joint bounded Borel calculus on BorelPVM4 to unbounded measurable."
+}

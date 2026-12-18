@@ -1,0 +1,130 @@
+{
+  "module": "PhysProof.Validation.RawData.StorzSuperconductingBellCert",
+  "fingerprints": {
+    "decl_sig_sha256": "2c47a81d0cae591f57b0b22c8cf603c6714ac790058f963dea1a2263ddb0abc6",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Certifies in pure CIC_0 the Storz et al.",
+    "formal_envelope": "Proves the exhaustive deterministic LHV bound |S| <= 2, rational.",
+    "proof_engine": "Uses 16-case Bool exhaustion (`chsh_deterministic_lhv_bound`), reflective Bool-to-Int/Nat soundness."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero-axiom pure-CIC_0 E4 certificate (\u0007ssert_zero_axioms on all 7 theorems); checks."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bell1964",
+      "Storz2023"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bell1964",
+        "ref": "Physics 1, 195-200 & Clauser-Horne-Shimony-Holt PRL 23,",
+        "role": "Local hidden-variable inequality |S| <= 2"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Storz2023",
+        "ref": "Nature 617, 265-270 (arXiv:2303.00051)",
+        "role": "30m cryogenic superconducting transmon loophole-free Bell test (N = 2^20, S =."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Certifies deterministic LHV exhaustion, published summary S = 2.0747(33).",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Zero Mathlib4 imports; verified purely.",
+      "physlib_physlean": "PhysLean contains no superconducting loophole-free.",
+      "coq_rocq": "Extends abstract Coq CHSH bounds.",
+      "isabelle_afp": "Isabelle/AFP formalizes Tsirelson bounds abstractly.",
+      "other_lean": "Complements photonic (NistBell2015Cert) and diamond."
+    }
+  },
+  "empirical": {
+    "tier": "E4",
+    "modality": "direct_experiment",
+    "observable": "Empirical observable linked to StorzSuperconductingBellCert.",
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Holds across all models satisfying the explicit Lean.",
+      "where_idealization_breaks": [
+        "Fails outside the formalized domain and regularity."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Two superconducting qubits separated by a 30-meter cryogenic link achieve S =.",
+    "paper_vs_kernel_trap": "Checking S < 2*sqrt(2) without real square roots squares both sides in integer.",
+    "key_equation_ascii": "20000 < sMean1e4 = 20747  and  sMean1e4^2 < 800000000  and  3 * 1048576 < 4 * 796223",
+    "glossary_anchors": [
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Quantum correlation window 2 < S < 2*sqrt(2)",
+      "formal_binder": "(h : checkChshViolation c k = true)",
+      "what_breaks_if_dropped": "Both a classical LHV boundary summary (S = 2.0000).",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.42,
+    "computation_weight": 0.3,
+    "information_weight": 0.28,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "dimensionless / rational SI observable",
+    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024 rational constants",
+    "characteristic_lab_scale": "Published laboratory regime",
+    "breakdown_scale": "Outside certified PriorRegime domain",
+    "falsification_protocol": {
+      "observable_inequality": "|y_obs - y_th| <= k * sigma",
+      "apparatus_class": "Peer-reviewed experimental setup",
+      "refuting_outcome": "Measured band disjoint from theoretical interval",
+      "executable_check_ref": null
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "storzEmpiricalTierCode",
+    "informal_claim": "Certifies in pure CIC_0 the Storz et al.",
+    "key_tactic_idioms": [
+      "cases",
+      "rw",
+      "have",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "State every physical domain hypothesis explicitly; never weaken.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend StorzSuperconductingBellCert bridges toward downstream empirical and TauCeti."
+}

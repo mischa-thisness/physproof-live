@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Foundations.QuantumDarwinism.SynergyBroadcast",
+  "fingerprints": {
+    "decl_sig_sha256": "db30d92b3e6705baf59653f21e4135faeb23234e450304f4e63f793daa125e2d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs an axiomatic entropy-functional counterexample to Quantum Darwinism where system information vanishes on proper.",
+    "formal_envelope": "Proves zero proper-subset mutual information, no plateau, unit redundancy, Araki-Lieb validity.",
+    "proof_engine": "Case splits proper subsets against the full Finset universe."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.QuantumDarwinism.synergy_zero_violates_arakiLieb"
+    ],
+    "audit_notes": "Verified pure-kernel module with zero sorrys or custom axioms, modeling synergy."
+  },
+  "literature": {
+    "bib_keys": [
+      "Zurek2009",
+      "HorodeckiKorbiczHorodecki2015"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Zurek2009",
+        "ref": "Nat. Phys. 5, 181 (2009)",
+        "role": "Defines mutual information plateaus, sufficiency fraction, redundancy, and pure-state antisymmetry."
+      },
+      "direct_formalized_source": {
+        "bib_key": "HorodeckiKorbiczHorodecki2015",
+        "ref": "Phys. Rev. A 91, 032122",
+        "role": "Contrasts objective broadcast redundancy against holistic multi-fragment correlations."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Literature models derive synergy from multipartite Hilbert-space states, whereas the kernel prescribes.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides Finset combinatorics and linear.",
+      "physlib_physlean": "No Quantum Darwinism plateau or.",
+      "coq_rocq": "No formalized Quantum Darwinism redundancy.",
+      "isabelle_afp": "No formalized Quantum Darwinism plateau.",
+      "other_lean": "Dual counterexample to PhysProof ClassicalBroadcast."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for discrete N-fragment axiomatic entropy profiles with N >=.",
+      "where_idealization_breaks": [
+        "At N = 0 the empty environment violates Araki-Lieb."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Like an N share parity secret, no proper subset of environment fragments carries system.",
+    "paper_vs_kernel_trap": "Papers assume nonempty multipartite density matrices, whereas this axiomatic Finset profile precludes pure global states.",
+    "key_equation_ascii": "I(S:F) = 0 (F != univ), I(S:univ) = H_S, R_delta = 1 (N >= 1)",
+    "glossary_anchors": [
+      "quantum-darwinism",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive environment fragment count",
+      "formal_binder": "(hN : 0 < N)",
+      "what_breaks_if_dropped": "At zero fragments both environment and joint entropies vanish, violating.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.QuantumDarwinism.synergy_zero_violates_arakiLieb",
+      "witness_module": "PhysProof.Foundations.QuantumDarwinism.SynergyBroadcast"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.2,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "synergy_not_pure",
+    "informal_claim": "For every positive fragment count N, no pure global system-environment state can.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "norm_num",
+      "nlinarith"
+    ],
+    "anti_goodhart_lesson": "Omitting N > 0 allows a vacuous pure-state witness.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Instantiate the abstract N-fragment synergy entropy profile with an explicit."
+}

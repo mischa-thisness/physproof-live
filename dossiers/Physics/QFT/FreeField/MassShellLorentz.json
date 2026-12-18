@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.MassShellLorentz",
+  "fingerprints": {
+    "decl_sig_sha256": "6689b698efb8ee2a517fffb02d3f55a916eb084085ce25911bef43ebcfee750b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that proper orthochronous Lorentz transformations preserve the positive-mass relativistic momentum measure weighted by inverse twice.",
+    "formal_envelope": "Spatial hyperboloid map induced by RestrictedLorentzGroup on three-dimensional Momentum space for positive rest mass.",
+    "proof_engine": "Computes the 3x3 Fréchet Jacobian determinant via cofactor minor duality of Lambda^T."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 formalization enforced by AssertPureKernel with zero sorrys and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Haag1996"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Sec. IX.8",
+        "role": "Lorentz invariance of the relativistic measure d^3p / (2 sqrt(||p||^2 + m^2))."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. I.3",
+        "role": "Wigner one-particle mass-shell geometry and invariant measure under SO+(1,3)"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Avoids informal delta-function manipulation delta(p^2 - m^2) theta(p_0) by proving the exact 3x3 Jacobian.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides Lebesgue change-of-variables via HasFDerivAt.",
+      "physlib_physlean": "Formalizes Lorentz group matrices and.",
+      "coq_rocq": "No measure-theoretic proof of 3+1D.",
+      "isabelle_afp": "Has Lebesgue integration change-of-variables; no.",
+      "other_lean": "Acyclic pure-kernel measure-theoretic foundation for."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact relativistic phase-space kinematics for massive particles (m > 0) under proper.",
+      "where_idealization_breaks": [
+        "Massless limit m = 0 where the hyperboloid degenerates."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A Lorentz boost stretches three-momentum volume elements in exact proportion to dilated particle energy, leaving.",
+    "paper_vs_kernel_trap": "Textbooks invoke formal four-momentum delta distributions, whereas the kernel applies Lebesgue change of variables via 3x3 Fréchet.",
+    "key_equation_ascii": "det(D(shellMap Lambda)(p)) = energy(m, shellMap Lambda p) / energy(m, p)  ==>  Measur",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly positive rest mass for smooth hyperboloid ener",
+      "formal_binder": "(hm : 0 < m)",
+      "what_breaks_if_dropped": "At m = 0, energy(0, p) = ||p|| fails to be C^1 differentiable.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.85,
+    "computation_weight": 0.05,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.MassShellLorentz.measurePreserving_shellMap",
+    "informal_claim": "For every proper orthochronous Lorentz transformation and strictly positive mass, the induced spatial mass-shell.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "have",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Includes rationalBoost_jacobian to verify a concrete non-unit Jacobian determinant, ruling out trivial.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend invariant mass-shell measure theory to spinor and vector Wigner little-group bundles."
+}

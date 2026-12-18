@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.InformationTheory.QuantumEntropy.ScottBound",
+  "fingerprints": {
+    "decl_sig_sha256": "4f1fa17239c96c17fe06ed85098e3ebfee5fdb4a63bb125895e38c96d306baa8",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Formalizes finite-dimensional Rains shadow positivity, pure absolutely maximally entangled states, the even-party Scott bound.",
+    "formal_envelope": "Finite Pi-product state spaces over RCLike scalars for Rains shadows, specialized to even-party homogeneous.",
+    "proof_engine": "Commuting site-trace projectors, inclusion-exclusion shadow products, purity duality, and ZMod-3 MDS codewords."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Vendored Apache-2.0 DeepMind PaperLib module proved completely from standard Lean foundations with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bhatia1997",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bhatia1997",
+        "ref": "Ch. I",
+        "role": "Hermitian trace-inner-product positivity behind trace projectors"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib QuantumEntropy.ScottBound",
+        "role": "Direct Lean 4 Rains shadow, Scott bound, and qutrit AME(4,3) proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Generalizes Rains shadow projectors to heterogeneous finite Pi-products over RCLike scalars while restricting Scott's.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "First Lean 4 proof of.",
+      "physlib_physlean": "Provides perfect-tensor entanglement bounds absent.",
+      "coq_rocq": "No known Rocq proof of.",
+      "isabelle_afp": "Extends AFP bipartite entanglement to.",
+      "other_lean": "Builds directly on PaperLib Multipartite."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact pure algebra for finite homogeneous qudit multipartite pure states.",
+      "where_idealization_breaks": [
+        "Noisy mixed laboratory states violating rank-one purity duality"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "An absolutely maximally entangled pure state exhibits maximally mixed reduced density matrices across every subsystem containing.",
+    "paper_vs_kernel_trap": "Papers use Pauli expansions or index diagrams, whereas Lean builds commuting self-adjoint site trace projectors on finite.",
+    "key_equation_ascii": "rainsShadow(S, rho) >= 0  ==>  scottBound_even(n, d)",
+    "glossary_anchors": [
+      "holographic-entropy",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonempty local basis for idempotent site-trace projecto",
+      "formal_binder": "[∀ j, Nonempty (α j)]",
+      "what_breaks_if_dropped": "An empty site alphabet gives zero local cardinality, breaking inverse cancellation in site-trace.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.25,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "Matrix.scottBound_even",
+    "informal_claim": "Rains shadow positivity upper-bounds the party count of an even-party pure absolutely maximally entangled.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Pair impossibility bounds like scottBound_even with concrete witnesses like exists_isPureAMEState_qutrit_four to verify.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize the odd-party Scott bound and isometric bulk-to-boundary encoding from perfect tensors."
+}

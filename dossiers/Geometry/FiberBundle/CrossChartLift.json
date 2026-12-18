@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.CrossChartLift",
+  "fingerprints": {
+    "decl_sig_sha256": "0420f4d7a08d0eb9ec6301c6d382e1b883fa5b22cd30f4fe7ddf8418f8647bed",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The module assembles a total-space principal bundle curve over [0,1] by transporting.",
+    "formal_envelope": "It proves topological principal-bundle seam patching over [0,1].",
+    "proof_engine": "Compact interval open-cover subdivision, recursive transition transport."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "All declarations are sorry-free with zero custom axioms, using Classical.epsilon."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "Nakahara2003"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Ch. I.5 & II.3",
+        "role": "Principal transition cocycles and global horizontal curve continuation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Nakahara2003",
+        "ref": "Ch. 9.2-9.4",
+        "role": "Transition functions on overlaps and cross-patch coordinate updates"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "This formalization replaces smooth manifold connections and local ODE hypotheses.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has FiberBundle trivializations, lacks cross-chart.",
+      "physlib_physlean": "No multi-patch bundle curve gluing.",
+      "coq_rocq": "No constructive multi-chart principal bundle.",
+      "isabelle_afp": "Topological open covers exist without.",
+      "other_lean": "Provides reusable seam-patching infrastructure for."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Continuous base curves on locally trivial topological principal.",
+      "where_idealization_breaks": [
+        "Abstracts local differential dynamics behind a generic."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Crossing between overlapping gauge charts requires right-multiplying the fiber coordinate Formalized and typechecked directly inside the Lean 4 kernel without.",
+    "paper_vs_kernel_trap": "Informal proofs glue adjacent intervals by inspection, whereas Classical.epsilon assembly over degenerate subdivisions Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "chartPoint(e_1, c, x) = chartPoint(e_2, c * g_12(x), x)  ==>  F_k(t_{k+1}) = F_{k+1}(",
+    "glossary_anchors": [
+      "lean4",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Seam cocycle transition multiplication",
+      "formal_binder": "(htrans : ∀ n, c (n + 1) (t (n + 1)) = c n (t (n + 1)) ",
+      "what_breaks_if_dropped": "Without right-multiplying by the overlap transition element, identical group.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.CrossChartWitness.chartPoint_twoPatch_ne",
+      "witness_module": "PhysProof.Geometry.FiberBundle.CrossChartLift"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.35,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.LocallyTrivialPrincipalBundle.exists_crossChart_pointCurve",
+    "informal_claim": "Transition-transported local chart curves for any solvable relation Sol splice.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Include twisted two-patch witnesses with nontrivial transitions so.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove uniqueness and endpoint homotopy invariance for spliced."
+}

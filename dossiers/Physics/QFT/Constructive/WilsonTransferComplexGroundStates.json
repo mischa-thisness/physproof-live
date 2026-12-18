@@ -1,0 +1,127 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonTransferComplexGroundStates",
+  "fingerprints": {
+    "decl_sig_sha256": "cf9b39a00d33d9601f99dc6616ddf4dbed2b3847eaff3c498d577ae036b3e30e",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Lifts finite-volume Jentzsch vacuum uniqueness, orthogonal power decay, and Hilbert-Schmidt summability from real.",
+    "formal_envelope": "Covers finite-volume SU(N) temporal slices with NeZero L, half-space Wilson Gram transfers.",
+    "proof_engine": "Bridges real and complex Lp operators via complexification intertwiners, ContinuousKernelJentzsch."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.WilsonTransferComplexGroundStates.temporalTransfer_not_isComplexificationOf_zeroCoupling",
+      "PhysProof.WilsonTransferComplexGroundStates.temporalTransfer_not_powBound",
+      "PhysProof.WilsonTransferComplexGroundStates.temporalTransfer_not_realSimplicity",
+      "PhysProof.WilsonTransferComplexGroundStates.temporalTransfer_not_uniformBound",
+      "PhysProof.WilsonTransferComplexGroundStates.temporalTransfer_zero_uniqueness_needs_positivity"
+    ],
+    "audit_notes": "Pure-kernel verified via AssertPureKernel across forty-three declarations with zero sorrys; contraction factors."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Ann. Phys. 110 (1978), Sec. 3",
+        "role": "Gauge-invariant Euclidean lattice transfer operator and vacuum uniqueness."
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II / IV, Positivity-improving operators",
+        "role": "Perron-Frobenius-Jentzsch uniqueness and Hilbert-Schmidt spectral properties."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Separates real positivity-improving L2 operators from complex L2 spaces, proving complex-scalar simplicity.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides Lp spaces and continuous.",
+      "physlib_physlean": "No constructive Hilbert-Schmidt transfer spectrum.",
+      "coq_rocq": "No formalization of complexified Jentzsch.",
+      "isabelle_afp": "Has finite-dimensional Perron-Frobenius theorems without.",
+      "other_lean": "Unique to PhysProof constructive gauge."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite spatial lattice SU(N) slices at finite inverse coupling.",
+      "where_idealization_breaks": [
+        "Compact Hilbert-Schmidt summability fails in the infinite-volume lattice thermodynamic."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Repeated Euclidean transfer application acts as imaginary-time evolution, projecting finite-lattice states onto the positive.",
+    "paper_vs_kernel_trap": "Papers invoke Jentzsch directly on complex Hilbert spaces, whereas Lean must lift real L2 positivity.",
+    "key_equation_ascii": "||Tc^n w|| <= delta^n * ||w|| for <ofRealL2(v0), w>_C = 0, 0 <= delta < 1",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "lean4",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Real-to-complex operator complexification link",
+      "formal_binder": "(h : IsComplexificationOf Tc Tr)",
+      "what_breaks_if_dropped": "Without IsComplexificationOf intertwining real and complex L2, complex phase twists break.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.2,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.WilsonTransferComplexGroundStates.temporalKernelOperator_complexGroundState",
+    "informal_claim": "On finite NeZero L SU(N) slices, the complexified temporal Wilson kernel operator.",
+    "key_tactic_idioms": [
+      "rw",
+      "exact",
+      "have",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Do not conflate a finite-volume Jentzsch decay factor delta <.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Quantify explicit coupling-dependent lower bounds on the finite-volume spectral gap."
+}

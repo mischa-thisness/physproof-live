@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Analysis.HilbertSchmidt",
+  "fingerprints": {
+    "decl_sig_sha256": "356cc02900159ad4fee121bb188e5df3cb2369f85d18fc936ac1a7c0ed45fd5b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines Hilbert-Schmidt and trace-class predicates on complex Hilbert spaces, proving Hilbert-Schmidt compactness.",
+    "formal_envelope": "Compactness and spectral theorems hold on complete complex Hilbert spaces.",
+    "proof_engine": "Uses finite-rank orthonormal projections, Cauchy-Schwarz tsum estimates."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero sorrys and zero custom axioms; hilbertSchmidtNormSq requires Fintype, IsTraceClass."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Ch. VI",
+        "role": "Compact, Hilbert-Schmidt, and trace-class operators on complex Hilbert spaces"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Mathlib4",
+        "ref": "Analysis.InnerProductSpace.Spectrum",
+        "role": "Compact operator predicate and orthonormal basis infrastructure"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "IsHilbertSchmidt existentially quantifies summability over one HilbertBasis, hilbertSchmidtNormSq restricts.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has IsCompactOperator, extended here with.",
+      "physlib_physlean": "No infinite-dimensional Hilbert-Schmidt or operator.",
+      "coq_rocq": "Partial compact self-adjoint spectral developments.",
+      "isabelle_afp": "Complex_Bounded_Operators covers bounded operators without.",
+      "other_lean": "Base compact-operator spectral layer for."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Bounded linear operators on complete complex inner-product spaces.",
+      "where_idealization_breaks": [
+        "Unbounded Hamiltonians with continuous spectra lie outside."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Provides pure operator-theoretic infrastructure motivating mixed-state quantum density matrices and compact integral Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Inspect binders carefully: hilbertSchmidtNormSq requires Fintype, positiveSelfAdjoint_sqrtExists ignores _hcompact via CFC.sqrt, and continuousKernel_hilbertSchmidtNorm_finite Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "IsHilbertSchmidt(T) => IsCompactOperator(T); T=T^* >= 0 => exists A=A^*, A^2 = T",
+    "glossary_anchors": [
+      "mathlib4",
+      "blind-lean-audit"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positivity of self-adjoint compact operator T",
+      "formal_binder": "(hpos : ∀ x : H, 0 ≤ (@inner ℂ H _ (T x) x : ℂ).re)",
+      "what_breaks_if_dropped": "Without nonnegativity of the inner-product quadratic form, negative eigenvalues.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.35,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Analysis.hilbertSchmidt_isCompact",
+    "informal_claim": "Every Hilbert-Schmidt continuous linear operator on a complete complex inner-product.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "rw",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Inspect index typeclass binders like Fintype on norm.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "IsHilbertSchmidt",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Unify hilbertSchmidtNormSq with tsum over arbitrary HilbertBasis indices."
+}

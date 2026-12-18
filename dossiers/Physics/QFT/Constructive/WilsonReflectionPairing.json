@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonReflectionPairing",
+  "fingerprints": {
+    "decl_sig_sha256": "46c2737e81f9d0ca3338b7e4bd7fbab54057231fc33a333ce972864c33d59dfe",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Conditionally lifts assumed scalar site reflection positivity on a link subset to SU(N) matrix.",
+    "formal_envelope": "Applies on finite periodic tori with nonzero side length to measurable SU(N).",
+    "proof_engine": "Uses unitary inverse conjugate-transpose symmetry to expand normalizedTrace(A * B^-1)."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel conditional matrix lifting module verified with zero sorrys, zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "Haag1996"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2, reflection positivity for matrix gauge fields",
+        "role": "Shows non-Abelian index contraction across reflection hyperplanes preserves Osterwalder-Schrader positivity."
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2-3, unitary matrix-entry contraction across refle",
+        "role": "Rewrites Re Tr(F * theta(G)^-1) using unitary inverse B^-1 = B^*."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Parameterizes over an abstract link set S in Edge d L.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Unitary matrix conjugate-transpose infrastructure exists.",
+      "physlib_physlean": "No constructive Wilson Gibbs measure.",
+      "coq_rocq": "No formalization of non-Abelian Wilson.",
+      "isabelle_afp": "No SU(N) lattice gauge reflection-pairing.",
+      "other_lean": "First Lean 4 bridge from."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite periodic tori Edge d L (NeZero L) with SU(N).",
+      "where_idealization_breaks": [
+        "Conditional on ScalarReflectionPositive; odd-length tori fail pure site-reflection positivity."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Gluing open gauge paths across a mirror plane contracts non-Abelian color indices, turning matrix.",
+    "paper_vs_kernel_trap": "The trace of A times B inverse does not factor into separate traces, requiring entrywise.",
+    "key_equation_ascii": "normalizedTrace(A * B^-1) = (1 / N) * sum_{k in Fin N x Fin N x Bool} realEntry(k, A)",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Observable localization within half-space link set S",
+      "formal_binder": "(hF : DependsOn F S)",
+      "what_breaks_if_dropped": "Without localization of F on S, its real and imaginary matrix.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.2,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "normalizedTrace_mul_inv_realEntry",
+    "informal_claim": "For special unitary matrices A and B, normalizedTrace of A times B.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "trace_pairing_not_product_of_traces proves via quarterTurnSU2 that Re Tr(A * B^-1) does.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend realEntry reflection lifting from fundamental SU(N) matrix traces."
+}

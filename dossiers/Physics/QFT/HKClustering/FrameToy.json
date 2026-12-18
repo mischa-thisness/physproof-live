@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Physics.QFT.HKClustering.FrameToy",
+  "fingerprints": {
+    "decl_sig_sha256": "7b7cd9b0e9d74f90118cbf112405cb48e6fa53e71bdc1cdd1f337548d53bb9f3",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs a 2x2 C* matrix Haag-Kastler countermodel satisfying lab commutation clustering.",
+    "formal_envelope": "Synthetic two-dimensional matrix countermodel built strictly for axiom-independence auditing.",
+    "proof_engine": "Computes exact off-diagonal 2x2 state covariances under phase."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Commutation.Toy.toy_no_groupLaw",
+      "PhysProof.Commutation.Toy.toy_not_directional"
+    ],
+    "audit_notes": "Synthetic 2x2 matrix pathological counterexample lacking the Poincare group homomorphism."
+  },
+  "literature": {
+    "bib_keys": [
+      "BrunettiFredenhagenVerch2003",
+      "HastingsKoma2006",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BrunettiFredenhagenVerch2003",
+        "ref": "Sec. 2, Covariant net homomorphism axioms",
+        "role": "Baseline covariance axioms whose necessity is demonstrated by dropping the group law"
+      },
+      "direct_formalized_source": {
+        "bib_key": "HastingsKoma2006",
+        "ref": "Sec. 2, Frame-dependent clustering predicates",
+        "role": "Target clustering predicates separated here when Lorentz group composition is omitted"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Constructs an explicit non-homomorphic Poincare map on 2x2 matrices separating.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Instantiates CStarMatrix (Fin 2) (Fin.",
+      "physlib_physlean": "No AQFT axiom-independence countermodels in.",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite 2x2 C*-matrix countermodel used strictly for metatheoretic.",
+      "where_idealization_breaks": [
+        "Deliberately violates Poincare group homomorphism composition (toy_no_groupLaw)"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A synthetic two-level matrix algebra evolves phases under lab clock shifts Formalized and typechecked directly inside the Lean.",
+    "paper_vs_kernel_trap": "If an HKTheory record bundles a Poincare action without enforcing HasGroupLaw, lab-frame commutation Formalized and typechecked directly inside.",
+    "key_equation_ascii": "HasCommutationClustering(toyHK, Delta) & ~DirectionalClustering(toyHK) & ~GroupLaw(to",
+    "glossary_anchors": [
+      "gate0-anti-goodhart",
+      "blind-lean-audit"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Poincare group homomorphism composition law",
+      "formal_binder": "(hgroup : PoincareGroupLaw toyHK)",
+      "what_breaks_if_dropped": "Without HasGroupLaw, the Poincare map can rotate phases.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Commutation.Toy.lab_not_imp_directional",
+      "witness_module": "PhysProof.Physics.QFT.HKClustering.FrameToy"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.3,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Commutation.Toy.lab_not_imp_directional",
+    "informal_claim": "For every positive rate Delta, the 2x2 matrix model toyHK.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Under-constrained physics records admit degenerate non-homomorphic actions; countermodels.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Pair FrameToy with the positive group-law implication theorem."
+}

@@ -1,0 +1,138 @@
+{
+  "module": "PhysProof.Physics.CondensedMatter.CriticalSKBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "db2309cf04c5bf30a41647366c0d4e5697fade2efffb95c8ce49382f4ed18423",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure-kernel bridge module exposing high-probability n^(2/3) continuous-time and n^(5/3) discrete-time Glauber mixing lower bounds, covariance norm scaling.",
+    "formal_envelope": "Re-exports under AssertPureKernel: (1) disorder-probability convergence to 1 for n^(2/3 - eps) continuous and n^(5/3 .",
+    "proof_engine": "Thin bridge re-exporting three OAI.CriticalSK theorems using exact and simp under AssertPureKernel standard-axiom verification."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel bridge (PP-0202, scope=whole, E0, 0 sorrys, AssertPureKernel)."
+  },
+  "literature": {
+    "bib_keys": [
+      "GlimmJaffe1987",
+      "OpenAIMath2026",
+      "Defenu2023LongRangeRMP",
+      "Mathlib4",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "Statistical-mechanics correlation inequalities and spec",
+        "role": "Foundational mathematical physics framework linking static spin covariances to dynamical relaxation bounds."
+      },
+      "direct_formalized_source": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "OAI.CriticalSK critical Glauber mixing formalization",
+        "role": "Upstream Lean 4 proof of n^(2/3) continuous and n^(5/3) discrete critical SK."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Re-exports three upstream OAI.CriticalSK theorems via direct term-mode aliases without local tactic proofs, parametrizing exponent slack.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib4 probability measure real projections and Filter.Tendsto; spin-glass disorder laws are external to Mathlib4.",
+      "physlib_physlean": "Absent from PhysLean/HepLean.",
+      "coq_rocq": "No formalization of Sherrington-Kirkpatrick spin glasses or critical Glauber mixing in Coq/Rocq.",
+      "isabelle_afp": "Isabelle AFP formalizes basic Markov chains without disordered spin-glass spectral or Glauber.",
+      "other_lean": "Bridges the vendored openai/math OAI.CriticalSK Lean 4 formalization into PhysProof under AssertPureKernel."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Infinite-range all-to-all Ising spin glass with i.i.d.",
+      "where_idealization_breaks": [
+        "Finite-dimensional laboratory spin glasses (such as CuMn or Eu_xSr_{1-x}S) have short-range or 1/r^3."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "At the critical inverse temperature beta = 1 of the all-to-all Sherrington-Kirkpatrick spin glass, collective spin fluctuations soften.",
+    "paper_vs_kernel_trap": "Contains zero local tactics (neither exact nor simp), delegating directly to upstream OAI.CriticalSK declarations under AssertPureKernel; critical_mixing_lower_bounds requires positive.",
+    "key_equation_ascii": "P_W[ t_mix^cont(W) >= n^(2/3 - eps) ] -> 1,  P_W[ t_mix^disc(W) >= n^(5/3 - eps) ] ->",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "headline-scope-ledger",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly positive exponent slack epsilon > 0",
+      "formal_binder": "(hε : 0 < ε)",
+      "what_breaks_if_dropped": "Dropping hε : 0 < ε leaves ε : ℝ unconstrained: for ε < 0.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.45,
+    "information_weight": 0.2,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": [
+      {
+        "target_module": "PhysProof.ThirdParty.DeepMind.QuantumSpinKMS.ThermodynamicLimit",
+        "mechanism": "Contrasts critical classical spin-glass slowing down against exponential correlation decay and KMS equilibrium."
+      }
+    ]
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.CondensedMatter.CriticalSK.critical_mixing_lower_bounds",
+    "informal_claim": "With disorder probability converging to 1 as system size n grows, critical Sherrington-Kirkpatrick Glauber dynamics requires.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Proving Markov-chain mixing bounds only in high-temperature beta < 1 regimes misses critical slowing.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.Physics.CondensedMatter.CriticalSK.critical_mixing_lower_bounds",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Pair these critical Glauber mixing lower bounds with matching high-temperature beta < 1 O(n."
+}

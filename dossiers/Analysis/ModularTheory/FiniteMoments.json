@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Analysis.ModularTheory.FiniteMoments",
+  "fingerprints": {
+    "decl_sig_sha256": "8d5b9d849509a709fee5a0dcc33fdf5b5fecb4821a6cc470e657b6e029aa86c4",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Analysis/ModularRecovery/FiniteMoments.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Defines finite weighted modular averages and establishes probability norm contraction alongside exact covariant sandwich.",
+    "formal_envelope": "Applies to Fintype sums over StandardModularData on complete complex Hilbert spaces, requiring.",
+    "proof_engine": "Uses star-automorphism linearity of sigma and state modular invariance."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 pure-kernel port with zero sorrys or custom axioms, verifying finite convex."
+  },
+  "literature": {
+    "bib_keys": [
+      "Takesaki1970",
+      "RieffelVanDaele1977"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Takesaki1970",
+        "ref": "Sec. 10",
+        "role": "Modular automorphism expectations and quadratic state pairings."
+      },
+      "direct_formalized_source": {
+        "bib_key": "RieffelVanDaele1977",
+        "ref": "Sec. 4",
+        "role": "Finite convex combinations of modular translates preserving quadratic moments."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces continuous modular time integrals with Fintype probability sums and proves explicit.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Uses Mathlib4 Finset convex sums.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "No modular moment averaging formalization.",
+      "isabelle_afp": "Convex vector sums exist; modular.",
+      "other_lean": "Feeds FourthMoments in PhysProof BoundedRecovery."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Valid for finite probability distributions and StandardModularData on any complete.",
+      "where_idealization_breaks": [
+        "Infinite continuous time averages requiring Bochner integrability or ultrafilter."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Replacing continuous modular time averages by finite probability mixtures simultaneously contracts vector fluctuations Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Informal proofs mix real weights into complex von Neumann algebras implicitly, whereas Lean requires algebraMap_smul.",
+    "key_equation_ascii": "sum_i p_i * (star (sigma (t_i) y) * sigma (t_i) y) = modularAverage p t (star y * y)",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonnegativity of weights in norm_modularAverage_le",
+      "formal_binder": "(hp : ∀ i, 0 ≤ p i)",
+      "what_breaks_if_dropped": "Without nonnegativity hp, signed weights summing to one can have absolute.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.25,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "norm_sum_probability_smul_le",
+    "informal_claim": "In any real seminormed space, a finite probability-weighted sum of vectors bounded.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "have",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Omitting time negation in modularAverage_sandwich would falsify the adjoint duality.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Couple finite modular moment contraction with Z4 phase cancellation."
+}

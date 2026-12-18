@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Foundations.Complexity.CookLevin.CertificatePadding",
+  "fingerprints": {
+    "decl_sig_sha256": "2cc707b7562cdabfd09250d09eede520b6bee267c439b6f178ad71e08d47ebc1",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Normalizes variable-length bounded Boolean certificates into exact-width 2 * bound + 1 envelopes as pure combinatorics.",
+    "formal_envelope": "Proves readHeader_sound, unpairBits_sound, pad_length, decode_pad, pad_injective, decoded_length_le, and bounded_iff_exact_envelope for List Bool certificates.",
+    "proof_engine": "Case analysis and list-length arithmetic over unary header framing and zero padding."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical data-framing module with zero physical dynamics, zero sorrys, and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Cook1971",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Cook1971",
+        "ref": "Thm. 1",
+        "role": "Normalizing nondeterministic certificate guesses to a fixed polynomial length"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CookLevin.CertificatePadding",
+        "role": "Exact 2 * bound + 1 unary-framed padding and decoding equivalence"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Normalizes variable-length witnesses of length at most bound into exact width 2 * bound.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses standard List Bool lemmas.",
+      "physlib_physlean": "No certificate framing or complexity.",
+      "coq_rocq": "Coq Undecidability typically pads certificates.",
+      "isabelle_afp": "AFP Cook_Levin normalizes certificate lengths.",
+      "other_lean": "Data specification implemented operationally by."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact combinatorial bijection for all Boolean lists whose length does not exceed.",
+      "where_idealization_breaks": [
+        "Unary length header doubles envelope width to 2 * bound +."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pack a certificate w of length at most B into an exact 2 * B +.",
+    "paper_vs_kernel_trap": "Naive zero-padding corrupts trailing false payload bits, and proving the converse decoded_length_le on arbitrary 2 * bound.",
+    "key_equation_ascii": "(exists w, w.length <= B /\\ P w) <-> exists bits, bits.length = 2*B + 1 /\\ exists w, ",
+    "glossary_anchors": [
+      "lean4",
+      "constructivity",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Certificate length within envelope capacity bound",
+      "formal_binder": "(h : certificate.length ≤ bound)",
+      "what_breaks_if_dropped": "If certificate.length <= bound is dropped in pad_length, Nat subtraction bound - certificate.length.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.45,
+    "information_weight": 0.55,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CookLevin.CertificatePadding.bounded_iff_exact_envelope",
+    "informal_claim": "Prove readHeader_sound showing readHeader bits = some (n, rest) implies bits = natBits n.",
+    "key_tactic_idioms": [
+      "simp",
+      "rcases",
+      "cases",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Naive zero-padding fails to distinguish payload false bits from padding; proving decode_pad.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "readHeader_sound",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Compose exact-envelope normalization with MarkerEnvelope to eliminate framed headers from raw concatenated."
+}

@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Foundations.Awareness.Empirical",
+  "fingerprints": {
+    "decl_sig_sha256": "14af5e63c4dab0c758ebbc6a582147ee0db4d207fc54b5b2ef51a8488bbc775d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines interval-based empirical anchoring over nine imported PDG 2024 and CODATA 2022.",
+    "formal_envelope": "Pure-kernel rational interval consistency checks over nine imported Measurement constants.",
+    "proof_engine": "Finite list splitting and exact rational inequalities closed."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Awareness.rydberg_relative_agreement_tight"
+    ],
+    "audit_notes": "Pure-kernel certified via AssertNoSorry and AssertPureKernel with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "CODATA2022",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "CODATA2022",
+        "ref": "Fundamental constants and hydrogen 1S-2S frequency",
+        "role": "Metrological source for the imported constant and spectroscopy measurements"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Participatory Proof Sec. 4.4, nine-point A4 witness",
+        "role": "Constructs pdgCodataBenchmarkEmpirical and proves physproof_isAware_empirical"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces Core's scalar errorBound check on S.benchmark with an external.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "absent",
+      "physlib_physlean": "absent",
+      "coq_rocq": "absent",
+      "isabelle_afp": "absent",
+      "other_lean": "absent"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Static rational interval consistency checks against tabulated CODATA.",
+      "where_idealization_breaks": [
+        "Leading-order Rydberg prediction omits relativistic recoil."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Checks that nine tabulated spectroscopic, electroweak, and particle-mass Measurement intervals fall inside Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Passing nine PDG and CODATA checks does not mean full Standard Model derivation Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "|rydbergPrediction_1s_2s - hydrogen_1s_2s.value| <= (54 / 100000) * hydrogen_1s_2s.va",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "empirical-omnibus"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Non-relativistic Rydberg tolerance envelope",
+      "formal_binder": "(predictedLo <= predictedHi bracket in IntervalBenchmar",
+      "what_breaks_if_dropped": "Empirical.lean has no predictedLo <= predictedHi binder: an inverted.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.2,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Awareness.physproof_isAware_empirical",
+    "informal_claim": "physproofSystem paired with the nine-entry pdgCodataBenchmarkEmpirical list satisfies IsAwareEmpirical.",
+    "key_tactic_idioms": [
+      "norm_num",
+      "simp",
+      "rw",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Unbounded intervals pass overlap trivially; pairing interval checks.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "IntervalBenchmarkExperiment",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Tighten coarse electroweak interval brackets in pdgCodataBenchmarkEmpirical using."
+}

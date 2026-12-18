@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Targets.Grid.GridTwoLayerSharpness",
+  "fingerprints": {
+    "decl_sig_sha256": "ee7a489d19035c3c2723802dad4d2ca8e48ae25df35a8318123446d54c75c7c6",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that an explicit two-layer, 12-gate nearest-neighbor unitary circuit on a 4x4 qubit grid.",
+    "formal_envelope": "Proves polymorphic disjoint-edge Bell amplitude factorization reverseBellRun_apply for arbitrary L and pairwise.",
+    "proof_engine": "Inductive disjoint-edge Bell amplitude evaluation paired with circuit-entropy upper-bound saturation."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.GridAreaLaw.twoLayerCircuit_sharp"
+    ],
+    "audit_notes": "Pure-kernel CC0-1.0 Lean 4 proof verified by assert_pure_kernel on all eight public."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hastings2007",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hastings2007",
+        "ref": "Sec. 1-2",
+        "role": "Small-incremental-entangling rate per boundary interaction in shallow lattice evolutions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Targets.Grid.GridTwoLayerSharpness",
+        "role": "Direct Lean 4 proof of depth-2 4x4 Bell-SWAP preparation and 8*log 2."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Constructs a concrete finite L = 4, d = 2 depth-2 discrete.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses List.Pairwise and Finset.Disjoint; grid.",
+      "physlib_physlean": "No shallow quantum-circuit entanglement growth.",
+      "coq_rocq": "None for tight circuit-entanglement upper-bound.",
+      "isabelle_afp": "None for multi-layer 2D grid.",
+      "other_lean": "Constructive 16-qubit tightness witness for."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact depth-2 nearest-neighbor unitary state preparation and tight 8 *.",
+      "where_idealization_breaks": [
+        "Two-qubit SWAP decomposition into 3 CNOT gates under hardware."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Layer 1 applies eight pairwise-disjoint horizontal Bell gates inside the left (columns 0-1) Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Heuristic circuit sketches simply count two ebits per boundary SWAP, whereas the Lean kernel proof.",
+    "key_equation_ascii": "S_vN(run([internalBellLayer, boundarySwapLayer], |0...0>), cut) = 2 * |boundary(cut)|",
+    "glossary_anchors": [
+      "constructivity",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Pairwise vertex-site disjointness of edges in internal ",
+      "formal_binder": "(hd : es.Pairwise (fun e f => Disjoint (EdgeSites e) (E",
+      "what_breaks_if_dropped": "Without pairwise EdgeSites disjointness hd in reverseBellRun_apply, a head edge e.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.45,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "twoLayerCircuit_sharp",
+    "informal_claim": "On a 4x4 qubit grid initialized in the all-zero product state.",
+    "key_tactic_idioms": [
+      "rw and simp over inducti",
+      "norm_num matching achiev"
+    ],
+    "anti_goodhart_lesson": "Verify exact amplitude equality (including global positive phase 1/16).",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Feed twoLayerCircuit_sharp into GridTwoLayerGapObstruction and GridTwoLayerGapFidelity to prove."
+}

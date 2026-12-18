@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Targets.Grid.GridThreeBoxGHZControls",
+  "fingerprints": {
+    "decl_sig_sha256": "ed9e8fbb4743c41ba673cea0fa5d82781c393d00f8b56aab9d126ff207928db3",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs a normalized four-active-qubit GHZ control state on the 3x3 qubit grid and proves its tripartite.",
+    "formal_envelope": "Proves unit norm of threeBoxGHZState, isometric two-branch marginal reduction to an embedded uniform qubit.",
+    "proof_engine": "Isometric coefficient-matrix factorization reducing non-trivial cuts to a uniform qubit mixture."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 Lean 4 proof on the finite 3x3 9-qubit grid (perm_sorry=False, zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bao2015EntropyCone",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bao2015EntropyCone",
+        "ref": "Sec. 2",
+        "role": "Tripartite mutual information I_3 sign separating GHZ states (I_3 > 0)."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Targets.Grid.GridThreeBoxGHZControls",
+        "role": "Direct Lean 4 proof of split entropies and I_3 > 0."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Provides a kernel-verified 9-qubit spatial control state achieving strictly positive tripartite information I_3 =.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Real.log and Matrix isometries.",
+      "physlib_physlean": "No multipartite entanglement entropy cone.",
+      "coq_rocq": "None for 2D grid multipartite.",
+      "isabelle_afp": "None for multipartite quantum tripartite.",
+      "other_lean": "Exact 9-qubit GHZ tripartite-information control."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact von Neumann regional entropies and positive tripartite information I_3 = log.",
+      "where_idealization_breaks": [
+        "Single-site erasure/dephasing collapsing GHZ to a separable classical mixture (still redundant."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Placing one active qubit of a four-party GHZ cat state in each of the four disjoint.",
+    "paper_vs_kernel_trap": "Diagonalizing reduced density matrices of a 512-dimensional 9-qubit vector across seven subregions directly is prohibitively verbose.",
+    "key_equation_ascii": "0 < |A intersect Active| < 4 => S(A) = log 2; I_3(F : G : H)_GHZ = +log 2 > 0",
+    "glossary_anchors": [
+      "holographic-entropy",
+      "quantum-darwinism"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Non-empty intersection of region A with active GHZ vert",
+      "formal_binder": "(hA : (A ∩ threeBoxGHZActive).Nonempty)",
+      "what_breaks_if_dropped": "When A misses all four active GHZ sites (or contains all four so.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.2,
+    "information_weight": 0.55,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "threeBoxGHZ_tripartiteInformation_pos",
+    "informal_claim": "The normalized four-active-qubit GHZ state on the 3x3 qubit grid with active sites {(1.",
+    "key_tactic_idioms": [
+      "rw ghz_coefficient facto",
+      "norm_num and simp reduci"
+    ],
+    "anti_goodhart_lesson": "Evaluate true von Neumann entropies on the 512-dimensional 9-qubit grid via isometric.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Contrast GHZ positive tripartite information (I_3 = +log 2) against tripartite-information signs."
+}

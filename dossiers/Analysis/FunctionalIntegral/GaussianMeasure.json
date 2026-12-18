@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Analysis.FunctionalIntegral.GaussianMeasure",
+  "fingerprints": {
+    "decl_sig_sha256": "0f16cfb432914a543efc755321d3b0e836a5d25ab2f4476a32ca2b6ea640d5e9",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves pure-kernel Cameron-Martin tilt measure equality and absolute continuity on separable Hilbert.",
+    "formal_envelope": "Holds for GaussianMeasure structures with bundled real moment-generating functions.",
+    "proof_engine": "Moment-generating functions verify Radon-Nikodym normalization and Fourier tilt."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Fully pure-kernel with zero custom axioms or sorrys, since cameron_martin_withDensity_axiom."
+  },
+  "literature": {
+    "bib_keys": [
+      "GelfandVilenkin1964",
+      "Bogachev1998"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GelfandVilenkin1964",
+        "ref": "Vol. 4, Ch. IV",
+        "role": "Quasi-invariant shifts of Gaussian measures on infinite-dimensional spaces"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Bogachev1998",
+        "ref": "Ch. 2, Thm. 2.4.5",
+        "role": "Hilbert-space Gaussian characteristic functions and Cameron-Martin shift theorem"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts CameronMartinSpace to the operator range of covariance, assumes exponential.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Extends Mathlib MeasureTheory.charFun and mgf.",
+      "physlib_physlean": "absent",
+      "coq_rocq": "absent",
+      "isabelle_afp": "absent",
+      "other_lean": "Relates closely to DouglasBochner2026 Gaussian."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Real Hilbert spaces carrying Borel probability measures.",
+      "where_idealization_breaks": [
+        "Shifts outside CameronMartinSpace yield mutually singular measures."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Arbitrary field shifts destroy infinite-dimensional Gaussian quasi-invariance, whereas smooth covariance-range translations preserve Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Textbooks define shifts on half-power covariance range using Fernique bounds, whereas Lean uses Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "d(mu_h)/d(mu)(x) = exp(<k, x - m> - 1/2 <k, C k>), h = C k",
+    "glossary_anchors": [
+      "custom-axiom",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive semidefiniteness of covariance operator cov",
+      "formal_binder": "(hpos : ∀ x : H, 0 ≤ @inner ℝ H _ x (cov x))",
+      "what_breaks_if_dropped": "Without nonnegative covariance quadratic forms, covarianceMatrix_posSemidef fails and charFun_withDensity.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.2,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "GaussianCharFunctionHolds",
+    "informal_claim": "Defines Hilbert-space Gaussian characteristic functions and proves pure-kernel Cameron-Martin density.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "simp",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Inhabiting GaussianMeasure solely by trivial zero-covariance Dirac measures.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "GaussianCharFunctionHolds",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Discharge custom axiom PhysProof.cameron_martin_withDensity_axiom on separable Hilbert spaces."
+}

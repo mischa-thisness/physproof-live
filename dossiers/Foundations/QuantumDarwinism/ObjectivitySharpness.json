@@ -1,0 +1,135 @@
+{
+  "module": "PhysProof.Foundations.QuantumDarwinism.ObjectivitySharpness",
+  "fingerprints": {
+    "decl_sig_sha256": "71854a18d81833f2de50c4542c66926466c7568cb0d8ecbfb7fadf8bc906e6a6",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The prefactor two in the quantum Darwinism capacity bound is sharp and marks.",
+    "formal_envelope": "Proves factor-one redundancy bounds under proper-fragment Holevo premises and refutes any prefactor.",
+    "proof_engine": "Evaluates exact fragment cardinalities and positive two-qubit von Neumann entropies."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.QuantumDarwinism.bellPair_not_classical",
+      "PhysProof.QuantumDarwinism.capacity_constant_lt_two_fails",
+      "PhysProof.QuantumDarwinism.mixedTwoQubit_not_pure"
+    ],
+    "audit_notes": "Pure kernel (0 custom axioms, 0 sorrys)."
+  },
+  "literature": {
+    "bib_keys": [
+      "NielsenChuang2010",
+      "Zurek2009"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "NielsenChuang2010",
+        "ref": "Ch. 11, Quantum Mutual Information and Holevo Bound",
+        "role": "Establishes classical mutual-information ceiling S_F versus entangled ceiling 2*S_F."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Zurek2009",
+        "ref": "Nat. Phys. 5, 181-188 (2009)",
+        "role": "Contrasts classical plateau redundancy at H_S with full-environment quantum entanglement ceiling 2*H_S."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Adds proper-fragment Holevo bounds and a global system-capacity bound to reduce.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses EuclideanSpace density operators and.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "Absent in CoqQ.",
+      "isabelle_afp": "Absent in Isabelle AFP.",
+      "other_lean": "Extends PhysProof.Foundations.QuantumDarwinism.ObjectivityBound."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite-dimensional qubit and two-qubit entropy capacities comparing Holevo-bounded.",
+      "where_idealization_breaks": [
+        "Environmental decoherence degrades Bell entanglement toward the factor-one classical."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Classical fragments share at most their own entropy with a system, whereas entangled halves.",
+    "paper_vs_kernel_trap": "Rather than taking partial traces of four-qubit Bell states, bellPairSetup assigns linear fragment entropies directly.",
+    "key_equation_ascii": "Classical (I <= S_F): R_delta*(1-delta)*S_S <= N*L ; Quantum (Bell witness): R_0*S_S ",
+    "glossary_anchors": [
+      "quantum-darwinism",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Sub-quantum prefactor below two",
+      "formal_binder": "(hc : c < 2)",
+      "what_breaks_if_dropped": "Dropping the strict upper bound below two invalidates the refutation because.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.QuantumDarwinism.capacity_constant_lt_two_fails",
+      "witness_module": "PhysProof.Foundations.QuantumDarwinism.ObjectivitySharpness"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.1,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "capacity_constant_lt_two_fails",
+    "informal_claim": "No constant prefactor strictly below two can bound zero-deficit redundancy times system.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "norm_num",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Do not confuse entangled capacity saturation at delta = 0.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "redundancy_le_of_capacity_classical",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Prove monogamy-sharpened asymptotic prefactors approaching 1 as redundancy R_delta ->."
+}

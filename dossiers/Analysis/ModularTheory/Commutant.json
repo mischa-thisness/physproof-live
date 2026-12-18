@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Analysis.ModularTheory.Commutant",
+  "fingerprints": {
+    "decl_sig_sha256": "1874663c2b82b77c4a3bfd2014d6842c6959847105251a7bf8261cb73522f074",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Analysis/ModularRecovery/Commutant.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Constructs dual StandardModularData on the commutant von Neumann algebra by reflecting the real spectral calculus.",
+    "formal_envelope": "Maps any StandardModularData over a complete complex Hilbert space to dual StandardModularData on its.",
+    "proof_engine": "Identifies the closed commutant Tomita graph via spectral reflection of half-resolvents."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 upstream port from OpenAI math proved purely in the Lean kernel with zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Takesaki1970",
+      "RieffelVanDaele1977"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Takesaki1970",
+        "ref": "Sec. 5",
+        "role": "Duality between M and M' with inverted modular operator."
+      },
+      "direct_formalized_source": {
+        "bib_key": "RieffelVanDaele1977",
+        "ref": "Sec. 3",
+        "role": "Commutant core approximation and time-reversed bounded spectral calculus."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Inverts the modular operator purely through bounded continuous function reflection f(-u), flipping halfGraph pairs.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Uses Mathlib4 BoundedContinuousFunction; von Neumann.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "No von Neumann commutant modular.",
+      "isabelle_afp": "No commutant Tomita graph formalization.",
+      "other_lean": "Dualizes StandardModularData within PhysProof BoundedRecovery."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Valid for any StandardModularData over a complete complex Hilbert space.",
+      "where_idealization_breaks": [
+        "Algebras lacking a cyclic vector where the commutant fails to inherit."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Passing from an algebra to its commutant preserves the cyclic state and conjugation J while reversing.",
+    "paper_vs_kernel_trap": "Proving commutant Tomita graph closure requires polarizing pairs into two J-symmetric combinations approximated sequentially by self-adjoint commutant.",
+    "key_equation_ascii": "D.reverse.unitary t = D.unitary (-t); spectralReflection halfResolvent = 1 - halfReso",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Commutant membership in commutant_separating",
+      "formal_binder": "(hb : b ∈ S.M.commutant)",
+      "what_breaks_if_dropped": "Without commutant membership, b fails to commute past dense cyclic vectors, so annihilating.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.15,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "halfGraph_smul",
+    "informal_claim": "Uniform complex scalar multiplication preserves membership of any vector pair (x, y).",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "ext",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Defining commutant modular unitaries ad hoc without deriving reverse_halfGraph from spectralReflection would.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Instantiate commutantData symmetry to derive J M J = M' from J."
+}

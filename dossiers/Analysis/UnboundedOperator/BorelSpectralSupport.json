@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.BorelSpectralSupport",
+  "fingerprints": {
+    "decl_sig_sha256": "d305bba2fd97ebaf17978c15473c662cae68f411795977195a603657ef5da952",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure mathematical operator-theory theorem proving that Borel spectral projections vanish on any open interval disjoint.",
+    "formal_envelope": "Establishes bounded band domain membership, local_band_shift_bound, local resolvent vanishing, proj_Ioo_eq_zero_of_off_spectrum, and self-adjoint spectral projection.",
+    "proof_engine": "Local epsilon-band output norm bounds pitted against bounded resolvent inverse inequalities."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "All seven spectral-support theorems pass assert_pure_kernel with zero sorrys, zero custom axioms, and two."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Schmudgen2012"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Thm. VIII.5-VIII.6",
+        "role": "Correspondence between operator spectrum and PVM topological support"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Schmudgen2012",
+        "ref": "Prop. 5.10",
+        "role": "Vanishing of spectral projections on open intervals in the resolvent set"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves projection vanishing both on open intervals Ioo a b for BorelPVM.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has Banach-algebra bounded spectrum; lacks.",
+      "physlib_physlean": "Absent; no unbounded resolvent-to-PVM support.",
+      "coq_rocq": "Absent from MathComp-Analysis",
+      "isabelle_afp": "Absent from Complex_Bounded_Operators",
+      "other_lean": "Unique to PhysProof"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Unbounded Borel spectral operators and self-adjoint operators on complete complex Hilbert spaces.",
+      "where_idealization_breaks": [
+        "Interval endpoints a or b which may carry point eigenvalues despite."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In quantum spectral theory, an open energy interval containing no spectral values of a self-adjoint observable.",
+    "paper_vs_kernel_trap": "Textbooks invert t minus r inside unbounded integrals, whereas Lean reduces local band actions to offDiagOpB.",
+    "key_equation_ascii": "Ioo(a,b) cap spectrum(T) = empty -> E(Ioo(a,b)) = 0",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Disjointness from spectrum on open interval",
+      "formal_binder": "(hspec : ∀ r ∈ Set.Ioo a b, (r : ℂ) ∉ (unbOperatorB E i",
+      "what_breaks_if_dropped": "An eigenvalue inside the open interval a to b, such as a Dirac.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.25,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "proj_Ioo_eq_zero_of_off_spectrum",
+    "informal_claim": "If every real number in the open interval Ioo a b lies outside.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Applying T - r to E(Ioo(r-eps,r+eps)) x without first proving bounded-band projections.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove the converse inclusion showing every point in the topological support."
+}

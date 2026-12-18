@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lorentzian.LipschitzCausal",
+  "fingerprints": {
+    "decl_sig_sha256": "ff86b003a8c499dd0f43b6e0805bea6533c717f56a0afcb0048b19517fe0a6b1",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Develops locally Lipschitz curves and almost-everywhere Lorentzian.",
+    "formal_envelope": "Proves IsLocalLipschitzCurveOn closure, compact Icc.",
+    "proof_engine": "Pure-kernel Apache-2.0 TauCeti/PaperLib manifold."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel Apache-2.0 TauCeti/PaperLib."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. I–II (Lorentzian c",
+        "role": "Foundational mathematical-physics treatment."
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Geometry.Lorentzian.LipschitzCausal (Chruściel",
+        "role": "Direct Apache-2.0 Lean 4 formalization of locally Lipschitz curves, manifold Rademacher differentiability."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Defines IsLocalLipschitzCurveOn chart-intrinsically.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Significantly extends Mathlib smooth manifolds.",
+      "physlib_physlean": "PhysLean covers flat Minkowski Lorentz.",
+      "coq_rocq": "No smooth-manifold Lorentzian Lipschitz causality.",
+      "isabelle_afp": "Isabelle AFP has abstract Hawking-Ellis.",
+      "other_lean": "Part of the flagship TauCeti."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional boundaryless Hausdorff smooth.",
+      "where_idealization_breaks": [
+        "Assumes smooth (ContMDiff) Lorentzian metrics."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Sequences of relativistic worldlines converging inside causal diamonds need not remain smooth Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Monographs switch freely between chart-local Lipschitz curves and Riemannian arc length Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "IsLipFutureCausalCurveOn(gamma, [a, b]) <=> Lip_l",
+    "glossary_anchors": [
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finite-dimensional boundaryless manifold",
+      "formal_binder": "[FiniteDimensional ℝ E] [I.Boundaryless] in a",
+      "what_breaks_if_dropped": "Without [FiniteDimensional ℝ E], Banach spaces lacking.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "TauCeti.Manifold.IsLipCauchySurface.isCauchySurface",
+    "informal_claim": "Every subset S of a spacetime that is intersected.",
+    "key_tactic_idioms": [
+      "Chart-neighborhood",
+      "Manifold Rademache"
+    ],
+    "anti_goodhart_lesson": "Defining global hyperbolicity or Cauchy surfaces.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize the Arzelà-Ascoli limit-curve theorem."
+}

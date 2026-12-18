@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.SpecialOrthogonalCenter",
+  "fingerprints": {
+    "decl_sig_sha256": "0dc398eecb0b579f235e44c900eaae093cb7973ad573ac5c19c893320d9187dd",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure kernel module without physical dynamics proving SO(n) above dimension two has.",
+    "formal_envelope": "Establishes scalar center characterization mem_center_iff_scalar, eq_one_or_neg_one_of_mem_center, center_finite, connected_eq_bot_of_le_center, four_dimensional_center_nontrivial, four_dimensional_center_not_connected.",
+    "proof_engine": "Reduction to matrix centralizer scalar rigidity, orthogonal norm."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.SpecialOrthogonalCenter.even_hyperplane_block_counterexample",
+      "PhysProof.SpecialOrthogonalCenter.four_dimensional_center_not_connected"
+    ],
+    "audit_notes": "All eight declarations pass assert_pure_kernel verification using only standard Lean."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hall2015",
+      "Bhatia1997",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 1, Sec. 1.2.2",
+        "role": "Defining properties and center of special orthogonal groups"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 1 & Ch. 13",
+        "role": "Discrete center {I, -I} cap SO(n) and connected normal subgroup constraints"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Isolates dimension threshold n >= 3 for SO(n) center finiteness.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Adds explicit center characterization and.",
+      "physlib_physlean": "Clarifies global discrete center Z(SO(2k)).",
+      "coq_rocq": "No general-dimension Z(SO(n)) characterization with.",
+      "isabelle_afp": "AFP orthogonal matrix developments do.",
+      "other_lean": "Includes kernel-verified block parity counterexample."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact pure-mathematics theorem for real special orthogonal groups.",
+      "where_idealization_breaks": [
+        "At n = 2, SO(2) is abelian."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In pure rotational kinematics without physical dynamics, only identity and even-dimensional total Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Informal proofs treat finite matrix centers as obviously discrete, whereas connected_eq_bot_of_le_center must explicitly Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "n >= 3 -> (A in center(SO(n)) <-> exists mu, A = mu * I) -> A = I or A = -I",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Odd dimension of complementary hyperplane block",
+      "formal_binder": "(hb : Odd b)",
+      "what_breaks_if_dropped": "At even b = 2, fromBlocks 1 0 0.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.SpecialOrthogonalCenter.even_hyperplane_block_counterexample",
+      "witness_module": "PhysProof.Algebra.LieGroup.SpecialOrthogonalCenter"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.25,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "mem_center_iff_scalar",
+    "informal_claim": "Above dimension two, a special orthogonal group element is central.",
+    "key_tactic_idioms": [
+      "reduction of subgroup ce",
+      "discrete +/-1 separation"
+    ],
+    "anti_goodhart_lesson": "Formalizing even_hyperplane_block_counterexample alongside odd-block scalar rigidity prevents false.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove exact center cardinality |Z(SO(2k+1))| = 1."
+}

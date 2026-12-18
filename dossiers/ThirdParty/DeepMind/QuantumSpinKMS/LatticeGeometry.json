@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.QuantumSpinKMS.LatticeGeometry",
+  "fingerprints": {
+    "decl_sig_sha256": "4728bce9c68d21c78f6c3b3bb9a03ef25581fefa18d49b8f37f4f9cc904539c5",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2025",
+      "commit": "dbf4993261a477ad5c76c1189d1617b5ef27e5e4",
+      "source_path": "arXiv:2508.15907 (Adhikari et al.) (see PhysProof/ThirdParty/DeepMind/QuantumSpinKMS/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Formalizes discrete Manhattan distance, set distance, closed balls, region interiors, closures, and 2R-step connectedness.",
+    "formal_envelope": "Covers pure combinatorial and Manhattan metric properties of arbitrary subsets and finite.",
+    "proof_engine": "Coordinatewise natural-number absolute-value arithmetic, well-ordering infimum witnesses, finset cardinality bounds."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 DeepMind pure discrete mathematics module proved entirely from Mathlib foundations."
+  },
+  "literature": {
+    "bib_keys": [
+      "HastingsKoma2006",
+      "Adhikari2025",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "HastingsKoma2006",
+        "ref": "Commun. Math. Phys. 265 (2006)",
+        "role": "Locality on integer spin lattices motivating R-connected cluster geometry"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Adhikari2025",
+        "ref": "arXiv:2508.15907, Sec. 2.1",
+        "role": "Integer lattice Manhattan geometry, R-balls, region interiors, and R-connectedness"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires explicit subset nonemptiness hypotheses when attaining set distances, proving right monotonicity.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Specializes Mathlib finsets and simple.",
+      "physlib_physlean": "Not present in PhysLean",
+      "coq_rocq": "Standard integer metric lemmas exist.",
+      "isabelle_afp": "Discrete metric basics exist without.",
+      "other_lean": "Vendored from DeepMind formal-papers"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact discrete hypercubic integer lattices in arbitrary finite dimension D.",
+      "where_idealization_breaks": [
+        "Non-Bravais, quasicrystalline, or frustrated triangular lattices alter ball cardinalities."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Intersecting radius-R balls induce 2R-step chains and buffered interiors, providing pure discrete cluster geometry.",
+    "paper_vs_kernel_trap": "Informal proofs treat empty set distance as infinite, whereas Lean totalizes natural sInf on empty.",
+    "key_equation_ascii": "l1Dist(x, y) = sum_{i < D} |x_i - y_i|; setDist(X, Y) = inf {l1Dist(x, y) : x in X, y",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonempty target subset",
+      "formal_binder": "(hY : Y.Nonempty)",
+      "what_breaks_if_dropped": "When Y is empty, no witness point exists in Y.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.35,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "exists_mem_l1Dist_eq_setDist",
+    "informal_claim": "Any two nonempty subsets of the D-dimensional integer lattice attain their mutual.",
+    "key_tactic_idioms": [
+      "simp",
+      "exact",
+      "have",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Exposes totalized natural-number sInf defaults on empty sets, forcing explicit.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize R-connectedness and ball-growth bounds from hypercubic integer lattices."
+}

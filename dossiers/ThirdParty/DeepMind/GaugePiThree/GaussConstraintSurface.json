@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.GaugePiThree.GaussConstraintSurface",
+  "fingerprints": {
+    "decl_sig_sha256": "52e1660bf9484855ea6ab028245d8f5d9fcd18ff9e37b4b177fd98f1b7ccdff2",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2025",
+      "commit": "dbf4993261a477ad5c76c1189d1617b5ef27e5e4",
+      "source_path": "arXiv:2502.16151 (Borsboom & Posthuma) (see PhysProof/ThirdParty/DeepMind/GaugePiThree/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Proves the sourceless Yang-Mills Gauss-law constraint D_A E = 0 is equivalent to vanishing.",
+    "formal_envelope": "Holds for smooth Lie-algebra 1-form potentials and 2-form electric fields.",
+    "proof_engine": "Combines covariant Stokes integration by parts, interior ball density."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Vendored Apache-2.0 DeepMind formal-papers module verified with zero sorrys, zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "YangMills1954",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "YangMills1954",
+        "ref": "Phys. Rev. 96, 191 (1954)",
+        "role": "Formulated covariant non-Abelian field equations including the spatial Gauss-law divergence constraint."
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "GaugePiThree.GaussConstraintSurface (arXiv:2502.16151, ",
+        "role": "Formalizes equivalence between vanishing localizable momentum pairings and D_A E = 0."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Explicitly requires a symmetric positive-definite continuous bilinear pairing and proves interior density.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Builds atop Mathlib bump functions.",
+      "physlib_physlean": "PhysLean covers finite-dimensional anomaly cancellation.",
+      "coq_rocq": "No non-Abelian Yang-Mills Gauss-law symplectic.",
+      "isabelle_afp": "Isabelle AFP lacks smooth differential-form.",
+      "other_lean": "Formalizes Section 4.2 of Borsboom."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Classical sourceless smooth Yang-Mills phase-space configurations (A, E) on compactified.",
+      "where_idealization_breaks": [
+        "Charged fermionic or scalar matter fields, which add."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In Hamiltonian gauge theory, transformations vanishing at spatial infinity generate unphysical redundancies whose momentum.",
+    "paper_vs_kernel_trap": "Textbooks infer pointwise divergence vanishing directly from integral pairings, whereas Lean requires interior density, oriented.",
+    "key_equation_ascii": "constraintSurface(A, E)  <->  D_A E = 0  <->  forall xi in g_0, <J(A, E), xi> = 0",
+    "glossary_anchors": [
+      "lean4",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Symmetric positive-definite Lie fiber pairing",
+      "formal_binder": "(hsym : IsSymmPosDefPairing IG G κ)",
+      "what_breaks_if_dropped": "Without symmetric positive-definite kappa, a nonzero covariant divergence can pair.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.15,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "mem_constraintSurface_iff_forall_momentumPairing_eq_zero",
+    "informal_claim": "Under a symmetric positive-definite pairing, smooth gauge and electric forms satisfy.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Proving two-way equivalence between pointwise D_A E = 0.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Couple charged matter currents to generalize the sourceless constraint D_A."
+}

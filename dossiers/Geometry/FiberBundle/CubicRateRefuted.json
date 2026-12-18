@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.CubicRateRefuted",
+  "fingerprints": {
+    "decl_sig_sha256": "db5bbf013bee4cc30607c91cc74e8846323d7d34ee841527f01a0366bea3fa65",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "The counterexample sqrtShear refutes uniform O(eps^3) small-square holonomy remainder bounds for PlanarConnectionC1.",
+    "formal_envelope": "It constructs a cross-partially differentiable quaternionic connection with zero origin.",
+    "proof_engine": "Explicit square-root shear integration, quaternion exponential trigonometry."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.UnitaryBundleLift.Identification.cubic_rate_refuted"
+    ],
+    "audit_notes": "PlanarConnectionC1 omits longitudinal partials, so pure-kernel sorry-free witness sqrtShear."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "OsterwalderSeiler1978"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Ch. II.8",
+        "role": "Infinitesimal holonomy and curvature regularity hypotheses"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2",
+        "role": "Small-plaquette Wilson holonomy expansion and remainder scaling"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "This formalization replaces C2 regularity and longitudinal partials with PlanarConnectionC1.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides Quaternion R and real.",
+      "physlib_physlean": "No analytic small-loop holonomy remainder.",
+      "coq_rocq": "No non-Abelian holonomy regularity counterexample.",
+      "isabelle_afp": "No Lie-group Wilson-loop asymptotic rate.",
+      "other_lean": "First machine-checked C1 counterexample refuting."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Continuously differentiable C1 planar connections with 1/2-Holder first.",
+      "where_idealization_breaks": [
+        "Smooth C2 classical Yang-Mills solutions restore true."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pairing constant horizontal potential quatI with square-root vertical shear gives zero origin Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Informal plaquette expansions assume C2 potentials, whereas PlanarConnectionC1 axiomatizes only cross-partials, admitting Formalized and typechecked directly inside the Lean 4 kernel.",
+    "key_equation_ascii": "F(0,0) = 0,  || Hol(eps, eps) - 1 || >= c * eps^(5/2) >> K * eps^3  (as eps -> 0+)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly positive plaquette side length",
+      "formal_binder": "(hε0 : 0 < ε)",
+      "what_breaks_if_dropped": "At nonpositive plaquette scale eps, the holonomy deviation vanishes.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.UnitaryBundleLift.Identification.cubic_rate_refuted",
+      "witness_module": "PhysProof.Geometry.FiberBundle.CubicRateRefuted"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.3,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.UnitaryBundleLift.Identification.cubic_rate_refuted",
+    "informal_claim": "The quaternionic PlanarConnectionC1 witness sqrtShear has zero origin curvature yet.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "positivity"
+    ],
+    "anti_goodhart_lesson": "Never silently upgrade regularity from C1 to C2.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize the matching positive O(eps^3) holonomy remainder bound."
+}

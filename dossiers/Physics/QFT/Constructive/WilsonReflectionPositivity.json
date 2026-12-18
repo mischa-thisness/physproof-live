@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonReflectionPositivity",
+  "fingerprints": {
+    "decl_sig_sha256": "112543e1f52bf321fdeea1aaad278e4912fbd2105c7e55b373d1d3d554efeb70",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves scalar site-reflection positivity of the GaugeGroup N Wilson Gibbs measure on the finite 4^4 periodic.",
+    "formal_envelope": "Holds on Edge 4 4 at any real coupling beta for bounded measurable real.",
+    "proof_engine": "Constructs a ZMod 4 three-way link bijection, splits the Wilson action."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.WilsonReflectionPositivity.boundary_not_positive"
+    ],
+    "audit_notes": "Pure-kernel constructive QFT formalization on the finite 4^4 periodic torus with zero axioms, zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "Haag1996"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2, Osterwalder-Schrader positivity on the lattice",
+        "role": "Establishes reflection positivity for compact non-Abelian lattice gauge theories."
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Thm. 2.1, action and Haar product splitting across refl",
+        "role": "Decomposes Wilson action into boundary plus mirror-symmetric half-space terms and integrates out."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Specializes Osterwalder-Seiler site reflection to the 4^4 torus using explicit ZMod 4 link partitions.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides ZMod, Finset, and Haar.",
+      "physlib_physlean": "No Euclidean constructive lattice reflection.",
+      "coq_rocq": "No non-Abelian Wilson lattice gauge.",
+      "isabelle_afp": "No Euclidean lattice gauge action.",
+      "other_lean": "First complete pure-kernel formalization of."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Four-dimensional periodic lattice torus Edge 4 4 with compact SU(N) Wilson plaquette.",
+      "where_idealization_breaks": [
+        "Fixed 4^4 finite lattice volume; general even side lengths L =."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Slicing a periodic side-four torus along two antipodal mirror planes factors the Boltzmann weight into symmetric.",
+    "paper_vs_kernel_trap": "Paper proofs reflect across one hyperplane, whereas periodic ZMod 4 reflection fixes two planes and requires explicit.",
+    "key_equation_ascii": "S_Wilson(glue(B, X, Y)) = S_boundary(B) + S_pos(B, X) + S_pos(B, Y)",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Even periodic torus side length L = 4",
+      "formal_binder": "(z : ZMod 4)",
+      "what_breaks_if_dropped": "Replacing ZMod 4 with an odd periodic cycle destroys the two fixed mirror.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.2,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "closedPositive_iff",
+    "informal_claim": "An edge on the 4^4 torus lies in ClosedPositive iff its reflection coordinate.",
+    "key_tactic_idioms": [
+      "exact",
+      "have",
+      "simp",
+      "rcases"
+    ],
+    "anti_goodhart_lesson": "On a periodic torus one cannot reflect across a single hyperplane; ignoring.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect 4^4 site-reflection and link-reflection positivity directly to Osterwalder-Schrader quotient Hilbert-space semigroup."
+}

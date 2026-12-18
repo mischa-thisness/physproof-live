@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.DobrushinSokal.WeightProducts",
+  "fingerprints": {
+    "decl_sig_sha256": "16e7fdcff048f8cdc0719059354f7e533e554ae9aec15a64be9204fc8dfff34a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2606.29404 (Neumann) (see PhysProof/ThirdParty/DeepMind/DobrushinSokal/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "This module proves weight-finite summability and infinite product equivalences, finite subset expansions, and extended.",
+    "formal_envelope": "Quantifies over arbitrary index types X, subsets Lambda, nonnegative or complex weight.",
+    "proof_engine": "Bridges real summability to positive infinite products via logarithmic series."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Kernel-verified DeepMind port of Neumann 2026 infinite product estimates under Apache 2.0."
+  },
+  "literature": {
+    "bib_keys": [
+      "Balaban1988",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Balaban1988",
+        "ref": "Sec. 2",
+        "role": "Infinite-product majorants in cluster expansions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "arxiv:2606.29404",
+        "role": "Weight-finite infinite product and Dobrushin factor bounds"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Drops countability assumptions on X by using Mathlib filter summability over subtypes.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Extends Mathlib Multipliable/tprod with arbitrary-subtype.",
+      "physlib_physlean": "Not in PhysLean.",
+      "coq_rocq": "Infinite real products are limited.",
+      "isabelle_afp": "Infinite products exist without arbitrary-set.",
+      "other_lean": "Vendored DeepMind formal-papers (Apache-2.0)."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite volumes or infinite volumes carrying summable spatial Dobrushin weight.",
+      "where_idealization_breaks": [
+        "Translation-invariant uniform fugacities on infinite lattices where sum r(x)."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "When sitewise Dobrushin weights have finite total sum on a region, polymer majorant products.",
+    "paper_vs_kernel_trap": "Paper proofs tacitly reindex finite subsets of Lambda, whereas Lean requires an explicit subtype equivalence.",
+    "key_equation_ascii": "prod_{x in Lambda} (1 + r(x)) = sum_{S subseteq Lambda, |S| < inf} prod_{x in S} r(x)",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Summability of Dobrushin weights over volume Lambda",
+      "formal_binder": "(h : IsWeightFinite r Λ)",
+      "what_breaks_if_dropped": "Without weight-finiteness, constant positive weights on infinite Lambda break real multipliability.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.2,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "Papers.arxiv_2606_29404.IsWeightFinite.tprod_one_add_eq_tsum_finsetPow",
+    "informal_claim": "On any weight-finite set Lambda, the infinite product of one plus r.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Commuting infinite products with finite-subset sums without Multipliable hypotheses yields.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Instantiate IsWeightFinite for power-law decaying weights on Z^d with exponent."
+}

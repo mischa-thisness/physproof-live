@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Mathlib.PermanentPosSemidef",
+  "fingerprints": {
+    "decl_sig_sha256": "6e1a86010351ab383103657a4f3d7a465132f64ac83b5b9aa5ca72da5ab5b9fb",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure matrix-analysis proof that every finite positive-semidefinite matrix over an RCLike field has non-negative permanent without.",
+    "formal_envelope": "Factors finite RCLike Matrix.PosSemidef matrices via CStarAlgebra square roots, expands n.",
+    "proof_engine": "Symmetric-group reindexing reduces n! * permanent(B^H * B) to a finite sum."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Kernel-pure CC0-1.0 finite matrix inequality module proving five theorems with zero sorrys and zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bhatia1997",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bhatia1997",
+        "ref": "Ch. I",
+        "role": "Positive-semidefinite Gram factorization and permanent positivity"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Bhatia1997",
+        "ref": "Sec. I.2-I.4",
+        "role": "A = B^H B expansion of permanent into squared norms"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves Matrix.permanent non-negativity directly over arbitrary RCLike scalars and finite decidable index types using.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 defines Matrix.permanent and Matrix.PosSemidef.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "Determinant PSD positivity is in.",
+      "isabelle_afp": "Permanents formalized in AFP without.",
+      "other_lean": "Upstream-ready Mathlib4 matrix inequality proved."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact inequality for all finite square positive-semidefinite matrices over R or C.",
+      "where_idealization_breaks": [
+        "Fails immediately for Hermitian indefinite matrices such as diag(-1, 1)"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Purely algebraic matrix inequality motivating bosonic multi-mode interference, where positive-semidefinite Gram overlap matrices always have real.",
+    "paper_vs_kernel_trap": "Over RCLike ComplexOrder, proving non-negative permanent A requires verifying both non-negative real part and vanishing imaginary part.",
+    "key_equation_ascii": "n! * permanent(B^H * B) = sum_{phi : n -> n} |sum_{sigma} prod_i B(phi i, sigma i)|^2",
+    "glossary_anchors": [
+      "mathlib4",
+      "hong-ou-mandel",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive semidefiniteness of matrix A",
+      "formal_binder": "(hA : A.PosSemidef)",
+      "what_breaks_if_dropped": "Dropping PosSemidef hypothesis hA loses conjugate-transpose square-root factorization, and Hermitian indefinite matrices like.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.35,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "inner_sum_eq_permanent",
+    "informal_claim": "Summing products of matrix entries A(sigma i, tau i) over all permutations sigma against.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "exact",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Use Mathlib PosSemidef directly rather than defining a bespoke factored-matrix predicate.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize Marcus inequality permanent(A) >= det(A) and Lieb permanent bounds for partitioned."
+}

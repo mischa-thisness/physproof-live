@@ -1,0 +1,137 @@
+{
+  "module": "PhysProof.Foundations.Complexity.QMAToffoli",
+  "fingerprints": {
+    "decl_sig_sha256": "2d19b3d0157242c0ca107adac2c12fa49b7873dd7b07374f4eda20670faa3324",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/Qiskit/qiskit",
+      "commit": "d6ec0bac4dd354a26cda24794d7ac68123bebdb6",
+      "source_path": "crates/circuit/src/standard_gate/mod.rs",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure mathematical quantum gate-synthesis module without physical dynamics proving exact 33-gate Hadamard, phase-T, and CNOT synthesis.",
+    "formal_envelope": "Embeds any three pairwise-distinct wires w : Fin 3 -> Fin (work + 1).",
+    "proof_engine": "Reduces n-qubit action to 3-qubit basis vectors via qmaPaintThree and simp."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical 33-gate Clifford+T Toffoli synthesis proof (gate word selected from Qiskit Apache-2.0, matrix."
+  },
+  "literature": {
+    "bib_keys": [
+      "NielsenChuang2010",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "NielsenChuang2010",
+        "ref": "Fig. 4.9",
+        "role": "Exact Clifford+T decomposition of the Toffoli gate"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Complexity.QMAToffoli",
+        "role": "33-gate H/T/CNOT Toffoli synthesis on arbitrary distinct register wires"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Unrolls the textbook 15-gate Clifford+T Toffoli decomposition into 33 primitive Hadamard, phase-T, and CNOT.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Establishes universal reversible Toffoli synthesis.",
+      "physlib_physlean": "No Clifford+T Toffoli decomposition formalization",
+      "coq_rocq": "Parallels verified Clifford+T Toffoli decomposition.",
+      "isabelle_afp": "No arbitrary-register 33-gate Clifford+T Toffoli.",
+      "other_lean": "Completes universal classical reversible logic."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact algebraic Clifford+T synthesis of universal reversible Toffoli logic on arbitrary 3-wire.",
+      "where_idealization_breaks": [
+        "Unrolling T-dagger into T^7 yields 33 gates instead of 15 when."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Conjugating wire w 2 by Hadamard gates turns conditional phase cancellations among positive T and T^7.",
+    "paper_vs_kernel_trap": "This module proves pure discrete complex matrix-vector synthesis without physical pulse dynamics or noise; unlike textbook 3-qubit.",
+    "key_equation_ascii": "len(qmaToffoliGates a b c) = 33;  Toffoli |x, y, z> = |x, y, z xor (x && y)>",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Pairwise distinctness of the two control wires and targ",
+      "formal_binder": "(hw : Function.Injective w)",
+      "what_breaks_if_dropped": "If wire map w is non-injective, qmaPaintThree overwrites colliding wire indices in priority.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.75,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.Complexity.Quantum.toffoli_implements",
+    "informal_claim": "For any register parameter work, witness count witness, and injective three-wire embedding w .",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "funext",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Proving synthesis for an arbitrary injective 3-wire embedding Fin 3 -> Fin.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "qmaPaintThree",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Compile Boolean CNF clause evaluation trees into polynomial-size ancilla-cleaned Toffoli+NOT QMA circuits."
+}

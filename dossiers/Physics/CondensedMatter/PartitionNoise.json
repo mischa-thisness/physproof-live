@@ -1,0 +1,166 @@
+{
+  "module": "PhysProof.Physics.CondensedMatter.PartitionNoise",
+  "fingerprints": {
+    "decl_sig_sha256": "4117013fcf853b11f432e40ccfb4dfe04b5e102ab19c63bc8f144e92e3d0c281",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "34ba49e7cacb83d914fea91f531cf8442714a4cb6cfcd40a3cb8775f9e62e218"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "This module formalizes finite-ensemble partition shot noise.",
+    "formal_envelope": "The formalization covers normalized nonnegative.",
+    "proof_engine": "Finite-sum expectation linearity, Boolean."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "All ten exported partition-noise."
+  },
+  "literature": {
+    "bib_keys": [
+      "BratteliRobinson1987",
+      "PhysProof2026",
+      "CODATA2022"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BratteliRobinson1987",
+        "ref": "Vol. 1, quantum statis",
+        "role": "Statistical ensemble mean and variance baseline"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CondensedMatter.PartitionNoise",
+        "role": "Finite-window partition shot noise and inferred charge"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The model assumes pairwise product-moment.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Builds a lightweight Fintype Ensemble.",
+      "physlib_physlean": "Not in PhysLean; targets mesoscopic.",
+      "coq_rocq": "No FQHE partition shot-noise charge.",
+      "isabelle_afp": "No mesoscopic partition-noise fractional charge.",
+      "other_lean": "Coupled directly to PhysProof Empirical."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Fano-factor quasiparticle charge e*/e.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.CondensedMatter.FQHEFractionalChargeTest",
+        "validation_theorem": "PhysProof.fqhe_partition_full_charge_outside_stored_interval",
+        "theory_decl": "PhysProof.Physics.CondensedMatter.PartitionNoise.Trials.inferred_charge_eq",
+        "measurement_decl": "PhysProof.depicciotto_1997_fqhe_quasiparticle_charge_third",
+        "citation_key": "doi:10.1038/38241"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "de Picciotto 1997 FQHE quasiparticle charge at ν = 1/3 (e*/e)",
+        "bib_key": "CODATA2022",
+        "citation_key": "doi:10.1038/38241",
+        "year": 1997,
+        "method_apparatus": "de Picciotto et al., Nature 389, 162 (1997)",
+        "measured_value": "33/100",
+        "error_budget": {
+          "stat_1sigma": "combined_only (1/50)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Zero-temperature limit (e* V >> k_B T).",
+      "where_idealization_breaks": [
+        "Finite temperature k_B T ~ e* V."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Discrete charge carriers partitioning probabilistically across a mesoscopic Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Because Lean defines division by zero as zero, inferredCharge silently returns zero Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "mean(Q) = N*q*p; Var(Q) = N*q^2*p*(1 - p",
+    "glossary_anchors": [
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Interior transmission probability",
+      "formal_binder": "(hp0 : 0 < M.p) (hp1 : M.p < 1)",
+      "what_breaks_if_dropped": "At transmission endpoints p equals zero or one.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.1,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "C (carrier charge, A s); A (window",
+    "codata_or_pdg_anchor": "CODATA 2022 e = 1.602176634e-19 C",
+    "characteristic_lab_scale": "2DEG QPC at T ~ 20 mK, B ~ 13 T, I",
+    "breakdown_scale": "k_B T >= e* V (thermal noise",
+    "falsification_protocol": {
+      "observable_inequality": "|Var(Q) / (mean(Q) * (1 - p)) - e/3|",
+      "apparatus_class": "Cryogenic 2DEG quantum point contact",
+      "refuting_outcome": "Zero-temperature weak-backscattering",
+      "executable_check_ref": "PhysProof.fqhe_partition_full_charge_outside_stored_interval"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.CondensedMatter.PartitionNoise.Trials.inferred_charge_eq",
+    "informal_claim": "For nonempty pairwise-uncorrelated trials.",
+    "key_tactic_idioms": [
+      "norm_num",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Derives Var(Q) from finite sums.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "Ensemble",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Extend single-channel trials."
+}

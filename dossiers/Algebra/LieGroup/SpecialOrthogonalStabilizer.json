@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.SpecialOrthogonalStabilizer",
+  "fingerprints": {
+    "decl_sig_sha256": "8d61811ffd076e2b044949d12392e407fa54dc351a78f0e92e7bddfffadddcc7",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure mathematical linear-algebra module proving that Euclidean isometries commuting with subspace-stabilizing rotations act.",
+    "formal_envelope": "On Vec n, proves complement rigidity from rank three, eigenvectors from dimension.",
+    "proof_engine": "Transports linear isometries into block matrices via an adapted direct-sum."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel Euclidean Lie-group algebra verified by assert_pure_kernel across ten theorems with zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "Hall2015",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. 1",
+        "role": "Classical orthogonal group centralizer structure"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 1",
+        "role": "Block-matrix stabilizer and centralizer rigidity in SO(n)"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires orthogonal complement dimension at least three to exclude abelian two-dimensional rotations.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has orthogonal projections but lacks.",
+      "physlib_physlean": "Focuses on Lorentz and gauge.",
+      "coq_rocq": "MathComp covers orthogonal matrices without.",
+      "isabelle_afp": "No direct SO(n) subspace-stabilizer centralizer.",
+      "other_lean": "Supplies stabilizer rigidity for PhysProof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional real inner-product spaces with orthogonal complement rank at least.",
+      "where_idealization_breaks": [
+        "Fails for two-dimensional complements where SO(2) is abelian."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In Euclidean geometry, any isometry commuting with all proper rotations of a three-or-higher-dimensional perpendicular.",
+    "paper_vs_kernel_trap": "Textbooks write block-diagonal centralizer matrices informally, whereas Lean explicitly transports subspace isometries through sum-indexed adaptedBasis.",
+    "key_equation_ascii": "forall g in Stab_SO(U), A g = g A ==> A|_{U^perp} = +/- Id",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Orthogonal complement dimension at least three",
+      "formal_binder": "(hdim : 3 ≤ finrank ℝ Uᗮ)",
+      "what_breaks_if_dropped": "When orthogonal complement dimension drops to two, planar rotations commute because.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.4,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "exists_scalar_on_orthogonal_of_commute",
+    "informal_claim": "For complement rank at least three, any Vec n isometry commuting.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "A prover cannot discharge centralizer rigidity by coordinate-only matrices without.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend adapted-basis centralizer block reduction to indefinite pseudo-orthogonal stabilizer subgroups."
+}

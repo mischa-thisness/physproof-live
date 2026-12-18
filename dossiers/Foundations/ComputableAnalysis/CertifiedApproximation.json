@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Foundations.ComputableAnalysis.CertifiedApproximation",
+  "fingerprints": {
+    "decl_sig_sha256": "49b3d961de6f3ca3c1db118394df05951bed50995688fdf4dbb9699fef634e09",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes rational ball enclosures CertifiedApprox v of classical Mathlib real numbers v with nonnegative.",
+    "formal_envelope": "Proves enclosure closure under add, neg, sub, mulRat, and externally bounded mul.",
+    "proof_engine": "Triangle-inequality and ring bounds over Mathlib reals and rationals using."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified with assert_no_sorry and zero custom axioms over Mathlib reals; not pure-kernel."
+  },
+  "literature": {
+    "bib_keys": [
+      "Mathlib4",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Mathlib4",
+        "ref": "Data.Rat and Data.Real.Basic",
+        "role": "Supplies underlying ordered field instances and rational-to-real coercions."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.ComputableAnalysis.CertifiedApproximation",
+        "role": "Defines CertifiedApprox ring operations and strict positivity witness extraction."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Indexes each rational ball enclosure directly by its target classical real value.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Wraps Mathlib Rat and Real.",
+      "physlib_physlean": "No certified rational interval arithmetic.",
+      "coq_rocq": "Comparable to Coq Interval and.",
+      "isabelle_afp": "Comparable to AFP Enclosure and.",
+      "other_lean": "Lightweight rational certificate layer tailored."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact rational ball arithmetic enclosing arbitrary Mathlib real values.",
+      "where_idealization_breaks": [
+        "Unbounded growth of rational denominators across deep arithmetic chains."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure mathematical scaffolding modeling an exact continuum real value by a rational center Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Standard interval arithmetic computes product enclosures automatically from input centers and radii, whereas CertifiedApprox.mul requires.",
+    "key_equation_ascii": "|v - q| <= r /\\ r < q -> 0 < v",
+    "glossary_anchors": [
+      "constructivity",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strict radius bound below target tolerance",
+      "formal_binder": "(hε : (approx.radius : ℝ) < ε)",
+      "what_breaks_if_dropped": "In CertifiedApprox.precision_witness, weakening the strict bound approx.radius < epsilon to approx.radius.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.65,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CertifiedApprox.positive_of_certifiesPositive",
+    "informal_claim": "If a certified rational enclosure of a real number v has error.",
+    "key_tactic_idioms": [
+      "have",
+      "ring",
+      "rw",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Never prove positivity of a real target from approximate value.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "CertifiedApprox",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Derive automatic multiplication magnitude bounds directly from center-plus-radius triangle inequalities."
+}

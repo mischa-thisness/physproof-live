@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.DyadicFiltration",
+  "fingerprints": {
+    "decl_sig_sha256": "23bcb7d47199ce44ab2227aaebe0cd69df3b82b549547fa1d24d9316825d3af9",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs the dyadic filtration on R, proves it generates the Borel sigma-algebra, and establishes mean-square convergence.",
+    "formal_envelope": "Pure-kernel Borel measure theorems on R assuming a finite measure mu, measurable real.",
+    "proof_engine": "Combines Mathlib Levy upward conditional-expectation convergence with dominated convergence of uniformly bounded."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Certified pure-kernel by AssertPureKernel with zero custom axioms or sorrys; pure measure and martingale."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. I, Ch. VII",
+        "role": "Measure-adapted Borel approximation for scalar spectral measures"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Mathlib4",
+        "ref": "Probability.Martingale.Convergence",
+        "role": "Levy upward conditional-expectation convergence along sigma-algebra filtrations"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Assumes a global pointwise bound on g over a finite Borel measure mu, replacing.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Specializes Mathlib4 Levy upward martingale.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "Absent in Coquelicot; partial finite-space.",
+      "isabelle_afp": "Isabelle Borel martingale libraries do.",
+      "other_lean": "PhysProof standalone road-001 U3a scalar."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Bounded Borel real or complex functions on R under any finite Borel.",
+      "where_idealization_breaks": [
+        "Infinite sigma-finite measures require compact window cutoffs before L2 martingale convergence."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure measure-theoretic coarse-graining of the real line into nested binary cells provides scalar scaffolding for finite-resolution.",
+    "paper_vs_kernel_trap": "Pulling back the discrete integer sigma-algebra along scaled floors simplifies Borel generation, while Dirac atoms force zero-guarded.",
+    "key_equation_ascii": "iSup_n dyadicSigma(n) = Borel(R)  and  lim_{n->infty} int (E_mu[g | F_n] - g)^2 dmu =",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finite total Borel measure",
+      "formal_binder": "[IsFiniteMeasure μ]",
+      "what_breaks_if_dropped": "Without IsFiniteMeasure, uniform constant bounds lose integrability for dominated convergence and infinite cell.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.35,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "condExp_dyadic_tendsto_sq",
+    "informal_claim": "For any finite Borel measure on R and uniformly bounded measurable real function, dyadic.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Proves iSup dyadicSigma equals Borel(R) from first principles rather than assuming filtration.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Lift scalar dyadic cellAvg L2 convergence to vector-valued PVM spectral integrals."
+}

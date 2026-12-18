@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.UnboundedOperator.SpectralTheorem",
+  "fingerprints": {
+    "decl_sig_sha256": "ea8dd6d4050c36c256920f64bc8cf88d87d13da7eaf08e123b8f3aefa93c191d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure mathematical functional analysis establishing real Borel spectral measures, Stone unitary generators, and strong.",
+    "formal_envelope": "Proves spectral, Stone generator, eigenbasis, and strong commutativity theorems for arbitrary self-adjoint.",
+    "proof_engine": "Pulls back the unitary Cayley circle PVM punctured at 1."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified Apache-2.0 DeepMind PaperLib mathematical port with zero sorrys, zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. I & II, Sec. VIII.3-VIII.5",
+        "role": "Unbounded self-adjoint Borel PVM spectral theorem and Stone's theorem"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Analysis.UnboundedOperator.SpectralTheorem",
+        "role": "Apache-2.0 Lean 4 proof of the unbounded spectral theorem, Stone exponential formula."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Drops textbook Hilbert-space separability assumptions and encodes unbounded domains explicitly via LinearPMap.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Proves the full unbounded self-adjoint.",
+      "physlib_physlean": "Supplies rigorous unbounded generator-to-unitary-group Stone.",
+      "coq_rocq": "Exceeds Coq functional analysis libraries.",
+      "isabelle_afp": "Surpasses bounded AFP operator theory.",
+      "other_lean": "Vendored Apache-2.0 DeepMind PaperLib capstone."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Unbounded self-adjoint LinearPMap operators on complex Hilbert spaces, real Borel.",
+      "where_idealization_breaks": [
+        "Vanishing commutators on a dense invariant core do not."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Geometrically decomposes an unbounded self-adjoint operator into orthogonal real-line Borel spectral projections that generate.",
+    "paper_vs_kernel_trap": "Naive domain commutators and series exponentials fail for unbounded operators, so Lean integrates expISymbol.",
+    "key_equation_ascii": "U(t) = integral_R exp(i t x) dP_A(x), and StronglyCommute(A, B) <-> [P_A(E), P_B(F)] ",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonzero imaginary part of spectral resolvent parameter",
+      "formal_binder": "(hz : z.im ≠ 0)",
+      "what_breaks_if_dropped": "When z lies on the real axis, the resolvent integrand develops.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.15,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "LinearPMap.complexGenerator_pvmUnitaryGroup_realSpectralPVM",
+    "informal_claim": "For any unbounded self-adjoint Hilbert operator, the Stone complex generator of its.",
+    "key_tactic_idioms": [
+      "Cayley stereographic pul",
+      "withDensity Radon-Nikody"
+    ],
+    "anti_goodhart_lesson": "Commutativity of unbounded observables must be defined via commuting spectral.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Construct joint product PVMs on R^2 for pairs of strongly."
+}

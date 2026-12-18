@@ -1,0 +1,138 @@
+{
+  "module": "PhysProof.Targets.NeuralControl.AlphaCrownBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "e583a55d928d94037686a9a7803872b3ac62aff486d41ee4a2dd5584e8b24084",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves real-number soundness for the zero-Mathlib Q4.11 fixed-point asymmetric Alpha-CROWN bound propagator: whenever an integer affine enclosure Aff2Bounds.",
+    "formal_envelope": "Covers 2D state perturbation boxes |dx| <= toReal rx, |dv| <= toReal rv and quantized slope.",
+    "proof_engine": "Bounds fixed-point ceiling-division rounding slack non-negatively, separates asymmetric lower-slope and chord upper-slope affine forms."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "In-house pure-kernel soundness bridge (E0, AssertPureKernel, 13 local declarations) connecting the zero-Mathlib integer checker KernelReplay.AlphaCrown."
+  },
+  "literature": {
+    "bib_keys": [
+      "Chiu2025SDPCrown",
+      "PhysProof2026",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Chiu2025SDPCrown",
+        "ref": "Linear CROWN and tunable-slope Alpha-CROWN ReLU baselin",
+        "role": "Documents the box-wise linear chord upper bound and tunable [0, 1]-slope lower."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Targets.NeuralControl.AlphaCrownBridge (PP-01",
+        "role": "Real-number soundness proof for zero-Mathlib Q4.11 asymmetric affReLUWithAlpha and checkAlphaReLUWitness"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces unverified IEEE-754 floating-point Alpha-CROWN slope propagation with directed-rounding Q4.11 integer arithmetic (Aff2Bounds separating lower.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 supplies linear ordered real rings and max algebra, without neural CROWN or Alpha-CROWN bound propagation.",
+      "physlib_physlean": "No formal neural network bound propagation in PhysLean.",
+      "coq_rocq": "Coq interval-arithmetic libraries verify Taylor and zonotope enclosures rather than quantized Q4.11.",
+      "isabelle_afp": "Isabelle AFP formalizes affine arithmetic for ODEs (Affine_Arithmetic) without tunable-alpha asymmetric ReLU.",
+      "other_lean": "Extends PhysProof's symmetric RealBridge CROWN checker to asymmetric tunable-slope Alpha-CROWN witnesses without external dependencies."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact real-number soundness for 2-input Q4.11 fixed-point asymmetric affine ReLU bounds over closed rectangular.",
+      "where_idealization_breaks": [
+        "Independent per-neuron box relaxations lose inter-neuron correlation tightness scaling as sqrt(n) compared."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "An unstable ReLU neuron straddling zero is trapped from above by the secant chord connecting its box endpoints.",
+    "paper_vs_kernel_trap": "Floating-point Alpha-CROWN implementations optimize alpha via gradient descent and ignore ULP rounding errors that can silently flip a negative.",
+    "key_equation_ascii": "0 <= alpha <= 1 & y in [l, u]  ==>  alpha * y - slack <= relu(y) <= chord(l, u; y) + ",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "lyapunov-crown",
+      "dyadic-lb-int"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Successful slope-range and radius validation in affReLU",
+      "formal_binder": "(hok : affReLUWithAlpha rx rv b α = some out)",
+      "what_breaks_if_dropped": "If alpha < 0 or alpha > qScale (rejected when affReLUWithAlpha returns none), alpha *.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.15,
+    "computation_weight": 0.65,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": [
+      {
+        "target_module": "PhysProof.Targets.NeuralControl.RealBridge",
+        "mechanism": "Reuses Q4.11 toReal scaling and directed division lemmas from the symmetric CROWN real bridge."
+      }
+    ]
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.NeuralControl.affReLUWithAlpha_sound",
+    "informal_claim": "Whenever a Q4.11 asymmetric affine-bound pair encloses a real pre-activation value over a 2D state box.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "linarith",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Allowing unconstrained integer alpha slopes outside [0, qScale] breaks ReLU convexity on negative inputs.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.NeuralControl.affReLUWithAlpha_sound",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Generalize 2D Aff2Bounds Alpha-CROWN propagation to arbitrary n-dimensional state vectors Fin n -> Int."
+}

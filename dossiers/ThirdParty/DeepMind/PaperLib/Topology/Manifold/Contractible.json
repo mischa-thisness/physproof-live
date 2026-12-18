@@ -1,0 +1,129 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Topology.Manifold.Contractible",
+  "fingerprints": {
+    "decl_sig_sha256": "a47eba40f07ca651b8ece049a5f5e39e747ff0f478a67f2c68eafb2abc31bb9c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Proves retract contractibility transfer, noncompactness of positive-dimensional contractible manifolds, and real-line Euclidean stabilization.",
+    "formal_envelope": "Covers general topological retracts and positive-dimension noncompactness, defines general manifold stabilization.",
+    "proof_engine": "Combines homotopy retracts with continuous linear equivalences and smooth coordinate-append."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PaperLib.Topology.Manifold.not_compactSpace_of_contractibleSpace_manifold",
+      "PaperLib.Topology.Manifold.not_stabilizesToEuclidean_circle",
+      "PaperLib.Topology.Manifold.not_stabilizesToEuclidean_sphere"
+    ],
+    "audit_notes": "Pure-kernel Apache-2.0 DeepMind PaperLib port with zero sorry, zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hall2015",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hall2015",
+        "ref": "App. C & Ch. 1, smooth manifolds, diffeomorphisms, and ",
+        "role": "Foundational smooth manifold and homotopy-contractibility definitions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Topology.Manifold.Contractible",
+        "role": "Vendored Lean 4 formalization of contractible manifold real-line stabilization"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires explicit Hausdorff, second-countable, smooth Euclidean-charted manifold typeclasses and proves real-line stabilization.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Has ContractibleSpace and ContMDiffEquiv; lacks.",
+      "physlib_physlean": "Models flat Minkowski coordinates; lacks.",
+      "coq_rocq": "HoTT covers homotopy retracts; lacks.",
+      "isabelle_afp": "HOL-Analysis has contractible sets; lacks.",
+      "other_lean": "Vendored from DeepMind Formal Papers."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact topological retract and smooth manifold stabilization theorems for finite-dimensional.",
+      "where_idealization_breaks": [
+        "Spacetimes with black hole horizons, wormholes, or compact extra."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure differential-topology scaffolding testing when crossing a contractible smooth manifold with a real line.",
+    "paper_vs_kernel_trap": "Papers equate Euclidean products implicitly, whereas Lean must bridge product corner models via Fin.snoc equivalences.",
+    "key_equation_ascii": "r o i = id_X & Contractible Y ==> Contractible X; StabilizesToEuclidean n M <-> Nonem",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Left-inverse retraction identity",
+      "formal_binder": "(hri : r.comp i = ContinuousMap.id X)",
+      "what_breaks_if_dropped": "Dropping hri invalidates the theorem because any noncontractible space like Circle.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.25,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "contractibleSpace_of_retract",
+    "informal_claim": "Any topological space admitting continuous inclusion and retraction maps factoring the identity.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "rw",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Never conflate StabilizesToEuclidean n M with M itself being diffeomorphic.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Construct the 3-dimensional Whitehead manifold in Lean 4 and prove."
+}

@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.PauliJordanClassicalSolution",
+  "fingerprints": {
+    "decl_sig_sha256": "fc9903d6e2c6a0564a83495e558b7e79a4767a9f87809e852fa07285a7bcf1d6",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Converts the spatial Pauli-Jordan time kernel via reflected translation into a smooth classical solution.",
+    "formal_envelope": "Pure-kernel smooth spacetime Klein-Gordon solution for positive mass m and real spatial.",
+    "proof_engine": "Evaluates reflected-translation Fourier phases on the mass shell and differentiates."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel linear Klein-Gordon PDE step in the Pauli-Jordan chain under CC0-1.0."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "BrunettiFredenhagenVerch2003"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sec. IX.8",
+        "role": "Smooth classical Klein-Gordon Cauchy problem solutions via Fourier mass-shell representation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BrunettiFredenhagenVerch2003",
+        "ref": "Sec. 2",
+        "role": "Classical smooth Klein-Gordon propagator representation of the smeared commutator"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Realizes classicalSolution explicitly as timeKernel evaluated on reflectedTranslation x h, bridging distributional.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides ContDiff and Fourier characters.",
+      "physlib_physlean": "No verified C-infinity Klein-Gordon PDE.",
+      "coq_rocq": "None known",
+      "isabelle_afp": "None known",
+      "other_lean": "None known"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Linear massive Klein-Gordon wave propagation (m > 0) from smooth.",
+      "where_idealization_breaks": [
+        "Nonlinear self-interacting scalar potentials such as phi^4"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Convolving the singular spatial Pauli-Jordan commutator kernel with a smooth test profile produces Formalized and typechecked directly inside the Lean 4 kernel without.",
+    "paper_vs_kernel_trap": "Informal treatments differentiate distributions directly inside energy integrals, where squaring a distribution is ill-defined.",
+    "key_equation_ascii": "d_t^2 u(t,x) - Laplacian_x u(t,x) + (2 * pi * m)^2 * u(t,x) = 0",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "mathlib4",
+      "noncomputable"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "rapidly decaying Schwartz initial profile",
+      "formal_binder": "(h : SpatialSchwartz)",
+      "what_breaks_if_dropped": "Replacing SpatialSchwartz with plain L1 or C0 data destroys polynomial-moment integrability.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.2,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.PauliJordan.classicalSolution_kleinGordon",
+    "informal_claim": "For positive mass m and real spatial Schwartz profile h, the reflected-translation.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "have",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Prove the classical solution equals the actual timeKernel evaluated.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize reflected-translation regularization to inhomogeneous Klein-Gordon sources on globally hyperbolic."
+}

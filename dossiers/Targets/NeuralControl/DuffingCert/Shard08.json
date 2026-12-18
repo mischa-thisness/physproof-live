@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Targets.NeuralControl.DuffingCert.Shard08",
+  "fingerprints": {
+    "decl_sig_sha256": "4e57ed774ab2c88be70225f7c8cc58f70d1778dc3a8c4e12e228d107035d2bb7",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves by decide that checkCertTree accepts duffingSpec on fixed-point sub-box shardBox08 and shardTree08.",
+    "formal_envelope": "Closed Boolean equality checkCertTree duffingSpec shardBox08 shardTree08 = true over decrease-only leaves.",
+    "proof_engine": "Pure-kernel Boolean reflection with decide gated by AssertPureKernel."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel decide proof gated by assert_pure_kernel with zero sorrys, custom axioms, or native_decide."
+  },
+  "literature": {
+    "bib_keys": [
+      "Chiu2025SDPCrown",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Chiu2025SDPCrown",
+        "ref": "Sec. 2, affine CROWN relaxation",
+        "role": "Formulates linear bound propagation through ReLU activation layers."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Targets.NeuralControl.DuffingCert.Shard08",
+        "role": "Proves shard08_ok for shardBox08 and shardTree08 via pure-kernel Boolean reflection."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces floating-point bound propagation on box 08 with closed in-kernel decide evaluation of checkCertTree.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Zero-Mathlib integer dyadic replay executed.",
+      "physlib_physlean": "No verified neural control or.",
+      "coq_rocq": "Comparable to Coq reflective interval.",
+      "isabelle_afp": "Comparable to AFP verified interval.",
+      "other_lean": "Parallel pure-kernel shard 08 discharging."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact outward-rounded Q4.11 integer CROWN verification over sub-box 08 of the sampled-data.",
+      "where_idealization_breaks": [
+        "Discrete ZOH update neglects continuous-time inter-sample state excursions and unmodeled disturbance."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Recursive x and v bisections partition sub-box 08 into small fixed-point cells that each pass.",
+    "paper_vs_kernel_trap": "Proves only Boolean tree acceptance on integer box shardBox08; real soundness and full domain union live outside.",
+    "key_equation_ascii": "checkCertTree duffingSpec shardBox08 shardTree08 = true",
+    "glossary_anchors": [
+      "lyapunov-crown",
+      "dyadic-lb-int",
+      "decide"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Outward-rounded floor and ceiling division slack in aff",
+      "formal_binder": "duffingSpec : LyapCertSpec",
+      "what_breaks_if_dropped": "Theorem shard08_ok has no binders; coarsening shardTree08 splits on shardBox08 makes checkCertTree false.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.65,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.NeuralControl.DuffingCert.shard08_ok",
+    "informal_claim": "In-kernel Boolean reduction confirms checkCertTree duffingSpec shardBox08 shardTree08 evaluates to true.",
+    "key_tactic_idioms": [
+      "decide"
+    ],
+    "anti_goodhart_lesson": "Verify that both children of every splitX and splitV node share.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Synthesize tighter quadratic-plus-neural hybrid Lyapunov weights to reduce required split depth near."
+}

@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.QFT.ScaleToConformal4D",
+  "fingerprints": {
+    "decl_sig_sha256": "660595c25929b985a3e1dd063fb97eeb82d772ad103db917038511e526e28203",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "dd125ea362f984d0677b75d3fba1086d6236816f3060a9f427f1c2205fb362ad"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves in the pure kernel Polchinski's 4D classical/jet virial stress-tensor improvement criteria.",
+    "formal_envelope": "Formalizes 4D Minkowski stress-tensor jets, dilatation and special-conformal divergences, Polchinski.",
+    "proof_engine": "Evaluates coordinate-shift directional derivatives via HasDerivAt and discharges."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel module verified by AssertPureKernel (zero custom axioms, zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "Mathlib4",
+      "Polchinski1988"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Mathlib4",
+        "ref": "HasDerivAt single-variable directional calculus and fin",
+        "role": "Provides the real analysis and matrix commutator kernel primitives used across all."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Polchinski1988",
+        "ref": "Section 2, dilatation vs special conformal currents, vi",
+        "role": "Direct source of the dilatation-trace identity and double-divergence virial improvement equations formalized."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Encodes stress-tensor derivatives as pointwise algebraic PolchinskiVirialJet records and 6x6.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 provides general LieAlgebra and.",
+      "physlib_physlean": "HepLean formalizes 4D Lorentz/Poincare group.",
+      "coq_rocq": "No 4D Polchinski virial stress-tensor.",
+      "isabelle_afp": "No conformal field theory virial-current.",
+      "other_lean": "First pure-kernel Lean 4 formalization."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Classical smooth 4D Minkowski field theories with local.",
+      "where_idealization_breaks": [
+        "In quantum field theories, regulator breakings generate."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "When a conserved stress tensor has a double-divergence trace, local Polchinski improvement Formalized.",
+    "paper_vs_kernel_trap": "Whether unitary Poincare- and scale-invariant 4D quantum field theories are automatically conformal remains Formalized.",
+    "key_equation_ascii": "d_mu(x_nu T^{mu nu}) = T^mu_mu; T_imp^{mu nu} = T^{mu nu} + Delta T^{mu nu} => (T_imp",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "headline-scope-ledger",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Directional differentiability and double-divergence exa",
+      "formal_binder": "(hT : ∀ ν : Fin 4, HasDerivAt (fun s : ℝ => T (coordShi",
+      "what_breaks_if_dropped": "Dropping hT breaks the coordShift derivative-to-jet link; dropping virial_trace.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.2,
+    "information_weight": 0.15,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.QFT.ScaleToConformal4D.scale_to_conformal_4d_and_so42_lie_algebra",
+    "informal_claim": "Polchinski double-divergence jet improvement yields 4D conformal conservation and 6x6.",
+    "key_tactic_idioms": [
+      "coordinate-shift directi",
+      "explicit 6D ambient pseu"
+    ],
+    "anti_goodhart_lesson": "Proving classical Polchinski stress-tensor improvement from an assumed.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize the 2D Zamolodchikov-Polchinski c-theorem positivity argument (unitarity."
+}

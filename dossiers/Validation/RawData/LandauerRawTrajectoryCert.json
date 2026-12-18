@@ -1,0 +1,130 @@
+{
+  "module": "PhysProof.Validation.RawData.LandauerRawTrajectoryCert",
+  "fingerprints": {
+    "decl_sig_sha256": "c472e6c9dd3790134a4b65ff2b83bf9204829874368b5686f788f64551ba5e0f",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Certifies pure-CIC_0 rational ln(2) bracketing (693147/10^6 < ln 2 < 693148/10^6).",
+    "formal_envelope": "Operates strictly in ZeroAxiomKit pure Init arithmetic over LandauerTrajectory records.",
+    "proof_engine": "Uses 8-term odd-harmonic ln(2) series rational bounds, reflective."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero-axiom pure-CIC_0 E4 retrospective canonical certificate (assert_zero_axioms on all 5."
+  },
+  "literature": {
+    "bib_keys": [
+      "Landauer1961",
+      "Berut2012"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Landauer1961",
+        "ref": "IBM J. Res. Dev. 5(3), 183-191",
+        "role": "k_B T ln 2 irreversible bit-erasure dissipation floor"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Berut2012",
+        "ref": "Nature 483, 187-189 & Jun et al. PRL 113, 190601 (2014)",
+        "role": "Colloidal-particle asymptotic and finite-time erasure work summary statistics"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Verifies exact integer-scaled summary means and uncertainties (10^6 units.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Independent of Mathlib4; proved entirely.",
+      "physlib_physlean": "PhysLean contains no zero-axiom experimental.",
+      "coq_rocq": "Comparable in spirit to reflective.",
+      "isabelle_afp": "No analogous zero-axiom colloidal Landauer.",
+      "other_lean": "Pairs with Wasm nanoda_lib independent."
+    }
+  },
+  "empirical": {
+    "tier": "E4",
+    "modality": "direct_experiment",
+    "observable": "Empirical observable linked to LandauerRawTrajectoryCert.",
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Holds across all models satisfying the explicit Lean.",
+      "where_idealization_breaks": [
+        "Fails outside the formalized domain and regularity."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Erasing one bit of memory in an optical-tweezer double-well dissipates at least.",
+    "paper_vs_kernel_trap": "Standard Real.log 2 pulls in classical analysis axioms; an 8-term rational series.",
+    "key_equation_ascii": "693147 / 10^6 < ln(2) < 693148 / 10^6 <= wMean1e6 / 10^6",
+    "glossary_anchors": [
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Thermodynamic Landauer floor on asymptotic mean erasure",
+      "formal_binder": "(h : checkLandauerTrajectory t = true)",
+      "what_breaks_if_dropped": "A sub-Landauer asymptotic mean wMean1e6 = 520000 +/- 30000.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.42,
+    "computation_weight": 0.3,
+    "information_weight": 0.28,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "dimensionless / rational SI observable",
+    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024 rational constants",
+    "characteristic_lab_scale": "Published laboratory regime",
+    "breakdown_scale": "Outside certified PriorRegime domain",
+    "falsification_protocol": {
+      "observable_inequality": "|y_obs - y_th| <= k * sigma",
+      "apparatus_class": "Peer-reviewed experimental setup",
+      "refuting_outcome": "Measured band disjoint from theoretical interval",
+      "executable_check_ref": null
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "landauerEmpiricalTierCode",
+    "informal_claim": "Certifies pure-CIC_0 rational ln(2) bracketing (693147/10^6 < ln 2 <.",
+    "key_tactic_idioms": [
+      "cases",
+      "rw",
+      "have",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "State every physical domain hypothesis explicitly; never weaken.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend LandauerRawTrajectoryCert bridges toward downstream empirical and TauCeti."
+}

@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Foundations.Computability.CounterUniversality.CounterMachine",
+  "fingerprints": {
+    "decl_sig_sha256": "ae278a0cae202f802b3e4563d8ef2adda8d2bc8f7b5e751977a104c14ddd0205",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/NumberTheory/SingleFold/CounterMachine.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Defines deterministic Minsky-style counter machines over arbitrary state and register index types with increment, zero-test-and-decrement.",
+    "formal_envelope": "Natural-number registers over arbitrary state types Q and decidable-equality register index types J.",
+    "proof_engine": "Induction on step count combined with simp, by_cases, and omega arithmetic."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 port importing Mathlib.Data.Nat.SuccPred and Mathlib.Tactic; zero local PhysProof imports, zero sorrys, pure discrete."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bausch2020SpectralGap1D",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bausch2020SpectralGap1D",
+        "ref": "Sec. II",
+        "role": "Counter-machine universality in Hamiltonian undecidability reductions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CounterUniversality.CounterMachine",
+        "role": "Apache-2.0 Lean 4 counter-machine transition semantics"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Arbitrary state type Q and DecidableEq register index type J (Type 0) with exact.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Computability.TM2",
+      "physlib_physlean": "none",
+      "coq_rocq": "Undecidability Minsky machines",
+      "isabelle_afp": "Minsky_Machines",
+      "other_lean": "TauCeti CounterUniversality"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Unbounded natural-number registers under deterministic discrete steps.",
+      "where_idealization_breaks": [
+        "Finite physical memory capacity"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models an idealized discrete register machine that increments natural-number counters or branches on zero before decrementing.",
+    "paper_vs_kernel_trap": "Paper expositions treat halting as stopping execution, whereas the total kernel transition function keeps stepping.",
+    "key_equation_ascii": "value(run M d t, j) <= d(j) + t",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "omega",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "First-arrival halting witnesses",
+      "formal_binder": "(hT : HaltsAt M d T) (hU : HaltsAt M d U)",
+      "what_breaks_if_dropped": "Dropping hT in haltsAt_unique leaves T unconstrained in T = U; dropping.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.CounterUniversality.Counter.haltsAt_unique",
+      "witness_module": "PhysProof.Foundations.Computability.CounterUniversality.CounterMachine"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.9,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.CounterUniversality.Counter.haltsAt_unique",
+    "informal_claim": "A deterministic counter machine on fixed initial register data has at most one first.",
+    "key_tactic_idioms": [
+      "simp",
+      "omega",
+      "by_cases"
+    ],
+    "anti_goodhart_lesson": "Distinguish first-hit halting from reachability of an absorbing halt state in total.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect finite counter-machine halting reductions to 1D spin-chain spectral-gap undecidability tiles."
+}

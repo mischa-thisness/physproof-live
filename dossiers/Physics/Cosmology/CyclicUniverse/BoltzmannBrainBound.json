@@ -1,0 +1,116 @@
+{
+  "module": "PhysProof.Physics.Cosmology.CyclicUniverse.BoltzmannBrainBound",
+  "fingerprints": {
+    "decl_sig_sha256": "8c8814a8e79a6927ab75be49e03a8d6d2291f7e4a25f3183a4cc9a5e1d5f9c72",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "c3eb1f866fab5047045333bea4149a75fb31ca667b96286ce22981d1e1d76ccb"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Establishes the toy-model capstone of the Carroll-Diachenko-Dulani.",
+    "formal_envelope": "Proves bb_window_nonempty (10^10 < exp(10^66)), pairs psi.",
+    "proof_engine": "Pure-kernel proof combining imported periodicity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "toy_model",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": true,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel formalization (0 sorrys, 0 custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wheeler1990"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wheeler1990",
+        "ref": "Sec. 2 (Finite-state q",
+        "role": "Conceptual backdrop linking finite cosmological state."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Wheeler1990",
+        "ref": "Sec. IV (Boltzmann-Brain-avoidance cycle-period window ",
+        "role": "Direct source for the [10^10, exp(10^66)] cycle-period window and joint wavefunction/entropy periodicity."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Encodes the 10^10 lower bound and exp(10^66) de Sitter.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "Uses Mathlib Real.exp inequalities; cosmological.",
+      "physlib_physlean": "Not present in PhysLean.",
+      "coq_rocq": "No formalization of quantum cyclic.",
+      "isabelle_afp": "No cyclic quantum cosmology formalization.",
+      "other_lean": "First Lean 4 formalization of."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional unitary quantum cosmology models.",
+      "where_idealization_breaks": [
+        "Assumes a finite-dimensional universal Hilbert."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A periodic quantum universe avoids Boltzmann-Brain domination when its recurrence period Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Scoped as toy_model in HeadlineScopeLedger: the kernel proves finite-dimensional recurrence Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "10^10 <= T_cycle = 2*pi/omega <= exp(10^66),   S_",
+    "glossary_anchors": [
+      "headline-scope-ledger"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Commensurability of the universal energy spectrum",
+      "formal_binder": "(hcomm : Commensurable E ω)",
+      "what_breaks_if_dropped": "Dropping hcomm : Commensurable E omega breaks exact.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.1,
+    "information_weight": 0.4,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CyclicUniverse.quantum_cyclic_universe_periodic_and_BB_safe",
+    "informal_claim": "Under commensurable energy eigenvalues with fundamental.",
+    "key_tactic_idioms": [
+      "Real.add_one_lt_ex",
+      "norm_num and linar"
+    ],
+    "anti_goodhart_lesson": "Respect the toy_model scope classification.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize a time-averaged observer-to-fluctuation."
+}

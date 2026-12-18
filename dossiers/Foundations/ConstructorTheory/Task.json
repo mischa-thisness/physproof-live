@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.ConstructorTheory.Task",
+  "fingerprints": {
+    "decl_sig_sha256": "a26be70c1556e85bbe2225cac1f0585f7815703c683af4c84c9a9befbc941241",
+    "axiom_closure_sha256": "417bf07dc0004673482378d383142fb849d1daaf4eb053a1969eef066c03ffac",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines an elementary set-pair Task S scaffold for constructor-theoretic input/output attributes, using an opaque.",
+    "formal_envelope": "Set-pair Task S representation over an arbitrary type S with endpoint-only Task.compose.",
+    "proof_engine": "Proves composition associativity, endpoint identity laws, and negation duality between."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ConstructorTheory.possible_iff_not_impossible"
+    ],
+    "audit_notes": "Zero sorrys, but declares opaque ConstructorRetainsAbility, custom axiom ConstructorRetainsAbility.placeholder, and @[nolint vacuousDecl]."
+  },
+  "literature": {
+    "bib_keys": [
+      "DeutschMarletto2015Info",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "DeutschMarletto2015Info",
+        "ref": "Sec. 2",
+        "role": "Conceptual definition of attributes, tasks, and constructors"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.ConstructorTheory.Task",
+        "role": "Set-pair task scaffold prior to monoidal process-theory enrichment"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Substitutes an unconditional custom axiom ConstructorRetainsAbility.placeholder for Deutsch-Marletto cyclic catalyst-state preservation.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Elementary Set pairs; superseded by.",
+      "physlib_physlean": "No constructor-theory modules.",
+      "coq_rocq": "Relational category libraries enforce composition.",
+      "isabelle_afp": "No direct analogue.",
+      "other_lean": "Superseded for rigorous catalyst reasoning."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Elementary set-pair input/output algebra where possibility reduces to set-map existence.",
+      "where_idealization_breaks": [
+        "ConstructorRetainsAbility.placeholder ignores physical catalyst degradation and finite-memory saturation."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models a candidate physical task minimally as a pair of allowed input and target.",
+    "paper_vs_kernel_trap": "Because ConstructorRetainsAbility.placeholder axiomatically grants cycle retention to every function S -> S, Task.IsPossible degenerates.",
+    "key_equation_ascii": "task.IsPossible <-> not task.IsImpossible",
+    "glossary_anchors": [
+      "constructor-theory",
+      "custom-axiom",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Placeholder constructor-retention axiom",
+      "formal_binder": "ConstructorRetainsAbility.placeholder : ConstructorReta",
+      "what_breaks_if_dropped": "ConstructorRetainsAbility.placeholder is a module-level custom axiom rather than a binder.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.3,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "possible_iff_not_impossible",
+    "informal_claim": "For every set-based Task over a substrate type S, task.IsPossible holds if.",
+    "key_tactic_idioms": [
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Always inspect opaque predicates and #print axioms: an unconditional placeholder.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Replace opaque ConstructorRetainsAbility and its placeholder axiom with explicit coupled."
+}

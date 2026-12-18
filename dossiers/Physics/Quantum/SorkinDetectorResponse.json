@@ -1,0 +1,138 @@
+{
+  "module": "PhysProof.Physics.Quantum.SorkinDetectorResponse",
+  "fingerprints": {
+    "decl_sig_sha256": "131a5f8684c69e1e671649d8a54aed75d064fb1ff58ff0230dc2843fcf57b668",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "208ed43b4e483ee8de05b6fbc8fd1e661008cbd2b134b9e36fbdb8ea65a6783f"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes an eight-reading three-path detector contrast model.",
+    "formal_envelope": "Proves ideal three-amplitude residual vanishing, affine gain.",
+    "proof_engine": "Eight-slit inclusion-exclusion polynomial."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Quantum.SorkinDetectorResponse.omitted_background_counterexample"
+    ],
+    "audit_notes": "Pure-kernel algebra certified via AssertPureKernel."
+  },
+  "literature": {
+    "bib_keys": [
+      "Masanes2011DerivationQM",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Masanes2011DerivationQM",
+        "ref": "Sec. 2, second-order i",
+        "role": "Operational role of vanishing third-order interference."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "SorkinDetectorResponse & SorkinThreeSlitTest",
+        "role": "Operational eight-reading affine invariance and nonlinear false-positive formalization"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces pre-normalized transition probabilities.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses real/complex rings; no Sorkin.",
+      "physlib_physlean": "Not covered in PhysLean.",
+      "coq_rocq": "No operational Sorkin calibration model.",
+      "isabelle_afp": "No three-slit detector nonlinearity bound.",
+      "other_lean": "Unique to PhysProof E3 Born-rule."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Normalized three-path Sorkin contrast kappa.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.SorkinThreeSlitTest",
+        "validation_theorem": "PhysProof.sorkin_three_affine_detector_matches_derived",
+        "theory_decl": "PhysProof.Quantum.SorkinDetectorResponse.Readings.pairScale",
+        "measurement_decl": "PhysProof.sorkin_kappa_kauten2017",
+        "citation_key": "doi:10.1088/1367-2630/aa5d98"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Linear single-photon or photodiode flux regime.",
+      "where_idealization_breaks": [
+        "APD dead-time saturation induces quadratic."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Cycling three interferometer shutters through all eight open-closed combinations cancels.",
+    "paper_vs_kernel_trap": "Papers often omit the all-closed reading assuming zero dark counts Formalized and typechecked.",
+    "key_equation_ascii": "kappa(affine(r, g, d)) = (g * residual(r)) / (g *",
+    "glossary_anchors": [
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Affine detector linearity (r.affine g d vs",
+      "formal_binder": "(g d : ℝ)",
+      "what_breaks_if_dropped": "Replacing affine detector response with quadratic.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Quantum.SorkinDetectorResponse.quadratic_counterexample",
+      "witness_module": "PhysProof.Physics.Quantum.SorkinDetectorResponse"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.15,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless ratio of photon count rates",
+    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h =",
+    "characteristic_lab_scale": "810 nm photons at 10^3 to 10^6 s^-1, |kappa|",
+    "breakdown_scale": "APD dead-time nonlinearity above ~10^6 s^-1",
+    "falsification_protocol": {
+      "observable_inequality": "|kappa_meas| <= 8 * eta / pairScale",
+      "apparatus_class": "Three-slit single-photon or stabilized laser",
+      "refuting_outcome": "Calibrated linear-regime |kappa_meas| > 8 *",
+      "executable_check_ref": "PhysProof.sorkin_three_affine_detector_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Quantum.SorkinDetectorResponse.Readings.kappa_affine",
+    "informal_claim": "For strictly positive detector gain and positive.",
+    "key_tactic_idioms": [
+      "rw",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "Defining residual with only seven shutter terms.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect near-field boundary-diffraction."
+}

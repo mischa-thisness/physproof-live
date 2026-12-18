@@ -1,0 +1,162 @@
+{
+  "module": "PhysProof.Physics.Quantum.CoulombDiracPolynomialWitness",
+  "fingerprints": {
+    "decl_sig_sha256": "deb2a4ee7189a9fa3b9cf5c8920773b511a2fcd6912c8a7d18552308a4fee537",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "5260d65fad253e4f211803aebe6c73fd7dd755af2c3daeb91d2ee68d0cc8d679"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "This module constructs explicit nonzero Dirac-Coulomb radial.",
+    "formal_envelope": "The proofs construct algebraic radial polynomial witnesses.",
+    "proof_engine": "Explicit Laguerre polynomial construction."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel verified (0 sorry, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "GlimmJaffe1987",
+      "PhysProof2026",
+      "CODATA2022"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "Atomic bound-state eig",
+        "role": "Constructive quantum bound-state eigenfunction."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Physics.Quantum.CoulombDiracPolynomialWitness",
+        "role": "Direct Lean 4 R[X] Laguerre radial witnesses for hydrogen 1S, 2S, 6P_1/2."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Instead of general Laguerre recursion or L2 spinors.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides Polynomial R[X] and derivatives.",
+      "physlib_physlean": "No constructive hydrogen 1S/2S/6P Dirac.",
+      "coq_rocq": "No Dirac-Coulomb radial polynomial eigenstate.",
+      "isabelle_afp": "No relativistic hydrogen radial spinor.",
+      "other_lean": "Certifies non-vacuity of CoulombDiracQuantization for."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Hydrogen 1S-2S two-photon and 2S-6P.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.HydrogenRecoilTest",
+        "validation_theorem": "PhysProof.hrecoil_w6_radial_exclusion_and_fittability_matches_derived",
+        "theory_decl": "PhysProof.CoulombDirac.hydrogen6PHalfLevel",
+        "measurement_decl": "PhysProof.hydrogen_1s_2s",
+        "citation_key": "doi:10.1103/physrevlett.110.230801"
+      },
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.HydrogenRecoilTest",
+        "validation_theorem": "PhysProof.hrecoil_w6_radial_exclusion_and_fittability_matches_derived",
+        "theory_decl": "PhysProof.CoulombDirac.hydrogen6PHalfLevel",
+        "measurement_decl": "PhysProof.hydrogen_2s_6p_2026",
+        "citation_key": "doi:10.1038/s41586-026-10124-3"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "Hydrogen 1S-2S transition (Matveev 2013)",
+        "bib_key": "CODATA2022",
+        "citation_key": "doi:10.1103/physrevlett.110.230801",
+        "year": 2013,
+        "method_apparatus": "Matveev et al., Phys. Rev. Lett. 110, 230801 (2013)",
+        "measured_value": "2466061413187018",
+        "error_budget": {
+          "stat_1sigma": "combined_only (11)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Single-electron bound states in a subcritical.",
+      "where_idealization_breaks": [
+        "Finite proton mass recoil, QED radiative Lamb."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Separating the relativistic Dirac equation in a Coulomb potential yields two coupled Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Conditional quantization theorems stating every polynomial solution has energy E_n hold Formalized and typechecked directly inside the Lean 4 kernel without.",
+    "key_equation_ascii": "deg(p) = N, p(0) != 0, kappa^2 > a^2 => exists Re",
+    "glossary_anchors": [
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Subcritical Coulomb coupling",
+      "formal_binder": "(hak : a ^ 2 < kappa ^ 2)",
+      "what_breaks_if_dropped": "When a^2 >= kappa^2, Real.sqrt (kappa^2 - a^2) ceases.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.2,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "s^-1 (Hz optical transition frequency",
+    "codata_or_pdg_anchor": "CODATA 2022 alpha, R_inf; Matveev 2013 H",
+    "characteristic_lab_scale": "Atomic hydrogen 1S-2S (243 nm two-photon",
+    "breakdown_scale": "MHz-to-kHz precision floor where nuclear",
+    "falsification_protocol": {
+      "observable_inequality": "|nu_2S6P / nu_1S2S - R_Dirac(alpha)| <=",
+      "apparatus_class": "Cryogenic atomic hydrogen beam",
+      "refuting_outcome": "High-precision 2S-6P vs 1S-2S ratio excluding",
+      "executable_check_ref": "PhysProof.hrecoil_w6_radial_exclusion_and_fittability_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CoulombDirac.hydrogen_four_levels_exist",
+    "informal_claim": "For every subcritical coupling 0 < a < 1, explicit.",
+    "key_tactic_idioms": [
+      "have",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Never rely solely on conditional quantization.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize finiteLaguerre from."
+}

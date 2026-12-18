@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Analysis.SpectralTheory.BoundedBorelIntegration",
+  "fingerprints": {
+    "decl_sig_sha256": "41e6be5ad0beeb5fa8bb8e02d4352b6552ac2ff478a51175e7d851893cb1c3f9",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs operator integration of bounded uniformly continuous complex symbols against a real Borel projection-valued.",
+    "formal_envelope": "Integrates bounded uniformly continuous functions from R to C into continuous linear.",
+    "proof_engine": "Takes operator-norm Cauchy limits of dyadic half-open interval step approximations."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero sorrys and zero custom axioms; pure Hilbert-space proof restricting Borel-PVM operator."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Schmudgen2012"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. I, Ch. VII",
+        "role": "Projection-valued measure integration of bounded Borel functions."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Schmudgen2012",
+        "ref": "Ch. 4, Thm. 4.11",
+        "role": "Bounded Borel operator integration via orthogonal projection partitions and scalar measures."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces arbitrary bounded Borel symbols in Schmudgen with bounded uniformly continuous functions.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Supplies Borel PVM operator integration.",
+      "physlib_physlean": "Not present in PhysLean.",
+      "coq_rocq": "Coq libraries lack dyadic step-integrated.",
+      "isabelle_afp": "AFP lacks dyadic PVM Cauchy-limit.",
+      "other_lean": "Core integration pipe powering PhysProof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Complex Hilbert spaces with a one-dimensional Borel PVM and bounded.",
+      "where_idealization_breaks": [
+        "Unbounded observables such as position or Hamiltonian identity symbols."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Partitioning the real spectral axis into finer dyadic intervals approximates any bounded uniformly continuous.",
+    "paper_vs_kernel_trap": "Dyadic left-endpoint step sums require uniform continuity on compact windows plus strong projection convergence.",
+    "key_equation_ascii": "integralBoundedB(E, f) = lim_{n->infty} sum_k f(t_{n,k}) E([t_{n,k}, t_{n,k+1})),  ||",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4",
+      "noncomputable"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Uniform bound on integrand",
+      "formal_binder": "(hf : ∀ t, ‖f t‖ ≤ C)",
+      "what_breaks_if_dropped": "Without a global uniform bound C, dyadic step operators lose uniform.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.35,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.BorelPVM.norm_integralBoundedB_le",
+    "informal_claim": "The Borel-PVM operator integral of a uniformly continuous function bounded by C.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Constructing operators via explicit dyadic Cauchy sequences rather than axiomatized.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Reuse dyadic Borel PVM integration to streamline joint multivariable Stieltjes."
+}

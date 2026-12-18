@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.NormedBaseTransport",
+  "fingerprints": {
+    "decl_sig_sha256": "6ff194427f73602cc8f664f14ecd155910fedf1e3a07d7ba954b5104da8ea7ff",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure mathematical formalization of unitary parallel-transport ODE existence and uniqueness on open domains.",
+    "formal_envelope": "Generalizes planar transport to OpenBaseConnection over real normed bases with skew-adjoint forms.",
+    "proof_engine": "Compactness of closed intervals bounds connection coefficients, discharging Picard-Lindelof existence."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.UnitaryBundleLift.NormedBaseExample.coefficients_noncommute",
+      "PhysProof.UnitaryBundleLift.OpenBaseConnection.not_horizontal_of_ne"
+    ],
+    "audit_notes": "Pure-kernel CC0-1.0 mathematical formalization (0 sorry, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "Nakahara2003"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Ch. II, Prop. 3.1",
+        "role": "Existence and uniqueness of horizontal lifts along curves in principal bundles"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Nakahara2003",
+        "ref": "Sec. 9.4.2 & 10.1",
+        "role": "Path-ordered parallel-transport differential equation dg/dt = -A(gamma'(t)) g(t)"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces two-dimensional planar domains with open subsets of arbitrary real normed spaces.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Applies Mathlib ODE/calculus infrastructure to.",
+      "physlib_physlean": "Provides analytic ODE solution existence.",
+      "coq_rocq": "No dimension-independent Banach star-algebra unitary.",
+      "isabelle_afp": "ODE library covers Banach spaces.",
+      "other_lean": "Upgrades PhysProof planar transport to."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "C1 paths inside open domains of real normed spaces.",
+      "where_idealization_breaks": [
+        "Rough Brownian paths in stochastic Yang-Mills requiring Stratonovich/rough-path integration"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Traversing a C1 curve inside an open normed-space domain continuously rotates an algebra state.",
+    "paper_vs_kernel_trap": "Paper proofs write formal path-ordered exponentials, whereas Lean bounds pulled-back generators via compact-interval containment before.",
+    "key_equation_ascii": "dg/dt = -P.form(gamma(t))(gamma'(t)) * g(t), g(a) = z in unitary(A) => g(t) in unitar",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Banach completeness of fiber algebra",
+      "formal_binder": "[CompleteSpace 𝔸]",
+      "what_breaks_if_dropped": "Without CompleteSpace on the fiber algebra, Picard-Lindelof iterates need not converge.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.35,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.UnitaryBundleLift.OpenBaseConnection.exists_horizontal",
+    "informal_claim": "In a complete normed star-algebra, every C1 path inside an open normed-base.",
+    "key_tactic_idioms": [
+      "simp",
+      "obtain",
+      "exact",
+      "have"
+    ],
+    "anti_goodhart_lesson": "NormedBaseExample proves all four base directions carry noncommuting nonzero coefficients.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect 4D NormedBaseTransport holonomy around infinitesimal plaquettes to the non-Abelian."
+}

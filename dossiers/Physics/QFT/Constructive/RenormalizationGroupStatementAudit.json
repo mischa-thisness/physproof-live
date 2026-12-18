@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.RenormalizationGroupStatementAudit",
+  "fingerprints": {
+    "decl_sig_sha256": "04539d05bd0d09b0aa528485ed6c9a1063c5366d9b2604d5bdeee80a636e06b2",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves two anti-Goodhart witnesses showing unconstrained RGStep conclusions in uv_stability and rate-bounded.",
+    "formal_envelope": "Constructs geometric halvingSteps rejecting CouplingRecursion and synthetic oneLoopSteps satisfying both.",
+    "proof_engine": "Explicit witness construction, exponential-vs-linear growth contradiction, and pure-kernel."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Constructive.RenormalizationGroupStatementAudit.no_couplingRecursion_of_halving"
+    ],
+    "audit_notes": "All six specification-audit theorems pass AssertPureKernel and AssertNoSorry with zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Balaban1984",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Balaban1984",
+        "ref": "Commun. Math. Phys. 95 (1984) 17-40",
+        "role": "Origin of the block-spin lattice gauge UV-stability target being audited against trivialization."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "RenormalizationGroup.lean uv_stability audit note, two-",
+        "role": "Direct specification of the geometric-halving and synthetic 1-loop gaming witnesses executed here."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Drops BalabanStructuralPackage completely to prove that existential RGStep 4 stability.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses elementary Mathlib real powers.",
+      "physlib_physlean": "No comparable in-kernel specification-gaming witness.",
+      "coq_rocq": "No formal anti-Goodhart statement-gaming witnesses.",
+      "isabelle_afp": "No RG specification-gaming audit modules.",
+      "other_lean": "Signature PhysProof anti-Goodhart pattern executing."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Metatheoretic specification audit of abstract RGStep 4.",
+      "where_idealization_breaks": [
+        "Does not analyze true Wilson-Gibbs block-spin pushforward."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Existential renormalization-group theorems that leave block-spin effective couplings unlinked to lattice functional Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Exposes that even adding linear inverse-square rate bounds and CouplingRecursion still permits synthetic Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "(g / 2^k)^(-2) = 4^k / g^2 > g^(-2) + k*M (kills CouplingRecursion),  ((g^(-2) + k*b)",
+    "glossary_anchors": [
+      "blind-lean-audit",
+      "gate0-anti-goodhart",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive initial coupling in no_couplingRecursion_of_ha",
+      "formal_binder": "(hg : 0 < g)",
+      "what_breaks_if_dropped": "At nonpositive g, strict halving decrease g/2^(k+1) < g/2^k.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.5,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "uv_stability_conclusion_is_gameable",
+    "informal_claim": "Because BlockSpinTransformation leaves effectiveCoupling unconstrained, the existential RGStep 4 conclusion.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "positivity"
+    ],
+    "anti_goodhart_lesson": "Directly demonstrates RLVR reward-hacking on existential physics statements.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Strengthen RGStep so coupling_out is uniquely determined."
+}

@@ -2511,7 +2511,8 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   // 1. Compiled chronicle.json & history.json schema + invariants
   assert.equal(chronicleDoc.schema, 'ppl-chronicle-v1');
   assert.ok(Array.isArray(chronicleDoc.milestones) && chronicleDoc.milestones.length >= 6, 'chronicle.json must have >= 6 milestones');
-  assert.equal(chronicleDoc.milestones[0].id, 'bare-metal-flight-qtest-bbc-112-wasm', 'Latest milestone must be bare-metal-flight-qtest-bbc-112-wasm');
+  assert.equal(chronicleDoc.milestones[0].id, 'gut-pci-w5-simplex-tours', 'Latest milestone must be gut-pci-w5-simplex-tours');
+  assert.ok(chronicleDoc.milestones.some((m) => m.id === 'bare-metal-flight-qtest-bbc-112-wasm'), 'bare-metal-flight-qtest-bbc-112-wasm must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'zero-native-decide-102-wasm'), 'zero-native-decide-102-wasm must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'all4-unification-wasm-hardening'), 'all4-unification-wasm-hardening must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'openai-math-41-unification'), 'openai-math-41-unification must remain in chronicle milestones');
@@ -3309,7 +3310,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.78');
+  assert.equal(initJson.result.serverInfo.version, '0.18.79');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3342,7 +3343,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.78');
+    assert.equal(doc.version, '0.18.79');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -6028,7 +6029,7 @@ test('v0.18.56 significant-session live-feed DISPATCH destination links (#journa
   const milestonesDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'chronicle', 'milestones.json'), 'utf8'));
   const topMs = milestonesDoc.milestones[0];
 
-  assert.equal(topMs.id, 'bare-metal-flight-qtest-bbc-112-wasm');
+  assert.equal(topMs.id, 'gut-pci-w5-simplex-tours');
   assert.equal(topMs.adversarial_audit_catches.length, 4);
   assert.ok(Array.isArray(topMs.links) && topMs.links.length >= 5);
   const znd102Ms = milestonesDoc.milestones.find((m) => m.id === 'zero-native-decide-102-wasm');

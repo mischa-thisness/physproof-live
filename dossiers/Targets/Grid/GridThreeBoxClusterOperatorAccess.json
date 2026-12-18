@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Targets.Grid.GridThreeBoxClusterOperatorAccess",
+  "fingerprints": {
+    "decl_sig_sha256": "8dac0700b17d995379170ba57d44268548fe496f3115dea8674b7df5cf95a870",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Characterizes which 2x2 code-space matrices are realized on the fixed 9-qubit 3x3 three-box coherent.",
+    "formal_envelope": "Proves 2x2 compression constraints for arbitrary 9-qubit operators satisfying SupportedOn T.",
+    "proof_engine": "Coefficient-matrix trace duality combined with explicit local X and Z."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 9-qubit 3x3 finite-grid proof (perm_sorry=False, 0 custom axioms, E0 finite."
+  },
+  "literature": {
+    "bib_keys": [
+      "Almheiri2015QEC",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Almheiri2015QEC",
+        "ref": "Sec. 3-4",
+        "role": "Operator-algebraic subregion reconstruction and complementary code privacy"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Targets.Grid.GridThreeBoxClusterOperatorAccess",
+        "role": "Direct Lean 4 classification of 2x2 regional code compressions on the 3x3."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Specializes subregion operator reconstruction to a fixed 9-qubit 3x3 coherent cluster code.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses 2x2 Matrix trace algebra.",
+      "physlib_physlean": "No holographic/subregion operator-algebra QEC formalization",
+      "coq_rocq": "None for regional code-space operator.",
+      "isabelle_afp": "None for subregion operator reconstruction.",
+      "other_lean": "Complete 3-tier regional logical operator."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact 2x2 code-subspace projection of arbitrary 512x512 operators supported.",
+      "where_idealization_breaks": [
+        "Approximate subregion reconstruction under small operator tails"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Restricting 9-qubit operators to a spatial subregion A partitions access to the two-dimensional coherent.",
+    "paper_vs_kernel_trap": "Subregion QEC papers invoke abstract von Neumann algebra bicommutants, whereas the kernel pairs coefficient-matrix trace.",
+    "key_equation_ascii": "Compression_code(T_A) in {c I_2 (private), diag(a,d) (Z-only), M_2(C) (full X+Z)}",
+    "glossary_anchors": [
+      "lean4",
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Spatial support restriction of operator T to region A",
+      "formal_binder": "(hT : SupportedOn T A)",
+      "what_breaks_if_dropped": "Without SupportedOn T A, unconstrained 512x512 operators on the 9-qubit Hilbert.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.35,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "threeBoxCluster_supported_code_action_iff",
+    "informal_claim": "An operator T supported on subregion A of the 9-qubit 3x3 grid.",
+    "key_tactic_idioms": [
+      "rw inner_liftLocal_eq_tr",
+      "obtain and simp synthesi"
+    ],
+    "anti_goodhart_lesson": "Prove both directions of threeBoxCluster_supported_code_action_iff: upper constraints on arbitrary supported.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive regional Knill-Laflamme error-correction conditions from scalar compression on private."
+}

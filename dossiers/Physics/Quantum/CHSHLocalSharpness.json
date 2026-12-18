@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.Quantum.CHSHLocalSharpness",
+  "fingerprints": {
+    "decl_sig_sha256": "72acd019f7994f8813365bc4ec44516e97190f280fd31fe74a7ddda99855d58e",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that local hidden-variable CHSH correlations span the closed interval [-2, 2].",
+    "formal_envelope": "Measure-theoretic LocalHiddenVariableModel instances with Bernoulli coinMeasure interpolations and dichotomic +/-1.",
+    "proof_engine": "Constructive Bool probability-measure witnesses, sSup/sInf lattice proofs."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Quantum.CHSHLocalSharpness.chsh_lhv_sharp",
+      "PhysProof.Quantum.CHSHLocalSharpness.not_forall_chshValue_lt_two"
+    ],
+    "audit_notes": "Pure-kernel verified via AssertPureKernel with zero sorry and zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Tsirelson1980",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Tsirelson1980",
+        "ref": "Sec. 1",
+        "role": "Sharp classical CHSH facet ceiling 2 versus quantum 2*sqrt(2)"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CHSHLocalSharpness.lean",
+        "role": "Exact [-2, 2] LHV range via coinModel measures and strict quantum gap"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Constructs explicit one-parameter Bool probability measures coinMeasure p so dichotomic.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "MeasureTheory and sSup/IsGreatest only; no.",
+      "physlib_physlean": "Absent in PhysLean",
+      "coq_rocq": "Discrete CHSH bounds exist; no.",
+      "isabelle_afp": "CHSH upper bound in AFP.",
+      "other_lean": "Completes BellTheorem, PauliCHSH, and SingletBorn."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure measure-theoretic theorem over factorizable [-1, 1]-valued response.",
+      "where_idealization_breaks": [
+        "Responses exceeding [-1, 1] break the ceiling."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Deterministic +/-1 local strategies only score +2 or -2 on the CHSH Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Universal CHSH bounds over LocalHiddenVariableModel would be vacuous if the structure were uninhabited Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "range(chshValue) = [-2, 2]; sSup(range(chshValue)) = 2 < 2*sqrt(2)",
+    "glossary_anchors": [
+      "hensen-bell",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unit-magnitude local response bounds",
+      "formal_binder": "(ha0 : a0 ^ 2 = 1) (ha1 : a1 ^ 2 = 1) (hb0 : b0 ^ 2 = 1",
+      "what_breaks_if_dropped": "Dropping unit-magnitude local response bounds allows the CHSH combination.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Quantum.CHSHLocalSharpness.chsh_pointwise_exceeds_two_without_bound",
+      "witness_module": "PhysProof.Physics.Quantum.CHSHLocalSharpness"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.2,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Quantum.CHSHLocalSharpness.chsh_lhv_sharp",
+    "informal_claim": "A real constant c bounds absolute CHSH correlations over all.",
+    "key_tactic_idioms": [
+      "norm_num",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Eliminates vacuous universal quantification over LocalHiddenVariableModel by constructing.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize Fine's theorem equating eight-fold CHSH facet bounds."
+}

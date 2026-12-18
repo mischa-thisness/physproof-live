@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiInfiniteRegion",
+  "fingerprints": {
+    "decl_sig_sha256": "7198b85929a9143b94cba17bfe393f132449517aabc9195177d09bbe137def8a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Unifies finite-volume and infinite-volume regional event distributions of the Minkowski Poisson process.",
+    "formal_envelope": "Covers arbitrary measurable Minkowski regions at any nonnegative density, including.",
+    "proof_engine": "Sends finite-ball Poisson lower-tail sums to zero along."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.PoissonMinkowskiInfiniteRegion.simultaneous_all_regions_false"
+    ],
+    "audit_notes": "Pure-kernel extended-Poisson marginal unification (scope=none, perm_sorry=false, zero custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. I.1",
+        "role": "Infinite-volume Minkowski tubes and unbounded causal wedges"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiInfinit",
+        "role": "Pure-kernel extendedPoissonMeasure marginal law and finite-versus-infinite volume dichotomy"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Unifies finite-rate Poisson marginals and infinite-volume Dirac-at-infinity laws into one.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Finite-rate Poisson distributions exist; no.",
+      "physlib_physlean": "None",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Arbitrary fixed Borel-measurable Minkowski regions of finite.",
+      "where_idealization_breaks": [
+        "Sample-dependent adaptive Borel sets chosen a posteriori."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "At positive sprinkling density, any fixed measurable Minkowski region captures infinitely many Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Heuristic arguments swap almost-sure and universal region quantifiers, whereas simultaneous_all_regions_false proves every sample Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "Law(extendedDistinctCount(A)) = extendedPoissonMeasure(rho * vol(A))",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "mathlib4",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Fixed deterministic region chosen outside almost-sure q",
+      "formal_binder": "(A : Set Spacetime) (hA : MeasurableSet A)",
+      "what_breaks_if_dropped": "Swapping quantifiers to demand one sample populate every uncountably.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.PoissonMinkowskiInfiniteRegion.simultaneous_all_regions_false",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiInfiniteRegion"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.25,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "region_count_classification",
+    "informal_claim": "At positive sprinkling density, a fixed measurable Minkowski region almost.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Proving simultaneous_all_regions_false prevents quantifier-order bugs by showing adaptive.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Characterize joint extended-Poisson product distributions across mixed families."
+}

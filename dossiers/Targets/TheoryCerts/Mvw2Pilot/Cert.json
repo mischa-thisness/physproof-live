@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Targets.TheoryCerts.Mvw2Pilot.Cert",
+  "fingerprints": {
+    "decl_sig_sha256": "a974cd152762b3c2559d9ca0545f6ed3807f5f750dd6767a198467b472d7b152",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Instantiates the zero-Mathlib TheoryCertContract on a single-generation null-BSM Standard Model scaled-integer table.",
+    "formal_envelope": "Proves by decide that checkContract evaluates to true on candidateSpec.",
+    "proof_engine": "Deterministic pure-kernel integer evaluation via decide and positivity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.TheoryCerts.Mvw2Pilot.mutantObsoleteWp20BsmShift_refuted_gt_3sigma_wp25"
+    ],
+    "audit_notes": "Init-only zero-Mathlib pure-kernel certificate verified via AssertPureKernel and ZeroAxiomKit."
+  },
+  "literature": {
+    "bib_keys": [
+      "PDG2024",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PDG2024",
+        "ref": "Electroweak model and neutrino-number reviews",
+        "role": "Anchors Standard Model fermion quantum numbers and precision electroweak constraints."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Targets.TheoryCerts.Mvw2Pilot.Cert",
+        "role": "Instantiates candidateSpec and three refuted mutants in verifiedBundle."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Encodes only one five-multiplet Standard Model fermion generation with zero.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Zero-Mathlib CIC_0 integer proof bundle.",
+      "physlib_physlean": "PhysLean verifies SM hypercharge cancellation.",
+      "coq_rocq": "No Standard Model plus BSM.",
+      "isabelle_afp": "No particle-physics anomaly and EFT.",
+      "other_lean": "Pairs SM anomaly verification with."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Zero-Mathlib integer verification of one-generation/SM Weyl charge cancellation.",
+      "where_idealization_breaks": [
+        "Treats WP25 muon g-2 and PDG2026 N_nu."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Validating a model-screening pipeline requires both a null baseline control (one anomaly-free Formalized and typechecked directly.",
+    "paper_vs_kernel_trap": "This certificate does not derive Standard Model loop predictions for muon g-2 Formalized and typechecked directly inside.",
+    "key_equation_ascii": "checkContract candidateSpec = true /\\ all (!checkContract) [anom, negPos, wp20Mutant]",
+    "glossary_anchors": [
+      "class-a-vs-c",
+      "gate0-anti-goodhart",
+      "decide"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Exact Standard Model Weyl fermion hypercharge cancellat",
+      "formal_binder": "candidateSpec.fermions (exact SM y6 hypercharges)",
+      "what_breaks_if_dropped": "Perturbing the right-handed charged-lepton singlet 6x-scaled hypercharge y6.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.TheoryCerts.Mvw2Pilot.mutantAnomalousHypercharge_rejected",
+      "witness_module": "PhysProof.Targets.TheoryCerts.Mvw2Pilot.Cert"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.5,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.TheoryCerts.Mvw2Pilot.cert_bundle_all_controls_pass",
+    "informal_claim": "In the packaged Mvw2Pilot VerifiedTheoryBundle, the single-generation null-BSM integer record.",
+    "key_tactic_idioms": [
+      "decide",
+      "positivity"
+    ],
+    "anti_goodhart_lesson": "Test model-building verifiers against historical experimental-shift mutants like.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend Mvw2Pilot from single-family/SM baseline records to full."
+}

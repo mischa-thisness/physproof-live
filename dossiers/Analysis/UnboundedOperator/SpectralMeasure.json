@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
+  "fingerprints": {
+    "decl_sig_sha256": "94f2c60fd59004b4d674e41fdacc563dc5ccc6df15a8c8d60b3cd0ca849b563f",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes orthogonal projections, Set R projection-valued measures, polarized scalar spectral measures.",
+    "formal_envelope": "Covers bounded idempotent symmetric projections on complete complex inner product.",
+    "proof_engine": "Pythagorean norm-square orthogonality sums, countable disjoint series convergence."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ProjectionValuedMeasure.norm_pvmBorelOp_apply_le_sharp",
+      "PhysProof.ProjectionValuedMeasure.norm_pvmBorelOp_le_sharp"
+    ],
+    "audit_notes": "Pure kernel with zero sorrys verified by AssertPureKernel, noting ProjectionValuedMeasure.proj."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Schmudgen2012"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. I-II, Ch. VII.2-VIII.3",
+        "role": "Projection-valued measures, Born-rule spectral measures, and functional calculus foundations."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Schmudgen2012",
+        "ref": "Ch. 4, Sec. 4.1-4.3",
+        "role": "Countable additivity of diagonal measures ||E(S)x||^2, polarization, and Borel PVM operator integrals."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Strengthens textbook Borel PVMs by indexing ProjectionValuedMeasure.proj over arbitrary subsets.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib provides Submodule.orthogonalProjection and bounded.",
+      "physlib_physlean": "Not formalized in PhysLean.",
+      "coq_rocq": "Partial PVM definitions appear in.",
+      "isabelle_afp": "AFP projection lattices do not.",
+      "other_lean": "Central 120-declaration measure-operator engine powering."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Projective sharp von Neumann quantum measurements on complete.",
+      "where_idealization_breaks": [
+        "Noisy or destructive laboratory detectors require positive-operator-valued."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In quantum measurement models, orthogonal projections represent sharp spectral filters whose squared Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Textbooks pass freely from projections to complex measures, whereas Lean requires Pythagorean norm Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "diagMass E x S = ||E(S) x||^2,  diagMass E x (Union_i S_i) = sum_i diagMass E x (S_i)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Pairwise disjointness of the countable family of spectr",
+      "formal_binder": "(hdisj : Pairwise (Disjoint on f))",
+      "what_breaks_if_dropped": "Without pairwise disjointness, projected vectors lose orthogonality, breaking Pythagorean.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.2,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "diagMass_tendsto_of_disjoint",
+    "informal_claim": "For any PVM E, vector x, and pairwise disjoint sequence.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Deriving countable additivity of scalar measures from strong.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend single-variable real-line PVM polarization infrastructure to commuting."
+}

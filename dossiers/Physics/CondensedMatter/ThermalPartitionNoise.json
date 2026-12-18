@@ -1,0 +1,137 @@
+{
+  "module": "PhysProof.Physics.CondensedMatter.ThermalPartitionNoise",
+  "fingerprints": {
+    "decl_sig_sha256": "1e3b62db27d4aa90fc911877d05c1bb30e31e076a973560626bf9c79f1ce8976",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "b9aaede88a990337f278089724c603008900c001073eb6e854fa853da7530e78"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes bidirectional transport on finite Boolean Bernoulli.",
+    "formal_envelope": "Finite Fintype products of Bool-triple Bernoulli ensembles.",
+    "proof_engine": "Finite product-measure factorization, three-point."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Eighteen core theorems are verified axiom-clean."
+  },
+  "literature": {
+    "bib_keys": [
+      "BratteliRobinson1987",
+      "PhysProof2026",
+      "CODATA2022"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BratteliRobinson1987",
+        "ref": "Vol. 1, fermionic occu",
+        "role": "Pauli-blocked reservoir occupation statistics baseline"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CondensedMatter.ThermalPartitionNoise",
+        "role": "Bidirectional thermal partition channel and biased estimator overshoot"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces fermionic operator algebras and continuous.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Constructs explicit Fintype independentProduct expectations.",
+      "physlib_physlean": "Not in PhysLean; addresses Landauer-Buttiker.",
+      "coq_rocq": "No Pauli-blocked bidirectional thermal partition.",
+      "isabelle_afp": "No equivalent mesoscopic thermal shot-noise.",
+      "other_lean": "Powers ThermalPartitionBridge against nu =."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Bidirectional thermal-plus-shot partition noise.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.CondensedMatter.ThermalPartitionBridge",
+        "validation_theorem": "PhysProof.thermal_counterfeit_stored_third_interval",
+        "theory_decl": "PhysProof.Physics.CondensedMatter.ThermalPartitionNoise.windowNoise",
+        "measurement_decl": "PhysProof.depicciotto_1997_fqhe_quasiparticle_charge_third",
+        "citation_key": "doi:10.1038/38241"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Independent Pauli-blocked channels with left/right.",
+      "where_idealization_breaks": [
+        "Energy-dependent transmission T(E) over broad."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "When both reservoirs have partial occupancy, gated bidirectional jumps produce thermal Formalized Formalized.",
+    "paper_vs_kernel_trap": "Applying a zero-temperature shot-noise Fano estimator to bidirectional warm-reservoir noise Formalized and typechecked directly.",
+    "key_equation_ascii": "mean = T*(f_L - f_R); Var = T*(f_L*(1-f_L) + f_R*",
+    "glossary_anchors": [
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Distinct channel indices in product factorization",
+      "formal_binder": "(hij : i ≠ j)",
+      "what_breaks_if_dropped": "When i = j, product_mean_pair fails because.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.1,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "A (mean transfer current); C^2 (window",
+    "codata_or_pdg_anchor": "CODATA 2022 e = 1.602176634e-19 C, k_B =",
+    "characteristic_lab_scale": "Cryogenic QPC at T ~ 15-80 mK, V_sd ~ 5-50",
+    "breakdown_scale": "Thermal equilibrium f_L = f_R where net DC",
+    "falsification_protocol": {
+      "observable_inequality": "Var(transfer) = T*(f_L*(1-f_L) + f_R*(1-f_R))",
+      "apparatus_class": "Cryogenic mesoscopic QPC noise thermometer",
+      "refuting_outcome": "Measured finite-temperature bidirectional",
+      "executable_check_ref": "PhysProof.thermal_counterfeit_stored_third_interval"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.CondensedMatter.ThermalPartitionNoise.Channel.variance_transfer",
+    "informal_claim": "For any three-Boolean Channel, transfer variance equals.",
+    "key_tactic_idioms": [
+      "norm_num",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Derives thermal and partition noise decomposition.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Integrate Channel.variance_transfer over."
+}

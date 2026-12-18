@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.GridEntropyRegionStability",
+  "fingerprints": {
+    "decl_sig_sha256": "0f83e5bdcae670c1d2d9bf3e50566c70664767aef476fc38822e68efd802c208",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Bounds conditional-entropy and mutual-information changes on a finite qudit grid when region A deforms.",
+    "formal_envelope": "For normalized grid states, bounds conditional and mutual information shifts.",
+    "proof_engine": "Combines Finset Boolean algebra with symmetric-difference region entropy bounds."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel (0 sorry, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "LiebRuskai1973",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LiebRuskai1973",
+        "ref": "Sec. II",
+        "role": "Quantum conditional entropy and mutual information bounds"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "GridEntropyRegionStability",
+        "role": "Conditional and mutual information stability under finite-grid region edits"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formulates conditional entropy S(A union B) - S(B) for arbitrary overlapping Finsets.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Boolean Finset algebra present; no.",
+      "physlib_physlean": "Absent",
+      "coq_rocq": "No lattice mutual-information region perturbation.",
+      "isabelle_afp": "Absent",
+      "other_lean": "Extends grid conditional entropy with."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite-grid perturbation bounds for conditional entropy and mutual information on normalized.",
+      "where_idealization_breaks": [
+        "Globally mixed states lacking pure-complement region distance bounds"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Deforming subregion A while holding reference region B fixed alters conditional entropy only through added.",
+    "paper_vs_kernel_trap": "Textbook notation often assumes A and B are disjoint when writing S(A|B), hiding overlap cancellations under region.",
+    "key_equation_ascii": "|S(A|B) - S(A'|B)| <= S((A symmDiff A') \\ B) <= |(A symmDiff A') \\ B| * log(q)",
+    "glossary_anchors": [
+      "holographic-entropy",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unit-norm global pure state",
+      "formal_binder": "(hΩ : ‖Ω‖ = 1)",
+      "what_breaks_if_dropped": "Symmetric-difference entropy bounds rely on normalized reduced states and global pure complement symmetry.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.15,
+    "information_weight": 0.55,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.GridQuantumState.abs_vonNeumannEntropy_conditional_region_sub_le",
+    "informal_claim": "Deforming region A into A' at fixed B shifts conditional entropy by at most.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "rw",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Allow arbitrary overlapping regions A, A', and B so sites inside B.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Combine region perturbations of A and B simultaneously into joint Lipschitz bounds."
+}

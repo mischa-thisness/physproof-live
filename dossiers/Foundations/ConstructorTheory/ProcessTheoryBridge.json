@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Foundations.ConstructorTheory.ProcessTheoryBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "cf5c48c5fd7f8dff3bd2a8597ed607ef00e824c6612cc07be510e9a34db399db",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Re-exports the third-party DeepMind symmetric-monoidal.",
+    "formal_envelope": "Thin namespace alias wrapper and AssertPureKernel.",
+    "proof_engine": "Re-exports monoidal possible-task predicates."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ConstructorTheory.ProcessTheory.not_isPossibleTask_finiteReversible_bitReset"
+    ],
+    "audit_notes": "Pure-kernel verified via assert_no_sorry."
+  },
+  "literature": {
+    "bib_keys": [
+      "DeutschMarletto2015Info",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "DeutschMarletto2015Info",
+        "ref": "Sec. 2",
+        "role": "Foundational distinction between possible and impossible."
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "Sec. 3 & Ex. 3.12 (arXiv:2401.05364)",
+        "role": "Symmetric-monoidal possible tasks and finite vs unbounded reversible bit-reset separation"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Directly aliases Gogioso-Pinzani (arXiv:2401_05364).",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Builds on Mathlib CategoryTheory.Monoidal.Category with.",
+      "physlib_physlean": "No symmetric-monoidal constructor theory.",
+      "coq_rocq": "No formalization of Gogioso et.",
+      "isabelle_afp": "No formalization of Gogioso et.",
+      "other_lean": "Pure-kernel PhysProof bridge over PhysProof.ThirdParty.DeepMind.ConstructorTheory.Examples."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact categorical separation between finite.",
+      "where_idealization_breaks": [
+        "Unbounded reversible bit-reset requires."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Reversibly resetting an unknown bit cannot succeed using any finite closed catalyst Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Despite the module name ProcessTheoryBridge, this file does not import or bridge Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "not (IsPossibleTask finiteReversibleChoice bitRes",
+    "glossary_anchors": [
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finiteness of reversible catalyst substrates",
+      "formal_binder": "finiteReversibleChoice : ChoiceOfSubstrates (",
+      "what_breaks_if_dropped": "Replacing finiteReversibleChoice (on boolFiniteSubstrate.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ConstructorTheory.ProcessTheory.isPossibleTask_unboundedReversible_bitReset",
+      "witness_module": "PhysProof.Foundations.ConstructorTheory.ProcessTheoryBridge"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.35,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "not_isPossibleTask_finiteReversible_bitReset",
+    "informal_claim": "Within the finite reversible substrate theory.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Always pair possibility proofs.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Migrate InformationMedium and."
+}

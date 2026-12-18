@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.Semigroup",
+  "fingerprints": {
+    "decl_sig_sha256": "5d044fbd5193bcbe96da389ffd5618c9f5354977ccd316f8a2b140a103440ba2",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes strongly continuous operator semigroups on complex Hilbert spaces, proving generator density, closedness.",
+    "formal_envelope": "Covers C0Semigroup families on complete complex Hilbert spaces, establishing closed dense-domain generators.",
+    "proof_engine": "Continuous extension TExtend to R for Mathlib interval integrals, Fundamental."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verifies generator theorems via assert_no_sorry using Classical.choose and Bochner integrals, while assert_pure_kernel."
+  },
+  "literature": {
+    "bib_keys": [
+      "Pazy1983",
+      "BratteliRobinson1987",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Pazy1983",
+        "ref": "Ch. 1, Sec. 1.1-1.2",
+        "role": "C0-semigroup axioms, infinitesimal generator calculus, and closedness theory."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Pazy1983",
+        "ref": "Ch. 1, Thm. 1.2.4",
+        "role": "Direct formalization of T(t)x - x = integral_0^t T(s)Ax ds, Cesaro domain."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Specializes Banach-space C0-semigroups to complex Hilbert spaces and extends nonnegative times.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib formalizes bounded NormedSpace.exp and.",
+      "physlib_physlean": "Not formalized in PhysLean.",
+      "coq_rocq": "Partial PDE semigroup fragments exist.",
+      "isabelle_afp": "No general unbounded-generator C0-semigroup library.",
+      "other_lean": "Foundational irreversible evolution counterpart to."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Autonomous linear Markovian or conservative evolution equations du/dt =.",
+      "where_idealization_breaks": [
+        "Non-Markovian open quantum systems with memory kernels violate T(s+t)."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models autonomous forward-time linear dissipative or conservative state evolution where short-time orbit differences recover.",
+    "paper_vs_kernel_trap": "Textbooks integrate T(s)x directly on [0, t], whereas Mathlib intervalIntegral requires total-line extension TExtend.",
+    "key_equation_ascii": "T(t)x - x = integral_{0..t} T(s)(A x) ds,  (1/t) * integral_{0..t} T(s)x ds in dom(A)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Completeness of the ambient inner-product space H",
+      "formal_binder": "[CompleteSpace H]",
+      "what_breaks_if_dropped": "Dropping CompleteSpace H breaks Bochner interval integration and Banach-Steinhaus uniform bounds.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.25,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "semigroup_integral_identity",
+    "informal_claim": "For any generator-domain vector x and nonnegative t, T(t)x minus x equals.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Inhabitation proof c0Semigroup_nonempty plus nontrivial FTC orbit theorems ensure C0Semigroup.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Complete dense-domain closure from approx_ident_in_generator_domain and prove the Lumer-Phillips."
+}

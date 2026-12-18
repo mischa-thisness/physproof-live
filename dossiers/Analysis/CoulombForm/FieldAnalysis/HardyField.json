@@ -1,0 +1,135 @@
+{
+  "module": "PhysProof.Analysis.CoulombForm.FieldAnalysis.HardyField",
+  "fingerprints": {
+    "decl_sig_sha256": "cd0cbf43618c5e65afa511c57eca6eb5a1441baf86787d6e78732483b1d4c757",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Analysis/CoulombIonization/FieldAnalysis/HardyField.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Constructs epsilon-regularized 3D drift fields proving the projected 1/4 Hardy inequality for L2 functions with weak.",
+    "formal_envelope": "Holds for complex L2 functions on finite-dimensional real normed Haar spaces with L2 weak.",
+    "proof_engine": "Evaluates Fréchet derivatives of regularized denominators, applies weak square completion, and passes."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 adaptation from OpenAI math with zero sorrys and zero custom axioms, while literature."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sec. X.2",
+        "role": "Three-dimensional Hardy inequality controlling inverse-square potentials by kinetic energy"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "CoulombForm.FieldAnalysis.HardyField",
+        "role": "Regularized 3D drift vector-field proof of projected Hardy bounds in Lean 4"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces smooth-core spherical integration by bounded epsilon-regularized 3D drift fields paired directly with L2.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Lacks projected 3D weak-gradient Hardy.",
+      "physlib_physlean": "Not covered",
+      "coq_rocq": "No projected 3D weak-gradient Hardy.",
+      "isabelle_afp": "No N-body projected Hardy inequality",
+      "other_lean": "Apache-2.0 formal-papers Coulomb suite"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Three-dimensional Euclidean projections of L2 wavefunctions possessing L2 weak partial derivatives.",
+      "where_idealization_breaks": [
+        "Collapses in spatial dimensions one and two where the 1/4 inverse-square."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models how three-dimensional directional gradient energy bounds singular inverse-square potentials along a projected three-coordinate particle subspace.",
+    "paper_vs_kernel_trap": "Paper proofs integrate by parts against singular radial fields, whereas Lean regularizes denominators before passing to zero.",
+    "key_equation_ascii": "integral(|f(x)|^2 / (4 * ||P x||^2)) <= sum_a integral(|g_a(x)|^2)",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Orthonormal 3D projection splitting",
+      "formal_binder": "(hPv : ∀ a, P (v a) = EuclideanSpace.single a 1)",
+      "what_breaks_if_dropped": "Without hPv aligning P(v a) with standard 3D basis vectors, pushed-forward derivatives fail.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.3,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "linear_hardy_integrable_bound",
+    "informal_claim": "For L2 functions with L2 weak derivatives along right-inverse 3D directions, projected inverse-square weight.",
+    "key_tactic_idioms": [
+      "positivity",
+      "simp",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Assuming support away from the zero locus of P would trivialize singular.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "hardyDenom",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Couple projected weak-gradient Hardy bounds to a self-adjoint Friedrichs extension."
+}

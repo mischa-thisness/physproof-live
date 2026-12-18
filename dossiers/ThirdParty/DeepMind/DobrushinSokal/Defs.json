@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.DobrushinSokal.Defs",
+  "fingerprints": {
+    "decl_sig_sha256": "ecb4d544595ab33fb47191f41774ef9dae13e04091e5b3d11401a1fb14a5524b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2606.29404 (Neumann) (see PhysProof/ThirdParty/DeepMind/DobrushinSokal/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Defines finitely supported occupation configurations, combinatorial factorials, formal Poisson convolution series, and finite connected or spanning.",
+    "formal_envelope": "Models particle configurations via Finsupp maps over arbitrary types X, complex or ENNReal Poisson.",
+    "proof_engine": "Discharges algebraic and support identities via Mathlib Finsupp sums, Finset filtering."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Kernel-verified Lean 4 definitions and simp lemmas with zero sorrys, zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Balaban1988",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Balaban1988",
+        "ref": "Sec. 1",
+        "role": "Lattice configuration expansion setup"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "arxiv:2606.29404",
+        "role": "Configuration space and cluster hypergraph definitions"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Omits DecidableEq binders on ambient site types via classical noncomputable wrappers while requiring Fintype.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Wraps Finsupp and Finset powersets.",
+      "physlib_physlean": "Not in PhysLean.",
+      "coq_rocq": "Standard finite multisets only.",
+      "isabelle_afp": "Multiset library without spanning hypergraphs.",
+      "other_lean": "Vendored DeepMind formal-papers (Apache-2.0)."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Discrete classical multi-occupancy particle configurations with finite total particle number.",
+      "where_idealization_breaks": [
+        "Thermodynamic infinite-particle configurations requiring measure spaces"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Each lattice-gas microstate assigns natural particle counts to finitely many sites, while connected hypergraphs represent multi-body.",
+    "paper_vs_kernel_trap": "Papers conflate subsets, tuples, and multi-indices, whereas Lean separates Finset, function tuples, and Finsupp via explicit finsetConfig.",
+    "key_equation_ascii": "|n| = sum_{x in supp(n)} n(x),  n! = prod_{x in supp(n)} (n(x))!",
+    "glossary_anchors": [
+      "mathlib4",
+      "classical-choice"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Distinct-site orthogonality in Dirac configurations",
+      "formal_binder": "(h : x ≠ y)",
+      "what_breaks_if_dropped": "When x equals y, diracConfig x y evaluates to 1 via diracConfig_apply_self rather.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.3,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "Papers.arxiv_2606_29404.configCard",
+    "informal_claim": "Defines the total particle cardinality of a finitely supported configuration by summing site occupation.",
+    "key_tactic_idioms": [
+      "simp",
+      "exact",
+      "rw",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Conflating Finset X with Finsupp X Nat silently bakes in hard-core exclusion.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Bridge clusterHypergraphs to bounded-degree graph connected-subset enumeration for explicit lattice decay rates."
+}

@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.EntangledGamesBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "8fb9bc7189986cfeaef6bcd4732cdc5c40754133b626cb6b63e4fb7ff3953673",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Establishes native exponential threshold parallel repetition on PhysProof.EntangledGames by transporting vendored OAI.ThresholdParallelRepetition.",
+    "formal_envelope": "Covers all finite two-player nonlocal games G : Game x.",
+    "proof_engine": "Establishes exact Born-probability, single-round supremum entangledValue, and k-round."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel semantic bridge (scope=whole, 0 custom axioms, 0 sorrys) transporting."
+  },
+  "literature": {
+    "bib_keys": [
+      "Tsirelson1980",
+      "OpenAIMath2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Tsirelson1980",
+        "ref": "Quantum entangled correlation bounds in two-party games",
+        "role": "Foundational operator formulation of entangled two-player correlation values"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "OAI.ThresholdParallelRepetition",
+        "role": "Upstream Lean 4 proof of exponential threshold parallel repetition for general entangled."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Full general two-player game threshold parallel-repetition theorem (not restricted.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib4 Fintype, supremum, and.",
+      "physlib_physlean": "Not covered in PhysLean/HepLean.",
+      "coq_rocq": "No entangled nonlocal-game parallel repetition.",
+      "isabelle_afp": "No quantum entangled-value threshold parallel.",
+      "other_lean": "Connects vendored openai/math OAI.ThresholdParallelRepetition to."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Two-player one-round nonlocal games played k >= 1.",
+      "where_idealization_breaks": [
+        "Cross-round or inter-player classical signaling allows players."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "When non-communicating players share arbitrary finite-dimensional entangled states across k parallel copies.",
+    "paper_vs_kernel_trap": "Classical Raz parallel repetition fails naively for entangled players unless quantum state-perturbation information-theoretic.",
+    "key_equation_ascii": "entangledValue(G) < 1 /\\ 0 < delta < 1 - omega*(G) => thresholdValue_k(G, delta) <= e",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "headline-scope-ledger",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Imperfect single-round entangled value (< 1)",
+      "formal_binder": "entangledValue G < 1",
+      "what_breaks_if_dropped": "In the Lean signature, entangledValue G < 1 ensures.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.EntangledGames.threshold_parallel_repetition",
+      "witness_module": "PhysProof.Physics.Quantum.EntangledGamesBridge"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.45,
+    "information_weight": 0.35,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.EntangledGames.threshold_parallel_repetition",
+    "informal_claim": "There exists kappa_0 > 0 such that for every finite.",
+    "key_tactic_idioms": [
+      "bidirectional Strategy i",
+      "Born-rule and supremum e",
+      "extensional k-round win-"
+    ],
+    "anti_goodhart_lesson": "Unlike a one-line opaque type alias, this bridge.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Instantiate threshold_parallel_repetition on the CHSH game from BellTheorem."
+}

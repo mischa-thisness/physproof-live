@@ -1,0 +1,137 @@
+{
+  "module": "PhysProof.Foundations.Complexity.CookLevin.ExprCompiler",
+  "fingerprints": {
+    "decl_sig_sha256": "74fd2eab36ac3d89610463d781bf7db87ec51be76bc9f610f1147bc752fc6e86",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Computability/DirectedFeedback/RankGraph/ExprLayout.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Verifies exact functional correctness and step-cost fidelity of the BoundedExpr.Expr compiler targeting StackDSL without.",
+    "formal_envelope": "Defines BoundedExpr.Layout and Layout.Ready register-frame invariants on Store Nat Bool and proves.",
+    "proof_engine": "Structural induction over expression constructors preserving fresh-stack non-interference invariants."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 upstream port from OpenAI math (RankGraph/ExprLayout.lean, commit adc7f124) with zero physical."
+  },
+  "literature": {
+    "bib_keys": [
+      "Cook1971",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Cook1971",
+        "ref": "Thm. 1",
+        "role": "Turing computability of arithmetic index expressions in SAT reductions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CookLevin.ExprCompiler",
+        "role": "Layout-invariant correctness proof for BoundedExpr stack compilation"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Makes register non-aliasing (Layout) and empty scratch high-water marks (Layout.Ready) explicit so.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "No verified expression-to-stack-machine compiler exists.",
+      "physlib_physlean": "No compiler verification or stack-layout.",
+      "coq_rocq": "Comparable verified register-allocation invariants appear.",
+      "isabelle_afp": "Comparable scratch-tape non-interference invariants appear.",
+      "other_lean": "Verified middle-end expression compiler of."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact big-step stack-DSL functional and cost correctness over all natural-number.",
+      "where_idealization_breaks": [
+        "Unbounded fresh register indices must later be projected."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A register-machine frame layout separates read-only input and unary argument stacks from a distinct.",
+    "paper_vs_kernel_trap": "Paper descriptions of stack compilation treat temporary scratch registers informally, whereas BoundedExpr.Expr.Correct demands exact whole-store.",
+    "key_equation_ascii": "L.Ready s x a ==> (e.compile L.input L.args L.output L.fresh).Exec s (e.cost x a) (s.",
+    "glossary_anchors": [
+      "expr-dag",
+      "omega",
+      "constructivity"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Disjointness between target write slot and live argumen",
+      "formal_binder": "(hka : ∀ i, L.args i ≠ k)",
+      "what_breaks_if_dropped": "Without hka : ∀ i, L.args i ≠ k in Layout.Ready.put.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.85,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.CookLevin.BoundedExpr.Expr.correct",
+    "informal_claim": "Define register-frame invariants BoundedExpr.Layout and Layout.Ready and prove BoundedExpr.Expr.correct: for any Ready.",
+    "key_tactic_idioms": [
+      "have",
+      "omega",
+      "simp",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Testing compiled arithmetic only at top level misses scratch-register collisions.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "Layout",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Verify tail-call register reuse in Layout.temp to reduce peak fresh-stack."
+}

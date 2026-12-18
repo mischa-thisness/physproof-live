@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastDiagonalApproximation",
+  "fingerprints": {
+    "decl_sig_sha256": "35c13c786edd21062195d202647f881cd747bb23fba4758a68ad056ede656e58",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Derives the sharp natural-log finite Pinsker inequality from calculus first principles.",
+    "formal_envelope": "Proves binary_pinsker, log_sum_le, finite_pinsker, and diagonal_approximation for finite classical-quantum distributions.",
+    "proof_engine": "Second-derivative convexity of binaryGap, data-processing partition via log_sum_le."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "CC0-1.0, 0 sorrys, pure-kernel (3 standard axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "NielsenChuang2010",
+      "LeOlayaCastro2019"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "NielsenChuang2010",
+        "ref": "Ch. 9 & Ch. 11 (Trace distance and KL divergence)",
+        "role": "Classical-to-diagonal quantum trace distance and relative-entropy bounds."
+      },
+      "direct_formalized_source": {
+        "bib_key": "LeOlayaCastro2019",
+        "ref": "Phys. Rev. Lett. 122, 010403 (2019)",
+        "role": "Quantitative stability of SBS under small conditional correlation."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces measure-theoretic Radon-Nikodym hypotheses with explicit finite point-mass support implication.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses HasDerivAt and ConvexOn; finite.",
+      "physlib_physlean": "No Pinsker or SBS approximation.",
+      "coq_rocq": "infotheo formalizes classical Pinsker; no.",
+      "isabelle_afp": "AFP divergence entries cover f-divergences.",
+      "other_lean": "Self-contained finite Pinsker proof linked."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite pointer-diagonal classical-quantum probability distributions with active orthogonal.",
+      "where_idealization_breaks": [
+        "Non-diagonal coherent fragment blocks requiring noncommutative matrix."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Small conditional total correlation among orthogonal diagonal environment records guarantees trace-distance proximity Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Papers invoke Pinsker informally, whereas Lean requires proving natural-log convexity constants and explicit Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "TrDistance(cq(p, q), cq(p, prodRef(q))) <= sqrt(condCorr(p, q) / 2)",
+    "glossary_anchors": [
+      "quantum-darwinism",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Support dominance (absolute continuity) of p with respe",
+      "formal_binder": "(hs : ∀ i, q.prob i = 0 → p.prob i = 0)",
+      "what_breaks_if_dropped": "Lean evaluates division by zero to zero, making klDivD.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.15,
+    "information_weight": 0.65,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "finite_pinsker",
+    "informal_claim": "Derives the sharp natural-log Pinsker inequality for finite distributions.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "In Lean total arithmetic x / 0 =.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Unify finite_pinsker with general f-divergence data-processing inequalities."
+}

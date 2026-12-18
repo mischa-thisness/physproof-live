@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Analysis.SpectralTheory.BorelPVM4SubspaceInvariance",
+  "fingerprints": {
+    "decl_sig_sha256": "cff6fe36979e7db427d79776f1f7af13a9c0dc8e14d3de39bdd06a2a2d103469",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that any closed Hilbert subspace invariant under all four coordinate marginal Borel PVMs.",
+    "formal_envelope": "Derives finite projection additivity, complement laws, measurable closure of stabilizing sets, joint.",
+    "proof_engine": "Shows subspace-stabilizing sets form a sigma-algebra containing coordinate preimages, closing."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "All core theorems and nontrivial two-dimensional axis controls pass assert_pure_kernel with zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Schmudgen2012"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. I/II, Ch. VIII",
+        "role": "Joint spectral invariance for commuting self-adjoint translation generators."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Schmudgen2012",
+        "ref": "Ch. 4, Prop. 4.9",
+        "role": "Generation of joint Borel PVM properties from coordinate marginal projections."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires explicit IsClosed on submodule K and derives finite additivity and complement.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib MeasurableSpace generation over.",
+      "physlib_physlean": "Not covered in PhysLean finite-dimensional.",
+      "coq_rocq": "No equivalent four-marginal Borel subspace-invariance.",
+      "isabelle_afp": "AFP measure theory covers Dynkin.",
+      "other_lean": "Purpose-built pure-kernel invariance bridge for."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Closed complex linear subspaces of Hilbert spaces under countably additive.",
+      "where_idealization_breaks": [
+        "Dense invariant operator cores that are not topologically closed."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Motivated by quantum superselection sectors, a closed subspace preserved separately by four commuting spectral.",
+    "paper_vs_kernel_trap": "Papers invoke Dynkin pi-lambda arguments implicitly, whereas Lean builds stableMeasurableSpace via disjointed unions and compares.",
+    "key_equation_ascii": "(forall i in Fin 4, E_i(B) K <= K) and IsClosed(K) ==> forall Borel S <= R^4, E(S) K ",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4",
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Closedness of target subspace",
+      "formal_binder": "(hK : IsClosed (K : Set H))",
+      "what_breaks_if_dropped": "Without IsClosed on K, strong limits of countable disjoint projection sums.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.3,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.BorelPVM4SubspaceInvariance.proj_mem_of_marginals",
+    "informal_claim": "If a closed complex Hilbert subspace K is preserved by all four.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "rw",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Explicit two-dimensional axis controls verify nontrivial closed-subspace invariance so marginal-to-joint.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Link marginal subspace invariance to isometric sector compression for relativistic."
+}

@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.GridLocalUnitary",
+  "fingerprints": {
+    "decl_sig_sha256": "ded54fe52c60900af8392c378e257abbf5188f8517438e8fbff34a6cb7844b9d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves von Neumann entanglement entropy of a finite grid region is invariant under local unitaries.",
+    "formal_envelope": "Establishes trace, eigenvalue-entropy, and state-norm preservation under lifted local unitaries.",
+    "proof_engine": "Reduces local unitary action to unitary conjugation of the Hermitian reduced matrix."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel spectral invariance proof (0 sorry, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "LiebRuskai1973",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LiebRuskai1973",
+        "ref": "Sec. II",
+        "role": "Unitary invariance of quantum von Neumann entropy"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "GridLocalUnitary",
+        "role": "Local unitary invariance of reduced grid von Neumann entropy with density-mutation control"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Transports abstract unitary spectrum invariance to concrete coefficient matrices of lattice grid regions.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Hermitian eigenvalue infrastructure without lattice.",
+      "physlib_physlean": "Absent",
+      "coq_rocq": "Absent for arbitrary lattice subregions",
+      "isabelle_afp": "General matrix trace cyclicity only",
+      "other_lean": "Builds on TauCeti HermitianMat and."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact unitary gates acting strictly inside A or A complement on finite.",
+      "where_idealization_breaks": [
+        "Open-system CPTP channels inside A that alter mixedness"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Unitary gates acting strictly within a subregion or its complement rotate local bases without changing reduced.",
+    "paper_vs_kernel_trap": "One might conflate entropy invariance with reduced-density-matrix invariance, which the explicit bitFlip_density_control counterexample refutes under inside unitary.",
+    "key_equation_ascii": "S_vN((U_A (x) V_{A^c}) Omega, A) = S_vN(Omega, A)",
+    "glossary_anchors": [
+      "mathlib4",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unitarity and localization of U inside region A",
+      "formal_binder": "(U : Matrix.unitaryGroup (RegionConfiguration q A) ℂ)",
+      "what_breaks_if_dropped": "Non-unitary local operators alter reduced spectra and state norms, while entangling unitaries straddling.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.1,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "vonNeumannEntropy_liftLocal_unitary",
+    "informal_claim": "Applying a unitary operator localized entirely inside region A preserves the von Neumann entanglement.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "exact",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Include an explicit density-matrix mutation witness like bitFlip so entropy invariance cannot.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize local unitary invariance from von Neumann entropy to Renyi entropies."
+}

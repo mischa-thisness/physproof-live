@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FockAntiunitary",
+  "fingerprints": {
+    "decl_sig_sha256": "1df58c81bec6113df139e2473254a0323c3c55793e3a346a89f794bf5c848b21",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Lifts any one-particle antiunitary involution to an antiunitary involution on completed bosonic Fock space fixing.",
+    "formal_envelope": "Holds for completed bosonic Fock space over any complex Hilbert space, instantiated for positive-mass.",
+    "proof_engine": "Conjugates finite pure-tensor expansions via inner-product identities and extends isometrically."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel proof with zero sorrys or custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Haag1996"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sec. X.7",
+        "role": "Fock space construction and second-quantized operator lifting"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. II.1-II.2",
+        "role": "Antiunitary Fock implementers for relativistic free fields"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Extends conjugate-linear Finsupp combinations of pure Fock states to completed Fock space via norm.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has conjugate-linear isometries and lp.",
+      "physlib_physlean": "Covers finite-dimensional Lorentz representations, not.",
+      "coq_rocq": "No completed bosonic Fock antiunitary.",
+      "isabelle_afp": "Isabelle AFP has Hilbert space.",
+      "other_lean": "No external Lean 4 library."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact Hilbert-space theorem for non-interacting bosonic Fock kinematics at positive scalar mass.",
+      "where_idealization_breaks": [
+        "Interacting infinite-volume QFT leaves Fock space by Haag theorem."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Second quantization lifts a single-boson antiunitary reflection symmetry to multi-boson Fock states while negating imaginary vacuum.",
+    "paper_vs_kernel_trap": "Pure Fock vectors have linear dependencies, so the kernel proves Finsupp norm equality to invoke continuous norm.",
+    "key_equation_ascii": "<lift Theta a, lift Theta b> = conj <a, b>",
+    "glossary_anchors": [
+      "cpt-theorem",
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "One-particle antiunitary involution",
+      "formal_binder": "(Θ : AntiunitaryInvolution H)",
+      "what_breaks_if_dropped": "Without one-particle antiunitarity and involutivity, Finsupp norm preservation fails, blocking continuous norm extension.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.1,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "inner_tensorTarget",
+    "informal_claim": "Conjugating Finsupp coefficients and applying the one-particle antiunitary factorwise conjugates the Fock inner product.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "exact",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Includes an imaginary-vacuum control witness proving the lifted operator negates imaginary phases.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend antiunitary Fock lifting to antisymmetric fermionic CAR sectors with spinor phase."
+}

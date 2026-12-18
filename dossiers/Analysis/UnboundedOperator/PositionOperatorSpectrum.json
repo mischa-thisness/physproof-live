@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.PositionOperatorSpectrum",
+  "fingerprints": {
+    "decl_sig_sha256": "c1ff99752d12b4c7de2d3c51e1506927605d64e62f071ec8c14d46560f6f52f5",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves self-adjointness, empty point spectrum, and purely continuous real spectrum for the 1D coordinate.",
+    "formal_envelope": "Covers unbdMulUO multiplication by Complex.ofReal on Lp C 2 over 1D Lebesgue.",
+    "proof_engine": "Essential-range evaluation of Complex.ofReal under Lebesgue volume combined with singleton."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified with assert_no_sorry across seven theorems on standard Mathlib axioms, modeling 1D."
+  },
+  "literature": {
+    "bib_keys": [
+      "GelfandVilenkin1964",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GelfandVilenkin1964",
+        "ref": "Vol. 4, Ch. I",
+        "role": "Continuous spectrum of position multiplication and absence of L2-normalizable position eigenstates."
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. I-II, Ch. VIII.3",
+        "role": "Self-adjointness and purely continuous real spectrum of coordinate multiplication on L2(R)."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Specializes abstract unbdMulUO spectral theory to Complex.ofReal under 1D Lebesgue volume.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib defines MeasureTheory.essRange and Lp.",
+      "physlib_physlean": "PhysLean focuses on finite-dimensional kinematic/gauge.",
+      "coq_rocq": "No complete unbounded self-adjoint L2(R).",
+      "isabelle_afp": "AFP bounded operator libraries do.",
+      "other_lean": "Canonical infinite-dimensional non-point-spectrum benchmark complementing."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Single-particle non-relativistic square-integrable wavefunctions in L2(R, dx) on the unbounded.",
+      "where_idealization_breaks": [
+        "Finite-resolution detectors measure coarse-grained interval projections rather than exact."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Square-integrable wavepackets on the real line localize arbitrarily closely around any coordinate without admitting.",
+    "paper_vs_kernel_trap": "Textbooks write Dirac kets |x> as position eigenvectors, whereas in Lp C 2 volume singleton.",
+    "key_equation_ascii": "spec(Q) = spec_cont(Q) = {z in C | Im(z) = 0},  spec_pt(Q) = empty",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Atomless full-support Lebesgue volume measure on R",
+      "formal_binder": "(volume : Measure ℝ)",
+      "what_breaks_if_dropped": "Replacing Lebesgue volume by a measure with atoms gives singleton level.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.15,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "positionOperator_spectrum",
+    "informal_claim": "The unbounded position multiplication operator on Lp C 2 over 1D Lebesgue.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "have",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Forces formal spectral definitions to handle purely continuous spectra where.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Couple positionOperator via unitary Fourier equivalence on L2(R) to obtain."
+}

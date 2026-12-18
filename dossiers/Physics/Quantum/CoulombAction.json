@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Physics.Quantum.CoulombAction",
+  "fingerprints": {
+    "decl_sig_sha256": "773e368b3b3d2605eaea822d649431f4a68ecdf560e3b1245105d6732647d144",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "This module defines the three-dimensional L2 Hilbert space, the pointwise Coulomb action on Schwartz.",
+    "formal_envelope": "This specification-only interface defines shared Coulomb types and predicates for operator realization.",
+    "proof_engine": "Definitional specifications over Mathlib SchwartzMap, Lp spaces, and UnboundedOperator."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel verified (0 sorry, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "GlimmJaffe1987",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "Unbounded Schrodinger operators on smooth dense cores",
+        "role": "Functional-analytic specification of singular Coulomb Hamiltonians on Schwartz cores"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Physics.Quantum.CoulombAction",
+        "role": "Shared Lean 4 definition surface for CoulombHilbert, coulombAction, and RealizesCoulomb"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "This specification fixes atomic-unit second directional derivatives minus Z over norm x.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides SchwartzMap and Lp; no.",
+      "physlib_physlean": "No unbounded L^2(R^3) Coulomb operator.",
+      "coq_rocq": "Coquelicot covers 1D/PDE fragments; lacks.",
+      "isabelle_afp": "Bounded operators formalized; lacks 3D.",
+      "other_lean": "Shared specification leaf decoupling Coulomb."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Nonrelativistic spinless single-particle quantum mechanics in R^3 with a static.",
+      "where_idealization_breaks": [
+        "Relativistic fine-structure and spin-orbit regimes where Z*alpha is non-negligible"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Because the Coulomb potential diverges at the origin and kinetic energy is unbounded Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Paper notation writes the Coulomb Hamiltonian directly on L2, whereas Lean relates pointwise Schwartz lineDeriv.",
+    "key_equation_ascii": "(H_Z phi)(x) = -(1/2) * Lap(phi)(x) - (Z / |x|) * phi(x)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "noncomputable"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Schwartz test-function regularity",
+      "formal_binder": "(φ : SchwartzMap Space ℂ)",
+      "what_breaks_if_dropped": "Replacing SchwartzMap inputs with arbitrary L^2 functions leaves pointwise second directional.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.15,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.HydrogenForm.RealizesCoulomb",
+    "informal_claim": "An unbounded operator on CoulombHilbert realizes charge Z when every Schwartz function.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Separate target specification predicates like RealizesCoulomb into a pinned upstream.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend coulombAction from single-center 1/|x| to multi-center molecular nuclear potentials."
+}

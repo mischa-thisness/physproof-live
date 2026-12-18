@@ -1,0 +1,130 @@
+{
+  "module": "PhysProof.Foundations.QuantumDarwinism.QuantumInfoAdapter",
+  "fingerprints": {
+    "decl_sig_sha256": "5163217d75c15e64aeef971c7dfdae80b55aabbfe0d43717992f126407a03931",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Thin internal adapter converting finite-dimensional EuclideanSpace linear-map density operators into matrix mixed states.",
+    "formal_envelope": "Maps EuclideanSpace density operators to matrix mixed states along an orthonormal basis.",
+    "proof_engine": "Transports Hermiticity, positivity, and unit trace through LinearMap.toMatrix and delegates."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel (0 custom axioms, 0 sorrys)."
+  },
+  "literature": {
+    "bib_keys": [
+      "LiebRuskai1973",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LiebRuskai1973",
+        "ref": "J. Math. Phys. 14, 1938 (1973)",
+        "role": "Original proof of strong subadditivity of quantum von Neumann entropy."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof QuantumInfo Bridge (2026)",
+        "role": "Internal adapter linking abstract DensityOperator to matrix MState and tripartite SSA."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires explicit Fintype, DecidableEq, and OrthonormalBasis witnesses on the index type.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses LinearMap.toMatrix and OrthonormalBasis.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "Matrix-operator bridges exist in MathComp.",
+      "isabelle_afp": "Similar type adapters exist in.",
+      "other_lean": "Connects PhysProof DensityOperator and QuantumInfo.MState."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional complex Euclidean spaces equipped with an explicit Fintype orthonormal.",
+      "where_idealization_breaks": [
+        "Separable infinite-dimensional Hilbert spaces cannot convert trace-class operators."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Mixed quantum states are represented abstractly as unit-trace positive operators or concretely as positive-semidefinite.",
+    "paper_vs_kernel_trap": "Despite the identifier densityOperator_equiv_MState, the kernel defines only a one-way conversion function rather Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "0 <= qcmi rho  /\\  densityOperator_equiv_MState b : DensityOperator(C^d) -> MState d",
+    "glossary_anchors": [
+      "quantum-darwinism",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Orthonormality of representation basis",
+      "formal_binder": "(b : OrthonormalBasis d ℂ (EuclideanSpace ℂ d))",
+      "what_breaks_if_dropped": "Without an orthonormal basis, LinearMap.toMatrix still preserves trace and spectrum.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.2,
+    "information_weight": 0.55,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "strongSubadditivity_matrix",
+    "informal_claim": "Quantum conditional mutual information is nonnegative for every finite-dimensional tripartite mixed state.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Do not claim a full category equivalence from a one-way.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "strongSubadditivity_matrix",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Upgrade densityOperator_equiv_MState into a two-sided Equiv preserving von Neumann entropy."
+}

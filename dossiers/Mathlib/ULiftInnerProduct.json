@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Mathlib.ULiftInnerProduct",
+  "fingerprints": {
+    "decl_sig_sha256": "d5bedea8d8b4911adee1c1e082fd47a5758961580e6983a020206d82056b7e19",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Basic Mathlib typeclass wrapper transporting Inner and InnerProductSpace instances across Lean ULift universe wrappers via projection.",
+    "formal_envelope": "Provides ULift.instInner, two rfl simp projection lemmas, and ULift.instInnerProductSpace for RCLike scalars over any.",
+    "proof_engine": "Direct reduction of norm-sq, conjugate symmetry, and linearity axioms to the base."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified CC0 Mathlib compatibility shim containing four named declarations and two typeclass inference examples."
+  },
+  "literature": {
+    "bib_keys": [
+      "Conway1990",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Conway1990",
+        "ref": "Ch. I",
+        "role": "Inner product axioms preserved under canonical linear bijection"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Mathlib4",
+        "ref": "Analysis.InnerProductSpace.Basic",
+        "role": "Mathlib4 InnerProductSpace and ULift normed-space hierarchy"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Supplies the missing InnerProductSpace instance on ULift E atop existing Mathlib ULift.seminormedAddCommGroup and ULift.normedSpace.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Omitted in Mathlib4 despite ULift.normedSpace.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "Coq universe polymorphism avoids explicit.",
+      "isabelle_afp": "HOL simple type theory has.",
+      "other_lean": "Required base-case shim for universe-uniform."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact isometric inner-product transport across any universe lift ULift.{v} E over RCLike.",
+      "where_idealization_breaks": [
+        "Purely type-theoretic universe wrapper with no analytic breakdown regime"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure type universe plumbing with no standalone physical content, enabling downstream Fock modules to lift scalar.",
+    "paper_vs_kernel_trap": "Informal mathematics treats the scalar field as living in every universe, whereas Lean requires ULift instances.",
+    "key_equation_ascii": "<ULift.up x, ULift.up y> = <x, y>",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "isdefeq"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Matching NormedAddCommGroup norm on ULift E",
+      "formal_binder": "[NormedAddCommGroup E] [InnerProductSpace 𝕜 E]",
+      "what_breaks_if_dropped": "Without SeminormedAddCommGroup E inducing the definitional projection norm on ULift E, the norm_sq_eq_re_inner.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.65,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "ULift.inner_def",
+    "informal_claim": "Transporting inner products through ULift.down equips ULift E with a valid RCLike InnerProductSpace structure.",
+    "key_tactic_idioms": [
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Reuse the existing Mathlib ULift.normedAddCommGroup instance rather than redefining Norm on ULift.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Submit ULift.instInner and ULift.instInnerProductSpace upstream to Mathlib4 Analysis.InnerProductSpace.Basic."
+}

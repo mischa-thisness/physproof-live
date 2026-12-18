@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Targets.RiemannHypothesis",
+  "fingerprints": {
+    "decl_sig_sha256": "6afa4a3b6f9b131a45e68b86c6058e1db3078e2029c75da89076af32ef44bee3",
+    "axiom_closure_sha256": "dc85d08945cb1ed7f3cc45219eeb026cb847752f523b652beba241e015547e77",
+    "empirical_links_sha256": "d3688b4fa7cf8f226d7d394b08ad0349bc4e03b879eb77c86c54f9c1a6982892"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Toy-model spectral target (scope=toy_model; does NOT prove RH) proving pure-kernel equivalence between an explicit critical-line.",
+    "formal_envelope": "Pure-kernel theorems localize nontrivial zeta zeros to 0 < Re(s) < 1, prove.",
+    "proof_engine": "Combines unbounded self-adjoint real-spectrum reality, clamp-grade diagonal PVM representation, and imported."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "toy_model",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": true,
+    "adversarial_guards": [],
+    "audit_notes": "HONESTY NOTICE: scope=toy_model (PP-0018, PP-0019; CC0-1.0; zero sorrys; 3 custom axioms: riemann_hypothesis_axiom, MontgomeryPairCorrelationHolds.placeholder."
+  },
+  "literature": {
+    "bib_keys": [
+      "BerryKeating1999",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BerryKeating1999",
+        "ref": "The Riemann Zeros and Eigenvalue Asymptotics, SIAM Revi",
+        "role": "Originates the semiclassical xp dilation spectral interpretation of Riemann zeta zeros."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PP-0018 and PP-0019 in PhysProof.Targets.RiemannHypothe",
+        "role": "Formalizes the conditional Hilbert-Polya / Berry-Keating spectral bridge, diagonal PVM witness."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Separates pure-kernel strip localization, kinematic diagonal ordinate PVM realization, and imported DeepMind continuum.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "Mathlib4 defines RiemannHypothesis analytically for riemannZeta but lacks.",
+      "physlib_physlean": "No overlap; spectral quantum-chaos metatheory of the Riemann.",
+      "coq_rocq": "No Coq formalization of the Berry-Keating Hilbert-Polya spectral.",
+      "isabelle_afp": "Isabelle AFP states the Riemann Hypothesis analytically.",
+      "other_lean": "Connects PhysProof's axiom-free clamped unbounded spectral theorem."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Toy-model mathematical operator-theoretic equivalence on abstract complex Hilbert spaces and l^2(N.",
+      "where_idealization_breaks": [
+        "The synthetic l^2 diagonal operator diagonalBerryKeatingOperator hardcodes real spectral entries."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Berry-Keating envisions nontrivial Riemann zeta ordinates as real eigenvalues of a self-adjoint xp Hamiltonian.",
+    "paper_vs_kernel_trap": "Heuristic xp papers assume eigenvalues -i(z - 1/2) force Re(z) = 1/2 via self-adjointness; here BerryKeatingOperator.",
+    "key_equation_ascii": "BerryKeatingOperatorExistenceProperty <-> RiemannHypothesis (scope=toy_model; uncondi",
+    "glossary_anchors": [
+      "rh-quantum-chaos",
+      "custom-axiom",
+      "headline-scope-ledger"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Assumed existence of a self-adjoint Berry-Keating spect",
+      "formal_binder": "(bk : BerryKeatingOperator H)",
+      "what_breaks_if_dropped": "In berryKeatingConjecture, dropping bk removes the witness for the caller-supplied Hilbert space.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.3,
+    "information_weight": 0.4,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "number-theory-zeta",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.RiemannHypothesis.berryKeatingConjecture",
+    "informal_claim": "Given a Hilbert space H and a BerryKeatingOperator H (whose point spectrum contains.",
+    "key_tactic_idioms": [
+      "self-adjoint real eigenv",
+      "logical equivalence <-> ",
+      "clamp-grade diagonal PVM"
+    ],
+    "anti_goodhart_lesson": "A formal target file for an open Millennium Problem can easily.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": "zeta",
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.RiemannHypothesis.berryKeatingConjecture",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Replace ConnesTraceFormulaHolds.placeholder and MontgomeryPairCorrelationHolds.placeholder with genuine non-placeholder adele-class cutoff trace."
+}

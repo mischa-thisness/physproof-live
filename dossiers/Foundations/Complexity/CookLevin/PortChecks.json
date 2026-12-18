@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.Complexity.CookLevin.PortChecks",
+  "fingerprints": {
+    "decl_sig_sha256": "d29e0fe317aa6e8b14cfe9cf9685e80dbd5f05cd493718110f7d860b438f55af",
+    "axiom_closure_sha256": "81657e02572e4cc2b5ba3b117b03dd405fea9e270a1dee0c62fd634d81ff744c",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Provides a concrete two-variable XOR LocalCSP non-vacuity witness and AssertPureKernel axiom-hygiene checks for NPTableau's.",
+    "formal_envelope": "Defines xorCSP : LocalCSP Bool (Fin 2) Unit (Fin 2), proves unnamed.",
+    "proof_engine": "Constructive witness instantiation by decide and refine plus AssertPureKernel axiom."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical verification-gate and smoke-test module (21 lines) with zero physical dynamics."
+  },
+  "literature": {
+    "bib_keys": [
+      "Cook1971",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Cook1971",
+        "ref": "Thm. 1",
+        "role": "Local Boolean constraint-satisfaction ports representing tableau checks"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CookLevin.PortChecks",
+        "role": "Concrete xorCSP non-vacuity witness and AssertPureKernel gate over NPTableau"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Adds build-time AssertPureKernel axiom-closure checks on NPTableau's three satisfiability equivalence theorems together.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses decidable finite Bool evaluation.",
+      "physlib_physlean": "No CSP audit harnesses.",
+      "coq_rocq": "Coq libraries use Print Assumptions.",
+      "isabelle_afp": "AFP entries validate locales via.",
+      "other_lean": "Connects NPTableau to AssertPureKernel and."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite Boolean constraint-satisfaction witness and pure-kernel axiom audit.",
+      "where_idealization_breaks": [
+        "Two-variable static Boolean XOR abstracts away CMOS gate propagation."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models a minimal single-constraint, two-port Boolean XOR check whose two ports query distinct variables.",
+    "paper_vs_kernel_trap": "Epistemic scope note: despite the module header summarizing local tableau satisfiability equivalence with machine acceptance.",
+    "key_equation_ascii": "xorCSP : LocalCSP Bool (Fin 2) Unit (Fin 2)  /\\  xorCSP.Satisfiable  (exists a : Fin ",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "gate0-anti-goodhart",
+      "decide"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Distinct variable projection query _ i := i across the ",
+      "formal_binder": "i : Fin 2",
+      "what_breaks_if_dropped": "If xorCSP.query mapped both ports i : Fin 2.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.55,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CookLevin.xorCSP",
+    "informal_claim": "Defines xorCSP : LocalCSP Bool (Fin 2) Unit (Fin 2).",
+    "key_tactic_idioms": [
+      "refine",
+      "decide",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "A complex LocalCSP framework could accidentally carry contradictory field invariants.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Promote unnamed tableau-acceptance example checks in PortChecks into named exported."
+}

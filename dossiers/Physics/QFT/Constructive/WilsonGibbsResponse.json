@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonGibbsResponse",
+  "fingerprints": {
+    "decl_sig_sha256": "4acb138c6374ceaaa5a5317281061cdedd3a3c7c83722165481d1e9a75283a20",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves coupling differentiability of finite Wilson-Gibbs expectations via action covariance and strict.",
+    "formal_envelope": "Pure-kernel parametric integral derivatives for bounded measurable or continuous observables.",
+    "proof_engine": "Applies dominated differentiation under compact Haar integrals."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel verified with zero custom axioms or sorrys, pairing general."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2",
+        "role": "Euclidean lattice Gibbs expectations and cumulant derivatives"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Constructive.WilsonGibbsResponse",
+        "role": "Dominated Gibbs derivative and covariance linear-response theorems"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Establishes first-order beta differentiability and variance monotonicity on finite compact.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Supplies parametric integral derivatives; no.",
+      "physlib_physlean": "No measure-theoretic Gibbs linear response.",
+      "coq_rocq": "No differentiation under compact SU(N).",
+      "isabelle_afp": "No lattice gauge cumulant response.",
+      "other_lean": "Unique to PhysProof constructive QFT."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Bounded measurable and continuous observables on finite compact.",
+      "where_idealization_breaks": [
+        "Finite-volume smoothness in beta precludes phase-transition non-analyticities."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Increasing inverse coupling beta shifts finite-volume Gibbs weight toward lower-action link configurations Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Differentiating normalized Gibbs expectations in Lean requires a uniform local ball integrable dominator Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "d/dbeta E_beta[F] = -Cov_beta(F, S); d/dbeta E_beta[S] = -Var_beta(S) < 0",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonconstancy of the Wilson action",
+      "formal_binder": "(hnc : ∃ U V : ConfigSpace N E, wilsonGibbsAction P U ≠",
+      "what_breaks_if_dropped": "Without action nonconstancy hnc, action variance can vanish.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.WilsonGibbsResponse.hasDerivAt_empty_action",
+      "witness_module": "PhysProof.Physics.QFT.Constructive.WilsonGibbsResponse"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.1,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.WilsonGibbsResponse.hasDerivAt_wilsonGibbs_of_continuous",
+    "informal_claim": "For any finite plaquette set and continuous observable on SU(N).",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Claiming negative action derivative without proving action nonconstancy.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend first-order Gibbs covariance response to higher-order cumulants."
+}

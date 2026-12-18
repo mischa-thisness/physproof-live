@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Foundations.ComputableAnalysis.EncodedIntegerRational",
+  "fingerprints": {
+    "decl_sig_sha256": "11cfc5190f9e158bbb25cb1f20718b2cba502aada7b3edb5b830d0a8fd0a9334",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves primitive recursiveness of integer ring arithmetic, integer order, and natural GCD/coprimality.",
+    "formal_envelope": "Covers parity Goedel encodings of Int (encode_int_ofNat, encode_int_negSucc), Primrec Int.",
+    "proof_engine": "Pure-kernel recursion-theory compositions over Mathlib Encodable and Primrec."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel recursion-theory proofs verified under assert_pure_kernel across all 23 checked."
+  },
+  "literature": {
+    "bib_keys": [
+      "Ringer2019",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Ringer2019",
+        "ref": "Sec. 2, canonical vs computational representations",
+        "role": "Highlights proof-engineering trade-offs when proving computability over library-native mathematical types."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Mathlib4",
+        "ref": "Computability.Primrec and Data.Rat.Encodable",
+        "role": "Defines target Encodable instances and Primrec predicates extended here to full Int."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Works directly against Mathlib canonical reduced Rat and its dense.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Extends Mathlib Computability.Primrec directly onto.",
+      "physlib_physlean": "No recursion-theoretic encoding infrastructure in.",
+      "coq_rocq": "Comparable to Coq Library of.",
+      "isabelle_afp": "Comparable to AFP Universal Turing.",
+      "other_lean": "Fills missing Primrec integer ring."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact Goedel numbering and primitive-recursive arithmetic over Mathlib.",
+      "where_idealization_breaks": [
+        "Cantor-style Denumerable ranking of rationals incurs non-polynomial."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure recursion-theoretic encoding infrastructure ensuring that signed integers and Mathlib canonical reduced Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Informal recursion-theory arguments treat a rational as a direct pair of integers Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "encode (n : Int) = 2 * n /\\ encode (negSucc n) = 2 * n + 1",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Reduced positive-denominator validity of raw rational c",
+      "formal_binder": "RawRatValid code",
+      "what_breaks_if_dropped": "Dropping positivity 0 < n.unpair.2 or coprimality from RawRatValid.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.EncodedIntegerRational.invalid_raw_code_control",
+      "witness_module": "PhysProof.Foundations.ComputableAnalysis.EncodedIntegerRational"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.85,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.EncodedIntegerRational.encode_int_ofNat",
+    "informal_claim": "Mathlib standard Encodable instance on integers maps every natural number.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "apply",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Prove Primrec directly against Mathlib Int and Rat.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "encode_int_ofNat",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Upstream primitive-recursive Int ring and Nat.Coprime lemmas directly."
+}

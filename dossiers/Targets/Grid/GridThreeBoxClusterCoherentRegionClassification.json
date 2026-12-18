@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Targets.Grid.GridThreeBoxClusterCoherentRegionClassification",
+  "fingerprints": {
+    "decl_sig_sha256": "558ba6f38dcd8104cfe7b8074a23c3de291c49c8369031ad4d311b9f3624df71",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Classifies all 512 subregions A of the 3x3 qubit grid by whether the reduced density matrices.",
+    "formal_envelope": "Proves in threeBoxClusterCoherent_reducedDensity_ne_iff that for any subset A of Vertex 3, reducedDensity threeBoxClusterCoherentPlus.",
+    "proof_engine": "Subset partial-trace monotonicity between two 6-site indistinguishable supersets and three minimal witnesses."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel exhaustive 512-region reduced-density distinguishability classification on the 3x3 qubit grid (0 sorrys, 0."
+  },
+  "literature": {
+    "bib_keys": [
+      "LiebRuskai1973",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LiebRuskai1973",
+        "ref": "Sec. II (consistent subsystem marginals under partial t",
+        "role": "Provides partial-trace consistency S <= A implying equal sub-marginals from equal super-marginals"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Targets.Grid.GridThreeBoxClusterCoherentRegio",
+        "role": "Proves threeBoxClusterCoherent_reducedDensity_ne_iff and minimal_distinguishing_iff on Vertex 3"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Unlike LiebRuskai1973 general entropic strong-subadditivity theory, this module uses only elementary local-operator support monotonicity.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Combines Mathlib Finset inclusion order.",
+      "physlib_physlean": "No lattice subregion marginal-distinguishability classifications.",
+      "coq_rocq": "No comparable poset-monotonicity compression of.",
+      "isabelle_afp": "No 9-qubit lattice partial-trace classification.",
+      "other_lean": "Feeds both GridThreeBoxClusterCodePrivacy and GridThreeBoxClusterCoherentRegionReadout."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "All 512 spatial subsets A of the 3 by 3 nine-qubit grid.",
+      "where_idealization_breaks": [
+        "Tracing out either (0,1) or (0,0) alone turns opposite HK Bell."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In the coherent plus/minus pair on the 3x3 grid, sites F=(1,2) and G=(1,1) are locked.",
+    "paper_vs_kernel_trap": "Enumerating all 2^9 = 512 subsets of Vertex 3 and comparing partial-trace matrices of dimension up.",
+    "key_equation_ascii": "rho_A(+) != rho_A(-) <-> (1,2) in A \\/ (1,1) in A \\/ ((0,1) in A /\\ (0,0) in A)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "heartbeats"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Subregion containment for marginal consistency",
+      "formal_binder": "(hSA : S ⊆ A)",
+      "what_breaks_if_dropped": "In reducedDensity_eq_of_subset, if (hSA : S subseteq A) is dropped so S extends.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.3,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "threeBoxClusterCoherent_reducedDensity_ne_iff",
+    "informal_claim": "For any subset A of the 3x3 grid Vertex 3, the reduced density matrices.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "simp",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Exploit Boolean lattice monotonicity between maximal equal supersets and minimal unequal subsets.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Construct explicit optimal POVMs achieving full log 2 classical mutual information."
+}

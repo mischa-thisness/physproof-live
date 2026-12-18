@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.AQFTDHR.Counterexamples",
+  "fingerprints": {
+    "decl_sig_sha256": "e89ebdc446b2a0b1f95f137e11ef36dad6b779022aa12576b1b1b9636c4d3dc9",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2023",
+      "commit": "817f46184552b72ec77ee6943dfce191d9fe96c6",
+      "source_path": "arXiv:2306.08449 (Ciolli, Ruzzi & Vasselli) (see PhysProof/ThirdParty/DeepMind/AQFTDHR/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Proves upper-directed posets have homotopic causal paths, constructs the 3D Euclidean OpenBall3 causal poset.",
+    "formal_envelope": "Proves CausalPath.homotopic_of_directed, builds the OpenBall3 CausalPoset model, and proves scalarNet counterexamples.",
+    "proof_engine": "Combines inductive simplicial cone contractions with 3D Euclidean norm, cross-product."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "Papers.arxiv_2306_08449.diagProjTwo_not_mem_bot",
+      "Papers.arxiv_2306_08449.not_exists_directSum_scalarNet",
+      "Papers.arxiv_2306_08449.not_exists_isDirectSum_scalarNet",
+      "Papers.arxiv_2306_08449.not_exists_isometry_range_zero",
+      "Papers.arxiv_2306_08449.not_hasNonTrivialLocalAlgebras_scalarNet"
+    ],
+    "audit_notes": "Kernel-pure Apache-2.0 module from DeepMind formal-papers Section 2.3 providing concrete Euclidean poset."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "CiolliRuzziVasselli2024",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. III & Ch. IV",
+        "role": "Established double-cone and ball region posets as geometric substrates for local quantum."
+      },
+      "direct_formalized_source": {
+        "bib_key": "CiolliRuzziVasselli2024",
+        "ref": "Commun. Math. Phys. 405 (2024), Sec. 2.3",
+        "role": "Constructed meaningful localization poset examples and topological obstructions"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves path homotopy on any upper-directed PartialOrder and builds explicit 3D cross-product.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Uses Mathlib EuclideanSpace and metric.",
+      "physlib_physlean": "No AQFT causal poset homotopy.",
+      "coq_rocq": "No formalized AQFT localization poset.",
+      "isabelle_afp": "No AQFT causal poset non-vacuity.",
+      "other_lean": "Feeds OpenBall3 geometry directly into."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "3D spatial-slice open-ball localization regions corresponding to Minkowski double cones.",
+      "where_idealization_breaks": [
+        "In 1D spatial slices (1+1D spacetime), removing a ball."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In three-dimensional flat space, any two bounded balls fit inside a common larger ball.",
+    "paper_vs_kernel_trap": "Physics papers assert visually that three-dimensional ball complements are connected, whereas Lean constructs explicit cross-product.",
+    "key_equation_ascii": "o1 <= o2 <=> dist(c1, c2) + r1 <= r2; perp(o1, o2) <=> r1 + r2 < dist(c1, c2)",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "gate0-anti-goodhart",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Upper-directedness of causal poset K",
+      "formal_binder": "(hdir : ∀ x y : K, ∃ m : K, x ≤ m ∧ y ≤ m)",
+      "what_breaks_if_dropped": "Without upper-directedness providing a common enclosing bound, coneSimplex1 cannot contract parallel.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.25,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "CausalPath.homotopic_of_directed",
+    "informal_claim": "In any upper-directed partially ordered set, any two simplicial causal paths sharing.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Axiomatizing abstract causal posets without concrete Euclidean witnesses risks hidden.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize the punctured-plane 2D open-disk poset witness exhibiting non-contractible causal."
+}

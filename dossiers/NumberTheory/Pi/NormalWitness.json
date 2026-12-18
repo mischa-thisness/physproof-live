@@ -1,0 +1,143 @@
+{
+  "module": "PhysProof.NumberTheory.Pi.NormalWitness",
+  "fingerprints": {
+    "decl_sig_sha256": "8c281c54e04c05a158860ef2a1f7516f0917fba38acbb14afa989d2b903b28b9",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "061dfed7f5fe10efa0a251dd53f4c8f42c5b024d5b9e068827617949e3661fba"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure number-theory and computability module (no physical dynamics) proving base-b Borel normality of coprime Stoneham constants stoneham b.",
+    "formal_envelope": "Proves summability, (0, 1) bounds, and irrationality of stoneham b c for all integers b, c.",
+    "proof_engine": "Combines Lifting-the-Exponent p-adic multiplicative-order lower bounds with geometric Weyl exponential-sum cancellation and ComputableReal prefix-machine."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.NumberTheory.Pi.prime_not_dvd_factorial"
+    ],
+    "audit_notes": "CC0-1.0 pure-kernel number-theory and computability module (assert_no_sorry and assert_pure_kernel on all 11 public theorems; PP-0173, PP-0174."
+  },
+  "literature": {
+    "bib_keys": [
+      "Stoneham1973",
+      "BaileyCrandall2002",
+      "Kolmogorov1965",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Stoneham1973",
+        "ref": "On absolute (j, epsilon)-normality in the rational frac",
+        "role": "Introduces Stoneham constants alpha_{b,c} and proves base-b normality from multiplicative order growth."
+      },
+      "direct_formalized_source": {
+        "bib_key": "BaileyCrandall2002",
+        "ref": "Random Generators and Normal Numbers, Weyl-sum proof fo",
+        "role": "Provides the exponential-sum architecture reducing Stoneham normality to geometric residue cancellation modulo."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Matches BaileyCrandall2002 full coprime generality (b, c >= 2 with Nat.Coprime b c, dropping Stoneham1973 odd-prime.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 lacks constructive Borel-normal real witnesses and Stoneham constant exponential-sum bounds.",
+      "physlib_physlean": "No overlap; pure diophantine equidistribution and algorithmic information theory.",
+      "coq_rocq": "No Coq formalization of two-parameter Stoneham normality or constructive Borel-normal non-Martin-Lof-random witnesses.",
+      "isabelle_afp": "Isabelle AFP includes Champernowne-style normal number constructions without the full two-parameter Stoneham.",
+      "other_lean": "First pure-kernel Lean 4 proof of the full coprime two-parameter Stoneham theorem paired."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure number theory and algorithmic randomness over R for all coprime integer pairs b.",
+      "where_idealization_breaks": [
+        "Proves base-b normality of stoneham b c specifically in radix b; normality."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Mathematical intuition (pure number theory, no physical dynamics): spacing rational terms at b^(-c^k) locks base-b digit windows.",
+    "paper_vs_kernel_trap": "Paper Weyl-sum proofs invoke Lifting-the-Exponent uniformly across primes dividing c, glossing over the dyadic p = 2 exception.",
+    "key_equation_ascii": "stoneham(b, c) = sum_{k>=1} 1 / (c^k * b^(c^k)); Coprime b c => IsBorelNormal b (ston",
+    "glossary_anchors": [
+      "pi-normality",
+      "computability-bb-ck",
+      "omega"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Coprimality of radix b and denominator parameter c",
+      "formal_binder": "(hbc : Nat.Coprime b c)",
+      "what_breaks_if_dropped": "Without Nat.Coprime b c, Borel normality is false in general (for b = c =.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.4,
+    "information_weight": 0.5,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "number-theory-zeta",
+    "cross_pillar_bridges": [
+      {
+        "target_module": "PhysProof.NumberTheory.Pi.BorelNormality",
+        "mechanism": "Applies Wall's Weyl-equidistribution criterion for IsBorelNormal to the Stoneham shifted sequence."
+      }
+    ]
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.NumberTheory.Pi.isBorelNormal_stoneham",
+    "informal_claim": "For all coprime integers b, c >= 2, the Stoneham constant stoneham b c = sum_{k>=1}.",
+    "key_tactic_idioms": [
+      "Lifting-the-Exponent p-a",
+      "omega modular arithmetic",
+      "Weyl geometric exponenti"
+    ],
+    "anti_goodhart_lesson": "Proving exists_isBorelNormal nonconstructively via Lebesgue measure on [0, 1] gives zero computable witness; constructing.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [
+      "pi_stoneham_computable",
+      "pi_stoneham_irrational"
+    ],
+    "lab_cockpit": "pi",
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.NumberTheory.Pi.isBorelNormal_stoneham",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Formalize Korobov-Bailey-Crandall pseudorandom normal number generators driven by the base-2 Stoneham orbit with explicit."
+}

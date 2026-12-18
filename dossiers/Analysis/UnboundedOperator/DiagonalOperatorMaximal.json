@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.DiagonalOperatorMaximal",
+  "fingerprints": {
+    "decl_sig_sha256": "e7bd9dbba401d0d681e1ffc07ca57a3d45ebe4d565c026183c1c5697a76a7faa",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs the closed, self-adjoint maximal multiplication operator diagOpMax on complex l2 sequences.",
+    "formal_envelope": "Covers arbitrary real multiplier sequences lam from Nat to Real.",
+    "proof_engine": "Verifies graph closure, adjoint-domain inclusion, and properness."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.UnboundedOperator.natMul_domWitness_not_memℓp"
+    ],
+    "audit_notes": "Pure-kernel verification of diagOpMax closure and self-adjointness on DiagH, paired."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Schmudgen2012"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. VIII/II, Multiplication operator form of the spect",
+        "role": "Canonical model for every self-adjoint operator on a separable Hilbert space"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Schmudgen2012",
+        "ref": "Prop. 1.5 & Example 3.1, Maximal multiplication operato",
+        "role": "Direct proof template showing adjointDomain(D_max) <= maxDomain"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Specializes textbook measure-space multiplication operators to countable complex l2 sequences.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib has bounded mulLp concepts.",
+      "physlib_physlean": "Not covered in PhysLean.",
+      "coq_rocq": "No maximal unbounded multiplication operator.",
+      "isabelle_afp": "Isabelle AFP lacks unbounded maximal.",
+      "other_lean": "First complete Lean 4 proof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Discrete l^2(Nat, Complex) maximal domain {x | sum.",
+      "where_idealization_breaks": [
+        "Continuous-variable position or differential operators require measure-theoretic."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "An unbounded mode-energy observable acts legally only on quantum states whose energy-weighted Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Hellinger-Toeplitz forbids total symmetric unbounded operators, and maxMulToFun requires an explicit Memℓp proof Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "maxDomain(lam) = { x in l^2 | sum_k |lam_k * x_k|^2 < inf },   domWitness_k = 1/(k+1)",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Square-summability of eigenvalue-weighted sequence",
+      "formal_binder": "(hx : x ∈ maxDomain lam)",
+      "what_breaks_if_dropped": "Without maxDomain membership, coordinate multiplication by linear weights maps.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.UnboundedOperator.natMul_domWitness_not_memℓp",
+      "witness_module": "PhysProof.Analysis.UnboundedOperator.DiagonalOperatorMaximal"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.3,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.UnboundedOperator.diagOpMax_isSelfAdjoint_direct",
+    "informal_claim": "For every real sequence lam on complex l2, coordinate multiplication.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "simp",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "An unbounded operator definition is incomplete without proving.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove UnboundedOperator.closure (diagOp lam) = diagOpMax lam."
+}

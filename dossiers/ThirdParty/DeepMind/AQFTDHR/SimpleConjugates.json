@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.AQFTDHR.SimpleConjugates",
+  "fingerprints": {
+    "decl_sig_sha256": "31d1531b4994dc4702b348b42e5588079700b75be12002a76e4347a31406e0e6",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2023",
+      "commit": "817f46184552b72ec77ee6943dfce191d9fe96c6",
+      "source_path": "arXiv:2306.08449 (Ciolli, Ruzzi & Vasselli) (see PhysProof/ThirdParty/DeepMind/AQFTDHR/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Formalizes DHR conjugate pairs, categorical duals, and explicit conjugate cocycles with irreducibility proofs.",
+    "formal_envelope": "Proves local conjugate equations equivalent to Mathlib ExactPairing duals and constructs irreducible.",
+    "proof_engine": "Monoidal category coherence rewriting reduced to local operator-algebraic star."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Vendored Apache-2.0 DeepMind formalization of arXiv:2306.08449 with zero sorrys and scope=none; proves."
+  },
+  "literature": {
+    "bib_keys": [
+      "DoplicherHaagRoberts1971",
+      "CiolliRuzziVasselli2024",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "DoplicherHaagRoberts1971",
+        "ref": "Sec. 3",
+        "role": "Established antiparticle conjugate sectors, pair-annihilation intertwiners, and simple dimension-one charges."
+      },
+      "direct_formalized_source": {
+        "bib_key": "CiolliRuzziVasselli2024",
+        "ref": "Sec. 3.4-3.5",
+        "role": "Formulates conjugate sectors and simple localized charges in the monoidal category."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Realizes monoidal unitors and associators via eqToHom regional identity operators and characterizes.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Instantiates Mathlib monoidal ExactPairing, HasLeftDual.",
+      "physlib_physlean": "No DHR antiparticle conjugate sector.",
+      "coq_rocq": "No formalized DHR conjugate equations.",
+      "isabelle_afp": "No monoidal C*-category DHR conjugate.",
+      "other_lean": "Feeds directly into DeepMind AQFTDHR."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Covariant 1-cocycles admitting DHR conjugate intertwiners or simple invertible localized.",
+      "where_idealization_breaks": [
+        "Infinite-statistics sectors without phase-space compactness need not admit DHR."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models particle-antiparticle annihilation via categorical duals and constructs explicit antiparticle sectors for simple bosonic.",
+    "paper_vs_kernel_trap": "Paper proofs treat vacuum tensoring strictly, whereas Lean requires explicit eqToHom unitors, associators, and star-adjoint.",
+    "key_equation_ascii": "(X <| f).app a = X.rhoAt a a (f.app a); (f |> Z).app a = f.app a",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "DHR conjugate zigzag pairing",
+      "formal_binder": "(h : IsConjugatePair X Xbar r rbar)",
+      "what_breaks_if_dropped": "Without IsConjugatePair, the regional star and rhoAt identities fail, preventing rbar.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.25,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "whiskerLeft_app",
+    "informal_claim": "Shows that left monoidal whiskering of an intertwiner f by X evaluates.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "have",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Asymmetry between nontrivial left whiskering via X.rhoAt and identity right.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend explicit conjugate cocycle construction from simple dimension-one sectors."
+}

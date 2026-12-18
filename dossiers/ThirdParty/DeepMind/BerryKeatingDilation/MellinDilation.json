@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.BerryKeatingDilation.MellinDilation",
+  "fingerprints": {
+    "decl_sig_sha256": "ae30828f75922c1c9ef24be8ba615fee4e11db55c2e72f9d4ad098be54f7cd39",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2607.19067 (Liu) (see PhysProof/ThirdParty/DeepMind/BerryKeatingDilation/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure mathematical operator analysis (Apache-2.0, pure kernel, E0) formalizes the symmetric dilation core, momentum.",
+    "formal_envelope": "This module proves TestDomain commutator identities, constructs densely defined symmetric dilationCore.",
+    "proof_engine": "Derivative support containment, logarithmic coordinate isometries, and Fourier rewrites."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Vendored Apache-2.0 DeepMind code compiles in the pure kernel with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Ch. IX-X",
+        "role": "Fourier analysis and unbounded symmetric differential cores"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "BerryKeatingDilation.MellinDilation",
+        "role": "Vendored Lean 4 dilation core and Mellin unitary"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The formalization proves derivative support containment on TestDomain and factors mellinUnitary.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Builds unitary L2 Mellin transform.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "Absent in Coq/Rocq.",
+      "isabelle_afp": "Absent in Isabelle AFP.",
+      "other_lean": "Vendored from DeepMind Formal Papers."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Unbounded differential operators on C_c^infinity(0, infinity) and unitary L2 Mellin-Fourier.",
+      "where_idealization_breaks": [
+        "Half-line momentum -i d/dx is symmetric on TestDomain."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Logarithmic coordinates convert multiplicative scale dilations on the positive half line into additive translations.",
+    "paper_vs_kernel_trap": "Informal proofs manipulate differential commutators algebraically, whereas Lean requires proving compact positive support invariance.",
+    "key_equation_ascii": "D psi(x) = -i (2 x psi'(x) + psi(x)); (M D psi)(tau) = 2 tau (M psi)(tau)",
+    "glossary_anchors": [
+      "rh-quantum-chaos",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Topological support containment inside half-line test s",
+      "formal_binder": "(hsub : tsupport f ⊆ tsupport (ψ : ℝ → ℂ))",
+      "what_breaks_if_dropped": "Without hsub in mkTestDomainOfTsupportSubset, arbitrary smooth functions like constant one violate.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.25,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "number-theory-zeta",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "coe_testDilation_def",
+    "informal_claim": "For every smooth compactly supported half-line test function, applying the linear endomorphism.",
+    "key_tactic_idioms": [
+      "tsupport_deriv_subset_ts",
+      "Log-coordinate L2 isomet",
+      "Fourier-Mellin integral "
+    ],
+    "anti_goodhart_lesson": "Do not prove differential operator identities on total functions where.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Couple the unitary Mellin-dilation core to phase-space cutoff operators."
+}

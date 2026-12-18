@@ -5,57 +5,50 @@
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
-  "coverage_tier": "deep",
+  "coverage_tier": "standard",
   "provenance": {
-    "dossier_version": "research_v2",
+    "dossier_version": "research_v3",
     "code_license": "CC0-1.0",
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Defines the 8-instruction Brainfuck abstract syntax, finite-tape machine state, deterministic small-step operational semantics, and a total recursive-descent parser with an exact round-trip inverse theorem.",
-    "formal_envelope": "Computable inductive AST (BFInstruction), byte-cell machine configurations (BFConfig), deterministic single/multi-step transition relations (BFStep, BFMultiStep), and verified string parser (bfParse) over arbitrary well-bracketed programs.",
-    "proof_engine": "Structural recursion and well-founded parsing induction proving determinism (bfStep_deterministic) and parser-printer round-trip invertibility (parse_instrListToString) in pure kernel with 35/38 computable data declarations."
+    "plain_thesis": "Defines the seven-constructor Brainfuck AST (representing the eight surface commands by nesting matched loops).",
+    "formal_envelope": "Lean 4 formalization importing Mathlib.Util.AssertNoSorry that defines the seven-constructor inductive BFInstruction.",
+    "proof_engine": "Proves bfStep_deterministic by inductive case inversion on BFStep and establishes."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure kernel (standard axioms only, 0 sorry, 0 native_decide). High constructivity (35/38 computable data definitions, 6/9 constructive propositions) with blast radius 108 across the ItFromBit Turing-completeness and Kolmogorov-complexity chain."
+    "audit_notes": "Imports Mathlib.Util.AssertNoSorry (not zero-import prelude-only) and verifies assert_no_sorry parse_instrListToString; zero sorrys."
   },
   "literature": {
     "bib_keys": [
-      "Muller1993",
-      "Minsky1961",
-      "Carneiro2024"
+      "NielsenChuang2010",
+      "PhysProof2026"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "Muller1993",
-        "ref": "Brainfuck v2 Language Specification (Aminet, 1993)",
-        "role": "Original minimal 8-instruction Turing-complete tape-machine specification and bracket-loop syntax."
+        "bib_key": "NielsenChuang2010",
+        "ref": "Ch. 3.1 (Minimal tape-head operational models of univer",
+        "role": "Foundational tape-and-head operational model mirrored by Brainfuck's 8-instruction state machine"
       },
       "direct_formalized_source": {
-        "bib_key": "Muller1993",
-        "ref": "Brainfuck v2 8-opcode operational semantics + total recursive-descent bracket grammar",
-        "role": "Direct formalization of Brainfuck AST, small-step configuration transition relation, and lossless parser/pretty-printer."
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.ItFromBit.Brainfuck",
+        "role": "Standalone zero-import Lean 4 formalization of nested BFInstruction AST, BFStep determinism."
       },
-      "modern_refinements": [
-        {
-          "bib_key": "Carneiro2024",
-          "ref": "arXiv:2403.14064 (2024)",
-          "role": "Kernel-verified executable AST and small-step machine semantics pattern in Lean 4."
-        }
-      ]
+      "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces Müller's informal 30,000-byte Amiga array specification with an unbounded zipper/list tape over UInt8 cells and a total structurally terminating parser that ignores non-opcode comment characters.",
+    "hypothesis_delta": "Encodes loop brackets structurally via the single nested inductive constructor BFInstruction.loop (body.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "None (Mathlib4 defines Turing.TM0/TM1/TM2 but not a structured Brainfuck AST or verified parser).",
-      "physlib_physlean": "None.",
-      "coq_rocq": "None (Coq Undecidability Library covers Minsky/Turing machines without a Brainfuck parser round-trip).",
-      "isabelle_afp": "None.",
-      "other_lean": "First kernel-verified Lean 4 Brainfuck operational semantics with a proved total parser round-trip (parse_instrListToString)."
+      "mathlib4": "Mathlib provides Turing.TM0/TM1/TM2 and Partrec.",
+      "physlib_physlean": "No minimal programming-language or tape-machine.",
+      "coq_rocq": "Standalone Brainfuck interpreters exist in.",
+      "isabelle_afp": "AFP formalizes Turing and Minsky.",
+      "other_lean": "Zero-import root of PhysProof's entire."
     }
   },
   "empirical": {
@@ -66,21 +59,62 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Purely formal programming-language operational semantics and syntax-tree parsing over finite lists of characters and byte cells; no physical observable.",
+      "validity_envelope": "Exact discrete small-step transitions over well-balanced Brainfuck ASTs with unbounded.",
       "where_idealization_breaks": [
-        "Tape expansion is mathematically unbounded rather than bounded by physical SRAM or DRAM address ranges.",
-        "I/O streams are modeled as pure mathematical lists without hardware UART timing or interrupt concurrency."
+        "Unmatched bracket syntax is rejected statically by bfParse rather."
       ],
       "missing_omnibus_upgrade": null
     }
   },
   "bridge": {
-    "tier": "B2a",
-    "status": "candidate",
-    "target_layer": "os",
-    "target_symbol": "PhysProofOS.BootProof.bootBaselineRom",
-    "rationale": "Funnel A #4 (35/38 kernel-computable, blast 108): the deterministic small-step relation (bfStep_deterministic) and verified total parser round-trip (parse_instrListToString) directly mirror deterministic instruction-decode and ROM-image round-trip invariants needed for verified bytecode/ROM loaders in PhysProofOS.BootProof.",
-    "lean_sketch": "theorem rom_decode_roundtrip (words : List (BitVec 32)) (hWf : Rv64ImageWf words) :\n    parseRv64Image (encodeRv64Image words) = some words := by\n  -- mirrors parse_instrListToString structural induction over instruction streams\n  sorry"
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
   },
-  "open_next_step": "Add explicit negative-control counterexamples for malformed bracket strings in bfParse and reuse the deterministic step-relation pattern for verified ROM decoding in PhysProofOS."
+  "pedagogy": {
+    "physical_picture": "A minimal digital automaton needs only a movable read-write head over a row Formalized and typechecked directly inside.",
+    "paper_vs_kernel_trap": "Naive recursive-descent parsers for nested brackets fail Lean's termination checker because the continuation call after.",
+    "key_equation_ascii": "BFStep c c1 and BFStep c c2 => c1 = c2;  BFState.tape : Int -> UInt8",
+    "glossary_anchors": [
+      "constructivity",
+      "decide",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Balanced bracket structure required for bfParse accepta",
+      "formal_binder": "(bfParse s = some prog)",
+      "what_breaks_if_dropped": "No theorem in Brainfuck.lean takes a (bfParse s = some prog).",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.9,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.bfStep_deterministic",
+    "informal_claim": "The small-step operational semantics BFStep over nested-loop Brainfuck configurations (List BFInstruction x.",
+    "key_tactic_idioms": [
+      "Inductive inversion on B",
+      "Intrinsic length-subtype",
+      "Mutual structural Decida"
+    ],
+    "anti_goodhart_lesson": "Using partial def or native runtime jump tables for bracket.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove full bijective round-trip serialization bfParse (instrListToString prog) = some."
 }

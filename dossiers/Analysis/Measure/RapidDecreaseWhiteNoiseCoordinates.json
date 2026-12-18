@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Analysis.Measure.RapidDecreaseWhiteNoiseCoordinates",
+  "fingerprints": {
+    "decl_sig_sha256": "6e2ead8588b092ffa508305a8c8e35c841347b2b258e8e85d4a1a1a4b6243cef",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure-kernel coordinate characterization of sequence-dual white noise as independent standard normal variables.",
+    "formal_envelope": "Proves infinite-product Gaussian coordinate pushforward, mutual independence, almost-sure l2 divergence.",
+    "proof_engine": "Matches finite injective Gram matrices and applies EllTwoGaussian."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.RapidDecreaseWhiteNoise.not_summable_const_one_nnreal"
+    ],
+    "audit_notes": "CC0-1.0 pure-kernel module verified by assert_pure_kernel with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "GelfandVilenkin1964",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GelfandVilenkin1964",
+        "ref": "Vol. 4, Ch. III–IV",
+        "role": "Hilbert-Schmidt support obstruction for white noise"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "RapidDecreaseWhiteNoiseCoordinates",
+        "role": "Pure-kernel infinitePi equivalence and almost-sure non-l2 obstruction"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves undamped total coercion toEll2 collapses to Dirac zero.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "First bridge connecting Mathlib Measure.infinitePi.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "Absent in Rocq.",
+      "isabelle_afp": "Absent in Isabelle AFP.",
+      "other_lean": "Unifies nuclear Minlos dual measures."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Orthonormal unit-sequence coordinate projections of white noise.",
+      "where_idealization_breaks": [
+        "Undamped coordinate draws fail l2 membership almost."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Evaluating discrete white noise on unit modes yields independent unit normals Formalized and typechecked directly inside the Lean 4 kernel.",
+    "paper_vs_kernel_trap": "Total coercion toEll2 maps non-l2 sequences to zero, so pushing undamped white noise Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "nu.map coords = infinitePi (gaussianReal 0 1), and ae omega, not Mem_l2(coords omega)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "gate0-anti-goodhart",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Injectivity of coordinate index tuple",
+      "formal_binder": "(he : Function.Injective e)",
+      "what_breaks_if_dropped": "Without injectivity of e, repeated coordinate indices produce off-diagonal.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.RapidDecreaseWhiteNoise.bilinGram_unitSeq_const_ne_one",
+      "witness_module": "PhysProof.Analysis.Measure.RapidDecreaseWhiteNoiseCoordinates"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.2,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.RapidDecreaseWhiteNoise.whiteNoise_coords_map_eq_infinitePi",
+    "informal_claim": "Any measure on WeakDual R RapidDecrease extending the ell2Cov cylindrical.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Matching Measure.infinitePi across all injective tuples contrasts explicitly.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove Cameron-Martin quasi-invariance of nuclear white noise."
+}

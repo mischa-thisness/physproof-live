@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Targets.ConstructiveProofChain",
+  "fingerprints": {
+    "decl_sig_sha256": "21dcee8cd76b2fec3190e1c4054676ffee2907c0c1a407229674f6a35a843221",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Decidable finite metadata DAG cataloging a ten-step constructive Yang-Mills roadmap from lattice gauge theory.",
+    "formal_envelope": "Pure kernel finite list tallies, index bounds, and topological index ordering.",
+    "proof_engine": "Kernel-decidable finite list evaluation via decide and simp."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero local sorrys or custom axioms; status tags and theorem names."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSchrader1975",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSchrader1975",
+        "ref": "Thm. 3.1",
+        "role": "Euclidean-to-Wightman reconstruction target of the constructive chain."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Targets.ConstructiveProofChain",
+        "role": "Ten-node constructive Yang-Mills dependency DAG and status tallies."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Checks finite list acyclicity and status counts via decide on static ProofStep.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "List decidability only; no QFT.",
+      "physlib_physlean": "Uses todo attributes; no decidable.",
+      "coq_rocq": "No constructive QFT roadmap DAG.",
+      "isabelle_afp": "No constructive QFT dependency ledger.",
+      "other_lean": "Embeds Blueprint-style DAG checks inside."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Metatheoretic dependency and status accounting across PhysProof constructive Euclidean-to-Minkowski QFT.",
+      "where_idealization_breaks": [
+        "String-typed ProofStep fields do not enforce kernel type-equality between."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Constructive gauge theory progresses from finite lattice actions through cluster expansions, continuum limits Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Proving chain_acyclic on ProofStep records certifies only strictly smaller integer dependency indices, not logical implication.",
+    "key_equation_ascii": "|Chain| = 10 = 2 (proved) + 5 (partial) + 3 (sorryD);  forall s, deps(s) < 10",
+    "glossary_anchors": [
+      "decide",
+      "permanent-sorry-registry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Chain membership guard on dependency-index bounds",
+      "formal_binder": "step in constructiveProofChain",
+      "what_breaks_if_dropped": "Without membership in constructiveProofChain, an arbitrary ProofStep record could carry dependency.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.4,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "deps_in_range",
+    "informal_claim": "Every ProofStep in the ten-element constructiveProofChain list references only dependency indices strictly.",
+    "key_tactic_idioms": [
+      "decide",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Declaration names can drift after roadmap edits (three_steps_proved actually proves.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Upgrade String-labeled ProofStep edges to a typed Prop implication chain."
+}

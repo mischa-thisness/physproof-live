@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.QFT.HKClustering.WightmanRealization",
+  "fingerprints": {
+    "decl_sig_sha256": "f602d719a60edd03a7a338235182dde0431c3bf37fba60061c9905bc76424ffd",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines a Hilbert-space Wightman realization of a Haag-Kastler net and transfers gapped.",
+    "formal_envelope": "Pairs an HKTheory net with a WightmanTheory via a Poincare-covariant.",
+    "proof_engine": "Rewrites algebraic state covariances and four-leg norms."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.WightmanTie.not_line_of_hasMassGap",
+      "PhysProof.WightmanTie.onePoint_not_cyclic",
+      "PhysProof.WightmanTie.twoConst_no_realization"
+    ],
+    "audit_notes": "Kernel-pure CC0-1.0 bridge module with zero sorrys and zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "BisognanoWichmann1975",
+      "BrunettiFredenhagenVerch2003"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BisognanoWichmann1975",
+        "ref": "Sec. II",
+        "role": "Intertwining local operator algebras with a covariant Wightman Hilbert space"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BrunettiFredenhagenVerch2003",
+        "ref": "Sec. 2",
+        "role": "Algebraic net covariance and Hilbert-space state representation"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Makes the C-star representation map, automatic norm contraction, vacuum state.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "C-star and ContinuousLinearMap algebra without.",
+      "physlib_physlean": "No Haag-Kastler nets or GNS.",
+      "coq_rocq": "No bridge connecting Haag-Kastler C-star.",
+      "isabelle_afp": "No AQFT net-to-Wightman realization or.",
+      "other_lean": "First Lean 4 formalization transferring."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Poincare-covariant bounded observable nets admitting a vacuum-compatible Hilbert-space.",
+      "where_idealization_breaks": [
+        "Curved-spacetime local algebras lacking a global Poincare-invariant."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "An abstract net of regional laboratory observables inherits exponential correlation decay once Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Informal AQFT papers silently identify abstract C-star net elements with concrete Hilbert-space operators Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "|omega(a*b) - omega(a)*omega(b)| <= exp(-Delta * r) * stateLegs(a, b)^(1/4)",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Time-collar commutativity of net observables",
+      "formal_binder": "(hc : ∀ t : ℝ, |t| < r → Commute (hk.poincareAction (ti",
+      "what_breaks_if_dropped": "Without commutation across the open time collar |t| <.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.1,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.WightmanTie.WightmanRealization.covariance_le",
+    "informal_claim": "Under mass gap Delta and zero-energy nondegeneracy, observables commuting.",
+    "key_tactic_idioms": [
+      "four-leg fourth-root nor",
+      "unitary conjugation tran",
+      "Lorentz frame pullback c"
+    ],
+    "anti_goodhart_lesson": "Replacing unverified Borchers-type linking axioms with WightmanRealization turns.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Construct GNS Wightman realizations directly from Haag-Kastler vacuum."
+}

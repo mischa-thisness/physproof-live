@@ -1,0 +1,135 @@
+{
+  "module": "PhysProof.Physics.CondensedMatter.BandGap",
+  "fingerprints": {
+    "decl_sig_sha256": "19e21629dfad5d47bfc3f5f0589e43b596af647466fc87fc5418e1e0264d95f3",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Equates finite Hermitian matrix eigenspace projections with diagPVM and witnesses HasBandGap on finite SSH.",
+    "formal_envelope": "Covers finite Hermitian Matrix n n Complex operators, finite 2N-site SSH matrices.",
+    "proof_engine": "Transports Matrix.IsHermitian.eigenvectorBasis into a HilbertBasis to reuse diagPVM_hasMassGap and DiagonalMassGap."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.no_eigenvalue_in_gap",
+      "PhysProof.ssh1_eigenvalue_not_in_Ioo"
+    ],
+    "audit_notes": "Sorry-free classical module where ssh_has_band_gap extracts finite minPosEigenvalue and silicon_has_band_gap witnesses."
+  },
+  "literature": {
+    "bib_keys": [
+      "Schmudgen2012",
+      "Bhatia1997"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Schmudgen2012",
+        "ref": "Ch. 4-5, Spectral measures unifying finite and infinite",
+        "role": "Operator-theoretic PVM framework underlying HasBandGap := HasMassGap"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Bhatia1997",
+        "ref": "Ch. I, Spectral theorem and spectral projections for He",
+        "role": "Finite-dimensional eigenspace orthogonal projection decomposition"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces thermodynamic-limit Bloch band dispersion with the minimum positive eigenvalue.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Builds on Mathlib Matrix.IsHermitian.eigenvectorBasis and.",
+      "physlib_physlean": "Not present in PhysLean.",
+      "coq_rocq": "MathComp has finite Hermitian spectral.",
+      "isabelle_afp": "Isabelle Jordan_Normal_Form diagonalizes Hermitian matrices.",
+      "other_lean": "First definitional and PVM-level unification."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional Hermitian matrices Matrix n n Complex and N-site tight-binding.",
+      "where_idealization_breaks": [
+        "Thermodynamic-limit infinite crystals can close finite-size gaps into gapless."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Spectral gap predicates unify finite lattice matrices and unbounded operators by requiring zero projection.",
+    "paper_vs_kernel_trap": "Theorem silicon_has_band_gap existentially selects two sites via sshModel 1 params.hopping 0 and ignores orbitalSplitting instead.",
+    "key_equation_ascii": "HasBandGap := HasMassGap,   finiteDimPVM hA = diagPVM (hermitianEigenHilbertBasis hA)",
+    "glossary_anchors": [
+      "isdefeq",
+      "pp-pillars",
+      "decide"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Hermiticity of the finite-dimensional Hamiltonian matri",
+      "formal_binder": "(hA : A.IsHermitian)",
+      "what_breaks_if_dropped": "Dropping hermiticity hypothesis hA removes eigenvectorBasis, so finiteDimPVM loses real eigenvalues.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.35,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.finiteDimPVM_eq_diagPVM",
+    "informal_claim": "Every finite-dimensional complex Hermitian matrix induces an eigenspace projection-valued measure equal.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "rw",
+      "decide"
+    ],
+    "anti_goodhart_lesson": "Naming a finite matrix parameter set SiliconParams does not make.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "eigenspaceProjectionCLM",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Lift TightBindingHamiltonian spectral measures across Bloch fiber direct integrals."
+}

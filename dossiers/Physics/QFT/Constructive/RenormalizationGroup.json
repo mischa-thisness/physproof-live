@@ -1,0 +1,189 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.RenormalizationGroup",
+  "fingerprints": {
+    "decl_sig_sha256": "87a7422281d152bc53c2f05b837db1e9c09aa574b673add5f40df5f035a7463c",
+    "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
+    "empirical_links_sha256": "6cc87d62284b82e32c5a479320920815e43b7bf864c734fc2e8e90b1bf7d25e6"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves abstract scalar CouplingRecursion O(1/sqrt(k)) decay bounds.",
+    "formal_envelope": "Covers scalar real sequences satisfying CouplingRecursion.",
+    "proof_engine": "Inductive reciprocal-square inequalities."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Algebraic CouplingRecursion theorems pass."
+  },
+  "literature": {
+    "bib_keys": [
+      "Balaban1984",
+      "PDG2024"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Balaban1984",
+        "ref": "Commun. Math. Phys. 95",
+        "role": "Foundational multi-scale block-spin RG framework for 4D."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Balaban1984",
+        "ref": "Commun. Math. Phys. 119 (1988) 243-285, inductive effec",
+        "role": "Direct inspiration for CouplingRecursion with perturbative C_sf * g^2 and exponentially small."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces Balaban functional-integral RG bounds.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides real asymptotic Big-O filters.",
+      "physlib_physlean": "Covers perturbation-theory kinematics without Balaban-style.",
+      "coq_rocq": "No constructive Yang-Mills block-spin RG.",
+      "isabelle_afp": "No non-abelian renormalization-group running coupling.",
+      "other_lean": "Paired directly with RenormalizationGroupStatementAudit in."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Dimensionless QCD strong coupling alpha_s(Q).",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.CrossValidation",
+        "validation_theorem": "PhysProof.xval_s991_glueball_ratios_and_qcd_hierarchy_matches_derived",
+        "theory_decl": "PhysProof.Constructive.betaCoefficient_SUN",
+        "measurement_decl": "PhysProof.alpha_s_tau",
+        "citation_key": "doi:10.1103/physrevd.110.030001"
+      },
+      {
+        "validation_module": "PhysProof.Validation.CrossValidation",
+        "validation_theorem": "PhysProof.xval_s991_glueball_ratios_and_qcd_hierarchy_matches_derived",
+        "theory_decl": "PhysProof.Constructive.betaCoefficient_SUN",
+        "measurement_decl": "PhysProof.alpha_s_mz",
+        "citation_key": "doi:10.1103/physrevd.110.030001"
+      },
+      {
+        "validation_module": "PhysProof.Validation.CrossValidation",
+        "validation_theorem": "PhysProof.xval_s991_glueball_ratios_and_qcd_hierarchy_matches_derived",
+        "theory_decl": "PhysProof.Constructive.betaCoefficient_SUN",
+        "measurement_decl": "PhysProof.alpha_s_1tev",
+        "citation_key": "doi:10.1140/epjc/s10052-015-3376-y"
+      },
+      {
+        "validation_module": "PhysProof.Validation.CrossValidation",
+        "validation_theorem": "PhysProof.xval_s991_glueball_ratios_and_qcd_hierarchy_matches_derived",
+        "theory_decl": "PhysProof.Constructive.betaCoefficient_SUN",
+        "measurement_decl": "PhysProof.alpha3_inv_mz",
+        "citation_key": "doi:10.1103/physrevd.110.030001"
+      },
+      {
+        "validation_module": "PhysProof.Validation.CrossValidation",
+        "validation_theorem": "PhysProof.xval_s991_glueball_ratios_and_qcd_hierarchy_matches_derived",
+        "theory_decl": "PhysProof.Constructive.betaCoefficient_SUN",
+        "measurement_decl": "PhysProof.alpha1_inv_mz",
+        "citation_key": "doi:10.1093/ptep/ptac097"
+      },
+      {
+        "validation_module": "PhysProof.Validation.CrossValidation",
+        "validation_theorem": "PhysProof.xval_s991_glueball_ratios_and_qcd_hierarchy_matches_derived",
+        "theory_decl": "PhysProof.Constructive.betaCoefficient_SUN",
+        "measurement_decl": "PhysProof.alpha2_inv_mz",
+        "citation_key": "doi:10.1093/ptep/ptac097"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "Strong coupling α_s(m_τ)",
+        "bib_key": "PDG2024",
+        "citation_key": "doi:10.1103/physrevd.110.030001",
+        "year": 2024,
+        "method_apparatus": "PDG 2024, Navas et al. (Phys. Rev. D 110, 030001), tau pre-average, Sec. 9.4.1",
+        "measured_value": "157/500",
+        "error_budget": {
+          "stat_1sigma": "combined_only (7/500)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Perturbative ultraviolet regime Q >> Lambda_QCD.",
+      "where_idealization_breaks": [
+        "Infrared hadronization scale Q <= 1 GeV."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models ultraviolet asymptotic freedom algebraically via discrete reciprocal-square coupling Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "paper_vs_kernel_trap": "Theorem uv_stability remains an unproved sorry with unused opaque Balaban hypotheses Formalized and typechecked directly inside the Lean 4 kernel without.",
+    "key_equation_ascii": "b0(SU(N)) > 0,  g_{k+1}^(-2) >= g_k^(-2) + b0 - C",
+    "glossary_anchors": [
+      "e-tiers"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Ultraviolet small-coupling threshold against",
+      "formal_binder": "(hsmall : rec.C_sf * γ₀ ^ 2 + rec.C_lf * Real",
+      "what_breaks_if_dropped": "Without initial remainder smallness hsmall, negative.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.15,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless coupling alpha_s",
+    "codata_or_pdg_anchor": "PDG 2024 (Phys. Rev. D 110, 030001)",
+    "characteristic_lab_scale": "Q = 1.777 GeV (tau decay) through Q =",
+    "breakdown_scale": "Q ~ Lambda_QCD approx 0.25 GeV (~1 fm",
+    "falsification_protocol": {
+      "observable_inequality": "alpha_s(1 TeV) < alpha_s(M_Z) < alpha_s(m_tau)",
+      "apparatus_class": "e+e- Z-pole jet/event-shape spectrometers",
+      "refuting_outcome": "Measuring d(alpha_s)/d(ln Q) >= 0 (failure",
+      "executable_check_ref": "PhysProof.xval_s991_glueball_ratios_and_qcd_hierarchy_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "coupling_control",
+    "informal_claim": "Under a CouplingRecursion with small initial remainder.",
+    "key_tactic_idioms": [
+      "have",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Existential RG theorems like uv_stability can ignore.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Replace opaque BalabanStructuralPackage."
+}

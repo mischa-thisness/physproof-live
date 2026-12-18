@@ -1,0 +1,127 @@
+{
+  "module": "PhysProof.Targets.ItFromBitBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "ed943c266a473d8e7fc8f0621902f423c15acb5fec86a5a2c591b6c20e330115",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Relates exact natural and rational point-spectrum subsets to PVM mass gaps of unbounded self-adjoint.",
+    "formal_envelope": "Proves open-gap spectral exclusion on (0, Delta), discrete gap Delta_fin = 2.",
+    "proof_engine": "Projection-valued measure support lemmas, spectral exclusion contradiction arguments, and diagonal."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.mathlib_debt_spectralMeasure_Ici_nonzero_of_excited",
+      "PhysProof.numberOperatorMax_spectrum_empty_Ioo_zero_one",
+      "PhysProof.spectrum_avoids_gap",
+      "PhysProof.spectrum_avoids_gapB",
+      "PhysProof.spectrum_avoids_gapB_unconditional",
+      "PhysProof.spectrum_avoids_gap_unconditional"
+    ],
+    "audit_notes": "Zero sorrys and zero custom axioms across total-set SpectralMeasure and Borel SpectralMeasureB."
+  },
+  "literature": {
+    "bib_keys": [
+      "HastingsKoma2006",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "HastingsKoma2006",
+        "ref": "Sec. 2, spectral gap definition above ground state",
+        "role": "Anchors the Hilbert-space operator formulation of a strict positive spectral gap above."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Targets.ItFromBitBridge",
+        "role": "Proves spectral exclusion on (0, Delta) and bidirectional discrete-to-PVM gap implications."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Assumes exact point inclusion in T.spectrum, Delta > 1 with an existing.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Extends Mathlib Hilbert-space infrastructure with.",
+      "physlib_physlean": "No unbounded Hilbert-space PVM spectral.",
+      "coq_rocq": "No unbounded PVM mass-gap to.",
+      "isabelle_afp": "Isabelle AFP formalizes bounded operators.",
+      "other_lean": "Connects PhysProof discrete Brainfuck gap."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Abstract unbounded self-adjoint operators on complex Hilbert spaces equipped.",
+      "where_idealization_breaks": [
+        "Assumes exact spectral point embedding without modeling finite-lattice discretization."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "If a self-adjoint Hamiltonian has a strict spectral gap (0, Delta) above zero, no.",
+    "paper_vs_kernel_trap": "Numerical lattice physics approximates continuum spectra up to truncation error, whereas it_from_bit_bridge assumes exact Nat.",
+    "key_equation_ascii": "HasMassGapB T hsa E Delta /\\ Embeds spec T -> FiniteSpectrumHasGap spec",
+    "glossary_anchors": [
+      "mathlib4",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Exact inclusion of discrete sample values in operator s",
+      "formal_binder": "(hembed : FiniteSpectrumEmbedsInSpectrum spec T)",
+      "what_breaks_if_dropped": "Without hembed : FiniteSpectrumEmbedsInSpectrum spec T, membership 1 in spec does.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.35,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.it_from_bit_bridge",
+    "informal_claim": "If a self-adjoint unbounded operator T has PVM mass gap Delta >.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "simp",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Check whether discrete-to-continuum spectral bridges assume exact point inclusion.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Replace exact point-embedding hypotheses with norm-resolvent convergence bounds transferring perturbed."
+}

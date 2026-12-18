@@ -1,0 +1,129 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.HorizontalLiftChoice",
+  "fingerprints": {
+    "decl_sig_sha256": "4b60fbec8b12ed4e187fab53e83c8d8f4611f5da4903c91486e2afeb5294dc60",
+    "axiom_closure_sha256": "00b23c1a5b56aa554336332928ba2802e9f79839f8b04a275b3fd9da115522c3",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves topological horizontal lift uniqueness is choice dependent across admissible velocity witnesses.",
+    "formal_envelope": "Separates UniqSchema and ExistsSchema via V0 and Vstar, proving kernel_const_of_schema.",
+    "proof_engine": "Higher-universe VelFamily model construction, type_of% schema reflection."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.HorizontalLiftChoice.exists_false_at_Vstar",
+      "PhysProof.HorizontalLiftChoice.lB_not_const",
+      "PhysProof.HorizontalLiftChoice.lB_not_horizontal_at_Vstar",
+      "PhysProof.HorizontalLiftChoice.live_pair_unsat",
+      "PhysProof.HorizontalLiftChoice.live_unique_refutes_exists",
+      "PhysProof.HorizontalLiftChoice.pair_unsat",
+      "PhysProof.HorizontalLiftChoice.schema_false_at_zero",
+      "PhysProof.HorizontalLiftChoice.schema_false_at_zero_of"
+    ],
+    "audit_notes": "Seven helper theorems pass AssertPureKernel, while canonicalConnection countermodels including kernel_const_of_schema."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Ch. II, Prop. 3.1",
+        "role": "Classical ODE uniqueness requirement for horizontal lifts on principal bundles"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Geometry.FiberBundle.HorizontalLiftChoice",
+        "role": "Kernel equivalence between horizontalLift_unique and zero-velocity path constancy plus Vstar refutation"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Abstracts pathVelocity_coords into quantified topological velocity families satisfying only constant.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses HasDerivAt in calculus; does.",
+      "physlib_physlean": "Not covered.",
+      "coq_rocq": "No formal independence audit of.",
+      "isabelle_afp": "No model-theoretic countermodels for underspecified.",
+      "other_lean": "Pioneers type_of% reflection to prove."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Specification metatheory of topological principal-bundle horizontal-lift schemas.",
+      "where_idealization_breaks": [
+        "Smooth Banach or finite-dimensional manifolds where genuine."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "As a specification metatheory audit, omitting differential calculus linking zero velocity Formalized and typechecked.",
+    "paper_vs_kernel_trap": "Selecting velocity via Classical.choose from constant path vanishing alone leaves uniqueness choice dependent Formalized.",
+    "key_equation_ascii": "UniqSchema(V) <-> (forall G sigma, (forall t, V G sigma t = 0) -> sigma const)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "gate0-anti-goodhart",
+      "elaboration"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Zero-velocity constancy axiom on VelFamily",
+      "formal_binder": "(hV : ∀ P σ, (∀ t, V P σ t = 0) → ∃ p, σ = fun _ => p)",
+      "what_breaks_if_dropped": "Without zero velocity constancy, V0 refutes UniqSchema, whereas enforcing.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.HorizontalLiftChoice.exists_false_at_Vstar",
+      "witness_module": "PhysProof.Geometry.FiberBundle.HorizontalLiftChoice"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.55,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.HorizontalLiftChoice.kernel_const_of_schema",
+    "informal_claim": "For any velocity witness V satisfying UniqSchema, every path.",
+    "key_tactic_idioms": [
+      "norm_num",
+      "intro",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Opaque helper functions chosen via Classical.choice with weak.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Retire underspecified topological velocity helpers across legacy bundle."
+}

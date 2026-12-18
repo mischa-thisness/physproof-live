@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.Lean4Lean.Typing",
+  "fingerprints": {
+    "decl_sig_sha256": "01fddf231e81afe5c714d442e87d90f8e9183c8cb5a0f311ce04a285c3ee936e",
+    "axiom_closure_sha256": "df8c3ee969e85abbaf2577cde74711dda2f67339f8f6753331869bfefbb252b9",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2024",
+      "commit": "61ed363f081fb42dc9522c8d155cd0b524d95828",
+      "source_path": "arXiv:2403.14064 (Carneiro) (see PhysProof/ThirdParty/DeepMind/Lean4Lean/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Formalizes Lean4Lean Section 4 global environments (VEnv), declarative definitional-equality and typing judgments (IsDefEq, HasType).",
+    "formal_envelope": "Covers VConstant and VDefEq records, VEnv constant/blocking lookup tables (Option (Option VConstant)).",
+    "proof_engine": "Pure-kernel inductive judgment constructors, name-equality case splits, and monotonic environment."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 upstream port from DeepMind formal-papers-2024 (arXiv:2403.14064 Section 4) importing Mathlib.Data.Set.Defs."
+  },
+  "literature": {
+    "bib_keys": [
+      "Ringer2019",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Ringer2019",
+        "ref": "Section 4.2, Kernel Environments and Checking",
+        "role": "Frames declarative environment extension and typing invariants in proof assistants"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "Lean4Lean Section 4 (main.tex:535-563)",
+        "role": "Formalizes VConstant, VDefEq, VEnv tables, declarative typing judgments, and VDecl extensions"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Represents VEnv.constants as Lean.Name -> Option (Option VConstant) so blocked names (some.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Absent from Mathlib4",
+      "physlib_physlean": "Absent",
+      "coq_rocq": "MetaCoq Typing formalizes global environments.",
+      "isabelle_afp": "Absent",
+      "other_lean": "Ported from DeepMind formal-papers Lean4Lean."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Declarative global environments VEnv extended monotonically by well-formed VDecl axiom.",
+      "where_idealization_breaks": [
+        "Models extra reduction rules via abstract VDefEq sets rather."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure metatheoretic environment model: represents a kernel declaration library as a monotonically growing state.",
+    "paper_vs_kernel_trap": "On paper, global environments are treated as partial maps from names to constants and typing.",
+    "key_equation_ascii": "E.constants(c) : Option (Option VConstant);  VDecl.WF(E,d) & E.Ordered -> (d.add E).O",
+    "glossary_anchors": [
+      "isdefeq",
+      "cic0",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Name distinctness in frame preservation under addConst ",
+      "formal_binder": "(h : name ≠ c)",
+      "what_breaks_if_dropped": "In VEnv.addConst_constants_ne and VEnv.blockConst_constants_ne, dropping (h : name ≠ c) falsifies.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.85,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "VConstant",
+    "informal_claim": "Constant-signature record (VConstant) storing a declaration's universe-parameter count uvars and VExpr type.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp",
+      "rw",
+      "cases"
+    ],
+    "anti_goodhart_lesson": "Two-layer Option (Option VConstant) lookup prevents overwriting or resurrecting blocked.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Specialize abstract VDefEq extension tables to concrete inductive family, constructor."
+}

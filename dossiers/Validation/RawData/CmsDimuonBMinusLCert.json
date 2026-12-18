@@ -1,0 +1,128 @@
+{
+  "module": "PhysProof.Validation.RawData.CmsDimuonBMinusLCert",
+  "fingerprints": {
+    "decl_sig_sha256": "35bb42b7d39e184c0accc3aa899655f3b7a86c80f89e37bf0d4b38967534321e",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Verifies Init-only division-free Nat Taylor-polynomial arithmetic.",
+    "formal_envelope": "In ZeroAxiomKit (zero axioms), proves Nat polynomial bounds.",
+    "proof_engine": "Constructive CIC_0 Nat and Int cross-multiplication."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Init-only ZeroAxiomKit arithmetic certificate (0 sorry."
+  },
+  "literature": {
+    "bib_keys": [
+      "CODATA2022",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "CODATA2022",
+        "ref": "Fundamental electrowea",
+        "role": "Metrological anchor calibrating GeV collider energy."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "C3a CMS Dimuon U(1)_{B-L} E4/E3.5 raw-data certificate",
+        "role": "Specifies ZeroAxiomKit Poisson/Chernoff/Gross-Vitells soundness theorems and CERN Open Data recid provenance metadata."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces floating-point tail-probability evaluation.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Deliberately bypasses Mathlib4 via ZeroAxiomKit.",
+      "physlib_physlean": "Complements PhysLean and SU(5) anomaly.",
+      "coq_rocq": "No collider Poisson CL_s or.",
+      "isabelle_afp": "AFP contains probability inequalities (Markov/Chernoff).",
+      "other_lean": "First Init-only Lean 4 collider."
+    }
+  },
+  "empirical": {
+    "tier": "E4",
+    "modality": "direct_experiment",
+    "observable": "Opposite-sign dimuon invariant-mass bin counts.",
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "High-mass opposite-sign dimuon search windows.",
+      "where_idealization_breaks": [
+        "Intermediate-mass windows remain dominated."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models resonance searches in LHC pp -> mu+ mu- invariant-mass spectra (such.",
+    "paper_vs_kernel_trap": "CERN Open Data ROOT streams, Drell-Yan continuum expectations, CL_b denominators Formalized and typechecked.",
+    "key_equation_ascii": "P_Poisson(N >= n_obs | mu_bg) + E[N_upcross(u_0)]",
+    "glossary_anchors": [
+      "gross-vitells-lee"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Gross-Vitells look-elsewhere trial-factor bound",
+      "formal_binder": "checkGrossVitellsUpper (upcrossing trial-fact",
+      "what_breaks_if_dropped": "In checkGrossVitellsUpper_sound, dropping the additive.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Validation.RawData.CmsDimuonBMinusLCert.checkGrossVitellsUpper_sound",
+      "witness_module": "PhysProof.Validation.RawData.CmsDimuonBMinusLCert"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.25,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless integer event counts",
+    "codata_or_pdg_anchor": "PDG 2024 Z-boson mass m_Z = 91.1876 +/",
+    "characteristic_lab_scale": "LHC TeV-scale proton-proton collisions",
+    "breakdown_scale": "Sub-GeV non-perturbative hadronic resonances",
+    "falsification_protocol": {
+      "observable_inequality": "CL_s(Z'_{B-L}) < 0.05 for exclusion",
+      "apparatus_class": "Superconducting solenoidal collider detector",
+      "refuting_outcome": "Observation of a localized opposite-sign",
+      "executable_check_ref": null
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Validation.RawData.CmsDimuonBMinusLCert.c3a_cms_dimuon_bg_free_e4_certificate",
+    "informal_claim": "Verifies by rfl and Nat boolean reflection on hardcoded.",
+    "key_tactic_idioms": [
+      "rw",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Claiming E4 raw-kernel status on a parametric.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Bridge c3a_cms_dimuon_bg_free_e4_certificate into."
+}

@@ -1,0 +1,116 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.ItFromBit",
+  "fingerprints": {
+    "decl_sig_sha256": "01a2482310206cfa6069a8ba76323d0d77e47a3d65d1befef1421f9fded3b879",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "f29cea29c00d217a1862fe4d96db009b59f0ea155abf2014c0cfb6a870628bac"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves within an explicit toy-model scope (finite natural-number.",
+    "formal_envelope": "Pure-kernel toy-model formalization (assert_pure_kernel.",
+    "proof_engine": "Extracts minimal positive list elements."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "toy_model",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": true,
+    "adversarial_guards": [],
+    "audit_notes": "Verified pure-kernel via assert_pure_kernel on both."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wheeler1990"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wheeler1990",
+        "ref": "Information, Physics, ",
+        "role": "Philosophical inspiration framing physical predicates."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Wheeler1990",
+        "ref": "Foundations.ItFromBit.ItFromBit (PP-0015)",
+        "role": "Proves equivalence between toy List Nat predicate FiniteSpectrumHasGap and unary Brainfuck execution."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts spectral gap detection to a pre-given finite.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "Elementary List.filter and List.foldl Nat.min.",
+      "physlib_physlean": "No Brainfuck or It-from-Bit toy.",
+      "coq_rocq": "Boolean reflection is standard in.",
+      "isabelle_afp": "Isabelle codegen reflects predicates into.",
+      "other_lean": "Contrasts directly inside PhysProof with."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite lists of natural numbers encoded in unary.",
+      "where_idealization_breaks": [
+        "Continuous real quantum spectra with small."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B3",
+    "status": "verified",
+    "target_layer": "silicon",
+    "target_symbol": "PhysProofSoC.LandauerTile",
+    "rationale": "Verified proof-to-silicon chain into PhysProofSoC.LandauerTile recorded in SiliconScopeLedger / soc.json.",
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In a simplified toy model where discrete energy levels are given Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Wheeler's slogan It from Bit evokes quantum physics emerging from information, whereas theorem Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "fuel >= 25 * |encodeUnary(spec)| + 1200 => ((exis",
+    "glossary_anchors": [
+      "headline-scope-ledger"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Linear fuel lower bound in theorem it_from_bit",
+      "formal_binder": "(hfuel : (encodeUnary spec).length * 25 + 120",
+      "what_breaks_if_dropped": "Without hfuel, take gapped witness spec = [0, 2].",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.65,
+    "information_weight": 0.25,
+    "unification_role": "dyadic_bridge",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.it_from_bit",
+    "informal_claim": "For every finite list of natural numbers spec and any.",
+    "key_tactic_idioms": [
+      "Inductive lower-bo",
+      "Witness extraction"
+    ],
+    "anti_goodhart_lesson": "Philosophical theorem names like it_from_bit require.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Link certified rational eigenvalue enclosure."
+}

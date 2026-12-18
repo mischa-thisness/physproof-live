@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.CyclicCovariance",
+  "fingerprints": {
+    "decl_sig_sha256": "61764f182f7d06e5490f7d38a6223960700c655bdc337ef1425e6d9552a7dec0",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure normed-space uniqueness theorem proving continuous linear implementers agreeing on a cyclic vacuum.",
+    "formal_envelope": "Covers continuous linear maps over nontrivially normed fields intertwining arbitrary subset-preserving map.",
+    "proof_engine": "Inducts over finite field-application word lists, extends linearly."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified via assert_pure_kernel with zero custom axioms, zero sorrys, and explicit two-dimensional."
+  },
+  "literature": {
+    "bib_keys": [
+      "GelfandVilenkin1964",
+      "BratteliRobinson1987"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GelfandVilenkin1964",
+        "ref": "Vol. 4, cyclic generalized-function representations",
+        "role": "Cyclic vector generation of dense representation subspaces"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BratteliRobinson1987",
+        "ref": "Ch. 2, Sec. 2.3, cyclic representations and covariant i",
+        "role": "Uniqueness and group-representation properties of vacuum-fixing covariant operators"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires neither linearity nor continuity on the field maps, deriving multiplicative implementer.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has Dense.equalizer for CLMs; lacks.",
+      "physlib_physlean": "Wightman scaffolding exists without domain-free.",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Continuous linear implementers acting on topological vector spaces.",
+      "where_idealization_breaks": [
+        "Spontaneously broken symmetries fail to leave a common cyclic."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Repeatedly applying field maps to a cyclic vacuum spans a dense subspace that uniquely.",
+    "paper_vs_kernel_trap": "Wightman textbooks bundle implementer uniqueness with tempered distributions, whereas Lean isolates finite List word induction.",
+    "key_equation_ascii": "A(Omega) = B(Omega) and A(phi_f x) = psi_f(A x) on D with Dense(span(words)) ==> A = ",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Density of the vacuum-generated field word span",
+      "formal_binder": "(hcyclic : Dense (Submodule.span 𝕜 (Set.range (word φ Ω",
+      "what_breaks_if_dropped": "Without dense word span, distinct continuous linear maps like firstCoordinate.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.CyclicCovariance.cyclicity_is_needed",
+      "witness_module": "PhysProof.Analysis.UnboundedOperator.CyclicCovariance"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.3,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "eq_of_dense_wordSpan",
+    "informal_claim": "Two continuous linear maps agreeing on a cyclic vacuum and intertwining domain-preserving.",
+    "key_tactic_idioms": [
+      "intro",
+      "exact",
+      "rw",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Uniqueness of symmetry implementers genuinely requires both vacuum cyclicity.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Instantiate cyclic implementer uniqueness on Wightman smeared-field domains for Poincare."
+}

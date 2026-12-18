@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.Complexity.PhysicalSearchBudget",
+  "fingerprints": {
+    "decl_sig_sha256": "cef7f4b7cd4f847c8f10c5d2d4c05c68a461cab6a4c250e9c8dee264ffef42ce",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure rational arithmetic threshold module without internal physical dynamics, comparing 2^n and 2^(n/2) search counts against.",
+    "formal_envelope": "Defines universeOps_lloyd2002 := 10^120, universeAge_s := 4351 * 10^14, and laptopLifetimeOps := liter_laptop.ops_per_second_ceiling *.",
+    "proof_engine": "Exact rational power inequalities discharged by norm_num and calc."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure exact rational arithmetic over literal constants universeOps_lloyd2002 = 10^120 and universeAge_s = 4351."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wheeler1990",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wheeler1990",
+        "ref": "It from Bit",
+        "role": "Physical information and energy limits on computation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Complexity.PhysicalSearchBudget",
+        "role": "Exact rational crossover thresholds n=228, 399, and 798"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Encodes Lloyd's cosmological operation budget 10^120 and universe age 4.351 * 10^17 s.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib rational power arithmetic.",
+      "physlib_physlean": "No computational search vs cosmological.",
+      "coq_rocq": "No physical search-budget crossover formalization.",
+      "isabelle_afp": "No physical Lloyd-budget complexity crossover.",
+      "other_lean": "Links PhysProof UltimateLaptop quantum speed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact rational power inequalities comparing 2^n and 2^(n/2) against parameterized 1 kg.",
+      "where_idealization_breaks": [
+        "Treats unstructured search without problem-specific algebraic or heuristic pruning"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Even if a 1-liter ultimate laptop ran for 4.351 * 10^17 seconds (2.36 * 10^68 operations).",
+    "paper_vs_kernel_trap": "This module does not derive Margolus-Levitin quantum dynamics or cosmological evolution; universeOps_lloyd2002 := 10^120 and universeAge_s :=.",
+    "key_equation_ascii": "2^398 < 10^120 < 2^399;  n >= 399 -> universeOps_lloyd2002 < 2^n;  n >= 798 -> 10^120",
+    "glossary_anchors": [
+      "pp-pillars",
+      "assert-pure-kernel",
+      "computability-bb-ck"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Cosmological bit-length threshold n >= 399",
+      "formal_binder": "(hn : 399 ≤ n)",
+      "what_breaks_if_dropped": "For n <= 398, monotonicity from two_pow_crossover_universe.1 (2^398 < 10^120) gives 2^n <=.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.45,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Complexity.brute_force_exceeds_universe",
+    "informal_claim": "For every natural number bit length n >= 399, the rational power 2^n strictly.",
+    "key_tactic_idioms": [
+      "norm_num",
+      "rw",
+      "calc",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Two-sided bracketing 2^398 < 10^120 < 2^399 prevents loose upper-bound padding.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Incorporate irreversible Landauer erasure heat sink limits at 2.7 K CMB temperature."
+}

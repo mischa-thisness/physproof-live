@@ -1,0 +1,134 @@
+{
+  "module": "PhysProof.Foundations.Interpretability.ParetoMDL",
+  "fingerprints": {
+    "decl_sig_sha256": "5970121b25cc0132be00d5a28668062f1c943cfec9f6e929d0b475ebcdc20f67",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves in real product-order theory that any minimizer of the strictly monotone additive objective mdl(q) =.",
+    "formal_envelope": "Product partial order on R x R (wrapping Mathlib MinimalFor and Minimal), finite-set existence.",
+    "proof_engine": "StrictMono contradiction proofs over Mathlib MinimalFor and Minimal predicates plus norm_num."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Interpretability.no_strict_dominator"
+    ],
+    "audit_notes": "Pure-kernel order theory on R x R and elementary Real.logb 2 inequalities with zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Schmidhuber2009",
+      "Tegmark2026IPAM"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Schmidhuber2009",
+        "ref": "Section 2, Description Length and Residual Error Trade-",
+        "role": "Two-part code cost trading model description bits against residual data bits"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Tegmark2026IPAM",
+        "ref": "Pareto-Optimal Symbolic Regression and Kinetic-Energy M",
+        "role": "Complexity-inaccuracy plane scalarization and classical-vs-relativistic kinetic energy frontier example"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Abstracts symbolic regression over expression trees and two-part prefix codes into order theory.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Built on Mathlib Order.Minimal (Minimal.",
+      "physlib_physlean": "No overlap in PhysLean.",
+      "coq_rocq": "Multi-objective scalarization appears in optimization.",
+      "isabelle_afp": "Pareto optimality formalized in social-choice.",
+      "other_lean": "First Lean 4 connection of."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact product partial order on R x R and finite candidate frontiers.",
+      "where_idealization_breaks": [
+        "Heuristic symbolic search over expression trees may miss the true Pareto."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Model selection trades description complexity against residual data error along a 2D Pareto frontier where minimizing.",
+    "paper_vs_kernel_trap": "Symbolic regression papers search over expression ASTs and sometimes treat linear MDL scalarizations as sweeping the entire.",
+    "key_equation_ascii": "MinimalFor (in S) mdl x -> Minimal (in S) x; mdl(C, E) = C + E",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly positive complexity weight",
+      "formal_binder": "(hl : 0 < lam)",
+      "what_breaks_if_dropped": "If hl : 0 < lam is dropped in weighted_mdl_minimizer_pareto, lam = 0.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.3,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "mdl_minimizer_pareto",
+    "informal_claim": "For any subset S of R x R and any point x in R.",
+    "key_tactic_idioms": [
+      "simp",
+      "exact",
+      "norm_num",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Non-strict monotone scalarizations allow bloated complexity ties, so strict monotonicity in both.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "mdl",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Connect dlNat and dlInt to a Kraft-inequality prefix code so fitDescriptionLength corresponds."
+}

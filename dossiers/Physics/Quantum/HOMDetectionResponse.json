@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.Quantum.HOMDetectionResponse",
+  "fingerprints": {
+    "decl_sig_sha256": "abfc38ea34aaa6a961204e2e83df955ce82cd9945679a4014c92c38eb790c8f0",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Models sub-unity detector efficiency and additive background in finite Hong-Ou-Mandel coincidence POVMs.",
+    "formal_envelope": "Covers inefficient two-outcome POVMs, independent detector clicks, polarization visibility invariance.",
+    "proof_engine": "POVM effect scaling and algebraic visibility-ratio inequality proofs."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Quantum.HOMDetectionResponse.setting_dependent_response_counterexample"
+    ],
+    "audit_notes": "Pure kernel (CC0-1.0, zero custom axioms, zero sorrys)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Okamoto2008",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Okamoto2008",
+        "ref": "Sec. 2",
+        "role": "Multi-photon interferometric coincidence rates and visibility metrology"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "HOMDetectionResponse",
+        "role": "Inefficient coincidence POVM, background suppression, and setting-dependence counterexample"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Makes implicit experimental assumptions—strictly positive setting-invariant efficiency and zero background—explicit.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Matrix algebra only; no POVMs.",
+      "physlib_physlean": "No quantum-optics interferometric POVM models.",
+      "coq_rocq": "No formal POVM detector-efficiency model.",
+      "isabelle_afp": "Basic quantum projective measurements exist.",
+      "other_lean": "Couples TauCeti POVMs to imperfect."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Two-photon discrete-mode coincidence detection with linear efficiency 0.",
+      "where_idealization_breaks": [
+        "Polarization-dependent single-photon detector efficiency"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Lossy photon counters attenuate aligned and distinguishable Hong-Ou-Mandel coincidence rates Formalized and typechecked directly.",
+    "paper_vs_kernel_trap": "Optics papers cancel detector efficiency informally, whereas the kernel requires positive setting-invariant efficiency Formalized.",
+    "key_equation_ascii": "1 - (k * C) / (k * D) = 1 - C / D (k > 0); background > 0 strictly lowers visibility",
+    "glossary_anchors": [
+      "hong-ou-mandel",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Setting-independent detector efficiency across signal a",
+      "formal_binder": "(k : ℝ)",
+      "what_breaks_if_dropped": "If detector efficiency varies across polarization settings, efficiency factors.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Quantum.HOMDetectionResponse.setting_dependent_response_counterexample",
+      "witness_module": "PhysProof.Physics.Quantum.HOMDetectionResponse"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.15,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Quantum.HOMDetectionResponse.detected_polarization_visibility",
+    "informal_claim": "Under balanced lossless splitting and positive setting-invariant efficiency, measured Hong-Ou-Mandel.",
+    "key_tactic_idioms": [
+      "norm_num",
+      "exact",
+      "have",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Evaluates visibility through explicit CPTP beam-splitter evolution.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Model multi-pair SPDC contamination and finite coincidence-window timing."
+}

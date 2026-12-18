@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonLinkInteraction",
+  "fingerprints": {
+    "decl_sig_sha256": "4070a5d5fce3731db3a412599354b05c99440eaa402234c8e73a6a8a1aa03b37",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Factors crossing plaquette observables and the glued Wilson action into paired half-space transport traces.",
+    "formal_envelope": "Proved for SU(N) half-configurations of arbitrary N on the fixed four-dimensional side-four.",
+    "proof_engine": "Rewrites glued square holonomies across both reflection cut planes."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel proof with zero sorrys, zero custom axioms, and explicit SU(2)."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 3",
+        "role": "Half-staple crossing factorization for link reflection positivity"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Constructive.WilsonLinkInteraction",
+        "role": "Symmetric half-staple crossing plaquette factorization under half-link gluing"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts Osterwalder-Seiler crossing-plaquette factorization to the four-dimensional side-four periodic torus, proving separate.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides unitary matrices and traces.",
+      "physlib_physlean": "No Euclidean reflection-positivity staple kernel.",
+      "coq_rocq": "No half-staple reflection-positivity holonomy factorization.",
+      "isabelle_afp": "No lattice gauge crossing-plaquette Gram.",
+      "other_lean": "Unique to PhysProof constructive QFT."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Four-dimensional side-four periodic SU(N) half-configurations glued across mid-link reflection cuts.",
+      "where_idealization_breaks": [
+        "Specific to the side-four ZMod 4 periodic four-torus"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Every plaquette straddling a link-bisecting mirror splits into two U-shaped half-staples whose paired matrix.",
+    "paper_vs_kernel_trap": "Osterwalder-Seiler treats one planar cut, whereas periodic tori have two antipodal cuts with reversed half-link.",
+    "key_equation_ascii": "plaqObservable(p, glue nu X Y) = normalizedTrace(crossingFeature(nu, p, X) * crossing",
+    "glossary_anchors": [
+      "mathlib4",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Tangential direction distinct from reflection normal",
+      "formal_binder": "(hμ : μ ≠ ν)",
+      "what_breaks_if_dropped": "Without tangential distinctness, shifting along the normal exits BoundarySite and turns.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.15,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.WilsonLinkInteraction.crossing_plaq_glue",
+    "informal_claim": "Every crossing plaquette observable on a glued side-four four-torus configuration equals.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Mismatched matrix-inverse ordering on either of the two periodic reflection.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Expand exponentiated crossing-feature trace pairings into positive matrix-entry series."
+}

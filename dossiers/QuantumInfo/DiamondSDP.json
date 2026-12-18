@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.QuantumInfo.DiamondSDP",
+  "fingerprints": {
+    "decl_sig_sha256": "4d32d4fb54a841777f30b21056e887d109389cbf59f569f0a76d0794166ee028",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes stabilized diamond distance between finite quantum channels, Watrous dual SDP upper bounds.",
+    "formal_envelope": "Pairs of CPTPMap channels over nonempty finite Fintype spaces, taking the trace-distance.",
+    "proof_engine": "Helstrom trace-distance projector duality, Choi partial-trace transpose identities, and rational."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.QuantumInfo.DiamondSDP.negControl_infeasible_dual_sdp_rejected"
+    ],
+    "audit_notes": "Pure-kernel channel-metric and SDP verifier with zero custom axioms or sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "NielsenChuang2010",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "NielsenChuang2010",
+        "ref": "Ch. 9.2, Trace distance and operational channel disting",
+        "role": "Helstrom trace-distance distinguishability stabilized over ancilla systems"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "DiamondSDP & RatDualSDPWitness verifier",
+        "role": "Watrous dual-SDP weak duality and rational LDL^T certificate soundness"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves weak Watrous dual SDP upper bounds rather than general strong duality.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Extends Mathlib4 Matrix.PosSemidef and sSup.",
+      "physlib_physlean": "Not present in PhysLean.",
+      "coq_rocq": "No Watrous dual-SDP diamond-distance verifier.",
+      "isabelle_afp": "No diamond-norm SDP certificate checker.",
+      "other_lean": "First Lean 4 kernel-verified rational."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Worst-case single-shot distinguishability between two Markovian finite-dimensional CPTP gates.",
+      "where_idealization_breaks": [
+        "SPAM errors in experimental process tomography can yield slightly."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Quantum channels acting similarly on unentangled inputs can diverge sharply when applied to one.",
+    "paper_vs_kernel_trap": "Numerical gate tomography relies on floating-point SDP solvers whose approximate dual matrices violate exact positivity.",
+    "key_equation_ascii": "Z >= 0, Z >= choi(Phi) - choi(Psi), Tr_out(Z) <= lam * I_in  ==>  diamondDistance(Phi",
+    "glossary_anchors": [
+      "diamond-sdp",
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Watrous dual-SDP positive domination (Z >= 0 and Z >= J",
+      "formal_binder": "(hDual : IsWatrousDualFeasible Φ Ψ Z lam)",
+      "what_breaks_if_dropped": "Without all three positivity constraints in IsWatrousDualFeasible, Choi complete positivity.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.4,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.QuantumInfo.DiamondSDP.diamondDistance_le_of_watrous_dual",
+    "informal_claim": "Over any nonempty finite input space, any matrix Z and real lam.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "norm_num"
+    ],
+    "anti_goodhart_lesson": "Bounding un-stabilized trace distance without reference ancillas underestimates coherent.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove strong Watrous SDP duality via separating hyperplanes to establish."
+}

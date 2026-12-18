@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Analysis.Measure.GaussianCylindricalIsserlis",
+  "fingerprints": {
+    "decl_sig_sha256": "9f066ca211d8ef5d4c9f996faca44791fb0d14893776687f3956eea563b7d4cf",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves third-moment vanishing and the four-point Isserlis pairing formula for weak dual.",
+    "formal_envelope": "For any WeakDual measure extending a symmetric positive semidefinite Gaussian.",
+    "proof_engine": "Fourth-order moment-generating-function differentiation of 1D Gaussians lifted."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.GaussianCylindricalIsserlis.not_extends_gaussian_rademacherDual"
+    ],
+    "audit_notes": "Kernel-pure via AssertPureKernel with zero sorrys or custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bogachev1998",
+      "Chevyrev2025YM2DLangevin",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bogachev1998",
+        "ref": "Ch. 1 & Ch. 2 Gaussian moments and Wick/Isserlis contra",
+        "role": "Gaussian higher-moment factorization into two-point covariance pairings"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Bogachev1998",
+        "ref": "Ch. 2, Sec. 2.2 multilinear polarization of 1D fourth m",
+        "role": "Polarization reduction from E[X^4] = 3v^2 to four-linear WeakDual expectations"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts general Wick factorization to third and fourth moments.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has 1D Gaussian MGF; lacks.",
+      "physlib_physlean": "Has formal operator/Feynman Wick algebra.",
+      "coq_rocq": "No infinite-dimensional WeakDual Isserlis four-point.",
+      "isabelle_afp": "No infinite-dimensional nuclear Gaussian Isserlis.",
+      "other_lean": "Includes explicit Rademacher non-Gaussian and."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Holds for all WeakDual probability measures extending.",
+      "where_idealization_breaks": [
+        "Non-Gaussian interacting measures acquire nonzero connected fourth."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In centered Gaussian ensembles, three-point correlations vanish and four-point correlations factor completely.",
+    "paper_vs_kernel_trap": "Avoiding formal functional derivatives, the kernel differentiates the scalar Gaussian MGF four times.",
+    "key_equation_ascii": "E[w(f1)w(f2)w(f3)w(f4)] = B(f1,f2)B(f3,f4) + B(f1,f3)B(f2,f4) + B(f1,f4)B(f2,f3)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "aqft-wightman",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Gaussian cylindrical extension law",
+      "formal_binder": "(hν : Extends ν (gaussian B hsymm hpos))",
+      "what_breaks_if_dropped": "Without the Gaussian extension hypothesis, the centered Rademacher dual.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.GaussianCylindricalIsserlis.integral_eval_mul_four_ne_pairings_rademacherDual",
+      "witness_module": "PhysProof.Analysis.Measure.GaussianCylindricalIsserlis"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.2,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.GaussianCylindricalIsserlis.integral_eval_mul_four_eq_pairings_of_extends_gaussian",
+    "informal_claim": "Under any WeakDual Gaussian cylindrical extension, the fourfold evaluation integral.",
+    "key_tactic_idioms": [
+      "norm_num",
+      "simp",
+      "rw",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Test moment theorems against a variance-matched Rademacher measure.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize four-point polarization to arbitrary 2k-point Isserlis-Wick contractions."
+}

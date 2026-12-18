@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Foundations.Pregeometry.PoissonSpatialLaplace",
+  "fingerprints": {
+    "decl_sig_sha256": "d2bac0e6b37e214c774cbb88d9340bc4f8fc98cc8931ff5b7e419daf676c3310",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Derives the closed-form Campbell-Laplace functional and strict positivity/unit bounds of the finite-intensity Poisson countingMeasureLaw.",
+    "formal_envelope": "Pure-kernel theorems for finite rate r : NNReal, [IsProbabilityMeasure mu], Measurable f.",
+    "proof_engine": "Dirac sum integration, conditional i.i.d. products, and Poisson power series."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "100% pure kernel (0 custom axioms, 0 sorry)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Surya2019",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Surya2019",
+        "ref": "Sec. 3 & 5",
+        "role": "Generating-functional averages of linear causal-set observables over Poisson sprinklings"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Pregeometry.PoissonSpatialLaplace",
+        "role": "Campbell-Laplace functional of countingMeasureLaw on FiniteMeasure X"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Defines laplaceObservable f nu directly as Real.exp (-(integral x, f x dnu)).",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "First Campbell-Laplace functional theorem for.",
+      "physlib_physlean": "No point-process Laplace functionals in.",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Nonnegative measurable real test functions integrated against finite-intensity Poisson random.",
+      "where_idealization_breaks": [
+        "Signed or unbounded negative test functions require exponential moment."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Integrating a nonnegative test function against a random Dirac-sum measure converts exp(-integral f dnu).",
+    "paper_vs_kernel_trap": "While laplaceObservable is total via Mathlib's integral_undef = 0 default, proving measurability of nu |->.",
+    "key_equation_ascii": "E[exp(-int f dnu)] = exp(r * int (exp(-f(x)) - 1) dmu(x))  for f >= 0",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonnegativity of Laplace test function",
+      "formal_binder": "(hpos : ∀ x, 0 ≤ f x)",
+      "what_breaks_if_dropped": "Dropping hpos : forall x, 0 <= f x breaks integral_eq_lintegral_of_nonneg_ae.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.2,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Pregeometry.PoissonSpatial.countingMeasureLaw_laplace",
+    "informal_claim": "For any measurable f : X -> R with 0 <= f.",
+    "key_tactic_idioms": [
+      "exact",
+      "rw",
+      "have",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Pair upper bounds (<= 1) on Laplace functionals with strict.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "sampleCountingMeasure_integrable",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Differentiate the Laplace functional with respect to parameter scaling."
+}

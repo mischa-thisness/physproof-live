@@ -1,0 +1,128 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.TubeDensity.Reduction",
+  "fingerprints": {
+    "decl_sig_sha256": "67e98f640edc5d5574c43eb4387fb1df031cd9b58607a0d850bb06b483519efb",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Reduces finite-tube refutation of the algebraic hasMassGap predicate for free massive scalar nets.",
+    "formal_envelope": "Connects OneParticleTubeDensity, WitnessTubeDensity, and SymplecticTubeUniqueness for positive mass m to bounded centeredWeyl.",
+    "proof_engine": "Lifts one-particle closure via strong Weyl continuity to TubeVacuumApproximation."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.TubeDensityReduction.density_necessary_condition",
+      "PhysProof.TubeDensityReduction.not_hasMassGap_of_oneParticleTubeDensity",
+      "PhysProof.TubeDensityReduction.not_hasMassGap_of_symplecticTubeUniqueness",
+      "PhysProof.TubeDensityReduction.not_hasMassGap_of_witnessTubeDensity",
+      "PhysProof.TubeDensityReduction.not_mem_closure_of_symplectic_ne",
+      "PhysProof.TubeDensityReduction.tube_collar_stops_at_17"
+    ],
+    "audit_notes": "Pure-kernel CC0-1.0 reduction (0 sorrys, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "BisognanoWichmann1975",
+      "Haag1996"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BisognanoWichmann1975",
+        "ref": "Sec. II",
+        "role": "One-particle mass-shell symplectic form and local scalar Weyl algebras"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. II.2-II.3",
+        "role": "Weyl quantization of free Klein-Gordon modes and local region subalgebras"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces unbounded field operators with centeredWeyl operators bounded by 1 + norm.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides Hilbert spaces and submodules.",
+      "physlib_physlean": "No algebraic QFT local Weyl.",
+      "coq_rocq": "No Weyl-algebra AQFT formalization.",
+      "isabelle_afp": "No Fock-space Weyl net or.",
+      "other_lean": "First Lean 4 bridge from."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact conditional reduction on the 4D free massive scalar Weyl.",
+      "where_idealization_breaks": [
+        "Applies to free bosonic Weyl nets without ultraviolet cutoffs."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Bounded Weyl exponentials built from smeared free-field modes live inside local spacetime region algebras.",
+    "paper_vs_kernel_trap": "Unbounded smeared fields lie outside norm-bounded region algebras, so the kernel constructs centeredWeyl witnesses.",
+    "key_equation_ascii": "(forall n, w in closure(shellVectors(tube_n))) -> TubeVacuumApproximation(centeredWey",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "gate0-anti-goodhart",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "One-particle tube-sequence closure",
+      "formal_binder": "(hw : ∀ n, w ∈ closure (shellVectors m hm (tubeSequence",
+      "what_breaks_if_dropped": "Without mass-shell closure across every tube n, exists_symplectic_separator produces a real-orthogonal.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.15,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "tubeVacuumApproximation_of_mem_closure",
+    "informal_claim": "Every one-particle vector belonging to the mass-shell closure of each tubeSequence region.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Exposes how an operator-algebraic mass-gap specification without a coordinate time.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Discharge WitnessTubeDensity and SymplecticTubeUniqueness analytically via Klein-Gordon Gaussian transmutation."
+}

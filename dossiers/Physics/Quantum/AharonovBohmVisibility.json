@@ -1,0 +1,190 @@
+{
+  "module": "PhysProof.Physics.Quantum.AharonovBohmVisibility",
+  "fingerprints": {
+    "decl_sig_sha256": "c23cc3d4926c1b16fe3871a3a9659ba3ed2cb5e5c5f802eff521e47e3ea30ae8",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "cbbbf549e563398b5a7e428ca7c4502b0d09fff6c94dfb3b15baabd775e8e8e8"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that balanced two-port interference probabilities track unit.",
+    "formal_envelope": "Unit vectors in an arbitrary complex InnerProductSpace.",
+    "proof_engine": "Inner-product bilinearity, PiLp 2 norm."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified via assert_pure_kernel with zero sorry and zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Okamoto2008",
+      "PhysProof2026",
+      "CODATA2022"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Okamoto2008",
+        "ref": "Sec. 2",
+        "role": "Interferometer beam-splitter output port fringe contrast"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "AharonovBohmVisibility.lean",
+        "role": "Hilbert-space path-record inner product and visibility theorem"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Lifts two-state orthogonal path records to arbitrary.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "InnerProductSpace and PiLp 2 only.",
+      "physlib_physlean": "Absent in PhysLean",
+      "coq_rocq": "No abstract Hilbert-space AB visibility.",
+      "isabelle_afp": "No path-record visibility bridge in.",
+      "other_lean": "Hilbert-space visibility layer atop AharonovBohmInterference"
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Two-port interference fringe visibility V =.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmVisibilityBridge",
+        "validation_theorem": "PhysProof.AharonovBohmVisibilityBridge.ab_vis_s1008_seven_thirds_and_eight_thirds_fluxon_tilted_visibility_matches_derived",
+        "theory_decl": "PhysProof.AharonovBohmVisibility.records_overlap",
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmVisibilityBridge",
+        "validation_theorem": "PhysProof.AharonovBohmVisibilityBridge.ab_vis_w3_complex_record_phase_shift_and_fluxon_orientation_matches_derived",
+        "theory_decl": "PhysProof.AharonovBohmVisibility.complex_overlap_control",
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmVisibilityBridge",
+        "validation_theorem": "PhysProof.AharonovBohmVisibilityBridge.ab_vis_s1004_four_thirds_and_five_thirds_fluxon_tilted_visibility_matches_derived",
+        "theory_decl": "PhysProof.AharonovBohmVisibility.records_overlap",
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmVisibilityBridge",
+        "validation_theorem": "PhysProof.AharonovBohmVisibilityBridge.ab_vis_w3_intermediate_record_extrema_and_port_conservation_matches_derived",
+        "theory_decl": "PhysProof.AharonovBohmVisibility.records_overlap",
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmVisibilityBridge",
+        "validation_theorem": "PhysProof.AharonovBohmVisibilityBridge.ab_vis_s1000_four_point_partial_visibility_cycle_and_tilted_quadrature_matches_derived",
+        "theory_decl": "PhysProof.AharonovBohmVisibility.records_overlap",
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmVisibilityBridge",
+        "validation_theorem": "PhysProof.AharonovBohmVisibilityBridge.ab_vis_s1012_thirds_matches_derived",
+        "theory_decl": "PhysProof.AharonovBohmVisibility.records_overlap",
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "Aharonov-Bohm relative phase ratio (measured/predicted)",
+        "bib_key": "CODATA2022",
+        "citation_key": "doi:10.1103/physrevlett.56.792",
+        "year": 1986,
+        "method_apparatus": "Tonomura, Osakabe, Matsuda et al., Phys. Rev. Lett. 56, 792 (1986)",
+        "measured_value": "1",
+        "error_budget": {
+          "stat_1sigma": "combined_only (3/100)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Balanced 50:50 beam-splitter recombination.",
+      "where_idealization_breaks": [
+        "Unbalanced arm transmission shifts baseline away."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "When each interferometer arm imprints a unit vector onto an environment space Formalized and typechecked directly.",
+    "paper_vs_kernel_trap": "Papers implicitly normalize two-branch record states, whereas the kernel constructs PiLp 2 Formalized and typechecked directly inside.",
+    "key_equation_ascii": "born(a, b, alpha, beta) = (1 + Re(exp(i*(beta - a",
+    "glossary_anchors": [
+      "quantum-darwinism"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unit-norm environment record vector",
+      "formal_binder": "(ha : ‖a‖ = 1)",
+      "what_breaks_if_dropped": "Dropping unit-norm hypothesis ha leaves the squared norm.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.1,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless visibility contrast in [0",
+    "codata_or_pdg_anchor": "CODATA 2022 flux quantum Phi_0 = h/(2e) =",
+    "characteristic_lab_scale": "Fractional-fluxon AB or Mach-Zehnder",
+    "breakdown_scale": "Splitter reflectivity asymmetry above 1%",
+    "falsification_protocol": {
+      "observable_inequality": "|V_meas - |<a|b>_prep|| > 3 * sigma_stat",
+      "apparatus_class": "Balanced two-port interferometer",
+      "refuting_outcome": "Fringe contrast exceeding prepared environment",
+      "executable_check_ref": "PhysProof.AharonovBohmVisibilityBridge.ab_vis_s1008_seven_thirds_and_eight_thirds_fluxon_tilted_visibility_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.AharonovBohmVisibility.born_overlap",
+    "informal_claim": "For unit vectors a and b, primary port probability.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Proves complementary two-port norm conservation.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove the Englert-Greenberger inequality V^2 + D^2."
+}

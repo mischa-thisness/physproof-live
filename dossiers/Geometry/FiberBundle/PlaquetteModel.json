@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.PlaquetteModel",
+  "fingerprints": {
+    "decl_sig_sha256": "30e4df1d52865956175484b5a9d4aec38564ea8b6753b1af4f49674376bdb3f5",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Bounds the norm difference between four-edge planar plaquette transport and its second-order Dyson integral.",
+    "formal_envelope": "Proves norm_plaquette_sub_model_le against plaquetteErr over complete NormedStarGroup star-algebras alongside o(epsilon) opposite-edge integral.",
+    "proof_engine": "Edge Taylor remainder bounds, star-unitary isometry, and telescoping four-factor product."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel Banach star-algebra Dyson remainder assembly (road-002 U6b-vii) verified with assert_no_sorry."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "Nakahara2003"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Ch. II, Thm. 8.1",
+        "role": "Infinitesimal holonomy loop relation to curvature"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Nakahara2003",
+        "ref": "Sec. 10.3",
+        "role": "Infinitesimal square holonomy expansion yielding field strength"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces formal C1 matrix-exponential O(epsilon^3) expansions with explicit plaquetteErr norm bounds.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Lacks nonabelian plaquette holonomy expansions.",
+      "physlib_physlean": "Algebraic gauge groups without analytic.",
+      "coq_rocq": "No nonabelian C1 plaquette holonomy.",
+      "isabelle_afp": "No small-loop gauge holonomy curvature.",
+      "other_lean": "First half of general-C1 planar."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "C1 planar connections in a normed star-algebra on squares.",
+      "where_idealization_breaks": [
+        "Continuum C1 Taylor expansion breaks down for rough lattice."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Traversing four sides of a small planar square nearly cancels opposite edge integrals Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Informal loop expansions drop third-order cross-products across four multiplied edges, whereas Lean tracks every nested.",
+    "key_equation_ascii": "||gl(e)* gt(e)* gr(e) gb(e) - Model2(e)|| <= plaquetteErr(N, b, e)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonnegative plaquette side length",
+      "formal_binder": "(hε : 0 ≤ ε)",
+      "what_breaks_if_dropped": "Without 0 <= epsilon, IsEdgeTransport loses its Icc 0 epsilon domain.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.2,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.UnitaryBundleLift.PlanarConnection.norm_plaquette_sub_model_le",
+    "informal_claim": "For nonnegative side length epsilon, four-edge unitary plaquette transport approximates its second-order.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Bound genuine four-edge ODE transport products rather than defining plaquette.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Combine norm_plaquette_sub_model_le with o(epsilon^2) remainder decay to complete C1 curvature."
+}

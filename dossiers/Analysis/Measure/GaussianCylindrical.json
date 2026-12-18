@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Analysis.Measure.GaussianCylindrical",
+  "fingerprints": {
+    "decl_sig_sha256": "2ba64bd9e631dd808512e8ae6a984a0e102018a50f108839cfcc9cc668be56b2",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs centered Gaussian cylindrical measures from symmetric positive semidefinite bilinear forms.",
+    "formal_envelope": "Defines Gaussian cylindrical measures on real modules and proves unique.",
+    "proof_engine": "Builds Gram-matrix multivariate Gaussians from Mathlib, verifies matrix-pushforward."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.CylindricalMeasure.not_exists_charFn_of_neg"
+    ],
+    "audit_notes": "Kernel-pure via AssertPureKernel with zero sorrys or custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "GelfandVilenkin1964",
+      "Bogachev1998"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GelfandVilenkin1964",
+        "ref": "Vol. 4, Ch. IV, Sec. 3 Gaussian measures in linear spac",
+        "role": "Canonical centered Gaussian characteristic functional exp(-B(f,f)/2) on nuclear duals"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Bogachev1998",
+        "ref": "Ch. 2, Sec. 2.2-2.3 & Ch. 3, Sec. 3.10",
+        "role": "Gram-matrix finite marginals and unique centered Gaussian Radon/WeakDual extension"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires continuity only of the diagonal quadratic form rather.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has finite-dimensional multivariateGaussian; lacks infinite-dimensional.",
+      "physlib_physlean": "No Gaussian functional measures on.",
+      "coq_rocq": "No infinite-dimensional Gaussian Minlos measure.",
+      "isabelle_afp": "No nuclear-dual Gaussian measure from.",
+      "other_lean": "Extends DouglasBochner2026/Minlos with full Gram-matrix."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Valid for symmetric positive-semidefinite bilinear forms with continuous.",
+      "where_idealization_breaks": [
+        "Indefinite Minkowski-signature quadratic forms violate positive semidefiniteness."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models centered Gaussian random linear functionals whose finite marginals and pairwise correlations Formalized and typechecked directly inside.",
+    "paper_vs_kernel_trap": "Mathlib places multivariateGaussian on WithLp EuclideanSpace rather than coordinate functions, and asymmetric forms Formalized and typechecked directly inside.",
+    "key_equation_ascii": "B symm, B(f,f) >= 0, Continuous(f |-> B(f,f)) ==> exists! nu on WeakDual R E, charFun",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "aqft-wightman",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive semidefiniteness of covariance form",
+      "formal_binder": "(hpos : ∀ f, 0 ≤ B f f)",
+      "what_breaks_if_dropped": "When the quadratic form takes a negative value.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.CylindricalMeasure.not_exists_charFn_of_neg",
+      "witness_module": "PhysProof.Analysis.Measure.GaussianCylindrical"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.15,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CylindricalMeasure.minlos_gaussian_real",
+    "informal_claim": "For every positive real scale, a nondegenerate probability measure.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "refine",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Prove nu != dirac 0 on nonzero covariance.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Instantiate covariance bilinear forms for massive Euclidean Klein-Gordon."
+}

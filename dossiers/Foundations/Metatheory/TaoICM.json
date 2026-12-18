@@ -1,0 +1,116 @@
+{
+  "module": "PhysProof.Foundations.Metatheory.TaoICM",
+  "fingerprints": {
+    "decl_sig_sha256": "1e6f79df66a97f6cb6588599ad662c833aed34dab0cb1d47ec6b03a8bc6d35f7",
+    "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
+    "empirical_links_sha256": "3248c26b63cc2892cd2d85428e5f92dc172ef53f73e49e957e75aff051fdc34c"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Compiles sixteen theses from Terence Tao's ICM 2026 lecture.",
+    "formal_envelope": "Defines sixteen-tag TaoClaim and five-valued Verdict.",
+    "proof_engine": "Proves preorder incomparability by two-axis."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": true,
+    "permanent_e3_ceiling": true,
+    "adversarial_guards": [],
+    "audit_notes": "Protected permanent-sorry module (perm_sorry=True, zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Tao2026ICM"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Tao2026ICM",
+        "ref": "ICM 2026 lecture: Math",
+        "role": "Primary source for proof indigestion, Goodhart metrics."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Tao2026ICM",
+        "ref": "Foundations.Metatheory.TaoICM",
+        "role": "Compiled TaoClaim register, CapabilitySpec non-totality, and backlog divergence theorems"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Encodes Tao's qualitative ICM 2026 lecture claims.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "Preorder basics; no proof-economy backlog.",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure E0 finite preorder and deterministic.",
+      "where_idealization_breaks": [
+        "Deterministic linear arrival/service rates omit."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure E0 mathematical proof-economy toy model with no physical dynamics: represents research Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "CapabilitySpec is a seven-coordinate product preorder on Real^7 (horizonYears, costUSD Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "service < arrival -> forall B, exists k, B < back",
+    "glossary_anchors": [
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strict bottleneck overload",
+      "formal_binder": "(h : service < arrival)",
+      "what_breaks_if_dropped": "When service < arrival is dropped so arrival <=.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.5,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "indigestion_unconditional",
+    "informal_claim": "Whenever constant arrival rate strictly exceeds service.",
+    "key_tactic_idioms": [
+      "refine",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Optimizing raw theorem-generation throughput without.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend deterministic linear backlog divergence."
+}

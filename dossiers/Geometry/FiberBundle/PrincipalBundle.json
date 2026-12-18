@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.PrincipalBundle",
+  "fingerprints": {
+    "decl_sig_sha256": "75d719f50ff95af0c3f9a9cd74f239c0e6067e4552f76004c709c95ea6ef4190",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes topological principal G-bundles via continuous fiberwise G-torsor division, set-theoretic Cech cocycles, and open-orbit.",
+    "formal_envelope": "Proves fiber torsor uniqueness, continuous division from local coordinates, set-theoretic Cech cocycles.",
+    "proof_engine": "Topological group continuity, classical choice division extraction, and open-orbit homeomorphisms."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Kernel-clean proof, but orbit_isOpenMap maps into total space P, forcing open fibers."
+  },
+  "literature": {
+    "bib_keys": [
+      "YangMills1954",
+      "KobayashiNomizu1963"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "YangMills1954",
+        "ref": "Sec. II",
+        "role": "Local gauge symmetry motivating principal G-bundles"
+      },
+      "direct_formalized_source": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Ch. I, Sec. 5",
+        "role": "Principal bundles, transition cocycles, and global sections"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Uses HasContinuousDivision without local trivializations, unbundled set-theoretic LocalSection records, and an open.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has FiberBundle and VectorBundle, without.",
+      "physlib_physlean": "Gauge representation theory without topological.",
+      "coq_rocq": "Partial fiber-space formalizations without topological.",
+      "isabelle_afp": "Manifold charts exist without principal.",
+      "other_lean": "Standalone topological G-torsor bundle infrastructure."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Topological groups G acting continuously and freely on fiber spaces.",
+      "where_idealization_breaks": [
+        "Point-set topology lacks smooth manifold charts required for differential."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A principal bundle attaches an origin-free gauge-group torsor over each base point, relating overlapping.",
+    "paper_vs_kernel_trap": "Continuous trivialization inverses require continuous fiber division; assuming total-space open orbit maps instead forces every.",
+    "key_equation_ascii": "g_UV(x) * g_VW(x) = g_UW(x)  for x in U cap V cap W",
+    "glossary_anchors": [
+      "classical-choice",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Open group-orbit maps",
+      "formal_binder": "(orbit_isOpenMap : ∀ p : P, IsOpenMap (fun g : G => g •",
+      "what_breaks_if_dropped": "Without orbit_isOpenMap, the proof cannot deduce IsOpenMap psi from fiber unions.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.2,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.global_section_iff_trivial",
+    "informal_claim": "Under total-space open orbit maps, a topological principal G-bundle admits a continuous.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Define principal bundles via free torsor fibers and local cocycles.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect topological PrincipalBundle trivializations to ContMDiff smooth Lie-group principal bundles."
+}

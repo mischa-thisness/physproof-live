@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonLinkRectangle",
+  "fingerprints": {
+    "decl_sig_sha256": "752b5d6b8eab4b046871232f845a192bae329ca0d6e79e7e05e47f23bb859810",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Reconstructs rectangular Wilson loop observables from link-reflected open staples, factoring half-space extended staples.",
+    "formal_envelope": "Connector holonomy holds on general d-dimensional periodic tori, whereas half-configuration extended-staple factorization.",
+    "proof_engine": "Combines holonomy group algebra under link reflection with half-configuration gluing."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.WilsonLinkRectangle.height_two_not_internal"
+    ],
+    "audit_notes": "Pure kernel proof with zero sorrys and zero custom axioms, including height_two_not_internal."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "Balaban1984"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2",
+        "role": "Foundational lattice gauge link reflection geometry"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2-3",
+        "role": "Link-reflected staple decomposition of odd-extent Wilson loops"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Specializes Osterwalder-Seiler half-space staple reflection to side-four periodic tori, restricting half-staple heights.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib unitary matrices and.",
+      "physlib_physlean": "Absent; PhysLean focuses on continuum.",
+      "coq_rocq": "No lattice gauge staple reflection.",
+      "isabelle_afp": "No lattice gauge theory entry.",
+      "other_lean": "Standalone constructive lattice gauge module."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite periodic lattice SU(N) configurations, with half-space staple locality proved.",
+      "where_idealization_breaks": [
+        "Staple heights two or greater wrap across the side-four."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Joining an open half-space staple with its link-reflected partner across two cut links closes.",
+    "paper_vs_kernel_trap": "Infinite-lattice sketches allow arbitrary staple heights, whereas periodic side-four tori have an antipodal cut bounding.",
+    "key_equation_ascii": "tr_N(ExtStaple(a, X) * ExtStaple(b, Y)^(-1)) = W_loop(I, a + b + 1)(glue(X, Y))",
+    "glossary_anchors": [
+      "mathlib4",
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Half-space staple height bound on side-four torus",
+      "formal_binder": "(ha : a ≤ 1)",
+      "what_breaks_if_dropped": "At height two on the side-four torus, the normal leg crosses.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.WilsonLinkRectangle.height_two_not_internal",
+      "witness_module": "PhysProof.Physics.QFT.Constructive.WilsonLinkRectangle"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.2,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "stapleHolonomy_linkReflect",
+    "informal_claim": "Link-reflecting an open staple based at slice one rewrites its holonomy.",
+    "key_tactic_idioms": [
+      "simp",
+      "have",
+      "exact",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Proving height-two non-internality prevents vacuous half-space staple claims that silently.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend internal half-space staple factorization from side-four tori to arbitrary."
+}

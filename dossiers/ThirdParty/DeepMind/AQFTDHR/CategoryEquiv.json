@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.AQFTDHR.CategoryEquiv",
+  "fingerprints": {
+    "decl_sig_sha256": "36212c7d4a18f5b47cbe0de7428fa954057495a308155c05f703d426474b95ba",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2023",
+      "commit": "817f46184552b72ec77ee6943dfce191d9fe96c6",
+      "source_path": "arXiv:2306.08449 (Ciolli, Ruzzi & Vasselli) (see PhysProof/ThirdParty/DeepMind/AQFTDHR/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Establishes a unitary C*-category equivalence between symmetry-covariant 1-cocycles and localized covariant net.",
+    "formal_envelope": "Defines CovariantNetMorphism and MorphismIntertwiner over ObservableNet K P H, constructing.",
+    "proof_engine": "Uses star-algebra rewrites, causal-path evaluation, and extensionality."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Kernel-pure Apache-2.0 formalization from DeepMind formal-papers with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "DoplicherHaagRoberts1971",
+      "CiolliRuzziVasselli2024"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "DoplicherHaagRoberts1971",
+        "ref": "Commun. Math. Phys. 23 (1971), Sec. 2",
+        "role": "Established localized transportable endomorphisms and charge transporters for superselection sectors"
+      },
+      "direct_formalized_source": {
+        "bib_key": "CiolliRuzziVasselli2024",
+        "ref": "Commun. Math. Phys. 405 (2024), Sec. 3.3",
+        "role": "Equivalence between covariant 1-cocycle C*-category and localized covariant net morphisms"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Generalizes symmetry to Monoid P and bundles K-indexed local star-homomorphisms.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Builds on Mathlib continuous linear.",
+      "physlib_physlean": "No algebraic QFT superselection or.",
+      "coq_rocq": "No formalization of DHR transportable.",
+      "isabelle_afp": "No AQFT DHR C*-category equivalence",
+      "other_lean": "Part of the vendored DeepMind."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Localized superselection sectors (global baryon/lepton-type charges) in algebraic.",
+      "where_idealization_breaks": [
+        "Long-range Gauss-law gauge charges cannot be localized."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A localized superselection charge leaves observables in causally disjoint regions unchanged Formalized and typechecked directly inside the Lean 4 kernel.",
+    "paper_vs_kernel_trap": "Paper proofs define global quasi-local algebra endomorphisms, whereas CovariantNetMorphism bundles K-indexed local StarAlgHom Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "U(o, o') * rho_o(x) * U(o, o')^* = rho_{o'}(x); t(o) = U_gamma(a, o) * t(a) * U_rho(a",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Common enclosing region dominance",
+      "formal_binder": "(h₁ : o₁ ≤ a)",
+      "what_breaks_if_dropped": "Without o1 <= a, CausalPoset.perp_right_mono cannot transfer causal disjointness.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.15,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "CovariantNetMorphism.conj_transporter_map",
+    "informal_claim": "Conjugating a net morphism localized at region o.",
+    "key_tactic_idioms": [
+      "simp",
+      "ext",
+      "rw",
+      "funext"
+    ],
+    "anti_goodhart_lesson": "Indexing localized maps by region pairs without enforcing.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend localized net morphism equivalence to Buchholz-Fredenhagen spacelike-cone."
+}

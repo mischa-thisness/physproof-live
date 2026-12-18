@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.NumberTheory.ExplicitPrimeAbundancy.ZetaMellinKernel",
+  "fingerprints": {
+    "decl_sig_sha256": "90f3a0d3b9511af042a6d21cd01f4cb0f8aeedeb206bdd01b978d9df91eb5442",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure mathematical analytic number theory library formalizing the real Hardy Z function and rational-weight Mellin smoothing.",
+    "formal_envelope": "Proves hyperbolic trig bounds, exponential-polynomial integrability, simple-pole rectangle residues, Hardy Z identities, and vertical-line.",
+    "proof_engine": "Complex algebraic rewrites, hyperbolic decay estimates, and rectangular Cauchy-residue interval integration."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 DeepMind PaperLib pure mathematics port with zero custom axioms, zero sorrys, and no."
+  },
+  "literature": {
+    "bib_keys": [
+      "BerryKeating1999",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BerryKeating1999",
+        "ref": "Sec. 2, Hardy Z function",
+        "role": "Critical-line phase rotation of Riemann zeta"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "ExplicitPrimeAbundancy.ZetaMellinKernel",
+        "role": "Apache-2.0 Lean 4 Hardy Z and Mellin kernel formalization"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces informal contour shifts with explicit open-rectangle pole containment, punctured-neighborhood residue limits, and strip.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Extends completedRiemannZeta with hardyZ and.",
+      "physlib_physlean": "Absent",
+      "coq_rocq": "Absent",
+      "isabelle_afp": "Has zeta bounds; lacks rational-weight.",
+      "other_lean": "Complements PrimeNumberTheoremAnd contour-residue bounds"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact pure-mathematical complex analysis on strips and open rectangles in C.",
+      "where_idealization_breaks": [
+        "Formalizes no physical quantum-chaos Hamiltonian or experimental observable"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Purely mathematical phase rotation makes critical-line zeta real-valued while hyperbolic sine decay damps vertical Mellin contour.",
+    "paper_vs_kernel_trap": "Papers shift contours and differentiate integrals informally, whereas Lean requires interior pole containment, removable singularity extension.",
+    "key_equation_ascii": "hardyZ(t) = Re(exp(i * theta(t)) * zeta(1/2 + i*t))",
+    "glossary_anchors": [
+      "rh-quantum-chaos",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive exponential decay rate",
+      "formal_binder": "(hc : 0 < c)",
+      "what_breaks_if_dropped": "When c is nonpositive, the exponential kernel stays at least one everywhere, falsifying.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.55,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "hardyZ_eq",
+    "informal_claim": "At real height t, hardyZ equals the real part of exp(i * riemannSiegelTheta(t)) times.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Taking real parts hides imaginary error unless paired with conjugation symmetry proving.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Couple rational-weight Mellin smoothing kernels to explicit prime-abundancy zero-sum inequalities."
+}

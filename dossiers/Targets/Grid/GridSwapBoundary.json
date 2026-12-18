@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Targets.Grid.GridSwapBoundary",
+  "fingerprints": {
+    "decl_sig_sha256": "b751ec49eb8be120c31919c63eaad4ffeb3d8c4ecc2a91b385e735e1858de705",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs an explicit 4 by 4 qubit state and depth-1 parallel midline SWAP layer that jumps.",
+    "formal_envelope": "On State 4 2 with left-half cut swapBoundaryCut (card = 8, boundary = 4).",
+    "proof_engine": "Coordinate permutations on RegionConfiguration 2 and direct amplitude verification via simp, rw."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.GridAreaLaw.swapBoundary_sharp"
+    ],
+    "audit_notes": "Pure-kernel concrete single-layer sharpness witness on State 4 2 (0 sorrys, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "LiebRuskai1973",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LiebRuskai1973",
+        "ref": "Sec. II (bidirectional two-ebit exchange across a cut)",
+        "role": "Explains why exchanging two halves of separate Bell pairs across one bond."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Targets.Grid.GridSwapBoundary",
+        "role": "4x4 parallel midline SWAP layer saturating 2 * boundary * log 2."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Fixes L = 4 and q = 2 and initializes a bipartite regionProductState pre-entangled.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib Equiv.Perm coordinate involutions.",
+      "physlib_physlean": "No concrete 2D circuit entanglement-rate.",
+      "coq_rocq": "QWIRE verifies SWAP gates functionally.",
+      "isabelle_afp": "No 4x4 grid parallel SWAP.",
+      "other_lean": "Lifts single-edge 2x2 SWAP saturation."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact 4 by 4 qubit lattice with pre-prepared intra-region Bell pairs.",
+      "where_idealization_breaks": [
+        "Starting from an all-zero site-product state caps depth-1 entropy at 4."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "When each row of a 4 by 4 qubit grid holds one Bell pair in columns.",
+    "paper_vs_kernel_trap": "A naive count assigns at most log 2 entropy gain per two-qubit gate across four cut edges.",
+    "key_equation_ascii": "S_A(input) = 0; boundary(A) = 4; S_A(swapBoundaryLayer(input)) = 8 log 2 = 2 |dA| log",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Pre-entangled intra-half input",
+      "formal_binder": "(swapBoundaryInput : State 4 2)",
+      "what_breaks_if_dropped": "Replacing swapBoundaryInput with an unentangled computational-basis state productGround (fun _ => 0) makes.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.4,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "swapBoundaryLayer_entropy",
+    "informal_claim": "Applying the depth-1 four-gate parallel midline SWAP layer swapBoundaryLayer to the zero-cut-entropy intra-half Bell.",
+    "key_tactic_idioms": [
+      "simp",
+      "have",
+      "rw",
+      "norm_num"
+    ],
+    "anti_goodhart_lesson": "Concrete finite-grid sharpness witnesses verify that general upper-bound constants have not been.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize 4x4 midline SWAP saturation to 2n x 2n depth-n brickwall SWAP."
+}

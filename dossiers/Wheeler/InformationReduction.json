@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Wheeler.InformationReduction",
+  "fingerprints": {
+    "decl_sig_sha256": "7092ce4e88de4aaa2a84b15e837687dea150a09efa5063ff18019aecc88d57c5",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves two-variable Bool identities expressing NOT, AND, and OR in terms of nand by decide.",
+    "formal_envelope": "Elementary four-case Bool truth-table reflection via decide together with thin Mathlib wrappers around finTwoEquiv.",
+    "proof_engine": "Exhaustive Boolean case evaluation via decide proves NAND connective identities, while Mathlib."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel verified via AssertPureKernel on all three theorems with zero sorrys and zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wheeler1990",
+      "NielsenChuang2010"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wheeler1990",
+        "ref": "Sec. 1",
+        "role": "Reduction of discrete state spaces to binary yes-no bit propositions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "NielsenChuang2010",
+        "ref": "Sec. 3.1.2 (p. 131)",
+        "role": "Classical NAND gate universality for Boolean logic operations"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces Wheeler's physical It-from-Bit reduction thesis and general n-ary Post functional completeness with three.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib Equiv and Fintype.card_fun.",
+      "physlib_physlean": "No Boolean gate-completeness modules.",
+      "coq_rocq": "Trivial Bool truth-table reflection and.",
+      "isabelle_afp": "Standard Boolean connective reduction and.",
+      "other_lean": "Feeds Wheeler.Catalogue infoLogicMath cluster."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite Boolean algebra identities and Fintype cardinality equivalence for arbitrary natural.",
+      "where_idealization_breaks": [
+        "NAND gates are logically irreversible (2 bits -> 1 bit), dissipating."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure classical Boolean algebra and finite bitstring indexing with zero physical dynamics: binary NOT.",
+    "paper_vs_kernel_trap": "Despite the name nand_functional_completeness, the kernel theorem checks only three fixed unary/binary Bool identities (!a, a &&.",
+    "key_equation_ascii": "(!a = nand a a) /\\ ((a && b) = nand (nand a b) (nand a b)) /\\ ((Fin n -> Bool) equiv ",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "decide",
+      "headline-scope-ledger"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Negated conjunction (non-monotone) gate primitive",
+      "formal_binder": "nand (a b : Bool) : Bool := !(a && b)",
+      "what_breaks_if_dropped": "Replacing nand with a monotone binary connective (such as && or ||).",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.05,
+    "computation_weight": 0.5,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "nand_functional_completeness",
+    "informal_claim": "For all Booleans a and b, logical negation !a equals nand a a, conjunction.",
+    "key_tactic_idioms": [
+      "decide"
+    ],
+    "anti_goodhart_lesson": "Distinguish pairwise connective identities (!, &&, || via nand) from full inductive.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Define an inductive NANDCircuit n AST and prove by induction on n."
+}

@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.QuantumInfo.VonNeumann",
+  "fingerprints": {
+    "decl_sig_sha256": "8610a11e625125493061a9508a6cdaa5768fe2a30c0e77663215253d716fba1f",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes von Neumann entropy and quantum mutual informations, proving functional-calculus identities, unitary invariance, pure-state.",
+    "formal_envelope": "Finite-dimensional MState density operators over Fintype DecidableEq basis and multipartite product types.",
+    "proof_engine": "Continuous functional calculus for Real.negMulLog, unitary conjugation invariance, and Weyl."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 formalization (0 sorry, 0 custom axioms); uses natural-logarithm nats."
+  },
+  "literature": {
+    "bib_keys": [
+      "LiebRuskai1973",
+      "NielsenChuang2010"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LiebRuskai1973",
+        "ref": "Sec. 1",
+        "role": "Multipartite von Neumann entropy, mutual information, and conditional entropy identities."
+      },
+      "direct_formalized_source": {
+        "bib_key": "NielsenChuang2010",
+        "ref": "Ch. 11.3",
+        "role": "Spectral von Neumann entropy, pure-state vanishing, classical reduction, unitary invariance, and mutual."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Uses natural logarithm Real.negMulLog in nats over finite Fintype alphabets, yielding cardinality.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 provides continuous functional calculus.",
+      "physlib_physlean": "Absent from PhysLean.",
+      "coq_rocq": "Partial finite-dimensional von Neumann definitions.",
+      "isabelle_afp": "AFP covers classical Shannon entropy.",
+      "other_lean": "Connects TauCeti MState spectral definitions."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional discrete Hilbert spaces with natural-logarithm entropy measured in nats.",
+      "where_idealization_breaks": [
+        "Unbounded infinite-dimensional bosonic systems where trace-norm neighborhoods contain infinite-entropy."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Von Neumann entropy generalizes Shannon uncertainty to quantum density eigenvalues, vanishing on pure states.",
+    "paper_vs_kernel_trap": "Papers mix bits with nats and assume continuity, whereas Sᵥₙ uses Real.negMulLog in nats.",
+    "key_equation_ascii": "S_vN(rho) = -Tr(rho ln rho) in [0, ln |d|]; I(A:B) = S(A) + S(B) - S(AB)",
+    "glossary_anchors": [
+      "holographic-entropy",
+      "quantum-darwinism",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finite Hilbert dimension for von Neumann entropy contin",
+      "formal_binder": "[Fintype d]",
+      "what_breaks_if_dropped": "In infinite dimensions, Sᵥₙ_le_log_d diverges and Sᵥₙ ceases to be continuous.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.15,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "Sᵥₙ_continuous",
+    "informal_claim": "Finite-dimensional von Neumann entropy equals both functional-calculus trace representations and varies continuously.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Defining Sᵥₙ only via -Tr(ρ log ρ) without continuous functional.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove the sharp quantitative Fannes-Audenaert continuity bound |Sᵥₙ ρ ."
+}

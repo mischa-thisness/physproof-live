@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityDomainExtension",
+  "fingerprints": {
+    "decl_sig_sha256": "c7f048764a8bfeedefea1f4a64d3db48b009271699d9958210c3ab6ad03bc3c8",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Glues free massive scalar local vacuum correlations holomorphically across future tubes, past tubes, and shifted spacelike.",
+    "formal_envelope": "Applies to free scalar mass m > 0 and bounded regionAlgebra operators on bounded.",
+    "proof_engine": "Indexes shifted ambient Patch balls across interior translations and verifies pairwise overlap."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.FreeScalarLocalityDomainExtension.future_not_past",
+      "PhysProof.FreeScalarLocalityDomainExtension.proper_domain_control"
+    ],
+    "audit_notes": "Kernel-pure CC0-1.0 proof with zero sorrys and zero axioms; achieves constructive tube-plus-spacelike-interior holomorphic gluing."
+  },
+  "literature": {
+    "bib_keys": [
+      "BisognanoWichmann1975",
+      "Haag1996"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BisognanoWichmann1975",
+        "ref": "Sec. II",
+        "role": "Unified tube and Jost-point analytic domain for scalar correlations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. II.2.4",
+        "role": "Global holomorphic continuation onto tubes united with real spacelike interior"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts Wightman distributions to bounded regionAlgebra operators on bounded regions so each interior Patch.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses DifferentiableOn on open unions.",
+      "physlib_physlean": "No holomorphic Wightman tube continuation.",
+      "coq_rocq": "None known for complexified spacetime.",
+      "isabelle_afp": "None known for multi-variable Wightman.",
+      "other_lean": "First constructive global tube-and-Jost-interior gluing."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Bounded local algebras of the free massive scalar net (m > 0).",
+      "where_idealization_breaks": [
+        "Unbounded wedges or hyperbolas lacking uniform ambient ball radii"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Every interior spacelike translation between bounded regions carries a complex ball where local correlations glue holomorphically.",
+    "paper_vs_kernel_trap": "Textbooks assert global Jost continuation immediately, whereas Lean gluing requires proving pairwise overlap agreement across tubes.",
+    "key_equation_ascii": "ofRealSpace x in continuationDomain O V <-> x in interior(localityDomain O V)",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "noncomputable"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Boundedness of localized spacetime regions",
+      "formal_binder": "(hO : Bornology.IsBounded O)",
+      "what_breaks_if_dropped": "Without boundedness of O and V, nonempty regions lack finite pairwise Euclidean bounds.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "differentiableOn_continuation",
+    "informal_claim": "For free scalar mass m > 0, the glued local correlation function is complex.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "rw",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Proving real_mem_continuationDomain_iff blocks shrinking continuationDomain to open tubes alone, forcing every interior.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Use analytic identity theorems across continuationDomain to establish non-vanishing and connected-component uniqueness."
+}

@@ -1,0 +1,116 @@
+{
+  "module": "PhysProof.Targets.DigitalPhysicsBootstrap",
+  "fingerprints": {
+    "decl_sig_sha256": "1095f91cc462381534c7231d99902aff9fb0fdc3b9cb3d0513fbb63cb248bd09",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "f29cea29c00d217a1862fe4d96db009b59f0ea155abf2014c0cfb6a870628bac"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Toy-model meta-synthesis bundling constant-program Brainfuck.",
+    "formal_envelope": "Pure-kernel toy-model target (scope=toy_model) proving.",
+    "proof_engine": "Constructs padded Brainfuck witness programs."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "toy_model",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": true,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel axiom closure (three standard Lean axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wheeler1990"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wheeler1990",
+        "ref": "Information, Physics, ",
+        "role": "Philosophical prompt motivating the joint juxtaposition."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Wheeler1990",
+        "ref": "Targets.DigitalPhysicsBootstrap (PP-0016)",
+        "role": "Toy-model meta-synthesis bundling kernel_simulable_by_bf, landauerBound positivity, and Bell singlet LHV refutation"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Explicitly graded scope=toy_model.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "Uses basic Finset cardinality and.",
+      "physlib_physlean": "No digital-physics or Bell-plus-Brainfuck synthesis.",
+      "coq_rocq": "MetaCoq verifies real Coq kernel.",
+      "isabelle_afp": "No analogous philosophical digital-physics synthesis.",
+      "other_lean": "Genuine Lean kernel metatheory resides."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Toy meta-theorems over 5-element KernelReduction.",
+      "where_idealization_breaks": [
+        "reductionPhysicsCorrespondence is an English."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B3",
+    "status": "verified",
+    "target_layer": "silicon",
+    "target_symbol": "PhysProofSoC.LandauerTile",
+    "rationale": "Verified proof-to-silicon chain into PhysProofSoC.LandauerTile recorded in SiliconScopeLedger / soc.json.",
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Serves strictly as a conceptual index across PhysProof pillars rather Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Poetic names like universe_is_typechecker, all_reductions_are_physical Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "landauerBound(1, T) / (T * ln 2) = 1 (T > 0);  (e",
+    "glossary_anchors": [
+      "headline-scope-ledger"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive temperature premise",
+      "formal_binder": "(hT : 0 < T)",
+      "what_breaks_if_dropped": "Because landauerBound itself carries (hT : 0 < T).",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.5,
+    "information_weight": 0.2,
+    "unification_role": "triadic_nexus",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.kernel_simulable_by_bf",
+    "informal_claim": "For any pre-resolved binary KernelDecision and any.",
+    "key_tactic_idioms": [
+      "Case split on two-",
+      "Finite enum exhaus"
+    ],
+    "anti_goodhart_lesson": "Quantifier order forall decision, exists prog allows.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Replace pre-resolved KernelDecision witness."
+}

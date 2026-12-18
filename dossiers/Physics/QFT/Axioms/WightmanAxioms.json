@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
+  "fingerprints": {
+    "decl_sig_sha256": "025321d5736ac0d5036282254c9a3019908c34be8bf622f14507a956add01da1",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines the four dimensional WightmanTheory structure and mass gap predicates, proving Poincare.",
+    "formal_envelope": "Defines axiomatic WightmanTheory interfaces, proves negative energy spectral projections vanish.",
+    "proof_engine": "Domain-typed operator recursion, directional derivative contradiction, Haar kurtosis."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.not_isEulerLagrangeOpOf_zero_of_hasDerivAt_ne",
+      "PhysProof.schwingerDyson_inhomogeneous_vacuum_annihilating_yields_false"
+    ],
+    "audit_notes": "Pure-kernel verified via AssertPureKernel with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "BisognanoWichmann1975",
+      "Haag1996"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BisognanoWichmann1975",
+        "ref": "Section II",
+        "role": "Domain, spinor transformation, and locality conventions for smeared Wightman fields"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Haag1996",
+        "ref": "Chapter II, Section 1.2, Axioms A-G",
+        "role": "Wightman axioms for Poincare-covariant local quantum fields on common dense Hilbert domains"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Encodes bosonic spacelike locality and Borel spectral measures without test.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Integrates Mathlib InnerProductSpace and SchwartzMap.",
+      "physlib_physlean": "PhysLean does not formalize Hilbert-space.",
+      "coq_rocq": "No Wightman QFT axiomatic structure.",
+      "isabelle_afp": "No four-dimensional Wightman QFT axioms.",
+      "other_lean": "Complements DeepMind AQFTDHR Haag-Kastler net."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Four-dimensional flat Minkowski relativistic axiomatic quantum field theory.",
+      "where_idealization_breaks": [
+        "Gauge fields requiring indefinite-metric Krein spaces."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Relativistic quantum field theory unites quantum mechanics and special relativity by requiring Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Base WightmanTheory permits zero field maps, requiring explicit isNontrivial or inhomogeneous Schwinger Dyson Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "W_n(f_1,...,f_n) = <Omega, phi(f_1)...phi(f_n) Omega>; Spec(P^mu) subset V_+",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "assert-pure-kernel",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonzero directional derivative of classical action func",
+      "formal_binder": "(hd : d ≠ 0)",
+      "what_breaks_if_dropped": "If d equals zero, constant classical actions have zero.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.isEulerLagrangeOpOf_const",
+      "witness_module": "PhysProof.Physics.QFT.Axioms.WightmanAxioms"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.1,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "schwingerDyson_inhomogeneous_vacuum_annihilating_yields_false",
+    "informal_claim": "A field operator annihilating the vacuum on a nonzero L2.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "rw",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Without explicit variational derivative and inhomogeneous contact-term checks.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove spin-statistics and analytic continuation into the forward."
+}

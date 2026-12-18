@@ -1,0 +1,128 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.Chaitin.Sorites",
+  "fingerprints": {
+    "decl_sig_sha256": "80758a18f244e26caa79f9bb7b9210ec2365c39fe78de16417c542f0ea85726d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2606.12462 (Coquand) (see PhysProof/ThirdParty/DeepMind/Chaitin/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Proves Goedel's Second Incompleteness Theorem for Basic Recursive Arithmetic via Chaitin complexity bounds.",
+    "formal_envelope": "Builds daily conjunctions up to NStar, proves pigeonhole and Chaitin stage recursion.",
+    "proof_engine": "Backward finite induction over stage propositions combined with internalized Kolmogorov-bound."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ThirdParty.DeepMind.Chaitin.not_thm_con"
+    ],
+    "audit_notes": "Ported under Apache-2.0 from DeepMind Formal Papers with zero sorrys, zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Minsky1961",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Minsky1961",
+        "ref": "Ann. Math. 74 (1961)",
+        "role": "Recursive unsolvability and formal limits of arithmetic machine systems"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "arXiv:2606.12462, Secs. 4, 6, 8",
+        "role": "Surprise-examination Sorites descent from Chaitin incompleteness to Goedel Second Incompleteness"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces diagonal fixed-point lemmas and informal Berry paradoxes with a constructive NStar-stage.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "No formalization of Goedel Second.",
+      "physlib_physlean": "None; pure metamathematical incompleteness theorem.",
+      "coq_rocq": "Diagonal-lemma Goedel incompleteness exists; no.",
+      "isabelle_afp": "Paulson Goedel Second Incompleteness via.",
+      "other_lean": "DeepMind formal-papers arXiv:2606.12462 Sections 4."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure deductive metatheory of quantifier-free Basic Recursive Arithmetic with no.",
+      "where_idealization_breaks": [
+        "Logical consistency descent operates over idealized unbounded finite fuel."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Like the classic surprise-examination paradox turned into an arithmetic proof engine: assuming system T.",
+    "paper_vs_kernel_trap": "Pure metamathematics without physical dynamics where each Sorites step compiles inside T via numeral substitution.",
+    "key_equation_ascii": "Consistent(T)  ==>  not Provable_T(conFormula)",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "constructivity",
+      "omega"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Surprise-horizon upper bound",
+      "formal_binder": "(hr : r ≤ NStar)",
+      "what_breaks_if_dropped": "For r above NStar, saturating subtraction collapses dayConjFrom to the zero.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.5,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.ThirdParty.DeepMind.Chaitin.second_incompleteness",
+    "informal_claim": "Any derivation of the internal consistency formula conFormula in Basic Recursive Arithmetic.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "omega",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Second incompleteness is vacuous if consistency is misstated or system.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Bridge the constructive Sorites collision witness to quantitative program-size lower."
+}

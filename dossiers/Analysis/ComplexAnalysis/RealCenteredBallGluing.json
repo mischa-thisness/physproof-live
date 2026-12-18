@@ -1,0 +1,130 @@
+{
+  "module": "PhysProof.Analysis.ComplexAnalysis.RealCenteredBallGluing",
+  "fingerprints": {
+    "decl_sig_sha256": "d294375fcd2bd874609ed79da868d69899ddecd4acefd69f25f76ce2e81cbefc",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves multivariable holomorphic overlap uniqueness on real-centered complex coordinate balls via univariate.",
+    "formal_envelope": "Covers complex differentiable functions on open sup-norm balls centered.",
+    "proof_engine": "Slices complexified space along affine complex lines."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "CC0-1.0 pure-kernel multivariable complex module verified by nineteen assert_pure_kernel checks."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Ch. IX analytic continuation from real subspac",
+        "role": "Uniqueness of multi-variable holomorphic functions determined by totally real slices"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Analysis.ComplexAnalysis.RealCenteredBallGlui",
+        "role": "Clean-room Lean 4 imaginary-slice reduction on real-centered balls"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Avoids multivariable power series machinery by slicing overlaps along univariate.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has Fréchet complex differentiability, lacks.",
+      "physlib_physlean": "Not formalized",
+      "coq_rocq": "Not formalized",
+      "isabelle_afp": "Totally-real multi-variable ball-overlap gluing absent.",
+      "other_lean": "Original PhysProof multi-variable holomorphic chart-gluing."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure mathematical theorem valid in Space n.",
+      "where_idealization_breaks": [
+        "Non-real ball centers can overlap in C^n."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Projecting complex points onto real coordinates contracts distance to real centers, anchoring Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Informal proofs assume real agreement determines holomorphic functions everywhere, whereas nonreal balls can Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "||realEmbed(Re z) - realEmbed(c)|| <= ||z - realEmbed(c)|| => EqOn f g (B(c,r) cap B(",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Real-subspace ball centers",
+      "formal_binder": "(c d : Fin n → ℝ)",
+      "what_breaks_if_dropped": "Allowing nonreal centers permits open balls disjoint from real.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.RealCenteredBallGluing.nonreal_center_control",
+      "witness_module": "PhysProof.Analysis.ComplexAnalysis.RealCenteredBallGluing"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.5,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.RealCenteredBallGluing.eqOn_overlap",
+    "informal_claim": "Two complex differentiable functions on real-centered open balls in Space.",
+    "key_tactic_idioms": [
+      "real-projection norm con",
+      "one-variable pullback al",
+      "preconnected identity pr"
+    ],
+    "anti_goodhart_lesson": "Including nonreal_center_control proves that restricting centers to realEmbed.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "Space",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Compose RealCenteredBallGluing with UniformStripFourierExtension to glue local real-centered."
+}

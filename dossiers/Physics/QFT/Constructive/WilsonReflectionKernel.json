@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonReflectionKernel",
+  "fingerprints": {
+    "decl_sig_sha256": "495ef70d01440b40cf8e9715a031786b028286203cad7078d8f64f3f76c630de",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves abstract Fubini product measure factorization and nonnegativity of symmetric bilinear pairings weighted.",
+    "formal_envelope": "Factorization holds for integrable functions under SFinite measures, while automatic bounded integrability.",
+    "proof_engine": "Applies finite-measure bounded integrability and Fubini-Tonelli product integration to reduce."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel Mathlib Fubini product measure wrapper verified with zero sorrys, zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2, Euclidean lattice reflection positivity",
+        "role": "Isolates conditional half-space independence across a fixed reflection hyperplane."
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2, conditional integration over fixed reflection-p",
+        "role": "Factors the two-half Boltzmann integral at fixed boundary configuration into a nonnegative."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires explicit joint measurability of uncurried kernels and uniform bounds on finite.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Built directly atop Mathlib Bochner.",
+      "physlib_physlean": "No measure-theoretic Osterwalder-Schrader conditional product.",
+      "coq_rocq": "Product-measure libraries exist without specialized.",
+      "isabelle_afp": "Fubini product integration exists in.",
+      "other_lean": "Core reusable Fubini positivity lemma."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Arbitrary measurable spaces Z and X equipped with finite measures.",
+      "where_idealization_breaks": [
+        "Requires finite measures and uniform L-infinity bounds, excluding singular."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In downstream lattice reflection arguments, conditioning on fixed mirror hyperplane variables leaves the two.",
+    "paper_vs_kernel_trap": "Paper proofs swap product integrals freely, whereas Mathlib integral_prod requires proving joint integrability from uncurried.",
+    "key_equation_ascii": "int_{Z x X x X} c(z) f(z,x1) f(z,x2) d(mu x nu x nu) = int_Z c(z) (int_X f(z,x) dnu)^",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonnegative boundary conditioning weight",
+      "formal_binder": "(hc0 : ∀ z, 0 ≤ c z)",
+      "what_breaks_if_dropped": "If c takes negative values on a positive measure set.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.15,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "bounded_self_pairing_nonneg",
+    "informal_claim": "For finite measures, nonnegative bounded measurable c, and bounded jointly measurable f.",
+    "key_tactic_idioms": [
+      "rw",
+      "exact",
+      "apply",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Do not swap product integrals without discharging joint measurability.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Relax uniform L-infinity boundedness on f to L2(mu x nu)."
+}

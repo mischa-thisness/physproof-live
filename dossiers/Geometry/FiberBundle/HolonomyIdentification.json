@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.HolonomyIdentification",
+  "fingerprints": {
+    "decl_sig_sha256": "bbb6de8f67a5480d99d4dd99e42356830aff11c431151af5e9b4cbe4f284cf45",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves quantitative cubic remainder bounds for constant normed algebra rectangle holonomy alongside.",
+    "formal_envelope": "Proves constIdentification_holds with thirdOrderConst, rectangular areaConst bounds on unit intervals.",
+    "proof_engine": "Banach exponential power-series remainder bounds, noncommutative commutator algebra."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.UnitaryBundleLift.Identification.identification_sign_refuted",
+      "PhysProof.UnitaryBundleLift.Identification.unconstrained_square_refuted"
+    ],
+    "audit_notes": "All seventeen theorems pass AssertNoSorry and AssertPureKernel, covering spatially constant."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "Hall2015"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Ch. II, Sec. 8",
+        "role": "Infinitesimal parallelogram holonomy and curvature commutator sign convention"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 5, Prop. 5.1",
+        "role": "Exponential commutator expansion exp(X)exp(Y)exp(-X)exp(-Y) in normed algebras"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts to constant bounded generators on unit step intervals.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Supplies NormedSpace.exp; lacks quantitative group-commutator.",
+      "physlib_physlean": "No Banach exponential holonomy bounds.",
+      "coq_rocq": "No Banach-algebra exponential group-commutator cubic.",
+      "isabelle_afp": "Matrix exponential exists; lacks quantitative.",
+      "other_lean": "First quantitative Banach-algebra BCH plaquette."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Spatially constant elements in complete normed algebras.",
+      "where_idealization_breaks": [
+        "Spatially varying potentials contributing derivative curl dA."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Even for spatially uniform gauge potentials, noncommuting algebra generators produce nonzero commutator Formalized and typechecked directly inside.",
+    "paper_vs_kernel_trap": "Edge ordering fixes the minus commutator sign in rectHolonomy, while dropping IsEdgeTransport initial Formalized and typechecked directly inside.",
+    "key_equation_ascii": "||rectHolonomy a b eps eps - (1 - eps^2 * [a,b])|| <= C(m) * eps^3",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "gate0-anti-goodhart",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Minus-curvature sign in ConstIdentification",
+      "formal_binder": "F = StatementAudit.constF a b",
+      "what_breaks_if_dropped": "Flipping constF to its negative on quatI and quatJ.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.UnitaryBundleLift.Identification.identification_sign_refuted",
+      "witness_module": "PhysProof.Geometry.FiberBundle.HolonomyIdentification"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.25,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.UnitaryBundleLift.Identification.constIdentification_holds",
+    "informal_claim": "For constant real normed algebra elements a and b bounded.",
+    "key_tactic_idioms": [
+      "refine",
+      "rw",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Pairing constIdentification_holds with identification_sign_refuted ensures the curvature definition.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Combine constant-connection commutator bounds with Dyson second-order transport."
+}

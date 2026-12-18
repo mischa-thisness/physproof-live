@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.OctonionAutomorphismNorm",
+  "fingerprints": {
+    "decl_sig_sha256": "4188d793cd6572ec1aac2b4a3e9b7fb24c12aced661dd4f7cffcef9a1475f378",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves every real octonion automorphism preserves real parts and squared norms, deducing topological compactness.",
+    "formal_envelope": "Derives quadratic_identity on octonions, proves equiv_re_normSq and operator-norm bound aut_opNorm_le, and establishes.",
+    "proof_engine": "Linear-independence coefficient matching on non-scalar octonions paired with finite-dimensional Heine-Borel."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Kernel-pure proof with zero custom axioms and zero sorrys, deriving norm invariance."
+  },
+  "literature": {
+    "bib_keys": [
+      "BaezHuerta2010",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BaezHuerta2010",
+        "ref": "Sec. 2.1-2.2, Normed division algebras and Aut(O) subse",
+        "role": "Shows octonion multiplication encodes inner products and real parts algebraically"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Algebra.LieGroup.OctonionAutomorphismNorm",
+        "role": "Quadratic-identity derivation of normSq invariance and Heine-Borel compactness in (Space ->L[R] Space)x"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Bounds the product-space operator norm by two for both g and its.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides finite-dimensional ProperSpace Heine-Borel compactness.",
+      "physlib_physlean": "No octonion norm-invariance or G2.",
+      "coq_rocq": "No formal proof that R-algebra.",
+      "isabelle_afp": "AFP Octonions proves norm identities.",
+      "other_lean": "Supplies CompactSpace G2 to G2CompactSimpleConstruction."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for all R-linear algebra automorphisms of the positive-definite real.",
+      "where_idealization_breaks": [
+        "Split octonions carry an indefinite signature-(4,4) quadratic form, so."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Octonion squaring algebraically encodes real parts and Euclidean lengths, forcing every multiplication-preserving symmetry Formalized and typechecked directly inside the Lean.",
+    "paper_vs_kernel_trap": "Product norms on Space yield operator norm bound two, and compactness in linear units requires.",
+    "key_equation_ascii": "x^2 = 2 Re(x) x - normSq(x) * 1 ==> normSq(g(x)) = normSq(x) ==> CompactSpace(Aut(O))",
+    "glossary_anchors": [
+      "mathlib4",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Non-realness of octonion in coefficient uniqueness",
+      "formal_binder": "(hx : ¬ ∃ r : ℝ, x = r • one)",
+      "what_breaks_if_dropped": "Dropping non-scalarity hx in scalar_coefficients_zero lets x equal one with nonzero.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.25,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Octonion.isCompact_automorphismSubgroup",
+    "informal_claim": "The subgroup of invertible continuous real-linear maps on octonion space that preserve.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "refine",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Because Space = Quaternion R x Quaternion R carries Mathlib's.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Equip Space directly with an InnerProductSpace R instance via normSq."
+}

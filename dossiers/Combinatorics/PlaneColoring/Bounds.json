@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Combinatorics.PlaneColoring.Bounds",
+  "fingerprints": {
+    "decl_sig_sha256": "98cb36c01c2d4f1acd7d7a3ad953dc4c2e9255c729dbee6c064fb8ef05a6e50c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Bridges custom coordinate pairs into EuclideanSpace Plane to prove both non-three-colorability and seven-colorability on one shared.",
+    "formal_envelope": "Maps R x R into WithLp 2 Plane, equating squared distance with sqDist.",
+    "proof_engine": "Rewrites Euclidean norm distances into coordinate squared sums and pulls back planar."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.PlaneColoring.not_properColoring_three"
+    ],
+    "audit_notes": "CC0-1.0 representation-bridge module verified by AssertPureKernel with zero sorrys and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "DeGrey2018ChromaticPlane",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "DeGrey2018ChromaticPlane",
+        "ref": "Section 1 classical 4 <= chi(R^2) <= 7 bracket",
+        "role": "Classical Hadwiger-Nelson chromatic bracket before de Grey's improvement"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Combinatorics.PlaneColoring.Bounds",
+        "role": "Cross-representation isometry unifying lower and upper Hadwiger-Nelson bounds"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Eliminates type drift between R x R sqDist and EuclideanSpace Plane by proving ProperColoring.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Bridges custom sqDist on R.",
+      "physlib_physlean": "Absent; pure Euclidean combinatorics.",
+      "coq_rocq": "No paired lower-and-upper Hadwiger-Nelson type-unification.",
+      "isabelle_afp": "Euclidean_Space in HOL-Analysis uses single.",
+      "other_lean": "Unifies PhysProof C27a MoserSpindle with."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Two-dimensional real Euclidean space Plane; pure mathematical type bridge.",
+      "where_idealization_breaks": [
+        "Default product metric on R x R in Mathlib4 is sup-norm."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Geometrically, two separate planar constructions only bracket one chromatic problem after embedding both onto the same.",
+    "paper_vs_kernel_trap": "Paper proofs identify R x R with Euclidean R^2, whereas Mathlib4 equips R x R.",
+    "key_equation_ascii": "dist(cartesianToPlane p, cartesianToPlane q)^2 = sqDist(p, q) => ~ProperColoring 3 & ",
+    "glossary_anchors": [
+      "gate0-anti-goodhart",
+      "isdefeq"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Euclidean distance-squared preservation",
+      "formal_binder": "(p q : R x R)",
+      "what_breaks_if_dropped": "Using Mathlib4 default product distance on R x R without WithLp 2 breaks.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.55,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "number-theory-zeta",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "local_plane_coloring_bounds",
+    "informal_claim": "On the shared two-dimensional Euclidean space Plane, no proper unit-distance three-coloring exists.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "apply",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Stating lower and upper bounds on unbridged R x R and EuclideanSpace.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "cartesianToPlane",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Link planeChromaticNumber cardinal definitions directly to the 4 <= chi <= 7."
+}

@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.GridCircuitEntropy",
+  "fingerprints": {
+    "decl_sig_sha256": "58114dc1e7ca27b3d6f550cc5f5d14a500806a55fbe7a02ad34eaa3160994183",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Bounds entanglement entropy growth across any finite-grid region along a sequential circuit of locally.",
+    "formal_envelope": "Defines LocalGate and runLocalGates on State L q, proving abs_entropy_change_circuit and entropy_circuit_product_le.",
+    "proof_engine": "Inducts over gate lists using norm preservation of LocalGate.apply."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel discrete gate-list induction on State L q with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hastings2007",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hastings2007",
+        "ref": "J. Stat. Mech. (2007) P08024",
+        "role": "Area-law entanglement generation by short-depth local unitary transformations."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Physics.Quantum.GridCircuitEntropy",
+        "role": "Inductive von Neumann entropy accounting along finite lists of locally supported grid."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves discrete finite-circuit entropy subadditivity rather than continuous-time small-incremental-entangling differential rates.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides List induction and finite.",
+      "physlib_physlean": "No quantum circuit entanglement-growth formalization.",
+      "coq_rocq": "Circuit libraries verify gate semantics.",
+      "isabelle_afp": "No multi-gate spatial entanglement-entropy accounting.",
+      "other_lean": "Lifts single-gate GridCrossingEntropy bounds to."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite sequences of exact local unitary gates acting on pure.",
+      "where_idealization_breaks": [
+        "Mid-circuit measurements and non-unitary reset channels can alter region."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Gates supported wholly inside or outside region A preserve its entropy, so only cut-crossing.",
+    "paper_vs_kernel_trap": "Paper proofs chain single-gate entropy bounds implicitly, whereas the kernel threads unit-norm invariance across every.",
+    "key_equation_ascii": "|S(runLocalGates gs Omega, A) - S(Omega, A)| <= sum_{g in gs} cost(g, A)",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unit L2 normalization of initial grid state",
+      "formal_binder": "(hΩ : ‖Ω‖ = 1)",
+      "what_breaks_if_dropped": "Without unit norm on Ω, intermediate states under runLocalGates lose unit.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.35,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "abs_entropy_change_circuit",
+    "informal_claim": "Applying finite lists of local unitary gates to a normalized grid state.",
+    "key_tactic_idioms": [
+      "structural list inductio",
+      "norm invariance threadin",
+      "triangle inequality tele"
+    ],
+    "anti_goodhart_lesson": "Act with each LocalGate directly on the concrete vector.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Partition circuit gates into commuting parallel layers to derive depth-times-boundary."
+}

@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.EuclideanSpin10SpinorIrreducible",
+  "fingerprints": {
+    "decl_sig_sha256": "3d5df6642d644b651657ac56609d474f4b6af5ea811a059ca42010a64d531670",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves both 16-dimensional complex chiral spinor representations of Euclidean Spin(10) are irreducible, establishing pure.",
+    "formal_envelope": "Composes five diagonal Euclidean Spin(10) bit filters with paired bit-flip routing.",
+    "proof_engine": "Eigenvalue bit filters, five-bit coordinate projection, and explicit double-flip path."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel group-level irreducibility proof with zero sorrys, zero custom axioms, and kernel."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "BaezHuerta2010"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. VI, D5 half-spin modules",
+        "role": "Classical irreducibility of half-spin representations via Cartan weight separation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BaezHuerta2010",
+        "ref": "Sec. 4.2, Spin(10) chiral 16-plets",
+        "role": "Coordinate-plane rotations separating five-bit occupation states of fixed parity"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces Lie algebra highest-weight machinery with constructive group-level Spin(10) Gaussian-integer phase projectors.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 has general Submodule irreducibility.",
+      "physlib_physlean": "PhysLean treats 16-plet representations at.",
+      "coq_rocq": "No formal proof of Spin(10).",
+      "isabelle_afp": "No Spin(10) half-spinor irreducibility theorem.",
+      "other_lean": "Builds directly on PhysProof EuclideanSpin10Spinor."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for finite-dimensional complex submodules invariant under the compact Euclidean.",
+      "where_idealization_breaks": [
+        "Unbroken Spin(10) irreducibility holds only above the GUT symmetry-breaking."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Five orthogonal coordinate-plane Spin(10) elements separate five-bit occupation states by phase, while paired bit.",
+    "paper_vs_kernel_trap": "Textbooks use complexified D5 Lie algebras, whereas Lean requires genuine Spin(10) group elements plus explicit.",
+    "key_equation_ascii": "coordinateFilter(s)(v) = Pi.single(s, v(s));  Invariant(N) & 0 != N <= Chiral(b) ==> ",
+    "glossary_anchors": [
+      "pp-pillars",
+      "constructivity"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Equal occupation bit-parity",
+      "formal_binder": "parity s = parity t",
+      "what_breaks_if_dropped": "Dropping equal parity falsifies route_matches because paired bit-flips preserve parity, leaving.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.25,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.EuclideanSpin10SpinorIrreducible.chiralRep_isIrreducible",
+    "informal_claim": "Both 16-dimensional complex chiral spinor representations of Euclidean Spin(10) have no proper.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "rw",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Testing invariance under arbitrary odd Clifford generators instead of even.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "pairPhase_value",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Combine chiral irreducibility and unitary structure with Schur's lemma."
+}

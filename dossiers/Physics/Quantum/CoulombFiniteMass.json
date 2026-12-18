@@ -1,0 +1,189 @@
+{
+  "module": "PhysProof.Physics.Quantum.CoulombFiniteMass",
+  "fingerprints": {
+    "decl_sig_sha256": "be76919da981bf0233d504050ca15deb46f94ef5ca5207db7510b8a0c65b882c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "9a8cc65cea565b1037d4f8291f7887e2b6e3d3dfc47af3cdbd6a0c191af9aaec"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "This module formalizes CODATA 2022 Equation 30 finite-mass hydrogen.",
+    "formal_envelope": "The proofs cover exact real algebraic identities.",
+    "proof_engine": "Symbolic field simplification, ring identities."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel verified (0 sorry, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "CODATA2022",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "CODATA2022",
+        "ref": "Eq. (30) displayed rel",
+        "role": "Authoritative metrological formula for two-body."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Physics.Quantum.CoulombFiniteMass",
+        "role": "Direct Lean 4 formalization of displayedEnergy, angular_centroid_cancels, and transitionRatio"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "This file defines CODATA 2022 Equation 30 as an explicit.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides real field_simp and ring.",
+      "physlib_physlean": "No CODATA 2022 Eq.",
+      "coq_rocq": "No relativistic atomic recoil spectroscopy.",
+      "isabelle_afp": "No hydrogen fine-structure recoil ratio.",
+      "other_lean": "Powers PhysProof HydrogenRecoilTest against 2013/2026."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Dimensionless frequency ratio nu(2S-6P_centroid).",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.HydrogenRecoilTest",
+        "validation_theorem": "PhysProof.hydrogen_finite_mass_prediction_in_band",
+        "theory_decl": "PhysProof.CoulombFiniteMass.transitionRatio",
+        "measurement_decl": "PhysProof.hydrogen_1s_2s",
+        "citation_key": "doi:10.1103/physrevlett.110.230801"
+      },
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.HydrogenRecoilTest",
+        "validation_theorem": "PhysProof.hrecoil_w6_radial_exclusion_and_fittability_matches_derived",
+        "theory_decl": "PhysProof.CoulombFiniteMass.displayedEnergy",
+        "measurement_decl": "PhysProof.hydrogen_1s_2s",
+        "citation_key": "doi:10.1103/physrevlett.110.230801"
+      },
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.HydrogenRecoilTest",
+        "validation_theorem": "PhysProof.hrecoil_w6_radial_exclusion_and_fittability_matches_derived",
+        "theory_decl": "PhysProof.CoulombFiniteMass.displayedEnergy",
+        "measurement_decl": "PhysProof.hydrogen_2s_6p_2026",
+        "citation_key": "doi:10.1038/s41586-026-10124-3"
+      },
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.HydrogenRecoilTest",
+        "validation_theorem": "PhysProof.hrecoil_w26_finite_mass_vs_dirac_remainder_shift_and_enclosure_matches_derived",
+        "theory_decl": "PhysProof.CoulombFiniteMass.transitionRatio",
+        "measurement_decl": "PhysProof.hydrogen_1s_2s",
+        "citation_key": "doi:10.1103/physrevlett.110.230801"
+      },
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.HydrogenRecoilTest",
+        "validation_theorem": "PhysProof.hrecoil_w26_finite_mass_vs_dirac_remainder_shift_and_enclosure_matches_derived",
+        "theory_decl": "PhysProof.CoulombFiniteMass.transitionRatio",
+        "measurement_decl": "PhysProof.hydrogen_2s_6p_2026",
+        "citation_key": "doi:10.1038/s41586-026-10124-3"
+      },
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.HydrogenRecoilTest",
+        "validation_theorem": "PhysProof.hrecoil_w18_cascade_omitted_budget_equivalence_matches_derived",
+        "theory_decl": "PhysProof.CoulombFiniteMass.transition26",
+        "measurement_decl": "PhysProof.hydrogen_1s_2s",
+        "citation_key": "doi:10.1103/physrevlett.110.230801"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "Hydrogen 1S-2S transition (Matveev 2013)",
+        "bib_key": "CODATA2022",
+        "citation_key": "doi:10.1103/physrevlett.110.230801",
+        "year": 2013,
+        "method_apparatus": "Matveev et al., Phys. Rev. Lett. 110, 230801 (2013)",
+        "measured_value": "2466061413187018",
+        "error_budget": {
+          "stat_1sigma": "combined_only (11)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Two-body electron-proton bound states with 0 < alpha.",
+      "where_idealization_breaks": [
+        "One- and two-loop QED self-energy and vacuum."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A finite-mass proton recoils around the atomic center of mass, shifting relativistic Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Leading reduced-mass scaling cancels in frequency ratios, whereas quadratic recoil shifts Formalized and typechecked directly inside the Lean 4 kernel without.",
+    "key_equation_ascii": "(Delta_ang(6P_1/2) + 2*Delta_ang(6P_3/2))/3 = 0;",
+    "glossary_anchors": [
+      "empirical-omnibus"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonzero recoiled 1S-2S denominator",
+      "formal_binder": "(hd : b1 + y * b1 ^ 2 - (b2 + y * b2 ^ 2) ≠ 0",
+      "what_breaks_if_dropped": "When b1 + y*b1^2 equals b2 + y*b2^2.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.2,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless frequency ratio, mass ratio",
+    "codata_or_pdg_anchor": "CODATA 2022 Eq. 30, m_p/m_e =",
+    "characteristic_lab_scale": "Leading reduced-mass scaling ~5.45e-4 plus",
+    "breakdown_scale": "MHz-to-kHz radiative QED and nuclear-size",
+    "falsification_protocol": {
+      "observable_inequality": "|nu_2S6P / nu_1S2S - transitionRatio(alpha^2",
+      "apparatus_class": "Phase-coherent frequency-comb 1S-2S two-photon",
+      "refuting_outcome": "Observed 2S-6P centroid to 1S-2S ratio",
+      "executable_check_ref": "PhysProof.hydrogen_finite_mass_prediction_in_band"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CoulombFiniteMass.angular_centroid_cancels",
+    "informal_claim": "The 1:2 multiplicity-weighted centroid of the hydrogen.",
+    "key_tactic_idioms": [
+      "rw",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "Do not conflate CODATA displayed algebraic recoil.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add leading one-loop radiative Bethe-logarithm."
+}

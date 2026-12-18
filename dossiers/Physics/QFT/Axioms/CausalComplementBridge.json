@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QFT.Axioms.CausalComplementBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "8dd2ef4b69f0e5fe822b130ea9bdcfcaa71d89a3447c551e03d196816d9bc15a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Equates order-theoretic spacelike separation with positive Lorentz interval squared and metric causal complements.",
+    "formal_envelope": "Proves pointwise Lorentz and region causal-complement equivalences, positive-offset double-cone separation, and timelike.",
+    "proof_engine": "Pure-kernel equivalence rewriting over Minkowski quadratic forms and causal-order negations."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel bridge verified via AssertPureKernel with zero sorrys and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. I-II, causal complements and double cones",
+        "role": "Foundational AQFT geometry of spacelike complements"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "QFT.Axioms.CausalComplementBridge",
+        "role": "Vocabulary bridge equating order-theoretic separation with Lorentz causal complements"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts causal-complement equivalence to flat four-dimensional Minkowski space in mostly-plus signature.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib real arithmetic and.",
+      "physlib_physlean": "PhysLean defines Lorentz vectors without.",
+      "coq_rocq": "No Minkowski double-cone causal-complement bridge.",
+      "isabelle_afp": "Isabelle relativity entries cover lightcones.",
+      "other_lean": "Joins PhysProof Haag-Kastler complements to."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact mathematical kinematics in flat four-dimensional Minkowski spacetime without curvature.",
+      "where_idealization_breaks": [
+        "Curved Lorentzian geometries lacking global flat quadratic intervals"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Two Minkowski events cannot exchange causal signals precisely when their difference vector has strictly.",
+    "paper_vs_kernel_trap": "Textbooks equate acausality with positive Lorentz intervals tacitly, whereas the kernel proof must case-split time.",
+    "key_equation_ascii": "O2 <= causalComplement O1 <-> SpacelikeSeparatedRegions O1 O2",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "assert-pure-kernel",
+      "causal-firewall"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly positive double-cone offset",
+      "formal_binder": "(ha : 0 < a)",
+      "what_breaks_if_dropped": "Without a strictly positive offset a, the shifted right and left.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.2,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "spacelikeSeparated_iff_lorentz",
+    "informal_claim": "Two points in four-dimensional Minkowski space are order-theoretically spacelike separated if.",
+    "key_tactic_idioms": [
+      "exact",
+      "have",
+      "intro",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Confusing set disjointness with causal separation lets broken locality axioms.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend the order-versus-complement equivalence from flat Minkowski space to geodesically."
+}

@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.CasimirModeSum",
+  "fingerprints": {
+    "decl_sig_sha256": "a58909dc8ed236298889760d22e14d11e35bf60fbbf32bb2e932b216b2c0cb89",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes Dirichlet cavity mode wavenumbers, Riemann zeta values at -1 and -3, and zeta-regularized.",
+    "formal_envelope": "Covers pure-kernel real derivatives, standing-wave boundary nodes, Nicomachus cube sums, and Bernoulli-zeta.",
+    "proof_engine": "Combines Mathlib Bernoulli-zeta identities with ring normalization and real derivative."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel verified (0 sorry, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "GlimmJaffe1987",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "Ch. 1-3 vacuum zero-point field modes",
+        "role": "Quantum field zero-point energy and boundary-mode quantization context"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Physics.Quantum.CasimirModeSum",
+        "role": "Direct Lean 4 derivation linking riemannZeta(-3) to Casimir areal energy and virial."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces physical UV cutoff subtraction of divergent 3D photon sums with direct.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Supplies riemannZeta and bernoulli; lacks.",
+      "physlib_physlean": "No zeta-regularized Casimir energy or.",
+      "coq_rocq": "No parallel-plate Casimir zeta-regularization formalization.",
+      "isabelle_afp": "Has zeta libraries; lacks Casimir.",
+      "other_lean": "Unique to PhysProof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Ideal zero-temperature perfectly conducting parallel plates in vacuum at micron-scale.",
+      "where_idealization_breaks": [
+        "Finite metal conductivity and plasma dispersion at sub-100 nm."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Confining vacuum waves between conducting plates at separation d quantizes longitudinal standing-wave wavenumbers Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Textbooks heuristically equate the divergent cube sum to 1/120, whereas Lean separates finite Nicomachus sums.",
+    "key_equation_ascii": "E/A = -(pi^2 * hbar * c) / (720 * d^3), P = -d(E/A)/dd",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonzero plate separation",
+      "formal_binder": "(hd : d ≠ 0)",
+      "what_breaks_if_dropped": "At d = 0, the inverse-cube areal energy has a singularity.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.2,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.Quantum.CasimirModeSum.casimirEnergyPerAreaFromZeta_eq",
+    "informal_claim": "Substituting Re(riemannZeta(-3)) = 1/120 into casimirTransversePrefactor yields the zeta-regularized areal energy -(pi^2.",
+    "key_tactic_idioms": [
+      "rw",
+      "ring",
+      "have",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Do not pass off algebraic substitution of riemannZeta(-3).",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove Euler-Maclaurin heat-kernel subtraction convergence from finite cutoff mode sums."
+}

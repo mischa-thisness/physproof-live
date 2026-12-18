@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.Quantum.HermiteCompleteness",
+  "fingerprints": {
+    "decl_sig_sha256": "53f91e7f803e1975d2de7580fa6115371fefe3c3a252f164c1667db816ff51cc",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that ladder-defined Hermite functions form an orthonormal and complete Hilbert basis.",
+    "formal_envelope": "Establishes L2 embedding, orthonormality, polynomial-Gaussian span inclusion, Fourier moment uniqueness.",
+    "proof_engine": "Three-term x-multiplication recursion and analytic Gaussian-weighted Fourier uniqueness."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.HermiteControls.fourier_uniqueness_fails_without_integrable",
+      "PhysProof.HermiteControls.tail_not_complete"
+    ],
+    "audit_notes": "Verified pure kernel via AssertPureKernel and AssertNoSorry under CC0-1.0."
+  },
+  "literature": {
+    "bib_keys": [
+      "Mathlib4",
+      "GlimmJaffe1987"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Mathlib4",
+        "ref": "Analysis.InnerProductSpace.l2Space",
+        "role": "HilbertBasis, Lebesgue Lp spaces, and characteristic-function Fourier uniqueness"
+      },
+      "direct_formalized_source": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "Sec. 1.5",
+        "role": "Hermite function orthonormality and completeness in L2(R)"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Coerces smooth pointwise Hermite functions into almost-everywhere quotiented Mathlib Lp.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides Lp, HilbertBasis, and Fourier.",
+      "physlib_physlean": "No L2(R) Hermite completeness theorem.",
+      "coq_rocq": "L2 Hilbert bases exist for.",
+      "isabelle_afp": "Lp spaces exist without full.",
+      "other_lean": "First pure-kernel Lean 4 proof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "All Lebesgue square-integrable complex wavefunctions in L2(R, C).",
+      "where_idealization_breaks": [
+        "Plane-wave scattering eigenstates outside L2(R) requiring rigged."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Every square-integrable quantum wavepacket on the line decomposes without residual loss Formalized and typechecked directly inside.",
+    "paper_vs_kernel_trap": "Textbooks invoke analyticity informally, whereas Lean bridges pointwise functions to Lp equivalence classes Formalized and typechecked directly.",
+    "key_equation_ascii": "(forall n, <hermiteL2 n, f>_C = 0) -> f = 0 in L2(R, C); closure(span(hermiteL2)) = t",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Lebesgue integrability for Fourier uniqueness step",
+      "formal_binder": "(hf : Integrable f)",
+      "what_breaks_if_dropped": "Without Lebesgue integrability, non-integrable functions like constant one yield.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.HermiteControls.fourier_uniqueness_fails_without_integrable",
+      "witness_module": "PhysProof.Physics.Quantum.HermiteCompleteness"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.2,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.dense_span_hermiteL2",
+    "informal_claim": "The topological closure of the complex linear span of ladder-constructed.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Pairs completeness with explicit tail_not_complete and nonzero-vacuum controls.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Lift univariate Hermite Hilbert-basis completeness to d-dimensional tensor-product."
+}

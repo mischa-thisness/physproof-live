@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.BCHZassenhaus.UnitaryEstimates",
+  "fingerprints": {
+    "decl_sig_sha256": "f7852f190d603eb09cb48793a366f629e3e88e15415e27270b688edb629ca492",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2607.07692 (Arnal, Casas & Ruiz-Benito) (see PhysProof/ThirdParty/DeepMind/BCHZassenhaus/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Normed C*-algebra calculus for unitary initial-value problems, Duhamel evolution difference bounds, operator-exponential derivatives.",
+    "formal_envelope": "Proved for bounded elements and skew-adjoint curves in complete real-normed C*-algebras, without.",
+    "proof_engine": "Bochner interval integration, Frechet derivative chain rules, and unitary norm."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Vendored Apache-2.0 DeepMind module with zero sorry and zero custom axioms, proving."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II unitary groups",
+        "role": "Duhamel formula and skew-adjoint unitary evolution estimates"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "arXiv:2607.07692 UnitaryEstimates",
+        "role": "Vendored Lean 4 unitary IVP, Hadamard Taylor remainder, and dexp integral proofs"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formulates Duhamel evolution bounds via explicit HasDerivAt hypotheses on continuous skew-adjoint C*-algebra.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Extends Mathlib NormedSpace.exp and intervalIntegral.",
+      "physlib_physlean": "Not present in PhysLean.",
+      "coq_rocq": "No C*-algebra Bochner-integral Duhamel and.",
+      "isabelle_afp": "Operator-norm exponential derivative formula absent.",
+      "other_lean": "Analytical engine underlying BCHTwoOperators and."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for all elements in complete real-normed algebras, with isometric.",
+      "where_idealization_breaks": [
+        "Does not cover strongly continuous unitary groups generated."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Unitary evolution preserves operator norms, so integrating the instantaneous generator difference directly bounds Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Informal Duhamel arguments differentiate operator exponentials freely, whereas the kernel requires Banach completeness, continuity.",
+    "key_equation_ascii": "exp(s*X)*Y*exp(-s*X) = sum_{k<n} (s^k/k!) ad_X^k(Y) + s^n * R_n(s,X,Y)",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "noncomputable"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Skew-adjointness in unitary conjugation isometry",
+      "formal_binder": "(hx : x ∈ skewAdjoint 𝒜)",
+      "what_breaks_if_dropped": "Without skew-adjointness of x, the exponential exp x ceases to be.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.35,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "exp_smul_mul_exp_neg_smul_eq",
+    "informal_claim": "For positive natural n, exponential conjugation by sX equals the n-term iterated-adjoint.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Exact integral remainder equality before norm estimation rules out vacuous.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Bridge C*-algebra Duhamel bounds to finite-dimensional matrix quantum channels."
+}

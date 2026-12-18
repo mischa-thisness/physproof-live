@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.DobrushinSokal.PolymerGas",
+  "fingerprints": {
+    "decl_sig_sha256": "9cd2836e7eee9bb947278d9039924d847d031f358f4d0917481011712e3da788",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2606.29404 (Neumann) (see PhysProof/ThirdParty/DeepMind/DobrushinSokal/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "This module proves finite-volume polymer partition identities, site deletion ratio bounds, and Gruber-Kunz Mayer.",
+    "formal_envelope": "Theorems quantify over nonempty finite-subset polymers on arbitrary types, complex weights, IsDobrushinPair.",
+    "proof_engine": "Specializes the multi-body Dobrushin-Sokal theorem to the hard-core polymer gas."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "All finite-volume polymer identities and analytic Gruber-Kunz bounds are proved in pure."
+  },
+  "literature": {
+    "bib_keys": [
+      "Fredenhagen1985Clustering",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Fredenhagen1985Clustering",
+        "ref": "Sec. 1",
+        "role": "Cluster expansion convergence framework"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "arxiv:2606.29404 Prop. 5.2",
+        "role": "Gruber-Kunz polymer convergence criterion"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The formalization generalizes finite-lattice Gruber-Kunz criteria to arbitrary IsWeightFinite regions using IsDobrushinPair.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "No polymer gas or Gruber-Kunz/Kotecky-Preiss.",
+      "physlib_physlean": "Not in PhysLean.",
+      "coq_rocq": "None known.",
+      "isabelle_afp": "None in AFP.",
+      "other_lean": "Vendored DeepMind formal-papers (Apache-2.0)."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Abstract subset polymer gases satisfying sitewise Gruber-Kunz or Kotecky-Preiss style.",
+      "where_idealization_breaks": [
+        "Percolating contour regimes past the critical temperature"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Extended nonempty subsets act as hard-core polymers whose pairwise-disjoint configurations admit an absolutely convergent.",
+    "paper_vs_kernel_trap": "Instead of taking branch-cut complex logarithms of partition functions, Lean proves polymerPartitionFun equals Complex.exp.",
+    "key_equation_ascii": "Z_poly(F, w) = sum_{p in DisjPolys(F)} prod_{P in p} w(P) = exp(sum_n w^n / n! * phi(",
+    "glossary_anchors": [
+      "mathlib4",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Polymer-configuration containment in volume Lambda",
+      "formal_binder": "(hn : IsSupportedOn n Λ)",
+      "what_breaks_if_dropped": "If configuration n assigns positive multiplicity outside the region, restrictActivity vanishes.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.25,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "Papers.arxiv_2606_29404.gruber_kunz",
+    "informal_claim": "Under IsDobrushinPair, sitewise Gruber-Kunz bounds, and IsWeightFinite, polymerMayerSeries converges absolutely and nonvanishing.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Equating exp(A) = exp(B) to A = B over Complex.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Derive the Kotecky-Preiss polymer criterion and Ising low-temperature Peierls contour."
+}

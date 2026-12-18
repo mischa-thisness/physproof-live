@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Analysis.Measure.StronglyRayleighDPPBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "d4b7a6034a61664d50986819a987ab3a9718913b356229aae2f77a87b64a015e",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure-kernel bridge (scope=whole, E0, no physical dynamics) re-exporting from OpenAIMath2026 OAI.Problem336AdditiveD139 determinantal.",
+    "formal_envelope": "Covers universe-polymorphic countable types I with K : I ->.",
+    "proof_engine": "Binds upstream OAI.Problem336AdditiveD139 theorems via exact and simp."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 term-mode bridge (scope=whole, perm_sorry=False, E0 discrete point-process math."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bhatia1997",
+      "OpenAIMath2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bhatia1997",
+        "ref": "Ch. I & IV",
+        "role": "Establishes Hermitian positive-contraction principal minor inequalities governing determinantal correlation kernels."
+      },
+      "direct_formalized_source": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "OAI.Problem336AdditiveD139",
+        "role": "Mechanizes countable positive-contraction determinantal law existence, uniqueness, and group-equivariant Bernoulli factor theorems."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formulates universe-polymorphic countable DPP existence/uniqueness and countable-group Bernoulli factor coding.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 provides ProbabilityMeasure and matrix.",
+      "physlib_physlean": "Not present in PhysLean/HepLean.",
+      "coq_rocq": "No countable determinantal point process.",
+      "isabelle_afp": "Not formalized in Isabelle AFP.",
+      "other_lean": "Pure-kernel PhysProof bridge over OpenAIMath2026."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure mathematical probability and operator theory on countable.",
+      "where_idealization_breaks": [
+        "Bosonic permanental point processes where positive attraction."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Discrete fermionic configurations exhibit repulsive exclusion governed by principal minors Formalized.",
+    "paper_vs_kernel_trap": "Textbooks state 0 <= K <= I for bounded operators on l^2(I) Formalized.",
+    "key_equation_ascii": "0 <= K <= I  ==>  exists! mu on (I -> Bool), forall F, mu(X >= F) = det(K|_F)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "classical-choice",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Hermitian positive-contraction spectral bound 0 <= K <=",
+      "formal_binder": "(hK : OAI.Problem336AdditiveD139.PositiveContractionKer",
+      "what_breaks_if_dropped": "Without hK : OAI.Problem336AdditiveD139.PositiveContractionKernel K, kernel eigenvalues outside [0.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.3,
+    "information_weight": 0.4,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Analysis.Measure.StronglyRayleighDPP.countable_positive_contraction_dpp_exists_unique",
+    "informal_claim": "For every countable type I and complex kernel K .",
+    "key_tactic_idioms": [
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Proving existential uniqueness (ExistsUnique) of the determinantal probability.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Link finite-rank trace-class projection kernels in PhysProof.Analysis.SpectralTheory.CompactFredholmBridge."
+}

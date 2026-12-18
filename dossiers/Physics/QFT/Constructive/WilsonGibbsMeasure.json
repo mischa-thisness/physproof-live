@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonGibbsMeasure",
+  "fingerprints": {
+    "decl_sig_sha256": "fb45cea5e458303837e596b2ad70a3d4684e875267a2efaac7295c6464397dff",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs the normalized Wilson-Gibbs probability measure over finite edge sets of compact SU(N) link.",
+    "formal_envelope": "Pure-kernel Borel probability construction on compact spaces specialized to finite edge types.",
+    "proof_engine": "Bounds continuous Wilson actions on compact product groups to prove."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel verified with zero custom axioms or sorrys, including generic compact Gibbs."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2",
+        "role": "Euclidean lattice Wilson Boltzmann-Gibbs probability measure"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Constructive.WilsonGibbsMeasure",
+        "role": "Constructed finite-volume SU(N) Wilson-Gibbs probability measure"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Abstracts Osterwalder-Seiler lattice subgraphs into arbitrary finite edge sets and four-edge tuples.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides Measure.withDensity and compact spaces.",
+      "physlib_physlean": "No measure-theoretic Euclidean path-integral construction.",
+      "coq_rocq": "No constructed SU(N) Wilson-Gibbs probability.",
+      "isabelle_afp": "No constructive lattice Yang-Mills measure.",
+      "other_lean": "Unique to PhysProof constructive QFT."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite link sets over compact SU(N) with finite plaquette collections.",
+      "where_idealization_breaks": [
+        "Strictly finite link cardinality; continuum path space lacks."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Weighting finite-edge compact Haar link configurations by the exponential Wilson action yields a rigorously.",
+    "paper_vs_kernel_trap": "Normalizing an ENNReal density measure in Lean requires proving both Boltzmann integrability and strict partition-function.",
+    "key_equation_ascii": "d(wilsonGibbs P beta)(U) = Z(beta)^(-1) * exp(-beta * wilsonGibbsAction P U) d(config",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Continuity of the action functional on compact space",
+      "formal_binder": "(hS : Continuous S)",
+      "what_breaks_if_dropped": "Dropping continuity of S loses compact uniform boundedness, allowing non-measurable.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.WilsonGibbs.wilsonGibbs_isProbability",
+    "informal_claim": "For every finite edge set, finite plaquette tuple set, and real coupling.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Axiomatizing a normalized Gibbs expectation or allowing zero partition function.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Couple the constructed finite-volume Wilson-Gibbs measure to multi-loop Schwinger functions."
+}

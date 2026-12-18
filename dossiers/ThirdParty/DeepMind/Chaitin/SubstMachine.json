@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.Chaitin.SubstMachine",
+  "fingerprints": {
+    "decl_sig_sha256": "800ffb0e6bafd534bc623b9c9e55e1b00042f6976cea89011a8c5d8c64489806",
+    "axiom_closure_sha256": "df8c3ee969e85abbaf2577cde74711dda2f67339f8f6753331869bfefbb252b9",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2606.12462 (Coquand) (see PhysProof/ThirdParty/DeepMind/Chaitin/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Formalizes an object-level strict two-stack substitution machine and compositional multi-step run derivations for Goedel-coded.",
+    "formal_envelope": "Defines tagged decomposition and reconstruction commands, single-step transition combinator substStepComb, stack-frame invariance.",
+    "proof_engine": "Object-level equational derivations in system T using explicit command-stack."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 DeepMind Formal Papers port with zero sorrys, zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "ShepherdsonSturgis1963",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ShepherdsonSturgis1963",
+        "ref": "J. ACM 10 (1963), Sec. 1",
+        "role": "Elementary recursive representation of finite-control machine steps"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "arXiv:2606.12462, SubstMachine",
+        "role": "Strict two-stack substitution transition combinator and compositional run builders"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces implicit course-of-values recursion on Goedel numbers with explicit two-stack command transitions.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "FirstOrder.Language.Term substitution is meta-level only.",
+      "physlib_physlean": "None; pure metamathematical syntax engineering.",
+      "coq_rocq": "Meta-level de Bruijn and named.",
+      "isabelle_afp": "Nominal and HF substitution in.",
+      "other_lean": "DeepMind formal-papers arXiv:2606.12462 SubstMachine module."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure syntactic metatheory of Goedel-coded substitution transitions over natural numbers.",
+      "where_idealization_breaks": [
+        "Nested Cantor-paired work and result stacks ignore physical memory."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models syntactic substitution as an explicit iterative tree traversal using paired work and value.",
+    "paper_vs_kernel_trap": "Pure syntactic metatheory without physical dynamics: paper proofs assume course-of-values substitution, whereas Lean requires explicit.",
+    "key_equation_ascii": "iter(substStepComb, substInitState v u (subCmdTerm ct), t) = substDoneState v u res",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "decide"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Distinct term-vs-formula command tagging",
+      "formal_binder": "(ct : Term)",
+      "what_breaks_if_dropped": "Without wrapping coded term ct in subCmdTerm separately from subCmdForm, substActionComb.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.75,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.ThirdParty.DeepMind.Chaitin.dSubstRunFrame",
+    "informal_claim": "Any halting multi-step run of substStepComb from an initial command preserves arbitrary.",
+    "key_tactic_idioms": [
+      "have",
+      "decide",
+      "exact",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Proving single-step transitions without stack-frame invariance fails on nested ASTs.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Wrap the two-stack step combinator in bounded first-hit search."
+}

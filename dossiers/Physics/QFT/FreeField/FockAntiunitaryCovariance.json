@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FockAntiunitaryCovariance",
+  "fingerprints": {
+    "decl_sig_sha256": "138bf6f902599516b71ede7fd0c765222c125b9f3286f805dcc5cfceb5095b08",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves the lifted bosonic Fock antiunitary preserves particle sectors and finite-particle vectors while intertwining.",
+    "formal_envelope": "Sector covariance holds on completed Fock space, while unbounded ladder and smeared.",
+    "proof_engine": "Uses conjugate-linear extensionality on dense pure tensors to establish sectorwise."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel formalization with zero sorrys or custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "BisognanoWichmann1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sec. X.7",
+        "role": "Segal field operators on the finite-particle Fock domain"
+      },
+      "direct_formalized_source": {
+        "bib_key": "BisognanoWichmann1975",
+        "ref": "Sec. II",
+        "role": "Antiunitary reflection covariance of free Hermitian scalar fields"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves finite-particle domain invariance of the Fock antiunitary so sectorwise ladder unfolding.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides continuous conjugate-linear maps, lacking.",
+      "physlib_physlean": "Does not formalize unbounded Fock.",
+      "coq_rocq": "No formalization of unbounded bosonic.",
+      "isabelle_afp": "Lacks completed n-particle bosonic sectors.",
+      "other_lean": "First Lean 4 proof intertwining."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact operator-domain theorem for non-interacting massive real scalar fields.",
+      "where_idealization_breaks": [
+        "Renormalized interacting fields do not preserve a bare finite-particle."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Applying antiunitary spacetime reflection to a multi-boson state maps creation and annihilation of wavepackets.",
+    "paper_vs_kernel_trap": "Textbooks conjugate unbounded ladder operators formally, whereas the kernel requires finite-particle membership on input.",
+    "key_equation_ascii": "Theta (Phi(f) x) = Phi(reflect f) (Theta x)  for x in FP",
+    "glossary_anchors": [
+      "cpt-theorem",
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finite-particle domain membership",
+      "formal_binder": "(hx : x ∈ finiteParticle H)",
+      "what_breaks_if_dropped": "Without finite-particle membership, totalized ladder operators cannot unfold into bounded sector.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.1,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "massShell_segalFieldFn",
+    "informal_claim": "On finite-particle states, the positive-mass scalar Fock antiunitary intertwines the Schwartz-smeared Segal.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Includes compact one-particle and imaginary-vacuum controls ensuring domain and field.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Exponentiate finite-particle Segal-field reflection covariance to bounded Weyl unitaries."
+}

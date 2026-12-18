@@ -1,0 +1,135 @@
+{
+  "module": "PhysProof.Physics.Quantum.RepeatedMeasurementWitness",
+  "fingerprints": {
+    "decl_sig_sha256": "a632df708e93af82d96b8c51536e3f2a5890db465de9fc294812335153f0ab7b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "3c7eeaebeba68b4d36ffe35648e338b7717485758b9849050aacc38feb7d899b"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs the finite n-trial product probability distribution.",
+    "formal_envelope": "Proves finite product-trial normalization, exact p^n.",
+    "proof_engine": "Inductive product distributions over Sample n."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel finite probability proof verified."
+  },
+  "literature": {
+    "bib_keys": [
+      "Zurek2009"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Zurek2009",
+        "ref": "Redundant environment ",
+        "role": "Repeated fragment witness motivation in quantum Darwinism"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Zurek2009",
+        "ref": "Finite-trial binary witness testing",
+        "role": "Operational n-trial acceptance probability bounds"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Builds an inductive Fintype sample space Sample n.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Lightweight executable Fintype product distribution.",
+      "physlib_physlean": "Not covered in PhysLean.",
+      "coq_rocq": "Comparable to InfoTheo Bernoulli products.",
+      "isabelle_afp": "Comparable to AFP finite probability.",
+      "other_lean": "Bridges FiniteEnsembleWitness to E3 photonic."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "n-trial consecutive target-projector coincidence.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDRepeatedWitnessBridge",
+        "validation_theorem": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w7_heterogeneous_and_boundary_forty_trial_matches_derived",
+        "theory_decl": "PhysProof.RepeatedMeasurementWitness.allSuccess_eq",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Heralded independent single-shot projective trials.",
+      "where_idealization_breaks": [
+        "Detector afterpulsing or laser drift correlating."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Repeating an imperfect binary quantum witness across n freshly prepared copies exponentially.",
+    "paper_vs_kernel_trap": "Papers write p^n for multi-run statistics directly, whereas the kernel constructs normalized.",
+    "key_equation_ascii": "|p - ideal| <= delta /\\ ideal <= c ==> allSuccess",
+    "glossary_anchors": [
+      "quantum-darwinism"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Independent product sampling across repeated",
+      "formal_binder": "(trials D 2)",
+      "what_breaks_if_dropped": "Replacing independent product trials with correlated.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.RepeatedMeasurementWitness.copied_two_exceeds_independent",
+      "witness_module": "PhysProof.Physics.Quantum.RepeatedMeasurementWitness"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.25,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless n-trial joint acceptance",
+    "codata_or_pdg_anchor": "Exact Bernoulli i.i.d. law p^n; Omnibus Chen",
+    "characteristic_lab_scale": "Linear-optical multi-photon branching",
+    "breakdown_scale": "Inter-pulse correlation faster than detector",
+    "falsification_protocol": {
+      "observable_inequality": "allSuccess(D, n) = p^n <= (c + delta)^n",
+      "apparatus_class": "Heralded multi-trial photonic polarization",
+      "refuting_outcome": "Observed n-trial all-success rate exceeding (c",
+      "executable_check_ref": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w7_heterogeneous_and_boundary_forty_trial_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "calibrated_bound",
+    "informal_claim": "If trial probability lies within delta of ideal rate c.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Constructing Sample n explicitly ensures p^n arises.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend all-success p^n bounds to k-of-n binomial."
+}

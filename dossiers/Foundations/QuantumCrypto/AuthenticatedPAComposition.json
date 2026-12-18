@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Foundations.QuantumCrypto.AuthenticatedPAComposition",
+  "fingerprints": {
+    "decl_sig_sha256": "7cf1c5e8370467826139fe09b84022f436767e80ce50331799e2b8f94b2f6248",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Bounds diagonal Schatten-1 trace distance from uniform for a convex authentication mixture of two-universal privacy.",
+    "formal_envelope": "Holds for finite nonempty alphabets K, Y and finite X via MState.ofClassical, two-universal.",
+    "proof_engine": "Applies diagonal quantum trace-distance triangle inequality across honest and forged authentication."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel diagonal QKD post-processing model (scope=clauses, 0 custom axioms, 0 sorrys); note auth_key_reuse_breaks_composable_secrecy."
+  },
+  "literature": {
+    "bib_keys": [
+      "Deng2026FVQKD",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Deng2026FVQKD",
+        "ref": "Information-theoretic QKD post-processing composition",
+        "role": "Composable trace-distance security framework for authenticated privacy amplification"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Deng2026FVQKD",
+        "ref": "arXiv:2610.30645 authenticated PA composition",
+        "role": "Direct formal blueprint for composing Wegman-Carter MAC forgery bounds with trace-distance privacy."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Specializes Deng2026FVQKD authenticated PA to diagonal MState.ofClassical embeddings (scope=clauses) with Mersenne prime P61.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Builds on Mathlib4 Fintype sums and real square-root.",
+      "physlib_physlean": "Not present in PhysLean/HepLean.",
+      "coq_rocq": "Parallels the authenticated privacy-amplification composition layer in Deng.",
+      "isabelle_afp": "Isabelle/AFP formalizes classical leftover hashing and Carter-Wegman primitives.",
+      "other_lean": "First pure-kernel Lean 4 composition of Mersenne-prime wcMac61."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-alphabet classical post-processing with independent uniform seed K, one-time Wegman-Carter P61.",
+      "where_idealization_breaks": [
+        "Coherent quantum adversaries holding entangled side-information registers require quantum leftover."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In classical QKD post-processing, Alice and Bob compress raw key bits with a seeded hash.",
+    "paper_vs_kernel_trap": "Full QKD proofs bound smooth min-entropy against entangled quantum side information and interactive channels.",
+    "key_equation_ascii": "TrDistance(ofClassical(wcMac61AuthPAState), uniform) <= (1/2)*sqrt(|Y|*collisionProb(",
+    "glossary_anchors": [
+      "mac61",
+      "assert-pure-kernel",
+      "headline-scope-ledger"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Fresh one-time authentication key",
+      "formal_binder": "one-time MAC key (violated in auth_key_reuse_breaks_com",
+      "what_breaks_if_dropped": "If pForge reaches 1 (as when an adversary substitutes pointDist ky0.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Foundations.QuantumCrypto.auth_key_reuse_breaks_composable_secrecy",
+      "witness_module": "PhysProof.Foundations.QuantumCrypto.AuthenticatedPAComposition"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.15,
+    "computation_weight": 0.35,
+    "information_weight": 0.5,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Foundations.QuantumCrypto.authenticated_pa_composable_security",
+    "informal_claim": "For any two-universal hash family and distinct messages in Fin P61, the diagonal.",
+    "key_tactic_idioms": [
+      "triangle inequality over",
+      "convex authMixture total",
+      "ring and algebraic bound"
+    ],
+    "anti_goodhart_lesson": "A prover could trivially satisfy an unconditional secrecy bound by hardcoding.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.Foundations.QuantumCrypto.authenticated_pa_composable_security",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Upgrade FinDist X to bipartite classical-quantum states rho_XE so privacy amplification."
+}

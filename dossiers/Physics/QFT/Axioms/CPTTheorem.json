@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.Axioms.CPTTheorem",
+  "fingerprints": {
+    "decl_sig_sha256": "a93d51f365d7d7c38d7533a9693e00db5a3d6ca8cb557b7003dcf58bf63ed743",
+    "axiom_closure_sha256": "510b677de00861afd1b304ccd59790a226c6865afc04da2ebb48c815aba00808",
+    "empirical_links_sha256": "384c0fdd268521c114b503b348f23c54a09d06e38e7805d4c7a484d7f6040705"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves pure-kernel antiunitary CPTOperator algebra and Hamiltonian mass-gap PVM invariance under translation.",
+    "formal_envelope": "Proves CPTOperator bijectivity, norm preservation, and cpt_preserves_mass_gap pure-kernel via Stone.",
+    "proof_engine": "Combines pure-kernel antiunitary inner-product algebra with structured property."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "conditional_on",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Scope is conditional_on: cpt_theorem_unconditional depends on both wightman_forward_tube_analyticity_axiom and wightman_reconstruction_antiunitary_axiom."
+  },
+  "literature": {
+    "bib_keys": [
+      "BisognanoWichmann1975",
+      "Haag1996",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BisognanoWichmann1975",
+        "ref": "Sections II-III, complex Lorentz analytic continuation ",
+        "role": "Connects tube holomorphy of relativistic fields to antiunitary spacetime-reflection involutions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Haag1996",
+        "ref": "Chapter II.4-II.5, Wightman distributions, Bargmann-Hal",
+        "role": "Defines the canonical four-step implication chain connecting spectral positivity and locality."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves pure-kernel antiunitary Hamiltonian PVM invariance and LorentzGroupC path connectivity.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 provides complex inner-product spaces.",
+      "physlib_physlean": "HepLean covers finite-dimensional Lorentz/SL(2,C) representations.",
+      "coq_rocq": "No Wightman-axiom or Jost CPT.",
+      "isabelle_afp": "No axiomatic QFT or Bargmann-Hall-Wightman.",
+      "other_lean": "Pairs pure-kernel antiunitary operator algebra."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Local relativistic quantum field theories on flat 4D.",
+      "where_idealization_breaks": [
+        "Fails if Lorentz invariance or locality."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In relativistic quantum field theory, positive-energy spectrum allows real Lorentz boosts Formalized and typechecked.",
+    "paper_vs_kernel_trap": "Jost derives CPT via n-point BHW continuation; here BHW/Jost are LorentzGroupC wrappers, wightman_forward_tube_analyticity_axiom Formalized.",
+    "key_equation_ascii": "<Theta x, Theta y> = conj(<x, y>), Theta^2 = id; ForwardTube(qft) -> BHW -> JostRefle",
+    "glossary_anchors": [
+      "cpt-theorem",
+      "aqft-wightman",
+      "custom-axiom"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Forward-tube holomorphic continuation property",
+      "formal_binder": "(h : WightmanForwardTubeProperty qft)",
+      "what_breaks_if_dropped": "In the kernel, dropping h : WightmanForwardTubeProperty qft prevents.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.15,
+    "information_weight": 0.15,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.cpt_theorem_unconditional",
+    "informal_claim": "Conditional on wightman_forward_tube_analyticity_axiom and wightman_reconstruction_antiunitary_axiom, every WightmanTheory admits an antiunitary.",
+    "key_tactic_idioms": [
+      "staged Prop-interface de",
+      "pure-kernel antiunitary "
+    ],
+    "anti_goodhart_lesson": "Naming a theorem unconditional while discharging its core.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Instantiate WightmanForwardTubeProperty axiom-freely for freeScalarField using the polydisc."
+}

@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Analysis.Measure.RokhlinMixingBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "5e9bffd0c3c6c6cf50f6cecff3b6adff4fb5042d674f9c76a4409f7fc49245ae",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure-kernel mathematical bridge (scope=whole, E0, no physical dynamics) re-exporting upstream OpenAIMath2026 OAI.Rokhlin.mixing_all_finite_orders.",
+    "formal_envelope": "Quantifies over any measurable space Omega with probability measure mu.",
+    "proof_engine": "Forwards the upstream OAI.Rokhlin proof directly via exact."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 1-line term-mode bridge (scope=whole, perm_sorry=False, E0 ergodic measure."
+  },
+  "literature": {
+    "bib_keys": [
+      "GelfandVilenkin1964",
+      "OpenAIMath2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GelfandVilenkin1964",
+        "ref": "Vol. 4, Ch. IV",
+        "role": "Establishes harmonic and spectral measure-theoretic foundations for invariant probability measures and dynamical."
+      },
+      "direct_formalized_source": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "OAI.Rokhlin",
+        "role": "Provides the upstream Lean 4 definitions and mechanized theorem for higher-order mixing."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Uses Mathlib MeasurableSpace, IsProbabilityMeasure, MeasurableEquiv, and MeasurePreserving for the dynamical.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 supplies MeasurePreserving and ergodic.",
+      "physlib_physlean": "Not present in PhysLean/HepLean.",
+      "coq_rocq": "No formalization of higher-order ergodic.",
+      "isabelle_afp": "Isabelle AFP formalizes Birkhoff and.",
+      "other_lean": "Thin pure-kernel PhysProof bridge over."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure mathematical ergodic theory on abstract probability spaces.",
+      "where_idealization_breaks": [
+        "Infinite-measure conservative dynamical systems where equilibrium probability."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In discrete-time abstract ergodic theory on a probability space, two-fold strong mixing Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Because Rokhlin's 1949 multiple-mixing problem is a famous classical conjecture, readers must note Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "IsMixing(mu, T) ==> forall k >= 3, MixingOfOrder(mu, T, k)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "blind-lean-audit",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strong two-fold mixing hypothesis on T",
+      "formal_binder": "(h_mix : OAI.Rokhlin.IsMixing μ T)",
+      "what_breaks_if_dropped": "Without h_mix : OAI.Rokhlin.IsMixing mu T, an irrational circle.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.25,
+    "information_weight": 0.45,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Analysis.Measure.RokhlinMixing.mixing_all_finite_orders",
+    "informal_claim": "For every probability space (Omega, mu) and measure-preserving measurable equivalence.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "A pure-kernel theorem check only guarantees type-level derivability.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect invertible measure-preserving automorphisms T to their induced."
+}

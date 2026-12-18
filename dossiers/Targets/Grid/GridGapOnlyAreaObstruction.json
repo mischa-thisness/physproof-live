@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Targets.Grid.GridGapOnlyAreaObstruction",
+  "fingerprints": {
+    "decl_sig_sha256": "da4353017ce0086204d3f875469630d31bbda2d68f3268a9995f007a137a51bd",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that Hermitian symmetry, operator norm at most 1, a unique ground state, and a unit.",
+    "formal_envelope": "For every local dimension q >= 2 and constant C, constructs an even open.",
+    "proof_engine": "Pairs GridParentHamiltonian global projectors with GridQuditAreaObstruction half-grid saturation."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.GridAreaLaw.not_uniform_unitGap_linear_entropy_bound",
+      "PhysProof.GridAreaLaw.not_uniform_unitGap_linear_mutualInfo_bound"
+    ],
+    "audit_notes": "Pure-kernel hypothesis-necessity proof (0 sorrys, 0 custom axioms) showing that spatial locality cannot be."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hastings2007",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hastings2007",
+        "ref": "Sec. I-II (Lieb-Robinson locality + spectral gap in are",
+        "role": "Showed area laws depend jointly on finite-range spatial interactions and a nonvanishing."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Targets.Grid.GridGapOnlyAreaObstruction",
+        "role": "Constructs unit-gap norm-1 projector counterexamples refuting locality-free area laws for all q."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Drops IsGridHamiltonian spatial locality and pairs maximal-cut states with the global corank-1 parent projector.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib Hermitian and norm.",
+      "physlib_physlean": "No many-body spectral-gap counterfactuals or.",
+      "coq_rocq": "No formal disproof of locality-free.",
+      "isabelle_afp": "No many-body Hamiltonian locality-necessity theorems.",
+      "other_lean": "Completes the two-prong necessity audit."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "All local qudit dimensions q >= 2 across unbounded even lattice sizes.",
+      "where_idealization_breaks": [
+        "Enforcing k-local nearest-neighbor IsGridHamiltonian interactions rules out the global rank-1 projector."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Any normalized volume-entangled state Omega on an L x L qudit grid is the unique energy-0.",
+    "paper_vs_kernel_trap": "Informal slogans that gapped systems obey area laws leave k-locality implicit, whereas in Lean keeping H.IsHermitian, opNorm.",
+    "key_equation_ascii": "H = I - |Omega><Omega|, ||H|| <= 1, Delta = 1, S_A(Omega) = (log q / 2) * |dA|^2",
+    "glossary_anchors": [
+      "gate0-anti-goodhart",
+      "blind-lean-audit"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nontrivial local qudit dimension",
+      "formal_binder": "(hq : 2 ≤ q)",
+      "what_breaks_if_dropped": "At q = 1, Real.log 1 = 0 forces vonNeumannEntropy Omega A =.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.15,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "not_uniform_unitGap_linear_entropy_bound",
+    "informal_claim": "For every qudit dimension q >= 2 and real constant C, there exist.",
+    "key_tactic_idioms": [
+      "norm_num",
+      "obtain",
+      "refine",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Kernel counterexample theorems actively audit physics formalizations to ensure spatial locality hypotheses.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend non-local projector obstructions to bounded-degree long-range expander interactions lacking 2D geometric."
+}

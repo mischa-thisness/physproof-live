@@ -1,0 +1,134 @@
+{
+  "module": "PhysProof.Physics.CondensedMatter.TorsionalFiniteMotion",
+  "fingerprints": {
+    "decl_sig_sha256": "dfa870234b4bb2fe578dc7c6a96d4d31f41243d8a1a295589583b4ed217afbfa",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Bounds finite-excursion Taylor force remainders, anharmonic torque deviations, and secant-gradient bias for C^2 forces.",
+    "formal_envelope": "Globally C^2 real force laws with second derivative bounded by C.",
+    "proof_engine": "Second-order Taylor remainder bounding, algebraic secant-difference identities, and exact quadratic."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.TorsionalFiniteMotion.quadratic_sharpness"
+    ],
+    "audit_notes": "Nine theorems are verified axiom-clean and sorry-free via assert_pure_kernel using Mathlib Taylor-Lagrange."
+  },
+  "literature": {
+    "bib_keys": [
+      "Taylor1997",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Taylor1997",
+        "ref": "Ch. 3-4, finite-step nonlinear measurement bias",
+        "role": "Secant vs tangent derivative uncertainty framing"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CondensedMatter.TorsionalFiniteMotion",
+        "role": "C^2 force/torque Taylor remainders, secant bounds, and quadratic sharpness"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Assumes global ContDiff R 2 F on all R with interval CurvatureBound.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Specializes Mathlib4 ContDiff R 2.",
+      "physlib_physlean": "Not in PhysLean; quantifies finite-amplitude.",
+      "coq_rocq": "Coquelicot provides Taylor-Lagrange theorems without.",
+      "isabelle_afp": "Isabelle HOL-Analysis has Taylor's theorem.",
+      "other_lean": "Feeds directly into TorsionalEnergy and."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite static or quasi-static angular excursion x of a rigid.",
+      "where_idealization_breaks": [
+        "Singular inverse-power forces -C/d^n failing global C^2 regularity."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Displacing a torsional lever over finite amplitude samples secant force slopes rather Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Global ContDiff R 2 F simplifies Lagrange remainder proofs yet excludes singular inverse-power surface forces.",
+    "key_equation_ascii": "|torque(k,b,z,F,x) + K*x| <= C*|b|^3*x^2/2; |secantGrad - F'(z)| <= C*|b*x|/2",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Uniform second-derivative curvature bound",
+      "formal_binder": "(hC : CurvatureBound F z (-b * x) C)",
+      "what_breaks_if_dropped": "Dropping CurvatureBound while fixing F(z) and F'(z) leaves finite-step remainders unbounded.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.2,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.TorsionalFiniteMotion.secant_gradient_error_bound",
+    "informal_claim": "For globally C^2 F with CurvatureBound C along -b*x and nonzero b.",
+    "key_tactic_idioms": [
+      "rw",
+      "ring",
+      "have",
+      "norm_num"
+    ],
+    "anti_goodhart_lesson": "Pairs upper remainder bounds with explicit quadraticForce sharpness identities so.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "forceRemainder",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Prove O(h^2) second-order error bounds for central two-sided symmetricGradient."
+}

@@ -1,0 +1,134 @@
+{
+  "module": "PhysProof.Foundations.Cognition.BisimUndecidable",
+  "fingerprints": {
+    "decl_sig_sha256": "a498472f41a87d821377504dba547b484691e86441726bd70309a06a0d9c5116",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Aliases ADLProgram to Mathlib partial-recursive codes Nat.Partrec.Code, defines Bisimilar as extensional input-output.",
+    "formal_envelope": "Type alias ADLProgram := Nat.Partrec.Code from Mathlib.Computability.Halting with equivalence relation.",
+    "proof_engine": "Extensionality equivalence proofs and computability reduction contradicting computable."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Cognition.architectural_reduction_no_general_test",
+      "PhysProof.Cognition.cogarch_bisim_undecidable"
+    ],
+    "audit_notes": "Zero sorrys on Bisimilar, cogarch_bisim_undecidable, and architectural_reduction_no_general_test (verified via assert_no_sorry)."
+  },
+  "literature": {
+    "bib_keys": [
+      "LairdLebiereRosenbloom2017",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LairdLebiereRosenbloom2017",
+        "ref": "AI Magazine 38(4), 13-26 (2017)",
+        "role": "Motivates cross-architecture comparison and unified reduction across Common Model cognitive systems."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Mathlib4",
+        "ref": "Mathlib.Computability.PartrecCode",
+        "role": "Provides partial-recursive code numbering and ComputablePred infrastructure for the undecidability proof."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Collapses cognitive architecture programs directly to Nat.Partrec.Code and replaces coinductive.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Supplies Nat.Partrec.Code and ComputablePred used.",
+      "physlib_physlean": "No computability or architecture bisimulation.",
+      "coq_rocq": "Coq Library of Undecidability Formalized.",
+      "isabelle_afp": "Inductive Inference and Universal Turing.",
+      "other_lean": "Parallels PhysProof KolmogorovUncomputable code-numbering reductions."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Unbounded-memory Turing-complete cognitive architecture programs under exact extensional/behavioral.",
+      "where_idealization_breaks": [
+        "Real biological and hardware agents have finite."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure computability metatheory with zero physical dynamics: in any Gödel-numbered programming formalism Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Two traps matter: first, the kernel defines no CogArch-ADL syntax, cognitive modules Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "not ComputablePred (fun a : ADLProgram => Bisimilar a a0)",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Universal decision across unbounded Turing-complete pro",
+      "formal_binder": "(∀ a : ADLProgram, Bisimilar a a₀ ↔ f a = true)",
+      "what_breaks_if_dropped": "Replacing the Turing-complete code space ADLProgram := Nat.Partrec.Code.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.85,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Cognition.cogarch_bisim_undecidable",
+    "informal_claim": "For every fixed partial-recursive code a0 : Nat.Partrec.Code (aliased.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "rw",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Proving undecidability for every fixed target program a0.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "ADLProgram",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Formalize a concrete finite-buffer labelled transition sublanguage."
+}

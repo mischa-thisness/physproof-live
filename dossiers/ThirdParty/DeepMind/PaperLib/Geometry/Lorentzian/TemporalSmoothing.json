@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lorentzian.TemporalSmoothing",
+  "fingerprints": {
+    "decl_sig_sha256": "cd18592e9a2f73f20e945bc85ea4bf2e8b3fcdbb4d9bae6ecbeb1d0bfc7428f1",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Upgrades continuous Geroch Cauchy time functions into smooth Cauchy temporal functions on globally hyperbolic.",
+    "formal_envelope": "Holds on finite-dimensional Hausdorff second-countable preconnected boundaryless smooth manifolds carrying a time-oriented.",
+    "proof_engine": "Cone-widened compact slab coverings, rational causal step functions, and locally."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel Apache-2.0 temporal smoothing proof with zero custom axioms or sorrys, instantiated."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Vol. I, Ch. I",
+        "role": "Locally finite smooth function sums and quotient calculus on differentiable manifolds"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Geometry.Lorentzian.TemporalSmoothing",
+        "role": "Lean 4 proof of Bernal-Sanchez smooth Cauchy temporal function existence"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Factors through Lipschitz global hyperbolicity and one cone-widened metric whose Geroch time.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Major geometric-analysis theorem built over.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "Absent; no Bernal-Sanchez temporal smoothing.",
+      "isabelle_afp": "Absent in Isabelle AFP.",
+      "other_lean": "Penultimate assembly step of TauCeti/DeepMind."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure smooth geometric foliation theorem on globally hyperbolic manifolds; defines.",
+      "where_idealization_breaks": [
+        "Non-globally-hyperbolic spacetimes with closed timelike curves or naked singularities."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Partitioning continuous Geroch time into integer slabs, locally finite sums of smooth causal step.",
+    "paper_vs_kernel_trap": "Naive convolution smoothing can tilt gradients outside lightcones, so the kernel sums locally finite rational.",
+    "key_equation_ascii": "d(a / (a + b)) = (b da - a db) / (a + b)^2 > 0 on future causal vectors",
+    "glossary_anchors": [
+      "lean4",
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strict positivity of denominator sum in slab step",
+      "formal_binder": "(hpos : ∀ y : X, 0 < a y + b y)",
+      "what_breaks_if_dropped": "If both hup functions vanish simultaneously, reciprocal division hits zero-inverse junk.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.2,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "Lorentzian.exists_isSmoothCauchyTemporalFunction_of_isGloballyHyperbolic",
+    "informal_claim": "Every finite-dimensional Hausdorff second-countable preconnected boundaryless globally hyperbolic Lorentzian manifold admits.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "linarith",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Proving the Minkowski witness confirms that Hausdorff, second-countable, boundaryless.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend temporal smoothing to steep temporal functions whose gradients bound."
+}

@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Analysis.SpectralTheory.SpectralUniqueness",
+  "fingerprints": {
+    "decl_sig_sha256": "4f94665178cefdbf8f15076edd459f72bf9b4230f5e535bfbf683c34630eb0f6",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves uniqueness and existence-uniqueness of Borel projection-valued spectral measures for unbounded self-adjoint.",
+    "formal_envelope": "Establishes pure-kernel Borel spectral uniqueness on complex Hilbert spaces, unique.",
+    "proof_engine": "Identifies non-real resolvent integrals and recovers interval scalar."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.BoundedTransformLift.not_representsBW_dirac_neg_idOp"
+    ],
+    "audit_notes": "Verified under AssertPureKernel with zero sorrys, zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Schmudgen2012"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. I, Ch. VII–VIII",
+        "role": "Stone formula and Poisson-kernel recovery of spectral projections from resolvents."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Schmudgen2012",
+        "ref": "Ch. 5, Thm. 5.7 & App. B",
+        "role": "Uniqueness of unbounded Borel spectral measures via non-real resolvents and Stieltjes-Poisson inversion."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Strengthens second-moment norm representation RepresentsB to RepresentsBW by adjoining signed.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Proves Poisson-kernel arctan measure uniqueness.",
+      "physlib_physlean": "Not formalized in PhysLean.",
+      "coq_rocq": "No Stone-Poisson resolvent uniqueness proof.",
+      "isabelle_afp": "AFP lacks Stieltjes-Poisson inversion uniqueness.",
+      "other_lean": "Completes Stages 4–5 of the."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Unbounded self-adjoint operators on nontrivial complex Hilbert spaces.",
+      "where_idealization_breaks": [
+        "Symmetric operators with unequal deficiency indices lack."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Mathematically, matching only squared-operator norms leaves global spectral sign reflection undetected Formalized and typechecked.",
+    "paper_vs_kernel_trap": "Specifying unbounded spectral representation solely by second-moment norms admits negated Dirac pushforwards, requiring Formalized.",
+    "key_equation_ascii": "int (t - (x + i y))^{-1} dmu_1(t) = int (t - (x + i y))^{-1} dmu_2(t) (y != 0) ==> mu",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "gate0-anti-goodhart",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Signed weak first-moment pairing omitted in RepresentsB",
+      "formal_binder": "(h : RepresentsB T hsa E)",
+      "what_breaks_if_dropped": "Dropping the signed first-moment clause from RepresentsBW to RepresentsB.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.BoundedTransformLift.representsB_negPushforward",
+      "witness_module": "PhysProof.Analysis.SpectralTheory.SpectralUniqueness"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.3,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.BoundedTransformLift.measure_ext_of_integral_resolvent_eq",
+    "informal_claim": "Two finite Borel measures on R whose complex resolvent integrals.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Exposes and refutes a subtle specification bug where.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend Poisson-resolvent Borel measure uniqueness from one real."
+}

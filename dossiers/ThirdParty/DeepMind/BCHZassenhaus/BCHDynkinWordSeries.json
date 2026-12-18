@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.BCHZassenhaus.BCHDynkinWordSeries",
+  "fingerprints": {
+    "decl_sig_sha256": "6dd3d86c2dc8807a7106abf774c7f6188d26505d35578792d96eedca78cfd5ef",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2607.07692 (Arnal, Casas & Ruiz-Benito) (see PhysProof/ThirdParty/DeepMind/BCHZassenhaus/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Algebraic construction in rational word series equating the recursive Baker-Campbell-Hausdorff Lie series.",
+    "formal_envelope": "Proved over two-letter rational free-monoid word series via formal time-series ODEs without.",
+    "proof_engine": "Homogeneous word-degree filtration, formal linear ODE derivative identities, rational hockey-stick."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Kernel-pure vendored Apache-2.0 DeepMind formalization with zero sorry and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Yoshida1990",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Yoshida1990",
+        "ref": "Sec. 2 BCH expansion",
+        "role": "Formal log-product generator representation for splitting integrators"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "arXiv:2607.07692 BCHDynkinWordSeries",
+        "role": "Vendored Lean 4 formal word-series BCH log-exponential identity"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces analytic neighborhood convergence assumptions on operator logarithms with vanishing constant-coefficient proofs.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Complements Mathlib MvPowerSeries with non-commutative.",
+      "physlib_physlean": "Not formalized in PhysLean.",
+      "coq_rocq": "No formal two-generator BCH log-exp.",
+      "isabelle_afp": "Formal power series exist in.",
+      "other_lean": "Uses TauCeti FormalODE homogeneous word-series."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact formal identity in rational free-monoid word series WordSeries (Fin.",
+      "where_idealization_breaks": [
+        "Formal logarithm series diverge outside unit-ball spectral radii when."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Non-commuting generator products behave algebraically like two-letter words, enabling exact formal logarithm expansions without.",
+    "paper_vs_kernel_trap": "Informal proofs manipulate formal logarithms freely, whereas Lean requires explicit vanishing constant-coefficient witnesses for exp.",
+    "key_equation_ascii": "Phi(X0, X1) = log(1 + (exp(X0)*exp(X1) - 1)) in WordSeries (Fin 2) Q",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "omega"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Uniform degree homogeneity across list summands",
+      "formal_binder": "(hL : ∀ S ∈ L, S.IsHomogeneous d)",
+      "what_breaks_if_dropped": "Summing word series of mixed word lengths destroys degree-d homogeneity.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.5,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "evalBinaryLieWS_isHomogeneous",
+    "informal_claim": "Evaluating any syntactic binary Lie expression in two-letter rational word series yields.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "have",
+      "omega"
+    ],
+    "anti_goodhart_lesson": "Equating bchSeriesWS with formal logOneAdd of exp(X0)*exp(X1)-1 blocks trivial zero-series.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend two-letter rational word-series BCH identities to multi-generator symmetric splitting."
+}

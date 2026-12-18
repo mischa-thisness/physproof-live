@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.Complexity.CookLevin.UnaryCompare",
+  "fingerprints": {
+    "decl_sig_sha256": "72a19cacef54e26c738abf06875b69d0f3a1687bd759d05b0c431acec0b66815",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure discrete 3-stack TM2 comparator formalization without physical dynamics proving (min a b + 1)-step traces for unary.",
+    "formal_envelope": "Parametrizes a single-label 3-stack TM2 programFor over a mismatch predicate accept : Bool -> Bool ->.",
+    "proof_engine": "Inducts simultaneously on unary tallies using cases, simp, and decide."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel-verified 3-stack, 1-label TM2 comparator proof (assert_pure_kernel leTrace and compareTrace, zero sorrys, zero custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Minsky1961",
+      "PhysProof2026",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Minsky1961",
+        "ref": "Sec. 2",
+        "role": "Synchronous tally cancellation for unary comparison"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CookLevin.UnaryCompare",
+        "role": "Parametric (min(a,b)+1)-step TM2 equality and order traces"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Factors equality (program) and order (leProgram) through a single mismatch predicate accept : Bool -> Bool.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Adds explicit min(a,b)+1 step unary comparators over Mathlib Turing.TM2",
+      "physlib_physlean": "No Turing unary comparator formalization",
+      "coq_rocq": "Parallels Coq Undecidability Library unary equality and order TM routines",
+      "isabelle_afp": "Parallels Isabelle AFP Cook_Levin unary length comparison machines",
+      "other_lean": "Paired with residual-draining UnaryDecision in PhysProof VerifierAssembly"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact (min(a,b)+1)-step lockstep unary equality and inequality decision on 3-stack TM2 configurations.",
+      "where_idealization_breaks": [
+        "Early-exit timing min(a,b)+1 leaks operand magnitude unlike constant-time hardware comparators"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure discrete 3-stack TM2 cancellation without physical dynamics: stacks 0 and 1 pop bits in lockstep while both.",
+    "paper_vs_kernel_trap": "Pure discrete TM2 comparison without physical dynamics, with two kernel-level caveats: early halting at min a b + 1.",
+    "key_equation_ascii": "steps(compare(a, b)) = min(a, b) + 1;  out = decide(a = b) or decide(a <= b)",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "decide"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unary false-delimiter framing via natBits",
+      "formal_binder": "(a b : ℕ)",
+      "what_breaks_if_dropped": "If either stack held unframed true tallies without the terminating false delimiter of natBits, programFor.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.8,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CookLevin.Machines.UnaryCompare.compareTrace",
+    "informal_claim": "On a 3-stack TM2 with natBits a ++ leftSuffix on stack 0 and natBits b ++.",
+    "key_tactic_idioms": [
+      "decide",
+      "have",
+      "simp",
+      "cases"
+    ],
+    "anti_goodhart_lesson": "Tracking the exact residual prefix (natBits a ++ leftSuffix).drop (min a b + 1).",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Couple UnaryCompare directly with a post-comparison suffix-restoration loop for in-place multi-comparison routines."
+}

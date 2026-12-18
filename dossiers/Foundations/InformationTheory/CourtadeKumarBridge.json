@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.InformationTheory.CourtadeKumarBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "5b380566cab3580e60ddad380c1c9f7a8ede954bc9b95f8b218413b3f825df81",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Thin pure-kernel bridge over upstream TauCeti proving the unconditional Courtade-Kumar conjecture: single-coordinate.",
+    "formal_envelope": "Whole-scope pure-kernel wrapper (assert_pure_kernel) proving mutualInformation eps f <= 1.",
+    "proof_engine": "Forwards OAI.LeanBlast.CourtadeKumar inequality and attainment theorems while enforcing."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified pure-kernel via assert_pure_kernel (propext, Classical.choice, Quot.sound; zero sorrys, zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "NielsenChuang2010",
+      "OpenAIMath2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "NielsenChuang2010",
+        "ref": "Ch. 11.1-11.2 (Binary entropy, mutual information, and ",
+        "role": "Foundational discrete channel-capacity and binary-entropy framework"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "OAI.LeanBlast.CourtadeKumar (courtade_kumar_bound and F",
+        "role": "Upstream TauCeti Lean 4 proof of the 1 - h(eps) ceiling."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Upper bound courtade_kumar_bound holds for all n : Nat.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib provides Real.binEntropy in natural-log.",
+      "physlib_physlean": "No Boolean hypercube or classical.",
+      "coq_rocq": "Infotheo in Coq formalizes BSC.",
+      "isabelle_afp": "Isabelle AFP covers Shannon coding.",
+      "other_lean": "Bridges OAI.LeanBlast.CourtadeKumar into PhysProof alongside."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Uniform Boolean hypercube X ~ Unif({0,1}^n) transmitted.",
+      "where_idealization_breaks": [
+        "Biased non-uniform priors or burst-correlated channel noise."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "If n independent fair bits pass through identical bit-flipping noise and you Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Courtade-Kumar remained a famous 2014 conjecture beyond high-noise Samorodnitsky regimes, and this module Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "0 <= eps <= 1/2, f : {0,1}^n -> {0,1} => I(f(X); Y_eps) <= 1 - h_2(eps)",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "assert-pure-kernel",
+      "blind-lean-audit"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Valid crossover probability interval [0, 1/2]",
+      "formal_binder": "(h_eps0 : 0 <= eps) (h_eps_half : eps <= 1/2)",
+      "what_breaks_if_dropped": "For n >= k >= 2 and 0 <=.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.05,
+    "computation_weight": 0.25,
+    "information_weight": 0.7,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.InformationTheory.CourtadeKumar.courtade_kumar_bound",
+    "informal_claim": "For every n-bit Boolean function over a uniform hypercube.",
+    "key_tactic_idioms": [
+      "Direct upstream OAI.Lean",
+      "Closed-interval [0, 1/2]",
+      "Compile-time assert_pure"
+    ],
+    "anti_goodhart_lesson": "Mixing natural-log binary entropy (max ln 2).",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove a type-equivalence adapter identifying OAI.LeanBlast.CourtadeKumar.mutualInformation with PhysProof."
+}

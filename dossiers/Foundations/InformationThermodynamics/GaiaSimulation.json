@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Foundations.InformationThermodynamics.GaiaSimulation",
+  "fingerprints": {
+    "decl_sig_sha256": "0415e0a934b854c8b35cdf994f2b4fe507f4bf8022d8cfb88e521be5098f49f5",
+    "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
+    "empirical_links_sha256": "da5026e5a7dd9126b07f7cd73af832be62aa1657c9efd994b26e963f98bd8042"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Compares hardcoded rational order-of-magnitude planetary simulation.",
+    "formal_envelope": "Closed Q arithmetic inequalities over hardcoded.",
+    "proof_engine": "Rational linear inequalities evaluated via norm_num."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": true,
+    "permanent_e3_ceiling": true,
+    "adversarial_guards": [],
+    "audit_notes": "CC0-1.0 rational constant-comparison ledger carrying two."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bekenstein1981",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bekenstein1981",
+        "ref": "Sec. II",
+        "role": "Fundamental entropy-to-energy limits on bounded physical."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "InformationThermodynamics.GaiaSimulation",
+        "role": "Rational planetary simulation cost-ladder inequalities and open self-model regress frontier"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Models classical MD and polynomial DFT costs as linear.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "Data.Rat.Order",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Parametric rational order-of-magnitude planetary.",
+      "where_idealization_breaks": [
+        "Many-body quantum entanglement scaling."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Benchmarks back-of-the-envelope rational operation, mass, and light-crossing budgets Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Grand planetary-computation narratives can obscure model fidelity; the kernel checks only Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "SimCostModel.cost m atoms = atoms * opsPerAtomSte",
+    "glossary_anchors": [
+      "permanent-sorry-registry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Statite-grade collector areal density",
+      "formal_binder": "collectorArealDensity_kg_per_m2 : ℚ",
+      "what_breaks_if_dropped": "In dyson_swarm_mercury_flip_point, dropping the upper.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.InformationThermodynamics.dyson_swarm_mercury_flip_point",
+      "witness_module": "PhysProof.Foundations.InformationThermodynamics.GaiaSimulation"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.45,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.InformationThermodynamics.biosphere_realtime_sun_deficit",
+    "informal_claim": "The linear classical-MD operation rate estimate.",
+    "key_tactic_idioms": [
+      "norm_num",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Keep genuinely open self-referential physical.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formulate a resource-bounded fixed-point model."
+}

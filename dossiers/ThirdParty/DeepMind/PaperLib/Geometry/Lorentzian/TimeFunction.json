@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lorentzian.TimeFunction",
+  "fingerprints": {
+    "decl_sig_sha256": "0a3e24ccc1f44e4c0dbffcaf1e3a55ea055bb536ac83f2955da37109df9da605",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Establishes continuous, Cauchy, and admissible time functions, proving Lipschitz spacetime causality, smooth temporal upgrading.",
+    "formal_envelope": "Covers time-oriented smooth manifolds generally, adding finite-dimensional boundaryless Lorentzian hypotheses for temporal.",
+    "proof_engine": "Propagates strict monotonicity along locally Lipschitz causal curves using local."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel Apache-2.0 DeepMind PaperLib module with zero custom axioms and zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "Nakahara2003",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Nakahara2003",
+        "ref": "Ch. 7",
+        "role": "Foundational Lorentzian time orientation and causal curve structure"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Geometry.Lorentzian.TimeFunction",
+        "role": "Lean 4 continuous, Cauchy, and locally anti-Lipschitz time functions"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Defines time functions directly over the locally Lipschitz causal relation, then upgrades.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Adds Lorentzian time-function hierarchies absent.",
+      "physlib_physlean": "Supplies curved-spacetime causal order beyond.",
+      "coq_rocq": "No locally Lipschitz Lorentzian time-function.",
+      "isabelle_afp": "No Cauchy and anti-Lipschitz time-function.",
+      "other_lean": "DeepMind PaperLib Lorentzian causality layer."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Time-oriented smooth manifolds supporting locally Lipschitz causal curves and auxiliary.",
+      "where_idealization_breaks": [
+        "Chronology-violating spacetimes containing closed causal curves"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A continuous time function assigns a global clock reading that strictly increases along every.",
+    "paper_vs_kernel_trap": "Upgrading smooth temporal functions to locally Lipschitz causal curves bypasses smooth calculus by integrating almost.",
+    "key_equation_ascii": "x <_lip y => tau(x) < tau(y); Cauchy <=> tau(gamma(t)) -> +-infty",
+    "glossary_anchors": [
+      "mathlib4",
+      "causal-set-pregeometry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Continuous time-function monotonicity",
+      "formal_binder": "(hτ : IsTimeFunction τ_or τ)",
+      "what_breaks_if_dropped": "Without a continuous time function enforcing strict causal growth, spacetime can.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.15,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PaperLib.Geometry.Lorentzian.isLipCausalSpacetime_of_isTimeFunction",
+    "informal_claim": "Any smooth manifold with a time-oriented nondegenerate metric admitting a continuous time.",
+    "key_tactic_idioms": [
+      "have",
+      "obtain",
+      "rw",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Formulate monotonicity over locally Lipschitz causal curves rather than smooth.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize Hawking causal-volume time functions on stably causal spacetimes using."
+}

@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.ConjugateBoundedRange",
+  "fingerprints": {
+    "decl_sig_sha256": "252457c8ee6016e5e9c32f7774ba5d16f83c9411493804b1159e13fec8236740",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure Hilbert-space operator lemma showing unitary conjugation preserves bounded-operator range inclusion inside an unbounded.",
+    "formal_envelope": "Covers bounded operators on complex Hilbert spaces landing inside an arbitrary unbounded.",
+    "proof_engine": "Unfolds isometric operator conjugation and cancels inverse linear isometries algebraically."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified with assert_pure_kernel using zero custom axioms, zero sorrys, and only two."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Schmudgen2012"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. I, Ch. VIII.2-VIII.3",
+        "role": "Unitary transforms of unbounded self-adjoint operators and resolvents"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Schmudgen2012",
+        "ref": "Ch. 1, Sec. 1.1-1.3",
+        "role": "Unitary equivalence of unbounded domains and resolvent range identities"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Assumes an explicit bounded map with domain-range inclusion and affine right-inverse action.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has LinearIsometryEquiv conjugation for CLMs.",
+      "physlib_physlean": "None",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Continuous linear maps landing inside dense unbounded-operator domains transported.",
+      "where_idealization_breaks": [
+        "Non-surjective isometries fail to give invertible two-sided domain equivalences."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Motivates unitary representation changes where conjugating a bounded resolvent candidate preserves compatibility Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Paper proofs multiply unbounded and bounded conjugates formally, whereas Lean requires an explicit domain-membership proof.",
+    "key_equation_ascii": "B(K) subset dom(T)  ==>  (e^-1 B e)(H) subset dom(e^-1 T e)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Range inclusion of bounded operator inside unbounded do",
+      "formal_binder": "(hB : ∀ g, B g ∈ T.domain)",
+      "what_breaks_if_dropped": "Without hB mapping every vector into T.domain, conjugated outputs escape.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.3,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "conjugateBoundedMap_mem_domain",
+    "informal_claim": "If bounded operator B maps every vector into T.domain, its isometric conjugate.",
+    "key_tactic_idioms": [
+      "rw",
+      "exact",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Transporting resolvent identities across unitary equivalences requires explicit domain-membership subtype.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Use resolvent range transport to carry spectral decompositions between Fourier-conjugate."
+}

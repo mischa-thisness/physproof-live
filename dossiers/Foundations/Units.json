@@ -1,0 +1,190 @@
+{
+  "module": "PhysProof.Foundations.Units",
+  "fingerprints": {
+    "decl_sig_sha256": "1f71a1808f5ce5a0de5f0471171242108571db99dae27da832c0038b6aef2aae",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "1b4bc2b240b283cb354a16196a978754418c55aea2d10202a4d2f7a5b040c10c"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines the seven-exponent SI Dimension additive abelian group.",
+    "formal_envelope": "Seven integer SI base exponents (length, mass, time.",
+    "proof_engine": "Componentwise integer group extensionality and ring."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "CC0-1.0 algebraic and type-level dimensional-analysis."
+  },
+  "literature": {
+    "bib_keys": [
+      "CODATA2018",
+      "PhysProof2026",
+      "CODATA2022"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "CODATA2018",
+        "ref": "Sec. II",
+        "role": "Seven-base-unit SI dimensional algebra"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.Units",
+        "role": "Lean 4 seven-tuple Dimension abelian group and Quantity arithmetic"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts dimensional exponents to integers Z rather.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Algebra.Group.Pi",
+      "physlib_physlean": "Units.Basic",
+      "coq_rocq": "none",
+      "isabelle_afp": "Physical_Quantities",
+      "other_lean": "SciLean Units"
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Dimensionless SI invariants typed.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.GUTTest",
+        "validation_theorem": "PhysProof.gut_s998_complement_weinberg_angle_and_mz_running_complement_matches_derived",
+        "theory_decl": "PhysProof.Dimension",
+        "measurement_decl": "PhysProof.weak_mixing_angle_pdg",
+        "citation_key": "doi:10.1093/ptep/ptaa104"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDBranchingBBridge",
+        "validation_theorem": "PhysProof.Validation.QDBranchingBBridge.recorded_center_reproduced",
+        "theory_decl": "PhysProof.Dimension.dimensionless",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      },
+      {
+        "validation_module": "PhysProof.Validation.FundamentalConstantsTest",
+        "validation_theorem": "PhysProof.measuredCouplings_inside_pdg_bands",
+        "theory_decl": "PhysProof.Dimension.dimensionless",
+        "measurement_decl": "PhysProof.alpha1_inv_mz",
+        "citation_key": "doi:10.1093/ptep/ptac097"
+      },
+      {
+        "validation_module": "PhysProof.Validation.FundamentalConstantsTest",
+        "validation_theorem": "PhysProof.measuredCouplings_inside_pdg_bands",
+        "theory_decl": "PhysProof.Dimension.dimensionless",
+        "measurement_decl": "PhysProof.alpha2_inv_mz",
+        "citation_key": "doi:10.1093/ptep/ptac097"
+      },
+      {
+        "validation_module": "PhysProof.Validation.FundamentalConstantsTest",
+        "validation_theorem": "PhysProof.measuredCouplings_inside_pdg_bands",
+        "theory_decl": "PhysProof.Dimension.dimensionless",
+        "measurement_decl": "PhysProof.alpha3_inv_mz",
+        "citation_key": "doi:10.1103/physrevd.110.030001"
+      },
+      {
+        "validation_module": "PhysProof.Validation.CondensedMatter.SuperconductorTest",
+        "validation_theorem": "PhysProof.bcs_gap_ratio_prediction_error",
+        "theory_decl": "PhysProof.Dimension.dimensionless",
+        "measurement_decl": "PhysProof.bcs_gap_ratio",
+        "citation_key": "doi:10.1103/physrev.128.591"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "Weak mixing angle sin^2 theta_W(M_Z)",
+        "bib_key": "CODATA2022",
+        "citation_key": "doi:10.1093/ptep/ptaa104",
+        "year": 2020,
+        "method_apparatus": "PDG 2020 MS-bar scheme",
+        "measured_value": "23121/100000",
+        "error_budget": {
+          "stat_1sigma": "combined_only (1/25000)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Classical and quantum formulas expressible.",
+      "where_idealization_breaks": [
+        "Non-integer anomalous scaling dimensions."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Encodes the seven SI base dimensions — length, mass, time, electric current Formalized and typechecked directly inside.",
+    "paper_vs_kernel_trap": "Type-level dimensional homogeneity rejects adding quantities with distinct Dimension indices Formalized and typechecked directly inside the Lean 4 kernel.",
+    "key_equation_ascii": "Dimension ~ Z^7;  dim(q1 * q2) = dim(q1) + dim(q2",
+    "glossary_anchors": [
+      "empirical-omnibus"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "All seven SI exponents match",
+      "formal_binder": "(h1 : a.length = b.length) ... (h7 : a.lumino",
+      "what_breaks_if_dropped": "Omitting any of the seven integer exponent equality.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Dimension.ext",
+      "witness_module": "PhysProof.Foundations.Units"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.2,
+    "information_weight": 0.05,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "m^L kg^M s^T A^I K^Theta mol^N cd^J (Z^7",
+    "codata_or_pdg_anchor": "CODATA 2022 7-base-unit SI system; PDG",
+    "characteristic_lab_scale": "Electroweak Z-pole scale M_Z = 91.1876 GeV",
+    "breakdown_scale": "Anomalous RG critical exponents (e.g. O(2)",
+    "falsification_protocol": {
+      "observable_inequality": "|sin^2 theta_W(M_Z)_meas - 23121/100000| <= 2",
+      "apparatus_class": "Collider Z-pole asymmetry precision",
+      "refuting_outcome": "Any valid physical observable inside",
+      "executable_check_ref": "PhysProof.gut_s998_complement_weinberg_angle_and_mz_running_complement_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Dimension.ext",
+    "informal_claim": "If two SI Dimension values have equal integer exponents.",
+    "key_tactic_idioms": [
+      "ext",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Remember type-level dimensional safety blocks unit.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add automated norm_dim simp/cast lemmas."
+}

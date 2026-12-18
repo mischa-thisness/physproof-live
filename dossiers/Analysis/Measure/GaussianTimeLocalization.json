@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Analysis.Measure.GaussianTimeLocalization",
+  "fingerprints": {
+    "decl_sig_sha256": "64fdfc89f2ea7c8f7c08084ed4a4050a1f891a83726ca174d1d9657b85b25cab",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure-kernel 1D Gaussian convolution analysis quantifying Fourier decay, exponential tail bounds, separated-cutoff L2 operator.",
+    "formal_envelope": "Proves unit normalization, Gaussian Fourier transform, exponential tail bounds, dominated L2 convolution.",
+    "proof_engine": "Kernel-doubling algebraic split k_eps(s) = sqrt(2)*exp(-s^2/(8*eps))*k_{2*eps}(s) combined with Young-Schur Cauchy-Schwarz."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Kernel-pure via AssertPureKernel with zero sorrys or custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "MagnenRivasseauSeneor1993"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Ch. IX Fourier transform of Gaussians and heat-kernel s",
+        "role": "Normalized 1D Gaussian heat kernel and L2 convolution estimates"
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Ch. IX Gaussian factorization and L2 integral bounds",
+        "role": "Direct source of Gaussian kernel normalization, Fourier transform, and Schur-type L2 domination"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Makes the exact prefactor sqrt(2)*exp(-delta^2/(8*epsilon)) explicit via elementary width-doubling rather than asymptotic.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has raw Gaussian integrals; lacks.",
+      "physlib_physlean": "No quantitative Gaussian time-smearing locality-loss.",
+      "coq_rocq": "No L2 separated-cutoff Gaussian convolution.",
+      "isabelle_afp": "No quantitative Gaussian cutoff locality-leakage.",
+      "other_lean": "Self-contained pure-kernel L2 locality-versus-smoothing benchmark"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Valid for smoothing width epsilon > 0, support separation delta.",
+      "where_idealization_breaks": [
+        "Sharp limit epsilon -> 0 exits smooth function kernels."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Convolving a 1D signal with a width-epsilon Gaussian damps high frequencies exponentially while leaking.",
+    "paper_vs_kernel_trap": "Informal arguments treat separated Gaussian cutoffs as disjoint, whereas Lean proves positive bump leakage.",
+    "key_equation_ascii": "integral_{|s|>=delta} k_eps(s) ds <= sqrt(2) * exp(-delta^2 / (8*eps)),  with k_eps(s",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "aqft-wightman",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive smoothing width",
+      "formal_binder": "(hε : 0 < ε)",
+      "what_breaks_if_dropped": "Without positive epsilon, NNReal variance construction fails for negative widths.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.2,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.GaussianTimeLocalization.gaussian_tail_bound",
+    "informal_claim": "For epsilon, delta > 0, the normalized Gaussian kernel integral on |s|.",
+    "key_tactic_idioms": [
+      "positivity",
+      "have",
+      "rw",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Prove positive_leakage_control alongside upper tail bounds so zero-kernel bugs cannot.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend 1D Gaussian separated-cutoff L2 decay bounds to d-dimensional Euclidean."
+}

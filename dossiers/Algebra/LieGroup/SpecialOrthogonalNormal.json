@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.SpecialOrthogonalNormal",
+  "fingerprints": {
+    "decl_sig_sha256": "de86db19dde1c03a9a0117fb9344e6a33bdd6a3e2175cad10f5565563b3ccc0f",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure-kernel Lie-group module without physical dynamics conditionally reducing higher SO(n) normal-subgroup classification to SO(3).",
+    "formal_envelope": "Proves exists_scalar_of_preserves_lines, constructs rank-two lineCommutator, and proves normal_eq_top_of_odd and normal_le_center_or_eq_top for n.",
+    "proof_engine": "Moved-line reflection commutators, odd-dimension determinant +1 line reflections, and 3-plane."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified by assert_pure_kernel with zero custom axioms or sorrys; every SO(n) simplicity."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "Hall2015"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. I & Sec. 1.2",
+        "role": "Simplicity of classical orthogonal Lie algebras and groups"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 7 & Ch. 13",
+        "role": "Simplicity of orthogonal groups for n >= 3 (n != 4)."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces complexified Dynkin root-ideal proofs with real Euclidean reflection commutators, taking SO(3).",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Establishes global normal-subgroup simplicity of.",
+      "physlib_physlean": "Certifies global group simplicity of.",
+      "coq_rocq": "No group-level normal-subgroup simplicity dichotomy.",
+      "isabelle_afp": "AFP lacks global normal-subgroup simplicity.",
+      "other_lean": "Global geometric reflection-commutator proof handling."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact pure-mathematics normal-subgroup reduction theorems for real special orthogonal groups.",
+      "where_idealization_breaks": [
+        "Exceptional four-dimensional group SO(4) ~= (SU(2) x SU(2))/Z_2."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Structural motivation only: having no nontrivial connected normal subgroups above dimension four prevents SO(n).",
+    "paper_vs_kernel_trap": "Lie-algebra root proofs miss discrete even-dimensional central subgroups, and line reflections leave SO(n) in even.",
+    "key_equation_ascii": "(forall x, f x in R*x) -> f = a*I; lineCommutator f v = refl(R * f v) * refl(R * v)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Odd spatial dimension for centerless simplicity",
+      "formal_binder": "(hodd : Odd n)",
+      "what_breaks_if_dropped": "In even dimensions, -I belongs to SO(n) while fixing every line.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.2,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "exists_scalar_of_preserves_lines",
+    "informal_claim": "Every linear endomorphism of a real module preserving all one-dimensional spans.",
+    "key_tactic_idioms": [
+      "rank-2 subspace reflecti",
+      "3-plane orthogonal compl"
+    ],
+    "anti_goodhart_lesson": "Explicitly tracking odd-dimension reflection determinants and the SO(4) exception prevents.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize the explicit two-factor normal decomposition of SO(4) via left."
+}

@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessComputation",
+  "fingerprints": {
+    "decl_sig_sha256": "a73b1c8f3f537e35a324bcac360843591e3a982de959f8ad5ad8f4dd3847dc8d",
+    "axiom_closure_sha256": "f7ea68dadcbed20e094032c05c92dbe31385eb7585787af6097f3f38d88999a1",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Develops the fuel-monotone and program-append execution calculus for Brainfuck and proves symbolic output correctness for both.",
+    "formal_envelope": "Pure operational verification over List BFInstruction, BFState, UInt8 unary byte streams in {1, 2}.",
+    "proof_engine": "Inducts on step counts and fuel budgets to prove bfRun_fuel_mono and bfRun_append."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.dm2_loop_tight"
+    ],
+    "audit_notes": "Zero sorrys, zero custom axioms, and zero native_decide (uses kernel decide and symbolic induction."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wheeler1990",
+      "Bursuc2025"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wheeler1990",
+        "ref": "Sec. 1",
+        "role": "It-from-bit motivation linking physical predicates to minimalist byte programs"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Bursuc2025",
+        "ref": "Sec. 2",
+        "role": "Mechanized fuel-bounded imperative loop and append verification"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Verifies discrete gap-detector execution only on pre-encoded List UInt8 inputs: unary streams restricted.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Custom Brainfuck fuel and program-append.",
+      "physlib_physlean": "No operational interpreter verification.",
+      "coq_rocq": "Standard fuel-monotone small-step composition specialized.",
+      "isabelle_afp": "Standard fuel-monotone operational lemmas specialized.",
+      "other_lean": "Supports GapCorrectness.lean and GapCorrectnessFrames.lean."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact operational theorems for fuel-bounded Brainfuck execution on valid unary ({1, 2}).",
+      "where_idealization_breaks": [
+        "8-bit UInt8 cells wrap modulo 256 and operate on pre-encoded integer."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Composing fuel-bounded byte-tape transitions works like chaining deterministic discrete state maps: each phase hands a canonical.",
+    "paper_vs_kernel_trap": "Fuel-bounded evaluators do not automatically compose across program concatenation prog ++ rest because loop execution dynamically prepends.",
+    "key_equation_ascii": "bfRun prog s fuel = some result -> bfRun prog s (fuel + k) = some result",
+    "glossary_anchors": [
+      "omega",
+      "heartbeats",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unary byte alphabet invariant",
+      "formal_binder": "(hrem : ∀ v ∈ remaining, v = 1 ∨ v = 2)",
+      "what_breaks_if_dropped": "If remaining contains 0, reading 0 into cell 2 causes the outer loop.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.65,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "bfRun_fuel_mono",
+    "informal_claim": "If fuel-bounded Brainfuck execution bfRun prog s fuel halts with some result, then running.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "rw",
+      "omega"
+    ],
+    "anti_goodhart_lesson": "Prove symbolic loop-step invariants over quantified input lists rather than checking finite.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Abstract small-step fuel monotonicity and sequence-append lemmas into a generic transition-system interface."
+}

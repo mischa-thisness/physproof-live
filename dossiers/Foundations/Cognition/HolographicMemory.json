@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Foundations.Cognition.HolographicMemory",
+  "fingerprints": {
+    "decl_sig_sha256": "165bc27db026f6a4079e316f225cceb3fac8d570ae95e46a8c147bd48c1d9e97",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "5a4a8acf9d1f03e34c738f9575c3096bdead55d80a94f331195483d43d2b1c79"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that circular convolution on ZMod n -> R is commutative and associative (hence.",
+    "formal_envelope": "Two unlinked pure-kernel developments: (1) finite circular convolution ring axioms and role-symmetry.",
+    "proof_engine": "Finite modular sum reindexing, commutativity/associativity calc chains, and orthonormal Pythagorean."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Cognition.circConv_no_roleSensitive_pair"
+    ],
+    "audit_notes": "Pure-kernel finite modular sum algebra and real inner-product space identities verified."
+  },
+  "literature": {
+    "bib_keys": [
+      "LairdLebiereRosenbloom2017",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LairdLebiereRosenbloom2017",
+        "ref": "AI Magazine 38(4), 13-26 (2017), Declarative Memory",
+        "role": "Anchors associative declarative memory activation and retrieval-latency fan effects in the Common."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.Cognition.HolographicMemory",
+        "role": "Formalizes ZMod n circular convolution role conflation and orthonormal cue-superposition fan retrieval."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces stochastic high-dimensional random-vector approximations and noisy convolution unbinding in holographic reduced.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Supplies ZMod ring structure and.",
+      "physlib_physlean": "No vector-symbolic or holographic associative.",
+      "coq_rocq": "Discrete convolution and inner-product spaces.",
+      "isabelle_afp": "Convolution and Euclidean space libraries.",
+      "other_lean": "Unique to PhysProof Foundations.Cognition declarative."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact circular convolution binding on ZMod n -> R.",
+      "where_idealization_breaks": [
+        "Finite-dimension d < f cannot admit f mutually orthogonal."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Commutative-associative circular convolution cannot distinguish (x * r) * y from (y * r).",
+    "paper_vs_kernel_trap": "Holographic memory papers bind random vectors in fixed dimension d where cues are only approximately.",
+    "key_equation_ascii": "(x (*) r) (*) y = (y (*) r) (*) x; cos(M, q_k) = 1 / sqrt(f) (uniform weights)",
+    "glossary_anchors": [
+      "mathlib4",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Exact orthonormality of cue vectors",
+      "formal_binder": "(hq : Orthonormal ℝ q)",
+      "what_breaks_if_dropped": "Without Orthonormal R q, non-zero off-diagonal inner products inner R (q.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.05,
+    "computation_weight": 0.5,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Cognition.circConv_no_roleSensitive_pair",
+    "informal_claim": "For every positive modulus n (NeZero n), no triple of vectors x.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "funext"
+    ],
+    "anti_goodhart_lesson": "Proving universal non-existence circConv_no_roleSensitive_pair demonstrates that role conflation is forced.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "circConv",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Formalize permutation-bound non-commutative circular convolution to break agent-patient symmetry."
+}

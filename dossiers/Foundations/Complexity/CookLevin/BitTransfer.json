@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Foundations.Complexity.CookLevin.BitTransfer",
+  "fingerprints": {
+    "decl_sig_sha256": "f978456820a6794485e44fa28f9b24c25358424520cb327fb6702e700a802c76",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes a destructive LIFO multi-stack TM2 bit-transfer loop across Boolean-equivalent alphabets as pure computation without physical.",
+    "formal_envelope": "Proves exact (xs.length + 1)-step TM2 traces (trace and fromTapes) that empty stack src.",
+    "proof_engine": "Structural induction on source lists using Function.update rewriting and case splits."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical Turing-machine subroutine with zero physical dynamics, zero sorrys, and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Minsky1961",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Minsky1961",
+        "ref": "Sec. 2",
+        "role": "Multi-stack push-pop transfer primitives in Turing and stack machines"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Mathlib4",
+        "ref": "Computability.TM2",
+        "role": "Multi-stack TM2 statement syntax and single-step operational semantics"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Makes stack non-aliasing (src != dst), Boolean alphabet equivalences (ea, eb), Option Bool register.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Targets Mathlib Turing.TM2.Stmt; reusable multi-stack.",
+      "physlib_physlean": "No Turing-machine or stack-transfer formalization.",
+      "coq_rocq": "Comparable multi-tape copy routines exist.",
+      "isabelle_afp": "Comparable tape-copying primitives appear in.",
+      "other_lean": "Core data-movement primitive reused by."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact operational trace over arbitrary finite stack lists and Boolean-equivalent tape alphabets.",
+      "where_idealization_breaks": [
+        "Hardware register transfers operate on fixed word widths with bounded SRAM."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Two distinct LIFO bit stacks share a one-bit scratch register: each cycle pops the top symbol.",
+    "paper_vs_kernel_trap": "Textbooks informally write move stack A to B, hiding that a single pop-push pass empties src, reverses.",
+    "key_equation_ascii": "src != dst ==> Trace (TM2.step code) (xs.length + 1) (tapesAt src dst base xs ys) (ta",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4",
+      "constructivity"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Distinct source and destination stack indices",
+      "formal_binder": "(hne : src ≠ dst)",
+      "what_breaks_if_dropped": "When src = dst, replace_source fails because tapesAt overwrites the aliased stack.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.75,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CookLevin.Machines.BitTransfer.trace",
+    "informal_claim": "Define the TM2 continuation statement exit that halts when target is none and jumps.",
+    "key_tactic_idioms": [
+      "simp",
+      "by_cases",
+      "rw",
+      "funext"
+    ],
+    "anti_goodhart_lesson": "Initializing non-participating tapes to empty lists hides clobber bugs; quantifying.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "exit",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Compose two consecutive bit transfers through a scratch stack to provide."
+}

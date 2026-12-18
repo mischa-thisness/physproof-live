@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.GUT.GUTEmbeddingKernelBoundary",
+  "fingerprints": {
+    "decl_sig_sha256": "4e74a2960aed423dc3ff499d9a16468ef6ea37254067856002beec457847f349",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs a cube-root-of-unity Standard Model element proving the unflipped Pati-Salam and SU(5) embeddings have.",
+    "formal_envelope": "Exhibits kernelMismatch in ker(inclSM_PS) minus ker(inclSM), ruling out any injective group completion.",
+    "proof_engine": "Evaluates 3x3 and 5x5 block-unitary matrices at primitive third roots."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.GUTEmbeddingKernelBoundary.kernel_not_contained"
+    ],
+    "audit_notes": "Pure-kernel group-theoretic obstruction proof (0 sorry, 0 custom axioms); algebraic boundary analysis."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysLean2024",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysLean2024",
+        "ref": "Standard Model gauge group formalization patterns",
+        "role": "SM product-group representation baseline"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "GeorgiGlashow and PatiSalam global group audit",
+        "role": "Internal epistemic audit of unflipped SM embeddings"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Tests exact global matrix-group kernels at discrete center elements rather than local.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses IsPrimitiveRoot and specialUnitaryGroup; GUT.",
+      "physlib_physlean": "Identifies global U(1)_Y orientation mismatch.",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact global compact Lie group homomorphisms of SU(3) x SU(2).",
+      "where_idealization_breaks": [
+        "Local Lie-algebra embeddings obscure discrete Z3/Z6 center kernel mismatches"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Global gauge quotients depend on exact hypercharge conventions: mismatched color-phase exponents kill a nontrivial.",
+    "paper_vs_kernel_trap": "Lie-algebraic GUT expositions often ignore discrete center quotients and hypercharge conventions, whereas group-level homomorphisms fail.",
+    "key_equation_ascii": "x = (w*I3, I2, w), w^3 = 1, w != 1 => inclSM_PS(x) = 1 != inclSM(x)",
+    "glossary_anchors": [
+      "blind-lean-audit",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Injectivity of downstream Pati-Salam homomorphism",
+      "formal_binder": "(hinj : Function.Injective fPS)",
+      "what_breaks_if_dropped": "Dropping injectivity hf on the downstream SU5 homomorphism f lets trivial.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.GUTEmbeddingKernelBoundary.trivial_square_control",
+      "witness_module": "PhysProof.Physics.GUT.GUTEmbeddingKernelBoundary"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.25,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.GUTEmbeddingKernelBoundary.kernel_not_contained",
+    "informal_claim": "The Standard Model element (omega*I3, I2, omega) with primitive cube root omega.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "exact",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Refutes silent existential or quotient-sloppy Baez-Huerta claims by exhibiting.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Classify all U(1) automorphism twists of inclSM_PS that restore Z6."
+}

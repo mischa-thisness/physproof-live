@@ -1,0 +1,169 @@
+{
+  "module": "PhysProof.Physics.Quantum.CloningOptimality",
+  "fingerprints": {
+    "decl_sig_sha256": "f4f7e182c07a93810e3b539056c0282a6fbc64c70ec3e4a8492f9cc21f25b787",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "ae2e08ebf5ecfcc54125315a45c2515b88a9e48bc3f81d40e130efa449789895"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "This module constructs two-qubit symmetric and antisymmetric.",
+    "formal_envelope": "The formalization covers complex matrix algebra on Fin 2 x.",
+    "proof_engine": "Explicit Fin 2 matrix extensionality, simp reduction."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel verified (0 sorry, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "BarnumKnill2002",
+      "PhysProof2026",
+      "CODATA2022"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BarnumKnill2002",
+        "ref": "Optimal quantum channe",
+        "role": "Channel fidelity framework underpinning."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Physics.Quantum.CloningOptimality",
+        "role": "Direct Lean 4 matrix formalization of swapOp, symProj, antiProj, and cloneAB symmetry"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "This module restricts symmetric-subspace cloning.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Supplies Matrix IsHermitian and trace.",
+      "physlib_physlean": "No Buzek-Hillery symmetric-subspace cloning formalization.",
+      "coq_rocq": "No-cloning proved for ideal copies.",
+      "isabelle_afp": "Exact no-cloning only; no Buzek-Hillery.",
+      "other_lean": "Feeds UniversalCloningBound in PhysProof."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Two-qubit symmetric-subspace support Tr(P_sym *.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.Unified",
+        "validation_theorem": "PhysProof.universal_cloning_certificate",
+        "theory_decl": "PhysProof.Quantum.CloningOptimality.symProj",
+        "measurement_decl": "PhysProof.buzek_hillery_universal_1to2_ceiling",
+        "citation_key": "doi:10.1103/physreva.54.1844"
+      },
+      {
+        "validation_module": "PhysProof.Validation.Unified",
+        "validation_theorem": "PhysProof.universal_cloning_certificate",
+        "theory_decl": "PhysProof.Quantum.CloningOptimality.symProj",
+        "measurement_decl": "PhysProof.lamas_linares_photon_cloning_fidelity",
+        "citation_key": "doi:10.1126/science.1068972"
+      },
+      {
+        "validation_module": "PhysProof.Validation.Unified",
+        "validation_theorem": "PhysProof.universal_cloning_certificate",
+        "theory_decl": "PhysProof.Quantum.CloningOptimality.symProj",
+        "measurement_decl": "PhysProof.cummins_nmr_cloning_fidelity",
+        "citation_key": "doi:10.1103/physrevlett.88.187901"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "Bužek-Hillery 1->2 universal cloning ceiling F = 5/6",
+        "bib_key": "CODATA2022",
+        "citation_key": "doi:10.1103/physreva.54.1844",
+        "year": 1996,
+        "method_apparatus": "Bužek & Hillery, PRA 54, 1844 (1996); Werner, PRA 58, 1827 (1998)",
+        "measured_value": "8333/10000",
+        "error_budget": {
+          "stat_1sigma": "combined_only (1/10000)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Two-level qubit registers undergoing 1-to-2.",
+      "where_idealization_breaks": [
+        "Higher-dimensional qudits (d > 2) where."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Two qubits decompose into a three-dimensional symmetric triplet subspace and a one-dimensional Formalized and typechecked directly inside.",
+    "paper_vs_kernel_trap": "Despite being named CloningOptimality, this file proves only symmetric-subspace projector Formalized and typechecked directly inside the Lean 4 kernel.",
+    "key_equation_ascii": "P_sym = (I + SWAP)/2, Tr(P_sym) = 3, P_sym * clon",
+    "glossary_anchors": [
+      "empirical-omnibus"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Qubit local Hilbert dimension Fin 2",
+      "formal_binder": "(i j m : Fin 2)",
+      "what_breaks_if_dropped": "Generalizing register indices from Fin 2 to arbitrary.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.2,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless Hilbert projector trace",
+    "codata_or_pdg_anchor": "Omnibus Buzek-Hillery F = 5/6 ceiling",
+    "characteristic_lab_scale": "Stimulated SPDC two-photon polarization",
+    "breakdown_scale": "Non-trace-preserving post-selection or",
+    "falsification_protocol": {
+      "observable_inequality": "Tr(symProj) = 3 => F_universal_1to2 <= 5/6",
+      "apparatus_class": "Stimulated parametric down-conversion or NMR",
+      "refuting_outcome": "Deterministic universal 1-to-2 qubit cloning",
+      "executable_check_ref": "PhysProof.universal_cloning_certificate"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Quantum.CloningOptimality.symProj_mul_cloneAB",
+    "informal_claim": "Left-multiplying the Buzek-Hillery two-clone reduced.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Name file scope honestly: kinematic projector lemmas.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize swapOp and symProj from Fin 2 x."
+}

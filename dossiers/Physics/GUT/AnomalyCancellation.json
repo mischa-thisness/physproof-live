@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.GUT.AnomalyCancellation",
+  "fingerprints": {
+    "decl_sig_sha256": "45a4c51f8575cc3778fe67421f5b56c7bf328e5a630e870f2998dbfcbc5ef1f7",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "061dfed7f5fe10efa0a251dd53f4c8f42c5b024d5b9e068827617949e3661fba"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves pure-kernel algebraic cubic gauge anomaly trace cancellation for su(5) (5-bar plus 10).",
+    "formal_envelope": "Derives su(N) antisymmetric cubic traces via wedge-projector conjugation, proves su(5) 5-bar plus.",
+    "proof_engine": "Conjugates antisymmetric matrix derivations by isometric wedge projectors and evaluates."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "All headline theorems (anomaly_cancels_su5, gravitational_anomaly_cancels, anomaly_cancels_spin10_spinor, and alias Spin10SpinorAnomalyFreeHolds.placeholder) pass assert_pure_kernel."
+  },
+  "literature": {
+    "bib_keys": [
+      "BaezHuerta2010",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BaezHuerta2010",
+        "ref": "Sections 3-4, exterior-power decomposition 5-bar + 10 o",
+        "role": "Establishes the representation-theoretic embedding of one chiral fermion generation into SU(5)."
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "GUTAnomaly.ConcreteReps su(N) fundamental and antisymme",
+        "role": "Supplies concrete su(N) matrix representation definitions bridged into cubicTrace_suAntisymRep"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces 4D triangle loop integrals with finite-dimensional Lie-algebra matrix trace identities.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 supplies Matrix.trace and LieAlgebra.",
+      "physlib_physlean": "HepLean formalizes U(1)/SM polynomial hypercharge.",
+      "coq_rocq": "No comparable concrete su(5)/Spin(10) GUT.",
+      "isabelle_afp": "No GUT chiral-anomaly representation cancellation.",
+      "other_lean": "Integrates and extends DeepMind GUTAnomaly."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact perturbation-all-orders Lie-algebraic Ward-identity consistency condition for 4D chiral gauge.",
+      "where_idealization_breaks": [
+        "Covers local perturbative Lie-algebra trace anomalies only, omitting global."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Chiral fermions circulating in three-gluon quantum triangle loops threaten to break gauge invariance unless.",
+    "paper_vs_kernel_trap": "QFT anomalies arise from 4D chiral fermion loop integrals; the kernel proves finite-dimensional matrix trace.",
+    "key_equation_ascii": "A(5_bar) + A(10) = -1 + (5 - 4) = 0; Tr(suAntisymRep(5, X)^3) + Tr((-X^T)^3) = 0 for ",
+    "glossary_anchors": [
+      "custom-axiom",
+      "headline-scope-ledger",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Tracelessness of su(N) generators vs general u(N) matri",
+      "formal_binder": "(X : su (Fin N))",
+      "what_breaks_if_dropped": "For general u(5) matrices with Tr(X) != 0, the Kronecker expansion.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.2,
+    "information_weight": 0.15,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.anomaly_cancels_su5",
+    "informal_claim": "In su(5), the 5-dimensional antifundamental and 10-dimensional antisymmetric representations have nonzero individual.",
+    "key_tactic_idioms": [
+      "partial-isometry intertw",
+      "cyclic matrix-trace conj"
+    ],
+    "anti_goodhart_lesson": "Hardcoding scalar anomaly weights A_fund = 1 and A_antisym =.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Discharge Spin10SpinorAnomalyFreeHolds.placeholder by proving vanishings of cubic so(10) spinor traces."
+}

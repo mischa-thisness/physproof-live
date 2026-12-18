@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Foundations.Metatheory.CommonModelCompiled",
+  "fingerprints": {
+    "decl_sig_sha256": "d34f1efa36fdeb4ff403df8a237e71e81c9e892a9906f75437789727c110be18",
+    "axiom_closure_sha256": "81657e02572e4cc2b5ba3b117b03dd405fea9e270a1dee0c62fd634d81ff744c",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Compiles twenty Common Model of Cognition claims into a finite 20-claim, 6-verdict enum register-sort.",
+    "formal_envelope": "Pure-kernel finite enum lookup table (classifyCMCClaim : CMCClaim -> CMCVerdict) over 20.",
+    "proof_engine": "Decidable list filtering, disjointness checks, and rfl or decide evaluation."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Metatheory.CommonModel.architectural_and_quantitative_are_disjoint"
+    ],
+    "audit_notes": "Pure-kernel 20-element inductive enum lookup table and decide list-filtering ledger with zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "LairdLebiereRosenbloom2017",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LairdLebiereRosenbloom2017",
+        "ref": "AI Magazine 38(4), A Standard Model of the Mind",
+        "role": "Consensus specification of working-memory global hub, 50ms cognitive cycle, and modular memory."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.Metatheory.CommonModelCompiled",
+        "role": "Twenty-claim register-sort auditing Foundations.Cognition proofs, corrections, and permanent gaps"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Encodes twenty prose claims from Laird, Lebiere, and Rosenbloom (2017) as nullary.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses core Lean 4 finite.",
+      "physlib_physlean": "No overlap in PhysLean.",
+      "coq_rocq": "No formalization of the Common.",
+      "isabelle_afp": "No cognitive-architecture consensus ledger in.",
+      "other_lean": "First Lean 4 claim-by-claim register-sort."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact decidable audit over the 20-constructor CMCClaim finite ledger.",
+      "where_idealization_breaks": [
+        "Ledger theorems verify tag tallies on classifyCMCClaim rather."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure E0 metatheoretic bookkeeping ledger with zero neural or cognitive dynamics: a finite 20-tag.",
+    "paper_vs_kernel_trap": "The named theorems cmc_claims_audit, architecture_survives_arithmetic_does_not, and architectural_and_quantitative_are_disjoint only evaluate decide on hardcoded classifyCMCClaim enum tags.",
+    "key_equation_ascii": "|allClaims| = 20; |provenInHouse(arch)| = 9; |correctedInHouse(quant)| = 4",
+    "glossary_anchors": [
+      "decide",
+      "assert-pure-kernel",
+      "epistemic-chronicle"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Restriction to architectural claim subset",
+      "formal_binder": "c ∈ architecturalClaims",
+      "what_breaks_if_dropped": "The binder c in architecturalClaims appears in architectural_and_quantitative_are_disjoint (forall c.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.5,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "cmc_claims_audit",
+    "informal_claim": "Filtering the 20-element allClaims enum list by the hardcoded classifyCMCClaim lookup table.",
+    "key_tactic_idioms": [
+      "decide",
+      "refine",
+      "norm_num"
+    ],
+    "anti_goodhart_lesson": "Counting enum tags via decide only audits a curated classification.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "CMCClaim",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Replace string gap pointers with typed ProofCertificate record fields binding."
+}

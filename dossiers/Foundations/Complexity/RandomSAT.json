@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.Complexity.RandomSAT",
+  "fingerprints": {
+    "decl_sig_sha256": "a80c239bcd03bb5c9b6d9fbdcf9a2a745f012f67349906318009fb71bc382e26",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "28206ce8551e3775235c2baad59a26c4a82939edfef633e982f6d35c0f789b29"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure combinatorial probability and real-analysis formalization without spin-glass physical dynamics proving the Franco-Paull first-moment upper bound.",
+    "formal_envelope": "Defines uniform ordered m-clause 3-SAT with replacement over n variables (Formula n m =.",
+    "proof_engine": "Finset cardinality counting, union bounds, and rational norm_num brackets."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical finite-combinatorics and real-limit first-moment formalization verified by assert_no_sorry and assert_pure_kernel with zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Cook1971",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Cook1971",
+        "ref": "Thm. 2",
+        "role": "3-CNF satisfiability formulation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Complexity.RandomSAT",
+        "role": "Exact 7/8 clause counting, Franco-Paull first-moment bound, and asymptotic vanishing theorem"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formalizes uniform ordered m-clause 3-SAT over the Cartesian cube Clause3 n = Literal n.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Builds Franco-Paull random 3-SAT first-moment.",
+      "physlib_physlean": "No random k-SAT or disordered.",
+      "coq_rocq": "No random 3-SAT first-moment threshold.",
+      "isabelle_afp": "Complements Isabelle probabilistic method entries.",
+      "other_lean": "Complements worst-case CookLevin SAT hardness."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite-n union-bound rational probability upper bounds and asymptotic vanishing above density.",
+      "where_idealization_breaks": [
+        "First-moment union bound 5.191 overshoots the true cavity-method satisfiability phase transition."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "For any fixed Boolean assignment sigma over n variables, exactly n^3 of the (2*n)^3 possible 3-clauses.",
+    "paper_vs_kernel_trap": "This module proves only the elementary Markov union-bound first-moment upper bound without replica-symmetry-breaking or second-moment lower bounds.",
+    "key_equation_ascii": "satProb(n, m) <= 2^n * (7/8)^m;  alpha > ln(2)/ln(8/7) (~5.191) -> lim_{n->inf} 2^n *",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "assert-pure-kernel",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Assignment-invariant 7/8 clause satisfaction under samp",
+      "formal_binder": "(σ : Fin n → Bool)",
+      "what_breaks_if_dropped": "If literal polarities were biased so satisfied_card depended on the assignment sigma .",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.55,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.RandomSAT.satProb_le",
+    "informal_claim": "For any positive number of Boolean variables n > 0 and clause count m.",
+    "key_tactic_idioms": [
+      "rw",
+      "norm_num",
+      "have",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Computing satProb over the exact finite Fintype of ((2*n)^3)^m formulas prevents smuggling.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize Achlioptas-Peres weighted second-moment lower bounds to establish a rigorous non-zero satisfiability."
+}

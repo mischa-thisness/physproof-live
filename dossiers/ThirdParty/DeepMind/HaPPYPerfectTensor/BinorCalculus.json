@@ -1,0 +1,127 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.HaPPYPerfectTensor.BinorCalculus",
+  "fingerprints": {
+    "decl_sig_sha256": "cf24c8fc5f6478bb7dad46c1d606df43c8bc07dfba163e8c5d40f2c05c980f18",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2022",
+      "commit": "f1da17ed750fed9c44eb42691a62e7c37c955608",
+      "source_path": "arXiv:2210.02483 (Mansuroglu & Sahlmann) (see PhysProof/ThirdParty/DeepMind/HaPPYPerfectTensor/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Formalizes multi-qubit wire-permutation matrices, symmetric-subspace projectors, wire-extension and singlet-contraction recurrences, inductive SU(2)-equivariant spin-coupling paths.",
+    "formal_envelope": "Covers complex matrices over d-qubit basis configurations Fin d -> Fin 2.",
+    "proof_engine": "Symmetric-group sum reindexing, Kronecker matrix algebra, and structural induction."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 DeepMind formal-papers module verified in Lean 4.36 with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "Pastawski2015",
+      "MansurogluSahlmann2023",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Pastawski2015",
+        "ref": "Section 2 & Section 3",
+        "role": "Introduces HaPPY holographic quantum error-correcting codes built from perfect tensors"
+      },
+      "direct_formalized_source": {
+        "bib_key": "MansurogluSahlmann2023",
+        "ref": "Appendix B",
+        "role": "Develops Penrose binor symmetrizers, spin-coupling paths, and theta-network evaluations"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces Appendix B's planar Penrose binor diagrams (which carry negative crossing signs.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Extends Mathlib Equiv.Perm and Matrix.",
+      "physlib_physlean": "PhysLean has Lorentz index notation.",
+      "coq_rocq": "No Rocq formalization of Penrose.",
+      "isabelle_afp": "Absent from Isabelle AFP",
+      "other_lean": "Upstreamed from Google DeepMind Formal."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite-dimensional complex matrix algebra and SU(2) tensor-power representation theory.",
+      "where_idealization_breaks": [
+        "Non-compact SL(2,C) Lorentzian spin foams where finite-dimensional unitary symmetrizers."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Sequentially coupling m + 1 spin-half qubits traces a branching SpinPath m d Formalized and typechecked.",
+    "paper_vs_kernel_trap": "Appendix B derives symmetrizer partial traces and theta-network orthogonality pictorially by isotopy of planar binor.",
+    "key_equation_ascii": "symProj(d) = (1 / d!) * sum_{sigma in S_d} wirePerm(sigma); [wirePerm(sigma), M^{otim",
+    "glossary_anchors": [
+      "holographic-entropy",
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Homogeneous site factor M across all d Kronecker tensor",
+      "formal_binder": "(Matrix.piKronecker fun _ : Fin d ↦ M)",
+      "what_breaks_if_dropped": "Replacing the homogeneous factor fun _ : Fin d => M.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.3,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "wirePerm_commute_piKronecker",
+    "informal_claim": "For every wire count d : Nat, wire permutation sigma : Equiv.Perm.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "have",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Forces explicit Fin-indexed function composition x comp sigma = y.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend Penrose binor symmetrizer recurrences to q-deformed Temperley-Lieb Jones-Wenzl projectors."
+}

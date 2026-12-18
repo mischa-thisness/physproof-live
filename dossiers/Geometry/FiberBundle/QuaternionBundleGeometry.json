@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.QuaternionBundleGeometry",
+  "fingerprints": {
+    "decl_sig_sha256": "ee02fae6b7f0a2899c2a5c9ab704a6200215f63a647e3cb49163b34942fb84ba",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves smooth principal-bundle geometry on the planar product R^2 x S^3, including gauge-frame diffeomorphisms and right-equivariant.",
+    "formal_envelope": "Establishes frameDiffeomorph, smooth right S^3 torsor action and division, frame-action commutativity, gauge pullback invariance.",
+    "proof_engine": "ContMDiff tangent-map chain rules, Diffeomorph constructors, and quaternion star-algebra identities."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel smooth principal-bundle geometry on trivial R^2 x S^3 verifying tangentMap connection pullbacks."
+  },
+  "literature": {
+    "bib_keys": [
+      "YangMills1954",
+      "KobayashiNomizu1963"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "YangMills1954",
+        "ref": "Eq. (4)-(5)",
+        "role": "Nonabelian SU(2) gauge transformation of potentials"
+      },
+      "direct_formalized_source": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Ch. II, Prop. 1.1 & 6.1",
+        "role": "Right Ad-equivariance and gauge section-change laws"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Realizes right S^3 principal actions, global product division, and gauge-frame diffeomorphisms concretely.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has LieGroup and Diffeomorph, without.",
+      "physlib_physlean": "Lie-algebraic gauge rules without manifold.",
+      "coq_rocq": "No smooth Diffeomorph proof of.",
+      "isabelle_afp": "No smooth S^3 principal-bundle tangentMap.",
+      "other_lean": "Upgrades topological PrincipalBundle operations to."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "C-infinity unitary quaternion frames and connections over R^2 x S^3; zero physical.",
+      "where_idealization_breaks": [
+        "Globally trivial planar base R^2 carries no topological instanton or Hopf."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Left multiplication by a smooth unitary frame performs a local SU(2) gauge transformation commuting with right.",
+    "paper_vs_kernel_trap": "Physicists verify gauged potentials algebraically, whereas Lean pushes bundle tangents through tangentMap and mfderiv on the product.",
+    "key_equation_ascii": "omega_{u.gauge P}(tangentMap(frameTotal u)(p)) = omega_P(p)",
+    "glossary_anchors": [
+      "mathlib4",
+      "isdefeq"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Colocated base fiber points",
+      "formal_binder": "(hx : p.1 = q.1)",
+      "what_breaks_if_dropped": "Right S^3 multiplication preserves planar base coordinates, so no group element can map.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.15,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.UnitaryBundleLift.QuaternionSphere.totalConnectionForm_frame",
+    "informal_claim": "Evaluating the u-gauged connection one-form on the frameTotal tangentMap pushforward of any bundle tangent.",
+    "key_tactic_idioms": [
+      "ext",
+      "rw",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Prove gauge covariance via genuine manifold tangentMap pullbacks rather than tautological algebraic.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Construct non-trivial Hopf principal bundles S^3 -> S^2 and S^7 -> S^4."
+}

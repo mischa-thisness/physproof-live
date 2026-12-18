@@ -1,0 +1,142 @@
+{
+  "module": "PhysProof.Analysis.ComplexAnalysis.Hadamard.Products",
+  "fingerprints": {
+    "decl_sig_sha256": "6454bb6e40f156135bc5de89dabb8c6025837adbe59eff28249ee8d08d72765a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/patches/PrimeNumberTheoremAnd-lean4341.patch (SiegelZeros/Products.lean) via https://github.com/openai/math",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure complex-analysis module (no physical dynamics) formalizing genus-m elementary Weierstrass factors, truncated logarithmic Taylor polynomials, geometric tail bounds.",
+    "formal_envelope": "Establishes power-series decomposition of -log(1 - z) on the open unit disk, quadratic-style 2 * ||z||^(m.",
+    "proof_engine": "Combines Finset geometric-series derivatives, complex logarithm tsum identities, triangle-inequality tail estimates, and real-part lower."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 pure mathematical complex-analysis module with zero sorrys, zero custom axioms, and no physical dynamics."
+  },
+  "literature": {
+    "bib_keys": [
+      "Conway1990",
+      "PrimeNumberTheoremAnd",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Conway1990",
+        "ref": "Ch. VII.5 & XI.2, Elementary Factors E_m(z)",
+        "role": "Classical Taylor remainder bound ||logTail|| <= 2 ||z||^(m + 1) for ||z||."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PrimeNumberTheoremAnd",
+        "ref": "Elementary Weierstrass factor estimates for Hadamard fa",
+        "role": "Provides the Lean 4 decomposition into partialLogSum and logTail feeding canonical product."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Separates global complex differentiability of weierstrassFactor on all of C from unit-disk logarithmic branch identities.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Uses Mathlib's Complex.log, Finset.range sums, HasDerivAt, and tsum APIs to build weierstrassFactor.",
+      "physlib_physlean": "No overlap; pure complex power-series and elementary-factor analysis.",
+      "coq_rocq": "Coq complex libraries lack prepackaged genus-m Weierstrass elementary factor lower-norm inequalities.",
+      "isabelle_afp": "Isabelle HOL-Complex_Analysis includes Weierstrass elementary factors for open-set factorization theorems.",
+      "other_lean": "Aligned with the PrimeNumberTheoremAnd Apache-2.0 complex analysis Hadamard factorization suite."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure complex-analytic estimates valid on C for Weierstrass factors and on ||z|| < 1.",
+      "where_idealization_breaks": [
+        "Power-series representation of -log(1 - z) breaks down outside the open unit disk."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "An infinite product over slowly growing roots diverges unless each linear factor 1 - z/z_n is damped.",
+    "paper_vs_kernel_trap": "Paper proofs freely manipulate log E_m(z) across branch cuts on C; the Lean 4 formalization restricts -log(1 - z).",
+    "key_equation_ascii": "-log(1 - z) = partialLogSum m z + logTail m z, with ||logTail m z|| <= 2 * ||z||^(m +",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4",
+      "e-tiers"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Open unit-disk radius bound",
+      "formal_binder": "(hz : ‖z‖ < 1)",
+      "what_breaks_if_dropped": "For ||z|| >= 1 the power series sum z^(n + 1) / (n + 1).",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.5,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "number-theory-zeta",
+    "cross_pillar_bridges": [
+      {
+        "target_module": "PhysProof.Analysis.ComplexAnalysis.Hadamard.DivisorProducts",
+        "mechanism": "Provides elementary factor differentiability and lower norm bounds for DivisorProducts."
+      }
+    ]
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.ComplexAnalysis.HadamardSupport.Complex.log_norm_weierstrassFactor_ge_neg_two_pow",
+    "informal_claim": "On the closed disk ||z|| <= 1/2, the logarithm of the norm of the genus-m elementary.",
+    "key_tactic_idioms": [
+      "rw with Finset.sum_range",
+      "geometric tail norm boun",
+      "HasDerivAt polynomial su"
+    ],
+    "anti_goodhart_lesson": "Complex logarithm identities fail globally due to branch cuts; confining -log(1 - z) =.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "pow_div_one_sub_le_two_mul",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Add uniform upper growth bounds on log ||weierstrassFactor m (z / a)|| in exponent-p."
+}

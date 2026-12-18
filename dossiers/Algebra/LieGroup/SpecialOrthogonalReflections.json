@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.SpecialOrthogonalReflections",
+  "fingerprints": {
+    "decl_sig_sha256": "6fe1cc17c5174fc3b79b3e413bd53b33b93620831bdc2a5d4087787a8f31d8fc",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure mathematical matrix-group module bridging Euclidean linear isometries with concrete special orthogonal.",
+    "formal_envelope": "Constructs injective homomorphisms matrixHom and isometryHom on Fin n matrices.",
+    "proof_engine": "Equivariant determinant transport between Fin n matrices."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.SpecialOrthogonalReflections.reflectionMatrix_not_specialOrthogonal"
+    ],
+    "audit_notes": "Pure-kernel linear-algebra transport of Mathlib Cartan-Dieudonne reflection generation to SpecialOrthogonalGroup."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. III, Sec. 9",
+        "role": "Euclidean hyperplane reflections and orthogonal reflection groups"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Mathlib4",
+        "ref": "LinearAlgebra.Matrix & LinearIsometryEquiv.reflections_",
+        "role": "Cartan-Dieudonne reflection generation transported to concrete orthogonal matrices"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Transports Mathlib reflections_generate_dim across matrixHom while filtering out zero vectors.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Transports Mathlib4 abstract LinearIsometryEquiv reflection.",
+      "physlib_physlean": "Provides concrete reflection-pair generation underpinning.",
+      "coq_rocq": "MathComp has Householder reflections for.",
+      "isabelle_afp": "AFP lacks concrete matrix-to-isometry Cartan-Dieudonne.",
+      "other_lean": "Explicit multiplicative homomorphism bridge between."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact pure-mathematics Cartan-Dieudonne factorization for finite-dimensional real special.",
+      "where_idealization_breaks": [
+        "Infinite-dimensional Hilbert-space unitary/orthogonal operators cannot factor."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In finite-dimensional Euclidean geometry, every orientation-preserving orthogonal matrix decomposes into an even Formalized Formalized.",
+    "paper_vs_kernel_trap": "Textbooks identify orthogonal matrices with Euclidean isometries, whereas Lean bridges Matrix and LinearIsometryEquiv Formalized.",
+    "key_equation_ascii": "det(matrixHom e) = det(e); A in SO(n) -> exists vs, Even vs.length and A = prod_v ref",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4",
+      "isdefeq"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unit determinant orientation preservation",
+      "formal_binder": "(hdet : LinearMap.det e.toLinearMap = 1)",
+      "what_breaks_if_dropped": "Dropping the unit-determinant condition admits improper orthogonal matrices.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.SpecialOrthogonalReflections.reflectionMatrix_not_specialOrthogonal",
+      "witness_module": "PhysProof.Algebra.LieGroup.SpecialOrthogonalReflections"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.3,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "exists_even_reflection_factorization",
+    "informal_claim": "Every matrix in SpecialOrthogonalGroup n factors as a product.",
+    "key_tactic_idioms": [
+      "Matrix.toEuclideanLin tr",
+      "parity tracking of det ="
+    ],
+    "anti_goodhart_lesson": "Bridging concrete Fin n matrices to Mathlib EuclideanSpace.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Bound the minimal even reflection length in exists_even_reflection_factorization."
+}

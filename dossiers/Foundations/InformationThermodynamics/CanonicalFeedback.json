@@ -1,0 +1,193 @@
+{
+  "module": "PhysProof.Foundations.InformationThermodynamics.CanonicalFeedback",
+  "fingerprints": {
+    "decl_sig_sha256": "e2acb869d33fc34dcf17545e7a7d61d0711069c2a21f8fc0dc55cc71c95e5fcc",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "bdfe1ffdaa3b44823bf50c3b4501efa5230a7b35f237484975fd89bd6c247f2d"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves the finite single-shot Sagawa-Ueda feedback.",
+    "formal_envelope": "Finite nonempty state space X, finite outcome.",
+    "proof_engine": "Exact KL reference-joint identity and Gibbs."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.CanonicalFeedback.constant_reset_not_bijective",
+      "PhysProof.CanonicalFeedback.illegal_reset_counterexample"
+    ],
+    "audit_notes": "CC0-1.0 AssertPureKernel finite discrete."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReebWolf2014",
+      "PhysProof2026",
+      "Hong2016"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReebWolf2014",
+        "ref": "Sec. 2",
+        "role": "Finite-dimensional Gibbs states and KL."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "InformationThermodynamics.CanonicalFeedback",
+        "role": "Discrete canonical feedback work-information bound and non-bijective reset counterexample"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces continuous Hamiltonian phase-space.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "InformationTheory.KullbackLeibler",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Extracted cyclic feedback work ratio.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.LandauerLadderTest",
+        "validation_theorem": "PhysProof.landauer_hong2016_swap_witness_mem_interval",
+        "theory_decl": "PhysProof.CanonicalFeedback.gibbs",
+        "measurement_decl": "PhysProof.landauer_hong2016_nanomagnet",
+        "citation_key": "doi:10.1126/sciadv.1501492"
+      },
+      {
+        "validation_module": "PhysProof.Validation.InformationEngineTest",
+        "validation_theorem": "PhysProof.canonical_binary_extraction_in_information_engine_band",
+        "theory_decl": "PhysProof.CanonicalFeedback.joint",
+        "measurement_decl": "PhysProof.szilard_theoretical_ceiling",
+        "citation_key": "doi:10.1007/bf01341281"
+      },
+      {
+        "validation_module": "PhysProof.Validation.LandauerLadderTest",
+        "validation_theorem": "PhysProof.landauer_gaudenzi2018_swap_witness_mem_interval",
+        "theory_decl": "PhysProof.CanonicalFeedback.gibbs",
+        "measurement_decl": "PhysProof.landauer_gaudenzi2018_fe8",
+        "citation_key": "doi:10.1038/s41567-018-0070-7"
+      },
+      {
+        "validation_module": "PhysProof.Validation.InformationEngineTest",
+        "validation_theorem": "PhysProof.info_w32_dissipated_excess_matches_derived",
+        "theory_decl": "PhysProof.CanonicalFeedback.revealChannel",
+        "measurement_decl": "PhysProof.toyabe_info_engine_work_ratio",
+        "citation_key": "doi:10.1038/nphys1821"
+      },
+      {
+        "validation_module": "PhysProof.Validation.InformationEngineTest",
+        "validation_theorem": "PhysProof.info_w32_dissipated_excess_matches_derived",
+        "theory_decl": "PhysProof.CanonicalFeedback.revealChannel",
+        "measurement_decl": "PhysProof.koski_set_demon_work_ratio",
+        "citation_key": "doi:10.1103/physrevlett.113.030601"
+      },
+      {
+        "validation_module": "PhysProof.Validation.LandauerLadderTest",
+        "validation_theorem": "PhysProof.landauer_jun2014_lower_edge_cleared_by_reeb_wolf",
+        "theory_decl": "PhysProof.CanonicalFeedback.gibbs",
+        "measurement_decl": "PhysProof.landauer_jun2014_asymptotic",
+        "citation_key": "doi:10.1103/physrevlett.113.190601"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "Landauer erasure heat, nanomagnetic memory bits at 300 K (Hong 2016)",
+        "bib_key": "Hong2016",
+        "citation_key": "doi:10.1126/sciadv.1501492",
+        "year": 2016,
+        "method_apparatus": "Hong, Lambson, Dhuey, Bokor, Science Advances 2, e1501492 (2016)",
+        "measured_value": "209/100",
+        "error_budget": {
+          "stat_1sigma": "combined_only (1/2)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Initial canonical Gibbs equilibrium at beta.",
+      "where_idealization_breaks": [
+        "Non-bijective dissipative phase-space."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models discrete Maxwell-demon feedback on a finite canonical ensemble: noisy Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Omitting microstate bijectivity permits many-to-one phase-space compression Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "Delta F - <W> <= I(M; X) / beta  (for be",
+    "glossary_anchors": [
+      "landauer-principle"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Bijective microstate evolution",
+      "formal_binder": "(f : M → X ≃ X)",
+      "what_breaks_if_dropped": "Without bijectivity of f m : X equiv X.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.CanonicalFeedback.illegal_reset_counterexample",
+      "witness_module": "PhysProof.Foundations.InformationThermodynamics.CanonicalFeedback"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.1,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "J for work W and free energy F; J^-1",
+    "codata_or_pdg_anchor": "CODATA 2022 exact k_B =",
+    "characteristic_lab_scale": "W_ext ~ 0.28 k_B T (~1.16e-21 J",
+    "breakdown_scale": "Control step faster than bath",
+    "falsification_protocol": {
+      "observable_inequality": "Delta F - <W> <= (k_B * T) * I(M; X)",
+      "apparatus_class": "Single-electron-transistor (SET)",
+      "refuting_outcome": "Cyclic ensemble-averaged work",
+      "executable_check_ref": "PhysProof.landauer_hong2016_swap_witness_mem_interval"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CanonicalFeedback.feedback_work_bound",
+    "informal_claim": "For 0 < beta on a finite nonempty microstate.",
+    "key_tactic_idioms": [
+      "have",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Verify Liouville bijectivity via Equiv.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend CanonicalFeedback from single-shot."
+}

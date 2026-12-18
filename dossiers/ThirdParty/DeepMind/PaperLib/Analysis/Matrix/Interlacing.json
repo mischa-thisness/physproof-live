@@ -1,0 +1,128 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.Matrix.Interlacing",
+  "fingerprints": {
+    "decl_sig_sha256": "76cf671edeed6e4bf5a54c86fa9dd9a54876f0a9263a7e68be86177bffe547ff",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Proves Cauchy eigenvalue interlacing for finite RCLike Hermitian matrices alongside real Rayleigh-quotient Courant-Fischer variational.",
+    "formal_envelope": "Covers finite RCLike Hermitian matrices for isometric and submatrix interlacing, while restricting.",
+    "proof_engine": "Orders eigenvalues ascendingly and intersects Grassmannian trial subspaces to bound."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "Matrix.exists_interlaces_and_not_tightlyInterlaces_fin_two",
+      "Matrix.exists_tightlyInterlaces_fin_two"
+    ],
+    "audit_notes": "Pure-kernel Apache-2.0 DeepMind PaperLib module with zero sorrys and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bhatia1997",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bhatia1997",
+        "ref": "Ch. III, Thm. III.1.2 & Cor. III.1.5",
+        "role": "Courant-Fischer variational theorem and Cauchy compression interlacing"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Analysis.Matrix.Interlacing",
+        "role": "Direct Apache-2.0 Lean 4 formalization of Courant-Fischer bounds and Cauchy interlacing"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires Fintype and DecidableEq indices, proves isometric Cauchy interlacing over RCLike.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Supplies Courant-Fischer min-max theorems and.",
+      "physlib_physlean": "No Courant-Fischer variational characterizations or.",
+      "coq_rocq": "Partial Courant-Fischer results exist in.",
+      "isabelle_afp": "Real symmetric Cauchy interlacing appears.",
+      "other_lean": "Underpins PaperLib Matrix.HermitianInverse Weyl perturbation."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact variational Courant-Fischer and Cauchy interlacing algebra for finite-dimensional Hermitian.",
+      "where_idealization_breaks": [
+        "Non-isometric oblique projections distort Rayleigh denominators and break additive."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Isometrically compressing an n-dimensional Hermitian matrix onto an m-dimensional subspace sandwiches each compressed ascending.",
+    "paper_vs_kernel_trap": "Textbooks invoke unit-sphere compactness informally, whereas Lean uses conditionally complete sInf and sSup requiring explicit.",
+    "key_equation_ascii": "U^H * U = 1 -> lambda_i(A) <= lambda_i(U^H A U) <= lambda_{i + n - m}(A)",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Isometric compression condition",
+      "formal_binder": "(hU : Uᴴ * U = 1)",
+      "what_breaks_if_dropped": "Without the isometric hypothesis, rectangular compression loses injectivity and inner-product preservation.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.4,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "Matrix.IsHermitian.eigenvaluesInc_eq_minMaxFunctional",
+    "informal_claim": "For a finite real Hermitian matrix, ascending eigenvalue i equals the min-max.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Proves exact equality with the Grassmannian subspace min-max functional rather.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize Courant-Fischer min-max bounds to semibounded self-adjoint Hilbert-space operators below."
+}

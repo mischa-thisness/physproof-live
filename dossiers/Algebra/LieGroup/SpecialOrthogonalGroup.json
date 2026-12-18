@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.SpecialOrthogonalGroup",
+  "fingerprints": {
+    "decl_sig_sha256": "ea8a64bb04632c5abfd2fccc1dced50c8df8fccfb6432464f66f29b379a7947b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure-kernel Lie-group module without physical dynamics formalizing SO(n) compactness, so(n) dimension, and the SU(2).",
+    "formal_envelope": "Proves SpecialOrthogonalGroup compactness, liealgebra_dim', and SU2_double_covers_SO3, alongside closed-form arithmetic constant definitions.",
+    "proof_engine": "Frobenius trace inner-product preservation on Pauli generators, determinant positivity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero custom axioms and zero sorrys; SU(2) to SO(3) covering theorems."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hall2015",
+      "BaezHuerta2010",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hall2015",
+        "ref": "Sec. 1.2.2 & Sec. 1.5",
+        "role": "Matrix group SO(n), Lie algebra so(n), and su(2) adjoint representation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 1, Prop. 1.19",
+        "role": "Surjective 2-to-1 adjoint homomorphism SU(2) -> SO(3) with kernel {I, -I}"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves adjointMatrix_det via SU(2) connectedness into {1, -1}, while proving SU2_to_SO3_surjective.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Constructs concrete SpecialOrthogonalGroup n, so(n).",
+      "physlib_physlean": "Complements PhysLean SL(2,C) Lorentz double.",
+      "coq_rocq": "MathComp has 3D rotation quaternions.",
+      "isabelle_afp": "AFP quaternion rotations do not.",
+      "other_lean": "Pure algebraic determinant and quaternion."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact pure-mathematics Lie-group covering theorem for compact real SO(n).",
+      "where_idealization_breaks": [
+        "Lorentzian spinor cover SL(2,C) -> SO+(1,3) is non-compact."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Kinematic motivation only: the two-element kernel from SU(2) to SO(3) captures why 2*pi SU(2).",
+    "paper_vs_kernel_trap": "Naive quaternion inversion divides by zero when trace(R) equals -1, requiring symmetry proofs and three.",
+    "key_equation_ascii": "Ad_U(X) = U X U^H; sum_i c_i(X) c_i(Y) = -2 tr(XY); ker(SU2_to_SO3) = {I, -I}",
+    "glossary_anchors": [
+      "mathlib4",
+      "linarith",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Traceless skew-Hermitian restriction to su(2)",
+      "formal_binder": "(hXskew : Matrix.conjTranspose X = -X) (hXtr : X.trace ",
+      "what_breaks_if_dropped": "Without skew-Hermiticity and zero trace, three-coordinate su2Coords fails to reconstruct 2x2.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.2,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "SU2_double_covers_SO3",
+    "informal_claim": "There exists a surjective group homomorphism from SU(2) onto SO(3) whose kernel.",
+    "key_tactic_idioms": [
+      "Frobenius trace inner-pr",
+      "linarith and algebraic d"
+    ],
+    "anti_goodhart_lesson": "Proving det(adjointMatrix U) = 1, surjectivity, and exact +/-I kernel.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Lift continuous paths in SO(3) uniquely to SU(2) to formalize."
+}

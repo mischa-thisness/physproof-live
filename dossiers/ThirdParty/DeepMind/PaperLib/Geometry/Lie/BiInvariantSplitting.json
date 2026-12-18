@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lie.BiInvariantSplitting",
+  "fingerprints": {
+    "decl_sig_sha256": "b2b33392720d1ae8b1026ffa4382de3f1a6147c0abde94db56a755a413ad4e1e",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure Lie-Riemannian geometry module proving concrete so(3) metric rigidity, Bonnet-Myers compactness.",
+    "formal_envelope": "Establishes an operator criterion for invariant-form uniqueness, Milnor3(1,1,1) metric uniqueness.",
+    "proof_engine": "Combines real self-adjoint spectral operators, Bonnet-Myers positive-Ricci compactness."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Vendored Apache-2.0 DeepMind PaperLib module built on Mathlib and TauCeti."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Vol. I, Ch. IV-VI",
+        "role": "Bi-invariant Lie metrics, central splittings, and compactness"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Geometry.Lie.BiInvariantSplitting",
+        "role": "Lean 4 Milnor splitting, Bonnet-Myers compactness, and so(3) Schur rigidity"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Reduces real invariant-form uniqueness to scalar adjoint-equivariant operators via unit-sphere.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Combines Lie invariance, real Schur.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "Lacks Bonnet-Myers compactness and Milnor.",
+      "isabelle_afp": "Lacks real Lie-group central Z-lattice.",
+      "other_lean": "Vendored DeepMind PaperLib and TauCeti."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for finite-dimensional connected real Lie groups.",
+      "where_idealization_breaks": [
+        "Product groups with multiple simple or U(1)."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Cyclic 3D rotation brackets lock every adjoint-invariant positive-definite inner product on so(3) Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Textbooks invoke complexified Schur lemmas casually, whereas Lean uses compact unit-sphere operator shifts Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "B symm, PosDef, ad-invariant on so(3) => exists c > 0, B = c * <., .>_Euclid",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Adjoint equivariance on so(3)",
+      "formal_binder": "(hT : IsAdEquivariant T)",
+      "what_breaks_if_dropped": "Without IsAdEquivariant, linear maps on Milnor3(1,1,1) need not be.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "LieAlgebra.Milnor3.exists_not_isAdEquivariant_so3",
+      "witness_module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lie.BiInvariantSplitting"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.25,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "LieAlgebra.Milnor3.forall_exists_pos_smul_eq_so3",
+    "informal_claim": "Every symmetric, positive-definite, Lie-invariant real bilinear form on Milnor3(1,1,1) equals.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Instantiates abstract Schur rigidity on concrete 3D Milnor3(1,1,1).",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Complete Milnor's classification decomposing every connected bi-invariant Lie."
+}

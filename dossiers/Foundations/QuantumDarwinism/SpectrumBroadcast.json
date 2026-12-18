@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcast",
+  "fingerprints": {
+    "decl_sig_sha256": "6fe80093d7af820bbe650d168ef87a4360d524c9ec59cb1df59373c8852ffadf",
+    "axiom_closure_sha256": "8bdd7e36b64c573d5fa7ed56d6dbf506fd22252368d9b32eb547ca4d39267750",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines finite-dimensional SpectrumBroadcastStructure, outcome probabilities, placeholder entropy-capped discord and StrongQuantumDarwinism records, plus.",
+    "formal_envelope": "Proves outcome probability and placeholder discord nonnegativity, projects orthogonality.",
+    "proof_engine": "Direct inner-product positivity and structural projections via exact."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Not pure-kernel: postulates custom axiom strong_qd_implies_approx_sbs on unparameterized opaque StrongQDImpliesApproxSBS."
+  },
+  "literature": {
+    "bib_keys": [
+      "Zurek2009",
+      "HorodeckiKorbiczHorodecki2015",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Zurek2009",
+        "ref": "Nat. Phys. 5, 181-188 (2009)",
+        "role": "Foundational redundant environment-record framework of Quantum Darwinism."
+      },
+      "direct_formalized_source": {
+        "bib_key": "HorodeckiKorbiczHorodecki2015",
+        "ref": "Phys. Rev. A 91, 032122 (2015), Sec. II-III",
+        "role": "Defines Spectrum Broadcast Structure and Born-rule pointer objectivity."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts spaces to FiniteDimensional complex inner-product spaces, stubs classicalCorrelation.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses FiniteDimensional inner-product spaces; no.",
+      "physlib_physlean": "No quantum Darwinism formalization.",
+      "coq_rocq": "No SBS or quantum Darwinism.",
+      "isabelle_afp": "No quantum objectivity or SBS.",
+      "other_lean": "Legacy DensityOperator interface complemented by."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Static finite-dimensional system-environment density operators with projective pointer.",
+      "where_idealization_breaks": [
+        "Infinite-dimensional continuous-variable bosonic baths requiring trace-class operator."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A central quantum system becomes objectively classical when multiple environment fragments store Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Le and Olaya-Castro derive approximate SBS from low discord, whereas this module stubs Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "rho_{S F} = sum_i p_i |i><i| (x) prod_{k in F} rho^{(k)}_i,  rho^{(k)}_i rho^{(k)}_j ",
+    "glossary_anchors": [
+      "quantum-darwinism",
+      "custom-axiom"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finite-dimensional Hilbert space instances on system an",
+      "formal_binder": "[FiniteDimensional ℂ H_S] [∀ k, FiniteDimensional ℂ (H_",
+      "what_breaks_if_dropped": "Dropping FiniteDimensional breaks DensityOperator instances, linear-map trace orthogonality.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.1,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "SpectrumBroadcastStructure",
+    "informal_claim": "Packages orthonormal system pointer states, positive normalized probability weights.",
+    "key_tactic_idioms": [
+      "exact",
+      "apply",
+      "intro",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "An opaque Prop paired with a custom axiom.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "SpectrumBroadcastStructure",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Replace opaque StrongQDImpliesApproxSBS and axiom strong_qd_implies_approx_sbs."
+}

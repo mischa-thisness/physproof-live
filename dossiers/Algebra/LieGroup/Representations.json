@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.Representations",
+  "fingerprints": {
+    "decl_sig_sha256": "e31c85c3e7a9dc9539d0a2f0c1ae2ee2778f4c276deed08d37801e22eb4cfcd9",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves algebraic Schur lemmas, Haar character orthogonality, and SU(n) fundamental irreducibility, alongside.",
+    "formal_envelope": "Proves Schur lemmas, SU(n) fundamental irreducibility, and character orthogonality.",
+    "proof_engine": "Uses linear-algebraic invariant subspaces, complex endomorphism eigenspaces, matrix."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero sorry across sixteen assert_no_sorry checks, but LieGroupRepIsSmooth is universally."
+  },
+  "literature": {
+    "bib_keys": [
+      "YangMills1954",
+      "Hall2015"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "YangMills1954",
+        "ref": "Sec. 2, isotopic gauge transformations on fundamental a",
+        "role": "Originates non-Abelian fundamental matter and adjoint gauge-boson transformation laws."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 4, Schur's lemma, characters, and fundamental/adjoi",
+        "role": "Direct textbook blueprint for irreducible intertwiners, characters, and SU(n) representations."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves character orthogonality assuming explicit continuity and unitarity hypotheses because.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Complements Mathlib4 Representation theory with.",
+      "physlib_physlean": "Parallels PhysLean gauge-matter representation definitions.",
+      "coq_rocq": "MathComp formalizes finite-group Schur's lemma.",
+      "isabelle_afp": "Isabelle covers general module simplicity.",
+      "other_lean": "Bridges abstract linear representations with."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite-dimensional algebraic complex representations of topological and special.",
+      "where_idealization_breaks": [
+        "Infinite-dimensional unitary representations on Hilbert spaces where."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models SU(3) quark color vectors genuinely via fundamentalRepSU, whereas gluonRep currently inherits Formalized Formalized and typechecked.",
+    "paper_vs_kernel_trap": "Three declarations are weaker than textbooks: LieGroupRepIsSmooth holds universally, adjointRep maps group elements Formalized.",
+    "key_equation_ascii": "IsIrreducible(rho) /\\ (forall g, f o rho(g) = rho(g) o f) => exists c : C, f = c * id",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "gate0-anti-goodhart",
+      "mathlib-linter"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Irreducibility of the representation",
+      "formal_binder": "(hρ : ρ.IsIrreducible)",
+      "what_breaks_if_dropped": "Dropping irreducibility on a direct-sum representation permits non-scalar coordinate.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.35,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.LieGroupRep.schurs_lemma_endo",
+    "informal_claim": "Every equivariant complex linear endomorphism of a finite-dimensional irreducible complex.",
+    "key_tactic_idioms": [
+      "simp",
+      "have",
+      "rw",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Flag trivial placeholder predicates like LieGroupRepIsSmooth.placeholder explicitly so.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Replace LieGroupRepIsSmooth.placeholder with genuine ChartedSpace manifold differentiability."
+}

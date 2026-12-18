@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.QuantumInfo.TraceDistance",
+  "fingerprints": {
+    "decl_sig_sha256": "5b951c34e73d3846caf80422f8224fb5cdc25f0cdb6b834f818c094c5f020e10",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes the Schatten-1 matrix trace norm and normalized quantum state trace distance with faithfulness.",
+    "formal_envelope": "Complex square matrices and MState density operators over finite Fintype DecidableEq types.",
+    "proof_engine": "Hermitian spectral eigenvalue decomposition, absolute-value eigenvalue sums, and unit-trace triangle."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 formalization (0 sorry, 0 custom axioms); proves semimetric axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "BarnumKnill2002",
+      "NielsenChuang2010"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BarnumKnill2002",
+        "ref": "Sec. II",
+        "role": "State distinguishability norms and operational quantum error metrics."
+      },
+      "direct_formalized_source": {
+        "bib_key": "NielsenChuang2010",
+        "ref": "Ch. 9.2.1",
+        "role": "Trace norm, Hermitian eigenvalue characterization, faithfulness, and unit upper bound on trace."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Defines Matrix.traceNorm over finite Fintype matrices via continuous functional calculus, specializing eigenvalue.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 lacks Schatten-1 Matrix.traceNorm and.",
+      "physlib_physlean": "Absent from PhysLean.",
+      "coq_rocq": "CoqQ defines Lowner order and.",
+      "isabelle_afp": "Not bundled as a dedicated.",
+      "other_lean": "Clean finite-dimensional Schatten-1 trace norm."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Single-copy state distinguishability between finite-dimensional density operators without auxiliary entanglement.",
+      "where_idealization_breaks": [
+        "Channel distinguishability with entangled ancillas where trace distance underestimates."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Trace distance quantifies single-shot distinguishability between two finite-dimensional quantum states, vanishing only for identical.",
+    "paper_vs_kernel_trap": "Textbooks equate trace norm with eigenvalue magnitudes and use triangle inequality, whereas Lean requires IsHermitian.",
+    "key_equation_ascii": "T(rho, sigma) = (1/2) ||rho - sigma||_1 = (1/2) sum_i |lambda_i(rho - sigma)| in [0, ",
+    "glossary_anchors": [
+      "diamond-sdp",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Hermiticity for eigenvalue-magnitude formula of trace n",
+      "formal_binder": "(hA : A.IsHermitian)",
+      "what_breaks_if_dropped": "Without IsHermitian, nonzero nilpotent matrices have only zero eigenvalues while possessing.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.25,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "traceDistance_le_one",
+    "informal_claim": "Normalized trace distance on finite-dimensional quantum states is nonnegative, symmetric, zero exclusively.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Equating traceNorm with sum of eigenvalue magnitudes without IsHermitian fails.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove the Schatten-1 triangle inequality, Helstrom POVM variational identity."
+}

@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Foundations.Complexity.CookLevin.MarkerEnvelope",
+  "fingerprints": {
+    "decl_sig_sha256": "b5a8663ee4de8aceb443514a08a06675d3ec1e6f7d49ff3d6214f26a9d4badec",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines a right-readable bit-stuffed certificate envelope that recovers the exact input-witness boundary from an unframed binary.",
+    "formal_envelope": "Defines escape (mapping each bit b to [false, b]), pack (question ++ [true, true].",
+    "proof_engine": "Right-to-left structural induction on reversed bitlists combined with linear length arithmetic."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical binary-coding formalization with zero physical dynamics, zero custom axioms, and zero sorry."
+  },
+  "literature": {
+    "bib_keys": [
+      "Cook1971",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Cook1971",
+        "ref": "Sec. 1",
+        "role": "Separating input and nondeterministic witness strings on binary Turing tapes"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CookLevin.MarkerEnvelope",
+        "role": "Right-readable 0b/11 bit-stuffed suffix envelope and recovered_question injectivity proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Recovers the exact input-witness split from raw unframed binary concatenation x ++ w.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib Polynomial Nat; right-readable.",
+      "physlib_physlean": "No binary bit-stuffing or suffix-framing.",
+      "coq_rocq": "Coq Undecidability frames pairs upfront.",
+      "isabelle_afp": "AFP Cook_Levin separates input and.",
+      "other_lean": "Data-level specification realized operationally by."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact combinatorial unique-splitting theorems over all finite Boolean strings and natural-coefficient polynomials.",
+      "where_idealization_breaks": [
+        "Bit-stuffing each envelope bit b as 0b doubles suffix length."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "When an unframed binary verifier receives x ++ w with no third delimiter symbol and no.",
+    "paper_vs_kernel_trap": "Standard unframed binary NP encodings concatenate witness w directly after raw input x, where x itself may.",
+    "key_equation_ascii": "unpack (pack x env) = some (x, env)  /\\  (|w| = witnessPolynomial(p)(|x|) /\\ unpack(x",
+    "glossary_anchors": [
+      "lean4",
+      "omega",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Exact witness-polynomial length constraint on suffix w",
+      "formal_binder": "(hw : w.length = (witnessPolynomial p).eval x.length)",
+      "what_breaks_if_dropped": "If the exact witness length constraint hw : w.length = (witnessPolynomial p).eval x.length.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.4,
+    "information_weight": 0.6,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CookLevin.MarkerEnvelope.recovered_question",
+    "informal_claim": "For any polynomial p over Nat and Boolean lists x, w, y, and envelope.",
+    "key_tactic_idioms": [
+      "simp",
+      "cases",
+      "induction",
+      "omega"
+    ],
+    "anti_goodhart_lesson": "Without enforcing exact witness length and decoded envelope length, an adversarial witness.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "escape",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Connect MarkerEnvelope and MarkerParserMachine to prove exact equivalence between framed Cook-Levin InNP."
+}

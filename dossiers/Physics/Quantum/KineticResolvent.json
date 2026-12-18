@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.KineticResolvent",
+  "fingerprints": {
+    "decl_sig_sha256": "68c527a5f9a7ec6cd922174b656b634f5eb1cebfacd2deb241da55c3fdd76811",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs the bounded momentum-space kinetic resolvent multiplier and proves that its L2 action commutes.",
+    "formal_envelope": "Establishes measurability, temperate growth, and uniform unit norm bound <= 1.",
+    "proof_engine": "Combines nonnegativity of the quadratic kinetic symbol with Mathlib temperate-growth."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero sorrys and zero custom axioms; covers only the fixed spectral shift."
+  },
+  "literature": {
+    "bib_keys": [
+      "GlimmJaffe1987",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "Ch. 6-7 Free Resolvent Estimates (1987)",
+        "role": "Momentum-space resolvent contraction (1 + H_0)^-1 and rapid-decay preservation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof Physics.Quantum.KineticResolvent (2026)",
+        "role": "Formalizes kineticInverseSymbol temperate growth, unit norm bound, L2 lift kineticInverse, and schwartzEmbedding."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Fixes the resolvent spectral shift at positive one so the real denominator.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Instantiates Mathlib HasTemperateGrowth multipliers for.",
+      "physlib_physlean": "Adds L2 and Schwartz resolvent.",
+      "coq_rocq": "Provides 3D Schwartz-preserving resolvent multipliers.",
+      "isabelle_afp": "Extends AFP distribution foundations with.",
+      "other_lean": "Forms the resolvent engine consumed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Momentum-space free kinetic symbol 2 pi^2 ||p||^2 >= 0 evaluated.",
+      "where_idealization_breaks": [
+        "Evaluating (z + M)^-1 at negative shifts z <=."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Dividing a momentum-space wavefunction by one plus its positive kinetic energy tames arbitrarily high-momentum.",
+    "paper_vs_kernel_trap": "Paper proofs apply one resolvent symbol everywhere, whereas Lean separates L2 quotient operator kineticInverse.",
+    "key_equation_ascii": "||kineticInverseSymbol p|| <= 1; kineticInverse (schwartzEmbedding f) = schwartzEmbed",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Smooth rapid-decay Schwartz regularity of input f",
+      "formal_binder": "(f : SchwartzMap Space ℂ)",
+      "what_breaks_if_dropped": "For a rough L2 vector outside SchwartzMap, multiplying by kineticInverseSymbol preserves.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.15,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.HydrogenForm.kineticInverse_embedding",
+    "informal_claim": "Applying the bounded L2 kinetic resolvent to an embedded Schwartz function equals.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "positivity",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Proving kineticInverse_embedding explicitly commutes the L2 quotient operator with pointwise.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize kineticInverseSymbol to complex spectral shifts z outside (-infinity, 0]."
+}

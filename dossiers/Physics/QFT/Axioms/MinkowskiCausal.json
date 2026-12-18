@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QFT.Axioms.MinkowskiCausal",
+  "fingerprints": {
+    "decl_sig_sha256": "1e7836d2945c1ca588d7ce2d56fc85c8a160142002323217b3fa9ccbcb2badfa",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that four-dimensional Minkowski causal precedence forms a causal preorder invariant under translations.",
+    "formal_envelope": "Establishes HasCausalOrder on Fin 4 to R, reversed Cauchy-Schwarz lightcone transitivity, orthochronous.",
+    "proof_engine": "Polynomial ring identities, Euclidean Cauchy-Schwarz inequalities on spatial slices."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel four-dimensional kinematic proofs verified by assert_pure_kernel and assert_no_sorry with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. I.2, Minkowski forward lightcone convexity and orth",
+        "role": "Standard mathematical-physics derivation of Minkowski causal preorder"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "QFT.Axioms.MinkowskiCausal",
+        "role": "Instantiates HasCausalOrder on four-dimensional Minkowski coordinates"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Models Minkowski space as Fin 4 to R, axiomatizes IsLorentzMap via subtraction.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib real arithmetic and.",
+      "physlib_physlean": "Comparable to PhysLean Lorentz vector.",
+      "coq_rocq": "Sporadic Rocq lightcone proofs exist.",
+      "isabelle_afp": "Isabelle AFP special relativity formalizes.",
+      "other_lean": "Grounds PhysProof abstract CausalStructure in."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Special-relativistic flat spacetime kinematics where gravitational curvature is negligible.",
+      "where_idealization_breaks": [
+        "Curved general-relativistic spacetimes replacing global Lorentz boosts with local."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Forward lightcone convexity ensures chaining two subluminal or lightlike displacements yields another future-pointing causal.",
+    "paper_vs_kernel_trap": "Kernel lightcone transitivity requires six explicit sum-of-squares witnesses in nlinarith, and Lorentz form invariance fails.",
+    "key_equation_ascii": "lorentzInner x y = -(x_0 * y_0) + x_1 * y_1 + x_2 * y_2 + x_3 * y_3",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "assert-pure-kernel",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Future-pointing causal condition on second four-vector",
+      "formal_binder": "(hv : FuturePointingCausal v)",
+      "what_breaks_if_dropped": "Dropping FuturePointingCausal on v allows past-pointing vectors like v = -u.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.15,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "lorentzInner_apply",
+    "informal_claim": "Expands lorentzInner on four-component real vectors into negative time-coordinate product plus.",
+    "key_tactic_idioms": [
+      "simp",
+      "have",
+      "rw",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "Equating Lorentz quadratic invariance with causal symmetry ignores time reversal.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize Minkowski causal-order transitivity and orthochronous boost invariance from four."
+}

@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FreeScalarVacuumCyclicity",
+  "fingerprints": {
+    "decl_sig_sha256": "f728f2b0e4c9b7f76804d6bac2ba550c7d1e691ac4a11a93cbd3c39f3b2d4dcf",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that the vacuum vector is cyclic for the global bounded Segal C*-algebra.",
+    "formal_envelope": "Covers FreeScalarVacuumAlgebraNet.globalAlgebra on ScalarFockSpace for m > 0 and general segalLocalAlgebra S.",
+    "proof_engine": "Shows the closed vacuum orbit is invariant under unbounded Segal."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.FreeScalarVacuumCyclicity.scalarAlgebra_not_cyclic",
+      "PhysProof.VacuumAlgebraCyclicity.scalar_not_denseRange"
+    ],
+    "audit_notes": "Pure-kernel CC0-1.0 proof of global vacuum cyclicity with zero sorrys, zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Haag1996"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Thm. X.41",
+        "role": "Cyclicity of the Fock vacuum under bounded Weyl-Segal field algebras"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. II.2",
+        "role": "Dense vacuum orbit of the global quasi-local algebra in free scalar QFT"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves global Set.univ vacuum cyclicity rather than local Reeh-Schlieder cyclicity, recovering unbounded.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides DenseRange and topological Submodule.",
+      "physlib_physlean": "No Fock-space operator algebras or.",
+      "coq_rocq": "No formalization of Fock vacuum.",
+      "isabelle_afp": "No symmetric Fock space Weyl-algebra.",
+      "other_lean": "Supplies the global cyclicity foundation."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for the massive free scalar Bose Fock space.",
+      "where_idealization_breaks": [
+        "Superselection sectors carrying conserved gauge charges unreachable by neutral."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Although the global C*-algebra contains only bounded unitary field exponentials, strong difference quotients Formalized.",
+    "paper_vs_kernel_trap": "Textbooks apply unbounded field polynomials directly, whereas C*-subalgebras contain only bounded operators and require closed-orbit.",
+    "key_equation_ascii": "Dense(span(S)) -> DenseRange(A in segalLocalAlgebra(S) |-> A(Omega));  DenseRange(glo",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Dense complex span of one-particle test generators",
+      "formal_binder": "(hS : Dense ((Submodule.span ℂ S) : Set h))",
+      "what_breaks_if_dropped": "Without dense generator span, such as the empty set generating.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.FreeScalarVacuumCyclicity.scalarAlgebra_not_cyclic",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.FreeScalarVacuumCyclicity"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.05,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FreeScalarVacuumCyclicity.denseRange_vacuumEvaluation",
+    "informal_claim": "Evaluating bounded operators from the massive free-scalar global C*-algebra on the Fock.",
+    "key_tactic_idioms": [
+      "exact",
+      "have",
+      "apply",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Pairing denseRange_vacuumEvaluation with scalarAlgebra_not_cyclic proves ScalarFockSpace is non-trivial and precludes.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Combine global vacuum cyclicity with future-tube analytic continuation to deduce."
+}

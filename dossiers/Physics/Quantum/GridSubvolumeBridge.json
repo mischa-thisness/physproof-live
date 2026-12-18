@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.GridSubvolumeBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "d75c67001f2af64391d2f3a986d1df46442427a277e9a7f8d3f8433bfa9c9ca5",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Transports the vendored openai/math 2D gapped square-box subvolume entanglement bound S(Omega_box) <= C *.",
+    "formal_envelope": "Pure-kernel definitional equivalence bridge across all grid sizes L, qudit dimensions q.",
+    "proof_engine": "Constructs lattice-edge bijection edgeEquiv and proves Hamiltonian, gappedness, and Hermitian-eigenvalue."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel congruence wrapper (scope=clauses, 0 custom axioms, 0 sorrys) forwarding vendored third-party."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hastings2007",
+      "OpenAIMath2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hastings2007",
+        "ref": "J. Stat. Mech. P08024 (2007)",
+        "role": "Foundational 1D gapped area-law theorem launching rigorous approximate-ground-state-projector entanglement bounds"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "OAI.PolynomialPEPS.PinnedEntropy 2D subvolume bound",
+        "role": "Upstream Lean 4 proof of uniform subvolume entanglement scaling via approximate ground-state."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Forwards the unconditional 2D gapped square-box subvolume bound S <= C *.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib4 Hermitian matrix eigenvalues.",
+      "physlib_physlean": "Not covered in PhysLean/HepLean.",
+      "coq_rocq": "No 1D or 2D gapped.",
+      "isabelle_afp": "No many-body lattice Hamiltonian entanglement.",
+      "other_lean": "Transports vendored openai/math OAI.PolynomialPEPS.PinnedEntropy 2D."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Unique/frustration-bounded gapped ground states (spectral gap >= Delta > 0).",
+      "where_idealization_breaks": [
+        "Power-law long-range interactions (1/r^alpha with small alpha, e.g."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In a two-dimensional lattice of locally interacting qudits protected by a uniform energy gap.",
+    "paper_vs_kernel_trap": "Strict 2D perimeter area laws S <= C * n (e = 0) remain open.",
+    "key_equation_ascii": "q >= 2 /\\ J > 0 /\\ Delta > 0 => exists C > 0, 0 < e < 1, S_vN(Omega, Box_n) <= C * n^",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "headline-scope-ledger",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly positive uniform spectral gap Delta > 0",
+      "formal_binder": "(hΔ : 0 < Δ)",
+      "what_breaks_if_dropped": "Gapless 2D frustrated or metallic/critical lattice Hamiltonians (Delta = 0) can.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.GridQuantumState.uniform_subvolume_square",
+      "witness_module": "PhysProof.Physics.Quantum.GridSubvolumeBridge"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.15,
+    "information_weight": 0.35,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.GridQuantumState.uniform_subvolume_square",
+    "informal_claim": "For any qudit dimension q >= 2, interaction norm bound J >.",
+    "key_tactic_idioms": [
+      "lattice edge bijection e",
+      "Hermitian eigenvalue con",
+      "native reduced-density v"
+    ],
+    "anti_goodhart_lesson": "Claiming a 2D area law when the exponent is 1.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Pair uniform_subvolume_square with an explicit 1D Hastings O(1) area-law module."
+}

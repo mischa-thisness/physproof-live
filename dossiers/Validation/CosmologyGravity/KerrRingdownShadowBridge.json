@@ -1,0 +1,107 @@
+{
+  "module": "PhysProof.Validation.CosmologyGravity.KerrRingdownShadowBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "17463685caa7ba3f7e993995490676feac2cf997f6477e86129ceca1e92d361d",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "2de1faa389bc70cbbf6c795d03d491fa651f1c5e0d4150fbd24be6e33c40af7d"
+  },
+  "coverage_tier": "kernel_only",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Mass-independent ringdown quality factor refutes a.",
+    "formal_envelope": "Checks 27 kernel declarations in KerrRingdownShadowBridge.",
+    "proof_engine": "Verified via Lean 4 kernel (norm_num, obtain)."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.KerrRingdownShadowBridge.eikonal_l2_ringdown_fixes_shadow_within_ten_percent_refuted",
+      "PhysProof.KerrRingdownShadowBridge.gw250114_tau_refutes_schwarzschild_band",
+      "PhysProof.KerrRingdownShadowBridge.nine_mass_decade_bridge_refuted",
+      "PhysProof.KerrRingdownShadowBridge.nonspinning_gw250114_remnant_refuted",
+      "PhysProof.KerrRingdownShadowBridge.sgra_shadow_resolves_kerr_spin_refuted"
+    ],
+    "audit_notes": "Deterministic kernel_only harness audit (27 decls, grade=none)."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "KerrRingdownShadowBridge",
+        "role": "Primary repository formalization"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Validation.CosmologyGravity.KerrRingdownShadowBridge",
+        "role": "Direct Lean 4 kernel module"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Exact kernel verification harness matching repository specification.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "Distinct PhysProof verification or vendored PDE module.",
+      "physlib_physlean": "Not present in Physlib.",
+      "coq_rocq": "None.",
+      "isabelle_afp": "None.",
+      "other_lean": "In-house PhysProof TCB/Validation."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Compile-time Lean 4.36 kernel verification scope.",
+      "where_idealization_breaks": [
+        "Applies only within declared formal hypothesis regime."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": null,
+  "counterfactuals": [],
+  "unification_pci": {
+    "physics_weight": 0.42,
+    "computation_weight": 0.3,
+    "information_weight": 0.28,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": null,
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "schwarzschild_qnm220_re_leaver1985",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Keep RootGates parity."
+}

@@ -1,0 +1,130 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.E8SimpleBase",
+  "fingerprints": {
+    "decl_sig_sha256": "5ea6e6fd813570dd7deaf3ab8438833dc5faec127df9aa4741ba4b9a0d94f076",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that the eight explicit E8 simple roots form a Mathlib RootPairing.Base whose Cartan matrix equals.",
+    "formal_envelope": "Establishes simple_linearIndepOn, integral root_mem_or_neg_mem sign dichotomy across all 240 roots, the RootPairing.Base structure, cardinality.",
+    "proof_engine": "Combines linear independence of the simple root matrix with the certified same-sign."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel Lean 4 formalization verified by assert_pure_kernel across all thirteen declarations with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. III, Sec. 10-11",
+        "role": "Simple root base axioms, positive-or-negative dichotomy, and Bourbaki E8 Cartan matrix"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Mathlib4",
+        "ref": "RootPairing.Base and CartanMatrix.E₈",
+        "role": "Formal RootPairing.Base structure and canonical E8 Cartan matrix definition"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Constructs RootPairing.Base explicitly from certified same-sign integer coordinate decompositions of all 240 roots rather.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Connects Mathlib CartanMatrix.E8 to an.",
+      "physlib_physlean": "Not present in PhysLean.",
+      "coq_rocq": "No formal Bourbaki E8 simple-base.",
+      "isabelle_afp": "No concrete E8 base formalization.",
+      "other_lean": "Anchors Geck Chevalley generator indexing."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite root-lattice algebra over Z and R.",
+      "where_idealization_breaks": [
+        "Fixes Dynkin node numbering and root coordinates only, with no physical."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure Euclidean root algebra decomposing each of the 240 E8 roots into a same-sign integral sum.",
+    "paper_vs_kernel_trap": "References permute E8 Dynkin labels, so Lean aligns simple roots with Mathlib CartanMatrix.E8 and casts base.cartanMatrix.",
+    "key_equation_ascii": "forall r in Root(E8), r in N_0[alpha_0..alpha_7] \\/ -r in N_0[alpha_0..alpha_7]",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonnegative integer coordinates for submonoid closure",
+      "formal_binder": "(hc : ∀ i, 0 ≤ c i)",
+      "what_breaks_if_dropped": "Dropping nonnegativity hc allows negative or mixed-sign integer coefficients that fail Int.toNat_of_nonneg.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.45,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.E8SimpleBase.cartan_matrix",
+    "informal_claim": "The eight concrete E8 simple roots form a certified Mathlib RootPairing.Base whose integer Cartan.",
+    "key_tactic_idioms": [
+      "Z-to-R cast lifting of i",
+      "AddSubmonoid.closure ind",
+      "entrywise Bourbaki Carta"
+    ],
+    "anti_goodhart_lesson": "Defining an E8 Cartan matrix standalone without proving its rows form.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "simpleIndex",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Identify the unique highest root (2,3,4,6,5,4,3,2) and root-height grading from the certified."
+}

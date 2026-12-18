@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.Quantum.HarmonicOscillator",
+  "fingerprints": {
+    "decl_sig_sha256": "0d10320cc6c9195a182a5c894f5ac4b298a9425211f8fc8f852f549116b5c936",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "efc4d8fe23eee9e3bded8d83c30801535c5b6768d623401d5d83251f6a716dee"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes the one-dimensional dimensionless quantum harmonic oscillator on smooth functions, proving canonical commutation relations.",
+    "formal_envelope": "Covers pointwise oscillator ladder and Hamiltonian operators on complex functions, Hermite eigenstates.",
+    "proof_engine": "Real derivative calculus, ladder induction, and termwise power-series differentiation."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel (CC0-1.0, zero custom axioms, zero sorrys)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "GlimmJaffe1987",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. I.2",
+        "role": "Canonical commutation relations and single-mode bosonic Fock structure"
+      },
+      "direct_formalized_source": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "Sec. 1.5",
+        "role": "Single-mode oscillator ladder recursion, CCR, and Gaussian ground state"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formulates position, momentum, and ladder operators pointwise on R -> C.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides Polynomial.hermite and deriv, not.",
+      "physlib_physlean": "Algebraic Wick/harmonic stubs exist without.",
+      "coq_rocq": "Partial real Hermite polynomials exist.",
+      "isabelle_afp": "Orthogonal polynomials exist without full.",
+      "other_lean": "Full pointwise CCR, ladder Fock."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Single-mode non-relativistic parabolic potential in dimensionless units on smooth wavefunctions.",
+      "where_idealization_breaks": [
+        "Anharmonic quartic potential terms at large displacement amplitudes"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Factoring the oscillator Hamiltonian into raising and lowering operators generates discrete stationary energy levels.",
+    "paper_vs_kernel_trap": "Textbooks manipulate unbounded ladder commutators algebraically without smoothness guards, whereas Lean returns junk zero derivatives.",
+    "key_equation_ascii": "[a, a+] psi = psi (C^2 psi); a phi_0 = 0; H_omega phi_n = omega * (n + 1/2) * phi_n",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Twice-continuous differentiability for canonical commut",
+      "formal_binder": "(hψ : ContDiff ℝ 2 ψ)",
+      "what_breaks_if_dropped": "Without C2 smoothness, non-differentiable terms force outer Lean derivatives to junk.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.15,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.HO_energy_eigenstate",
+    "informal_claim": "Every ladder-built Hermite function is a pointwise eigenfunction of the oscillator Hamiltonian.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "ring",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Requires discharging real-variable differentiability obligations at every ladder induction step.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Lift pointwise differential oscillator operators to closed essentially self-adjoint unbounded."
+}

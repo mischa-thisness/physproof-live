@@ -1,0 +1,135 @@
+{
+  "module": "PhysProof.Analysis.ComplexAnalysis.ForwardConeLaplaceUniqueness",
+  "fingerprints": {
+    "decl_sig_sha256": "f816eb711aaeb12109ede741813dd6bee717a8bb904b966491781602e33be813",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure complex analysis and measure theory module proving forward-cone Laplace transforms uniquely.",
+    "formal_envelope": "Finite measures supported almost everywhere in the closed forward cone.",
+    "proof_engine": "Continues one-dimensional holomorphic ray slices to real characteristic."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ForwardConeLaplaceUniqueness.not_integrable_phase_neg_heavyTail",
+      "PhysProof.ForwardConeLaplaceUniqueness.support_hypothesis_load_bearing_uniqueness",
+      "PhysProof.ForwardConeLaplaceUniqueness.timeAxis_uniqueness_false"
+    ],
+    "audit_notes": "Verified pure kernel across 27 AssertPureKernel declarations with zero sorry."
+  },
+  "literature": {
+    "bib_keys": [
+      "GelfandVilenkin1964",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GelfandVilenkin1964",
+        "ref": "Vol. 4, Ch. IV cylindrical measures and characteristic ",
+        "role": "Fourier uniqueness of finite measures on finite-dimensional and cylindrical spaces"
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Ch. IX boundary values of tube analytic functi",
+        "role": "Wick-rotation continuation between imaginary-time rays and real boundary Fourier transforms"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Specializes distributional tube-domain uniqueness to finite Borel measures supported almost.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Bridges Mathlib analytic continuation and.",
+      "physlib_physlean": "Provides the measure-theoretic Wick-rotation uniqueness.",
+      "coq_rocq": "Not available in Coq/Rocq probability.",
+      "isabelle_afp": "Isabelle AFP has 1D characteristic-function.",
+      "other_lean": "First pure-kernel proof in Lean."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite positive Borel measures on R^4 carried almost.",
+      "where_idealization_breaks": [
+        "Signed or unbounded tempered distributions require subtraction."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Matching imaginary-time Laplace transforms across all positive imaginary times and spatial shifts Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Informal Wick rotation proofs omit dual cone support, whereas in Lean nonintegrable past-cone Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "(forall x_spatial, tau > 0, L_mu(x_spatial + i*tau*e_0) = L_nu(x_spatial + i*tau*e_0)",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Almost-everywhere closed forward-cone support of mu",
+      "formal_binder": "(hμ : ∀ᵐ q ∂μ, q ∈ closedForwardCone)",
+      "what_breaks_if_dropped": "Without closed-cone support on both measures, pastHeavy has mass.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.2,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ForwardConeLaplaceUniqueness.measure_eq_of_schwinger_eq",
+    "informal_claim": "Two finite forward-cone measures on four-space coincide if their Laplace.",
+    "key_tactic_idioms": [
+      "simp",
+      "have",
+      "rw",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Omitting almost-everywhere forward-cone support allows past-cone heavy-tail measures.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "coneLaplace_realPoint_eq_dotProduct",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Connect Schwinger-slice cone-measure uniqueness to reflection-positive two-point Kallen-Lehmann."
+}

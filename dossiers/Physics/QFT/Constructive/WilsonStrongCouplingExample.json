@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingExample",
+  "fingerprints": {
+    "decl_sig_sha256": "49038cf093e56eaf2bae6f23d917552b9bf8104ac4c9686b97c024ea5e799ac3",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Certifies nondegenerate 4D periodic SU(2) plaquette covariance decay at beta = 1/320 with positive.",
+    "formal_envelope": "Covers separated SU(2) plaquette traces on Edge 4 4 at coupling 1/320.",
+    "proof_engine": "Combines strong-coupling cluster bounds with positive-variance controls and rational norm_num."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel 4D SU(2) strong-coupling witness and positive-variance anti-vacuity controls verified with zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "HastingsKoma2006"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2-3",
+        "role": "Foundational Euclidean Wilson lattice gauge measure and cluster bounds"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 3",
+        "role": "Strong-coupling exponential decay of separated lattice gauge observables"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Instantiates Osterwalder-Seiler strong-coupling clustering at explicit rational couplings beta = 1/320.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib probability and integration.",
+      "physlib_physlean": "Covers continuum gauge kinematics, not.",
+      "coq_rocq": "No non-abelian lattice gauge formalization.",
+      "isabelle_afp": "No Wilson lattice gauge theory.",
+      "other_lean": "Unique to PhysProof constructive QFT."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite periodic 4D lattice in the strong-coupling regime 0 <=.",
+      "where_idealization_breaks": [
+        "Weak-coupling continuum scaling limit beta -> infinity"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "At coupling 1/320, separated 4D SU(2) plaquette traces fluctuate with positive variance while mutual.",
+    "paper_vs_kernel_trap": "Finite torus strong-coupling decay at small beta is constructively proved here, unlike the open continuum.",
+    "key_equation_ascii": "|Cov_{beta=1/320}(O_0, O_disp)| <= 1/5, beta_0 = 1/160, a = log 2",
+    "glossary_anchors": [
+      "gate0-anti-goodhart",
+      "probe-degenerate"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Disjoint observable link supports",
+      "formal_binder": "Disjoint S T",
+      "what_breaks_if_dropped": "Without disjoint supports, observables can coincide at distance zero where four_overlap_control.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.WilsonStrongCouplingExample.four_overlap_control",
+      "witness_module": "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingExample"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.15,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "four_covariance_le_one_fifth",
+    "informal_claim": "On the side-four 4D periodic SU(2) torus at coupling 1/320, separated plaquette.",
+    "key_tactic_idioms": [
+      "norm_num",
+      "have",
+      "exact",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Covariance decay bounds are vacuous without accompanying strict positive-variance.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend explicit 4D covariance bounds from single separated plaquettes."
+}

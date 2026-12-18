@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.InformationTheory.JointDistribution",
+  "fingerprints": {
+    "decl_sig_sha256": "c218e415a1efee62287b202f445f37fa84cf50585e86e83169215d5e2cb4f5df",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines marginals, independent product distributions, and classical mutual information over finite discrete joint distributions.",
+    "formal_envelope": "Finite discrete joint distributions FinDist (alpha x beta) for [Fintype alpha] [Fintype.",
+    "proof_engine": "Rewrites mutualInfo as KL divergence to the product of marginals."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "CC0-1.0 pure-kernel finite discrete probability module (assert_no_sorry on 12 theorems and assert_pure_kernel."
+  },
+  "literature": {
+    "bib_keys": [
+      "PolyanskiyPoorVerdu2010",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PolyanskiyPoorVerdu2010",
+        "ref": "Sec. II",
+        "role": "Finite-alphabet joint distributions and mutual information"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "InformationTheory.JointDistribution",
+        "role": "FinDist marginals, independent products, and KL mutual-information non-negativity"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formulated over finite types [Fintype alpha] [Fintype beta]; proves Gibbs KL non-negativity.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "InformationTheory.MutualInfo",
+      "physlib_physlean": "none",
+      "coq_rocq": "Infotheo",
+      "isabelle_afp": "Shannon_Inequality",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Classical finite product alphabets under exact Fintype probability sums.",
+      "where_idealization_breaks": [
+        "Quantum entangled bipartite states where conditional entropy H(A|B) can."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure finite-probability scaffolding: quantifies statistical dependence between the two coordinates of a finite joint.",
+    "paper_vs_kernel_trap": "Textbook Gibbs-inequality proofs assume strictly positive reference probabilities or assign +infinity when q(i) = 0.",
+    "key_equation_ascii": "I(X; Y) = H(X) + H(Y) - H(X, Y) = D_KL(P_XY || P_X x P_Y) >= 0",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Absolute continuity over product marginals",
+      "formal_binder": "d : FinDist (α × β)",
+      "what_breaks_if_dropped": "In mutualInfo_nonneg, marginal absolute continuity of d : FinDist (alpha x.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.InformationTheory.klDivD_nonneg_of_absolutelyContinuous",
+      "witness_module": "PhysProof.Foundations.InformationTheory.JointDistribution"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.15,
+    "computation_weight": 0.15,
+    "information_weight": 0.7,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.InformationTheory.mutualInfo_nonneg",
+    "informal_claim": "For any finite joint probability distribution d : FinDist (alpha x beta).",
+    "key_tactic_idioms": [
+      "rw",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Prove mutualInfo_nonneg without extra full-support binders by deriving absolute continuity.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize the data-processing inequality for finite stochastic channels composed."
+}

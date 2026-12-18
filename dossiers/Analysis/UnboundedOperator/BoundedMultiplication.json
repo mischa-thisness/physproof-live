@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.BoundedMultiplication",
+  "fingerprints": {
+    "decl_sig_sha256": "e2faa096eeb1850a072bd8ba2c18c74d2d46de7f4efcd2f46b8584a3d660b296",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs bounded coordinatewise complex scalar multiplication operators on nonempty lp E 2 spaces of normed modules with explicit.",
+    "formal_envelope": "Wraps Mathlib lp spaces on nonempty index types with mulLp_memℓp, the continuous linear operator mulLp, mulLp_apply.",
+    "proof_engine": "Pointwise norm-squared domination in Memℓp 2 and LinearMap.mkContinuous norm estimation."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel four-declaration Mathlib lp wrapper with zero sorrys, zero custom axioms, Nonempty index hypothesis, and zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Conway1990",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Ch. VII.2",
+        "role": "Multiplication-operator form of the spectral theorem on Hilbert sums"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Conway1990",
+        "ref": "Ch. II.1",
+        "role": "Bounded diagonal multiplication operators on l2 Hilbert direct sums"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Assumes general complex NormedSpace fibers rather than Hilbert spaces, plus Nonempty index type alongside uniform scalar.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has lp E p spaces; lacks packaged complex diagonal ContinuousLinearMap on lp E 2",
+      "physlib_physlean": "Absent; no infinite-dimensional lp diagonal operators",
+      "coq_rocq": "Elementary l2 sequence multiplication exists in analysis libraries",
+      "isabelle_afp": "Diagonal l2 operators present in Complex_Bounded_Operators",
+      "other_lean": "Absent in PrimeNumberTheoremAnd and FormalConjectures"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Direct sums lp E 2 of complex normed families indexed by an arbitrary type.",
+      "where_idealization_breaks": [
+        "Unbounded eigenvalue sequences such as n + 1/2 requiring dense domain restriction"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "As mathematical scaffolding for sector decompositions, a uniformly bounded complex sequence rescales each indexed subspace coordinate within operator.",
+    "paper_vs_kernel_trap": "Textbooks write diagonal l2 multipliers directly, whereas Lean requires mulLp_memℓp and uses Nonempty index witnesses to prove M.",
+    "key_equation_ascii": "(mulLp c M hM x)_i = c_i * x_i, ||mulLp c M hM|| <= M",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Uniform multiplier bound",
+      "formal_binder": "(hM : ∀ i, ‖c i‖ ≤ M)",
+      "what_breaks_if_dropped": "Dropping the uniform bound allows unbounded multipliers like c_n equal to n that map square-summable.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.35,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "mulLp",
+    "informal_claim": "Constructs the continuous complex-linear coordinatewise multiplication operator on lp E 2 over a nonempty index type.",
+    "key_tactic_idioms": [
+      "rw",
+      "exact",
+      "have",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "When the index type is empty and M < 0, hM holds vacuously.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Pair mulLp with unbounded sector-wise multiplication on dense lp domains for discrete-spectrum Hamiltonians."
+}

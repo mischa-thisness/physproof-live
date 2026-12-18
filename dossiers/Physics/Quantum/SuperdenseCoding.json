@@ -1,0 +1,138 @@
+{
+  "module": "PhysProof.Physics.Quantum.SuperdenseCoding",
+  "fingerprints": {
+    "decl_sig_sha256": "7414ecd3e10a6039aab983b49851f0db7bcd10e42b0379a9576bcc471c4e63c9",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "1f63941aae43b66fe6ae5466c16d4ed971240d36c2c06cb7369ffd40a1748f04"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves the sharp single-use superdense coding theorem: one.",
+    "formal_envelope": "Arbitrary local CPTPMap encoders into one Fin 2 qubit.",
+    "proof_engine": "Pauli-twirling operator inequality bounding."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Quantum.SuperdenseCoding.five_messages_rejected"
+    ],
+    "audit_notes": "Pure-kernel single-shot converse and achievability proof."
+  },
+  "literature": {
+    "bib_keys": [
+      "NielsenChuang2010",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "NielsenChuang2010",
+        "ref": "Sec. 2.3 & Sec. 12.4, ",
+        "role": "Canonical four-message Pauli-Bell protocol and two-bit."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "SuperdenseCoding & SuperDenseCodingTest",
+        "role": "Pauli-twirl operator domination converse across arbitrary CPTP encoders and ancilla B"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves the single-shot 4-message ceiling directly.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Matrix PosSemidef and Kronecker.",
+      "physlib_physlean": "Not present in PhysLean.",
+      "coq_rocq": "Coq/QWIRE verifies 2-qubit unitary circuits.",
+      "isabelle_afp": "AFP verifies unitary protocol without.",
+      "other_lean": "Extends unitary circuit proofs to."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Entanglement-assisted classical capacity per.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.SuperDenseCodingTest",
+        "validation_theorem": "PhysProof.sdc_w31_bell_matrix_sum_matches_derived",
+        "theory_decl": "PhysProof.Quantum.SuperdenseCoding.Qubit",
+        "measurement_decl": "PhysProof.sdc_linear_optics_classical_bound",
+        "citation_key": "doi:10.1103/physreva.59.3295"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Strictly two-dimensional transmitted qubit carrier.",
+      "where_idealization_breaks": [
+        "Unassisted linear-optical Bell analyzers."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Because Alice touches only her transmitted qubit, Bob's reduced state stays fixed.",
+    "paper_vs_kernel_trap": "Textbooks typically derive the two-bit ceiling from asymptotic von Neumann entropy Formalized Formalized.",
+    "key_equation_ascii": "sum_{a=1..M} Re(Tr(D_a * E_a)) <= Tr(2 * (I_2 kro",
+    "glossary_anchors": [
+      "empirical-omnibus"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Local single-qubit CPTP encoding preserving Bob",
+      "formal_binder": "(encoders : Fin messages → CPTPMap A Qubit)",
+      "what_breaks_if_dropped": "Allowing signaling maps that alter Bob's reduced state.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Quantum.SuperdenseCoding.five_messages_rejected",
+      "witness_module": "PhysProof.Physics.Quantum.SuperdenseCoding"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.2,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless bits or message count per",
+    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h =",
+    "characteristic_lab_scale": "Single-photon polarization qubits",
+    "breakdown_scale": "Multi-photon pair-emission probability >",
+    "falsification_protocol": {
+      "observable_inequality": "sum_{a=1..M} Pr(decode = a | message = a) <= 4",
+      "apparatus_class": "Polarization-entangled photon source",
+      "refuting_outcome": "Single-shot success probability sum > 4 at >=",
+      "executable_check_ref": "PhysProof.sdc_w31_bell_matrix_sum_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Quantum.SuperdenseCoding.sharp_single_use",
+    "informal_claim": "Four messages is the sharp maximum perfectly decodable.",
+    "key_tactic_idioms": [
+      "norm_num",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Proving the four-message bound only for unitary.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend single-shot success-sum bounds."
+}

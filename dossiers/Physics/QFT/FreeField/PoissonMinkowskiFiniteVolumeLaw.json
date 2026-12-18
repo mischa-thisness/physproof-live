@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiFiniteVolumeLaw",
+  "fingerprints": {
+    "decl_sig_sha256": "165e4e9c1a8c62f36da9fc9eb102f9ce6b558dfccb2bb201ac0e4783b8a65e42",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Extends joint Poisson product distributions and mutual independence of Minkowski sprinkling counts from bounded.",
+    "formal_envelope": "Covers finite-volume count marginals, joint product laws, mutual independence, distinct-point laws.",
+    "proof_engine": "Passes bounded-ball joint characteristic functions to the limit along radial."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.PoissonMinkowskiFiniteVolumeLaw.positiveTailWindow_unbounded"
+    ],
+    "audit_notes": "Pure-kernel joint distribution upgrade (scope=none, perm_sorry=false, zero custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. I.1",
+        "role": "Disjoint local Minkowski spacetime subregions and independent regional observables"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiFiniteV",
+        "role": "Pure-kernel joint Poisson product law and independence on unbounded finite-volume Minkowski sets"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Eliminates metric boundedness from joint regional Poisson laws via closed-ball radial exhaustion.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Characteristic functions and iIndepFun exist.",
+      "physlib_physlean": "None",
+      "coq_rocq": "None",
+      "isabelle_afp": "None",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pairwise-disjoint measurable Minkowski subsets of finite Lebesgue four-volume, including metrically.",
+      "where_idealization_breaks": [
+        "Infinite-volume tubes or wedges where event counts diverge almost."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A spacetime region stretching infinitely far in time through exponentially thinning boxes encloses finite.",
+    "paper_vs_kernel_trap": "Constructing Poisson processes on bounded windows does not yield arbitrary finite-volume independence without passing joint.",
+    "key_equation_ascii": "Disjoint(A_i) & vol(A_i) < inf => Law(N(A_i)) = Prod_i Poisson(rho * vol(A_i))",
+    "glossary_anchors": [
+      "causal-set-pregeometry",
+      "mathlib4",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Pairwise disjointness of finite-volume regions",
+      "formal_binder": "(hd : Pairwise (fun i j => Disjoint (A i) (A j)))",
+      "what_breaks_if_dropped": "Overlapping regions share sampled points across their common intersection, creating positive.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.2,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "finiteVolume_counts_iIndepFun",
+    "informal_claim": "For any finite family of pairwise-disjoint measurable Minkowski regions with finite four-volume.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Constructing an explicit unbounded region from exponentially shrinking boxes proves.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend joint independence from finite index families to countably infinite."
+}

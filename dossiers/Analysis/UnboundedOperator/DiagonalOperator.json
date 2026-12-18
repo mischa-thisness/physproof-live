@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.DiagonalOperator",
+  "fingerprints": {
+    "decl_sig_sha256": "c3256417d744537beba9c280f8572a29f117da880f5dbc8adb6c676229f5a4dc",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs symmetric unbounded diagonal and number operators on finitely supported l2 sequences, proving dense analyticity.",
+    "formal_envelope": "Covers arbitrary real sequences on the dense finiteSupp core of l2(Nat, C), proving global.",
+    "proof_engine": "Bounds iterated powers on finite-support vectors via orbitBound to feed Nelson analytic-vector."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Dense analytic orbits and global isometries are pure-kernel with zero sorrys, whereas diagOp_isEssSelfAdjoint."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Schmudgen2012"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Ch. VIII & X, Unbounded symmetric and essentia",
+        "role": "Classical core-versus-closure paradigm for quantum observables"
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sec. X.6, Nelson's Analytic Vector Theorem and",
+        "role": "Direct blueprint bounding ||D^n x|| <= C^n ||x|| on finitely supported sequences"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts diagOp to the dense finiteSupp submodule so every vector is entire analytic, then.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib lp 2 and.",
+      "physlib_physlean": "No unbounded Hilbert-space Fock number.",
+      "coq_rocq": "No formalization of Nelson analytic.",
+      "isabelle_afp": "Isabelle lacks unbounded analytic-vector essential.",
+      "other_lean": "First Lean 4 proof of."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Separable sequence space l^2(Nat, Complex) on the dense finite-support core for arbitrary.",
+      "where_idealization_breaks": [
+        "Infinite-tail Fock coherent states lie outside finiteSupp and require graph closure."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Models discrete-mode observables like the number operator on finite-occupation l2 states, where iterated operator powers admit.",
+    "paper_vs_kernel_trap": "Informal treatments write (D x)_k = lam_k x_k on l2, whereas Lean restricts to finiteSupp for l2.",
+    "key_equation_ascii": "(diagOp lam x)_k = lam_k * x_k  on  finiteSupp,   ||(diagOp lam)^n x|| <= (orbitBound",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finite support of core domain vectors",
+      "formal_binder": "(hx : { i : ℕ | x i ≠ 0 }.Finite)",
+      "what_breaks_if_dropped": "Without finite support hx, unbounded sequences lam leave l2 under coordinate multiplication.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.3,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.UnboundedOperator.diagOp_isEssSelfAdjoint",
+    "informal_claim": "The symmetric diagonal operator diagOp on finitely supported l2(Nat, C) vectors has dense analytic.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "intro",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Symmetry on a dense core like finiteSupp must never be conflated.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Identify the graph closure of diagOp explicitly with the maximal l^2 domain."
+}

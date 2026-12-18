@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Targets.Grid.GridThreeBoxClusterLogicalPauli",
+  "fingerprints": {
+    "decl_sig_sha256": "f5056073a2697f538048e09922fbce2c19104148a63ed9593a244650f222b0c5",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Realizes the 3-site logical X unitary alongside 1-site logical Z on the 9-qubit 3x3 coherent cluster code.",
+    "formal_envelope": "Defines threeBoxClusterLogicalXGate on {(1,2), (1,1), (0,1)}, proves linear logical X and 1-site logical Z actions.",
+    "proof_engine": "Coordinate reindexing of local unitaries with branch-permutation sign tracking."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 9-qubit 3x3 finite-grid proof (perm_sorry=False, 0 custom axioms, E0 static local unitary and support."
+  },
+  "literature": {
+    "bib_keys": [
+      "Almheiri2015QEC",
+      "PhysProof2026",
+      "MansurogluSahlmann2023"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Almheiri2015QEC",
+        "ref": "Sec. 2-3",
+        "role": "Regional logical operator realization in subregion quantum error correction"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Targets.Grid.GridThreeBoxClusterLogicalPauli",
+        "role": "Direct Lean 4 synthesis and weight-3 lower bound for logical X/Y."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Synthesizes an explicit lifted 8x8 local unitary on {(1,2), (1,1), (0,1)} and proves logical-X support size.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Matrix.unitaryGroup and Equiv; logical Pauli gate is local",
+      "physlib_physlean": "No quantum error-correcting logical gate formalization",
+      "coq_rocq": "None for 2D grid logical Pauli operator synthesis",
+      "isabelle_afp": "None for stabilizer code logical gate distance bounds",
+      "other_lean": "Explicit 9-qubit lifted logical Pauli action in PhysProof"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite-dimensional local unitary action on the 2D coherent cluster subspace inside a 9-qubit.",
+      "where_idealization_breaks": [
+        "Two-site truncated approximations (forbidden by support lower bound)"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Exchanging the coherent plus and minus cluster codewords requires flipping repetition sites F=(1,2) and G=(1,1) together.",
+    "paper_vs_kernel_trap": "Symbolic Pauli products hide tensor-factor ordering, whereas Lean reindexes an explicit 8x8 unitary into 512 dimensions via liftLocal.",
+    "key_equation_ascii": "liftLocal(FGH, X_F X_G Z_H) |coherentPlus> = |coherentMinus>, min_support(logicalX) =",
+    "glossary_anchors": [
+      "lean4",
+      "constructivity"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Vertex outside three-site gate support S = FGH",
+      "formal_binder": "(v ∉ S)",
+      "what_breaks_if_dropped": "Without v notin S in exterior_unchanged, c i v = c (permuted i) v fails.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.45,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "threeBoxClusterLogicalPauli_action",
+    "informal_claim": "On the 9-qubit 3x3 cluster code, the 3-site unitary on {(1,2), (1,1), (0,1)} swaps coherent plus/minus.",
+    "key_tactic_idioms": [
+      "rw and simp over liftLoc",
+      "have case analysis on 4 "
+    ],
+    "anti_goodhart_lesson": "Construct a genuine 8x8 unitary lifted to the full 512-dimensional Hilbert space and prove.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Pair the FGH gate with the symmetric FGK gate to classify all logical-X regions."
+}

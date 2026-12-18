@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity",
+  "fingerprints": {
+    "decl_sig_sha256": "4812f41bd50fee6d75d3e7585d34d79f95a6f02e8094b29ade2d962241321e02",
+    "axiom_closure_sha256": "94585242f8133a8f491a150b843ab09ae85aed329055471fc37d8aa0ece9a1f5",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines 4D Euclidean time reflection and a reflection-positive quotient-completion type, while leaving the reconstructed.",
+    "formal_envelope": "Equips raw positive-time functions on R4 with a pre-inner product and uniform.",
+    "proof_engine": "Reflected bilinear nonnegativity induces a seminorm quotient and uniform completion."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel through OSHilbertSpace and pointReflectionPositive witnesses, whereas OSHamiltonian depends directly."
+  },
+  "literature": {
+    "bib_keys": [
+      "GelfandVilenkin1964",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GelfandVilenkin1964",
+        "ref": "Vol. 4, Ch. III",
+        "role": "Positive-definite bilinear kernels and Hilbert-space completions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Ch. X",
+        "role": "Euclidean semigroup positivity and Hilbert-space GNS-style quotient completion"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces Schwartz Schwinger distributions and translation-contractive semigroups with raw R4 functions.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib InnerProductSpace.Core, UniformSpace.Completion, and.",
+      "physlib_physlean": "absent",
+      "coq_rocq": "absent",
+      "isabelle_afp": "absent",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Four-dimensional Euclidean functions supported at positive time paired through reflection-positive.",
+      "where_idealization_breaks": [
+        "Coincident-point continuum Schwinger singularities require Schwartz test functions supported."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Euclidean time reflection replaces real-time adjointness, ensuring reflected correlations assign nonnegative norms to positive-time.",
+    "paper_vs_kernel_trap": "Textbooks derive self-adjoint Hamiltonians from Schwinger semigroups, whereas Lean constructs only the raw-function quotient completion.",
+    "key_equation_ascii": "osForm(f, g) = S_2(theta f, g), osForm(f, f) >= 0",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "custom-axiom"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Reflection positivity of Euclidean two-point form",
+      "formal_binder": "(rp : ReflectionPositive)",
+      "what_breaks_if_dropped": "Dropping reflection positivity prevents discharging re_inner_nonneg in osPreInnerProductCore, blocking the Cauchy-Schwarz.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.2,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "euclideanTimeReflection",
+    "informal_claim": "Defines involutive 4D Euclidean time reflection, builds the positive-time reflection-positive quotient completion.",
+    "key_tactic_idioms": [
+      "simp",
+      "intro",
+      "exact",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Witnessing ReflectionPositive via single-point evaluation proves structural consistency only; claiming.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "euclideanTimeReflection",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Replace pointReflectionPositive with the free massive Euclidean propagator on positive-time."
+}

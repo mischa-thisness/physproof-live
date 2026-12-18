@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Targets.HolographicEntropyCone",
+  "fingerprints": {
+    "decl_sig_sha256": "1ece4c2c6aa13d04ca06d8e803cf102758dbd2bb63d75a77140bd6295de25a84",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes finite-set entropy vectors, the submodular plus monogamy-of-mutual-information holographic cone slice, unweighted.",
+    "formal_envelope": "Pure-kernel proofs derive subadditivity and strong subadditivity from submodularity, conic-combination.",
+    "proof_engine": "Finset cut-capacity submodularity, linear real algebra, and positivity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "100% pure kernel (0 custom axioms, 0 sorry)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bao2015EntropyCone",
+      "HernandezCuenca2022Cone"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bao2015EntropyCone",
+        "ref": "JHEP 09 (2015) 130",
+        "role": "Foundational definition and polyhedral structure of the holographic entropy cone"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Bao2015EntropyCone",
+        "ref": "Sec. 2-3 (graph model & MMI)",
+        "role": "Reduction of the continuum RT holographic entropy cone to finite weighted graph."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces Bao et al. continuum Ryu-Takayanagi minimal surfaces and weighted.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Finset algebra and real.",
+      "physlib_physlean": "No holographic entropy cone formalization.",
+      "coq_rocq": "None",
+      "isabelle_afp": "Submodular set functions exist in.",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Classical leading-order O(1/G_N) Ryu-Takayanagi minimal surfaces discretized.",
+      "where_idealization_breaks": [
+        "Quantum O(1) bulk entanglement corrections across non-semiclassical."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In holographic systems, leading-order Ryu-Takayanagi entropies obey submodularity and monogamy of mutual Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "IsHolographic E does not derive monogamy of mutual information from graph minimal cuts Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "S(A u B) + S(A n B) <= S(A) + S(B),  S(A u B u C) + S(A) + S(B) + S(C) <= S(A u B) + ",
+    "glossary_anchors": [
+      "holographic-entropy",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Graph min-cut holographic realizability",
+      "formal_binder": "(h : IsHolographic E)",
+      "what_breaks_if_dropped": "In subadditivity_and_ssa_of_isHolographic and conic-closure lemmas, dropping (h : IsHolographic.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.3,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Targets.HolographicEntropyCone.cutEntropyVector_strongSubadditivity",
+    "informal_claim": "For every finite decidable unweighted simple graph G, the direct.",
+    "key_tactic_idioms": [
+      "have",
+      "intro",
+      "simp",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Prove holographic entropy inequalities from actual weighted graph.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize a concrete 4-party GHZ quantum entropy vector."
+}

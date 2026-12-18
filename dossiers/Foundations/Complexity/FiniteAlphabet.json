@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.Complexity.FiniteAlphabet",
+  "fingerprints": {
+    "decl_sig_sha256": "e7bf7dbe0f01cdd15e8d7e4678ff17178516d2db128775e5b10963f118e545c0",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure computational TM2 metatheory without physical dynamics proving that every bundled FinTM2 reaches only.",
+    "formal_envelope": "Proves exists_finite_reachable_alphabet for any FinTM2, constructs the subtype-restricted FinTM2 restrictMachine under [Finite.",
+    "proof_engine": "Inducts over TM2.Stmt written sets and step iterations via simp."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical TM2 alphabet-finiteness formalization with zero sorrys, zero custom axioms, assert_pure_kernel."
+  },
+  "literature": {
+    "bib_keys": [
+      "Minsky1961",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Minsky1961",
+        "ref": "Ch. 6",
+        "role": "Finite symbol support of finite-control Turing programs"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Complexity.FiniteAlphabet",
+        "role": "Reachable-alphabet finiteness and bisimilar machine subtype restriction"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves exists_finite_reachable_alphabet from FinTM2's built-in Fintype instances (ΛFin, σFin, Γk₀Fin) with zero.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Closes a key Mathlib FinTM2.",
+      "physlib_physlean": "No Turing machine alphabet metatheory.",
+      "coq_rocq": "Not needed in Coq Undecidability.",
+      "isabelle_afp": "Not needed in Isabelle AFP.",
+      "other_lean": "Powers FiniteAlphabetBridge so PhysProof InNP."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact reachability support and bisimilar subtype restriction for arbitrary Mathlib.",
+      "where_idealization_breaks": [
+        "Nonconstructive finite-set union over Set.range hides concrete bit-width constants."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Even if a machine's declared scratch-stack type allows arbitrary natural numbers, a finite control.",
+    "paper_vs_kernel_trap": "Pure discrete automaton metatheory without physical dynamics: whereas textbook multi-tape Turing machines assume a single.",
+    "key_equation_ascii": "(TM2.step (restrictStmt A M) c).map eraseCfg = TM2.step M (eraseCfg c)",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finiteness of TM2 internal state register",
+      "formal_binder": "[Finite σ]",
+      "what_breaks_if_dropped": "If the internal state type σ were infinite instead of satisfying.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.8,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.TM2FiniteAlphabet.exists_finite_reachable_alphabet",
+    "informal_claim": "Every bundled Mathlib FinTM2 reaches only finitely many stack symbols across all.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp",
+      "cases",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Proving eraseCfg_injective and erase_iterate ensures the restricted finite-alphabet machine.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Provide a computable Finset symbol collector when control labels."
+}

@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.Complexity.PolyTime",
+  "fingerprints": {
+    "decl_sig_sha256": "fbd4b8f4d601d76e5176560735eee8806034b8f60249178a897476041ddf6d36",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure discrete computational complexity foundation without physical dynamics defining Boolean decision-problem classes InP, InNP, and PNeNP.",
+    "formal_envelope": "Defines DecisionProblem := List Bool -> Bool, InP, InNP, and PNeNP over Turing.TM2ComputableInPolyTime; proves.",
+    "proof_engine": "Embeds deterministic TM2 deciders into certificate-ignoring verifiers via simp and exact."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure discrete Turing-machine complexity module with zero sorrys, zero custom axioms, and pure-kernel assertions."
+  },
+  "literature": {
+    "bib_keys": [
+      "Cook1971",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Cook1971",
+        "ref": "Sec. 1",
+        "role": "Foundational formulation of P, NP, and polynomial reducibility"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Complexity.PolyTime",
+        "role": "Definitions of InP, InNP, PNeNP and proof of p_subset_np"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Specializes Mathlib's Turing.TM2ComputableInPolyTime to Boolean predicates List Bool -> Bool with output encoding fun.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Defines standard decision-problem classes InP.",
+      "physlib_physlean": "No P or NP complexity-class.",
+      "coq_rocq": "Parallels P and NP definitions.",
+      "isabelle_afp": "Parallels P and NP definitions.",
+      "other_lean": "Root complexity-class interface used by."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact asymptotic polynomial-time complexity class definitions over Mathlib multi-stack FinTM2 machines.",
+      "where_idealization_breaks": [
+        "Arbitrary degree polynomials in InP admit impractically large exponents like n^100"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Any deterministic polynomial-time TM2 decision procedure immediately serves as an NP verifier by requiring a zero-length.",
+    "paper_vs_kernel_trap": "Pure discrete Turing complexity without physical dynamics; unlike textbook NP definitions using <= certificate bounds and delimiter.",
+    "key_equation_ascii": "(forall L, InP L -> InNP L)  and  (PNeNP <-> not (forall L, InNP L -> InP L))",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Deterministic polynomial-time TM2 decidability of L",
+      "formal_binder": "(h : InP L)",
+      "what_breaks_if_dropped": "Without the hypothesis (h : InP L), an arbitrary predicate L : List.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.85,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Complexity.p_subset_np",
+    "informal_claim": "Every Boolean decision problem L : List Bool -> Bool decidable in polynomial time.",
+    "key_tactic_idioms": [
+      "simp",
+      "exact",
+      "congr",
+      "funext"
+    ],
+    "anti_goodhart_lesson": "Constructing an explicit halting FinTM2 witness inP_const_true proves InP and InNP.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Link InP and EncodedSAT via TimedTableau.originalNP_reduces and InP.precompose to state P =."
+}

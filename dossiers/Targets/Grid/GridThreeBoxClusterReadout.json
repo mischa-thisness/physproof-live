@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Targets.Grid.GridThreeBoxClusterReadout",
+  "fingerprints": {
+    "decl_sig_sha256": "9789cccdb3a1654b7d36f2b62b8ddb24648dd859b5e2ff8c5432586439e21171",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs an explicit PosSemidef-certified binary POVM on the three-site witness region FGH of the 9-qubit 3x3 grid.",
+    "formal_envelope": "Defines the 8x8 sparse Hermitian exchange matrix Q on threeBoxClusterWitnessRegion, certifies PosSemidef bounds for effects (1.",
+    "proof_engine": "Sparse Hermitian branch-exchange matrix decomposition with positive diagonal remainder."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 9-qubit 3x3 finite-grid proof (perm_sorry=False, 0 custom axioms, E0 ideal noiseless finite POVM)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Almheiri2015QEC",
+      "PhysProof2026",
+      "Pastawski2015"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Almheiri2015QEC",
+        "ref": "Sec. 2",
+        "role": "Regional observable reconstruction on minimal distinguishing subregions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Targets.Grid.GridThreeBoxClusterReadout",
+        "role": "Direct Lean 4 construction of the certified binary POVM on FGH"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Converts a raw off-diagonal reduced-density witness entry (+/- 1/4) into a complete PosSemidef-certified 8x8 binary POVM.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Matrix.PosSemidef and Matrix.single; POVM construction uses PhysProof/TauCeti",
+      "physlib_physlean": "No finite-dimensional POVM state-discrimination formalization",
+      "coq_rocq": "None for certified multi-qubit lattice POVM state discrimination",
+      "isabelle_afp": "None for explicit 3-site POVM effect positivity proofs",
+      "other_lean": "Constructive 3-site deterministic POVM readout on 3x3 cluster pair in PhysProof"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite-dimensional two-outcome POVM Born statistics on the 8-dimensional FGH Hilbert space.",
+      "where_idealization_breaks": [
+        "Single-site loss reducing FGH to a 2-site subset"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Measuring an explicit three-qubit branch-exchange binary POVM across sites F, G, and H deterministically separates the 9-qubit three-box.",
+    "paper_vs_kernel_trap": "Exhibiting a Hermitian observable with opposite +/- 1 expectations does not by itself certify a valid quantum measurement.",
+    "key_equation_ascii": "E_plus = (1 + Q)/2 >= 0, E_minus = (1 - Q)/2 >= 0, measure(cluster) = (1,0), measure(",
+    "glossary_anchors": [
+      "lean4",
+      "constructivity"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Injectivity of 4-branch restriction onto witness region",
+      "formal_binder": "restriction_injective : Function.Injective r",
+      "what_breaks_if_dropped": "If the four branch restrictions r 0, r 1, r 2, r 3 were not.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.3,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "threeBoxClusterReadout",
+    "informal_claim": "Constructs a PosSemidef-certified 8x8 binary POVM on the three-site FGH region of the 9-qubit 3x3 grid.",
+    "key_tactic_idioms": [
+      "simp and norm_num on spa",
+      "rw diagonal_decompositio"
+    ],
+    "anti_goodhart_lesson": "Certify both PosSemidef bounds (1 + Q >= 0 and 1 - Q >=.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize the FGH binary POVM construction uniformly to every eligible region containing F, G."
+}

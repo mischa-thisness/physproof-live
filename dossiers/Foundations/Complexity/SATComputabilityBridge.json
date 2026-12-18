@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Foundations.Complexity.SATComputabilityBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Clause-scoped single-theorem pure-kernel bridge re-exporting upstream TauCeti Turing computability of the positive.",
+    "formal_envelope": "Pure-kernel wrapper (assert_pure_kernel, scope=clauses) certifying OAI.FixedClauseThreshold.Computability.MainStatement under three standard Lean.",
+    "proof_engine": "Directly forwards the upstream TauCeti MainStatement certificate."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified pure-kernel via assert_pure_kernel (propext, Classical.choice, Quot.sound; zero sorrys, zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Mathlib4",
+      "OpenAIMath2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Mathlib4",
+        "ref": "Computability.PartrecCode (Nat.Partrec.Code)",
+        "role": "Concrete partial-recursive code model witnessing Turing computability of rational approximations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "OAI.FixedClauseThreshold.Computability.MainStatement",
+        "role": "Upstream TauCeti proof of 2^(-r)-accurate Turing computability for the random 3-SAT threshold"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Specializes fixed-clause random k-SAT threshold theory to k = 3.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Targets Mathlib Nat.Partrec.Code as the.",
+      "physlib_physlean": "No computable phase-transition or random-CSP.",
+      "coq_rocq": "CoRN formalizes computable real analysis.",
+      "isabelle_afp": "No formalization of random 3-SAT.",
+      "other_lean": "Complements RandomSATBridge (PP-0194/PP-0195) and contrasts."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Unbounded-time Turing computability of 2^(-r)-accurate rational approximations.",
+      "where_idealization_breaks": [
+        "Existence of a halting Nat.Partrec.Code yields no."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Unlike spectral-gap or halting thresholds that encode uncomputable Busy Beaver jumps Formalized and typechecked directly inside.",
+    "paper_vs_kernel_trap": "In Lean with Classical.choice, every real number exists nonconstructively, so merely defining Formalized and typechecked directly inside.",
+    "key_equation_ascii": "exists c : Nat.Partrec.Code, forall r : Nat, |q_approx(eval c r) - alpha_3SAT| <= 2^(",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "assert-pure-kernel",
+      "headline-scope-ledger"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Effective convergence rate enabling 2^(-r) halting stop",
+      "formal_binder": "(effective finite-size convergence modulus inside MainS",
+      "what_breaks_if_dropped": "A Cauchy or monotone limit of computable rationals without.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.15,
+    "computation_weight": 0.65,
+    "information_weight": 0.2,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.RandomSAT.three_sat_threshold_computable",
+    "informal_claim": "The positive random 3-SAT phase-transition threshold admits a Turing-computable 2^(-r)-accurate.",
+    "key_tactic_idioms": [
+      "Direct upstream OAI Main",
+      "Compile-time assert_pure"
+    ],
+    "anti_goodhart_lesson": "A wrapped def MainStatement : Prop hides quantifiers.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add an unpacked PhysProof corollary exposing the explicit."
+}

@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Targets.Grid.GridAreaLaw",
+  "fingerprints": {
+    "decl_sig_sha256": "c78626394761809161b82ed5e5179a1243d110e911ba774dae8cb288c93b1f62",
+    "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines the finite open L by L square-lattice graph, cut-perimeter functional, and the open UniformAreaLaw target.",
+    "formal_envelope": "Defines SimpleGraph grid on Vertex L with decidable adjacency, defines boundary via HolographicEntropyCone.cut, proves.",
+    "proof_engine": "Decidable lattice-coordinate adjacency and finite-sum evaluation via simp, omega, and norm_num."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Contains 1 intentional open-problem sorry in uniform_area_law_unconditional (OpenAI family 265 2D gapped area-law conjecture)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hastings2007",
+      "OpenAIMath2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hastings2007",
+        "ref": "Sec. I (area-law conjecture in D >= 2 vs 1D proof)",
+        "role": "Established the 1D gapped area law while leaving general 2D gapped lattice."
+      },
+      "direct_formalized_source": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "Family 265 (2D gapped grid area-law target)",
+        "role": "Source of the finite square-grid boundary setup and UniformAreaLaw target surface"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Defines open-grid cut perimeter and states UniformAreaLaw with C depending only on (q, J.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Instantiates Mathlib SimpleGraph on Fin.",
+      "physlib_physlean": "PhysLean has no 2D spin-lattice.",
+      "coq_rocq": "No 2D gapped lattice area-law.",
+      "isabelle_afp": "AFP graph theory covers general.",
+      "other_lean": "Root geometry hub imported across."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Open-boundary finite L by L square graphs with nearest-neighbor Manhattan adjacency.",
+      "where_idealization_breaks": [
+        "Periodic torus boundary conditions add wrap-around edges absent from open-grid boundary."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "On an open L by L square lattice without periodic wrap-around, boundary(A) counts nearest-neighbor edges crossing.",
+    "paper_vs_kernel_trap": "In the Lean kernel uniform_area_law_unconditional carries an explicit open sorry and only the finite 2 by 2.",
+    "key_equation_ascii": "boundary({(0,0)} in Vertex 2) = 2; Adj(v,w) <-> d_1(v,w) = 1",
+    "glossary_anchors": [
+      "gate0-anti-goodhart",
+      "holographic-entropy",
+      "headline-scope-ledger"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Open finite grid subset domain",
+      "formal_binder": "(A : Finset (Vertex L))",
+      "what_breaks_if_dropped": "corner_boundary has no A binder and hardcodes L = 2 on ({(0, 0)}.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.2,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "corner_boundary",
+    "informal_claim": "The corner singleton {(0, 0)} of an open 2 by 2 square lattice (Vertex.",
+    "key_tactic_idioms": [
+      "intro",
+      "simp",
+      "omega",
+      "norm_num"
+    ],
+    "anti_goodhart_lesson": "Benchmark theorems compiling via omega and simp in a 6-declaration root file.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Audit UniformAreaLaw against GridGapOnlyAreaObstruction and connect non-vacuous local-Hamiltonian hypotheses to Chebyshev/interaction-picture AGSP."
+}

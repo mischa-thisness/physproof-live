@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Foundations.InformationThermodynamics.SpaceBoundedCellProbeThermo",
+  "fingerprints": {
+    "decl_sig_sha256": "5d3fba6e553dc56bea7fc1a6f7ebb19f2043d954c110ff77240b03360d63af27",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Clause-scoped pure-kernel synthesis coupling zero-axiom cell-probe memory mutations, 64-bit Landauer register erasure.",
+    "formal_envelope": "Pure-kernel 12-clause synthesis (assert_pure_kernel, scope=clauses) over BitMem S w.",
+    "proof_engine": "Telescopes Hamming-weight and bit-erasure identities across multi-epoch cell-probe."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.InformationThermodynamics.SpaceBoundedCellProbeThermo.rv64_headroom_sharp_witness"
+    ],
+    "audit_notes": "Pure-kernel (assert_pure_kernel: 0 sorrys, scope=clauses)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wheeler1990",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wheeler1990",
+        "ref": "Information, Physics, Quantum (Reversible vs irreversib",
+        "role": "Conceptual synthesis connecting memory irreversibility, thermodynamic dissipation, and cosmic bit budgets"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.InformationThermodynamics.SpaceBoundedCellP",
+        "role": "Unifies CellProbeCleanRoom0, LandauerSiliconBridge, Wheeler.Reversibility, ClassicalLHL, and PhysicalSearchBudget"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Introduces the exact algebraic telescoping law regBitToggles + regWeight_old =.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Combines bit-register combinatorics, Shannon/collision entropy.",
+      "physlib_physlean": "No cell-probe thermodynamics or Bennett.",
+      "coq_rocq": "Reversible circuits and LHL exist.",
+      "isabelle_afp": "No formal unification of cell-probe.",
+      "other_lean": "Cone 07 multi-module synthesis hub."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Multi-epoch deterministic mutations of S words of width.",
+      "where_idealization_breaks": [
+        "Bennett's zero-heat bijection bennettTapeBijection avoids intermediate erasure."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A finite T-step history register lets bennettTapeBijection evolve reversibly with zero bath.",
+    "paper_vs_kernel_trap": "Single 0-to-1 writes have zero bitErasures and global in-place permutations (wordSwapEquiv) incur zero.",
+    "key_equation_ascii": "Toggles(m0..mT) + Weight(m0) = 2 * Erasures(m0..mT) + Weight(mT),  Weight(m) <= S * w",
+    "glossary_anchors": [
+      "landauer-principle",
+      "cic0",
+      "headline-scope-ledger"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Bounded S*w-bit working memory forcing overwrite telesc",
+      "formal_binder": "(m : BitMem S w) -- memWeight m <= S * w",
+      "what_breaks_if_dropped": "Without lane-local oblivious reset or entropy overflow H p_hist.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.35,
+    "information_weight": 0.3,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.InformationThermodynamics.SpaceBoundedCellProbeThermo.space_bounded_cell_probe_thermo_synthesis",
+    "informal_claim": "Across 12 pure-kernel clauses, d=1 64-bit cell-probe epoch flips.",
+    "key_tactic_idioms": [
+      "Telescoping Nat identity",
+      "Injective BitVec-to-BitR",
+      "Bijective zero-heat cont"
+    ],
+    "anti_goodhart_lesson": "Bounding bit toggles without the weight-conservation identity Toggles.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compose chronogram d >= 2 dynamic cell-probe query."
+}

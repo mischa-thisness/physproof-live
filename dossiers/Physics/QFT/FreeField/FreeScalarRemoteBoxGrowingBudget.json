@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FreeScalarRemoteBoxGrowingBudget",
+  "fingerprints": {
+    "decl_sig_sha256": "c6d39587d7d7af9034e16f5821ed0eed1b94baab7057b2624212c5250b141c4c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves remote-box approximation of nonzero free-scalar vacuum covariances retains a positive error floor under subcritical operator-norm.",
+    "formal_envelope": "Covers the non-interacting 3+1D massive free scalar net under subcritical norm growth below 2*pi*m.",
+    "proof_engine": "Multiplies collar decay exp(-2*pi*m*(L-4)) by K(L) using filter limits, norm_num, and nlinarith."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.FreeScalarRemoteBoxGrowingBudget.critical_budget_not_tendsto_zero"
+    ],
+    "audit_notes": "Pure-kernel Lean 4 theorem; 0 sorrys, 0 custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "HastingsKoma2006"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. II.4",
+        "role": "Local algebra clustering foundation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "HastingsKoma2006",
+        "ref": "Sec. 2",
+        "role": "Exponential correlation decay from mass gap"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Specializes massive correlation decay to concrete Fock region algebras under growing operator-norm budgets K(L).",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib filter limits and.",
+      "physlib_physlean": "No Haag-Kastler remote-box norm bounds.",
+      "coq_rocq": "None for massive scalar AQFT.",
+      "isabelle_afp": "None for QFT operator approximation.",
+      "other_lean": "Unique to PhysProof free-scalar clustering."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact mathematical bound for free massive scalar fields (m > 0).",
+      "where_idealization_breaks": [
+        "Massless limit m -> 0 with algebraic decay"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Approximating a correlated state on the vacuum from a remote box at distance L fails.",
+    "paper_vs_kernel_trap": "Textbook clustering bounds assume fixed operator norms, whereas the kernel formalizes growing budgets K(L) for the free.",
+    "key_equation_ascii": "K(L)*exp(-2*pi*m*(L-4)) -> 0 => err_vac(L) >= |Cov(A,D)| / (2*||A||) > 0",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Subcritical norm growth exponent",
+      "formal_binder": "(hα : α < 2 * Real.pi * m)",
+      "what_breaks_if_dropped": "At critical exponent 2*pi*m with positive K0, the weighted budget equals K0 constantly.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.FreeScalarRemoteBoxGrowingBudget.critical_budget_not_tendsto_zero",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.FreeScalarRemoteBoxGrowingBudget"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.15,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "eventually_remote_box_error_floor_of_weighted_budget",
+    "informal_claim": "Nonzero vacuum covariance forces a positive eventual remote-box error floor whenever the weighted budget.",
+    "key_tactic_idioms": [
+      "have",
+      "norm_num",
+      "nlinarith"
+    ],
+    "anti_goodhart_lesson": "Pairs subcritical impossibility with critical-rate non-decay so the exponent bound is proven.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend growing-budget remote approximation floors to general Lorentz-separated double cones."
+}

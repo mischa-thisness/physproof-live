@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.BundleAtlasBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "36b4fc17facec671601eee51237505861881194b4188ae731037fec2c99ab167",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Bridges locally trivial unitary principal bundles over normed spaces to transport atlases, proving continuous equivariant horizontal.",
+    "formal_envelope": "Covers principal bundles with structure group unitary A for complete normed star-algebras.",
+    "proof_engine": "Star-inverted chart equivalences, Lebesgue open-cover itineraries, and quaternionic single-chart obstruction witnesses."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.UnitaryBundleLift.BundleAtlasWitness.fourDim_no_single_chart",
+      "PhysProof.UnitaryBundleLift.BundleAtlasWitness.fourDim_unstarred_no_left_law"
+    ],
+    "audit_notes": "Pure-kernel verified via AssertPureKernel and AssertNoSorry, including a two-chart non-Abelian unit-quaternion witness refuting unstarred."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "Nakahara2003"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Ch. II.3",
+        "role": "Global existence and uniqueness of principal horizontal lifts"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Nakahara2003",
+        "ref": "Ch. 9.4",
+        "role": "Local chart transitions and horizontal lift gluing"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces curved base manifolds and finite-dimensional Lie groups with real normed base spaces.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has topological fiber bundles and.",
+      "physlib_physlean": "No multi-chart non-Abelian horizontal-lift existence.",
+      "coq_rocq": "No principal bundle horizontal-lift existence.",
+      "isabelle_afp": "ODE Picard existence exists without.",
+      "other_lean": "Extends topological bundle formalizations with."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Locally trivial unitary principal bundles over normed vector spaces with smooth C1.",
+      "where_idealization_breaks": [
+        "Base space is a global normed vector space rather."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Parallel transport across overlapping gauge patches stitches local horizontal solutions together using unitary transition functions.",
+    "paper_vs_kernel_trap": "Left principal actions induce right chart transitions, so the kernel applies star inversion to enforce non-Abelian left.",
+    "key_equation_ascii": "starCoord_j(p) = starTrans_ij(x) * starCoord_i(p),  exists! l, proj(l) = gamma /\\ IsH",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Banach completeness of ambient star-algebra",
+      "formal_binder": "[CompleteSpace 𝔸]",
+      "what_breaks_if_dropped": "Dropping Banach completeness of the ambient star-algebra prevents chart-level Picard ODE iterations.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.25,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.LocallyTrivialPrincipalBundle.starTrans",
+    "informal_claim": "Star-inverted transition maps convert right principal chart transitions into left unitary atlas cocycles, enabling.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Pair general bundle-lift theorems with nontrivial multi-chart non-Abelian witnesses like fourDim_no_single_chart.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend the normed-base transport atlas bridge from vector-space bases to charted smooth."
+}

@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Foundations.Metatheory.LanguageOfThought",
+  "fingerprints": {
+    "decl_sig_sha256": "11d25a0c191041e4ee24cbe01c0e96a5d9ad4cb17aa0a2c04f200e8e4ad1e8eb",
+    "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
+    "empirical_links_sha256": "3248c26b63cc2892cd2d85428e5f92dc172ef53f73e49e957e75aff051fdc34c"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Compiles fourteen claims from Kean et al.",
+    "formal_envelope": "Finite 14-constructor LotClaim to 6-constructor LotVerdict.",
+    "proof_engine": "Proves individual verdict equations by finite case."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": true,
+    "permanent_e3_ceiling": true,
+    "adversarial_guards": [],
+    "audit_notes": "Carries perm_sorry=True via three guarded."
+  },
+  "literature": {
+    "bib_keys": [
+      "LairdLebiereRosenbloom2017",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LairdLebiereRosenbloom2017",
+        "ref": "Sec. 2-4, Central symb",
+        "role": "Computational architecture separating symbolic deduction."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.Metatheory.LanguageOfThought",
+        "role": "Compiled Lean 4 verdict table for language-of-thought dissociation claims"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces human fMRI neuroimaging and aphasia behavioral.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "none",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure E0 epistemic verdict table mapping thirteen.",
+      "where_idealization_breaks": [
+        "Does not model BOLD fMRI hemodynamics, aphasia."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure E0 metatheoretic claim ledger with zero hemodynamic BOLD fMRI or neural Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "All fourteen *_verdict theorems (including closureIsExecutionNotExpression_verdict Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "classifyLotClaim(LotClaim) in {provenInHouse, emp",
+    "glossary_anchors": [
+      "permanent-sorry-registry"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Six-valued LotVerdict epistemic partition",
+      "formal_binder": "(c : LotClaim)",
+      "what_breaks_if_dropped": "Neither closureIsExecutionNotExpression_verdict nor.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.5,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "closureIsExecutionNotExpression_verdict",
+    "informal_claim": "Evaluating the hardcoded classifyLotClaim lookup table.",
+    "key_tactic_idioms": [
+      "decide",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Keep empirical neuroscience claims tagged.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize concrete code-length invariance lemmas."
+}

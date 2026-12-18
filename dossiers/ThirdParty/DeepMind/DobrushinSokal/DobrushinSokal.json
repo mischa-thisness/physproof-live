@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.DobrushinSokal.DobrushinSokal",
+  "fingerprints": {
+    "decl_sig_sha256": "00f67465beb54f37e14cc8d9e5dad97351a78b4a4a69c7d5f9a4ab9577f356b3",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2606.29404 (Neumann) (see PhysProof/ThirdParty/DeepMind/DobrushinSokal/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Proves the multi-body Dobrushin-Sokal convergence criterion bounding effective activities, volume correlations, and pinned absolute.",
+    "formal_envelope": "Holds over arbitrary site types X for IsSimplePotential V, complex fugacities z.",
+    "proof_engine": "Bounds Kirkwood-Salsburg sums by infinite Dobrushin products over spanning hypergraphs."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel Lean 4 theorems with zero sorrys and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Balaban1988",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Balaban1988",
+        "ref": "Sec. 2",
+        "role": "Multi-scale convergent lattice expansion bounds"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "arxiv:2606.29404",
+        "role": "Multi-body Dobrushin-Sokal convergence theorem"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Generalizes to arbitrary site types X without countability or DecidableEq assumptions.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "No statistical-mechanics cluster convergence theorems.",
+      "physlib_physlean": "Not in PhysLean.",
+      "coq_rocq": "None known.",
+      "isabelle_afp": "None in AFP.",
+      "other_lean": "Vendored DeepMind formal-papers (Apache-2.0)."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "High-temperature or low-fugacity gas phase satisfying the pointwise multi-body Dobrushin-Sokal.",
+      "where_idealization_breaks": [
+        "Critical points and first-order phase transitions violating r(x) <."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "When each site fugacity times its multi-body interaction product stays below sub-unity weight r.",
+    "paper_vs_kernel_trap": "Paper proofs enumerate countable lattice sites, whereas Lean uses WellOrderingRel hypergraph injections and strong induction.",
+    "key_equation_ascii": "|z(x)| * prod_{e ni x} D_V(alpha, x, e) <= r(x) < 1  =>  |z_eff(Lambda, x)| <= r(x)",
+    "glossary_anchors": [
+      "mathlib4",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Hard-core single-occupancy simplicity of V",
+      "formal_binder": "(hV : IsSimplePotential V)",
+      "what_breaks_if_dropped": "Without IsSimplePotential V, Kirkwood-Salsburg bounds cannot restrict correlation sums to finsetConfig.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.2,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "Papers.arxiv_2606_29404.dobrushin_sokal",
+    "informal_claim": "Pointwise multi-body Dobrushin-Sokal bounds imply sub-unity effective activities and uniform r.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Restricting potentials to two-body graphs or finite X would miss.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Instantiate the multi-body Dobrushin-Sokal criterion on concrete d-dimensional lattice Hamiltonians."
+}

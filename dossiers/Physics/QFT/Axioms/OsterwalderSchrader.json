@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.QFT.Axioms.OsterwalderSchrader",
+  "fingerprints": {
+    "decl_sig_sha256": "97973a6c07f042fc42c0fd4bb4e8848411ffe17298513e690a3182903048d14e",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines a four dimensional Osterwalder Schrader interface over total functions alongside trivialOSTheory witnesses and a totalized.",
+    "formal_envelope": "Formalizes OSTheory axioms and mass gap predicates on total Euclidean functions, where unrestricted linearity.",
+    "proof_engine": "Structural unfolding, linear rewriting, and finite-index arithmetic via simp, rw, exact."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.linear_functional_ne_junk_totalised_integral"
+    ],
+    "audit_notes": "Zero sorrys or custom axioms, but total function linearity collapses OSTheory to trivialOSTheory."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSchrader1973",
+      "GlimmJaffe1987"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSchrader1973",
+        "ref": "Section 3, Axioms E0-E4",
+        "role": "Original Euclidean Green function axioms"
+      },
+      "direct_formalized_source": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "Chapter 6, Section 6.1",
+        "role": "Euclidean Schwinger axioms, reflection positivity, and mass-gap decay"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Types Schwinger functionals over all real functions on four n dimensional Euclidean space instead.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib EuclideanSpace and MeasureTheory.",
+      "physlib_physlean": "PhysLean covers Lorentz kinematics and.",
+      "coq_rocq": "No Euclidean OS axiom formalization.",
+      "isabelle_afp": "No Osterwalder-Schrader Euclidean QFT entry.",
+      "other_lean": "No standalone OS Schwinger axiom."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Euclidean four-dimensional flat-spacetime Schwinger functional specification.",
+      "where_idealization_breaks": [
+        "Curved Lorentzian backgrounds lacking Wick rotation"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Euclidean quantum field theory encodes imaginary time correlation functions through reflection positivity, Euclidean symmetry, spatial cluster.",
+    "paper_vs_kernel_trap": "Replacing Schwartz test spaces with total functions breaks Bochner integral linearity on nonintegrable inputs and collapses OSTheory.",
+    "key_equation_ascii": "S_n(a * f + b * g) = a * S_n(f) + b * S_n(g); S_0(1) = 1",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "gate0-anti-goodhart",
+      "omega"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Sub-block arity bound in spatial block translation",
+      "formal_binder": "(_hk : k ≤ n)",
+      "what_breaks_if_dropped": "The unused bound k at most n in translateLastBlock does not guard indexing.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.15,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "OSTheory.hasMassGap_of_hasMassGapWithConstant",
+    "informal_claim": "Any OSTheory satisfying hasMassGapWithConstant at positive gap Delta and positive prefactor C satisfies.",
+    "key_tactic_idioms": [
+      "omega",
+      "rw",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Totalized linearity over unrestricted real functions admits trivial witnesses and collapses.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Migrate full multi-point non-coincident OS axioms onto the tempered Schwartz domain hierarchy."
+}

@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QFT.HKClustering.FredenhagenCore",
+  "fingerprints": {
+    "decl_sig_sha256": "84221da9ee52c39d891ead8401d732b43d23fb4515f62ba8c15510749b7179be",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves the sharp cut-plane complex-analytic estimate bounding |F(0)| by exp(-mu*r)*sqrt(Cp*Cm) for functions.",
+    "formal_envelope": "Pure single-variable complex analysis on collarDomain r paired.",
+    "proof_engine": "Pulls the cut plane back to the vertical."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel single-variable complex analysis with zero custom axioms, paired."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSchrader1973",
+      "HastingsKoma2006",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSchrader1973",
+        "ref": "Sec. 3-4, Cut-plane analytic continuation",
+        "role": "Axiomatic QFT paradigm of gluing half-plane holomorphic correlations across real spacelike windows"
+      },
+      "direct_formalized_source": {
+        "bib_key": "HastingsKoma2006",
+        "ref": "Sec. 2, Cut-plane exponential decay estimate",
+        "role": "Core complex-analytic engine converting half-plane spectral damping plus (-r, r) analyticity."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces elliptic-function sketches with a rotated tangent pullback to substrips.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Builds on Complex.tan, Complex.cos, AnalyticOnNhd.",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "Maximum modulus theorem exists without.",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "All complex functions holomorphic on C \\\\ ((-inf.",
+      "where_idealization_breaks": [
+        "Branch-point singularities or non-analytic jumps inside (-r."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A rotated tangent conformal map unfolds the open real analytic window (-r Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Literature invokes conformal or elliptic maximum principles in two lines without checking boundary Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "|F(0)| <= exp(-mu * r) * sqrt(C_plus * C_minus) on C \\\\ ((-inf, -r] U [r, inf))",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Holomorphicity across the open collar cutplane",
+      "formal_binder": "(hF : AnalyticOnNhd ℂ F (collarDomain r))",
+      "what_breaks_if_dropped": "Without analytic continuation across (-r, r), non-analytic profiles obey.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.FredenhagenCore.collar_decay_geom_needs_analyticity",
+      "witness_module": "PhysProof.Physics.QFT.HKClustering.FredenhagenCore"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.15,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FredenhagenCore.collar_decay_geom",
+    "informal_claim": "Functions analytic off (-inf, -r] U [r, inf) with half-plane.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Proving collar_decay_geom_attained alongside the upper bound certifies.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize collar_decay_geom to inhomogeneous additive error strips."
+}

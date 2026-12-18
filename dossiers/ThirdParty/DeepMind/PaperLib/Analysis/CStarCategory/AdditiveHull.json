@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.CStarCategory.AdditiveHull",
+  "fingerprints": {
+    "decl_sig_sha256": "3b98ae734d4a955eba18830ab632e9b396c3555df6ec8bcf7f1df22d13820451",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Constructs the intrinsic matrix additive hull C*-category over finite object lists and proves its.",
+    "formal_envelope": "Covers universe-polymorphic possibly non-unital C*-categories over finite object lists, while direct-sum decompositions.",
+    "proof_engine": "Equips typed morphism matrices with block composition, conjugate-star involution, intrinsic."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel Apache-2.0 DeepMind PaperLib module with zero sorrys and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "BratteliRobinson1987",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BratteliRobinson1987",
+        "ref": "Vol. 1, Ch. 2, Matrix C*-norms",
+        "role": "Operator-norm extension from base C*-algebras to finite matrix algebras"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Analysis.CStarCategory.AdditiveHull",
+        "role": "Direct Apache-2.0 Lean 4 intrinsic matrix additive hull of C*-categories"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Drops unitality when constructing the additive-hull C*-norm, requiring HasIdentities only for identity.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Mathlib4 has preadditive biproducts and.",
+      "physlib_physlean": "No C*-categories or superselection sector.",
+      "coq_rocq": "Absent from UniMath and MathComp.",
+      "isabelle_afp": "Absent from Isabelle/AFP category and.",
+      "other_lean": "Extends PaperLib CStarCategory.Basic toward Doplicher-Roberts."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure categorical operator algebra for finite orthogonal direct sums.",
+      "where_idealization_breaks": [
+        "Covers finite object lists only; infinite orthogonal sums require."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Provides pure C*-categorical block-matrix machinery motivating finite orthogonal direct sums of superselection sectors Formalized and typechecked directly inside the Lean 4 kernel without.",
+    "paper_vs_kernel_trap": "Textbooks invoke Hilbert representations for matrix norms, whereas Lean builds the C*-norm intrinsically from column.",
+    "key_equation_ascii": "(comp A g f).entry k i = sum_j A.comp (g.entry k j) (f.entry j i) /\\ (starHom A f).en",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "C*-norm identity on base category",
+      "formal_binder": "(A : CStarCategory.{u, v})",
+      "what_breaks_if_dropped": "Without the base C*-norm identity and positivity, column norms lose Cauchy-Schwarz.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.35,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "CStarCategory.AdditiveHull.isDirectSum_inSingleton",
+    "informal_claim": "Under HasIdentities, every finite object list in the additive hull forms.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "have",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Constructs the block-matrix C*-norm intrinsically from base hom-norms rather.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compose AdditiveHull with IdempotentCompletion to build the full C*-Cauchy envelope."
+}

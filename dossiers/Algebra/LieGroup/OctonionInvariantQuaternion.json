@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.OctonionInvariantQuaternion",
+  "fingerprints": {
+    "decl_sig_sha256": "2ab680cd1b7bd514004c614a69f94146b230a4617ec8cfbf6ec3cd0003330a10",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Identifies the six-dimensional octonion complement of one and axisI with complex three-space, proving every.",
+    "formal_envelope": "Constructs complex-linear fixIComplexAction on ComplexCoordinates, extracts exists_fixI_unit_eigenvector, establishes quaternion_preservation_iff, and proves exists_conjugate_preserves_quaternion.",
+    "proof_engine": "Left-alternativity validation of C-scalar action paired with complex linear-endomorphism eigenvector."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Kernel-pure formalization with zero custom axioms and zero sorrys, combining IsAlgClosed complex."
+  },
+  "literature": {
+    "bib_keys": [
+      "BaezHuerta2010",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BaezHuerta2010",
+        "ref": "Sec. 2.2-2.3, Stabilizer of an imaginary octonion is SU",
+        "role": "Shows fixing an imaginary unit turns its 6D octonion complement into C^3"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Mathlib4",
+        "ref": "LinearAlgebra.Eigenspace.IsAlgClosed",
+        "role": "Supplies eigenvector existence for C-linear endomorphisms on finite-dimensional C^3"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces abstract maximal-torus conjugacy in G2 with an explicit three-dimensional complex eigenvector.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Supplies IsAlgClosed eigenvector existence on.",
+      "physlib_physlean": "Does not formalize the G2.",
+      "coq_rocq": "No formalization of the SU(3).",
+      "isabelle_afp": "No formalization of invariant quaternion.",
+      "other_lean": "Bridges OctonionImaginaryAction to quaternion-stabilizer normal-subgroup."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for all real octonion automorphisms via the induced C^3.",
+      "where_idealization_breaks": [
+        "Fixing axisI recovers an SU(3)-like C^3 action, but division-algebraic."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Fixing one imaginary octonion turns the six orthogonal directions into complex three-space, whose complex.",
+    "paper_vs_kernel_trap": "Lean transports complex scalars through ComplexCoordinates instead of nonassociative Space, requiring sign negation Formalized.",
+    "key_equation_ascii": "g(axisI) = axisI ==> g|_{C^3} in End_C(C^3) ==> exists h in Aut(O), (h g h^-1)(H) = H",
+    "glossary_anchors": [
+      "mathlib4",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Stabilization of standard imaginary axisI",
+      "formal_binder": "(hg : equiv g axisI = axisI)",
+      "what_breaks_if_dropped": "Dropping equiv g axisI equals axisI lets cycleAut move axisI, breaking.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.25,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Octonion.exists_conjugate_preserves_quaternion",
+    "informal_claim": "Every real octonion automorphism is conjugate to an automorphism that fixes axisI.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "have",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "In complexEmbed, the third coordinate must negate its imaginary component.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove explicitly that the stabilizer subgroup {g : Aut |."
+}

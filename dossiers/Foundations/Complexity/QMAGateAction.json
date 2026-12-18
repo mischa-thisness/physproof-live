@@ -1,0 +1,136 @@
+{
+  "module": "PhysProof.Foundations.Complexity.QMAGateAction",
+  "fingerprints": {
+    "decl_sig_sha256": "761167e6a78a3a210c54c8d21d558d43d47ce922c90fb081b6f5103c2bc51223",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "PhysProof/Foundations/Complexity/QMAGateAction.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure mathematical linear-algebra module without physical dynamics computing the exact matrix-vector action of tensor-lifted.",
+    "formal_envelope": "Defines qmaBasisVector := Pi.single s 1 and proves sourceTensor_at_entry, sourceTensor_at_basis, qubit_val, hadamard_basis.",
+    "proof_engine": "Evaluates Kronecker matrix-vector products coordinate-wise using by_cases and simp."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Original PhysProof Apache-2.0 integration module (not an upstream file in openai/math, building."
+  },
+  "literature": {
+    "bib_keys": [
+      "NielsenChuang2010",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "NielsenChuang2010",
+        "ref": "Ch. 4.2",
+        "role": "Single-qubit and controlled-NOT action on multi-qubit computational bases"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Complexity.QMAGateAction",
+        "role": "Exact basis-column action of lifted H, T, and CNOT matrices"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Derives symbolic basis-ket action theorems directly from full 2^(work+1) x 2^(work+1) sourceTensor.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Provides missing n-qubit basis-ket rewrite.",
+      "physlib_physlean": "No multi-qubit gate-on-ket symbolic simplifier.",
+      "coq_rocq": "Parallels n-qubit Kronecker ket action.",
+      "isabelle_afp": "Parallels tensor-lifted gate action lemmas.",
+      "other_lean": "Drives symbolic 33-gate basis evaluation."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite-dimensional complex matrix-vector action of single-qubit and two-qubit tensor-lifted.",
+      "where_idealization_breaks": [
+        "Strict locality on wire i omits cross-talk couplings."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Applying a lifted single-qubit Hadamard or phase-T gate inside a (work + 1)-qubit register.",
+    "paper_vs_kernel_trap": "Pure finite-dimensional matrix-vector algebra without physical dynamics; qmaBasisVector is a plain function SourceSpinBasis n ->.",
+    "key_equation_ascii": "H_i |t> = bellScale * (|t[i:=0]> + (-1)^(t_i) |t[i:=1]>);  CNOT_{c,t} |s> = |qmaContr",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "In-range target wire index Fin (work + 1)",
+      "formal_binder": "(i : Fin (work + 1))",
+      "what_breaks_if_dropped": "Note wire i = work is in-range for Fin (work +.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.75,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.Complexity.Quantum.hadamard_basis",
+    "informal_claim": "Multiplying the (work + 1)-qubit lifted Hadamard matrix qmaGateMatrix work (.hadamard i.val).",
+    "key_tactic_idioms": [
+      "simp",
+      "rw",
+      "by_cases",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Evaluating full Kronecker product matrices against qmaBasisVector prevents axiomatizing local.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "qmaBasisVector",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Add automated simp-set tags for controlled-Z and Swap gate combinations."
+}

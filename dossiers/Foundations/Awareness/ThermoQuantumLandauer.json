@@ -1,0 +1,140 @@
+{
+  "module": "PhysProof.Foundations.Awareness.ThermoQuantumLandauer",
+  "fingerprints": {
+    "decl_sig_sha256": "9235dc739015463b2d3620c60a3ff8c1a58a42836cb71e1bad7ef9cd3723f9fe",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Connects finite-dimensional unitary qubit-bath quantum Landauer erasure (Reeb-Wolf) for an initially maximally mixed Fin.",
+    "formal_envelope": "Pure-kernel finite-dimensional quantum mechanics on Fin 2 x dB (and Fin 2.",
+    "proof_engine": "Matrix trace/entropy rewriting, exponential Boltzmann weight asymptotic limits, and counterexample."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Awareness.bare_landauer_fails",
+      "PhysProof.Awareness.bracketGap_not_accounted",
+      "PhysProof.Awareness.entropy_pos_needs_posDef",
+      "PhysProof.Awareness.exact_erasure_impossible",
+      "PhysProof.Awareness.landauer_floor_not_attained",
+      "PhysProof.Awareness.swap_residual_needs_pos_beta",
+      "PhysProof.Awareness.upper_bound_fails_negative_temperature"
+    ],
+    "audit_notes": "Pure-kernel finite-dimensional quantum thermodynamics over Fin 2 x dB and Fin 2."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReebWolf2014",
+      "Riechers2021Landauer"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReebWolf2014",
+        "ref": "New J. Phys. 16, 103011 (2014), Thm. 3",
+        "role": "Derives exact finite-dimensional quantum Landauer equality from unitary system-bath mechanics."
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReebWolf2014",
+        "ref": "New J. Phys. 16, 103011 (2014), Sec. 2-3",
+        "role": "Supplies the uncorrelated qubit-Gibbs unitary setup and residual-entropy heat floor formalized here."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Specializes the Reeb-Wolf finite-dimensional heat inequality from QuantumLandauerErasure to a maximally mixed.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides Tendsto, Real.exp, and Hermitian.",
+      "physlib_physlean": "No quantum information-thermodynamics Landauer module.",
+      "coq_rocq": "No finite-dimensional Reeb-Wolf quantum Landauer.",
+      "isabelle_afp": "Quantum matrix libraries exist without.",
+      "other_lean": "Builds on PhysProof QuantumLandauerErasure and."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Isolated joint unitary evolution on Fin 2 tensor finite-dimensional bath.",
+      "where_idealization_breaks": [
+        "Initial system-bath quantum correlations or entanglement can allow apparent."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Swapping a maximally mixed qubit with a finite-dimensional Gibbs bath of energy splitting epsilon.",
+    "paper_vs_kernel_trap": "Informal physics states bit erasure costs at least kB * T * ln 2.",
+    "key_equation_ascii": "erasureHeat(T, H, U) >= kB * T * (ln 2 - S_vN(rho_S'))",
+    "glossary_anchors": [
+      "landauer-principle",
+      "linarith",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive-definiteness of reduced qubit state",
+      "formal_binder": "(hpos : PosDef ...)",
+      "what_breaks_if_dropped": "Dropping the positive-definiteness hypothesis (h : sigma.M.mat.PosDef) in S_vN_pos_of_posDef_qubit (derived.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Awareness.entropy_pos_needs_posDef",
+      "witness_module": "PhysProof.Foundations.Awareness.ThermoQuantumLandauer"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.15,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Awareness.LandauerAccounted.dominates_all_floors",
+    "informal_claim": "For any physical system P and rational thermodynamic accounting A satisfying LandauerAccounted.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "An identity unitary dissipates zero heat because it performs zero.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": "landauer",
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "gibbsState_smul",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Formalize explicit finite-bath dimension corrections O(1 / log |dB|)."
+}

@@ -1,0 +1,128 @@
+{
+  "module": "PhysProof.Validation.RawData.NeutrinoOscillationPoissonCert",
+  "fingerprints": {
+    "decl_sig_sha256": "b8cd3b210514a023dc5217bfdb66b77f44a054e6ecd232112651aa87ce3c958c",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Refutes zero neutrino mixing and zero mass-splitting in pure CIC_0.",
+    "formal_envelope": "Proves two-flavor zero-parameter unit survival, > 5.6-sigma.",
+    "proof_engine": "Uses degree-20 Taylor lower bounds on exp(lambda)."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero-axiom pure-CIC_0 E4 certificate (assert_zero_axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "PDG2024",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PDG2024",
+        "ref": "KamLAND PRL 94, 081801",
+        "role": "Reactor antineutrino disappearance deficits"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Phys. Rev. D 110, 030001 Sec. 14 & T2K PRL 112, 061802 ",
+        "role": "Combined reactor disappearance and accelerator nu_e appearance event-count exclusion"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Bounds the T2K Poisson upper tail via an exact degree-20.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Zero Mathlib4 imports; pure Nat.",
+      "physlib_physlean": "PhysLean does not formalize neutrino.",
+      "coq_rocq": "No reactor/accelerator neutrino Poisson p-value.",
+      "isabelle_afp": "No analogous zero-axiom neutrino oscillation.",
+      "other_lean": "Extends Real-valued NeutrinoTest with an."
+    }
+  },
+  "empirical": {
+    "tier": "E4",
+    "modality": "direct_experiment",
+    "observable": "Empirical observable linked.",
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Holds across all models satisfying the explicit Lean.",
+      "where_idealization_breaks": [
+        "Fails outside the formalized domain."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "If neutrinos had zero mixing or zero mass splitting, survival probability would.",
+    "paper_vs_kernel_trap": "Evaluating e^(-lambda) and infinite Poisson sums normally needs real analysis; truncating.",
+    "key_equation_ascii": "lam^n * (n + 1) * K! * alphaDen < alphaNum * n! *",
+    "glossary_anchors": [
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Observed event deficit / excess relative",
+      "formal_binder": "(h : checkDisappearanceDeficitSigma b k = tru",
+      "what_breaks_if_dropped": "Replacing observed counts with no-oscillation.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.42,
+    "computation_weight": 0.3,
+    "information_weight": 0.28,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "dimensionless / rational SI observable",
+    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024 rational constants",
+    "characteristic_lab_scale": "Published laboratory regime",
+    "breakdown_scale": "Outside certified PriorRegime domain",
+    "falsification_protocol": {
+      "observable_inequality": "|y_obs - y_th| <= k * sigma",
+      "apparatus_class": "Peer-reviewed experimental setup",
+      "refuting_outcome": "Measured band disjoint from theoretical",
+      "executable_check_ref": null
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "neutrinoEmpiricalTierCode",
+    "informal_claim": "Refutes zero neutrino mixing and zero mass-splitting.",
+    "key_tactic_idioms": [
+      "cases",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "State every physical domain hypothesis explicitly.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend NeutrinoOscillationPoissonCert bridges."
+}

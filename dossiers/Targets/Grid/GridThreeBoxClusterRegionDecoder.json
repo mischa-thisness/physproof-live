@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Targets.Grid.GridThreeBoxClusterRegionDecoder",
+  "fingerprints": {
+    "decl_sig_sha256": "fe2ae6ec1f6c9bcc95c8f3c136070ba00bdf9c6840e8ab3d3219693b2e9f39ea",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs an explicit regional CPTP decoder and characterizes which subsets of the 9-qubit 3x3 grid recover.",
+    "formal_envelope": "Proves that a state-independent CPTPMap on RegionConfiguration 2 A recovers MState.pure psi for all.",
+    "proof_engine": "Coordinate swap equivalences, CPTP restriction composition, and pure-region impossibility bounds."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 Lean 4 proof (perm_sorry=False, zero custom axioms) on a finite 9-qubit 3x3."
+  },
+  "literature": {
+    "bib_keys": [
+      "Almheiri2015QEC",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Almheiri2015QEC",
+        "ref": "Sec. 2-3",
+        "role": "Subregion state reconstruction from eligible spatial regions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Targets.Grid.GridThreeBoxClusterRegionDecoder",
+        "role": "Direct Lean 4 construction and iff characterization of regional pure-ket CPTP decoders"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Transports the 3-site CPTP recovery channel threeBoxClusterDecoder across all eligible 3x3 grid subsets.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Equiv.Perm and Finset; regional.",
+      "physlib_physlean": "No regional CPTP quantum decoder.",
+      "coq_rocq": "None for symmetry-transported regional CPTP.",
+      "isabelle_afp": "None for necessary-and-sufficient regional quantum.",
+      "other_lean": "Constructive 512-region pure-ket CPTP decoder."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact state-independent CPTP pure-ket decoding across all eligible subsets of the 9-qubit.",
+      "where_idealization_breaks": [
+        "Regions missing F, missing G, or missing both H and K"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Swapping sites (0, 1) and (0, 0) leaves every encoded logical ket invariant, allowing any retained.",
+    "paper_vs_kernel_trap": "Paper symmetry arguments relabel qubit indices informally, whereas Lean must construct explicit subtype-indexed configuration equivalences (regionPartitionEquiv.",
+    "key_equation_ascii": "Exists(D_A : CPTPMap, forall psi, D_A(rho_A(psi)) = pure(psi)) <=> F,G in A and (H in",
+    "glossary_anchors": [
+      "lean4",
+      "constructivity"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Inclusion of minimal three-site core S inside retained ",
+      "formal_binder": "(hSA : S ⊆ A)",
+      "what_breaks_if_dropped": "Without S subseteq A, regionPartitionEquiv cannot split A into S union (A \\.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.4,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "logical_swap",
+    "informal_claim": "Permuting grid sites (0, 1) and (0, 0) via swapHK leaves threeBoxClusterLogicalState psi invariant.",
+    "key_tactic_idioms": [
+      "rw and simp across Equiv",
+      "intro and have deriving "
+    ],
+    "anti_goodhart_lesson": "Require a single state-independent CPTPMap per region A that recovers every normalized.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Upgrade pure-ket regional CPTP recovery to full mixed-state channel identity, reference recovery."
+}

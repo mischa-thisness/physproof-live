@@ -1,0 +1,130 @@
+{
+  "module": "PhysProof.Validation.RawData.CosmologyLDLCert",
+  "fingerprints": {
+    "decl_sig_sha256": "562de27da4c80f056ae94f1d685432c2c159e1a834b26e0eb7029b10fc418e60",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Verifies Init-only exact rational 2x2 covariance C = L D L^T.",
+    "formal_envelope": "In ZeroAxiomKit (zero axioms), proves general Int/Bool.",
+    "proof_engine": "Exact rational QPair/Sym2Q arithmetic, division-free."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Validation.RawData.CosmologyLDLCert.intLtBool_asym"
+    ],
+    "audit_notes": "Init-only ZeroAxiomKit E3.5 certificate (0 sorry, 0."
+  },
+  "literature": {
+    "bib_keys": [
+      "CODATA2022",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "CODATA2022",
+        "ref": "Speed of light c, Bolt",
+        "role": "Fundamental SI constants converting spectroscopic."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Cosmology C4 Init-only rational LDL^T and DES-Y5/DESI a",
+        "role": "Defines LDL2Witness, four-compilation prior-reversal theorems, DES-Y5 zero-point ablation, and DESI DR3 pre-registration."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Takes 2x2 (w_0, w_a) Gaussian covariance matrices, shift.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Avoids Mathlib4 entirely via ZeroAxiomKit.",
+      "physlib_physlean": "PhysLean covers FLRW/spacetime kinematics in.",
+      "coq_rocq": "Rocq libraries formalize general Sylvester/Cholesky.",
+      "isabelle_afp": "AFP includes LDL^T and Sylvester.",
+      "other_lean": "Unique Lean 4 observational-cosmology audit."
+    }
+  },
+  "empirical": {
+    "tier": "E4",
+    "modality": "direct_experiment",
+    "observable": "Compressed rationalized 2x2 (w_0, w_a).",
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Gaussianized 2D dark-energy CPL equation-of-state.",
+      "where_idealization_breaks": [
+        "Quadratic 2x2 Gaussian compression loses."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Compares LambdaCDM (w_0 = -1, w_a = 0) against 2D Gaussianized (w_0 Formalized.",
+    "paper_vs_kernel_trap": "Explicitly graded E3.5 in-kernel (c4EmpiricalTierCode = 5, c4ZeroBundledRawData = true) rather Formalized and typechecked directly.",
+    "key_equation_ascii": "C^-1 = L * D * L^T (d_1 > 0, d_2 > 0) /\\ chi^2(w_",
+    "glossary_anchors": [
+      "cosmology-distance-bridge"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Exact (D_M/r_d, D_H/r_d) vector-to-covariance",
+      "formal_binder": "(c4DesiDr2LyaDM1e4, c4DesiDr2LyaDH1e4) orderi",
+      "what_breaks_if_dropped": "In the kernel.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Validation.RawData.CosmologyLDLCert.c4_desi_dr2_lya_aligned_and_transpose_rejected",
+      "witness_module": "PhysProof.Validation.RawData.CosmologyLDLCert"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.3,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless distance ratios D_M/r_d",
+    "codata_or_pdg_anchor": "CODATA 2022 exact speed of light c =",
+    "characteristic_lab_scale": "Comoving BAO drag-epoch sound horizon r_d ~",
+    "breakdown_scale": "Nonlinear structure-formation scales k > 0.2",
+    "falsification_protocol": {
+      "observable_inequality": "d_1 > 0 /\\ d_2 > 0 in A = L D L^T",
+      "apparatus_class": "5000-fiber robotic spectroscopic BAO array",
+      "refuting_outcome": "A non-positive LDL^T pivot rejects covariance",
+      "executable_check_ref": null
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Validation.RawData.CosmologyLDLCert.c4_cosmology_ldlt_e35_certificate",
+    "informal_claim": "Verifies by rfl in zero-axiom rational arithmetic.",
+    "key_tactic_idioms": [
+      "cases",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Cosmological likelihood claims break under silent.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Execute the prospectively locked DESI DR3."
+}

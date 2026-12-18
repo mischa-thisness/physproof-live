@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Analysis.SpectralTheory.BoundedTransformLift",
+  "fingerprints": {
+    "decl_sig_sha256": "8695ce8bb81bb330079afef4ab876a58902d642518da44a82f867aa8a9dc2579",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Lifts the bounded-transform Borel spectral measure to an unbounded self-adjoint operator on any nontrivial.",
+    "formal_envelope": "Proves Borel spectral representation on nontrivial complex Hilbert spaces, characterizing unbounded self-adjoint.",
+    "proof_engine": "Pulls back Riesz-Markov projections along x / sqrt(1 + x^2)."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero sorrys and zero custom axioms; pure functional-analytic Stage-2 unbounded spectral lift."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Schmudgen2012"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. I/II, Ch. VIII",
+        "role": "Reduction of unbounded self-adjoint operators to bounded spectral measures."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Schmudgen2012",
+        "ref": "Ch. 5, Sec. 5.2–5.3",
+        "role": "Unbounded spectral theorem via bounded transform B = T(1 + T^2)^{-1/2}."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Assumes Nontrivial H and pushes forward Riesz-Markov spectral projections along totalized fwdBoundedTransformFun.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Extends Mathlib bounded real CFC.",
+      "physlib_physlean": "Not formalized in PhysLean.",
+      "coq_rocq": "No unbounded self-adjoint spectral theorem.",
+      "isabelle_afp": "AFP covers bounded normal operators.",
+      "other_lean": "Landmark Stage-2 unbounded Borel spectral."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Unbounded self-adjoint linear operators on nontrivial complex Hilbert spaces.",
+      "where_idealization_breaks": [
+        "Singular distributional perturbations lacking self-adjoint extensions or PT-symmetric non-Hermitian."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Mapping an unbounded real spectrum bijectively into (-1, 1) reduces unbounded self-adjoint spectral decompositions.",
+    "paper_vs_kernel_trap": "Totalizing fwdBoundedTransformFun over R creates junk preimages outside (-1, 1), requiring explicit proofs that spectral.",
+    "key_equation_ascii": "B = T(1 + T^2)^{-1/2},  E_T(S) = E_B(fwd^{-1}(S) cap (-1, 1)),  x in dom(T) <==> int ",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4",
+      "noncomputable"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Self-adjointness of unbounded operator",
+      "formal_binder": "(hsa : T.IsSelfAdjoint)",
+      "what_breaks_if_dropped": "Dropping self-adjointness destroys the bounded transform and Gram square-root range characterization.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.3,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.BoundedTransformLift.integrable_sq_lift_iff",
+    "informal_claim": "Second-moment integrability for the lifted spectral measure holds iff squared fwdBoundedTransformFun.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Explicitly proving zero projection mass on |t| >= 1 blocks.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend the single-operator bounded-transform lift to strongly commuting families."
+}

@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.DobrushinSokal.KirkwoodSalsburgKernel",
+  "fingerprints": {
+    "decl_sig_sha256": "bb94adfb902969511808fbde985a3ce3adf5f4b01bca5a22f38bf44daefd818a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2606.29404 (Neumann) (see PhysProof/ThirdParty/DeepMind/DobrushinSokal/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Proves the multi-body Kirkwood-Salsburg convolutional identity and expands single-site kernels over conditional and standard.",
+    "formal_envelope": "Covers arbitrary multi-body potentials on X for finitely supported configurations, finite index.",
+    "proof_engine": "Applies Boolean lattice Mobius inversion on powersets and reindexes nested."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel Lean 4 formalization with zero sorrys and zero custom axioms, proving."
+  },
+  "literature": {
+    "bib_keys": [
+      "Fredenhagen1985Clustering",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Fredenhagen1985Clustering",
+        "ref": "Sec. 2",
+        "role": "Algebraic cluster expansion kernels"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "arxiv:2606.29404",
+        "role": "Multi-body Kirkwood-Salsburg kernel and spanning-hypergraph formula"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires no potential stability or convergence hypotheses, using finite powerset Boolean Mobius.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Boolean Mobius inversion helpers exist.",
+      "physlib_physlean": "Not in PhysLean.",
+      "coq_rocq": "None known.",
+      "isabelle_afp": "None in AFP.",
+      "other_lean": "Vendored DeepMind formal-papers (Apache-2.0)."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite-configuration algebraic identities for arbitrary multi-body interaction potentials.",
+      "where_idealization_breaks": [
+        "Infinite-volume operator inversion outside the contractive Kirkwood-Salsburg norm <."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Isolating one pinned particle factors multi-body interactions into a boundary conditional Boltzmann weight times.",
+    "paper_vs_kernel_trap": "Paper proofs equate labeled tuples with particle subsets implicitly, whereas Lean requires explicit Equiv.finsetCongr bijections.",
+    "key_equation_ascii": "K_V(delta_x, x_J, b) = W_V(delta_x | b) * sum_{H in Span(J)} prod_{e in H} f_V(e | de",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Boundary-anchor projection equality on sum-type hypered",
+      "formal_binder": "(hR : S₁.toRight = S₂.toRight)",
+      "what_breaks_if_dropped": "Without hR in toLeft_toRight_ext, sum-type subsets with empty left projections can.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.3,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "Papers.arxiv_2606_29404.ksKernel_diracConfig_tupleConfig_eq_sum_spanningHypergraphs",
+    "informal_claim": "The single-site Kirkwood-Salsburg kernel on a finite tuple equals the conditional Boltzmann.",
+    "key_tactic_idioms": [
+      "rw",
+      "exact",
+      "have",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Dropping symmetry-factor reindexing between labeled tuples and Finsupp configurations breaks.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Wrap the Kirkwood-Salsburg sum identity as a bounded linear contraction."
+}

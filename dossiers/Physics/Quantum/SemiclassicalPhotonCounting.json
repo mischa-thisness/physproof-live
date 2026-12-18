@@ -1,0 +1,192 @@
+{
+  "module": "PhysProof.Physics.Quantum.SemiclassicalPhotonCounting",
+  "fingerprints": {
+    "decl_sig_sha256": "0b30229b6c08a23a9f26e0e67f36e418b94112690d546301ddb677396a470859",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "bd272dd10fd612afabc8081118a52f436e1a82dd063446a6e15ccacfdcbef47d"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes semiclassical photodetection via finite nonnegative-rate.",
+    "formal_envelope": "Establishes infinite-series HasSum normalization, first.",
+    "proof_engine": "Exponential power-series HasSum identities, finite."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.Quantum.SemiclassicalPhotonCounting.threshold_response_counterexample"
+    ],
+    "audit_notes": "Pure kernel infinite-series proof verified."
+  },
+  "literature": {
+    "bib_keys": [
+      "GlimmJaffe1987",
+      "PhysProof2026",
+      "CODATA2022"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "Poisson measure moment",
+        "role": "Infinite-series exponential moment summation"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Classical coherent vs multi-photon Fock statistics",
+        "role": "Semiclassical g^(2)(0) >= 1 boundary benchmark"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces continuous Glauber intensity-measure integrals.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Derives Poisson factorial moments from.",
+      "physlib_physlean": "Not covered in PhysLean.",
+      "coq_rocq": "Absent from Coq quantum optics.",
+      "isabelle_afp": "AFP has Poisson PMFs without.",
+      "other_lean": "Foundation of PhysProof E3 single-photon."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Zero-delay normalized second-order factorial.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AntibunchingSourceTest",
+        "validation_theorem": "PhysProof.antibunch_src_flickering_superpoisson_and_qd_purity_matches_derived",
+        "theory_decl": "PhysProof.Quantum.SemiclassicalPhotonCounting.unitRate",
+        "measurement_decl": "PhysProof.somaschi2016_g2",
+        "citation_key": "doi:10.1038/nphoton.2016.23"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AntibunchingSourceTest",
+        "validation_theorem": "PhysProof.antibunch_src_threshold_control_matches_derived",
+        "theory_decl": "PhysProof.Quantum.SemiclassicalPhotonCounting.threshold_response_counterexample",
+        "measurement_decl": "PhysProof.somaschi2016_g2",
+        "citation_key": "doi:10.1038/nphoton.2016.23"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AntibunchingSourceTest",
+        "validation_theorem": "PhysProof.antibunch_src_fock_hierarchy_matches_derived",
+        "theory_decl": "PhysProof.Quantum.SemiclassicalPhotonCounting.unitRate_factorialG2",
+        "measurement_decl": "PhysProof.somaschi2016_g2",
+        "citation_key": "doi:10.1038/nphoton.2016.23"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AntibunchingSourceTest",
+        "validation_theorem": "PhysProof.antibunch_src_three_photon_fock_step_and_qd3_ratio_matches_derived",
+        "theory_decl": "PhysProof.Quantum.SemiclassicalPhotonCounting.PoissonMixture.countWeight",
+        "measurement_decl": "PhysProof.somaschi2016_g2",
+        "citation_key": "doi:10.1038/nphoton.2016.23"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AntibunchingSourceTest",
+        "validation_theorem": "PhysProof.antibunch_src_shot_noise_variance_matches_derived",
+        "theory_decl": "PhysProof.Quantum.SemiclassicalPhotonCounting.PoissonMixture.countWeight",
+        "measurement_decl": "PhysProof.somaschi2016_g2",
+        "citation_key": "doi:10.1038/nphoton.2016.23"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AntibunchingSourceTest",
+        "validation_theorem": "PhysProof.antibunch_src_mandel_subpoisson_and_coherent_boundary_matches_derived",
+        "theory_decl": "PhysProof.Quantum.SemiclassicalPhotonCounting.unitRate",
+        "measurement_decl": "PhysProof.somaschi2016_g2",
+        "citation_key": "doi:10.1038/nphoton.2016.23"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "Somaschi 2016 QD3 zero-delay photon correlation",
+        "bib_key": "CODATA2022",
+        "citation_key": "doi:10.1038/nphoton.2016.23",
+        "year": 2016,
+        "method_apparatus": "Somaschi et al., Nature Photonics 10, 340 (2016), Fig. 3",
+        "measured_value": "7/2500",
+        "error_budget": {
+          "stat_1sigma": "combined_only (3/2500)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Number-resolving or low-flux photodetection driven.",
+      "where_idealization_breaks": [
+        "Quantum Fock emitters with negative."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A steady classical laser exhibits Poissonian shot noise with g2 = 1 Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Textbooks differentiate generating functions formally, whereas Lean proves HasSum Formalized and typechecked directly inside the Lean 4 kernel without unverified domain.",
+    "key_equation_ascii": "Var(N) = <I> + Var(I) ==> g2(0) = <N(N-1)> / <N>^",
+    "glossary_anchors": [
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonnegative classical intensity rate",
+      "formal_binder": "(hr : 0 ≤ rate)",
+      "what_breaks_if_dropped": "Allowing negative rate values makes odd-count.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.1,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless normalized factorial count",
+    "codata_or_pdg_anchor": "Exact semiclassical Cauchy-Schwarz floor",
+    "characteristic_lab_scale": "4 K InGaAs micropillar quantum-dot emission",
+    "breakdown_scale": "High-flux binary click saturation",
+    "falsification_protocol": {
+      "observable_inequality": "factorialG2(m) = 1 + rateVariance(m) /",
+      "apparatus_class": "Low-flux or number-resolving Hanbury",
+      "refuting_outcome": "Measured g^(2)(0) = 7/2500 << 1 refutes all",
+      "executable_check_ref": "PhysProof.antibunch_src_flickering_superpoisson_and_qd_purity_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PoissonMixture.one_le_factorialG2",
+    "informal_claim": "Every finite probability mixture of nonnegative-rate.",
+    "key_tactic_idioms": [
+      "rw",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Defining factorialG2 from infinite count weights.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend finite PoissonMixture sums."
+}

@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Foundations.Metatheory.ChiangTest",
+  "fingerprints": {
+    "decl_sig_sha256": "8fc4e95cf54e1b03224e81c3f394fe16583ef756edbdeb873320906e31c90760",
+    "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
+    "empirical_links_sha256": "3248c26b63cc2892cd2d85428e5f92dc172ef53f73e49e957e75aff051fdc34c"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Compiles eight critiques of AI consciousness from Chiang (2026) into a finite.",
+    "formal_envelope": "Finite 8-constructor ChiangCharge to 4-constructor ChiangVerdict lookup table (classifyChiangCharge).",
+    "proof_engine": "Decidable enum reduction via decide, DecoratedSystem countermodels."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": true,
+    "permanent_e3_ceiling": true,
+    "adversarial_guards": [
+      "PhysProof.Metatheory.Chiang.awareness_off_embodiment_ladder"
+    ],
+    "audit_notes": "Carries perm_sorry=True via two guarded permanent-by-design sorry declarations (first_person_voice_tension."
+  },
+  "literature": {
+    "bib_keys": [
+      "Tao2026ICM",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Tao2026ICM",
+        "ref": "ICM 2026, Formal Verification Boundaries in AI Reasonin",
+        "role": "Separating machine-checkable structural properties from anthropomorphic prose claims"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.Metatheory.ChiangTest",
+        "role": "Adversarial eight-charge audit of AWARENESS predicates, embodiment separation, and registered open-tension sorry"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces prose philosophical arguments about fiction, deepfakes, and embodiment.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "Uses core Lean 4 inductives.",
+      "physlib_physlean": "No overlap in PhysLean.",
+      "coq_rocq": "No equivalent adversarial essay register-sort.",
+      "isabelle_afp": "No equivalent AI-consciousness critique audit.",
+      "other_lean": "Unique PhysProof adversarial self-audit with."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite 8-charge adversarial enum register-sort, DecoratedSystem valence independence.",
+      "where_idealization_breaks": [
+        "Enum verdict assignments encode authorial taxonomy choices."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure E0 metatheoretic taxonomy with zero physical or biological embodiment dynamics Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "The proved verdict theorems and chiang_charges_audit only check rfl and decide Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "not (forall D : DecoratedSystem, D.IsAware 0.03 -> CarriesValence D); perm_sorry = tr",
+    "glossary_anchors": [
+      "permanent-sorry-registry",
+      "blind-lean-audit",
+      "epistemic-chronicle"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Independent valence decoration field",
+      "formal_binder": "(D : DecoratedSystem)",
+      "what_breaks_if_dropped": "The headline alias awareness_off_embodiment_ladder takes zero hypothesis binders because.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.2,
+    "computation_weight": 0.4,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "awareness_off_embodiment_ladder",
+    "informal_claim": "Not every DecoratedSystem satisfying functional awareness D.IsAware 0.03 satisfies CarriesValence.",
+    "key_tactic_idioms": [
+      "decide",
+      "simp",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Never discharge a permanent-by-design open-tension sorry.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "ChiangCharge",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Cross-link each closedViaCondition verdict directly to a non-stub."
+}

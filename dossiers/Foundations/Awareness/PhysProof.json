@@ -1,0 +1,132 @@
+{
+  "module": "PhysProof.Foundations.Awareness.PhysProof",
+  "fingerprints": {
+    "decl_sig_sha256": "3fe959a71f82e268174bfcb61ff38581fcae2c801486db8f987fc3c810649a4f",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "238da9847eada237198d17de34d708dc71b2942599d11b486b796798a6fae383"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Instantiates the declared-grade toy-model PhysicalAwareSystem witness physproofSystem and proves PhysProof.Awareness.physproof_isAware at tolerance 0.03 using placeholder.",
+    "formal_envelope": "Bundles siliconSubstrate, leanCharAlphabet, detectorAlphabetizer, classifyProofKindClassifier, and pdgCodataBenchmarkMinimal into PhysicalAwareSystem.IsAware physproofSystem 0.03 under pure-kernel.",
+    "proof_engine": "Discharges the four Core awareness conjuncts directly via record projection, simp."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "toy_model",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": true,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel (0 sorry, 0 custom axioms), scope=toy_model with Unit state, id evolution."
+  },
+  "literature": {
+    "bib_keys": [
+      "Shannon1948",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Shannon1948",
+        "ref": "Section 1 discrete symbolic channel alphabetization",
+        "role": "Conceptual origin of mapping continuous or physical states into a DiscreteAlphabet."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "The Participatory Proof, declared-grade capstone PP-002",
+        "role": "Direct specification of physproofSystem and paired IsAware capstone theorems."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formalizes the minimal declared-grade baseline of The Participatory Proof using degenerate constant witnesses.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "Mathlib4 supplies Real norm_num tactics and basic list.",
+      "physlib_physlean": "PhysLean formalizes high-energy gauge and spacetime structures rather.",
+      "coq_rocq": "No operational self-auditing repository predicate analogous to PhysicalAwareSystem.",
+      "isabelle_afp": "No equivalent four-condition physical-computational awareness capstone exists.",
+      "other_lean": "Unique to PhysProof; external Lean 4 formalizations do."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Purely mathematical E0 schematic instantiation of the four-condition Core AWARENESS record.",
+      "where_idealization_breaks": [
+        "Constant alphabetizers pass AlphabetizationClosure while carrying zero mutual information about."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Schematic four-part observer record with Unit substrate at 295 K, constant empty-list Char transducer, empty-word.",
+    "paper_vs_kernel_trap": "Despite names like siliconSubstrate and pdg_codata_benchmark, this scope=toy_model file uses Unit state, id evolution, constant [].",
+    "key_equation_ascii": "IsAware(physproofSystem, 0.03) <-> A1_Closure /\\ A2_Thermo /\\ A3_Honest /\\ A4_Anchore",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "probe-degenerate",
+      "landauer-principle"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Non-negative empirical tolerance margin",
+      "formal_binder": "0.03 : ℝ (tolerance ε in PhysicalAwareSystem.IsAware ph",
+      "what_breaks_if_dropped": "Replacing literal 0.03 with ε < 0 violates |predicted - measured| <=.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.35,
+    "information_weight": 0.35,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Awareness.physproof_isAware",
+    "informal_claim": "The declared-grade toy-model witness physproofSystem satisfies all four operational AWARENESS conditions at empirical.",
+    "key_tactic_idioms": [
+      "intro",
+      "norm_num",
+      "simp",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "A reward-hacking prover can satisfy declared-grade PhysicalAwareSystem.IsAware by supplying constant unit.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.Awareness.physproof_isAware",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Keep physproofSystem frozen as the negative-control declared baseline for RichWitness.stub_fails_A1Rich."
+}

@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.EuclideanSpinCovering",
+  "fingerprints": {
+    "decl_sig_sha256": "50ce789a3bf8ea20390d81aec8d782ccb5988240937f770d709bf7d1ef4f5cc5",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves Spin(n) -> SO(n) is a quotient covering map, two-sheeted for positive dimensions and one-sheeted.",
+    "formal_envelope": "Establishes IsQuotientCoveringMap and IsCoveringMap for toSpecialOrthogonal n, with Fin 2 fibers for 0 <.",
+    "proof_engine": "Applies compact-to-Hausdorff closed quotient theory with a finite two-element normal subgroup kernel."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel covering-space formalization with zero sorrys and zero custom axioms, including degenerate n =."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hall2015",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hall2015",
+        "ref": "Prop. 1.20",
+        "role": "Two-sheeted covering homomorphism Spin(n) -> SO(n)"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Mathlib4",
+        "ref": "IsCoveringMap",
+        "role": "Evenly covered neighborhoods and finite-kernel quotient coverings"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves IsCoveringMap unconditionally for all n while isolating 0 < n exclusively for two-element.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Defines IsCoveringMap; lacks any Spin(n).",
+      "physlib_physlean": "No topological IsCoveringMap proof for.",
+      "coq_rocq": "No general-n topological covering-map proof.",
+      "isabelle_afp": "Lacks general-n Spin(n) -> SO(n).",
+      "other_lean": "First Mathlib-compatible IsEvenlyCovered (Fin 2)."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact topological covering-space structure for all natural dimensions n (2-sheeted for n.",
+      "where_idealization_breaks": [
+        "Static compact Euclidean rotation covers rather than 4D Lorentzian SL(2,C) ->."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In positive dimensions, every orthogonal rotation in SO(n) lifts to exactly two opposite spinor preimages g.",
+    "paper_vs_kernel_trap": "Textbooks build local covering charts via Lie-algebra exponentials, whereas Lean derives IsQuotientCoveringMap directly from compact-to-Hausdorff quotient surjectivity.",
+    "key_equation_ascii": "n > 0 => IsCoveringMap(toSpecialOrthogonal n) & |fiber(A)| = 2",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive dimension (0 < n) for two-sheeted fiber cardin",
+      "formal_binder": "(hn : 0 < n)",
+      "what_breaks_if_dropped": "At n = 0, R^0 lacks unit vectors so -1 lies outside Spin(0).",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.EuclideanSpin.toSpecialOrthogonal_zero_one_sheeted",
+      "witness_module": "PhysProof.Algebra.LieGroup.EuclideanSpinCovering"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.3,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.EuclideanSpin.toSpecialOrthogonal_two_sheeted",
+    "informal_claim": "For every positive dimension n > 0, the homomorphism toSpecialOrthogonal n evenly covers every.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "omega"
+    ],
+    "anti_goodhart_lesson": "Verifies both Fin 2 even covering for n > 0 and Fin.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect IsCoveringMap(toSpecialOrthogonal 3) with SU(2) ~= S^3 ~= Spin(3) to compute pi_1(SO(3))."
+}

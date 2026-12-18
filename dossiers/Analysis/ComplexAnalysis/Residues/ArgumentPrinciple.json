@@ -1,0 +1,137 @@
+{
+  "module": "PhysProof.Analysis.ComplexAnalysis.Residues.ArgumentPrinciple",
+  "fingerprints": {
+    "decl_sig_sha256": "b8dd8e045c6d5a0f66665a332cc66201e63157373dfb7a8c12fbaa31efb35981",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure complex-analysis module (no physical dynamics) proving the meromorphic argument principle on axis-aligned rectangles alongside.",
+    "formal_envelope": "For MeromorphicOn f (Rectangle z w) with z.re <= w.re, z.im <= w.im.",
+    "proof_engine": "Proves logDeriv f has only simple poles with residue equal."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ComplexAnalysis.RectangleResidues.not_border_order_zero_corner",
+      "PhysProof.ComplexAnalysis.RectangleResidues.not_forall_argumentPrinciple_without_border_hypothesis",
+      "PhysProof.ComplexAnalysis.RectangleResidues.not_hasSimplePolesOn_inv_sq",
+      "PhysProof.ComplexAnalysis.RectangleResidues.not_intervalIntegrable_bottom_corner",
+      "PhysProof.ComplexAnalysis.RectangleResidues.not_intervalIntegrable_left_corner"
+    ],
+    "audit_notes": "CC0-1.0 pure-kernel complex-analysis module verified by assert_pure_kernel across all 31 public declarations; zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "Conway1990",
+      "PrimeNumberTheoremAnd"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Conway1990",
+        "ref": "Ch. V.3, The Argument Principle",
+        "role": "Classical contour theorem equating 1/(2 pi i) integral of f'/f to interior."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PrimeNumberTheoremAnd",
+        "ref": "ResidueCalcOnRectangles rectangular contour framework i",
+        "role": "Supplies RectangleIntegral' and simple-pole residue summation instantiated here for logDeriv f."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires meromorphicOrderAt f p = 0 on RectangleBorder z w so preconnectedness rules.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Bridges Mathlib's meromorphicOrderAt and logDeriv APIs to rectangular.",
+      "physlib_physlean": "No overlap; pure complex contour and meromorphic order.",
+      "coq_rocq": "Coquelicot lacks a general meromorphic-order argument principle.",
+      "isabelle_afp": "Isabelle HOL-Complex_Analysis proves the winding-number argument principle.",
+      "other_lean": "Extends PrimeNumberTheoremAnd rectangular residue calculus to the full."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure complex-analytic theorems for functions meromorphic or holomorphic on compact axis-aligned.",
+      "where_idealization_breaks": [
+        "Zeros or poles lying on RectangleBorder z w break edge."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Integrating f'/f around a zero-free and pole-free rectangular contour converts each interior zero or pole.",
+    "paper_vs_kernel_trap": "For total functions C -> C, pointwise f p != 0 on the border cannot exclude.",
+    "key_equation_ascii": "RectangleIntegral' (logDeriv f) z w = finsum_{p in Rectangle z w} (meromorphicOrderAt",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Zero-free and pole-free rectangle boundary",
+      "formal_binder": "(hborder : ∀ p ∈ RectangleBorder z w, meromorphicOrderA",
+      "what_breaks_if_dropped": "Dropping hborder admits the corner zero f(s) = s at 0.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ComplexAnalysis.RectangleResidues.not_argumentPrinciple_without_border_hypothesis",
+      "witness_module": "PhysProof.Analysis.ComplexAnalysis.Residues.ArgumentPrinciple"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.5,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "number-theory-zeta",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ComplexAnalysis.RectangleResidues.rectangleIntegral'_logDeriv_eq_finsum_analyticOrderNatAt",
+    "informal_claim": "For f analytic on a neighborhood of an oriented rectangle Rectangle z w.",
+    "key_tactic_idioms": [
+      "meromorphicOrderAt WithT",
+      "compactness-preconnected",
+      "explicit corner countere"
+    ],
+    "anti_goodhart_lesson": "Proving an explicit negation theorem (not_argumentPrinciple_without_border_hypothesis) alongside the positive theorem verifies.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "logDeriv_eventuallyEq_zero_of_meromorphicOrderAt_eq_top",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Apply the rectangular argument principle to the completed Riemann xi function."
+}

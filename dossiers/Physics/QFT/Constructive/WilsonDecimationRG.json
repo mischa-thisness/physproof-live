@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonDecimationRG",
+  "fingerprints": {
+    "decl_sig_sha256": "4b3246f6a15e79a7e3c5de33c4144a088bc0e5a954ac4a9812b70600a884e927",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines the single-step block-marginal Wilson effective action on finite SU(N) lattices and proves exact.",
+    "formal_envelope": "Covers finite-edge SU(N) blockEffAction, Fubini-Haar coarse expectation identity, boundary limits.",
+    "proof_engine": "Combines strict fiberZ positivity, Fubini-Tonelli product Haar splitting, and positive."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.WilsonDecimationRG.const_mutant_fails_exactness",
+      "PhysProof.WilsonDecimationRG.retained_blockEffAction_nonconstant"
+    ],
+    "audit_notes": "Pure-kernel verified across all fifteen declarations with zero sorrys or custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "Balaban1984"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2",
+        "role": "Finite-lattice Wilson action and positive plaquette expectations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Balaban1984",
+        "ref": "Sec. 1",
+        "role": "Single-step block-marginal effective action S_eff = -log Z_fiber"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Continuum perturbative RG truncates saddle-point expansions, whereas Lean uses finite-edge compactness.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has Real.log and Fubini integration.",
+      "physlib_physlean": "No constructive lattice Wilsonian RG.",
+      "coq_rocq": "None.",
+      "isabelle_afp": "None.",
+      "other_lean": "First exact nonperturbative Wilsonian block."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for arbitrary finite link blocks B on finite SU(N).",
+      "where_idealization_breaks": [
+        "Single-plaquette local truncations omitting generated multi-loop RG couplings"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Integrating out SU(N) gauge links inside a finite block B defines an exact coarse.",
+    "paper_vs_kernel_trap": "A constant mutant action minus log Z reproduces the partition function under probability Haar measure.",
+    "key_equation_ascii": "S_eff(B, U) = -log(fiberZ_B(U)); E_Gibbs[F] = (1/Z) * int F * exp(-S_eff) dU",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive coupling for non-constancy",
+      "formal_binder": "(hβ : 0 < β)",
+      "what_breaks_if_dropped": "At coupling beta equals zero, blockEffAction vanishes identically by blockEffAction_zero_coupling, so.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.WilsonDecimationRG.blockEffAction_zero_coupling",
+      "witness_module": "PhysProof.Physics.QFT.Constructive.WilsonDecimationRG"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.15,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "integral_wilsonGibbs_eq_effective",
+    "informal_claim": "For any bounded measurable observable depending only on links outside finite block.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "rw",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Proves const_mutant_normalizes alongside const_mutant_fails_exactness, showing partition-function normalization alone fails.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Develop a convergent strong-coupling cluster expansion for blockEffAction into local."
+}

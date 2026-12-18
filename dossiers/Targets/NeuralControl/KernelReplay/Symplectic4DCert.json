@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Targets.NeuralControl.KernelReplay.Symplectic4DCert",
+  "fingerprints": {
+    "decl_sig_sha256": "76310422d64348ab2d34720388344602520b339f2082c458913b842509b5fdb3",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Certifies pure-CIC_0 (zero axioms, zero Quot, zero opaque, zero native_decide) 4D Stormer-Verlet.",
+    "formal_envelope": "Exact integer Q20/Q4.11 4-state replay over a 4->8->1 quantized controller.",
+    "proof_engine": "Subtree congruence composition (stats_split_congr, geom_split_congr) and structural rfl."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.NeuralControl.KernelReplay.Symplectic4DCert.symplectic_tightest_leaf_ok"
+    ],
+    "audit_notes": "Stratum-0 Pure-CIC_0 replay certificate (#111 Wasm closure symplectic4d_crown_e4, 0 axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Yoshida1990",
+      "Chiu2025SDPCrown"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Yoshida1990",
+        "ref": "Symplectic leapfrog / kick-drift-kick integrator struct",
+        "role": "Volume-preserving Hamiltonian time-stepping baseline before active damping control"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Chiu2025SDPCrown",
+        "ref": "Q4.11 oblique-parallelotope CROWN contraction over 4D K",
+        "role": "Exact integer branch-and-bound Lyapunov decrease verification"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Verifies active neural damping added to a 4D Stormer-Verlet KDK.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Zero Mathlib dependencies (ZeroAxiomKit only).",
+      "physlib_physlean": "Complements classical mechanics formalizations with.",
+      "coq_rocq": "Eliminates external linear-programming certificate oracles.",
+      "isabelle_afp": "Provides pure structural reduction over.",
+      "other_lean": "Pairs PhysProof's continuum Stormer-Verlet symplectic."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Holds across all models satisfying the explicit Lean.",
+      "where_idealization_breaks": [
+        "Fails outside the formalized domain and regularity."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Passive Stormer-Verlet KDK drift cannot contract; injecting a quantized 4->8->1 damping force.",
+    "paper_vs_kernel_trap": "Because passive Hamiltonian flow sits right at rho = 1, u = 0.",
+    "key_equation_ascii": "32 * rhoQ20 = 31 * qScale  &  symplecticCertTree.stats = <763, 758, 4, 1, 16>",
+    "glossary_anchors": [
+      "lyapunov-crown",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Active quantized damping feedback (u != 0)",
+      "formal_binder": "symplecticSpec (vs symplecticPassiveSpec)",
+      "what_breaks_if_dropped": "Setting control action to zero restores conservative symplectic drift.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.NeuralControl.KernelReplay.Symplectic4DCert.symplectic_passive_u0_rejected",
+      "witness_module": "PhysProof.Targets.NeuralControl.KernelReplay.Symplectic4DCert"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.58,
+    "computation_weight": 0.3,
+    "information_weight": 0.12,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.NeuralControl.KernelReplay.Symplectic4DCert.symplectic4d_crown_e4_certificate",
+    "informal_claim": "In pure CIC_0 with zero axioms, symplecticSpec satisfies 4x4 SPD.",
+    "key_tactic_idioms": [
+      "stats_split_congr and ge",
+      "ZeroAxiomKit structural ",
+      "Bool.noConfusion tamper "
+    ],
+    "anti_goodhart_lesson": "Because passive symplectic dynamics are neutral rather.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Bridge Symplectic4DCert to PhysProof.Physics.Classical.Symplectic.Integrators real-valued Stormer-Verlet trajectories."
+}

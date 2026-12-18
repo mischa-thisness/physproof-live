@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonActivatedSwap",
+  "fingerprints": {
+    "decl_sig_sha256": "bfab8fe6d5a484d54399b4ac8f7e35a8648277c9be953e3b370111e6b3c7281a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves exchanging links on a finite edge block preserves the two-copy Wilson union measure restricted.",
+    "formal_envelope": "Holds on finite edge sets Fintype E at coupling beta >= 0, restricted.",
+    "proof_engine": "Involutive product-Haar symmetries paired with inside-or-outside plaquette holonomy invariance and SU(2) cut."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.WilsonGibbs.not_blockClosed_anchor_cut"
+    ],
+    "audit_notes": "Pure-kernel finite-lattice replica symmetry with zero sorrys, paired with SU(2) counterexamples not_blockClosed_anchor_cut and anchor_cut_changes_density."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 3",
+        "role": "Covariance decoupling of separated lattice gauge observables"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Constructive Wilson M2",
+        "role": "Replica block-swap invariance on block-closed activation events"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Implements Osterwalder and Seiler replica decoupling via explicit product-Haar block swaps that preserve unionJoint.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses MeasureTheory.MeasurePreserving on involutive product.",
+      "physlib_physlean": "No replica lattice covariance cancellation.",
+      "coq_rocq": "No random-cluster replica swaps for.",
+      "isabelle_afp": "No replica symmetries on matrix.",
+      "other_lean": "Combines with WilsonActivatedConnectivity for covariance."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite link configuration pairs with product-Haar base measure on plaquette-closed edge blocks.",
+      "where_idealization_breaks": [
+        "Active plaquettes straddling B break unionWeight invariance"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Exchanging gauge links between two lattice copies inside an edge block preserves union weights whenever no.",
+    "paper_vs_kernel_trap": "Inactive plaquettes decouple completely, whereas active four-edge plaquettes straddling B mix both replicas inside plaqHolonomy and break.",
+    "key_equation_ascii": "swapBlock B (swapBlock B (U, V)) = (U, V), measure-preserving on blockClosedEvent P B",
+    "glossary_anchors": [
+      "mathlib4",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Link agreement around plaquette tuple",
+      "formal_binder": "(h : ∀ i : Fin 4, U (p i).1 = V (p i).1)",
+      "what_breaks_if_dropped": "Without link agreement across all four plaquette edges, partial swaps mix replicas.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.25,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "swapBlock_involutive",
+    "informal_claim": "For every finite edge subset B, exchanging two SU(N) link configurations on B twice.",
+    "key_tactic_idioms": [
+      "have",
+      "apply",
+      "simp",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Pair symmetry theorems with concrete boundary-cut counterexamples (anchor_cut_changes_density) to prove BlockClosed.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Decompose two-copy covariance integrals over dynamic random clusters Cluster C S."
+}

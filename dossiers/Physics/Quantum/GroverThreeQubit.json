@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.Quantum.GroverThreeQubit",
+  "fingerprints": {
+    "decl_sig_sha256": "2731837a9f9218835ce2f8d542b89c4279a4114a015da0ae6264be307673a734",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes two real-amplitude Grover steps over eight basis states, proving norm conservation and exact 121/128 target.",
+    "formal_envelope": "Fixed eight-state real vector under index-zero phase oracle and mean-inversion diffusion.",
+    "proof_engine": "Exact real radical ring normalization verified under pure-kernel checking."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified pure kernel via AssertPureKernel (CC0-1.0, zero custom axioms, zero sorrys)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wheeler1990",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wheeler1990",
+        "ref": "Sec. 1",
+        "role": "Quantum amplitude interference as discrete information processing"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "GroverThreeQubit",
+        "role": "Exact two-step N=8 Grover amplitude and 121/128 probability proof"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Restricts to real functions on Fin 8 with fixed marked index 0 instead.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides Fin 8 sums and.",
+      "physlib_physlean": "No quantum search circuit formalizations.",
+      "coq_rocq": "SQIR formalizes general N-qubit Grover.",
+      "isabelle_afp": "Isabelle Marries Dirac formalizes general.",
+      "other_lean": "Zero-matrix pure-kernel N=8 exact rational."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact noiseless real-amplitude unitary evolution on eight basis states for two Grover.",
+      "where_idealization_breaks": [
+        "Gate decoherence and phase-flip errors on physical three-qubit processors"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Starting from a uniform superposition over eight states, two oracle and mean-inversion cycles concentrate probability 121/128.",
+    "paper_vs_kernel_trap": "Textbooks estimate three-qubit Grover success numerically via rotation angles, whereas the kernel proves the exact rational probability.",
+    "key_equation_ascii": "afterTwo 0 = 11 / (4 * sqrt 8); successProbability = 121 / 128",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Eight-state basis cardinality matching two-step rotatio",
+      "formal_binder": "(i : Fin 8)",
+      "what_breaks_if_dropped": "Changing basis cardinality away from eight alters the diffusion reflection angle so two.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.15,
+    "computation_weight": 0.65,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.GroverThreeQubit.successProbability_eq",
+    "informal_claim": "Two Grover oracle and diffusion steps on the uniform eight-state real unit vector yield.",
+    "key_tactic_idioms": [
+      "norm_num",
+      "ring",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Coupled unit-norm theorems on initial and two-step states prevent inflating success probability.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize to arbitrary 2^n state spaces over complex unitaries and prove quadratic."
+}

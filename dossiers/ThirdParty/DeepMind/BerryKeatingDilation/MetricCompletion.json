@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.BerryKeatingDilation.MetricCompletion",
+  "fingerprints": {
+    "decl_sig_sha256": "21f1e7f1450f67586c06f0f53c77d9d8ba6c68533a615754010172a8a1aa7705",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2026",
+      "commit": "18792c65c1a00793f457747d168fb4eef3dd5513",
+      "source_path": "arXiv:2607.19067 (Liu) (see PhysProof/ThirdParty/DeepMind/BerryKeatingDilation/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure mathematical Hilbert completion analysis (Apache-2.0, pure kernel, E0) proves shiftDiff range density.",
+    "formal_envelope": "This module proves ae_zero_of_ae_periodic_one, trivial shiftDiff adjoint kernel, dense deltaTestSubmodule, and surjective.",
+    "proof_engine": "Unit-interval L2 summation, adjoint-kernel duality, and uniform completion extension."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Vendored Apache-2.0 DeepMind code compiles in the pure kernel with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "Conway1990",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Conway1990",
+        "ref": "Ch. I-II",
+        "role": "Adjoint-kernel orthogonal duality and pre-Hilbert completions"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "BerryKeatingDilation.MetricCompletion",
+        "role": "Vendored Lean 4 BBM metric completion"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The formalization constructs BbmCompletion via Mathlib uniform completion of the shiftDiff pullback.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Specializes Mathlib UniformSpace.Completion and Hilbert.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "Absent in Coq/Rocq.",
+      "isabelle_afp": "Absent in Isabelle AFP.",
+      "other_lean": "Vendored from DeepMind Formal Papers."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Metric completion of smooth compactly supported half-line test functions.",
+      "where_idealization_breaks": [
+        "Completed states are L2 shift-difference classes without well-defined pointwise."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "On the positive half line, any nonzero unit-periodic function sums to infinite L2 norm.",
+    "paper_vs_kernel_trap": "Heuristic PT-symmetric treatments leave the BBM metric uncompleted, whereas Lean proves BbmCompletion isometrically equals standard.",
+    "key_equation_ascii": "g in L^2(0, inf) & g(x+1) = g(x) a.e. => g = 0 => BbmCompletion ~= L^2(0, inf)",
+    "glossary_anchors": [
+      "rh-quantum-chaos",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Almost-everywhere unit periodicity on the positive half",
+      "formal_binder": "(hper : ∀ᵐ x ∂halfLineMeasure, (g : ℝ → ℂ) (x + 1) = (g",
+      "what_breaks_if_dropped": "Dropping hper allows nonzero L2 functions supported on unit intervals.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.3,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "number-theory-zeta",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "ae_zero_of_ae_periodic_one",
+    "informal_claim": "Any complex square-integrable function on the positive half line that is unit-periodic.",
+    "key_tactic_idioms": [
+      "Unit-interval L2 norm su",
+      "Adjoint kernel orthogona",
+      "Completion isometry lift"
+    ],
+    "anti_goodhart_lesson": "Do not assume dense range for a similarity operator.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend periodic-kernel vanishing checks to weighted half-line spaces where critical-line."
+}

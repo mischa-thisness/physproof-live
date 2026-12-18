@@ -1,0 +1,124 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.UnboundedOperator.RealMultiplication",
+  "fingerprints": {
+    "decl_sig_sha256": "131806b209d877aa56ef3520168afa0bb7b677ff86700a88f3866aa59748170d",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure mathematical spectral theory without physical dynamics: proves self-adjointness, essential-range spectra, PVMs.",
+    "formal_envelope": "Covers measurable real multipliers on complex Lp 2 spaces.",
+    "proof_engine": "Combines bounded Borel multiplier CLMs, sublevel cutoffs, shifted."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical Apache-2.0 DeepMind PaperLib module; zero sorrys and zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sec. VII.2 & VIII.3",
+        "role": "Spectral measures, cyclic vectors, and Lebesgue spectral subspaces of real multiplication operators"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Analysis.UnboundedOperator.RealMultiplication",
+        "role": "Apache-2.0 Lean 4 theory of maximal real L2 multipliers, essential range, cyclic."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves self-adjointness under AEMeasurable alone, decouples unitary invariance for abstract.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Adds essential range, PVM cyclic.",
+      "physlib_physlean": "Supplies absolutely continuous versus pure-point.",
+      "coq_rocq": "No comparable unbounded PVM Lebesgue.",
+      "isabelle_afp": "Goes beyond bounded spectral theory.",
+      "other_lean": "Vendored Apache-2.0 DeepMind PaperLib module."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Real-valued measurable multipliers on complex L2 spaces.",
+      "where_idealization_breaks": [
+        "Metastable resonances and Gamow states leave Hilbert-space."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Motivates quantum spectral representations where self-adjoint observables act as real wavefunction multipliers Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Paper proofs treat L2 elements as pointwise functions, whereas Lean requires measurable cutoff Formalized and typechecked directly inside the Lean 4.",
+    "key_equation_ascii": "sigma(M_f) = essRange(f), and U P(B) U^* preserves cyclic, atomic, and AC subspaces",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4",
+      "pp-pillars"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Almost-everywhere uniform norm bound on multiplier",
+      "formal_binder": "(hbd : ∀ᵐ x ∂μ, ‖m x‖ ≤ C)",
+      "what_breaks_if_dropped": "Dropping the almost-everywhere uniform norm bound breaks full-space boundedness.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.15,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "MeasureTheory.absolutelyContinuousSubspace_mulRealLpPVM_eq_top",
+    "informal_claim": "For any measurable real multiplier with pushforward measure absolutely continuous.",
+    "key_tactic_idioms": [
+      "bounded cutoff approxima",
+      "unitary conjugation tran"
+    ],
+    "anti_goodhart_lesson": "Spectral continuity claims must be established.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Use unitary invariance of absolutelyContinuousSubspace to prove pure."
+}

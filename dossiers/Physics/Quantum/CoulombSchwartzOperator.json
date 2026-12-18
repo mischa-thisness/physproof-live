@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.CoulombSchwartzOperator",
+  "fingerprints": {
+    "decl_sig_sha256": "aa001a3a07a1639b144d786b112c680f417c56b69b5d4bee1e89d5b8d69b6921",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs the densely defined Coulomb operator on L2-embedded Schwartz wavefunctions, characterizes realizations as extensions.",
+    "formal_envelope": "Covers arbitrary real charges Z acting on the dense L2 subspace.",
+    "proof_engine": "Proves injectivity of the Schwartz-to-L2 embedding, lifts pointwise actions."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel construction (perm_sorry=False, zero custom axioms) of the dense Schwartz-domain Coulomb operator."
+  },
+  "literature": {
+    "bib_keys": [
+      "GlimmJaffe1987",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "Ch. 1, Smooth operator cores in L2(R^3)",
+        "role": "Schwartz test-function core for singular quantum Hamiltonians"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Physics.Quantum.CoulombSchwartzOperator",
+        "role": "Densely defined Schwartz Coulomb operator, extension equivalence, and bump controls"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Uses injectivity of the Schwartz-to-L2 quotient embedding schwartzEmbedding to invert schwartzDomainEquiv.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides SchwartzMap and ContDiffBump; L2-embedded.",
+      "physlib_physlean": "No L2-quotiented Schwartz Coulomb operator.",
+      "coq_rocq": "No Schwartz-to-L2(R^3) unbounded Coulomb operator.",
+      "isabelle_afp": "No typed unbounded Coulomb Schwartz.",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Dense subspace of L2(R^3) formed by embedded complex Schwartz functions.",
+      "where_idealization_breaks": [
+        "True hydrogenic ground-state eigenfunctions exp(-Z*r) have an origin cusp."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Before closing a singular Hamiltonian on rough wavefunctions, one anchors its differential action Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Informal treatments conflate a smooth wavefunction with its L2 equivalence class, silently applying pointwise derivatives.",
+    "key_equation_ascii": "RealizesCoulomb Z T <-> T.IsExtensionOf(coulombSchwartzOperator Z),  H_2(phi)(e_0) !=",
+    "glossary_anchors": [
+      "mathlib4",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Smooth rapid-decay Schwartz domain restriction",
+      "formal_binder": "(f : SchwartzMap Space ℂ)",
+      "what_breaks_if_dropped": "On arbitrary L2 equivalence classes without smooth rapid decay, pointwise second.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.3,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.HydrogenForm.realizesCoulomb_iff_extends_schwartz",
+    "informal_claim": "An unbounded operator on three-dimensional L2 realizes the Coulomb differential action.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Constructs an explicit off-origin ContDiffBump witness proving both nonzero L2.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Show hydrogenic exponential radial eigenfunctions lie in the graph closure."
+}

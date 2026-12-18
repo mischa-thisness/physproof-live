@@ -1,0 +1,140 @@
+{
+  "module": "PhysProof.NumberTheory.Pi.BorelNormality",
+  "fingerprints": {
+    "decl_sig_sha256": "15abc77a0f0670426df9d938496e5d4e54b804bb8c4e836948dba82d76b4437f",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure analytic number-theory module (no physical dynamics) proving Wall's theorem equating base-b Borel normality to equidistribution of {b^n.",
+    "formal_envelope": "Covers bases b >= 2, length-k words, fixed-interval O(K^(-1/2)) trapezoidal Erdos-Turan bounds, and (C*N)^(-1/(2*M-1)) {n*alpha} discrepancy.",
+    "proof_engine": "Approximates discontinuous interval indicators by continuous trapezoidal functions with explicit Fourier decay, applies Weyl's."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "CC0-1.0 pure-kernel analytic number-theory module (tags PP-0162, PP-0163; scope=whole; zero sorrys; zero custom axioms; no physical."
+  },
+  "literature": {
+    "bib_keys": [
+      "Stoneham1973",
+      "BaileyCrandall2002",
+      "ZeilbergerZudilin2020",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Stoneham1973",
+        "ref": "Block-frequency normality and quantitative exponential-",
+        "role": "Connects base-b word counts to interval discrepancy and Weyl exponential sums."
+      },
+      "direct_formalized_source": {
+        "bib_key": "BaileyCrandall2002",
+        "ref": "Sec. 2, Base-b Normality and Equidistribution of {b^n a",
+        "role": "Formulates base-b block normality via mod-1 equidistribution and exponential-sum bounds."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces Beurling-Selberg polynomials by width-delta trapezoids, trading O(1/K) star-discrepancy for O(K^(-1/2)) interval bounds.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 has irrationality of pi but lacks IsBorelNormal, Wall's theorem, and the quantitative Erdos-Turan inequality.",
+      "physlib_physlean": "No overlap; pure diophantine approximation and uniform distribution modulo one.",
+      "coq_rocq": "No full Wall theorem plus quantitative Erdos-Turan irrationality-to-discrepancy pipeline in standard Coq.",
+      "isabelle_afp": "Isabelle AFP covers Roth/Liouville approximation and Weyl's criterion in separate developments without.",
+      "other_lean": "Builds atop DeepMind PaperLib Weyl/van der Corput polynomial equidistribution to deliver Wall's theorem."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure analytic number theory valid for all real numbers alpha, bases b >= 2.",
+      "where_idealization_breaks": [
+        "Polynomial Weyl-Lawton equidistribution covers {P(n) * pi} for nonconstant real polynomials P."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Every length-k digit block in base b corresponds to a subinterval of width b^(-k) on the unit circle.",
+    "paper_vs_kernel_trap": "Trapezoidal Fourier majorants yield O(K^(-1/2)) rather than Beurling-Selberg O(1/K) cutoff decay, and proved polynomial {P(n)*pi} equidistribution leaves exponential {b^n*pi}.",
+    "key_equation_ascii": "IsBorelNormal b alpha <-> IsEquidistributedModOne (fun n => b^n * alpha); D_N <= C_1 ",
+    "glossary_anchors": [
+      "pi-normality",
+      "mathlib4",
+      "linarith"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nontrivial radix base b >= 2",
+      "formal_binder": "(hb : 2 ≤ b)",
+      "what_breaks_if_dropped": "Rationals fail equidistribution (distInt = 0) and Liouville alphas break algebraic Weyl-sum decay.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.4,
+    "information_weight": 0.5,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "number-theory-zeta",
+    "cross_pillar_bridges": [
+      {
+        "target_module": "PhysProof.ThirdParty.DeepMind.PaperLib.NumberTheory.Equidistribution.Polynomial",
+        "mechanism": "Imports Weyl-Lawton polynomial differencing to deduce polynomial well-distribution of {P(n) * pi}."
+      }
+    ]
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.NumberTheory.Pi.isBorelNormal_iff_isEquidistributedModOne_pow",
+    "informal_claim": "alpha is base-b Borel normal (b >= 2) iff b^n * alpha equidistributes mod 1.",
+    "key_tactic_idioms": [
+      "trapezoidal Fourier seri",
+      "induction on word length",
+      "harmonic cutoff optimiza"
+    ],
+    "anti_goodhart_lesson": "Defining Borel normality only via single-digit frequencies (IsSimplyNormal) misses multi-digit block correlations; formalizing arbitrary.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [
+      "pi_wall_normality"
+    ],
+    "lab_cockpit": "pi",
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.NumberTheory.Pi.isBorelNormal_iff_isEquidistributedModOne_pow",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Prove base-independence preservation IsBorelNormal (b^r) alpha <-> IsBorelNormal b alpha (Maxfield-Schmidt multiplicative dependence direction."
+}

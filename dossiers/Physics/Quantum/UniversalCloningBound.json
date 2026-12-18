@@ -1,0 +1,189 @@
+{
+  "module": "PhysProof.Physics.Quantum.UniversalCloningBound",
+  "fingerprints": {
+    "decl_sig_sha256": "fbb824c048c48371bb2756c8f9c4a9fd718944bb76e3a665f49ea2d026b901ea",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "71c7319ffb6a286682b44172bf10db5e99b0d3775a4b04059577ef4b379b80b5"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Establishes the sharp 5/6 universal 1-to-2 qubit cloning fidelity.",
+    "formal_envelope": "All CPTPMap channels from one Fin 2 qubit to two.",
+    "proof_engine": "Choi-matrix pairing against a sum-of-squares dual."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel proof certified by AssertPureKernel."
+  },
+  "literature": {
+    "bib_keys": [
+      "WoottersZurek1982",
+      "CODATA2022"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "WoottersZurek1982",
+        "ref": "Main text, impossibili",
+        "role": "Foundational no-cloning theorem motivating optimal."
+      },
+      "direct_formalized_source": {
+        "bib_key": "WoottersZurek1982",
+        "ref": "Box 12.1, approximate quantum cloning limits",
+        "role": "CPTP formulation and 5/6 universal 1-to-2 qubit cloning benchmark"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces continuous SU(2) Haar integration.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses finite matrices; no quantum.",
+      "physlib_physlean": "Absent from PhysLean.",
+      "coq_rocq": "Coq covers exact unitary no-cloning.",
+      "isabelle_afp": "AFP covers basic unitary no-cloning.",
+      "other_lean": "Upgrades PhysProof three-qubit BuzekHillery amplitude."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Single-copy output fidelity F of 1-to-2.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.Unified",
+        "validation_theorem": "PhysProof.universal_cloning_certificate",
+        "theory_decl": "PhysProof.Quantum.UniversalCloning.Channel",
+        "measurement_decl": "PhysProof.buzek_hillery_universal_1to2_ceiling",
+        "citation_key": "doi:10.1103/physreva.54.1844"
+      },
+      {
+        "validation_module": "PhysProof.Validation.Unified",
+        "validation_theorem": "PhysProof.universal_cloning_certificate",
+        "theory_decl": "PhysProof.Quantum.UniversalCloning.Channel",
+        "measurement_decl": "PhysProof.lamas_linares_photon_cloning_fidelity",
+        "citation_key": "doi:10.1126/science.1068972"
+      },
+      {
+        "validation_module": "PhysProof.Validation.Unified",
+        "validation_theorem": "PhysProof.universal_cloning_certificate",
+        "theory_decl": "PhysProof.Quantum.UniversalCloning.Channel",
+        "measurement_decl": "PhysProof.cummins_nmr_cloning_fidelity",
+        "citation_key": "doi:10.1103/physrevlett.88.187901"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.TeleportationTest",
+        "validation_theorem": "PhysProof.tele_val_micius_central_exclusion_matches_derived",
+        "theory_decl": "PhysProof.Quantum.UniversalCloning.IsPureInput",
+        "measurement_decl": "PhysProof.teleportation_fidelity",
+        "citation_key": "doi:10.1038/nature23675"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumCloningTest",
+        "validation_theorem": "PhysProof.cloning_choi_dual_certificate_and_no_cloning_matches_derived",
+        "theory_decl": "PhysProof.Quantum.UniversalCloning.IsPureInput",
+        "measurement_decl": "PhysProof.cummins_nmr_cloning_fidelity",
+        "citation_key": "doi:10.1103/physrevlett.88.187901"
+      },
+      {
+        "validation_module": "PhysProof.Validation.Unified",
+        "validation_theorem": "PhysProof.teleportation_channel_certificate",
+        "theory_decl": "PhysProof.Quantum.UniversalCloning.IsPureInput",
+        "measurement_decl": "PhysProof.teleportation_fidelity",
+        "citation_key": "doi:10.1038/nature23675"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "Bužek-Hillery 1->2 universal cloning ceiling F = 5/6",
+        "bib_key": "CODATA2022",
+        "citation_key": "doi:10.1103/physreva.54.1844",
+        "year": 1996,
+        "method_apparatus": "Bužek & Hillery, PRA 54, 1844 (1996); Werner, PRA 58, 1827 (1998)",
+        "measured_value": "8333/10000",
+        "error_budget": {
+          "stat_1sigma": "combined_only (1/10000)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Trace-preserving completely positive 1-to-2 qubit.",
+      "where_idealization_breaks": [
+        "Unfair post-selection on probabilistic."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Broadcasting an unknown qubit along all three Bloch axes forces quantum noise Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Analytic proofs integrate continuously over the SU(2) Haar measure and invoke covariant Formalized and typechecked directly inside the Lean 4 kernel.",
+    "key_equation_ascii": "sixStateFidelity(C) = Re(Tr(scoreOperator * choi(",
+    "glossary_anchors": [
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Trace-preserving CPTP constraint (choi traceLeft",
+      "formal_binder": "(C : Channel)",
+      "what_breaks_if_dropped": "Relaxing C from a trace-preserving CPTPMap breaks.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.25,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless state overlap fidelity Tr(P",
+    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h =",
+    "characteristic_lab_scale": "780 nm stimulated parametric down-conversion",
+    "breakdown_scale": "Post-selected detector efficiency",
+    "falsification_protocol": {
+      "observable_inequality": "sixStateFidelity(C) = (1/12) * sum_{s=1..6}",
+      "apparatus_class": "Six-state Pauli tomographic characterization",
+      "refuting_outcome": "Fair-sampled trace-preserving six-state",
+      "executable_check_ref": "PhysProof.universal_cloning_certificate"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Quantum.UniversalCloning.bhChannel_fidelity",
+    "informal_claim": "The Buzek-Hillery CPTP cloning channel achieves exact.",
+    "key_tactic_idioms": [
+      "norm_num",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Evaluating cloning fidelity only on computational.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize the 1-to-2 Choi dual certificate."
+}

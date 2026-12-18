@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.E8GeckCompactDerivation",
+  "fingerprints": {
+    "decl_sig_sha256": "2983fae2d36481615a6bcc4e76b1e03cc320ca7d139073f59ab261648a896cb0",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves every real Lie derivation of the 248-dimensional compact E8 space Space is uniquely.",
+    "formal_envelope": "Establishes Lie isomorphism innerEquiv between Space and Derivation, finrank 248, Hilbert skew-adjointness.",
+    "proof_engine": "Combines Killing-form non-degeneracy (LieAlgebra.IsKilling) on Space with finite-dimensional continuous linear."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.E8GeckCompactDerivation.identity_not_derivation"
+    ],
+    "audit_notes": "Pure-kernel derivation classification and Hilbert-adjoint verification with zero custom axioms, zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. II, Sec. 5.3",
+        "role": "Theorem that every derivation of a semisimple Lie algebra is inner"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Mathlib4",
+        "ref": "Algebra.Lie.Killing",
+        "role": "LieAlgebra.IsKilling bijectivity of the adjoint derivation map"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Couples Mathlib Killing algebra inner-derivation bijectivity on 248-dimensional Space with continuous Hilbert.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Proves abstract Killing-algebra derivations are.",
+      "physlib_physlean": "Does not formalize derivation algebras.",
+      "coq_rocq": "No inner-derivation isomorphism for compact.",
+      "isabelle_afp": "No concrete 248-dimensional E8 derivation.",
+      "other_lean": "Supplies the tangent Lie algebra."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact characteristic-zero finite-dimensional real Lie derivation theory for compact E8.",
+      "where_idealization_breaks": [
+        "Over fields of positive characteristic (p = 2, 3."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Vanishing outer derivations and skew-adjointness ensure every infinitesimal algebra symmetry acts as an inner.",
+    "paper_vs_kernel_trap": "Textbooks identify g with der(g), whereas Lean separates Space, LieDerivation, and continuous operators bridged.",
+    "key_equation_ascii": "ad : Space ~= Derivation, dim_R(Derivation) = 248, <ad_x(y), z> = -<y, ad_x(z)>",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Leibniz derivation law on operators",
+      "formal_binder": "(D : Derivation)",
+      "what_breaks_if_dropped": "Dropping the Leibniz bracket law admits linear maps like LinearMap.id.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "identity_not_derivation",
+      "witness_module": "PhysProof.Algebra.LieGroup.E8GeckCompactDerivation"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.3,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "inner_surjective",
+    "informal_claim": "Every real Lie derivation on the 248-dimensional compact E8 inner-product space Space.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "rw",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Pair positive classification theorems with negative witnesses like identity_not_derivation so.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "Derivation",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Compute the first and second Whitehead Lie-algebra cohomology groups."
+}

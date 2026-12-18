@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.Metatheory.TegmarkIPAM",
+  "fingerprints": {
+    "decl_sig_sha256": "8f07ce4dd1ba24321db80c2e75b0bbf3bfe31d233faa83503d64caed39d15844",
+    "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
+    "empirical_links_sha256": "3248c26b63cc2892cd2d85428e5f92dc172ef53f73e49e957e75aff051fdc34c"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Catalogs 25 claims from Max Tegmark's 2026 IPAM interpretability lecture.",
+    "formal_envelope": "Finite 25-claim TegmarkClaim to 7-valued TegmarkVerdict classifier verified by rfl.",
+    "proof_engine": "Decidable equality via decide and structural refinement."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": true,
+    "permanent_e3_ceiling": true,
+    "adversarial_guards": [
+      "PhysProof.Metatheory.TegmarkIPAM.self_export_must_be_architected"
+    ],
+    "audit_notes": "Carries 3 permanent-by-design frontier sorry declarations listed in tegmarkPermanentGaps (perm_sorry=True."
+  },
+  "literature": {
+    "bib_keys": [
+      "Tegmark2026IPAM",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Tegmark2026IPAM",
+        "ref": "IPAM 2026 lecture",
+        "role": "Source claims on symmetry representations, MDL grokking, and autoverification"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Metatheory.TegmarkIPAM",
+        "role": "Seven-valued epistemic claim ledger cross-referencing interpretability toy models"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces informal claims about gradient-trained neural networks with idealized algebraic.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "No neural interpretability claim registers.",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Valid strictly as an epistemic audit index mapping.",
+      "where_idealization_breaks": [
+        "Gradient-trained transformers need not converge to exact."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Mathematical proxies isolate idealized mechanisms behind interpretability claims: cyclic residues embed faithfully Formalized and typechecked directly.",
+    "paper_vs_kernel_trap": "Two caveats govern this module: first, classifyTegmarkClaim and all 25 verdict theorems Formalized and typechecked directly inside.",
+    "key_equation_ascii": "classifyTegmarkClaim : TegmarkClaim -> TegmarkVerdict",
+    "glossary_anchors": [
+      "permanent-sorry-registry",
+      "decide",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Seven-valued epistemic verdict granularity",
+      "formal_binder": "TegmarkVerdict.partialAnalogy / .permanentGap",
+      "what_breaks_if_dropped": "Collapsing the seven-valued TegmarkVerdict taxonomy into a binary pass/fail.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.5,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "modularAdditionIsACircle_verdict",
+    "informal_claim": "Confirms by definitional reflexivity (rfl) that classifyTegmarkClaim maps the enum.",
+    "key_tactic_idioms": [
+      "decide",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Preserves an honest permanent-by-design sorry and explicit partialAnalogy.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize finite-sample PAC-Bayes generalization bounds behind the starvation-to-generalization."
+}

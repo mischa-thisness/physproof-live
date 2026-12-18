@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.UnboundedOperator.Friedrichs",
+  "fingerprints": {
+    "decl_sig_sha256": "3805443a7e71ccfd7f0ec1ae1a686f0514c1d06a79c752fc3dfb2a51193b33cf",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure mathematical operator theory constructing the Friedrichs self-adjoint extension and characterizing essential self-adjointness.",
+    "formal_envelope": "Covers densely defined symmetric LinearPMap operators bounded below on complete RCLike Hilbert.",
+    "proof_engine": "Completes the shifted energy inner-product space inside H and restricts."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical DeepMind PaperLib formalization under Apache-2.0 with zero custom axioms, zero."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Ch. X, Sec. X.3, The Friedrichs extension",
+        "role": "Canonical lower-bound-preserving self-adjoint extension via closed forms"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Analysis.UnboundedOperator.Friedrichs",
+        "role": "Direct Lean 4 formalization of EnergyDom, friedrichsExtension, and lower-bound preservation"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Generalizes complex textbook treatments to real or complex RCLike complete inner product.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Mathlib4 has UniformSpace.Completion and Hilbert.",
+      "physlib_physlean": "Not in PhysLean.",
+      "coq_rocq": "Coq lacks a general Hilbert-space.",
+      "isabelle_afp": "AFP lacks unbounded semibounded operator.",
+      "other_lean": "Vendored from Apache-2.0 DeepMind PaperLib."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for densely defined symmetric operators bounded below on complete.",
+      "where_idealization_breaks": [
+        "Operators unbounded below like massless Dirac Hamiltonians have no."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Motivates canonical self-adjoint realizations of quantum Hamiltonians with a finite energy floor, while formalizing.",
+    "paper_vs_kernel_trap": "Textbooks identify energy completions as subspaces of H, whereas Lean embeds UniformSpace.Completion via energyEmbed.",
+    "key_equation_ascii": "<x, y>_E = <x, T y> + (1 - gamma)<x, y>, Dom(T_F) = H_E /\\ Dom(T*)",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finite lower bound on the symmetric quadratic form",
+      "formal_binder": "(hbound : T.HasLowerBound γ)",
+      "what_breaks_if_dropped": "Without HasLowerBound gamma, no scalar shift makes energyInner dominate the norm.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.2,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "LinearPMap.exists_isSelfAdjoint_extension_hasLowerBound",
+    "informal_claim": "Every densely defined symmetric operator bounded below on a complete RCLike Hilbert.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Prevents faking form-completion subsets by requiring a proven injective embedding.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Instantiate friedrichsExtension on the negative Laplacian on compactly supported smooth."
+}

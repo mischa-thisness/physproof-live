@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.PVMIntegrationAxiomAudit",
+  "fingerprints": {
+    "decl_sig_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Compile time axiom audit verifying that continuous PVM integrals, clamped unbounded operators, and diagonal.",
+    "formal_envelope": "Defines zero local theorems and executes compile time axiom closure assertions.",
+    "proof_engine": "Build-time axiom-cone traversal via custom Lean 4 pure-kernel and forbidden-axiom."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure compile time verification gate with zero local declarations or sorrys, checking."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Ch. VIII",
+        "role": "Classical continuous functional calculus and Stone-generator lineage audited by this gate."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Util.AssertPureKernel / PVMIntegration",
+        "role": "Build-gated transitive axiom-cone certification of the continuous PVM calculus pipeline."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Introduces zero mathematical hypotheses, enforcing instead meta level absence of indicator convergence.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib provides interactive axiom inspection.",
+      "physlib_physlean": "No equivalent transitive spectral-axiom quarantine.",
+      "coq_rocq": "Comparable to Print Assumptions checks.",
+      "isabelle_afp": "Isabelle locales track assumptions structurally.",
+      "other_lean": "Complements external kernel replay with."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Compile-time Lean 4 environment DAG over imported continuous PVM functional.",
+      "where_idealization_breaks": [
+        "Audits transitive axiom footprints only, not semantic vacuity."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Acts as a build time dependency scanner confirming that continuous spectral evolution declarations remain.",
+    "paper_vs_kernel_trap": "Shared Lean modules can mix pure theorems with custom axioms, so only transitive declaration cone.",
+    "key_equation_ascii": "AxiomCone(PVMIntegration..StonesTheorem) subset {propext, Classical.choice, Quot.soun",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "custom-axiom"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Transitive freedom from custom spectral axioms in impor",
+      "formal_binder": "imports : PVMIntegration, ClampedIntegral, StonesTheore",
+      "what_breaks_if_dropped": "If any audited continuous route declaration transitively references sorryAx.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.6,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "none",
+    "informal_claim": "Selected continuous PVM calculus, clamped integral, SpectralMeasure RepresentsC, and diagonal Berry Keating.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Passing typechecking alone cannot prevent hidden axiom contamination in deep.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend transitive pure-kernel certificates to full unbounded Borel functional calculus."
+}

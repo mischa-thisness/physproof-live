@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Targets.GridIsoperimetry.SeparateBoxUnions",
+  "fingerprints": {
+    "decl_sig_sha256": "e3b7af158bad6ed5eb0dbabed30b8576203061d2ff17783740f9685548bd5b08",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves finite 2D L x L qudit-grid boundary and circuit-depth bounds for mutual information.",
+    "formal_envelope": "On the finite L x L open qudit grid Vertex L.",
+    "proof_engine": "Combines CircuitAndFamilies per-family boundary bounds with SSA sign bounds."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel leaf shard of the CircuitAndFamilies arm (113 assert_pure_kernel theorem declarations plus."
+  },
+  "literature": {
+    "bib_keys": [
+      "LiebRuskai1973",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LiebRuskai1973",
+        "ref": "Sec. III (nonnegativity of mutual and conditional mutua",
+        "role": "Strong subadditivity I(A:B|C) >= 0 converts one-sided upper bounds into absolute-value CMI."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Targets.GridIsoperimetry.SeparateBoxUnions",
+        "role": "113-theorem multi-box and strip-plus-everyLine boundary hierarchy for disjoint biUnion families"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Operates on normalized pure states (norm Omega = 1) and depth-D EdgeGate.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Combines multiple indexed Finset.biUnion disjointness.",
+      "physlib_physlean": "No multi-region lattice CMI bounds.",
+      "coq_rocq": "No comparable multi-family 2D grid.",
+      "isabelle_afp": "No 2D lattice multi-box quantum.",
+      "other_lean": "Paired directly with GridBoxSupportObstruction and."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Disjoint indexed Finset families on open L by L qudit.",
+      "where_idealization_breaks": [
+        "Requiring two disjoint regions to simultaneously have proper complement."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "When scattered lattice patches belonging to Alice sit inside one proper rectangle R_1 x.",
+    "paper_vs_kernel_trap": "Assigning independent box hypotheses to two disjoint grid regions A and B looks symmetric.",
+    "key_equation_ascii": "I(U_i A_i : U_j B_j) <= sum_{k=1,2} min(|R_k|,|S_k|) log q * sum |d(...)|",
+    "glossary_anchors": [
+      "gate0-anti-goodhart",
+      "assert-pure-kernel",
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Proper sub-box column omission",
+      "formal_binder": "(hproperS₁ : ∃ j₀ : Fin L, j₀ ∉ S₁)",
+      "what_breaks_if_dropped": "Dropping the column-omission witness (exists j0 notin S_1) destroys the horizontal.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.3,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "abs_condMutualInfo_biUnion_compl_union_le_min_colRow_log_bdry_of_strip_everyLine",
+    "informal_claim": "For any normalized pure state Omega (norm Omega = 1) of local.",
+    "key_tactic_idioms": [
+      "have",
+      "decide",
+      "rw",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Cross-checking multi-hypothesis theorem templates against negative obstruction modules and positive.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Combine SeparateBoxUnions with PerturbationStability to handle approximately localized exponential tails."
+}

@@ -1,0 +1,126 @@
+{
+  "module": "PhysProof.Topology.StacksCoreCover",
+  "fingerprints": {
+    "decl_sig_sha256": "168371b84dd4f180782628d82477710fb62043bc89153926b7f6db86072b75e0",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0 AND CC0-1.0",
+    "upstream_code": {
+      "repo": "https://github.com/AxiomMath/Stacks",
+      "commit": "f8e70c5dd04bfabcb423d5e325461f527c85a5d6",
+      "source_path": "StacksCore/Topology/ (cover and basis lemmas)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure point-set topology port from AxiomMath Stacks proving open-cover closure refinement and basis generation.",
+    "formal_envelope": "Covers compact Hausdorff cover shrinking, basis cover refinement, generated topological bases.",
+    "proof_engine": "Combines filter neighborhood-basis transport, indexed union decompositions, and compact T2."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure general topology port from AxiomMath Stacks under Apache-2.0 and CC0-1.0."
+  },
+  "literature": {
+    "bib_keys": [
+      "Nakahara2003",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Nakahara2003",
+        "ref": "Ch. 2, Sec. 2.2-2.3",
+        "role": "Foundational point-set topology of open covers, bases, compactness, and Hausdorff spaces."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Topology.StacksCoreCover (AxiomMath/Stacks po",
+        "role": "Direct Lean 4.36.0 adaptation and linter-compliant registration of four cover and basis."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Preserves full universe-polymorphic point-set generality without metrizability or second-countability assumptions.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Complements Mathlib.Topology.Bases with Stacks-style indexed.",
+      "physlib_physlean": "Not formalized in PhysLean.",
+      "coq_rocq": "Coquelicot and MathComp-Analysis cover compact.",
+      "isabelle_afp": "Isabelle/HOL-Topology formalizes topological bases and.",
+      "other_lean": "Lean v4.36.0 port from AxiomMath/Stacks."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure point-set topology on general, basis-generated, and compact Hausdorff spaces.",
+      "where_idealization_breaks": [
+        "Non-Hausdorff Zariski topologies lack closure-shrunk open refinements of arbitrary."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure point-set topology with zero physical fields or dynamics, providing closure-shrunk open refinements Formalized.",
+    "paper_vs_kernel_trap": "Textbooks leave generated topologies and index reindexing implicit, whereas Lean explicitly pins generateFrom instances.",
+    "key_equation_ascii": "CompactSpace X /\\ T2Space X /\\ (Union_i U_i = univ) -> exists V_i open, Union_i V_i =",
+    "glossary_anchors": [
+      "mathlib-linter",
+      "mathlib4",
+      "classical-choice"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Compactness and Hausdorff separation",
+      "formal_binder": "[T2Space X] [CompactSpace X]",
+      "what_breaks_if_dropped": "Without compact Hausdorff normality, closed complements cannot be separated from points.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.15,
+    "computation_weight": 0.65,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.Topology.StacksCoreCover.relatively_compact_refinement",
+    "informal_claim": "Every indexed open cover of a compact Hausdorff space admits an open.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "obtain",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Trivializing cover refinement by taking V_i = U_i fails.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Apply closure-shrunk open refinements to partition-of-unity and principal-bundle chart transitions."
+}

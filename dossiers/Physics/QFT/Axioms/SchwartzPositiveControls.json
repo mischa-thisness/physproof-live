@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.Physics.QFT.Axioms.SchwartzPositiveControls",
+  "fingerprints": {
+    "decl_sig_sha256": "c52e97b3e47546da053faa3b4e7d3002737c88a7064d900213320bb456b18b93",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs rank-one Schwartz reflection-positive control models contrasting trivial factorized time translation against strict exponential.",
+    "formal_envelope": "Proves shifted bump nondegeneracy, rank-one n-point factorized identity dynamics, arity-one exponential time-kernel.",
+    "proof_engine": "Shifted bump support bounds, quotient linear injection for rank one."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.OSSchwartz.reflectedProductForm_integral_not_exponential_decay",
+      "PhysProof.OSSchwartz.unitBump_not_supportedInPositiveTime"
+    ],
+    "audit_notes": "Pure-kernel verified via AssertPureKernel with zero sorrys; both reflection-positive control models construct."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSchrader1973",
+      "GlimmJaffe1987",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSchrader1973",
+        "ref": "Section 4, Lemma 4.1",
+        "role": "Reflection-positive pre-Hilbert space and time-shift contraction"
+      },
+      "direct_formalized_source": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "Chapter 6, Section 6.1-6.2",
+        "role": "OS pre-Hilbert inner product quotient and contraction semigroup on positive-time functions"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces singular Schwinger hierarchies with bounded smooth factorized and spatially flat time-exponential.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib Module.rank, quotient modules.",
+      "physlib_physlean": "Not covered in PhysLean.",
+      "coq_rocq": "No OS pre-Hilbert quotient rank.",
+      "isabelle_afp": "No reflection-positivity pre-Hilbert contraction controls.",
+      "other_lean": "No comparable OS pre-Hilbert non-degeneracy."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Diagnostic Euclidean reflection-positive bilinear control models on n-point Schwartz space.",
+      "where_idealization_breaks": [
+        "Spatial momentum dispersion and short-distance 4D ultraviolet singularities absent."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Shifting a compact bump into positive Euclidean time creates a nonzero quotient state distinguishing.",
+    "paper_vs_kernel_trap": "Globally factorized forms pass reflection positivity yet Schwartz seminorm growth forces identity time translation.",
+    "key_equation_ascii": "rank_R(OSPreHilbert(reflectedProductForm(integral n))) = 1; osTimeTranslate(timeKerne",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "gate0-anti-goodhart",
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonnegative Euclidean time shift in OS semigroup",
+      "formal_binder": "(ht : 0 ≤ t)",
+      "what_breaks_if_dropped": "Allowing negative t shifts test-function support out of positive Euclidean time.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.2,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "osInnerProduct_shiftedBump_self",
+    "informal_claim": "A unit-integral Schwartz bump shifted into positive Euclidean time has inner product.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Constructing quotient pre-Hilbert spaces without exhibiting both nonzero states.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Connect the timeKernelForm spectral decay rate to abstract semigroup generator."
+}

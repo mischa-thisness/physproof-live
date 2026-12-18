@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.Complexity.CookLevin.SwapMachine",
+  "fingerprints": {
+    "decl_sig_sha256": "a84eeec0d82339580b07fa0c2a73de6c5df833e77f1e9e2dd3b82ffda95bf966",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure computational TM2 construction without physical dynamics implementing an explicit 5-stack, 8-label Boolean Turing machine that swaps unary-framed.",
+    "formal_envelope": "Constructs SwapMachine.machine over 5 Boolean stacks and 8 program labels, proves the exact execution trace swapTrace.",
+    "proof_engine": "Chains six phase traces (header, take, scan, restore) via simp."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical 5-stack, 8-label Boolean TM2 verification (CC0-1.0) with zero sorrys and zero custom axioms, verified."
+  },
+  "literature": {
+    "bib_keys": [
+      "Minsky1961",
+      "PhysProof2026",
+      "LiVitanyi2019"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Minsky1961",
+        "ref": "Sec. 2",
+        "role": "Multi-stack word permutation machines"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CookLevin.SwapMachine",
+        "role": "8-state clean TM2 swapping unary-framed Boolean pairs"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Operates directly on asymmetric pairBits framing (natBits |x| ++ x ++ y) where only the first.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides concrete pair-commutation PolyProgram over Mathlib Turing.TM2",
+      "physlib_physlean": "No Turing pair-swapping machine formalization",
+      "coq_rocq": "Parallels Coq Undecidability Library multi-tape tuple permutation machines",
+      "isabelle_afp": "Parallels Isabelle AFP Cook_Levin pair-reordering TM subroutines",
+      "other_lean": "Enables symmetric product combinators in PhysProof ContextClosure"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact 5-stack 8-label Boolean TM2 step traces on unary-framed bitstring pairs.",
+      "where_idealization_breaks": [
+        "Unary length headers double prefix storage compared to logarithmic headers"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure discrete stack-machine mechanics (no physical dynamics): to swap two concatenated bitstrings when only the first has.",
+    "paper_vs_kernel_trap": "In label 3 (scanStep), branching must test Option.isSome on the popped symbol rather than Bool value getD false: testing.",
+    "key_equation_ascii": "swap(natBits |x| ++ x ++ y) = natBits |y| ++ y ++ x",
+    "glossary_anchors": [
+      "computability-bb-ck",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unary header delimiter encoding natBits n",
+      "formal_binder": "(n : ℕ)",
+      "what_breaks_if_dropped": "Note that (n : Nat) is only an internal induction accumulator in headerTrace and scanTrace.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.75,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CookLevin.Machines.SwapMachine.polyProgram",
+    "informal_claim": "There exists an explicit 5-stack, 8-label Boolean TM2 PolyProgram that transforms pairBits (x, y) into pairBits.",
+    "key_tactic_idioms": [
+      "funext",
+      "have",
+      "simp",
+      "congr"
+    ],
+    "anti_goodhart_lesson": "Clean-halt boundary conditions require all four non-output stacks to empty completely, catching off-by-one delimiter.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize binary pair swapping to k-tuple cyclic permutation machines for multi-argument PolyProgram combinators."
+}

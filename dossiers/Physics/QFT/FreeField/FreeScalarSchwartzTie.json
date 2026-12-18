@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FreeScalarSchwartzTie",
+  "fingerprints": {
+    "decl_sig_sha256": "a6a0951f6ad26cc85fcfda47bd1a4b0f2407c28823ecd1f958d762c2f4c2e375",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Ties the constructive free-scalar Fock energy PVM to Schwartz Yukawa two-point forms, witnessing the OS mass-gap.",
+    "formal_envelope": "Applies strictly to the non-interacting 3+1D massive free scalar WightmanTheory and Borel energy PVM.",
+    "proof_engine": "Pushes L2 mass-shell densities forward onto energy via Bochner measure transport."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.FreeScalarSchwartzTie.not_schwartzTwoPointTie_yukawa_mass_parameter",
+      "PhysProof.FreeScalarSchwartzTie.not_schwartzTwoPointTie_yukawa_of_lt"
+    ],
+    "audit_notes": "Pure-kernel Lean 4 module enforced by AssertPureKernel; 0 sorrys, 0 custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "BisognanoWichmann1975",
+      "ReedSimon1975"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BisognanoWichmann1975",
+        "ref": "Sec. II",
+        "role": "Hermitian scalar field Wightman two-point structure"
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Ch. X.7",
+        "role": "Free scalar mass-shell Fourier and spectral PVM analysis"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Instantiates the Schwartz OS mass-gap reconstruction specification concretely on the non-interacting massive free-scalar Bose.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib Bochner integration, Lp.",
+      "physlib_physlean": "Perturbative kinematics only; no constructive.",
+      "coq_rocq": "None for constructive Wightman-OS scalar.",
+      "isabelle_afp": "None for mass-shell spectral PVMs.",
+      "other_lean": "Core OS-to-Wightman witness in PhysProof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact constructive OS-to-Wightman bridge for non-interacting massive real scalar fields (m >.",
+      "where_idealization_breaks": [
+        "Non-Gaussian interacting Euclidean measures"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Free particles of mass m have energy at least 2*pi*m, tying Euclidean Yukawa decay directly.",
+    "paper_vs_kernel_trap": "Physics texts equate mass-shell integrals and spectral measures informally, whereas Lean requires characteristic-function uniqueness, pushforward measurability.",
+    "key_equation_ascii": "int_R phi(s) d(mu_w)(s) = int_{R^3} ||w(p)||^2 * phi(E_m(p)) d(mu_shell)(p)",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Spectral integrand AE-strong measurability",
+      "formal_binder": "(hφ : AEStronglyMeasurable φ (oneParticleSpectralMeasur",
+      "what_breaks_if_dropped": "Without almost-everywhere strong measurability against the pushforward spectral measure, Bochner change of variables.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.15,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "integral_oneParticleSpectralMeasure",
+    "informal_claim": "Integrating against the one-particle energy spectral measure equals mass-shell integration of the energy observable.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Verifies OS reconstruction specs by instantiating them on the constructive Fock PVM.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize the Schwartz two-point Yukawa tie to n-point quasi-free Wick Schwinger functions."
+}

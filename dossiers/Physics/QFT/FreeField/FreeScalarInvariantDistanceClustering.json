@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FreeScalarInvariantDistanceClustering",
+  "fingerprints": {
+    "decl_sig_sha256": "6fa44a139644339ace46151f76a8ce46ae95154d8f8316f5da1088a144123bc3",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves frame-uniform exponential vacuum covariance decay in invariant Lorentz distance for free massive scalar.",
+    "formal_envelope": "Assumes positive mass m, PoincareCover frame g, nonnegative axis-one shift L.",
+    "proof_engine": "Transports Lorentz-frame clustering via surjective region-algebra maps and Minkowski box."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.FreeScalarInvariantDistanceClustering.zero_distance_negative_control"
+    ],
+    "audit_notes": "Verified CC0-1.0 proof with zero sorrys, zero custom axioms, pure-kernel checks throughout."
+  },
+  "literature": {
+    "bib_keys": [
+      "Haag1996",
+      "HastingsKoma2006"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Haag1996",
+        "ref": "Ch. II.5",
+        "role": "Relativistic vacuum clustering in massive local QFT"
+      },
+      "direct_formalized_source": {
+        "bib_key": "HastingsKoma2006",
+        "ref": "Thm. 2.3",
+        "role": "Quantitative operator-norm exponential correlation decay from mass gap"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Preserves the unmodified all-pairs Lorentz-square separation premise while restricting regions to Poincare.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides normed algebras and convex.",
+      "physlib_physlean": "Formalizes Lorentz transformations, not vacuum.",
+      "coq_rocq": "None known for relativistic vacuum.",
+      "isabelle_afp": "None known for Poincare-covariant AQFT.",
+      "other_lean": "Unique to PhysProof constructive free-scalar."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Free massive scalar vacuum net (m > 0) on flat.",
+      "where_idealization_breaks": [
+        "Massless limit m = 0 with power-law correlation decay"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Local observables in spacelike-separated bounded hypercubes exhibit exponentially decaying connected vacuum correlations uniformly Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Minkowski temporal box thickness subtracts four from spatial separation squared, requiring translations exceeding four.",
+    "key_equation_ascii": "||actualCovariance m hm g L A B|| <= exp(8*pi*m) * exp(-2*pi*m*d) * ||A|| * ||B||",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "linarith"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Translation exceeds box width",
+      "formal_binder": "(hL : 4 < L)",
+      "what_breaks_if_dropped": "For translations at most four, temporal box thickness violates all-pairs spacelike.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.FreeScalarInvariantDistanceClustering.zero_distance_negative_control",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.FreeScalarInvariantDistanceClustering"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.75,
+    "computation_weight": 0.05,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "invariant_distance_bound",
+    "informal_claim": "Connected vacuum covariance of observables in Poincare-transformed translated unit boxes decays exponentially.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "linarith",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Paired zero-distance negative and non-scalar positive variance controls prove all-pairs.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend Poincare-invariant exponential clustering from translated hypercubes to general bounded."
+}

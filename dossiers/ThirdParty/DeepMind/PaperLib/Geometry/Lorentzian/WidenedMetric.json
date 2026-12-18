@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lorentzian.WidenedMetric",
+  "fingerprints": {
+    "decl_sig_sha256": "c4bb7a52f6448930e6e666cecc03cbdba53e3b6deeeee7dfe89e061b6f8f0214",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Constructs smooth rank-one widened metrics preserving Lorentzian signature, mapping future causal vectors to timelike.",
+    "formal_envelope": "Smooth manifolds modeled on real normed spaces with time-oriented nondegenerate metrics deformed.",
+    "proof_engine": "Subtracts positive multiples of squared time-orientation covectors, preserving signature."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Kernel-checked Apache-2.0 DeepMind PaperLib module with zero custom axioms, zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "Nakahara2003",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Nakahara2003",
+        "ref": "Ch. 7",
+        "role": "Lorentzian metric signature and light-cone geometry foundations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Geometry.Lorentzian.WidenedMetric",
+        "role": "Lean 4 smooth widened Lorentzian metrics and causal cone monotonicity"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formalizes normalized rank-one time-covector subtraction without finite-dimensionality assumptions while proving exact Lorentzian.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Introduces Lorentzian light-cone widening perturbations.",
+      "physlib_physlean": "Extends flat Minkowski cones to.",
+      "coq_rocq": "No curved Lorentzian light-cone widening.",
+      "isabelle_afp": "No smooth manifold Lorentzian cone-widening.",
+      "other_lean": "DeepMind PaperLib stable-causality perturbation layer."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Smooth finite-dimensional time-oriented Lorentzian manifolds perturbed by positive smooth scalar.",
+      "where_idealization_breaks": [
+        "Causally fragile spacetimes where arbitrarily small cone widening creates."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Subtracting a positive multiple of the normalized time-orientation covector square flares every light cone.",
+    "paper_vs_kernel_trap": "Kernel proofs must establish bundle-section smoothness, bilateral nondegeneracy, explicit quadratic signature equivalence, and countable almost-everywhere.",
+    "key_equation_ascii": "g_lam(v, w) = g(v, w) - lam(x) g(tau, v) g(tau, w), lam(x) > 0",
+    "glossary_anchors": [
+      "mathlib4",
+      "linarith"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strict positivity of widening scalar",
+      "formal_binder": "(hlam_pos : ∀ x, 0 < lam x)",
+      "what_breaks_if_dropped": "Allowing zero weight leaves future null vectors null, while weight minus.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.2,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "Lorentzian.isLipFutureCausalCurveOn_of_forall_constWidened",
+    "informal_claim": "Any locally Lipschitz curve future causal in every unit-fraction constant widened metric.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Prove Lorentzian signature preservation and instantiate a concrete Minkowski witness.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove equivalence between stable causality under widened metrics and existence."
+}

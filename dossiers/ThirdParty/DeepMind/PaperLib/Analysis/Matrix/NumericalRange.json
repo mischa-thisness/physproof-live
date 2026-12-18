@@ -1,0 +1,125 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.Matrix.NumericalRange",
+  "fingerprints": {
+    "decl_sig_sha256": "672c38e1085f7ac1548b96771d5349dd736e7b50743228ac74ad2eb20498c8ea",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers",
+      "commit": "642cfe616ff9cac7357068d0bb3f4043ef4a7be6",
+      "source_path": "PaperLib (formal-papers) (see PhysProof/ThirdParty/DeepMind/PaperLib/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Pure mathematical matrix analysis formalizing the numerical range, numerical radius, Toeplitz-Hausdorff convexity, and accretive.",
+    "formal_envelope": "Covers finite square matrices over RCLike scalars, proving numerical range compactness, convexity.",
+    "proof_engine": "Reduces general convexity to two-dimensional subspaces parameterized via Bloch-sphere surjectivity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Verified Apache-2.0 matrix formalization ported from Google DeepMind with zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bhatia1997",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bhatia1997",
+        "ref": "Ch. I, Toeplitz-Hausdorff theorem",
+        "role": "Classical matrix numerical range convexity and radius bounds"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "PaperLib.Analysis.Matrix.NumericalRange",
+        "role": "Direct Lean 4 matrix numerical range and accretive Cayley formalization"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Generalizes complex textbook proofs to RCLike scalars and arbitrary Fintype indices, requiring.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Mathlib4 has Hermitian matrices and.",
+      "physlib_physlean": "Not in PhysLean.",
+      "coq_rocq": "Coq MathComp lacks general Toeplitz-Hausdorff.",
+      "isabelle_afp": "AFP Complex_Bounded_Operators lacks Bloch-sphere Toeplitz-Hausdorff.",
+      "other_lean": "Vendored from Apache-2.0 DeepMind PaperLib."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for finite-dimensional square matrices over RCLike scalars with zero.",
+      "where_idealization_breaks": [
+        "Real-field numerical ranges can collapse to zero on nonzero."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Geometrically, the numerical range is the continuous quadratic-form image of the Euclidean unit sphere.",
+    "paper_vs_kernel_trap": "Empty index types make the unit sphere empty, while total nonsingular matrix inversion requires explicit.",
+    "key_equation_ascii": "W(A) = { <x, A x> : ||x|| = 1 }, conv(W(A)) = W(A)",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Hermitian symmetry for numerical-radius norm equality",
+      "formal_binder": "(hA : A.IsHermitian)",
+      "what_breaks_if_dropped": "Without Hermitian symmetry over real scalars, a nonzero skew-symmetric matrix has.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "Matrix.exists_ne_zero_real_matrix_numericalRange_eq_singleton_zero",
+      "witness_module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.Matrix.NumericalRange"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.3,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "Matrix.convex_numericalRange",
+    "informal_claim": "The numerical range of any finite-dimensional square matrix over real or complex.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Prevents assuming nonempty dimension or complex-only polarization without explicit RCLike.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend numerical range convexity and Crouzeix-type bounds to bounded Hilbert-space."
+}

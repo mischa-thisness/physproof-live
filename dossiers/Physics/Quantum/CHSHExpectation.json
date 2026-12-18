@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Physics.Quantum.CHSHExpectation",
+  "fingerprints": {
+    "decl_sig_sha256": "fd6bd8399bf70389bbf0a669ca7f95af4b45ccb8684aa2ce05789eeede23d8aa",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Bridges the L2 Tsirelson operator bound to unit-vector CHSH expectation scores for commuting Hermitian involutions.",
+    "formal_envelope": "Finite-dimensional complex matrices with L2 operator norm and unit vectors in EuclideanSpace C n.",
+    "proof_engine": "Squared-operator commutator algebra, Cauchy-Schwarz L2 operator-norm bounds, and PauliCHSH instantiation."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel verified via AssertPureKernel with zero sorry and zero custom axioms across finite-dimensional commuting."
+  },
+  "literature": {
+    "bib_keys": [
+      "Tsirelson1980",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Tsirelson1980",
+        "ref": "Theorem 1",
+        "role": "Original 2*sqrt(2) quantum operator-norm ceiling on CHSH correlations"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CHSHExpectation.lean",
+        "role": "Finite-dimensional L2 operator-norm Tsirelson bound and Pauli instantiation"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Models Alice and Bob locality via matrix commutation on shared finite-dimensional spaces rather.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Matrix L2 opNorm and EuclideanSpace.",
+      "physlib_physlean": "Absent in PhysLean",
+      "coq_rocq": "Related finite CHSH bounds in.",
+      "isabelle_afp": "Tsirelson bound formalized in AFP.",
+      "other_lean": "Bridges abstract commuting Observables to."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure mathematical L2 operator-norm bound for commuting Hermitian involutions on finite-dimensional complex.",
+      "where_idealization_breaks": [
+        "Non-commuting Alice-Bob crosstalk permits algebraic norm 4"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Bounding the CHSH operator L2 norm by two root two restricts every normalized quantum state expectation.",
+    "paper_vs_kernel_trap": "Mathlib defaults to entrywise norms, so Lean opens L2Operator and bridges mulVec to inner products via EuclideanSpace.equiv.",
+    "key_equation_ascii": "||q.operator||_2 <= 2*sqrt(2); ||psi|| = 1 -> |q.score(psi)| <= 2*sqrt(2)",
+    "glossary_anchors": [
+      "hensen-bell",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unit-norm quantum state vector",
+      "formal_binder": "(hψ : ‖ψ‖ = 1)",
+      "what_breaks_if_dropped": "Because q.score scales quadratically with vector norm, dropping unit normalization lets states.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.2,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Quantum.CHSH.Observables.score_mem_quantum",
+    "informal_claim": "For every commuting Hermitian involutive Observables bundle and unit vector, the CHSH score lies.",
+    "key_tactic_idioms": [
+      "calc",
+      "simp",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Instantiates pauliObservables inside the same module to prove the abstract Observables axioms.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Lift finite-dimensional matrix Tsirelson bounds to infinite-dimensional C*-algebras via Landau sum-of-squares certificates."
+}

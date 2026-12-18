@@ -1,0 +1,141 @@
+{
+  "module": "PhysProof.NumberTheory.Pi.HotSpotPolylog",
+  "fingerprints": {
+    "decl_sig_sha256": "1b2af7618cfba4150c819f90aa20fb3af621339dfab4c1af2cf372c2544661a0",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "061dfed7f5fe10efa0a251dd53f4c8f42c5b024d5b9e068827617949e3661fba"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure number-theory module (no physical dynamics) proving the Pyateckii-Shapiro Hot-Spot Lemma, BBP series and orbit.",
+    "formal_envelope": "For bases b >= 2, equates Borel normality to C * b^(-k) limsup.",
+    "proof_engine": "Propagates cylinder density caps via ergodic subadditivity and variance contraction."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.NumberTheory.Pi.baileyCrandallOrbit_polyShift_ratPerturb_not_tendsto_finite_set",
+      "PhysProof.NumberTheory.Pi.baileyCrandallOrbit_sub_eventually_periodic_not_tendsto_finite_set",
+      "PhysProof.NumberTheory.Pi.baileyCrandallOrbit_sub_pow_rat_not_tendsto_finite_set"
+    ],
+    "audit_notes": "CC0-1.0 pure-kernel number-theory module (tags PP-0175 through PP-0181; scope=whole; zero sorrys; zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Stoneham1973",
+      "BaileyCrandall2002",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Stoneham1973",
+        "ref": "Quantitative block-density normality inequalities follo",
+        "role": "Classical analytic normality criterion relaxing two-sided frequency limits to a uniform linear."
+      },
+      "direct_formalized_source": {
+        "bib_key": "BaileyCrandall2002",
+        "ref": "Hot-Spot Lemma and BBP Polylogarithmic Constants log 2 ",
+        "role": "Formulates the interval/cylinder Hot-Spot reduction for base-2 log 2 and base-16 pi^2."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Proves Pyateckii-Shapiro's Hot-Spot Lemma via dyadic-to-interval density equivalence, L2 orthogonality of lacunary Weyl.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 does not include Pyateckii-Shapiro's Hot-Spot Lemma, BBP.",
+      "physlib_physlean": "No overlap; pure analytic number theory and symbolic.",
+      "coq_rocq": "No formalization of the Pyateckii-Shapiro Hot-Spot Lemma.",
+      "isabelle_afp": "Isabelle AFP contains irrationality of log 2.",
+      "other_lean": "First pure-kernel Lean 4 proof of the Pyateckii-Shapiro."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure analytic and ergodic number theory over R for general base-b.",
+      "where_idealization_breaks": [
+        "The Hot-Spot Lemma reduces exact asymptotic frequency to an upper."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "The Hot-Spot Lemma shows uniform digit normality for b >= 2 follows once no interval.",
+    "paper_vs_kernel_trap": "Ergodic proofs invoke invariant-measure decomposition, while BBP papers leave log 2 and pi^2 normality open.",
+    "key_equation_ascii": "IsBorelNormal b alpha <-> exists C >= 0, forall k w, limsup_{N} wordCount(w, N)/N <= ",
+    "glossary_anchors": [
+      "pi-normality",
+      "mathlib4",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Uniform linear Hot-Spot cylinder-density cap C",
+      "formal_binder": "(hC : HasBoundedCylinderDensity 16 barrierAlpha C)",
+      "what_breaks_if_dropped": "Without a finite cylinder-density cap C, irrational barrierAlpha still has positive O(1/n^2)-bounded.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.NumberTheory.Pi.decay_and_irrationality_insufficient_for_hotSpot",
+      "witness_module": "PhysProof.NumberTheory.Pi.HotSpotPolylog"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.4,
+    "information_weight": 0.5,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "number-theory-zeta",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.NumberTheory.Pi.isBorelNormal_iff_exists_boundedCylinderDensity",
+    "informal_claim": "For any integer base b >= 2, base-b Borel normality is equivalent.",
+    "key_tactic_idioms": [
+      "finite-block variance am",
+      "polylogarithmic definite",
+      "2-adic denominator valua"
+    ],
+    "anti_goodhart_lesson": "Proving decay_and_irrationality_insufficient_for_hotSpot alongside the Hot-Spot Lemma demonstrates that bounding perturbation magnitude.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [
+      "pi_barrier_cyl_blowup",
+      "pi_hotspot_cyl_iff_int",
+      "pi_log2_tail_bound",
+      "pi_pisq_tail_bound"
+    ],
+    "lab_cockpit": "pi",
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.NumberTheory.Pi.isBorelNormal_iff_exists_boundedCylinderDensity",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Extend finite-attractor exclusion from finite point sets to rational-denominator periodic Cantor."
+}

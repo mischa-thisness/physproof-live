@@ -1,0 +1,135 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.E8GeckCompactManifold",
+  "fingerprints": {
+    "decl_sig_sha256": "d9d7a2f35b948deaffd30788220656e71e6f322ee86ebe6bf95d862aafb9448e",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs a 248-dimensional real-analytic manifold and Lie group structure on the compact E8 automorphism.",
+    "formal_envelope": "Establishes left-translated exponential charts, real-analytic transition maps, analytic and smooth LieGroup instances.",
+    "proof_engine": "Combines real-analytic operator slice inversion with transverse complement vanishing."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.E8GeckCompactManifold.identity_excluded_control"
+    ],
+    "audit_notes": "Pure-kernel construction certifying real-analytic and smooth LieGroup instances on the compact E8."
+  },
+  "literature": {
+    "bib_keys": [
+      "Humphreys1972",
+      "Hall2015",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Humphreys1972",
+        "ref": "Ch. IV",
+        "role": "Exceptional E8 root-algebra structure underlying the automorphism carrier"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 3",
+        "role": "Exponential local charts and real-analytic Lie subgroup manifold structure"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces implicit Cartan closed-subgroup invocations with explicit real-analytic Banach operator-slice inversion charts.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides abstract LieGroup and ChartedSpace.",
+      "physlib_physlean": "Covers SU(5) and Spin(10) representations.",
+      "coq_rocq": "No real-analytic compact E8 Lie.",
+      "isabelle_afp": "No compact E8 analytic manifold.",
+      "other_lean": "Complements vendored CompactLieAlgebra theory with."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact pure mathematical theorem over real Banach-space operator slices.",
+      "where_idealization_breaks": [
+        "Pure group-manifold kinematics without principal-bundle spacetime connections or quantum."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Finite compact E8 symmetry transformations admit smooth local coordinates everywhere by translating exponential derivation.",
+    "paper_vs_kernel_trap": "Textbooks invoke Cartan closed-subgroup theorems implicitly, whereas Lean requires explicit real-analytic chart transitions, multiplication.",
+    "key_equation_ascii": "operator(exponential(X)) = exp(X), identityChart(1) = 0",
+    "glossary_anchors": [
+      "lean4",
+      "mathlib4",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Local slice neighborhood membership",
+      "formal_binder": "(hg : operator g ∈ neighborhood)",
+      "what_breaks_if_dropped": "Outside the chosen open operator neighborhood around the identity, sliceInverse loses.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.5,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.E8GeckCompactManifold.analyticLieGroup",
+    "informal_claim": "The identity component of the compact E8 automorphism group forms a real-analytic.",
+    "key_tactic_idioms": [
+      "have",
+      "simp",
+      "exact",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Includes identity_excluded_control and bidirectional OpenPartialHomeomorph inverse proofs so charts cannot.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "Carrier",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Connect the analytic compact E8 Lie group carrier to principal."
+}

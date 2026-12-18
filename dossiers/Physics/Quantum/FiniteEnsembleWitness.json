@@ -1,0 +1,190 @@
+{
+  "module": "PhysProof.Physics.Quantum.FiniteEnsembleWitness",
+  "fingerprints": {
+    "decl_sig_sha256": "a43ab6c30032ee19eced2f3f8107609b0ad340c6c45fab4d9c9def7f59d5f744",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "3cdffd9e4fc194cb08cfe787ba13cdfb48032b95d95d9e5ec4ba69d4284c02c9"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs finite convex density-matrix mixtures, binary.",
+    "formal_envelope": "Covers finite-dimensional unit Euclidean kets, rank-one.",
+    "proof_engine": "Uses HermitianMat trace linearity, vecMulVec."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel E3-bridged module verified."
+  },
+  "literature": {
+    "bib_keys": [
+      "Zurek2009",
+      "PhysProof2026",
+      "Chen2019"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Zurek2009",
+        "ref": "Nat. Phys. 5, 181 (200",
+        "role": "Motivates pointer-environment branching states certified."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof Quantum.FiniteEnsembleWitness",
+        "role": "Formalizes finite density mixtures, targetPOVM acceptance, and Hermitian witness expectations"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Models mixed ensembles over explicit finite index types.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Provides vecMulVec and matrix trace.",
+      "physlib_physlean": "No mixed-state target-projector POVM or.",
+      "coq_rocq": "Density matrices exist in CoqQ.",
+      "isabelle_afp": "Projective measurements formalized; lacks cut-ensemble.",
+      "other_lean": "Connects TauCeti MState and POVM."
+    }
+  },
+  "empirical": {
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Binary target-projector POVM acceptance fidelity.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDRepeatedWitnessBridge",
+        "validation_theorem": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w7_heterogeneous_and_boundary_forty_trial_matches_derived",
+        "theory_decl": "PhysProof.FiniteEnsembleWitness.acceptance",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDAttemptedTrialsBridge",
+        "validation_theorem": "PhysProof.Validation.QDAttemptedTrialsBridge.qd_att_w18_center_fair_acceptance_and_raw_outcome_conservation_matches_derived",
+        "theory_decl": "PhysProof.FiniteEnsembleWitness.targetPOVM",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDAttemptedTrialsBridge",
+        "validation_theorem": "PhysProof.Validation.QDAttemptedTrialsBridge.qd_att_w18_fair_count_partition_of_unity_and_ideal_gap_matches_derived",
+        "theory_decl": "PhysProof.FiniteEnsembleWitness.targetPOVM",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDRepeatedWitnessBridge",
+        "validation_theorem": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w18_high_power_one_and_two_trial_dominance_matches_derived",
+        "theory_decl": "PhysProof.FiniteEnsembleWitness.targetPOVM",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDReadoutBridge",
+        "validation_theorem": "PhysProof.Validation.QDReadoutBridge.qd_ro_w18_interval_biased_retention_band_and_center_matches_derived",
+        "theory_decl": "PhysProof.FiniteEnsembleWitness.witness",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDRepeatedWitnessBridge",
+        "validation_theorem": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w26_ideal_vs_center_one_and_two_trial_deficits_matches_derived",
+        "theory_decl": "PhysProof.FiniteEnsembleWitness.targetPOVM",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      }
+    ],
+    "corpus_validation_links": [],
+    "benchmarks": [
+      {
+        "experiment": "Photonic quantum Darwinism branching state, setting θ→B",
+        "bib_key": "Chen2019",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032",
+        "year": 2019,
+        "method_apparatus": "Chen et al., Science Bulletin 64, 580-585 (2019)",
+        "measured_value": "703/1000",
+        "error_budget": {
+          "stat_1sigma": "combined_only (1/250)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
+    "regime_and_breakdown": {
+      "validity_envelope": "Coincidence-gated multi-photon polarization.",
+      "where_idealization_breaks": [
+        "Unbalanced detector efficiencies skew raw click."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Projecting a mixed multi-qubit state onto a target branching ket defines Formalized and typechecked directly inside.",
+    "paper_vs_kernel_trap": "Papers identify kets, rank-one projectors, and POVM effects informally, whereas Lean separates Formalized and typechecked directly inside.",
+    "key_equation_ascii": "acceptance(v, sum_j p_j * rho_j) = sum_j p_j * Tr",
+    "glossary_anchors": [
+      "quantum-darwinism"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unit norm of target projector ket",
+      "formal_binder": "(hv : ‖v‖ = 1)",
+      "what_breaks_if_dropped": "Without unit norm ||v|| = 1, ket normalization fails.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.15,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "1 (dimensionless acceptance probability",
+    "codata_or_pdg_anchor": "CODATA 2022 h = 6.62607015e-34 J s and c =",
+    "characteristic_lab_scale": "6-photon branching interferometer",
+    "breakdown_scale": "SPDC pair rate > 0.05 per pulse or dark",
+    "falsification_protocol": {
+      "observable_inequality": "acceptance(v, rho_bisep) <= 1/2 (equivalently",
+      "apparatus_class": "6-photon SPDC polarization branching",
+      "refuting_outcome": "Certified biseparable mixture achieving",
+      "executable_check_ref": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w7_heterogeneous_and_boundary_forty_trial_matches_derived"
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FiniteEnsembleWitness.acceptance_mixture",
+    "informal_claim": "Proves that target-projector POVM acceptance probability.",
+    "key_tactic_idioms": [
+      "simp",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Derive acceptance bounds in [0,1] from genuine.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Apply Caratheodory's theorem to lift."
+}

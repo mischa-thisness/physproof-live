@@ -1,0 +1,129 @@
+{
+  "module": "PhysProof.ThirdParty.DeepMind.HaPPYPerfectTensor.BridgeStates",
+  "fingerprints": {
+    "decl_sig_sha256": "9927ae58226ffb530a793243a0fd8ed9caff3f14dda47151b45035d782e00030",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/google-deepmind/formal-papers-2022",
+      "commit": "f1da17ed750fed9c44eb42691a62e7c37c955608",
+      "source_path": "arXiv:2210.02483 (Mansuroglu & Sahlmann) (see PhysProof/ThirdParty/DeepMind/HaPPYPerfectTensor/NOTICE.md)",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Constructs an orthogonal SU(2)-invariant qubit bridge-state basis across bipartitions and derives the spin-path master.",
+    "formal_envelope": "Covers n-qubit bipartitions into (m_1+1) and (m_2+1) legs, proving bridge-operator orthogonality.",
+    "proof_engine": "Schur-orthogonality of stepMap spin paths, Clebsch-Gordan dimension counting, and Gram-matrix."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ThirdParty.DeepMind.HaPPYPerfectTensor.not_mem_fiveValentSpinOnePairs_zero_two"
+    ],
+    "audit_notes": "Apache-2.0 DeepMind formal-papers module verified with zero sorrys and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "Almheiri2015QEC",
+      "MansurogluSahlmann2023",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Almheiri2015QEC",
+        "ref": "Section 2",
+        "role": "Establishes bulk-to-boundary isometric encoding as quantum error correction in AdS/CFT"
+      },
+      "direct_formalized_source": {
+        "bib_key": "MansurogluSahlmann2023",
+        "ref": "Section 4",
+        "role": "Introduces spin-coupled bridge states and derives the master equation for SU(2)-invariant perfect."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Indexes nonempty cuts by dependent sigma type BridgeIndex m_1 m_2 and restricts.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Builds finite Fintype equivalences over.",
+      "physlib_physlean": "Absent from PhysLean",
+      "coq_rocq": "No counterpart in Rocq",
+      "isabelle_afp": "No counterpart in Isabelle AFP",
+      "other_lean": "Core bridge-calculus engine feeding Repartitions."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact finite-dimensional SU(2)-invariant multi-qubit Hilbert spaces under arbitrary balanced.",
+      "where_idealization_breaks": [
+        "Higher-spin qudit local dimensions d > 2 where invariant."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Across any nontrivial cut of an SU(2)-invariant multi-qubit tensor, Schur symmetry forces left Formalized and typechecked directly inside the Lean 4 kernel without.",
+    "paper_vs_kernel_trap": "Paper sums leave spin cutoffs and nonempty-cut bounds implicit; the kernel bounds d <= m_1.",
+    "key_equation_ascii": "bridgeOp(d, j, k) = stepMap(k)^H * stepMap(j); g^{otimes (m_2+1)} * bridgeOp(p) = bri",
+    "glossary_anchors": [
+      "holographic-entropy",
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Shared intermediate spin d across left and right SpinPa",
+      "formal_binder": "(p : BridgeIndex m₁ m₂)",
+      "what_breaks_if_dropped": "With distinct intermediate dimensions d_1 != d_2, (stepMap k)^H * stepMap.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.25,
+    "information_weight": 0.4,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "gravity-holography",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "bipartitionOp_adjoint_comp_eq_smul_iff_master",
+    "informal_claim": "An SU(2)-invariant n-qubit tensor induces a scaled isometry T^H T = l.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Prevents dimension-mismatch vacuity across heterogeneous Fin ((m_1 + 1) +.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize bridge-state spin-channel decompositions from spin-1/2 qubit legs to arbitrary."
+}

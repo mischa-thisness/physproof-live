@@ -1,0 +1,133 @@
+{
+  "module": "PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability",
+  "fingerprints": {
+    "decl_sig_sha256": "a13a06c090d42ca2c7018e0cc100d49e80007c44d64af299d4a35ebadfacae4b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines Kraft dyadic summability bounds, an abstract byte-list interpreter prior sum, and an algebraic.",
+    "formal_envelope": "Pure-kernel definitions over Set Nat program weights (bridged to finite binary Mathlib.",
+    "proof_engine": "Geometric series tsum bounds witness unary Kraft summability and extract."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel verified via AssertPureKernel and AssertNoSorry with zero sorrys and zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "McMillan1956",
+      "LiVitanyi2019",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "McMillan1956",
+        "ref": "Theorem 1",
+        "role": "Kraft-McMillan exponent sum bound for uniquely decodable codes"
+      },
+      "direct_formalized_source": {
+        "bib_key": "LiVitanyi2019",
+        "ref": "Ch. 4, Sec. 4.3",
+        "role": "Discrete universal a priori probability and multiplicative dominance"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Omits prefix-free codeword syntax, machine universality, measure normalization, and recursion-theoretic semicomputability: PrefixFreeSet.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has InformationTheory.UniquelyDecodable Kraft-McMillan bounds, without.",
+      "physlib_physlean": "No algorithmic probability modules.",
+      "coq_rocq": "Scattered Kraft developments; no standard.",
+      "isabelle_afp": "AFP Kolmogorov_Complexity covers invariance without.",
+      "other_lean": "Feeds PhysProof BornRuleFromBits."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact mathematical theorem for prefix-free interpreters over unbounded program lengths.",
+      "where_idealization_breaks": [
+        "Solomonoff prior requires uncomputable infinite halting sums unavailable."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Motivated by feeding fair coin flips into a self-delimiting machine where shorter halting programs.",
+    "paper_vs_kernel_trap": "Textbook Solomonoff dominance proves one universal prefix-free machine multiplicatively dominates every lower-semicomputable semimeasure via compiler.",
+    "key_equation_ascii": "sum_{p in programs} (1/2)^(length p) <= 1 -> solomonoffPrior U x >= c * mu.prob x",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "computability-bb-ck",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Kraft summability bound",
+      "formal_binder": "(h : (∑' (p : programs), (1 / 2 : ℝ) ^ (length p.val)) ",
+      "what_breaks_if_dropped": "In KraftInequalityHolds.of_summable_le_one, h is definitionally equal to the target KraftInequalityHolds programs.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.45,
+    "information_weight": 0.45,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "solomonoff_dominance",
+    "informal_claim": "For every PrefixFreeInterpreter U and every ComputableMeasure mu carrying an explicit dominated_by_prior.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "norm_num",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Audit ComputableMeasure fields so an agent cannot embed the Solomonoff.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "KraftInequalityHolds",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Construct an explicit prefix-free universal Partrec interpreter and prove ComputableMeasure."
+}

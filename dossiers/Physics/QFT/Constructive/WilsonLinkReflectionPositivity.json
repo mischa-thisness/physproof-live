@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.WilsonLinkReflectionPositivity",
+  "fingerprints": {
+    "decl_sig_sha256": "8ffc9311811634c9ef0c3eef88f0595cf325fea73aae4bc2eebaf012cbbbef62",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves Osterwalder-Seiler link reflection positivity and matrix pairing Cauchy-Schwarz bounds for the SU(N) Wilson measure.",
+    "formal_envelope": "Holds for nonnegative beta and SU(N) doubled half-configurations on the 4x4x4x4 torus, lifting.",
+    "proof_engine": "Pushes product half-measures through configuration gluing and expands positive-definite crossing Boltzmann weights."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel with zero sorrys and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "Balaban1988"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2",
+        "role": "Euclidean lattice reflection positivity and physical Hilbert space inner product"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Thm. 2.1",
+        "role": "Reflection positivity of lattice Wilson gauge theories across link planes"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces informal temporal-gauge fixing on cut links with an explicit continuous gluing pushforward.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib product measures and.",
+      "physlib_physlean": "Absent; PhysLean does not construct.",
+      "coq_rocq": "No lattice gauge reflection positivity.",
+      "isabelle_afp": "No Osterwalder-Seiler reflection positivity entry.",
+      "other_lean": "Standalone constructive reflection positivity proof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Four-dimensional side-four periodic torus SU(N) Wilson-Gibbs measure at ferromagnetic coupling beta >=.",
+      "where_idealization_breaks": [
+        "Antiferromagnetic coupling beta < 0 breaks crossing-kernel positivity."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Bisecting the periodic four-torus across two link planes splits gauge fields into reflected halves coupled.",
+    "paper_vs_kernel_trap": "Paper proofs informally gauge-fix cut links to unity, whereas the kernel pushes product half-measures through glue without.",
+    "key_equation_ascii": "<F, G>_beta^2 <= <F, F>_beta * <G, G>_beta,   0 <= E_beta[F * (F o Theta_nu)]",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "gate0-anti-goodhart"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Internal half-space observable support",
+      "formal_binder": "(hFl : DependsOn F {e | Internal ν e})",
+      "what_breaks_if_dropped": "Without internal half-space support, F evaluated on glued configurations mixes both halves.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.15,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "actual_matrix_sq_le",
+    "informal_claim": "For nonnegative beta and measurable group observables F and G on half configurations, squared.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "An explicit nonconstant SU(2) internal link trace witness ensures reflection positivity.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Lift doubled-coordinate link reflection positivity from the side-four torus to arbitrary even-side."
+}

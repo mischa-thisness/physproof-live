@@ -1,0 +1,123 @@
+{
+  "module": "PhysProof.Foundations.ProofEconomy.Renewal",
+  "fingerprints": {
+    "decl_sig_sha256": "11d94f5b0c0a79b5de7c0d2c5e70bdf5d5ae0e68acae984c6f0818fe64c1157b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Models Tao's problem-renewal cycle as a deterministic discrete-time linear difference equation and geometric series over ℝ.",
+    "formal_envelope": "Covers telescopic stock conservation with inflow, speed-invariant lifetime yield P₀ / (1 - r).",
+    "proof_engine": "Pure-kernel telescopic finite sums, geometric-series HasSum convergence, and filter limits."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ProofEconomy.not_summable_at_lower_edge",
+      "PhysProof.ProofEconomy.not_summable_at_upper_edge"
+    ],
+    "audit_notes": "Pure-kernel CC0-1.0 real recurrence and infinite-series model verified via assert_no_sorry and assert_pure_kernel across all."
+  },
+  "literature": {
+    "bib_keys": [
+      "Tao2026ICM",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Tao2026ICM",
+        "ref": "Math 2.0 slides 16-19 / ICM 2026",
+        "role": "Proposes the renewable problem cycle where solved problems generate follow-up stock"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Math 2.0, Compiled companion Renewal",
+        "role": "Formalizes harvest-and-renewal recurrences, speed-invariant lifetime yield, and contamination variants"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Makes explicit the convergence band 0 < s * (1 - r) < 2.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib HasSum and geometric-series.",
+      "physlib_physlean": "Absent",
+      "coq_rocq": "Absent",
+      "isabelle_afp": "Absent",
+      "other_lean": "In-house Math 2.0 companion formalization"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Deterministic discrete-time linear proportional harvesting with constant renewal multiplier r < 1.",
+      "where_idealization_breaks": [
+        "Overshoot band 1 < s*(1 - r) < 2 where algebraic."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Resource-stock analogy (no physical system formalized): solving open problems acts like harvesting a stock where each.",
+    "paper_vs_kernel_trap": "Two kernel traps separate informal slide algebra from Lean proofs: first, the geometric sum P₀ / (1.",
+    "key_equation_ascii": "P(t+1) = P(t) - (1 - r)*h(t);  sum_{t>=0} harvest(t) = P0 / (1 - r)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Stepwise nonnegativity of harvest sequence in pool-drai",
+      "formal_binder": "(hh : ∀ t, 0 ≤ h t)",
+      "what_breaks_if_dropped": "In lifetime_yield_of_drain_hasSum, dropping (hh : ∀ t, 0 ≤ h t) leaves ordered.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.ProofEconomy.drain_without_hasSum",
+      "witness_module": "PhysProof.Foundations.ProofEconomy.Renewal"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.5,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "renewalRatio",
+    "informal_claim": "Defines renewalRatio s r = 1 - s * (1 - r), the per-step.",
+    "key_tactic_idioms": [
+      "norm_num",
+      "have",
+      "rw",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Witnesses drain_without_hasSum and formula_outlives_physics block conflating conditional partial-sum limits or negative-pool algebra.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Couple stochastic exogenous problem inflow with RedBlueTeam triage filtering to bound net."
+}

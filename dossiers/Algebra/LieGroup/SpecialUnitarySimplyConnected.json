@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Algebra.LieGroup.SpecialUnitarySimplyConnected",
+  "fingerprints": {
+    "decl_sig_sha256": "c7639cdab32c8b7879924b1f1eb276a9021335eb87151964c1036b9f72abb695",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves by induction on dimension that every complex special unitary matrix group SU(n) for n.",
+    "formal_envelope": "Establishes singleton contractibility of SU(1) and inducts via north and south sphere product charts.",
+    "proof_engine": "Inducts on matrix dimension across punctured odd-sphere caps with path-connected overlap."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel Lean 4 formalization with zero sorrys and zero custom axioms; purely algebraic-topological."
+  },
+  "literature": {
+    "bib_keys": [
+      "Hall2015",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Hall2015",
+        "ref": "Ch. 13, Prop. 13.11",
+        "role": "Inductive proof that SU(n) is simply connected for all n >= 1"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Topology.TwoChartSimplyConnected",
+        "role": "Two-chart product-cover simple connectivity avoiding long exact homotopy sequences"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Replaces the long exact homotopy sequence of the sphere fibration with an explicit two-chart.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Defines SimplyConnectedSpace, lacks proof that.",
+      "physlib_physlean": "Assumes or omits global homotopy.",
+      "coq_rocq": "No standard classical topology proof.",
+      "isabelle_afp": "Homotopy library covers spheres pi_1(S^n).",
+      "other_lean": "Unlocks unconditional covering-space lifting from."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Compact finite-dimensional special unitary matrix groups SU(n) for all integers n >=.",
+      "where_idealization_breaks": [
+        "Center quotients PSU(n) = SU(n)/(Z/nZ) acquire nontrivial pi_1 = Z/nZ."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Because every loop in SU(n) contracts continuously to the identity, gauge transformations encounter no winding obstruction.",
+    "paper_vs_kernel_trap": "Textbooks invoke the fibration long exact homotopy sequence, whereas Lean lacks it and instead glues two explicit.",
+    "key_equation_ascii": "SimplyConnectedSpace(SU(n))  for all n >= 1  (pi_1(SU(n)) = 1)",
+    "glossary_anchors": [
+      "omega",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unit-determinant base case n >= 1",
+      "formal_binder": "(hn : 1 ≤ n)",
+      "what_breaks_if_dropped": "Dropping the positive-dimension hypothesis requires a separate singleton proof for SU(0), whereas dropping.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.25,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.SpecialUnitarySimplyConnected.simplyConnected",
+    "informal_claim": "For every natural number n at least one, the complex special unitary matrix group.",
+    "key_tactic_idioms": [
+      "omega",
+      "exact",
+      "ext",
+      "have"
+    ],
+    "anti_goodhart_lesson": "Targets Mathlib SimplyConnectedSpace directly rather than a bespoke surrogate predicate, forcing genuine.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Combine simple connectivity with local path connectivity of SU(n) to lift realification."
+}

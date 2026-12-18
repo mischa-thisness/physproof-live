@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.Constructive.HaarMomentDerivative",
+  "fingerprints": {
+    "decl_sig_sha256": "1669c10a4ec8ce356e9c122774544874393e488505bf223dc16f843d4b5d1939",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Differentiates single-loop tilted Haar moments under product Haar measure to prove strict positivity at positive coupling.",
+    "formal_envelope": "Proves hasDerivAt_haarMoment, haarMoment_pos_of_zero, and N = 2 rectangle positivity theorems when torus period L.",
+    "proof_engine": "Dominated parametric Bochner differentiation, strict variance positivity, and mean-value monotonicity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel, zero sorry, zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "OsterwalderSeiler1978",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "OsterwalderSeiler1978",
+        "ref": "Sec. 2-3",
+        "role": "Establishes positivity of lattice Wilson loop expectations at beta > 0"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "road-003 U4b(ii)",
+        "role": "Proves g(0) = 0 and g'(beta) > 0 imply g(beta) > 0."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Tilts product Haar measure by a single loop observable exp(beta * f) rather.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses parametric Bochner calculus; compact.",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "Combines RectangleHaarPoint and LoopObservableNondegenerate in."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite periodic torus Site d L (L >= 1), product SU(N) Haar.",
+      "where_idealization_breaks": [
+        "Single-loop Boltzmann tilt omits multi-plaquette coupling from surrounding lattice faces"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Non-wrapping two-color rectangle loops vanish at zero coupling and acquire strictly positive single-loop tilted Haar moments.",
+    "paper_vs_kernel_trap": "Informal proofs expand exp(beta * f) in power series, whereas Lean dominates derivatives by exp(|beta| + 1).",
+    "key_equation_ascii": "d/d_beta integral f * exp(beta * f) d_mu = integral f^2 * exp(beta * f) d_mu > 0",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Non-wrapping rectangle side not (L | J)",
+      "formal_binder": "(hJ : ¬ (L ∣ J))",
+      "what_breaks_if_dropped": "Without non-divisibility not (L | J), torus wrapping breaks wilsonW_haar_zero_of_ne and removes.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.1,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "hasDerivAt_haarMoment",
+    "informal_claim": "Differentiates haarMoment under the product-Haar Bochner integral to obtain the nonnegative squared-loop integrand f^2.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "apply"
+    ],
+    "anti_goodhart_lesson": "Prove uniform integrable domination on a beta neighborhood before differentiating.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend single-loop tilt positivity to full multi-plaquette Wilson-Gibbs expectations via character expansions."
+}

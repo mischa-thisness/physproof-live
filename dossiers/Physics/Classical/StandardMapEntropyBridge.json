@@ -1,0 +1,130 @@
+{
+  "module": "PhysProof.Physics.Classical.StandardMapEntropyBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "47a25057cc271f92c4cc575647669e4f37f46d5b6e5de7c9927b0bc19dbf1ce6",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure-kernel bridge re-exporting upstream OAI.StandardMapEntropy.MainObligation, packaging positive Kolmogorov-Sinai metric entropy of the Chirikov standard map.",
+    "formal_envelope": "Zero-argument proposition alias OAI.StandardMapEntropy.MainObligation (scope=whole) restricting positive metric entropy to sufficiently large coupling.",
+    "proof_engine": "Directly imports the vendored upstream proof term and enforces three-axiom pure-kernel."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Thin pure-kernel bridge (E0, scope=whole, AssertPureKernel) aliasing OAI.StandardMapEntropy.main_entropy with zero local ergodic lemmas."
+  },
+  "literature": {
+    "bib_keys": [
+      "Arnold1989",
+      "OpenAIMath2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Arnold1989",
+        "ref": "Area-preserving twist maps, KAM tori, and Hamiltonian c",
+        "role": "Classical Hamiltonian framework in which kicked-rotor twist maps transition from KAM tori."
+      },
+      "direct_formalized_source": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "OAI.StandardMapEntropy",
+        "role": "Upstream Lean 4 formalization proving MainObligation for positive metric entropy."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Holds only above the large-coupling threshold bundled inside OAI.StandardMapEntropy.MainObligation; small positive couplings (Sinai's.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 formalizes measure-preserving maps and Birkhoff ergodic theorems.",
+      "physlib_physlean": "No Hamiltonian chaos, twist maps, or Kolmogorov-Sinai entropy.",
+      "coq_rocq": "No formalization of Kolmogorov-Sinai entropy for the Chirikov.",
+      "isabelle_afp": "Isabelle AFP formalizes ergodic theory and Shannon entropy.",
+      "other_lean": "Bridges the vendored openai-math OAI.StandardMapEntropy proof under PhysProof."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact real-number iteration of the area-preserving Chirikov standard map.",
+      "where_idealization_breaks": [
+        "Quantum kicked rotors exhibit dynamical localization when effective Planck constant."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Above a large kick-strength threshold, each area-preserving Chirikov kick-and-drift step stretches and folds phase-space filaments.",
+    "paper_vs_kernel_trap": "At the local bridge surface, the theorem type is the unparameterized proposition OAI.StandardMapEntropy.MainObligation rather.",
+    "key_equation_ascii": "exists K0, forall K >= K0: h_KS(T_K, mu_Lebesgue) > 0  (packaged as MainObligation)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "headline-scope-ledger",
+      "blind-lean-audit"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Sufficiently large coupling parameter threshold inside ",
+      "formal_binder": "OAI.StandardMapEntropy.MainObligation",
+      "what_breaks_if_dropped": "This bridge theorem has zero local binders because the coupling threshold.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.15,
+    "information_weight": 0.4,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Physics.Classical.StandardMapEntropy.standard_map_positive_metric_entropy",
+    "informal_claim": "The Chirikov standard map on the two-torus has strictly positive Kolmogorov-Sinai metric entropy.",
+    "key_tactic_idioms": [
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Wrapping a frontier theorem inside a zero-argument MainObligation constant passes kernel.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.Physics.Classical.StandardMapEntropy.standard_map_positive_metric_entropy",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Prove an explicit specification-equivalence bridge unfolding OAI.StandardMapEntropy.MainObligation into Mathlib MeasurePreserving."
+}

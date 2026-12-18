@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.QuaternionBaseManifold",
+  "fingerprints": {
+    "decl_sig_sha256": "76d712e5932224605840b2c2b2208af39e43b8f6e34e20c85c0359eb28b8eceb",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs smooth Ehresmann connection one-forms and unique horizontal curve lifts on the normed-base product.",
+    "formal_envelope": "Proves connection skew-adjointness, tangent-bundle smoothness on open base domains, unique horizontal tangent.",
+    "proof_engine": "Pulls ambient continuous linear forms through manifold inclusion derivatives."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.UnitaryBundleLift.QuaternionBase.fourCoordinateConnection_domain_proper",
+      "PhysProof.UnitaryBundleLift.QuaternionBase.not_horizontal_of_ne"
+    ],
+    "audit_notes": "Pure-kernel differential geometry generalizing planar base R^2 to open domains of arbitrary."
+  },
+  "literature": {
+    "bib_keys": [
+      "YangMills1954",
+      "KobayashiNomizu1963"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "YangMills1954",
+        "ref": "Sec. II",
+        "role": "SU(2) gauge potentials over four-dimensional coordinates"
+      },
+      "direct_formalized_source": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Ch. II, Sec. 1-3",
+        "role": "Connection forms, horizontal subspaces, and curve lifts"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Formalizes smooth S^3 connection one-forms over open domains in a flat real.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Has ContMDiff tangent bundles over.",
+      "physlib_physlean": "Algebraic SU(2) representations without ContMDiff.",
+      "coq_rocq": "No normed-base S^3 tangent-bundle connection.",
+      "isabelle_afp": "No manifold tangent-bundle SU(2) connection.",
+      "other_lean": "Generalizes PhysProof S^3 connections from."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Locally smooth skew-adjoint quaternion one-forms on open domains of real.",
+      "where_idealization_breaks": [
+        "Flat normed base E x S^3 omits curved Lorentzian."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Over an open spacetime or normed-space region, a skew-adjoint quaternion potential steers internal SU(2).",
+    "paper_vs_kernel_trap": "Paper proofs differentiate S^3 curves directly in R^4; Lean pulls ambient forms through mfderiv, dInclude.",
+    "key_equation_ascii": "omega(x, g)(v, w) = star(g) * (A(x)(v) * g + dInclude(g)(w)) = 0",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Base point inside open connection domain",
+      "formal_binder": "(hx : x ∈ P.domain)",
+      "what_breaks_if_dropped": "Without x in P.domain, OpenBaseConnection provides no skew-adjointness witness P.anti, breaking.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.UnitaryBundleLift.QuaternionBase.fourCoordinateConnection_domain_proper",
+      "witness_module": "PhysProof.Geometry.FiberBundle.QuaternionBaseManifold"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.7,
+    "computation_weight": 0.15,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.UnitaryBundleLift.QuaternionBase.ambientForm_eq_zero_iff",
+    "informal_claim": "For unit quaternion g, the ambient connection form at (v, w) vanishes.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Provide an explicit proper-domain witness like fourCoordinateConnection so open-domain hypotheses.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Construct the exterior covariant curvature two-form on TangentBundle (totalModel E)."
+}

@@ -1,0 +1,137 @@
+{
+  "module": "PhysProof.Targets.NeuralControl.DuffingCert.Assembly",
+  "fingerprints": {
+    "decl_sig_sha256": "08b8b0a6ca8e51dbd93192ec6bed7a2011f1dbf0cc4a7e427fec71c22ea82b8f",
+    "axiom_closure_sha256": "81657e02572e4cc2b5ba3b117b03dd405fea9e270a1dee0c62fd634d81ff744c",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Assembles the complete 592-leaf binary-space-partition CROWN certificate tree for the Track 5B neural-controlled Duffing oscillator from sharded pure-kernel.",
+    "formal_envelope": "Covers the finite CertTree data structure over duffingSpec.domain in the zero-Mathlib CIC_0 fragment; real-number semantic lifting.",
+    "proof_engine": "Grafts pre-verified regional shard subtrees into duffingCertTree and discharges both full tree validity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Zero-Mathlib pure-kernel certificate assembly (E0, 3 local declarations, zero axioms, zero native_decide)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Arnold1989",
+      "PhysProof2026",
+      "Chiu2025SDPCrown"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Arnold1989",
+        "ref": "Lyapunov direct method for nonlinear oscillator stabili",
+        "role": "Classical energy-like sublevel trapping principle discretized into a finite BSP cover"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Targets.NeuralControl.DuffingCert.Assembly (P",
+        "role": "Zero-Mathlib sharded composition and pure-kernel decide discharge of the 592-leaf Duffing CROWN."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Factors off-kernel branch-and-bound tree discovery (physproof-forge) from in-kernel verification: the Lean kernel replays only the compact.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Zero-Mathlib module importing only sharded certificate trees; independent of Mathlib4.",
+      "physlib_physlean": "No branch-and-bound neural Lyapunov stability certificates in PhysLean.",
+      "coq_rocq": "Coq formalizes interval branch-and-bound global optimizers via vm_compute/native_compute rather than sharded zero-dependency.",
+      "isabelle_afp": "Isabelle AFP evaluates verified ODE certificates via code generation or ML reflection.",
+      "other_lean": "Demonstrates native_decide-free parallel sharded pure-kernel replay of a 592-leaf neural control Lyapunov BaB tree."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact deterministic integer replay of the 592-leaf BSP CROWN Lyapunov certificate over duffingSpec.domain inside.",
+      "where_idealization_breaks": [
+        "Boolean checkCertTree acceptance carries no physical guarantees unless paired with verified soundness proofs."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Partitioning the 2D position-velocity state box of the nonlinear Duffing oscillator into 592 adaptive rectangular cells lets linear.",
+    "paper_vs_kernel_trap": "Monolithic branch-and-bound certificates either hit kernel heartbeat timeouts or tempt authors to bypass the kernel with native_decide; sharding.",
+    "key_equation_ascii": "checkCertTree(duffingSpec, domain, duffingCertTree) = true  &  leafCount(duffingCertT",
+    "glossary_anchors": [
+      "decide",
+      "lyapunov-crown",
+      "cic0"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Complete gap-free 592-leaf BSP partition covering duffi",
+      "formal_binder": "duffingCertTree : CertTree",
+      "what_breaks_if_dropped": "Replacing any uncertified split subtree with a coarse unsplit leaf over an unstable ReLU crossing.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.15,
+    "computation_weight": 0.7,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": [
+      {
+        "target_module": "PhysProof.Targets.NeuralControl.DuffingCert.Theorem",
+        "mechanism": "Supplies the verified checkCertTree = true witness consumed by the continuum real-valued Duffing practical."
+      }
+    ]
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.NeuralControl.DuffingCert.duffing_cert_tree_ok",
+    "informal_claim": "The assembled 592-leaf binary-space-partition CROWN certificate tree for the Q4.11 neural-controlled Duffing oscillator passes checkCertTree.",
+    "key_tactic_idioms": [
+      "decide"
+    ],
+    "anti_goodhart_lesson": "Discharging large branch-and-bound trees with native_decide trusts the unverified compiler runtime; sharding into parallel.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [
+      "neural_duffing_whole_tree"
+    ],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.NeuralControl.DuffingCert.duffing_cert_tree_ok",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Export duffing_cert_tree_ok through lean4export to nanoda_lib Wasm for independent browser-verifiable CIC_0 replay alongside physproof-system."
+}

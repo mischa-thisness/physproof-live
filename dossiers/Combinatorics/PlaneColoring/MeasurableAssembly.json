@@ -1,0 +1,136 @@
+{
+  "module": "PhysProof.Combinatorics.PlaneColoring.MeasurableAssembly",
+  "fingerprints": {
+    "decl_sig_sha256": "6c99f0232021049d6c68360ac9b9d5448b51ae2ec868342f6063152e52c39528",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Geometry/PlaneColoring/MeasurableAssembly.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Constructs a Borel-measurable proper unit-distance Fin k coloring on any Borel pseudo-metric space.",
+    "formal_envelope": "For countable nonempty closed-ball covers of Borel PseudoMetricSpace X satisfying diameter.",
+    "proof_engine": "Enumerates countable indices to pick the first containing closed ball."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 port from OpenAI math with zero sorry and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "DeGrey2018ChromaticPlane",
+      "OpenAIMath2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "DeGrey2018ChromaticPlane",
+        "ref": "Section 1 measurable vs arbitrary plane chromatic numbe",
+        "role": "Context distinguishing measurable (Falconer) from unrestricted Hadwiger-Nelson colorings"
+      },
+      "direct_formalized_source": {
+        "bib_key": "OpenAIMath2026",
+        "ref": "PlaneColoring.MeasurableAssembly",
+        "role": "Borel-measurable countable closed-ball coloring selection lemma"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Extends unmeasurable center-cover coloring by adding MeasurableSpace, BorelSpace, Countable I, and Nonempty.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Uses Mathlib4 BorelSpace and Encodable/Countable.",
+      "physlib_physlean": "Absent; pure Borel combinatorics.",
+      "coq_rocq": "Measurable Hadwiger-Nelson chromatic bounds absent.",
+      "isabelle_afp": "Borel spaces exist in HOL-Analysis.",
+      "other_lean": "Vendored Apache-2.0 measurable upgrade of."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Borel pseudo-metric spaces covered by countably many closed balls; zero.",
+      "where_idealization_breaks": [
+        "Requires BorelSpace X and Countable I so closed-ball differences."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "In metric-measure geometry, ranking overlapping colored closed balls by a countable index assigns contested.",
+    "paper_vs_kernel_trap": "Selecting covering centers via raw Classical.choose yields an unmeasurable coloring, whereas Lean enumerates Countable I.",
+    "key_equation_ascii": "Countable(I) and BorelSpace(X) => exists Measurable c : X -> Fin k",
+    "glossary_anchors": [
+      "classical-choice",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Countable center index set",
+      "formal_binder": "[Countable I]",
+      "what_breaks_if_dropped": "Without Countable I, exists_surjective_nat fails and first-hit selection cannot use measurable_find.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.55,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "number-theory-zeta",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "exists_measurable_unit_distance_coloring_of_center_cover",
+    "informal_claim": "Every Borel pseudo-metric space covered by countably many small well-separated colored closed.",
+    "key_tactic_idioms": [
+      "have",
+      "obtain",
+      "intro",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Returning an arbitrary choice-selected proper coloring fails Borel measurability unless.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "exists_measurable_unit_distance_coloring_of_center_cover",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Formalize Falconer's measurable lower bound chi_m(R^2) >= 5 to separate."
+}

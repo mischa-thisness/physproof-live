@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.QuantumInfo.LiebRobinson",
+  "fingerprints": {
+    "decl_sig_sha256": "09718c17bf9e3ab3ae1162f6637d6426ce84cd703b1baf33d9c8bf2015e13093",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes norm-continuous unitary Heisenberg evolution and Lieb-Robinson commutator light-cone bounds for quantum operator algebras.",
+    "formal_envelope": "Bounded continuous linear operators on complete complex Hilbert spaces.",
+    "proof_engine": "Normed-algebra operator exponentials, Frechet time-derivative interaction representations."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.QuantumInfo.LiebRobinson.negControl_overlapping_support_refutes_zero_time_lightcone"
+    ],
+    "audit_notes": "Pure-kernel CC0-1.0 proof with zero sorry and zero custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "BratteliRobinson1987",
+      "Hastings2007"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "BratteliRobinson1987",
+        "ref": "Thm. 6.2.4",
+        "role": "Operator-algebraic formulation of the Lieb-Robinson propagation bound."
+      },
+      "direct_formalized_source": {
+        "bib_key": "BratteliRobinson1987",
+        "ref": "Ch. 6.2",
+        "role": "Bounded-derivation Duhamel expansion and finite-group-velocity commutator series."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Uses norm-continuous NormedSpace.exp on bounded operators over Fintype interaction hypergraphs.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Mathlib4 supplies NormedSpace.exp and ContinuousLinearMap.",
+      "physlib_physlean": "Absent from PhysLean/HepLean.",
+      "coq_rocq": "No formalized Lieb-Robinson lattice light-cone.",
+      "isabelle_afp": "AFP covers bounded operators but.",
+      "other_lean": "First pure-kernel Lean 4 formalization."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Bounded local lattice Hamiltonians with finite interaction degree.",
+      "where_idealization_breaks": [
+        "Long-range power-law interactions with small decay exponents."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Even without relativistic spacetime symmetry, finite-range quantum interactions propagate operator correlations inside Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "paper_vs_kernel_trap": "Informal lattice proofs differentiate formal infinite-volume exponentials directly, whereas Lean requires bounded operators Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "key_equation_ascii": "||[exp(itH) A exp(-itH), B]|| <= 2 ||A|| ||B|| (c |t|)^d / d!",
+    "glossary_anchors": [
+      "causal-firewall",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Self-adjointness of bounded Hamiltonian generator",
+      "formal_binder": "(hK : IsSelfAdjoint K)",
+      "what_breaks_if_dropped": "Dropping IsSelfAdjoint breaks unitaryExp_mem_unitary and norm_heisenbergEvo, permitting exponential operator-norm.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.15,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.QuantumInfo.LiebRobinson.commOp_norm_le",
+    "informal_claim": "Bounded Hilbert-space operators satisfy the submultiplicative commutator norm bound, enabling.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "exact",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Proving commutator bounds only at t = 0.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend finite-hypergraph hop bounds to power-law decaying interactions."
+}

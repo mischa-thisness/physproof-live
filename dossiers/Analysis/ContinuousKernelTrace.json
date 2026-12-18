@@ -1,0 +1,134 @@
+{
+  "module": "PhysProof.Analysis.ContinuousKernelTrace",
+  "fingerprints": {
+    "decl_sig_sha256": "773aa1f2f5acedb5251a5661c5b24a48ffc3cbb7dbd4bd4bde1edf3519ccda36",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure operator analysis proving the Hilbert basis trace of composed continuous kernel operators equals.",
+    "formal_envelope": "Requires RCLike scalars, a compact second countable Borel space with finite measure.",
+    "proof_engine": "Polarizes the Hilbert-Schmidt squared-norm identity into an inner-product trace formula."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.ContinuousKernelTrace.not_hasSum_inner_kernelOperator_noConj",
+      "PhysProof.ContinuousKernelTrace.not_hasSum_trace_kernelOperator_noTranspose"
+    ],
+    "audit_notes": "Verified pure kernel via AssertPureKernel across all 50 declarations with zero sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Ch. VI",
+        "role": "Trace of product of two Hilbert-Schmidt integral operators via kernel pairing"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Mathlib4",
+        "ref": "Analysis.InnerProductSpace.Basic",
+        "role": "RCLike four-term polarization identity and HilbertBasis sums"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Bypasses single operator Mercer positivity by polarizing Hilbert Schmidt squared norm sums.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Lacks trace-class integral convolution formulas.",
+      "physlib_physlean": "No infinite-dimensional transfer-matrix trace-to-integral theorem",
+      "coq_rocq": "No general RCLike Hilbert-Schmidt product.",
+      "isabelle_afp": "Matrix traces exist without L2.",
+      "other_lean": "Provides the Tr(T^n) = integral."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Products of two or more continuous-kernel operators on compact finite-measure.",
+      "where_idealization_breaks": [
+        "Single non-positive continuous-kernel operators need not be trace-class even."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Motivates multistep periodic Euclidean partition functions by expressing traces of two or more transfer.",
+    "paper_vs_kernel_trap": "Papers integrate single kernel diagonals directly, whereas Lean polarizes four Hilbert Schmidt norm sums.",
+    "key_equation_ascii": "Tr(T_K * T_L) = int_X (int_X K(x,y) L(y,x) dmu(y)) dmu(x)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Composition of at least two continuous-kernel factors",
+      "formal_binder": "hasSum_trace_kernelOperator_comp (two-kernel product K,",
+      "what_breaks_if_dropped": "Without at least two factors, a single nonpositive continuous kernel.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.35,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ContinuousKernelTrace.hasSum_trace_kernelOperator_comp",
+    "informal_claim": "Across any L2 HilbertBasis, diagonal basis inner products of two composed continuous.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Derive inner-product trace convergence by polarizing squared-norm HasSum theorems rather.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "integral_kernel_eq_applyFn",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Formalize Mercer's theorem for positive-definite continuous kernels to recover single-operator."
+}

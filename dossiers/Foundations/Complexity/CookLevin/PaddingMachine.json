@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.Complexity.CookLevin.PaddingMachine",
+  "fingerprints": {
+    "decl_sig_sha256": "1d8f3337dccb95f153313c1072e20444d205b2a4b6cabfa980701777a9be52df",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs a linear-time 5-stack Boolean FinTM2 realizing CertificatePadding.pad from a unary bound and Boolean certificate.",
+    "formal_envelope": "Proves inputBits_injective for inputBits (bound, w) = natBits bound ++ w, establishes an exact.",
+    "proof_engine": "Five-phase inductive TM2 trace proofs establishing computableInPolyTime and FiniteAlphabet."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure mathematical 5-stack FinTM2 construction and step-count verification with zero physical dynamics, zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Cook1971",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Cook1971",
+        "ref": "Thm. 1",
+        "role": "Padding nondeterministic certificates to fixed polynomial envelope lengths"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "CookLevin.PaddingMachine",
+        "role": "5-stack Boolean FinTM2 realizing CertificatePadding.pad in polynomial time"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Realizes two-symbol unary-framed CertificatePadding.pad for all (bound, certificate) without a length precondition: outputs uniform.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Implements Mathlib Turing.TM2ComputableInPolyTime; concrete binary.",
+      "physlib_physlean": "No Turing-machine padding formalization.",
+      "coq_rocq": "Coq Undecidability pads certificates over.",
+      "isabelle_afp": "AFP Cook_Levin pads witness tapes.",
+      "other_lean": "Operationalizes CertificatePadding.pad and composes with."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact linear-time 5-stack FinTM2 execution over all natural-number bounds and finite Boolean.",
+      "where_idealization_breaks": [
+        "Unary bound input requires bound + |w| + 1 input bits."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Phase 0 loads the unary bound onto stack 3; Phase 1 scans certificate bits onto scratch.",
+    "paper_vs_kernel_trap": "Because each certificate bit contributes two bits to natBits certificate.length ++ certificate (one unary true bit.",
+    "key_equation_ascii": "TM2ComputableInPolyTime inputBits id (fun p => CertificatePadding.pad p.1 p.2)  /\\  F",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4",
+      "constructivity"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Double-zero emission per remaining countdown token in z",
+      "formal_binder": "(b : Bool)",
+      "what_breaks_if_dropped": "If branch 2 (zeroCons) pushed only one false bit instead of false .",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.65,
+    "information_weight": 0.35,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.CookLevin.Machines.PaddingMachine.inputBits_injective",
+    "informal_claim": "The unary-framed input encoding inputBits mapping (bound, certificate) to natBits bound ++ certificate.",
+    "key_tactic_idioms": [
+      "congr",
+      "funext",
+      "have",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Pushing only one pad zero per unused bound unit instead of two.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Couple PaddingMachine with PolynomialMachine so witness bounds p(|x|) are computed from |x|."
+}

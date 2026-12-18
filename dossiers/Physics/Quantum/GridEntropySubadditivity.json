@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.GridEntropySubadditivity",
+  "fingerprints": {
+    "decl_sig_sha256": "ba9b77cb9d445a6a53056b6c147e4df0cbf0a410ce045a9b9d7ffd5c3aaac2e0",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves von Neumann entropy subadditivity for disjoint regions of a normalized pure state on a finite.",
+    "formal_envelope": "For normalized grid state Omega and disjoint finite regions A and B, proves S(A.",
+    "proof_engine": "Transports bipartite MState subadditivity across disjoint configuration-space splitting."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel proof with zero sorry and zero custom axioms, transporting imported bipartite MState."
+  },
+  "literature": {
+    "bib_keys": [
+      "LiebRuskai1973",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LiebRuskai1973",
+        "ref": "Sec. I",
+        "role": "Quantum von Neumann entropy subadditivity S(AB) <= S(A) + S(B)"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "GridEntropySubadditivity",
+        "role": "Transport of bipartite subadditivity to disjoint grid reduced states"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Bridges abstract bipartite matrix subadditivity to concrete dependent Pi-type configuration spaces over disjoint lattice.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "No quantum von Neumann entropy.",
+      "physlib_physlean": "Absent",
+      "coq_rocq": "No dependent lattice-region partial-trace subadditivity",
+      "isabelle_afp": "No lattice configuration-splitting entropy transport",
+      "other_lean": "Bridges TauCeti bipartite MState subadditivity."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact subadditivity for disjoint finite subsets of normalized discrete-grid states.",
+      "where_idealization_breaks": [
+        "Continuum QFT regions where sharp spatial tensor factorizations fail due."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Observing two disjoint lattice regions A and B together never yields more von Neumann entropy.",
+    "paper_vs_kernel_trap": "Informal arguments identify H_(A union B) with H_A tensor H_B silently Formalized and typechecked directly inside.",
+    "key_equation_ascii": "Disjoint A B ==> S_Omega(A union B) <= S_Omega(A) + S_Omega(B)",
+    "glossary_anchors": [
+      "isdefeq",
+      "holographic-entropy"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Disjointness of grid subregions",
+      "formal_binder": "(hAB : Disjoint A B)",
+      "what_breaks_if_dropped": "Overlapping regions cannot split directly via regionPartitionEquiv into a product configuration space; non-disjoint.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.15,
+    "information_weight": 0.55,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.GridQuantumState.vonNeumannEntropy_union_le_add",
+    "informal_claim": "For disjoint finite grid regions A and B of a normalized state, joint entropy.",
+    "key_tactic_idioms": [
+      "rw",
+      "exact",
+      "simp",
+      "norm_num"
+    ],
+    "anti_goodhart_lesson": "Verify subadditivity on actual grid reduced states rather than pre-factored abstract product.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Characterize equality S(A union B) = S(A) + S(B) via exact tensor."
+}

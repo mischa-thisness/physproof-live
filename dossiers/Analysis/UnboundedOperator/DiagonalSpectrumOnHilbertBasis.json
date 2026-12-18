@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.DiagonalSpectrumOnHilbertBasis",
+  "fingerprints": {
+    "decl_sig_sha256": "01568499c10cc6fe7341279aa374f9ad72bcb48eefd49638973f33b802d1624e",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that the Banach-algebra spectrum of a bounded diagonal operator on a HilbertBasis equals the closure.",
+    "formal_envelope": "Holds for any nonempty index type, complex inner product space with HilbertBasis, and complex.",
+    "proof_engine": "Establishes range-closure equality on l2 via basis kernels and bounded inverses, then."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.UnboundedOperator.notIsUnit_of_apply_eq_zero"
+    ],
+    "audit_notes": "Pure-kernel Lean 4 formalization with zero custom axioms or sorrys; covers bounded Banach-algebra operator."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Conway1990"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. I, Ch. VI.3",
+        "role": "Resolvent and spectrum of bounded diagonal operators on Hilbert spaces"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Conway1990",
+        "ref": "Ch. VII, Prop. 1.11",
+        "role": "Banach-algebra spectrum of bounded diagonal operators equals closure of eigenvalue range"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Requires a Nonempty index type for positive infimal distance bounds and carries an explicit.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Builds directly on Mathlib4 spectrum.",
+      "physlib_physlean": "Absent in PhysLean.",
+      "coq_rocq": "Partial bounded diagonal results in.",
+      "isabelle_afp": "Bounded operator spectra in AFP.",
+      "other_lean": "PhysProof standalone operator-spectral library."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Complex Hilbert spaces equipped with a HilbertBasis and uniformly bounded symbol c.",
+      "where_idealization_breaks": [
+        "Unbounded symbols escape the Banach algebra H ->L[C] H and require."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A bounded operator diagonalized across orthonormal modes loses bounded invertibility precisely at its mode multipliers.",
+    "paper_vs_kernel_trap": "Paper proofs silently identify H with l2(iota, C), whereas Lean transports invertibility and spectra explicitly via ContinuousLinearEquiv.",
+    "key_equation_ascii": "spectrum C (diagOnBasis b c M hM) = closure (Set.range c)",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Uniform symbol norm bound",
+      "formal_binder": "(hM : ∀ i, ‖c i‖ ≤ M)",
+      "what_breaks_if_dropped": "Without uniform bound hM, coordinate multiplication fails to define a ContinuousLinearMap on H.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.35,
+    "information_weight": 0.25,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "diagOnBasis_spectrum",
+    "informal_claim": "For any nonempty index set and uniformly bounded complex sequence c, the spectrum.",
+    "key_tactic_idioms": [
+      "rw",
+      "apply",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Enforces bidirectional set equality between spectrum and range closure rather than proving.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Decompose diagOnBasis_spectrum into point spectrum range(c) and approximate-point accumulation boundary closure(range c)."
+}

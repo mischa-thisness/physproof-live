@@ -1,0 +1,137 @@
+{
+  "module": "PhysProof.Foundations.Complexity.CookLevin.BoundedMachine",
+  "fingerprints": {
+    "decl_sig_sha256": "37aa475654eb42de801cc9436feb40bfb6f1686c0d49f7aa58f1d661c8a401b3",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "Apache-2.0",
+    "upstream_code": {
+      "repo": "https://github.com/openai/math",
+      "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+      "source_path": "lean/OAI/Computability/DirectedFeedback/RankGraph/StackFinite.lean",
+      "license": "Apache-2.0"
+    }
+  },
+  "summary": {
+    "plain_thesis": "Restricts arbitrarily indexed StackDSL programs to their finite Finset of touched stacks and lowers.",
+    "formal_envelope": "Defines Prim.support, Code.support, and subtype restrictions Prim.restrict and Code.restrict, proves Exec.restrict simulation.",
+    "proof_engine": "Structural induction on stack programs and big-step derivations combined."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Apache-2.0 upstream-adapted pure Turing-machine lowering module (OpenAI math RankGraph/StackFinite.lean) with zero physical."
+  },
+  "literature": {
+    "bib_keys": [
+      "Minsky1961",
+      "Mathlib4"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Minsky1961",
+        "ref": "Sec. 2",
+        "role": "Simulation of structured multi-stack routines on finite-control machines"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Mathlib4",
+        "ref": "Computability.TM2Computable",
+        "role": "Target TM2ComputableInPolyTime specification over finitely many stacks"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Projects unbounded Nat scratch-stack indices down to the finite subtype {k //.",
+    "ecosystem_parity": {
+      "novelty_class": "upstream_port",
+      "mathlib4": "Targets Mathlib Turing.TM2ComputableInPolyTime; static Finset.",
+      "physlib_physlean": "No Turing-machine compilation infrastructure.",
+      "coq_rocq": "Comparable tape-count allocation passes exist.",
+      "isabelle_afp": "AFP Cook_Levin manually fixes tape.",
+      "other_lean": "Completes the TauCeti stack-DSL to."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact operational simulation over finite stack-index subtypes and arbitrary Boolean.",
+      "where_idealization_breaks": [
+        "Static stack count is finite, but each surviving TM2."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A compiler allocates numbered scratch stacks freely during code generation, then scans the finished.",
+    "paper_vs_kernel_trap": "Paper proofs assume finitely many work tapes implicitly, whereas Output.compile allocates fresh scratch indices.",
+    "key_equation_ascii": "c.Exec s n t /\\ c.support <= scope ==> (c.restrict scope).Exec (s.restrict scope) n (",
+    "glossary_anchors": [
+      "mathlib4",
+      "omega",
+      "constructivity"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Program stack support contained in target finite scope",
+      "formal_binder": "(hc : c.support ⊆ scope)",
+      "what_breaks_if_dropped": "Without hc : c.support subseteq scope, Prim.restrict and Code.restrict cannot construct.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.8,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "Apache-2.0:attribution-required",
+    "headline_decl": "PhysProof.CookLevin.StackDSL.Code.Exec.restrict",
+    "informal_claim": "Compute the finite Finset K of stack indices touched by a StackDSL.",
+    "key_tactic_idioms": [
+      "simp",
+      "have",
+      "exact",
+      "omega"
+    ],
+    "anti_goodhart_lesson": "Compiling into an infinite-stack machine violates standard Turing finiteness; proving.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "support",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Add live-range stack coalescing to reduce the cardinality."
+}

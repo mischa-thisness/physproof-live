@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Foundations.Metatheory.PisoAuditCli",
+  "fingerprints": {
+    "decl_sig_sha256": "16b5db611b829e2966eff7d4f463488f24d2c935905aafe20c57b710f56aeeb8",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Implements an unverified offline Lean IO command-line utility that translates compiled theorem types into PisoTm up.",
+    "formal_envelope": "Defines fuel-bounded translator exprToPisoTm : Nat -> Expr -> PisoTm, environment scanner auditEnvironment .",
+    "proof_engine": "Pure executable IO and structural fuel recursion with no kernel theorem declarations."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure executable IO and meta-level reflection utility (perm_sorry=False, zero theorems, zero kernel proofs); exprToPisoTm."
+  },
+  "literature": {
+    "bib_keys": [
+      "Ringer2019",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Ringer2019",
+        "ref": "Sec. 5, Library maintenance and duplicate lemma detecti",
+        "role": "Proof-engineering motivation for automated theorem-clone detection"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Foundations.Metatheory.PisoAuditCli",
+        "role": "Standalone piso-audit CLI over 8-rule normalized theorem hashes"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Connects the kernel-verified PisoTm normalizer and hasher from TheoremIsoHash to raw Lean.Environment constants.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Lean.Environment reflection APIs",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure E0 offline CLI utility inspecting compiled Lean Environment constants for modulo-rewrite.",
+      "where_idealization_breaks": [
+        "64-bit hash collisions and fuel exhaustion can merge non-isomorphic deep expressions."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Functions as a heuristic duplicate-detector pass over a compiled Lean environment: each theorem statement is stripped.",
+    "paper_vs_kernel_trap": "Unlike TheoremIsoHash, which proves rewrite invariants on abstract PisoTm syntax, PisoAuditCli contains zero theorems: exprToPisoTm performs unverified.",
+    "key_equation_ascii": "auditEnvironment(env, prefix) -> (count, List (UInt64 x List DeclName)) via exprToPis",
+    "glossary_anchors": [
+      "piso-audit",
+      "expr-dag",
+      "lean4-cli"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Explicit recursion fuel in exprToPisoTm",
+      "formal_binder": "(fuel : Nat)",
+      "what_breaks_if_dropped": "Dropping the Nat fuel parameter from exprToPisoTm : Nat -> Expr -> PisoTm.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.8,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "exprToPisoTm",
+    "informal_claim": "Translates a raw Lean.Expr syntax tree up to a given Nat recursion fuel budget.",
+    "key_tactic_idioms": [
+      "intro"
+    ],
+    "anti_goodhart_lesson": "An executable IO scanner using 64-bit hashes and fuel cutoffs provides heuristic.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add exact post-hash PisoTm normal-form equality filtering inside auditEnvironment to eliminate accidental."
+}

@@ -1,0 +1,131 @@
+{
+  "module": "PhysProof.Analysis.Matrix.UnitaryGroupCompact",
+  "fingerprints": {
+    "decl_sig_sha256": "54114d77c2592ce5f5413582ac6aa6b4dc32f1c380df0f47cb617c5f1a90d9b1",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves topological compactness of finite-dimensional complex unitary and special unitary matrix groups as pure.",
+    "formal_envelope": "Complex Fin n matrix submonoids unitaryGroup and specialUnitaryGroup equipped with CompactSpace instances.",
+    "proof_engine": "Heine-Borel boundedness from column unit-norm entry bounds combined with closedness."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure kernel proof verified by AssertPureKernel with zero sorrys and zero custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Bhatia1997",
+      "Conway1990"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Bhatia1997",
+        "ref": "Ch. I, Unitary Matrices",
+        "role": "Boundedness and closedness of finite-dimensional complex unitary matrix groups"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Conway1990",
+        "ref": "Ch. I & Ch. II",
+        "role": "Heine-Borel compactness of closed norm-bounded operator subsets in finite dimensions"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Supplies CompactSpace instances for Mathlib complex unitary and special unitary Fin n.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Defines Matrix.unitaryGroup and Haar measure.",
+      "physlib_physlean": "Uses specific gauge representations; general.",
+      "coq_rocq": "Compact orthogonal and unitary groups.",
+      "isabelle_afp": "Orthogonal matrix group compactness formalized.",
+      "other_lean": "First pin-compatible CompactSpace bridge unlocking."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact for all finite-dimensional complex unitary groups U(n) and special.",
+      "where_idealization_breaks": [
+        "Infinite-dimensional Hilbert-space unitary groups are not norm-compact"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Column normalization confines every unitary matrix entry to the closed complex unit disk, trapping.",
+    "paper_vs_kernel_trap": "Papers assume SU(n) compactness for Haar integration, whereas Lean requires embedding matrices into a Tychonoff.",
+    "key_equation_ascii": "U^* U = I -> |U_{k,i}| <= 1 -> IsCompact U(n) & IsCompact SU(n)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unitary inner-product constraint",
+      "formal_binder": "(hU : U ∈ Matrix.unitaryGroup (Fin n) ℂ)",
+      "what_breaks_if_dropped": "Dropping unitarity while keeping unit determinant yields SL(n,C), whose unbounded matrix.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.25,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.UnitaryGroupCompact.isCompact_specialUnitaryGroup",
+    "informal_claim": "For every natural number n, the n-by-n complex special unitary group forms.",
+    "key_tactic_idioms": [
+      "rw",
+      "have",
+      "exact",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "Checking entrywise norm bounds under the sup-norm matrix topology avoids.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "norm_entry_le_one",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Instantiate normalized probability Haar measure on SU(n) for Wilson-loop lattice."
+}

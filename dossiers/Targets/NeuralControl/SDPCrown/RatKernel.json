@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Targets.NeuralControl.SDPCrown.RatKernel",
+  "fingerprints": {
+    "decl_sig_sha256": "372484b46b63c21ec3e1fc20efb8df775837b33be4b12ac4630132179879ef51",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines an Init-only integer-scaled rational dual witness checker checkRatBallWitness over Fin n.",
+    "formal_envelope": "Defines RatBallWitness n, sumFin, intPhi, and cleared-denominator Boolean checker checkRatBallWitness.",
+    "proof_engine": "Init-only finite integer summation and pure-kernel Boolean reflection."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Init-only zero-Mathlib module with sdpCrown_4neuron_witness_ok and sdpCrown_1lsb_dual_tamper_rejected verified by assert_pure_kernel."
+  },
+  "literature": {
+    "bib_keys": [
+      "Huang2026DistributedABCrown",
+      "Chiu2025SDPCrown",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Huang2026DistributedABCrown",
+        "ref": "Sec. 2, tight relaxations in CROWN verifiers",
+        "role": "Contextualizes integrating tighter convex dual certificates into scalable neural verifiers."
+      },
+      "direct_formalized_source": {
+        "bib_key": "Chiu2025SDPCrown",
+        "ref": "Sec. 3, SDP-CROWN dual bound formulation",
+        "role": "Derives the scalarized semidefinite dual witness structure checked in scaled integer form."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Clears positive denominators (scale, lamNum, lamDen, marginDen > 0).",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Strictly Init-only zero-Mathlib kernel checker.",
+      "physlib_physlean": "No SDP neural verification certificates.",
+      "coq_rocq": "Comparable to Coq SOS and.",
+      "isabelle_afp": "Comparable to AFP Positivstellensatz rational.",
+      "other_lean": "First zero-Mathlib Lean 4 dual."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact integer-scaled rational dual witness verification for finite.",
+      "where_idealization_breaks": [
+        "Verifies discrete witness inequalities without proving continuous."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Pure integer-arithmetic certificate checker motivated by neural verification over l2-ball input perturbations Formalized Formalized.",
+    "paper_vs_kernel_trap": "Chiu et al. derive SDP-CROWN via continuous positive-semidefinite Lagrangian duality over real l2 Formalized.",
+    "key_equation_ascii": "checkRatBallWitness witness4NeuronSdp = true /\\ checkRatBallWitness tamper1Lsb = fals",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "lyapunov-crown",
+      "nanoda-lib"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Exact integer-scaled dual feasibility and bound margin",
+      "formal_binder": "checkRatBallWitness w = true",
+      "what_breaks_if_dropped": "Theorem sdpCrown_4neuron_witness_ok has no formal binders and holds.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.NeuralControl.SDPCrown.sdpCrown_1lsb_dual_tamper_rejected",
+      "witness_module": "PhysProof.Targets.NeuralControl.SDPCrown.RatKernel"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.05,
+    "computation_weight": 0.8,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "classical-pde",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.NeuralControl.SDPCrown.sdpCrown_4neuron_witness_ok",
+    "informal_claim": "Pure-kernel evaluation of checkRatBallWitness returns true on the concrete symmetric.",
+    "key_tactic_idioms": [
+      "decide"
+    ],
+    "anti_goodhart_lesson": "Include 1-LSB dual-certificate tamper controls so rounding laxity.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove a Mathlib bridge theorem showing checkRatBallWitness =."
+}

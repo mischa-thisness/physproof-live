@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.Quantum.CoulombRelativeBound",
+  "fingerprints": {
+    "decl_sig_sha256": "98c413997d8c83c1dd5b4d0449ed299a6820d0ebf5b3d37a33a781c7aaba27f4",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves that the three-dimensional Coulomb potential is infinitesimally operator-bounded relative to free kinetic energy.",
+    "formal_envelope": "Applies to any real charge Z, complex three-dimensional Schwartz test wavefunctions.",
+    "proof_engine": "Combines three-dimensional Hardy gradient bounds with kinetic inner-product Cauchy-Schwarz."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel proof (perm_sorry=False, zero custom axioms) of the infinitesimal Kato-Rellich bound."
+  },
+  "literature": {
+    "bib_keys": [
+      "GlimmJaffe1987",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "GlimmJaffe1987",
+        "ref": "Hardy-Kato perturbation inequalities",
+        "role": "Infinitesimal relative boundedness of three-dimensional Coulomb potentials"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Physics.Quantum.CoulombRelativeBound",
+        "role": "Explicit infinitesimal Coulomb relative bound on complex Schwartz space"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Derives the explicit constant 2*Z^2/epsilon directly from three-dimensional Hardy gradient bounds.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Lacks three-dimensional Coulomb operator relative-boundedness.",
+      "physlib_physlean": "No L2(R^3) Hardy-derived Kato-Rellich Coulomb.",
+      "coq_rocq": "No 3D Hardy-to-Coulomb operator relative.",
+      "isabelle_afp": "No unbounded 3D Coulomb Kato-Rellich.",
+      "other_lean": "None"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Three-dimensional complex Schwartz test wavefunctions under dimensionless non-relativistic Laplacian kinetic.",
+      "where_idealization_breaks": [
+        "In one spatial dimension, Hardy's inequality at the origin."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Kinetic energy resists Coulomb collapse because squeezing a three-dimensional wavepacket toward the origin raises.",
+    "paper_vs_kernel_trap": "Textbook Kato-Rellich proofs often split the Coulomb potential into bounded exterior and singular interior pieces.",
+    "key_equation_ascii": "||V_Z f|| <= eps * ||T_0 f|| + (2 * Z^2 / eps) * ||f||  (eps > 0)",
+    "glossary_anchors": [
+      "mathlib4",
+      "linarith"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly positive kinetic relative-bound weight",
+      "formal_binder": "(hε : 0 < ε)",
+      "what_breaks_if_dropped": "At zero or negative epsilon, the 2*Z^2/epsilon L2 compensation degenerates.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.65,
+    "computation_weight": 0.25,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.HydrogenForm.potentialTest_relative_bound",
+    "informal_claim": "For real Z, Schwartz wavefunction f, and positive epsilon, potential norm.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "ring",
+      "calc"
+    ],
+    "anti_goodhart_lesson": "Quantifies over arbitrary positive epsilon with explicit 2*Z^2/epsilon trade-off, preventing.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend the single-particle relative bound to N-body pairwise Coulomb interactions."
+}

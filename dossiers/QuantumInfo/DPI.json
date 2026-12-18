@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.QuantumInfo.DPI",
+  "fingerprints": {
+    "decl_sig_sha256": "dc29534bb40b95934ea029808b0a1aa16d4c35fd84653e8f61fc828fda0f752b",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves Frank-Lieb convexity and concavity of sandwiched Renyi functionals to derive quantum data processing.",
+    "formal_envelope": "Covers finite-dimensional HermitianMat functional calculus, full-rank epsilon limits for singular states.",
+    "proof_engine": "Spectral functional-calculus power laws, Epstein concavity, Stinespring isometric dilation."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel operator-convexity proof with zero custom axioms or sorrys."
+  },
+  "literature": {
+    "bib_keys": [
+      "LiebRuskai1973",
+      "NielsenChuang2010"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "LiebRuskai1973",
+        "ref": "Main theorem, operator concavity and strong subadditivi",
+        "role": "Foundational operator-convexity paradigm equivalent to quantum DPI"
+      },
+      "direct_formalized_source": {
+        "bib_key": "NielsenChuang2010",
+        "ref": "Ch. 11.3-11.4, relative entropy monotonicity and Stines",
+        "role": "Finite-dimensional Stinespring factorization and relative entropy DPI framework"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Uses the Frank-Lieb sandwiched Renyi convexity route plus Stinespring isometric dilation.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib4 Hermitian spectrum; no.",
+      "physlib_physlean": "Absent from PhysLean.",
+      "coq_rocq": "No Frank-Lieb sandwiched Renyi and.",
+      "isabelle_afp": "AFP covers classical KL divergence.",
+      "other_lean": "Clean-room engine driving strong subadditivity."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Completely positive trace-preserving channels acting on finite-dimensional density matrices.",
+      "where_idealization_breaks": [
+        "Non-Markovian information backflow from an initially correlated bath can."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Physical post-processing cannot make two quantum states easier to distinguish Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Textbook proofs invert singular reference states by appealing informally to continuity from full-rank perturbations.",
+    "key_equation_ascii": "D(Phi(rho) || Phi(sigma)) <= D(rho || sigma)  for all CPTPMap Phi",
+    "glossary_anchors": [
+      "mathlib4",
+      "lean4",
+      "noncomputable"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strict positive definiteness for negative real matrix p",
+      "formal_binder": "(hA : A.mat.PosDef)",
+      "what_breaks_if_dropped": "When A has zero eigenvalues, negative real matrix powers vanish.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.2,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "qRelativeEnt_DPI",
+    "informal_claim": "Applying any completely positive trace-preserving quantum channel never increases the Umegaki quantum.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Proving DPI only for strictly positive-definite or commuting states skips.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Formalize Fawzi-Renner strengthened DPI with universal rotated Petz recovery maps."
+}

@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Geometry.FiberBundle.PathReparameterization",
+  "fingerprints": {
+    "decl_sig_sha256": "b441199ffdae105b55853456a76f468ef88e16622d8b06a41f9aa2a4b72578bf",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure mathematical formalization of C1 clock-reparameterization invariance for single-chart and multi-chart glued horizontal lifts.",
+    "formal_envelope": "Proves arbitrary C1 IntervalClock reparameterizations, including non-monotone backtracking clocks, preserve glued horizontal.",
+    "proof_engine": "Applies the chain rule to cancel clock velocity against connection."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel CC0-1.0 mathematical formalization (0 sorry, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "KobayashiNomizu1963",
+      "Nakahara2003"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "KobayashiNomizu1963",
+        "ref": "Ch. II, Prop. 3.3",
+        "role": "Reparameterization invariance of horizontal lifts and parallel transport"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Nakahara2003",
+        "ref": "Sec. 9.4.2",
+        "role": "Parameter-independence of parallel-transport Wilson lines under C1 time changes"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Eliminates clock monotonicity on planar atlases by bounding subinterval images with compact.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Combines Mathlib HasDerivWithinAt chain rule.",
+      "physlib_physlean": "Establishes geometric worldline-reparameterization invariance of.",
+      "coq_rocq": "No dependent-fiber multi-chart parallel-transport reparameterization.",
+      "isabelle_afp": "Simple-type manifold libraries avoid dependent.",
+      "other_lean": "Proves clock invariance even when."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "C1 clock maps between compact real intervals reparameterizing C1 paths.",
+      "where_idealization_breaks": [
+        "Adiabatic quantum Berry-phase approximations at finite clock speed where."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Geometric parallel transport across overlapping planar charts depends only on the curve traced, even.",
+    "paper_vs_kernel_trap": "Paper proofs identify endpoint fibers implicitly, whereas Lean dependent fiber families require heterogeneous equality HEq.",
+    "key_equation_ascii": "d/dt g(theta(t)) = -theta'(t) * A(gamma(theta(t)))(gamma'(theta(t))) * g(theta(t)); r",
+    "glossary_anchors": [
+      "lean4",
+      "isdefeq"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Endpoint alignment of clock",
+      "formal_binder": "(hend : θ.time d = b)",
+      "what_breaks_if_dropped": "Without endpoint alignment hend in itinerary_clock, the reparameterized itinerary terminates.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.5,
+    "computation_weight": 0.3,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.UnitaryBundleLift.PlanarTransportAtlas.gluedLift_clock",
+    "informal_claim": "Gluing horizontal lifts along any itinerary of a C1 clock-reparameterized planar path.",
+    "key_tactic_idioms": [
+      "exact",
+      "have",
+      "intro",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "Requiring monotonicity blocks backtracking loops; gluedLift_clock removes MonotoneOn to cover.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Lift IntervalClock reparameterization invariance from planar atlases to NormedTransportAtlas."
+}
