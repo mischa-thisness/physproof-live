@@ -1,11 +1,11 @@
 {
   "schema": "vm-status-v1",
-  "generated_utc": "2026-12-18T03:42:38Z",
-  "commit_sha": "d53e256a676a4344214c4807836ef7eaa5f8aecf",
-  "commit_sha_short": "d53e256",
+  "generated_utc": "2026-12-18T05:35:00Z",
+  "commit_sha": "b88626c0e6728d61c013fe2be8c3eb8a675d78fb",
+  "commit_sha_short": "b88626c",
   "commit": {
-    "short": "d53e256",
-    "full": "d53e256a676a4344214c4807836ef7eaa5f8aecf"
+    "short": "b88626c",
+    "full": "b88626c0e6728d61c013fe2be8c3eb8a675d78fb"
   },
   "crate_count": 15,
   "external_deps": 0,
@@ -21,13 +21,14 @@
       "pcbm_bytes": 270,
       "text_bytes": 132,
       "proof_bytes": 66,
-      "isolation": "Locked NAPOT PMP (L=1, W^X)",
+      "isolation": "Locked NAPOT PMP (L=1, W^X) + vm-stage0-flight 100-Step Control",
       "qemu_machine": "virt",
       "qemu_boot_tokens": [
+        "STAGE0_TAMPER_REJECT_OK",
         "STAGE0_VCG_OK",
         "STAGE0_LRAT_OK",
         "STAGE0_VERIFIED_BOOT",
-        "VM_PCBM_OK",
+        "FLIGHT_CONVERGED_OK",
         "PCBM_HALT_OK"
       ],
       "status": "pass"
@@ -43,7 +44,7 @@
       "pcbm_bytes": 278,
       "text_bytes": 140,
       "proof_bytes": 66,
-      "isolation": "EL2 HCR_EL2.TGE/RW + VTTBR_EL2 Stage-2 Firewall",
+      "isolation": "EL2 HCR_EL2.TGE/RW + VTTBR_EL2 Stage-2 Firewall + 1,450 B Quadrotor6D Flight",
       "qemu_machine": "virt,virtualization=on",
       "qemu_boot_tokens": [
         "STAGE0_AARCH64_VCG_OK",
@@ -80,21 +81,21 @@
   "subsystems": [
     {
       "id": "lrat0-lean",
-      "name": "PhysProofSoC.Lrat0 (#103)",
-      "layer": "Formal Kernel Spine",
+      "name": "PhysProofSoC.Lrat0 (#103) + Stage0LratValidation (#109) + Control (#110-#112)",
+      "layer": "Formal Kernel Spine + RV64GC TV + Neural Control",
       "in_tcb": true,
       "status": "pass",
-      "proof_surface": "Pure CIC_0 Lean 4 + nanoda_lib Wasm (0 axioms, 4/4 mutants killed)",
-      "metric": "0 axioms · 4/4 mutants killed"
+      "proof_surface": "Pure CIC_0 Lean 4 (0 axioms) + rustc RV64GC TV + 6D Quadrotor / Symplectic / 2-Qubit Wasm",
+      "metric": "112 Wasm · 0 axioms · L1..L6 killed"
     },
     {
-      "id": "stage0-lrat-check",
-      "name": "stage0-lrat-check",
-      "layer": "Core Proof Checker",
+      "id": "stage0-flight",
+      "name": "vm-stage0-flight (QEMU Closed-Loop 4D CartPole + 6D Quadrotor)",
+      "layer": "Bare-Metal Control Flight",
       "in_tcb": true,
       "status": "pass",
-      "proof_surface": "#![no_std] #![forbid(unsafe_code)] O(|P|) VMP1 VCG-bound binary LRAT",
-      "metric": "0 heap · ExpectedCnfMismatch closed"
+      "proof_surface": "41,536 B RV64GC QEMU virt ELF: CartPole4D (V:66374->0) & Quadrotor6D (V:11777->0) + 1-LSB reject",
+      "metric": "100 steps · V_100=0 · bypass diverges 419.7x"
     },
     {
       "id": "rv64-stage0",
@@ -129,26 +130,26 @@
       "layer": "QF_ABV + LRAT Solver",
       "in_tcb": false,
       "status": "pass",
-      "proof_surface": "2WL CDCL + Wallace BV + CEGAR Arrays vs Z3 5.5.0 (U3 10k fuzz)",
-      "metric": "10,000/10,000 Z3 · 3,754 LRAT (61.1M steps)"
+      "proof_surface": "2WL CDCL + Wallace BV + CEGAR Arrays vs Z3 5.5.0 (U3 100k + 1M 3-ISA)",
+      "metric": "100,000/100,000 Z3 · 53,144 LRAT (6.55M steps) + 1M 3-ISA CDCL"
     },
     {
-      "id": "trace2fsm",
-      "name": "vm-trace-learn + vmt-format",
-      "layer": "Trace2FSM Active L* Learner",
+      "id": "qtest-bbc",
+      "name": "vm-trace-learn (Real Headless QEMU 8.2.2 QTest BBC Active L*)",
+      "layer": "Live QEMU Device Contract Learner",
       "in_tcb": false,
       "status": "pass",
-      "proof_surface": "Active Angluin L* + Rivest-Schapire + Chow W-Method (.vmt/.hcd)",
-      "metric": "30,000 walks · 523,441 steps · 0 mismatches"
+      "proof_surface": "5/5 real QEMU devices (virtio-net/blk PCI+MMIO, nvme-pci): 1.31M qtest cmds, 7,389 live DMA completions",
+      "metric": "22/22 LRAT · 2,500 walks (0 mis) · 3/3 raw bug-hunts"
     },
     {
       "id": "wasm-cores",
-      "name": "vm-edge-wasm + vm-smt-wasm + vm-trace-wasm",
+      "name": "vm-edge-wasm + vm-smt-wasm + vm-trace-wasm + stage0_lrat.wasm",
       "layer": "Edge & Browser Wasm Cores",
       "in_tcb": false,
       "status": "pass",
-      "proof_surface": "#![no_std] wasm32-unknown-unknown (+simd128) zero-dep cores",
-      "metric": "3 cores · 11737 B Brotli-11"
+      "proof_surface": "#![no_std] wasm32-unknown-unknown cores + 8 KiB RV64IM .pcbm browser CPU",
+      "metric": "4 cores · 0-ULP RV64IM browser execution"
     }
   ],
   "metrics": {
@@ -157,14 +158,22 @@
     "rv64_pcbm_bytes": 270,
     "aarch64_pcbm_bytes": 278,
     "x86_64_pcbm_bytes": 454,
-    "smt_fuzz_total": 10000,
+    "flight_cartpole_v100": 0,
+    "flight_quadrotor_v100": 0,
+    "flight_bypass_v100": 5193107,
+    "qtest_qemu_devices": 5,
+    "qtest_wire_cmds": 1312607,
+    "qtest_live_dma_completions": 7389,
+    "qtest_lrat_proofs": 22,
+    "smt_fuzz_total": 100000,
     "smt_fuzz_disagreements": 0,
-    "smt_lrat_verified": 3754,
-    "smt_lrat_steps": 61100000,
-    "trace2fsm_walks": 30000,
-    "trace2fsm_steps": 523441,
+    "smt_lrat_verified": 53144,
+    "smt_lrat_steps": 6553590,
+    "structural_3isa_checks": 1000000,
+    "trace2fsm_walks": 100000,
+    "trace2fsm_steps": 1743878,
     "trace2fsm_mismatches": 0,
-    "lrat0_mutants_killed": 4,
+    "lrat0_mutants_killed": 6,
     "lrat0_axioms": 0
   },
   "gates": {

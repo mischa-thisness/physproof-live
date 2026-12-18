@@ -10,6 +10,122 @@ const ASSET_V = (() => {
 })();
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
 
+const Q20_SCALE = 1048576;
+const PCBM_RC_LABEL = Object.freeze({
+  0: 'STAGE0_VERIFIED',
+  1: 'EXPECTED_CNF_MISMATCH',
+  20: 'PCBM_TRUNCATED',
+  21: 'PCBM_BAD_HEADER',
+  22: 'PCBM_HEADER_CRC',
+  23: 'PCBM_PAYLOAD_CRC',
+  24: 'VMP1_BAD_HEADER',
+  25: 'VMP1_BINDING_CRC',
+  26: 'VMP1_CONTAINER_CRC',
+  27: 'RV64_VCG_REJECT',
+  28: 'RV64_TRAP',
+});
+
+const PROOF_KEY_BY_SYS = Object.freeze({
+  quadrotor6d: { key: 'quadrotor6d_crown_e4', label: 'VERIFY #110 (6D QUADROTOR)' },
+  symplectic4d: { key: 'symplectic4d_crown_e4', label: 'VERIFY #111 (4D SYMPLECTIC)' },
+  lindblad2q4d: { key: 'lindblad2q_crown_e4', label: 'VERIFY #112 (2-QUBIT LINDBLAD)' },
+});
+
+export function decodeBase64Bytes(b64) {
+  if (!b64) return null;
+  if (typeof atob === 'function') {
+    const bin = atob(b64);
+    const out = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  return Uint8Array.from(Buffer.from(b64, 'base64'));
+}
+
+export function mutatePcbmBytes(rawPcbm, sys, attackMode) {
+  const bytes = rawPcbm.slice();
+  const rv = sys?.pcbm?.rv64im;
+  if (attackMode === 'tamper_1lsb' && rv && Number.isInteger(rv.tamper_byte_off) && rv.tamper_new_word) {
+    const off = rv.tamper_byte_off;
+    const w = parseInt(rv.tamper_new_word, 16) >>> 0;
+    if (off >= 72 && off + 4 <= bytes.length) {
+      bytes[off] = w & 0xff;
+      bytes[off + 1] = (w >>> 8) & 0xff;
+      bytes[off + 2] = (w >>> 16) & 0xff;
+      bytes[off + 3] = (w >>> 24) & 0xff;
+    }
+  } else if (attackMode === 'forged_cnf' && bytes.length >= 138) {
+    // Overwrite 19B canonical VCG CNF inside trailing 66B VMP1 container with dummy CNF bytes
+    const cnfOff = bytes.length - 66 + 36;
+    bytes[cnfOff] ^= 0x01;
+  }
+  return bytes;
+}
+
+/**
+ * Execute the real Verified Metal RV64IM `.pcbm` v1 binary on the `#![no_std]` Rust Wasm CPU core
+ * (`stage0_lrat.wasm::pcbm_exec_rv64_zoh`). When `bypassStage0 === false`, Stage-0 verifies all 4
+ * CRC32s, VMP1 CNF binding, binary LRAT refutation, and RV64IM static VCG BEFORE running 1 instruction.
+ */
+export function evalPcbmRv64Wasm(lratExports, rawPcbm, sys, state, mode = 'verified', bypassStage0 = false) {
+  const outDim = sys.out_dim || 1;
+  const inDim = sys.in_dim || state.length;
+  if (mode === 'passive') {
+    return { ok: true, rc: 0, verifyRc: 0, insns: 0, u: new Array(outDim).fill(0), blocked: false, engine: 'PASSIVE_U0' };
+  }
+  if (!lratExports || !rawPcbm || typeof lratExports.pcbm_exec_rv64_zoh !== 'function') {
+    return {
+      ok: true,
+      rc: 0,
+      verifyRc: 0,
+      insns: 0,
+      u: evalQ411Controller(sys, state, mode === 'forged_cnf' ? 'verified' : mode),
+      blocked: false,
+      engine: 'JS_FALLBACK',
+    };
+  }
+  const pcbm = mutatePcbmBytes(rawPcbm, sys, mode);
+  const ptr = lratExports.lrat_buf_ptr();
+  const mem = new Uint8Array(lratExports.memory.buffer, ptr, lratExports.lrat_buf_cap());
+  const pcbmOff = 0;
+  mem.set(pcbm, pcbmOff);
+  const stateOff = (pcbm.length + 15) & ~7;
+  const dv = new DataView(lratExports.memory.buffer, ptr + stateOff, (inDim + outDim) * 8);
+  for (let i = 0; i < inDim; i++) {
+    dv.setBigInt64(i * 8, BigInt(Math.round(state[i] * Q20_SCALE)), true);
+  }
+  for (let m = 0; m < outDim; m++) {
+    dv.setBigInt64((inDim + m) * 8, 0n, true);
+  }
+  const rc = lratExports.pcbm_exec_rv64_zoh(pcbmOff, pcbm.length, stateOff, inDim, outDim, bypassStage0 ? 1 : 0);
+  const insns = typeof lratExports.pcbm_last_rv64_insns === 'function' ? lratExports.pcbm_last_rv64_insns() : 0;
+  const verifyRc = typeof lratExports.pcbm_last_verify_rc === 'function' ? lratExports.pcbm_last_verify_rc() : rc;
+  if (rc !== 0) {
+    return {
+      ok: false,
+      rc,
+      verifyRc,
+      insns,
+      u: new Array(outDim).fill(0),
+      blocked: !bypassStage0,
+      engine: 'RV64IM_STAGE0_HALT',
+    };
+  }
+  const u = new Array(outDim).fill(0);
+  for (let m = 0; m < outDim; m++) {
+    u[m] = Number(dv.getBigInt64((inDim + m) * 8, true)) / Q20_SCALE;
+  }
+  return {
+    ok: true,
+    rc: 0,
+    verifyRc,
+    insns,
+    u,
+    blocked: false,
+    engine: bypassStage0 && verifyRc !== 0 ? 'RV64IM_BYPASSED_UNSAFE' : 'RV64IM_WASM_VERIFIED',
+  };
+}
+
 /**
  * Evaluate exact Q4.11 2-layer ReLU MLP controller u = clamp(W2 * relu(W1 * x + b1) + b2).
  * @param {object} sys - System entry from phase2-controllers.json
@@ -142,9 +258,19 @@ const DISTURBANCE_META = {
 
 export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
   if (!hostEl) return null;
+  if (typeof document !== 'undefined' && !document.getElementById('engine-css-link')) {
+    const link = document.createElement('link');
+    link.id = 'engine-css-link';
+    link.rel = 'stylesheet';
+    link.href = assetUrl('/engine.css');
+    document.head.appendChild(link);
+  }
   let data = null;
+  let lratWasm = null;
+  const pcbmCache = new Map();
   let activeSysId = 'quadrotor6d';
-  let ctrlMode = 'verified'; // 'verified' | 'tamper_1lsb' | 'passive'
+  let ctrlMode = 'verified'; // 'verified' | 'tamper_1lsb' | 'forged_cnf' | 'passive'
+  let bypassStage0 = false;
   let running = true;
   let destroyed = false;
   let rafId = 0;
@@ -158,6 +284,7 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
   let lastV = 0;
   let lastDv = 0;
   let lastU = [];
+  let lastExec = { ok: true, rc: 0, verifyRc: 0, insns: 0, blocked: false, engine: 'INIT' };
 
   let canvasEl = null;
   let ctx2d = null;
@@ -165,6 +292,15 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
 
   function activeSys() {
     return data?.systems?.[activeSysId] || null;
+  }
+
+  function activePcbmBytes() {
+    const sys = activeSys();
+    if (!sys) return null;
+    if (!pcbmCache.has(activeSysId)) {
+      pcbmCache.set(activeSysId, decodeBase64Bytes(sys.pcbm?.rv64im?.pcbm_b64 || ''));
+    }
+    return pcbmCache.get(activeSysId);
   }
 
   function resetSim(useTightestLeaf = false) {
@@ -179,6 +315,7 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
     lastV = evalLyapunovV(sys, curState);
     lastDv = 0;
     lastU = new Array(sys.out_dim || 1).fill(0);
+    lastExec = evalPcbmRv64Wasm(lratWasm, activePcbmBytes(), sys, curState, ctrlMode, bypassStage0);
     vHist = [lastV];
     updateMetricsDom();
     drawFrame();
@@ -187,10 +324,18 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
   function stepOnce() {
     const sys = activeSys();
     if (!sys || !curState.length) return;
-    const u = evalQ411Controller(sys, curState, ctrlMode);
+    const execRes = evalPcbmRv64Wasm(lratWasm, activePcbmBytes(), sys, curState, ctrlMode, bypassStage0);
+    lastExec = execRes;
+    if (execRes.blocked) {
+      // Stage-0 hardware monitor halted tampered binary BEFORE boot — keep plant safely frozen!
+      lastU = new Array(sys.out_dim || 1).fill(0);
+      lastDv = 0;
+      if (gustFlash > 0) gustFlash--;
+      return;
+    }
+    const u = execRes.u;
     const prevV = evalLyapunovV(sys, curState);
     const next = stepPhase2Dynamics(sys, curState, u);
-    // Clamp runaway passive states so canvas stays legible without NaN
     const bounded = next.map((val) => (Number.isFinite(val) ? Math.max(-25, Math.min(25, val)) : 25));
     const nextV = evalLyapunovV(sys, bounded);
     lastU = u;
@@ -209,25 +354,37 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
     const sys = activeSys();
     if (!sys || !statEls) return;
     const contracting = lastDv <= 1e-12 || lastV <= sys.c_trap;
+    const rcName = PCBM_RC_LABEL[lastExec.verifyRc] || `RC_${lastExec.verifyRc}`;
     statEls.step.textContent = `k=${stepCount} (h=${sys.h}s)`;
     statEls.v.textContent = lastV > 99 ? lastV.toExponential(2) : lastV.toFixed(6);
-    statEls.dv.textContent = `${lastDv >= 0 ? '+' : ''}${Math.abs(lastDv) > 9 ? lastDv.toExponential(2) : lastDv.toFixed(6)}`;
-    statEls.dv.className = `eng-kv-v ${contracting ? 'c-pure' : 'eng-err-msg'}`;
+    statEls.dv.textContent = lastExec.blocked
+      ? 'HALTED (0 INSNS)'
+      : `${lastDv >= 0 ? '+' : ''}${Math.abs(lastDv) > 9 ? lastDv.toExponential(2) : lastDv.toFixed(6)}`;
+    statEls.dv.className = `eng-kv-v ${lastExec.blocked ? 'c-pure' : contracting ? 'c-pure' : 'eng-err-msg'}`;
     statEls.u.textContent = `[${lastU.map((x) => x.toFixed(3)).join(', ')}]`;
-    statEls.badge.textContent =
-      ctrlMode === 'passive'
-        ? (lastV > sys.sublevel_c ? 'PASSIVE u=0 · ESCAPED SUBLEVEL' : 'PASSIVE u=0 · UNCONTROLLED')
-        : ctrlMode === 'tamper_1lsb'
-        ? '1-LSB TAMPER (-1/2048) · MARGIN DEGRADED'
-        : contracting
-        ? `VERIFIED Q4.11 .pcbm · V(x) CONTRACTING (ρ=${sys.rho_fraction})`
-        : 'RECOVERING INTO CERTIFIED SUBLEVEL';
-    statEls.badge.className =
-      ctrlMode === 'passive'
-        ? 'pill eng-tier-fail'
-        : ctrlMode === 'tamper_1lsb'
-        ? 'pill eng-tier-c'
-        : 'pill eng-tier-a';
+    if (statEls.cpu) {
+      statEls.cpu.textContent = lastExec.blocked
+        ? `STAGE-0 BLOCKED (${rcName}) · 0 insns`
+        : lastExec.engine === 'RV64IM_BYPASSED_UNSAFE'
+        ? `UNSAFE BYPASS (${rcName}) · ${lastExec.insns} RV64IM insns`
+        : lastExec.insns > 0
+        ? `RV64IM WASM CPU · ${lastExec.insns} insns/tick · ${rcName}`
+        : `${lastExec.engine} · ${rcName}`;
+    }
+    statEls.badge.textContent = lastExec.blocked
+      ? `STAGE-0 MONITOR BLOCKED ATTACK (${rcName}) · 0 RV64IM INSNS EXECUTED`
+      : ctrlMode === 'passive'
+      ? (lastV > sys.sublevel_c ? 'PASSIVE u=0 · ESCAPED SUBLEVEL' : 'PASSIVE u=0 · UNCONTROLLED')
+      : lastExec.engine === 'RV64IM_BYPASSED_UNSAFE'
+      ? `STAGE-0 BYPASSED · EXECUTING TAMPERED RV64IM (${rcName})`
+      : contracting
+      ? `RV64IM .pcbm VERIFIED ON WASM CPU (${lastExec.insns || sys.pcbm.rv64im.instruction_count} INSNS · ρ=${sys.rho_fraction})`
+      : 'RECOVERING INTO CERTIFIED SUBLEVEL';
+    statEls.badge.className = lastExec.blocked
+      ? 'pill eng-tier-a'
+      : ctrlMode === 'passive' || lastExec.engine === 'RV64IM_BYPASSED_UNSAFE'
+      ? 'pill eng-tier-fail'
+      : 'pill eng-tier-a';
   }
 
   function drawFrame() {
@@ -469,8 +626,9 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
     }
     const modeBar = el('div', 'eng-btn-row');
     for (const [mId, mLbl, isMut] of [
-      ['verified', 'VERIFIED Q4.11 .pcbm', false],
-      ['tamper_1lsb', '1-LSB TAMPER (-1/2048)', true],
+      ['verified', 'VERIFIED RV64IM .pcbm', false],
+      ['tamper_1lsb', '1-LSB BINARY ATTACK', true],
+      ['forged_cnf', 'FORGED DUMMY CNF', true],
       ['passive', 'PASSIVE u = 0', true],
     ]) {
       const b = el('button', `btn btn-xs eng-preset-btn${isMut ? ' is-mutant' : ''}${ctrlMode === mId ? ' is-active' : ''}`, mLbl);
@@ -482,6 +640,19 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
       });
       modeBar.append(b);
     }
+    const gateBtn = el(
+      'button',
+      `btn btn-xs eng-preset-btn${bypassStage0 ? ' is-mutant is-active' : ' is-active'}`,
+      bypassStage0 ? 'STAGE-0: BYPASSED (UNSAFE)' : 'STAGE-0 GATE: ARMED'
+    );
+    gateBtn.type = 'button';
+    gateBtn.title = 'Toggle Stage-0 VMP1+LRAT+CRC32 hardware enforcement before RV64IM execution';
+    gateBtn.addEventListener('click', () => {
+      bypassStage0 = !bypassStage0;
+      renderShell();
+      resetSim(ctrlMode === 'tamper_1lsb');
+    });
+    modeBar.append(gateBtn);
     topBar.append(sysBar, modeBar);
     card.append(topBar);
 
@@ -526,12 +697,22 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
     const stepEl = addStat('DISCRETE TICK', 'k=0');
     const vEl = addStat('LYAPUNOV V(x)', '0.000000');
     const dvEl = addStat('ΔV = V(x+) − ρV(x)', '0.000000');
-    const uEl = addStat('Q4.11 CONTROL u', '[0.000]');
-    addStat('DUAL-ISA .pcbm', `RV64IM ${sys.pcbm.rv64im.instruction_count} insns (${sys.pcbm.rv64im.pcbm_size_bytes} B) · AArch64 ${sys.pcbm.aarch64.instruction_count} insns (${sys.pcbm.aarch64.pcbm_size_bytes} B)`);
+    const uEl = addStat('RV64IM CONTROL u', '[0.000]');
+    const cpuEl = addStat('BARE-METAL WASM CPU', `RV64IM ${sys.pcbm.rv64im.instruction_count} insns (${sys.pcbm.rv64im.pcbm_size_bytes} B)`);
     addStat('LEAN v4.36.0 PURE CIC₀', `${sys.cert.leaf_count.toLocaleString()} leaves · 0 axioms · Passive u=0 ΔV=+${sys.negative_controls.passive_u0_leaf_dv_q20}/2²⁰`);
     infoPanel.append(kv);
 
     const foot = el('div', 'eng-btn-row');
+    const pMeta = PROOF_KEY_BY_SYS[activeSysId];
+    if (pMeta) {
+      const pBtn = el('button', 'btn btn-xs btn-verify', pMeta.label);
+      pBtn.type = 'button';
+      pBtn.addEventListener('click', () => opts.onVerifyProof?.(pMeta.key));
+      foot.append(pBtn);
+    }
+    const cpBtn = el('button', 'btn btn-xs', 'VERIFY #104 (4D CARTPOLE)');
+    cpBtn.type = 'button';
+    cpBtn.addEventListener('click', () => opts.onVerifyProof?.('cartpole4d_crown_e4'));
     const docBtn = el('button', 'btn btn-xs', 'PHASE-2 RECEIPT DOC');
     docBtn.type = 'button';
     docBtn.addEventListener('click', () =>
@@ -540,23 +721,27 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
         title: 'Lane 1 Phase-2 6D/Symplectic/2-Qubit Receipt',
       })
     );
-    const cpBtn = el('button', 'btn btn-xs btn-verify', 'VERIFY #104 CARTPOLE4D WASM');
-    cpBtn.type = 'button';
-    cpBtn.addEventListener('click', () => opts.onVerifyProof?.('cartpole4d_crown_e4'));
     foot.append(cpBtn, docBtn);
     infoPanel.append(foot);
 
-    statEls = { step: stepEl, v: vEl, dv: dvEl, u: uEl, badge: liveBadge };
+    statEls = { step: stepEl, v: vEl, dv: dvEl, u: uEl, cpu: cpuEl, badge: liveBadge };
     simGrid.append(cWrap, infoPanel);
     card.append(simGrid);
     hostEl.append(card);
   }
 
-  fetch(assetUrl('/data/phase2-controllers.json'), { credentials: 'same-origin' })
-    .then((r) => (r.ok ? r.json() : null))
-    .then((doc) => {
+  Promise.all([
+    fetch(assetUrl('/data/phase2-controllers.json'), { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null)),
+    fetch(assetUrl('/stage0_lrat.wasm'), { credentials: 'same-origin' })
+      .then((r) => (r.ok ? r.arrayBuffer() : null))
+      .then((buf) => (buf ? WebAssembly.instantiate(buf, {}) : null))
+      .then((res) => res?.instance?.exports || null)
+      .catch(() => null),
+  ])
+    .then(([doc, wasmExp]) => {
       if (destroyed || !doc?.systems) return;
       data = doc;
+      lratWasm = wasmExp;
       renderShell();
       resetSim(false);
       if (typeof requestAnimationFrame === 'function') {

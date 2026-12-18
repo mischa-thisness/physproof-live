@@ -1209,6 +1209,42 @@
       "raw_bytes": 1608278,
       "zero_axioms": true,
       "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "quadrotor6d_crown_e4",
+      "tier": "PhysProof · Tier-0 CIC₀ Neural Control",
+      "module": "PhysProof.Targets.NeuralControl.KernelReplay.Quadrotor6DCert",
+      "decl": "PhysProof.NeuralControl.KernelReplay.Quadrotor6DCert.quadrotor6d_crown_e4_certificate",
+      "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) nonlinear 6D Planar Quadrotor Q4.11 6->12->2 ReLU MLP exact integer Aff6 oblique-parallelotope certificate (16,726 leaves, rho=31/32, ball trap, exact 6x6 Bareiss-Sylvester SPD, plus constructive refutations of +1/2048 1-LSB bias tamper, -1/2048 1-LSB weight tamper & passive u=0; 648 decls, 229.5 KiB gz, 811.8 ms Wasm).",
+      "url": "/proof-quadrotor6d_crown_e4.ndjson.gz",
+      "gz_bytes": 235002,
+      "raw_bytes": 1511078,
+      "zero_axioms": true,
+      "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "symplectic4d_crown_e4",
+      "tier": "PhysProof · Tier-0 CIC₀ Neural Control",
+      "module": "PhysProof.Targets.NeuralControl.KernelReplay.Symplectic4DCert",
+      "decl": "PhysProof.NeuralControl.KernelReplay.Symplectic4DCert.symplectic4d_crown_e4_certificate",
+      "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) 4D Symplectic Stormer-Verlet KDK Q4.11 4->8->1 ReLU MLP exact integer Aff4 oblique-parallelotope certificate (763 leaves, rho=31/32, ball trap, plus constructive refutations of -1/2048 1-LSB bias/weight tampers & passive u=0; 522 decls, 124.9 KiB gz, 569.8 ms Wasm).",
+      "url": "/proof-symplectic4d_crown_e4.ndjson.gz",
+      "gz_bytes": 127939,
+      "raw_bytes": 813263,
+      "zero_axioms": true,
+      "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "lindblad2q_crown_e4",
+      "tier": "PhysProof · Tier-0 CIC₀ Neural Control",
+      "module": "PhysProof.Targets.NeuralControl.KernelReplay.Lindblad2QCert",
+      "decl": "PhysProof.NeuralControl.KernelReplay.Lindblad2QCert.lindblad2q_crown_e4_certificate",
+      "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) 2-Qubit Lindblad Bell-manifold (|Phi+>) Q4.11 4->8->2 ReLU MLP exact integer Aff4 oblique-parallelotope certificate (1,670 leaves, rho=15/16, ball trap, plus constructive refutations of +1/2048 1-LSB bias tamper, -1/2048 1-LSB weight tamper & uncontrolled decoherence u=0; 552 decls, 133.9 KiB gz, 842.8 ms Wasm).",
+      "url": "/proof-lindblad2q_crown_e4.ndjson.gz",
+      "gz_bytes": 137163,
+      "raw_bytes": 872470,
+      "zero_axioms": true,
+      "wasm_profile": "mobile_instant"
     }
   ]
 }

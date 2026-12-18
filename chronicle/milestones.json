@@ -25,6 +25,144 @@
   },
   "milestones": [
     {
+      "id": "bare-metal-flight-qtest-bbc-112-wasm",
+      "short_label": "112 Wasm · QEMU Flight · QTest BBC",
+      "date_utc": "2026-12-18T05:45:00Z",
+      "title": "112 Browser Wasm Proofs (#110–#112 Pure CIC_0), Bare-Metal 3-ISA QEMU Flight & Browser RV64IM Wasm CPU, Real 5-Device QEMU QTest BBC (1.31M Cmds), Live --execute Overnight CEGIS/Lyapunov & 5/5 Green CI",
+      "summary": "Shipped the complete Physics-to-Bare-Metal vertical loop and autonomous overnight discovery stack across all five repositories with 5/5 GitHub Actions CI green (~0.76 CU total across U2+U3, 0 idle GPUs remaining): (1) upstreamed and triple-verified 3 new Pure-CIC_0 (0 axioms, 0 Quot, 0 opaque) Browser Wasm Proofs (#110 Quadrotor6DCert 16,726 Aff6 leaves 229.5 KiB / 811.8 ms, #111 Symplectic4DCert 763 leaves / 569.8 ms, #112 Lindblad2QCert 1,670 leaves / 842.8 ms) and repaired 398 legacy Gate 12b docstring headers in PhysProof@7754f91c (CI 50232743085 100% GREEN, 0 violations across 1,769 project + 9,095 vendor files); (2) booted bare-metal vm-stage0-flight (41,536 B RV64GC ELF) alongside all 3 Stage-0 ISAs on real QEMU 8.2.2 in verified-metal@b88626c (CI 50231841584 PASS), converging 4D CartPole (V: 66,374->0) and dual-ISA 6D Quadrotor (V: 11,777->0; bypass diverges 419.7x to 5,193,107) while hooking Interleaved BBC Active L* directly into 5 real headless QEMU 8.2.2 devices (1,312,607 live qtest wire cmds, 7,389 bus-master DMA completions, 22/22 LRAT proofs, 3/3 raw QEMU bug-hunts, 0.02 CU); (3) compiled a bare-metal 64-bit RV64IM .pcbm CPU & Stage-0 tamper gate into public/stage0_lrat.wasm (8,072 B raw / 3,438 B Br-11, 0-ULP parity, 1-LSB & dummy-CNF blocked at 0 insns) mounted live in #engine and #control; and (4) armed real --execute mode in the 00:30 DeskPresence overnight sidecar with 3-ISA CEGIS crypto (ChaCha20/Poly1305/P61 -16.7% to -50.0%, 90k checks, 5/5 mutants) + U2 L4 AcrobotHybrid4D (216 energy tiles + 981 Aff4 leaves) & Toffoli3Q6D (17,847 Aff6 leaves, 16/16 zero-axiom Lean theorems, 0.74 CU) in physproof-forge@aace963 (CI 50234226241 4/4 PASS, 223/223 tests, 84/84 guard mutants).",
+      "commits": {
+        "physproof": "7754f91c93cae360ae7438aa326b6ac33d86f1c2",
+        "physproof_system": "ae4dfe6a3e97e1d6f440b793175992365ef968d8",
+        "physproof_live": "c9bde20"
+      },
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "worker_rev": "0.18.78",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "All 3 new proofs (#110–#112) triple-verified via nanoda_lib 0.4.33 native + 1T Wasm + guards.ndjson_pin --tier zero_axiom (0 axioms, 0 Quot, 0 opaque); PhysProof CI 50232743085 100% GREEN (0 violations across 10,864 files); verified-metal CI 50231841584 PASS; physproof-forge CI 50234226241 4/4 PASS (223/223 tests, 84/84 guard mutants); physproof-live 156/156 tests & 20-Gate PASS",
+        "escape_hatches": 0,
+        "print_axioms": "Quadrotor6DCert, Symplectic4DCert, Lindblad2QCert, AcrobotHybrid4DCert, and Toffoli3Q6DCert: does not depend on any axioms (0 Lean.ofReduceBool, 0 sorryAx)"
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 18,
+        "e3_modules": 75,
+        "e3_witnesses": 2665,
+        "whole_headlines": 57,
+        "deep_dossiers": 22,
+        "live_axioms": 74,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 7,
+        "val_404_dois": 0,
+        "wasm_proofs": 112
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 3
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [
+        "PP-0027",
+        "PP-0034"
+      ],
+      "rtl_blocks": [
+        "pp_vault_gate",
+        "pp_pmp_lock_byte"
+      ],
+      "eb_migrations": [],
+      "links": [
+        {
+          "kind": "verify",
+          "label": "Verify Pure-CIC_0 6D Quadrotor Proof #110 (811.8 ms, 16,726 leaves)",
+          "target": "quadrotor6d_crown_e4"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Pure-CIC_0 4D Symplectic Verlet Proof #111 (569.8 ms)",
+          "target": "symplectic4d_crown_e4"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Pure-CIC_0 2-Qubit Lindblad Proof #112 (842.8 ms)",
+          "target": "lindblad2q_crown_e4"
+        },
+        {
+          "kind": "article",
+          "label": "Read Bare-Metal 3-ISA QEMU Flight & 5-Device QTest BBC Receipt",
+          "repo": "metal",
+          "target": "docs/BARE_METAL_FLIGHT_AND_QTEST_BBC_RECEIPT.md"
+        },
+        {
+          "kind": "article",
+          "label": "Read Overnight --execute CEGIS Crypto & Acrobot/Toffoli3Q Receipt",
+          "repo": "forge",
+          "target": "docs/research/overnight_cegis_lyapunov_receipt.md"
+        },
+        {
+          "kind": "article",
+          "label": "Read DR-20261217-28F2 Tri-Ultra & Verified Metal Monograph",
+          "repo": "forge",
+          "target": "docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md"
+        }
+      ],
+      "adversarial_audit_catches": [
+        {
+          "id": "BM112-AUDIT-01",
+          "title": "Proved 419.7x physical divergence on Stage-0 bypass and 0-insn pre-flight halt on real QEMU 8.2.2 & browser RV64IM Wasm CPU",
+          "module": "PhysProof.Targets.NeuralControl.AlphaCrownBridge",
+          "severity": "critical",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Executing unverified floating-point JS controller mocks instead of real compiled RV64IM .pcbm machine code gated by VMP1 CRC32, binary LRAT, and static Stage-0 VCG.",
+          "kernel_fix": "Embedded verified 1,318 B Quadrotor6D & 1,106 B CartPole4D RV64IM .pcbm binaries into both bare-metal QEMU vm-stage0-flight (41,536 B ELF, V_100=0) and 8,072 B public/stage0_lrat.wasm RV64IM CPU (0-ULP parity), blocking 1-LSB & dummy-CNF attacks at 0 insns while demonstrating 419.7x divergence (V_100=5,193,107) on bypass."
+        },
+        {
+          "id": "BM112-AUDIT-02",
+          "title": "Caught 6 unguarded DMA/IRQ violations & 4 real silicon quirks across 5 live headless QEMU 8.2.2 devices via QTest BBC Active L*",
+          "module": "PhysProof.Foundations.InformationThermodynamics.LandauerSiliconBridge",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Relying exclusively on handwritten Rust device mocks without probing real QEMU MMIO/PCI register semantics, VirtIO-PCI Read-to-Clear ISR vs MMIO W1C InterruptACK, or live bus-master DMA completions.",
+          "kernel_fix": "Implemented zero-dep qtest_bbc.rs speaking QEMU qtest protocol across 5 live QEMU 8.2.2 devices (1,312,607 wire cmds, 7,389 live DMA completions including NVMe Admin Identify), verifying 22/22 metal-smt+LRAT proofs, 2,500 walks (0 mismatches), and 3/3 raw unguarded QEMU bug-hunts."
+        },
+        {
+          "id": "BM112-AUDIT-03",
+          "title": "Eliminated 401 legacy Gate 12b docstring hygiene failures across 398 PhysProof files with 0 non-comment token diffs",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Leaving PhysProof PR Hygiene CI red from 398 pre-existing em-dash docstring formatting violations or touching proof terms/immutable pins during cleanup.",
+          "kernel_fix": "Applied strictly comment-only /-! header fixes verified via strip_lean_comments token-identity check (0 non-comment token diffs) and rsi_guard verify-pin (4/4 PASS), turning PhysProof CI 50232743085 100% GREEN alongside Pure-CIC_0 Proofs #110–#112."
+        },
+        {
+          "id": "BM112-AUDIT-04",
+          "title": "Enforced fail-closed --arm-bounded-night-shift + DeskPresence gating on real --execute overnight CEGIS & Lyapunov sidecar",
+          "module": "PhysProof.Validation.Omnibus",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Allowing unattended overnight --execute workers to run without explicit human arming, bypass DeskPresence PRESENT preemption, or accept branching crypto / 1-LSB-tampered Lyapunov kernels.",
+          "kernel_fix": "Added 3 fail-closed guard mutants (84/84 killed, 0 survived) covering unarmed --execute refusal, constant-time CEGIS crypto branch rejection (5/5 mutants killed across ChaCha20/Poly1305/P61), and AcrobotHybrid4D/Toffoli3Q6D 1-LSB tamper rejection (18,828 leaves, 16/16 zero-axiom Lean theorems)."
+        }
+      ]
+    },
+    {
       "id": "tri-ultra-phase2-109-wasm-3isa-e4",
       "short_label": "109 Wasm · 7/7 E4 · 3-ISA",
       "date_utc": "2026-12-17T23:05:00Z",

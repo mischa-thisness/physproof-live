@@ -52,6 +52,32 @@ static mut LIT_MARKS: [u16; 2 * (MAX_VARS + 1)] = [0u16; 2 * (MAX_VARS + 1)];
 static mut CLAUSE_DIR: [u32; MAX_CLAUSES + 1] = [0u32; MAX_CLAUSES + 1];
 static mut LAST_STEPS: u32 = 0;
 static mut LAST_DERIVED_ID: u32 = 0;
+static mut LAST_RV64_INSNS: u32 = 0;
+static mut LAST_VERIFY_RC: u32 = 0;
+
+// Bare-metal .pcbm v1 + VMP1 + RV64IM Stage-0 VCG / CPU return codes
+pub const RC_PCBM_TRUNCATED: u32 = 20;
+pub const RC_PCBM_BAD_HEADER: u32 = 21;
+pub const RC_PCBM_HEADER_CRC: u32 = 22;
+pub const RC_PCBM_PAYLOAD_CRC: u32 = 23;
+pub const RC_VMP1_BAD_HEADER: u32 = 24;
+pub const RC_VMP1_BINDING_CRC: u32 = 25;
+pub const RC_VMP1_CONTAINER_CRC: u32 = 26;
+pub const RC_RV64_VCG_REJECT: u32 = 27;
+pub const RC_RV64_TRAP: u32 = 28;
+
+const PCBM_HEADER_SIZE: usize = 72;
+const PCBM_HEADER_CRC_LEN: usize = 64;
+const VMP1_HEADER_SIZE: usize = 36;
+const ISA_RV64GC: u32 = 3;
+const CAP_WX_STRICT: u32 = 1 << 4;
+const RV64_EXIT_SYSCALL: i64 = 93;
+const RV64_MONITOR_BASE: u64 = 0x8000_0000;
+const RV64_MONITOR_SIZE: u64 = 0x0001_0000;
+const STAGE0_CANONICAL_CNF: [u8; 19] = [
+    0x02, 0x00, 0x04, 0x00, 0x06, 0x00, 0x08, 0x00, 0x0A, 0x00, 0x0C, 0x00,
+    0x03, 0x05, 0x07, 0x09, 0x0B, 0x0D, 0x00,
+];
 
 /// IEEE 802.3 CRC32 nibble lookup table (reflected polynomial `0xEDB8_8320`, 64 B `.rodata`).
 const CRC32_NIBBLE_TBL: [u32; 16] = [
@@ -518,4 +544,472 @@ pub extern "C" fn lrat_crc32(off: u32, len: u32) -> u32 {
         let buf = &*core::ptr::addr_of!(SCRATCH_BUF);
         crc32_ieee_bytes(&buf[start..end])
     }
+}
+
+#[inline]
+fn read_u16_le(b: &[u8], off: usize) -> u16 {
+    u16::from_le_bytes([b[off], b[off + 1]])
+}
+
+#[inline]
+fn read_u32_le(b: &[u8], off: usize) -> u32 {
+    u32::from_le_bytes([b[off], b[off + 1], b[off + 2], b[off + 3]])
+}
+
+#[inline]
+fn read_u64_le(b: &[u8], off: usize) -> u64 {
+    u64::from_le_bytes([
+        b[off],
+        b[off + 1],
+        b[off + 2],
+        b[off + 3],
+        b[off + 4],
+        b[off + 5],
+        b[off + 6],
+        b[off + 7],
+    ])
+}
+
+#[inline]
+fn sext12(v: u32) -> i64 {
+    let s = (v & 0xFFF) as i32;
+    ((s << 20) >> 20) as i64
+}
+
+#[inline]
+fn crc32_ieee_two(a: &[u8], b: &[u8]) -> u32 {
+    let mut crc = 0xFFFF_FFFFu32;
+    let mut i = 0usize;
+    while i < a.len() {
+        let byte = a[i] as u32;
+        crc = CRC32_NIBBLE_TBL[((crc ^ byte) & 0x0F) as usize] ^ (crc >> 4);
+        crc = CRC32_NIBBLE_TBL[((crc ^ (byte >> 4)) & 0x0F) as usize] ^ (crc >> 4);
+        i += 1;
+    }
+    let mut j = 0usize;
+    while j < b.len() {
+        let byte = b[j] as u32;
+        crc = CRC32_NIBBLE_TBL[((crc ^ byte) & 0x0F) as usize] ^ (crc >> 4);
+        crc = CRC32_NIBBLE_TBL[((crc ^ (byte >> 4)) & 0x0F) as usize] ^ (crc >> 4);
+        j += 1;
+    }
+    !crc
+}
+
+fn verify_pcbm_v1_rv64_slice(
+    pcbm: &[u8],
+    marks: &mut [u16],
+    dir: &mut [u32],
+) -> (u32, u64, u64, usize) {
+    if pcbm.len() < PCBM_HEADER_SIZE {
+        return (RC_PCBM_TRUNCATED, 0, 0, 0);
+    }
+    if &pcbm[0..4] != b"PCBM" {
+        return (RC_PCBM_BAD_HEADER, 0, 0, 0);
+    }
+    let ver = read_u32_le(pcbm, 4);
+    let isa_id = read_u32_le(pcbm, 8);
+    let entry_off = read_u32_le(pcbm, 12);
+    let text_sz = read_u32_le(pcbm, 16) as usize;
+    let proof_sz = read_u32_le(pcbm, 20) as usize;
+    let wcet = read_u32_le(pcbm, 24) as usize;
+    let cap_flags = read_u32_le(pcbm, 28);
+    let a_base = read_u64_le(pcbm, 32);
+    let a_sz = read_u64_le(pcbm, 40);
+    let m_base = read_u64_le(pcbm, 48);
+    let m_sz = read_u64_le(pcbm, 56);
+    let h_crc = read_u32_le(pcbm, 64);
+    let p_crc = read_u32_le(pcbm, 68);
+
+    if ver != 1 || isa_id != ISA_RV64GC || entry_off != 0 || cap_flags != CAP_WX_STRICT {
+        return (RC_PCBM_BAD_HEADER, 0, 0, 0);
+    }
+    if m_base != 0 || m_sz != 0 || text_sz == 0 || (text_sz & 3) != 0 {
+        return (RC_PCBM_BAD_HEADER, 0, 0, 0);
+    }
+    if h_crc != crc32_ieee_bytes(&pcbm[0..PCBM_HEADER_CRC_LEN]) {
+        return (RC_PCBM_HEADER_CRC, 0, 0, 0);
+    }
+    let total_expected = match PCBM_HEADER_SIZE.checked_add(text_sz).and_then(|v| v.checked_add(proof_sz)) {
+        Some(v) => v,
+        None => return (RC_PCBM_TRUNCATED, 0, 0, 0),
+    };
+    if pcbm.len() != total_expected {
+        return (RC_PCBM_TRUNCATED, 0, 0, 0);
+    }
+
+    let text_end = PCBM_HEADER_SIZE + text_sz;
+    let text = &pcbm[PCBM_HEADER_SIZE..text_end];
+    let proof = &pcbm[text_end..total_expected];
+    if p_crc != crc32_ieee_bytes(&pcbm[PCBM_HEADER_SIZE..total_expected]) {
+        return (RC_PCBM_PAYLOAD_CRC, 0, 0, 0);
+    }
+
+    // Verify VMP1 proof container envelope + binding + LRAT refutation
+    if proof.len() < VMP1_HEADER_SIZE || &proof[0..4] != b"VMP1" {
+        return (RC_VMP1_BAD_HEADER, 0, 0, 0);
+    }
+    let v_ver = read_u16_le(proof, 4);
+    let v_flags = read_u16_le(proof, 6);
+    let nvars = read_u32_le(proof, 8);
+    let _ncl = read_u32_le(proof, 12);
+    let clen = read_u32_le(proof, 16) as usize;
+    let llen = read_u32_le(proof, 20) as usize;
+    let t_crc = read_u32_le(proof, 24);
+    let hp_crc = read_u32_le(proof, 28);
+    let c_crc = read_u32_le(proof, 32);
+
+    if v_ver != 1 || v_flags != 0 {
+        return (RC_VMP1_BAD_HEADER, 0, 0, 0);
+    }
+    if VMP1_HEADER_SIZE.saturating_add(clen).saturating_add(llen) != proof.len() {
+        return (RC_VMP1_BAD_HEADER, 0, 0, 0);
+    }
+    if t_crc != crc32_ieee_bytes(text) || hp_crc != h_crc {
+        return (RC_VMP1_BINDING_CRC, 0, 0, 0);
+    }
+    if c_crc != crc32_ieee_two(&proof[0..32], &proof[36..]) {
+        return (RC_VMP1_CONTAINER_CRC, 0, 0, 0);
+    }
+    let cnf = &proof[VMP1_HEADER_SIZE..VMP1_HEADER_SIZE + clen];
+    let lrat = &proof[VMP1_HEADER_SIZE + clen..];
+    if cnf != STAGE0_CANONICAL_CNF {
+        return (RC_EXPECTED_CNF_MISMATCH, 0, 0, 0);
+    }
+    let out = verify_packed_lrat(cnf, lrat, nvars, true, marks, dir);
+    if out.rc != RC_VERIFIED {
+        return (out.rc, 0, 0, 0);
+    }
+
+    // Static RV64IM Stage-0 VCG (0 dynamic branches, exact arena memory bounds, terminal ECALL a7=93)
+    let n_insns = text_sz / 4;
+    if n_insns > wcet {
+        return (RC_RV64_VCG_REJECT, 0, 0, 0);
+    }
+    let mut known: [bool; 32] = [false; 32];
+    let mut vals: [u64; 32] = [0; 32];
+    known[0] = true;
+    let mut terminal_exit = false;
+
+    let mut idx = 0usize;
+    while idx < n_insns {
+        let w = read_u32_le(text, idx * 4);
+        if (w & 0b11) != 0b11 {
+            return (RC_RV64_VCG_REJECT, 0, 0, 0);
+        }
+        let op = w & 0x7F;
+        let rd = ((w >> 7) & 0x1F) as usize;
+        let f3 = (w >> 12) & 0x7;
+        let rs1 = ((w >> 15) & 0x1F) as usize;
+        let f7 = (w >> 25) & 0x7F;
+        terminal_exit = false;
+        known[0] = true;
+        vals[0] = 0;
+
+        if op == 0b011_0111 {
+            // LUI
+            if rd != 0 {
+                vals[rd] = ((w & 0xFFFF_F000) as i32 as i64) as u64;
+                known[rd] = true;
+            }
+        } else if op == 0b001_0011 {
+            // OP-IMM
+            let imm = sext12(w >> 20);
+            let shamt = (w >> 20) & 0x3F;
+            let f6 = (w >> 26) & 0x3F;
+            if f3 == 0 {
+                if rd != 0 {
+                    if known[rs1] {
+                        vals[rd] = vals[rs1].wrapping_add(imm as u64);
+                        known[rd] = true;
+                    } else {
+                        known[rd] = false;
+                    }
+                }
+            } else if f3 == 1 && f6 == 0 {
+                if rd != 0 {
+                    if known[rs1] {
+                        vals[rd] = vals[rs1].wrapping_shl(shamt);
+                        known[rd] = true;
+                    } else {
+                        known[rd] = false;
+                    }
+                }
+            } else if (f3 == 5 && f6 == 0b01_0000) || f3 == 4 {
+                if rd != 0 {
+                    known[rd] = false;
+                }
+            } else {
+                return (RC_RV64_VCG_REJECT, 0, 0, 0);
+            }
+        } else if op == 0b011_0011 {
+            // OP: ADD, SUB, AND, MUL
+            if !((f7 == 0 && (f3 == 0 || f3 == 7)) || (f7 == 0b010_0000 && f3 == 0) || (f7 == 1 && f3 == 0)) {
+                return (RC_RV64_VCG_REJECT, 0, 0, 0);
+            }
+            if rd != 0 {
+                known[rd] = false;
+            }
+        } else if op == 0b000_0011 && f3 == 3 {
+            // LD
+            if !known[rs1] {
+                return (RC_RV64_VCG_REJECT, 0, 0, 0);
+            }
+            let addr = vals[rs1].wrapping_add(sext12(w >> 20) as u64);
+            let end_addr = match addr.checked_add(8) {
+                Some(e) => e,
+                None => return (RC_RV64_VCG_REJECT, 0, 0, 0),
+            };
+            if addr < a_base || end_addr > a_base.saturating_add(a_sz) {
+                return (RC_RV64_VCG_REJECT, 0, 0, 0);
+            }
+            if addr < RV64_MONITOR_BASE + RV64_MONITOR_SIZE && RV64_MONITOR_BASE < end_addr {
+                return (RC_RV64_VCG_REJECT, 0, 0, 0);
+            }
+            if rd != 0 {
+                known[rd] = false;
+            }
+        } else if op == 0b010_0011 && f3 == 3 {
+            // SD
+            if !known[rs1] {
+                return (RC_RV64_VCG_REJECT, 0, 0, 0);
+            }
+            let s_imm = (((w >> 25) & 0x7F) << 5) | ((w >> 7) & 0x1F);
+            let addr = vals[rs1].wrapping_add(sext12(s_imm) as u64);
+            let end_addr = match addr.checked_add(8) {
+                Some(e) => e,
+                None => return (RC_RV64_VCG_REJECT, 0, 0, 0),
+            };
+            if addr < a_base || end_addr > a_base.saturating_add(a_sz) {
+                return (RC_RV64_VCG_REJECT, 0, 0, 0);
+            }
+            if addr < RV64_MONITOR_BASE + RV64_MONITOR_SIZE && RV64_MONITOR_BASE < end_addr {
+                return (RC_RV64_VCG_REJECT, 0, 0, 0);
+            }
+        } else if op == 0b111_0011 && w == 0x0000_0073 {
+            if !known[17] || (vals[17] as i64) != RV64_EXIT_SYSCALL {
+                return (RC_RV64_VCG_REJECT, 0, 0, 0);
+            }
+            terminal_exit = true;
+        } else {
+            return (RC_RV64_VCG_REJECT, 0, 0, 0);
+        }
+        idx += 1;
+    }
+
+    if !terminal_exit {
+        return (RC_RV64_VCG_REJECT, 0, 0, 0);
+    }
+    (RC_VERIFIED, a_base, a_sz, text_sz)
+}
+
+/// Verify a full Verified Metal `.pcbm` v1 + `VMP1` RV64IM payload (header CRC32, payload CRC32,
+/// VMP1 text/header binding, canonical Stage-0 VCG CNF + binary LRAT refutation, and RV64IM static VCG).
+#[no_mangle]
+pub extern "C" fn pcbm_verify_v1_rv64(pcbm_off: u32, pcbm_len: u32) -> u32 {
+    unsafe {
+        *core::ptr::addr_of_mut!(LAST_RV64_INSNS) = 0;
+        let (p_start, p_end) = match slice_bounds(pcbm_off, pcbm_len) {
+            Some(b) => b,
+            None => {
+                *core::ptr::addr_of_mut!(LAST_VERIFY_RC) = RC_CAPACITY_EXCEEDED;
+                return RC_CAPACITY_EXCEEDED;
+            }
+        };
+        let buf = &*core::ptr::addr_of!(SCRATCH_BUF);
+        let marks = &mut *core::ptr::addr_of_mut!(LIT_MARKS);
+        let dir = &mut *core::ptr::addr_of_mut!(CLAUSE_DIR);
+        let (rc, _, _, _) = verify_pcbm_v1_rv64_slice(&buf[p_start..p_end], marks, dir);
+        *core::ptr::addr_of_mut!(LAST_VERIFY_RC) = rc;
+        rc
+    }
+}
+
+/// Execute a Verified Metal RV64IM `.pcbm` v1 ZOH neural controller directly on a `#![no_std]`
+/// 64-bit RV64IM CPU core in Wasm. When `bypass_stage0 == 0` (default), enforces full Stage-0
+/// `pcbm_verify_v1_rv64` BEFORE executing a single instruction; any 1-bit tamper or dummy CNF halts
+/// admission with `0` instructions executed. Reads `in_dim` `i64` Q20 states from `state_off` and
+/// writes `out_dim` `i64` Q20 outputs to `state_off + in_dim * 8`.
+#[no_mangle]
+pub extern "C" fn pcbm_exec_rv64_zoh(
+    pcbm_off: u32,
+    pcbm_len: u32,
+    state_off: u32,
+    in_dim: u32,
+    out_dim: u32,
+    bypass_stage0: u32,
+) -> u32 {
+    unsafe {
+        *core::ptr::addr_of_mut!(LAST_RV64_INSNS) = 0;
+        if in_dim == 0 || in_dim > 8 || out_dim == 0 || out_dim > 4 {
+            return RC_CAPACITY_EXCEEDED;
+        }
+        let (p_start, p_end) = match slice_bounds(pcbm_off, pcbm_len) {
+            Some(b) => b,
+            None => return RC_CAPACITY_EXCEEDED,
+        };
+        let total_slots = (in_dim + out_dim) as usize;
+        let (s_start, s_end) = match slice_bounds(state_off, (total_slots * 8) as u32) {
+            Some(b) => b,
+            None => return RC_CAPACITY_EXCEEDED,
+        };
+        // Reject overlapping pcbm and state regions
+        if p_start < s_end && s_start < p_end {
+            return RC_CAPACITY_EXCEEDED;
+        }
+
+        let buf = &mut *core::ptr::addr_of_mut!(SCRATCH_BUF);
+        let marks = &mut *core::ptr::addr_of_mut!(LIT_MARKS);
+        let dir = &mut *core::ptr::addr_of_mut!(CLAUSE_DIR);
+
+        let (v_rc, a_base, a_sz, text_sz) = {
+            let pcbm = &buf[p_start..p_end];
+            if pcbm.len() < PCBM_HEADER_SIZE {
+                *core::ptr::addr_of_mut!(LAST_VERIFY_RC) = RC_PCBM_TRUNCATED;
+                return RC_PCBM_TRUNCATED;
+            }
+            let (rc, ab, asz, tsz) = verify_pcbm_v1_rv64_slice(pcbm, marks, dir);
+            if rc == RC_VERIFIED {
+                (rc, ab, asz, tsz)
+            } else {
+                let raw_tsz = read_u32_le(pcbm, 16) as usize;
+                let raw_ab = read_u64_le(pcbm, 32);
+                let raw_asz = read_u64_le(pcbm, 40);
+                (rc, raw_ab, raw_asz, raw_tsz)
+            }
+        };
+        *core::ptr::addr_of_mut!(LAST_VERIFY_RC) = v_rc;
+        if bypass_stage0 == 0 && v_rc != RC_VERIFIED {
+            return v_rc;
+        }
+
+        let pcbm_len_usize = p_end - p_start;
+        if text_sz == 0 || (text_sz & 3) != 0 || PCBM_HEADER_SIZE + text_sz > pcbm_len_usize {
+            return RC_PCBM_TRUNCATED;
+        }
+
+        // Load Arena Q20 state slots (16 x i64 = 128 B U-mode arena window at a_base)
+        let mut arena: [u64; 16] = [0; 16];
+        let mut i = 0usize;
+        while i < (in_dim as usize) {
+            arena[i] = read_u64_le(buf, s_start + i * 8);
+            i += 1;
+        }
+
+        let mut regs: [u64; 32] = [0; 32];
+        let n_insns = text_sz / 4;
+        let text_base = p_start + PCBM_HEADER_SIZE;
+        let mut executed: u32 = 0;
+        let mut halted = false;
+
+        let mut idx = 0usize;
+        while idx < n_insns {
+            let w = read_u32_le(buf, text_base + idx * 4);
+            let op = w & 0x7F;
+            let rd = ((w >> 7) & 0x1F) as usize;
+            let f3 = (w >> 12) & 0x7;
+            let rs1 = ((w >> 15) & 0x1F) as usize;
+            let rs2 = ((w >> 20) & 0x1F) as usize;
+            let f7 = (w >> 25) & 0x7F;
+            regs[0] = 0;
+            executed += 1;
+
+            if op == 0b011_0111 {
+                regs[rd] = ((w & 0xFFFF_F000) as i32 as i64) as u64;
+            } else if op == 0b001_0011 {
+                let imm = sext12(w >> 20);
+                let shamt = (w >> 20) & 0x3F;
+                let f6 = (w >> 26) & 0x3F;
+                if f3 == 0 {
+                    regs[rd] = regs[rs1].wrapping_add(imm as u64);
+                } else if f3 == 4 {
+                    regs[rd] = regs[rs1] ^ (imm as u64);
+                } else if f3 == 1 && f6 == 0 {
+                    regs[rd] = regs[rs1].wrapping_shl(shamt);
+                } else if f3 == 5 && f6 == 0b01_0000 {
+                    regs[rd] = ((regs[rs1] as i64).wrapping_shr(shamt)) as u64;
+                } else {
+                    *core::ptr::addr_of_mut!(LAST_RV64_INSNS) = executed;
+                    return RC_RV64_TRAP;
+                }
+            } else if op == 0b011_0011 {
+                if f7 == 0 && f3 == 0 {
+                    regs[rd] = regs[rs1].wrapping_add(regs[rs2]);
+                } else if f7 == 0b010_0000 && f3 == 0 {
+                    regs[rd] = regs[rs1].wrapping_sub(regs[rs2]);
+                } else if f7 == 0 && f3 == 7 {
+                    regs[rd] = regs[rs1] & regs[rs2];
+                } else if f7 == 1 && f3 == 0 {
+                    regs[rd] = ((regs[rs1] as i64).wrapping_mul(regs[rs2] as i64)) as u64;
+                } else {
+                    *core::ptr::addr_of_mut!(LAST_RV64_INSNS) = executed;
+                    return RC_RV64_TRAP;
+                }
+            } else if op == 0b000_0011 && f3 == 3 {
+                let addr = regs[rs1].wrapping_add(sext12(w >> 20) as u64);
+                if addr < a_base || addr + 8 > a_base.saturating_add(a_sz) || ((addr - a_base) & 7) != 0 {
+                    *core::ptr::addr_of_mut!(LAST_RV64_INSNS) = executed;
+                    return RC_RV64_TRAP;
+                }
+                let slot = ((addr - a_base) / 8) as usize;
+                if slot >= arena.len() {
+                    *core::ptr::addr_of_mut!(LAST_RV64_INSNS) = executed;
+                    return RC_RV64_TRAP;
+                }
+                regs[rd] = arena[slot];
+            } else if op == 0b010_0011 && f3 == 3 {
+                let s_imm = (((w >> 25) & 0x7F) << 5) | ((w >> 7) & 0x1F);
+                let addr = regs[rs1].wrapping_add(sext12(s_imm) as u64);
+                if addr < a_base || addr + 8 > a_base.saturating_add(a_sz) || ((addr - a_base) & 7) != 0 {
+                    *core::ptr::addr_of_mut!(LAST_RV64_INSNS) = executed;
+                    return RC_RV64_TRAP;
+                }
+                let slot = ((addr - a_base) / 8) as usize;
+                if slot >= arena.len() {
+                    *core::ptr::addr_of_mut!(LAST_RV64_INSNS) = executed;
+                    return RC_RV64_TRAP;
+                }
+                arena[slot] = regs[rs2];
+            } else if op == 0b111_0011 && w == 0x0000_0073 {
+                if (regs[17] as i64) != RV64_EXIT_SYSCALL {
+                    *core::ptr::addr_of_mut!(LAST_RV64_INSNS) = executed;
+                    return RC_RV64_TRAP;
+                }
+                halted = true;
+                break;
+            } else {
+                *core::ptr::addr_of_mut!(LAST_RV64_INSNS) = executed;
+                return RC_RV64_TRAP;
+            }
+            regs[0] = 0;
+            idx += 1;
+        }
+
+        *core::ptr::addr_of_mut!(LAST_RV64_INSNS) = executed;
+        if !halted {
+            return RC_RV64_TRAP;
+        }
+
+        // Write out_dim Q20 results back into SCRATCH_BUF[state_off + in_dim*8 ..]
+        let mut m = 0usize;
+        while m < (out_dim as usize) {
+            let val = arena[(in_dim as usize) + m].to_le_bytes();
+            let dst = s_start + ((in_dim as usize) + m) * 8;
+            buf[dst..dst + 8].copy_from_slice(&val);
+            m += 1;
+        }
+        RC_VERIFIED
+    }
+}
+
+/// Exact count of RV64IM machine instructions executed on the last `pcbm_exec_rv64_zoh` call.
+#[no_mangle]
+pub extern "C" fn pcbm_last_rv64_insns() -> u32 {
+    unsafe { *core::ptr::addr_of!(LAST_RV64_INSNS) }
+}
+
+/// Last Stage-0 `.pcbm` v1 verification return code (`0` = `RC_VERIFIED`).
+#[no_mangle]
+pub extern "C" fn pcbm_last_verify_rc() -> u32 {
+    unsafe { *core::ptr::addr_of!(LAST_VERIFY_RC) }
 }

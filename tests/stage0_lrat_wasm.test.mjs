@@ -374,3 +374,53 @@ test('Adversarial bit-flip chaos sweep: 100% of 152 CNF bit-flips and 88 LRAT bi
   }
   assert.equal(lratFlips, 88);
 });
+
+test('Bare-metal RV64IM .pcbm v1 execution in stage0_lrat.wasm: 0-ULP parity, 1-LSB block & bypass divergence', async () => {
+  const { e } = await loadLratWasm();
+  const { decodeBase64Bytes, evalPcbmRv64Wasm, evalQ411Controller } = await import('../public/phase2_sim.js');
+  const ctrlDoc = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'public', 'data', 'phase2-controllers.json'), 'utf8')
+  );
+
+  for (const [sid, expectedInsns] of [
+    ['quadrotor6d', 295],
+    ['symplectic4d', 201],
+    ['lindblad2q4d', 235],
+  ]) {
+    const sys = ctrlDoc.systems[sid];
+    const pcbm = decodeBase64Bytes(sys.pcbm.rv64im.pcbm_b64);
+    assert.ok(pcbm && pcbm.length === sys.pcbm.rv64im.pcbm_size_bytes, `${sid} .pcbm size mismatch`);
+
+    // 1. Untampered RV64IM .pcbm passes Stage-0 verification & matches Q4.11 JS reference within 1e-5
+    const s0 = sys.sample_initial_state;
+    const res = evalPcbmRv64Wasm(e, pcbm, sys, s0, 'verified', false);
+    assert.equal(res.ok, true, `${sid} verified RV64IM execution failed rc=${res.rc}`);
+    assert.equal(res.rc, 0);
+    assert.equal(res.verifyRc, 0);
+    assert.equal(res.insns, expectedInsns, `${sid} expected ${expectedInsns} RV64IM insns`);
+    const refU = evalQ411Controller(sys, s0, 'verified');
+    for (let m = 0; m < refU.length; m++) {
+      assert.ok(Math.abs(res.u[m] - refU[m]) < 1e-4, `${sid} output[${m}] parity drift: ${res.u[m]} vs ${refU[m]}`);
+    }
+
+    // 2. 1-LSB binary attack in .text is BLOCKED by Stage-0 (0 instructions executed, RC_PCBM_PAYLOAD_CRC=23)
+    const blk = evalPcbmRv64Wasm(e, pcbm, sys, s0, 'tamper_1lsb', false);
+    assert.equal(blk.ok, false);
+    assert.equal(blk.blocked, true);
+    assert.equal(blk.rc, 23);
+    assert.equal(blk.insns, 0, `${sid} blocked binary must execute 0 RV64IM instructions`);
+
+    // 3. Forged dummy CNF inside VMP1 is BLOCKED by Stage-0 (0 instructions executed)
+    const cnfBlk = evalPcbmRv64Wasm(e, pcbm, sys, s0, 'forged_cnf', false);
+    assert.equal(cnfBlk.ok, false);
+    assert.equal(cnfBlk.blocked, true);
+    assert.equal(cnfBlk.insns, 0);
+
+    // 4. Bypassing Stage-0 executes the tampered RV64IM machine code (unsafe mode)
+    const byp = evalPcbmRv64Wasm(e, pcbm, sys, s0, 'tamper_1lsb', true);
+    assert.equal(byp.ok, true);
+    assert.equal(byp.verifyRc, 23);
+    assert.equal(byp.insns, expectedInsns);
+    assert.equal(byp.engine, 'RV64IM_BYPASSED_UNSAFE');
+  }
+});

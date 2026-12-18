@@ -607,7 +607,17 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     aMetal.textContent = 'VERIFIED METAL ↗';
     actRow.appendChild(aMetal);
     frag.append(grid, note, actRow);
+    const p2Host = document.createElement('div');
+    p2Host.className = 'ctrl-phase2-host';
+    frag.append(p2Host);
     mlpPanelEl.replaceChildren(frag);
+    import(assetUrl('/phase2_sim.js'))
+      .then((m) => {
+        if (m && typeof m.mountPhase2DisturbanceSim === 'function') {
+          m.mountPhase2DisturbanceSim(p2Host, { onOpenSource, onVerifyProof });
+        }
+      })
+      .catch(() => {});
   }
 
   function buildScopeLedger() {

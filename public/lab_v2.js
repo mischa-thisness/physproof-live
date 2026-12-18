@@ -1871,10 +1871,10 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
     );
     const triGrid = domEl('div', 'lv2-meta-grid');
     for (const [k, v, cls] of [
-      ['3× COLAB AI ULTRA TREASURY', '9,991+ CU banked (7,500 CU/mo inflow) · ~1.68 CU burned across Phases 1–2 · DeskPresence 00:30 sidecar armed', 'is-pure'],
-      ['7/7 E4 PURE-CIC₀ WASM (#105–#108)', 'Landauer · AlphaRecoil · NeutrinoPoisson · Storz 30m Bell (0 ax, 37–54 ms) + 4D CartPole (#104) & RV64 TV (#109)', 'is-pure'],
-      ['PHASE 2: 568-OBS FP64 & 6D CONTROL', 'smelli+CLASS C4 (Delta N_eff<=0.2973, 2.51e8x FP32 proof, HOLD) · 19,159 AffN leaves (6D Quad/Symp/2-Qubit)', 'is-neon'],
-      ['3-ISA VERIFIED METAL & GATE-0', '100k/100k vs Z3 + 1M 3-ISA CDCL + 100k BBC walks (0 dis) · 109 Wasm · 208/208 forge tests · 80/80 mutants', 'is-pure'],
+      ['3× COLAB AI ULTRA TREASURY', '9,988+ CU banked (7,500 CU/mo) · 00:30 --execute overnight sidecar live-tested (CEGIS crypto + Acrobot/Toffoli3Q)', 'is-pure'],
+      ['112 BROWSER WASM PROOFS (#104–#112)', '7/7 E4 raw-data (#105–#108) · CartPole4D (#104) · RV64 TV (#109) · Quadrotor6D (#110) · Symplectic (#111) · 2-Qubit (#112)', 'is-pure'],
+      ['BARE-METAL QEMU FLIGHT & QTEST BBC', 'vm-stage0-flight (CartPole & Quadrotor V->0, bypass diverges 419.7x) · 5/5 real QEMU devices (1.31M qtest cmds, 7,389 DMA)', 'is-neon'],
+      ['GATE-0 & 5/5 GREEN CI', 'PhysProof Gate 12b 398-file CI green · 223/223 forge tests · 84/84 guard mutants · 3-ISA CEGIS crypto (-17% to -50%)', 'is-pure'],
     ]) {
       const kv = tip(domEl('div', 'lv2-kv'), 'lab.quest.cu_meter');
       kv.append(domEl('span', 'lv2-kv-k', k), domEl('span', `lv2-kv-v ${cls}`.trim(), v));
