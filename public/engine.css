@@ -555,6 +555,92 @@
     gap: 7px;
   }
 
+  /* Vertical Proof Ray (Physics -> Lean -> nanoda_lib -> 3-ISA .pcbm -> Silicon) */
+  .eng-ray-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .eng-ray-node {
+    border: 1px solid var(--rule-hi);
+    background: #05080d;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+  }
+  .eng-ray-node.is-pass {
+    border-color: rgba(34, 197, 94, 0.65);
+    background: rgba(34, 197, 94, 0.06);
+  }
+  .eng-ray-node.is-active {
+    border-color: rgba(56, 189, 248, 0.7);
+    background: rgba(56, 189, 248, 0.08);
+  }
+  .eng-ray-node.is-fail {
+    border-color: rgba(248, 113, 113, 0.7);
+    background: rgba(248, 113, 113, 0.08);
+  }
+  .eng-ray-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+
+  /* Red-Team Stage-0 Challenge Panel */
+  .eng-rt-box {
+    border: 1px solid rgba(251, 191, 36, 0.38);
+    background: #070503;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .eng-rt-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .eng-rt-card {
+    border: 1px solid var(--rule);
+    background: #04060a;
+    padding: 7px 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 10px;
+    line-height: 1.4;
+  }
+  .eng-rt-card.is-solved {
+    border-color: rgba(34, 197, 94, 0.6);
+    background: rgba(34, 197, 94, 0.05);
+  }
+
+  /* Phase-2 Q4.11 .pcbm Interactive Disturbance Simulator */
+  .eng-sim-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: 10px;
+    align-items: stretch;
+  }
+  .eng-sim-canvas-wrap {
+    border: 1px solid var(--rule-hi);
+    background: #000000;
+    padding: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+  }
+  .eng-sim-canvas {
+    width: 100%;
+    height: 260px;
+    display: block;
+    background: #000000;
+  }
+
   .eng-tier-fail {
     border-color: #f87171;
     color: #fca5a5;
@@ -589,7 +675,10 @@
     .eng-tier-grid,
     .eng-fn-sigs,
     .eng-eval-grid,
-    .eng-stepper {
+    .eng-stepper,
+    .eng-ray-grid,
+    .eng-rt-grid,
+    .eng-sim-grid {
       grid-template-columns: 1fr;
     }
   }

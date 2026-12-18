@@ -139,6 +139,15 @@ export const AARCH64_STAGE0_VCG_OBLIGATIONS = Object.freeze([
   { id: 'v6', clause: '[+6]', label: 'Every EL0 SVC #0 carries authorized exit ID (x8 == 93)' },
 ]);
 
+export const X86_64_STAGE0_VCG_OBLIGATIONS = Object.freeze([
+  { id: 'v1', clause: '[+1]', label: 'CFI, zero privileged/RDTSC/WRMSR & zero secret Jcc (CMOVcc only)' },
+  { id: 'v2', clause: '[+2]', label: '4KB EPT W^X Arena bounds + mandatory LFENCE speculation barriers' },
+  { id: 'v3', clause: '[+3]', label: 'Authorized MMIO & VT-d SLPT DMA aperture bounds + MFENCE before doorbell' },
+  { id: 'v4', clause: '[+4]', label: 'All effective & DMA addresses disjoint from Stage-0 VMX Monitor RAM' },
+  { id: 'v5', clause: '[+5]', label: 'Counted backward loops & proved WCET <= header.wcet_cycles' },
+  { id: 'v6', clause: '[+6]', label: 'Authorized VMX guest exit (VMCALL / HLT with RAX == 93)' },
+]);
+
 export const STAGE0_VCG_CNF = Object.freeze([
   Object.freeze([1]),
   Object.freeze([2]),
@@ -1106,11 +1115,15 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     selectedEpochId: null,
     shardsByEpoch: new Map(), // epochId -> { status, data, error }
     lratPresetId: 'valid_witness',
-    lratIsa: 'rv64gc', // 'rv64gc' | 'aarch64'
+    lratIsa: 'rv64gc', // 'rv64gc' | 'aarch64' | 'x86_64'
     wireCnfBytes: new Uint8Array(STAGE0_VCG_CANONICAL_CNF_BYTES),
     wireLratBytes: new Uint8Array(STAGE0_VCG_CANONICAL_LRAT_BYTES),
     wireMutated: false,
     lastFlipNote: '',
+    redTeamSolved: new Set(), // 'rt1_dummy' | 'rt2_rup' | 'rt3_bitflip'
+    activeRayId: 'stage0_tri_isa',
+    rayRuns: new Map(),
+    verticalRayMod: null,
     lratWasm: null,
     lratWasmStatus: 'loading', // 'loading' | 'ready' | 'unavailable'
     lratWasmBytes: 0,
@@ -1123,6 +1136,27 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
   let engineWs = null;
   let wsClosedByDestroy = false;
   let wsRetryTimer = null;
+  let phase2SimCtrl = null;
+  const phase2SimHost = el('div', 'eng-phase2-host');
+
+  async function initLazySubmodules() {
+    if (typeof document === 'undefined') return;
+    import(assetUrl('./vertical_ray.js'))
+      .then((mod) => {
+        state.verticalRayMod = mod;
+        render();
+      })
+      .catch(() => {});
+    import(assetUrl('./phase2_sim.js'))
+      .then((mod) => {
+        if (wsClosedByDestroy || !mod?.mountPhase2DisturbanceSim) return;
+        phase2SimCtrl = mod.mountPhase2DisturbanceSim(phase2SimHost, {
+          onVerifyProof: opts.onVerifyProof,
+          onOpenSource: opts.onOpenSource,
+        });
+      })
+      .catch(() => {});
+  }
 
   function applyPresetToWire(presetId) {
     const preset = STAGE0_LRAT_PRESETS.find((p) => p.id === presetId) || STAGE0_LRAT_PRESETS[0];
@@ -1534,7 +1568,18 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
   function buildProvedFunctionWorkbenchCard() {
     const preset = STAGE0_LRAT_PRESETS.find((p) => p.id === state.lratPresetId) || STAGE0_LRAT_PRESETS[0];
     const isA64 = state.lratIsa === 'aarch64';
-    const activeObligations = isA64 ? AARCH64_STAGE0_VCG_OBLIGATIONS : STAGE0_VCG_OBLIGATIONS;
+    const isX86 = state.lratIsa === 'x86_64';
+    const activeObligations = isX86
+      ? X86_64_STAGE0_VCG_OBLIGATIONS
+      : isA64
+      ? AARCH64_STAGE0_VCG_OBLIGATIONS
+      : STAGE0_VCG_OBLIGATIONS;
+    const isaLabel = isX86 ? 'x86-64 VMX' : isA64 ? 'AArch64 EL2' : 'RV64IM M-Mode';
+    const isaVcgFn = isX86
+      ? 'emit_x86_64_stage0_vcg_packed_cnf'
+      : isA64
+      ? 'emit_aarch64_stage0_vcg_packed_cnf'
+      : 'emit_rv64_stage0_vcg_packed_cnf';
     const expectedWire = new Uint8Array(STAGE0_VCG_CANONICAL_CNF_BYTES);
 
     // Evaluate wire bytes through BOTH Lean Pure-CIC_0 spec mirror AND compiled Rust /stage0_lrat.wasm
@@ -1584,11 +1629,22 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       : null;
     const parityAgree = wasmRes ? (wasmRes.ok === evalRes.ok) : null;
 
+    // Auto-record Red-Team Stage-0 challenge completions when visitor triggers each attack!
+    if (!evalRes.ok && evalRes.lratOk && !evalRes.cnfMatch) {
+      state.redTeamSolved.add('rt1_dummy');
+    }
+    if (!evalRes.ok && evalRes.cnfMatch && !evalRes.lratOk && !state.wireMutated) {
+      state.redTeamSolved.add('rt2_rup');
+    }
+    if (state.wireMutated && !evalRes.ok && (parityAgree === null || parityAgree === true)) {
+      state.redTeamSolved.add('rt3_bitflip');
+    }
+
     const card = el('section', 'eng-card');
     const hdr = el('div', 'eng-card-hdr');
     hdr.append(
-      el('span', 'eng-card-title', 'PROVED FUNCTION WORKBENCH · PhysProofSoC.Lrat0 (PURE CIC₀ · PROOF #103 · DUAL-ISA + RUST WASM)'),
-      el('span', 'pill eng-tier-a', '0 AXIOMS · 0 QUOT · 0 OPAQUE · 5/5 DUAL-ISA MUTANTS KILLED')
+      el('span', 'eng-card-title', 'PROVED FUNCTION WORKBENCH · PhysProofSoC.Lrat0 (PURE CIC₀ · PROOF #103 · 3-ISA + RUST WASM)'),
+      el('span', 'pill eng-tier-a', '0 AXIOMS · 0 QUOT · 0 OPAQUE · 6/6 TRI-ISA MUTANTS KILLED')
     );
     card.append(hdr);
 
@@ -1615,8 +1671,8 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     const sig2 = el('div', 'eng-fn-sig-box eng-b-a');
     const sig2Hdr = el('div', 'eng-fn-sig-hdr');
     sig2Hdr.append(
-      el('span', 'eng-fn-sig-name', 'verifyStage0VcgLrat0 & dualIsaStage0VcgCnf_eq'),
-      el('span', 'pill eng-tier-a', 'Lrat0.lean:641–807')
+      el('span', 'eng-fn-sig-name', 'verifyStage0VcgLrat0 & triIsaStage0VcgCnf_eq'),
+      el('span', 'pill eng-tier-a', 'Lrat0.lean:641–875')
     );
     sig2.append(
       sig2Hdr,
@@ -1625,25 +1681,30 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         'eng-fn-code',
         'def verifyStage0VcgLrat0 (exp c : List (List Lit0)) (steps : List StepKind0) : Bool :=\n' +
           '  cnfEq exp c && verifyLrat0 c steps\n' +
-          'theorem dualIsaStage0VcgCnf_eq : aarch64Stage0KernelVcgCnf = stage0KernelVcgCnf := rfl'
+          'theorem triIsaStage0VcgCnf_eq : aarch64Cnf = rv64Cnf ∧ x86_64Cnf = rv64Cnf := ⟨rfl, rfl⟩'
       )
     );
     sigGrid.append(sig1, sig2);
     card.append(sigGrid);
 
-    // 2. Dual-ISA Switcher + Interactive Preset Selector + Chaos Bit-Flip Bar
+    // 2. 3-ISA Switcher + Interactive Preset Selector + Chaos Bit-Flip Bar
     const isaRow = el('div', 'eng-isa-row');
     const isaBar = el('div', 'eng-btn-row');
     isaBar.append(
       makeBtn(
         'ISA: RV64GC M-MODE (270 B .pcbm)',
-        `btn btn-xs eng-preset-btn${!isA64 ? ' is-active' : ''}`,
+        `btn btn-xs eng-preset-btn${state.lratIsa === 'rv64gc' ? ' is-active' : ''}`,
         () => { state.lratIsa = 'rv64gc'; render(); }
       ),
       makeBtn(
         'ISA: AARCH64 EL2 STAGE-2 (278 B .pcbm)',
         `btn btn-xs eng-preset-btn${isA64 ? ' is-active' : ''}`,
         () => { state.lratIsa = 'aarch64'; render(); }
+      ),
+      makeBtn(
+        'ISA: X86-64 VMX EPT (454 B .pcbm)',
+        `btn btn-xs eng-preset-btn${isX86 ? ' is-active' : ''}`,
+        () => { state.lratIsa = 'x86_64'; render(); }
       )
     );
     const chaosBar = el('div', 'eng-btn-row');
@@ -1709,7 +1770,15 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     const vTop = el('div', 'eng-verdict-top');
     const activeThm = state.wireMutated
       ? 'adversarial_bit_flip_chaos'
-      : (isA64 && preset.id === 'valid_witness' ? 'aarch64Stage0KernelVcgWitness_verified' : isA64 && preset.id === 'mutant_l1_dummy_cnf' ? 'mutantL5_aarch64_dummy_cnf_forgery_killed' : preset.theorem);
+      : isX86 && preset.id === 'valid_witness'
+      ? 'x86_64Stage0KernelVcgWitness_verified'
+      : isX86 && preset.id === 'mutant_l1_dummy_cnf'
+      ? 'mutantL6_x86_64_dummy_cnf_forgery_killed'
+      : isA64 && preset.id === 'valid_witness'
+      ? 'aarch64Stage0KernelVcgWitness_verified'
+      : isA64 && preset.id === 'mutant_l1_dummy_cnf'
+      ? 'mutantL5_aarch64_dummy_cnf_forgery_killed'
+      : preset.theorem;
     vTop.append(
       el(
         'span',
@@ -1744,7 +1813,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     const bindRow = el('div', `eng-trace-row ${evalRes.cnfMatch ? 'is-ok' : 'is-fail'}`);
     const bindHead = el('div', 'eng-trace-head');
     bindHead.append(
-      el('span', '', `Step 0 · ${isA64 ? 'AArch64 EL2' : 'RV64IM M-Mode'} Stage-0 VCG Exact CNF Binding (cnfEq)`),
+      el('span', '', `Step 0 · ${isaLabel} Stage-0 VCG Exact CNF Binding (cnfEq)`),
       el('span', evalRes.cnfMatch ? 'pill eng-tier-a' : 'pill eng-tier-fail', evalRes.cnfMatch ? 'MATCH (7/7)' : 'ExpectedCnfMismatch')
     );
     bindRow.append(
@@ -1753,7 +1822,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         'div',
         'eng-trace-detail',
         evalRes.cnfMatch
-          ? `containerCnf matches ${isA64 ? 'emit_aarch64_stage0_vcg_packed_cnf' : 'emit_rv64_stage0_vcg_packed_cnf'} 19 B wire byte-for-byte.`
+          ? `containerCnf matches ${isaVcgFn} 19 B wire byte-for-byte.`
           : `Mismatch: container supplies ${state.wireCnfBytes.length} B (${decodedCnf.length} clauses) instead of the canonical 19 B 7-clause Stage-0 VCG refutation CNF.`
       )
     );
@@ -1773,7 +1842,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
 
     const rightPanel = el('div', 'eng-sub-panel');
     rightPanel.append(
-      el('div', 'eng-sub-hdr', `6 DISCHARGED STAGE-0 ${isA64 ? 'AARCH64 EL2' : 'RV64IM M-MODE'} VCG OBLIGATIONS & LIVE WIRE (CLICK ANY BYTE TO MUTATE)`)
+      el('div', 'eng-sub-hdr', `6 DISCHARGED STAGE-0 ${isaLabel.toUpperCase()} VCG OBLIGATIONS & LIVE WIRE (CLICK ANY BYTE TO MUTATE)`)
     );
     const obList = el('div', 'eng-ob-list');
     for (const ob of activeObligations) {
@@ -1840,14 +1909,63 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     evalGrid.append(leftPanel, rightPanel);
     card.append(evalGrid);
 
+    // 6. Interactive 3-Level "Red-Team Stage-0" Adversarial Challenge Panel
+    const rtBox = el('div', 'eng-rt-box');
+    const rtHdr = el('div', 'eng-card-hdr');
+    rtHdr.append(
+      el('span', 'eng-card-title', 'RED-TEAM CHALLENGE · TRY TO BREAK STAGE-0 (arXiv:2611.28704)'),
+      el(
+        'span',
+        state.redTeamSolved.size >= 3 ? 'pill eng-tier-a' : 'pill eng-tier-c',
+        `CHALLENGES TRIGGERED: ${state.redTeamSolved.size} / 3`
+      )
+    );
+    const rtGrid = el('div', 'eng-rt-grid');
+    const rtDefs = [
+      {
+        id: 'rt1_dummy',
+        title: 'LVL 1 · DUMMY-CNF FORGERY',
+        desc: 'Sneak [[+1],[-1]] past unbound verifyLrat0 (= true) and watch verifyStage0VcgLrat0 kill it.',
+        cta: 'LAUNCH LVL 1',
+        run: () => { applyPresetToWire('mutant_l1_dummy_cnf'); render(); },
+      },
+      {
+        id: 'rt2_rup',
+        title: 'LVL 2 · USE-AFTER-DELETE LRAT',
+        desc: 'Delete Clause #1 then cite Hint #1; watch compiled stage0_lrat.wasm reject in 1 µs.',
+        cta: 'LAUNCH LVL 2',
+        run: () => { applyPresetToWire('mutant_l3_use_after_delete'); render(); },
+      },
+      {
+        id: 'rt3_bitflip',
+        title: 'LVL 3 · 1-BIT WIRE TAMPER',
+        desc: 'Corrupt a single raw bit inside the 19 B packed CNF wire and check Lean vs Rust Wasm parity.',
+        cta: 'LAUNCH LVL 3',
+        run: () => flipBit('cnf'),
+      },
+    ];
+    for (const ch of rtDefs) {
+      const done = state.redTeamSolved.has(ch.id);
+      const rc = el('div', `eng-rt-card${done ? ' is-solved' : ''}`);
+      const top = el('div', 'eng-step-top');
+      top.append(
+        el('span', 'eng-step-num', ch.title),
+        el('span', done ? 'pill eng-tier-a' : 'pill eng-tier-c', done ? 'CAUGHT ✓' : 'UNSOLVED')
+      );
+      rc.append(top, el('div', 'eng-step-desc', ch.desc), makeBtn(ch.cta, 'btn btn-xs', ch.run));
+      rtGrid.append(rc);
+    }
+    rtBox.append(rtHdr, rtGrid);
+    card.append(rtBox);
+
     const lratReceiptSpec = () => ({
       tier: 'cic0',
-      badge: 'PROOF #103 · PURE CIC_0 · 0 AXIOMS',
-      title: 'PhysProofSoC.Lrat0 · Dual-ISA Stage-0 VCG+LRAT Gate',
-      subtitle: 'Universal UNSAT soundness & VMP1 clause-binding gate across RV64GC (270 B) & AArch64 EL2 (278 B)',
+      badge: 'PROOF #103 · PURE CIC_0 · 0 AXIOMS · 3 ISAs',
+      title: 'PhysProofSoC.Lrat0 · 3-ISA Stage-0 VCG+LRAT Gate',
+      subtitle: 'Universal UNSAT soundness & VMP1 clause-binding gate across RV64GC (270 B), AArch64 EL2 (278 B) & x86-64 VMX (454 B)',
       rows: [
         ['KERNEL AUDIT', '0 axioms · 0 Quot · 0 opaque · nanoda_lib 0.4.33'],
-        ['DUAL-ISA PARITY', 'dualIsaStage0VcgCnf_eq : rfl · 5/5 mutants L1..L5'],
+        ['TRI-ISA PARITY', 'triIsaStage0VcgCnf_eq : ⟨rfl, rfl⟩ · 6/6 mutants'],
         ['BROWSER WASM', wasmRes ? `stage0_lrat.wasm ${(state.lratWasmBytes / 1024).toFixed(1)} KiB · ${wasmRes.elapsedUs} µs` : '69.8 ms nanoda_lib Wasm verification'],
         ['CANONICAL WIRE', '19 B LEB128 CNF + 11 B Binary LRAT'],
       ],
@@ -1862,6 +1980,17 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       loadReceiptCardMod().then((m) => m.copyReceiptMarkdown(lratReceiptSpec(), wbMdBtn)).catch(() => {});
     });
 
+    const vcgSrcPath = isX86
+      ? 'crates/vm-isa-x86_64/src/stage0_vcg.rs'
+      : isA64
+      ? 'crates/vm-isa-aarch64/src/stage0_vcg.rs'
+      : 'crates/vm-isa-rv64/src/stage0_vcg.rs';
+    const vcgSrcLbl = isX86
+      ? 'OPEN x86_64/stage0_vcg.rs'
+      : isA64
+      ? 'OPEN aarch64/stage0_vcg.rs'
+      : 'OPEN rv64/stage0_vcg.rs';
+
     const fnBtns = el('div', 'eng-btn-row');
     fnBtns.append(
       makeBtn(
@@ -1871,11 +2000,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         'Independently typecheck the full Pure-CIC_0 Lrat0 bundle on your CPU'
       ),
       makeBtn('OPEN Lrat0.lean (CIC₀)', 'btn btn-xs', () => opts.onOpenSource?.('silicon/PhysProofSoC/Lrat0.lean', { repo: 'system', title: 'PhysProofSoC.Lrat0' })),
-      makeBtn(
-        isA64 ? 'OPEN aarch64/stage0_vcg.rs' : 'OPEN rv64/stage0_vcg.rs',
-        'btn btn-xs',
-        () => opts.onOpenSource?.(isA64 ? 'crates/vm-isa-aarch64/src/stage0_vcg.rs' : 'crates/vm-isa-rv64/src/stage0_vcg.rs', { repo: 'metal', title: 'stage0_vcg.rs' })
-      ),
+      makeBtn(vcgSrcLbl, 'btn btn-xs', () => opts.onOpenSource?.(vcgSrcPath, { repo: 'metal', title: 'stage0_vcg.rs' })),
       makeBtn('OPEN vmp.rs', 'btn btn-xs', () => opts.onOpenSource?.('crates/stage0-lrat-check/src/vmp.rs', { repo: 'metal', title: 'stage0-lrat-check/src/vmp.rs' })),
       wbSvgBtn,
       wbMdBtn
@@ -2287,11 +2412,50 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     // 2B. Live 5-Stage Epistemic Gate Stepper & In-Flight room=engine Stream
     rootEl.append(buildLiveGateStepperCard());
 
+    // 2C. Vertical Proof Ray & 1-Click Full-Stack CPU Verifier
+    if (state.verticalRayMod?.buildVerticalProofRayCard) {
+      rootEl.append(
+        state.verticalRayMod.buildVerticalProofRayCard({
+          activeRayId: state.activeRayId,
+          rayRuns: state.rayRuns,
+          onSelectRay: (id) => {
+            state.activeRayId = id;
+            render();
+          },
+          onRunRay: (ray) => {
+            state.verticalRayMod.executeVerticalProofRay(ray, {
+              lratWasm: state.lratWasm,
+              verifyLratFn: () =>
+                state.lratWasm
+                  ? verifyWithStage0LratWasm(
+                      state.lratWasm,
+                      new Uint8Array(STAGE0_VCG_CANONICAL_CNF_BYTES),
+                      new Uint8Array(STAGE0_VCG_CANONICAL_CNF_BYTES),
+                      new Uint8Array(STAGE0_VCG_CANONICAL_LRAT_BYTES),
+                      6
+                    )
+                  : null,
+              onProgress: (snap) => {
+                state.rayRuns.set(ray.id, snap);
+                render();
+              },
+            });
+          },
+          onVerifySingle: (key) => opts.onVerifyProof?.(key),
+          onCopyReceiptSvg: (spec, btn) => loadReceiptCardMod().then((m) => m.copyReceiptSvg(spec, btn)).catch(() => {}),
+          onCopyReceiptMd: (spec, btn) => loadReceiptCardMod().then((m) => m.copyReceiptMarkdown(spec, btn)).catch(() => {}),
+        })
+      );
+    }
+
     // 3. Verified Metal Progress & Zero-OS Crate Stack
     rootEl.append(buildVerifiedMetalProgressCard());
 
     // 4. Interactive Pure-CIC_0 Proved Function Workbench (PhysProofSoC.Lrat0)
     rootEl.append(buildProvedFunctionWorkbenchCard());
+
+    // 4B. Live Phase-2 Q4.11 .pcbm Interactive Physics & Disturbance Simulator (persistent host)
+    rootEl.append(phase2SimHost);
 
     // 5. Tri-Ultra + PT Protopia Fleet Arbiter & 6-Track Matrix
     rootEl.append(buildTriUltraFleetMatrixCard());
@@ -2610,6 +2774,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
   }
 
   loadStage0LratWasm();
+  initLazySubmodules();
   connectEngineLiveWs();
   await fetchLiveData();
   return {
@@ -2620,6 +2785,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       wsClosedByDestroy = true;
       if (wsRetryTimer) clearTimeout(wsRetryTimer);
       if (engineWs) { try { engineWs.close(); } catch {} engineWs = null; }
+      if (phase2SimCtrl?.destroy) phase2SimCtrl.destroy();
     },
   };
 }

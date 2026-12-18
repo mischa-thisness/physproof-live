@@ -3,9 +3,9 @@
 
 Generates deterministic, zero-PII, CNL-20261208-2E61 compliant split PPLE v1
 fixtures matching `docs/PPLE_V1_SPEC.md` and `crates/physproof-edge/src/lib.rs`:
-  - `fixtures/engine.bin`         (kind=0, 15 episodes across Epochs 1 & 2, 10 MAP-Elites cells)
+  - `fixtures/engine.bin`         (kind=0, 21 episodes across Epochs 1 & 2, 12 MAP-Elites cells)
   - `fixtures/engine-nodes-1.bin` (kind=1, epoch_id=1, 10 Wave-2 search-tree DAG nodes)
-  - `fixtures/engine-nodes-2.bin` (kind=1, epoch_id=2, 13 Epoch-2 campaign DAG nodes)
+  - `fixtures/engine-nodes-2.bin` (kind=1, epoch_id=2, 22 Epoch-2 Phase-1 & Phase-2 DAG nodes)
 
 Epistemic Trust-Tier Discipline (CNL-20261208-2E61):
   - Class A (pure-kernel / Lean 4 + nanoda_lib 0.4.33): `flags = 0x07 | (layer << 4)`
@@ -227,7 +227,7 @@ def encode_pple_v1_shard(
 
 
 def build_episodes() -> list[PpleEpisode]:
-    """Return 15 real discovery episodes across Epoch 1 (Wave-2) & Epoch 2 (Verified Metal / Forge / E4)."""
+    """Return 21 real discovery episodes across Epoch 1 (Wave-2) & Epoch 2 (Phase-1 & Phase-2)."""
     # Preserved 6 Wave-2 episodes from Epoch 1 (identical hashes & timestamps)
     epoch1 = [
         PpleEpisode(
@@ -399,12 +399,79 @@ def build_episodes() -> list[PpleEpisode]:
                 "physproof-forge:99ec6c0e564782939c87d5a093b0a1e69f2b3485:wave2_blackjax_ipm_boed_fp64"
             ),
         ),
+        # 6 Phase-2 Epoch-2 Discovery Episodes (Quadrotor6D / Symplectic4D / Lindblad2Q4D / TV #109 / x86-64 VMX / smelli+CLASS)
+        PpleEpisode(
+            episode_id=16,
+            timestamp_ms=1797618000000,
+            epoch_id=2,
+            target="PhysProof.NeuralControl.Quadrotor6DCert",
+            flags=make_flags(FLAG_CLASS_A, 5),
+            cu_consumed=0.89,
+            commit_or_pin_sha256=bytes.fromhex(
+                "409c471555fed777ef58b280d55be7561edfeef6ccb8e7a2a45fa4a2270f6b57"
+            ),
+        ),
+        PpleEpisode(
+            episode_id=17,
+            timestamp_ms=1797618600000,
+            epoch_id=2,
+            target="PhysProof.NeuralControl.Symplectic4DCert",
+            flags=make_flags(FLAG_CLASS_A, 5),
+            cu_consumed=0.10,
+            commit_or_pin_sha256=bytes.fromhex(
+                "fba7967aea50a64c0a0e3d0dbcfed44b96c0566a7ee0511900dcb2137e1f62bf"
+            ),
+        ),
+        PpleEpisode(
+            episode_id=18,
+            timestamp_ms=1797619200000,
+            epoch_id=2,
+            target="PhysProof.NeuralControl.Lindblad2Q4DCert",
+            flags=make_flags(FLAG_CLASS_A, 5),
+            cu_consumed=0.14,
+            commit_or_pin_sha256=bytes.fromhex(
+                "3607b98fbb0ce5b983edd880bc608754d81673cdbc8951c1e9f96bdfe8069568"
+            ),
+        ),
+        PpleEpisode(
+            episode_id=19,
+            timestamp_ms=1797619800000,
+            epoch_id=2,
+            target="PhysProofOS.Stage0LratValidation",
+            flags=make_flags(FLAG_CLASS_A, 1),
+            cu_consumed=0.0,
+            commit_or_pin_sha256=pin_sha256(
+                "physproof-system:e687e89e43660ac355836434780189e4704f03b9:PhysProofOS.Stage0LratValidation:proof109"
+            ),
+        ),
+        PpleEpisode(
+            episode_id=20,
+            timestamp_ms=1797620400000,
+            epoch_id=2,
+            target="VerifiedMetal.Stage0.X86_64VmxVcg",
+            flags=make_flags(FLAG_CLASS_A, 0),
+            cu_consumed=0.35,
+            commit_or_pin_sha256=pin_sha256(
+                "verified-metal:3300a1f33ef444bb89570bda97fcc217f5223a02:x86_64_vmx_vcg:100k_qfabv_1m_cdcl_lrat"
+            ),
+        ),
+        PpleEpisode(
+            episode_id=21,
+            timestamp_ms=1797621000000,
+            epoch_id=2,
+            target="PhysProofForge.Wave2.Smelli568Class345:class_c_empirical_unverified_by_kernel",
+            flags=make_flags(FLAG_CLASS_C, 6),
+            cu_consumed=0.065,
+            commit_or_pin_sha256=pin_sha256(
+                "physproof-forge:7154c64e17f3f82573a8fef2cfc75378fc28a2e4:wave2_smelli568_class345_fp64"
+            ),
+        ),
     ]
     return epoch1 + epoch2
 
 
 def build_cells() -> list[PpleCell]:
-    """Return 10 MAP-Elites archive cells (6 Epoch-1 + 4 Epoch-2 elites)."""
+    """Return 12 MAP-Elites archive cells (6 Epoch-1 + 6 Epoch-2 Phase-1 & Phase-2 elites)."""
     return [
         # Preserved 6 Wave-2 archive cells (Epoch 1)
         PpleCell(0, 0, -0.1132, 0.500, "wave2-mvw2-pilot", 0x0040, 1797215995000),
@@ -413,11 +480,14 @@ def build_cells() -> list[PpleCell]:
         PpleCell(3, 3, 0.4416, 0.800, "uv-scalar_lq_s3", 0x0040, 1797215997600),
         PpleCell(4, 4, 0.4168, 0.900, "uv-vector_lq_u1", 0x0040, 1797215998400),
         PpleCell(5, 5, 2.8016, 1.000, "wave2-uvzprimeleptoquark", 0x0040, 1797216000000),
-        # 4 Epoch-2 cross-layer elites (L0 Silicon/Metal, L5 Control, L6 E4/BOED)
+        # 4 Epoch-2 Phase-1 cross-layer elites (L0 Silicon/Metal, L5 Control, L6 E4/BOED)
         PpleCell(6, 6, 1.0000, 0.980, "l0-cic0-lrat0-proof103", 0x0001, 1797530400000),
         PpleCell(7, 8, 1.0000, 0.950, "l0-dual-isa-stage0-vcg", 0x0001, 1797531600000),
         PpleCell(8, 11, 0.9688, 0.920, "l5-cartpole4d-aff4-pcbm242", 0x0021, 1797533400000),
         PpleCell(9, 14, 2.5772, 0.940, "l6-wave2-fp64-ipm-boed", 0x0040, 1797535200000),
+        # 2 Epoch-2 Phase-2 cross-layer elites (L5+L0 6D/Symp/2Q Neural Control, L0+L1 3-ISA VMX + TV #109)
+        PpleCell(10, 15, 0.9688, 0.990, "l5-phase2-6d-symp-2q-pcbm", 0x0021, 1797618600000),
+        PpleCell(11, 19, 1.0000, 0.995, "l0-l1-3isa-vmx-tv109", 0x0003, 1797620400000),
     ]
 
 
@@ -478,7 +548,7 @@ def build_epoch1_nodes() -> list[PpleNode]:
 
 
 def build_epoch2_nodes() -> list[PpleNode]:
-    """Build 13 Epoch-2 DAG search-tree nodes covering Verified Metal, Pure-CIC_0, E4, CartPole 4D & Wave-2."""
+    """Build 22 Epoch-2 DAG search-tree nodes covering Phase-1 & Phase-2 Verified Metal, Pure-CIC_0, NeuralControl, TV #109 & Wave-2."""
     specs = [
         (7, 0, 0xFFFFFFFF, 0x0001, 1.0000, 12, "root: epoch2-verified-metal-and-forge-campaign sha=5d88aa3e"),
         (7, 1, 0, 0x0003, 1.0000, 70, "cert:PhysProofSoC.Lrat0 proof=#103 decls=289 axioms=0 quot=0 wasm=69.8ms"),
@@ -493,6 +563,16 @@ def build_epoch2_nodes() -> list[PpleNode]:
         (14, 10, 0, 0x0001, 1.0000, 18400, "class_c:trace2fsm lstar_wmethod walks=30000 steps=523441 mismatches=0 iommu_lrat=3/3"),
         (15, 11, 0, 0x0001, 2.5772, 50757, "class_c:wave2_fp64 blackjax_nuts=12k rho_c9_charm=-0.60 ipm_boed_top=BelleII_Q5"),
         (15, 12, 11, 0x0005, -3.0000, 12, "neg:cov_guards_3/3_killed asym_transpose+non_psd+desi_row_swap"),
+        # Phase-2 Epoch-2 DAG nodes (episodes 16..21)
+        (16, 13, 0, 0x0003, 0.9688, 231016, "cert:Quadrotor6DCert 6->12->2 leaves=16726 rho=31/32 rv64=295i/1318B a64=328i/1450B axioms=0"),
+        (16, 14, 13, 0x0005, -19116.0, 12, "neg:quadrotor6d_1lsb_and_u0_killed bias_tree=2/2 w2_tree=11/24 passive_dv=+19116"),
+        (17, 15, 0, 0x0003, 0.9688, 5355, "cert:Symplectic4DCert 4->8->1 leaves=763 rho=31/32 h=3/16 rv64=201i/942B a64=232i/1066B axioms=0"),
+        (18, 16, 0, 0x0003, 0.9375, 12225, "cert:Lindblad2Q4DCert 4->8->2 leaves=1670 rho=15/16 rv64=235i/1078B a64=262i/1186B axioms=0"),
+        (19, 17, 1, 0x0003, 1.0000, 368, "cert:PhysProofOS.Stage0LratValidation proof=#109 rv64_tv=35insns_0branch axioms=0 wasm=368.4ms"),
+        (20, 18, 1, 0x0003, 1.0000, 454, "isa:x86_64_vmx ept_wx+vtd_slpt pcbm=454B mutants=8/8 smt_100k_z3+1M_3isa_cdcl_lrat=ok"),
+        (20, 19, 18, 0x0005, -8.0000, 9, "neg:x86_64_vmx_8/8_and_bbc_4/4_mutants_killed bbc_walks=100k steps=1.74M"),
+        (21, 20, 11, 0x0001, 2.8900, 823600, "class_c:smelli_568obs_fp64+class_v3.4.5.0 dNeff<=0.2973 u1_lmu_ltau=HOLD(2.89s_profiled)"),
+        (21, 21, 20, 0x0005, -4.0000, 18, "neg:smelli_cov_mutants_4/4_killed asym_corr+zero_charm+fp32_drift+non_conv_rhat"),
     ]
     out: list[PpleNode] = []
     for ep_id, nid, pid, flags, score, ms, summary in specs:

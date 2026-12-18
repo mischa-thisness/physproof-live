@@ -13,6 +13,7 @@ import {
   STAGE0_VCG_CANONICAL_CNF_BYTES,
   STAGE0_VCG_CANONICAL_LRAT_BYTES,
   AARCH64_STAGE0_VCG_OBLIGATIONS,
+  X86_64_STAGE0_VCG_OBLIGATIONS,
   STAGE0_LRAT_PRESETS,
   encodePackedCnfWire,
   decodePackedCnfWire,
@@ -21,6 +22,12 @@ import {
   verifyStage0VcgLrat0,
   verifyWithStage0LratWasm,
 } from '../public/engine_ui.js';
+import { VERTICAL_PROOF_RAYS } from '../public/vertical_ray.js';
+import {
+  evalQ411Controller,
+  evalLyapunovV,
+  stepPhase2Dynamics,
+} from '../public/phase2_sim.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
@@ -70,6 +77,40 @@ test('engine_ui.js wire codecs match canonical Stage-0 19B CNF and 11B LRAT byte
   const v = verifyStage0VcgLrat0(STAGE0_VCG_CNF, decCnf.clauses, decLrat.steps);
   assert.equal(v.ok, true);
   assert.equal(AARCH64_STAGE0_VCG_OBLIGATIONS.length, 6);
+  assert.equal(X86_64_STAGE0_VCG_OBLIGATIONS.length, 6);
+});
+
+test('vertical_ray.js proof keys exist in public/data/proofs.json and phase2_sim.js contracts Lyapunov V(x)', () => {
+  const proofsDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/proofs.json'), 'utf8'));
+  const proofKeys = new Set((proofsDoc.proofs || []).map((p) => p.key));
+  assert.equal(VERTICAL_PROOF_RAYS.length, 4);
+  for (const ray of VERTICAL_PROOF_RAYS) {
+    for (const lyr of ray.layers) {
+      if (lyr.kind === 'nanoda') {
+        assert.ok(proofKeys.has(lyr.proofKey), `Vertical ray ${ray.id} references unknown proofKey ${lyr.proofKey}`);
+      }
+    }
+  }
+
+  const p2Doc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/phase2-controllers.json'), 'utf8'));
+  assert.equal(p2Doc.schema, 'pp-phase2-ctrl-v1');
+  for (const id of ['quadrotor6d', 'symplectic4d', 'lindblad2q4d']) {
+    const sys = p2Doc.systems[id];
+    let s = sys.sample_initial_state.slice();
+    const v0 = evalLyapunovV(sys, s);
+    for (let k = 0; k < 25; k++) {
+      const u = evalQ411Controller(sys, s, 'verified');
+      const sNext = stepPhase2Dynamics(sys, s, u);
+      const vNext = evalLyapunovV(sys, sNext);
+      const vCur = evalLyapunovV(sys, s);
+      if (vCur > sys.c_trap) {
+        assert.ok(vNext < sys.rho * vCur + 1e-6, `${id} failed Lyapunov contraction at step ${k}`);
+      }
+      s = sNext;
+    }
+    const vEnd = evalLyapunovV(sys, s);
+    assert.ok(vEnd < v0 * 0.25, `${id} expected strong Lyapunov decay (${v0} -> ${vEnd})`);
+  }
 });
 
 test('metal-status.json schema, Worker route, and lazy size budgets hold', () => {

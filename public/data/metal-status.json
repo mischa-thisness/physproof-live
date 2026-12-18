@@ -1,13 +1,13 @@
 {
   "schema": "vm-status-v1",
-  "generated_utc": "2026-12-17T23:05:00Z",
-  "commit_sha": "3300a1f33ef444bb89570bda97fcc217f5223a02",
-  "commit_sha_short": "3300a1f",
+  "generated_utc": "2026-12-18T03:42:38Z",
+  "commit_sha": "d53e256a676a4344214c4807836ef7eaa5f8aecf",
+  "commit_sha_short": "d53e256",
   "commit": {
-    "short": "3300a1f",
-    "full": "3300a1f33ef444bb89570bda97fcc217f5223a02"
+    "short": "d53e256",
+    "full": "d53e256a676a4344214c4807836ef7eaa5f8aecf"
   },
-  "crate_count": 14,
+  "crate_count": 15,
   "external_deps": 0,
   "isas": [
     {
@@ -56,22 +56,23 @@
     },
     {
       "id": "x86_64",
-      "name": "x86_64 VMX",
-      "privilege_transition": "VMX Root -> Non-Root",
-      "stage0_crate": "vm-isa-x86_64",
+      "name": "x86-64 PVH Ring-0",
+      "privilege_transition": "PVH 32->64 Ring-0 -> VMX/EPT+VT-d",
+      "stage0_crate": "vm-stage0-x86_64",
       "isa_crate": "vm-isa-x86_64",
       "target": "x86_64-unknown-none",
-      "rom_bytes": 454,
+      "rom_bytes": 23340,
       "pcbm_bytes": 454,
       "text_bytes": 316,
       "proof_bytes": 66,
-      "isolation": "4KB EPT W^X + Locked VT-d SLPT DMA + CMOV/LFENCE/MFENCE CT",
+      "isolation": "4KB EPT W^X + Locked VT-d SLPT + LFENCE/MFENCE Constant-Time",
       "qemu_machine": "q35",
       "qemu_boot_tokens": [
-        "STAGE0_X86_VCG_OK",
-        "STAGE0_X86_LRAT_OK",
-        "VM_X86_PCBM_OK",
-        "PCBM_X86_HALT_OK"
+        "STAGE0_X86_64_VCG_OK",
+        "STAGE0_X86_64_LRAT_OK",
+        "STAGE0_X86_64_VERIFIED_BOOT",
+        "VM_X86_64_PCBM_OK",
+        "PCBM_X86_64_HALT_OK"
       ],
       "status": "pass"
     }
@@ -79,12 +80,12 @@
   "subsystems": [
     {
       "id": "lrat0-lean",
-      "name": "PhysProofSoC.Lrat0 (#103) + Stage0LratValidation (#109)",
-      "layer": "Formal Kernel Spine + RV64GC TV",
+      "name": "PhysProofSoC.Lrat0 (#103)",
+      "layer": "Formal Kernel Spine",
       "in_tcb": true,
       "status": "pass",
-      "proof_surface": "Pure CIC_0 Lean 4 + rustc 1.100.1 RV64GC 35-insn 0-branch TV + nanoda_lib Wasm",
-      "metric": "0 axioms · #103 (69.8 ms) + #109 (368.4 ms)"
+      "proof_surface": "Pure CIC_0 Lean 4 + nanoda_lib Wasm (0 axioms, 4/4 mutants killed)",
+      "metric": "0 axioms · 4/4 mutants killed"
     },
     {
       "id": "stage0-lrat-check",
@@ -93,7 +94,7 @@
       "in_tcb": true,
       "status": "pass",
       "proof_surface": "#![no_std] #![forbid(unsafe_code)] O(|P|) VMP1 VCG-bound binary LRAT",
-      "metric": "0 heap · ExpectedCnfMismatch closed across 3 ISAs"
+      "metric": "0 heap · ExpectedCnfMismatch closed"
     },
     {
       "id": "rv64-stage0",
@@ -115,12 +116,12 @@
     },
     {
       "id": "x86_64-stage0",
-      "name": "vm-isa-x86_64 (VMX EPT + VT-d)",
-      "layer": "x86_64 Bare-Metal Verifier & VCG",
+      "name": "vm-isa-x86_64 + vm-stage0-x86_64",
+      "layer": "x86-64 PVH Bare-Metal Monitor",
       "in_tcb": true,
       "status": "pass",
-      "proof_surface": "#![no_std] Intel SDM subset + EPT W^X + VT-d SLPT + CMOV/LFENCE/MFENCE + VMP1 VCG",
-      "metric": "454 B .pcbm · 8/8 mutants killed · x86_64-unknown-none PASS"
+      "proof_surface": "In-TCB x86-64 VCG -> CNF + 4KB EPT/VT-d/LFENCE CT + QEMU q35 PVH",
+      "metric": "23340 B ROM · 454 B .pcbm"
     },
     {
       "id": "metal-smt",
@@ -128,17 +129,17 @@
       "layer": "QF_ABV + LRAT Solver",
       "in_tcb": false,
       "status": "pass",
-      "proof_surface": "2WL CDCL + Wallace BV + CEGAR Arrays vs Z3 5.5.0 (U3 100k + 1M 3-ISA)",
-      "metric": "100,000/100,000 Z3 · 53,144 LRAT (6.55M steps) + 1M 3-ISA CDCL"
+      "proof_surface": "2WL CDCL + Wallace BV + CEGAR Arrays vs Z3 5.5.0 (U3 10k fuzz)",
+      "metric": "10,000/10,000 Z3 · 3,754 LRAT (61.1M steps)"
     },
     {
       "id": "trace2fsm",
-      "name": "vm-trace-learn (Interleaved BBC Active L*) + vmt-format",
-      "layer": "Trace2FSM BBC Active L* Learner",
+      "name": "vm-trace-learn + vmt-format",
+      "layer": "Trace2FSM Active L* Learner",
       "in_tcb": false,
       "status": "pass",
-      "proof_surface": "Interleaved Black-Box Checking (arXiv:2512.07434) metal-smt BMC + Active L* HCD1",
-      "metric": "100,000 walks · 1.74M steps · 4 twins · 4/4 device mutants killed"
+      "proof_surface": "Active Angluin L* + Rivest-Schapire + Chow W-Method (.vmt/.hcd)",
+      "metric": "30,000 walks · 523,441 steps · 0 mismatches"
     },
     {
       "id": "wasm-cores",
@@ -151,21 +152,18 @@
     }
   ],
   "metrics": {
-    "crates": 14,
+    "crates": 15,
     "wasm_cores": 3,
     "rv64_pcbm_bytes": 270,
     "aarch64_pcbm_bytes": 278,
     "x86_64_pcbm_bytes": 454,
-    "x86_64_mutants_killed": 8,
-    "smt_fuzz_total": 100000,
+    "smt_fuzz_total": 10000,
     "smt_fuzz_disagreements": 0,
-    "smt_lrat_verified": 53144,
-    "smt_lrat_steps": 6553590,
-    "structural_3isa_checks": 1000000,
-    "trace2fsm_walks": 100000,
-    "trace2fsm_steps": 1743878,
+    "smt_lrat_verified": 3754,
+    "smt_lrat_steps": 61100000,
+    "trace2fsm_walks": 30000,
+    "trace2fsm_steps": 523441,
     "trace2fsm_mismatches": 0,
-    "bbc_mutants_killed": 4,
     "lrat0_mutants_killed": 4,
     "lrat0_axioms": 0
   },
