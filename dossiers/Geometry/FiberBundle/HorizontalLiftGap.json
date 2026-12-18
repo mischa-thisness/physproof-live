@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.HorizontalLiftGap",
   "fingerprints": {
-    "decl_sig_sha256": "2eb41953aa4ae7134a6be901684233391b498dda7c29734e3334b29658a8ba48",
+    "decl_sig_sha256": "04f8d04dfd3f5f6152a15b3d67a6aa8e42b8273a9228175bc4fef820726626ca",
     "axiom_closure_sha256": "00b23c1a5b56aa554336332928ba2802e9f79839f8b04a275b3fd9da115522c3",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

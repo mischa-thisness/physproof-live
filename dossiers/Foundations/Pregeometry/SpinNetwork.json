@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.SpinNetwork",
   "fingerprints": {
-    "decl_sig_sha256": "6e72adecf432b57af90afcb2cea5ef52fd71c85bcfa02eaf9961408bcfaae020",
+    "decl_sig_sha256": "07e0879230875fdce287b79c93494dfae6ebfb9d2b5738c4afe238e97a7ad144",
     "axiom_closure_sha256": "487667bc9044939883afbce21099ec238296b9339498eff3c072ed12bc455abb",
     "empirical_links_sha256": "2c14a59ece84069045330f86f985fedeb0f1fd371826a17e7ee8fdf7ae13a06d"
   },

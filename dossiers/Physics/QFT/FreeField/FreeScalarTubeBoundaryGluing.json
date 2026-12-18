@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarTubeBoundaryGluing",
   "fingerprints": {
-    "decl_sig_sha256": "b13d84f1ebcfdc82ba83f44fb1ddfa6aa6a4361365669e30458d3f954912ab3e",
+    "decl_sig_sha256": "a7ca6ec1c8ef703b82dac44ea4862dc057dce0f97b3aea63ad553052d8e733fd",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

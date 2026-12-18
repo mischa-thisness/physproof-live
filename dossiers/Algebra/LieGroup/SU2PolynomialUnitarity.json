@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialUnitarity",
   "fingerprints": {
-    "decl_sig_sha256": "148353620e92c908bba28fbb9c673c4bd87492c28a643ba72b0d7ff50ff7a1e3",
+    "decl_sig_sha256": "4e4de9947544baf27d6dd5af114826250a10e9d180d9204122e4a7cb1888a53e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

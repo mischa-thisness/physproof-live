@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.E8SimpleBaseCertificate",
   "fingerprints": {
-    "decl_sig_sha256": "06de7153a516bcdab41169a9ec7c20cd64d9e9ce844957500f8b3a30b23b9b38",
+    "decl_sig_sha256": "2d0fe164e2205fd51a1b65f00e83601542f487a419dd2171e4d4a4114e59f1c4",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

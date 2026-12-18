@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.Measure.Minlos",
   "fingerprints": {
-    "decl_sig_sha256": "6082b4b7d768341978d0dfb6a4fc374577ddd93a40e3c5ebd601cf5b303c4bf5",
+    "decl_sig_sha256": "4308e23d37bad0dc91f01f14914312c6f6915628e5343216d916d88a3c0b36e3",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

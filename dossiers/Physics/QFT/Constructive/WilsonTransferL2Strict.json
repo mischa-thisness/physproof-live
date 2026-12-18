@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonTransferL2Strict",
   "fingerprints": {
-    "decl_sig_sha256": "b136adcfd046a78aeafccdc17cbe2eb57d9e07d242ec6965209d307fa28cd437",
+    "decl_sig_sha256": "32aa8f2d9014a0d1300a7b35f63aa44b3f4dda2b47e3e6dc283d8704f99754f8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

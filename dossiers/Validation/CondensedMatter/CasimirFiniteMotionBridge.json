@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.CondensedMatter.CasimirFiniteMotionBridge",
   "fingerprints": {
-    "decl_sig_sha256": "8691b2e926fd3362e9d79e4f4e1314a3b9b0c4ce2d965a071391f5618ca4e60b",
+    "decl_sig_sha256": "41ac41274d9c11c14df18330c69b69f242f32d3e6dcaaebe97886f41156ffaa5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

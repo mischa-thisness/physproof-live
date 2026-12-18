@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.RawData.LvkKerrAreaCert",
   "fingerprints": {
-    "decl_sig_sha256": "e5776ea05d7cf738b0a3e2e2627942373d1690ebbcae7a5d06ef8f1d9198dfc1",
+    "decl_sig_sha256": "102241c3207cb79efbaef9684e10df19ad5392ec40ae7d595ed949ca2128c672",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

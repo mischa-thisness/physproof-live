@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Computable.HydrogenSpectrum",
   "fingerprints": {
-    "decl_sig_sha256": "1cc815239defc26e6261ada38cd5f8e3eef028b0604bbd0546ce25c1607c12a3",
+    "decl_sig_sha256": "45dfea0a768d9c457c0979586fea74efc5703f44eafa900c3a25f4f5f78703f8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "38135ff7cf2cc80264072212079783f8d2455eb2efd1a0ee18f226f4a5278a92"
   },

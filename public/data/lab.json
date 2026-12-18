@@ -5,7 +5,12 @@
   "experiment_id": "hensen2015_e4",
   "title": "Hensen 2015 Loophole-Free Bell Test (Delft NV Centers)",
   "subtitle": "Track 3 v1 · E3 -> E4 Raw-Data Experimental Verification",
-  "pp_tags": ["PP-0035", "PP-0150", "PP-0151", "PP-0152"],
+  "pp_tags": [
+    "PP-0035",
+    "PP-0150",
+    "PP-0151",
+    "PP-0152"
+  ],
   "causal_status": "RetrospectiveCanonical",
   "causal_status_enum": [
     "RetrospectiveCanonical",
@@ -31,10 +36,50 @@
   "published_fig4a": {
     "source": "arXiv:1508.05949 Fig. 4a (8 published aggregate counts only)",
     "settings": [
-      { "a": 0, "b": 0, "label": "(0,0)", "same": 46, "diff": 7, "wins": 46, "losses": 7, "total": 53, "E": 0.735849 },
-      { "a": 0, "b": 1, "label": "(0,1)", "same": 63, "diff": 16, "wins": 63, "losses": 16, "total": 79, "E": 0.594937 },
-      { "a": 1, "b": 0, "label": "(1,0)", "same": 46, "diff": 16, "wins": 46, "losses": 16, "total": 62, "E": 0.483871 },
-      { "a": 1, "b": 1, "label": "(1,1)", "same": 10, "diff": 41, "wins": 41, "losses": 10, "total": 51, "E": -0.607843 }
+      {
+        "a": 0,
+        "b": 0,
+        "label": "(0,0)",
+        "same": 46,
+        "diff": 7,
+        "wins": 46,
+        "losses": 7,
+        "total": 53,
+        "E": 0.735849
+      },
+      {
+        "a": 0,
+        "b": 1,
+        "label": "(0,1)",
+        "same": 63,
+        "diff": 16,
+        "wins": 63,
+        "losses": 16,
+        "total": 79,
+        "E": 0.594937
+      },
+      {
+        "a": 1,
+        "b": 0,
+        "label": "(1,0)",
+        "same": 46,
+        "diff": 16,
+        "wins": 46,
+        "losses": 16,
+        "total": 62,
+        "E": 0.483871
+      },
+      {
+        "a": 1,
+        "b": 1,
+        "label": "(1,1)",
+        "same": 10,
+        "diff": 41,
+        "wins": 41,
+        "losses": 10,
+        "total": 51,
+        "E": -0.607843
+      }
     ],
     "n_trials": 245,
     "k_wins": 196,
@@ -105,8 +150,8 @@
     "theory_module": "PhysProof.Physics.Quantum.BellTheorem",
     "decl": "PhysProof.Validation.RawData.MicroKernel.hensen2015_e4_certificate",
     "decls_checked": 768,
-    "gz_bytes": 383917,
-    "raw_bytes": 2409256,
+    "gz_bytes": 383905,
+    "raw_bytes": 2409381,
     "expected_axioms": [],
     "zero_axioms": true,
     "standard_axioms_only": true,

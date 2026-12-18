@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastQuantumApproximation",
   "fingerprints": {
-    "decl_sig_sha256": "524ab7244ecefb71f5384acbe21c292173eabe1700c35b867e44077c9a25ae22",
+    "decl_sig_sha256": "385cf407800496ff586e881b386c3681eb8e2ba868c6e5d0cc30d1a397fa8c12",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

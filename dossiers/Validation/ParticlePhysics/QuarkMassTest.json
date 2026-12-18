@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.QuarkMassTest",
   "fingerprints": {
-    "decl_sig_sha256": "b999e701c16265a5e57fb8990b9fcd4d611f60f8f861ee04ac0e83fdb1cc3fa5",
+    "decl_sig_sha256": "c047ee388466e2b7a559e05a5db43aa872f7d6f4425d8a92b443aa40b570fc71",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "68af9510a25513c63d6d531357ed344495bad4abe5aeac803ce574c5b5b01c1d"
   },

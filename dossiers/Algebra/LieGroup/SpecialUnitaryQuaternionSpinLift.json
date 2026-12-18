@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.SpecialUnitaryQuaternionSpinLift",
   "fingerprints": {
-    "decl_sig_sha256": "ff0e48bd60b5d46ea6933e7ef5819f7019d38925339bdc3315ab139841c4cb8d",
+    "decl_sig_sha256": "7fec24f05ba5f4046ac2f6e9fd2077b355639b5b9f0bf4ba537e1f27a5c69100",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

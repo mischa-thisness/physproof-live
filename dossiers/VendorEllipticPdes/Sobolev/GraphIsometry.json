@@ -1,7 +1,7 @@
 {
   "module": "EllipticPdes.Sobolev.GraphIsometry",
   "fingerprints": {
-    "decl_sig_sha256": "51a0544a8c0d7e3c9e8fb705e307e12fdde630ae55dbbe5c043e06a86cea2701",
+    "decl_sig_sha256": "fce611756de7ec237b5d9858d6992552f18645321aa3c428ac2bad57495adecc",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

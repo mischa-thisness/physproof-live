@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.GUT.ElitzurInequality",
   "fingerprints": {
-    "decl_sig_sha256": "d873d041881579227e206b25b6ad8081bb61becead5d4e2412792222e5fc20bb",
+    "decl_sig_sha256": "50fbc05e48d757f6f671ded653ec6b314e48fbc86468e6991a81193b7b9c7b57",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

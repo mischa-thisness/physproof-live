@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.NeutronLifetimeMasterFormula",
   "fingerprints": {
-    "decl_sig_sha256": "b9794ec862bf9e4007fc3dbe724e537a99d272430673869c6e91a0c75b1dfcae",
+    "decl_sig_sha256": "751bb4d5f087a1f34302ee1c6064080605ffc5ecf4b16d25c989e402bd202395",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "558aae8ffd96045dc81fe5c98167ac8627fd25be6009ad37e5c6d1a591a9dc6e"
   },

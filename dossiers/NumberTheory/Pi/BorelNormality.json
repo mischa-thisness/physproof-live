@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.NumberTheory.Pi.BorelNormality",
   "fingerprints": {
-    "decl_sig_sha256": "15abc77a0f0670426df9d938496e5d4e54b804bb8c4e836948dba82d76b4437f",
+    "decl_sig_sha256": "b15c5d56e121f021e460ae84101bd6f43127e93d44977454d43787c2f88864e3",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },

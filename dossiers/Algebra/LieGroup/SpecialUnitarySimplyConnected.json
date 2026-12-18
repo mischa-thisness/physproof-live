@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.SpecialUnitarySimplyConnected",
   "fingerprints": {
-    "decl_sig_sha256": "c7639cdab32c8b7879924b1f1eb276a9021335eb87151964c1036b9f72abb695",
+    "decl_sig_sha256": "ba7d40604832091b236df8c8c5c16931066d794650eebd504f20bf100c05692f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

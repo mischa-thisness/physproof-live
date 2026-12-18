@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.QuantumInfo.AntibunchingSourceTest",
   "fingerprints": {
-    "decl_sig_sha256": "7d22769361e0e803a7bc51402bda6760236a0d9c26fed00f9c6031a5d1ed3456",
+    "decl_sig_sha256": "c27b5dbe717b0e9358ab9cccd8ae13f45f8590a86eb65c5086c078434b30023f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "2d3df42bf155ddd13218c4debd1a7a81862d0e2554cbac82102d0ce8ca7d8a9e"
   },

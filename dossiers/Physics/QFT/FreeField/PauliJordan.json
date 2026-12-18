@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.PauliJordan",
   "fingerprints": {
-    "decl_sig_sha256": "456cce156f5da81e378f6025b1a0df57c3c831780f798c8c74803ee5a63f53c8",
+    "decl_sig_sha256": "1b0c64c7bcc3c0853e99ab2ad47bf3d26772c53aaa859d5c8024056f8c921de1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

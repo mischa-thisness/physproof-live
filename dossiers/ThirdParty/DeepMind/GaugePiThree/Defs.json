@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.GaugePiThree.Defs",
   "fingerprints": {
-    "decl_sig_sha256": "ee22b8e4ba182390f6f864c98fb1756bd2f30b54c44ff83458c7c229112d0810",
+    "decl_sig_sha256": "42ad1ecfb79a36da2a4a7f77ccf00ce47dfb78996591550da53d5a2ac1a06361",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.NumberTheory.Analytic.FareyArcs.ReciprocalSum",
   "fingerprints": {
-    "decl_sig_sha256": "2a2de57de6fb958cca47ade3c66ea3e9e2fb56e75ded346bca1e8311087f58ba",
+    "decl_sig_sha256": "777a96fcabad6722d73ce552f00e95331f5b288edb3a066ecd89d3b815b91fa7",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

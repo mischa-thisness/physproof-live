@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ConstructorTheory.MassGapAsImpossibility",
   "fingerprints": {
-    "decl_sig_sha256": "80768ef1d90501fc70c9f43b4f87b1f859f98c9e4490ae1ff0e67c5e6eef0aa3",
+    "decl_sig_sha256": "bcbe7345ed3cdb0c64338c2ea85dcc356ec11f28bbe40b9d7a2e7ac299a28479",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

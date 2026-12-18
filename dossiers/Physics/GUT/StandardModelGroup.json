@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.GUT.StandardModelGroup",
   "fingerprints": {
-    "decl_sig_sha256": "e7b6062c5837363595c27b88cc024702d7e6bcc18861c633de333a8e2fe79ae4",
+    "decl_sig_sha256": "005087ad207c30e4fddde7b44e46dad86f71d64e9289c3f9ff3984afa7033d42",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "7546cf7d97bb4e4062557863db317503706e4184b858ea0d818ebdec00ede03b"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.BranchingStateFidelity",
   "fingerprints": {
-    "decl_sig_sha256": "47ef45dbf31b2f3d1003883fefc52e8de9c6e164db98b275f28a37df4a62e938",
+    "decl_sig_sha256": "ab7262fe3446686d1cf3d0fe8c09119b7db2fd66aa9ebb179a5240a903cc69d6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "73802bdcd64e58d2e005777caa8a515c34e1300518dd822ddd917e06a6f9703d"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.HilleYosida",
   "fingerprints": {
-    "decl_sig_sha256": "8aacef77f1517a5adb9b1bb2cde1425489e6be6a406bddc472c48ce55e7203c2",
+    "decl_sig_sha256": "a481434552de3e0a3f9d0d90e34819023889b3751bf1323767e6f6c3ac51e4b8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

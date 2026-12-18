@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerDiamondTransport",
   "fingerprints": {
-    "decl_sig_sha256": "86cb981346c6e8e8a80a564e21c58c8e4d9608ef49d6abbd2e9a2b2b4d120f3d",
+    "decl_sig_sha256": "d1907e0c20b83eeebf192c9bd3e85eb65f8917cb1d167a628b1c8619a22003d5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

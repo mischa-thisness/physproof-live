@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.PoincareFourierAction",
   "fingerprints": {
-    "decl_sig_sha256": "9ceea260afb9588d1cb7d6cb10b2d4e745ec84a30c13f73e1c6215f29a6c29e4",
+    "decl_sig_sha256": "1369bc9ae1522d5f30722915c1b77e4bd8fc404f212acba8c869f4450341026e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

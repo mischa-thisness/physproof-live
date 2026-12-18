@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Util.AxiomCooccurrence",
   "fingerprints": {
-    "decl_sig_sha256": "46c96a745ef512244c5d0f2d9959d77ebe9efe362f12a4393673398f9c7ceb3c",
+    "decl_sig_sha256": "a6e34da6c7049555fcce3cb0bc6825482750b9f3db9234a9ab082757b6335320",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

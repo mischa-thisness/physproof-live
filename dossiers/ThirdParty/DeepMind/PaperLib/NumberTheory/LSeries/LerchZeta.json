@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.NumberTheory.LSeries.LerchZeta",
   "fingerprints": {
-    "decl_sig_sha256": "fec41e7fb1ac20f29cb5d0e2ab534b314f49898af04cc4e235931b17c30a61f6",
+    "decl_sig_sha256": "0c64ccd27554f3a7dc1330fe63869ee59be696a7e766a5b8536dd1c012726d4e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.QuantumGravity.GravitonDispersionTest",
   "fingerprints": {
-    "decl_sig_sha256": "bb1e8ca113e8320bcdae5e13a09e27044aa36270db861b0598f42bf493fed468",
+    "decl_sig_sha256": "a5b01f111b013c80d3fbea4af9767fd69c3ac0f1253f177056d2fceb40625060",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "d92b459feb7162408c5d552cc5ea4275f2eaa99d390b317d03c26e6f7bb1010f"
   },

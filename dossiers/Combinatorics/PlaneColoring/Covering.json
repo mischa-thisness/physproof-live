@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Combinatorics.PlaneColoring.Covering",
   "fingerprints": {
-    "decl_sig_sha256": "2d170bfcdb3cdab076cdb19e46f5f0135f4163d4e7679c21b479edef851f31de",
+    "decl_sig_sha256": "ec37aabace1888e765603eb8461a6f5c1bfcbb9d91bd46a808301ca967ee0a7e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

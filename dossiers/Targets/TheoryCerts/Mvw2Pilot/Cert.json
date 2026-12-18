@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.TheoryCerts.Mvw2Pilot.Cert",
   "fingerprints": {
-    "decl_sig_sha256": "a974cd152762b3c2559d9ca0545f6ed3807f5f750dd6767a198467b472d7b152",
+    "decl_sig_sha256": "88190e96a9be2e9db329d87901e1213897974d9d275eaa4690236fa673d9f099",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

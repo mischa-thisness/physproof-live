@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.NeutronGravityPhase",
   "fingerprints": {
-    "decl_sig_sha256": "d294c8825b5853557af846683cbcfe46728ac2c45d7f2be3393d96ec8db34a36",
+    "decl_sig_sha256": "097352b1a48848286bcd82528be69d7c797b507f7c4214b89d5d375aa15864b1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "057c58cfc0e9b08988da8c9faee13498adc0b4d11bbc939a3ecf0faf9a1d7bcb"
   },

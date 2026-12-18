@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.CategoryTheory.CechSetCohomology",
   "fingerprints": {
-    "decl_sig_sha256": "9da89f99b7a55093cd535778db7098434e762f4630caee388a7fecc01114425e",
+    "decl_sig_sha256": "333f1c618553f1d95761f08b757d8460f13986b8d6d42c603b6b93d0a892fb92",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

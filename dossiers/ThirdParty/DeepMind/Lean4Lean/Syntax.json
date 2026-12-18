@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.Lean4Lean.Syntax",
   "fingerprints": {
-    "decl_sig_sha256": "9ae106521cab7e132bef6c2fb57e457bd78f4143359898662f87a5ad35f191e5",
+    "decl_sig_sha256": "47e873b1d77d13f551b9509fdb3a0d42156d2278cb315dbde01df5d2505acdfa",
     "axiom_closure_sha256": "df8c3ee969e85abbaf2577cde74711dda2f67339f8f6753331869bfefbb252b9",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

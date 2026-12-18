@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.MargolusLevitinFinite",
   "fingerprints": {
-    "decl_sig_sha256": "4658975505911dfaace4dca835205dc2b9bd94b5d9960b8ab85837f2b335bd12",
+    "decl_sig_sha256": "c7124df4c34f39397112b9dd85b130958663ee35d05976978259c53a81ea4735",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "08e5b98b82621bcbc468cc006cc4e7d95f8923bf0d160b5901cb4b281a5c75fb"
   },

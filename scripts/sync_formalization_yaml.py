@@ -291,13 +291,25 @@ DEFAULT_STATIC_METADATA: dict[str, Any] = {
 
 def extract_json_from_lean_log(log_text: str) -> dict[str, Any]:
     """Extract the JSON object emitted by `#formalization_env_json` from Lean/Colab stdout."""
-    # Find the outermost JSON object containing `"leanVersion"` and `"tagDossiers"`
+    # Lean v4.37+ sorts Json.mkObj keys alphabetically (`{"axioms":...,"leanVersion":...}`).
+    for line in log_text.splitlines():
+        s = line.strip()
+        if s.startswith("{") and '"leanVersion"' in s and '"axioms"' in s:
+            try:
+                obj = json.loads(s)
+                if isinstance(obj, dict) and "leanVersion" in obj:
+                    return obj
+            except Exception:
+                pass
+    # Fallback: find the outermost JSON object containing `"leanVersion"` and `"tagDossiers"`
     idx = log_text.find('{\n  "leanVersion"')
     if idx < 0:
         idx = log_text.find('{"leanVersion"')
     if idx < 0:
+        idx = log_text.find('{"axioms":')
+    if idx < 0:
         # Fallback: scan for any `{` followed shortly by `"leanVersion"`
-        m = re.search(r'\{\s*"leanVersion"\s*:', log_text)
+        m = re.search(r'\{\s*"(?:leanVersion|axioms)"\s*:', log_text)
         if not m:
             raise ValueError("Could not locate `#formalization_env_json` JSON object in log")
         idx = m.start()

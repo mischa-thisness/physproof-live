@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarFiniteTubeGeometry",
   "fingerprints": {
-    "decl_sig_sha256": "e6acb08909b44c2d08b8adc0e4b988d6a57168f547993b5fa618277f247262da",
+    "decl_sig_sha256": "a30a4430f0a9216ef8d76596e810d60b5ff240be730e93faa3d0272a54c997e5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

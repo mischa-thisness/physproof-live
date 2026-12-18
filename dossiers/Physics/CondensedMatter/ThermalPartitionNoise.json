@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.CondensedMatter.ThermalPartitionNoise",
   "fingerprints": {
-    "decl_sig_sha256": "1e3b62db27d4aa90fc911877d05c1bb30e31e076a973560626bf9c79f1ce8976",
+    "decl_sig_sha256": "1f1e42b49efeab5d6321e17c573224d89b647dbcedec4f8310b716b236759bea",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "b9aaede88a990337f278089724c603008900c001073eb6e854fa853da7530e78"
   },

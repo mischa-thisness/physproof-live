@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Classical.YangMillsClassical",
   "fingerprints": {
-    "decl_sig_sha256": "dd2c853bf5cd98b99d3d74a3ff1b4b84b22fefaa677a817b1ce549ffaa5cef4a",
+    "decl_sig_sha256": "997cbbe0b9a35fc61964317f40c7cf655e307297b88515ad6b5e5be463b332fe",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

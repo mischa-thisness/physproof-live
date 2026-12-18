@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanBody",
   "fingerprints": {
-    "decl_sig_sha256": "effa36a3471d16b291bcc1424bbc312f94f2f54e80fd3c7a0f2048a89b4f0c0f",
+    "decl_sig_sha256": "44e1dfd535afcbb5fc2cc137cfbc0239114be60ca5cdae3a0891fa3e55c57cad",
     "axiom_closure_sha256": "ac4118bc32a745b5dd2ffdcfb780f94602584d4236efde88f26dff90eb9772a9",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

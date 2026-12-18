@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Metatheory.SchmidhuberCompiled",
   "fingerprints": {
-    "decl_sig_sha256": "94c85533964c422042a98fa177aed1bf4b4feaad9b9386b7272164d42aab48e2",
+    "decl_sig_sha256": "10fc54c5f4764153869473098d94fc410ba3f66bad5a1f30d50edf180e36b8d1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.SpecialUnitaryAdjointKilling",
   "fingerprints": {
-    "decl_sig_sha256": "e24ef1f39a2619ce032a8c2a232b37c39e1cfb733c571821ba7e3e05d0fe7fae",
+    "decl_sig_sha256": "a4e3e7adad09541411a01ad78c4ba10f9d8f3ff3a66584a9bf00518b534f19ef",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

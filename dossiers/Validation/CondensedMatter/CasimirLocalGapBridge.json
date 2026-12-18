@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.CondensedMatter.CasimirLocalGapBridge",
   "fingerprints": {
-    "decl_sig_sha256": "f24b48b75fdb438df1c0df284f374fa5242d43ddd4b275634824105d5818875e",
+    "decl_sig_sha256": "d115283a7f9f921d09a1c04a1c9200f1ece6a48412928980e696539899aed29b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

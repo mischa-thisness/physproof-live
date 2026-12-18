@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.QuantumSpeedLimitTest",
   "fingerprints": {
-    "decl_sig_sha256": "8df42a18cf7c10f23605a6ebd5ea7c3aef3277bf8daaf593d777845197a7dd30",
+    "decl_sig_sha256": "234705eda13070a0603dcb69f91f5330343921f239c50b4a92909e02e770e8db",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e51e488b0b7d5c5842671ef9c840369598d00eb7fcf79e15d72a6c9c86689a12"
   },

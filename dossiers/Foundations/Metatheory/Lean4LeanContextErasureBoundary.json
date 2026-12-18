@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Metatheory.Lean4LeanContextErasureBoundary",
   "fingerprints": {
-    "decl_sig_sha256": "00be84c73e2e423c3e2f5cfcb9a4ee2000d835d3a668a2b04c6e241e459b7f7e",
+    "decl_sig_sha256": "52e89d04ee0cc73a08b73743de0e98cfda374a9954753be424cd5fe27ce04a56",
     "axiom_closure_sha256": "77f0cac33b36f6dbca9233390b158b31611c98cd313dad5d7c7579a36d9dd5e4",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

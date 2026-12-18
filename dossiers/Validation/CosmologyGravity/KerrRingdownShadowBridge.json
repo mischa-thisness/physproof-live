@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.CosmologyGravity.KerrRingdownShadowBridge",
   "fingerprints": {
-    "decl_sig_sha256": "17463685caa7ba3f7e993995490676feac2cf997f6477e86129ceca1e92d361d",
+    "decl_sig_sha256": "0aa8371460ca50f6e9b7b639954f6c95e7783692006084ddd65522bfdfaceb2a",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "2de1faa389bc70cbbf6c795d03d491fa651f1c5e0d4150fbd24be6e33c40af7d"
   },

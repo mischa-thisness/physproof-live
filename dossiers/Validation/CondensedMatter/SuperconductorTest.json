@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.CondensedMatter.SuperconductorTest",
   "fingerprints": {
-    "decl_sig_sha256": "7e1723c460f2b48deacf9166a7f4ad18f9b2eea9dfa9d3a9cef9c0bf6e6f960a",
+    "decl_sig_sha256": "4771027090fc4e996e12093451dabb3da5396649a55148695dd426a5d668540b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "4b2dbfe9c9edb247b35450a902a9592f582d9e62a22678d144eecb86586c9495"
   },

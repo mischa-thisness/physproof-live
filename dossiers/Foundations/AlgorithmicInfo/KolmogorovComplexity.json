@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity",
   "fingerprints": {
-    "decl_sig_sha256": "ed1f52cee083fdbd68b9d8104713e40d52dfe9c62dd4e16bbb74e71f1088767e",
+    "decl_sig_sha256": "322f729704b8b45cd02d456e978e262bf4ca6a24f5a319f1cd480920fb71e439",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.QuantumGravity.SpinNetworkTest",
   "fingerprints": {
-    "decl_sig_sha256": "250314b422a42589809f277e86c25d044278fff4c6092150382e0b2383936e0f",
+    "decl_sig_sha256": "063b9169e3cf64730924b3b4d988a491eaf8baae779eb4602e1dd5583e2dfc5a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1289288ddb0ac232faf1cde0b5d029c759b103a5828833bbaca09489b27177b4"
   },

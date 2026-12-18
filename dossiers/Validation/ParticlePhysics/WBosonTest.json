@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.WBosonTest",
   "fingerprints": {
-    "decl_sig_sha256": "c840c8c98f5a385a51f5d8690d27719329406d62e19cae155b2ae07617b377f6",
+    "decl_sig_sha256": "20d7d43b40cba95c3bffff077d0d78955e5ae4a1a730e607dbc2720f9a21d163",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "a837b90cf4239d08f9370683d1cfc477a0ef002cc583a02c5f57e27adb082a75"
   },

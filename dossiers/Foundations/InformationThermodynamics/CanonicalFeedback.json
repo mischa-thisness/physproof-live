@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationThermodynamics.CanonicalFeedback",
   "fingerprints": {
-    "decl_sig_sha256": "e2acb869d33fc34dcf17545e7a7d61d0711069c2a21f8fc0dc55cc71c95e5fcc",
+    "decl_sig_sha256": "90f97652377b7a4220a0a9f37b037a2f7fc304f720d95e056972d7f3f157d5bf",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "bdfe1ffdaa3b44823bf50c3b4501efa5230a7b35f237484975fd89bd6c247f2d"
   },

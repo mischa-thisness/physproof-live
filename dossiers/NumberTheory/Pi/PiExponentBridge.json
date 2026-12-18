@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.NumberTheory.Pi.PiExponentBridge",
   "fingerprints": {
-    "decl_sig_sha256": "bf6c5a2da25f142a60b8122d34096f4bb7a29f8df4ce79d4ce2fffcd8ddfd27e",
+    "decl_sig_sha256": "a2e1e448e6ba2a27865b4c06e65d47dd05f2ddef6a6c8c76b0a0f89866bb8f42",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "4168aa2df2056e49b51ea2b30380c74bee34f2e1de9693d6a2f8562f29db5938"
   },

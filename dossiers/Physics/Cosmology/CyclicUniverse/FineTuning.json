@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Cosmology.CyclicUniverse.FineTuning",
   "fingerprints": {
-    "decl_sig_sha256": "735db630ff401ca1db19ea9f0f2f23581effd35573bc1aa90d20b62e2bf698bc",
+    "decl_sig_sha256": "a8f62bed0ae032c880f3d766bbdbefa7554d25169065bf1307b5b5a441607f07",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "135792869d78d7ea7a4a8946a99cc2b8191d7891c3084daefb713621313d96e0"
   },

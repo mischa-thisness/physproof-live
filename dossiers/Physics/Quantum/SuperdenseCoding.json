@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.SuperdenseCoding",
   "fingerprints": {
-    "decl_sig_sha256": "7414ecd3e10a6039aab983b49851f0db7bcd10e42b0379a9576bcc471c4e63c9",
+    "decl_sig_sha256": "478a154887ddc956a658461895e32c559a81de8542ce78c00980405e70652d3c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1f63941aae43b66fe6ae5466c16d4ed971240d36c2c06cb7369ffd40a1748f04"
   },

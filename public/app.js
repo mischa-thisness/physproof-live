@@ -384,8 +384,8 @@ function fmtAgo(ts) {
 
 function githubUrlFor(row) {
   const p = `${row.path.replace(/\./g, '/')}.lean`;
-  if (row.path.startsWith('TauCeti.')) return `https://github.com/TauCetiProject/TauCeti/blob/v4.36.0/${p}`;
-  if (row.path.startsWith('Mathlib.')) return `https://github.com/leanprover-community/mathlib4/blob/v4.36.0/${p}`;
+  if (row.path.startsWith('TauCeti.')) return `https://github.com/TauCetiProject/TauCeti/blob/v4.37.0/${p}`;
+  if (row.path.startsWith('Mathlib.')) return `https://github.com/leanprover-community/mathlib4/blob/v4.37.0/${p}`;
   if (row.path.startsWith('ClassicalInfo.')) return `https://github.com/mischa-thisness/lean-quantum-info/blob/98e165e0348c67854470d2e568d4b39310da3a5f/${p}`;
   const pre = /^OAI\.NumberTheory\.PiExponent(?:\.|$)/.test(row.path)
     ? 'vendor/openai-pi-exponent/'

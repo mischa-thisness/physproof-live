@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.AlphaFromElectronGMinus2",
   "fingerprints": {
-    "decl_sig_sha256": "4c6bce74cc41ed0f03d77437a4bb9d0cdd2f8777a48aba3574dde6ea0193a651",
+    "decl_sig_sha256": "b76930637b5dff3ad9722c55b5eb0eeeae71c4a76b532ccf89b634d13ee7c5df",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "43055ce655b5649746de8b31fc18d2d6b1037f4f05299d94337b119f390a23d8"
   },

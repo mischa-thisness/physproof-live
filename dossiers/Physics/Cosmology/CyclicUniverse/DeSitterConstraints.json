@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Cosmology.CyclicUniverse.DeSitterConstraints",
   "fingerprints": {
-    "decl_sig_sha256": "91288bda8109b076d9c014634a70a965a502ed8c9161938e6e43335ba7b60859",
+    "decl_sig_sha256": "cc40d107ab84b32acd490c2440489c1a64b3362d30203a6a3974036354832161",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1bbbccd2651f468d8b157b7ca7fbc59ceb50ab3770a6684ddb418a3c9d8e8458"
   },

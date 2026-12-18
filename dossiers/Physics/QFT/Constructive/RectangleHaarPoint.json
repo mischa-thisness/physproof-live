@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.RectangleHaarPoint",
   "fingerprints": {
-    "decl_sig_sha256": "d1162422470dbe3df0e58c40e42d43bf58e2a4cac24946c1a81a7e277e77715e",
+    "decl_sig_sha256": "a92323da2f27589c624841f9b69dd5ac7e1a582f80fa9671d44580124037a734",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

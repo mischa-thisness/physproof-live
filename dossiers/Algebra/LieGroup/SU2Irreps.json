@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.SU2Irreps",
   "fingerprints": {
-    "decl_sig_sha256": "000838e6c5638f6d05b4e30dab6df36db12c52cee984a74eda89385dd7e1fbc4",
+    "decl_sig_sha256": "7181d459a79566b3a21caad66fa113e14a8c53271c00294283954e5d970ee1d0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "ace17d35d0494b5bf7e6a433b37855eccddd0fc216bf932989db8fa755a3bc8f"
   },

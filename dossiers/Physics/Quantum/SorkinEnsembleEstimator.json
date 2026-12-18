@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.SorkinEnsembleEstimator",
   "fingerprints": {
-    "decl_sig_sha256": "f7c3886d0f27bd8efe416eb971e7b2b107c8f13a88067aa8ca710712edcf964f",
+    "decl_sig_sha256": "1f06081fd7e2ad8f531f886e6b56ef8bc60605723f9ecd24e2d061d15cf7237b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "9cfe0bbca7d55933ec59ed8a0efe39f7b6d96977bd21bab1933ac3667cadc269"
   },

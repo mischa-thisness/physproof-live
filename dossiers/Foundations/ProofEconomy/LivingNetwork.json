@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ProofEconomy.LivingNetwork",
   "fingerprints": {
-    "decl_sig_sha256": "27e482505d56e62eeb42c4afc10da4d72b35f447ebf112c44f69133531115eda",
+    "decl_sig_sha256": "edd9a4888d5b4a9a75f78da0525fbad155ccd0c15b9da1e1af1c28a547ba3947",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

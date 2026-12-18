@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.ScaleToConformal4D",
   "fingerprints": {
-    "decl_sig_sha256": "660595c25929b985a3e1dd063fb97eeb82d772ad103db917038511e526e28203",
+    "decl_sig_sha256": "80b7e575694d5890bfb16ee981002e6477e8a8263f086acfda3d774038e9555a",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "dd125ea362f984d0677b75d3fba1086d6236816f3060a9f427f1c2205fb362ad"
   },

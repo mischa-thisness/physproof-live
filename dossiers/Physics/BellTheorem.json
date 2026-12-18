@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.BellTheorem",
   "fingerprints": {
-    "decl_sig_sha256": "2b8652cd0f9fe2194bc8039f7d10c7654b29f904f53151d7194ddc59779cf9a5",
+    "decl_sig_sha256": "1f8677fe043e29693ca0c1258bca8bbfb2fd3ed47b72c2c76355fac720b3d572",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "8de8099011a24ef72cdff3ab811e63532756a117bbfb9fa576f6c428b6d92b9e"
   },

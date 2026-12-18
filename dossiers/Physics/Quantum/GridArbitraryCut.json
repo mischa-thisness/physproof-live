@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GridArbitraryCut",
   "fingerprints": {
-    "decl_sig_sha256": "e59f4e2ef254fea81519226b064dc09e882f63739ad177e598b43d474ecbff75",
+    "decl_sig_sha256": "42c3861070c9c6de0f2035d86146eeb53c490bae8cb51b1f90f5f5c1cfb76904",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

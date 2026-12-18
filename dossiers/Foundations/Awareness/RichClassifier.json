@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Awareness.RichClassifier",
   "fingerprints": {
-    "decl_sig_sha256": "6765dad876b6b5476c023e959dfeb7ee8c2ac787352b589c8406933ac8a2690d",
+    "decl_sig_sha256": "a4a683b28f5b95e9bbb49928c3cc87f3b936a9bffdf888a78222283dfbf25648",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

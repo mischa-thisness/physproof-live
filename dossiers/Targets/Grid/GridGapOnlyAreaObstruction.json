@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridGapOnlyAreaObstruction",
   "fingerprints": {
-    "decl_sig_sha256": "da4353017ce0086204d3f875469630d31bbda2d68f3268a9995f007a137a51bd",
+    "decl_sig_sha256": "8fe614c63e666e6904c2ecf9f4158969e85f3a90a2916c825190834f34a2ede2",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

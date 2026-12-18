@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ModularTheory.SpectralCalculus",
   "fingerprints": {
-    "decl_sig_sha256": "bd817a4f563b3b93614d13c479aff105213d29632f6855448a48cb19e2f18e60",
+    "decl_sig_sha256": "4c4621252966c5f5797346d89ad50d002008bcfe865316d64e74bf9efe352004",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

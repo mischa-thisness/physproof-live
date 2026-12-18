@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.QuantumGravity.BoussoBoundTest",
   "fingerprints": {
-    "decl_sig_sha256": "99f53007a63597ef3f1ae4fb1a3d66c7f4b3c9fc664986c5000348125235c851",
+    "decl_sig_sha256": "eae1e16c8f21d3865bdf72a140dd276a39debe7d86d6ea79224061dbeeb76781",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "0ed99147c2f0006d728e42cd1b391e29e7dbcefccd6f364c047fc68b99c8f1cc"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationThermodynamics.SpaceBoundedCellProbeThermo",
   "fingerprints": {
-    "decl_sig_sha256": "5d3fba6e553dc56bea7fc1a6f7ebb19f2043d954c110ff77240b03360d63af27",
+    "decl_sig_sha256": "c02f9294596ec7d1cd6afcd5e0aa4d0267eeee68c809d16eb4576f1304e72535",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },

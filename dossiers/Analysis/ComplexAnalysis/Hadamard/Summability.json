@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ComplexAnalysis.Hadamard.Summability",
   "fingerprints": {
-    "decl_sig_sha256": "bc91aea58b80bce0f134ae46eb6b4779c85efa7aca403669c3072b9739ce9fca",
+    "decl_sig_sha256": "4a0f61c4d7a99361f812d13bde414bc60e4925c8ed3c35a20cdc366d34085db9",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

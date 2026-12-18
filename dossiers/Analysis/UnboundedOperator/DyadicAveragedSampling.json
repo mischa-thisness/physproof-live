@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.DyadicAveragedSampling",
   "fingerprints": {
-    "decl_sig_sha256": "479abfd43de285085d2f2ce3547347d9ae3fa4b315419e6752d0dfd756036c18",
+    "decl_sig_sha256": "799e5e48291086d6e5fd2f1bb8b389bb9e9874297b1c8e2c178ea04dba010d72",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

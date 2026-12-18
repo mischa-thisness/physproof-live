@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Linter",
   "fingerprints": {
-    "decl_sig_sha256": "c151c83ca98fb5d084194a6fc338f172461427eb81d8a33ab8d4aed5eb1731a8",
+    "decl_sig_sha256": "aab3576aea7fc1386977d30c4de6044b6920d0fab319227de3c1d25699db955d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "7d0874c72b885a53550134e195151d91ac440e3a18bd32820a2a56465a132f51"
   },

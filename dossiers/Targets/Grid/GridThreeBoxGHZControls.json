@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridThreeBoxGHZControls",
   "fingerprints": {
-    "decl_sig_sha256": "ed9e8fbb4743c41ba673cea0fa5d82781c393d00f8b56aab9d126ff207928db3",
+    "decl_sig_sha256": "06c635cff57a3df31c63975897492c5cf6e5121c7664d4ee1ece3cd06289d766",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

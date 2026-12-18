@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.AQFTDHR.Cocycle",
   "fingerprints": {
-    "decl_sig_sha256": "740e28f26bc34db45f02a6fd18923e960e10825365260cd3ba6ffe3c07fc311d",
+    "decl_sig_sha256": "2f79d93faba3d2574ecb659e006b7eae41f1201575b0d1bda046af00e9133279",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

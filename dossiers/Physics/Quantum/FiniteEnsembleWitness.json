@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.FiniteEnsembleWitness",
   "fingerprints": {
-    "decl_sig_sha256": "a43ab6c30032ee19eced2f3f8107609b0ad340c6c45fab4d9c9def7f59d5f744",
+    "decl_sig_sha256": "e58dc182863fd19ca3dab17449be5702e7960620091a3f328fce303c6d2591d2",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "3cdffd9e4fc194cb08cfe787ba13cdfb48032b95d95d9e5ec4ba69d4284c02c9"
   },

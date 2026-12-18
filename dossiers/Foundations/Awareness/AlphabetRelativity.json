@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Awareness.AlphabetRelativity",
   "fingerprints": {
-    "decl_sig_sha256": "9382ac03551c4577f5c66b44386e0d27aea15c7e53bd1ec2141fcc50d784b839",
+    "decl_sig_sha256": "84602f5830faa219455bbe8d7e623c8dea7fdd291b7e56a4d5244272839e7d2d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "18ee150b7ac9b61928f53217265ec2ebfb2b2a0cc525af913e25af0782928d57"
   },

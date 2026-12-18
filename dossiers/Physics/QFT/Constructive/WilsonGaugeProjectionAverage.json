@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonGaugeProjectionAverage",
   "fingerprints": {
-    "decl_sig_sha256": "f715be9c8ce272c9475ab4ac804315eaee32c7fe1da70d5d0e3a9dcecfabdc2e",
+    "decl_sig_sha256": "ba167e2eb759148fd91870b5b997ac692b5d0cf8e50af791c7d233888d533a55",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

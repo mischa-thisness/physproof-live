@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityDecay",
   "fingerprints": {
-    "decl_sig_sha256": "697d8213e77cf8fe1a054ed010c32eee4f24e93d434cf865cd8988f319ba0605",
+    "decl_sig_sha256": "dbce8db09520e18793b22aec1fd4d3583f097639ea14c083937d7644bc9387f8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

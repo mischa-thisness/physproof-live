@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusRectangleTower",
   "fingerprints": {
-    "decl_sig_sha256": "3ad5eb18b5bd1817ce05ab107a9ae7d478e8e0aff7e69eb6c415fa1eb4b53d8b",
+    "decl_sig_sha256": "df8e44e5257645aea3ba4fc01b56108d0f0753c2f6ee53f9376afae94fffeb8a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.NumberTheory.Pi.NormalWitness",
   "fingerprints": {
-    "decl_sig_sha256": "8c281c54e04c05a158860ef2a1f7516f0917fba38acbb14afa989d2b903b28b9",
+    "decl_sig_sha256": "e0179043d1fe5468ecfee4768b00cb3e8086808fc0e8d7427c2595d66a0555c4",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "061dfed7f5fe10efa0a251dd53f4c8f42c5b024d5b9e068827617949e3661fba"
   },

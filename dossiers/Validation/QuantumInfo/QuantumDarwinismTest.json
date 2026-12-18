@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.QuantumInfo.QuantumDarwinismTest",
   "fingerprints": {
-    "decl_sig_sha256": "48156eb2f029f7a96c34c6fc9340e1ad074c80366cc5c298da4c1aefb25170c9",
+    "decl_sig_sha256": "5ae316b949aa7f18b2ef05ed45369d7d6abc5a772c5284352bb3176fb39228e5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "a8d1bc4b2c1fbefd92dfe366d6ed4d8a2ef7f0d8df24a94ac612eecca6046656"
   },

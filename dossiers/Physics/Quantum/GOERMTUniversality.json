@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GOERMTUniversality",
   "fingerprints": {
-    "decl_sig_sha256": "8c42dc5f8ea3d615206cfc38244314a0cce44091fa5248eb377670714c1818e2",
+    "decl_sig_sha256": "59dd783bb3042fbd6150855bff561e92e54d52848568a54a9d1947d894210891",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "dd125ea362f984d0677b75d3fba1086d6236816f3060a9f427f1c2205fb362ad"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.CondensedMatter.TorsionalPotentialError",
   "fingerprints": {
-    "decl_sig_sha256": "05afc97f155cab179ba9fee95d42ec8b00cfb6957286012581c46b3f1c7c1f6b",
+    "decl_sig_sha256": "eff699b1081fde50a47080d6a841e15a5e070704c9d183b5e0509431a79e79b2",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

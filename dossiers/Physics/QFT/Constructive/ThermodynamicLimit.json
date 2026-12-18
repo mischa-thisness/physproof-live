@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
   "fingerprints": {
-    "decl_sig_sha256": "5ddf5c6cd64050d793422044f0d4a0fcaebed45e9bdad405de619663a56a8fd4",
+    "decl_sig_sha256": "3d571c768e0010fc2f10b3e864afd832c6f8bd238d40c160253b7d7a7704d8ca",
     "axiom_closure_sha256": "b459d2453733cbb8999d5f25cdd264b6b76c03398e84827276a78d28bea22eed",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

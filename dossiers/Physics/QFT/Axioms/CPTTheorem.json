@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Axioms.CPTTheorem",
   "fingerprints": {
-    "decl_sig_sha256": "a93d51f365d7d7c38d7533a9693e00db5a3d6ca8cb557b7003dcf58bf63ed743",
+    "decl_sig_sha256": "7bcf3657a6cc2e405300aa3a6a4e141dc627bbfff47b43a1aaef0cc44b9862f3",
     "axiom_closure_sha256": "510b677de00861afd1b304ccd59790a226c6865afc04da2ebb48c815aba00808",
     "empirical_links_sha256": "384c0fdd268521c114b503b348f23c54a09d06e38e7805d4c7a484d7f6040705"
   },

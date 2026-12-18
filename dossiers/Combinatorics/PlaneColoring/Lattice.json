@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Combinatorics.PlaneColoring.Lattice",
   "fingerprints": {
-    "decl_sig_sha256": "9266abf248fe15309dc7d2ce95d51f50221d5660b19afcd5fb44ead0d3a82b93",
+    "decl_sig_sha256": "688b621a377aeca534117d36b2b252aae71c115bf78204b1bd261b221eb65f40",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.HorizontalVelocity",
   "fingerprints": {
-    "decl_sig_sha256": "6bf1b3b5f2b13aafd0e816d974c9aa4c8b2ff8d972e084edc80be1abe55e3f49",
+    "decl_sig_sha256": "4fa1f6a2c460fae503c93a9fb00287b8d3a6d0f14470039e9093dcf987fe32f5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

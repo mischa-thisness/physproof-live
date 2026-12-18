@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GridEntropyContinuity",
   "fingerprints": {
-    "decl_sig_sha256": "82172d98b32247f83f10db18ae0ddb9c156c66a070c9c76176c49bc0fbea8649",
+    "decl_sig_sha256": "a338050c057023024869ad7dbc3d6c5279f6df419132f4b153c516a2d28de975",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

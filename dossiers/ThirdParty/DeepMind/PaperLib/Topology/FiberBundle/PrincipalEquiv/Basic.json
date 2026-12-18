@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Topology.FiberBundle.PrincipalEquiv.Basic",
   "fingerprints": {
-    "decl_sig_sha256": "331e2a4f265352b6fe2dcb4d4ee6926a5bc82482e4e85320e0bd9691ce03c8fc",
+    "decl_sig_sha256": "c7843fcee47e9e175ac220d1ba5b51e30954be4c6d770a18b2379942934ba9a0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

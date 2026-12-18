@@ -1,7 +1,7 @@
 {
   "module": "EllipticPdes.Analysis.LpExtendByZero",
   "fingerprints": {
-    "decl_sig_sha256": "cea4d4711a8cd1bb4b629210439ac550ec601244838a8480bf760c2470145656",
+    "decl_sig_sha256": "f3f3ef853fe6e744f864a9198ac7de56a1a2b693715134472f9d9c41c5d7a286",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

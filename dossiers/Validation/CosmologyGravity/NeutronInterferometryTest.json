@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.CosmologyGravity.NeutronInterferometryTest",
   "fingerprints": {
-    "decl_sig_sha256": "413c72b9ec39eb9fa3bdd5afbe650d4757e7f9f5bb7de61b132d92d177587736",
+    "decl_sig_sha256": "841820023381ed4d0c24300d83282d4fc6681e28722b227c93101890aa162edc",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "2a8f421fd276dc197184447120f833233f0402762d9cff387a908d6e6f3b6603"
   },

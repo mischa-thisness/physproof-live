@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Classical.Maxwell",
   "fingerprints": {
-    "decl_sig_sha256": "cedb1467818d8470778e93f748d00aaeed4fb6399a7e158852adc85bc6f8c966",
+    "decl_sig_sha256": "8b778c6f2d8fdeb5a7ea9db5233626a20359f1426ff3eb1779effa4b90f70737",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

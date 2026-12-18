@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.Spectral.LebesgueDecomposition.SelfAdjoint",
   "fingerprints": {
-    "decl_sig_sha256": "06c33d2dde8ac8ca63ef8f8ccc5510e7c0fa05af7d2484bccb5f25692c4651c4",
+    "decl_sig_sha256": "a929682f728b06c9a8d4174ec978733c4bff3322902515612014b827ea7da39e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

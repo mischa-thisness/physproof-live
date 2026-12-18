@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.ConstructorTheory.PossibleTasks",
   "fingerprints": {
-    "decl_sig_sha256": "394249624aebcdf4a542d982ffe5191e9c64ca81e491b3666e1091eb9122ec0c",
+    "decl_sig_sha256": "766f3c46cf3734c9579786c1809109cb516ca742a1e7097bb8f05deadc472647",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

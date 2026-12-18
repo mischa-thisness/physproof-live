@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ContinuousKernelJentzsch",
   "fingerprints": {
-    "decl_sig_sha256": "1b0dbcdda4728ec01908998f09750f097667465e104ca019c6c1b2a02b9897f3",
+    "decl_sig_sha256": "a57af5f37ceb86982365d76926c18750b6c561f0318aed496770d3458e397486",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

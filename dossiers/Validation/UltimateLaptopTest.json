@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.UltimateLaptopTest",
   "fingerprints": {
-    "decl_sig_sha256": "3cf4a14341ce8cc1e28c8c73fd4e00a4e6247675b01a1cbbdc79027c250e7bc1",
+    "decl_sig_sha256": "005d6c0343889b1108508e491994e584365ffb06d90770caa4e5ed9d0a0d546b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "0ccad091ed3f961785b38913ddefa1b34b55e1a5d5664e6453f7dabc9d7dbb4a"
   },

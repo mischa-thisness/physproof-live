@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.CausalRecords",
   "fingerprints": {
-    "decl_sig_sha256": "8215e5e18c73544f6ebbfb47fd392e56ba6bc778d7e0cadcc504fa805c1a45df",
+    "decl_sig_sha256": "fbaf2ad73edeebe26ebe6cae954e9ac3f8013b5960b54b9087a49f759d06019d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.PauliCHSH",
   "fingerprints": {
-    "decl_sig_sha256": "79b5f8861e872d8d21abf07e74a03426606d8f3c76afa6abd1a46356055156f0",
+    "decl_sig_sha256": "11ad7c9ef64c42646c515845ad40fc18b1403fe670dd5452bcad2283bef821b4",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e03fb8855508a8e68026c46939260f9eb9b25ee95cf14d7ddc6f5fb86dbaa2aa"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.QuantumInfo.HermitianMat",
   "fingerprints": {
-    "decl_sig_sha256": "5d7cbfe35b2054c68cc1df8066025c2323c1312283d4493c703fde6f1c322bf5",
+    "decl_sig_sha256": "9df4ff25e3f8162383094468b8c1a41625aca1e657102ff61affb746d474a940",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "3008bd45162002e316666fb32ecb738e789f6ee7c1a7558e267c6b8ce54d759a"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationError",
   "fingerprints": {
-    "decl_sig_sha256": "db3bf5f68ef24e45cebc4330a0d8f6670cbd5f49e84c057034dd114236ed9a99",
+    "decl_sig_sha256": "fe3392a516822a50e4c48a3f3e69167000ce2bb6cc729c3737d1c03013944358",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

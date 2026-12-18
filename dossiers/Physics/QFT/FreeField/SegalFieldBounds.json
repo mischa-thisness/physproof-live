@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.SegalFieldBounds",
   "fingerprints": {
-    "decl_sig_sha256": "40e596fc641fdcaf076c0ab5ce0df4d91ea10ad3d19a01b6a1cd6d3e75265096",
+    "decl_sig_sha256": "a95536ba439385837fd5d59936449a4066ae5d756d31dd147974e0d2925effb1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

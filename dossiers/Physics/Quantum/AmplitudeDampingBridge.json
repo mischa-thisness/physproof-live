@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.AmplitudeDampingBridge",
   "fingerprints": {
-    "decl_sig_sha256": "bd75295668401c6d9b6384ebae9117d5ce13638042d837d38f724e8ecb5dc713",
+    "decl_sig_sha256": "27882d496de85751b9b6b382dfe43f69dbbe5c0fcca491d1d64108c0b7b0fc9c",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "3bb5cde9a6d2a409c47e99a71588f45e88eb81959f0c8953fa37395847f7c6a8"
   },

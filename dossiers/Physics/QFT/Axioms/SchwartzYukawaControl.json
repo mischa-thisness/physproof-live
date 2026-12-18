@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Axioms.SchwartzYukawaControl",
   "fingerprints": {
-    "decl_sig_sha256": "98a88c2dabb6a5cb92883232d4e74fa82c147ab604ec435ca2cda5701b995ebc",
+    "decl_sig_sha256": "3953fd05cd3ebd13c8b4e5d476a8737ffeb8078c13bbf56ee542362ac6544563",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

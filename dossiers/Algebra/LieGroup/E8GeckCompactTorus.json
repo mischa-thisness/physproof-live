@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactTorus",
   "fingerprints": {
-    "decl_sig_sha256": "69d0b6e59cafe636cbfb91f5f9b16f653794b7f395e0aad9a45880475391ab2a",
+    "decl_sig_sha256": "f9d706ebd1b4b80252a87c74c356b8b312e8352786b4a3d7c5761787c06ec0bc",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

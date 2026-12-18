@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.QEDTwoLoopClosedForm",
   "fingerprints": {
-    "decl_sig_sha256": "e0e60f928a0a1af895d3c9b02e9c9704e8ce833aed9258071e3e89612fa3b6c1",
+    "decl_sig_sha256": "fba443747bc6ceea7f1b83f37e78f1f927ce623dd2c68e91286c779f4406a77c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

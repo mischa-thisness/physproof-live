@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Classical.DiscreteMechanics.DiscreteNoether",
   "fingerprints": {
-    "decl_sig_sha256": "51d9f0a1541b92cae5e406c47b95c809346e685c8ad62cefdf2e340863106876",
+    "decl_sig_sha256": "ce6037e3905ac2b18a48b11d93e4a7034d829ab233ee2daf84889b57335e553f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },

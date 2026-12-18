@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.QuantumInfo.AharonovBohmInterferenceBridge",
   "fingerprints": {
-    "decl_sig_sha256": "4b23a42eb008f63feb320c5876cf8b2999860f45434e36642ebade1a0618d26b",
+    "decl_sig_sha256": "69c68b18dc724460f6639d432af04e9bb65a0aea81058a663d61f589e80dd78a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

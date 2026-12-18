@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Cognition.CognitiveCycle",
   "fingerprints": {
-    "decl_sig_sha256": "48b968eaf8437b6be3a5849bb9fdcc37a3000d5a33c34c1a53a8483930b6ca05",
+    "decl_sig_sha256": "2413443428a114f93a14f2398ef691302b3364918e06afc8f6b85816c59b2351",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "5a4a8acf9d1f03e34c738f9575c3096bdead55d80a94f331195483d43d2b1c79"
   },

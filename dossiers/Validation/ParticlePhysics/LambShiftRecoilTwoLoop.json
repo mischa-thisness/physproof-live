@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.LambShiftRecoilTwoLoop",
   "fingerprints": {
-    "decl_sig_sha256": "834a03a9169d2da474028ce3353cf87149dbf356dde16ed28a88b074b239124a",
+    "decl_sig_sha256": "bb7061b32a24ccadf3fe46f95ec9ea585a5a8cfd94eda3b99f96dbb3e1b485c8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

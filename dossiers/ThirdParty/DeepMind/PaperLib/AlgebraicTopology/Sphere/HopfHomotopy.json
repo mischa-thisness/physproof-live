@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.AlgebraicTopology.Sphere.HopfHomotopy",
   "fingerprints": {
-    "decl_sig_sha256": "415adda9acd644b9b2e32afb9ef43648c470e37f88df2afdb6504e496c82613d",
+    "decl_sig_sha256": "35d3b32e9d9b7cba67cafd094e593fc86b7eca5cd5b7c2931264315441de7ff0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

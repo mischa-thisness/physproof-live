@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.BorelPVM",
   "fingerprints": {
-    "decl_sig_sha256": "1f5c74c98090d1dddbfbee9b4164137a1dede9ea1e1e569390fe9e5c95017a31",
+    "decl_sig_sha256": "e45186e6f019790cf5200632ae3c7ca251675df04394e714183a7e1490f32a18",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

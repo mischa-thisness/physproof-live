@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.PageWoottersClockPOVM",
   "fingerprints": {
-    "decl_sig_sha256": "f9bb4af5b90fee6cf0ef679ab246d902b649db6478281c78ca8e838154337689",
+    "decl_sig_sha256": "16f2970f1ff795ee01c3afeffaba552d9854118954f42e836df706d575e53ba6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "15224960e0d11f9a8fbc3d35c4e1d9c6ca5750edf87ab6e515ac5433706acf9b"
   },

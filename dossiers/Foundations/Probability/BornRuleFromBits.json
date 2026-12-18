@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Probability.BornRuleFromBits",
   "fingerprints": {
-    "decl_sig_sha256": "1a3017a653b55c2e3d6ca2abf08bc3ba5a16b046fb2c42ff1add9116f19912aa",
+    "decl_sig_sha256": "dc13b5e9ad86093ffbeed3b8ac9abf3ea625b929130cda11f3a203240cac9719",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "2bbd9814d7a1ec308f1eed4eb237305232cd3d1d9eea4fff0c343fd04b8b5b0b"
   },

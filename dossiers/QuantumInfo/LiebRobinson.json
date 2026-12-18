@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.QuantumInfo.LiebRobinson",
   "fingerprints": {
-    "decl_sig_sha256": "09718c17bf9e3ab3ae1162f6637d6426ce84cd703b1baf33d9c8bf2015e13093",
+    "decl_sig_sha256": "91792ffa3fdca0462273585b08c9f2d8b6c1dafbf15c6282a2efd7b6ec2c5cef",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

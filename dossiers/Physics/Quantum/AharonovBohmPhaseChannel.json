@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.AharonovBohmPhaseChannel",
   "fingerprints": {
-    "decl_sig_sha256": "ba7c013968b759b09d955b94fbdecd9fdd333003dffba8352dedbb19df052953",
+    "decl_sig_sha256": "304eb4bd7098cd2caddfe673a84335655d5c055302aaa725bd14daa89688a581",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "143e046978c87298faef0e3248571d49b57a5901a1d87ee98a95cab5de0f4f40"
   },

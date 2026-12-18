@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.RawData.QpuShotCert",
   "fingerprints": {
-    "decl_sig_sha256": "8bd916b82bb7e94953ec7260962a2de4d749be5346af0a7857bc6888aa60c391",
+    "decl_sig_sha256": "7802a2112332a7bc67ebdb7c2a9f7ed142e0eb96cc795d2de969496367d9937a",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

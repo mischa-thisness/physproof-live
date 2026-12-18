@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion",
   "fingerprints": {
-    "decl_sig_sha256": "d3e5ffb57d6689316de2e7f03351cb7dfbcdc5c545154a2d6c51fd83644ab9b0",
+    "decl_sig_sha256": "14af69910e25b8ff7e1e12889e3b231094f6ff70e5fd2c79371e5db90dd16880",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "49b166dd7847717a2584d65670fa1036e00bce1fd6e65b7b02fed27e80553713"
   },

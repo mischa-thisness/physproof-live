@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.CoulombForm.Variational.FatouIntegrable",
   "fingerprints": {
-    "decl_sig_sha256": "413ce9de43ac3019af87a1446509f23f2566e8810a46aa3a5292c71e088e1aef",
+    "decl_sig_sha256": "a31d7aa05720f6d709f479d6ecaf35132f55b093af327229321f313765ed0528",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

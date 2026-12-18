@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationTheory.BayesLearnerProgress",
   "fingerprints": {
-    "decl_sig_sha256": "5ae5bfdfe3da8445fde31ec69e3f7a7a78c68714c67977fad37c989be1127483",
+    "decl_sig_sha256": "88954e7858116737feee4f7d1f592fc443f8be19e97ef30221d337a1906eb203",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

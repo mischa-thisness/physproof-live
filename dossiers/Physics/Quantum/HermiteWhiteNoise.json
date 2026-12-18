@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.HermiteWhiteNoise",
   "fingerprints": {
-    "decl_sig_sha256": "da62f6e17b55870e1aadbffbf60b42c63b69c5b1362335fea00d9455d1cc2b40",
+    "decl_sig_sha256": "ac79c7bae006c3ac00733274d823f4afcaeb35794a8857166dd0a5330baa92bb",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

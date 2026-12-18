@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GroverThreeQubit",
   "fingerprints": {
-    "decl_sig_sha256": "2731837a9f9218835ce2f8d542b89c4279a4114a015da0ae6264be307673a734",
+    "decl_sig_sha256": "f4172a2ff5da0dbce6dc80efb3e1fd49ec8a3afbb2fa2e54062a494faf77c58d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

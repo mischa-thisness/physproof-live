@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.GridIsoperimetry.Core",
   "fingerprints": {
-    "decl_sig_sha256": "b4bf6061de0692b2c873a2d80af576bda06b15debe1957dcd04197f6f571bfeb",
+    "decl_sig_sha256": "16a1a4a31340a98b59d14eb5ec01ac009f5b96c9f0def6dd49167dfef124ca2e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

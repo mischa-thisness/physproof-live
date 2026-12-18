@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.SpectralGapUndecidability",
   "fingerprints": {
-    "decl_sig_sha256": "fab99ea635dd026635fa2408bf3646afbf2ca28945a5f4a657e3c72d0bde0dae",
+    "decl_sig_sha256": "150ac2e0ef2ae7ec5feedd7ef17160ae0069df8f8984d229ee2c8a514d352368",
     "axiom_closure_sha256": "00782a8776acf5ff434ccc5b2f944e93c497b74e14c682d3cb4456a556e6f4b5",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

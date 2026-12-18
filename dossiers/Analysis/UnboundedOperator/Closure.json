@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.Closure",
   "fingerprints": {
-    "decl_sig_sha256": "8cdac560cad56d102299c8e9f5d49f40dceb16edc71c5170c85c907dabcb2396",
+    "decl_sig_sha256": "03ee6dc7ce3b12ab11cb6e8cc52264200edcfe07e43eefa4bf560b888b31eee6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.SpectralGap.MeasureLogSobolev",
   "fingerprints": {
-    "decl_sig_sha256": "caf68d99f8ecdd2e3d548ea2aa932ca64312f46c9ae989bde651a3b35db6c104",
+    "decl_sig_sha256": "f3fa8a0df8bc8e44dc7d53f01261d56fc8cad2fc71aba3587f35424305cebb98",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

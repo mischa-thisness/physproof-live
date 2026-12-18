@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.Einselection",
   "fingerprints": {
-    "decl_sig_sha256": "be9e2155d8082b27750b9c2a80d580ea87022eea2f6e78fd70f583d4a49fcdd4",
+    "decl_sig_sha256": "e44bd73656309ee87a5e22eee7e3953d76840d68f26a4a425a85bc3f356b10dc",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

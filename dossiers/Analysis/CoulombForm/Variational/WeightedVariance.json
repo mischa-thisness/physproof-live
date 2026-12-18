@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.CoulombForm.Variational.WeightedVariance",
   "fingerprints": {
-    "decl_sig_sha256": "f44db13ff6db68c816e742552821e1297c5b93c4c2b42dc40c6bd170f40edee0",
+    "decl_sig_sha256": "d2aa87e602d0ee20552649e7751bb4c784905fccf225a2dca658270ac9824fa6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

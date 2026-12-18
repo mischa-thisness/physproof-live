@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test",
   "fingerprints": {
-    "decl_sig_sha256": "a556906e31725bfc7063bc1509cfc1058651c6b71e25b48dee0c77f4db2ddc98",
+    "decl_sig_sha256": "73e86bd7886ae909a6f46f24b9e9aa43a91fa6f4db3fb2543202546c4d8cd28c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "27661d5bd9c5b0c42eece71aca34a33c93bd82c300f6bd66eefd206b2b6d8e18"
   },

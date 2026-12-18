@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ProofEconomy.Frontier",
   "fingerprints": {
-    "decl_sig_sha256": "0fd30e3a7b4df093d1337ef4a0584900af1e38e452bff66dd5966c5dc2092871",
+    "decl_sig_sha256": "576cc092a98b72cb56e6aaaf3a7875a37ae78dab2a2383e961ca091daab155db",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

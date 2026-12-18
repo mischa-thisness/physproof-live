@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.QuantumGravity.LorentzViolationGRBTest",
   "fingerprints": {
-    "decl_sig_sha256": "dd812698650e4739eff346abf4c863ec671c36b442e145b2d5f6bd3c759c7a02",
+    "decl_sig_sha256": "7635486cca8385eae3b1b3ab6359f308c28e30ecc8d2ac134b29c2bac7443702",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "720b1693b210ecc937c208ea326470f404bff9fa46ba5914ed8681be1cccdbd5"
   },

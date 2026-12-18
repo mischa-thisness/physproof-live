@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.PositiveAdjointMatrixLieAlgebra",
   "fingerprints": {
-    "decl_sig_sha256": "2e18b6f5398e6a767d034f972c04a6fa5f4fe2f8829e946483c6ed2466e411d5",
+    "decl_sig_sha256": "dd9ae5c4412c8f0f1dc493602af588d8665f638fe89fe4ff875b9589210a7a92",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

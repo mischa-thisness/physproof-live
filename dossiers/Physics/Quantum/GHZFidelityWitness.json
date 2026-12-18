@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GHZFidelityWitness",
   "fingerprints": {
-    "decl_sig_sha256": "1f35d9008071feb1bcb15a41c1ab62528c956abe80e464584711b95051f52517",
+    "decl_sig_sha256": "9ef19663dcccdde1554630e8e4261ca5f30efa6dfa149903ab44f5297d502d2a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "0d6f6bd2aa9f66446859e1c8b9194d1af8202e98f2835836ee99dafe77ade7e3"
   },

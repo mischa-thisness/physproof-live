@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.CognitiveArchitectureTest",
   "fingerprints": {
-    "decl_sig_sha256": "2a14817e24febcac163a3b2517ddf4681a6a319f40bf417d6c30c1130a488382",
+    "decl_sig_sha256": "19952ee0494886568356ba4202b83b0ae19eaa3e3a79ba73ad930025abf05d3b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "bb27169b4aef33aac3de8e743f4119e359ba4225097fdf59b82c22da09310af6"
   },

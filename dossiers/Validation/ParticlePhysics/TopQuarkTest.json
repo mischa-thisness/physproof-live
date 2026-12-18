@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.TopQuarkTest",
   "fingerprints": {
-    "decl_sig_sha256": "f220aed83256c9f46d8a8b84ec33aaea41868f8527762f6e98a8c6cc967536cc",
+    "decl_sig_sha256": "5e20a8e3379d65e8574663c8d9a42ff16f1172b93d093c1a5fa89e0cee44b931",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "41e7a391c009bd458491009e3ed4aa14294ca500bb811098585fd86fbdd7a288"
   },

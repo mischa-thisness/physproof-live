@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Cognition.HolographicMemory",
   "fingerprints": {
-    "decl_sig_sha256": "165bc27db026f6a4079e316f225cceb3fac8d570ae95e46a8c147bd48c1d9e97",
+    "decl_sig_sha256": "431ddb5b1e35f7566fbcd080ea8a1b27159123d0d596e39cbb42d92b36258de5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "5a4a8acf9d1f03e34c738f9575c3096bdead55d80a94f331195483d43d2b1c79"
   },

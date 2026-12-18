@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.HKClustering.FredenhagenFinal",
   "fingerprints": {
-    "decl_sig_sha256": "4839361f0e118c61c8e61d7a54d82d35045e50d31b5d401027ab3a4ec4552857",
+    "decl_sig_sha256": "bd53351b9f3af85b2bfc959ac868c6c418e31e94395f7785189089c55cdb77b0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

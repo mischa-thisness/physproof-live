@@ -11,14 +11,14 @@ const WAVE3_CLOSURES = [
     key: 'c4_cosmology_ldlt_e35',
     decl: 'PhysProof.Validation.RawData.CosmologyLDLCert.c4_cosmology_ldlt_e35_certificate',
     url: '/proof-c4_cosmology_ldlt_e35.ndjson.gz',
-    gz_bytes: 37558,
+    gz_bytes: 37557,
     raw_bytes: 235860,
   },
   {
     key: 'c2_lvk_kerr_area_e35',
     decl: 'PhysProof.Validation.RawData.LvkKerrAreaCert.c2_lvk_kerr_area_e35_certificate',
     url: '/proof-c2_lvk_kerr_area_e35.ndjson.gz',
-    gz_bytes: 28147,
+    gz_bytes: 28092,
     raw_bytes: 176829,
   },
 ];

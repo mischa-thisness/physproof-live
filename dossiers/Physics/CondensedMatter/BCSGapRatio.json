@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.CondensedMatter.BCSGapRatio",
   "fingerprints": {
-    "decl_sig_sha256": "eb13af55b2e19356da321a7df006f9e55abb5fdf5ddcf3e0539a87639f07fc8d",
+    "decl_sig_sha256": "fa2ca54c93204c8c84063a8f319ea811afc47ad96e1e195ae61616b5a6f271f0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "206e539516928eb4caad2bc4ee946aee2f63db0992ae4404ece9f201a19ac441"
   },

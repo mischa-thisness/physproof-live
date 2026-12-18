@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.OctonionAutomorphismNSS",
   "fingerprints": {
-    "decl_sig_sha256": "176a55f15c2fef5c120f4106a7848e52ec260d33fe4efd86046618b2f9c1705f",
+    "decl_sig_sha256": "82a6fa68ae32aee6abb0f742164f4b1e85d16ebe55133bde7bdf0e73adba9da6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

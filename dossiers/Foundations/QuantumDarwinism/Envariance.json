@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.Envariance",
   "fingerprints": {
-    "decl_sig_sha256": "2cf57316335d4bd614e169e5f7119277f562dadec072344214b4fccdc89c8a99",
+    "decl_sig_sha256": "a2b3ceff098a5ced5eb68d73c716840e3989008a9c192e74c1b860e7a3f5cd4d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

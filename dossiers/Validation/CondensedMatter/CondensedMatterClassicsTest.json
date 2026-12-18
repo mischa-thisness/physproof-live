@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.CondensedMatter.CondensedMatterClassicsTest",
   "fingerprints": {
-    "decl_sig_sha256": "4ea7d17d065f7ef89f604f88c1f99ef361470be8db4a1a6540ecfa372981fa83",
+    "decl_sig_sha256": "dd6754234edc58d8d877398da33980b3cd062d4bba306fb2e3244d6d5cb0e83b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "bd4badb124b10353e79f90bad56a0075af66044fd4fc88ff20ce8fd759f9db61"
   },

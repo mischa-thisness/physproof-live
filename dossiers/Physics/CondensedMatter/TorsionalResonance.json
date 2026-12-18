@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.CondensedMatter.TorsionalResonance",
   "fingerprints": {
-    "decl_sig_sha256": "3a29814ec5294d7e8b245637ae07925f8e4991db62a3199cb9c38216a4fd43a4",
+    "decl_sig_sha256": "50e69819230c4c40f78f509e5b6c111bede5e67ab08231aeb5dc2c98f4a8eb50",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1f27b7aea8732db4f05606bcbf8de6a161afff5f3dd1acef23efff0d6f099189"
   },

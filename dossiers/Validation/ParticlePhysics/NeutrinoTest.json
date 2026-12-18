@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.NeutrinoTest",
   "fingerprints": {
-    "decl_sig_sha256": "b91a6fcb1751e9e4d7aed48ddb9bf0d41dc19d326967c4dce453d631f2af11c3",
+    "decl_sig_sha256": "3348f2c07ecd3f36aecd6de64f311edac2b13e53778965932596a7fc490864a7",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "fc331207b6ade80bf3bf975a70d26bf93d67d9d1789abc4b44944c0d199a46a1"
   },

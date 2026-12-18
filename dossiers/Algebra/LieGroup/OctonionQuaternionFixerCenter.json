@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.OctonionQuaternionFixerCenter",
   "fingerprints": {
-    "decl_sig_sha256": "e3cad870fdfefbe65112392e7616a80f509a0241b37964e368d8685a8de2d966",
+    "decl_sig_sha256": "321a2ddd27812c9be88eeaa0686737707286efb41d5b5e37dde2a957af02c213",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

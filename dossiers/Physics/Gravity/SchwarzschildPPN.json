@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Gravity.SchwarzschildPPN",
   "fingerprints": {
-    "decl_sig_sha256": "85a9793a45fd41a5b5576ec70a902e7009e9992f54b486f05741dc8c4ee71291",
+    "decl_sig_sha256": "e74d758f512dcc81278cf0105445acfc537d2bbb9901dc0c66d6bf70d49d64ab",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "63fb3056f24ad508c6f8a27290de6151421fc0807d7e15e80e37e0c36d969527"
   },

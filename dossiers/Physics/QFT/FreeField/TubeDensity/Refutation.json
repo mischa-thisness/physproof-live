@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.TubeDensity.Refutation",
   "fingerprints": {
-    "decl_sig_sha256": "651015674cab076ff1bbdda7315dd77bbf3861bfec90b536798bf62a2a96e7dc",
+    "decl_sig_sha256": "7518b9979369229007779f85490c5e4f93c7856a6f6aa0e07208607ae85a1a56",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

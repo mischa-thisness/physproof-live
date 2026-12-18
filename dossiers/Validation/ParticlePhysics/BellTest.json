@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.BellTest",
   "fingerprints": {
-    "decl_sig_sha256": "998e9f01c5f773d3e17fd90e545074f7531b59c50bab7bd24d3e0667e5456f86",
+    "decl_sig_sha256": "d2afc3b1424bf31b083c70a207d424e7b5558afd115e2fa95a72b025e83c0868",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "cefc2615a255408bf89d2cfaff2cd468610d2c847e63995d4cbf80a1d38e9788"
   },

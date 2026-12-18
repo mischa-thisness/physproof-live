@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactDual",
   "fingerprints": {
-    "decl_sig_sha256": "2974b6707e0fc80edb693bd7534c7df45c93b55c623134b687f37551b5c5f008",
+    "decl_sig_sha256": "31ddb129f7e8f42d98af1e994576bcdcb600466cb42ad7b880f082d0c639c2f1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

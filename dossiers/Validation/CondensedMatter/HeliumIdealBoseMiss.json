@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.CondensedMatter.HeliumIdealBoseMiss",
   "fingerprints": {
-    "decl_sig_sha256": "393e200bf2cd0b9fe41b7ec9483fa932bbcf151096e290b930f2ca9ae1f22dfc",
+    "decl_sig_sha256": "0be3175bafad326cf2ba5d31efae3276168fd34bd03354ad2274916e2bd0e4f0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

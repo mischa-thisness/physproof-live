@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationThermodynamics.GaiaSimulation",
   "fingerprints": {
-    "decl_sig_sha256": "0415e0a934b854c8b35cdf994f2b4fe507f4bf8022d8cfb88e521be5098f49f5",
+    "decl_sig_sha256": "e4716cccee0ee2465145c1a1d9b1975e207f17b9e906cf97c1fea15fd627e648",
     "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
     "empirical_links_sha256": "da5026e5a7dd9126b07f7cd73af832be62aa1657c9efd994b26e963f98bd8042"
   },

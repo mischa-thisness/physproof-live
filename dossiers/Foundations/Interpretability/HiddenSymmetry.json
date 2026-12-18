@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Interpretability.HiddenSymmetry",
   "fingerprints": {
-    "decl_sig_sha256": "c8f48c8ecd9df761dd30159e136121a1a61df0a550c3e5c8a326a87dda0175d7",
+    "decl_sig_sha256": "f1b15dfc4b6dba582e96441880932db4d6bf712a6f71b42d0b4b5c77c593ff8f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

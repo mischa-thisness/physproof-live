@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.CoulombCharge",
   "fingerprints": {
-    "decl_sig_sha256": "ef2351922784697291fa5a3c8c6e238309e89e08d237f7c48d197befcca374be",
+    "decl_sig_sha256": "bddef4e9646799d4ea590104eff9c90ffd3bdad004cf1e4cf471b6960c45b8d7",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

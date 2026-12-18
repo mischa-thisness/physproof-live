@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lorentzian.Basic",
   "fingerprints": {
-    "decl_sig_sha256": "68aa49f8cfa55e9ac59115c2ab9ebf4e5e851208c1b6c16275d4a7e8b9a0f44a",
+    "decl_sig_sha256": "04be0067791178b54937a87765d96f78e3489a2d6a5206ceb25bb244b8aa2590",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

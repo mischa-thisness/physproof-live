@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationTheory.LossUniqueness",
   "fingerprints": {
-    "decl_sig_sha256": "33dc2a3e36e1f6f0e6b089966e089209d4f8a6911239e9a46b7eac2e2b129136",
+    "decl_sig_sha256": "d2ebc588361e8d792570d011a48a45af23ee6a828ba466abd2085c7fef3955a0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.ZBosonWidthDerivation",
   "fingerprints": {
-    "decl_sig_sha256": "a4c4a9dcd720d4b65f1f5f1807330fc27bae27cfe7b021bc79d06be65963f89c",
+    "decl_sig_sha256": "810872f7cea0e6078f26ab5335d8ca2147e5fa6c1b6dba78658ffc04ccdf2b37",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "ab33e110b2829f6664aa0eaba7ea8876174c64f5ebf7ae0ee139b13a0884c916"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.ClusterExpansion",
   "fingerprints": {
-    "decl_sig_sha256": "5fdd81090c214f25322454eae2d0992f0c03de42d7dfb09765034461fd3145d4",
+    "decl_sig_sha256": "1b8f596ab4b934e362f13a94a2b0cf446c5de9e2410f499fd17db359deec1435",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

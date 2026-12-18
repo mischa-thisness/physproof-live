@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.BerryKeatingDilation.MetricCompletion",
   "fingerprints": {
-    "decl_sig_sha256": "21f1e7f1450f67586c06f0f53c77d9d8ba6c68533a615754010172a8a1aa7705",
+    "decl_sig_sha256": "cb9d8b0d87cf96e28dbc7c6a414d4c408f6a37dbb29d993569496a94e2cd3afb",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

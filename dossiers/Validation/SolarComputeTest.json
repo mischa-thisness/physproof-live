@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.SolarComputeTest",
   "fingerprints": {
-    "decl_sig_sha256": "eca6a9b632739e9bc6606ae4320419f686f32465f4537791e8733e66085d8fbc",
+    "decl_sig_sha256": "73a8c151cb287345532dc42b49d4991e518e55f1f1efefa2d80f71202eb8db53",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "fbb30544aa373c3433f8dd2d860f9d0852e97d1aa9c5f5fe53332f7892cdbfcc"
   },

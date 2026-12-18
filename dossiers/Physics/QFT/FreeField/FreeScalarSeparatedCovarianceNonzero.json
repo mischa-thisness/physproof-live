@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarSeparatedCovarianceNonzero",
   "fingerprints": {
-    "decl_sig_sha256": "71e1e8236304447b6cc7db9b2b8e71ed1cd00168dffbf92435a79d03ea719cb2",
+    "decl_sig_sha256": "5236c93c781b89f62b8072762a5edceea830ffc477e7fce8d1bda929f5e98e25",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarLorentzFrameClustering",
   "fingerprints": {
-    "decl_sig_sha256": "f31b794e68cd3dad677c605261ac2e18ac51a9bbcc513354858910d681d1d48a",
+    "decl_sig_sha256": "ad2a6509167810bbb6a8a2f3d4af313b87bd101bb45b56098e7957cb4ff870e4",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

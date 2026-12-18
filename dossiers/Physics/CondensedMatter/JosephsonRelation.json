@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.CondensedMatter.JosephsonRelation",
   "fingerprints": {
-    "decl_sig_sha256": "c8007c143433f58ba14893947f945987d17f774e57977a129d812172baa8adc3",
+    "decl_sig_sha256": "16fd67b2aae213113b50a4a4cc1130b7ab116a63c2edde6dbb83fcfa67cdac98",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "670e711e5c464aa4545b110ad61e93fe84d5204b8622180543233039442c7110"
   },

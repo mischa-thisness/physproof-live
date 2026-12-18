@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.COVibrationTest",
   "fingerprints": {
-    "decl_sig_sha256": "597365ffca31b622f83bf15a3013be55e2cdd3661d37b5a833fa95c989b8e444",
+    "decl_sig_sha256": "846bc72a04558f75eb31e60726c518f0f1cea1f5d4a43e4f21516a38d0201b09",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "2480c62bb412dece823f9f506885159db79ac9e3048568b3aa900099e5eb9f69"
   },

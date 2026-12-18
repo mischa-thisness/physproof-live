@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.ChargeAndUnitarityTest",
   "fingerprints": {
-    "decl_sig_sha256": "8ab53eb1a6db7757d8a4f8d0b83f49bf4b1515fcc2df6e2f2b8f3cd195d5da33",
+    "decl_sig_sha256": "7c4896e3e69aafda047c0ce71f199fcc7f6132453762b1ab72a852aca9a3bec3",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "7379080cbaa57bc317d5daf847f8774aebfe2fa545c688bfbf19245835d19177"
   },

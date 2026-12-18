@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationTheory.SourceCoding",
   "fingerprints": {
-    "decl_sig_sha256": "071428425850506894933116f01aa9560d2bb435f08f4102219aa153547582a5",
+    "decl_sig_sha256": "1539fe2f64b79951b5fda71ae62ba09d2c319eb00966014e04833c9ae6f30be2",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "300c3b501892696bacbf2ffeb36d4efa348b5fda1e41742adc0d0c4593ec2cf4"
   },

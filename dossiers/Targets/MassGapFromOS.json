@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.MassGapFromOS",
   "fingerprints": {
-    "decl_sig_sha256": "af60e6470847e2b9f2edb88d374d38090e4c971010558a988d6ef4954268d122",
+    "decl_sig_sha256": "35962221d897895a1f60b74820efee893aaa9fb9ceff9a294b17004ec1290cd9",
     "axiom_closure_sha256": "b93a5931cf110acd821e598a12abae4808cffbae3ff0687d3930faffbc88ebbe",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

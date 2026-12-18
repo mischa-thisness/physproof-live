@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.CloningOptimality",
   "fingerprints": {
-    "decl_sig_sha256": "f4f7e182c07a93810e3b539056c0282a6fbc64c70ec3e4a8492f9cc21f25b787",
+    "decl_sig_sha256": "b0ddae4eadff5189ad746f0c0dafbc30a815d558f70693bf61dde2f3c0440762",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "ae2e08ebf5ecfcc54125315a45c2515b88a9e48bc3f81d40e130efa449789895"
   },

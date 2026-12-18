@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ModularTheory.StoneBridge",
   "fingerprints": {
-    "decl_sig_sha256": "6d59846fe60c57ee06c72fc262bbc6c72d9b092a1c5a73bcfee4a4dd52178458",
+    "decl_sig_sha256": "1aa6e77bcbdb358d3f550be776637fc35a6e1f653ed080c6b4ced960cacfedb0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

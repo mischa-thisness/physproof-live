@@ -374,7 +374,7 @@ const KEY_TIPS = new Map([
     'ARCHIVAL_BASELINE — Frozen Historical Repo',
     'TIER-A RATCHET',
     'sorry',
-    'Marks lean-quantum-info as permanently read-only and superseded by the clean-room PhysProof/QuantumInfo/ spine (v4.36.0, CC0-1.0, 0 sorry).',
+    'Marks lean-quantum-info as permanently read-only and superseded by the clean-room PhysProof/QuantumInfo/ spine (v4.37.0, CC0-1.0, 0 sorry).',
     'Plain English: This repository is a museum snapshot kept for historical citation links—not active code.'
   )],
   ['archival_commit_sha', tip(
@@ -395,7 +395,7 @@ const KEY_TIPS = new Map([
     'Zero Active Imports from Archival Fork',
     'TIER-A RATCHET',
     'pure',
-    'Confirms PhysProof/lakefile.toml has completely severed vendor/lean-quantum-info/—active builds rely exclusively on the clean-room v4.36.0 PhysProof/QuantumInfo/ modules.',
+    'Confirms PhysProof/lakefile.toml has completely severed vendor/lean-quantum-info/—active builds rely exclusively on the clean-room v4.37.0 PhysProof/QuantumInfo/ modules.',
     'Plain English: Active PhysProof builds do not pull a single line of code from this archived fork.'
   )],
   ['pinned_sha', tip(
@@ -409,7 +409,7 @@ const KEY_TIPS = new Map([
     'Pinned Lean 4 Compiler Toolchain',
     'TIER-B PIN',
     'live',
-    'Exact leanprover/lean4 release version from lean-toolchain (v4.36.0 across all active repos; v4.32.2 frozen in archival lean-quantum-info).',
+    'Exact leanprover/lean4 release version from lean-toolchain (v4.37.0 across all active repos; v4.32.2 frozen in archival lean-quantum-info).',
     'Plain English: Exact version of the Lean proof checker required to reproduce every proof identically.'
   )],
   ['mathlib_rev', tip(
@@ -423,18 +423,18 @@ const KEY_TIPS = new Map([
     'Audited Lean File Count',
     'TIER-B PIN',
     'live',
-    'Exact number of project .lean source files scanned by the escape-hatch lexer (1,706 in PhysProof; 48 in physproof-system).',
+    'Exact number of project .lean source files scanned by the escape-hatch lexer (1,773 in PhysProof; 48+ in physproof-system).',
     'Plain English: Every single Lean file in the repo—counted and scanned with zero blind spots.'
   )],
   ['audited_decls', tip(
-    '66,320 Audited Declarations',
+    '66,479 Audited Declarations',
     'TIER-B PIN',
     'live',
     'Total Lean definitions, lemmas, structures, and theorems inspected by RootGates.lean\'s compile-time root linters.',
     'Plain English: Over sixty-six thousand individual math building blocks checked automatically by the linters.'
   )],
   ['live_project_axioms', tip(
-    '79 Explicitly Quarantined Project Axioms',
+    '74 Explicitly Quarantined Project Axioms',
     'TIER-B PIN',
     'pillar',
     'Exact inventory of explicit physical postulates and open-frontier axioms tracked in LiveAxiomInventory.lean. Adding any unlisted axiom breaks the build immediately.',
@@ -458,7 +458,7 @@ const KEY_TIPS = new Map([
     '15 Clean-Room QuantumInfo Files',
     'TIER-B PIN',
     'pure',
-    'Self-contained CC0-1.0 quantum information modules under PhysProof/QuantumInfo/ on Lean v4.36.0 with 0 sorrys and 0 custom axioms.',
+    'Self-contained CC0-1.0 quantum information modules under PhysProof/QuantumInfo/ on Lean v4.37.0 with 0 sorrys and 0 custom axioms.',
     'Plain English: Fifteen fresh, zero-gap quantum information files that replaced the older archived fork.'
   )],
   ['physproof_closures', tip(
@@ -1046,7 +1046,7 @@ const PROSE_IDEAS = [
     'Clean-Room Formalization',
     'PLAIN IDEA',
     'pure',
-    'Written from scratch under CC0-1.0 directly on Lean v4.36.0 with zero sorrys and zero inherited third-party code or licensing baggage.',
+    'Written from scratch under CC0-1.0 directly on Lean v4.37.0 with zero sorrys and zero inherited third-party code or licensing baggage.',
     'Plain English: Rebuilt freshly from the ground up with zero gaps and crystal-clear provenance.'
   ) },
   { id: 't_zero_mathlib', re: /\bzero-Mathlib\b/i, tip: tip(

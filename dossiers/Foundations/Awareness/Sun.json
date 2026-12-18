@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Awareness.Sun",
   "fingerprints": {
-    "decl_sig_sha256": "467b9b62de05b7f5d16178584a42ff83095c67110f658ecdc1e3fda30b1739a7",
+    "decl_sig_sha256": "d1d0cbe53dcef8cba9a191f9d610751e94183571f29fb7a572c685e01640ccb9",
     "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
     "empirical_links_sha256": "3248c26b63cc2892cd2d85428e5f92dc172ef53f73e49e957e75aff051fdc34c"
   },

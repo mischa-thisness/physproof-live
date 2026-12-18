@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.BoundedMultiplication",
   "fingerprints": {
-    "decl_sig_sha256": "e2faa096eeb1850a072bd8ba2c18c74d2d46de7f4efcd2f46b8584a3d660b296",
+    "decl_sig_sha256": "570520f65fa8f2fed5fc75ccc1b7fa1249ee2eeaa877a73eb8e2f375bd7e43a9",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

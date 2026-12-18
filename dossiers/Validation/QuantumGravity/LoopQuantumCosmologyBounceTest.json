@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.QuantumGravity.LoopQuantumCosmologyBounceTest",
   "fingerprints": {
-    "decl_sig_sha256": "e244679c2b3353ecb1aab036be86e5aec6c9523f4312bd0d930a3f5b4c27ca62",
+    "decl_sig_sha256": "c366a46d1d3a74cefe5ce4ecb33b1bad8abd6437e9b4c7b49105604f6113049c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "df0749f61b43fa8a270b255c6298a53f26133e88c3ee9e1c7e96ec7379e70cfd"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lie.BiInvariantSplitting",
   "fingerprints": {
-    "decl_sig_sha256": "b2b33392720d1ae8b1026ffa4382de3f1a6147c0abde94db56a755a413ad4e1e",
+    "decl_sig_sha256": "f26452abf31c78e4cd2e35291792a5fcc25a670d6612410a4efcc78fd439e47c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

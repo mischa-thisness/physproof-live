@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.HorizontalLiftChoice",
   "fingerprints": {
-    "decl_sig_sha256": "4b60fbec8b12ed4e187fab53e83c8d8f4611f5da4903c91486e2afeb5294dc60",
+    "decl_sig_sha256": "ca0dc49d38defa086ab1a49aaced7913b3ab3a4cfaaecece2b1cdc1d43dfd199",
     "axiom_closure_sha256": "00b23c1a5b56aa554336332928ba2802e9f79839f8b04a275b3fd9da115522c3",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

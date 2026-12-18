@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.HilbertSpaceQM",
   "fingerprints": {
-    "decl_sig_sha256": "a1b7f9127576b11bddb536bcb2f5bcce5374aa817a6e408b7e2bf811d2a25ae2",
+    "decl_sig_sha256": "92078d390b315c06070ae4a167dc238cc176ce124a767513be7d74a054193373",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "00f95b5ac7b70f04cae8f7d496268ac758ca2d84504d946e14c4b33bf490c348"
   },

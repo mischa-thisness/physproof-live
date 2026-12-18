@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ComplexAnalysis.Hadamard.CartanBounds",
   "fingerprints": {
-    "decl_sig_sha256": "3f49cc14f48c78d5929c4472671c0a158bbf5cd241be528de8015a4bfacd67a1",
+    "decl_sig_sha256": "7c852e069904784aaa6e84a0c7d1a650ccc93044f126747405b159ebca3309d8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

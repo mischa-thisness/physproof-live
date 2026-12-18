@@ -1326,6 +1326,60 @@ def compute_trust_contracts(
     if not forge_dir:
         total_docs += int(((prev_repos.get("forge") or {}).get("live_actuals") or {}).get("docs_count") or forge_docs)
 
+    # Dynamically read mathlib_rev, live_project_axioms, retired_axioms, permanent_sorry_modules from PhysProof
+    mathlib_rev = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+    mf_p = physproof_dir / "lake-manifest.json"
+    if mf_p.is_file():
+        try:
+            mf_doc = json.loads(mf_p.read_text(encoding="utf-8"))
+            for pkg in mf_doc.get("packages") or []:
+                if pkg.get("name") == "mathlib" and pkg.get("rev"):
+                    mathlib_rev = str(pkg["rev"])
+                    break
+        except Exception:
+            pass
+
+    def _parse_lean_str_list(txt: str, def_name: str) -> list[str]:
+        m_l = re.search(rf"def\s+{def_name}\s*:\s*List\s+String\s*:=\s*\[(.*?)\]", txt, re.DOTALL)
+        return re.findall(r'"([^"]+)"', m_l.group(1)) if m_l else []
+
+    live_project_axioms = 74
+    ax_p = physproof_dir / "PhysProof" / "Axioms" / "AxiomLists.lean"
+    if not ax_p.is_file():
+        ax_p = physproof_dir / "PhysProof" / "Axioms" / "LiveAxiomInventory.lean"
+    if ax_p.is_file():
+        ax_txt = ax_p.read_text(encoding="utf-8", errors="replace")
+        m_all = _parse_lean_str_list(ax_txt, "mathlibDebtItems")
+        m_ret = set(_parse_lean_str_list(ax_txt, "retiredMathlibDebtItems"))
+        f_all = _parse_lean_str_list(ax_txt, "frontierResearchItems")
+        f_ret = set(_parse_lean_str_list(ax_txt, "retiredFrontierResearchItems"))
+        u_all = _parse_lean_str_list(ax_txt, "unlistedLiveAxiomItems")
+        if m_all or f_all or u_all:
+            live_project_axioms = (
+                len([x for x in m_all if x not in m_ret])
+                + len([x for x in f_all if x not in f_ret])
+                + len(u_all)
+            )
+
+    retired_axioms = 49
+    if rg_p.is_file():
+        ret_hits = set(re.findall(r'assert_axiom_retired\s+"([^"]+)"', rg_p.read_text(encoding="utf-8", errors="replace")))
+        if ret_hits:
+            retired_axioms = len(ret_hits)
+
+    permanent_sorry_modules = 12
+    psr_p = physproof_dir / "PhysProof" / "Validation" / "PermanentSorryRegistry.lean"
+    if psr_p.is_file():
+        m_psr = re.search(
+            r"def\s+permanentSorryModules\s*:\s*List\s+Name\s*:=\s*\[(.*?)\]",
+            psr_p.read_text(encoding="utf-8", errors="replace"),
+            re.DOTALL,
+        )
+        if m_psr:
+            psr_hits = re.findall(r"`[A-Za-z0-9_.]+", m_psr.group(1))
+            if psr_hits:
+                permanent_sorry_modules = len(psr_hits)
+
     if stamp_trust:
         if (physproof_dir / "TRUST.md").is_file():
             stamp_trust_pins_in_file(
@@ -1333,18 +1387,18 @@ def compute_trust_contracts(
                 [
                     ("pinned_sha", _git_head_sha(physproof_dir), "`PhysProof` `HEAD`"),
                     ("toolchain", (physproof_dir / "lean-toolchain").read_text(encoding="utf-8").strip(), "`lean-toolchain`"),
-                    ("mathlib_rev", "fc4f59e577feb1a4956671bc04ac18aaaf8cd842", "`lake-manifest.json`"),
-                    ("lean_files", str(pp_surf.get("lean_files", 1706)), "`check_lean_hygiene.py` lexer scan"),
-                    ("audited_decls", str(pp_surf.get("audited_decls") or 66320), "`PhysProof/Validation/RootGates.lean`"),
-                    ("unused_physics_hyp", str(pp_surf.get("unused_physics_hyp") if pp_surf.get("unused_physics_hyp") is not None else 28), "`PhysProof/Validation/RootGates.lean`"),
+                    ("mathlib_rev", mathlib_rev, "`lake-manifest.json`"),
+                    ("lean_files", str(pp_surf.get("lean_files", 1773)), "`check_lean_hygiene.py` lexer scan"),
+                    ("audited_decls", str(pp_surf.get("audited_decls") or 66479), "`PhysProof/Validation/RootGates.lean`"),
+                    ("unused_physics_hyp", str(pp_surf.get("unused_physics_hyp") if pp_surf.get("unused_physics_hyp") is not None else 7), "`PhysProof/Validation/RootGates.lean`"),
                     ("forbidden_escape_hatches", str(pp_surf.get("forbidden_total", 0)), "`check_lean_hygiene.py --vendor-audit`"),
-                    ("native_decide_hits", str(pp_surf.get("native_decide_hits", 24)), "`PhysProof/Foundations/ItFromBit/GapCorrectness*.lean`"),
-                    ("native_decide_files", str(pp_surf.get("native_decide_files", 6)), "`check_lean_hygiene.py` (`NATIVE_DECIDE_PINNED_COUNTS`)"),
+                    ("native_decide_hits", str(pp_surf.get("native_decide_hits", 0)), "`check_lean_hygiene.py` (`NATIVE_DECIDE_PINNED_COUNTS`)"),
+                    ("native_decide_files", str(pp_surf.get("native_decide_files", 0)), "`check_lean_hygiene.py` (`NATIVE_DECIDE_PINNED_COUNTS`)"),
                     ("bv_decide_hits", str(pp_surf.get("bv_decide", 0)), "`check_lean_hygiene.py`"),
                     ("root_linters", str(root_linters), "`PhysProof/Validation/RootGates.lean` (`8` zero-error + `1` pinned baseline)"),
-                    ("live_project_axioms", "79", "`PhysProof/Axioms/LiveAxiomInventory.lean`"),
-                    ("retired_axioms", "44", "`PhysProof/Validation/RootGates.lean` (`assert_axiom_retired`)"),
-                    ("permanent_sorry_modules", "12", "`PhysProof/Validation/PermanentSorryRegistry.lean`"),
+                    ("live_project_axioms", str(live_project_axioms), "`PhysProof/Axioms/LiveAxiomInventory.lean`"),
+                    ("retired_axioms", str(retired_axioms), "`PhysProof/Validation/RootGates.lean` (`assert_axiom_retired`)"),
+                    ("permanent_sorry_modules", str(permanent_sorry_modules), "`PhysProof/Validation/PermanentSorryRegistry.lean`"),
                     ("quantum_info_cleanroom_files", str(qi_cleanroom), "`PhysProof/QuantumInfo/**/*.lean` (`CC0-1.0`, zero `sorry`)"),
                     ("physproof_closures", str(pp_closures), "`physproof-live/public/data/proofs.json`"),
                 ],

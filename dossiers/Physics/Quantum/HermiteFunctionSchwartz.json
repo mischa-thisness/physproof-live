@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.HermiteFunctionSchwartz",
   "fingerprints": {
-    "decl_sig_sha256": "846286f1a45b41b2d99471ebb3e3272f351f306fe86b1aa7da375237aa263418",
+    "decl_sig_sha256": "8db2852201d1929450a8bca33addbb6212f7b62445cb5eba3f5d03b6ef1d9af0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

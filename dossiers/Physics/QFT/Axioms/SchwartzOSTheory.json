@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Axioms.SchwartzOSTheory",
   "fingerprints": {
-    "decl_sig_sha256": "709ea33f3937a9f5be08ec5580041b6cb703b613e6a49dd4381945f5643e0560",
+    "decl_sig_sha256": "8bb8f9ce1c4d9e9247aefe284e937a56728f347dac82e7dc540750df2f915da9",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

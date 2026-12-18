@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds",
   "fingerprints": {
-    "decl_sig_sha256": "8ee57a35f6add0a7ca1f255ad735981226600c3032a14828af6f3c46b7eeeab9",
+    "decl_sig_sha256": "b2c18b3bb0e808a730664d011eded208be12ed3d033c94106a098d2a607283e3",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

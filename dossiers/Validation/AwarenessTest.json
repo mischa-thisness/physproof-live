@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.AwarenessTest",
   "fingerprints": {
-    "decl_sig_sha256": "124b7c078c00dc99b794d517396d09607a0bf3066d73b0e5a13bfc2de8b9e8bf",
+    "decl_sig_sha256": "42443ed90fcc39dbf2b5bb1db0e9459a5c70bcb6569cd21fed0dd030ae2821e3",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "8c788f0cd19b508f364c79bbe012d82e3d5f74802690bf18ccd58109dcab116f"
   },

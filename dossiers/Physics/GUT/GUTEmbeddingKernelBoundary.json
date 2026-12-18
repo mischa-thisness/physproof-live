@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.GUT.GUTEmbeddingKernelBoundary",
   "fingerprints": {
-    "decl_sig_sha256": "4e74a2960aed423dc3ff499d9a16468ef6ea37254067856002beec457847f349",
+    "decl_sig_sha256": "1712991354a58c1f5c07fa68639f680acf8ec1d326334a1f35d44b3b24a4955e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

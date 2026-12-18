@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FockImplementerRigidity",
   "fingerprints": {
-    "decl_sig_sha256": "8f57ac8d8fe8d724fc27695e54a1736892d21681132be797823ad21636a939e0",
+    "decl_sig_sha256": "d116c0015b1e166e415afb161b34ccc80e27d0f615f6829ae70ac5a42479beb9",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

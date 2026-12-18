@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Util.AxiomCarriers",
   "fingerprints": {
-    "decl_sig_sha256": "3a499a79b1ac782934384da0bf9c617c0abebc1c510593ed09198b3c065d663e",
+    "decl_sig_sha256": "609f17bc1408861126a32649e88ea39abbd61b9c53b3e0cdae7da3bd31ede2b4",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

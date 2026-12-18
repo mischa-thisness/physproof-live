@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.PageWoottersConditioning",
   "fingerprints": {
-    "decl_sig_sha256": "cd60410b4e29bcb7dc0a67ea46381512c52351019d6b025509a1cb2ef29233bf",
+    "decl_sig_sha256": "bda3db176c6cede054641c3c23f58c974fe879566b4e9ea73b87b01f11a7fe58",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "cdf9b4e73a95b391990cde45d555f6e3838e55119b5eef442da0bb38a08e0b1c"
   },

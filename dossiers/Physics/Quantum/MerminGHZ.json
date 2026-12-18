@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.MerminGHZ",
   "fingerprints": {
-    "decl_sig_sha256": "db624901e33f5aecf66716b1518efc7b7c1b9be67acb0fb100aa7e587dda7514",
+    "decl_sig_sha256": "166513482d4a3fcc2dd7441c44e4ebdc6bac37fe090591bd8ca7d840b96bcd64",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "38395fa8d19ab73cf847440f68401099f611b1177a54d3ef2d80e14414216a91"
   },

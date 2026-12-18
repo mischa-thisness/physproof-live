@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.CPTTest",
   "fingerprints": {
-    "decl_sig_sha256": "028362950fb0d57718691a0cf37a43798a881a97baac634a0b51dd5af2b5fa9d",
+    "decl_sig_sha256": "279ac9159820021ca27048521b2d194bf0c6bbf523e11c5217c790354578e6cf",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "14784fd50f9d8d82a19f5ad48f3a03e3f917bf6ed0a4aa05024b02a9d0ee8880"
   },

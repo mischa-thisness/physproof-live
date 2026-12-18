@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GridEntropyConditionerStability",
   "fingerprints": {
-    "decl_sig_sha256": "dd417c90dc4c2be086740d6b97766d57a0e06c4e4df1bbcf1611a96a617016bf",
+    "decl_sig_sha256": "3a6b113a285721c7b248b6593345c426af57f3b11738c8c7a72e8030693ac0dc",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

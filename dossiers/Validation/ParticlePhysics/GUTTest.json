@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.GUTTest",
   "fingerprints": {
-    "decl_sig_sha256": "2218edd58ba0ce06f2a4a994f9c208ddf96dfd276fad75ee6d029339319b92b1",
+    "decl_sig_sha256": "8b29a5547edbce843dcdec8cb1ee43d9e0b6fa6c79e147973f188b4cb2c38596",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "aae319b0d777cbb3ac27037b717b7b1b384441319033e6f8cba55770174cdde7"
   },

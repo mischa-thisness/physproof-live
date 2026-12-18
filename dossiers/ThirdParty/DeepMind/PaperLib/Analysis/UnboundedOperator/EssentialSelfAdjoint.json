@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.UnboundedOperator.EssentialSelfAdjoint",
   "fingerprints": {
-    "decl_sig_sha256": "8cef52be098770da69aff3cd2f0af98bdc3e9a06b565681068df75c4f55efd04",
+    "decl_sig_sha256": "fe9fc63d47128f176afa8ae089a346a0d21e38cacbf370e05732f9ff1bc6e98f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

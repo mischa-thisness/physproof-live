@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.Matrix.KroneckerMulVec",
   "fingerprints": {
-    "decl_sig_sha256": "b0cb6c529f1030f8296c56f1a72b76fd85db68a2b03fdccdc865c872e6e5f2c6",
+    "decl_sig_sha256": "1f3eba30804399fad924139ae34c97a8abb1e0e40b2cd655a940630a5c40c443",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.CosmologyGravity.BlackHoleShadowTest",
   "fingerprints": {
-    "decl_sig_sha256": "e7832ce59bfb3edb0e69dcc3d379ad32af10c3940208bc1c29509d26900b5eb6",
+    "decl_sig_sha256": "902d1aced43606ba82a9ac77f4e430839e40f5f69dc196c2860485a33ba0e530",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "57059bf276c8b286ce6ad6d6aa5096058a679f161aae20aeaf3c536e92b696f8"
   },

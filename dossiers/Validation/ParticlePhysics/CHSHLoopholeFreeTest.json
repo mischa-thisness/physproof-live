@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.CHSHLoopholeFreeTest",
   "fingerprints": {
-    "decl_sig_sha256": "4c514ea3e2460edd571d00c46a93b52d04d24ac030d70ce46169c93ac07fec75",
+    "decl_sig_sha256": "218c28a8eeda1054b259ece25ab63301fe772315e0a3f0785ff4fc97b505c6ad",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "f9197d396cc55556c7df13b1684619b895554e3b5c83237337e34fe7eec2f99d"
   },

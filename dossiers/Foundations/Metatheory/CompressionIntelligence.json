@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Metatheory.CompressionIntelligence",
   "fingerprints": {
-    "decl_sig_sha256": "bbeb1ba29ac32296548849e73b4ff90736d17d17a99aed2861ae13e780c76b50",
+    "decl_sig_sha256": "d809ffbf3f47bd710d1f7d04a03725f9642929aab70b55609d58b59dcc578aff",
     "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
     "empirical_links_sha256": "3248c26b63cc2892cd2d85428e5f92dc172ef53f73e49e957e75aff051fdc34c"
   },

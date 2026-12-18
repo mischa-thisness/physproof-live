@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.CondensedMatter.TorsionalFiniteMotion",
   "fingerprints": {
-    "decl_sig_sha256": "dfa870234b4bb2fe578dc7c6a96d4d31f41243d8a1a295589583b4ed217afbfa",
+    "decl_sig_sha256": "12b119741b9ed5ff2ccb1bdb93902744b4669868807fecb4fe8dd73dac532f29",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

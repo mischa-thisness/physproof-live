@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.ClassicalTeleportationBound",
   "fingerprints": {
-    "decl_sig_sha256": "6943b1a54203a63b048cbe5d8335fef74bcd83d87ca6ed73abc7fc87ca74da3d",
+    "decl_sig_sha256": "7165b333b3521214a6bacd80973bc20a43acffdc408dd7b689bd835839f845fa",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "d3e2f228ef297bfbb36b1b188e599f80fb58c004f04725a4fe90a12f103c4f83"
   },

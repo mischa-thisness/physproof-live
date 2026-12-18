@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.AharonovBohmLocalMeasurement",
   "fingerprints": {
-    "decl_sig_sha256": "0485568ad2ab1b367108c0723147f422c1f99d6f809fd830cb085dd5dec7004a",
+    "decl_sig_sha256": "bdabb9db8b808e13d01b00f6ce1b5e284744b18ebddd51f8a591c09c7cd19b90",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "151e2a0b44d9a1c9d0eb2af5231acfb3b4b21007036b7492808fd835c36e263d"
   },

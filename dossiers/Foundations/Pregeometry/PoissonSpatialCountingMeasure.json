@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.PoissonSpatialCountingMeasure",
   "fingerprints": {
-    "decl_sig_sha256": "44957e12188172c5158a4d0bd0794db5c6cb9e03c2e8576ae9957f4f5a08d494",
+    "decl_sig_sha256": "df289be845f4f1c835813e2f71ba2f8a55e342ca120ec605c3d823dd7a61ef4e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

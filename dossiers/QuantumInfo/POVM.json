@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.QuantumInfo.POVM",
   "fingerprints": {
-    "decl_sig_sha256": "a17f1616e50099f54bba9451d7f16de50a8fe8e71c79e4738c19fe52ac22c037",
+    "decl_sig_sha256": "4f7922fc059399b204ba81ecc889d18443f58ab01b389424498b41b65d184d5c",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "68ab4b75cdc993f5d12169b81d1a0bdf7516b65c4632c43e76b9fd347cefc45d"
   },

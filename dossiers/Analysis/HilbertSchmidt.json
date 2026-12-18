@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.HilbertSchmidt",
   "fingerprints": {
-    "decl_sig_sha256": "356cc02900159ad4fee121bb188e5df3cb2369f85d18fc936ac1a7c0ed45fd5b",
+    "decl_sig_sha256": "d45e12ae64b906bdee2b8c3413949d60bfa04efdee2574d944df6667bf5c10f5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

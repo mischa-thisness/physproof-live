@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.MargolusLevitinBound",
   "fingerprints": {
-    "decl_sig_sha256": "fe903e05abf2871dd7a646fabc72322619a4557f0e71bfb208f44a965aca758c",
+    "decl_sig_sha256": "cc281321bde9fdc5f667d084d28b7fa6a832c649198b3b23236268d9609b52ea",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

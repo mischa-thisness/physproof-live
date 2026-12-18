@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.PauliJordanTimeSlicing",
   "fingerprints": {
-    "decl_sig_sha256": "b07448169ed50b978e24c63a1964490a6de90de410d6eb024e9c4903fe598812",
+    "decl_sig_sha256": "e3943b72097283df2e07774e80706e694c06898c4fd6f1c74d2f7f0f15057734",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

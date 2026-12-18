@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.SpecialLinearKilling",
   "fingerprints": {
-    "decl_sig_sha256": "755a5d044ca401321e3b20bfaaac35738b9a6e071248afd95c626b0c5d6a3b44",
+    "decl_sig_sha256": "0ca02d80f8faa4bc8e1ff306994a98b3d5d260bb813f07a7e7ac695f990a8aa1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

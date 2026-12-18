@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.FreeKineticResolvent",
   "fingerprints": {
-    "decl_sig_sha256": "5f91f25a00cc410c23ab36880756687856224536812309558d946dc0539645b5",
+    "decl_sig_sha256": "803da9d95578586de598836069e1465209f1786bc6b005a6e82b8c2eb6c4c6f5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

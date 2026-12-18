@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.MandelstamTammConstant",
   "fingerprints": {
-    "decl_sig_sha256": "c81a01788c2055b4113f07d5d9901c845d772f2188d19700bd9cd6ae831e9266",
+    "decl_sig_sha256": "4a17fcc015de5fb55786c6325d493f2792b2546dfb9c3ef4ed47080dcf5ca784",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "5ac09cfd54f421d0be6252cf11600bb17f86ae3e350cf7714b9131db93b7c06f"
   },

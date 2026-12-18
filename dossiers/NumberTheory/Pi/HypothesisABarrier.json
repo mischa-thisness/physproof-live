@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.NumberTheory.Pi.HypothesisABarrier",
   "fingerprints": {
-    "decl_sig_sha256": "e27b6cfc5456a59592c00550aba552b57f5dfadebb7021bd738621f120967876",
+    "decl_sig_sha256": "8d2773b8201c82a4601d3ad96858bc7f54b172e41caac57d2543a1c87650b7e0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },

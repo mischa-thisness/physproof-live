@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.CondensedMatter.FQHEFractionalChargeTest",
   "fingerprints": {
-    "decl_sig_sha256": "0be8bf23a792359b2a3f02615be32fd0d344a986293436ae9635dbd82715c3b7",
+    "decl_sig_sha256": "7cc9b05fc13ff931310479fc504e44c299715d37e236a5c2ae9fb2759a47c7b0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "bec6fd6979dede2e3c5b5f19fef0f0becaf30adf8eb276fa9212a07eecb067e0"
   },

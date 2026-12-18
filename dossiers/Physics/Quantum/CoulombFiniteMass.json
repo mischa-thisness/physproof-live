@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.CoulombFiniteMass",
   "fingerprints": {
-    "decl_sig_sha256": "be76919da981bf0233d504050ca15deb46f94ef5ca5207db7510b8a0c65b882c",
+    "decl_sig_sha256": "76de9f89def646285271d43223b0f1feb5435f26fc9137243fbbdc9072a34609",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "9a8cc65cea565b1037d4f8291f7887e2b6e3d3dfc47af3cdbd6a0c191af9aaec"
   },

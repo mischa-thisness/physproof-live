@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.Triangle",
   "fingerprints": {
-    "decl_sig_sha256": "fb63cda9e1857a283932a1fe88843e5bbac728f14964e1686e7b4b38171905bf",
+    "decl_sig_sha256": "7865d6de67ea076fa6dd5a89906e337553f5f48a51e5c915a266090cbe114ffb",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

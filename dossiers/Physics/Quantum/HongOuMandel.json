@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.HongOuMandel",
   "fingerprints": {
-    "decl_sig_sha256": "e1c3092e0ec2cbd3e3321eb7107fc7fc1f51b276a87951f642f6303970761c2d",
+    "decl_sig_sha256": "aec00db94244307f2899b3cd526bcad89760a8df443c6db8fac4dc98de749584",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "ca938c13849cc1fdf0dad8bbdabe5b2970ec8f164f1a47ad6bc31922af0c9abb"
   },

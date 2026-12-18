@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.MetrologyDetectionChannel",
   "fingerprints": {
-    "decl_sig_sha256": "a057dca69a9773e70fc50ddf758505fe2c54bac002f5f80ad91611093dd56ed7",
+    "decl_sig_sha256": "8ad37d027d5298f990997a21e3cf5f8c615486b62d1060bb6af3c7497fc341c2",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "0ec2eb4978071aaff655ea30530545fe80d0214bc06196e37e7ac4f01117b412"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Axioms.TemperedWightman",
   "fingerprints": {
-    "decl_sig_sha256": "09e6ece9e4d096c5358b2ba1b63ec785991d7f0b786f03ef86c527f27a8e7cb8",
+    "decl_sig_sha256": "7ae106d05ec0c62fcf0e1acf2aa325eb913fd46fc4e3c98c81b91a05bf7750ab",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

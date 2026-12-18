@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.PVMMeasureIntegration",
   "fingerprints": {
-    "decl_sig_sha256": "a07fc4a88130924acfbcd15ae7135705f374103e955b699af59bd15aa5160595",
+    "decl_sig_sha256": "0ce85028f87651c8f7a41d5e8a8c118468996bdac4d9be2b2db0309f9a3c5117",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

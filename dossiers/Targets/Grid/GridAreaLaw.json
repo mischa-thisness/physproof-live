@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridAreaLaw",
   "fingerprints": {
-    "decl_sig_sha256": "c78626394761809161b82ed5e5179a1243d110e911ba774dae8cb288c93b1f62",
+    "decl_sig_sha256": "86a293e3b1f2a100d7c81e7ac0c63a9415dda3f40d203f8acf46c0b855901517",
     "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

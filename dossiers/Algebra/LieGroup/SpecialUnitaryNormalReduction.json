@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.SpecialUnitaryNormalReduction",
   "fingerprints": {
-    "decl_sig_sha256": "e391e2c913cdbb4935c002f4fdb1e770543a7bc2427aebcee88cca675cba3aa1",
+    "decl_sig_sha256": "2ac8db7618cf77202e18271cea8080b535826e1a85e8a7e3ebe8acd8ffa466a6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

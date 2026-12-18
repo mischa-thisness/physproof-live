@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Combinatorics.SimpleGraph.ConnectedSubsets",
   "fingerprints": {
-    "decl_sig_sha256": "014add9be8e042671d2f76fe679d22fb3a8918205d7dcbe5881b2339308e67e2",
+    "decl_sig_sha256": "0daddaa8d34f09e7d2d9cdfa271bdc1fd833c7c379069c6f07d83173739b91b7",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

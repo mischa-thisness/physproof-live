@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GridEntropySubadditivity",
   "fingerprints": {
-    "decl_sig_sha256": "ba9b77cb9d445a6a53056b6c147e4df0cbf0a410ce045a9b9d7ffd5c3aaac2e0",
+    "decl_sig_sha256": "5e58b54b05ff3c7a681ed75435a847f2cd833e0004162120264bc51f7df22d10",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

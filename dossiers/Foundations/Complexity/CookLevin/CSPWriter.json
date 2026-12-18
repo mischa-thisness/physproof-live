@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.CSPWriter",
   "fingerprints": {
-    "decl_sig_sha256": "cacd1281aa0643541a728474c842c182a6ca84eaeaecdcd18aff1445ba66d6d6",
+    "decl_sig_sha256": "82065293f640b8a7f92c9f458f752716d8f3bc880146ae3928c0ece470e0c8b7",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

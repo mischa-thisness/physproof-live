@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.CertificatePadding",
   "fingerprints": {
-    "decl_sig_sha256": "2cc707b7562cdabfd09250d09eede520b6bee267c439b6f178ad71e08d47ebc1",
+    "decl_sig_sha256": "48ad94370ca00d5148d095a8b4632e76db16fe6b89c9fe23aacd59549d536331",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

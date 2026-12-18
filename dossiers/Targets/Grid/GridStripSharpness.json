@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridStripSharpness",
   "fingerprints": {
-    "decl_sig_sha256": "7a5820dbd296fcbce9dea05ad80e9bae8cf6955579b770ef687dcd92bc1efe82",
+    "decl_sig_sha256": "d547d43214f7a3c4e8a365392f7703e1555a58e974b178de9b6d3555084e45f0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ItFromBit.ItFromBit",
   "fingerprints": {
-    "decl_sig_sha256": "01a2482310206cfa6069a8ba76323d0d77e47a3d65d1befef1421f9fded3b879",
+    "decl_sig_sha256": "392cd5f0fcd7f51e7e9ed80d6469eae699dfa770451915e790e1aeff78798906",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "f29cea29c00d217a1862fe4d96db009b59f0ea155abf2014c0cfb6a870628bac"
   },

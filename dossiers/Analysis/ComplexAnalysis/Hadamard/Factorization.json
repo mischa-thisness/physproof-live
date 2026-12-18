@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ComplexAnalysis.Hadamard.Factorization",
   "fingerprints": {
-    "decl_sig_sha256": "5ba483d4221aa9d184985f845567db5921c894d6ec4e02976a894a81c10f2905",
+    "decl_sig_sha256": "6e1ea22d70e3e982a5165471af60b61083356d92d67cb9f71a53b2d1d5eecd8f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

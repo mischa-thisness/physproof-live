@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.MetrologySensitivity",
   "fingerprints": {
-    "decl_sig_sha256": "e075221af531810a83d70e424a0abf2ff4cc361162dbcfdf94b44038255cc468",
+    "decl_sig_sha256": "b9356602b4bc4ac06da356a7d6a2c710e0e40650f501791851053490624911a6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "93d5c3cbecb2a078f438f227153ed957cf70277431c26f34840efe4e775800ff"
   },

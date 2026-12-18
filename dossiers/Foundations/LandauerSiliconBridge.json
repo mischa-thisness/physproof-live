@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationThermodynamics.LandauerSiliconBridge",
   "fingerprints": {
-    "decl_sig_sha256": "6d63d2bcca67e0ceb34c6ec08ac75b04e7f53bd295010930ae3ccd938dae49ec",
+    "decl_sig_sha256": "2fe107023257bc94ea1b0650bf635a693d18c261ba2388991f3147eb6736246e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },

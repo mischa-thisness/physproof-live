@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.CosmologyGravity.CyclicUniverseTest",
   "fingerprints": {
-    "decl_sig_sha256": "9910570dfdd7c23edd549c3c5cfa09e37e77a07256702010a757da759bdd6c1b",
+    "decl_sig_sha256": "9e40df5778cbdba7c9706eebb6e81ef126baa4d37607a3b7cff87be9e006254f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "97439f54f3245abdf5ec02fc43a84d8839cb35cf8dd1d719796972b39f6e8bab"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialRepresentation",
   "fingerprints": {
-    "decl_sig_sha256": "b4d9fdefcf7c9b59160a02cc244e331b332aaa40ac2a8a128dfd55956d2211e1",
+    "decl_sig_sha256": "6448860290643425417cb114597f73c10c99d42548600ee480b36543b10a3e7f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "8a5d8fa1935776be746e9e4a27f9140fbb0886aec7100520ce786b619f04daf9"
   },

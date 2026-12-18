@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Classical.Symplectic.Integrators",
   "fingerprints": {
-    "decl_sig_sha256": "ecfc5eeeb6e417ff1d28cfda67359ba46d30355067dfb2e4106567288678a2f0",
+    "decl_sig_sha256": "153fed8b310bc127027d1c073b6dfca31e8b9e411fde09531a6f97fa232749bb",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "216fb3e814dadc7a672481d7ecc1b8eb571a60801d182d023d0b4cc4eb3d9684"
   },

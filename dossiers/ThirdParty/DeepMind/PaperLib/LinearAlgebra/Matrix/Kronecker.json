@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.LinearAlgebra.Matrix.Kronecker",
   "fingerprints": {
-    "decl_sig_sha256": "48cfa92585b62316388f027b06356a4109d9f236bb1bdff755d00583c3c86b8b",
+    "decl_sig_sha256": "e9f70d7a6641c5922ab8de4aceda49d8f34347d5434db1246344ce70907e09cb",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

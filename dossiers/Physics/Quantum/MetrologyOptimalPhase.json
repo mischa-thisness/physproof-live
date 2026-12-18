@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.MetrologyOptimalPhase",
   "fingerprints": {
-    "decl_sig_sha256": "7af1ec670cf2c1e04c611c9e4731f8267ce661d18b7585343ecd2293a097f2d5",
+    "decl_sig_sha256": "0677b54c488944fc82be75832188be5a68103a0016dcb04a333fbc299eeaa7ea",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "ad53f1e59329c6897d5b44d0ebe0295db9619feb6ef23ed265ab72c95374c5eb"
   },

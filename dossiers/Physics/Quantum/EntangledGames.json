@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.EntangledGames",
   "fingerprints": {
-    "decl_sig_sha256": "99ab4fdd20b63ef4bc386a510b9fc512253e8ef1b34ce2d859ac8686982434bb",
+    "decl_sig_sha256": "e6df43320262b275ebe906fba7b854f8a8ed50b1d080af3953b47efc588f7dfb",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

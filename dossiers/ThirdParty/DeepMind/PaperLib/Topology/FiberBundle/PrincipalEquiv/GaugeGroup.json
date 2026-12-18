@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Topology.FiberBundle.PrincipalEquiv.GaugeGroup",
   "fingerprints": {
-    "decl_sig_sha256": "fc86c6a5b89802a59628eaa0484fcee6c55341014e345eb3c7f9327d91ace7a5",
+    "decl_sig_sha256": "40bf678155907744f1e4574dd712f1a18a18cc1f2cf95568acd0ca538c961ba4",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

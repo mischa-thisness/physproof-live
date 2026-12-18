@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.AQFTDHR.SimpleConjugates",
   "fingerprints": {
-    "decl_sig_sha256": "31d1531b4994dc4702b348b42e5588079700b75be12002a76e4347a31406e0e6",
+    "decl_sig_sha256": "da5b1e356b12ceeb654c25fffc224d70073ee75a2fb490bbc762b2a700037d69",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

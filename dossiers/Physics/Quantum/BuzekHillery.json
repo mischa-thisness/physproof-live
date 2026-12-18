@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.BuzekHillery",
   "fingerprints": {
-    "decl_sig_sha256": "4471be313c4d22a3e55d334f8156414de64ba0c67157c1304600a0464636781d",
+    "decl_sig_sha256": "c2face077df6dba185fe6d4a4a2300d5e982fedc5d402049aa9e71daeb44fc3a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "6b76cdf74f5bae54c1e04bd3f56a4b2f0d125a4292f86874c9e134212f474c2a"
   },

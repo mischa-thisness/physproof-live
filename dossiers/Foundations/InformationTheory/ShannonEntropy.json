@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationTheory.ShannonEntropy",
   "fingerprints": {
-    "decl_sig_sha256": "3dd71c6ab7885b4e27cbe1b36d271a6a49cda470afdc144d84a8b3351e4970d1",
+    "decl_sig_sha256": "b1d3bf3615564de00d96d4094620bb65d73c021237bafc3a6cad7c488970d344",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1ae73fbf6b87fa23d7f0a846eeb03f85e4b47339aa03951ab4f5c2d13aaab1b1"
   },

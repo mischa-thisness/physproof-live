@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ComputableAnalysis.PredictionEquivalence",
   "fingerprints": {
-    "decl_sig_sha256": "33db882d34e48ef243a35d3567fe4c82f1bb8518f691da5a0273c31bfd186568",
+    "decl_sig_sha256": "b00493635ebda8e7f1a6285620bdb8d722e8fc1a46df73b233efbef9bd3faa06",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

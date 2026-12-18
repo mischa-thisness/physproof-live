@@ -1,7 +1,7 @@
 {
   "module": "EllipticPdes.Form.DivFormEuclidean",
   "fingerprints": {
-    "decl_sig_sha256": "284bfd1649193a539a4cb2bea3e2474ce26edee6fbe656e934e1863a8c7557ee",
+    "decl_sig_sha256": "e15a7d27d5ff00a5daa9da06e0f93757cfbf87c7c0394aa664cd1788f8f932e8",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

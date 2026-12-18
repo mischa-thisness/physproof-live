@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.CrossValidation",
   "fingerprints": {
-    "decl_sig_sha256": "41293be526e46761cf1cce0ce2f182c3a9d8188c05e39582b7558aafb0fccad9",
+    "decl_sig_sha256": "487119ff54d3b51804c8c87cf596b483264bed6815f162f56b7cb845349baadb",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

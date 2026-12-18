@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.HeisenbergMetrologyTest",
   "fingerprints": {
-    "decl_sig_sha256": "ee6962bfa125c0c7387d8933f2ae7db7bebf8a60536d0f1323fe043595cd72c7",
+    "decl_sig_sha256": "f5a029473ea9840ec3d46ab09e1f0cf1d191bec614d8a3390eab0bb778c00ac4",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "318d157002b1baf2c1afc7b73ea5986dfd030da8a8abf4df52da5202dae361ed"
   },

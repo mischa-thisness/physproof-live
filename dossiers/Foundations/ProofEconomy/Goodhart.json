@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ProofEconomy.Goodhart",
   "fingerprints": {
-    "decl_sig_sha256": "0d32aea861fe0f714e527e285c537cc0eb2a0cf0868f4f75144e615b8b757d58",
+    "decl_sig_sha256": "69a5da9f197a3fad5b033fe9ae9d376df5e0f8a99225ceec3c8f264981bf0196",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarFiniteTubeCovarianceReduction",
   "fingerprints": {
-    "decl_sig_sha256": "318919e9d6efc62210e91ad7d6f1ad2a93efa2c227f89361d257acd9e7495117",
+    "decl_sig_sha256": "cb21349d745195e750808b1f9d84140d596a042cf8e9d7d09a6bbb224160490c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ProofEconomy.Renewal",
   "fingerprints": {
-    "decl_sig_sha256": "11d94f5b0c0a79b5de7c0d2c5e70bdf5d5ae0e68acae984c6f0818fe64c1157b",
+    "decl_sig_sha256": "89c01ce0cdd9a5d34c408d7030996873998c2c2b8870b79cc7eda19b23498213",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

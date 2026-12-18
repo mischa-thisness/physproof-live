@@ -1,7 +1,7 @@
 {
   "module": "EllipticPdes.Poincare.Domain",
   "fingerprints": {
-    "decl_sig_sha256": "706d69ca2809eb743ce2121c30449cf4ef91c8bc9c0756aa316f09d84d8af904",
+    "decl_sig_sha256": "c0889a542d937678f085c94aaf3c63a7d164a0c75f50070e94b6646527018a6d",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

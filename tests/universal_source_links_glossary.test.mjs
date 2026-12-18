@@ -81,10 +81,10 @@ test('Universal 17-repo Lean/Mathlib/leanprover-community/system module, facet &
   assert.equal(qqUrl?.repo, 'quote4');
   assert.equal(qqUrl?.relPath, 'Qq.lean');
 
-  const blobUrl = parseGitHubSourceUrl('https://github.com/leanprover-community/mathlib4/blob/v4.36.0/Cache/Main.lean#L42');
+  const blobUrl = parseGitHubSourceUrl('https://github.com/leanprover-community/mathlib4/blob/v4.37.0/Cache/Main.lean#L42');
   assert.equal(blobUrl?.repo, 'mathlib4');
   assert.equal(blobUrl?.relPath, 'Cache/Main.lean');
-  assert.equal(blobUrl?.sha, 'v4.36.0');
+  assert.equal(blobUrl?.sha, 'v4.37.0');
   assert.equal(blobUrl?.line, 42);
 
   // Disallowed external GitHub repo must return null (strict allowlist)
@@ -132,10 +132,10 @@ test('Live Feed: every production entry resolves a source link, Lake facets pars
 
   // 2. Every production event class resolves a non-empty source target
   const sampleEvents = [
-    { kind: 'lean', module: 'PhysProof.git', text: "info: importGraph: fetching revision '8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0' from https://github.com/leanprover-community/import-graph" },
+    { kind: 'lean', module: 'PhysProof.git', text: "info: importGraph: fetching revision 'f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4' from https://github.com/leanprover-community/import-graph" },
     { kind: 'lean', module: 'PhysProof.git', text: 'info: Qq: materializing new dependency' },
     { kind: 'lean', module: 'PhysProof.git', text: 'Downloaded: 3150 file(s) [attempted 3150/9117 = 34%, 2339 KB/s]' },
-    { kind: 'lean', module: 'PhysProof.git', text: 'info: TauCeti: downloading build outputs for revision d91980bdc255e6e50506be147ad9bcb88eb9fcc0' },
+    { kind: 'lean', module: 'PhysProof.git', text: 'info: TauCeti: downloading build outputs for revision 5eceea9073037a033fd61c84f586d182422eb7f2' },
     { kind: 'tool', module: '', text: 'invoked: read_file, edit_file, run_command' },
     { kind: 'status', module: 'PhysProofSoC.RefinementProof', text: '[1/5 LEAN] Building PhysProofSoC v0.2 kernel proofs' },
     { kind: 'tool', module: 'rtl/physproof_soc.v', text: '[5/5 EDA] Running Verilator / Icarus TB / Yosys ECP5 + equiv...' },

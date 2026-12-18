@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Metatheory.PisoAuditCli",
   "fingerprints": {
-    "decl_sig_sha256": "16b5db611b829e2966eff7d4f463488f24d2c935905aafe20c57b710f56aeeb8",
+    "decl_sig_sha256": "74089dddb9aa82f6fdf38e1169e97b22f74a975dbecfb042302694c7ab8eb5b8",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

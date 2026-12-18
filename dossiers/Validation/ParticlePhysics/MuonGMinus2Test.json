@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.MuonGMinus2Test",
   "fingerprints": {
-    "decl_sig_sha256": "6b58a7e72ceeaa3726b075807ec51f24d16e5901c42d28be134a8d7e4174bcc9",
+    "decl_sig_sha256": "4db5551a3ea0cb97929571adc96f5f5118c007c3f2002faa297d6e8f7044e1c1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "37947eed455469c26c7f3ef40ffbcab46fa0bb36b88009b262ed7af557ad7ab3"
   },

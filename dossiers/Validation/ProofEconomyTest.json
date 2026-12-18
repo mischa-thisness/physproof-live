@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ProofEconomyTest",
   "fingerprints": {
-    "decl_sig_sha256": "bd7e504f6da4e62dfb4ef7d07a478af7cd95a4a08aec562f693c176b39d5aa53",
+    "decl_sig_sha256": "947d7e0c1d136402e5d11be1a92679f54861de6a7f9314e22dc9cc20ce30b2cf",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e428ec9389e74a0bd3512bba3853c9202ccca255cf4ae86ee6d79cdd7e34623c"
   },

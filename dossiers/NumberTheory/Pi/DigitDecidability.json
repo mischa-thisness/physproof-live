@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.NumberTheory.Pi.DigitDecidability",
   "fingerprints": {
-    "decl_sig_sha256": "f197c294873c4185c8f18cb6c929803eff49a0b0cd8c657e3ad2a4756ebca975",
+    "decl_sig_sha256": "d71e1c73560b3f93a14da882a03664560cd1b957e6e2748dd3a481492d5aa7ee",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },

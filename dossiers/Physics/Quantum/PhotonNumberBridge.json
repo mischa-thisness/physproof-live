@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.PhotonNumberBridge",
   "fingerprints": {
-    "decl_sig_sha256": "923dc38f7106f85d8430991a8c5e537fc5e68e3c0fe956236aa71ad311a3480d",
+    "decl_sig_sha256": "b7114d965ec9704cddf88fa685858216b72b8ce918edbd89b1026416b730d47d",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },

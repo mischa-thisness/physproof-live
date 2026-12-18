@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.NumberTheory.Analytic.FareyArcs.Defs",
   "fingerprints": {
-    "decl_sig_sha256": "2d948c9d9bd636411a079fdf5278a5880876ef612e0e2885dc6025a028f415c9",
+    "decl_sig_sha256": "5ceeab7927a9ba8d43349b353ade3dd66c7e7211c6dffc892174a6bc4aec4a2f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FockSpace",
   "fingerprints": {
-    "decl_sig_sha256": "72901ed759c8f9bb36a9b4f9dcd38222a01f2f8afc9b33ddc4fc9f6da2433bf8",
+    "decl_sig_sha256": "1cc577b5d5b5a6dcbf566c19ce3e403d1d406aee1c1bc9d12fb2cde2533da1b3",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "36214e08fe4e94c4afd6c4dd55575668b296b444ffbff5741b1e41737b712150"
   },

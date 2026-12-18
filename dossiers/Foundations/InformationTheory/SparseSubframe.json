@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationTheory.SparseSubframe",
   "fingerprints": {
-    "decl_sig_sha256": "12bc65fed1eedb6890b551f7f0188dc58f2e85988ae1904d03bf7f77dd2b9e71",
+    "decl_sig_sha256": "4131a76531623e1891123b0bf09a9e7ffc652279eca5ce3a6f3680034fd1a8aa",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

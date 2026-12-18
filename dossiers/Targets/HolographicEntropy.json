@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.HolographicEntropy",
   "fingerprints": {
-    "decl_sig_sha256": "82bff5a09daa97291c66adf70c45057a66f9fedd75557d5b753316e8eec57c6e",
+    "decl_sig_sha256": "acead2f113acc7b2387c3c70008f1159bc10d856f68499351a4f6bdebe004338",
     "axiom_closure_sha256": "ecd94ac8d6853c71707ef8bbe8f54cc9bc13933ff7bfe35555e5acf0298ba951",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonLinkReflectionBounds",
   "fingerprints": {
-    "decl_sig_sha256": "823244f67a0ba0bcc365e08a24130ffa30db4db496e150faefabec11b1a029c2",
+    "decl_sig_sha256": "818fec805cf6b7aeba9cac87cbc72f68fe48f2a47248e439397887284a3e29da",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonReflectedRectangle",
   "fingerprints": {
-    "decl_sig_sha256": "010d23da691b289868a97cf6dc278a672a5ffc4455d0def0d89391c39a34c8e7",
+    "decl_sig_sha256": "27b31a8705fc7aaa1beaf1010bfa2bfd13c41912dd3001c45e080400c4005361",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

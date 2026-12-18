@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.ObjectivityBound",
   "fingerprints": {
-    "decl_sig_sha256": "976c58f3a17883f0c9528d585764c8d4c3eb45576c0d9dc221de7d396399ae1a",
+    "decl_sig_sha256": "145382e9ddc5903a47b616926d27636ebc22e074e242e88c70f1475b956096a8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "3d7ae9b338f6e59ccec1a94fde238e89142c63e187658222160206dca6fa6b0c"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.InformationTheory.QuantumEntropy.ScottBound",
   "fingerprints": {
-    "decl_sig_sha256": "4f1fa17239c96c17fe06ed85098e3ebfee5fdb4a63bb125895e38c96d306baa8",
+    "decl_sig_sha256": "49b7e60bec5dcc68aa6411a38e58109a26598c808a71fa9c46b5978eb27ad421",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

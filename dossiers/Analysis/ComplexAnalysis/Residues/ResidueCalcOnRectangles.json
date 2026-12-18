@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ComplexAnalysis.Residues.ResidueCalcOnRectangles",
   "fingerprints": {
-    "decl_sig_sha256": "531467a3c20d03db8e93020a301b391d768e31943ac80ad64e862b4f8ac0ec5d",
+    "decl_sig_sha256": "51b34efd015065368a9bf844507e330b2e2e55f17533825ffff49b6d538b987e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

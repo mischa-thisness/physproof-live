@@ -1,7 +1,7 @@
 // PhysProof Live — O(|text|) 256-Bucket Glossary Matcher (<= 4 KB Br-11, Zero Prose)
 const C=['lean','epistemic','empirical','physics','os','silicon','observatory'];
 const CS=new Set(['PMP','DRC','LVS','CSR','PPL3','PPLG','PPLS','MCP','CHSH','LEE','GUE','PEF','WARL','ASID','TOR','PTE','ECALL','UART0','GDSII','CIC','DPP','SLOCC','BBP','Qq','E3.5','E4','B3','W^X','!ND']);
-const RAW=`lean4|Lean 4|Lean v4.36.0|Lean kernel
+const RAW=`lean4|Lean 4|Lean v4.37.0|Lean kernel
 cic0|CIC_0|CIC₀|pure-CIC|Pure-CIC|Tier-0|zero-axiom|zero axioms
 |propext|propositional extensionality
 |Classical.choice|axiom of choice

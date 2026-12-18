@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerGammaRatio",
   "fingerprints": {
-    "decl_sig_sha256": "512aef051b023c040deef9c490ce8dc248a768324a3fe8b22982f3ee54f5172b",
+    "decl_sig_sha256": "2c10f9f7d1c3c9a932c64a26dc9d85ccda221956a588ec4d8b1e2c49ef54ca6d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

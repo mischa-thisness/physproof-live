@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.RenormalizationGroup",
   "fingerprints": {
-    "decl_sig_sha256": "87a7422281d152bc53c2f05b837db1e9c09aa574b673add5f40df5f035a7463c",
+    "decl_sig_sha256": "288abd40f2e94ae3d70e738c281f0c6fd951ec70a875672aa8957cfa281fe6f0",
     "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
     "empirical_links_sha256": "6cc87d62284b82e32c5a479320920815e43b7bf864c734fc2e8e90b1bf7d25e6"
   },

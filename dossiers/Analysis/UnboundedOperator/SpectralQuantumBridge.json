@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.SpectralQuantumBridge",
   "fingerprints": {
-    "decl_sig_sha256": "30e2947cfc142e4e9eb3d7569e312f410adb40818e89a1adb0877f47e507b2ab",
+    "decl_sig_sha256": "eb7a244ba14cd90e7a30804de8cac388c7667ae92dbca0c34ee19b08cdfd9cc7",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GridBellGapObstruction",
   "fingerprints": {
-    "decl_sig_sha256": "3597cb71fd4759e282010060039d71f1639cf8e8d3fd688c631be04cb77f89db",
+    "decl_sig_sha256": "bda6d0324de2f179d467c731cc87c062d2d311782ad9f59b2b73acec1ed59d92",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

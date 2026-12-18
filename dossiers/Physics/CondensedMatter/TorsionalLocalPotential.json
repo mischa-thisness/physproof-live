@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.CondensedMatter.TorsionalLocalPotential",
   "fingerprints": {
-    "decl_sig_sha256": "39c6224dc639d411093132b7476dce35a59ebf6c40dbdd142b88b8b1f89f0383",
+    "decl_sig_sha256": "b3578320a8819539c7034e1693c2cc71a5fde9705043ca4ae457a65647dfa016",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

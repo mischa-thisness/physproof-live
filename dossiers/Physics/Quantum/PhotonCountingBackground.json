@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.PhotonCountingBackground",
   "fingerprints": {
-    "decl_sig_sha256": "bef964987bbda588fc8f251978656fbd8744090ff743965a9f5db6dc037675c3",
+    "decl_sig_sha256": "8639fb15dd68b8320966a1646dc338f5dee014467f60f18778da8afd828f2757",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "daf493168e63fca6300622ce635bd51aed120fe2ace0df55b9426a73c0c35105"
   },

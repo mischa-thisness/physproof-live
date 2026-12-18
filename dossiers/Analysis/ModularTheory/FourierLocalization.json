@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ModularTheory.FourierLocalization",
   "fingerprints": {
-    "decl_sig_sha256": "4183ce6155eb430f5b702e552b8cac00b0d80e4361cf70d2c7aa7c47cd114166",
+    "decl_sig_sha256": "3be2cac7e99e95e36e6eea6995124c58d1ab09755f6fb567bde809e82673a058",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

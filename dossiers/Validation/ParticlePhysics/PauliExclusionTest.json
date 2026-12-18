@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.PauliExclusionTest",
   "fingerprints": {
-    "decl_sig_sha256": "c986abb04c9c93267c09b45d4d07b439954ec94a8f91ead7289cfe175dec165e",
+    "decl_sig_sha256": "54d984fa0583877edc33c450481859b478318e10f1ef9a6ad373ccf0d1707286",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "5300b47db01bd5b93a625d3d2862fbe1e90141f448b7db34cad78ef0aad162e6"
   },

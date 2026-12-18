@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.GrossVitellsLEE",
   "fingerprints": {
-    "decl_sig_sha256": "1752cdd7c6b7935c90c092cb28b41b9bfdb3d350074ab33c71bd5f9dbf02273f",
+    "decl_sig_sha256": "1c3f2a620bdfe12f0af156fd9dd78f224d5c46b6ec1bf616307910ee975340de",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

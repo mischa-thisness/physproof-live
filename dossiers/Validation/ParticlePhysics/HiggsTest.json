@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.HiggsTest",
   "fingerprints": {
-    "decl_sig_sha256": "bfb97e315558c69dc82e44cf11ad0dd9eaf862c5d59b5cbdc236bf6847618256",
+    "decl_sig_sha256": "ccbdacc6f0639a2da85c5646dddacc31de43941aa85ef1fae0a3333430811298",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "a36ba6dddc172c314bcdd8ca968f41ec7a79970de217cc15ee152742509d56f2"
   },

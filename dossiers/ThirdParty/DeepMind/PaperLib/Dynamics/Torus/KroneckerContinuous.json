@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Dynamics.Torus.KroneckerContinuous",
   "fingerprints": {
-    "decl_sig_sha256": "870c5944c7f7ef2662db5d9d380c3cec885771e5b61a42d05024a2a324750219",
+    "decl_sig_sha256": "e61284667c1c3606ecec0a2b57b696b7a46423b594d15c5e23eec08f4dabe8ea",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

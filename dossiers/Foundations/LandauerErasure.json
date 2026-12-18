@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationThermodynamics.LandauerErasure",
   "fingerprints": {
-    "decl_sig_sha256": "045518f28108e06b4ea7a75e0605a0b8cf323e84b4b413a6c1493f1fc8e0c7d8",
+    "decl_sig_sha256": "a98b83a3c90850aa8226f2ad85efdc1b8d2af4262314aff4da3f67a599f71a92",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "16b96df185a36e856fd82f7a9ab93f603fe178b19843186859db3dd3620387e3"
   },

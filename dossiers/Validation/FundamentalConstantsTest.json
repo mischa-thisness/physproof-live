@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.FundamentalConstantsTest",
   "fingerprints": {
-    "decl_sig_sha256": "86a66a266e5fb3023046356514dea7075536f90eadf94ce3d739a2be0f907579",
+    "decl_sig_sha256": "199474e7dc7060e81e44d386cbfc4a30742708b748f451c2fe873928ee62e8eb",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "4bc552976c0737b16318194d7a656062f109bc90588c3a7f28ef899e86b529aa"
   },

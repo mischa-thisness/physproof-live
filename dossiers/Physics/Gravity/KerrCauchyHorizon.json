@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Gravity.KerrCauchyHorizon",
   "fingerprints": {
-    "decl_sig_sha256": "53268b112322a567f972fb85afbe261203b1a921620694b0621486427049edc0",
+    "decl_sig_sha256": "20dbeaa8073595fa068e1876a4684bf31e86a9cf656975b86ed098c9a87600f0",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },

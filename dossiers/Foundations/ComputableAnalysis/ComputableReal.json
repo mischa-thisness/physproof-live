@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ComputableAnalysis.ComputableReal",
   "fingerprints": {
-    "decl_sig_sha256": "25b044384edac2325434b49d90165516bae29b092b1a5f2766aedfd9e0ef30cc",
+    "decl_sig_sha256": "a40753f1d5324669ac954600701877d164827ffa6f7af705b59eb2f3c4a33b43",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

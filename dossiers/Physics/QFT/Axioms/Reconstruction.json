@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Axioms.Reconstruction",
   "fingerprints": {
-    "decl_sig_sha256": "d5f26f3917c17ba70f50fb6e747feba47c92dc0095721bbf9aa955f7d969ea28",
+    "decl_sig_sha256": "2fac6e71309f8eab7f63b65f8bf55a0e3309964fe3e4271dfba77e813e0baf97",
     "axiom_closure_sha256": "a393defee22ef52e407a8e659694c057997c11c38d3891400f3dafe44ae7ae28",
     "empirical_links_sha256": "f29cea29c00d217a1862fe4d96db009b59f0ea155abf2014c0cfb6a870628bac"
   },

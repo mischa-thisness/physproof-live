@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lie.CompactLieAlgebra",
   "fingerprints": {
-    "decl_sig_sha256": "d6750ed4b2116471c15f80536a724ce5a35586837345790a104a32570246fffd",
+    "decl_sig_sha256": "8ca52b6397e34b49451b209e3ccb16e2f36459a86a071783e2a9d59f8c3dae80",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

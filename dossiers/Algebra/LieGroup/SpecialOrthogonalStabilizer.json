@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.SpecialOrthogonalStabilizer",
   "fingerprints": {
-    "decl_sig_sha256": "8d61811ffd076e2b044949d12392e407fa54dc351a78f0e92e7bddfffadddcc7",
+    "decl_sig_sha256": "9360a1f4b14192199e1f772e2d66be8d625677adbba19436d32cf3815fdd0eb3",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.GUT.BetaCoefficientsFromContent",
   "fingerprints": {
-    "decl_sig_sha256": "f64f28923c23e013e55409047a1b9a132f5d1cca761b59896807a43106d81ee2",
+    "decl_sig_sha256": "13ed001bf3f5f9e1bb01c6ad142c218f044e6bc9bb7e4d53e6f2c79d3a34c98b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

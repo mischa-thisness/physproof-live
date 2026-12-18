@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.CondensedMatter.TorsionalCalibration",
   "fingerprints": {
-    "decl_sig_sha256": "fc5e7126199b705f3f2d1e3323a9c978c4fca0644fbd373f972c71708b586698",
+    "decl_sig_sha256": "7a97a538375660c47cfeff4cb21e1f6c2145b96546efa821177049e36cc1c8f2",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "fb2e03b4f05844d7cb1906568a94bee348e7d615e04090f504e6cb82468e6960"
   },

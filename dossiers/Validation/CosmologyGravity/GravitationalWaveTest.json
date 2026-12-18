@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.CosmologyGravity.GravitationalWaveTest",
   "fingerprints": {
-    "decl_sig_sha256": "8dac77691aa80341fe298f70dd338c2e4eecddbfaa4c4ff41c0becd54b422e17",
+    "decl_sig_sha256": "af5247fff6cc97f2751461e740672335f49a03efe6fe038d60b2501c8a09934e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "a9b57b876ab4dfa5eae534691ef7736d94c53622e5e1e689705be31fa618be7d"
   },

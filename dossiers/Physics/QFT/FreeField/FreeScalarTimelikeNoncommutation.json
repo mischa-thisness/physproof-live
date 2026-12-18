@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarTimelikeNoncommutation",
   "fingerprints": {
-    "decl_sig_sha256": "1d11ff2fa7d43ef658764e929bdad85162ec8590ba25c9210746615fbe5e5b8f",
+    "decl_sig_sha256": "323071c2a30fa88124ebd2939d2b0a6fa9745b5857614cc1aef73be3b67e7dff",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

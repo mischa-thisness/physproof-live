@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.Curvature",
   "fingerprints": {
-    "decl_sig_sha256": "b98288154ba2b84bd71de2dc9adf4318b97a2fcd62e2217a5aeab9ae60ecce63",
+    "decl_sig_sha256": "1de16600cd1b0fee8e9a2bbb7ee5706d5bde7ed09d302ffe70b77b256b1dabd3",
     "axiom_closure_sha256": "d438f9b7708516b9b1dc3d92f3e1fe4980d37654016bc04c5ec7e46023fb95e3",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

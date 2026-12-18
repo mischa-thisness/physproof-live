@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.MuonicHydrogenProtonRadius",
   "fingerprints": {
-    "decl_sig_sha256": "3c1eb8886929d4098c4e3da8d15220b79d9756affb048075021c3b73f7a7bc9a",
+    "decl_sig_sha256": "2313ef4719115343cf62d38321ebad43cd8151c12cf5e9c5b3ab595e45dd5868",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "ebf27996ca2e7371ad317f5df8fbb0eb303fa3edcc3f7e6bc0560fb6319ff3c9"
   },

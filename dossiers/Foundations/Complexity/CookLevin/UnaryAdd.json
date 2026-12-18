@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.UnaryAdd",
   "fingerprints": {
-    "decl_sig_sha256": "06fc6f9b55d14e3c75427acc3b0dc327b524c5eeaf286e3c227c9a5285d9711b",
+    "decl_sig_sha256": "47a35f898f34b7d18dd9bcb1e2422c06815a5260b13aba03f2f55bd53a0d3e38",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

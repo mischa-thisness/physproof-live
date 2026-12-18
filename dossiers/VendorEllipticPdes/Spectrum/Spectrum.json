@@ -1,7 +1,7 @@
 {
   "module": "EllipticPdes.Spectrum.Spectrum",
   "fingerprints": {
-    "decl_sig_sha256": "2e572544ef035dcc95d80bbafd7c3afd7a9f89ca06da199b2649628cb70fff51",
+    "decl_sig_sha256": "6b3f6251011408238aab598324342e68e2f85cc4d8e37ea71933b0944d0b7878",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

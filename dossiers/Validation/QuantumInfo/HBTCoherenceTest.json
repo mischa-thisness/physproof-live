@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.QuantumInfo.HBTCoherenceTest",
   "fingerprints": {
-    "decl_sig_sha256": "1e142e0bc388183bdd7295ca84eb569f6dfe25ebcb2bf5b5cf5174293fdd4893",
+    "decl_sig_sha256": "83029bcbb79b7dd87a9d21c79296c6fc4812d23b1aa382fb956c8bdfe3502317",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "ebd9fbc6cca69cf905184d3b9e8d736f8b729dcf567efb3e04b52d59cf1ab38c"
   },

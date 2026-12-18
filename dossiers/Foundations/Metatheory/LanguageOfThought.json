@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Metatheory.LanguageOfThought",
   "fingerprints": {
-    "decl_sig_sha256": "11d25a0c191041e4ee24cbe01c0e96a5d9ad4cb17aa0a2c04f200e8e4ad1e8eb",
+    "decl_sig_sha256": "9a0abcebefd830e15c388c960b3da6e9b20585f349e6a5dce271f79875bffdd2",
     "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
     "empirical_links_sha256": "3248c26b63cc2892cd2d85428e5f92dc172ef53f73e49e957e75aff051fdc34c"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.AharonovBohmInterference",
   "fingerprints": {
-    "decl_sig_sha256": "c8339372827d7e5724fb3bf26e53b2f90c5f689f9a177be3cf630701c58d5923",
+    "decl_sig_sha256": "b8b343067aa7f3680ed322e615bbb4a95ed9ac1e3be6269200137ca4f434edf2",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "3ff9befb2fada82c155e05722149511123bf8cd3e4b0dece77f1d70e304dcdd5"
   },

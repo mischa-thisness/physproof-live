@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationThermodynamics.MargolusLevitin",
   "fingerprints": {
-    "decl_sig_sha256": "bbb7b440d0b094554afd7ad3867381f8598da864f024b0222e04829f4daefd20",
+    "decl_sig_sha256": "18371ec1849c24a9d0788aa17836584ca5d05a91c4d8a925331d31c91ed7926b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "a9cb7cf5e02b7e510ee40faa3818bd20911f6146c7d8e2cf1369c3c93babe8f2"
   },

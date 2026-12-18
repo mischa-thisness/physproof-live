@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.CoulombDiracQuantization",
   "fingerprints": {
-    "decl_sig_sha256": "bbee2d6a39ec18d57f9c4281289735ed390f0c5951c588360da3705ac4659970",
+    "decl_sig_sha256": "6c661411a60cfacb4cc741e8a28ca44c37ba375e806a70dfd0063f4e5babb4ab",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "d40ce806b5d7864af95f7d9b81eea6d5ea07bc3c1a3c667562dca600a317485c"
   },

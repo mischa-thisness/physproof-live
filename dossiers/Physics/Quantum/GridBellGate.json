@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GridBellGate",
   "fingerprints": {
-    "decl_sig_sha256": "cdd5055437d6957c2b15c4092e7191269bb669a516b908d2538221439ffca33e",
+    "decl_sig_sha256": "05eb85a6536ad45e87285b58408b4f362a9949a974dd69dbde35d6bcb0cc9505",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

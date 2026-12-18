@@ -188,8 +188,8 @@ export function matchesHybridText(hayLower, expandedQuery, fuzzy = false) {
 export const VENDOR_SPECS = Object.freeze([
   { key: 'vendor/openai-math', label: 'OpenAI Math', sub: 'vendor/openai-math · Apache-2.0', glyph: '#ag-openai', lazy: true },
   { key: 'vendor/openai-pi-exponent', label: 'OpenAI π-Exp', sub: 'vendor/openai-pi-exponent · Apache-2.0', glyph: '#ag-pi', lazy: true },
-  { key: 'lake/Mathlib', label: 'Mathlib (imported)', sub: 'leanprover-community/mathlib4 · v4.36.0', glyph: '#ag-mathlib', lazy: true },
-  { key: 'lake/TauCeti', label: 'TauCeti (imported)', sub: 'TauCetiProject/TauCeti · v4.36.0', glyph: '#ag-tauceti', lazy: true },
+  { key: 'lake/Mathlib', label: 'Mathlib (imported)', sub: 'leanprover-community/mathlib4 · v4.37.0', glyph: '#ag-mathlib', lazy: true },
+  { key: 'lake/TauCeti', label: 'TauCeti (imported)', sub: 'TauCetiProject/TauCeti · v4.37.0', glyph: '#ag-tauceti', lazy: true },
   { key: 'ThirdParty', label: 'DeepMind', sub: 'PhysProof.ThirdParty.DeepMind · core', glyph: '#ag-thirdparty', lazy: false },
   { key: 'vendor/EllipticPdes', label: 'EllipticPDE', sub: 'vendor/elliptic-pde · core Apache-2.0', glyph: '#ag-elliptic', lazy: false },
 ]);

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.SorkinDetectorResponse",
   "fingerprints": {
-    "decl_sig_sha256": "131a5f8684c69e1e671649d8a54aed75d064fb1ff58ff0230dc2843fcf57b668",
+    "decl_sig_sha256": "db52bbb405a09457bbfb6bca119a5ea1efdbe251f9f6f2179a127e86fb059190",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "208ed43b4e483ee8de05b6fbc8fd1e661008cbd2b134b9e36fbdb8ea65a6783f"
   },

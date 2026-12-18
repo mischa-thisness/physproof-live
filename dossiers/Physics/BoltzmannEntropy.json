@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Cosmology.CyclicUniverse.BoltzmannEntropy",
   "fingerprints": {
-    "decl_sig_sha256": "ac09ba0c84671e3a1a0775802c1faa305686c23e62b5f7598cfc6b60eadb2df0",
+    "decl_sig_sha256": "dc570bd5d31af8bc5e70d174d6aff87dfd15d3a917d3fb059f3bb4eb4bd51b73",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.TestablePrediction",
   "fingerprints": {
-    "decl_sig_sha256": "950179656d1bb07cf90a6a49a51d9f8f5ca7e389fa9ccdb3d51319a899e0076f",
+    "decl_sig_sha256": "7c9886ff1b7c482ee36320fb04356e1bb34649673569e0ceb5840fce5c413c86",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1b4cc8b245558d71095b6018d5ada4b68de8f01f41f917cb419ff559fa5db53a"
   },

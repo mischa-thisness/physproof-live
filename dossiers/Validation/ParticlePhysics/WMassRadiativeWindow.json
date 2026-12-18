@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.WMassRadiativeWindow",
   "fingerprints": {
-    "decl_sig_sha256": "90b4b8efacc97deb157b34c7246dd1848079cdeaaf4f1c01dd6d0e715a398f20",
+    "decl_sig_sha256": "ab471455afe673059e23da563cc6491bef9591a2ad076169520a89d342b32a89",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9c3d2e126e01fe3977d8102b37fff6a9a684c77971813e6410497e1b9043556"
   },

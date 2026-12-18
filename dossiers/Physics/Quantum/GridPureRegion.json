@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GridPureRegion",
   "fingerprints": {
-    "decl_sig_sha256": "73dc5e26a40eb749719950fce1d5eb3aa1a3db4f7e7b513c8120223f2ff6e667",
+    "decl_sig_sha256": "50eb98fc8eff03b4b0748828f08d24fbc1f63670df899d41eebd4073b951be81",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

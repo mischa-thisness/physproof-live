@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.PageWoottersTimeEmergenceTest",
   "fingerprints": {
-    "decl_sig_sha256": "f899edc52e80db04f3516f04c74d8810d4836fdfe9f7283ff86aea4b1cd36257",
+    "decl_sig_sha256": "da59eb506c62c9b45e4782517f5d1d44921416b5bc5cbcbb5cea9f1ae05c77f5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "800af3ce47d626616de3d8d5124c1960e771b8631fd8ba0639da2cd3bea6453e"
   },

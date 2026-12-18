@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Cosmology.CyclicUniverse.BoltzmannBrainBound",
   "fingerprints": {
-    "decl_sig_sha256": "8c8814a8e79a6927ab75be49e03a8d6d2291f7e4a25f3183a4cc9a5e1d5f9c72",
+    "decl_sig_sha256": "5c77810e77226d37f384fcd591e1c8434c18bb68bc2de5452b772b77d1be4d0b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "c3eb1f866fab5047045333bea4149a75fb31ca667b96286ce22981d1e1d76ccb"
   },

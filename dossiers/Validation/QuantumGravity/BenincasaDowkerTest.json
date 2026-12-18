@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.QuantumGravity.BenincasaDowkerTest",
   "fingerprints": {
-    "decl_sig_sha256": "90c3b52b5b4bf9307e5ac4f46be0c53a873efe79d026a439ef08a049e37c1a65",
+    "decl_sig_sha256": "7b588a1e99c3a63261c6a802cdf82903f776ec7fcab107ec9b0f4c5f80f6aa3f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "6b0a4501bc6c62d2309fc604a96bed38b62546f86d83be71fc51df55cfc5844a"
   },

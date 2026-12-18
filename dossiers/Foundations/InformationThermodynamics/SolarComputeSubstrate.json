@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationThermodynamics.SolarComputeSubstrate",
   "fingerprints": {
-    "decl_sig_sha256": "e1a0d11f930e2ba8b85ada5d012f7e2fc5144eac6ae2d5a42e5ea40149095855",
+    "decl_sig_sha256": "c1e97c8cc69a5e2be5f7de9a2bf481e982794c0529c8ea99ddf15738d8d21aac",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "8ae9e06b6938cd7f58eb28c6a5a1f8432cfbdf663e2de5e3e0ce55f79da7a95e"
   },

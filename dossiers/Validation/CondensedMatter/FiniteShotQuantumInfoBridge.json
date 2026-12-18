@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.CondensedMatter.FiniteShotQuantumInfoBridge",
   "fingerprints": {
-    "decl_sig_sha256": "13ca85877d2195853254646960c759a4f55197e6734a77cb14cf86cb6170c2b9",
+    "decl_sig_sha256": "79f1625c120bb3bda1a5d749c3ba3f922a2a8265953f9ef9e0c8c31596ae2985",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

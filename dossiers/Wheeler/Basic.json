@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Wheeler.Basic",
   "fingerprints": {
-    "decl_sig_sha256": "5611d991d431876c5a1d30912b6e988b91cc5d424d83c62509d3b3b8068ce1ba",
+    "decl_sig_sha256": "accc67156cfe59c839ee9ccb680caf0210e6c6ca524c8eb20dab955aeba3f075",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

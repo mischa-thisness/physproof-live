@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge",
   "fingerprints": {
-    "decl_sig_sha256": "86cde243adc7bd3cfb94ce8d2f18f5b9c229ce989115fae4c4b6a59e25de59a7",
+    "decl_sig_sha256": "baa9c4a254322a51eec6fa6d172e86a4924302429fb17b06a8453f79bbc4a40a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

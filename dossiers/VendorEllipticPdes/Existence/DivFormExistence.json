@@ -1,7 +1,7 @@
 {
   "module": "EllipticPdes.Existence.DivFormExistence",
   "fingerprints": {
-    "decl_sig_sha256": "316545cc01ea46c37de3d800a8550d09615f33ea3baa073bee13adf52b925487",
+    "decl_sig_sha256": "24e54eddcf16cf39c6e2ec95c0d493ac71c5914c47c47716b6ca939f792a17ed",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.HKClustering.WightmanBoundedCyclic",
   "fingerprints": {
-    "decl_sig_sha256": "0932203060e3c279b99a036fcb68b2afbeb8d9dd56b708aa232fdc79756ae15d",
+    "decl_sig_sha256": "270db199b039060d6cd7c46a23ad928bf4cdd87198f7e0913907e8482b588d76",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

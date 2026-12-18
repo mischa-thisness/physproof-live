@@ -65,14 +65,14 @@ function vendorSourceInfo(modPath, areaName, sha) {
     return {
       repo: 'tauceti',
       relPath: rel,
-      url: `https://github.com/TauCetiProject/TauCeti/blob/v4.36.0/${rel}`,
+      url: `https://github.com/TauCetiProject/TauCeti/blob/v4.37.0/${rel}`,
     };
   }
   if (areaName === 'lake/Mathlib' || modPath.startsWith('Mathlib.')) {
     return {
       repo: 'mathlib4',
       relPath: rel,
-      url: `https://github.com/leanprover-community/mathlib4/blob/v4.36.0/${rel}`,
+      url: `https://github.com/leanprover-community/mathlib4/blob/v4.37.0/${rel}`,
     };
   }
   const relPath = /^OAI\.NumberTheory\.PiExponent(?:\.|$)/.test(modPath)

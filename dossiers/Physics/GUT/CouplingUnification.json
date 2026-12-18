@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.GUT.CouplingUnification",
   "fingerprints": {
-    "decl_sig_sha256": "6273a82a57c8703dfb3df4a351a5ea51d25bc3999981edf978f2c336d1107e3f",
+    "decl_sig_sha256": "981ab474bf0d56d7016198fecd65f9d4a5b4f942fd464ec207c8ea5bff8cfce7",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "dd5e6b24674fc8e6078b7770af52a4ca3db26bda5b5fe068c2cb3f86bf640375"
   },

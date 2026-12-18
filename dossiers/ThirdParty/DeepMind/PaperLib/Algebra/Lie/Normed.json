@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Algebra.Lie.Normed",
   "fingerprints": {
-    "decl_sig_sha256": "cc98818051ce0e77a341b99e7673677510b99bf3416618f8fb5de4d1d724e011",
+    "decl_sig_sha256": "a174be855159a853b98704b8193fe2cc5e74cba91f302aa31f66ec03d01f698e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

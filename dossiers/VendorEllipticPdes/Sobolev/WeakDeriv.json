@@ -1,7 +1,7 @@
 {
   "module": "EllipticPdes.Sobolev.WeakDeriv",
   "fingerprints": {
-    "decl_sig_sha256": "0899cea412ce76374c67272f6e105cdb64b7608d29126dd78ef36784facd37c5",
+    "decl_sig_sha256": "80de2095b1c80f1778043992d0e970ee51389f12f4d03b04d2c6fb93d267472b",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

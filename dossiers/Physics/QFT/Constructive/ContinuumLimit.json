@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.ContinuumLimit",
   "fingerprints": {
-    "decl_sig_sha256": "d915ea20a4850a47c4d7278b71507e9e80e28be687109733a0337d85b65a3d60",
+    "decl_sig_sha256": "0dd8523cbf5bec9f1e48b287d0cb58768258873f3efced693b0b416fe6addbaf",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "f29cea29c00d217a1862fe4d96db009b59f0ea155abf2014c0cfb6a870628bac"
   },

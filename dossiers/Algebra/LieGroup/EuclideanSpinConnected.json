@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.EuclideanSpinConnected",
   "fingerprints": {
-    "decl_sig_sha256": "7d172d8317bab22d4638f20680b3b1be0759d17a8bdab2c3151cefa8b7860876",
+    "decl_sig_sha256": "7e889eedd2573ef82ce97f90d57d75f54ce599960ab022961b24b0ea3470fc9d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

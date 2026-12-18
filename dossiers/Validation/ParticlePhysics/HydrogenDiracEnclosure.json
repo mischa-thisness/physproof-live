@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.HydrogenDiracEnclosure",
   "fingerprints": {
-    "decl_sig_sha256": "62ddad096868941dbc1e3369424f888fbe1715dfd8f60c5af81cc132661aac3c",
+    "decl_sig_sha256": "9bac71c3b5085d0c9fa2a2ac823a0d2d71b80027418142d288ffea8558b8eac5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.PortChecks",
   "fingerprints": {
-    "decl_sig_sha256": "d29e0fe317aa6e8b14cfe9cf9685e80dbd5f05cd493718110f7d860b438f55af",
+    "decl_sig_sha256": "fd550f8d7c4d539ff55447a863be9a95f8013ca62fe81d8de80be6e4d21205f5",
     "axiom_closure_sha256": "81657e02572e4cc2b5ba3b117b03dd405fea9e270a1dee0c62fd634d81ff744c",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

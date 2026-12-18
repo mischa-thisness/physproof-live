@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.DobrushinSokal.CorrelationHierarchy",
   "fingerprints": {
-    "decl_sig_sha256": "5cd4b827a80fd2c187fe08b8a59fffa6b99d8c78f7a313d653cf5fd7ffa21420",
+    "decl_sig_sha256": "0f8d0a8f0f324dded5314d7ce6e2ad7ff1c9da46eccf847de714ad6285fc198a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

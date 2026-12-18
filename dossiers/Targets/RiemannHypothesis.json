@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.RiemannHypothesis",
   "fingerprints": {
-    "decl_sig_sha256": "6afa4a3b6f9b131a45e68b86c6058e1db3078e2029c75da89076af32ef44bee3",
+    "decl_sig_sha256": "a1f11717df444e5bd6b2ad4e58893511dd4651e94b7e6f62a89491f13af74cbe",
     "axiom_closure_sha256": "dc85d08945cb1ed7f3cc45219eeb026cb847752f523b652beba241e015547e77",
     "empirical_links_sha256": "d3688b4fa7cf8f226d7d394b08ad0349bc4e03b879eb77c86c54f9c1a6982892"
   },

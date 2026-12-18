@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonTorusGauge",
   "fingerprints": {
-    "decl_sig_sha256": "6c0c733c414d711a6045030bde4afdf8a4bc4fe95e0cd7c35dd3a8bf4073527e",
+    "decl_sig_sha256": "dd985863f0a8f6759d6b8de11a920cfe597bf347dabe0585a424972aa3928eda",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

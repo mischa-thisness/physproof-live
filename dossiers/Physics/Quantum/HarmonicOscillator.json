@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.HarmonicOscillator",
   "fingerprints": {
-    "decl_sig_sha256": "0d10320cc6c9195a182a5c894f5ac4b298a9425211f8fc8f852f549116b5c936",
+    "decl_sig_sha256": "75e1b9e957d0e5cf0761eecc8811a7abf5977ffa3f250986600f229690d01798",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "efc4d8fe23eee9e3bded8d83c30801535c5b6768d623401d5d83251f6a716dee"
   },

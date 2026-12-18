@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.NeuralControl.DuffingCert.Shard13",
   "fingerprints": {
-    "decl_sig_sha256": "c12f93b82f8a8144b2a8d12aaee0142570e06f22bf8683ce9acdd61006ce2786",
+    "decl_sig_sha256": "427cc35dc9d578b8bca5c608402089519332b3cb63901f309b8cc264b4fb07c4",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

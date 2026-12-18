@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.LatticeGapRung4Objects",
   "fingerprints": {
-    "decl_sig_sha256": "a00a3f8bf675d1ac5619f2da4cef1f6016aa9cf0558902b06cbb39345fe1fc84",
+    "decl_sig_sha256": "033df6cee0bb1c12c652031b14be37c58809453c6bb0040319974058dc4cd1a1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

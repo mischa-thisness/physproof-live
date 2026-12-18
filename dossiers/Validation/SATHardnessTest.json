@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.SATHardnessTest",
   "fingerprints": {
-    "decl_sig_sha256": "eb3aa3e2fb118d9ffdaf7ad91f5d02024335818ef4329e78c3129ffc49b02d54",
+    "decl_sig_sha256": "9c16f111024f102d993d858b614be5b5795de2db96b319b1698b38806acc3d1b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "f0224d86c772640d2b6aa8ff9ef32fb0e350bbfe20196fa87d323dfdccaa7900"
   },

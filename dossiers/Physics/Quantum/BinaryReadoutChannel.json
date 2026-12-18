@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.BinaryReadoutChannel",
   "fingerprints": {
-    "decl_sig_sha256": "86310fcc9d8eab2770954cc40ce7920a669ccfff981c810e6af945e86ca481e7",
+    "decl_sig_sha256": "749b9c3305dbcc030ce6fe92eeaaf0b97abcf671ceb2036dfeecb402a9ec3ab0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "7217d9e96320e5552593280c8bdcd6499db5f401327803fb271e6a6c41ccc52a"
   },

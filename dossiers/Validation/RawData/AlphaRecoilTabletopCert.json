@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.RawData.AlphaRecoilTabletopCert",
   "fingerprints": {
-    "decl_sig_sha256": "55347a589d3cd1fcce874bd2db3d3eda2b2c0a4043dd3d29a5573733eaee7eda",
+    "decl_sig_sha256": "6031f611436aca61a3a2b20fb846e87259b4d755c0225d78e27fb56a3c0cbe76",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

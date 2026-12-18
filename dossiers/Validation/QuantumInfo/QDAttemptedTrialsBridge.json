@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.QuantumInfo.QDAttemptedTrialsBridge",
   "fingerprints": {
-    "decl_sig_sha256": "c429f225b981180a55de80a3c8b6345b1e4ddaad67f2b3a4ce0d9064c104bfad",
+    "decl_sig_sha256": "c081074259478969066e51e951439976089459d78e1a57aae67aeea2aff57bd5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

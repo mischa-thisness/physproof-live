@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Units",
   "fingerprints": {
-    "decl_sig_sha256": "1f71a1808f5ce5a0de5f0471171242108571db99dae27da832c0038b6aef2aae",
+    "decl_sig_sha256": "4ec89cc97368a474d2e9474d835b2417713c028d36f427a1c6f7a006557837dc",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1b4bc2b240b283cb354a16196a978754418c55aea2d10202a4d2f7a5b040c10c"
   },

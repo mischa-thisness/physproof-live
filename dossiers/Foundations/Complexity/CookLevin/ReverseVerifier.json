@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.ReverseVerifier",
   "fingerprints": {
-    "decl_sig_sha256": "89bcff423fee9d20d3bd58f1669e0188abcf5247416e9ffefc13d48b5abdb78e",
+    "decl_sig_sha256": "b6dd730393b0d5be9ff5ba8ae34c65910238f73a3a50970f69bb317f2cb6cb8e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GridBellControl",
   "fingerprints": {
-    "decl_sig_sha256": "939a926ff52ca54006227d5c081bc3bf44ae0eda0524b0264801165f72f2cc00",
+    "decl_sig_sha256": "90be1f09b4a4a043d4526b34b9d017ec2a8f8f51501259224572c016af1f6bb2",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

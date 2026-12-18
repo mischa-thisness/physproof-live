@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.CoulombDiracPolynomialWitness",
   "fingerprints": {
-    "decl_sig_sha256": "deb2a4ee7189a9fa3b9cf5c8920773b511a2fcd6912c8a7d18552308a4fee537",
+    "decl_sig_sha256": "40b1a24f81e5399103cc8dd6d6de03e5c6a3282165523a26794170e1c7b892e3",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "5260d65fad253e4f211803aebe6c73fd7dd755af2c3daeb91d2ee68d0cc8d679"
   },

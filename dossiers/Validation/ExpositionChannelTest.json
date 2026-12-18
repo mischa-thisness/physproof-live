@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ExpositionChannelTest",
   "fingerprints": {
-    "decl_sig_sha256": "eb510c484dcf772f4db596af7fb347e24aa330248acafbeb7b90069829121ac1",
+    "decl_sig_sha256": "3a5a76cb4b784adc4a24ac1d7aa76ced6e1cc9f23db33b1807102b2cf0bd4641",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "47895e8726de4e91c194c1db3d9eabab4b479b13e8191465c74734e930aa1ef2"
   },

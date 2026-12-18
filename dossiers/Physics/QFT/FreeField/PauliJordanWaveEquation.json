@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.PauliJordanWaveEquation",
   "fingerprints": {
-    "decl_sig_sha256": "810352e2ffda3396658a988b3a8dbb7f6d11a7d01e3a862356051f60c32ee106",
+    "decl_sig_sha256": "fde7689cfa59b0d874b0582dab28447c623fe28cd44a1fb72406c5274d5d8615",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

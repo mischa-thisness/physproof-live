@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.ClassicalBroadcast",
   "fingerprints": {
-    "decl_sig_sha256": "0b97130d189e9ebfbee62576a795727c214e670c8d06dda6f63964884ff7a9f6",
+    "decl_sig_sha256": "04958bac61db730c7cf8a51d056476a507b6d9fdd48bf622d9455f7c2abafce0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "6549e34343eaf79f519f8ab5dce962c4907147ce2401cd63a8b1c5e642ab7697"
   },

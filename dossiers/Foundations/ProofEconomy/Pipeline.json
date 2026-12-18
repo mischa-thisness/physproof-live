@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ProofEconomy.Pipeline",
   "fingerprints": {
-    "decl_sig_sha256": "c2fcba5d9b5d7bb2e64a304318d3304e05b0d57d8c2b4e7b00920996041d5845",
+    "decl_sig_sha256": "3e6cdb8f419bbed622f8ebcf4de2b3da2da8999d8ab2a80d3d40998ff8894f89",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "5eee73203dd920c9142497b99cffed5b9eacdf27e6cb46ce86c01a08501ed429"
   },

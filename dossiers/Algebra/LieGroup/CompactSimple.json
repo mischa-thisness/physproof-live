@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.CompactSimple",
   "fingerprints": {
-    "decl_sig_sha256": "4f04e34eac41fed9182bcedbd60aaea6a5a828a3a9aefdb43089940e26a792f5",
+    "decl_sig_sha256": "8309384acae8fc92933d0c4f28f52ee0bf8f9ee4c98e553d7f5b9646ab0b1b6f",
     "axiom_closure_sha256": "84f7b3c1fd80e30f6df7f3cf89e5aedea6377a47e5d32e96dae976ea8cfd7b9f",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

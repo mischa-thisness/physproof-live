@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.DigitalTest",
   "fingerprints": {
-    "decl_sig_sha256": "229a28e57bf813e0f915b7cdf3052e2dc003cbcb757b835429c7761533dd4fe9",
+    "decl_sig_sha256": "ed940414af274a9c4dbd259c98363e0c665dad24bb44cbae0076081f127af48a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "96e5723eeb0aa612da6d1050b965aaef84eca636900c5ab00281f56653c72f0e"
   },

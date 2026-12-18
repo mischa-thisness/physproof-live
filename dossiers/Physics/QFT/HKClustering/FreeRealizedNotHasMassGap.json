@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.HKClustering.FreeRealizedNotHasMassGap",
   "fingerprints": {
-    "decl_sig_sha256": "99fbfc22d74e8a4c3347efd8cf7b1ecc858881056ed94471693db84507e5191c",
+    "decl_sig_sha256": "6d1f34b06bf1140073d0956b2ce6d75ba3041e5dce1db043662a5ac4e66f6df5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

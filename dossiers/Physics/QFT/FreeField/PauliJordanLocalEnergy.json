@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.PauliJordanLocalEnergy",
   "fingerprints": {
-    "decl_sig_sha256": "43c6c1df9c469de2c77a130a2a444bad291bd29e9ea262a73c38a09a6a81d75e",
+    "decl_sig_sha256": "1f0d98d81882b6363b3e778fe5651249ef047d886e33cba4046d2a54f502d562",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

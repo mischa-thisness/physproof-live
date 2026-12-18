@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.QCDTest",
   "fingerprints": {
-    "decl_sig_sha256": "4f88860e74ac28b6f361741ebf117ea013a6b4a7fabc627abac399ed25b650f0",
+    "decl_sig_sha256": "3df2ac4063753071af03039767dcb11b132368867b06b8d3725842104c093e28",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "762af47bfb21bf75cacfe9210028aee8b45e84cc9f96ff6abaed7bd5c8355179"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.VudNeutronSuperallowedRatio",
   "fingerprints": {
-    "decl_sig_sha256": "ec080863ad4be4570b8ceba5dd2a46db1a775d203306fdc9bf7b051c2248de10",
+    "decl_sig_sha256": "13c04e30f42129ef815092100ab76114bea8ec1b793f8b6451a1f294d2747743",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "7c3f28c860c0a818a1a30ab468cb874bc7345b44e8267a285de5026d7ddbbc70"
   },

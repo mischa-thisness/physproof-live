@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.StacksLabelFidelityTest",
   "fingerprints": {
-    "decl_sig_sha256": "103b44de07948c96f8690c3f2e2ca0464576f6af3ceca2f4246610b755088f2f",
+    "decl_sig_sha256": "7138443c6ee4c9968a995aad6510780dcc6aa94472a5c61ea223b5cb895cdd64",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "5d2986576cd2a234c712bf9a7b27e2e611d9029cf6ca9fa642cbb13ee110109a"
   },

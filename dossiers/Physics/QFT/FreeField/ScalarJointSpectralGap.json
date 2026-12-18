@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralGap",
   "fingerprints": {
-    "decl_sig_sha256": "1a3de814b2b4577eb62e1564baba39d8750e6b6df4a0e3c8164dc5014242f3ba",
+    "decl_sig_sha256": "98c387fb4bb1892a88a88a9c544c7160991693c0296a05f1d69f2bde0b5069c5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

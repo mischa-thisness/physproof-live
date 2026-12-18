@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.RepeatedMeasurementWitness",
   "fingerprints": {
-    "decl_sig_sha256": "a632df708e93af82d96b8c51536e3f2a5890db465de9fc294812335153f0ab7b",
+    "decl_sig_sha256": "8abff16ca86a8c74d8fd148347631da348647475d7010b713710068d66ede687",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "3c7eeaebeba68b4d36ffe35648e338b7717485758b9849050aacc38feb7d899b"
   },

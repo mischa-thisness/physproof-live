@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.QuantumInfo.MState",
   "fingerprints": {
-    "decl_sig_sha256": "b7b98319e5f0442d104b0dc0049dd909209d73e10175367a23f00c4a2db228a4",
+    "decl_sig_sha256": "67d1394782488e881c1741559066a8ef789ce30869448c62e6af9b5ebbc9d462",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "c0393bf72a81eacd40cb6984366f45c59137d29158cc304fb529080c9a44393d"
   },

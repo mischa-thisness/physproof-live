@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarNormControlledApproximation",
   "fingerprints": {
-    "decl_sig_sha256": "b058242c853ee9cc252c785e2342b599d523fec22b3ef7f3576cf8b23225ab9b",
+    "decl_sig_sha256": "8b73032adc2b11bb828c6625a1d86274290f90f725399e92c3d0cf37ee598509",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

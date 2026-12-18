@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.CosmologyGravity.GW250114MassesTest",
   "fingerprints": {
-    "decl_sig_sha256": "2ab2c2a000e10139f5c861d332b29f43ff656799121cee3cbdcc32aa7530d703",
+    "decl_sig_sha256": "c27a1bf155862a0ee9b34c6ac955d878509045aa527758d35621eb7c57ef0283",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "6a3ebf6990cda5aa69ffe9ea53d3abbc4a81b28581fae3d850241268f896a24e"
   },

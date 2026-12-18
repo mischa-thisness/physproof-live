@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GridNestedReduction",
   "fingerprints": {
-    "decl_sig_sha256": "a328073723ae69265e570fd6efceb0d5ef804c300495274229556516628cb3c6",
+    "decl_sig_sha256": "4fb6532a7c1ad855f94367e7bc78ac107e3242d4076c39dfc15a025e5961b0c6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

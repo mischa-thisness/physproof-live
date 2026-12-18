@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.HKClustering.WhiteNoise",
   "fingerprints": {
-    "decl_sig_sha256": "63162d4cf5cb08d1c0bd72e92d33f7c3b3d77f2ce5840e9c7ec24264489242cb",
+    "decl_sig_sha256": "49e343995c490c36031742527337347ca8421fc1d0f39a28b414712721c3740b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

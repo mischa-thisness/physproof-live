@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GridState",
   "fingerprints": {
-    "decl_sig_sha256": "6be1546625bb2f1dfca9c7725caee8418693b190a254fe2e6c5940132ed67d1b",
+    "decl_sig_sha256": "9b26311b310e50d6bc38c2cb101b591b48d1ab1e3ed951a35a24024c42d41fcb",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

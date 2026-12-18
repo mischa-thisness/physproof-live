@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.LambShiftTest",
   "fingerprints": {
-    "decl_sig_sha256": "b997e0c6e7d688d501b203b158263ea371a912429733fe8bacecc7fe22f5bc76",
+    "decl_sig_sha256": "37dd994656180ea540ce5bf79b8918eba91186f14ccb63cc634dba80f6067099",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "fe6ea46cce4d056b020e31fe692704d969ef4b96e02c0961893b56d07413da63"
   },

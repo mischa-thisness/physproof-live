@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.AttemptedMeasurementTrials",
   "fingerprints": {
-    "decl_sig_sha256": "90e7f7a089753152a2aec5c448beb31284ece696939a2804db601fee14ec7078",
+    "decl_sig_sha256": "d91c6cb80e1050d03f0c765bf33b81bab221b2b74761c00db0fa4ce91318fcc4",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "0588fd5d5bfcc61092d5dc6be1150355f81498b2cc369937f42999aca8ce1a4a"
   },

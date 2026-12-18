@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GridCircuitEntropy",
   "fingerprints": {
-    "decl_sig_sha256": "58114dc1e7ca27b3d6f550cc5f5d14a500806a55fbe7a02ad34eaa3160994183",
+    "decl_sig_sha256": "a48f3e8b289bbb0a8ea05516f787f1122fcb06eacaba3dc685822e9c8aac19d6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

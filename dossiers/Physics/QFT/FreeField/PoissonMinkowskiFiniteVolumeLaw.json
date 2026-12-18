@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiFiniteVolumeLaw",
   "fingerprints": {
-    "decl_sig_sha256": "165e4e9c1a8c62f36da9fc9eb102f9ce6b558dfccb2bb201ac0e4783b8a65e42",
+    "decl_sig_sha256": "e9b2191ac29064bb77fd1eb1478f48e8744ceb1b270645a8ebdf9370970088f4",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

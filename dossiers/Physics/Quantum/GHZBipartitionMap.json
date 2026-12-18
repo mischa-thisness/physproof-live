@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GHZBipartitionMap",
   "fingerprints": {
-    "decl_sig_sha256": "41ad090fbfc3d45bfd692f713daa73b1da3d392b5ec7a12468a11b287f52d8dc",
+    "decl_sig_sha256": "06489fc701d039f12893b3e17a9d99f41131ee4869c32a1f4c6e599eb0b5ca6b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "18fd004531649a072efd9880f66a024d7b2940dedf84f93164a0f088b609b6d7"
   },

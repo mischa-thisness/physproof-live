@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.BoundedVerificationAsymmetry",
   "fingerprints": {
-    "decl_sig_sha256": "6e8945f9a01cc450df902d2a96d1209ff3505fed648d8d7718aeb6ffd3b7f276",
+    "decl_sig_sha256": "0912b1199582bb92560f89ebb13199099d3d15f87c8d20169cbb978d05c60204",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

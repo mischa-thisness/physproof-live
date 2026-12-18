@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ProofEconomy.FilterPrecision",
   "fingerprints": {
-    "decl_sig_sha256": "ed78e2e79da029936725e292f0f1edae0eb41a0961b9791abb440eba6a675347",
+    "decl_sig_sha256": "0a26f77e783ba9ea5d5b63baece64e3b68f8358a81d6fe91a18526b51f40fa69",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.QuantumInfo.MerminCorpusTest",
   "fingerprints": {
-    "decl_sig_sha256": "375a0ad0078c04b3d3211111470f153353b1e291fd58e8aa6e001526fb48ffa4",
+    "decl_sig_sha256": "0b16ea667d74205996ed287f21dbd4efb4bec78c49d4c1bce9b00e9c0a0e5755",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "edd8afa61dae933cd1c65bcff7e10b984b973f7663cc874b1c614ed1a4ddb7c6"
   },

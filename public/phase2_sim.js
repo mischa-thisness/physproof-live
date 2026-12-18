@@ -699,7 +699,7 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
     const dvEl = addStat('ΔV = V(x+) − ρV(x)', '0.000000');
     const uEl = addStat('RV64IM CONTROL u', '[0.000]');
     const cpuEl = addStat('BARE-METAL WASM CPU', `RV64IM ${sys.pcbm.rv64im.instruction_count} insns (${sys.pcbm.rv64im.pcbm_size_bytes} B)`);
-    addStat('LEAN v4.36.0 PURE CIC₀', `${sys.cert.leaf_count.toLocaleString()} leaves · 0 axioms · Passive u=0 ΔV=+${sys.negative_controls.passive_u0_leaf_dv_q20}/2²⁰`);
+    addStat('LEAN v4.37.0 PURE CIC₀', `${sys.cert.leaf_count.toLocaleString()} leaves · 0 axioms · Passive u=0 ΔV=+${sys.negative_controls.passive_u0_leaf_dv_q20}/2²⁰`);
     infoPanel.append(kv);
 
     const foot = el('div', 'eng-btn-row');

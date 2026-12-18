@@ -25,6 +25,157 @@
   },
   "milestones": [
     {
+      "id": "lean-v4-37-0-stack-upgrade",
+      "short_label": "Lean v4.37.0 Full Stack",
+      "date_utc": "2026-12-18T11:05:00Z",
+      "title": "Full-Stack Lean v4.37.0 Upgrade, Native-Module TCB Architecture (vm.max_map_count = 65,530) & 112/112 Verified v4.37.0 Browser Wasm Closures",
+      "summary": "Upgraded and refactored the entire 4-repo PhysProof stack (PhysProof@f9e17762, physproof-system@ae4dfe6a, physproof-forge@aace963, physproof-live v0.18.80) plus TauCeti (5eceea907303) and Aeneas onto leanprover/lean4:v4.37.0 and Mathlib v4.37.0 (b19a33db3379). Diagnosed Lean v4.37.0's 5-file mmap footprint (.olean/.olean.server/.olean.private/.ir.sig/.ir) hitting Linux vm.max_map_count = 65,530 on monolithic imports, sharded verification cleanly across 6 Colab-safe roots (Wave1/Wave2A/Wave2B/Wave2C/Wave3/DeepMind), and migrated the 13-module pure-TCB harness plus StrongKadisonKastlerBridge and Wave3Gates onto native Lean v4.37.0 module syntax (4-file mmap, ~54.4k VMAs). Built EXIT 0 across all 47,693 Lake jobs (RootGates 66,479 audited + 55,755 auto decls, 0 errors across 8 zero-error root linters, unchanged 7 unusedPhysicsHyp, 0 hygiene violations across 10,868 .lean files), saved 5,322.5 MiB v4.37.0 .olean cache to GCS, and re-exported and triple-verified all 71/71 PhysProof Wasm closures under Lean v4.37.0 (112/112 total live v4.37.0 browser closures in R2).",
+      "commits": {
+        "physproof": "47132954",
+        "physproof_system": "ae4dfe6a3e97e1d6f440b793175992365ef968d8",
+        "physproof_live": "8136589"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.18.80",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Round-3 blind 3-mode /lean-audit (vacuity_hunter, warrant_fidelity_auditor, axiom_and_def_surface_auditor) unanimous PASS after fixing all 4 Round-1 defects and both Round-2 blockers; 47,693 Lake jobs EXIT 0; 0 hygiene violations across 1,773 project + 9,095 vendored = 10,868 .lean files; 71/71 PhysProof + 41/41 physproof-system = 112/112 triple-verified Lean v4.37.0 nanoda_lib 0.4.33 closures",
+        "escape_hatches": 0,
+        "print_axioms": "74/74 live project axioms, 0 vendored axioms, 0 native_decide, 0 forbidden escape hatches, 12/12 permanent frontier sorry modules intact; 102/102 graded headlines conserved across RootGates + 6 shards"
+      },
+      "metrics": {
+        "dual_b3_e3": 2,
+        "b3_edges": 18,
+        "e3_modules": 75,
+        "e3_witnesses": 2665,
+        "whole_headlines": 58,
+        "deep_dossiers": 1810,
+        "live_axioms": 74,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 7,
+        "val_404_dois": 0,
+        "wasm_proofs": 112
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Axioms.AxiomLists",
+          "PhysProof.Validation.Shards.Wave1Gates",
+          "PhysProof.Validation.Shards.Wave2CGates",
+          "PhysProof.Validation.Shards.DeepMindGates"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Linter",
+          "PhysProof.Axioms.LiveAxiomInventory",
+          "PhysProof.Util.PhysTagAttribute",
+          "PhysProof.Analysis.SpectralTheory.StrongKadisonKastlerBridge",
+          "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.UnboundedOperator.Deficiency",
+          "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.UnboundedOperator.SelfAdjointExtensions"
+        ],
+        "root_gates": [
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.Shards.Wave1Gates",
+          "PhysProof.Validation.Shards.Wave2AGates",
+          "PhysProof.Validation.Shards.Wave2BGates",
+          "PhysProof.Validation.Shards.Wave2CGates",
+          "PhysProof.Validation.Shards.Wave3Gates",
+          "PhysProof.Validation.Shards.DeepMindGates"
+        ]
+      },
+      "pp_tags": [
+        "PP-0224",
+        "PP-0219",
+        "PP-0222",
+        "PP-0233"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "V437-AUDIT-01",
+          "title": "Dropped Redundant Dense-Domain Hypothesis Across 10 Unbounded-Operator Theorems Instead of Silencing unusedPhysicsHyp",
+          "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.UnboundedOperator.Deficiency",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Suppressing a Lean v4.37.0 unusedPhysicsHyp warning by renaming an unused (hd : Dense T.domain) binder to _hd.",
+          "kernel_fix": "Removed the mathematically unnecessary (hd : Dense T.domain) premise from all 6 closedness/range-orthogonal lemmas in Deficiency.lean and 4 downstream theorems in SelfAdjointExtensions.lean, strictly strengthening all 10 statements while preserving the exact 7 legacy unusedPhysicsHyp baseline."
+        },
+        {
+          "id": "V437-AUDIT-02",
+          "title": "Closed 4 Native-Module TCB Blind Spots in LiveAxiomInventory, PhysTagAttribute & StrongKadisonKastlerBridge",
+          "module": "PhysProof.Axioms.LiveAxiomInventory",
+          "severity": "critical",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Allowing imported module-mode .axiomInfo stubs to bypass _-hypothesis confinement, skipping in-file linting before .olean body stripping in StrongKadisonKastlerBridge, or running a non-module inventory sync inside a module file.",
+          "kernel_fix": "Added type-level .axiomInfo stub inspection in checkShardNolintAndUnderscoreHypsConfined, added in-file #lint only unusedPhysicsHyp sorryInDef + confinement gate to StrongKadisonKastlerBridge.lean, widened assert_shard_zero_native_axioms to projectModuleRoots with a fail-closed isModule guard on verifyFullLiveAxiomInventorySync, and replaced the PhysTagAttribute self-test with a local propext theorem asserting exact axiom rejection."
+        },
+        {
+          "id": "V437-AUDIT-03",
+          "title": "Restored SandwichedRenyi & GaugeQuotient to All.lean and Confined Shard Confinement Inside META_IO_TCB_ALLOWLIST",
+          "module": "PhysProof.Validation.Shards.DeepMindGates",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Leaving SandwichedRenyi.lean or GaugeQuotient.lean outside PhysProof/All.lean or introducing a non-allowlisted meta-IO shard helper file.",
+          "kernel_fix": "Restored both modules to PhysProof/All.lean and consolidated assert_shard_nolint_and_underscore_hyps_confined inside allowlisted LiveAxiomInventory.lean across all 6 shards."
+        },
+        {
+          "id": "V437-AUDIT-04",
+          "title": "Deduplicated 14 Redundant Public Imports Across 11 Vendored openai-math Modules and Re-Verified 71/71 Wasm Closures",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Leaving duplicate Mathlib public import lines in 11 vendor/openai-math/ files or shipping stale Lean v4.36.0 R2 Wasm proof closures behind a v4.37.0 manifest header.",
+          "kernel_fix": "Deduplicated all 14 redundant public imports across the 11 vendor/openai-math/ files (0 hygiene violations across 10,868 .lean files) and re-exported and triple-verified all 71/71 PhysProof Wasm closures under Lean v4.37.0."
+        }
+      ],
+      "links": [
+        {
+          "kind": "article",
+          "label": "Inspect PhysProof v4.37.0 Trust Surface Contract (TRUST.md)",
+          "repo": "physproof",
+          "target": "TRUST.md"
+        },
+        {
+          "kind": "article",
+          "label": "Inspect physproof-system v4.37.0 Trust Surface Contract (TRUST.md)",
+          "repo": "system",
+          "target": "TRUST.md"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Lean v4.37.0 Pure-CIC_0 6D Quadrotor Proof #110",
+          "target": "quadrotor6d_crown_e4"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Lean v4.37.0 Pure-CIC_0 4D Symplectic Proof #111",
+          "target": "symplectic4d_crown_e4"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Lean v4.37.0 It-from-Bit Gap Correctness Closure",
+          "target": "it_from_bit_gap"
+        }
+      ]
+    },
+    {
       "id": "gut-pci-w5-simplex-tours",
       "short_label": "W5 · PCI Simplex & 5 Tours",
       "date_utc": "2026-12-18T10:34:00Z",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.YangMillsMassGap",
   "fingerprints": {
-    "decl_sig_sha256": "6b20f8cc5456fbe9ec92fc8a53c0eae92ba7526210f8da68854534c561722ded",
+    "decl_sig_sha256": "c28512ac22f218d131d4f7614dc418a02715172149a42f8dee5f73e9c28574fa",
     "axiom_closure_sha256": "872caa4db1a4fba9519b40050477e657ef5d013499a6a4086a4a36192c160e30",
     "empirical_links_sha256": "0baee9cfd964560decf1916840b053433419f20abd3e64b6d5bdabbb391d3af6"
   },

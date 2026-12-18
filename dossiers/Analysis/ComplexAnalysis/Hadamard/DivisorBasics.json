@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ComplexAnalysis.Hadamard.DivisorBasics",
   "fingerprints": {
-    "decl_sig_sha256": "9f662e77b705e250c485a585ea2d9e624b2d1211707f7fe281adeca6e592276f",
+    "decl_sig_sha256": "3a666f075b3f9a0544d42a0b14b1b2eaf909d4dc1bcbca22fcbcb724136e2e13",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

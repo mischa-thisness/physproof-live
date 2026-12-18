@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Awareness.Thermo",
   "fingerprints": {
-    "decl_sig_sha256": "c6c3c2231e480df81dd5ca27663a0069facbcaf7b84e3db5d53762c5e8391df8",
+    "decl_sig_sha256": "2bb5445b794af58fbe96c591695cb2cc9d8af3d90b395869e8d2c1e8cac44ea3",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "a907fbe17654ad6f34c8e67474012499f47e584e1b08e854c7184eee146de143"
   },

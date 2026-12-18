@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.CosmologyGravity.BBNDeuteriumTest",
   "fingerprints": {
-    "decl_sig_sha256": "00c4991cf0883945441a17791a2675cbb76c61107a955fe50c9338ad8bd45cdd",
+    "decl_sig_sha256": "d81d9fe795afb0b7dcdb3ca247fb0473d67f7a2504863b1c605c88ada3b1c7f7",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "9d38a17ad5779a496c91344abdbb978104df1e588ec7a975042dc5232c392857"
   },

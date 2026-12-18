@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.CollectiveComputationTest",
   "fingerprints": {
-    "decl_sig_sha256": "3d9baf3540405b40ced50a88eb8be051470cb8bdb5e9a47811525be9aac7483a",
+    "decl_sig_sha256": "6ebf2a7564e7d73a920a3a36c150e57b9e9a7fb14cff792e312d792be0078907",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "3bbd58e4c9c98806328297ad83528a14b5f205f0a43073a4b5c2f79a55b571e4"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.SemiclassicalPhotonCounting",
   "fingerprints": {
-    "decl_sig_sha256": "0b30229b6c08a23a9f26e0e67f36e418b94112690d546301ddb677396a470859",
+    "decl_sig_sha256": "1a9703405efcb7830ce5f55e72cc7050970565daeb977261b926b87a6830db5b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "bd272dd10fd612afabc8081118a52f436e1a82dd063446a6e15ccacfdcbef47d"
   },

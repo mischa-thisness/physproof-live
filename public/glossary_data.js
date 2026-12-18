@@ -113,7 +113,7 @@ const G = (id, term, cat, aliases, match, tech, intuition, sources = [], docs = 
 });
 
 export const GLOSSARY_ENTRIES = [
-  G("lean4", "Lean 4", "lean", ["Lean", "Lean v4.36.0"], ["Lean 4", "Lean v4.36.0", "Lean kernel"],
+  G("lean4", "Lean 4", "lean", ["Lean", "Lean v4.37.0"], ["Lean 4", "Lean v4.37.0", "Lean kernel"],
     "Dependently typed functional programming language and interactive theorem prover based on the Calculus of Inductive Constructions (CIC), featuring a small trusted kernel that typechecks elaborated proof terms.",
     "A programming language for mathematics where every logical step is checked mechanically by a small, strict referee before a theorem is accepted.",
     [{ label: "Init.Prelude", target: "Init.Prelude", repo: "lean4" }, { label: "PhysProof.lean", target: "PhysProof", repo: "physproof" }],

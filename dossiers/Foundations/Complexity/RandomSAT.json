@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.RandomSAT",
   "fingerprints": {
-    "decl_sig_sha256": "a80c239bcd03bb5c9b6d9fbdcf9a2a745f012f67349906318009fb71bc382e26",
+    "decl_sig_sha256": "9cdeced4fdd5b1507b7249e556697f33796677edbdf8adab0b2554a48d7b84df",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "28206ce8551e3775235c2baad59a26c4a82939edfef633e982f6d35c0f789b29"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Metatheory.CommonModelCompiled",
   "fingerprints": {
-    "decl_sig_sha256": "d34f1efa36fdeb4ff403df8a237e71e81c9e892a9906f75437789727c110be18",
+    "decl_sig_sha256": "80053171fdcb9edc8a37390cefdb2acf33f5986e6d93d08cae6997b564ef80d1",
     "axiom_closure_sha256": "81657e02572e4cc2b5ba3b117b03dd405fea9e270a1dee0c62fd634d81ff744c",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

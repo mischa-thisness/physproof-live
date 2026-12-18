@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationThermodynamics.UltimateLaptop",
   "fingerprints": {
-    "decl_sig_sha256": "58ccefba797e34786e816482667a5f8a244b373933d782a10703b11f3120fe1b",
+    "decl_sig_sha256": "34181afe74d89e3070e4a03472deeb5b94e26f89947e3e103914203fc5811cd1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "852da64a550328e1a4476ea9c6b567c0edf0bffbc37031a1c3d6d7cf368aa18b"
   },

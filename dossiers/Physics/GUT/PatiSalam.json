@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.GUT.PatiSalam",
   "fingerprints": {
-    "decl_sig_sha256": "1906ef0a297e7b0ad20f8a7a121d1f3c694110821bf60ff8272401c432cb7708",
+    "decl_sig_sha256": "ee1a97f760ed50bb8b8d729011fb6c1d10cd4714fd7e0f3c75bd788bd5e5fc04",
     "axiom_closure_sha256": "2943611f0877aecb2f72cde35052baa7de1bc8da52c6ba74ef1d81c9f37f3415",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

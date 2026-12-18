@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.GaugeTransformation",
   "fingerprints": {
-    "decl_sig_sha256": "5a93f595fec5548a784b0a8eaa1008cb35c72623f59ad630515f0b109e3fc417",
+    "decl_sig_sha256": "0cf595f71e09d01f251dd054556de7c07592a0034c6896196f16b73ee259c08f",
     "axiom_closure_sha256": "2332a1d1ff6d775f2d8be2a215a3ea426a7c98ac37aa8d4ea057c425803f8a15",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

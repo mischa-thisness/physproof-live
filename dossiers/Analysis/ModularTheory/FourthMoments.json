@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ModularTheory.FourthMoments",
   "fingerprints": {
-    "decl_sig_sha256": "049043d293e36eb467b7715d3638b2f85b66b34dfe45237b0fe66bff69901a2c",
+    "decl_sig_sha256": "65e1c8ee2939cda16cac6623b4f84374da3a0c59a5e5ff979a2d425a8edb2b8d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

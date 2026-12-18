@@ -918,7 +918,7 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
             'btn btn-xs',
             tm.key === 'obstruction'
               ? 'OPEN FRONTIER PROBLEM · UNPROVED IN ZFC'
-              : (isProved ? 'COLAB LEAN v4.36.0 + BLIND 3-MODE VERIFIED' : 'AWAITING KERNEL EXPORT')
+              : (isProved ? 'COLAB LEAN v4.37.0 + BLIND 3-MODE VERIFIED' : 'AWAITING KERNEL EXPORT')
           ),
           piStatusTipKey(tm.key)
         );

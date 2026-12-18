@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.AharonovBohmVisibility",
   "fingerprints": {
-    "decl_sig_sha256": "c23cc3d4926c1b16fe3871a3a9659ba3ed2cb5e5c5f802eff521e47e3ea30ae8",
+    "decl_sig_sha256": "3148b635215530cb069af0925285812e5cc9482db77a70d96b9ee95b7334f119",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "cbbbf549e563398b5a7e428ca7c4502b0d09fff6c94dfb3b15baabd775e8e8e8"
   },

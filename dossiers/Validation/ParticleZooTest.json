@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticleZooTest",
   "fingerprints": {
-    "decl_sig_sha256": "3474145b2e9a1df601315435ce52a4c9e45f9defa11027028ef882a5466d0fae",
+    "decl_sig_sha256": "3fe3c0e1008dfa89be24a5ba878b9080b75f1c7b0f7e1a3f40a815e4f7b8919e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1d0d25226fff7a0a9db1f528eb03cbdbeece65f35c256f14dc769d5484ca1764"
   },

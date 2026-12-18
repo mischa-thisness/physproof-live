@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.AsymptoticFreedomTest",
   "fingerprints": {
-    "decl_sig_sha256": "f6cd9052c4121589e690b14ad9e5f45d1a3b6c9e76e78b1c283d761184f42cf5",
+    "decl_sig_sha256": "4486b4c2a4acc68b5cea0db6ab5eda1ceb82694d8326d6684703703e56b0e2a2",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "2444e7b903cc1847d2b729bec90dbb91e615134409e98552c7f2187e815c7a04"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.AntiunitaryFunctionalCalculus",
   "fingerprints": {
-    "decl_sig_sha256": "e28144364373f58b6c711835c0fb81c7d1e15b2f94b2db3c676d325623e12e2b",
+    "decl_sig_sha256": "8f9e3ec7338f21b1319f481fd3355e31969688d5e3c2ba198a6b463a3962de91",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

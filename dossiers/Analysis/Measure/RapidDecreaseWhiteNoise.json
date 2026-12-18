@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.Measure.RapidDecreaseWhiteNoise",
   "fingerprints": {
-    "decl_sig_sha256": "57a49b800f0cdea44d8ff585ac11109cb54ce9e510c261f7caa070f4054e56c4",
+    "decl_sig_sha256": "4884c91e19668bd71c6c6696ec4fbf8a29c39abed3783ccfa18490da93c62d93",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

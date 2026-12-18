@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Riemannian.ParallelTransport",
   "fingerprints": {
-    "decl_sig_sha256": "0c89ec08f17ee0938a652723890b743f99d3e4a995640aaa9514bf40dfb4c01b",
+    "decl_sig_sha256": "b2dd8cc66ba7bedd6d9c5c952d347d7f53faf80fe62cb498c76d161b6d42b551",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

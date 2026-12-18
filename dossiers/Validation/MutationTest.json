@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.MutationTest",
   "fingerprints": {
-    "decl_sig_sha256": "7bd755c884824fe8c92b7c2a07b92de1b6603cca9c2b2c03254f98c96bbc4c95",
+    "decl_sig_sha256": "817d035e7918a924632c19effc07eb270bed8ca0d0f7149fd3ced9a38b90aedb",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "7aaa7bd0826872065c69bdd8164fc0fc3ba0b01b2c7d9b9dcdcd5b8fd9015a19"
   },

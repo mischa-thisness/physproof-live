@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.SpectralTest",
   "fingerprints": {
-    "decl_sig_sha256": "63e26cd22d1e58b967daa76e265ac1922684ddb8db4cbe88e1e5b930f80afeea",
+    "decl_sig_sha256": "6a86fbe96e71ce8290eb95750f50e468fb17bb033301bb870df8ce1a0bf940ea",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "d4daaf9f635ddd3b5bd55cc069d2d8dd980b87e0cf87b9dae9373b9aedc800fa"
   },

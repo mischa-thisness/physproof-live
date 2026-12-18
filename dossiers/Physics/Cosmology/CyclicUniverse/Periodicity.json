@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Cosmology.CyclicUniverse.Periodicity",
   "fingerprints": {
-    "decl_sig_sha256": "97445fcaeaacd977d5ee9bb1d932d6e7cd664390e04fe0c76c5a4f05df5ebec0",
+    "decl_sig_sha256": "36d7b83b4ae699009e3bf07dff63ecf4ebdc95b6b81a0b3c277f40617b7f0b60",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "061dfed7f5fe10efa0a251dd53f4c8f42c5b024d5b9e068827617949e3661fba"
   },

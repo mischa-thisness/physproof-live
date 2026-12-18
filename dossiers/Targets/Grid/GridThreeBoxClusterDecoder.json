@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridThreeBoxClusterDecoder",
   "fingerprints": {
-    "decl_sig_sha256": "516fefda055c83abd69baf4e73341332d74204998308da0dd95962919e024a08",
+    "decl_sig_sha256": "6e3e8d55b38eba044ff08c95a9647ac79f5bc5d94d5506d5a6f5e66e8d8bd0f3",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

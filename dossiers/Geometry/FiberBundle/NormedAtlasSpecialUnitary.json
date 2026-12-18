@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.NormedAtlasSpecialUnitary",
   "fingerprints": {
-    "decl_sig_sha256": "da59d13c7dc000158a58bb0d36eec52132f4b901dfa6b7a1914a44420cbd46fd",
+    "decl_sig_sha256": "de8c62d38d91baac08c92f191d4a01952d0a758b46c066eeaf6566a2473b895a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

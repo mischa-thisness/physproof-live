@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus",
   "fingerprints": {
-    "decl_sig_sha256": "d36fe1ceb869cb314e2e66bf57f379997ea721f366559f9419f129daa87fd6d8",
+    "decl_sig_sha256": "4ca9d6a363ada9c4412d5282bf051e2a8e49e0108e12ff45e03bd35d31ac895e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

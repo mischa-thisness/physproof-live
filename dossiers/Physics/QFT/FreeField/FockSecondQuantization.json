@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FockSecondQuantization",
   "fingerprints": {
-    "decl_sig_sha256": "075f4e6b54eef1a0eafee11135b36b3a9f4c521bc36430abc5b85c8bfa73b550",
+    "decl_sig_sha256": "79854b61f76eb1aa749ce680506fe619861dea47d6c6680be1d61fc61d768d67",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
