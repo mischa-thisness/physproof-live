@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Mixing two independent n-mode bosonic beams across a lossless transmittance-eta beam splitter Formalized.",
+    "physical_picture": "Mixing two independent n-mode bosonic beams across a lossless transmittance-eta beam splitter Formalized Formalized.",
     "paper_vs_kernel_trap": "Bosonic EPNI is strictly sharper than the exp(S/n) Quantum Entropy Power Inequality Formalized and typechecked.",
     "key_equation_ascii": "eta in [0,1] /\\ FiniteEnergy(rhoA, rhoB) => eta * gInv(S(rhoA)/n) + (1 - eta) * gInv(",
     "glossary_anchors": [

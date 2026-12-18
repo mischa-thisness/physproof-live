@@ -57,20 +57,6 @@
     "observable": "Photonic quantum Darwinism branching fidelity.",
     "e3_kernel_witnesses": [
       {
-        "validation_module": "PhysProof.Validation.QuantumInfo.QDAttemptedTrialsBridge",
-        "validation_theorem": "PhysProof.Validation.QDAttemptedTrialsBridge.qd_att_w18_fair_count_partition_of_unity_and_ideal_gap_matches_derived",
-        "theory_decl": "MState",
-        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
-        "citation_key": "doi:10.1016/j.scib.2019.03.032"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.QuantumDarwinismTest",
-        "validation_theorem": "PhysProof.sbs_dephasingGap_mem_qdPhotonicPointerCoherenceA",
-        "theory_decl": "MState",
-        "measurement_decl": "PhysProof.qdPhotonicPointerCoherenceA",
-        "citation_key": "doi:10.1016/j.scib.2019.03.032"
-      },
-      {
         "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmPhaseChannelBridge",
         "validation_theorem": "PhysProof.AharonovBohmPhaseChannelBridge.ab_chan_s1000_port_collision_purity_and_linear_entropy_deficit_matches_derived",
         "theory_decl": "MState.traceRight",
@@ -78,25 +64,39 @@
         "citation_key": "doi:10.1103/physrevlett.56.792"
       },
       {
-        "validation_module": "PhysProof.Validation.QuantumInfo.QDReadoutBridge",
-        "validation_theorem": "PhysProof.Validation.QDReadoutBridge.qd_ro_w4_heterogeneous_confused_readout_and_retention_matches_derived",
-        "theory_decl": "MState",
-        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
-        "citation_key": "doi:10.1016/j.scib.2019.03.032"
-      },
-      {
         "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmPhaseChannelBridge",
-        "validation_theorem": "PhysProof.AharonovBohmPhaseChannelBridge.ab_chan_s1008_port_harmonic_mean_and_symmetrized_odds_matches_derived",
+        "validation_theorem": "PhysProof.AharonovBohmPhaseChannelBridge.ab_chan_w3_reduced_path_coherence_and_fringe_complement_matches_derived",
         "theory_decl": "MState.traceRight",
         "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
         "citation_key": "doi:10.1103/physrevlett.56.792"
       },
       {
-        "validation_module": "PhysProof.Validation.QuantumInfo.QDDensityWitnessBridge",
-        "validation_theorem": "PhysProof.Validation.QDDensityWitnessBridge.qd_den_w22_ideal_vs_heterogeneous_witness_span_and_midpoint_matches_derived",
-        "theory_decl": "MState",
-        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
-        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmPhaseChannelBridge",
+        "validation_theorem": "PhysProof.AharonovBohmPhaseChannelBridge.ab_chan_s992_record_marginal_diagonal_and_purity_matches_derived",
+        "theory_decl": "MState.traceLeft",
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmPhaseChannelBridge",
+        "validation_theorem": "PhysProof.AharonovBohmPhaseChannelBridge.ab_chan_w6_both_ports_dilation_agreement_matches_derived",
+        "theory_decl": "MState.traceRight",
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmPhaseChannelBridge",
+        "validation_theorem": "PhysProof.AharonovBohmPhaseChannelBridge.ab_chan_s1004_port_variance_and_contrast_pythagorean_complement_matches_derived",
+        "theory_decl": "MState.traceRight",
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmPhaseChannelBridge",
+        "validation_theorem": "PhysProof.AharonovBohmPhaseChannelBridge.ab_chan_s992_phase_channel_extrema_and_visibility_ratio_matches_derived",
+        "theory_decl": "MState.traceRight",
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
       }
     ],
     "corpus_validation_links": [],
@@ -170,7 +170,7 @@
       "observable_inequality": "|F_B_meas - 0.703| <= 2 * 0.004",
       "apparatus_class": "Multi-photon polarization branching",
       "refuting_outcome": "Statistically significant (>5 sigma) negative",
-      "executable_check_ref": "PhysProof.Validation.QDAttemptedTrialsBridge.qd_att_w18_fair_count_partition_of_unity_and_ideal_gap_matches_derived"
+      "executable_check_ref": "PhysProof.AharonovBohmPhaseChannelBridge.ab_chan_s1000_port_collision_purity_and_linear_entropy_deficit_matches_derived"
     }
   },
   "ai_rlvr": {

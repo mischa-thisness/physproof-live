@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "d8f4861b73fccdda1a6c480ad9a687d40f2b3cce5eacf7bf42c954811a3794e4",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "47e31872a42aac9c1805286ebda2e35e324481fa8aa0026e91bfe522adb16b3a"
+    "empirical_links_sha256": "80780f52670aa1a475ea538f0ff65db90c4dec08caf045662c36750635e6eb86"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -58,9 +58,9 @@
     "observable": "Substrate ambient temperature T = 295 +/- 5 K.",
     "e3_kernel_witnesses": [
       {
-        "validation_module": "PhysProof.Validation.AwarenessTest",
-        "validation_theorem": "PhysProof.aware_val_w20_A2_paper_open_margin_and_A4_relative_headroom_matches_derived",
-        "theory_decl": "PhysProof.Awareness.PhysicalAwareSystem.EmpiricallyAnchored",
+        "validation_module": "PhysProof.Validation.QuantumInfoEmpiricalLadderTest",
+        "validation_theorem": "PhysProof.alphabet_relativity_aware_thermal_temperature_within_room_lab_band",
+        "theory_decl": "PhysProof.Awareness.PhysicalAwareSystem.IsAware",
         "measurement_decl": "PhysProof.awareness_A2_temperature",
         "citation_key": "doi:10.1147/rd.53.0183"
       }
@@ -136,7 +136,7 @@
       "observable_inequality": "energyPerBit >= k_B * T * ln(2) with T > 0",
       "apparatus_class": "Calibrated room-temperature CMOS or colloidal",
       "refuting_outcome": "Cyclic irreversible bit erasure at 295 K",
-      "executable_check_ref": "PhysProof.aware_val_w20_A2_paper_open_margin_and_A4_relative_headroom_matches_derived"
+      "executable_check_ref": "PhysProof.alphabet_relativity_aware_thermal_temperature_within_room_lab_band"
     }
   },
   "ai_rlvr": {

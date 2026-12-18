@@ -58,32 +58,25 @@
     "observable": "Real Hilbert-Schmidt Born-rule fragment fidelity.",
     "e3_kernel_witnesses": [
       {
-        "validation_module": "PhysProof.Validation.QuantumInfo.QDRepeatedWitnessBridge",
-        "validation_theorem": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w7_heterogeneous_and_boundary_forty_trial_matches_derived",
-        "theory_decl": "HermitianMat.instInnerProductSpaceRealComplex",
-        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
-        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmPhaseChannelBridge",
+        "validation_theorem": "PhysProof.AharonovBohmPhaseChannelBridge.ab_chan_w3_reduced_path_coherence_and_fringe_complement_matches_derived",
+        "theory_decl": "HermitianMat.mat",
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
       },
       {
-        "validation_module": "PhysProof.Validation.QuantumInfo.QDReadoutBridge",
-        "validation_theorem": "PhysProof.Validation.QDReadoutBridge.qd_ro_w18_interval_biased_retention_band_and_center_matches_derived",
-        "theory_decl": "HermitianMat.instInnerProductSpaceRealComplex",
-        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
-        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmPhaseChannelBridge",
+        "validation_theorem": "PhysProof.AharonovBohmPhaseChannelBridge.ab_chan_s992_record_marginal_diagonal_and_purity_matches_derived",
+        "theory_decl": "HermitianMat.mat",
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
       },
       {
-        "validation_module": "PhysProof.Validation.QuantumInfo.QDRepeatedWitnessBridge",
-        "validation_theorem": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w4_high_power_witness_and_center_forty_trial_matches_derived",
-        "theory_decl": "HermitianMat.instInnerProductSpaceRealComplex",
-        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
-        "citation_key": "doi:10.1016/j.scib.2019.03.032"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.QDAttemptedTrialsBridge",
-        "validation_theorem": "PhysProof.Validation.QDAttemptedTrialsBridge.qd_att_w30_center_fair_raw_outcomes_and_conservation_matches_derived",
-        "theory_decl": "HermitianMat.instInnerProductSpaceRealComplex",
-        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
-        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+        "validation_module": "PhysProof.Validation.PageWoottersClockPOVMBridge",
+        "validation_theorem": "PhysProof.PageWoottersClockPOVMBridge.pw_povm_w22_symmetric_twelfth_turn_contrast_and_moreva_visibility_matches_derived",
+        "theory_decl": "HermitianMat.mat",
+        "measurement_decl": "PhysProof.moreva_2014_external_visibility",
+        "citation_key": "doi:10.1103/physreva.89.052122"
       },
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.QDRepeatedWitnessBridge",
@@ -93,8 +86,15 @@
         "citation_key": "doi:10.1016/j.scib.2019.03.032"
       },
       {
-        "validation_module": "PhysProof.Validation.QuantumInfo.QDAttemptedTrialsBridge",
-        "validation_theorem": "PhysProof.Validation.QDAttemptedTrialsBridge.qd_att_w7_interval_fair_retention_and_boundary_matches_derived",
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDRepeatedWitnessBridge",
+        "validation_theorem": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_forty_trial_interval_control_matches_derived",
+        "theory_decl": "HermitianMat.instInnerProductSpaceRealComplex",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDRepeatedWitnessBridge",
+        "validation_theorem": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w15_high_power_witness_bracket_and_single_step_decay_matches_derived",
         "theory_decl": "HermitianMat.instInnerProductSpaceRealComplex",
         "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
         "citation_key": "doi:10.1016/j.scib.2019.03.032"
@@ -171,7 +171,7 @@
       "observable_inequality": "|<<P_target, Tr_env(rho)>> - F_meas| <= 2 *",
       "apparatus_class": "Multi-photon polarization branching",
       "refuting_outcome": "Calibrated coincidence fidelity outside [0, 1]",
-      "executable_check_ref": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w7_heterogeneous_and_boundary_forty_trial_matches_derived"
+      "executable_check_ref": "PhysProof.AharonovBohmPhaseChannelBridge.ab_chan_w3_reduced_path_coherence_and_fringe_complement_matches_derived"
     }
   },
   "ai_rlvr": {

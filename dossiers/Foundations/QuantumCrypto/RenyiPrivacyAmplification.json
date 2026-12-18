@@ -5,16 +5,16 @@
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
-  "coverage_tier": "standard",
+  "coverage_tier": "deep",
   "provenance": {
     "dossier_version": "research_v3",
     "code_license": "CC0-1.0",
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves Dupuis (2023) Theorem 8 exact two-universal classical-quantum.",
-    "formal_envelope": "Applies to finite nonempty alphabets X, Y, K, bipartite.",
-    "proof_engine": "Combines SVD Schatten-p norms, Hadamard three-lines."
+    "plain_thesis": "Proves Dupuis (2023) Theorem 8 exact two-universal classical-quantum Renyi-alpha privacy amplification without smoothing, composed.",
+    "formal_envelope": "Applies to finite nonempty alphabets X, Y, K, bipartite classical-quantum density matrices rho_XE.",
+    "proof_engine": "Combines SVD Schatten-p norms, Hadamard three-lines interpolation on the unit strip."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -23,34 +23,35 @@
     "adversarial_guards": [
       "PhysProof.Foundations.QuantumCrypto.constHash_not_exactTwoUniversal"
     ],
-    "audit_notes": "Clean-room CC0-1.0 quantum-side-information PA & MAC."
+    "audit_notes": "Clean-room CC0-1.0 quantum-side-information PA & MAC composition (scope=whole, PP-0233/PP-0039, 0 custom axioms, 0."
   },
   "literature": {
     "bib_keys": [
       "Dupuis2021",
+      "Deng2026FVQKD",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
         "bib_key": "Dupuis2021",
-        "ref": "IEEE Trans. Inf. Theor",
-        "role": "Direct unsmoothed sandwiched Renyi-alpha privacy."
+        "ref": "IEEE Trans. Inf. Theory 69(12), 7784-7792 (arXiv:2105.0",
+        "role": "Direct unsmoothed sandwiched Renyi-alpha privacy amplification against quantum side information"
       },
       "direct_formalized_source": {
-        "bib_key": "PhysProof2026",
+        "bib_key": "Dupuis2021",
         "ref": "Theorem 8 CQ Renyi-alpha PA + Deng2026FVQKD wcMac61 com",
         "role": "Formalized Schatten interpolation proof and authenticated CQ trace-distance bound"
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Proves Dupuis (2023) Theorem 8 for finite-dimensional.",
+    "hypothesis_delta": "Proves Dupuis (2023) Theorem 8 for finite-dimensional classical-quantum MState (X x E).",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Builds on Mathlib4 Phragmen-Lindelof complex.",
-      "physlib_physlean": "No quantum key distribution or.",
-      "coq_rocq": "Extends diagonal post-processing models (such.",
-      "isabelle_afp": "Isabelle/AFP covers classical Carter-Wegman hashing.",
-      "other_lean": "Upgrades Lean-QuantumInfo HermitianMat/MState infrastructure with."
+      "mathlib4": "Builds on Mathlib4 Phragmen-Lindelof complex strip analysis, inner-product.",
+      "physlib_physlean": "No quantum key distribution or sandwiched Renyi privacy.",
+      "coq_rocq": "Extends diagonal post-processing models (such as Deng 2026.",
+      "isabelle_afp": "Isabelle/AFP covers classical Carter-Wegman hashing and basic projective.",
+      "other_lean": "Upgrades Lean-QuantumInfo HermitianMat/MState infrastructure with SVD Schatten norms."
     }
   },
   "empirical": {
@@ -77,18 +78,20 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Even when Eve holds a coherent quantum memory entangled with Alice's raw.",
-    "paper_vs_kernel_trap": "Textbook proofs invoke operator-monotone functional calculus implicitly; the kernel proof.",
-    "key_equation_ascii": "TrDist(AuthCQPA(rho_XE), unif x rho_E) <= pForge",
+    "physical_picture": "Even when Eve holds a coherent quantum memory entangled with Alice's raw key bits, applying.",
+    "paper_vs_kernel_trap": "Textbook proofs invoke operator-monotone functional calculus implicitly; the kernel proof constructs explicit SVD Schatten norms.",
+    "key_equation_ascii": "TrDist(AuthCQPA(rho_XE), unif x rho_E) <= pForge + 2^((2-a)/a - 1) * |Y|^((a-1)/a) * ",
     "glossary_anchors": [
-      "mac61"
+      "mac61",
+      "assert-pure-kernel",
+      "headline-scope-ledger"
     ]
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Exact two-universality of the compression hash",
+      "hypothesis_label": "Exact two-universality of the compression hash family",
       "formal_binder": "(hHash : IsExactTwoUniversal h)",
-      "what_breaks_if_dropped": "Replacing the two-universal family with constHash.",
+      "what_breaks_if_dropped": "Replacing the two-universal family with constHash violates collision bounds and forces positive.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Foundations.QuantumCrypto.constHash_breaks_cq_pa_security",
       "witness_module": "PhysProof.Foundations.QuantumCrypto.RenyiPrivacyAmplification"
@@ -106,14 +109,26 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Foundations.QuantumCrypto.authenticated_cq_renyi_pa_composable_security",
-    "informal_claim": "For any bipartite classical-quantum state rho_XE, alpha.",
+    "informal_claim": "For any bipartite classical-quantum state rho_XE, alpha in (1, 2], exact two-universal hash.",
     "key_tactic_idioms": [
-      "Phragmen-Lindelof ",
-      "SVD Schatten-1 to "
+      "Phragmen-Lindelof Hadama",
+      "SVD Schatten-1 to Schatt",
+      "non-diagonal cqTwoQubitW"
     ],
-    "anti_goodhart_lesson": "Restricting rho_XE to diagonal classical matrices.",
+    "anti_goodhart_lesson": "Restricting rho_XE to diagonal classical matrices would miss quantum coherence.",
     "difficulty_tier": "grad_research"
   },
-  "explorer_hooks": null,
-  "open_next_step": "Connect finite-block BB84/entanglement-based."
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.Foundations.QuantumCrypto.authenticated_cq_renyi_pa_composable_security",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Connect finite-block BB84/entanglement-based parameter estimation directly to the sandwiched Renyi-alpha conditional."
 }

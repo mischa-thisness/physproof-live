@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.SpectralTest",
   "fingerprints": {
-    "decl_sig_sha256": "6a86fbe96e71ce8290eb95750f50e468fb17bb033301bb870df8ce1a0bf940ea",
+    "decl_sig_sha256": "ee496eb4421d4cf105f1181ab903addf44a69037b05b64367e96804e479a60eb",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "d4daaf9f635ddd3b5bd55cc069d2d8dd980b87e0cf87b9dae9373b9aedc800fa"
+    "empirical_links_sha256": "00d93e3fddfd1d7404690720c749fa1360824cf4da1d2c45bad563f126698285"
   },
   "coverage_tier": "kernel_only",
   "provenance": {
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Hydrogen spectral line validation -- Rydberg formula.",
-    "formal_envelope": "Checks 45 kernel declarations in SpectralTest.",
+    "formal_envelope": "Checks 47 kernel declarations in SpectralTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, ring)."
   },
   "epistemic_audit": {
@@ -22,10 +22,11 @@
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
       "PhysProof.high_frequency_theory_falsified",
+      "PhysProof.rydbergFrequency_codata2018_codata2022_epoch_consistent",
       "PhysProof.rydberg_inconsistent_theory_falsified",
       "PhysProof.wrong_ratio_falsified"
     ],
-    "audit_notes": "Deterministic kernel_only harness audit (45 decls, grade=none)."
+    "audit_notes": "Deterministic kernel_only harness audit (47 decls, grade=none)."
   },
   "literature": {
     "bib_keys": [

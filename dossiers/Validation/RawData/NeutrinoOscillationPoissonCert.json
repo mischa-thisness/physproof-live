@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Refutes zero neutrino mixing and zero mass-splitting in pure CIC_0.",
-    "formal_envelope": "Proves two-flavor zero-parameter unit survival, > 5.6-sigma.",
-    "proof_engine": "Uses degree-20 Taylor lower bounds on exp(lambda)."
+    "plain_thesis": "Refutes zero neutrino mixing and zero mass-splitting in pure CIC_0 across KamLAND.",
+    "formal_envelope": "Proves two-flavor zero-parameter unit survival, > 5.6-sigma KamLAND and >.",
+    "proof_engine": "Uses degree-20 Taylor lower bounds on exp(lambda), geometric-series."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Zero-axiom pure-CIC_0 E4 certificate (assert_zero_axioms."
+    "audit_notes": "Zero-axiom pure-CIC_0 E4 certificate (assert_zero_axioms on all 7 theorems); checks."
   },
   "literature": {
     "bib_keys": [
@@ -31,11 +31,11 @@
     "lineage": {
       "origin": {
         "bib_key": "PDG2024",
-        "ref": "KamLAND PRL 94, 081801",
+        "ref": "KamLAND PRL 94, 081801 (2005) & PRL 100, 221803 (2008);",
         "role": "Reactor antineutrino disappearance deficits"
       },
       "direct_formalized_source": {
-        "bib_key": "PhysProof2026",
+        "bib_key": "PDG2024",
         "ref": "Phys. Rev. D 110, 030001 Sec. 14 & T2K PRL 112, 061802 ",
         "role": "Combined reactor disappearance and accelerator nu_e appearance event-count exclusion"
       },
@@ -54,7 +54,7 @@
   "empirical": {
     "tier": "E4",
     "modality": "direct_experiment",
-    "observable": "Empirical observable linked.",
+    "observable": "Empirical observable linked to NeutrinoOscillationPoissonCert.",
     "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
@@ -76,17 +76,17 @@
   },
   "pedagogy": {
     "physical_picture": "If neutrinos had zero mixing or zero mass splitting, survival probability would.",
-    "paper_vs_kernel_trap": "Evaluating e^(-lambda) and infinite Poisson sums normally needs real analysis; truncating.",
-    "key_equation_ascii": "lam^n * (n + 1) * K! * alphaDen < alphaNum * n! *",
+    "paper_vs_kernel_trap": "Evaluating e^(-lambda) and infinite Poisson sums normally needs real analysis; truncating e^lambda below.",
+    "key_equation_ascii": "lam^n * (n + 1) * K! * alphaDen < alphaNum * n! * (n + 1 - lam) * expTaylorNum(lam, K",
     "glossary_anchors": [
       "assert-pure-kernel"
     ]
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Observed event deficit / excess relative",
-      "formal_binder": "(h : checkDisappearanceDeficitSigma b k = tru",
-      "what_breaks_if_dropped": "Replacing observed counts with no-oscillation.",
+      "hypothesis_label": "Observed event deficit / excess relative to no-oscillat",
+      "formal_binder": "(h : checkDisappearanceDeficitSigma b k = true)",
+      "what_breaks_if_dropped": "Replacing observed counts with no-oscillation expectations (2179 KamLAND, ratio.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -108,19 +108,20 @@
     "falsification_protocol": {
       "observable_inequality": "|y_obs - y_th| <= k * sigma",
       "apparatus_class": "Peer-reviewed experimental setup",
-      "refuting_outcome": "Measured band disjoint from theoretical",
+      "refuting_outcome": "Measured band disjoint from theoretical interval",
       "executable_check_ref": null
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "neutrinoEmpiricalTierCode",
-    "informal_claim": "Refutes zero neutrino mixing and zero mass-splitting.",
+    "informal_claim": "Refutes zero neutrino mixing and zero mass-splitting in pure CIC_0.",
     "key_tactic_idioms": [
       "cases",
-      "exact"
+      "exact",
+      "rw"
     ],
-    "anti_goodhart_lesson": "State every physical domain hypothesis explicitly.",
+    "anti_goodhart_lesson": "State every physical domain hypothesis explicitly; never weaken.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

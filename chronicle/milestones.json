@@ -25,6 +25,305 @@
   },
   "milestones": [
     {
+      "id": "gut-pci-w6-tauceti-upstream",
+      "short_label": "W6 · 4 TauCeti PRs Staged",
+      "date_utc": "2026-12-18T18:25:00Z",
+      "title": "Wave 6 Clean-Room TauCeti / Physlib / Mathlib4 Upstream Staging (24 Files, 8,752 LOC) & GUT-PCI Synthesis Monograph",
+      "summary": "Completed Wave 6 across physproof-forge@726dd7b, PhysProof@8de572f7, and physproof-live: verified out-of-tree export_tauceti_pr.py across 4 closed CC0-1.0 Tier-1 PR slices (24 files, 8,752 LOC, <=899 LOC/file, 0 Apache-2.0 bleed, 15/15 pure-Mathlib module .oleans compiled on Colab Lean v4.37.0), published the GUT-PCI Monograph, and paused at the human PR gate.",
+      "commits": {
+        "physproof": "8de572f7b62aaae784c28394fe25f9b02ef51386",
+        "physproof_system": "682b4b7d69dbb1bf9775f010aac2642d56edc1eb",
+        "physproof_live": "38a060d"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.18.81",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "24/24 staged TauCeti/Physlib/Mathlib4 .lean files pass transitive CC0-1.0 SPDX & zero-sorry/zero-axiom/zero-native_decide/zero-set_option firewall + 15/15 pure-Mathlib module .olean builds on Colab Lean v4.37.0; 223/223 physproof-forge tests PASS; 20/20 verify_dossiers.py gates PASS; 157/157 npm tests PASS",
+        "escape_hatches": 0,
+        "print_axioms": "100% of staged upstream declarations depend solely on standard Lean 4 / Mathlib axioms ([propext, Classical.choice, Quot.sound])"
+      },
+      "metrics": {
+        "dual_b3_e3": 5,
+        "b3_edges": 18,
+        "e3_modules": 92,
+        "e3_witnesses": 2691,
+        "whole_headlines": 58,
+        "deep_dossiers": 1819,
+        "live_axioms": 72,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 7,
+        "val_404_dois": 0,
+        "wasm_proofs": 112
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Mathlib.PermanentPosSemidef",
+          "PhysProof.Analysis.ComplexAnalysis.ForwardConeLaplace",
+          "PhysProof.Physics.Classical.Symplectic.Integrators",
+          "PhysProof.QuantumInfo.LiebRobinson"
+        ],
+        "root_gates": []
+      },
+      "pp_tags": [
+        "PP-0039",
+        "PP-0101",
+        "PP-0157",
+        "PP-0233"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "W4-AUDIT-01",
+          "title": "Eliminated * 0 Vacuity in AlphabetRelativity Thermal Room-Lab E3 Bridge",
+          "module": "PhysProof.Validation.QuantumInfoEmpiricalLadderTest",
+          "severity": "critical",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Multiplying execSystem.P.temperature (295 K) by 0 (simplified away by mul_zero) while claiming below_room_lab against awareness_A2_temperature = 295 +/- 5 K.",
+          "kernel_fix": "Caught by vacuity_hunter pre-compile and replaced with genuine room-temperature band agreement |execSystem.P.temperature - awareness_A2_temperature.value| < awareness_A2_temperature.uncertainty gated on IsAware execSystem 0.03."
+        },
+        {
+          "id": "W4-AUDIT-02",
+          "title": "Eliminated Unused (hkB : 0 < kB) (hT : 0 < temp) Hypotheses & Unused Typeclass Binder Before RootGates",
+          "module": "PhysProof.Foundations.InformationThermodynamics.WassersteinLandauerBridge",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Leaving hkB and hT unused in symmetricDoubleWell_transport_cost and leaving unused {C : Type*} [DecidableEq C] on SpectralGapTilingBridge.bondDefectPenalty.",
+          "kernel_fix": "Strengthened symmetricDoubleWell_transport_cost with 0 < kB * temp * H fairCoin (using hkB, hT, Real.log_pos) and replaced unused bondDefectPenalty typeclass params with horizontalBondPenalty / verticalBondPenalty."
+        },
+        {
+          "id": "W4-AUDIT-03",
+          "title": "Eliminated Two-Sided Value Cancellation & Inhomogeneous Bits + Ops/s Addition in SiliconThermo E3 Ladder",
+          "module": "PhysProof.Validation.SiliconThermoEmpiricalLadderTest",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Adding duda_2013_rans_overhead.value to both sides of wcMac61 entropy and summing bit capacity (bits) with operation rate (s^-1) in UltimateLaptop.",
+          "kernel_fix": "Proved direct homogeneous bit-entropy clearance over duda_2013_rans_overhead.value + uncertainty < 121 < Hb(KeyPair61) and homogeneous s^-1 agreement |liter_laptop.ops_per_second_ceiling - lloyd_2000.value| < uncertainty."
+        },
+        {
+          "id": "W4-AUDIT-04",
+          "title": "Distinguished Dimensionless Entropy S_dS = 10^122 from log10(S_dS/k_B) = 122 in Boltzmann-Brain Horizon Bridge",
+          "module": "PhysProof.Validation.CosmologyComplexityEmpiricalLadderTest",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Passing de_sitter_entropy_log10.value = 122 directly as S into exp(-S) instead of exponentiating 10^(log10 S_dS).",
+          "kernel_fix": "Passed (10 : R) ^ (de_sitter_entropy_log10.value - uncertainty) (>= 10^121 > 10) into bb_threshold_via_entropy so S_dS and log10(S_dS) are never conflated."
+        }
+      ],
+      "links": [
+        {
+          "kind": "article",
+          "label": "Read GUT-PCI Unification Campaign Synthesis Monograph",
+          "repo": "physproof",
+          "target": "docs/research/2026-12-18_gut_pci_unification_monograph.md"
+        },
+        {
+          "kind": "article",
+          "label": "Read DR-20261216-A1C3 Corpus-Wide Unification Audit",
+          "repo": "physproof",
+          "target": "docs/research/DR-20261216-A1C3_corpus_module_unification_audit.md"
+        },
+        {
+          "kind": "article",
+          "label": "Read 6-Wave GUT-PCI Unification Master Plan",
+          "repo": "physproof",
+          "target": "docs/blueprints/2026-12-16_corpus_dossier_v3_gut_pci_master_plan.md"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Pure-CIC_0 Landauer Colloidal Trajectory Proof #105",
+          "target": "landauer_raw_trajectory_e4"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Pure-CIC_0 4D Symplectic Verlet Proof #111",
+          "target": "symplectic4d_crown_e4"
+        }
+      ]
+    },
+    {
+      "id": "gut-pci-w4-e3-e4-bridges",
+      "short_label": "W4 · 92 E3 · 5 B3+E3",
+      "date_utc": "2026-12-18T18:15:00Z",
+      "title": "Wave 4 Kernel Unification: 13 Clean-Room Bridges, 92 E3 Modules, 5 Dual B3+E3, B3+E4 Landauer & 72 Axioms",
+      "summary": "Landed 13 clean-room Wave 4 Lean 4 modules (WheelerCatalogue, PhysicalConstantsSI, ProbBridge, CanonicalKPlain, WassersteinLandauerBridge, CrossedProductEntropyBridge, SpectralGapTilingBridge, LandauerRawBridge B3+E4, AQFTDHRBridge, QuantumSpinPhaseDiagram & 17 E3 promotions -> 92 E3, 5 B3+E3), retired 2 axioms (74 -> 72), and resolved 8 pre-merge 3-mode /lean-audit catches.",
+      "commits": {
+        "physproof": "3334a104ad0daf466861fda7e7f7a6ba6343e4b9",
+        "physproof_system": "682b4b7d69dbb1bf9775f010aac2642d56edc1eb",
+        "physproof_live": "38a060d"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.18.81",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Blind 3-mode /lean-audit (vacuity_hunter, warrant_fidelity_auditor, axiom_and_def_surface_auditor via lean-epistemic-auditor) caught & resolved 8 pre-compile defects + 2 dossier scope repairs; Colab build rc=0 across PhysProof.All, Wave1Gates & RootGates (9/9 linters); check_lean_hygiene.py 0 violations; 20-gate verify_dossiers.py PASS across 100% of 1819 modules",
+        "escape_hatches": 0,
+        "print_axioms": "All new Wave 4 theorems verified via assert_pure_kernel ([propext, Classical.choice, Quot.sound] only); live project axioms reduced 74 -> 72"
+      },
+      "metrics": {
+        "dual_b3_e3": 5,
+        "b3_edges": 18,
+        "e3_modules": 92,
+        "e3_witnesses": 2691,
+        "whole_headlines": 58,
+        "deep_dossiers": 1819,
+        "live_axioms": 72,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 7,
+        "val_404_dois": 0,
+        "wasm_proofs": 112
+      },
+      "deltas": {
+        "dual_b3_e3": 3,
+        "b3_edges": 0,
+        "e3_modules": 17,
+        "e3_witnesses": 26,
+        "whole_headlines": 0,
+        "deep_dossiers": 9,
+        "live_axioms": -2,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.ItFromBit.WheelerCatalogue",
+          "PhysProof.Foundations.PhysicalConstantsSI",
+          "PhysProof.Foundations.InformationTheory.ProbBridge",
+          "PhysProof.Foundations.AlgorithmicInfo.CanonicalKPlain",
+          "PhysProof.Foundations.InformationThermodynamics.WassersteinLandauerBridge",
+          "PhysProof.Analysis.ModularTheory.CrossedProductEntropyBridge",
+          "PhysProof.Targets.SpectralGapTilingBridge",
+          "PhysProof.Validation.RawData.LandauerRawBridge",
+          "PhysProof.Physics.CondensedMatter.QuantumSpinPhaseDiagram",
+          "PhysProof.Physics.QFT.Axioms.AQFTDHRBridge"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [
+          "PhysProof.Foundations.InformationThermodynamics.LandauerSiliconBridge",
+          "PhysProof.Foundations.InformationTheory.SourceCodingItsCryptoBridge",
+          "PhysProof.Foundations.InformationThermodynamics.SpaceBoundedCellProbeThermo",
+          "PhysProof.Foundations.InformationThermodynamics.MargolusLevitin",
+          "PhysProof.Physics.Quantum.HilbertSpaceQM",
+          "PhysProof.Foundations.Complexity.RandomSAT"
+        ],
+        "dual_b3_e3": [
+          "PhysProof.Foundations.InformationThermodynamics.LandauerSiliconBridge",
+          "PhysProof.Foundations.InformationTheory.SourceCodingItsCryptoBridge",
+          "PhysProof.Foundations.InformationThermodynamics.SpaceBoundedCellProbeThermo"
+        ],
+        "refactored_or_repaired": [
+          "PhysProof.Foundations.ConstructorTheory.Task",
+          "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcast",
+          "PhysProof.Targets.HolographicEntropyCone",
+          "PhysProof.Validation.Consistency"
+        ],
+        "root_gates": [
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Axioms.LiveAxiomInventory"
+        ]
+      },
+      "pp_tags": [
+        "PP-0039",
+        "PP-0101",
+        "PP-0157",
+        "PP-0210",
+        "PP-0233"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "W4-AUDIT-01",
+          "title": "Eliminated * 0 Vacuity in AlphabetRelativity Thermal Room-Lab E3 Bridge",
+          "module": "PhysProof.Validation.QuantumInfoEmpiricalLadderTest",
+          "severity": "critical",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Multiplying execSystem.P.temperature (295 K) by 0 (simplified away by mul_zero) while claiming below_room_lab against awareness_A2_temperature = 295 +/- 5 K.",
+          "kernel_fix": "Caught by vacuity_hunter pre-compile and replaced with genuine room-temperature band agreement |execSystem.P.temperature - awareness_A2_temperature.value| < awareness_A2_temperature.uncertainty gated on IsAware execSystem 0.03."
+        },
+        {
+          "id": "W4-AUDIT-02",
+          "title": "Eliminated Unused (hkB : 0 < kB) (hT : 0 < temp) Hypotheses & Unused Typeclass Binder Before RootGates",
+          "module": "PhysProof.Foundations.InformationThermodynamics.WassersteinLandauerBridge",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Leaving hkB and hT unused in symmetricDoubleWell_transport_cost and leaving unused {C : Type*} [DecidableEq C] on SpectralGapTilingBridge.bondDefectPenalty.",
+          "kernel_fix": "Strengthened symmetricDoubleWell_transport_cost with 0 < kB * temp * H fairCoin (using hkB, hT, Real.log_pos) and replaced unused bondDefectPenalty typeclass params with horizontalBondPenalty / verticalBondPenalty."
+        },
+        {
+          "id": "W4-AUDIT-03",
+          "title": "Eliminated Two-Sided Value Cancellation & Inhomogeneous Bits + Ops/s Addition in SiliconThermo E3 Ladder",
+          "module": "PhysProof.Validation.SiliconThermoEmpiricalLadderTest",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Adding duda_2013_rans_overhead.value to both sides of wcMac61 entropy and summing bit capacity (bits) with operation rate (s^-1) in UltimateLaptop.",
+          "kernel_fix": "Proved direct homogeneous bit-entropy clearance over duda_2013_rans_overhead.value + uncertainty < 121 < Hb(KeyPair61) and homogeneous s^-1 agreement |liter_laptop.ops_per_second_ceiling - lloyd_2000.value| < uncertainty."
+        },
+        {
+          "id": "W4-AUDIT-04",
+          "title": "Distinguished Dimensionless Entropy S_dS = 10^122 from log10(S_dS/k_B) = 122 in Boltzmann-Brain Horizon Bridge",
+          "module": "PhysProof.Validation.CosmologyComplexityEmpiricalLadderTest",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Passing de_sitter_entropy_log10.value = 122 directly as S into exp(-S) instead of exponentiating 10^(log10 S_dS).",
+          "kernel_fix": "Passed (10 : R) ^ (de_sitter_entropy_log10.value - uncertainty) (>= 10^121 > 10) into bb_threshold_via_entropy so S_dS and log10(S_dS) are never conflated."
+        }
+      ],
+      "links": [
+        {
+          "kind": "article",
+          "label": "Read DR-20261216-A1C3 Corpus-Wide Unification Audit",
+          "repo": "physproof",
+          "target": "docs/research/DR-20261216-A1C3_corpus_module_unification_audit.md"
+        },
+        {
+          "kind": "article",
+          "label": "Read 6-Wave GUT-PCI Unification Master Plan",
+          "repo": "physproof",
+          "target": "docs/blueprints/2026-12-16_corpus_dossier_v3_gut_pci_master_plan.md"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Pure-CIC_0 Landauer Colloidal Trajectory Proof #105",
+          "target": "landauer_raw_trajectory_e4"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Pure-CIC_0 Alpha-Recoil Tabletop Tension Proof #106",
+          "target": "alpha_recoil_tabletop_e4"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Pure-CIC_0 Storz 2023 Superconducting Bell Proof #108",
+          "target": "storz_superconducting_bell_e4"
+        }
+      ]
+    },
+    {
       "id": "lean-v4-37-0-stack-upgrade",
       "short_label": "Lean v4.37.0 Full Stack",
       "date_utc": "2026-12-18T11:05:00Z",

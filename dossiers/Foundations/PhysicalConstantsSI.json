@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Foundations.PhysicalConstantsSI",
+  "fingerprints": {
+    "decl_sig_sha256": "b956c674af9dd5a5338cab9bfdcbf29d1890e27f88418073e58ad47b03721b7b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes the seven exact 2019-redefined SI defining rational constants (c, h, e, k_B, N_A, Delta_nu_Cs, K_cd).",
+    "formal_envelope": "Defines exact Q rationals and dimension-typed `Quantity` wrappers (`c_SI`, `h_SI`, `e_SI`, `kB_SI`) alongside natural-unit.",
+    "proof_engine": "Proves positivity, exact algebraic cancellation `K_J * R_K * e = 2`."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Clean-room CC0-1.0 exact 2019 SI metrology module (4 assert_pure_kernel theorems, 0 axioms, 0 sorrys)."
+  },
+  "literature": {
+    "bib_keys": [
+      "CODATA2018",
+      "CODATA2022",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "CODATA2018",
+        "ref": "BIPM SI Brochure (9th ed., 2019) & Tiesinga et al., Rev",
+        "role": "2019 redefinition of the SI fixing exact rational values of c, h."
+      },
+      "direct_formalized_source": {
+        "bib_key": "CODATA2022",
+        "ref": "Mohr, Newell, Taylor & Tiesinga, Rev. Mod. Phys. 97, 02",
+        "role": "Exact SI defining constants and derived molar gas, Faraday, Josephson, and von."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Encodes the seven post-2019 exact defining rationals and their exact products/ratios (R, F, K_J.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib4 exact rational arithmetic.",
+      "physlib_physlean": "Aligns with PhysLean's exact rational.",
+      "coq_rocq": "Provides exact rational arithmetic rather.",
+      "isabelle_afp": "Comparable to Isabelle Physical_Quantities SI.",
+      "other_lean": "Bridges PhysProof's natural-unit QFT core."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Holds across all models satisfying the explicit Lean 4 hypotheses.",
+      "where_idealization_breaks": [
+        "Fails outside the formalized domain and regularity assumptions."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Fixing Planck's constant h and the elementary charge e as exact decimal fractions turns the Josephson.",
+    "paper_vs_kernel_trap": "Representing 6.62607015e-34 as an IEEE-754 float introduces binary rounding error; writing `662607015 / 10 ^ 42 .",
+    "key_equation_ascii": "K_J * R_K * e = (2*e/h) * (h/e^2) * e = 2  and  R = k_B * N_A = 831446261815324 / 10^",
+    "glossary_anchors": [
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Room-temperature thermal energy vs 1 eV scale separatio",
+      "formal_binder": "300 * kB_J_per_K ≠ eV_in_Joules",
+      "what_breaks_if_dropped": "Confusing natural units (k_B = e = 1) with SI units collapses.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.38,
+    "information_weight": 0.32,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "c_m_per_s",
+    "informal_claim": "Formalizes the seven exact 2019-redefined SI defining rational constants (c, h, e, k_B, N_A.",
+    "key_tactic_idioms": [
+      "norm_num"
+    ],
+    "anti_goodhart_lesson": "State every physical domain hypothesis explicitly; never weaken conclusions or smuggle axioms.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend PhysicalConstantsSI bridges toward downstream empirical and TauCeti modules."
+}

@@ -62,15 +62,15 @@
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.HOMDipTest",
-        "validation_theorem": "PhysProof.hom_1987_excludes_randomized_classical_model",
-        "theory_decl": "PhysProof.Quantum.ClassicalHOM.Mixture.visibility_bounds",
+        "validation_theorem": "PhysProof.hom_w7_randomized_mixture_and_phase_average_matches_derived",
+        "theory_decl": "PhysProof.Quantum.ClassicalHOM.Mixture.Randomized",
         "measurement_decl": "PhysProof.hom_dip_hom_1987",
         "citation_key": "doi:10.1103/physrevlett.59.2044"
       },
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.HOMDipTest",
-        "validation_theorem": "PhysProof.hom_w7_randomized_mixture_and_phase_average_matches_derived",
-        "theory_decl": "PhysProof.Quantum.ClassicalHOM.Mixture.Randomized",
+        "validation_theorem": "PhysProof.hom_1987_excludes_randomized_classical_model",
+        "theory_decl": "PhysProof.Quantum.ClassicalHOM.Mixture.visibility_bounds",
         "measurement_decl": "PhysProof.hom_dip_hom_1987",
         "citation_key": "doi:10.1103/physrevlett.59.2044"
       }
@@ -146,7 +146,7 @@
       "observable_inequality": "Mixture.visibility <= 1/2",
       "apparatus_class": "Balanced 50:50 optical beam splitter",
       "refuting_outcome": "Observing coincidence dip visibility strictly",
-      "executable_check_ref": "PhysProof.hom_1987_excludes_randomized_classical_model"
+      "executable_check_ref": "PhysProof.hom_w7_randomized_mixture_and_phase_average_matches_derived"
     }
   },
   "ai_rlvr": {

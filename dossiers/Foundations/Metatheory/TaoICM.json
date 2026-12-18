@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Metatheory.TaoICM",
   "fingerprints": {
-    "decl_sig_sha256": "4aaa96749220f8240b59ef86f206d4c6d7feb6176fb7bd5a888ad11b7e3e7586",
+    "decl_sig_sha256": "5222cd1320554fe6f2b122fbc7513fd3006af0c94413dc53ed0c1d08ca39d8f3",
     "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
     "empirical_links_sha256": "3248c26b63cc2892cd2d85428e5f92dc172ef53f73e49e957e75aff051fdc34c"
   },

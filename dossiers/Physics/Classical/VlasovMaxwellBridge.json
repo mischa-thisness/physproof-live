@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Classical.VlasovMaxwellBridge",
   "fingerprints": {
-    "decl_sig_sha256": "d779c582f5e61f9c8b730c782f836b84a0ee847c6a4359f3715d05f10739fd0a",
+    "decl_sig_sha256": "1ec35791e4c22b12c523e29c692b288dfa75331a62942d317796d371f184c179",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },

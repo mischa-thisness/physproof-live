@@ -66,7 +66,25 @@
       }
     ],
     "corpus_validation_links": [],
-    "benchmarks": [],
+    "benchmarks": [
+      {
+        "experiment": "Kerr shadow coefficient √27 ≈ 5.196 (Schwarzschild)",
+        "bib_key": "CODATA2022",
+        "citation_key": "doi:10.1093/mnras/131.3.463",
+        "year": 1966,
+        "method_apparatus": "Bardeen 1973 Black Holes (Les Houches); Synge MNRAS 131, 463 (1966)",
+        "measured_value": "1299/250",
+        "error_budget": {
+          "stat_1sigma": "combined_only (1/200)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
     "regime_and_breakdown": {
       "validity_envelope": "Geometric-optics null rays in vacuum.",
       "where_idealization_breaks": [

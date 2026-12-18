@@ -59,8 +59,8 @@
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.InformationTheoryBenchmarksTest",
-        "validation_theorem": "PhysProof.source_coding_uniform3_achieves_bracket_above_duda2013_rans",
-        "theory_decl": "PhysProof.InformationTheory.source_coding_theorem",
+        "validation_theorem": "PhysProof.source_coding_dyadic_robotNew_zero_redundancy_lt_duda2013_rans",
+        "theory_decl": "PhysProof.InformationTheory.robot_Hb",
         "measurement_decl": "PhysProof.duda_2013_rans_overhead",
         "citation_key": "doi:10.48550/arxiv.1311.2540"
       },
@@ -73,8 +73,8 @@
       },
       {
         "validation_module": "PhysProof.Validation.InformationTheoryBenchmarksTest",
-        "validation_theorem": "PhysProof.source_coding_dyadic_robotNew_zero_redundancy_lt_duda2013_rans",
-        "theory_decl": "PhysProof.InformationTheory.robot_Hb",
+        "validation_theorem": "PhysProof.source_coding_uniform3_achieves_bracket_above_duda2013_rans",
+        "theory_decl": "PhysProof.InformationTheory.source_coding_theorem",
         "measurement_decl": "PhysProof.duda_2013_rans_overhead",
         "citation_key": "doi:10.48550/arxiv.1311.2540"
       }
@@ -148,7 +148,7 @@
       "observable_inequality": "H_2(p) <= E_p[L] < H_2(p) + 1",
       "apparatus_class": "Lossless uniquely decodable",
       "refuting_outcome": "A lossless uniquely decodable",
-      "executable_check_ref": "PhysProof.source_coding_uniform3_achieves_bracket_above_duda2013_rans"
+      "executable_check_ref": "PhysProof.source_coding_dyadic_robotNew_zero_redundancy_lt_duda2013_rans"
     }
   },
   "ai_rlvr": {

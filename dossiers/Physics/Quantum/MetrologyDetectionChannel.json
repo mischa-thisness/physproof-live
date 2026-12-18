@@ -57,9 +57,9 @@
     "observable": "Heralded vs unheralded per-photon Fisher.",
     "e3_kernel_witnesses": [
       {
-        "validation_module": "PhysProof.Validation.MetrologyDetectionBridge",
-        "validation_theorem": "PhysProof.MetrologyDetectionBridge.met_det_s1011_click_convex_matches_derived",
-        "theory_decl": "PhysProof.MetrologyDetectionChannel.responseGain",
+        "validation_module": "PhysProof.Validation.MetrologyEstimatorBridge",
+        "validation_theorem": "PhysProof.MetrologyEstimatorBridge.recorded_visibility_law",
+        "theory_decl": "PhysProof.MetrologyDetectionChannel.observedProbability",
         "measurement_decl": "PhysProof.nagata_four_photon_visibility",
         "citation_key": "doi:10.1126/science.1138007"
       }
@@ -83,8 +83,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A realistic photon detector misses true arrivals with probability 1 - eff.",
-    "paper_vs_kernel_trap": "Metrology papers often condition on heralded clicks or rescale visibility while ignoring Formalized.",
+    "physical_picture": "A realistic photon detector misses true arrivals with probability 1 - eff Formalized.",
+    "paper_vs_kernel_trap": "Metrology papers often condition on heralded clicks or rescale visibility while ignoring Formalized Formalized.",
     "key_equation_ascii": "clickProb = dark + eff*(1 - dark)*p; I_obs <= eff",
     "glossary_anchors": [
       "gate0-anti-goodhart"
@@ -117,7 +117,7 @@
       "observable_inequality": "I_obs(p, eff, dark) <= eff * I_ideal(p)",
       "apparatus_class": "Heralded multi-photon Mach-Zehnder coincidence",
       "refuting_outcome": "Memoryless loss-plus-dark binary detector",
-      "executable_check_ref": "PhysProof.MetrologyDetectionBridge.met_det_s1011_click_convex_matches_derived"
+      "executable_check_ref": "PhysProof.MetrologyEstimatorBridge.recorded_visibility_law"
     }
   },
   "ai_rlvr": {

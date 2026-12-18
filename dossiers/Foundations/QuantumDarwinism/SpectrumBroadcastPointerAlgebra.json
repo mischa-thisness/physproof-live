@@ -21,7 +21,8 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
-      "PhysProof.QuantumDarwinism.SpectrumBroadcastPointerAlgebra.zx_not_blocks_commute"
+      "PhysProof.QuantumDarwinism.SpectrumBroadcastPointerAlgebra.zx_not_blocks_commute",
+      "PhysProof.QuantumDarwinism.SpectrumBroadcastPointerAlgebra.zx_not_saturated"
     ],
     "audit_notes": "CC0-1.0, 0 sorrys, pure-kernel (3 standard axioms)."
   },

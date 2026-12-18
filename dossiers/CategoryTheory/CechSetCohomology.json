@@ -21,7 +21,14 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
-      "PhysProof.CategoryTheory.CechSet.PairWitness.phantomFamily_not_compatible"
+      "PhysProof.CategoryTheory.CechSet.PairWitness.phantomFamily_not_compatible",
+      "PhysProof.CategoryTheory.CechSet.PairWitness.phantomFamily_not_gluable",
+      "PhysProof.CategoryTheory.CechSet.TetrahedronWitness.edges_irrefl",
+      "PhysProof.CategoryTheory.CechSet.TetrahedronWitness.no_common_abcd",
+      "PhysProof.CategoryTheory.CechSet.TetrahedronWitness.wT_not_isTwoCoboundary",
+      "PhysProof.CategoryTheory.CechSet.TriangleWitness.edges_irrefl",
+      "PhysProof.CategoryTheory.CechSet.TriangleWitness.gW_not_isOneCoboundary",
+      "PhysProof.CategoryTheory.CechSet.TriangleWitness.no_common_abc"
     ],
     "audit_notes": "Pure discrete set and group-cochain cohomology over imp : V -> V."
   },

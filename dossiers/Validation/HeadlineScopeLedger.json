@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Compile-time graded scope and exact kernel axiom-closure.",
+    "plain_thesis": "Graded scope and kernel axiom ledger for 66 root headlines.",
     "formal_envelope": "Checks 0 kernel declarations in HeadlineScopeLedger.",
     "proof_engine": "Verified via Lean 4 kernel (exact, positivity)."
   },

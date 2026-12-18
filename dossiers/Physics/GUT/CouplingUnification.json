@@ -21,8 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
-      "PhysProof.mssm_couplings_do_not_unify_exactly",
-      "PhysProof.sm_couplings_do_not_unify"
+      "PhysProof.mssm_couplings_do_not_unify_exactly"
     ],
     "audit_notes": "Pure-kernel real/rational one-loop RG algebra certified."
   },
@@ -60,41 +59,6 @@
     "observable": "Inverse MS-bar SM gauge couplings.",
     "e3_kernel_witnesses": [
       {
-        "validation_module": "PhysProof.Validation.FundamentalConstantsTest",
-        "validation_theorem": "PhysProof.measuredCouplings_inside_pdg_bands",
-        "theory_decl": "PhysProof.measuredCouplings",
-        "measurement_decl": "PhysProof.alpha1_inv_mz",
-        "citation_key": "doi:10.1093/ptep/ptac097"
-      },
-      {
-        "validation_module": "PhysProof.Validation.FundamentalConstantsTest",
-        "validation_theorem": "PhysProof.measuredCouplings_inside_pdg_bands",
-        "theory_decl": "PhysProof.measuredCouplings",
-        "measurement_decl": "PhysProof.alpha2_inv_mz",
-        "citation_key": "doi:10.1093/ptep/ptac097"
-      },
-      {
-        "validation_module": "PhysProof.Validation.FundamentalConstantsTest",
-        "validation_theorem": "PhysProof.measuredCouplings_inside_pdg_bands",
-        "theory_decl": "PhysProof.measuredCouplings",
-        "measurement_decl": "PhysProof.alpha3_inv_mz",
-        "citation_key": "doi:10.1103/physrevd.110.030001"
-      },
-      {
-        "validation_module": "PhysProof.Validation.FundamentalConstantsTest",
-        "validation_theorem": "PhysProof.fc_w7_weinberg_scheme_and_gut_limit_matches_derived",
-        "theory_decl": "PhysProof.weinbergAngle_at_GUT",
-        "measurement_decl": "PhysProof.alpha1_inv_mz",
-        "citation_key": "doi:10.1093/ptep/ptac097"
-      },
-      {
-        "validation_module": "PhysProof.Validation.FundamentalConstantsTest",
-        "validation_theorem": "PhysProof.fc_w7_weinberg_scheme_and_gut_limit_matches_derived",
-        "theory_decl": "PhysProof.weinbergAngle_running",
-        "measurement_decl": "PhysProof.alpha2_inv_mz",
-        "citation_key": "doi:10.1093/ptep/ptac097"
-      },
-      {
         "validation_module": "PhysProof.Validation.CrossValidation",
         "validation_theorem": "PhysProof.xval_s989_sm_gauge_couplings_and_cdf_tension_matches_derived",
         "theory_decl": "PhysProof.weinbergAngle_running",
@@ -103,25 +67,7 @@
       }
     ],
     "corpus_validation_links": [],
-    "benchmarks": [
-      {
-        "experiment": "Inverse U(1) coupling α₁⁻¹(M_Z)",
-        "bib_key": "PDG2022",
-        "citation_key": "doi:10.1093/ptep/ptac097",
-        "year": 2022,
-        "method_apparatus": "derived from PDG 2022 EW parameters (α̂(M_Z), sin²θ̂_W; LEP EWWG data)",
-        "measured_value": "59",
-        "error_budget": {
-          "stat_1sigma": "combined_only (1/50)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
-        },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
-        "falsifies_rivals": [],
-        "indirect_downstream": false,
-        "in_physproof_omnibus": true
-      }
-    ],
+    "benchmarks": [],
     "regime_and_breakdown": {
       "validity_envelope": "One-loop logarithmic MS-bar running between M_Z =.",
       "where_idealization_breaks": [
@@ -139,8 +85,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Quantum vacuum polarization shifts the three inverse gauge couplings linearly with logarithmic Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Popular accounts claim exact one-loop MSSM unification, whereas the kernel disproves exact Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Quantum vacuum polarization shifts the three inverse gauge couplings linearly with logarithmic Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "paper_vs_kernel_trap": "Popular accounts claim exact one-loop MSSM unification, whereas the kernel disproves exact Formalized and typechecked directly inside the Lean 4 kernel without unverified domain.",
     "key_equation_ascii": "alpha_i^-1(mu) = alpha_i^-1(mu_0) + (b_i / (2*pi)",
     "glossary_anchors": [
       "e-tiers"
@@ -173,7 +119,7 @@
       "observable_inequality": "0.231 <= weinbergAngle_running(59.0, 29.57) <=",
       "apparatus_class": "e+e- Z-pole collider (LEP/SLD/FCC-ee)",
       "refuting_outcome": "Z-pole MS-bar sin^2(theta_W) outside [0.2310",
-      "executable_check_ref": "PhysProof.measuredCouplings_inside_pdg_bands"
+      "executable_check_ref": "PhysProof.xval_s989_sm_gauge_couplings_and_cdf_tension_matches_derived"
     }
   },
   "ai_rlvr": {

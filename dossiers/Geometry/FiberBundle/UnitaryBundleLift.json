@@ -21,7 +21,8 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
-      "PhysProof.UnitaryBundleLift.constI_not_restsAtEnds"
+      "PhysProof.UnitaryBundleLift.constI_not_restsAtEnds",
+      "PhysProof.UnitaryBundleLift.quatI_not_commute_quatJ"
     ],
     "audit_notes": "Kernel-pure via AssertPureKernel with zero sorrys or custom axioms; proves."
   },

@@ -27,7 +27,8 @@
   },
   "literature": {
     "bib_keys": [
-      "LeOlayaCastro2019"
+      "LeOlayaCastro2019",
+      "Chen2019"
     ],
     "lineage": {
       "origin": {
@@ -84,8 +85,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "For pointer-diagonal states, three environment fragments hold independent objective copies.",
-    "paper_vs_kernel_trap": "Textbook proofs treat vanishing KL divergence as unconditional equality of distributions.",
+    "physical_picture": "For pointer-diagonal states, three environment fragments hold independent objective copies Formalized.",
+    "paper_vs_kernel_trap": "Textbook proofs treat vanishing KL divergence as unconditional equality of distributions Formalized.",
     "key_equation_ascii": "FixedPointerSBS3(p, q) <-> ActiveOrthogonalRecord",
     "glossary_anchors": [
       "quantum-darwinism"

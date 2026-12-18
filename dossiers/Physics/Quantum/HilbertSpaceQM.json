@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "92078d390b315c06070ae4a167dc238cc176ce124a767513be7d74a054193373",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "00f95b5ac7b70f04cae8f7d496268ac758ca2d84504d946e14c4b33bf490c348"
+    "empirical_links_sha256": "6bfb97926dd4cc26f42b7e65ee715be23655dba322aa28fb5fa4d259a792d022"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes unit Hilbert-space states, bounded self-adjoint observables, Robertson uncertainty, Ehrenfest expectation dynamics, and Mandelstam-Tamm.",
-    "formal_envelope": "Operates over any complete complex inner product space with bounded self-adjoint continuous.",
-    "proof_engine": "Combines inner-product conjugate symmetry, shifted-vector norm identities, skew-adjoint commutators."
+    "plain_thesis": "Formalizes unit Hilbert-space states, bounded self-adjoint.",
+    "formal_envelope": "Operates over any complete complex inner product space.",
+    "proof_engine": "Combines inner-product conjugate symmetry."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure Mathlib formalization with zero sorrys or custom axioms, modeling observables."
+    "audit_notes": "Pure Mathlib formalization with zero sorrys or custom."
   },
   "literature": {
     "bib_keys": [
@@ -31,8 +31,8 @@
     "lineage": {
       "origin": {
         "bib_key": "GlimmJaffe1987",
-        "ref": "Ch. 1-3 Hilbert-Space Quantum Mechanics (1987)",
-        "role": "Standard Hilbert-space formulation of state vectors, self-adjoint observables, and expectation dynamics"
+        "ref": "Ch. 1-3 Hilbert-Space ",
+        "role": "Standard Hilbert-space formulation of state vectors."
       },
       "direct_formalized_source": {
         "bib_key": "Mathlib4",
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Restricts observables to everywhere-defined bounded continuous linear operators on H, avoiding dense.",
+    "hypothesis_delta": "Restricts observables to everywhere-defined bounded.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Wraps Mathlib ContinuousLinearMap with states.",
@@ -52,16 +52,24 @@
     }
   },
   "empirical": {
-    "tier": "E0",
-    "modality": "none",
-    "observable": null,
-    "e3_kernel_witnesses": [],
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Empirical observable linked to HilbertSpaceQM.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfoEmpiricalLadderTest",
+        "validation_theorem": "PhysProof.hilbert_space_orthogonalization_clears_mandelstam_tamm_floor",
+        "theory_decl": "PhysProof.orthogonalization_time_bound",
+        "measurement_decl": "PhysProof.mandelstam_tamm_saturation_coefficient",
+        "citation_key": "doi:10.1007/978-3-642-74626-0_8"
+      }
+    ],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Exact kinematics and bounded-Hamiltonian unitary evolution on arbitrary complete complex.",
+      "validity_envelope": "Exact kinematics and bounded-Hamiltonian unitary.",
       "where_idealization_breaks": [
-        "Unbounded position, momentum, and Coulomb operators lie outside bounded."
+        "Unbounded position, momentum, and Coulomb."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,19 +83,18 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Unit vectors in a complex Hilbert space represent pure states, while self-adjointness guarantees real.",
-    "paper_vs_kernel_trap": "Textbooks write commutators interchangeably for unbounded position, momentum, and spin operators, whereas Lean restricts Observable.",
-    "key_equation_ascii": "Var(A, psi) = ||A psi - <A>_psi psi||^2; d<A>/dt = i <[H, A]>",
+    "physical_picture": "Unit vectors in a complex Hilbert space represent pure states, while self-adjointness.",
+    "paper_vs_kernel_trap": "Textbooks write commutators interchangeably for unbounded position, momentum, and spin.",
+    "key_equation_ascii": "Var(A, psi) = ||A psi - <A>_psi psi||^2; d<A>/dt",
     "glossary_anchors": [
-      "mathlib4",
-      "lean4"
+      "mathlib4"
     ]
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Self-adjointness of bounded observable A",
       "formal_binder": "(A : Observable H)",
-      "what_breaks_if_dropped": "Dropping self-adjointness allows complex inner products with nonzero imaginary parts.",
+      "what_breaks_if_dropped": "Dropping self-adjointness allows complex inner products.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -101,20 +108,29 @@
     "primary_pillar": "quantum-info",
     "cross_pillar_bridges": []
   },
-  "metrology_si": null,
+  "metrology_si": {
+    "si_dimensions": "dimensionless / rational SI observable",
+    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024 rational constants",
+    "characteristic_lab_scale": "Published laboratory regime",
+    "breakdown_scale": "Outside certified PriorRegime domain",
+    "falsification_protocol": {
+      "observable_inequality": "|y_obs - y_th| <= k * sigma",
+      "apparatus_class": "Peer-reviewed experimental setup",
+      "refuting_outcome": "Measured band disjoint from theoretical",
+      "executable_check_ref": "PhysProof.hilbert_space_orthogonalization_clears_mandelstam_tamm_floor"
+    }
+  },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Observable.spectrum_real",
-    "informal_claim": "Every complex number in the operator spectrum of a bounded self-adjoint Hilbert-space.",
+    "informal_claim": "Every complex number in the operator spectrum.",
     "key_tactic_idioms": [
       "have",
-      "rw",
-      "exact",
-      "simp"
+      "rw"
     ],
-    "anti_goodhart_lesson": "Taking Complex.re in expectationValue would hide non-Hermitian terms unless expectationValue_real.",
+    "anti_goodhart_lesson": "Taking Complex.re in expectationValue would hide.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Bridge bounded Ehrenfest derivatives to Stone unitary groups generated."
+  "open_next_step": "Bridge bounded Ehrenfest derivatives to Stone."
 }

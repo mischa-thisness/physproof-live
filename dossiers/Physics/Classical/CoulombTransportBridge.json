@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Classical.CoulombTransportBridge",
   "fingerprints": {
-    "decl_sig_sha256": "a5d978f227e5b17b695e0faf5b93b5c76cd67d3fe6ae9b7c7d909d60dbb0da0b",
+    "decl_sig_sha256": "aaf1656264c2fa1733e2139a4f164d0406f8843496dcccf5fe3e1323f0a847db",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },

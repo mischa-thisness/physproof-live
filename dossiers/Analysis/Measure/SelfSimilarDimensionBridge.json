@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.Measure.SelfSimilarDimensionBridge",
   "fingerprints": {
-    "decl_sig_sha256": "18e676d3d47da47fd4f33e69e0b58bd19eaccd44a2537eec3ea43e0d28945dfc",
+    "decl_sig_sha256": "8338aabdd2f78d535702146bd8985a63ad7adeee803b11880ddadbc004e24b7e",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },

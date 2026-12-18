@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumCrypto.ZeroKeyBridge",
   "fingerprints": {
-    "decl_sig_sha256": "8c9555d2871daaa50a6a106747d30118041e65bc2b6f1cbbd2c3a1c8cc95d483",
+    "decl_sig_sha256": "efc6372cbc17f313234e3d6322f026385974be2b263921d0b8b8cd3c69e92cda",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },

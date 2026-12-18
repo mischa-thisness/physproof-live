@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Diagonal finite-dimensional unitary evolution winds occupied eigenstate phases around a torus: commensurable Formalized.",
+    "physical_picture": "Diagonal finite-dimensional unitary evolution winds occupied eigenstate phases around a torus: commensurable Formalized Formalized.",
     "paper_vs_kernel_trap": "Informal proofs overlook zero-amplitude modes and conflate single-pair irrationality with full D-torus density Formalized.",
     "key_equation_ascii": "psi_k(t) = alpha_k * exp(-i * E_k * t);   (exists T != 0, psi(T) = psi(0)) => E_k / E",
     "glossary_anchors": [

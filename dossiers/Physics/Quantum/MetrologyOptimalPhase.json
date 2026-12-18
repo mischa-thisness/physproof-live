@@ -58,67 +58,14 @@
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.MetrologyOptimalPhaseBridge",
-        "validation_theorem": "PhysProof.MetrologyOptimalPhaseBridge.optimized_gain_bounds",
-        "theory_decl": "PhysProof.MetrologyOptimalPhase.information_at_optimal_phase",
-        "measurement_decl": "PhysProof.nagata_four_photon_visibility",
-        "citation_key": "doi:10.1126/science.1138007"
-      },
-      {
-        "validation_module": "PhysProof.Validation.MetrologyOptimalPhaseBridge",
-        "validation_theorem": "PhysProof.MetrologyOptimalPhaseBridge.met_opt_s991_optimal_sine_enclosure_and_visibility_consistency_matches_derived",
-        "theory_decl": "PhysProof.MetrologyOptimalPhase.excessB",
-        "measurement_decl": "PhysProof.nagata_four_photon_visibility",
-        "citation_key": "doi:10.1126/science.1138007"
-      },
-      {
-        "validation_module": "PhysProof.Validation.MetrologyOptimalPhaseBridge",
-        "validation_theorem": "PhysProof.MetrologyOptimalPhaseBridge.metrology_optimal_gain_matches_derived",
+        "validation_theorem": "PhysProof.MetrologyOptimalPhaseBridge.metrology_optimal_stored_interval_matches_derived",
         "theory_decl": "PhysProof.MetrologyOptimalPhase.optimalPhase",
-        "measurement_decl": "PhysProof.nagata_four_photon_visibility",
-        "citation_key": "doi:10.1126/science.1138007"
-      },
-      {
-        "validation_module": "PhysProof.Validation.MetrologyOptimalPhaseBridge",
-        "validation_theorem": "PhysProof.MetrologyOptimalPhaseBridge.met_opt_s987_global_phase_dominance_and_unit_efficiency_matches_derived",
-        "theory_decl": "PhysProof.MetrologyOptimalPhase.information_le_maximum",
-        "measurement_decl": "PhysProof.nagata_four_photon_visibility",
-        "citation_key": "doi:10.1126/science.1138007"
-      },
-      {
-        "validation_module": "PhysProof.Validation.MetrologyOptimalPhaseBridge",
-        "validation_theorem": "PhysProof.MetrologyOptimalPhaseBridge.met_opt_s987_excess_coefficients_and_negative_bias_matches_derived",
-        "theory_decl": "PhysProof.MetrologyOptimalPhase.excessA",
-        "measurement_decl": "PhysProof.nagata_four_photon_visibility",
-        "citation_key": "doi:10.1126/science.1138007"
-      },
-      {
-        "validation_module": "PhysProof.Validation.MetrologyOptimalPhaseBridge",
-        "validation_theorem": "PhysProof.MetrologyOptimalPhaseBridge.met_opt_s1003_optimal_improvement_over_quadrature_enclosure_matches_derived",
-        "theory_decl": "PhysProof.MetrologyOptimalPhase.maximumInformation",
-        "measurement_decl": "PhysProof.nagata_four_photon_visibility",
+        "measurement_decl": "PhysProof.nagata_phase_sensitivity_multiple",
         "citation_key": "doi:10.1126/science.1138007"
       }
     ],
     "corpus_validation_links": [],
-    "benchmarks": [
-      {
-        "experiment": "Nagata 2007 four-entangled-photon NOON visibility",
-        "bib_key": "CODATA2022",
-        "citation_key": "doi:10.1126/science.1138007",
-        "year": 2007,
-        "method_apparatus": "Nagata, Okamoto, O'Brien, Sasaki, Takeuchi, Science 316, 726 (2007)",
-        "measured_value": "41/50",
-        "error_budget": {
-          "stat_1sigma": "combined_only (3/50)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
-        },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
-        "falsifies_rivals": [],
-        "indirect_downstream": false,
-        "in_physproof_omnibus": true
-      }
-    ],
+    "benchmarks": [],
     "regime_and_breakdown": {
       "validity_envelope": "Single-parameter binary sinusoidal fringe with 0 <.",
       "where_idealization_breaks": [
@@ -136,8 +83,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Unit detection efficiency places optimal phase sensitivity at mid-fringe quadrature Formalized and typechecked directly inside.",
-    "paper_vs_kernel_trap": "Calculus-based papers set derivatives to zero and cancel 0/0 at unit-visibility dark ports Formalized and typechecked directly.",
+    "physical_picture": "Unit detection efficiency places optimal phase sensitivity at mid-fringe quadrature Formalized and typechecked directly.",
+    "paper_vs_kernel_trap": "Calculus-based papers set derivatives to zero and cancel 0/0 at unit-visibility dark ports Formalized.",
     "key_equation_ascii": "eta < 1 & 0 < V < 1 -> optimalSine(eta,V) < 0; ma",
     "glossary_anchors": [
       "gate0-anti-goodhart"
@@ -170,7 +117,7 @@
       "observable_inequality": "informationPerPhoton(N, eta, V, phi) <=",
       "apparatus_class": "Phase-scanned N-photon Mach-Zehnder",
       "refuting_outcome": "Calibrated binary sinusoidal fringe exceeding",
-      "executable_check_ref": "PhysProof.MetrologyOptimalPhaseBridge.optimized_gain_bounds"
+      "executable_check_ref": "PhysProof.MetrologyOptimalPhaseBridge.metrology_optimal_stored_interval_matches_derived"
     }
   },
   "ai_rlvr": {

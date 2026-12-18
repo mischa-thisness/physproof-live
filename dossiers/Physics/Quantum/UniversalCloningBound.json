@@ -57,43 +57,43 @@
     "observable": "Single-copy output fidelity F of 1-to-2.",
     "e3_kernel_witnesses": [
       {
-        "validation_module": "PhysProof.Validation.Unified",
-        "validation_theorem": "PhysProof.universal_cloning_certificate",
-        "theory_decl": "PhysProof.Quantum.UniversalCloning.Channel",
-        "measurement_decl": "PhysProof.buzek_hillery_universal_1to2_ceiling",
-        "citation_key": "doi:10.1103/physreva.54.1844"
-      },
-      {
-        "validation_module": "PhysProof.Validation.Unified",
-        "validation_theorem": "PhysProof.universal_cloning_certificate",
-        "theory_decl": "PhysProof.Quantum.UniversalCloning.Channel",
+        "validation_module": "PhysProof.Validation.QuantumCloningTest",
+        "validation_theorem": "PhysProof.cloning_cptp_six_state_and_experiments_matches_derived",
+        "theory_decl": "PhysProof.Quantum.UniversalCloning.bhChannel_fidelity",
         "measurement_decl": "PhysProof.lamas_linares_photon_cloning_fidelity",
         "citation_key": "doi:10.1126/science.1068972"
       },
       {
-        "validation_module": "PhysProof.Validation.Unified",
-        "validation_theorem": "PhysProof.universal_cloning_certificate",
-        "theory_decl": "PhysProof.Quantum.UniversalCloning.Channel",
-        "measurement_decl": "PhysProof.cummins_nmr_cloning_fidelity",
-        "citation_key": "doi:10.1103/physrevlett.88.187901"
+        "validation_module": "PhysProof.Validation.QuantumInfo.TeleportationTest",
+        "validation_theorem": "PhysProof.tele_val_excess_to_headroom_ratio_and_depolarizing_corridor_matches_derived",
+        "theory_decl": "PhysProof.Quantum.UniversalCloning.pauliInput",
+        "measurement_decl": "PhysProof.teleportation_fidelity",
+        "citation_key": "doi:10.1038/nature23675"
       },
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.TeleportationTest",
-        "validation_theorem": "PhysProof.tele_val_micius_central_exclusion_matches_derived",
+        "validation_theorem": "PhysProof.tele_val_squared_fidelity_corridor_and_sycamore_snr_matches_derived",
+        "theory_decl": "PhysProof.Quantum.UniversalCloning.pauliInput",
+        "measurement_decl": "PhysProof.teleportation_fidelity",
+        "citation_key": "doi:10.1038/nature23675"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.TeleportationTest",
+        "validation_theorem": "PhysProof.tele_val_depolarizing_pauli_channel_matches_derived",
         "theory_decl": "PhysProof.Quantum.UniversalCloning.IsPureInput",
         "measurement_decl": "PhysProof.teleportation_fidelity",
         "citation_key": "doi:10.1038/nature23675"
       },
       {
-        "validation_module": "PhysProof.Validation.QuantumCloningTest",
-        "validation_theorem": "PhysProof.cloning_choi_dual_certificate_and_no_cloning_matches_derived",
-        "theory_decl": "PhysProof.Quantum.UniversalCloning.IsPureInput",
-        "measurement_decl": "PhysProof.cummins_nmr_cloning_fidelity",
-        "citation_key": "doi:10.1103/physrevlett.88.187901"
+        "validation_module": "PhysProof.Validation.QuantumInfo.TeleportationTest",
+        "validation_theorem": "PhysProof.tele_val_state_preservation_and_quantum_headroom_matches_derived",
+        "theory_decl": "PhysProof.Quantum.UniversalCloning.pauliInput",
+        "measurement_decl": "PhysProof.teleportation_fidelity",
+        "citation_key": "doi:10.1038/nature23675"
       },
       {
-        "validation_module": "PhysProof.Validation.Unified",
-        "validation_theorem": "PhysProof.teleportation_channel_certificate",
+        "validation_module": "PhysProof.Validation.QuantumInfo.TeleportationTest",
+        "validation_theorem": "PhysProof.tele_val_micius_central_exclusion_matches_derived",
         "theory_decl": "PhysProof.Quantum.UniversalCloning.IsPureInput",
         "measurement_decl": "PhysProof.teleportation_fidelity",
         "citation_key": "doi:10.1038/nature23675"
@@ -170,7 +170,7 @@
       "observable_inequality": "sixStateFidelity(C) = (1/12) * sum_{s=1..6}",
       "apparatus_class": "Six-state Pauli tomographic characterization",
       "refuting_outcome": "Fair-sampled trace-preserving six-state",
-      "executable_check_ref": "PhysProof.universal_cloning_certificate"
+      "executable_check_ref": "PhysProof.cloning_cptp_six_state_and_experiments_matches_derived"
     }
   },
   "ai_rlvr": {

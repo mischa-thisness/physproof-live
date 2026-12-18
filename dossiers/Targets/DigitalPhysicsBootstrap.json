@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.DigitalPhysicsBootstrap",
   "fingerprints": {
-    "decl_sig_sha256": "ca10e20161e7877b41031fe236f696019eae34ee286524a9e03d56d84fd035c2",
+    "decl_sig_sha256": "c25cde3f73f16c4b9ab418412dbcf204e65d0bc79ea83e85c1c63cee12732b01",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "f29cea29c00d217a1862fe4d96db009b59f0ea155abf2014c0cfb6a870628bac"
   },

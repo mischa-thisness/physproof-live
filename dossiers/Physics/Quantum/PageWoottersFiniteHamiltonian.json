@@ -21,7 +21,8 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
-      "PhysProof.Quantum.PageWoottersFiniteHamiltonian.constraint_is_needed"
+      "PhysProof.Quantum.PageWoottersFiniteHamiltonian.constraint_is_needed",
+      "PhysProof.Quantum.PageWoottersFiniteHamiltonian.example_entangled"
     ],
     "audit_notes": "Pure-kernel finite matrix-exponential proof with zero custom axioms and zero."
   },

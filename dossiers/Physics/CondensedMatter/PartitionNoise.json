@@ -58,9 +58,9 @@
     "observable": "Fano-factor quasiparticle charge e*/e.",
     "e3_kernel_witnesses": [
       {
-        "validation_module": "PhysProof.Validation.CondensedMatter.FQHEFractionalChargeTest",
-        "validation_theorem": "PhysProof.fqhe_partition_full_charge_outside_stored_interval",
-        "theory_decl": "PhysProof.Physics.CondensedMatter.PartitionNoise.Trials.inferred_charge_eq",
+        "validation_module": "PhysProof.Validation.CondensedMatter.ThermalPartitionBridge",
+        "validation_theorem": "PhysProof.therm_part_s1011_sixths_matches_derived",
+        "theory_decl": "PhysProof.Physics.CondensedMatter.PartitionNoise.inferredCharge",
         "measurement_decl": "PhysProof.depicciotto_1997_fqhe_quasiparticle_charge_third",
         "citation_key": "doi:10.1038/38241"
       }
@@ -136,7 +136,7 @@
       "observable_inequality": "|Var(Q) / (mean(Q) * (1 - p)) - e/3|",
       "apparatus_class": "Cryogenic 2DEG quantum point contact",
       "refuting_outcome": "Zero-temperature weak-backscattering",
-      "executable_check_ref": "PhysProof.fqhe_partition_full_charge_outside_stored_interval"
+      "executable_check_ref": "PhysProof.therm_part_s1011_sixths_matches_derived"
     }
   },
   "ai_rlvr": {

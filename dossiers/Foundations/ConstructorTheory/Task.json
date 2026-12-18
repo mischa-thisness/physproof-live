@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ConstructorTheory.Task",
   "fingerprints": {
-    "decl_sig_sha256": "ecd13bdff205125400bcce07537707ce913fe73487b1907d4e7a91592617e37c",
+    "decl_sig_sha256": "d64ef293712107da515fcfd86a9e83375a04cbfdfc2d6761bf222274e3d8c558",
     "axiom_closure_sha256": "417bf07dc0004673482378d383142fb849d1daaf4eb053a1969eef066c03ffac",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -21,6 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
+      "PhysProof.ConstructorTheory.oneShotConsumable_not_retains",
       "PhysProof.ConstructorTheory.possible_iff_not_impossible"
     ],
     "audit_notes": "Zero sorrys, but declares opaque ConstructorRetainsAbility, custom axiom ConstructorRetainsAbility.placeholder, and @[nolint vacuousDecl]."

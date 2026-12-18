@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.Consistency",
   "fingerprints": {
-    "decl_sig_sha256": "e8aa898d868c98b48fb9675f3207e37e509f867ae8b909a2f8cf58ff3f82bb42",
+    "decl_sig_sha256": "7183e8378ff00db1ec0452b0240227295e9ed9b2fbf183ecbca145a45be75ae9",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "999d96886fc590fc2519cf3304aef712f361a7109b80b0457483c0f4d7d38bba"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Measurement containment predicates and PriorRegime.",
-    "formal_envelope": "Checks 50 kernel declarations in Consistency.",
+    "formal_envelope": "Checks 52 kernel declarations in Consistency.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, simp)."
   },
   "epistemic_audit": {
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.Measurement.no_common_value_of_disjoint"
     ],
-    "audit_notes": "Deterministic kernel_only harness audit (50 decls, grade=none)."
+    "audit_notes": "Deterministic kernel_only harness audit (52 decls, grade=none)."
   },
   "literature": {
     "bib_keys": [

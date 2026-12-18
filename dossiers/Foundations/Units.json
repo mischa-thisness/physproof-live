@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "4ec89cc97368a474d2e9474d835b2417713c028d36f427a1c6f7a006557837dc",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "1b4bc2b240b283cb354a16196a978754418c55aea2d10202a4d2f7a5b040c10c"
+    "empirical_links_sha256": "4e024bd77abef2abf3e27557148af56659687884dc2aac25fe809c451388198f"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -58,46 +58,46 @@
     "observable": "Dimensionless SI invariants typed.",
     "e3_kernel_witnesses": [
       {
-        "validation_module": "PhysProof.Validation.ParticlePhysics.GUTTest",
-        "validation_theorem": "PhysProof.gut_s998_complement_weinberg_angle_and_mz_running_complement_matches_derived",
+        "validation_module": "PhysProof.Validation.CosmologyGravity.NeutronInterferometryTest",
+        "validation_theorem": "PhysProof.cow_neutron_phase_ep_deficit_falsified",
+        "theory_decl": "PhysProof.Dimension.dimensionless",
+        "measurement_decl": "PhysProof.cow_neutron_phase_ratio",
+        "citation_key": "doi:10.1103/physreva.56.1767"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumGravity.MyrheimMeyerHighDimTest",
+        "validation_theorem": "PhysProof.mm_ratio_dim6_positive",
         "theory_decl": "PhysProof.Dimension",
-        "measurement_decl": "PhysProof.weak_mixing_angle_pdg",
-        "citation_key": "doi:10.1093/ptep/ptaa104"
+        "measurement_decl": "PhysProof.mm_ratio_dim6",
+        "citation_key": "doi:10.1142/s0217732309031958"
       },
       {
-        "validation_module": "PhysProof.Validation.QuantumInfo.QDBranchingBBridge",
-        "validation_theorem": "PhysProof.Validation.QDBranchingBBridge.recorded_center_reproduced",
-        "theory_decl": "PhysProof.Dimension.dimensionless",
-        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
-        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+        "validation_module": "PhysProof.Validation.QuantumGravity.MyrheimMeyerHighDimTest",
+        "validation_theorem": "PhysProof.mm_hi_s992_two_step_telescoping_and_relative_uncertainty_matches_derived",
+        "theory_decl": "PhysProof.Dimension",
+        "measurement_decl": "PhysProof.mm_ratio_dim5",
+        "citation_key": "doi:10.1142/s0217732309031958"
       },
       {
-        "validation_module": "PhysProof.Validation.FundamentalConstantsTest",
-        "validation_theorem": "PhysProof.measuredCouplings_inside_pdg_bands",
-        "theory_decl": "PhysProof.Dimension.dimensionless",
-        "measurement_decl": "PhysProof.alpha1_inv_mz",
-        "citation_key": "doi:10.1093/ptep/ptac097"
+        "validation_module": "PhysProof.Validation.QuantumGravity.MyrheimMeyerHighDimTest",
+        "validation_theorem": "PhysProof.mm_hi_s992_two_step_telescoping_and_relative_uncertainty_matches_derived",
+        "theory_decl": "PhysProof.Dimension",
+        "measurement_decl": "PhysProof.mm_ratio_dim6",
+        "citation_key": "doi:10.1142/s0217732309031958"
       },
       {
-        "validation_module": "PhysProof.Validation.FundamentalConstantsTest",
-        "validation_theorem": "PhysProof.measuredCouplings_inside_pdg_bands",
-        "theory_decl": "PhysProof.Dimension.dimensionless",
-        "measurement_decl": "PhysProof.alpha2_inv_mz",
-        "citation_key": "doi:10.1093/ptep/ptac097"
+        "validation_module": "PhysProof.Validation.QuantumGravity.MyrheimMeyerHighDimTest",
+        "validation_theorem": "PhysProof.mm_hi_s992_two_step_telescoping_and_relative_uncertainty_matches_derived",
+        "theory_decl": "PhysProof.Dimension",
+        "measurement_decl": "PhysProof.mm_ratio_dim7",
+        "citation_key": "doi:10.1103/physrevd.67.024034"
       },
       {
-        "validation_module": "PhysProof.Validation.FundamentalConstantsTest",
-        "validation_theorem": "PhysProof.measuredCouplings_inside_pdg_bands",
-        "theory_decl": "PhysProof.Dimension.dimensionless",
-        "measurement_decl": "PhysProof.alpha3_inv_mz",
-        "citation_key": "doi:10.1103/physrevd.110.030001"
-      },
-      {
-        "validation_module": "PhysProof.Validation.CondensedMatter.SuperconductorTest",
-        "validation_theorem": "PhysProof.bcs_gap_ratio_prediction_error",
-        "theory_decl": "PhysProof.Dimension.dimensionless",
-        "measurement_decl": "PhysProof.bcs_gap_ratio",
-        "citation_key": "doi:10.1103/physrev.128.591"
+        "validation_module": "PhysProof.Validation.ParticlePhysics.HydrogenRecoilTest",
+        "validation_theorem": "PhysProof.hrecoil_w9_central_calibrated_prediction_and_exclusion_matches_derived",
+        "theory_decl": "PhysProof.Dimension.frequency",
+        "measurement_decl": "PhysProof.hydrogen_1s_2s",
+        "citation_key": "doi:10.1103/physrevlett.110.230801"
       }
     ],
     "corpus_validation_links": [],
@@ -171,7 +171,7 @@
       "observable_inequality": "|sin^2 theta_W(M_Z)_meas - 23121/100000| <= 2",
       "apparatus_class": "Collider Z-pole asymmetry precision",
       "refuting_outcome": "Any valid physical observable inside",
-      "executable_check_ref": "PhysProof.gut_s998_complement_weinberg_angle_and_mz_running_complement_matches_derived"
+      "executable_check_ref": "PhysProof.cow_neutron_phase_ep_deficit_falsified"
     }
   },
   "ai_rlvr": {

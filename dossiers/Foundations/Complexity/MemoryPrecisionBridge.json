@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.MemoryPrecisionBridge",
   "fingerprints": {
-    "decl_sig_sha256": "dc92f8e78a1ba694793c5189d81d41ad9eef937f7a900c3b137c4f2e8a326b88",
+    "decl_sig_sha256": "62678e97bef33edb1d291e5beab3704d87d9895a310e12c258d1adbf6a78c7e1",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A streaming learner observing high-dimensional Gaussian rows under a quadratic memory budget Formalized.",
+    "physical_picture": "A streaming learner observing high-dimensional Gaussian rows under a quadratic memory budget Formalized Formalized.",
     "paper_vs_kernel_trap": "This module is a clause-scoped thin wrapper over OAI.MemoryPrecision.Kernel: the theorem quantifies existentially Formalized.",
     "key_equation_ascii": "d >= d0 >= 16, M <= d^2, 0 < eps <= 1/10 => streaming high-precision sample / success",
     "glossary_anchors": [

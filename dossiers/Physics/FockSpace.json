@@ -21,7 +21,8 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
-      "PhysProof.BoseFockSpace.DomainEscaper.esc_creComp_not_memℓp"
+      "PhysProof.BoseFockSpace.DomainEscaper.esc_creComp_not_memℓp",
+      "PhysProof.BoseFockSpace.DomainEscaper.segalFn_not_additive"
     ],
     "audit_notes": "Pure-kernel second-quantization construction with zero."
   },
@@ -60,6 +61,13 @@
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.ParticlePhysics.PauliExclusionTest",
+        "validation_theorem": "PhysProof.fermi_pauli_exclusion_norm_sq_mem_vip2_interval",
+        "theory_decl": "PhysProof.FermiFockSpace.pauli_exclusion",
+        "measurement_decl": "PhysProof.vip2_2022_pauli_exclusion_bound",
+        "citation_key": "doi:10.3390/sym14050893"
+      },
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.PauliExclusionTest",
         "validation_theorem": "PhysProof.fermi_pauli_exclusion_norm_sq_eq_vip2_central",
         "theory_decl": "PhysProof.FermiFockSpace.pauli_exclusion",
         "measurement_decl": "PhysProof.vip2_2022_pauli_exclusion_bound",
@@ -67,7 +75,25 @@
       }
     ],
     "corpus_validation_links": [],
-    "benchmarks": [],
+    "benchmarks": [
+      {
+        "experiment": "VIP-2 LNGS open-system electron Pauli Exclusion Principle limit (beta^",
+        "bib_key": "Napolitano2022",
+        "citation_key": "doi:10.3390/sym14050893",
+        "year": 2022,
+        "method_apparatus": "Napolitano et al. (VIP-2 Collaboration), Symmetry 14(5), 893 (2022)",
+        "measured_value": "0",
+        "error_budget": {
+          "stat_1sigma": "combined_only (17/2500000000000000000000000000000000000",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
     "regime_and_breakdown": {
       "validity_envelope": "Elementary identical bosons and fermions.",
       "where_idealization_breaks": [
@@ -117,7 +143,7 @@
       "observable_inequality": "beta^2 / 2 = ||b^+(f)^2 |0>||^2 / (2 ||f||^4)",
       "apparatus_class": "Underground low-background Silicon Drift",
       "refuting_outcome": "Statistically significant (>5 sigma)",
-      "executable_check_ref": "PhysProof.fermi_pauli_exclusion_norm_sq_eq_vip2_central"
+      "executable_check_ref": "PhysProof.fermi_pauli_exclusion_norm_sq_mem_vip2_interval"
     }
   },
   "ai_rlvr": {

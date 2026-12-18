@@ -58,15 +58,8 @@
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.PageWoottersClockPOVMBridge",
-        "validation_theorem": "PhysProof.PageWoottersClockPOVMBridge.pw_povm_w30_symmetric_twelfth_sixth_pythagorean_and_sharp_ceiling_matches_derived",
+        "validation_theorem": "PhysProof.PageWoottersClockPOVMBridge.pw_povm_w22_symmetric_twelfth_turn_contrast_and_moreva_visibility_matches_derived",
         "theory_decl": "PhysProof.Quantum.PageWoottersClockPOVM.sharp",
-        "measurement_decl": "PhysProof.moreva_2014_external_visibility",
-        "citation_key": "doi:10.1103/physreva.89.052122"
-      },
-      {
-        "validation_module": "PhysProof.Validation.PageWoottersClockPOVMBridge",
-        "validation_theorem": "PhysProof.PageWoottersClockPOVMBridge.pw_povm_w34_sq_gap_matches_derived",
-        "theory_decl": "PhysProof.Quantum.PageWoottersClockPOVM.symmetric",
         "measurement_decl": "PhysProof.moreva_2014_external_visibility",
         "citation_key": "doi:10.1103/physreva.89.052122"
       },
@@ -79,7 +72,14 @@
       },
       {
         "validation_module": "PhysProof.Validation.PageWoottersClockPOVMBridge",
-        "validation_theorem": "PhysProof.PageWoottersClockPOVMBridge.pw_povm_w22_symmetric_twelfth_turn_contrast_and_moreva_visibility_matches_derived",
+        "validation_theorem": "PhysProof.PageWoottersClockPOVMBridge.pw_povm_w34_sq_gap_matches_derived",
+        "theory_decl": "PhysProof.Quantum.PageWoottersClockPOVM.symmetric",
+        "measurement_decl": "PhysProof.moreva_2014_external_visibility",
+        "citation_key": "doi:10.1103/physreva.89.052122"
+      },
+      {
+        "validation_module": "PhysProof.Validation.PageWoottersClockPOVMBridge",
+        "validation_theorem": "PhysProof.PageWoottersClockPOVMBridge.pw_povm_w30_symmetric_twelfth_sixth_pythagorean_and_sharp_ceiling_matches_derived",
         "theory_decl": "PhysProof.Quantum.PageWoottersClockPOVM.sharp",
         "measurement_decl": "PhysProof.moreva_2014_external_visibility",
         "citation_key": "doi:10.1103/physreva.89.052122"
@@ -156,7 +156,7 @@
       "observable_inequality": "|joint_contrast(R, noisyState)| <=",
       "apparatus_class": "Two-photon polarization Bell-state",
       "refuting_outcome": "Unsharp or depolarized two-qubit clock POVM",
-      "executable_check_ref": "PhysProof.PageWoottersClockPOVMBridge.pw_povm_w30_symmetric_twelfth_sixth_pythagorean_and_sharp_ceiling_matches_derived"
+      "executable_check_ref": "PhysProof.PageWoottersClockPOVMBridge.pw_povm_w22_symmetric_twelfth_turn_contrast_and_moreva_visibility_matches_derived"
     }
   },
   "ai_rlvr": {

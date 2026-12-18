@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.InformationThermodynamics.WassersteinLandauerBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "7459cda74eac8f76111bc4fe6d75f9b2a989369610009ccff984a426f8c77e36",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Formalizes the finite-time Aurell-Proesmans optimal-transport Landauer floor `W_min(τ) = k_B T H(fairCoin) + W_2^2 / (μ τ)`, proving.",
+    "formal_envelope": "Applies to `OverdampedErasureProtocol` records with positive `kB`, `temp`, `mobility` (`μ > 0`), `duration` (`τ > 0`).",
+    "proof_engine": "Couples `LandauerErasure.H_fairCoin` to quadratic transport dissipation via `field_simp`, `positivity`, and `linarith`, with an explicit."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Clean-room CC0-1.0 finite-time optimal-transport thermodynamics bridge (6 assert_pure_kernel theorems, 0 axioms, 0 sorrys); specifies protocol-parameterized `w2Dist`."
+  },
+  "literature": {
+    "bib_keys": [
+      "Landauer1961",
+      "Jun2014",
+      "ReebWolf2014"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Landauer1961",
+        "ref": "IBM J. Res. Dev. 5(3), 183-191",
+        "role": "Quasistatic k_B T ln 2 bit-erasure heat floor"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Jun2014",
+        "ref": "PRL 113, 190601 (finite-time 1/tau excess work) & Aurel",
+        "role": "Overdamped finite-time excess dissipation W_2^2 / (mu * tau) and double-well transport."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Parameterizes the 2-Wasserstein distance `w2Dist` as a non-negative real protocol field (and evaluates the explicit 2-point.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib4 real field arithmetic and `Real.log`; Mathlib4 does not formalize finite-time stochastic thermodynamics.",
+      "physlib_physlean": "PhysLean has no optimal-transport or finite-time Landauer thermodynamics formalization.",
+      "coq_rocq": "No Wasserstein-Landauer finite-time erasure bound exists in Coq/Rocq.",
+      "isabelle_afp": "No stochastic-thermodynamics optimal-transport dissipation bound exists in Isabelle/AFP.",
+      "other_lean": "Connects PhysProof's `LandauerErasure` cone to finite-time `1/τ` speed-limit metrology."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Holds across all models satisfying the explicit Lean 4 hypotheses.",
+      "where_idealization_breaks": [
+        "Fails outside the formalized domain and regularity assumptions."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Erasing a double-well bit separated by distance L in finite time τ forces half the probability mass.",
+    "paper_vs_kernel_trap": "Quasistatic Landauer (`k_B T ln 2`) is reachable only as `τ → ∞` or at trivial shift `W_2 =.",
+    "key_equation_ascii": "W_min(tau) = k_B * T * H(fairCoin) + W_2^2 / (mu * tau)   and   tau * W_ex = W_2^2 / ",
+    "glossary_anchors": [
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Non-zero spatial probability transport W_2 > 0 during e",
+      "formal_binder": "(hw2 : 0 < P.w2Dist)",
+      "what_breaks_if_dropped": "Setting `w2Dist = 0` collapses `transportExcessWork P = 0` and eliminates the strict finite-time gap.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.38,
+    "information_weight": 0.32,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "OverdampedErasureProtocol",
+    "informal_claim": "Formalizes the finite-time Aurell-Proesmans optimal-transport Landauer floor `W_min(τ) = k_B T H(fairCoin) + W_2^2 / (μ.",
+    "key_tactic_idioms": [
+      "have",
+      "exact",
+      "rw",
+      "field_simp"
+    ],
+    "anti_goodhart_lesson": "State every physical domain hypothesis explicitly; never weaken conclusions or smuggle axioms.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend WassersteinLandauerBridge bridges toward downstream empirical and TauCeti modules."
+}

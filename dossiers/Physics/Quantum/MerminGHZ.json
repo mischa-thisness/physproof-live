@@ -58,42 +58,42 @@
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.MerminCorpusTest",
-        "validation_theorem": "PhysProof.mermin_corpus_cascade_gain_and_quantum_deficit_matches_derived",
+        "validation_theorem": "PhysProof.mermin_corpus_ghz_eigenvalue_matches_derived",
         "theory_decl": "PhysProof.Quantum.MerminGHZ.norm_merminOp_eq_four",
         "measurement_decl": "PhysProof.erven2014_mermin",
         "citation_key": "doi:10.1038/nphoton.2014.50"
       },
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.MerminCorpusTest",
-        "validation_theorem": "PhysProof.mermin_corpus_cascade_gain_and_quantum_deficit_matches_derived",
+        "validation_theorem": "PhysProof.mermin_corpus_ghz_eigenvalue_matches_derived",
         "theory_decl": "PhysProof.Quantum.MerminGHZ.norm_merminOp_eq_four",
         "measurement_decl": "PhysProof.hamel2014_mermin",
         "citation_key": "doi:10.1038/nphoton.2014.218"
       },
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.MerminCorpusTest",
-        "validation_theorem": "PhysProof.mermin_corpus_1sigma_prod_matches_derived",
+        "validation_theorem": "PhysProof.mermin_corpus_normalized_visibility_corridor_and_uncertainty_ratio_matches_derived",
         "theory_decl": "PhysProof.Quantum.MerminGHZ.norm_merminOp_eq_four",
         "measurement_decl": "PhysProof.erven2014_mermin",
         "citation_key": "doi:10.1038/nphoton.2014.50"
       },
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.MerminCorpusTest",
-        "validation_theorem": "PhysProof.mermin_corpus_1sigma_prod_matches_derived",
+        "validation_theorem": "PhysProof.mermin_corpus_normalized_visibility_corridor_and_uncertainty_ratio_matches_derived",
         "theory_decl": "PhysProof.Quantum.MerminGHZ.norm_merminOp_eq_four",
         "measurement_decl": "PhysProof.hamel2014_mermin",
         "citation_key": "doi:10.1038/nphoton.2014.218"
       },
       {
-        "validation_module": "PhysProof.Validation.QuantumInfo.MerminGHZTest",
-        "validation_theorem": "PhysProof.mermin_ghz_stabilizer_decomp_matches_derived",
-        "theory_decl": "PhysProof.Quantum.MerminGHZ.norm_merminOp_eq_four",
-        "measurement_decl": "PhysProof.mermin_ghz_pan_2000",
-        "citation_key": "doi:10.1038/35000514"
+        "validation_module": "PhysProof.Validation.CrossValidation",
+        "validation_theorem": "PhysProof.xval_s989_bell_2015_triple_intersection_and_tsirelson_matches_derived",
+        "theory_decl": "PhysProof.Quantum.MerminGHZ.singletState",
+        "measurement_decl": "PhysProof.hensen2015",
+        "citation_key": "doi:10.1038/nature15759"
       },
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.MerminCorpusTest",
-        "validation_theorem": "PhysProof.mermin_corpus_mixture_gap_matches_derived",
+        "validation_theorem": "PhysProof.mermin_corpus_hermitian_observables_and_visibility_matches_derived",
         "theory_decl": "PhysProof.Quantum.MerminGHZ.norm_merminOp_eq_four",
         "measurement_decl": "PhysProof.erven2014_mermin",
         "citation_key": "doi:10.1038/nphoton.2014.50"
@@ -170,7 +170,7 @@
       "observable_inequality": "|<XYY + YXY + YYX - XXX>| <= 4",
       "apparatus_class": "Three-party polarization-entangled",
       "refuting_outcome": "Calibrated projective Pauli measurements",
-      "executable_check_ref": "PhysProof.mermin_corpus_cascade_gain_and_quantum_deficit_matches_derived"
+      "executable_check_ref": "PhysProof.mermin_corpus_ghz_eigenvalue_matches_derived"
     }
   },
   "ai_rlvr": {

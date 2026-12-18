@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Metatheory.GlobalWorkspace",
   "fingerprints": {
-    "decl_sig_sha256": "87453a58a720ce83244945b37b161ee02f3fd580513978befcfda51fde4e312f",
+    "decl_sig_sha256": "4bb3d6f5e2af7258dacfa333e45a9f4f355ba5f3429b00f42e8fd7934eb07b15",
     "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
     "empirical_links_sha256": "3248c26b63cc2892cd2d85428e5f92dc172ef53f73e49e957e75aff051fdc34c"
   },
@@ -105,7 +105,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "automaticBypass_reception",
+    "headline_decl": "WorkspaceFinding",
     "informal_claim": "Evaluating the hardcoded receiveFinding lookup table.",
     "key_tactic_idioms": [
       "decide",

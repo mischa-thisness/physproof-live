@@ -58,10 +58,17 @@
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.CosmologyGravity.CyclicUniverseTest",
-        "validation_theorem": "PhysProof.cyclic_w5_entropy_hierarchy_gap_matches_derived",
+        "validation_theorem": "PhysProof.cyclic_s1011_lambda_temp_matches_derived",
         "theory_decl": "PhysProof.CyclicUniverse.dS_entropy",
         "measurement_decl": "PhysProof.observable_universe_entropy_log10",
         "citation_key": "doi:10.1088/0004-637x/710/2/1825"
+      },
+      {
+        "validation_module": "PhysProof.Validation.CosmologyGravity.CyclicUniverseTest",
+        "validation_theorem": "PhysProof.cyclic_s1011_lambda_temp_matches_derived",
+        "theory_decl": "PhysProof.CyclicUniverse.dS_entropy",
+        "measurement_decl": "PhysProof.de_sitter_entropy_log10",
+        "citation_key": "doi:10.1051/0004-6361/201833910"
       },
       {
         "validation_module": "PhysProof.Validation.CosmologyGravity.CyclicUniverseTest",
@@ -85,17 +92,10 @@
         "citation_key": "doi:10.1088/0004-637x/710/2/1825"
       },
       {
-        "validation_module": "PhysProof.Validation.QuantumGravity.BoussoBoundTest",
-        "validation_theorem": "PhysProof.bousso_smbh_non_bh_complement_and_dS_gap_matches_derived",
+        "validation_module": "PhysProof.Validation.CosmologyGravity.CyclicUniverseTest",
+        "validation_theorem": "PhysProof.cyclic_w5_entropy_hierarchy_gap_matches_derived",
         "theory_decl": "PhysProof.CyclicUniverse.dS_entropy",
-        "measurement_decl": "PhysProof.universe_entropy_egan_lineweaver_log10",
-        "citation_key": "doi:10.1088/0004-637x/710/2/1825"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumGravity.BoussoBoundTest",
-        "validation_theorem": "PhysProof.bousso_universe_entropy_headroom_matches_derived",
-        "theory_decl": "PhysProof.CyclicUniverse.dS_entropy",
-        "measurement_decl": "PhysProof.universe_entropy_egan_lineweaver_log10",
+        "measurement_decl": "PhysProof.observable_universe_entropy_log10",
         "citation_key": "doi:10.1088/0004-637x/710/2/1825"
       }
     ],
@@ -170,7 +170,7 @@
       "observable_inequality": "log10(S_obs / k_B) <= log10(3 * pi * c^5 /",
       "apparatus_class": "CMB and BAO precision cosmology surveys",
       "refuting_outcome": "Causal-patch entropy census exceeding S_dS /",
-      "executable_check_ref": "PhysProof.cyclic_w5_entropy_hierarchy_gap_matches_derived"
+      "executable_check_ref": "PhysProof.cyclic_s1011_lambda_temp_matches_derived"
     }
   },
   "ai_rlvr": {

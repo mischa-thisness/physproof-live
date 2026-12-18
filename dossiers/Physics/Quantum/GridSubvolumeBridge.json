@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GridSubvolumeBridge",
   "fingerprints": {
-    "decl_sig_sha256": "d75c67001f2af64391d2f3a986d1df46442427a277e9a7f8d3f8433bfa9c9ca5",
+    "decl_sig_sha256": "a8a0dcbd7ec00e8b2dd07ec4dd381efd7602ae7ddeace397b5307dfeec89b7bd",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },

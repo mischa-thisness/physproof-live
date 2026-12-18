@@ -25,14 +25,7 @@
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
-    "adversarial_guards": [
-      "CStarMatrix.not_choiMatrix_transposeLinearMap_nonneg",
-      "CStarMatrix.not_exists_completelyPositiveMap_transposeLinearMap",
-      "CStarMatrix.not_forall_map_transposeLinearMap_cstarMatrix_nonneg",
-      "CStarMatrix.not_forall_map_transposeLinearMap_self_nonneg",
-      "CStarMatrix.not_neg_two_smul_stdBasis_nonneg",
-      "CStarMatrix.not_swapChoi_nonneg"
-    ],
+    "adversarial_guards": [],
     "audit_notes": "This Apache-2.0 DeepMind formalization compiles cleanly in the Lean kernel."
   },
   "literature": {

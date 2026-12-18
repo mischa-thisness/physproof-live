@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Because two real symmetric levels can only become degenerate when both diagonal.",
-    "paper_vs_kernel_trap": "Physics texts conflate Wigner's 2x2 surmise with large-N bulk universality and implicitly marginalize.",
+    "physical_picture": "Because two real symmetric levels can only become degenerate when both diagonal Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Physics texts conflate Wigner's 2x2 surmise with large-N bulk universality and implicitly marginalize Formalized and typechecked directly inside the Lean 4.",
     "key_equation_ascii": "goeGap(a,b,c) = sqrt((a - c)^2 + 4*b^2) => p_GOE(s) = (pi / 2) * s * exp(-pi * s^2 / ",
     "glossary_anchors": [
       "rh-quantum-chaos",

@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "fa2ca54c93204c8c84063a8f319ea811afc47ad96e1e195ae61616b5a6f271f0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "206e539516928eb4caad2bc4ee946aee2f63db0992ae4404ece9f201a19ac441"
+    "empirical_links_sha256": "0334e48dd5ea668a71a1733d4b97ea094b742e75a58399beaab9232f170a16fd"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -61,32 +61,14 @@
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.CondensedMatter.SuperconductorTest",
-        "validation_theorem": "PhysProof.bcs_gap_ratio_prediction_error",
+        "validation_theorem": "PhysProof.sc_w12_bcs_gap_inversion_and_tc_ratio_matches_derived",
         "theory_decl": "PhysProof.bcsGapRatio_mem_precise_band",
-        "measurement_decl": "PhysProof.bcs_gap_ratio",
-        "citation_key": "doi:10.1103/physrev.128.591"
+        "measurement_decl": "PhysProof.ybco_critical_temp",
+        "citation_key": "doi:10.1103/physrevlett.58.908"
       }
     ],
     "corpus_validation_links": [],
-    "benchmarks": [
-      {
-        "experiment": "BCS gap ratio 2Delta/kT_c (conventional)",
-        "bib_key": "CODATA2022",
-        "citation_key": "doi:10.1103/physrev.128.591",
-        "year": 1962,
-        "method_apparatus": "Townsend & Sutton, Phys. Rev. 128, 591 (1962)",
-        "measured_value": "353/100",
-        "error_budget": {
-          "stat_1sigma": "combined_only (1/50)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
-        },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
-        "falsifies_rivals": [],
-        "indirect_downstream": false,
-        "in_physproof_omnibus": true
-      }
-    ],
+    "benchmarks": [],
     "regime_and_breakdown": {
       "validity_envelope": "Isotropic weak-coupling s-wave phonon-mediated BCS.",
       "where_idealization_breaks": [
@@ -138,7 +120,7 @@
       "observable_inequality": "|2 * Delta_0 / (k_B * T_c) - 3.53| <= 0.05",
       "apparatus_class": "Cryogenic SIN/SIS Giaever quasiparticle",
       "refuting_outcome": "Reproducible measurement outside [3.40, 3.65]",
-      "executable_check_ref": "PhysProof.bcs_gap_ratio_prediction_error"
+      "executable_check_ref": "PhysProof.sc_w12_bcs_gap_inversion_and_tc_ratio_matches_derived"
     }
   },
   "ai_rlvr": {
@@ -152,17 +134,6 @@
     "anti_goodhart_lesson": "Certifying a closed-form transcendental formula.",
     "difficulty_tier": "grad_research"
   },
-  "explorer_hooks": {
-    "wasm_proof_keys": [],
-    "lab_cockpit": null,
-    "soc_block": null,
-    "os_rom": null,
-    "featured_decls": [
-      {
-        "decl": "bcsGapRatio",
-        "role": "primary"
-      }
-    ]
-  },
+  "explorer_hooks": null,
   "open_next_step": "Formalize the weak-coupling BCS integral gap."
 }

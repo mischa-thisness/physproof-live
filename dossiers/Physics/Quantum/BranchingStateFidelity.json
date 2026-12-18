@@ -66,15 +66,15 @@
       },
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.QDBranchingBBridge",
-        "validation_theorem": "PhysProof.Validation.QDBranchingBBridge.qd_br_w4_schmidt_coefficient_squares_and_golden_cosine_matches_derived",
-        "theory_decl": "PhysProof.BranchingStateFidelity.coefficient_squares",
+        "validation_theorem": "PhysProof.Validation.QDBranchingBBridge.qd_br_w15_schmidt_difference_product_and_orthogonality_matches_derived",
+        "theory_decl": "PhysProof.BranchingStateFidelity.coefficients",
         "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
         "citation_key": "doi:10.1016/j.scib.2019.03.032"
       },
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.QDBranchingBBridge",
-        "validation_theorem": "PhysProof.Validation.QDBranchingBBridge.qd_br_w15_schmidt_difference_product_and_orthogonality_matches_derived",
-        "theory_decl": "PhysProof.BranchingStateFidelity.coefficients",
+        "validation_theorem": "PhysProof.Validation.QDBranchingBBridge.qd_br_w4_schmidt_coefficient_squares_and_golden_cosine_matches_derived",
+        "theory_decl": "PhysProof.BranchingStateFidelity.coefficient_squares",
         "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
         "citation_key": "doi:10.1016/j.scib.2019.03.032"
       }

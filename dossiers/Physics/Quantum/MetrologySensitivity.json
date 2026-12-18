@@ -57,29 +57,15 @@
     "observable": "Quadrature per-photon Fisher phase.",
     "e3_kernel_witnesses": [
       {
-        "validation_module": "PhysProof.Validation.MetrologySensitivityBridge",
-        "validation_theorem": "PhysProof.MetrologySensitivityBridge.met_sens_s995_k_trial_local_sql_gain_and_two_trial_control_matches_derived",
-        "theory_decl": "PhysProof.MetrologySensitivity.variance_count",
-        "measurement_decl": "PhysProof.nagata_four_photon_visibility",
-        "citation_key": "doi:10.1126/science.1138007"
-      },
-      {
-        "validation_module": "PhysProof.Validation.MetrologySensitivityBridge",
-        "validation_theorem": "PhysProof.MetrologySensitivityBridge.metrology_quadrature_info_matches_derived",
+        "validation_module": "PhysProof.Validation.MetrologyOptimalPhaseBridge",
+        "validation_theorem": "PhysProof.MetrologyOptimalPhaseBridge.metrology_optimal_stored_interval_matches_derived",
         "theory_decl": "PhysProof.MetrologySensitivity.informationPerPhoton",
-        "measurement_decl": "PhysProof.nagata_four_photon_visibility",
+        "measurement_decl": "PhysProof.nagata_phase_sensitivity_multiple",
         "citation_key": "doi:10.1126/science.1138007"
       },
       {
         "validation_module": "PhysProof.Validation.MetrologyOptimalPhaseBridge",
-        "validation_theorem": "PhysProof.MetrologyOptimalPhaseBridge.optimized_gain_bounds",
-        "theory_decl": "PhysProof.MetrologySensitivity.informationPerPhoton",
-        "measurement_decl": "PhysProof.nagata_four_photon_visibility",
-        "citation_key": "doi:10.1126/science.1138007"
-      },
-      {
-        "validation_module": "PhysProof.Validation.MetrologyDetectionBridge",
-        "validation_theorem": "PhysProof.MetrologyDetectionBridge.met_det_s987_herald_quadrature_and_coincidence_weight_matches_derived",
+        "validation_theorem": "PhysProof.MetrologyOptimalPhaseBridge.metrology_optimal_stored_interval_matches_derived",
         "theory_decl": "PhysProof.MetrologySensitivity.informationPerPhoton",
         "measurement_decl": "PhysProof.nagata_four_photon_visibility",
         "citation_key": "doi:10.1126/science.1138007"
@@ -93,7 +79,21 @@
       },
       {
         "validation_module": "PhysProof.Validation.MetrologyOptimalPhaseBridge",
-        "validation_theorem": "PhysProof.MetrologyOptimalPhaseBridge.metrology_optimal_gain_matches_derived",
+        "validation_theorem": "PhysProof.MetrologyOptimalPhaseBridge.optimized_gain_in_stored_interval",
+        "theory_decl": "PhysProof.MetrologySensitivity.informationPerPhoton",
+        "measurement_decl": "PhysProof.nagata_four_photon_visibility",
+        "citation_key": "doi:10.1126/science.1138007"
+      },
+      {
+        "validation_module": "PhysProof.Validation.MetrologyOptimalPhaseBridge",
+        "validation_theorem": "PhysProof.MetrologyOptimalPhaseBridge.optimized_gain_in_stored_interval",
+        "theory_decl": "PhysProof.MetrologySensitivity.informationPerPhoton",
+        "measurement_decl": "PhysProof.nagata_phase_sensitivity_multiple",
+        "citation_key": "doi:10.1126/science.1138007"
+      },
+      {
+        "validation_module": "PhysProof.Validation.MetrologyOptimalPhaseBridge",
+        "validation_theorem": "PhysProof.MetrologyOptimalPhaseBridge.met_opt_s1007_two_photon_maximum_information_and_unit_efficiency_gap_matches_derived",
         "theory_decl": "PhysProof.MetrologySensitivity.informationPerPhoton",
         "measurement_decl": "PhysProof.nagata_four_photon_visibility",
         "citation_key": "doi:10.1126/science.1138007"
@@ -170,7 +170,7 @@
       "observable_inequality": "informationPerPhoton(N, eta, V, phi)",
       "apparatus_class": "N-photon coincidence Mach-Zehnder",
       "refuting_outcome": "Independent binary N-photon fringe",
-      "executable_check_ref": "PhysProof.MetrologySensitivityBridge.met_sens_s995_k_trial_local_sql_gain_and_two_trial_control_matches_derived"
+      "executable_check_ref": "PhysProof.MetrologyOptimalPhaseBridge.metrology_optimal_stored_interval_matches_derived"
     }
   },
   "ai_rlvr": {

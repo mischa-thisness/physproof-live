@@ -21,7 +21,11 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
-      "PhysProof.Validation.RawData.negControl_certainty_gt_one_violates_supermartingale"
+      "PhysProof.Validation.RawData.negControl_certainty_gt_one_violates_supermartingale",
+      "PhysProof.Validation.RawData.negControl_duplicate_outcomes_rejected",
+      "PhysProof.Validation.RawData.negControl_fixed_null_high_factor_rejected",
+      "PhysProof.Validation.RawData.negControl_inflated_block_factor_rejected",
+      "PhysProof.Validation.RawData.negControl_zero_null_kernel_outcome_rejected"
     ],
     "audit_notes": "Pure-kernel schema and discrete dyadic martingale module."
   },

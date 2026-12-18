@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Foundations.InformationTheory.ProbBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "fd7c0dc3e38118ce4864c85909263eea470057a087a62435ee570540a78be3dc",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs the canonical equivalence `FinDist α ≃ ProbDistribution α` between PhysProof's classical `InformationTheory.FinDist` and quantum-information `ProbDistribution`.",
+    "formal_envelope": "Applies to arbitrary finite types `α` (`[Fintype α]`), preserving uniform distributions (`toProbDistribution_uniform`) and strict.",
+    "proof_engine": "Packages subtype bounds `0 ≤ d.prob i ≤ 1` into `Prob` coordinates."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Clean-room CC0-1.0 representation-equivalence bridge (5 assert_pure_kernel declarations, 0 axioms, 0 sorrys) unifying Foundations.InformationTheory."
+  },
+  "literature": {
+    "bib_keys": [
+      "Shannon1948",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Shannon1948",
+        "ref": "Bell Syst. Tech. J. 27, 379-423",
+        "role": "Discrete Shannon entropy H(p) = -sum_i p_i ln p_i"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Cross-cone representation isomorphism FinDist ≃ ProbDis",
+        "role": "Definitional alignment of InformationTheory.H and QuantumInfo.Hₛ"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Bridges finite-alphabet `[Fintype α]` probability mass functions (`FinDist` and `ProbDistribution`) in natural-log nats; general.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Connects two `Fintype`-indexed probability simplex.",
+      "physlib_physlean": "PhysLean has no discrete Shannon/quantum.",
+      "coq_rocq": "Analogous to Infotheo simplex coercion.",
+      "isabelle_afp": "Comparable to finite PMF type.",
+      "other_lean": "Eliminates representation duplication between PhysProof's."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Holds across all models satisfying the explicit Lean 4 hypotheses.",
+      "where_idealization_breaks": [
+        "Fails outside the formalized domain and regularity assumptions."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Whether a finite probability law is stored as a non-negative real vector summing to 1 (`FinDist`).",
+    "paper_vs_kernel_trap": "`FinDist` stores only `0 ≤ p_i` and `∑ p_i = 1`, whereas `Prob` requires `p_i ≤ 1`.",
+    "key_equation_ascii": "FinDist alpha ≃ ProbDistribution alpha  and  H(d) = H_s(d.toProbDistribution)",
+    "glossary_anchors": [
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Non-degeneracy of fair-coin randomness vs deterministic",
+      "formal_binder": "ProbDistribution.coin (1/2) vs ProbDistribution.constan",
+      "what_breaks_if_dropped": "Collapsing a fair coin p = 1/2 to a deterministic outcome p =.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.38,
+    "information_weight": 0.32,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "FinDist.toProbDistribution",
+    "informal_claim": "Constructs the canonical equivalence `FinDist α ≃ ProbDistribution α` between PhysProof's classical `InformationTheory.FinDist`.",
+    "key_tactic_idioms": [
+      "norm_num",
+      "simp",
+      "ext",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "State every physical domain hypothesis explicitly; never weaken conclusions or smuggle axioms.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend ProbBridge bridges toward downstream empirical and TauCeti modules."
+}

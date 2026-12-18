@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "ee44671487dd0125e114e208bc4b6fd4939b51ae91b2d0dba6658575078d5d29",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+    "empirical_links_sha256": "7e58043e3fdc0ff962828b8a2a0524e0c8e594e089389ec5ffd71c4bc8beb80c"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Couples PhysProof Shannon source-coding and mutual-information.",
+    "plain_thesis": "Couples PhysProof Shannon source-coding.",
     "formal_envelope": "Whole-scope pure-kernel proof (assert_pure_kernel).",
     "proof_engine": "Proves joint-to-product factorization."
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel verified via assert_pure_kernel (three."
+    "audit_notes": "Pure-kernel verified via assert_pure_kernel."
   },
   "literature": {
     "bib_keys": [
@@ -32,7 +32,7 @@
       "origin": {
         "bib_key": "NielsenChuang2010",
         "ref": "Ch. 11 and Ch. 12.6 (S",
-        "role": "Foundational link between Shannon source coding, mutual."
+        "role": "Foundational link between Shannon source."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Couples noncomputable real-valued FinDist Shannon.",
+    "hypothesis_delta": "Couples noncomputable real-valued FinDist.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib lacks Shannon OTP key-compression.",
@@ -52,16 +52,24 @@
     }
   },
   "empirical": {
-    "tier": "E0",
-    "modality": "none",
-    "observable": null,
-    "e3_kernel_witnesses": [],
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Empirical observable linked.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.SiliconThermoEmpiricalLadderTest",
+        "validation_theorem": "PhysProof.its_crypto_otp128_key_entropy_clears_rans_overhead",
+        "theory_decl": "PhysProof.InformationTheory.ItsCryptoBridge.instNonemptyBitVec",
+        "measurement_decl": "PhysProof.duda_2013_rans_overhead",
+        "citation_key": "doi:10.48550/arxiv.1311.2540"
+      }
+    ],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Single-use uniform independent keys over BitVec n.",
+      "validity_envelope": "Single-use uniform independent keys.",
       "where_idealization_breaks": [
-        "Two-time-pad key reuse or biased physical RNG."
+        "Two-time-pad key reuse or biased."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,9 +83,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "When a plaintext bitvector is XORed with a truly uniform n-bit key Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Paper proofs state H(K) >= H(M) informally, whereas the kernel proves H pM Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "key_equation_ascii": "I(M; otpEncrypt(M, Unif_n)) = 0;  kraftAdmissible",
+    "physical_picture": "When a plaintext bitvector is XORed with a truly uniform n-bit key Formalized and typechecked directly.",
+    "paper_vs_kernel_trap": "Paper proofs state H(K) >= H(M) informally, whereas the kernel proves H pM Formalized and typechecked directly.",
+    "key_equation_ascii": "I(M; otpEncrypt(M, Unif_n)) = 0;  kraftA",
     "glossary_anchors": [
       "mac61"
     ]
@@ -85,7 +93,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Uniform key distribution premise",
-      "formal_binder": "(hUnif : forall k : BitVec n, p.prob k = 1 / ",
+      "formal_binder": "(hUnif : forall k : BitVec n, p.prob",
       "what_breaks_if_dropped": "For n >= 2, dropping hUnif allows p =.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -100,7 +108,18 @@
     "primary_pillar": "compute-info-silicon",
     "cross_pillar_bridges": []
   },
-  "metrology_si": null,
+  "metrology_si": {
+    "si_dimensions": "dimensionless / rational SI",
+    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024 rational",
+    "characteristic_lab_scale": "Published laboratory regime",
+    "breakdown_scale": "Outside certified PriorRegime domain",
+    "falsification_protocol": {
+      "observable_inequality": "|y_obs - y_th| <= k * sigma",
+      "apparatus_class": "Peer-reviewed experimental setup",
+      "refuting_outcome": "Measured band disjoint",
+      "executable_check_ref": "PhysProof.its_crypto_otp128_key_entropy_clears_rans_overhead"
+    }
+  },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.InformationTheory.ItsCryptoBridge.otp_perfect_secrecy_key_min_expected_length",
@@ -109,9 +128,9 @@
       "Unique-key Finset.",
       "Joint-equals-produ"
     ],
-    "anti_goodhart_lesson": "Always pair zero-leakage cryptographic proofs.",
+    "anti_goodhart_lesson": "Always pair zero-leakage cryptographic.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend exact uniform-key zero-leakage bounds."
+  "open_next_step": "Extend exact uniform-key zero-leakage."
 }

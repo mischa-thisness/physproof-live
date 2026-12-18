@@ -58,37 +58,37 @@
     "observable": "Two-port interference fringe visibility V =.",
     "e3_kernel_witnesses": [
       {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmVisibilityBridge",
-        "validation_theorem": "PhysProof.AharonovBohmVisibilityBridge.ab_vis_s1008_seven_thirds_and_eight_thirds_fluxon_tilted_visibility_matches_derived",
-        "theory_decl": "PhysProof.AharonovBohmVisibility.records_overlap",
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmPhaseChannelBridge",
+        "validation_theorem": "PhysProof.AharonovBohmPhaseChannelBridge.ab_chan_w3_reduced_path_coherence_and_fringe_complement_matches_derived",
+        "theory_decl": "PhysProof.AharonovBohmVisibility.born",
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmPhaseChannelBridge",
+        "validation_theorem": "PhysProof.AharonovBohmPhaseChannelBridge.ab_chan_s1004_port_variance_and_contrast_pythagorean_complement_matches_derived",
+        "theory_decl": "PhysProof.AharonovBohmVisibility.contrast",
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmPhaseChannelBridge",
+        "validation_theorem": "PhysProof.AharonovBohmPhaseChannelBridge.ab_chan_s992_phase_channel_extrema_and_visibility_ratio_matches_derived",
+        "theory_decl": "PhysProof.AharonovBohmVisibility.contrast",
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmPhaseChannelBridge",
+        "validation_theorem": "PhysProof.AharonovBohmPhaseChannelBridge.ab_chan_s1000_joint_total_variation_and_marginal_invariance_matches_derived",
+        "theory_decl": "PhysProof.AharonovBohmVisibility.contrast",
         "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
         "citation_key": "doi:10.1103/physrevlett.56.792"
       },
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmVisibilityBridge",
-        "validation_theorem": "PhysProof.AharonovBohmVisibilityBridge.ab_vis_w3_complex_record_phase_shift_and_fluxon_orientation_matches_derived",
-        "theory_decl": "PhysProof.AharonovBohmVisibility.complex_overlap_control",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmVisibilityBridge",
-        "validation_theorem": "PhysProof.AharonovBohmVisibilityBridge.ab_vis_s1004_four_thirds_and_five_thirds_fluxon_tilted_visibility_matches_derived",
-        "theory_decl": "PhysProof.AharonovBohmVisibility.records_overlap",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmVisibilityBridge",
-        "validation_theorem": "PhysProof.AharonovBohmVisibilityBridge.ab_vis_w3_intermediate_record_extrema_and_port_conservation_matches_derived",
-        "theory_decl": "PhysProof.AharonovBohmVisibility.records_overlap",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmVisibilityBridge",
-        "validation_theorem": "PhysProof.AharonovBohmVisibilityBridge.ab_vis_s1000_four_point_partial_visibility_cycle_and_tilted_quadrature_matches_derived",
-        "theory_decl": "PhysProof.AharonovBohmVisibility.records_overlap",
+        "validation_theorem": "PhysProof.AharonovBohmVisibilityBridge.ab_vis_s992_half_fluxon_biased_extremum_and_splitter_norm_matches_derived",
+        "theory_decl": "PhysProof.AharonovBohmVisibility.referenceRecord_norm",
         "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
         "citation_key": "doi:10.1103/physrevlett.56.792"
       },
@@ -171,7 +171,7 @@
       "observable_inequality": "|V_meas - |<a|b>_prep|| > 3 * sigma_stat",
       "apparatus_class": "Balanced two-port interferometer",
       "refuting_outcome": "Fringe contrast exceeding prepared environment",
-      "executable_check_ref": "PhysProof.AharonovBohmVisibilityBridge.ab_vis_s1008_seven_thirds_and_eight_thirds_fluxon_tilted_visibility_matches_derived"
+      "executable_check_ref": "PhysProof.AharonovBohmPhaseChannelBridge.ab_chan_w3_reduced_path_coherence_and_fringe_complement_matches_derived"
     }
   },
   "ai_rlvr": {

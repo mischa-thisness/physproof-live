@@ -59,13 +59,6 @@
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumGravity.SpinNetworkTest",
-        "validation_theorem": "PhysProof.spin_net_s992_three_puncture_meissner_area_and_casimir_differences_matches_derived",
-        "theory_decl": "PhysProof.SU2Irreps.SpinLabel",
-        "measurement_decl": "PhysProof.lqg_barbero_immirzi_parameter",
-        "citation_key": "doi:10.1088/0264-9381/21/22/015"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumGravity.SpinNetworkTest",
         "validation_theorem": "PhysProof.spin_net_s1008_casimir_second_difference_and_twelve_puncture_area_matches_derived",
         "theory_decl": "PhysProof.SU2Irreps.SpinLabel",
         "measurement_decl": "PhysProof.lqg_barbero_immirzi_parameter",
@@ -80,14 +73,21 @@
       },
       {
         "validation_module": "PhysProof.Validation.QuantumGravity.SpinNetworkTest",
-        "validation_theorem": "PhysProof.spin_net_s1000_casimir_spin_dim_identity_and_six_puncture_area_matches_derived",
+        "validation_theorem": "PhysProof.spin_s1012_third_diff_matches_derived",
         "theory_decl": "PhysProof.SU2Irreps.SpinLabel",
         "measurement_decl": "PhysProof.lqg_barbero_immirzi_parameter",
         "citation_key": "doi:10.1088/0264-9381/21/22/015"
       },
       {
         "validation_module": "PhysProof.Validation.QuantumGravity.SpinNetworkTest",
-        "validation_theorem": "PhysProof.spin_net_s1004_casimir_step_difference_and_eight_puncture_area_matches_derived",
+        "validation_theorem": "PhysProof.spin_net_s992_three_puncture_meissner_area_and_casimir_differences_matches_derived",
+        "theory_decl": "PhysProof.SU2Irreps.SpinLabel",
+        "measurement_decl": "PhysProof.lqg_barbero_immirzi_parameter",
+        "citation_key": "doi:10.1088/0264-9381/21/22/015"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumGravity.SpinNetworkTest",
+        "validation_theorem": "PhysProof.spin_net_s1000_casimir_spin_dim_identity_and_six_puncture_area_matches_derived",
         "theory_decl": "PhysProof.SU2Irreps.SpinLabel",
         "measurement_decl": "PhysProof.lqg_barbero_immirzi_parameter",
         "citation_key": "doi:10.1088/0264-9381/21/22/015"
@@ -171,7 +171,7 @@
       "observable_inequality": "N_sublevels(j = n/2) = n + 1 and |gamma_BH",
       "apparatus_class": "Stern-Gerlach / Zeeman multiplet spectroscopy",
       "refuting_outcome": "Detection of an isolated SU(2) spin multiplet",
-      "executable_check_ref": "PhysProof.spin_net_s992_three_puncture_meissner_area_and_casimir_differences_matches_derived"
+      "executable_check_ref": "PhysProof.spin_net_s1008_casimir_second_difference_and_twelve_puncture_area_matches_derived"
     }
   },
   "ai_rlvr": {

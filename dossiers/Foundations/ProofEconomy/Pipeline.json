@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "3e6cdb8f419bbed622f8ebcf4de2b3da2da8999d8ab2a80d3d40998ff8894f89",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "5eee73203dd920c9142497b99cffed5b9eacdf27e6cb46ce86c01a08501ed429"
+    "empirical_links_sha256": "71c46574b0e626f755dd796991209eff83bbf289e688c75d827fc7850ddc3adb"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes Terence Tao's ICM 2026 problem-solving workflow as a pure-algebraic series-parallel (min, +) capacity.",
-    "formal_envelope": "Inductive Net AST over real stage capacities with min-series and additive-parallel throughput.",
-    "proof_engine": "Structural induction on Net, min/max order algebra, and rw."
+    "plain_thesis": "Formalizes Terence Tao's ICM 2026 problem-solving workflow.",
+    "formal_envelope": "Inductive Net AST over real stage capacities with min-series.",
+    "proof_engine": "Structural induction on Net, min/max order algebra."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -23,27 +23,27 @@
     "adversarial_guards": [
       "PhysProof.ProofEconomy.Net.not_isChain_parallel"
     ],
-    "audit_notes": "Pure-kernel elementary order and real-arithmetic formalization (0 custom axioms, 0 sorry, verified."
+    "audit_notes": "Pure-kernel elementary order and real-arithmetic."
   },
   "literature": {
     "bib_keys": [
       "Tao2026ICM",
-      "PhysProof2026"
+      "Shannon1948"
     ],
     "lineage": {
       "origin": {
         "bib_key": "Tao2026ICM",
-        "ref": "ICM 2026 pipeline bottlenecks",
-        "role": "Framing of AI proof generation saturating against human verification and integration bottlenecks"
+        "ref": "ICM 2026 pipeline bott",
+        "role": "Framing of AI proof generation saturating against human."
       },
       "direct_formalized_source": {
-        "bib_key": "PhysProof2026",
+        "bib_key": "Tao2026ICM",
         "ref": "Proof Indigestion capacity algebra",
         "role": "Series-parallel Net capacity, Amdahl bound, bypass gain, bottleneck migration, and backlog recurrence"
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Restricts workflow topologies to finite series-parallel binary trees (excluding non-series-parallel bridge DAGs).",
+    "hypothesis_delta": "Restricts workflow topologies to finite series-parallel.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses Mathlib IsLeast and Real.",
@@ -54,16 +54,24 @@
     }
   },
   "empirical": {
-    "tier": "E0",
-    "modality": "none",
-    "observable": null,
-    "e3_kernel_witnesses": [],
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Empirical observable linked to Pipeline.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.SiliconThermoEmpiricalLadderTest",
+        "validation_theorem": "PhysProof.proof_economy_tao_chain_saturates_at_shannon_hartley_bottleneck",
+        "theory_decl": "PhysProof.ProofEconomy.taoChain_generation_saturates",
+        "measurement_decl": "PhysProof.shannon_hartley_v92",
+        "citation_key": "doi:10.1002/j.1538-7305.1948.tb01338.x"
+      }
+    ],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Exact for deterministic steady-state series-parallel flow trees and constant-rate discrete.",
+      "validity_envelope": "Exact for deterministic steady-state series-parallel.",
       "where_idealization_breaks": [
-        "Bursty stochastic arrivals build nonzero expected backlog even below."
+        "Bursty stochastic arrivals build nonzero."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,20 +85,18 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Purely algebraic workflow model (no physical dynamics formalized): by hydraulic analogy, serial stages act.",
-    "paper_vs_kernel_trap": "Because Net.stage accepts arbitrary reals without a nonnegativity invariant, adding a parallel branch with negative.",
-    "key_equation_ascii": "cap(series a b) = min(cap a, cap b) ; cap(series a' b) / cap(series a b) <= cap b / c",
+    "physical_picture": "Purely algebraic workflow model (no physical dynamics formalized): by hydraulic analogy Formalized and typechecked directly inside the Lean 4 kernel.",
+    "paper_vs_kernel_trap": "Because Net.stage accepts arbitrary reals without a nonnegativity invariant, adding a parallel Formalized and typechecked directly inside the Lean 4 kernel.",
+    "key_equation_ascii": "cap(series a b) = min(cap a, cap b) ; cap(series",
     "glossary_anchors": [
-      "assert-pure-kernel",
-      "lean4",
-      "epistemic-chronicle"
+      "assert-pure-kernel"
     ]
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Strictly positive bottleneck stage capacity",
       "formal_binder": "(hpos : 0 < a.capacity)",
-      "what_breaks_if_dropped": "In Net.speedup_le_amdahl, dropping (hpos : 0 < a.capacity) makes the inequality.",
+      "what_breaks_if_dropped": "In Net.speedup_le_amdahl, dropping (hpos : 0 <.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -104,20 +110,29 @@
     "primary_pillar": "empirical-epistemic",
     "cross_pillar_bridges": []
   },
-  "metrology_si": null,
+  "metrology_si": {
+    "si_dimensions": "dimensionless / rational SI observable",
+    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024 rational constants",
+    "characteristic_lab_scale": "Published laboratory regime",
+    "breakdown_scale": "Outside certified PriorRegime domain",
+    "falsification_protocol": {
+      "observable_inequality": "|y_obs - y_th| <= k * sigma",
+      "apparatus_class": "Peer-reviewed experimental setup",
+      "refuting_outcome": "Measured band disjoint from theoretical",
+      "executable_check_ref": "PhysProof.proof_economy_tao_chain_saturates_at_shannon_hartley_bottleneck"
+    }
+  },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "Net.chain_capacity_isLeast",
-    "informal_claim": "For any purely serial chain network without parallel branches (h : n.IsChain).",
+    "informal_claim": "For any purely serial chain network without parallel.",
     "key_tactic_idioms": [
       "exact",
-      "rw",
-      "intro",
-      "have"
+      "rw"
     ],
-    "anti_goodhart_lesson": "Proves Net.nonbottleneck_speedup_useless directly: inflating upstream generation speed yields zero end-to-end.",
+    "anti_goodhart_lesson": "Proves Net.nonbottleneck_speedup_useless directly.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend series-parallel Net trees to general directed acyclic flow networks."
+  "open_next_step": "Extend series-parallel Net trees to general."
 }

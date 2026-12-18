@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Classical.Symplectic.SymmetricPolarBridge",
   "fingerprints": {
-    "decl_sig_sha256": "a5c3a21bb4fdddc571754287f0c732eb5dd8ab713785d53a6c5bcb358ad197ed",
+    "decl_sig_sha256": "3336b1137ce77af07c83f22b6100638f35212650e78686870729a2c68dcfe604",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },

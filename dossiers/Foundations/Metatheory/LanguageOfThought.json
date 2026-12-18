@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Metatheory.LanguageOfThought",
   "fingerprints": {
-    "decl_sig_sha256": "9a0abcebefd830e15c388c960b3da6e9b20585f349e6a5dce271f79875bffdd2",
+    "decl_sig_sha256": "77cee84844f4c7928e140ee52b40fc3069cc4cb991cd6a42078394db44209ce7",
     "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
     "empirical_links_sha256": "3248c26b63cc2892cd2d85428e5f92dc172ef53f73e49e957e75aff051fdc34c"
   },
@@ -103,7 +103,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "closureIsExecutionNotExpression_verdict",
+    "headline_decl": "LotClaim",
     "informal_claim": "Evaluating the hardcoded classifyLotClaim lookup table.",
     "key_tactic_idioms": [
       "decide",

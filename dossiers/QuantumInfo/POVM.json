@@ -58,18 +58,25 @@
     "observable": "Born-rule detector probabilities p(i) =.",
     "e3_kernel_witnesses": [
       {
-        "validation_module": "PhysProof.Validation.QuantumInfo.QDRepeatedWitnessBridge",
-        "validation_theorem": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w7_heterogeneous_and_boundary_forty_trial_matches_derived",
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
+        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_s992_recordZ_parity_erasure_and_marginal_conservation_matches_derived",
         "theory_decl": "POVM.measure",
-        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
-        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
       },
       {
-        "validation_module": "PhysProof.Validation.QuantumInfo.QDAttemptedTrialsBridge",
-        "validation_theorem": "PhysProof.Validation.QDAttemptedTrialsBridge.qd_att_w18_center_fair_acceptance_and_raw_outcome_conservation_matches_derived",
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
+        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_s1012_recZ_cub_matches_derived",
         "theory_decl": "POVM.measure",
-        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
-        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
+        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_s996_five_copy_youden_index_enclosure_and_recordZ_collision_matches_derived",
+        "theory_decl": "POVM.measure",
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
       },
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
@@ -79,22 +86,15 @@
         "citation_key": "doi:10.1103/physrevlett.56.792"
       },
       {
-        "validation_module": "PhysProof.Validation.QuantumInfo.QDAttemptedTrialsBridge",
-        "validation_theorem": "PhysProof.Validation.QDAttemptedTrialsBridge.qd_att_w18_fair_count_partition_of_unity_and_ideal_gap_matches_derived",
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
+        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_s1008_recordZ_determinant_and_uniform_distance_matches_derived",
         "theory_decl": "POVM.measure",
-        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
-        "citation_key": "doi:10.1016/j.scib.2019.03.032"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.QDRepeatedWitnessBridge",
-        "validation_theorem": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w18_high_power_one_and_two_trial_dominance_matches_derived",
-        "theory_decl": "POVM.measure",
-        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
-        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
       },
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
-        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_s992_recordZ_parity_erasure_and_marginal_conservation_matches_derived",
+        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_s1000_recordZ_asymmetry_and_five_copy_specificity_matches_derived",
         "theory_decl": "POVM.measure",
         "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
         "citation_key": "doi:10.1103/physrevlett.56.792"
@@ -171,7 +171,7 @@
       "observable_inequality": "sum_i p_meas(i) = 1 and |F_B_meas",
       "apparatus_class": "Calibrated multi-port polarization POVM",
       "refuting_outcome": "Statistically significant (>5 sigma) deviation",
-      "executable_check_ref": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w7_heterogeneous_and_boundary_forty_trial_matches_derived"
+      "executable_check_ref": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_s992_recordZ_parity_erasure_and_marginal_conservation_matches_derived"
     }
   },
   "ai_rlvr": {

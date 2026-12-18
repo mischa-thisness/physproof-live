@@ -5,7 +5,7 @@
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
-  "coverage_tier": "deep",
+  "coverage_tier": "standard",
   "provenance": {
     "dossier_version": "research_v3",
     "code_license": "CC0-1.0",
@@ -116,17 +116,6 @@
     "anti_goodhart_lesson": "Defining an infimum over pointer bases without proving compactness.",
     "difficulty_tier": "grad_research"
   },
-  "explorer_hooks": {
-    "wasm_proof_keys": [],
-    "lab_cockpit": null,
-    "soc_block": null,
-    "os_rom": null,
-    "featured_decls": [
-      {
-        "decl": "AdmissiblePointer",
-        "role": "primary"
-      }
-    ]
-  },
+  "explorer_hooks": null,
   "open_next_step": "Extend commonPointerLoss from three fragments to arbitrary Finset environment partitions."
 }

@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Four Standard-Model predictions whose theory side is an exact.",
-    "formal_envelope": "Checks 62 kernel declarations in ChargeAndUnitarityTest.",
+    "formal_envelope": "Checks 63 kernel declarations in ChargeAndUnitarityTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, simp)."
   },
   "epistemic_audit": {
@@ -30,7 +30,7 @@
       "PhysProof.neutrino_count_corrected_not_consistent_with_four",
       "PhysProof.neutron_charge_not_consistent_with_charge_excess"
     ],
-    "audit_notes": "Deterministic kernel_only harness audit (62 decls, grade=none)."
+    "audit_notes": "Deterministic kernel_only harness audit (63 decls, grade=none)."
   },
   "literature": {
     "bib_keys": [

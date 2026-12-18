@@ -12,36 +12,36 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Certifies pure-CIC_0 rational ln(2) bracketing (693147/10^6 < ln 2 < 693148/10^6).",
-    "formal_envelope": "Operates strictly in ZeroAxiomKit pure Init arithmetic over LandauerTrajectory records.",
-    "proof_engine": "Uses 8-term odd-harmonic ln(2) series rational bounds, reflective."
+    "plain_thesis": "Certifies pure-CIC_0 rational ln(2) bracketing (693147/10^6 < ln 2 <.",
+    "formal_envelope": "Operates strictly in ZeroAxiomKit pure Init arithmetic.",
+    "proof_engine": "Uses 8-term odd-harmonic ln(2) series rational."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Zero-axiom pure-CIC_0 E4 retrospective canonical certificate (assert_zero_axioms on all 5."
+    "audit_notes": "Zero-axiom pure-CIC_0 E4 retrospective canonical."
   },
   "literature": {
     "bib_keys": [
       "Landauer1961",
-      "Berut2012"
+      "PhysProof2026"
     ],
     "lineage": {
       "origin": {
         "bib_key": "Landauer1961",
-        "ref": "IBM J. Res. Dev. 5(3), 183-191",
+        "ref": "IBM J. Res. Dev. 5(3),",
         "role": "k_B T ln 2 irreversible bit-erasure dissipation floor"
       },
       "direct_formalized_source": {
-        "bib_key": "Berut2012",
+        "bib_key": "PhysProof2026",
         "ref": "Nature 483, 187-189 & Jun et al. PRL 113, 190601 (2014)",
         "role": "Colloidal-particle asymptotic and finite-time erasure work summary statistics"
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Verifies exact integer-scaled summary means and uncertainties (10^6 units.",
+    "hypothesis_delta": "Verifies exact integer-scaled summary means.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Independent of Mathlib4; proved entirely.",
@@ -54,14 +54,14 @@
   "empirical": {
     "tier": "E4",
     "modality": "direct_experiment",
-    "observable": "Empirical observable linked to LandauerRawTrajectoryCert.",
+    "observable": "Empirical observable linked.",
     "e3_kernel_witnesses": [],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
       "validity_envelope": "Holds across all models satisfying the explicit Lean.",
       "where_idealization_breaks": [
-        "Fails outside the formalized domain and regularity."
+        "Fails outside the formalized domain."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -76,17 +76,17 @@
   },
   "pedagogy": {
     "physical_picture": "Erasing one bit of memory in an optical-tweezer double-well dissipates at least.",
-    "paper_vs_kernel_trap": "Standard Real.log 2 pulls in classical analysis axioms; an 8-term rational series.",
-    "key_equation_ascii": "693147 / 10^6 < ln(2) < 693148 / 10^6 <= wMean1e6 / 10^6",
+    "paper_vs_kernel_trap": "Standard Real.log 2 pulls in classical analysis axioms; an 8-term rational series Formalized.",
+    "key_equation_ascii": "693147 / 10^6 < ln(2) < 693148 / 10^6 <= wMean1e6",
     "glossary_anchors": [
       "assert-pure-kernel"
     ]
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Thermodynamic Landauer floor on asymptotic mean erasure",
+      "hypothesis_label": "Thermodynamic Landauer floor on asymptotic mean",
       "formal_binder": "(h : checkLandauerTrajectory t = true)",
-      "what_breaks_if_dropped": "A sub-Landauer asymptotic mean wMean1e6 = 520000 +/- 30000.",
+      "what_breaks_if_dropped": "A sub-Landauer asymptotic mean wMean1e6 = 520000 +/.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -108,23 +108,21 @@
     "falsification_protocol": {
       "observable_inequality": "|y_obs - y_th| <= k * sigma",
       "apparatus_class": "Peer-reviewed experimental setup",
-      "refuting_outcome": "Measured band disjoint from theoretical interval",
+      "refuting_outcome": "Measured band disjoint from theoretical",
       "executable_check_ref": null
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "landauerEmpiricalTierCode",
-    "informal_claim": "Certifies pure-CIC_0 rational ln(2) bracketing (693147/10^6 < ln 2 <.",
+    "informal_claim": "Certifies pure-CIC_0 rational ln(2) bracketing.",
     "key_tactic_idioms": [
       "cases",
-      "rw",
-      "have",
-      "exact"
+      "rw"
     ],
-    "anti_goodhart_lesson": "State every physical domain hypothesis explicitly; never weaken.",
+    "anti_goodhart_lesson": "State every physical domain hypothesis explicitly.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend LandauerRawTrajectoryCert bridges toward downstream empirical and TauCeti."
+  "open_next_step": "Extend LandauerRawTrajectoryCert bridges toward."
 }

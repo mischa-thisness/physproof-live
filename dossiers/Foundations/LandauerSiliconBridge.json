@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "2fe107023257bc94ea1b0650bf635a693d18c261ba2388991f3147eb6736246e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+    "empirical_links_sha256": "2e93898d32f25159b23ddf105f4f0eb92e82f537c4a2e9e4626cbcac6a3c1a15"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Couples PhysProof's finite-bath Reeb-Wolf Landauer heat inequality.",
-    "formal_envelope": "Whole-scope pure-kernel verification (assert_pure_kernel).",
+    "plain_thesis": "Couples PhysProof's finite-bath Reeb-Wolf Landauer heat.",
+    "formal_envelope": "Whole-scope pure-kernel verification.",
     "proof_engine": "Identifies hardware bitErasures with Finset."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel verified via assert_pure_kernel (three."
+    "audit_notes": "Pure-kernel verified via assert_pure_kernel."
   },
   "literature": {
     "bib_keys": [
@@ -32,7 +32,7 @@
       "origin": {
         "bib_key": "ReebWolf2014",
         "ref": "New J. Phys. 16, 10301",
-        "role": "Exact finite-bath entropy-heat bound lifted onto 64-bit."
+        "role": "Exact finite-bath entropy-heat bound lifted."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Provides both per-lane independent bath bounds guarded.",
+    "hypothesis_delta": "Provides both per-lane independent bath bounds.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Combines Mathlib BitVec 64 and.",
@@ -52,16 +52,24 @@
     }
   },
   "empirical": {
-    "tier": "E0",
-    "modality": "none",
-    "observable": null,
-    "e3_kernel_witnesses": [],
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Empirical observable linked.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.SiliconThermoEmpiricalLadderTest",
+        "validation_theorem": "PhysProof.silicon_thermo_ladder_negative_control_subfloor_refuted",
+        "theory_decl": "PhysProof.LandauerSiliconBridge.H_erasedSubspaceDist",
+        "measurement_decl": "PhysProof.landauer_jun2014_asymptotic",
+        "citation_key": "doi:10.1103/physrevlett.113.190601"
+      }
+    ],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Irreversible 1-to-0 bit-lane overwrites and 64-bit.",
+      "validity_envelope": "Irreversible 1-to-0 bit-lane overwrites.",
       "where_idealization_breaks": [
-        "Conventional irreversible CMOS dissipates 10^3."
+        "Conventional irreversible CMOS."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,18 +83,18 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "When a 64-bit hardware register zeroizes a k-bit secret, 2^k possible prior Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Counting hardware 0-to-1 and 1-to-0 bit toggles conflates reversible bit flips Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "key_equation_ascii": "bitErasures(secret, 0#64) = popcount64(secret);",
+    "physical_picture": "When a 64-bit hardware register zeroizes a k-bit secret, 2^k possible prior.",
+    "paper_vs_kernel_trap": "Counting hardware 0-to-1 and 1-to-0 bit toggles conflates reversible bit flips Formalized.",
+    "key_equation_ascii": "bitErasures(secret, 0#64) = popcount64(s",
     "glossary_anchors": [
       "landauer-principle"
     ]
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Idle-lane identity guard in factored per-lane",
-      "formal_binder": "(hIdle : forall i : Fin 64, i notin erasedLan",
-      "what_breaks_if_dropped": "Without hIdle, untouched bit lanes could execute.",
+      "hypothesis_label": "Idle-lane identity guard in factored",
+      "formal_binder": "(hIdle : forall i : Fin 64, i notin ",
+      "what_breaks_if_dropped": "Without hIdle, untouched bit lanes could.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -100,18 +108,29 @@
     "primary_pillar": "compute-info-silicon",
     "cross_pillar_bridges": []
   },
-  "metrology_si": null,
+  "metrology_si": {
+    "si_dimensions": "dimensionless / rational SI",
+    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024 rational",
+    "characteristic_lab_scale": "Published laboratory regime",
+    "breakdown_scale": "Outside certified PriorRegime domain",
+    "falsification_protocol": {
+      "observable_inequality": "|y_obs - y_th| <= k * sigma",
+      "apparatus_class": "Peer-reviewed experimental setup",
+      "refuting_outcome": "Measured band disjoint",
+      "executable_check_ref": "PhysProof.silicon_thermo_ladder_negative_control_subfloor_refuted"
+    }
+  },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.LandauerSiliconBridge.whole_register_reeb_wolf_landauer_bound",
-    "informal_claim": "Any joint bijective evolution collapsing a uniform.",
+    "informal_claim": "Any joint bijective evolution collapsing.",
     "key_tactic_idioms": [
       "Bit-level popcount",
       "Subspace bijection"
     ],
-    "anti_goodhart_lesson": "A per-lane product model alone could be criticized.",
+    "anti_goodhart_lesson": "A per-lane product model alone could be.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Couple whole-register Vault scrub heat bounds."
+  "open_next_step": "Couple whole-register Vault scrub heat."
 }

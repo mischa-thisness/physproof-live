@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationTheory.CourtadeKumarBridge",
   "fingerprints": {
-    "decl_sig_sha256": "5b380566cab3580e60ddad380c1c9f7a8ede954bc9b95f8b218413b3f825df81",
+    "decl_sig_sha256": "43e685dd8c9108342e42ff313585689be6a1e7d7fe40e6f0210b3c7efc15c7c5",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },

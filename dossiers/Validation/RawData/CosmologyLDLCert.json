@@ -78,7 +78,7 @@
   },
   "pedagogy": {
     "physical_picture": "Compares LambdaCDM (w_0 = -1, w_a = 0) against 2D Gaussianized (w_0 Formalized.",
-    "paper_vs_kernel_trap": "Explicitly graded E3.5 in-kernel (c4EmpiricalTierCode = 5, c4ZeroBundledRawData = true) rather Formalized and typechecked directly.",
+    "paper_vs_kernel_trap": "Explicitly graded E3.5 in-kernel (c4EmpiricalTierCode = 5, c4ZeroBundledRawData = true) rather Formalized Formalized and typechecked.",
     "key_equation_ascii": "C^-1 = L * D * L^T (d_1 > 0, d_2 > 0) /\\ chi^2(w_",
     "glossary_anchors": [
       "cosmology-distance-bridge"

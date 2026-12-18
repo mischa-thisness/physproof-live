@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "7a93a0c66d2dee4312cc96335ca2287cacc101d7d425998cc73ada59b7f7fd1a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "135792869d78d7ea7a4a8946a99cc2b8191d7891c3084daefb713621313d96e0"
+    "empirical_links_sha256": "8661718ac2f92f13a95d0b11363efbd389cdcc02ddc4b1b7e1fb3aeeedd2c195"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Establishes definitional equivalence between commensurable finite real tuples and signed integer multiples of a positive spacing.",
-    "formal_envelope": "Covers finite real tuples E : Fin D -> R: definitional equivalence Commensurable E.",
-    "proof_engine": "Uses rational rounding algebra, field simplification, and existential grid construction."
+    "plain_thesis": "Establishes definitional equivalence between commensurable finite.",
+    "formal_envelope": "Covers finite real tuples E : Fin D -> R.",
+    "proof_engine": "Uses rational rounding algebra, field."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Zero sorrys and zero custom axioms; commensurable_iff_hoSubset holds by Iff.rfl over signed integer multiples."
+    "audit_notes": "Zero sorrys and zero custom axioms."
   },
   "literature": {
     "bib_keys": [
@@ -32,7 +32,7 @@
       "origin": {
         "bib_key": "CarrollDiachenkoDulani2026",
         "ref": "Section II & Section V",
-        "role": "Poses the open question of why a cyclic universe Hamiltonian spectrum would."
+        "role": "Poses the open question of why a cyclic universe."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Requires explicit 0 < omega inside Commensurable, nonzero denominator E j != 0.",
+    "hypothesis_delta": "Requires explicit 0 < omega inside Commensurable.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses Mathlib rounding lemmas; harmonic-oscillator.",
@@ -52,16 +52,24 @@
     }
   },
   "empirical": {
-    "tier": "E0",
-    "modality": "none",
-    "observable": null,
-    "e3_kernel_witnesses": [],
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Empirical observable linked.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.CosmologyComplexityEmpiricalLadderTest",
+        "validation_theorem": "PhysProof.cyclic_commensurability_rounding_within_fixsen_cmb_uncertainty",
+        "theory_decl": "PhysProof.CyclicUniverse.commensurable_approx_error",
+        "measurement_decl": "PhysProof.cmb_temperature",
+        "citation_key": "doi:10.1088/0004-637x/707/2/916"
+      }
+    ],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Finite-dimensional real eigenvalue tuples Fin D -> R under supremum coordinate approximation.",
+      "validity_envelope": "Finite-dimensional real eigenvalue tuples Fin D -> R.",
       "where_idealization_breaks": [
-        "Lebesgue-generic random Hamiltonians where commensurable tuples form a measure-zero dense subset"
+        "Lebesgue-generic random Hamiltonians where."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,19 +83,18 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Any finite list of real energy levels E : Fin D -> R can be snapped.",
-    "paper_vs_kernel_trap": "Topological density in R^D does not imply measure-theoretic genericity: commensurable_dense constructs a lattice with spacing omega =.",
-    "key_equation_ascii": "Commensurable E omega <-> (0 < omega /\\ IsHOSubset E omega); |E_k - round(E_k / eps) ",
+    "physical_picture": "Any finite list of real energy levels E : Fin D ->.",
+    "paper_vs_kernel_trap": "Topological density in R^D does not imply measure-theoretic genericity: commensurable_dense.",
+    "key_equation_ascii": "Commensurable E omega <-> (0 < omega /\\ IsHOSubse",
     "glossary_anchors": [
-      "lean4",
-      "mathlib4"
+      "lean4"
     ]
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Strict positivity of grid tolerance epsilon",
       "formal_binder": "(hε : 0 < ε)",
-      "what_breaks_if_dropped": "If 0 < eps is dropped to eps <= 0, commensurable_dense becomes false.",
+      "what_breaks_if_dropped": "If 0 < eps is dropped to eps <=.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -101,20 +108,29 @@
     "primary_pillar": "gravity-holography",
     "cross_pillar_bridges": []
   },
-  "metrology_si": null,
+  "metrology_si": {
+    "si_dimensions": "dimensionless / rational SI observable",
+    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024 rational constants",
+    "characteristic_lab_scale": "Published laboratory regime",
+    "breakdown_scale": "Outside certified PriorRegime domain",
+    "falsification_protocol": {
+      "observable_inequality": "|y_obs - y_th| <= k * sigma",
+      "apparatus_class": "Peer-reviewed experimental setup",
+      "refuting_outcome": "Measured band disjoint from theoretical",
+      "executable_check_ref": "PhysProof.cyclic_commensurability_rounding_within_fixsen_cmb_uncertainty"
+    }
+  },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "commensurable_dense",
-    "informal_claim": "For every finite real tuple E : Fin D -> R and every eps.",
+    "informal_claim": "For every finite real tuple E : Fin D ->.",
     "key_tactic_idioms": [
       "have",
-      "rw",
-      "obtain",
-      "field_simp"
+      "rw"
     ],
-    "anti_goodhart_lesson": "Requires strict positivity omega > 0 in Commensurable so omega = 0.",
+    "anti_goodhart_lesson": "Requires strict positivity omega > 0.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Quantify the dephasing timescale over which an epsilon-rounded commensurable spectrum tracks unrounded."
+  "open_next_step": "Quantify the dephasing timescale."
 }

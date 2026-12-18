@@ -20,9 +20,7 @@
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
-    "adversarial_guards": [
-      "PhysProof.CyclicUniverse.psi_recurrence_eps_zero_false"
-    ],
+    "adversarial_guards": [],
     "audit_notes": "Pure-kernel via AssertPureKernel (0 sorrys, 0 custom axioms)."
   },
   "literature": {

@@ -58,9 +58,9 @@
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.QuantumDarwinismTest",
-        "validation_theorem": "PhysProof.sbs_dephasingGap_mem_qdPhotonicPointerCoherenceA",
-        "theory_decl": "PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.sbs_fixed_by_dephase",
-        "measurement_decl": "PhysProof.qdPhotonicPointerCoherenceA",
+        "validation_theorem": "PhysProof.coherent_dephasingGap_bits_not_mem_qdPhotonicPointerCoherenceB",
+        "theory_decl": "PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.coherent_gap",
+        "measurement_decl": "PhysProof.qdPhotonicPointerCoherenceB",
         "citation_key": "doi:10.1016/j.scib.2019.03.032"
       }
     ],
@@ -115,7 +115,7 @@
       "observable_inequality": "0 = dephasingGap(rho_SBS) in [0, 0.009] bits",
       "apparatus_class": "Multi-photon linear-optical Quantum Darwinism",
       "refuting_outcome": "Tomographic observation of negative dephasing",
-      "executable_check_ref": "PhysProof.sbs_dephasingGap_mem_qdPhotonicPointerCoherenceA"
+      "executable_check_ref": "PhysProof.coherent_dephasingGap_bits_not_mem_qdPhotonicPointerCoherenceB"
     }
   },
   "ai_rlvr": {

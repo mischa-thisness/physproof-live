@@ -77,8 +77,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "An in-band continuum bump witnesses the mass gap, while an off-band continuum.",
-    "paper_vs_kernel_trap": "Full-Poincare vacuum uniqueness constrains only boost-and-translation fixed vectors, permitting off-band time-invariant continuum states.",
+    "physical_picture": "An in-band continuum bump witnesses the mass gap, while an off-band continuum Formalized.",
+    "paper_vs_kernel_trap": "Full-Poincare vacuum uniqueness constrains only boost-and-translation fixed vectors, permitting off-band time-invariant continuum states Formalized.",
     "key_equation_ascii": "hasMassGap(theory, Delta) /\\ vacuum_unique(theory) /\\ ~ZeroEnergyNondegenerate(theory",
     "glossary_anchors": [
       "aqft-wightman",

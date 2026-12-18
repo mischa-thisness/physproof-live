@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.CondensedMatter.HeisenbergKMSBridge",
   "fingerprints": {
-    "decl_sig_sha256": "81558e243085d238eed2e910a17c1626efb5ca79153654ad39f4336687d1a5b3",
+    "decl_sig_sha256": "61e3f46088574e7820ca0a459cef7c278d4ac4b0be0157ad5d5074f876f0f9fb",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },

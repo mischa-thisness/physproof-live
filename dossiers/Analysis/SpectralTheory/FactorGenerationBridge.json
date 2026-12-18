@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.SpectralTheory.FactorGenerationBridge",
   "fingerprints": {
-    "decl_sig_sha256": "59baadb9515c2d41d9d4ddfbc288d0985110ee418b70d565d12bf72789886a06",
+    "decl_sig_sha256": "b0842a5c1078ef914f1f6009c14ee6d89d898c54f9a94f3624a2207269906b10",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },

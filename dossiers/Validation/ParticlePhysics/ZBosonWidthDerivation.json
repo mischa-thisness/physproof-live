@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "ParticleZooTest.z_boson_width records the measured total.",
-    "formal_envelope": "Checks 61 kernel declarations in ZBosonWidthDerivation.",
+    "formal_envelope": "Checks 66 kernel declarations in ZBosonWidthDerivation.",
     "proof_engine": "Verified via Lean 4 kernel (have, norm_num)."
   },
   "epistemic_audit": {
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.ZBosonWidthDerivation.zWidth_band_does_not_select_three"
     ],
-    "audit_notes": "Deterministic kernel_only harness audit (61 decls, grade=none)."
+    "audit_notes": "Deterministic kernel_only harness audit (66 decls, grade=none)."
   },
   "literature": {
     "bib_keys": [

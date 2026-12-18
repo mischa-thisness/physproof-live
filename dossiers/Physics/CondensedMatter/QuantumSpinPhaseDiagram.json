@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.CondensedMatter.QuantumSpinPhaseDiagram",
+  "fingerprints": {
+    "decl_sig_sha256": "912cfa63c233a52e2eb60faf8099a4d073d8f5db5c2dbd2983fa59209f2771b0",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Unifies the 2D Berezinskii-Kosterlitz-Thouless critical superfluid stiffness jump (`K_c = 2/π ∈ (1/2, 1)`).",
+    "formal_envelope": "Couples 2D RG separatrix critical stiffness `ktCriticalStiffness` with thermodynamic-limit `OAI.Heisenberg` translation-invariant KMS.",
+    "proof_engine": "Combines `Real.pi` rational enclosures (`3 < π < 4`), `BKTUniversalJump.ktStiffness`."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Clean-room CC0-1.0 condensed-matter dimensional dichotomy bridge (3 assert_pure_kernel theorems, 0 custom axioms."
+  },
+  "literature": {
+    "bib_keys": [
+      "NelsonKosterlitz1977",
+      "BratteliRobinson1987",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "NelsonKosterlitz1977",
+        "ref": "Phys. Rev. Lett. 39, 1201-1205",
+        "role": "Universal 2/pi superfluid stiffness jump at the 2D BKT transition without spontaneous."
+      },
+      "direct_formalized_source": {
+        "bib_key": "BratteliRobinson1987",
+        "ref": "Operator Algebras and Quantum Statistical Mechanics 2 &",
+        "role": "Dimensional phase contrast between 2D topological stiffness and d >= 3 ordered."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Conjoins the 2D BKT RG fixed-point stiffness K_c = 2/π alongside.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib4 `Real.pi_gt_three` / `Real.pi_lt_four`.",
+      "physlib_physlean": "PhysLean contains neither 2D BKT.",
+      "coq_rocq": "No quantum spin KMS phase.",
+      "isabelle_afp": "No analogous dimensional quantum spin.",
+      "other_lean": "Bridges PhysProof's 2D topological BKT."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Holds across all models satisfying the explicit Lean 4 hypotheses.",
+      "where_idealization_breaks": [
+        "Fails outside the formalized domain and regularity assumptions."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Spatial dimensionality splits continuous-spin phase transitions: `d = 2` exhibits a universal `2/π` vortex-unbinding.",
+    "paper_vs_kernel_trap": "Infinite-volume spontaneous magnetization cannot be witnessed on a single finite lattice with `SU(2)`-symmetric Gibbs states.",
+    "key_equation_ascii": "1/2 < K_c = 2/pi < 1  (d = 2 BKT)   vs   0 < l/8 <= Re omega(S^z_0)  (d >= 3 KMS, bet",
+    "glossary_anchors": [
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Spatial dimension threshold d >= 3 and non-zero spin l ",
+      "formal_binder": "(hd : 3 ≤ d) (hℓ : 1 ≤ ℓ)",
+      "what_breaks_if_dropped": "At `ℓ = 0` or in the `highTempParamagneticMagnetization` control (`m =.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.62,
+    "computation_weight": 0.14,
+    "information_weight": 0.24,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "highTempParamagneticMagnetization",
+    "informal_claim": "Unifies the 2D Berezinskii-Kosterlitz-Thouless critical superfluid stiffness jump (`K_c = 2/π ∈.",
+    "key_tactic_idioms": [
+      "have",
+      "linarith",
+      "rw",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "State every physical domain hypothesis explicitly; never weaken conclusions.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend QuantumSpinPhaseDiagram bridges toward downstream empirical and TauCeti modules."
+}

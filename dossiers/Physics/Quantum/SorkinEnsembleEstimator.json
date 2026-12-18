@@ -21,8 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
-      "PhysProof.Quantum.SorkinEnsembleEstimator.averaging_order_counterexample",
-      "PhysProof.Quantum.SorkinEnsembleEstimator.normalization_order_counterexample"
+      "PhysProof.Quantum.SorkinEnsembleEstimator.averaging_order_counterexample"
     ],
     "audit_notes": "Pure-kernel finite-ensemble algebra."
   },
@@ -62,67 +61,14 @@
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.SorkinEnsembleBridge",
-        "validation_theorem": "PhysProof.sorkin_ensemble_null_in_recorded_intervals",
-        "theory_decl": "PhysProof.Quantum.SorkinEnsembleEstimator.Ensemble",
+        "validation_theorem": "PhysProof.sorkin_ens_w6_covariance_discrepancy_and_two_draw_exclusion_matches_derived",
+        "theory_decl": "PhysProof.Quantum.SorkinEnsembleEstimator.averaging_order_counterexample",
         "measurement_decl": "PhysProof.sorkin_kappa_kauten2017",
         "citation_key": "doi:10.1088/1367-2630/aa5d98"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.SorkinEnsembleBridge",
-        "validation_theorem": "PhysProof.sorkin_ensemble_null_in_recorded_intervals",
-        "theory_decl": "PhysProof.Quantum.SorkinEnsembleEstimator.Ensemble",
-        "measurement_decl": "PhysProof.sorkin_kappa_sinha2010",
-        "citation_key": "doi:10.1126/science.1190545"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.SorkinEnsembleBridge",
-        "validation_theorem": "PhysProof.sorkin_ens_w31_cycle_ratios_matches_derived",
-        "theory_decl": "PhysProof.Quantum.SorkinEnsembleEstimator.Ensemble.affine",
-        "measurement_decl": "PhysProof.sorkin_kappa_kauten2017",
-        "citation_key": "doi:10.1088/1367-2630/aa5d98"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.SorkinEnsembleBridge",
-        "validation_theorem": "PhysProof.sorkin_ens_w31_cycle_ratios_matches_derived",
-        "theory_decl": "PhysProof.Quantum.SorkinEnsembleEstimator.Ensemble.affine",
-        "measurement_decl": "PhysProof.sorkin_kappa_sinha2010",
-        "citation_key": "doi:10.1126/science.1190545"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.SorkinEnsembleBridge",
-        "validation_theorem": "PhysProof.sorkin_ens_w6_common_gain_invariance_and_dual_bounds_matches_derived",
-        "theory_decl": "PhysProof.Quantum.SorkinEnsembleEstimator.Ensemble.affine_ratioOfMeans",
-        "measurement_decl": "PhysProof.sorkin_kappa_kauten2017",
-        "citation_key": "doi:10.1088/1367-2630/aa5d98"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.SorkinEnsembleBridge",
-        "validation_theorem": "PhysProof.sorkin_ens_w6_common_gain_invariance_and_dual_bounds_matches_derived",
-        "theory_decl": "PhysProof.Quantum.SorkinEnsembleEstimator.Ensemble.affine_ratioOfMeans",
-        "measurement_decl": "PhysProof.sorkin_kappa_sinha2010",
-        "citation_key": "doi:10.1126/science.1190545"
       }
     ],
     "corpus_validation_links": [],
-    "benchmarks": [
-      {
-        "experiment": "Sorkin third-order interference parameter (five-path, classical regime",
-        "bib_key": "CODATA2022",
-        "citation_key": "doi:10.1088/1367-2630/aa5d98",
-        "year": 2017,
-        "method_apparatus": "Kauten, Keil, Kaufmann, Pressl, Brukner, Weihs, New J. Phys. 19, 033017 (2017)",
-        "measured_value": "0",
-        "error_budget": {
-          "stat_1sigma": "combined_only (31/1000000)",
-          "sys_1sigma": "not_separately_reported",
-          "theory_or_model_err": "Exact rational kernel bound"
-        },
-        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
-        "falsifies_rivals": [],
-        "indirect_downstream": false,
-        "in_physproof_omnibus": true
-      }
-    ],
+    "benchmarks": [],
     "regime_and_breakdown": {
       "validity_envelope": "Multi-cycle phase scans with positive mean.",
       "where_idealization_breaks": [
@@ -140,8 +86,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Dividing the cycle-averaged third-order Sorkin residual by the cycle-averaged Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
-    "paper_vs_kernel_trap": "Experimental papers often equate per-cycle averaged kappa with the ratio of ensemble Formalized and typechecked directly inside the Lean 4 kernel.",
+    "physical_picture": "Dividing the cycle-averaged third-order Sorkin residual by the cycle-averaged Formalized and typechecked directly inside the Lean 4 kernel.",
+    "paper_vs_kernel_trap": "Experimental papers often equate per-cycle averaged kappa with the ratio of ensemble Formalized and typechecked directly inside the Lean.",
     "key_equation_ascii": "ratioOfMeans(e) = meanOfRatios(e) + scal",
     "glossary_anchors": [
       "empirical-omnibus"
@@ -174,7 +120,7 @@
       "observable_inequality": "|ratioOfMeans| <= 8 * average(eta) /",
       "apparatus_class": "Phase-scanned multi-path optical",
       "refuting_outcome": "Ensemble |ratioOfMeans| > 8 *",
-      "executable_check_ref": "PhysProof.sorkin_ensemble_null_in_recorded_intervals"
+      "executable_check_ref": "PhysProof.sorkin_ens_w6_covariance_discrepancy_and_two_draw_exclusion_matches_derived"
     }
   },
   "ai_rlvr": {

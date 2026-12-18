@@ -77,8 +77,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Passive Stormer-Verlet KDK drift cannot contract; injecting a quantized 4->8->1 damping force.",
-    "paper_vs_kernel_trap": "Because passive Hamiltonian flow sits right at rho = 1, u = 0.",
+    "physical_picture": "Passive Stormer-Verlet KDK drift cannot contract; injecting a quantized 4->8->1 damping force Formalized.",
+    "paper_vs_kernel_trap": "Because passive Hamiltonian flow sits right at rho = 1, u = 0 Formalized.",
     "key_equation_ascii": "32 * rhoQ20 = 31 * qScale  &  symplecticCertTree.stats = <763, 758, 4, 1, 16>",
     "glossary_anchors": [
       "lyapunov-crown",

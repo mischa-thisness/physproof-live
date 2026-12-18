@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Foundations.AlgorithmicInfo.CanonicalKPlain",
+  "fingerprints": {
+    "decl_sig_sha256": "f16511ae8239ee8752e2d65a4ba28c2f650dd95ca86b745412c6d1e3ee2f2c25",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Establishes canonical `Nat.Partrec.Code` bit-length plain Kolmogorov complexity `K_plain x = bitLen (Kc x)`, proves additive bit-length.",
+    "formal_envelope": "Covers partial-recursive `Nat.Partrec.Code` Gödel encodings (`K_plain`) and `List UInt8`-valued `UniversalInterpreter` pairs under bit-length vs.",
+    "proof_engine": "Combines `KolmogorovUncomputable.bitLen_Kc_is_min`, `Nat.log_mul_base` parity tagging (`q = 2 * p`)."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.AlgorithmicInfo.unary_canSimulate_refuted_on_multiplexed_universal_pair"
+    ],
+    "audit_notes": "Clean-room CC0-1.0 algorithmic-information hardening module (5 assert_pure_kernel theorems, 0 axioms, 0 sorrys); explicitly refutes."
+  },
+  "literature": {
+    "bib_keys": [
+      "Kolmogorov1965",
+      "LiVitanyi2019",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Kolmogorov1965",
+        "ref": "Probl. Peredachi Inf. 1(1), 3-11",
+        "role": "Invariance theorem for plain algorithmic description length"
+      },
+      "direct_formalized_source": {
+        "bib_key": "LiVitanyi2019",
+        "ref": "An Introduction to Kolmogorov Complexity and Its Applic",
+        "role": "Bit-length prefix/tag simulation (+1 bit) vs exponential failure of raw Gödel number."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Defines `K_plain` concretely via Mathlib's `Denumerable.ofNat Nat.Partrec.Code` bit-length and proves the +1-bit tag simulation.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Builds directly on Mathlib4 `Nat.Partrec.Code`.",
+      "physlib_physlean": "PhysLean contains no computability or.",
+      "coq_rocq": "Forster-Kunze-Roth Coq synthetic computability formalizes.",
+      "isabelle_afp": "Isabelle/AFP Universal_Turing_Machine formalizes UTM simulation.",
+      "other_lean": "Provides the canonical bit-length `K_plain`."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Holds across all models satisfying the explicit Lean 4 hypotheses.",
+      "where_idealization_breaks": [
+        "Fails outside the formalized domain and regularity assumptions."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Prepending a 1-bit interpreter selector tag doubles the numerical program integer (`q = 2p`), adding only.",
+    "paper_vs_kernel_trap": "Defining program size as the raw Gödel natural number `p` instead of `bitLen p` falsifies the invariance.",
+    "key_equation_ascii": "K_plain(x) = bitLen(Kc(x))  and  bitLen(2*p) <= bitLen(p) + 1  while  not CanSimulate",
+    "glossary_anchors": [
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Logarithmic bit-length measure vs raw numerical Gödel i",
+      "formal_binder": "bitLen q ≤ bitLen p + c  vs  q ≤ p + c",
+      "what_breaks_if_dropped": "Replacing logarithmic bit-length overhead with raw index overhead `q ≤ p + 100`.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.38,
+    "information_weight": 0.32,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "K_plain",
+    "informal_claim": "Establishes canonical `Nat.Partrec.Code` bit-length plain Kolmogorov complexity `K_plain x = bitLen (Kc x)`, proves.",
+    "key_tactic_idioms": [
+      "have",
+      "omega",
+      "simp",
+      "intro"
+    ],
+    "anti_goodhart_lesson": "State every physical domain hypothesis explicitly; never weaken conclusions or smuggle axioms.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend CanonicalKPlain bridges toward downstream empirical and TauCeti modules."
+}

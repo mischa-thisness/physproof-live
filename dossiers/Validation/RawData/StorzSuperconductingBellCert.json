@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Two superconducting qubits separated by a 30-meter cryogenic link achieve S =.",
-    "paper_vs_kernel_trap": "Checking S < 2*sqrt(2) without real square roots squares both sides in integer.",
+    "physical_picture": "Two superconducting qubits separated by a 30-meter cryogenic link achieve S = Formalized.",
+    "paper_vs_kernel_trap": "Checking S < 2*sqrt(2) without real square roots squares both sides in integer Formalized.",
     "key_equation_ascii": "20000 < sMean1e4 = 20747  and  sMean1e4^2 < 800000000  and  3 * 1048576 < 4 * 796223",
     "glossary_anchors": [
       "assert-pure-kernel"

@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Compile-time kernel, linter, scope-ledger, tag, and zero-sorry.",
+    "plain_thesis": "Kernel and linter gates for 7 Wave 2A OAIMath cones.",
     "formal_envelope": "Checks 0 kernel declarations in Wave2AGates.",
     "proof_engine": "Verified via Lean 4 kernel (exact, simp)."
   },

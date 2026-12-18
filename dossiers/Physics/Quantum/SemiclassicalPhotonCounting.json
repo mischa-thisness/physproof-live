@@ -61,15 +61,15 @@
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.AntibunchingSourceTest",
-        "validation_theorem": "PhysProof.antibunch_src_flickering_superpoisson_and_qd_purity_matches_derived",
-        "theory_decl": "PhysProof.Quantum.SemiclassicalPhotonCounting.unitRate",
+        "validation_theorem": "PhysProof.antibunch_src_w28_six_photon_fock_step_and_two_step_fock_law_matches_derived",
+        "theory_decl": "PhysProof.Quantum.SemiclassicalPhotonCounting.PoissonMixture.countWeight",
         "measurement_decl": "PhysProof.somaschi2016_g2",
         "citation_key": "doi:10.1038/nphoton.2016.23"
       },
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.AntibunchingSourceTest",
-        "validation_theorem": "PhysProof.antibunch_src_threshold_control_matches_derived",
-        "theory_decl": "PhysProof.Quantum.SemiclassicalPhotonCounting.threshold_response_counterexample",
+        "validation_theorem": "PhysProof.somaschi2016_excludes_conditional_poisson_counts",
+        "theory_decl": "PhysProof.Quantum.SemiclassicalPhotonCounting.PoissonMixture.scale",
         "measurement_decl": "PhysProof.somaschi2016_g2",
         "citation_key": "doi:10.1038/nphoton.2016.23"
       },
@@ -82,8 +82,8 @@
       },
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.AntibunchingSourceTest",
-        "validation_theorem": "PhysProof.antibunch_src_three_photon_fock_step_and_qd3_ratio_matches_derived",
-        "theory_decl": "PhysProof.Quantum.SemiclassicalPhotonCounting.PoissonMixture.countWeight",
+        "validation_theorem": "PhysProof.antibunch_src_flickering_superpoisson_and_qd_purity_matches_derived",
+        "theory_decl": "PhysProof.Quantum.SemiclassicalPhotonCounting.unitRate",
         "measurement_decl": "PhysProof.somaschi2016_g2",
         "citation_key": "doi:10.1038/nphoton.2016.23"
       },
@@ -96,8 +96,8 @@
       },
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.AntibunchingSourceTest",
-        "validation_theorem": "PhysProof.antibunch_src_mandel_subpoisson_and_coherent_boundary_matches_derived",
-        "theory_decl": "PhysProof.Quantum.SemiclassicalPhotonCounting.unitRate",
+        "validation_theorem": "PhysProof.antibunch_src_w20_four_photon_fock_step_and_fock_complement_matches_derived",
+        "theory_decl": "PhysProof.Quantum.SemiclassicalPhotonCounting.PoissonMixture.countWeight",
         "measurement_decl": "PhysProof.somaschi2016_g2",
         "citation_key": "doi:10.1038/nphoton.2016.23"
       }
@@ -173,7 +173,7 @@
       "observable_inequality": "factorialG2(m) = 1 + rateVariance(m) /",
       "apparatus_class": "Low-flux or number-resolving Hanbury",
       "refuting_outcome": "Measured g^(2)(0) = 7/2500 << 1 refutes all",
-      "executable_check_ref": "PhysProof.antibunch_src_flickering_superpoisson_and_qd_purity_matches_derived"
+      "executable_check_ref": "PhysProof.antibunch_src_w28_six_photon_fock_step_and_two_step_fock_law_matches_derived"
     }
   },
   "ai_rlvr": {

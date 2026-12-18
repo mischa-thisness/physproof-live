@@ -57,14 +57,14 @@
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.ParticlePhysics.GUTTest",
-        "validation_theorem": "PhysProof.gut_s998_complement_weinberg_angle_and_mz_running_complement_matches_derived",
+        "validation_theorem": "PhysProof.gut_s994_sm_vs_mssm_beta_slope_ratios_and_weinberg_gap_matches_derived",
         "theory_decl": "PhysProof.weinbergAngle_GUT",
         "measurement_decl": "PhysProof.weak_mixing_angle_pdg",
         "citation_key": "doi:10.1093/ptep/ptaa104"
       },
       {
         "validation_module": "PhysProof.Validation.ParticlePhysics.GUTTest",
-        "validation_theorem": "PhysProof.gut_s994_sm_vs_mssm_beta_slope_ratios_and_weinberg_gap_matches_derived",
+        "validation_theorem": "PhysProof.gut_s998_complement_weinberg_angle_and_mz_running_complement_matches_derived",
         "theory_decl": "PhysProof.weinbergAngle_GUT",
         "measurement_decl": "PhysProof.weak_mixing_angle_pdg",
         "citation_key": "doi:10.1093/ptep/ptaa104"
@@ -141,7 +141,7 @@
       "observable_inequality": "|sin^2 theta_W_obs(M_Z) - 0.23121| <= 5 *",
       "apparatus_class": "e+e- Z-pole polarization and asymmetry",
       "refuting_outcome": "Color-singlet particles violating Q = T3 + Y",
-      "executable_check_ref": "PhysProof.gut_s998_complement_weinberg_angle_and_mz_running_complement_matches_derived"
+      "executable_check_ref": "PhysProof.gut_s994_sm_vs_mssm_beta_slope_ratios_and_weinberg_gap_matches_derived"
     }
   },
   "ai_rlvr": {

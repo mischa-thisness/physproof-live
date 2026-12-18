@@ -58,15 +58,15 @@
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.PageWoottersTimeEmergenceTest",
-        "validation_theorem": "PhysProof.pw_twoTime_VV_michelson_contrast_below_moreva_external_visibility",
-        "theory_decl": "PhysProof.Quantum.PageWoottersTwoTimeInstrument.conditional_VV",
+        "validation_theorem": "PhysProof.pw_twoTime_michelson_contrast_below_moreva_external_visibility",
+        "theory_decl": "PhysProof.Quantum.PageWoottersTwoTimeInstrument.conditional_HV",
         "measurement_decl": "PhysProof.moreva_2014_external_visibility",
         "citation_key": "doi:10.1103/physreva.89.052122"
       },
       {
         "validation_module": "PhysProof.Validation.PageWoottersTimeEmergenceTest",
-        "validation_theorem": "PhysProof.pw_twoTime_michelson_contrast_below_moreva_external_visibility",
-        "theory_decl": "PhysProof.Quantum.PageWoottersTwoTimeInstrument.conditional_HV",
+        "validation_theorem": "PhysProof.pw_twoTime_VV_michelson_contrast_below_moreva_external_visibility",
+        "theory_decl": "PhysProof.Quantum.PageWoottersTwoTimeInstrument.conditional_VV",
         "measurement_decl": "PhysProof.moreva_2014_external_visibility",
         "citation_key": "doi:10.1103/physreva.89.052122"
       },
@@ -147,7 +147,7 @@
       "observable_inequality": "C_Michelson(two-time Lüders HV/VV) <",
       "apparatus_class": "Two-stage sequential",
       "refuting_outcome": "Observation of unattenuated",
-      "executable_check_ref": "PhysProof.pw_twoTime_VV_michelson_contrast_below_moreva_external_visibility"
+      "executable_check_ref": "PhysProof.pw_twoTime_michelson_contrast_below_moreva_external_visibility"
     }
   },
   "ai_rlvr": {

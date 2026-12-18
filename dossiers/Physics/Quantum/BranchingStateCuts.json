@@ -26,7 +26,8 @@
   "literature": {
     "bib_keys": [
       "Zurek2009",
-      "PhysProof2026"
+      "PhysProof2026",
+      "Chen2019"
     ],
     "lineage": {
       "origin": {
@@ -58,14 +59,67 @@
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.QDBiseparableBridge",
-        "validation_theorem": "PhysProof.Validation.QDBiseparableBridge.qd_bis_w22_all_cut_product_gap_and_zero_product_excess_matches_derived",
+        "validation_theorem": "PhysProof.Validation.QDBiseparableBridge.qd_bis_w34_het_b_gaps_matches_derived",
         "theory_decl": "PhysProof.BranchingStateCuts.zeroVector",
         "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDBiseparableBridge",
+        "validation_theorem": "PhysProof.Validation.QDBiseparableBridge.qd_bis_w26_biseparable_ensemble_zero_product_excess_and_setting_a_gap_matches_derived",
+        "theory_decl": "PhysProof.BranchingStateCuts.zeroVector",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDBiseparableBridge",
+        "validation_theorem": "PhysProof.Validation.QDBiseparableBridge.qd_bis_w26_biseparable_ensemble_zero_product_excess_and_setting_a_gap_matches_derived",
+        "theory_decl": "PhysProof.BranchingStateCuts.zeroVector",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityA",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDBiseparableBridge",
+        "validation_theorem": "PhysProof.Validation.QDBiseparableBridge.qd_bis_w7_branching_vector_and_zero_product_matches_derived",
+        "theory_decl": "PhysProof.BranchingStateCuts.zeroVector",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDBiseparableBridge",
+        "validation_theorem": "PhysProof.Validation.QDBiseparableBridge.qd_bis_w34_zero_excess_matches_derived",
+        "theory_decl": "PhysProof.BranchingStateCuts.zeroVector",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDBiseparableBridge",
+        "validation_theorem": "PhysProof.Validation.QDBiseparableBridge.qd_bis_w34_zero_excess_matches_derived",
+        "theory_decl": "PhysProof.BranchingStateCuts.zeroVector",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityA",
         "citation_key": "doi:10.1016/j.scib.2019.03.032"
       }
     ],
     "corpus_validation_links": [],
-    "benchmarks": [],
+    "benchmarks": [
+      {
+        "experiment": "Photonic quantum Darwinism branching state, setting θ→B",
+        "bib_key": "Chen2019",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032",
+        "year": 2019,
+        "method_apparatus": "Chen et al., Science Bulletin 64, 580-585 (2019)",
+        "measured_value": "703/1000",
+        "error_budget": {
+          "stat_1sigma": "combined_only (1/250)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
     "regime_and_breakdown": {
       "validity_envelope": "Coherent n-qubit star-topology controlled-rotation.",
       "where_idealization_breaks": [
@@ -117,7 +171,7 @@
       "observable_inequality": "F_meas(rho_prep, psi_branch) <=",
       "apparatus_class": "Multi-photon controlled-rotation branching",
       "refuting_outcome": "State failing to exceed the all-cut ceiling",
-      "executable_check_ref": "PhysProof.Validation.QDBiseparableBridge.qd_bis_w22_all_cut_product_gap_and_zero_product_excess_matches_derived"
+      "executable_check_ref": "PhysProof.Validation.QDBiseparableBridge.qd_bis_w34_het_b_gaps_matches_derived"
     }
   },
   "ai_rlvr": {

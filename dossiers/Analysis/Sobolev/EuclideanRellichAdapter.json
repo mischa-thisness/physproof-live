@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Confining square-integrable fields to a bounded measurable domain while bounding their Dirichlet Formalized.",
+    "physical_picture": "Confining square-integrable fields to a bounded measurable domain while bounding their Dirichlet Formalized Formalized and typechecked directly inside.",
     "paper_vs_kernel_trap": "Textbooks identify H^1_0(Omega) functions with zero-extended ambient L2 functions implicitly, whereas Lean separates Formalized.",
     "key_equation_ascii": "||tau_h(ext0 u) - ext0 u||_{L2(R^d)} <= ||h|| * ||u||_{H01(Omega)} ==> embL2(Omega) c",
     "glossary_anchors": [

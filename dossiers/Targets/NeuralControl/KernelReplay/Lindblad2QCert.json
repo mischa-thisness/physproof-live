@@ -78,8 +78,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Models dissipative drift away from a target 2-qubit Bell neighborhood.",
-    "paper_vs_kernel_trap": "Without active feedback (u = 0) or under a 1-LSB quantization corrupting controller.",
+    "physical_picture": "Models dissipative drift away from a target 2-qubit Bell neighborhood Formalized and typechecked directly.",
+    "paper_vs_kernel_trap": "Without active feedback (u = 0) or under a 1-LSB quantization corrupting controller Formalized.",
     "key_equation_ascii": "16 * rhoQ20 = 15 * qScale  &  lindbladCertTree.stats = <1670, 1504, 165, 1, 16>",
     "glossary_anchors": [
       "lyapunov-crown",

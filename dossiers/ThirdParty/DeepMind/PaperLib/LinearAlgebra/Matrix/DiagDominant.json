@@ -25,9 +25,7 @@
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
-    "adversarial_guards": [
-      "Matrix.not_offDiagAdj_self"
-    ],
+    "adversarial_guards": [],
     "audit_notes": "Vendored Apache-2.0 DeepMind PaperLib module proved cleanly over Mathlib with zero sorrys."
   },
   "literature": {

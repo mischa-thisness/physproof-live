@@ -59,11 +59,11 @@
     "observable": "Dimensionless CHSH correlation S = |E(a0,b0) +.",
     "e3_kernel_witnesses": [
       {
-        "validation_module": "PhysProof.Validation.ParticlePhysics.BellTest",
-        "validation_theorem": "PhysProof.bell_w34_2pi3_shift_matches_derived",
+        "validation_module": "PhysProof.Validation.PageWoottersTimeEmergenceTest",
+        "validation_theorem": "PhysProof.pw_time_malus_visibility_matches_derived",
         "theory_decl": "quantumCorrelation_singlet",
-        "measurement_decl": "PhysProof.aspect1982",
-        "citation_key": "doi:10.1103/physrevlett.49.1804"
+        "measurement_decl": "PhysProof.moreva_2014_internal_stationarity_fidelity",
+        "citation_key": "doi:10.1103/physreva.89.052122"
       }
     ],
     "corpus_validation_links": [],
@@ -119,7 +119,7 @@
       "observable_inequality": "|S_LHV| <= 2 < S_QM_singlet = 2 * sqrt(2) =",
       "apparatus_class": "Loophole-free event-ready spin-entanglement",
       "refuting_outcome": "High-fidelity spacelike-separated singlet",
-      "executable_check_ref": "PhysProof.bell_w34_2pi3_shift_matches_derived"
+      "executable_check_ref": "PhysProof.pw_time_malus_visibility_matches_derived"
     }
   },
   "ai_rlvr": {

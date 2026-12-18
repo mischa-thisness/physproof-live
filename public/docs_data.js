@@ -60,6 +60,7 @@ export const PANEL_DOCS = {
           { kind: 'AUDIT', tag: 'PHASE 2 · U3', title: 'Lane 3 Phase 2 Receipt: 3-ISA x86_64 VMX (454 B .pcbm, 8/8 Mutants), Interleaved BBC Active L* (4/4 Mutants) & 100k Z3 + 1M 3-ISA Fuzzing', repo: 'metal', path: 'docs/X86_64_BBC_AND_U3_SCALE_RECEIPT.md' },
           { kind: 'AUDIT', tag: 'LANE 1 · U2', title: 'Lane 1 Receipt: 4D CartPole Q4.11 Polytope CROWN (2,199 Aff4 Leaves), Lean v4.36.0 Cert & Verified Metal 242-Insn RV64IM .pcbm', repo: 'forge', path: 'docs/research/lane1_cartpole4d_receipt.md' },
           { kind: 'AUDIT', tag: 'LANE 2 · U1', title: 'Lane 2 Receipt: Strict-FP64 Wave 2 Phase 2 BlackJAX NUTS, IPM-BOED (Belle II Q_5 #1) & Pure-Init Landauer/AlphaRecoil E4 Certs', repo: 'forge', path: 'docs/research/lane2_w2p2_fp64_receipt.md' },
+          { kind: 'DR', tag: 'GUT-PCI · W1–W6', title: 'The GUT-PCI Unification Monograph: 1,819/1,819 Dossiers v3, 100% Blind Audit, 92 E3 Bridges, 72 Axioms & TauCeti Staging', repo: 'physproof', path: 'docs/research/2026-12-18_gut_pci_unification_monograph.md' },
           { kind: 'DR', tag: 'DR-20261216-A1C3', title: 'PhysProof Corpus-Wide Module & Dossier Audit, 9-Pillar GUT-PCI Unification, TauCeti Upstream & 54-Cone Swarm Investigation', repo: 'physproof', path: 'docs/research/DR-20261216-A1C3_corpus_module_unification_audit.md' },
           { kind: 'DR', tag: 'PP-0210..0211', title: 'Cell-Probe CIC_0 Micro-Kernel, Space-Bounded Landauer/LHL Thermo & Parametric Witnesses Synthesis', repo: 'physproof', path: 'docs/research/2026-12-15_dr_97b8_cell_probe_thermo_synthesis.md' },
           { kind: 'DR', tag: 'DR-20261215-97B8', title: 'arXiv:2612.15100 Dynamic Dictionaries & Lean 4 Clean-Room Synthesis Across PhysProof Stack', repo: 'physproof', path: 'docs/research/DR-20261215-97B8_arxiv_2612_15100_dynamic_dictionaries_physproof.md' },
@@ -117,6 +118,7 @@ export const PANEL_DOCS = {
       {
         label: 'DAG & METADATA ARCHITECTURE',
         items: [
+          { kind: 'DR', tag: 'GUT-PCI · W1–W6', title: 'The GUT-PCI Unification Monograph: 1,819/1,819 Dossiers v3, Lens 11 Simplex, 92 E3 Bridges & TauCeti Staging', repo: 'physproof', path: 'docs/research/2026-12-18_gut_pci_unification_monograph.md' },
           { kind: 'DR', tag: 'DR-20261216-A1C3', title: 'Corpus-Wide Module & Dossier v3 Audit, 9-Pillar GUT-PCI Scoring & TauCeti Upstream Matrix', repo: 'physproof', path: 'docs/research/DR-20261216-A1C3_corpus_module_unification_audit.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: '6-Wave Dossier v3, Lens 11 GUT-PCI Unification Simplex & 54-Cone Swarm Master Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-16_corpus_dossier_v3_gut_pci_master_plan.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Out-of-Band Metadata v2 Architectural Upgrade (PPLG v3)', repo: 'physproof', path: 'docs/blueprints/2026-12-05_metadata_architecture_deep_upgrade.md' },
@@ -148,6 +150,7 @@ export const PANEL_DOCS = {
         items: [
           { kind: 'DR', tag: 'DR-20261217-28F2', title: 'Tri-Ultra Surplus Compute, PT Protopia Coordination, PhysProof Stack & Verified Metal Synthesis', repo: 'forge', path: 'docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Tri-Ultra Discovery, Fleet Arbiter & Verified Metal Stage-0 VCG+LRAT0 Master Plan', repo: 'forge', path: 'docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md' },
+          { kind: 'DR', tag: 'GUT-PCI · W1–W6', title: 'The GUT-PCI Unification Monograph: 1,819/1,819 Dossiers v3, 100% Blind Audit, 92 E3 Bridges & TauCeti Staging', repo: 'physproof', path: 'docs/research/2026-12-18_gut_pci_unification_monograph.md' },
           { kind: 'DR', tag: 'DR-20261216-A1C3', title: 'Corpus-Wide Module & Dossier v3 Audit, 9-Pillar GUT-PCI Unification & TauCeti Upstream Investigation', repo: 'physproof', path: 'docs/research/DR-20261216-A1C3_corpus_module_unification_audit.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: '6-Wave Corpus Dossier v3, GUT-PCI Unification & Per-Wave #journal Master Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-16_corpus_dossier_v3_gut_pci_master_plan.md' },
           { kind: 'DR', tag: 'PP-0210..0211', title: 'Cell-Probe CIC_0 Micro-Kernel, Space-Bounded Landauer/LHL Thermo & 4 Blind-Audit Catches Synthesis', repo: 'physproof', path: 'docs/research/2026-12-15_dr_97b8_cell_probe_thermo_synthesis.md' },

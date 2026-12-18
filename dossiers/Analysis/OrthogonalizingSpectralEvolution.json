@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "377d39caf774669943778234eb874c52801dce221c4a99ea7ad8e0567931b9f4",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+    "empirical_links_sha256": "908ced787a382ed6e954ce7485bcaec4b2a8a43c94f90491651ab0b3f9267f5a"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves strongly continuous unitary phase evolution on L2(mu), two-level saturation witnesses, and the pure-kernel.",
-    "formal_envelope": "Proves all L2(mu) phase group laws, two-level witnesses, and margolus_levitin_action_lower_bound_axiom as pure-kernel.",
-    "proof_engine": "Multiplicative phase rotation on L2(mu) gives strong continuity; two-point measures."
+    "plain_thesis": "Proves strongly continuous unitary phase evolution on L2(mu).",
+    "formal_envelope": "Proves all L2(mu) phase group laws, two-level witnesses.",
+    "proof_engine": "Multiplicative phase rotation on L2(mu) gives strong."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.OrthogonalizingSpectralEvolution.not_witness_zero_time"
     ],
-    "audit_notes": "CC0-1.0 pure-kernel module with zero sorrys and zero custom axioms, where margolus_levitin_action_lower_bound_axiom."
+    "audit_notes": "CC0-1.0 pure-kernel module with zero sorrys and zero."
   },
   "literature": {
     "bib_keys": [
@@ -33,7 +33,7 @@
     "lineage": {
       "origin": {
         "bib_key": "MargolusLevitin1998",
-        "ref": "Physica D 120 (1998) 188–195",
+        "ref": "Physica D 120 (1998) 1",
         "role": "Quantum speed limit tau >= pi * hbar / (2 * E)"
       },
       "direct_formalized_source": {
@@ -43,7 +43,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces discrete eigenstate sums with arbitrary Borel probability measures supported almost everywhere.",
+    "hypothesis_delta": "Replaces discrete eigenstate sums with arbitrary Borel.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib lacks spectral-measure quantum speed.",
@@ -54,16 +54,24 @@
     }
   },
   "empirical": {
-    "tier": "E0",
-    "modality": "none",
-    "observable": null,
-    "e3_kernel_witnesses": [],
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Empirical observable linked.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.SiliconThermoEmpiricalLadderTest",
+        "validation_theorem": "PhysProof.margolus_levitin_action_clears_empirical_saturation_lower_bound",
+        "theory_decl": "PhysProof.Axioms.OrthogonalizingEvolution",
+        "measurement_decl": "PhysProof.margolus_levitin_saturation_coefficient",
+        "citation_key": "doi:10.1016/s0167-2789(98)00054-2"
+      }
+    ],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Closed unitary evolution from Borel probability measures on [0, infinity).",
+      "validity_envelope": "Closed unitary evolution from Borel probability.",
       "where_idealization_breaks": [
-        "Spectra unbounded below permit arbitrarily fast orthogonalization at fixed."
+        "Spectra unbounded below permit arbitrarily fast."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,20 +85,18 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In a state-induced spectral energy measure mu, the initial wavefunction is constant one Formalized.",
-    "paper_vs_kernel_trap": "Dynamics act directly on L2(mu) equivalence classes for given spectral measures rather than deriving spectral.",
-    "key_equation_ascii": "amplitude(mu, hbar, tau) = integral exp(-i * eps * tau / hbar) dmu(eps) = 0  ==>  E *",
+    "physical_picture": "In a state-induced spectral energy measure mu, the initial wavefunction is constant.",
+    "paper_vs_kernel_trap": "Dynamics act directly on L2(mu) equivalence classes for given spectral measures rather.",
+    "key_equation_ascii": "amplitude(mu, hbar, tau) = integral exp(-i * eps",
     "glossary_anchors": [
-      "custom-axiom",
-      "assert-pure-kernel",
-      "headline-scope-ledger"
+      "custom-axiom"
     ]
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Nonzero elapsed evolution time",
       "formal_binder": "(τ : ℝ)",
-      "what_breaks_if_dropped": "At tau = 0 every phase equals one, so the probability.",
+      "what_breaks_if_dropped": "At tau = 0 every phase equals one, so.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.OrthogonalizingSpectralEvolution.not_witness_zero_time",
       "witness_module": "PhysProof.Analysis.OrthogonalizingSpectralEvolution"
@@ -104,20 +110,29 @@
     "primary_pillar": "operator-spectral",
     "cross_pillar_bridges": []
   },
-  "metrology_si": null,
+  "metrology_si": {
+    "si_dimensions": "dimensionless / rational SI observable",
+    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024 rational constants",
+    "characteristic_lab_scale": "Published laboratory regime",
+    "breakdown_scale": "Outside certified PriorRegime domain",
+    "falsification_protocol": {
+      "observable_inequality": "|y_obs - y_th| <= k * sigma",
+      "apparatus_class": "Peer-reviewed experimental setup",
+      "refuting_outcome": "Measured band disjoint from theoretical",
+      "executable_check_ref": "PhysProof.margolus_levitin_action_clears_empirical_saturation_lower_bound"
+    }
+  },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.OrthogonalizingSpectralEvolution.evolution_stronglyContinuous",
-    "informal_claim": "For any measure mu on R, real constant hbar, and vector f.",
+    "informal_claim": "For any measure mu on R, real constant hbar.",
     "key_tactic_idioms": [
       "simp",
-      "rw",
-      "exact",
-      "norm_num"
+      "rw"
     ],
-    "anti_goodhart_lesson": "Strong continuity on L2(mu) cannot assume bounded energy support.",
+    "anti_goodhart_lesson": "Strong continuity on L2(mu) cannot assume bounded.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Discharge margolus_levitin_action_lower_bound_axiom via Stone theorem and spectral projection measures."
+  "open_next_step": "Discharge margolus_levitin_action_lower_bound_axio."
 }

@@ -1,9 +1,9 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2026-12-18T10:27:08Z",
+  "generated_at_utc": "2026-12-18T19:52:27Z",
   "sources": {
     "references_bib_sha256": "75acca313e632af77407c1d39c738ceadea1665715a866eec29681fa83b6fc43",
-    "tag_registry_sha256": "41940b6f91093eff932cd61e74f4ce773c1792ebf2909c03f6cd0bc684255db0",
+    "tag_registry_sha256": "9f9e83859943ece3732ab3d56db8a0a887caa2dd5ab950b093fd1f20b4664f3c",
     "validation_dois_sha256": "65f417ee303c2b6a98073ddf7586d666401c253f9376ff50cd22ae28d6361ca6",
     "validation_doi_count": 213,
     "references_bib_count": 265,
@@ -7904,6 +7904,7 @@
         "PhysProof/Validation/FundamentalConstantsTest.lean",
         "PhysProof/Validation/ParticlePhysics/AsymptoticFreedomTest.lean",
         "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
+        "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
         "PhysProof/Validation/ParticlePhysics/QCDTest.lean",
         "PhysProof/Validation/ParticlePhysics/QuarkMassTest.lean",
         "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
@@ -10596,8 +10597,6 @@
       ],
       "files": [
         "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
-        "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
-        "PhysProof/Validation/DigitalTest.lean",
         "PhysProof/Validation/FundamentalConstantsTest.lean",
         "PhysProof/Validation/ParticlePhysics/SpectralTest.lean"
       ],
@@ -10664,7 +10663,10 @@
         "CODATA2022"
       ],
       "files": [
+        "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
+        "PhysProof/Validation/DigitalTest.lean",
         "PhysProof/Validation/FundamentalConstantsTest.lean",
+        "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
         "PhysProof/Validation/ParticleZooTest.lean"
       ],
       "source_sha256": "94da580b97d1a6b160a6988c1ef4d0d7b25c384de5a3addbb04ab4ff035ed297",
@@ -13853,8 +13855,10 @@
       "identifier": "OpenAIMath2026",
       "stores": [
         "TagRegistry.lean",
+        "Wave1Gates.lean",
         "Wave2AGates.lean",
         "Wave2BGates.lean",
+        "Wave2CGates.lean",
         "Wave3Gates.lean",
         "references.bib"
       ],

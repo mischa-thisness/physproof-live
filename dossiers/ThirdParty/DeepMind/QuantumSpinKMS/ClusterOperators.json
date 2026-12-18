@@ -80,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "To control an interacting quantum spin Gibbs state at arbitrary inverse temperature Formalized.",
+    "physical_picture": "To control an interacting quantum spin Gibbs state at arbitrary inverse temperature Formalized Formalized and typechecked.",
     "paper_vs_kernel_trap": "Unlike informal ambient-algebra notation, T_op and T_tilde_op live in region-indexed LocalAlg I_2 q Formalized.",
     "key_equation_ascii": "Disjoint Gamma_1 Gamma_2 ==> T(I_1 u I_2, Gamma_1 u Gamma_2) = T(I_1, Gamma_1) * T(I_",
     "glossary_anchors": [

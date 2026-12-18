@@ -66,36 +66,36 @@
       },
       {
         "validation_module": "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test",
-        "validation_theorem": "PhysProof.hydrogen2026_excludes_radial_model",
-        "theory_decl": "PhysProof.CoulombDirac.RegularPolynomialLevel.energy_eq",
-        "measurement_decl": "PhysProof.hydrogen_1s_2s",
-        "citation_key": "doi:10.1103/physrevlett.110.230801"
-      },
-      {
-        "validation_module": "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test",
-        "validation_theorem": "PhysProof.hydrogen2026_excludes_radial_model",
-        "theory_decl": "PhysProof.CoulombDirac.RegularPolynomialLevel.energy_eq",
-        "measurement_decl": "PhysProof.hydrogen_2s_6p_2026",
-        "citation_key": "doi:10.1038/s41586-026-10124-3"
-      },
-      {
-        "validation_module": "PhysProof.Validation.ParticlePhysics.HydrogenRecoilTest",
-        "validation_theorem": "PhysProof.hydrogen_finite_mass_certificate",
-        "theory_decl": "PhysProof.CoulombDirac.RegularPolynomialLevel",
-        "measurement_decl": "PhysProof.hydrogen_1s_2s",
-        "citation_key": "doi:10.1103/physrevlett.110.230801"
-      },
-      {
-        "validation_module": "PhysProof.Validation.ParticlePhysics.HydrogenRecoilTest",
-        "validation_theorem": "PhysProof.hydrogen_finite_mass_certificate",
+        "validation_theorem": "PhysProof.h2026_w7_radial_levels_and_codata_alpha_matches_derived",
         "theory_decl": "PhysProof.CoulombDirac.RegularPolynomialLevel",
         "measurement_decl": "PhysProof.hydrogen_2s_6p_2026",
         "citation_key": "doi:10.1038/s41586-026-10124-3"
       },
       {
         "validation_module": "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test",
-        "validation_theorem": "PhysProof.hydrogen2026_excludes_dirac_scale",
+        "validation_theorem": "PhysProof.h2026_w7_radial_levels_and_codata_alpha_matches_derived",
         "theory_decl": "PhysProof.CoulombDirac.energy",
+        "measurement_decl": "PhysProof.hydrogen_1s_2s",
+        "citation_key": "doi:10.1103/physrevlett.110.230801"
+      },
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.HydrogenRecoilTest",
+        "validation_theorem": "PhysProof.hydrogen_excludes_displayed_mass_model",
+        "theory_decl": "PhysProof.CoulombDirac.RegularPolynomialLevel.energy_eq",
+        "measurement_decl": "PhysProof.hydrogen_1s_2s",
+        "citation_key": "doi:10.1103/physrevlett.110.230801"
+      },
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.HydrogenRecoilTest",
+        "validation_theorem": "PhysProof.hydrogen_excludes_displayed_mass_model",
+        "theory_decl": "PhysProof.CoulombDirac.RegularPolynomialLevel.energy_eq",
+        "measurement_decl": "PhysProof.hydrogen_2s_6p_2026",
+        "citation_key": "doi:10.1038/s41586-026-10124-3"
+      },
+      {
+        "validation_module": "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test",
+        "validation_theorem": "PhysProof.hydrogen_correction_certificate",
+        "theory_decl": "PhysProof.CoulombDirac.RegularPolynomialLevel",
         "measurement_decl": "PhysProof.hydrogen_1s_2s",
         "citation_key": "doi:10.1103/physrevlett.110.230801"
       }

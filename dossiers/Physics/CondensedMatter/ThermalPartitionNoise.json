@@ -59,8 +59,8 @@
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.CondensedMatter.ThermalPartitionBridge",
-        "validation_theorem": "PhysProof.thermal_counterfeit_stored_third_interval",
-        "theory_decl": "PhysProof.Physics.CondensedMatter.ThermalPartitionNoise.windowNoise",
+        "validation_theorem": "PhysProof.therm_part_s1011_sixths_matches_derived",
+        "theory_decl": "PhysProof.Physics.CondensedMatter.ThermalPartitionNoise.current_eq",
         "measurement_decl": "PhysProof.depicciotto_1997_fqhe_quasiparticle_charge_third",
         "citation_key": "doi:10.1038/38241"
       }
@@ -118,7 +118,7 @@
       "observable_inequality": "Var(transfer) = T*(f_L*(1-f_L) + f_R*(1-f_R))",
       "apparatus_class": "Cryogenic mesoscopic QPC noise thermometer",
       "refuting_outcome": "Measured finite-temperature bidirectional",
-      "executable_check_ref": "PhysProof.thermal_counterfeit_stored_third_interval"
+      "executable_check_ref": "PhysProof.therm_part_s1011_sixths_matches_derived"
     }
   },
   "ai_rlvr": {

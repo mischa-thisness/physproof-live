@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.Measure.BrenierStabilityBridge",
   "fingerprints": {
-    "decl_sig_sha256": "ac09cab976e3a174cdc96c56539379c96bfab42b0516773ff9e0cd95da501148",
+    "decl_sig_sha256": "02e09a523e2bf309eae578ae7f05c32f3660f4784ac1dddd3b09c658f16357f9",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },

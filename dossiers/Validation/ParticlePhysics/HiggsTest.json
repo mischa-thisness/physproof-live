@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.HiggsTest",
   "fingerprints": {
-    "decl_sig_sha256": "ccbdacc6f0639a2da85c5646dddacc31de43941aa85ef1fae0a3333430811298",
+    "decl_sig_sha256": "96f364d2768ad3f18cb98d625e8a0c6a423be467af095efe65fe091e93e14fde",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "a36ba6dddc172c314bcdd8ca968f41ec7a79970de217cc15ee152742509d56f2"
+    "empirical_links_sha256": "955227f259dbb02a21cbab3cbdf77390feb9bb97cc6a8820d3d182144ffda047"
   },
   "coverage_tier": "kernel_only",
   "provenance": {
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "PDG 2022 world-average Higgs boson mass (ATLAS and CMS inputs).",
-    "formal_envelope": "Checks 37 kernel declarations in HiggsTest.",
+    "formal_envelope": "Checks 39 kernel declarations in HiggsTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, simp)."
   },
   "epistemic_audit": {
@@ -24,7 +24,7 @@
       "PhysProof.fourth_generation_falsified",
       "PhysProof.technicolor_falsified"
     ],
-    "audit_notes": "Deterministic kernel_only harness audit (37 decls, grade=none)."
+    "audit_notes": "Deterministic kernel_only harness audit (39 decls, grade=none)."
   },
   "literature": {
     "bib_keys": [

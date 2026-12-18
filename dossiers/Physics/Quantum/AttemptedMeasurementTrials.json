@@ -59,15 +59,8 @@
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.QDAttemptedTrialsBridge",
-        "validation_theorem": "PhysProof.Validation.QDAttemptedTrialsBridge.qd_att_w18_fair_count_partition_of_unity_and_ideal_gap_matches_derived",
+        "validation_theorem": "PhysProof.Validation.QDAttemptedTrialsBridge.qd_att_w30_fair_threshold_count_sum_and_unfair_half_gain_matches_derived",
         "theory_decl": "PhysProof.AttemptedMeasurementTrials.countMass",
-        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
-        "citation_key": "doi:10.1016/j.scib.2019.03.032"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.QDAttemptedTrialsBridge",
-        "validation_theorem": "PhysProof.Validation.QDAttemptedTrialsBridge.qd_att_w34_clean_gaps_matches_derived",
-        "theory_decl": "PhysProof.AttemptedMeasurementTrials.cleanMass",
         "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
         "citation_key": "doi:10.1016/j.scib.2019.03.032"
       },
@@ -80,15 +73,22 @@
       },
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.QDAttemptedTrialsBridge",
-        "validation_theorem": "PhysProof.Validation.QDAttemptedTrialsBridge.qd_att_w30_fair_threshold_count_sum_and_unfair_half_gain_matches_derived",
-        "theory_decl": "PhysProof.AttemptedMeasurementTrials.countMass",
+        "validation_theorem": "PhysProof.Validation.QDAttemptedTrialsBridge.qd_att_w15_fair_low_count_masses_and_subthreshold_sum_matches_derived",
+        "theory_decl": "PhysProof.AttemptedMeasurementTrials.lossy_count",
         "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
         "citation_key": "doi:10.1016/j.scib.2019.03.032"
       },
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.QDAttemptedTrialsBridge",
-        "validation_theorem": "PhysProof.Validation.QDAttemptedTrialsBridge.qd_att_w15_fair_low_count_masses_and_subthreshold_sum_matches_derived",
-        "theory_decl": "PhysProof.AttemptedMeasurementTrials.lossy_count",
+        "validation_theorem": "PhysProof.Validation.QDAttemptedTrialsBridge.qd_att_w34_clean_gaps_matches_derived",
+        "theory_decl": "PhysProof.AttemptedMeasurementTrials.cleanMass",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDAttemptedTrialsBridge",
+        "validation_theorem": "PhysProof.Validation.QDAttemptedTrialsBridge.qd_att_w18_fair_count_partition_of_unity_and_ideal_gap_matches_derived",
+        "theory_decl": "PhysProof.AttemptedMeasurementTrials.countMass",
         "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
         "citation_key": "doi:10.1016/j.scib.2019.03.032"
       }
@@ -164,7 +164,7 @@
       "observable_inequality": "|M_clean(n, k)_meas - C(n,k) *",
       "apparatus_class": "Heralded multi-photon polarization",
       "refuting_outcome": "Unpostselected retained-count",
-      "executable_check_ref": "PhysProof.Validation.QDAttemptedTrialsBridge.qd_att_w18_fair_count_partition_of_unity_and_ideal_gap_matches_derived"
+      "executable_check_ref": "PhysProof.Validation.QDAttemptedTrialsBridge.qd_att_w30_fair_threshold_count_sum_and_unfair_half_gain_matches_derived"
     }
   },
   "ai_rlvr": {

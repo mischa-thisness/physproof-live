@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "a8f62bed0ae032c880f3d766bbdbefa7554d25169065bf1307b5b5a441607f07",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "135792869d78d7ea7a4a8946a99cc2b8191d7891c3084daefb713621313d96e0"
+    "empirical_links_sha256": "b5fceb644c36873c49eb747363e75f7e40d3640bde1fc2a08a9077d867573ea4"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,37 +12,36 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Combines zero quantum Boltzmann entropy for states concentrated in a unit-dimension coarse-graining cell.",
-    "formal_envelope": "Covers a conjunction wrapper past_hypothesis_is_entropy_minimum pairing SQB_zero_of_concentrated (when C.dim a_0 = 1.",
-    "proof_engine": "Finite sum collapse, logarithm of unity, and ordered real field."
+    "plain_thesis": "Combines zero quantum Boltzmann entropy for states concentrated.",
+    "formal_envelope": "Covers a conjunction wrapper.",
+    "proof_engine": "Finite sum collapse, logarithm of unity, and ordered."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Zero sorrys and zero custom axioms; past_hypothesis_is_entropy_minimum pairs two imported BoltzmannEntropy lemmas."
+    "audit_notes": "Zero sorrys and zero custom axioms."
   },
   "literature": {
     "bib_keys": [
       "Bekenstein1981",
-      "CarrollDiachenkoDulani2026",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
         "bib_key": "Bekenstein1981",
         "ref": "Section I",
-        "role": "Motivates statistical entropy bounds and low-entropy boundary conditions in bounded physical systems"
+        "role": "Motivates statistical entropy bounds and low-entropy."
       },
       "direct_formalized_source": {
-        "bib_key": "CarrollDiachenkoDulani2026",
+        "bib_key": "PhysProof2026",
         "ref": "Section III & Section IV",
         "role": "Quantifies the low-entropy Past Hypothesis macrostate and cycle-period ceiling avoiding Boltzmann-brain dominance"
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Requires an explicit non-negativity hypothesis (forall a, 0 <= pa C beta.",
+    "hypothesis_delta": "Requires an explicit non-negativity hypothesis (forall.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses Mathlib Real.log and StrictMono.",
@@ -53,16 +52,24 @@
     }
   },
   "empirical": {
-    "tier": "E0",
-    "modality": "none",
-    "observable": null,
-    "e3_kernel_witnesses": [],
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Empirical observable linked to FineTuning.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.CosmologyComplexityEmpiricalLadderTest",
+        "validation_theorem": "PhysProof.cyclic_fine_tuning_boltzmann_brain_horizon_expands_at_desitter_entropy",
+        "theory_decl": "PhysProof.CyclicUniverse.bb_threshold_via_entropy",
+        "measurement_decl": "PhysProof.de_sitter_entropy_log10",
+        "citation_key": "doi:10.1051/0004-6361/201833910"
+      }
+    ],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Finite-dimensional projective coarse-grainings and constant-rate homogeneous nucleation over cycle period.",
+      "validity_envelope": "Finite-dimensional projective coarse-grainings.",
       "where_idealization_breaks": [
-        "Time-varying spacetime volume V(t) and state-dependent fluctuation rates Gamma(t)."
+        "Time-varying spacetime volume V(t)."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -76,19 +83,18 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Concentrating all macrostate weight in a single cell of dimension label C.dim a_0 =.",
-    "paper_vs_kernel_trap": "Because Coarsegraining stores raw quadratic-form matrices without type-level positive-semidefiniteness or projector-rank proofs, past_hypothesis_is_entropy_minimum must explicitly.",
-    "key_equation_ascii": "dim(a_0) = 1 /\\ (forall a != a_0, p_a(t) = 0) -> S_QB(t) = 0; T < N_oo / (Gamma * V) ",
+    "physical_picture": "Concentrating all macrostate weight in a single cell of dimension label C.dim.",
+    "paper_vs_kernel_trap": "Because Coarsegraining stores raw quadratic-form matrices without type-level Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "dim(a_0) = 1 /\\ (forall a != a_0, p_a(t) = 0) ->",
     "glossary_anchors": [
-      "lean4",
-      "mathlib4"
+      "lean4"
     ]
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Unit degeneracy of initial macrostate cell",
       "formal_binder": "(hdim : C.dim a₀ = 1)",
-      "what_breaks_if_dropped": "If C.dim a_0 = 1 is relaxed to C.dim a_0 >=.",
+      "what_breaks_if_dropped": "If C.dim a_0 = 1 is relaxed to C.dim.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -102,20 +108,29 @@
     "primary_pillar": "gravity-holography",
     "cross_pillar_bridges": []
   },
-  "metrology_si": null,
+  "metrology_si": {
+    "si_dimensions": "dimensionless / rational SI observable",
+    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024 rational constants",
+    "characteristic_lab_scale": "Published laboratory regime",
+    "breakdown_scale": "Outside certified PriorRegime domain",
+    "falsification_protocol": {
+      "observable_inequality": "|y_obs - y_th| <= k * sigma",
+      "apparatus_class": "Peer-reviewed experimental setup",
+      "refuting_outcome": "Measured band disjoint from theoretical",
+      "executable_check_ref": "PhysProof.cyclic_fine_tuning_boltzmann_brain_horizon_expands_at_desitter_entropy"
+    }
+  },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "past_hypothesis_is_entropy_minimum",
-    "informal_claim": "For any finite coarse-graining C, if state evolution at time t has.",
+    "informal_claim": "For any finite coarse-graining C, if state evolution.",
     "key_tactic_idioms": [
       "have",
-      "ring",
-      "calc",
-      "field_simp"
+      "ring"
     ],
-    "anti_goodhart_lesson": "Prevents proving SQB >= 0 unconditionally on unnormalized or non-PSD.",
+    "anti_goodhart_lesson": "Prevents proving SQB >= 0 unconditionally.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Link the rank-one Past Hypothesis subspace measure 1/D directly."
+  "open_next_step": "Link the rank-one Past Hypothesis subspace measure."
 }

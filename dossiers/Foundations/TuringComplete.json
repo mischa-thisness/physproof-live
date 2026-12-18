@@ -21,7 +21,8 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
-      "PhysProof.bfStep_nil_impossible"
+      "PhysProof.bfStep_nil_impossible",
+      "PhysProof.hWfPC_unsatisfiable"
     ],
     "audit_notes": "Pure-kernel axiom closure (three standard Lean axioms, zero sorrys, zero."
   },
@@ -77,7 +78,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Each non-halting register-machine step maps to a deterministic sequence of Brainfuck head Formalized.",
+    "physical_picture": "Each non-halting register-machine step maps to a deterministic sequence of Brainfuck head Formalized Formalized.",
     "paper_vs_kernel_trap": "Despite the module name TuringComplete, a fixed one-cell-per-register compiler on 8-bit UInt8 cells Formalized.",
     "key_equation_ascii": "pc_len <= 256 and trace_regs < 256 => (RM halts -> BFMultiStep N (compile rm, initBF)",
     "glossary_anchors": [

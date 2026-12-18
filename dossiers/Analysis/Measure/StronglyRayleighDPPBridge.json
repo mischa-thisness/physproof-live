@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.Measure.StronglyRayleighDPPBridge",
   "fingerprints": {
-    "decl_sig_sha256": "d4b7a6034a61664d50986819a987ab3a9718913b356229aae2f77a87b64a015e",
+    "decl_sig_sha256": "64e372cb64000c142bf2569428623e8837035c2d69190ba459996c854745f33b",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Discrete fermionic configurations exhibit repulsive exclusion governed by principal minors Formalized.",
+    "physical_picture": "Discrete fermionic configurations exhibit repulsive exclusion governed by principal minors Formalized Formalized.",
     "paper_vs_kernel_trap": "Textbooks state 0 <= K <= I for bounded operators on l^2(I) Formalized.",
     "key_equation_ascii": "0 <= K <= I  ==>  exists! mu on (I -> Bool), forall F, mu(X >= F) = det(K|_F)",
     "glossary_anchors": [

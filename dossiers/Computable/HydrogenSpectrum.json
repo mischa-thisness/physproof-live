@@ -59,7 +59,7 @@
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.ParticlePhysics.HydrogenSpectrumTest",
-        "validation_theorem": "PhysProof.hspec_w9_ionization_dirac_ladder_and_reduced_mass_matches_derived",
+        "validation_theorem": "PhysProof.hspec_w22_nist_lyman_balmer_residuals_and_recoil_ratio_matches_derived",
         "theory_decl": "PhysProof.Computable.hydrogenEnergy",
         "measurement_decl": "PhysProof.proton_mass_mev",
         "citation_key": "doi:10.1103/revmodphys.97.025002"
@@ -136,7 +136,7 @@
       "observable_inequality": "|E_obs(n_u -> n_l) - (m_r / m_e) * Ry *",
       "apparatus_class": "Doppler-free two-photon laser frequency-comb",
       "refuting_outcome": "Gross level spacing deviating from 1/n^2",
-      "executable_check_ref": "PhysProof.hspec_w9_ionization_dirac_ladder_and_reduced_mass_matches_derived"
+      "executable_check_ref": "PhysProof.hspec_w22_nist_lyman_balmer_residuals_and_recoil_ratio_matches_derived"
     }
   },
   "ai_rlvr": {

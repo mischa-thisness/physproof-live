@@ -77,8 +77,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Even without relativistic spacetime symmetry, finite-range quantum interactions propagate operator correlations inside Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
-    "paper_vs_kernel_trap": "Informal lattice proofs differentiate formal infinite-volume exponentials directly, whereas Lean requires bounded operators Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "physical_picture": "Even without relativistic spacetime symmetry, finite-range quantum interactions propagate operator correlations inside Formalized and typechecked directly inside the Lean 4.",
+    "paper_vs_kernel_trap": "Informal lattice proofs differentiate formal infinite-volume exponentials directly, whereas Lean requires bounded operators Formalized and typechecked directly inside the Lean 4.",
     "key_equation_ascii": "||[exp(itH) A exp(-itH), B]|| <= 2 ||A|| ||B|| (c |t|)^d / d!",
     "glossary_anchors": [
       "causal-firewall",

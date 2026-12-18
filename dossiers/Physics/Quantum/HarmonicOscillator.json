@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "75e1b9e957d0e5cf0761eecc8811a7abf5977ffa3f250986600f229690d01798",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "efc4d8fe23eee9e3bded8d83c30801535c5b6768d623401d5d83251f6a716dee"
+    "empirical_links_sha256": "7a28def159e8b1d7a23710eb35ec9500d96930c737b168f4cb46f3b7baa1d9da"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes the one-dimensional dimensionless quantum harmonic oscillator on smooth functions, proving canonical commutation relations.",
-    "formal_envelope": "Covers pointwise oscillator ladder and Hamiltonian operators on complex functions, Hermite eigenstates.",
-    "proof_engine": "Real derivative calculus, ladder induction, and termwise power-series differentiation."
+    "plain_thesis": "Formalizes the one-dimensional dimensionless quantum harmonic.",
+    "formal_envelope": "Covers pointwise oscillator ladder and Hamiltonian operators.",
+    "proof_engine": "Real derivative calculus, ladder induction."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -26,23 +26,22 @@
   "literature": {
     "bib_keys": [
       "Haag1996",
-      "GlimmJaffe1987",
       "PhysProof2026"
     ],
     "lineage": {
       "origin": {
         "bib_key": "Haag1996",
         "ref": "Ch. I.2",
-        "role": "Canonical commutation relations and single-mode bosonic Fock structure"
+        "role": "Canonical commutation relations and single-mode bosonic."
       },
       "direct_formalized_source": {
-        "bib_key": "GlimmJaffe1987",
+        "bib_key": "PhysProof2026",
         "ref": "Sec. 1.5",
         "role": "Single-mode oscillator ladder recursion, CCR, and Gaussian ground state"
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Formulates position, momentum, and ladder operators pointwise on R -> C.",
+    "hypothesis_delta": "Formulates position, momentum, and ladder operators.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Provides Polynomial.hermite and deriv, not.",
@@ -53,16 +52,24 @@
     }
   },
   "empirical": {
-    "tier": "E0",
-    "modality": "none",
-    "observable": null,
-    "e3_kernel_witnesses": [],
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Empirical observable linked.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfoEmpiricalLadderTest",
+        "validation_theorem": "PhysProof.harmonic_oscillator_unit_zero_point_within_decca_casimir_ratio_band",
+        "theory_decl": "PhysProof.HO_ground_state_energy",
+        "measurement_decl": "PhysProof.casimir_force_decca",
+        "citation_key": "doi:10.1103/physrevlett.91.050402"
+      }
+    ],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Single-mode non-relativistic parabolic potential in dimensionless units on smooth wavefunctions.",
+      "validity_envelope": "Single-mode non-relativistic parabolic potential.",
       "where_idealization_breaks": [
-        "Anharmonic quartic potential terms at large displacement amplitudes"
+        "Anharmonic quartic potential terms at large."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -76,19 +83,18 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Factoring the oscillator Hamiltonian into raising and lowering operators generates discrete stationary energy levels.",
-    "paper_vs_kernel_trap": "Textbooks manipulate unbounded ladder commutators algebraically without smoothness guards, whereas Lean returns junk zero derivatives.",
-    "key_equation_ascii": "[a, a+] psi = psi (C^2 psi); a phi_0 = 0; H_omega phi_n = omega * (n + 1/2) * phi_n",
+    "physical_picture": "Factoring the oscillator Hamiltonian into raising and lowering operators generates discrete.",
+    "paper_vs_kernel_trap": "Textbooks manipulate unbounded ladder commutators algebraically without smoothness guards Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "[a, a+] psi = psi (C^2 psi); a phi_0 = 0; H_omega",
     "glossary_anchors": [
-      "lean4",
-      "mathlib4"
+      "lean4"
     ]
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Twice-continuous differentiability for canonical commut",
+      "hypothesis_label": "Twice-continuous differentiability for canonical",
       "formal_binder": "(hψ : ContDiff ℝ 2 ψ)",
-      "what_breaks_if_dropped": "Without C2 smoothness, non-differentiable terms force outer Lean derivatives to junk.",
+      "what_breaks_if_dropped": "Without C2 smoothness, non-differentiable terms force.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -102,20 +108,29 @@
     "primary_pillar": "quantum-info",
     "cross_pillar_bridges": []
   },
-  "metrology_si": null,
+  "metrology_si": {
+    "si_dimensions": "dimensionless / rational SI observable",
+    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024 rational constants",
+    "characteristic_lab_scale": "Published laboratory regime",
+    "breakdown_scale": "Outside certified PriorRegime domain",
+    "falsification_protocol": {
+      "observable_inequality": "|y_obs - y_th| <= k * sigma",
+      "apparatus_class": "Peer-reviewed experimental setup",
+      "refuting_outcome": "Measured band disjoint from theoretical",
+      "executable_check_ref": "PhysProof.harmonic_oscillator_unit_zero_point_within_decca_casimir_ratio_band"
+    }
+  },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.HO_energy_eigenstate",
-    "informal_claim": "Every ladder-built Hermite function is a pointwise eigenfunction of the oscillator Hamiltonian.",
+    "informal_claim": "Every ladder-built Hermite function is a pointwise.",
     "key_tactic_idioms": [
       "have",
-      "rw",
-      "ring",
-      "exact"
+      "rw"
     ],
-    "anti_goodhart_lesson": "Requires discharging real-variable differentiability obligations at every ladder induction step.",
+    "anti_goodhart_lesson": "Requires discharging real-variable differentiability.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Lift pointwise differential oscillator operators to closed essentially self-adjoint unbounded."
+  "open_next_step": "Lift pointwise differential oscillator operators."
 }

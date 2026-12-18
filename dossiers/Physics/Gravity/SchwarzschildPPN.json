@@ -21,7 +21,10 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
-      "PhysProof.Physics.Gravity.SchwarzschildPPN.brans_dicke_omega_zero_excluded"
+      "PhysProof.Physics.Gravity.SchwarzschildPPN.brans_dicke_omega_zero_excluded",
+      "PhysProof.Physics.Gravity.SchwarzschildPPN.first_law_entropy_fails_at_zero_mass",
+      "PhysProof.Physics.Gravity.SchwarzschildPPN.first_law_fails_at_zero_mass",
+      "PhysProof.Physics.Gravity.SchwarzschildPPN.isotropic_spatial_conformal_fails_at_isotropic_horizon"
     ],
     "audit_notes": "100% pure kernel (assert_pure_kernel verified on all 52."
   },
@@ -60,14 +63,67 @@
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.CosmologyGravity.PPNSchwarzschildCassiniTie",
+        "validation_theorem": "PhysProof.PPNSchwarzschildCassiniTie.schwarzschild_beta_mem_llr",
+        "theory_decl": "PhysProof.Physics.Gravity.SchwarzschildPPN.ppn_beta_iff",
+        "measurement_decl": "PhysProof.ppn_beta",
+        "citation_key": "doi:10.1088/0264-9381/29/18/184004"
+      },
+      {
+        "validation_module": "PhysProof.Validation.CosmologyGravity.PPNSchwarzschildCassiniTie",
+        "validation_theorem": "PhysProof.PPNSchwarzschildCassiniTie.isotropic_beta_tie_needs_positive_mass",
+        "theory_decl": "PhysProof.Physics.Gravity.SchwarzschildPPN.isotropicLapse",
+        "measurement_decl": "PhysProof.ppn_beta",
+        "citation_key": "doi:10.1088/0264-9381/29/18/184004"
+      },
+      {
+        "validation_module": "PhysProof.Validation.CosmologyGravity.PPNSchwarzschildCassiniTie",
+        "validation_theorem": "PhysProof.PPNSchwarzschildCassiniTie.without_lapse_gamma_not_mem_cassini",
+        "theory_decl": "PhysProof.Physics.Gravity.SchwarzschildPPN.isotropic_grr_without_lapse_gamma_iff",
+        "measurement_decl": "PhysProof.ppn_gamma",
+        "citation_key": "doi:10.1038/nature01997"
+      },
+      {
+        "validation_module": "PhysProof.Validation.CosmologyGravity.PPNSchwarzschildCassiniTie",
         "validation_theorem": "PhysProof.PPNSchwarzschildCassiniTie.cassini_does_not_force_schwarzschild",
         "theory_decl": "PhysProof.Physics.Gravity.SchwarzschildPPN.ppnSpatial",
         "measurement_decl": "PhysProof.ppn_gamma",
         "citation_key": "doi:10.1038/nature01997"
+      },
+      {
+        "validation_module": "PhysProof.Validation.CosmologyGravity.PPNSchwarzschildCassiniTie",
+        "validation_theorem": "PhysProof.PPNSchwarzschildCassiniTie.schwarzschild_gamma_mem_cassini",
+        "theory_decl": "PhysProof.Physics.Gravity.SchwarzschildPPN.ppn_gamma_iff",
+        "measurement_decl": "PhysProof.ppn_gamma",
+        "citation_key": "doi:10.1038/nature01997"
+      },
+      {
+        "validation_module": "PhysProof.Validation.CosmologyGravity.PPNSchwarzschildCassiniTie",
+        "validation_theorem": "PhysProof.PPNSchwarzschildCassiniTie.isotropic_lapse_beta_mem_llr",
+        "theory_decl": "PhysProof.Physics.Gravity.SchwarzschildPPN.isotropic_ppn_beta_iff",
+        "measurement_decl": "PhysProof.ppn_beta",
+        "citation_key": "doi:10.1088/0264-9381/29/18/184004"
       }
     ],
     "corpus_validation_links": [],
-    "benchmarks": [],
+    "benchmarks": [
+      {
+        "experiment": "PPN parameter β (Lunar Laser Ranging)",
+        "bib_key": "CODATA2022",
+        "citation_key": "doi:10.1088/0264-9381/29/18/184004",
+        "year": 2012,
+        "method_apparatus": "Williams, Turyshev, Boggs, Class. Quantum Grav. 29, 184004 (2012)",
+        "measured_value": "1000041/1000000",
+        "error_budget": {
+          "stat_1sigma": "combined_only (39/500000)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
     "regime_and_breakdown": {
       "validity_envelope": "Static spherically symmetric vacuum exterior rho >.",
       "where_idealization_breaks": [
@@ -119,7 +175,7 @@
       "observable_inequality": "|gamma - 1| <= 4.6e-5 and |beta - 1| <=",
       "apparatus_class": "Dual-frequency X/Ka-band spacecraft Shapiro",
       "refuting_outcome": "Statistically significant solar-system",
-      "executable_check_ref": "PhysProof.PPNSchwarzschildCassiniTie.cassini_does_not_force_schwarzschild"
+      "executable_check_ref": "PhysProof.PPNSchwarzschildCassiniTie.schwarzschild_beta_mem_llr"
     }
   },
   "ai_rlvr": {

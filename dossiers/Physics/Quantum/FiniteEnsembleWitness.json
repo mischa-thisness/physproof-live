@@ -59,36 +59,8 @@
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.QDRepeatedWitnessBridge",
-        "validation_theorem": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w7_heterogeneous_and_boundary_forty_trial_matches_derived",
-        "theory_decl": "PhysProof.FiniteEnsembleWitness.acceptance",
-        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
-        "citation_key": "doi:10.1016/j.scib.2019.03.032"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.QDAttemptedTrialsBridge",
-        "validation_theorem": "PhysProof.Validation.QDAttemptedTrialsBridge.qd_att_w18_center_fair_acceptance_and_raw_outcome_conservation_matches_derived",
+        "validation_theorem": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w34_bound_ideal_matches_derived",
         "theory_decl": "PhysProof.FiniteEnsembleWitness.targetPOVM",
-        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
-        "citation_key": "doi:10.1016/j.scib.2019.03.032"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.QDAttemptedTrialsBridge",
-        "validation_theorem": "PhysProof.Validation.QDAttemptedTrialsBridge.qd_att_w18_fair_count_partition_of_unity_and_ideal_gap_matches_derived",
-        "theory_decl": "PhysProof.FiniteEnsembleWitness.targetPOVM",
-        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
-        "citation_key": "doi:10.1016/j.scib.2019.03.032"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.QDRepeatedWitnessBridge",
-        "validation_theorem": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w18_high_power_one_and_two_trial_dominance_matches_derived",
-        "theory_decl": "PhysProof.FiniteEnsembleWitness.targetPOVM",
-        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
-        "citation_key": "doi:10.1016/j.scib.2019.03.032"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.QDReadoutBridge",
-        "validation_theorem": "PhysProof.Validation.QDReadoutBridge.qd_ro_w18_interval_biased_retention_band_and_center_matches_derived",
-        "theory_decl": "PhysProof.FiniteEnsembleWitness.witness",
         "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
         "citation_key": "doi:10.1016/j.scib.2019.03.032"
       },
@@ -96,6 +68,34 @@
         "validation_module": "PhysProof.Validation.QuantumInfo.QDRepeatedWitnessBridge",
         "validation_theorem": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w26_ideal_vs_center_one_and_two_trial_deficits_matches_derived",
         "theory_decl": "PhysProof.FiniteEnsembleWitness.targetPOVM",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDRepeatedWitnessBridge",
+        "validation_theorem": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w30_boundary_vs_center_one_and_two_trial_advantages_matches_derived",
+        "theory_decl": "PhysProof.FiniteEnsembleWitness.targetPOVM",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDRepeatedWitnessBridge",
+        "validation_theorem": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w26_high_power_vs_center_one_and_two_trial_advantages_matches_derived",
+        "theory_decl": "PhysProof.FiniteEnsembleWitness.acceptance",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDRepeatedWitnessBridge",
+        "validation_theorem": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w30_high_power_vs_boundary_one_and_two_trial_advantages_matches_derived",
+        "theory_decl": "PhysProof.FiniteEnsembleWitness.acceptance",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "citation_key": "doi:10.1016/j.scib.2019.03.032"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.QDRepeatedWitnessBridge",
+        "validation_theorem": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w18_flipped_target_all_trials_zero_and_center_single_step_matches_derived",
+        "theory_decl": "PhysProof.FiniteEnsembleWitness.acceptance",
         "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
         "citation_key": "doi:10.1016/j.scib.2019.03.032"
       }
@@ -171,7 +171,7 @@
       "observable_inequality": "acceptance(v, rho_bisep) <= 1/2 (equivalently",
       "apparatus_class": "6-photon SPDC polarization branching",
       "refuting_outcome": "Certified biseparable mixture achieving",
-      "executable_check_ref": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w7_heterogeneous_and_boundary_forty_trial_matches_derived"
+      "executable_check_ref": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w34_bound_ideal_matches_derived"
     }
   },
   "ai_rlvr": {

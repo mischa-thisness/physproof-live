@@ -83,8 +83,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "False positives, false negatives, and missed clicks sit cleanly inside quantum theory.",
-    "paper_vs_kernel_trap": "Heuristic dark-count subtraction can yield negative probabilities, whereas Lean enforces Formalized and typechecked.",
+    "physical_picture": "False positives, false negatives, and missed clicks sit cleanly inside quantum theory Formalized.",
+    "paper_vs_kernel_trap": "Heuristic dark-count subtraction can yield negative probabilities, whereas Lean enforces Formalized and typechecked Formalized.",
     "key_equation_ascii": "P_yes(confused Lambda r, rho) = alpha + (1 - alph",
     "glossary_anchors": [
       "quantum-darwinism"

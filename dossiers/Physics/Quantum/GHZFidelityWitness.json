@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves product-state and heterogeneous biseparable-mixture fidelity.",
-    "formal_envelope": "Covers explicit orthonormal Schmidt states, dependent cut.",
-    "proof_engine": "Uses Cauchy-Schwarz sum bounds, Pythagorean norms."
+    "plain_thesis": "Proves product-state and heterogeneous biseparable-mixture.",
+    "formal_envelope": "Covers explicit orthonormal Schmidt states.",
+    "proof_engine": "Uses Cauchy-Schwarz sum bounds, Pythagorean."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel E3-bridged module with zero custom axioms."
+    "audit_notes": "Pure-kernel E3-bridged module with zero custom."
   },
   "literature": {
     "bib_keys": [
@@ -32,7 +32,7 @@
       "origin": {
         "bib_key": "BarnumKnill2002",
         "ref": "J. Math. Phys. 43, 209",
-        "role": "Bounds quantum state overlap fidelity by maximal squared."
+        "role": "Bounds quantum state overlap fidelity."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Takes finite orthonormal Schmidt families as explicit.",
+    "hypothesis_delta": "Takes finite orthonormal Schmidt families.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Has Orthonormal and TensorProduct.inner; lacks.",
@@ -57,10 +57,10 @@
     "observable": "Ensemble overlap fidelity F = sum_j w_j.",
     "e3_kernel_witnesses": [
       {
-        "validation_module": "PhysProof.Validation.QuantumInfo.QDBranchingBBridge",
-        "validation_theorem": "PhysProof.Validation.QDBranchingBBridge.recorded_center_reproduced",
-        "theory_decl": "PhysProof.GHZFidelityWitness.ensembleFidelity",
-        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityB",
+        "validation_module": "PhysProof.Validation.QuantumInfo.GHZBipartitionBridge",
+        "validation_theorem": "PhysProof.ghz_bip_w26_cut_product_headroom_and_setting_a_lower_excess_matches_derived",
+        "theory_decl": "PhysProof.GHZFidelityWitness.pureFidelity",
+        "measurement_decl": "PhysProof.qdPhotonicBranchingFidelityA",
         "citation_key": "doi:10.1016/j.scib.2019.03.032"
       }
     ],
@@ -69,7 +69,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Convex ensembles of unit product states.",
       "where_idealization_breaks": [
-        "Nonorthogonal branch states lift maximum product."
+        "Nonorthogonal branch states lift."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -84,17 +84,17 @@
   },
   "pedagogy": {
     "physical_picture": "A factorized cut state aligns no better than the largest squared Schmidt.",
-    "paper_vs_kernel_trap": "This module supplies explicit orthonormal Schmidt expansions for each cut isometry rather Formalized.",
-    "key_equation_ascii": "|<sum_i s_i (a_i (x) b_i), x (x) y>|^2 <= max_i |",
+    "paper_vs_kernel_trap": "This module supplies explicit orthonormal Schmidt expansions for each cut isometry.",
+    "key_equation_ascii": "|<sum_i s_i (a_i (x) b_i), x (x) y>|^2 <",
     "glossary_anchors": [
       "assert-pure-kernel"
     ]
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Orthonormality of Schmidt branch families",
-      "formal_binder": "(ha : Orthonormal ℂ a) (hb : Orthonormal ℂ b)",
-      "what_breaks_if_dropped": "If branch vectors are nonorthogonal, Bessel's inequality.",
+      "hypothesis_label": "Orthonormality of Schmidt branch",
+      "formal_binder": "(ha : Orthonormal ℂ a) (hb : Orthono",
+      "what_breaks_if_dropped": "If branch vectors are nonorthogonal, Bessel's.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.GHZFidelityWitness.nonorthogonal_branch_control",
       "witness_module": "PhysProof.Physics.Quantum.GHZFidelityWitness"
@@ -109,21 +109,21 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless squared overlap fidelity",
-    "codata_or_pdg_anchor": "CODATA 2022 h = 6.62607015e-34 J s and c =",
+    "si_dimensions": "1 (dimensionless squared overlap",
+    "codata_or_pdg_anchor": "CODATA 2022 h = 6.62607015e-34 J s",
     "characteristic_lab_scale": "6-photon branching benchmark",
-    "breakdown_scale": "Nonzero branch overlap |<a_0, a_1>| > 0",
+    "breakdown_scale": "Nonzero branch overlap |<a_0, a_1>|",
     "falsification_protocol": {
-      "observable_inequality": "ensembleFidelity(balancedTarget, w, psi_bisep)",
-      "apparatus_class": "Multi-photon polarization interferometer",
-      "refuting_outcome": "Prepared incoherent mixture of cut-product",
-      "executable_check_ref": "PhysProof.Validation.QDBranchingBBridge.recorded_center_reproduced"
+      "observable_inequality": "ensembleFidelity(balancedTarget, w",
+      "apparatus_class": "Multi-photon polarization",
+      "refuting_outcome": "Prepared incoherent mixture",
+      "executable_check_ref": "PhysProof.ghz_bip_w26_cut_product_headroom_and_setting_a_lower_excess_matches_derived"
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.GHZFidelityWitness.finite_biseparable_fidelity_le",
-    "informal_claim": "Proves that any convex ensemble of unit cut-product.",
+    "informal_claim": "Proves that any convex ensemble of unit.",
     "key_tactic_idioms": [
       "rw",
       "have"
@@ -132,5 +132,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove finite-dimensional SVD Schmidt-decomposition."
+  "open_next_step": "Prove finite-dimensional SVD."
 }

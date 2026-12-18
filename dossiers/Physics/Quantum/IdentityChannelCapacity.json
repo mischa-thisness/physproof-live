@@ -64,6 +64,13 @@
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.IdentityCapacityBenchmark",
+        "validation_theorem": "PhysProof.idcap_w31_qkd_holevo_bands_matches_derived",
+        "theory_decl": "PhysProof.Quantum.IdentityChannel.Achievable",
+        "measurement_decl": "PhysProof.micius_qkd_rate_ratio",
+        "citation_key": "doi:10.1038/nature23655"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.IdentityCapacityBenchmark",
         "validation_theorem": "PhysProof.idcap_w4_capacity_entropy_and_shor_preskill_lock_matches_derived",
         "theory_decl": "PhysProof.Quantum.IdentityChannel.capacity_eq_one",
         "measurement_decl": "PhysProof.micius_qkd_rate_ratio",
@@ -85,21 +92,14 @@
       },
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.IdentityCapacityBenchmark",
-        "validation_theorem": "PhysProof.idcap_w19_capacity_additivity_and_landauer_erasure_bridge_matches_derived",
+        "validation_theorem": "PhysProof.idcap_w15_state_measurement_trace_and_qkd_headroom_matches_derived",
         "theory_decl": "PhysProof.Quantum.IdentityChannel.capacity_eq_one",
         "measurement_decl": "PhysProof.micius_qkd_rate_ratio",
         "citation_key": "doi:10.1038/nature23655"
       },
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.IdentityCapacityBenchmark",
-        "validation_theorem": "PhysProof.idcap_w31_qkd_holevo_bands_matches_derived",
-        "theory_decl": "PhysProof.Quantum.IdentityChannel.Achievable",
-        "measurement_decl": "PhysProof.micius_qkd_rate_ratio",
-        "citation_key": "doi:10.1038/nature23655"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.IdentityCapacityBenchmark",
-        "validation_theorem": "PhysProof.idcap_w15_state_measurement_trace_and_qkd_headroom_matches_derived",
+        "validation_theorem": "PhysProof.idcap_w23_qkd_interval_headroom_and_superluminal_exclusion_band_matches_derived",
         "theory_decl": "PhysProof.Quantum.IdentityChannel.capacity_eq_one",
         "measurement_decl": "PhysProof.micius_qkd_rate_ratio",
         "citation_key": "doi:10.1038/nature23655"
@@ -176,7 +176,7 @@
       "observable_inequality": "R_classical <= 1 + 1/n bits/qubit",
       "apparatus_class": "Unassisted single-photon polarization-qubit",
       "refuting_outcome": "Reliable unassisted transmission of R > 1 +",
-      "executable_check_ref": "PhysProof.idcap_w4_capacity_entropy_and_shor_preskill_lock_matches_derived"
+      "executable_check_ref": "PhysProof.idcap_w31_qkd_holevo_bands_matches_derived"
     }
   },
   "ai_rlvr": {

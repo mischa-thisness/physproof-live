@@ -61,11 +61,32 @@
     "observable": "Extracted cyclic feedback work ratio.",
     "e3_kernel_witnesses": [
       {
-        "validation_module": "PhysProof.Validation.LandauerLadderTest",
-        "validation_theorem": "PhysProof.landauer_hong2016_swap_witness_mem_interval",
-        "theory_decl": "PhysProof.CanonicalFeedback.gibbs",
-        "measurement_decl": "PhysProof.landauer_hong2016_nanomagnet",
-        "citation_key": "doi:10.1126/sciadv.1501492"
+        "validation_module": "PhysProof.Validation.InformationEngineTest",
+        "validation_theorem": "PhysProof.info_w16_szilard_utilization_partition_and_canonical_headroom_matches_derived",
+        "theory_decl": "PhysProof.CanonicalFeedback.revealChannel",
+        "measurement_decl": "PhysProof.toyabe_info_engine_work_ratio",
+        "citation_key": "doi:10.1038/nphys1821"
+      },
+      {
+        "validation_module": "PhysProof.Validation.InformationEngineTest",
+        "validation_theorem": "PhysProof.info_w16_szilard_utilization_partition_and_canonical_headroom_matches_derived",
+        "theory_decl": "PhysProof.CanonicalFeedback.revealChannel",
+        "measurement_decl": "PhysProof.koski_set_demon_work_ratio",
+        "citation_key": "doi:10.1103/physrevlett.113.030601"
+      },
+      {
+        "validation_module": "PhysProof.Validation.InformationEngineTest",
+        "validation_theorem": "PhysProof.info_w24_canonical_to_experimental_work_offsets_and_ceiling_gap_matches_derived",
+        "theory_decl": "PhysProof.CanonicalFeedback.revealChannel",
+        "measurement_decl": "PhysProof.toyabe_info_engine_work_ratio",
+        "citation_key": "doi:10.1038/nphys1821"
+      },
+      {
+        "validation_module": "PhysProof.Validation.InformationEngineTest",
+        "validation_theorem": "PhysProof.info_w24_canonical_to_experimental_work_offsets_and_ceiling_gap_matches_derived",
+        "theory_decl": "PhysProof.CanonicalFeedback.revealChannel",
+        "measurement_decl": "PhysProof.koski_set_demon_work_ratio",
+        "citation_key": "doi:10.1103/physrevlett.113.030601"
       },
       {
         "validation_module": "PhysProof.Validation.InformationEngineTest",
@@ -80,27 +101,6 @@
         "theory_decl": "PhysProof.CanonicalFeedback.gibbs",
         "measurement_decl": "PhysProof.landauer_gaudenzi2018_fe8",
         "citation_key": "doi:10.1038/s41567-018-0070-7"
-      },
-      {
-        "validation_module": "PhysProof.Validation.InformationEngineTest",
-        "validation_theorem": "PhysProof.info_w32_dissipated_excess_matches_derived",
-        "theory_decl": "PhysProof.CanonicalFeedback.revealChannel",
-        "measurement_decl": "PhysProof.toyabe_info_engine_work_ratio",
-        "citation_key": "doi:10.1038/nphys1821"
-      },
-      {
-        "validation_module": "PhysProof.Validation.InformationEngineTest",
-        "validation_theorem": "PhysProof.info_w32_dissipated_excess_matches_derived",
-        "theory_decl": "PhysProof.CanonicalFeedback.revealChannel",
-        "measurement_decl": "PhysProof.koski_set_demon_work_ratio",
-        "citation_key": "doi:10.1103/physrevlett.113.030601"
-      },
-      {
-        "validation_module": "PhysProof.Validation.LandauerLadderTest",
-        "validation_theorem": "PhysProof.landauer_jun2014_lower_edge_cleared_by_reeb_wolf",
-        "theory_decl": "PhysProof.CanonicalFeedback.gibbs",
-        "measurement_decl": "PhysProof.landauer_jun2014_asymptotic",
-        "citation_key": "doi:10.1103/physrevlett.113.190601"
       }
     ],
     "corpus_validation_links": [],
@@ -174,7 +174,7 @@
       "observable_inequality": "Delta F - <W> <= (k_B * T) * I(M; X)",
       "apparatus_class": "Single-electron-transistor (SET)",
       "refuting_outcome": "Cyclic ensemble-averaged work",
-      "executable_check_ref": "PhysProof.landauer_hong2016_swap_witness_mem_interval"
+      "executable_check_ref": "PhysProof.info_w16_szilard_utilization_partition_and_canonical_headroom_matches_derived"
     }
   },
   "ai_rlvr": {

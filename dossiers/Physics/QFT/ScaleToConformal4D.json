@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "When a conserved stress tensor has a double-divergence trace, local Polchinski improvement Formalized.",
-    "paper_vs_kernel_trap": "Whether unitary Poincare- and scale-invariant 4D quantum field theories are automatically conformal remains Formalized.",
+    "physical_picture": "When a conserved stress tensor has a double-divergence trace, local Polchinski improvement.",
+    "paper_vs_kernel_trap": "Whether unitary Poincare- and scale-invariant 4D quantum field theories are automatically conformal remains.",
     "key_equation_ascii": "d_mu(x_nu T^{mu nu}) = T^mu_mu; T_imp^{mu nu} = T^{mu nu} + Delta T^{mu nu} => (T_imp",
     "glossary_anchors": [
       "assert-pure-kernel",

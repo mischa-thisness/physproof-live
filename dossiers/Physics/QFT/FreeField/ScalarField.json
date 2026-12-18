@@ -77,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Free Klein-Gordon quanta propagate independently on the positive-mass hyperboloid; outside the lightcone Formalized.",
+    "physical_picture": "Free Klein-Gordon quanta propagate independently on the positive-mass hyperboloid; outside the lightcone Formalized Formalized and typechecked.",
     "paper_vs_kernel_trap": "This zero-axiom WightmanTheory inhabitant models a non-interacting 4D free scalar field; because totalized Formalized.",
     "key_equation_ascii": "[Phi(f), Phi(g)] Psi = 2i Im(<f_shell, g_shell>) Psi = 0 for spacelike supp(f), supp(",
     "glossary_anchors": [

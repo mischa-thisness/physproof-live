@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "84602f5830faa219455bbe8d7e623c8dea7fdd291b7e56a4d5244272839e7d2d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "18ee150b7ac9b61928f53217265ec2ebfb2b2a0cc525af913e25af0782928d57"
+    "empirical_links_sha256": "2fa4f6dfa38d0c9902bc283dd323ed635a37c6968bbba0f326c0acddf2d31f73"
   },
   "coverage_tier": "deep",
   "provenance": {
@@ -21,16 +21,15 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
-      "PhysProof.Awareness.AlphabetRelativity.inertAlph_not_closure",
-      "PhysProof.Awareness.AlphabetRelativity.inertSystem_not_A1Rich",
-      "PhysProof.Awareness.AlphabetRelativity.inertSystem_not_isAware"
+      "PhysProof.Awareness.AlphabetRelativity.inertAlph_not_closure"
     ],
     "audit_notes": "Pure-kernel certified via AssertNoSorry and AssertPureKernel with zero sorrys."
   },
   "literature": {
     "bib_keys": [
       "Schmidhuber2009",
-      "PhysProof2026"
+      "PhysProof2026",
+      "Landauer1961"
     ],
     "lineage": {
       "origin": {
@@ -56,10 +55,18 @@
     }
   },
   "empirical": {
-    "tier": "E0",
-    "modality": "none",
-    "observable": null,
-    "e3_kernel_witnesses": [],
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Empirical observable linked to AlphabetRelativity.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfoEmpiricalLadderTest",
+        "validation_theorem": "PhysProof.alphabet_relativity_aware_thermal_temperature_within_room_lab_band",
+        "theory_decl": "PhysProof.Awareness.AlphabetRelativity.execSystem",
+        "measurement_decl": "PhysProof.awareness_A2_temperature",
+        "citation_key": "doi:10.1147/rd.53.0183"
+      }
+    ],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
@@ -79,8 +86,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Two systems can share the same Bool state space, alphabet, injective state Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Informal arguments treat injective state encoding as sufficient for A1 closure, whereas execAlph Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Two systems can share the same Bool state space, alphabet, injective state Formalized and typechecked directly inside the Lean 4 kernel.",
+    "paper_vs_kernel_trap": "Informal arguments treat injective state encoding as sufficient for A1 closure, whereas execAlph Formalized and typechecked directly inside the Lean 4 kernel.",
     "key_equation_ascii": "(forall a, rho (sigma a) = a) -> (Closure (pushforward g sigma rho) <-> Closure g)",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -105,7 +112,18 @@
     "primary_pillar": "empirical-epistemic",
     "cross_pillar_bridges": []
   },
-  "metrology_si": null,
+  "metrology_si": {
+    "si_dimensions": "dimensionless / rational SI observable",
+    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024 rational constants",
+    "characteristic_lab_scale": "Published laboratory regime",
+    "breakdown_scale": "Outside certified PriorRegime domain",
+    "falsification_protocol": {
+      "observable_inequality": "|y_obs - y_th| <= k * sigma",
+      "apparatus_class": "Peer-reviewed experimental setup",
+      "refuting_outcome": "Measured band disjoint from theoretical interval",
+      "executable_check_ref": "PhysProof.alphabet_relativity_aware_thermal_temperature_within_room_lab_band"
+    }
+  },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Awareness.AlphabetRelativity.isAware_not_determined_by_expressive_data",

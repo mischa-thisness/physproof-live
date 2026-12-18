@@ -78,8 +78,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Checks a 2,199-box oblique partition of 4D CartPole state space for geometric.",
-    "paper_vs_kernel_trap": "Numerical neural-Lyapunov papers rely on float64 SDP/MIP solvers that can violate soundness.",
+    "physical_picture": "Checks a 2,199-box oblique partition of 4D CartPole state space for geometric Formalized.",
+    "paper_vs_kernel_trap": "Numerical neural-Lyapunov papers rely on float64 SDP/MIP solvers that can violate soundness Formalized and typechecked.",
     "key_equation_ascii": "32 * rhoQ20 = 31 * qScale  &  checkTreeGeometry4(ballZ, domainZ, tree_2199) = true",
     "glossary_anchors": [
       "lyapunov-crown",

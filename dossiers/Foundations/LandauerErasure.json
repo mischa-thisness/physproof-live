@@ -21,14 +21,21 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
-      "PhysProof.LandauerErasure.attainable_errors_not_per_beta"
+      "PhysProof.LandauerErasure.attainable_errors_not_per_beta",
+      "PhysProof.LandauerErasure.exact_erasure_impossible_finite_bath",
+      "PhysProof.LandauerErasure.heat_form_needs_positive_beta",
+      "PhysProof.LandauerErasure.irreversible_reset_violates_bound",
+      "PhysProof.LandauerErasure.naive_landauer_fails_imperfect_erasure",
+      "PhysProof.LandauerErasure.not_every_positive_error_reachable",
+      "PhysProof.LandauerErasure.pure_bath_violates_bound",
+      "PhysProof.LandauerErasure.resetMap_not_injective"
     ],
     "audit_notes": "Pure-kernel (assert_pure_kernel: 0 sorrys)."
   },
   "literature": {
     "bib_keys": [
       "Berut2012",
-      "Hong2016"
+      "Gaudenzi2018"
     ],
     "lineage": {
       "origin": {
@@ -60,6 +67,20 @@
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.LandauerLadderTest",
+        "validation_theorem": "PhysProof.landauer_gaudenzi2018_swap_witness_mem_interval",
+        "theory_decl": "PhysProof.LandauerErasure.swap_bathHeat",
+        "measurement_decl": "PhysProof.landauer_gaudenzi2018_fe8",
+        "citation_key": "doi:10.1038/s41567-018-0070-7"
+      },
+      {
+        "validation_module": "PhysProof.Validation.LandauerLadderTest",
+        "validation_theorem": "PhysProof.landauer_jun2014_lower_edge_cleared_by_reeb_wolf",
+        "theory_decl": "PhysProof.LandauerErasure.landauer_bit_erasure_bound",
+        "measurement_decl": "PhysProof.landauer_jun2014_asymptotic",
+        "citation_key": "doi:10.1103/physrevlett.113.190601"
+      },
+      {
+        "validation_module": "PhysProof.Validation.LandauerLadderTest",
         "validation_theorem": "PhysProof.landauer_hong2016_swap_witness_mem_interval",
         "theory_decl": "PhysProof.LandauerErasure.swap_bathHeat",
         "measurement_decl": "PhysProof.landauer_hong2016_nanomagnet",
@@ -67,7 +88,25 @@
       }
     ],
     "corpus_validation_links": [],
-    "benchmarks": [],
+    "benchmarks": [
+      {
+        "experiment": "Quantum Landauer erasure, Fe8 molecular nanomagnets at 1 K (Gaudenzi 2",
+        "bib_key": "Gaudenzi2018",
+        "citation_key": "doi:10.1038/s41567-018-0070-7",
+        "year": 2018,
+        "method_apparatus": "Gaudenzi, Burzurí, Maegawa, van der Zant, Luis, Nature Physics 14, 565 (2018)",
+        "measured_value": "31/25",
+        "error_budget": {
+          "stat_1sigma": "combined_only (7/20)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
     "regime_and_breakdown": {
       "validity_envelope": "Initially uncorrelated system-bath state p.",
       "where_idealization_breaks": [
@@ -85,8 +124,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Bijective microstate evolution conserves joint Shannon entropy H(S, B), so Formalized and typechecked directly inside.",
-    "paper_vs_kernel_trap": "Textbooks state exact zero-error bit erasure at cost k_B T ln 2 Formalized and typechecked directly inside.",
+    "physical_picture": "Bijective microstate evolution conserves joint Shannon entropy H(S, B), so Formalized and typechecked directly.",
+    "paper_vs_kernel_trap": "Textbooks state exact zero-error bit erasure at cost k_B T ln 2 Formalized and typechecked.",
     "key_equation_ascii": "beta * Q_bath = (H(S) - H(S')) + I(S'; B",
     "glossary_anchors": []
   },
@@ -117,7 +156,7 @@
       "observable_inequality": "beta * Q_bath >= ln 2 - h_2(eps)",
       "apparatus_class": "Isolated memory bit coupled",
       "refuting_outcome": "Repeatable ensemble-averaged bath",
-      "executable_check_ref": "PhysProof.landauer_hong2016_swap_witness_mem_interval"
+      "executable_check_ref": "PhysProof.landauer_gaudenzi2018_swap_witness_mem_interval"
     }
   },
   "ai_rlvr": {

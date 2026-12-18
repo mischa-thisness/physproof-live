@@ -59,14 +59,7 @@
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
-        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_s1004_recordZ_branch_odds_ratio_and_linear_entropy_matches_derived",
-        "theory_decl": "PhysProof.AharonovBohmLocalMeasurement.Qubit",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
-        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_s992_recordZ_parity_erasure_and_marginal_conservation_matches_derived",
+        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_w6_wrong_basis_diagonal_probabilities_matches_derived",
         "theory_decl": "PhysProof.AharonovBohmLocalMeasurement.Qubit",
         "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
         "citation_key": "doi:10.1103/physrevlett.56.792"
@@ -80,6 +73,13 @@
       },
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
+        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_s992_recordZ_parity_erasure_and_marginal_conservation_matches_derived",
+        "theory_decl": "PhysProof.AharonovBohmLocalMeasurement.Qubit",
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
         "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_s1000_paired_total_variation_and_single_copy_odds_ratio_matches_derived",
         "theory_decl": "PhysProof.AharonovBohmLocalMeasurement.Qubit",
         "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
@@ -87,14 +87,14 @@
       },
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
-        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_w6_wrong_basis_diagonal_probabilities_matches_derived",
+        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_s1012_recZ_cub_matches_derived",
         "theory_decl": "PhysProof.AharonovBohmLocalMeasurement.Qubit",
         "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
         "citation_key": "doi:10.1103/physrevlett.56.792"
       },
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
-        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_s1000_recordZ_asymmetry_and_five_copy_specificity_matches_derived",
+        "validation_theorem": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_s996_five_copy_youden_index_enclosure_and_recordZ_collision_matches_derived",
         "theory_decl": "PhysProof.AharonovBohmLocalMeasurement.Qubit",
         "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
         "citation_key": "doi:10.1103/physrevlett.56.792"
@@ -171,7 +171,7 @@
       "observable_inequality": "|P_path_then_record(a,b)",
       "apparatus_class": "Bipartite path-ancilla interferometer",
       "refuting_outcome": "Order-dependent joint probabilities between",
-      "executable_check_ref": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_s1004_recordZ_branch_odds_ratio_and_linear_entropy_matches_derived"
+      "executable_check_ref": "PhysProof.AharonovBohmLocalDetectionBridge.ab_loc_w6_wrong_basis_diagonal_probabilities_matches_derived"
     }
   },
   "ai_rlvr": {

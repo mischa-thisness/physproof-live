@@ -77,8 +77,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Trivial scalar subregions inside a fluctuating two-point global algebra satisfy local decay.",
-    "paper_vs_kernel_trap": "Region-indexed truncated decay and global collar-commutator clustering appear interchangeable informally, yet neither implies.",
+    "physical_picture": "Trivial scalar subregions inside a fluctuating two-point global algebra satisfy local decay Formalized.",
+    "paper_vs_kernel_trap": "Region-indexed truncated decay and global collar-commutator clustering appear interchangeable informally, yet neither implies Formalized.",
     "key_equation_ascii": "~(forall hk, hk.hasMassGap(D) -> HasCommClust(hk, D)) /\\ ~(forall hk, HasCommClust(hk",
     "glossary_anchors": [
       "aqft-wightman",

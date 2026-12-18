@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Takes the Bravyi–Kitaev output-error map of the 15-to-1.",
-    "formal_envelope": "Checks 125 kernel declarations in MagicStateDistillationThreshold.",
+    "formal_envelope": "Checks 128 kernel declarations in MagicStateDistillationThreshold.",
     "proof_engine": "Verified via Lean 4 kernel (have, rw)."
   },
   "epistemic_audit": {
@@ -27,7 +27,7 @@
       "PhysProof.MagicStateDistillation.node_record_interval_misses_ye2023_values",
       "PhysProof.MagicStateDistillation.ye2023_quoted_threshold_not_four_digits"
     ],
-    "audit_notes": "Deterministic kernel_only harness audit (125 decls, grade=none)."
+    "audit_notes": "Deterministic kernel_only harness audit (128 decls, grade=none)."
   },
   "literature": {
     "bib_keys": [

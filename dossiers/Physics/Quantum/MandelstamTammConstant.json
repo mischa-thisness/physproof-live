@@ -72,10 +72,10 @@
       },
       {
         "validation_module": "PhysProof.Validation.QuantumSpeedLimitTest",
-        "validation_theorem": "PhysProof.sub_mandelstam_tamm_evolution_falsified_tight",
+        "validation_theorem": "PhysProof.margolus_levitin_derived_coefficient_mem_interval",
         "theory_decl": "PhysProof.mtSaturationCoefficient_mem_band",
-        "measurement_decl": "PhysProof.mandelstam_tamm_saturation_coefficient",
-        "citation_key": "doi:10.1007/978-3-642-74626-0_8"
+        "measurement_decl": "PhysProof.margolus_levitin_saturation_coefficient",
+        "citation_key": "doi:10.1016/s0167-2789(98)00054-2"
       },
       {
         "validation_module": "PhysProof.Validation.QuantumSpeedLimitTest",
@@ -93,10 +93,10 @@
       },
       {
         "validation_module": "PhysProof.Validation.QuantumSpeedLimitTest",
-        "validation_theorem": "PhysProof.margolus_levitin_derived_coefficient_mem_interval",
+        "validation_theorem": "PhysProof.sub_mandelstam_tamm_evolution_falsified_tight",
         "theory_decl": "PhysProof.mtSaturationCoefficient_mem_band",
-        "measurement_decl": "PhysProof.margolus_levitin_saturation_coefficient",
-        "citation_key": "doi:10.1016/s0167-2789(98)00054-2"
+        "measurement_decl": "PhysProof.mandelstam_tamm_saturation_coefficient",
+        "citation_key": "doi:10.1007/978-3-642-74626-0_8"
       }
     ],
     "corpus_validation_links": [],

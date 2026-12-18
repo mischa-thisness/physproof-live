@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Rubidium-87 and Cesium-133 atom-recoil determinations of alpha^-1 straddle the 2023.",
+    "physical_picture": "Rubidium-87 and Cesium-133 atom-recoil determinations of alpha^-1 straddle the 2023 Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
     "paper_vs_kernel_trap": "Floating-point division hides rounding near 137.035999xxx; cross-multiplying integer-scaled Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
     "key_equation_ascii": "54^2 * (sigma_Rb^2 + sigma_Cs^2) < 100 * (alphaIn",
     "glossary_anchors": [

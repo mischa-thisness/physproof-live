@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Metatheory.ChiangTest",
   "fingerprints": {
-    "decl_sig_sha256": "22ebb69e42d346218e6bd1b2bf712a092412c6b14c835872908fc344c591d4f0",
+    "decl_sig_sha256": "ba5110e9e6d20bc593dbd2fecbdb881fa9267687e525f2947eebf098bd7a062a",
     "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
     "empirical_links_sha256": "3248c26b63cc2892cd2d85428e5f92dc172ef53f73e49e957e75aff051fdc34c"
   },

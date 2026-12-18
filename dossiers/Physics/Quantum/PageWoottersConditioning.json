@@ -58,14 +58,67 @@
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.PageWoottersConditioningBridge",
+        "validation_theorem": "PhysProof.PageWoottersConditioningBridge.pw_cond_w30_product_variance_bound_and_quadrature_saturation_matches_derived",
+        "theory_decl": "PhysProof.Quantum.PageWoottersConditioning.singlet",
+        "measurement_decl": "PhysProof.moreva_2014_external_visibility",
+        "citation_key": "doi:10.1103/physreva.89.052122"
+      },
+      {
+        "validation_module": "PhysProof.Validation.PageWoottersConditioningBridge",
+        "validation_theorem": "PhysProof.PageWoottersConditioningBridge.pw_cond_s987_separable_stationary_vs_unequal_generator_matches_derived",
+        "theory_decl": "PhysProof.Quantum.PageWoottersConditioning.conditionalProb",
+        "measurement_decl": "PhysProof.moreva_2014_external_visibility",
+        "citation_key": "doi:10.1103/physreva.89.052122"
+      },
+      {
+        "validation_module": "PhysProof.Validation.PageWoottersConditioningBridge",
+        "validation_theorem": "PhysProof.PageWoottersConditioningBridge.pw_cond_s987_separable_stationary_vs_unequal_generator_matches_derived",
+        "theory_decl": "PhysProof.Quantum.PageWoottersConditioning.conditionalProb",
+        "measurement_decl": "PhysProof.moreva_2014_internal_stationarity_fidelity",
+        "citation_key": "doi:10.1103/physreva.89.052122"
+      },
+      {
+        "validation_module": "PhysProof.Validation.PageWoottersConditioningBridge",
         "validation_theorem": "PhysProof.PageWoottersConditioningBridge.pw_cond_w26_v_branch_parity_and_supplementary_angle_symmetry_matches_derived",
         "theory_decl": "PhysProof.Quantum.PageWoottersConditioning.singlet_prob_H",
+        "measurement_decl": "PhysProof.moreva_2014_external_visibility",
+        "citation_key": "doi:10.1103/physreva.89.052122"
+      },
+      {
+        "validation_module": "PhysProof.Validation.PageWoottersConditioningBridge",
+        "validation_theorem": "PhysProof.PageWoottersConditioningBridge.pw_cond_w30_five_sixth_turn_and_three_quarter_turn_conditional_matches_derived",
+        "theory_decl": "PhysProof.Quantum.PageWoottersConditioning.singlet",
+        "measurement_decl": "PhysProof.moreva_2014_external_visibility",
+        "citation_key": "doi:10.1103/physreva.89.052122"
+      },
+      {
+        "validation_module": "PhysProof.Validation.PageWoottersConditioningBridge",
+        "validation_theorem": "PhysProof.PageWoottersConditioningBridge.pw_cond_w26_squared_probability_sum_and_quadrature_variance_matches_derived",
+        "theory_decl": "PhysProof.Quantum.PageWoottersConditioning.singlet",
         "measurement_decl": "PhysProof.moreva_2014_external_visibility",
         "citation_key": "doi:10.1103/physreva.89.052122"
       }
     ],
     "corpus_validation_links": [],
-    "benchmarks": [],
+    "benchmarks": [
+      {
+        "experiment": "Moreva 2014 Page-Wootters external visibility",
+        "bib_key": "Moreva2014",
+        "citation_key": "doi:10.1103/physreva.89.052122",
+        "year": 2014,
+        "method_apparatus": "Moreva et al., Phys. Rev. A 89, 052122 (2014)",
+        "measured_value": "17/20",
+        "error_budget": {
+          "stat_1sigma": "combined_only (1/10)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
     "regime_and_breakdown": {
       "validity_envelope": "Two-qubit degenerate polarization-entangled.",
       "where_idealization_breaks": [
@@ -115,7 +168,7 @@
       "observable_inequality": "|P_cond(V | θ) - cos^2(θ)| <= 2 σ_exp",
       "apparatus_class": "Polarization-entangled two-photon SPDC",
       "refuting_outcome": "Observation of phase-dependent",
-      "executable_check_ref": "PhysProof.PageWoottersConditioningBridge.pw_cond_w26_v_branch_parity_and_supplementary_angle_symmetry_matches_derived"
+      "executable_check_ref": "PhysProof.PageWoottersConditioningBridge.pw_cond_w30_product_variance_bound_and_quadrature_saturation_matches_derived"
     }
   },
   "ai_rlvr": {

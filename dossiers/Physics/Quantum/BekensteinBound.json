@@ -26,6 +26,7 @@
   "literature": {
     "bib_keys": [
       "Wheeler1990",
+      "CODATA2022",
       "EHT2019"
     ],
     "lineage": {
@@ -58,10 +59,10 @@
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumGravity.BekensteinTest",
-        "validation_theorem": "PhysProof.m87_bekenstein_pos",
+        "validation_theorem": "PhysProof.sgrA_entropy_saturates",
         "theory_decl": "PhysProof.bekensteinBound",
-        "measurement_decl": "PhysProof.m87_mass",
-        "citation_key": "doi:10.3847/2041-8213/ab0ec7"
+        "measurement_decl": "PhysProof.sgrA_mass",
+        "citation_key": "doi:10.3847/2041-8213/ac6674"
       }
     ],
     "corpus_validation_links": [],
@@ -83,8 +84,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Encodes the natural-unit algebraic scaling S_max = 2*pi*R*E and N_max = exp(2*pi*R*E) Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Casini derives Bekenstein bounds in QFT from modular relative entropy; here bekensteinBound Formalized and typechecked directly inside the Lean 4 kernel.",
+    "physical_picture": "Encodes the natural-unit algebraic scaling S_max = 2*pi*R*E and N_max = exp(2*pi*R*E) Formalized and typechecked directly inside.",
+    "paper_vs_kernel_trap": "Casini derives Bekenstein bounds in QFT from modular relative entropy; here bekensteinBound Formalized and typechecked directly inside the Lean.",
     "key_equation_ascii": "S <= S_Bek(R, E) = 2*pi*R*E,   N_max = exp(2*pi*R",
     "glossary_anchors": [
       "holographic-entropy"
@@ -117,7 +118,7 @@
       "observable_inequality": "ln(N_states) <= 2π R E / (ℏ c) and Q_erase >=",
       "apparatus_class": "Quantum-thermodynamic bit-erasure calorimetry",
       "refuting_outcome": "Reliable storage and readout of more",
-      "executable_check_ref": "PhysProof.m87_bekenstein_pos"
+      "executable_check_ref": "PhysProof.sgrA_entropy_saturates"
     }
   },
   "ai_rlvr": {

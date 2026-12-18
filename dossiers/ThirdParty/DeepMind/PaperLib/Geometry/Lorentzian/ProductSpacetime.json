@@ -80,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Crossing a complete spatial Riemannian manifold with a negative-signature time axis produces Formalized.",
+    "physical_picture": "Crossing a complete spatial Riemannian manifold with a negative-signature time axis produces Formalized Formalized and typechecked.",
     "paper_vs_kernel_trap": "An arbitrary partition-of-unity Riemannian metric on a noncompact manifold M need not be Formalized.",
     "key_equation_ascii": "g_prod((u, a), (v, b)) = g_M(u, v) - a*b;   (x, s) <=_causal (y, t) <=> d_{g_M}(x, y)",
     "glossary_anchors": [

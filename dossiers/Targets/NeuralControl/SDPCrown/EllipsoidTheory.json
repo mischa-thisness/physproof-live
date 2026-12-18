@@ -77,8 +77,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Coupling n ReLU neurons through a shared quadratic Lagrangian multiplier restricts worst-case Formalized.",
-    "paper_vs_kernel_trap": "Appendix Theorem C.1 of SDP-CROWN (arXiv:2506.06665) implicitly assumes each coordinate box crosses zero Formalized.",
+    "physical_picture": "Coupling n ReLU neurons through a shared quadratic Lagrangian multiplier restricts worst-case.",
+    "paper_vs_kernel_trap": "Appendix Theorem C.1 of SDP-CROWN (arXiv:2506.06665) implicitly assumes each coordinate box crosses zero.",
     "key_equation_ascii": "||x - xhat||_2 <= rho & lam > 0  ==>  g . x + sdpH(c, xhat, g, rho, lam) <= sum_i c_i",
     "glossary_anchors": [
       "assert-pure-kernel",

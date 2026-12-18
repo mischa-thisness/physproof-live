@@ -58,45 +58,45 @@
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.CrossValidation",
-        "validation_theorem": "PhysProof.xval_s991_glueball_ratios_and_qcd_hierarchy_matches_derived",
-        "theory_decl": "PhysProof.Constructive.betaCoefficient_SUN",
-        "measurement_decl": "PhysProof.alpha_s_tau",
-        "citation_key": "doi:10.1103/physrevd.110.030001"
-      },
-      {
-        "validation_module": "PhysProof.Validation.CrossValidation",
-        "validation_theorem": "PhysProof.xval_s991_glueball_ratios_and_qcd_hierarchy_matches_derived",
-        "theory_decl": "PhysProof.Constructive.betaCoefficient_SUN",
-        "measurement_decl": "PhysProof.alpha_s_mz",
-        "citation_key": "doi:10.1103/physrevd.110.030001"
-      },
-      {
-        "validation_module": "PhysProof.Validation.CrossValidation",
-        "validation_theorem": "PhysProof.xval_s991_glueball_ratios_and_qcd_hierarchy_matches_derived",
-        "theory_decl": "PhysProof.Constructive.betaCoefficient_SUN",
-        "measurement_decl": "PhysProof.alpha_s_1tev",
-        "citation_key": "doi:10.1140/epjc/s10052-015-3376-y"
-      },
-      {
-        "validation_module": "PhysProof.Validation.CrossValidation",
-        "validation_theorem": "PhysProof.xval_s991_glueball_ratios_and_qcd_hierarchy_matches_derived",
+        "validation_theorem": "PhysProof.xval_s989_sm_gauge_couplings_and_cdf_tension_matches_derived",
         "theory_decl": "PhysProof.Constructive.betaCoefficient_SUN",
         "measurement_decl": "PhysProof.alpha3_inv_mz",
         "citation_key": "doi:10.1103/physrevd.110.030001"
       },
       {
         "validation_module": "PhysProof.Validation.CrossValidation",
-        "validation_theorem": "PhysProof.xval_s991_glueball_ratios_and_qcd_hierarchy_matches_derived",
+        "validation_theorem": "PhysProof.xval_s989_sm_gauge_couplings_and_cdf_tension_matches_derived",
         "theory_decl": "PhysProof.Constructive.betaCoefficient_SUN",
         "measurement_decl": "PhysProof.alpha1_inv_mz",
         "citation_key": "doi:10.1093/ptep/ptac097"
       },
       {
         "validation_module": "PhysProof.Validation.CrossValidation",
-        "validation_theorem": "PhysProof.xval_s991_glueball_ratios_and_qcd_hierarchy_matches_derived",
+        "validation_theorem": "PhysProof.xval_s989_sm_gauge_couplings_and_cdf_tension_matches_derived",
         "theory_decl": "PhysProof.Constructive.betaCoefficient_SUN",
         "measurement_decl": "PhysProof.alpha2_inv_mz",
         "citation_key": "doi:10.1093/ptep/ptac097"
+      },
+      {
+        "validation_module": "PhysProof.Validation.CrossValidation",
+        "validation_theorem": "PhysProof.crossval_gauge_sector_resolution_matches_derived",
+        "theory_decl": "PhysProof.Constructive.betaCoefficient_SUN",
+        "measurement_decl": "PhysProof.alpha_s_tau",
+        "citation_key": "doi:10.1103/physrevd.110.030001"
+      },
+      {
+        "validation_module": "PhysProof.Validation.CrossValidation",
+        "validation_theorem": "PhysProof.crossval_gauge_sector_resolution_matches_derived",
+        "theory_decl": "PhysProof.Constructive.betaCoefficient_SUN",
+        "measurement_decl": "PhysProof.alpha_s_mz",
+        "citation_key": "doi:10.1103/physrevd.110.030001"
+      },
+      {
+        "validation_module": "PhysProof.Validation.CrossValidation",
+        "validation_theorem": "PhysProof.crossval_gauge_sector_resolution_matches_derived",
+        "theory_decl": "PhysProof.Constructive.betaCoefficient_SUN",
+        "measurement_decl": "PhysProof.alpha_s_1tev",
+        "citation_key": "doi:10.1140/epjc/s10052-015-3376-y"
       }
     ],
     "corpus_validation_links": [],
@@ -170,7 +170,7 @@
       "observable_inequality": "alpha_s(1 TeV) < alpha_s(M_Z) < alpha_s(m_tau)",
       "apparatus_class": "e+e- Z-pole jet/event-shape spectrometers",
       "refuting_outcome": "Measuring d(alpha_s)/d(ln Q) >= 0 (failure",
-      "executable_check_ref": "PhysProof.xval_s991_glueball_ratios_and_qcd_hierarchy_matches_derived"
+      "executable_check_ref": "PhysProof.xval_s989_sm_gauge_couplings_and_cdf_tension_matches_derived"
     }
   },
   "ai_rlvr": {

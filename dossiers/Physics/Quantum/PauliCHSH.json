@@ -58,42 +58,42 @@
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.CHSHCorpusTest",
-        "validation_theorem": "PhysProof.chsh_corpus_lhv_gap_matches_derived",
+        "validation_theorem": "PhysProof.chsh_corpus_su2_commutators_and_matter_nodes_matches_derived",
         "theory_decl": "PhysProof.Quantum.PauliCHSH.Op2",
         "measurement_decl": "PhysProof.zhang2022_chsh",
         "citation_key": "doi:10.1038/s41586-022-04891-y"
       },
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.CHSHCorpusTest",
-        "validation_theorem": "PhysProof.chsh_corpus_lhv_gap_matches_derived",
+        "validation_theorem": "PhysProof.chsh_corpus_su2_commutators_and_matter_nodes_matches_derived",
         "theory_decl": "PhysProof.Quantum.PauliCHSH.Op2",
         "measurement_decl": "PhysProof.matsukevich2008_chsh",
         "citation_key": "doi:10.1103/physrevlett.100.150404"
       },
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.CHSHCorpusTest",
-        "validation_theorem": "PhysProof.chsh_corpus_lhv_gap_matches_derived",
+        "validation_theorem": "PhysProof.chsh_corpus_su2_commutators_and_matter_nodes_matches_derived",
         "theory_decl": "PhysProof.Quantum.PauliCHSH.Op2",
         "measurement_decl": "PhysProof.bbt2018_eth_chsh",
         "citation_key": "doi:10.1038/s41586-018-0085-3"
       },
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.CHSHCorpusTest",
-        "validation_theorem": "PhysProof.chsh_corpus_lhv_gap_matches_derived",
+        "validation_theorem": "PhysProof.chsh_corpus_su2_commutators_and_matter_nodes_matches_derived",
         "theory_decl": "PhysProof.Quantum.PauliCHSH.Op2",
         "measurement_decl": "PhysProof.hensen2016_chsh",
         "citation_key": "doi:10.1038/srep30289"
       },
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.CHSHCorpusTest",
-        "validation_theorem": "PhysProof.chsh_corpus_lhv_gap_matches_derived",
+        "validation_theorem": "PhysProof.chsh_corpus_su2_commutators_and_matter_nodes_matches_derived",
         "theory_decl": "PhysProof.Quantum.PauliCHSH.Op2",
         "measurement_decl": "PhysProof.ansmann2009_chsh",
         "citation_key": "doi:10.1038/nature08363"
       },
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.CHSHCorpusTest",
-        "validation_theorem": "PhysProof.chsh_corpus_lhv_gap_matches_derived",
+        "validation_theorem": "PhysProof.chsh_corpus_su2_commutators_and_matter_nodes_matches_derived",
         "theory_decl": "PhysProof.Quantum.PauliCHSH.Op2",
         "measurement_decl": "PhysProof.weihs1998_chsh",
         "citation_key": "doi:10.1103/physrevlett.81.5039"
@@ -170,7 +170,7 @@
       "observable_inequality": "2 < S_CHSH <= 2 * sqrt(2)",
       "apparatus_class": "Heralded two-node Bell-CHSH interferometer",
       "refuting_outcome": "No-signaling dichotomous correlator S_CHSH >",
-      "executable_check_ref": "PhysProof.chsh_corpus_lhv_gap_matches_derived"
+      "executable_check_ref": "PhysProof.chsh_corpus_su2_commutators_and_matter_nodes_matches_derived"
     }
   },
   "ai_rlvr": {

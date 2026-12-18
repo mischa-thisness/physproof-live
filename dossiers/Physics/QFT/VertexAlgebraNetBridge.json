@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.VertexAlgebraNetBridge",
   "fingerprints": {
-    "decl_sig_sha256": "7a7fbc81f766a458d85339ec330ba691b2fa58f20e8e99ec6f157af8ad587ed3",
+    "decl_sig_sha256": "c311dc7f83f7132b23506e4d7fc6cb4cfc3ca59bd5bc61f1c51b49a7a1c3c42c",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },

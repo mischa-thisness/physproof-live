@@ -59,20 +59,6 @@
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.SolarComputeTest",
-        "validation_theorem": "PhysProof.solar_s997_bekenstein_refresh_time_and_biosphere_headroom_matches_derived",
-        "theory_decl": "PhysProof.InformationThermodynamics.sunLandauerRate_ops_per_s",
-        "measurement_decl": "PhysProof.biosphere_neuronal_rate_measurement",
-        "citation_key": "doi:10.1073/pnas.1711842115"
-      },
-      {
-        "validation_module": "PhysProof.Validation.SolarComputeTest",
-        "validation_theorem": "PhysProof.solar_s1001_cold_sink_to_photosphere_efficiency_and_landauer_interval_matches_derived",
-        "theory_decl": "PhysProof.InformationThermodynamics.sunLandauerRate_coldSink_ops_per_s",
-        "measurement_decl": "PhysProof.biosphere_neuronal_rate_measurement",
-        "citation_key": "doi:10.1073/pnas.1711842115"
-      },
-      {
-        "validation_module": "PhysProof.Validation.SolarComputeTest",
         "validation_theorem": "PhysProof.solar_s1005_lloyd_to_bekenstein_refresh_and_cold_sink_headroom_matches_derived",
         "theory_decl": "PhysProof.InformationThermodynamics.sunLloydRestEnergyCeiling_ops_per_s",
         "measurement_decl": "PhysProof.biosphere_neuronal_rate_measurement",
@@ -80,8 +66,22 @@
       },
       {
         "validation_module": "PhysProof.Validation.SolarComputeTest",
-        "validation_theorem": "PhysProof.solar_s989_real_log2_landauer_and_interval_margin_matches_derived",
-        "theory_decl": "PhysProof.InformationThermodynamics.solarTeff_K",
+        "validation_theorem": "PhysProof.solar_s997_bekenstein_refresh_time_and_biosphere_headroom_matches_derived",
+        "theory_decl": "PhysProof.InformationThermodynamics.sunLandauerRate_ops_per_s",
+        "measurement_decl": "PhysProof.biosphere_neuronal_rate_measurement",
+        "citation_key": "doi:10.1073/pnas.1711842115"
+      },
+      {
+        "validation_module": "PhysProof.Validation.SolarComputeTest",
+        "validation_theorem": "PhysProof.solar_s1005_rest_energy_per_bekenstein_bit_and_biosphere_refresh_matches_derived",
+        "theory_decl": "PhysProof.InformationThermodynamics.sunBekensteinCapacity_bits",
+        "measurement_decl": "PhysProof.biosphere_neuronal_rate_measurement",
+        "citation_key": "doi:10.1073/pnas.1711842115"
+      },
+      {
+        "validation_module": "PhysProof.Validation.SolarComputeTest",
+        "validation_theorem": "PhysProof.solar_w5_surpass_power_and_cold_sink_matches_derived",
+        "theory_decl": "PhysProof.InformationThermodynamics.biosphereNeuronalRate_ops_per_s",
         "measurement_decl": "PhysProof.biosphere_neuronal_rate_measurement",
         "citation_key": "doi:10.1073/pnas.1711842115"
       },
@@ -94,8 +94,8 @@
       },
       {
         "validation_module": "PhysProof.Validation.SolarComputeTest",
-        "validation_theorem": "PhysProof.solar_w5_surpass_power_and_cold_sink_matches_derived",
-        "theory_decl": "PhysProof.InformationThermodynamics.biosphereNeuronalRate_ops_per_s",
+        "validation_theorem": "PhysProof.solar_s1001_cold_sink_to_photosphere_efficiency_and_landauer_interval_matches_derived",
+        "theory_decl": "PhysProof.InformationThermodynamics.sunLandauerRate_coldSink_ops_per_s",
         "measurement_decl": "PhysProof.biosphere_neuronal_rate_measurement",
         "citation_key": "doi:10.1073/pnas.1711842115"
       }
@@ -171,7 +171,7 @@
       "observable_inequality": "biosphereNeuronalRate_ops_per_s *",
       "apparatus_class": "Spaceborne total-solar-irradiance",
       "refuting_outcome": "Measured terrestrial biological",
-      "executable_check_ref": "PhysProof.solar_s997_bekenstein_refresh_time_and_biosphere_headroom_matches_derived"
+      "executable_check_ref": "PhysProof.solar_s1005_lloyd_to_bekenstein_refresh_and_cold_sink_headroom_matches_derived"
     }
   },
   "ai_rlvr": {

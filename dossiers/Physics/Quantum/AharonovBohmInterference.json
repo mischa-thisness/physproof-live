@@ -59,13 +59,6 @@
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmInterferenceBridge",
-        "validation_theorem": "PhysProof.AharonovBohmInterferenceBridge.ab_int_s1000_four_point_fluxon_quadrature_average_and_recorded_invariant_matches_derived",
-        "theory_decl": "PhysProof.AharonovBohmInterference.recordedProbability",
-        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
-        "citation_key": "doi:10.1103/physrevlett.56.792"
-      },
-      {
-        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmInterferenceBridge",
         "validation_theorem": "PhysProof.AharonovBohmInterferenceBridge.ab_int_w3_diamond_loop_and_complementary_port_matches_derived",
         "theory_decl": "PhysProof.AharonovBohmInterference.populated_diamond",
         "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
@@ -73,8 +66,8 @@
       },
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmInterferenceBridge",
-        "validation_theorem": "PhysProof.AharonovBohmInterferenceBridge.ab_int_s992_odd_even_fluxon_port_values_and_bounds_matches_derived",
-        "theory_decl": "PhysProof.AharonovBohmInterference.probability_bounds",
+        "validation_theorem": "PhysProof.AharonovBohmInterferenceBridge.ab_int_s1000_four_point_fluxon_quadrature_average_and_recorded_invariant_matches_derived",
+        "theory_decl": "PhysProof.AharonovBohmInterference.recordedProbability",
         "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
         "citation_key": "doi:10.1103/physrevlett.56.792"
       },
@@ -82,6 +75,13 @@
         "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmInterferenceBridge",
         "validation_theorem": "PhysProof.AharonovBohmInterferenceBridge.ab_int_w6_gauge_invariant_fluxon_transport_matches_derived",
         "theory_decl": "PhysProof.AharonovBohmInterference.action",
+        "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
+        "citation_key": "doi:10.1103/physrevlett.56.792"
+      },
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmInterferenceBridge",
+        "validation_theorem": "PhysProof.AharonovBohmInterferenceBridge.ab_int_s992_odd_even_fluxon_port_values_and_bounds_matches_derived",
+        "theory_decl": "PhysProof.AharonovBohmInterference.probability_bounds",
         "measurement_decl": "PhysProof.aharonov_bohm_phase_ratio",
         "citation_key": "doi:10.1103/physrevlett.56.792"
       }
@@ -157,7 +157,7 @@
       "observable_inequality": "|phi_meas / (e * Phi / hbar) - 1| > 0.06",
       "apparatus_class": "Superconducting-shielded toroidal",
       "refuting_outcome": "Shielded half-fluxon fringe deviation",
-      "executable_check_ref": "PhysProof.AharonovBohmInterferenceBridge.ab_int_s1000_four_point_fluxon_quadrature_average_and_recorded_invariant_matches_derived"
+      "executable_check_ref": "PhysProof.AharonovBohmInterferenceBridge.ab_int_w3_diamond_loop_and_complementary_port_matches_derived"
     }
   },
   "ai_rlvr": {

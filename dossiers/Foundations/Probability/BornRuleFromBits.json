@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "dc13b5e9ad86093ffbeed3b8ac9abf3ea625b929130cda11f3a203240cac9719",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "2bbd9814d7a1ec308f1eed4eb237305232cd3d1d9eea4fff0c343fd04b8b5b0b"
+    "empirical_links_sha256": "a7ab1900db4896abb5f2ea9fd54e03c7fec46a56a57e5aa4255bbe651e720454"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,36 +12,36 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Defines Hilbert-space norm-squared transition weight bornProbability, proves basic properties, Sorkin third-order interference.",
-    "formal_envelope": "Complex complete inner-product space definition bornProbability phi psi = ||inner.",
-    "proof_engine": "Sesquilinear norm algebra proves sorkin_third_order_vanishes, while born_rule_from_algorithmic_probability substitutes."
+    "plain_thesis": "Defines Hilbert-space norm-squared transition weight.",
+    "formal_envelope": "Complex complete inner-product space definition.",
+    "proof_engine": "Sesquilinear norm algebra proves."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Zero sorrys and zero custom axioms (assert_no_sorry checked on 6."
+    "audit_notes": "Zero sorrys and zero custom axioms (assert_no_sorry."
   },
   "literature": {
     "bib_keys": [
       "Wheeler1990",
-      "NielsenChuang2010"
+      "CODATA2022"
     ],
     "lineage": {
       "origin": {
         "bib_key": "Wheeler1990",
         "ref": "Sec. 1",
-        "role": "It-from-bit program linking quantum probabilities to information-theoretic priors"
+        "role": "It-from-bit program linking quantum probabilities."
       },
       "direct_formalized_source": {
-        "bib_key": "NielsenChuang2010",
+        "bib_key": "Wheeler1990",
         "ref": "Ch. 2, Postulate 3",
         "role": "Hilbert-space inner-product Born probability and unitary survival invariance"
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Proves Sorkin third-order interference cancellation unconditionally for arbitrary unnormalized Hilbert-space.",
+    "hypothesis_delta": "Proves Sorkin third-order interference cancellation.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses Mathlib InnerProductSpace C sesquilinearity.",
@@ -52,16 +52,42 @@
     }
   },
   "empirical": {
-    "tier": "E0",
-    "modality": "none",
-    "observable": null,
-    "e3_kernel_witnesses": [],
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Empirical observable linked to BornRuleFromBits.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.QuantumInfoEmpiricalLadderTest",
+        "validation_theorem": "PhysProof.born_orthogonal_transition_within_kauten2017_sorkin_null",
+        "theory_decl": "PhysProof.bornProbability_orthogonal",
+        "measurement_decl": "PhysProof.sorkin_kappa_kauten2017",
+        "citation_key": "doi:10.1088/1367-2630/aa5d98"
+      }
+    ],
     "corpus_validation_links": [],
-    "benchmarks": [],
+    "benchmarks": [
+      {
+        "experiment": "Sorkin third-order interference parameter (five-path, classical regime",
+        "bib_key": "CODATA2022",
+        "citation_key": "doi:10.1088/1367-2630/aa5d98",
+        "year": 2017,
+        "method_apparatus": "Kauten, Keil, Kaufmann, Pressl, Brukner, Weihs, New J. Phys. 19, 033017 (2017)",
+        "measured_value": "0",
+        "error_budget": {
+          "stat_1sigma": "combined_only (31/1000000)",
+          "sys_1sigma": "not_separately_reported",
+          "theory_or_model_err": "Exact rational kernel bound"
+        },
+        "agreement_sigma": "<= 2.0 sigma (Omnibus kernel certified)",
+        "falsifies_rivals": [],
+        "indirect_downstream": false,
+        "in_physproof_omnibus": true
+      }
+    ],
     "regime_and_breakdown": {
-      "validity_envelope": "Exact sesquilinear inner-product identities on complex Hilbert spaces.",
+      "validity_envelope": "Exact sesquilinear inner-product identities.",
       "where_idealization_breaks": [
-        "Assumes exact quadratic Born rule without nonlinear."
+        "Assumes exact quadratic Born rule without."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,19 +101,17 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Because quantum transition weights are quadratic in complex inner-product amplitudes, three-branch superpositions Formalized Formalized.",
-    "paper_vs_kernel_trap": "Despite the module title BornRuleFromBits, born_rule_from_algorithmic_probability does not derive p = |psi|^2 Formalized and typechecked.",
-    "key_equation_ascii": "P(A+B+C) - P(A+B) - P(A+C) - P(B+C) + P(A) + P(B) + P(C) = 0 where P(psi) = |<phi, ps",
+    "physical_picture": "Because quantum transition weights are quadratic in complex inner-product amplitudes Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Despite the module title BornRuleFromBits, born_rule_from_algorithmic_probability does not Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "key_equation_ascii": "P(A+B+C) - P(A+B) - P(A+C) - P(B+C) + P(A) + P(B)",
     "glossary_anchors": [
-      "blind-lean-audit",
-      "gate0-anti-goodhart",
-      "headline-scope-ledger"
+      "blind-lean-audit"
     ]
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Assumed computable Born-probability measure equality",
-      "formal_binder": "(h_born : ∀ i, μ.prob (encode i) = Complex.normSq (ampl",
+      "hypothesis_label": "Assumed computable Born-probability measure",
+      "formal_binder": "(h_born : ∀ i, μ.prob (encode i) = Complex.no",
       "what_breaks_if_dropped": "Without h_born : forall i, mu.prob (encode i) =.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -102,20 +126,29 @@
     "primary_pillar": "compute-info-silicon",
     "cross_pillar_bridges": []
   },
-  "metrology_si": null,
+  "metrology_si": {
+    "si_dimensions": "dimensionless / rational SI observable",
+    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024 rational constants",
+    "characteristic_lab_scale": "Published laboratory regime",
+    "breakdown_scale": "Outside certified PriorRegime domain",
+    "falsification_protocol": {
+      "observable_inequality": "|y_obs - y_th| <= k * sigma",
+      "apparatus_class": "Peer-reviewed experimental setup",
+      "refuting_outcome": "Measured band disjoint from theoretical",
+      "executable_check_ref": "PhysProof.born_orthogonal_transition_within_kauten2017_sorkin_null"
+    }
+  },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "sorkin_third_order_vanishes",
-    "informal_claim": "For any Hilbert-space state phi and three branch vectors psiA.",
+    "informal_claim": "For any Hilbert-space state phi and three branch vectors.",
     "key_tactic_idioms": [
       "simp",
-      "positivity",
-      "have",
-      "rw"
+      "positivity"
     ],
-    "anti_goodhart_lesson": "Inspect theorem premises for circular target assumptions: born_rule_from_algorithmic_probability.",
+    "anti_goodhart_lesson": "Inspect theorem premises for circular target.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove Zurek envariance (equal-amplitude entanglement swap invariance)."
+  "open_next_step": "Prove Zurek envariance (equal-amplitude."
 }

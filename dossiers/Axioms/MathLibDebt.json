@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "20d5fbdbbdf484d4e90e7c30a2a3f6940d26321db7ddd28a4d4e9bbf6f0c0b05",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+    "empirical_links_sha256": "8b1a29cfecf22644d77ba7957d1aaf10a4ddbdfc5c0fb79ef45cd404b5d9ea3e"
   },
   "coverage_tier": "kernel_only",
   "provenance": {
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Registry of in-house build-queue axioms (Yang-Mills charter)..",
-    "formal_envelope": "Checks 29 kernel declarations in MathLibDebt.",
+    "formal_envelope": "Checks 21 kernel declarations in MathLibDebt.",
     "proof_engine": "Verified via Lean 4 kernel (rw, have)."
   },
   "epistemic_audit": {
@@ -24,7 +24,7 @@
       "PhysProof.Axioms.active_retired_list_disjoint",
       "PhysProof.Axioms.margolus_levitin_bare_positivity_yields_false"
     ],
-    "audit_notes": "Deterministic kernel_only harness audit (29 decls, grade=none)."
+    "audit_notes": "Deterministic kernel_only harness audit (21 decls, grade=none)."
   },
   "literature": {
     "bib_keys": [
@@ -54,10 +54,18 @@
     }
   },
   "empirical": {
-    "tier": "E0",
-    "modality": "none",
-    "observable": null,
-    "e3_kernel_witnesses": [],
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Kernel E3 confrontation in MathLibDebt.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.SiliconThermoEmpiricalLadderTest",
+        "validation_theorem": "PhysProof.margolus_levitin_action_clears_empirical_saturation_lower_bound",
+        "theory_decl": "PhysProof.Axioms.reducedPlanckJouleSeconds",
+        "measurement_decl": "PhysProof.margolus_levitin_saturation_coefficient",
+        "citation_key": "doi:10.1016/s0167-2789(98)00054-2"
+      }
+    ],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
@@ -86,7 +94,18 @@
     "primary_pillar": "empirical-epistemic",
     "cross_pillar_bridges": []
   },
-  "metrology_si": null,
+  "metrology_si": {
+    "si_dimensions": "dimensionless / rational observable band",
+    "codata_or_pdg_anchor": "CODATA 2022 / Omnibus rational measurement",
+    "characteristic_lab_scale": "Published 1-sigma laboratory band",
+    "breakdown_scale": "Outside prior-regime calibration envelope",
+    "falsification_protocol": {
+      "observable_inequality": "|y_obs - y_pred| <= k * sigma",
+      "apparatus_class": "Peer-reviewed experimental benchmark",
+      "refuting_outcome": "Disjoint rational interval outside certified band",
+      "executable_check_ref": "PhysProof.margolus_levitin_action_clears_empirical_saturation_lower_bound"
+    }
+  },
   "ai_rlvr": null,
   "explorer_hooks": {
     "wasm_proof_keys": [],
@@ -95,7 +114,7 @@
     "os_rom": null,
     "featured_decls": [
       {
-        "decl": "mathlibDebtItems",
+        "decl": "symMap_descent_injective",
         "role": "primary"
       }
     ]

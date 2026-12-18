@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Project/vendored module scope, standard axioms, generated leaf.",
+    "plain_thesis": "Project and vendored module scope, standard axioms, generated.",
     "formal_envelope": "Checks 10 kernel declarations in ProjectScope.",
     "proof_engine": "Verified via Lean 4 kernel (exact, simp)."
   },

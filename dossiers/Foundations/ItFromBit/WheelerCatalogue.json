@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Foundations.ItFromBit.WheelerCatalogue",
+  "fingerprints": {
+    "decl_sig_sha256": "cc69958e5744c1dce563201d4b0f79196238eff173cf81d7d2bba11da6d44e80",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Consolidates Wheeler's 48 universe-as-computer metaphors into a single pure-kernel catalogue covering serial/parallel networks, NAND.",
+    "formal_envelope": "Spans Fin 48 MetaphorId entries partitioned across 4 FormalStatus buckets (17 hasKernel.",
+    "proof_engine": "Combines Fintype pigeonhole periodicity, Function.update commutation under LocalUpdates, Bool decision."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Clean-room CC0-1.0 Wave 4 consolidation retiring 8 micro-files under PhysProof/Wheeler/* into Foundations/ItFromBit/WheelerCatalogue."
+  },
+  "literature": {
+    "bib_keys": [
+      "Wheeler1990",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Wheeler1990",
+        "ref": "Complexity, Entropy, and the Physics of Information (SF",
+        "role": "It-from-bit digital physics programme and 48 computational universe metaphors"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Consolidated 48-metaphor formalization & status partiti",
+        "role": "Kernel theorems for local network commutation, finite periodicity, reversible gates, and thermodynamic."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Explicitly partitions the 48 metaphors by kernel depth (17 proved directly, 9.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Uses Mathlib4 Fintype.card_pi, Finite.exists_ne_map_eq_of_infinite, and.",
+      "physlib_physlean": "PhysLean does not formalize Wheeler.",
+      "coq_rocq": "Coq libraries formalize reversible gates.",
+      "isabelle_afp": "Isabelle/AFP covers cellular automata and.",
+      "other_lean": "Replaces 8 fragmented Wheeler/* micro-modules."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Holds across all models satisfying the explicit Lean 4 hypotheses.",
+      "where_idealization_breaks": [
+        "Fails outside the formalized domain and regularity assumptions."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Treats discrete physical dynamics as local network updates over finite alphabets whose state count.",
+    "paper_vs_kernel_trap": "Asynchronous network updates do not commute in general; `NetworkMachine.asyncStep_comm` requires the explicit M.LocalUpdates hypothesis ensuring.",
+    "key_equation_ascii": "17 + 9 + 11 + 11 = 48  and  pi * hbar / (2 * E) <= tau  and  H(fairCoin) = ln(2)",
+    "glossary_anchors": [
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Site-locality of asynchronous network updates",
+      "formal_binder": "(hM : M.LocalUpdates)",
+      "what_breaks_if_dropped": "Without LocalUpdates, updating site j first can alter site i's neighborhood.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.38,
+    "information_weight": 0.32,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "FormalStatus",
+    "informal_claim": "Consolidates Wheeler's 48 universe-as-computer metaphors into a single pure-kernel catalogue covering serial/parallel.",
+    "key_tactic_idioms": [
+      "exact",
+      "rw",
+      "decide",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "State every physical domain hypothesis explicitly; never weaken conclusions.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend WheelerCatalogue bridges toward downstream empirical and TauCeti modules."
+}

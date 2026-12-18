@@ -58,6 +58,13 @@
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.CosmologyGravity.NeutronInterferometryTest",
+        "validation_theorem": "PhysProof.cow_ep_sensitivity_scenario_inhabited",
+        "theory_decl": "PhysProof.NeutronGravityPhase.speedCorrection",
+        "measurement_decl": "PhysProof.cow_neutron_phase_ratio",
+        "citation_key": "doi:10.1103/physreva.56.1767"
+      },
+      {
+        "validation_module": "PhysProof.Validation.CosmologyGravity.NeutronInterferometryTest",
         "validation_theorem": "PhysProof.cow_mass_ratio_envelope_matches_derived",
         "theory_decl": "PhysProof.NeutronGravityPhase.energyFraction",
         "measurement_decl": "PhysProof.cow_neutron_phase_ratio",
@@ -72,13 +79,6 @@
       },
       {
         "validation_module": "PhysProof.Validation.CosmologyGravity.NeutronInterferometryTest",
-        "validation_theorem": "PhysProof.cow_w6_phase_model_offset_and_deficit_matches_derived",
-        "theory_decl": "PhysProof.NeutronGravityPhase.rectangularPhase_ratio_from_energy",
-        "measurement_decl": "PhysProof.cow_neutron_phase_ratio",
-        "citation_key": "doi:10.1103/physreva.56.1767"
-      },
-      {
-        "validation_module": "PhysProof.Validation.CosmologyGravity.NeutronInterferometryTest",
         "validation_theorem": "PhysProof.cow_mass_ratio_sensitivity_envelope",
         "theory_decl": "PhysProof.NeutronGravityPhase.mass_ratio_bounds_with_correction",
         "measurement_decl": "PhysProof.cow_neutron_phase_ratio",
@@ -86,15 +86,15 @@
       },
       {
         "validation_module": "PhysProof.Validation.CosmologyGravity.NeutronInterferometryTest",
-        "validation_theorem": "PhysProof.cow_ep_sensitivity_scenario_inhabited",
-        "theory_decl": "PhysProof.NeutronGravityPhase.speedCorrection",
+        "validation_theorem": "PhysProof.cow_ep_requires_negative_offset",
+        "theory_decl": "PhysProof.NeutronGravityPhase.speedCorrection_bounds",
         "measurement_decl": "PhysProof.cow_neutron_phase_ratio",
         "citation_key": "doi:10.1103/physreva.56.1767"
       },
       {
         "validation_module": "PhysProof.Validation.CosmologyGravity.NeutronInterferometryTest",
-        "validation_theorem": "PhysProof.cow_ep_requires_negative_offset",
-        "theory_decl": "PhysProof.NeutronGravityPhase.speedCorrection_bounds",
+        "validation_theorem": "PhysProof.cow_s987_energy_fraction_and_benchmark_offset_matches_derived",
+        "theory_decl": "PhysProof.NeutronGravityPhase.speedCorrection",
         "measurement_decl": "PhysProof.cow_neutron_phase_ratio",
         "citation_key": "doi:10.1103/physreva.56.1767"
       }
@@ -170,7 +170,7 @@
       "observable_inequality": "1 <= speedCorrection(v, u) <= 1 +",
       "apparatus_class": "Tilt-scanned monolithic",
       "refuting_outcome": "Deformation-calibrated COW phase",
-      "executable_check_ref": "PhysProof.cow_mass_ratio_envelope_matches_derived"
+      "executable_check_ref": "PhysProof.cow_ep_sensitivity_scenario_inhabited"
     }
   },
   "ai_rlvr": {

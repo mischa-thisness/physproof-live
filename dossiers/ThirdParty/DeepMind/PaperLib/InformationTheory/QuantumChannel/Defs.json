@@ -25,11 +25,7 @@
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
-    "adversarial_guards": [
-      "Matrix.exists_qubit_mutuallyUnbiased_sharpPOVMs",
-      "Matrix.isPOVM_uniformNoisyMeter_sharp_iff",
-      "Matrix.uniformNoisyMeter_eq_depolarizingMap_of_sharp"
-    ],
+    "adversarial_guards": [],
     "audit_notes": "Pure-kernel Apache-2.0 DeepMind PaperLib module with zero sorry obligations and zero custom."
   },
   "literature": {

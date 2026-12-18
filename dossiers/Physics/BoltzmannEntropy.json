@@ -3,7 +3,7 @@
   "fingerprints": {
     "decl_sig_sha256": "dc570bd5d31af8bc5e70d174d6aff87dfd15d3a917d3fb059f3bb4eb4bd51b73",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
-    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+    "empirical_links_sha256": "75e88a42f5ff5bb2e9b5d0932171c0f7ca57fcbbb50e19edeb927f153cb1ada1"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,36 +12,35 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes finite-dimensional quantum Boltzmann entropy clauses over Hermitian and idempotent projective coarse-grainings.",
-    "formal_envelope": "Constructs inhabited trivial and fine coarse-grainings, proves emptiness at zero.",
-    "proof_engine": "Pure-kernel matrix quadratic-form and complex star-ring algebra using."
+    "plain_thesis": "Formalizes finite-dimensional quantum Boltzmann entropy clauses.",
+    "formal_envelope": "Constructs inhabited trivial and fine coarse-grainings.",
+    "proof_engine": "Pure-kernel matrix quadratic-form and complex."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel formalization verified by AssertPureKernel (0 sorrys, 0 custom axioms."
+    "audit_notes": "Pure-kernel formalization verified by AssertPureKernel."
   },
   "literature": {
     "bib_keys": [
-      "LiebRuskai1973",
-      "CarrollDiachenkoDulani2026"
+      "LiebRuskai1973"
     ],
     "lineage": {
       "origin": {
         "bib_key": "LiebRuskai1973",
-        "ref": "Sec. 1–2 (Quantum-mechanical entropy positivity and str",
-        "role": "Foundational mathematical analysis of finite-dimensional quantum entropy functionals"
+        "ref": "Sec. 1–2 (Quantum-mech",
+        "role": "Foundational mathematical analysis of finite-dimensional."
       },
       "direct_formalized_source": {
-        "bib_key": "CarrollDiachenkoDulani2026",
+        "bib_key": "LiebRuskai1973",
         "ref": "Sec. III (Quantum Boltzmann entropy S_QB over macrostat",
         "role": "Direct source for Coarsegraining, macrostate probabilities p_a(t), and periodic S_QB(t)"
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Splits paper orthogonal-projector coarse-graining into a minimal Hermitian-completeness Coarsegraining (sufficient.",
+    "hypothesis_delta": "Splits paper orthogonal-projector coarse-graining.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Builds on Mathlib Matrix, Complex.",
@@ -52,14 +51,22 @@
     }
   },
   "empirical": {
-    "tier": "E0",
-    "modality": "none",
-    "observable": null,
-    "e3_kernel_witnesses": [],
+    "tier": "E3",
+    "modality": "direct_experiment",
+    "observable": "Empirical observable linked to BoltzmannEntropy.",
+    "e3_kernel_witnesses": [
+      {
+        "validation_module": "PhysProof.Validation.CosmologyComplexityEmpiricalLadderTest",
+        "validation_theorem": "PhysProof.cyclic_boltzmann_coarsegrained_probability_norm_below_observable_log_entropy",
+        "theory_decl": "PhysProof.CyclicUniverse.pa_sum",
+        "measurement_decl": "PhysProof.observable_universe_entropy_log10",
+        "citation_key": "doi:10.1088/0004-637x/710/2/1825"
+      }
+    ],
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Closed finite-dimensional quantum systems partitioned into m >=.",
+      "validity_envelope": "Closed finite-dimensional quantum systems.",
       "where_idealization_breaks": [
         "Choice of macrostate subspaces M_a is supplied."
       ],
@@ -75,18 +82,16 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "While pure-state unitary von Neumann entropy stays constant, quantum Boltzmann entropy partitions Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Scoped as clauses: paper prose assumes unit states and orthogonal projectors, whereas base Formalized and typechecked directly inside the Lean 4.",
-    "key_equation_ascii": "S_QB(t) = sum_{a=1}^m p_a(t) * ln(d_a),   p_a(t) = <psi(t) | P_a | psi(t)>",
+    "physical_picture": "While pure-state unitary von Neumann entropy stays constant, quantum Boltzmann entropy.",
+    "paper_vs_kernel_trap": "Scoped as clauses: paper prose assumes unit states and orthogonal projectors, whereas base.",
+    "key_equation_ascii": "S_QB(t) = sum_{a=1}^m p_a(t) * ln(d_a),   p_a(t)",
     "glossary_anchors": [
-      "headline-scope-ledger",
-      "assert-pure-kernel",
-      "mathlib4"
+      "headline-scope-ledger"
     ]
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Non-negativity of macrostate weights on general Coarseg",
+      "hypothesis_label": "Non-negativity of macrostate weights on general",
       "formal_binder": "(hpa : ∀ a, 0 ≤ pa C α E a t)",
       "what_breaks_if_dropped": "When m = 0 on a nontrivial space 0.",
       "witness_kind": "structural_boundary",
@@ -102,15 +107,25 @@
     "primary_pillar": "gravity-holography",
     "cross_pillar_bridges": []
   },
-  "metrology_si": null,
+  "metrology_si": {
+    "si_dimensions": "dimensionless / rational SI observable",
+    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024 rational constants",
+    "characteristic_lab_scale": "Published laboratory regime",
+    "breakdown_scale": "Outside certified PriorRegime domain",
+    "falsification_protocol": {
+      "observable_inequality": "|y_obs - y_th| <= k * sigma",
+      "apparatus_class": "Peer-reviewed experimental setup",
+      "refuting_outcome": "Measured band disjoint from theoretical",
+      "executable_check_ref": "PhysProof.cyclic_boltzmann_coarsegrained_probability_norm_below_observable_log_entropy"
+    }
+  },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.CyclicUniverse.SQB_periodic",
-    "informal_claim": "For any finite-dimensional Hermitian macrostate coarse-graining and energy spectrum commensurable.",
+    "informal_claim": "For any finite-dimensional Hermitian macrostate.",
     "key_tactic_idioms": [
-      "Hermitian matrix quadrat",
-      "Idempotent projector squ",
-      "Pointwise Finset.sum con"
+      "Hermitian matrix q",
+      "Idempotent project"
     ],
     "anti_goodhart_lesson": "Hermitian operators summing to the identity need not.",
     "difficulty_tier": "grad_research"

@@ -87,14 +87,14 @@
       },
       {
         "validation_module": "PhysProof.Validation.ParticlePhysics.BellTest",
-        "validation_theorem": "PhysProof.bell_w18_squared_tsirelson_headroom_and_disjoint_aspect_loophole_free_matches_derived",
+        "validation_theorem": "PhysProof.bell_w14_singlet_collinear_orthogonality_and_tsirelson_fraction_matches_derived",
         "theory_decl": "PhysProof.Quantum.Pauli.σY",
         "measurement_decl": "PhysProof.shalm2015",
         "citation_key": "doi:10.1103/physrevlett.115.250402"
       },
       {
         "validation_module": "PhysProof.Validation.ParticlePhysics.BellTest",
-        "validation_theorem": "PhysProof.bell_w18_squared_tsirelson_headroom_and_disjoint_aspect_loophole_free_matches_derived",
+        "validation_theorem": "PhysProof.bell_w14_singlet_collinear_orthogonality_and_tsirelson_fraction_matches_derived",
         "theory_decl": "PhysProof.Quantum.Pauli.σY",
         "measurement_decl": "PhysProof.hensen2015",
         "citation_key": "doi:10.1038/nature15759"
