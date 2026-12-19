@@ -85,7 +85,7 @@ const PRESET_HEADERS = {
   ],
   live: [
     H_MOD, H_TR,
-    { label: 'BUILD', sort: 13, tip: 'Latest Google Colab build status (BUILT ✓ / FAIL)' },
+    { label: 'BUILD', sort: 13, tip: 'Latest Google Colab build status (BUILT ✓ / FAIL / WORKING / TRACED)' },
     { label: 'WALL', sort: 12, num: true, tip: 'Module wall-clock compile duration (from Lake Built (Ns) or profiler)' },
     { label: 'LAST', sort: 13, num: true, tip: 'Local time of most recent build or live trace touch' },
     H_STAT, H_BLAST, H_AGER, H_DESC,
@@ -259,37 +259,27 @@ function mergeLiveActiveModules(list, opts = null) {
 function liveInfoFor(p) {
   const la = liveActiveByMod.get(p), tr = liveTracesByMod.get(p), cb = colabByMod.get(p), bw = builtWallByMod.get(p);
   if (!la && !tr?.length && !cb && !bw) return null;
-  return {
-    traces: Math.max(tr?.length || 0, la?.traces || 0),
-    wallMs: cb?.elapsed_ms || la?.elapsed_ms || bw?.ms || 0,
-    ts: Math.max(la?.ts || 0, cb?.ts || 0, bw?.ts || 0, tr?.length ? tr[tr.length - 1].ts || 0 : 0),
-    status: cb?.status === 'failed' ? 'failed' : la?.status || (cb || bw ? 'built' : 'active'),
-    cb: cb || la,
-  };
+  const wallMs = cb?.elapsed_ms || la?.elapsed_ms || bw?.ms || 0;
+  const ts = Math.max(la?.ts || 0, cb?.ts || 0, bw?.ts || 0, tr?.length ? tr[tr.length - 1].ts || 0 : 0);
+  const fresh = ts > 0 && Date.now() - ts <= BUILD_STALE_MS;
+  let status = cb?.status === 'failed' ? 'failed' : la?.status || (cb || bw ? 'built' : 'active');
+  if (status === 'working' && !fresh) status = wallMs > 0 || cb || bw ? 'built' : 'active';
+  return { traces: Math.max(tr?.length || 0, la?.traces || 0), wallMs, ts, fresh, status, cb: cb || la };
 }
 
 function hasProfiledColabData() {
-  for (const m of colabByMod.values()) {
-    if ((m.elab_ms || 0) > 0 || (m.kernel_ms || 0) > 0 || (m.heartbeats || 0) > 0) return true;
-  }
+  for (const m of colabByMod.values()) if ((m.elab_ms || 0) > 0 || (m.kernel_ms || 0) > 0 || (m.heartbeats || 0) > 0) return true;
   return false;
 }
 
 const BUILT_DUR_RE = /(?:\[\d+\/\d+\]\s+)?Built\s+((?:PhysProof|OAI|EllipticPdes|QuantumInfo|PhysProofISA|PhysProofOS|PhysProofSoC|PhysProofSystem|LeanOS)(?:\.[A-Za-z0-9_.'-]+)*)\s+\(([\d.]+)(ms|s)\)/;
 function recordBuiltDurationFromEvent(ev) {
-  if (!ev || typeof ev.text !== 'string') return false;
-  const m = BUILT_DUR_RE.exec(ev.text);
+  const m = ev && typeof ev.text === 'string' ? BUILT_DUR_RE.exec(ev.text) : null;
   if (!m) return false;
-  const mod = m[1];
   const raw = parseFloat(m[2]);
   if (!Number.isFinite(raw) || raw <= 0) return false;
-  const ms = m[3] === 's' ? raw * 1000 : raw;
-  const ts = Number(ev.ts) || 0;
-  const prev = builtWallByMod.get(mod);
-  if (!prev || ts >= prev.ts) {
-    builtWallByMod.set(mod, { ms, ts });
-    return true;
-  }
+  const ms = m[3] === 's' ? raw * 1000 : raw, ts = Number(ev.ts) || 0, prev = builtWallByMod.get(m[1]);
+  if (!prev || ts >= prev.ts) { builtWallByMod.set(m[1], { ms, ts }); return true; }
   return false;
 }
 
@@ -303,84 +293,34 @@ function effectiveRunStatus(r) {
   return r.status || 'done';
 }
 
-const encoder = new TextEncoder();
-const decoder = new TextDecoder('utf-8');
-
-function rootWsUrl(channel, room = '') {
-  const proto = location.protocol === 'https:' ? 'wss:' : 'ws:';
-  return room
-    ? `${proto}//${location.host}/?ch=${channel}&room=${encodeURIComponent(room)}`
-    : `${proto}//${location.host}/?ch=${channel}`;
-}
-
+const encoder = new TextEncoder(), decoder = new TextDecoder('utf-8');
+const rootWsUrl = (ch, room = '') => `${location.protocol === 'https:' ? 'wss:' : 'ws:'}//${location.host}/?ch=${ch}${room ? `&room=${encodeURIComponent(room)}` : ''}`;
 function base64ToBytes(b64) {
-  const bin = atob(b64);
-  const out = new Uint8Array(bin.length);
+  const bin = atob(b64), out = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
   return out;
 }
-
 function readRowHeight() {
   const v = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--row-h'), 10);
   rowHeight = Number.isFinite(v) && v > 0 ? v : 28;
 }
-
-function fmtNum(n) {
-  return n.toLocaleString('en-US');
-}
-
-function fmtAge(days) {
-  if (days === 0) return '0d';
-  if (days < 30) return `${days}d`;
-  if (days < 365) return `${Math.floor(days / 30)}mo`;
-  return `${Math.floor(days / 365)}y`;
-}
+const fmtNum = (n) => n.toLocaleString('en-US');
+const fmtAge = (d) => (d === 0 ? '0d' : d < 30 ? `${d}d` : d < 365 ? `${Math.floor(d / 30)}mo` : `${Math.floor(d / 365)}y`);
 
 let LOCAL_TZ_SHORT = '';
 function getLocalTzShort() {
   if (!LOCAL_TZ_SHORT) {
-    try {
-      const parts = new Intl.DateTimeFormat(undefined, { timeZoneName: 'short' }).formatToParts(new Date());
-      LOCAL_TZ_SHORT = parts.find((p) => p.type === 'timeZoneName')?.value || 'LOCAL';
-    } catch (_) {
-      LOCAL_TZ_SHORT = 'LOCAL';
-    }
+    try { LOCAL_TZ_SHORT = new Intl.DateTimeFormat(undefined, { timeZoneName: 'short' }).formatToParts(new Date()).find((p) => p.type === 'timeZoneName')?.value || 'LOCAL'; }
+    catch (_) { LOCAL_TZ_SHORT = 'LOCAL'; }
   }
   return LOCAL_TZ_SHORT;
 }
-
-function pad2(n) {
-  return String(n).padStart(2, '0');
-}
-
-function fmtClock(ts) {
-  const d = new Date(ts);
-  return `${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`;
-}
-
-function fmtDateClock(ts, withSec = true) {
-  const d = new Date(ts);
-  const md = `${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
-  const hm = `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
-  return withSec ? `${md} ${hm}:${pad2(d.getSeconds())}` : `${md} ${hm}`;
-}
-
-function fmtLocalYmdHm(ts) {
-  const d = new Date(ts);
-  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
-}
-
-function fmtFullLocalUtc(ts) {
-  const d = new Date(ts);
-  return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())} ${fmtClock(ts)} ${getLocalTzShort()} (UTC ${d.toISOString()})`;
-}
-
-function fmtAgo(ts) {
-  const sec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
-  if (sec < 60) return `${sec}s`;
-  if (sec < 3600) return `${Math.floor(sec / 60)}m`;
-  return `${Math.floor(sec / 3600)}h`;
-}
+const pad2 = (n) => String(n).padStart(2, '0');
+const fmtClock = (ts) => { const d = new Date(ts); return `${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`; };
+const fmtDateClock = (ts, s = true) => { const d = new Date(ts), p = `${pad2(d.getMonth() + 1)}-${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`; return s ? `${p}:${pad2(d.getSeconds())}` : p; };
+const fmtLocalYmdHm = (ts) => { const d = new Date(ts); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`; };
+const fmtFullLocalUtc = (ts) => { const d = new Date(ts); return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())} ${fmtClock(ts)} ${getLocalTzShort()} (UTC ${d.toISOString()})`; };
+const fmtAgo = (ts) => { const s = Math.max(0, Math.floor((Date.now() - ts) / 1000)); return s < 60 ? `${s}s` : s < 3600 ? `${Math.floor(s / 60)}m` : `${Math.floor(s / 3600)}h`; };
 
 function githubUrlFor(row) {
   const p = `${row.path.replace(/\./g, '/')}.lean`;
@@ -738,10 +678,11 @@ function bindRowSlot(slot, modId) {
   }
 
   const li = liveInfoFor(m.path);
-  const hideDot = !li, isW = li?.status === 'working';
+  const hideDot = !li, isW = li?.status === 'working', isFresh = Boolean(li?.fresh);
   if (slot.hDot !== hideDot) { slot.sLdot.hidden = hideDot; slot.hDot = hideDot; }
   slot.sLdot.classList.toggle('is-working', isW);
-  slot.el.classList.toggle('is-live', !hideDot);
+  slot.sLdot.classList.toggle('is-stale', !hideDot && !isFresh);
+  slot.el.classList.toggle('is-live', isFresh);
   slot.el.classList.toggle('is-working', isW);
   slot.btnGraph.hidden = Boolean(m.isVirtual || m.isVendor);
 
@@ -764,7 +705,7 @@ function bindRowSlot(slot, modId) {
     setCell(slot.s10, slot, 10, m.churnStr, 'c-num c-w c-s10');
     setCell(slot.s11, slot, 11, m.auditFlagsStr, `c-stat c-w c-s11 ${m.auditFlagsClass}`);
     setCell(slot.s12, slot, 12, m.ageStr, `c-num c-w c-s12 c-age ${m.ageCls}`);
-    const [liIco, lt, lc] = !li ? ['', '—', ''] : li.status === 'working' ? ['#ig-work', li.traces ? `LIVE ${li.traces}` : 'LIVE', ' c-live'] : li.status === 'failed' ? ['#ig-fail', 'FAIL', ' c-ax'] : li.status === 'sorry' ? ['#ig-sorry', li.traces ? `${li.traces}` : 'SORRY', ' c-sorry'] : li.wallMs > 0 && li.traces ? ['#ig-built', `${li.traces} ${fmtMsCompact(li.wallMs)}`, ' c-live'] : li.wallMs > 0 ? ['#ig-built', fmtMsCompact(li.wallMs), ' st-built'] : li.traces ? ['#ig-work', `${li.traces}`, ' c-live'] : [li.status === 'built' ? '#ig-built' : '#ig-work', li.status === 'built' ? 'BUILT' : 'LIVE', li.status === 'built' ? ' st-built' : ' c-live'];
+    const [liIco, lt, lc] = !li ? ['', '—', ''] : li.status === 'working' ? ['#ig-work', li.traces ? `LIVE ${li.traces}` : 'LIVE', ' c-live'] : li.status === 'failed' ? ['#ig-fail', 'FAIL', ' c-ax'] : li.status === 'sorry' ? ['#ig-sorry', li.traces ? `${li.traces}` : 'SORRY', ' c-sorry'] : li.wallMs > 0 && li.traces ? ['#ig-built', `${li.traces} ${fmtMsCompact(li.wallMs)}`, isFresh ? ' c-live' : ' st-built'] : li.wallMs > 0 ? ['#ig-built', fmtMsCompact(li.wallMs), ' st-built'] : li.traces ? [isFresh ? '#ig-work' : '', `${li.traces}`, isFresh ? ' c-live' : ' st-traced'] : li.status === 'built' ? ['#ig-built', 'BUILT', ' st-built'] : isFresh ? ['#ig-work', 'LIVE', ' c-live'] : ['', 'TRACED', ' st-traced'];
     setCell(slot.s13, slot, 13, lt, `c-num c-w c-s13 c-stat-r${lc}`, liIco);
   } else if (colPreset === 'audit' && !isCompact) {
     setCell(slot.s1, slot, 1, m.thmPctStr, 'c-num c-s1');
@@ -776,7 +717,7 @@ function bindRowSlot(slot, modId) {
     setCell(slot.s7, slot, 7, m.auditFlagsStr, `c-stat c-s7 hide-md ${m.auditFlagsClass}`);
   } else if (colPreset === 'live' && !isCompact) {
     const cb = li?.cb, wallMs = li?.wallMs || 0;
-    setCell(slot.s1, slot, 1, li?.traces ? `● ${li.traces}` : '—', `c-num c-s1 ${li?.traces ? 'c-live' : 'c-dim'}`);
+    setCell(slot.s1, slot, 1, li?.traces ? `● ${li.traces}` : '—', `c-num c-s1 ${li?.traces ? (isFresh ? 'c-live' : 'st-traced') : 'c-dim'}`);
     if (hasProfiledColabData()) {
       setCell(slot.s2, slot, 2, wallMs > 0 ? fmtMsCompact(wallMs) : '—', `c-num c-s2 ${wallCls(wallMs)}`);
       setCell(slot.s3, slot, 3, cb?.elab_ms > 0 ? fmtMsCompact(cb.elab_ms) : '—', 'c-num c-s3');
@@ -784,10 +725,10 @@ function bindRowSlot(slot, modId) {
       setCell(slot.s5, slot, 5, cb?.heartbeats > 0 ? fmtCompactNum(cb.heartbeats) : '—', 'c-num c-s5');
     } else {
       const st = li?.status || '';
-      const [bIco, bTxt, bCls] = st === 'working' ? ['#ig-work', 'WORKING', 'st-pill st-work'] : st === 'failed' ? ['#ig-fail', 'FAIL', 'st-pill st-ax'] : st === 'sorry' ? ['#ig-sorry', 'SORRY', 'st-pill st-sorry'] : (st === 'built' || wallMs > 0) ? ['#ig-built', 'BUILT', 'st-built'] : li ? ['#ig-work', 'LIVE', 'st-pill st-work'] : ['', '—', 'c-dim'];
+      const [bIco, bTxt, bCls] = st === 'working' ? ['#ig-work', 'WORKING', 'st-pill st-work'] : st === 'failed' ? ['#ig-fail', 'FAIL', 'st-pill st-ax'] : st === 'sorry' ? ['#ig-sorry', 'SORRY', 'st-pill st-sorry'] : (st === 'built' || wallMs > 0) ? ['#ig-built', 'BUILT', 'st-built'] : isFresh ? ['#ig-work', 'LIVE', 'st-pill st-work'] : li ? ['', 'TRACED', 'st-traced'] : ['', '—', 'c-dim'];
       setCell(slot.s2, slot, 2, bTxt, `c-stat c-s2 ${bCls}`, bIco);
       setCell(slot.s3, slot, 3, wallMs > 0 ? fmtMsCompact(wallMs) : '—', `c-num c-s3 ${wallCls(wallMs)}`);
-      setCell(slot.s4, slot, 4, li?.ts > 0 ? fmtClock(li.ts) : '—', `c-num c-s4 ${li?.ts > 0 ? 'c-live' : 'c-dim'}`);
+      setCell(slot.s4, slot, 4, li?.ts > 0 ? fmtClock(li.ts) : '—', `c-num c-s4 ${li?.ts > 0 ? (isFresh ? 'c-live' : 'st-traced') : 'c-dim'}`);
       setCell(slot.s5, slot, 5, stLbl, `c-stat c-s5 ${stTone}`, stIco, stTr, '', stB2, stTip);
     }
     setCell(slot.s6, slot, 6, m.blastStr, `c-blast c-s6 ${m.blastClass}`);
@@ -1189,12 +1130,17 @@ function runSearch(resetScroll = true) {
 
   toolbarCtl?.syncSearchChrome?.({ hq, wasmTier, outCount, rawQuery: qInput.value, coreMatchedPaths: qInput.value.trim() && outCount > 0 && outCount <= 600 ? getCoreMatchedPaths(outCount) : [] });
 
-  if ((sortMode === 13 || effLiveOnly) && !hasCellSet && areaFilter === -1 && reqFlags === 0 && scopeFilter === -1 && liveActiveByMod.size) {
-    const qLow = qInput.value.replace(/\b-?is:[a-z0-9_-]+/gi, '').trim().toLowerCase(), cut = Date.now() - 864e5;
+  if ((sortMode === 13 || effLiveOnly) && !hasCellSet && !vendorOnlyMode && areaFilter === -1 && reqFlags === 0 && scopeFilter === -1 && liveActiveByMod.size) {
+    const qLow = qInput.value.replace(/\b-?is:[a-z0-9_-]+/gi, '').trim().toLowerCase();
+    const now = Date.now(), snapMs = (meta?.head_ts || 0) * 1000, areaSet = new Set((meta?.areas || []).map((a) => a.name));
     for (const [p, la] of liveActiveByMod) {
-      if (pathToRowId.get(p) !== undefined || (vendorOn && vendorIdx?.idForPath(p) !== undefined) || (la.ts > 0 && la.ts < cut) || (qLow && !p.toLowerCase().includes(qLow)) || outCount >= activeIds.length) continue;
-      const st = la.status === 'working' ? 'WORKING' : 'IN-FLIGHT';
-      virtualRows.push({ ...VIRTUAL_BASE, path: p, status: st, statusRich: st, statLbl: st, url: githubUrlFor({ path: p }) });
+      if (pathToRowId.get(p) !== undefined || !p.startsWith('PhysProof.') || outCount >= activeIds.length) continue;
+      const segs = p.split('.');
+      if (segs.length < 3 || (!areaSet.has(segs[1]) && !(la.elapsed_ms > 0)) || !(la.ts > 0) || (snapMs > 0 && la.ts <= snapMs)) continue;
+      const ageMs = now - la.ts, isBld = la.status === 'built' || la.status === 'failed' || la.status === 'sorry' || la.elapsed_ms > 0;
+      if (ageMs > (isBld ? 18e5 : BUILD_STALE_MS) || (qLow && !p.toLowerCase().includes(qLow))) continue;
+      const isF = ageMs <= BUILD_STALE_MS, st = la.status === 'working' && isF ? 'WORKING' : isF ? 'IN-FLIGHT' : 'PENDING';
+      virtualRows.push({ ...VIRTUAL_BASE, path: p, status: st, statusRich: st, statLbl: st, ...(isF ? {} : { statIco: '', statTone: 'st-traced', blastStr: 'NEW', blastClass: 'c-dim', ageCls: 'age-1' }), url: githubUrlFor({ path: p }) });
       activeIds[outCount++] = rows.length + vn + virtualRows.length - 1;
     }
   }
@@ -1250,49 +1196,15 @@ function closeModuleDossier() {
 
 function ensureDossierUiLoaded() {
   if (dossierUi) return Promise.resolve(dossierUi);
-  if (!dossierUiPromise) {
-    dossierUiPromise = import(assetUrl('/dossier_ui.js'))
-      .then((mod) => {
-        dossierUi = mod.createDossierUi({
-          assetUrl,
-          mdBodyEl,
-          getRows: () => rows,
-          getMeta: () => meta,
-          getOpenDossierId: () => openDossierId,
-          getPathToRowId: () => pathToRowId,
-          getProofMap: () => proofMap,
-          getTagsByModPath: () => tagsByModPath,
-          getScopesByModPath: () => scopesByModPath,
-          getDossiersByModPath: () => dossiersByModPath,
-          getBibByKey: () => bibByKey,
-          getFormalizationMeta: () => formalizationMeta,
-          siliconTheoryMap,
-          colabByMod,
-          liveTracesByMod,
-          mainTraceFreshAt,
-          scopeGradeClass,
-          fmtCompactNum,
-          fmtMsCompact,
-          applyFreshGlow,
-          ensureTagsManifestLoaded,
-          openModuleDossier,
-          openLeanViewer,
-          flyToGraphModule,
-          ensureKernelDrawer,
-          openSiliconView,
-          toggleLive,
-          switchView,
-          isolateGraphModuleSet,
-          openWhatIf: openWhatIfBoard,
-          filterGrad: filterByGradMode,
-        });
-        return dossierUi;
-      })
-      .catch((err) => {
-        dossierUiPromise = null;
-        throw err;
-      });
-  }
+  dossierUiPromise ||= import(assetUrl('/dossier_ui.js')).then((mod) => (dossierUi = mod.createDossierUi({
+    assetUrl, mdBodyEl, getRows: () => rows, getMeta: () => meta, getOpenDossierId: () => openDossierId,
+    getPathToRowId: () => pathToRowId, getProofMap: () => proofMap, getTagsByModPath: () => tagsByModPath,
+    getScopesByModPath: () => scopesByModPath, getDossiersByModPath: () => dossiersByModPath, getBibByKey: () => bibByKey,
+    getFormalizationMeta: () => formalizationMeta, siliconTheoryMap, colabByMod, liveTracesByMod, mainTraceFreshAt,
+    scopeGradeClass, fmtCompactNum, fmtMsCompact, applyFreshGlow, ensureTagsManifestLoaded, openModuleDossier,
+    openLeanViewer, flyToGraphModule, ensureKernelDrawer, openSiliconView, toggleLive, switchView,
+    isolateGraphModuleSet, openWhatIf: openWhatIfBoard, filterGrad: filterByGradMode,
+  }))).catch((err) => { dossierUiPromise = null; throw err; });
   return dossierUiPromise;
 }
 

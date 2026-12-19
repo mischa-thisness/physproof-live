@@ -3311,7 +3311,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.81');
+  assert.equal(initJson.result.serverInfo.version, '0.18.82');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3344,7 +3344,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.81');
+    assert.equal(doc.version, '0.18.82');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -6259,7 +6259,7 @@ test('v0.18.68 subtle aurora glow on INDEX BUILD WORKING/LIVE pills & auto-resor
   assert.ok(appCss.includes('.st-work::before{') && appCss.includes('conic-gradient(from var(--aurora-angle),var(--aurora-stops))'));
   assert.ok(appCss.includes('.st-work::after{') && appCss.includes('aurora-spin 4.8s linear infinite'));
   assert.ok(appCss.includes(',.st-work){&::before,&::after{animation:none}}'));
-  assert.ok(appJs.includes("li ? ['#ig-work', 'LIVE', 'st-pill st-work']"));
+  assert.ok(appJs.includes("isFresh ? ['#ig-work', 'LIVE', 'st-pill st-work'] : li ? ['', 'TRACED', 'st-traced']"));
 
   // 2. Auto-resort INDEX to Live Active (sortMode=13) + live columns (even on 4K) when LIVE pane opens
   assert.ok(appJs.includes("if (next) {\n    sortMode = 13; sortDir = 0; autoLiveCols = true;"));
@@ -6525,4 +6525,47 @@ test('Pillars 1-4: Cross-Layer Concept Ray (INDEX/#graph/Cmd+K), Rust ui.wasm Wh
   // 5. Pillar 3: Multi-Machine Live Fleet Ribbon in Live Feed
   assert.ok(rigJs.includes('function renderFleetRibbon(') && rigJs.includes('rit-local') && rigJs.includes('rit-standby') && rigJs.includes('0 CU'));
   assert.ok(liveJs.includes('renderFleetRibbon({'));
+});
+
+test('v0.18.82 INDEX live freshness gating, zero lazy-vendor IN-FLIGHT leaks, & bogus/stale virtual-row rejection', async () => {
+  const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const roomTs = fs.readFileSync(path.join(ROOT, 'src', 'live_trace_room.ts'), 'utf8');
+
+  // 1. Freshness gating: stale active/working traces decay cleanly and render muted TRACED (never animated LIVE)
+  assert.ok(appJs.includes('const fresh = ts > 0 && Date.now() - ts <= BUILD_STALE_MS;'));
+  assert.ok(appJs.includes("if (status === 'working' && !fresh) status = wallMs > 0 || cb || bw ? 'built' : 'active';"));
+  assert.ok(appJs.includes("isFresh ? ['#ig-work', 'LIVE', 'st-pill st-work'] : li ? ['', 'TRACED', 'st-traced']"));
+  assert.ok(appJs.includes("slot.sLdot.classList.toggle('is-stale', !hideDot && !isFresh);"));
+  assert.ok(appCss.includes('.c-ldot.is-stale{') && appCss.includes('.st-vend,.st-traced{'));
+
+  // 2. Virtual IN-FLIGHT synthesis: strictly PhysProof.<Area>.<Mod>, post-head_ts, fresh/recent only (never OAI/TauCeti/Mathlib or 2-segment tags)
+  assert.ok(appJs.includes("!p.startsWith('PhysProof.')"));
+  assert.ok(appJs.includes('segs.length < 3') && appJs.includes('snapMs > 0 && la.ts <= snapMs'));
+  assert.ok(appJs.includes('ageMs > (isBld ? 18e5 : BUILD_STALE_MS)'));
+  assert.ok(appJs.includes('!vendorOnlyMode'));
+
+  // 3. Server-side LiveTraceRoom active session freshness guard
+  assert.ok(roomTs.includes('const sessTs = sess.updated_at || sess.started_at || 0;'));
+  assert.ok(roomTs.includes('sess.active && sessTs > freshCutoff'));
+
+  // 4. Behavioral check on collectActiveLiveProofs: stale working decays to active; fresh working stays working
+  const { collectActiveLiveProofs } = await import('../public/live_ui.js');
+  const nowMs = 1_800_000_000_000;
+  const proofs = collectActiveLiveProofs({
+    nowMs,
+    liveActiveByMod: new Map([
+      ['PhysProof.Physics.FreshProof', { ts: nowMs - 60_000, traces: 3, elapsed_ms: 0, status: 'working' }],
+      ['PhysProof.Physics.StaleProof', { ts: nowMs - 600_000, traces: 5, elapsed_ms: 0, status: 'working' }],
+    ]),
+  });
+  const freshP = proofs.find((x) => x.module === 'PhysProof.Physics.FreshProof');
+  const staleP = proofs.find((x) => x.module === 'PhysProof.Physics.StaleProof');
+  assert.equal(freshP?.status, 'working');
+  assert.equal(freshP?.isWorking, true);
+  assert.equal(staleP?.status, 'active');
+  assert.equal(staleP?.isWorking, false);
+
+  // 5. Cold-boot byte budgets strictly preserved
+  assert.ok(appJs.length <= 132_000 && appCss.length <= 160_000, `Byte caps: app.js=${appJs.length}, app.css=${appCss.length}`);
 });

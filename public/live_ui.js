@@ -4139,12 +4139,15 @@ export function collectActiveLiveProofs({
 
   if (liveActiveByMod) {
     for (const [mod, info] of liveActiveByMod) {
+      const infoTs = info?.ts || 0;
+      const infoFresh = !(infoTs > 0) || infoTs > freshCutoff;
+      const infoSt = info?.status === 'working' && !infoFresh ? 'active' : info?.status || 'active';
       upsert(mod, {
-        ts: info?.ts || 0,
+        ts: infoTs,
         traces: info?.traces || 0,
         wallMs: info?.elapsed_ms || 0,
-        status: info?.status || 'active',
-        isWorking: info?.status === 'working',
+        status: infoSt,
+        isWorking: infoSt === 'working',
         runId: info?.run_id || '',
       });
     }

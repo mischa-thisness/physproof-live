@@ -760,9 +760,10 @@ export class LiveTraceRoom extends DurableObject<Env> {
 
     // 2. Active session module (if fresh and not already finished in recent build_modules)
     const sess = this.readSessionState();
-    const sessMod = sess.active ? normalizeLeanModuleName(sess.active_module) : '';
+    const sessTs = sess.updated_at || sess.started_at || 0;
+    const sessMod = sess.active && sessTs > freshCutoff ? normalizeLeanModuleName(sess.active_module) : '';
     if (sessMod && !byMod.has(sessMod)) {
-      touch(sessMod, sess.updated_at || now, { status: 'working' });
+      touch(sessMod, sessTs || now, { status: 'working' });
     }
 
     // 3. Recent compiled build_modules (PK reverse tail scan, O(200))
