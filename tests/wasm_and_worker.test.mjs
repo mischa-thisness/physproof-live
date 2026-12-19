@@ -3311,7 +3311,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.83');
+  assert.equal(initJson.result.serverInfo.version, '0.18.84');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3344,7 +3344,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.83');
+    assert.equal(doc.version, '0.18.84');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -6590,4 +6590,31 @@ test('v0.18.83 fleet ribbon logo-only Colab tabs, Lenovo Legion circle logo & Ap
   assert.ok(!rigJs.includes('`Colab ${hw}'), 'Fleet ribbon must NOT repeat "Colab " text beside the Colab logo');
   assert.ok(rigJs.includes('createMachineBrandLogoSvg?.(') && deckJs.includes('createMachineBrandLogoSvg?.('));
   assert.ok(liveJs.length <= 345_000, `live_ui.js cap: ${liveJs.length}`);
+});
+
+test('v0.18.84 #live compute strip idle auto-timeout (15m cooldown -> hides back to #telemetry history)', async () => {
+  const { RIG_IDLE_HIDE_MS, runLastActivityTs, isLiveRigActive } = await import('../public/live_rig_strip.js');
+  const rigJs = fs.readFileSync(path.join(ROOT, 'public', 'live_rig_strip.js'), 'utf8');
+  const now = 1_800_000_000_000;
+  const eff = (r) => {
+    if (!r) return 'done';
+    if (r.status === 'running' && r.updated_at && now - r.updated_at > 5 * 60 * 1000) return 'stalled';
+    return r.status || 'done';
+  };
+
+  assert.equal(RIG_IDLE_HIDE_MS, 15 * 60 * 1000);
+  // 1. Fresh running build -> visible
+  assert.equal(isLiveRigActive({ status: 'running', updated_at: now - 30_000 }, eff, now), true);
+  // 2. Recently completed build (5m ago, within 15m cooldown) -> visible
+  assert.equal(isLiveRigActive({ status: 'completed', finished_at: now - 5 * 60 * 1000 }, eff, now), true);
+  // 3. Stale failed/completed/stalled build (> 15m idle, e.g. 21h ago) -> hidden on #live (remains in #telemetry)
+  assert.equal(isLiveRigActive({ status: 'failed', finished_at: now - 21 * 3600 * 1000 }, eff, now), false);
+  assert.equal(isLiveRigActive({ status: 'running', updated_at: now - 20 * 60 * 1000 }, eff, now), false);
+  assert.equal(isLiveRigActive({ status: 'completed', samples: [{ ts: now - 16 * 60 * 1000 }] }, eff, now), false);
+  assert.equal(runLastActivityTs({ started_at: 100, updated_at: 200, samples: [{ ts: 350 }] }), 350);
+
+  // 4. Auto-timeout timer & standby fleet cutoff wired in live_rig_strip.js (strict CSP preserved)
+  assert.ok(rigJs.includes('hideCompactRigStrip(els)') && rigJs.includes('els._idleHideTimer = setTimeout('));
+  assert.ok(rigJs.includes('if (runLastActivityTs(r) < recentCutoff) continue;'));
+  assert.ok(!/\.style\.|innerHTML\s*=/.test(rigJs));
 });

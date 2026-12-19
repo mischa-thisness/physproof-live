@@ -78,7 +78,7 @@ const [
     createAntigravityLogoSvg,
     resolveActorLogoSpec,
   },
-  { createLiveRigStrip },
+  { createLiveRigStrip, isLiveRigActive },
 ] = await Promise.all([
   import(`./glossary_match.js${LIVE_ASSET_SEARCH}`),
   import(`./docs_data.js${LIVE_ASSET_SEARCH}`),
@@ -8060,7 +8060,8 @@ export function createLiveUi(ctx) {
 
     syncBuildInstanceTabs(build);
     if (liveVisible) {
-      renderCompactRigStrip(build, mainRigEls, 'COLAB');
+      const liveRigBuild = isLiveRigActive(build, effectiveRunStatus) ? build : latestBuild;
+      renderCompactRigStrip(liveRigBuild, mainRigEls, 'COLAB');
     }
     if (!telVisible) return;
 
@@ -8103,7 +8104,7 @@ export function createLiveUi(ctx) {
   let liveRigFetchTs = 0;
   function hydrateLiveRigIfNeeded() {
     const cur = currentRenderedBuild || ctx.getLatestBuild();
-    if (cur && Array.isArray(cur.samples) && cur.samples.length >= 2) return;
+    if (cur && ((Array.isArray(cur.samples) && cur.samples.length >= 2) || !isLiveRigActive(cur, effectiveRunStatus))) return;
     const now = Date.now();
     if (now - liveRigFetchTs < 8000) return;
     liveRigFetchTs = now;

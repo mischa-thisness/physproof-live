@@ -1,8 +1,25 @@
 // PhysProof Live — Strictly Lazy Compact Live Feed Compute Strip (Colab + Local Workstation)
 // Extracted from live_ui.js to keep live_ui.js well below its 345 KB cap while delivering:
-//   1. Always-visible compute strip (full live sparkline when running; sleek 1-line LAST RUN / STANDBY bar when idle/stalled).
-//   2. Provider-aware badges (Google Colab logo vs Local Workstation CPU/GPU icon with 0 CU).
+//   1. Live compute strip (full live sparkline when running; sleek 1-line standby bar during 15m cooldown; auto-hides back to #telemetry when idle).
+//   2. Provider-aware brand badges (Colab, Lenovo Legion circle, Apple MacBook).
 //   3. Frame-1 cold-boot readout fallback from recent_runs.last_cpu_pct / last_ram_used_gb before WS samples arrive.
+
+export const RIG_IDLE_HIDE_MS = 15 * 60 * 1000;
+const RIG_STALE_CHECK_MS = 5 * 60 * 1000 + 1000;
+
+export function runLastActivityTs(r) {
+  if (!r) return 0;
+  const smps = Array.isArray(r.samples) ? r.samples : null;
+  const lastSmpTs = smps && smps.length ? Number(smps[smps.length - 1]?.ts || 0) : 0;
+  return Math.max(Number(r.finished_at || 0), Number(r.updated_at || 0), lastSmpTs, Number(r.started_at || 0));
+}
+
+export function isLiveRigActive(build, effectiveRunStatus, nowMs = Date.now(), idleHideMs = RIG_IDLE_HIDE_MS) {
+  if (!build) return false;
+  if (effectiveRunStatus(build) === 'running') return true;
+  const lastTs = runLastActivityTs(build);
+  return lastTs > 0 && nowMs - lastTs <= idleHideMs;
+}
 
 export function createLiveRigStrip(d) {
   const {
@@ -108,8 +125,10 @@ export function createLiveRigStrip(d) {
 
     const standbyRuns = [];
     const seenStandbyKeys = new Set(seenLiveKeys);
+    const recentCutoff = Date.now() - RIG_IDLE_HIDE_MS;
     for (const r of rawRuns) {
       if (!r?.run_id || seenRunIds.has(r.run_id)) continue;
+      if (runLastActivityTs(r) < recentCutoff) continue;
       const h = buildSnapshotsByRunId?.get(r.run_id)?.host || r.host || r;
       const hasHw = Boolean(h?.cpu_cores || r?.cpu_cores || h?.machine_type || r?.machine_type || h?.accelerator || r?.accelerator || h?.edge_colo || r?.edge_colo || h?.compute_pool || r?.compute_pool);
       if (!hasHw && r.run_id !== curId) continue;
@@ -340,13 +359,37 @@ export function createLiveRigStrip(d) {
     }
   }
 
+  function clearIdleHideTimer(els) {
+    if (els?._idleHideTimer) {
+      clearTimeout(els._idleHideTimer);
+      els._idleHideTimer = null;
+    }
+  }
+
+  function hideCompactRigStrip(els) {
+    if (!els?.strip) return;
+    clearIdleHideTimer(els);
+    els.strip.hidden = true;
+    els._standbyExpanded = false;
+    if (els.specsPanel) els.specsPanel.hidden = true;
+    if (els.specsBtn) {
+      els.specsBtn.setAttribute('aria-expanded', 'false');
+      els.specsBtn.textContent = 'SPECS ▾';
+    }
+  }
+
   function renderCompactRigStrip(build, els, defaultBadge) {
-    if (!build || !els?.strip) return;
+    if (!els?.strip) return;
+    if (!build) {
+      hideCompactRigStrip(els);
+      return;
+    }
     const h = build.host || {};
     const samples = Array.isArray(build.samples) ? build.samples : [];
     const hasRun = Boolean(build.run_id || samples.length || build.recent_runs?.length || h.provider || h.cpu_cores);
-    if (!hasRun) {
-      els.strip.hidden = true;
+    const nowMs = Date.now();
+    if (!hasRun || !isLiveRigActive(build, effectiveRunStatus, nowMs)) {
+      hideCompactRigStrip(els);
       return;
     }
     wireRigStripControls(els);
@@ -354,6 +397,15 @@ export function createLiveRigStrip(d) {
     const last = samples.length ? samples[samples.length - 1] : fallbackSampleFromRun(build, h);
     const effStatus = effectiveRunStatus(build);
     const isRunning = effStatus === 'running';
+    const lastTs = runLastActivityTs(build);
+    clearIdleHideTimer(els);
+    const recheckMs = isRunning
+      ? Math.max(1000, RIG_STALE_CHECK_MS - Math.max(0, nowMs - lastTs))
+      : Math.max(250, RIG_IDLE_HIDE_MS - Math.max(0, nowMs - lastTs) + 250);
+    els._idleHideTimer = setTimeout(() => {
+      els._idleHideTimer = null;
+      if (els._lastBuild) renderCompactRigStrip(els._lastBuild, els, els._lastBadge || defaultBadge);
+    }, recheckMs);
     const localRig = isLocalBuild(build, h);
     const compactStandby = !isRunning && !els._standbyExpanded;
 
