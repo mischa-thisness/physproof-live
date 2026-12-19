@@ -582,6 +582,73 @@ export function createColabLogoSvg(cls = 'colab-logo-svg') {
   return svg;
 }
 
+// Lenovo Legion iconic segmented "O" circle emblem (3 beveled ring arcs split by 120-deg Y channels + cyan core)
+export function createLegionLogoSvg(cls = 'legion-logo-svg') {
+  const svg = svgNode('svg', {
+    class: cls,
+    viewBox: '0 0 16 16',
+    width: 13,
+    height: 13,
+    'aria-hidden': 'true',
+  });
+  const arc = { fill: 'none', 'stroke-width': 2.35, 'stroke-linecap': 'butt' };
+  svg.appendChild(svgNode('path', { ...arc, d: 'M3.99 4.39 A5.4 5.4 0 0 1 12.01 4.39', stroke: '#38e8ff' }));
+  svg.appendChild(svgNode('path', { ...arc, d: 'M13.14 6.33 A5.4 5.4 0 0 1 9.12 13.28', stroke: '#e2e8f0' }));
+  svg.appendChild(svgNode('path', { ...arc, d: 'M6.88 13.28 A5.4 5.4 0 0 1 2.86 6.33', stroke: '#e2e8f0' }));
+  svg.appendChild(svgNode('circle', { cx: 8, cy: 8, r: 1.5, fill: '#38e8ff' }));
+  return svg;
+}
+
+// Classic Apple silhouette logo for MacBook / Apple Silicon hosts (pure DOM SVG, zero external assets)
+export function createAppleLogoSvg(cls = 'apple-logo-svg') {
+  const svg = svgNode('svg', {
+    class: cls,
+    viewBox: '0 0 16 16',
+    width: 13,
+    height: 13,
+    'aria-hidden': 'true',
+  });
+  svg.appendChild(svgNode('path', {
+    d: 'M10.45 3.6c.55-.68.92-1.6.82-2.55-.8.04-1.78.54-2.34 1.2-.5.58-.95 1.53-.83 2.45.9.07 1.8-.44 2.35-1.1z',
+    fill: '#e2e8f0',
+  }));
+  svg.appendChild(svgNode('path', {
+    d: 'M12.95 8.55c-.02-1.56 1.27-2.32 1.33-2.36-.73-1.06-1.86-1.2-2.26-1.22-.95-.1-1.87.57-2.35.57-.49 0-1.23-.56-2.03-.54-1.04.02-2.01.61-2.54 1.55-1.09 1.89-.28 4.68.78 6.21.52.75 1.14 1.59 1.95 1.56.78-.03 1.08-.5 2.02-.5.94 0 1.21.5 2.03.48.84-.01 1.37-.76 1.88-1.51.6-.87.84-1.72.86-1.76-.02-.01-1.65-.64-1.67-2.48z',
+    fill: '#e2e8f0',
+  }));
+  return svg;
+}
+
+export function resolveMachineBrand(host = {}) {
+  const h = host || {};
+  const prov = String(h.provider || '').toLowerCase();
+  const tier = String(h.runtime_tier || '').toLowerCase();
+  const mt = String(h.machine_type || '').toLowerCase();
+  const cpu = String(h.cpu_model || '').toLowerCase();
+  const distro = String(h.distro || '').toLowerCase();
+  const acc = String(h.accelerator || '').toLowerCase();
+  const rid = String(h.run_id || '').toLowerCase();
+  const all = `${prov} ${tier} ${mt} ${cpu} ${distro} ${acc}`;
+  const isLocal = /\blocal\b|workstation/i.test(`${prov} ${tier} ${mt}`) || rid.startsWith('local-');
+  if (/\blegion\b/.test(all) || (isLocal && /win(?:dows)?|local-win/.test(all) && /laptop|275hx|rtx\s*5090/.test(all))) {
+    return 'legion';
+  }
+  if (/macbook|apple|macos|darwin|local-mac/.test(all)) {
+    return 'apple';
+  }
+  if (!isLocal && (/colab/.test(all) || rid.startsWith('colab-') || !prov)) {
+    return 'colab';
+  }
+  return '';
+}
+
+export function createMachineBrandLogoSvg(brand, cls = '') {
+  if (brand === 'colab') return createColabLogoSvg(cls || 'colab-logo-svg');
+  if (brand === 'legion') return createLegionLogoSvg(cls || 'legion-logo-svg');
+  if (brand === 'apple') return createAppleLogoSvg(cls || 'apple-logo-svg');
+  return null;
+}
+
 const GEMINI_PALETTES = {
   neon: ['#38e8ff', '#c084fc', '#f0f9ff'],
   pro: ['#60a5fa', '#a78bfa', '#eff6ff'],

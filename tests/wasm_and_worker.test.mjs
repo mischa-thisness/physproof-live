@@ -3311,7 +3311,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.82');
+  assert.equal(initJson.result.serverInfo.version, '0.18.83');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3344,7 +3344,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.82');
+    assert.equal(doc.version, '0.18.83');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -6568,4 +6568,26 @@ test('v0.18.82 INDEX live freshness gating, zero lazy-vendor IN-FLIGHT leaks, & 
 
   // 5. Cold-boot byte budgets strictly preserved
   assert.ok(appJs.length <= 132_000 && appCss.length <= 160_000, `Byte caps: app.js=${appJs.length}, app.css=${appCss.length}`);
+});
+
+test('v0.18.83 fleet ribbon logo-only Colab tabs, Lenovo Legion circle logo & Apple MacBook logo', async () => {
+  const { resolveMachineBrand } = await import('../public/tel_icons.js');
+  const telIconsSrc = fs.readFileSync(path.join(ROOT, 'public', 'tel_icons.js'), 'utf8');
+  const rigJs = fs.readFileSync(path.join(ROOT, 'public', 'live_rig_strip.js'), 'utf8');
+  const deckJs = fs.readFileSync(path.join(ROOT, 'public', 'build_telemetry_ui.js'), 'utf8');
+  const liveJs = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
+
+  // 1. Brand resolution across Colab, Lenovo Legion (explicit & historical RTX 5090 Laptop), MacBook, & generic Linux
+  assert.equal(resolveMachineBrand({ provider: 'Google Colab', cpu_cores: 8, edge_colo: 'TPE' }), 'colab');
+  assert.equal(resolveMachineBrand({ provider: 'Local Workstation', runtime_tier: 'Lenovo Legion (Windows)', machine_type: 'local-legion-24c-64gb-rtx5090' }), 'legion');
+  assert.equal(resolveMachineBrand({ provider: 'Local Workstation', runtime_tier: 'Local Workstation (Windows)', machine_type: 'local-win-24c-64gb-rtx5090', accelerator: 'NVIDIA GeForce RTX 5090 Laptop GPU' }), 'legion');
+  assert.equal(resolveMachineBrand({ provider: 'Local Workstation', runtime_tier: 'MacBook (macOS)', machine_type: 'local-mac-16c-64gb', cpu_model: 'Apple M4 Max', distro: 'macOS 15.3' }), 'apple');
+  assert.equal(resolveMachineBrand({ provider: 'Local Workstation', runtime_tier: 'Local Workstation (Linux)', machine_type: 'local-linux-16c-32gb', distro: 'Linux' }), '');
+
+  // 2. Pure-DOM Legion circle & Apple SVG generators and zero redundant "Colab " prefix in fleetShortLabel
+  assert.ok(telIconsSrc.includes('export function createLegionLogoSvg(') && telIconsSrc.includes('export function createAppleLogoSvg('));
+  assert.ok(telIconsSrc.includes('export function createMachineBrandLogoSvg('));
+  assert.ok(!rigJs.includes('`Colab ${hw}'), 'Fleet ribbon must NOT repeat "Colab " text beside the Colab logo');
+  assert.ok(rigJs.includes('createMachineBrandLogoSvg?.(') && deckJs.includes('createMachineBrandLogoSvg?.('));
+  assert.ok(liveJs.length <= 345_000, `live_ui.js cap: ${liveJs.length}`);
 });

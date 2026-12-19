@@ -9,6 +9,8 @@ export function createBuildTelemetryDeck(d) {
     SVG_NS,
     createTelIcon,
     createColabLogoSvg,
+    resolveMachineBrand,
+    createMachineBrandLogoSvg,
     classifyMachineSpec,
     createGeoFlagPair,
     resolveZoneGeoMeta,
@@ -148,7 +150,10 @@ export function createBuildTelemetryDeck(d) {
           hwEl.className = 'bit-hw';
           const poolTag = mergedHost.compute_pool ? ` · ${mergedHost.compute_pool}` : '';
           hwEl.textContent = `${hw}${poolTag}`;
-          top.append(dot, createTelIcon(mach.icon, `tel-ico-sm ${mach.tone}`), idEl, hwEl);
+          const brand = resolveMachineBrand?.(mergedHost) || '';
+          const tabIco = createMachineBrandLogoSvg?.(brand, brand === 'colab' ? 'rit-logo' : 'rit-brand-logo')
+            || createTelIcon(mach.icon, `tel-ico-sm ${mach.tone}`);
+          top.append(dot, tabIco, idEl, hwEl);
           const tabFlags = createGeoFlagPair(mergedHost);
           if (tabFlags) top.appendChild(tabFlags);
           if (geo) {
@@ -1192,13 +1197,16 @@ export function createBuildTelemetryDeck(d) {
       refs.stBadge.className = isLive ? 'badge badge-live' : st === 'failed' ? 'badge c-ax' : st === 'stalled' ? 'badge c-sorry' : 'badge c-pure';
       refs.stBadge.textContent = st.toUpperCase();
 
+      const brand = resolveMachineBrand?.(mergedHost) || '';
       const machLabel = mergedHost.machine_type ? `${mach.shortKind} · ${mergedHost.machine_type}` : `${mach.shortKind} · ${shortColabHw(mergedHost)}`;
-      const nextMachKey = `${mach.tone}|${mach.icon}|${machLabel}`;
+      const nextMachKey = `${brand}|${mach.tone}|${mach.icon}|${machLabel}`;
       if (refs.machKey !== nextMachKey) {
         refs.machKey = nextMachKey;
         refs.machPill.className = `bib-pill ${mach.tone}`;
+        const cardIco = createMachineBrandLogoSvg?.(brand, brand === 'colab' ? 'rit-logo' : 'rit-brand-logo')
+          || createTelIcon(mach.icon, `tel-ico-sm ${mach.tone}`);
         refs.machPill.replaceChildren(
-          createTelIcon(mach.icon, `tel-ico-sm ${mach.tone}`),
+          cardIco,
           document.createTextNode(machLabel)
         );
       }
@@ -1752,7 +1760,10 @@ export function createBuildTelemetryDeck(d) {
         const rigCell = document.createElement('span');
         rigCell.className = 'tel-cell-ico';
         const rmach = classifyMachineSpec(r);
-        rigCell.appendChild(createTelIcon(rmach.icon, `tel-ico-sm ${rmach.tone}`));
+        const rBrand = resolveMachineBrand?.(r) || '';
+        const rIco = createMachineBrandLogoSvg?.(rBrand, rBrand === 'colab' ? 'rit-logo' : 'rit-brand-logo')
+          || createTelIcon(rmach.icon, `tel-ico-sm ${rmach.tone}`);
+        rigCell.appendChild(rIco);
         const rfl = createGeoFlagPair(r);
         if (rfl) rigCell.appendChild(rfl);
         const rPool = r.compute_pool ? ` · ${r.compute_pool}` : '';

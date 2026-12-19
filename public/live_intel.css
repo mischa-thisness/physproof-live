@@ -258,12 +258,14 @@ button.ev-card-title:hover{color:var(--pure);text-decoration:underline}
 .rig-tel-jump{margin-left:2px}
 .rit-fleet-lbl{font-size:8.5px;font-weight:700;letter-spacing:.08em;color:var(--ink-3);white-space:nowrap;flex-shrink:0;padding-right:2px}
 .rit-logo{width:14px;height:8.5px;display:block;flex:0 0 auto}
+.rit-brand-logo{width:12px;height:12px;display:block;flex:0 0 auto}
 .rig-inst-tab.rit-local{border-color:rgba(52,211,153,.32)}
 .rig-inst-tab.rit-local.active{border-color:var(--pure);background:rgba(52,211,153,.13)}
 .rig-inst-tab.rit-standby{opacity:.72}
 .rig-inst-tab.rit-standby:hover,.rig-inst-tab.rit-standby.active{opacity:1}
 .rit-cu{color:var(--pure);font-size:9px;font-weight:700}
 .rig-colab-logo{width:18px;height:10.5px;display:block;flex:0 0 auto}
+.rig-brand-logo{width:13px;height:13px;display:block;flex:0 0 auto}
 .rig-colab-txt{color:#fef08a;font-weight:700}
 .rig-row-chart{align-items:stretch;gap:0}
 .rig-spark-wrap{flex:1 1 100%;min-width:0;display:flex;flex-direction:column;gap:2px}

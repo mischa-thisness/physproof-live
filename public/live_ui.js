@@ -70,6 +70,10 @@ const [
     createGeoFlagPair,
     resolveZoneGeoMeta,
     createColabLogoSvg,
+    createLegionLogoSvg,
+    createAppleLogoSvg,
+    resolveMachineBrand,
+    createMachineBrandLogoSvg,
     createGeminiLogoSvg,
     createAntigravityLogoSvg,
     resolveActorLogoSpec,
@@ -81,7 +85,7 @@ const [
   import(`./tel_icons.js${LIVE_ASSET_SEARCH}`),
   import(`./live_rig_strip.js${LIVE_ASSET_SEARCH}`),
 ]);
-export { createColabLogoSvg, createGeminiLogoSvg, createAntigravityLogoSvg, resolveActorLogoSpec };
+export { createColabLogoSvg, createLegionLogoSvg, createAppleLogoSvg, resolveMachineBrand, createMachineBrandLogoSvg, createGeminiLogoSvg, createAntigravityLogoSvg, resolveActorLogoSpec };
 let _liveGlossDataP = null;
 let _liveGlossDataMod = null;
 function hydrateGlossaryTipOnHover(btn, id) {
@@ -5779,6 +5783,8 @@ export function createLiveUi(ctx) {
   const { renderCompactRigStrip, renderFleetRibbon } = createLiveRigStrip({
     createTelIcon,
     createColabLogoSvg,
+    resolveMachineBrand,
+    createMachineBrandLogoSvg,
     classifyMachineSpec,
     createGeoFlagPair,
     formatRigHostSummary,
@@ -7909,6 +7915,8 @@ export function createLiveUi(ctx) {
             SVG_NS,
             createTelIcon,
             createColabLogoSvg,
+            resolveMachineBrand,
+            createMachineBrandLogoSvg,
             classifyMachineSpec,
             createGeoFlagPair,
             resolveZoneGeoMeta,

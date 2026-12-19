@@ -8,6 +8,8 @@ export function createLiveRigStrip(d) {
   const {
     createTelIcon,
     createColabLogoSvg,
+    resolveMachineBrand,
+    createMachineBrandLogoSvg,
     classifyMachineSpec,
     createGeoFlagPair,
     formatRigHostSummary,
@@ -53,18 +55,22 @@ export function createLiveRigStrip(d) {
   function fleetShortLabel(r, h, local) {
     const mt = String(h?.machine_type || r?.machine_type || '');
     const accel = String(h?.accelerator || r?.accelerator || '');
+    const cpu = String(h?.cpu_model || r?.cpu_model || '');
     const distro = String(h?.distro || r?.runtime_tier || '');
     const cores = h?.cpu_cores || r?.cpu_cores || 0;
     const colo = h?.edge_colo || r?.edge_colo || '';
+    const pool = String(h?.compute_pool || r?.compute_pool || '').trim();
     if (local) {
-      const osTag = /win/i.test(mt) || /win/i.test(distro) ? 'Win' : /mac|darwin/i.test(mt) || /mac/i.test(distro) ? 'Mac' : 'Local';
-      const gpuM = /rtx\s*\d+|m[1-5]\s*(?:pro|max|ultra)?/i.exec(accel || mt);
+      const brand = resolveMachineBrand?.(h) || resolveMachineBrand?.(r) || '';
+      const gpuM = /rtx\s*\d+|m[1-5]\s*(?:pro|max|ultra)?/i.exec(`${accel} ${cpu} ${mt}`);
       const hw = gpuM ? gpuM[0].replace(/\s+/g, '') : cores ? `${cores}c` : 'WS';
+      if (brand === 'legion' || brand === 'apple') return hw;
+      const osTag = /win/i.test(mt) || /win/i.test(distro) ? 'Win' : /mac|darwin/i.test(mt) || /mac/i.test(distro) ? 'Mac' : /linux/i.test(mt) || /linux/i.test(distro) ? 'Linux' : 'Local';
       return `${osTag} ${hw}`;
     }
     const gpuM = /(?:h100|a100|l4|t4|g4|v6e)/i.exec(accel || mt);
-    const hw = gpuM ? gpuM[0].toUpperCase() : cores ? `${cores}c` : 'Colab';
-    return colo ? `Colab ${hw}·${colo}` : `Colab ${hw}`;
+    const hw = gpuM ? gpuM[0].toUpperCase() : cores ? `${cores}c` : pool || 'VM';
+    return colo ? `${hw}·${colo}` : hw;
   }
 
   function renderFleetRibbon({ tabsEl, build, curId, buildSnapshotsByRunId, onSelectRun }) {
@@ -105,6 +111,8 @@ export function createLiveRigStrip(d) {
     for (const r of rawRuns) {
       if (!r?.run_id || seenRunIds.has(r.run_id)) continue;
       const h = buildSnapshotsByRunId?.get(r.run_id)?.host || r.host || r;
+      const hasHw = Boolean(h?.cpu_cores || r?.cpu_cores || h?.machine_type || r?.machine_type || h?.accelerator || r?.accelerator || h?.edge_colo || r?.edge_colo || h?.compute_pool || r?.compute_pool);
+      if (!hasHw && r.run_id !== curId) continue;
       const mk = fleetMachineKey(r, h);
       if (seenStandbyKeys.has(mk)) continue;
       seenStandbyKeys.add(mk);
@@ -142,7 +150,9 @@ export function createLiveRigStrip(d) {
       b.title = `Switch Live Feed compute strip to ${r.run_id} (${local ? 'Local Workstation · 0 CU/hr' : h?.provider || 'Google Colab'} · ${live ? 'LIVE' : 'STANDBY'})`;
       const dot = document.createElement('span');
       dot.className = live ? 'dot streaming' : 'dot';
-      const ico = local ? createTelIcon(mach.icon, `tel-ico-sm ${mach.tone}`) : createColabLogoSvg('rit-logo');
+      const brand = resolveMachineBrand?.(h) || resolveMachineBrand?.(r) || (local ? '' : 'colab');
+      const ico = createMachineBrandLogoSvg?.(brand, brand === 'colab' ? 'rit-logo' : 'rit-brand-logo')
+        || (local ? createTelIcon(mach.icon, `tel-ico-sm ${mach.tone}`) : createColabLogoSvg('rit-logo'));
       b.append(dot, ico, document.createTextNode(fleetShortLabel(r, h, local)));
       if (typeof cpuPct === 'number' && Number.isFinite(cpuPct)) {
         const sp = document.createElement('span');
@@ -363,13 +373,16 @@ export function createLiveRigStrip(d) {
 
     const stateTag = isRunning ? 'LIVE' : effStatus === 'stalled' ? 'STALLED' : effStatus === 'failed' ? 'FAILED' : 'LAST';
     const rigMach = classifyMachineSpec(h);
+    const rigBrand = resolveMachineBrand?.(h) || resolveMachineBrand?.(build) || (localRig ? '' : 'colab');
     if (localRig) {
       els.badge.className = `badge badge-local${isRunning ? ' badge-live' : ' is-idle'}`;
       const lbl = document.createElement('span');
-      lbl.textContent = `LOCAL ${stateTag}`;
-      els.badge.replaceChildren(createTelIcon(rigMach.icon, `tel-ico-sm ${rigMach.tone}`), lbl);
-      els.badge.title = `${h.provider || 'Local Workstation'} (${effStatus.toUpperCase()}) · 0 CU/hr`;
-      els.badge.setAttribute('aria-label', `Local Workstation ${stateTag}`);
+      lbl.textContent = rigBrand === 'legion' || rigBrand === 'apple' ? stateTag : `LOCAL ${stateTag}`;
+      const bIco = createMachineBrandLogoSvg?.(rigBrand, 'rig-brand-logo') || createTelIcon(rigMach.icon, `tel-ico-sm ${rigMach.tone}`);
+      els.badge.replaceChildren(bIco, lbl);
+      const brandLabel = rigBrand === 'legion' ? 'Lenovo Legion' : rigBrand === 'apple' ? 'Apple MacBook' : h.provider || 'Local Workstation';
+      els.badge.title = `${brandLabel} (${effStatus.toUpperCase()}) · 0 CU/hr`;
+      els.badge.setAttribute('aria-label', `${brandLabel} ${stateTag}`);
     } else if (defaultBadge === 'COLAB') {
       els.badge.className = `badge badge-colab${isRunning ? ' badge-live' : ' is-idle'}`;
       const lbl = document.createElement('span');
@@ -388,8 +401,11 @@ export function createLiveRigStrip(d) {
     const hostTxt = document.createElement('span');
     hostTxt.className = 'rig-host-txt';
     hostTxt.textContent = hostSummary || build.target || defaultBadge;
+    const hostIco = localRig && (rigBrand === 'legion' || rigBrand === 'apple')
+      ? createMachineBrandLogoSvg?.(rigBrand, 'rit-brand-logo')
+      : createTelIcon(rigMach.icon, `tel-ico-sm ${rigMach.tone}`);
     els.host.replaceChildren(
-      createTelIcon(rigMach.icon, `tel-ico-sm ${rigMach.tone}`),
+      hostIco,
       ...(rigFlags ? [rigFlags] : []),
       hostTxt
     );

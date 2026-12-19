@@ -482,12 +482,27 @@ class LocalSystemSampler:
             rel = platform.release()
             host["distro"] = f"Windows {rel}"
             host["kernel"] = f"NT {ver}"
+            try:
+                import winreg
+
+                with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"HARDWARE\DESCRIPTION\System\BIOS") as bk:
+                    fam = str(winreg.QueryValueEx(bk, "SystemFamily")[0]).lower()
+                    if "legion" in fam:
+                        host["runtime_tier"] = "Lenovo Legion (Windows)"
+            except Exception:
+                pass
         elif self.sys_name == "Darwin":
             try:
                 p = subprocess.run(["sysctl", "-n", "machdep.cpu.brand_string"], capture_output=True, text=True, timeout=2)
                 host["cpu_model"] = p.stdout.strip() if p.returncode == 0 and p.stdout.strip() else "Apple Silicon"
             except Exception:
                 host["cpu_model"] = "Apple Silicon"
+            try:
+                pm = subprocess.run(["sysctl", "-n", "hw.model"], capture_output=True, text=True, timeout=2)
+                if pm.returncode == 0 and pm.stdout.strip().lower().startswith("macbook"):
+                    host["runtime_tier"] = "MacBook (macOS)"
+            except Exception:
+                pass
             ms = self._macos_sample()
             host["ram_total_gb"] = ms["ram_total_gb"]
             host["ram_avail_gb"] = round(max(0.0, ms["ram_total_gb"] - ms["ram_used_gb"]), 2)
@@ -524,7 +539,7 @@ class LocalSystemSampler:
         # Synthetic zero-PII machine slug (no hostname!)
         ram_r = int(round(host.get("ram_total_gb") or 0))
         gpu_tag = slugify_gpu_tag(gpu.get("name", ""))
-        os_slug = {"Windows": "win", "Darwin": "mac", "Linux": "linux"}.get(self.sys_name, "local")
+        os_slug = "legion" if "legion" in str(host.get("runtime_tier", "")).lower() else {"Windows": "win", "Darwin": "mac", "Linux": "linux"}.get(self.sys_name, "local")
         host["machine_type"] = f"local-{os_slug}-{self.cores}c-{ram_r}gb" + (f"-{gpu_tag}" if gpu_tag else "")
 
         # Optional Lean version
