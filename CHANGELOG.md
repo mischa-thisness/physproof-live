@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **v0.18.90 Publish & Index Deep Research Dossier `DR-20261220-4B50` (`public/{docs_data.js,llms.txt}`, `src/{worker,agent_interop}.ts`, `package.json`, `server.json`, `README.md`, `AGENTS.md`, `tests/{trust_proxy_docs_glossary,wasm_and_worker}.test.mjs`):**
+  - Indexed Grade-A Deep Research dossier `DR-20261220-4B50` (`PhysProof/docs/research/DR-20261220-4B50_prover_independent_cic0_epistemology.md` — *Beyond Lean: Prover-Independent Pure `CIC_0`, Alternative Verifiers & Formal Epistemologies for PhysProof*, `91%` confidence, `89` sources / `96.6%` primary, `64/64` claims audited, flagging `nanoda_lib #96` dual-key NDJSON precedence mismatch and `Omnibus.lean` fail-open `.DirectPriorFree` defaults) across `PANEL_DOCS.{index,journal,verify,lab}`, Sanctuary Markdown Viewer (`?src=...`), Remote MCP `physproof_docs_catalog`, and Browser WebMCP (`96 -> 97` indexed docs). Bumped `ASSET_REV` to `0.18.90` (`/__edge_root_v124`).
+
 ### Documentation & Parity
 - **Portfolio Alignment, Proof Manifest Hygiene & OLED Visual Refresh (`README.md`, `AGENTS.md`, `public/llms.txt`, `public/data/proofs.json`, `docs/README.md`, `package.json`, `tests/{pi_lab_phase2,wasm_and_worker}.test.mjs`, `docs/assets/{hero-banner,social-preview,architecture}.png`):**
   - Added upfront and bottom **M-Gemini** (**Mischa** + **Gemini** via Google Antigravity) team attribution across docs and 2× Retina OLED graphics (`hero-banner`, `social-preview`, `architecture`), synced all metrics to live `v0.18.89` ground truth (`13` Rust Wasm cores incl. `stage0_lrat.wasm`, `metal-smt.wasm`, `metal-trace.wasm`; `112` `nanoda_lib` proofs [`71` `PhysProof` + `41` `physproof-system`]; `16` allowlisted source repos on `main`; `96` indexed docs; `1,720` `tips.wasm` records; `1,819/1,819` Dossier v3 cards; `20`-Gate `verify_dossiers.py`).

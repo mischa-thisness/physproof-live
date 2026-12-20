@@ -156,6 +156,7 @@ test('Wave 2: Unified 4-repo docs_data.js covers 100% docs/**/*.md, all 4 TRUST.
   assert.equal(lookupDocByToken('system:TRUST.md')?.repo, 'system');
   assert.equal(lookupDocByToken('CNL-20261215-64E6')?.repo, 'live');
   assert.equal(lookupDocByToken('DR-20261213-D264')?.repo, 'system');
+  assert.equal(lookupDocByToken('DR-20261220-4B50')?.repo, 'physproof');
   assert.equal(lookupDocByToken('CNL-20261208-2E61')?.repo, 'forge');
 
   // Verify 100% of on-disk docs/**/*.md across sibling repos (when checked out locally) are indexed

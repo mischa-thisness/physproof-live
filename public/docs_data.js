@@ -51,6 +51,7 @@ export const PANEL_DOCS = {
       {
         label: 'DEEP RESEARCH DOSSIERS',
         items: [
+          { kind: 'DR', tag: 'DR-20261220-4B50', title: 'Beyond Lean: Prover-Independent Pure CIC_0, Alternative Verifiers & Formal Epistemologies for PhysProof', repo: 'physproof', path: 'docs/research/DR-20261220-4B50_prover_independent_cic0_epistemology.md' },
           { kind: 'DR', tag: 'DR-20261220-1C48', title: 'Verified Metal & PhysProof: Architecture, Mission, Systems SOTA & Engine Synthesis', repo: 'system', path: 'docs/research/DR-20261220-1C48_verified_metal_physproof_synthesis.md' },
           { kind: 'DR', tag: 'DR-20261217-28F2', title: 'Tri-Ultra (3× Ultra-20x + RTX 5090 + Apple Silicon) Surplus Compute, PT Protopia Coordination, PhysProof Stack & Verified Metal Synthesis', repo: 'forge', path: 'docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md' },
           { kind: 'AUDIT', tag: 'QEMU · FLIGHT+BBC', title: 'Bare-Metal 3-ISA QEMU Flight (4D CartPole & 6D Quadrotor V->0) & 5-Device Headless QEMU QTest BBC Receipt (1.31M Cmds, 7,389 DMA)', repo: 'metal', path: 'docs/BARE_METAL_FLIGHT_AND_QTEST_BBC_RECEIPT.md' },
@@ -147,6 +148,7 @@ export const PANEL_DOCS = {
       {
         label: 'COUNCIL & RESEARCH',
         items: [
+          { kind: 'DR', tag: 'DR-20261220-4B50', title: 'Beyond Lean: Prover-Independent Pure CIC_0, Alternative Verifiers & Formal Epistemologies for PhysProof', repo: 'physproof', path: 'docs/research/DR-20261220-4B50_prover_independent_cic0_epistemology.md' },
           { kind: 'CNL', tag: 'CNL-20261220-BC75', title: 'Consolidate Verified Metal via Modified Option A+ Behind Hard PR-0 Gate (7/7 Unanimous)', repo: 'system', path: 'docs/council/CNL-20261220-BC75_verified_metal_consolidation.md' },
           { kind: 'DR', tag: 'DR-20261220-1C48', title: 'Verified Metal & PhysProof: Architecture, Mission, Systems SOTA & Engine Synthesis', repo: 'system', path: 'docs/research/DR-20261220-1C48_verified_metal_physproof_synthesis.md' },
           { kind: 'DR', tag: 'DR-20261217-28F2', title: 'Tri-Ultra Surplus Compute, PT Protopia Coordination, PhysProof Stack & Verified Metal Synthesis', repo: 'forge', path: 'docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md' },
@@ -307,6 +309,7 @@ export const PANEL_DOCS = {
       {
         label: 'TRACK 3 E4 & TIER-0 GOVERNANCE',
         items: [
+          { kind: 'DR', tag: 'DR-20261220-4B50', title: 'Beyond Lean: Pure CIC_0, SAVI/e-Values, GUM/D-SI & Prover-Independent Formal Epistemology', repo: 'physproof', path: 'docs/research/DR-20261220-4B50_prover_independent_cic0_epistemology.md' },
           { kind: 'CNL', tag: 'CNL-20261214-7FEF', title: 'Tier-0 CIC_0 Hensen E4 Cut-Set & EmpiricalKernel0', repo: 'physproof', path: 'docs/council/CNL-20261214-7FEF_tier0_zero_axiom_stack.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Tier-0 Pure-CIC Zero-Axiom Implementation Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-13_tier0_cic0_implementation_plan.md' },
           { kind: 'CNL', tag: 'CNL-20261207-D2AB', title: 'Track 3 E4: Two-Cone Micro-Kernel, PPLG v3 & #lab', repo: 'physproof', path: 'docs/council/CNL-20261207-D2AB_track3_e4_raw_data_verification.md' },
@@ -362,6 +365,7 @@ export const PANEL_DOCS = {
       {
         label: 'DUAL-KERNEL & EPISTEMIC GOVERNANCE',
         items: [
+          { kind: 'DR', tag: 'DR-20261220-4B50', title: 'Beyond Lean: Prover-Independent Pure CIC_0, Verified Micro-Kernels, Interchange Formats & Formal Epistemologies', repo: 'physproof', path: 'docs/research/DR-20261220-4B50_prover_independent_cic0_epistemology.md' },
           { kind: 'CNL', tag: 'CNL-20261220-BC75', title: 'Consolidate Verified Metal via Modified Option A+ Behind Hard PR-0 Gate', repo: 'system', path: 'docs/council/CNL-20261220-BC75_verified_metal_consolidation.md' },
           { kind: 'DR', tag: 'DR-20261220-1C48', title: 'Verified Metal & PhysProof: Architecture, Mission, Systems SOTA & Engine Synthesis', repo: 'system', path: 'docs/research/DR-20261220-1C48_verified_metal_physproof_synthesis.md' },
           { kind: 'DR', tag: 'DR-20261217-28F2', title: 'Pure-CIC_0 Lrat0 Verifier, Stage-0 VCG Clause-Binding & Zero-Trust Fleet Governance', repo: 'forge', path: 'docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md' },
