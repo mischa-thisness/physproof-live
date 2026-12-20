@@ -1700,10 +1700,15 @@ export function createLeanViewer(ctx = {}) {
     } catch (_) {}
   });
   docsBtn.addEventListener('click', () => {
-    close();
     import(assetUrl('/docs_catalog.js'))
-      .then((m) => m.reopenDocsFrame?.())
-      .catch(() => document.getElementById('footer-docs-btn')?.click());
+      .then((m) => m.reopenDocsFrame?.(open))
+      .catch(() => {
+        close();
+        document.getElementById('footer-docs-btn')?.click();
+      });
+  });
+  window.addEventListener('ppl:docs-open', () => {
+    if (!drawerEl.hidden) close();
   });
   dossierBtn.addEventListener('click', () => {
     const dEl = ctx.getModDossierEl?.() || document.getElementById('mod-dossier');
@@ -1789,6 +1794,7 @@ export function createLeanViewer(ctx = {}) {
       curSource = { kind: 'glossary', modPath: 'glossary', term: termKey, repo: 'live', relPath: 'glossary', ref: 'live' };
       syncToolbarForKind();
       syncPairedDock();
+      window.dispatchEvent(new CustomEvent('ppl:viewer-open'));
 
       bodyEl.replaceChildren(Object.assign(document.createElement('div'), {
         className: 'lv-loading',
@@ -1922,6 +1928,7 @@ export function createLeanViewer(ctx = {}) {
       };
       openPairedDossierFor(lastPairedTarget);
     }
+    window.dispatchEvent(new CustomEvent('ppl:viewer-open'));
 
     if (!data) {
       lintBar.replaceChildren();

@@ -200,8 +200,8 @@ function formatWordsBadge(doc) {
 }
 
 const initPrefs = loadPrefs();
-let backdropEl = null;
 let popEl = null;
+let livePaneObserver = null;
 let activePanel = 'all';
 let activeType = 'all';
 let activeRepo = 'all';
@@ -217,12 +217,32 @@ let lastResolveCtxFn = null;
 // Persistent DOM refs inside the frame so typing in search never destroys input focus
 let frameDom = null;
 
+export function syncDocsDock() {
+  if (typeof document === 'undefined') return;
+  const liveEl = document.getElementById('live-pane');
+  const liveOpen = Boolean(liveEl && !liveEl.hidden);
+  const open = Boolean(popEl && !popEl.hidden);
+  const pairedLive = open && !isExpanded && liveOpen;
+  document.body.classList.toggle('has-docs-open', open);
+  document.body.classList.toggle('has-docs-live', pairedLive);
+  if (popEl) popEl.classList.toggle('is-paired-live', pairedLive);
+}
+
+function resetExpandState() {
+  isExpanded = false;
+  if (popEl) popEl.classList.remove('is-expanded');
+  if (frameDom?.expandIcoWrap) frameDom.expandIcoWrap.replaceChildren(makeIcon('expand', 'docs-btn-ico'));
+  if (frameDom?.expandLbl) frameDom.expandLbl.textContent = 'EXPAND';
+  if (frameDom?.expandBtn) frameDom.expandBtn.setAttribute('aria-label', 'Expand documentation sidebar');
+}
+
 export function closeDocsPopover(restoreFocus = false) {
   const prevBtn = activeBtn;
   if (popEl) popEl.hidden = true;
-  if (backdropEl) backdropEl.hidden = true;
+  resetExpandState();
   if (activeBtn) activeBtn.setAttribute('aria-expanded', 'false');
   activeBtn = null;
+  syncDocsDock();
   if (restoreFocus && prevBtn && typeof prevBtn.focus === 'function') prevBtn.focus();
 }
 
@@ -466,8 +486,12 @@ function buildDocCard(doc, compact, onOpenDoc) {
     if (ev.target?.closest?.('[data-open-github="1"]')) return;
     if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button) return;
     ev.preventDefault();
-    closeDocsPopover(false);
-    onOpenDoc?.(url, { kind: 'md', repo: doc.repo, relPath: doc.path, sha: 'main', githubUrl: url });
+    if (typeof onOpenDoc === 'function') {
+      // Lean/Markdown viewer fires `ppl:viewer-open` synchronously upon opening so #live-pane never jumps
+      onOpenDoc(url, { kind: 'md', repo: doc.repo, relPath: doc.path, sha: 'main', githubUrl: url });
+    } else {
+      closeDocsPopover(false);
+    }
   });
 
   return card;
@@ -476,20 +500,12 @@ function buildDocCard(doc, compact, onOpenDoc) {
 function buildFrameShell() {
   if (frameDom) return frameDom;
 
-  backdropEl = document.createElement('div');
-  backdropEl.id = 'docs-frame-backdrop';
-  backdropEl.className = 'docs-backdrop';
-  backdropEl.hidden = true;
-  backdropEl.addEventListener('click', () => closeDocsPopover(true));
-  document.body.appendChild(backdropEl);
-
-  popEl = document.createElement('div');
+  popEl = document.createElement('aside');
   popEl.id = 'docs-panel-pop';
   popEl.className = 'docs-pop docs-frame';
   popEl.hidden = true;
-  popEl.setAttribute('role', 'dialog');
-  popEl.setAttribute('aria-modal', 'true');
-  popEl.setAttribute('aria-label', 'PhysProof Documentation Archive Module Frame');
+  popEl.setAttribute('role', 'complementary');
+  popEl.setAttribute('aria-label', 'PhysProof Documentation Archive Sidebar');
 
   // 1. Module Title Header
   const hdr = document.createElement('div');
@@ -516,15 +532,15 @@ function buildFrameShell() {
   glossBtn.dataset.tipKey = 'docs.glossary_btn';
   glossBtn.append(makeIcon('glossary', 'docs-btn-ico'), document.createTextNode('GLOSSARY · 119'));
   glossBtn.addEventListener('click', () => {
-    closeDocsPopover(false);
-    lastOpenDocCb?.('glossary', { kind: 'glossary' });
+    if (typeof lastOpenDocCb === 'function') lastOpenDocCb('glossary', { kind: 'glossary' });
+    else closeDocsPopover(false);
   });
 
   const expandBtn = document.createElement('button');
   expandBtn.type = 'button';
   expandBtn.className = 'btn btn-xs docs-expand-btn';
   expandBtn.dataset.tipKey = 'docs.expand';
-  expandBtn.setAttribute('aria-label', 'Expand documentation frame');
+  expandBtn.setAttribute('aria-label', 'Expand documentation sidebar');
   const expandIcoWrap = document.createElement('span');
   expandIcoWrap.className = 'docs-expand-ico';
   expandIcoWrap.appendChild(makeIcon('expand', 'docs-btn-ico'));
@@ -536,7 +552,8 @@ function buildFrameShell() {
     popEl.classList.toggle('is-expanded', isExpanded);
     expandIcoWrap.replaceChildren(makeIcon(isExpanded ? 'restore' : 'expand', 'docs-btn-ico'));
     expandLbl.textContent = isExpanded ? 'RESTORE' : 'EXPAND';
-    expandBtn.setAttribute('aria-label', isExpanded ? 'Restore documentation frame' : 'Expand documentation frame');
+    expandBtn.setAttribute('aria-label', isExpanded ? 'Restore documentation sidebar' : 'Expand documentation sidebar');
+    syncDocsDock();
   });
 
   const xBtn = document.createElement('button');
@@ -743,6 +760,9 @@ function buildFrameShell() {
   frameDom = {
     titleEl,
     statsPill,
+    expandBtn,
+    expandIcoWrap,
+    expandLbl,
     tabBtns,
     typeListEl,
     repoListEl,
@@ -970,6 +990,7 @@ function updateDocsFrame() {
 function wireGlobalListeners() {
   if (wiredListeners) return;
   wiredListeners = true;
+  // Capture phase so Esc and `/` target the open Docs sidebar before app.js closes Live Feed or focuses #q
   document.addEventListener('keydown', (e) => {
     if (!popEl || popEl.hidden) return;
     if (e.key === 'Escape') {
@@ -980,6 +1001,7 @@ function wireGlobalListeners() {
     }
     if (e.key === '/' && document.activeElement !== frameDom?.searchIn && !e.ctrlKey && !e.metaKey && !e.altKey) {
       e.preventDefault();
+      e.stopPropagation();
       frameDom?.searchIn?.focus();
       return;
     }
@@ -997,17 +1019,37 @@ function wireGlobalListeners() {
       items[nextIdx].focus();
       items[nextIdx].scrollIntoView?.({ block: 'nearest' });
     }
+  }, true);
+
+  // Keep Docs sidebar docked when toggling Live Feed or browsing views; yield cleanly to Verify Kernel or Source Viewer
+  window.addEventListener('ppl:view-change', (ev) => {
+    if (!popEl || popEl.hidden) return;
+    if (ev?.detail?.view === 'verify') closeDocsPopover(false);
+    else syncDocsDock();
   });
-  window.addEventListener('ppl:view-change', () => closeDocsPopover(false));
+  window.addEventListener('ppl:viewer-open', () => {
+    if (popEl && !popEl.hidden) closeDocsPopover(false);
+  });
+
+  // React instantly whenever #live-pane opens or closes so it smoothly slides left/restores
+  const liveEl = document.getElementById('live-pane');
+  if (liveEl && typeof MutationObserver === 'function' && !livePaneObserver) {
+    livePaneObserver = new MutationObserver(() => syncDocsDock());
+    livePaneObserver.observe(liveEl, { attributes: true, attributeFilter: ['hidden'] });
+  }
 }
 
-export function reopenDocsFrame() {
+export function reopenDocsFrame(onOpenDoc = null) {
   ensureDocsCss();
+  if (typeof onOpenDoc === 'function') lastOpenDocCb = onOpenDoc;
   buildFrameShell();
   wireGlobalListeners();
+  if (!activeBtn) activeBtn = document.getElementById('footer-docs-btn');
+  if (activeBtn) activeBtn.setAttribute('aria-expanded', 'true');
   updateDocsFrame();
-  backdropEl.hidden = false;
   popEl.hidden = false;
+  syncDocsDock();
+  window.dispatchEvent(new CustomEvent('ppl:docs-open'));
   frameDom?.searchIn?.focus?.();
 }
 
@@ -1019,10 +1061,10 @@ export function toggleDocsPopover(panelKey, triggerBtn, onOpenDoc, resolveContex
   const resolvedKey = panelKey === 'auto'
     ? (typeof lastResolveCtxFn === 'function' ? lastResolveCtxFn() : 'index')
     : panelKey;
-  // On the main Index view (or explicit 'all'), show the complete 104-doc archive; on subviews, scope to that view!
-  const effKey = resolvedKey === 'all' || resolvedKey === 'index'
+  // On Index or while Live Feed is open on the side, show the complete 104-doc archive; on dedicated subviews, scope to that view.
+  const effKey = panelKey === 'auto' && (resolvedKey === 'index' || resolvedKey === 'live')
     ? 'all'
-    : (PANEL_DOCS[resolvedKey] ? resolvedKey : 'all');
+    : (resolvedKey === 'all' ? 'all' : (PANEL_DOCS[resolvedKey] ? resolvedKey : 'all'));
 
   buildFrameShell();
   wireGlobalListeners();
@@ -1038,7 +1080,8 @@ export function toggleDocsPopover(panelKey, triggerBtn, onOpenDoc, resolveContex
 
   activePanel = effKey;
   updateDocsFrame();
-  backdropEl.hidden = false;
   popEl.hidden = false;
+  syncDocsDock();
+  window.dispatchEvent(new CustomEvent('ppl:docs-open'));
   frameDom?.searchIn?.focus?.();
 }
