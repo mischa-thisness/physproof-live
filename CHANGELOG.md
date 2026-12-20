@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Documentation & Parity
+- **Portfolio Alignment, Proof Manifest Hygiene & OLED Visual Refresh (`README.md`, `AGENTS.md`, `public/llms.txt`, `public/data/proofs.json`, `docs/README.md`, `package.json`, `tests/{pi_lab_phase2,wasm_and_worker}.test.mjs`, `docs/assets/{hero-banner,social-preview,architecture}.png`):**
+  - Added upfront and bottom **M-Gemini** (**Mischa** + **Gemini** via Google Antigravity) team attribution across docs and 2× Retina OLED graphics (`hero-banner`, `social-preview`, `architecture`), synced all metrics to live `v0.18.89` ground truth (`13` Rust Wasm cores incl. `stage0_lrat.wasm`, `metal-smt.wasm`, `metal-trace.wasm`; `112` `nanoda_lib` proofs [`71` `PhysProof` + `41` `physproof-system`]; `16` allowlisted source repos on `main`; `96` indexed docs; `1,720` `tips.wasm` records; `1,819/1,819` Dossier v3 cards; `20`-Gate `verify_dossiers.py`).
+  - Scrubbed the final `Verified Metal` phrase from `soc_lrat0_stage0_cic0` in `public/data/proofs.json` and updated `tests/{pi_lab_phase2,wasm_and_worker}.test.mjs` proof-count assertions to `112`.
+
 ### Fixed
 - **v0.18.89 Live Feed Inline Line-3 Overflow Toggle (`public/{app.css,live_ui.js}`, `src/{worker,agent_interop}.ts`, `package.json`, `server.json`, `tests/wasm_and_worker.test.mjs`):**
   - Moved the collapsed trace expand control (`··· ▾`) onto the right end of line 3 (replacing the duplicate native `-webkit-line-clamp` ellipsis and eliminating the extra 4th row) via a `3lh` height clamp + `2lh` float-right spacer (`::before`) with zero DOM/text truncation; expanded cards place `··· ▴` inline at the end of the final line.

@@ -1131,7 +1131,7 @@
       "tier": "PhysProofSoC · Tier-0 CIC₀ (<70ms)",
       "module": "PhysProofSoC.Lrat0",
       "decl": "PhysProofSoC.Lrat0.lrat0_stage0_cic0_headline_bundle",
-      "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 quots, 0 opaques) universal soundness of linear-time RUP+Delete LRAT & Stage-0 RV64IM VCG 7-clause refutation binding for Verified Metal VMP1 .pcbm admission, plus 4/4 constructively killed mutants L1..L4 incl. arXiv:2611.28704 dummy-CNF forgery (289 decls, 157.7 KiB gz, 69.8 ms Wasm).",
+      "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 quots, 0 opaques) universal soundness of linear-time RUP+Delete LRAT & Stage-0 RV64IM VCG 7-clause refutation binding for physproof-system/metal VMP1 .pcbm admission, plus 4/4 constructively killed mutants L1..L4 incl. arXiv:2611.28704 dummy-CNF forgery (289 decls, 157.7 KiB gz, 69.8 ms Wasm).",
       "url": "/proof-soc_lrat0_stage0_cic0.ndjson.gz",
       "gz_bytes": 161507,
       "raw_bytes": 1019798,

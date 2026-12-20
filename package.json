@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Pure single-URL bare-metal observatory for PhysProof & lean-os (Rust Wasm SIMD128 + nanoda_lib Lean 4 kernel + rv64gc emulator + WebGPU DAG + Colab telemetry on Cloudflare Workers/R2).",
+  "description": "Pure single-URL bare-metal observatory for PhysProof & physproof-system (13 Rust Wasm SIMD128 cores + nanoda_lib Lean 4 kernel + rv64gc emulator + #soc bare-metal + WebGPU DAG + telemetry on Cloudflare Workers/R2).",
   "homepage": "https://physproof.thisness.us",
   "repository": {
     "type": "git",
