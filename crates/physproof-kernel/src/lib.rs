@@ -11,7 +11,7 @@ use nanoda_lib::name::Name;
 use nanoda_lib::parser::parse_export_file;
 use nanoda_lib::util::{Config, ExportFile, ExprPtr, LevelPtr, NamePtr, TcCtx};
 use serde::Serialize;
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::io::Cursor;
 use std::slice;
 
@@ -117,7 +117,7 @@ fn count_expr_dag<'t>(ctx: &TcCtx<'t, '_>, root: ExprPtr<'t>, limit: usize) -> u
 
 const SUPPORTED_EXPORT_FORMAT_VERSION: &str = "3.1.0";
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
 enum NameSeg {
     Str(String),
     Num(u64),
@@ -615,55 +615,859 @@ fn is_canonical_standard_axiom<'t, 'p: 't>(
     false
 }
 
-fn parse_meta_header(raw: &[u8]) -> (String, String, String, usize, usize, usize) {
+#[derive(Debug, Clone)]
+enum RawLevel {
+    Zero,
+    Other,
+    Param(u32),
+}
+
+#[derive(Debug, Clone)]
+enum RawExpr {
+    BVar(u32),
+    Sort,
+    Const(u32, Vec<u32>),
+    App(u32, u32),
+    Lam(u32, u32),
+    ForallE(u32, u32),
+    LetE(u32, u32, u32),
+    Proj(u32, u32),
+    MData(u32),
+    Lit,
+}
+
+#[derive(Debug, Clone, Copy)]
+struct RawIndMeta {
+    num_indices: u64,
+    ctors_len: usize,
+    is_mutual: bool,
+    ctor_num_fields: usize,
+}
+
+struct PreflightMeta {
+    lean_version: String,
+    exporter: String,
+    format_version: String,
+    name_nodes: usize,
+    level_nodes: usize,
+    expr_nodes: usize,
+}
+
+const NDJSON_KIND_KEYS: [&str; 10] = [
+    "meta",
+    "in",
+    "il",
+    "ie",
+    "thm",
+    "def",
+    "axiom",
+    "opaque",
+    "quot",
+    "inductive",
+];
+
+fn raw_unwrap_mdata(exprs: &[RawExpr], mut eid: u32) -> Option<u32> {
+    let mut hops = 0usize;
+    while let Some(RawExpr::MData(inner)) = exprs.get(eid as usize) {
+        eid = *inner;
+        hops += 1;
+        if hops > exprs.len() {
+            return None;
+        }
+    }
+    if (eid as usize) < exprs.len() {
+        Some(eid)
+    } else {
+        None
+    }
+}
+
+fn raw_expr_contains_any_const(exprs: &[RawExpr], root: u32, targets: &HashSet<u32>) -> bool {
+    let mut stack = vec![root];
+    let mut seen: HashSet<u32> = HashSet::new();
+    while let Some(eid) = stack.pop() {
+        if !seen.insert(eid) {
+            continue;
+        }
+        match exprs.get(eid as usize) {
+            Some(RawExpr::Const(n, _)) => {
+                if targets.contains(n) {
+                    return true;
+                }
+            }
+            Some(RawExpr::App(f, a)) | Some(RawExpr::Lam(f, a)) | Some(RawExpr::ForallE(f, a)) => {
+                stack.push(*f);
+                stack.push(*a);
+            }
+            Some(RawExpr::LetE(t, v, b)) => {
+                stack.push(*t);
+                stack.push(*v);
+                stack.push(*b);
+            }
+            Some(RawExpr::Proj(tn, s)) => {
+                if targets.contains(tn) {
+                    return true;
+                }
+                stack.push(*s);
+            }
+            Some(RawExpr::MData(inner)) => stack.push(*inner),
+            _ => {}
+        }
+    }
+    false
+}
+
+fn raw_level_is_param_matching(
+    levels: &[RawLevel],
+    names: &[Vec<NameSeg>],
+    lid: u32,
+    expected_lp_nid: u32,
+) -> bool {
+    match levels.get(lid as usize) {
+        Some(RawLevel::Param(p_nid)) => {
+            names.get(*p_nid as usize) == names.get(expected_lp_nid as usize)
+        }
+        _ => false,
+    }
+}
+
+fn check_ctor_self_nested(
+    exprs: &[RawExpr],
+    levels: &[RawLevel],
+    names: &[Vec<NameSeg>],
+    root: u32,
+    block_type_ids: &HashSet<u32>,
+    ctor_lps: &[u32],
+    num_params: usize,
+) -> Result<(), String> {
+    let mut stack: Vec<(u32, usize)> = vec![(root, 0)];
+    let mut visited: HashSet<(u32, usize)> = HashSet::new();
+    while let Some((raw_e, depth)) = stack.pop() {
+        let Some(e) = raw_unwrap_mdata(exprs, raw_e) else {
+            return Err(format!("dangling or cyclic expr id {raw_e}"));
+        };
+        if !visited.insert((e, depth)) {
+            continue;
+        }
+        match &exprs[e as usize] {
+            RawExpr::App(_, _) | RawExpr::Const(_, _) => {
+                let mut args: Vec<u32> = Vec::new();
+                let mut cur = e;
+                while let Some(RawExpr::App(f, a)) = exprs.get(cur as usize) {
+                    args.push(*a);
+                    let Some(nf) = raw_unwrap_mdata(exprs, *f) else {
+                        return Err(format!("dangling expr id {f}"));
+                    };
+                    cur = nf;
+                }
+                args.reverse();
+                match &exprs[cur as usize] {
+                    RawExpr::Const(name, us) if block_type_ids.contains(name) => {
+                        for &a in &args {
+                            if raw_expr_contains_any_const(exprs, a, block_type_ids) {
+                                return Err(
+                                    "self-nested inductive occurrence inside inductive argument (nanoda_lib#101 guard)"
+                                        .to_string(),
+                                );
+                            }
+                        }
+                        if us.len() != ctor_lps.len() {
+                            return Err(
+                                "inductive recursive occurrence universe arity mismatch (nanoda_lib#101 guard)"
+                                    .to_string(),
+                            );
+                        }
+                        for (&u_lid, &lp_nid) in us.iter().zip(ctor_lps.iter()) {
+                            if !raw_level_is_param_matching(levels, names, u_lid, lp_nid) {
+                                return Err(
+                                    "inductive recursive occurrence uses non-parameter level (nanoda_lib#95/#101 guard)"
+                                        .to_string(),
+                                );
+                            }
+                        }
+                        if args.len() < num_params {
+                            return Err(
+                                "inductive recursive occurrence under-applied to parameters (nanoda_lib#101 guard)"
+                                    .to_string(),
+                            );
+                        }
+                        if depth < num_params {
+                            return Err(
+                                "inductive recursive occurrence outside parameter telescope (nanoda_lib#101 guard)"
+                                    .to_string(),
+                            );
+                        }
+                        for j in 0..num_params {
+                            let Some(aj) = raw_unwrap_mdata(exprs, args[j]) else {
+                                return Err("dangling inductive parameter arg".to_string());
+                            };
+                            let expected = (depth - 1 - j) as u32;
+                            match exprs.get(aj as usize) {
+                                Some(RawExpr::BVar(b)) if *b == expected => {}
+                                _ => {
+                                    return Err(
+                                        "non-uniform/self-nested inductive parameter argument (nanoda_lib#101 guard)"
+                                            .to_string(),
+                                    );
+                                }
+                            }
+                        }
+                        for &a in &args[num_params..] {
+                            stack.push((a, depth));
+                        }
+                    }
+                    _ => {
+                        if !matches!(exprs[cur as usize], RawExpr::Const(_, _)) {
+                            stack.push((cur, depth));
+                        }
+                        for a in args {
+                            stack.push((a, depth));
+                        }
+                    }
+                }
+            }
+            RawExpr::Lam(ty, body) | RawExpr::ForallE(ty, body) => {
+                stack.push((*ty, depth));
+                stack.push((*body, depth + 1));
+            }
+            RawExpr::LetE(ty, val, body) => {
+                stack.push((*ty, depth));
+                stack.push((*val, depth));
+                stack.push((*body, depth + 1));
+            }
+            RawExpr::Proj(_, s) => {
+                stack.push((*s, depth));
+            }
+            RawExpr::BVar(_) | RawExpr::Sort | RawExpr::Lit | RawExpr::MData(_) => {}
+        }
+    }
+    Ok(())
+}
+
+fn preflight_validate_ndjson(raw: &[u8]) -> Result<PreflightMeta, (PreflightMeta, String)> {
     let mut lean_ver = String::new();
     let mut exporter = String::new();
     let mut fmt_ver = String::new();
-    let mut name_nodes = 0usize;
-    let mut level_nodes = 0usize;
-    let mut expr_nodes = 0usize;
+    let mut saw_meta = false;
 
-    for (idx, line) in raw.split(|&b| b == b'\n').enumerate() {
-        if line.is_empty() {
+    let mut names: Vec<Vec<NameSeg>> = vec![Vec::new()];
+    let mut levels: Vec<RawLevel> = vec![RawLevel::Zero];
+    let mut exprs: Vec<RawExpr> = Vec::new();
+    let mut seen_decl_ids: HashSet<u32> = HashSet::new();
+    let mut seen_decl_paths: HashSet<Vec<NameSeg>> = HashSet::new();
+    let mut ind_meta: HashMap<u32, RawIndMeta> = HashMap::new();
+    let mut proj_sites: Vec<(u32, u32, usize)> = Vec::new();
+
+    let mk_meta = |lv: &str, ex: &str, fv: &str, nn: usize, ln: usize, en: usize| PreflightMeta {
+        lean_version: lv.to_string(),
+        exporter: ex.to_string(),
+        format_version: fv.to_string(),
+        name_nodes: nn,
+        level_nodes: ln,
+        expr_nodes: en,
+    };
+
+    let parse_u32_arr = |val: Option<&serde_json::Value>, field: &str, lineno: usize| -> Result<Vec<u32>, String> {
+        let Some(arr) = val.and_then(|v| v.as_array()) else {
+            return Err(format!("line {lineno}: missing array field '{field}'"));
+        };
+        let mut out = Vec::with_capacity(arr.len());
+        for item in arr {
+            let Some(u) = item.as_u64().and_then(|n| u32::try_from(n).ok()) else {
+                return Err(format!("line {lineno}: invalid u32 in '{field}'"));
+            };
+            out.push(u);
+        }
+        Ok(out)
+    };
+
+    for (line_idx, raw_line) in raw.split(|&b| b == b'\n').enumerate() {
+        let lineno = line_idx + 1;
+        let trimmed = raw_line
+            .iter()
+            .position(|&b| !b.is_ascii_whitespace())
+            .map(|start| {
+                let end = raw_line
+                    .iter()
+                    .rposition(|&b| !b.is_ascii_whitespace())
+                    .map_or(start, |p| p + 1);
+                &raw_line[start..end]
+            })
+            .unwrap_or(&[]);
+        if trimmed.is_empty() {
             continue;
         }
-        if idx == 0 {
-            if let Ok(v) = serde_json::from_slice::<serde_json::Value>(line) {
-                if let Some(m) = v.get("meta") {
-                    lean_ver = m
-                        .get("lean")
-                        .and_then(|x| x.get("version"))
-                        .and_then(|x| x.as_str())
-                        .unwrap_or("")
-                        .to_string();
-                    let en = m
-                        .get("exporter")
-                        .and_then(|x| x.get("name"))
-                        .and_then(|x| x.as_str())
-                        .unwrap_or("lean4export");
-                    let ev = m
-                        .get("exporter")
-                        .and_then(|x| x.get("version"))
-                        .and_then(|x| x.as_str())
-                        .unwrap_or("");
-                    exporter = if ev.is_empty() { en.to_string() } else { format!("{en} {ev}") };
-                    fmt_ver = m
-                        .get("format")
-                        .and_then(|x| x.get("version"))
-                        .and_then(|x| x.as_str())
-                        .unwrap_or("")
-                        .to_string();
+        let val: serde_json::Value = match serde_json::from_slice(trimmed) {
+            Ok(v) => v,
+            Err(e) => {
+                return Err((
+                    mk_meta(&lean_ver, &exporter, &fmt_ver, names.len().saturating_sub(1), levels.len().saturating_sub(1), exprs.len()),
+                    format!("line {lineno}: invalid JSON: {e}"),
+                ));
+            }
+        };
+        let Some(map) = val.as_object() else {
+            return Err((
+                mk_meta(&lean_ver, &exporter, &fmt_ver, names.len().saturating_sub(1), levels.len().saturating_sub(1), exprs.len()),
+                format!("line {lineno}: NDJSON record must be a JSON object"),
+            ));
+        };
+
+        let mut matched_kind: Option<&'static str> = None;
+        let mut matched_count = 0usize;
+        for &k in &NDJSON_KIND_KEYS {
+            if map.contains_key(k) {
+                matched_kind = Some(k);
+                matched_count += 1;
+            }
+        }
+        if matched_count != 1 {
+            return Err((
+                mk_meta(&lean_ver, &exporter, &fmt_ver, names.len().saturating_sub(1), levels.len().saturating_sub(1), exprs.len()),
+                format!(
+                    "line {lineno}: NDJSON object must contain exactly 1 record kind (found {matched_count}, nanoda_lib#96 guard)"
+                ),
+            ));
+        }
+        let kind = matched_kind.unwrap();
+
+        macro_rules! fail {
+            ($msg:expr) => {
+                return Err((
+                    mk_meta(
+                        &lean_ver,
+                        &exporter,
+                        &fmt_ver,
+                        names.len().saturating_sub(1),
+                        levels.len().saturating_sub(1),
+                        exprs.len(),
+                    ),
+                    $msg,
+                ))
+            };
+        }
+
+        let mut register_decl = |nid: u32, dkind: &str, lps: &[u32]| -> Result<(), String> {
+            let Some(segs) = names.get(nid as usize) else {
+                return Err(format!("line {lineno}: dangling name id {nid} in {dkind}"));
+            };
+            if nid == 0 || segs.is_empty() {
+                return Err(format!("line {lineno}: anonymous declaration name in {dkind}"));
+            }
+            if !seen_decl_ids.insert(nid) || !seen_decl_paths.insert(segs.clone()) {
+                return Err(format!(
+                    "line {lineno}: duplicate declaration name across kinds (nanoda_lib#96 guard)"
+                ));
+            }
+            // lean4#17202: prelude-free universe-polymorphic Bool / Bool.true spoof guard
+            let is_bool_root = segs.len() == 1 && matches!(&segs[0], NameSeg::Str(s) if s == "Bool");
+            let is_bool_ctor = segs.len() == 2
+                && matches!(&segs[0], NameSeg::Str(s) if s == "Bool")
+                && matches!(&segs[1], NameSeg::Str(s) if s == "true" || s == "false");
+            if (is_bool_root || is_bool_ctor) && !lps.is_empty() {
+                return Err(format!(
+                    "line {lineno}: universe-polymorphic Bool/Bool.true forbidden (lean4#17202 guard)"
+                ));
+            }
+            if dkind == "inductive" && is_bool_ctor {
+                return Err(format!(
+                    "line {lineno}: inductive declaration named Bool.true/Bool.false forbidden (lean4#17202 guard)"
+                ));
+            }
+            Ok(())
+        };
+
+        match kind {
+            "meta" => {
+                if map.len() != 1 {
+                    fail!(format!("line {lineno}: extra top-level keys on meta record (nanoda_lib#96 guard)"));
+                }
+                if saw_meta {
+                    fail!(format!("line {lineno}: duplicate meta record"));
+                }
+                saw_meta = true;
+                let m = &map["meta"];
+                lean_ver = m
+                    .get("lean")
+                    .and_then(|x| x.get("version"))
+                    .and_then(|x| x.as_str())
+                    .unwrap_or("")
+                    .to_string();
+                let en = m
+                    .get("exporter")
+                    .and_then(|x| x.get("name"))
+                    .and_then(|x| x.as_str())
+                    .unwrap_or("lean4export");
+                let ev = m
+                    .get("exporter")
+                    .and_then(|x| x.get("version"))
+                    .and_then(|x| x.as_str())
+                    .unwrap_or("");
+                exporter = if ev.is_empty() {
+                    en.to_string()
+                } else {
+                    format!("{en} {ev}")
+                };
+                fmt_ver = m
+                    .get("format")
+                    .and_then(|x| x.get("version"))
+                    .and_then(|x| x.as_str())
+                    .unwrap_or("")
+                    .to_string();
+                if fmt_ver != SUPPORTED_EXPORT_FORMAT_VERSION {
+                    let msg = if fmt_ver.is_empty() {
+                        format!(
+                            "parse_export_file rejected: missing meta.format.version (expected \"{SUPPORTED_EXPORT_FORMAT_VERSION}\")"
+                        )
+                    } else {
+                        format!(
+                            "unsupported lean4export format.version \"{fmt_ver}\" (physproof-kernel requires \"{SUPPORTED_EXPORT_FORMAT_VERSION}\")"
+                        )
+                    };
+                    fail!(msg);
                 }
             }
-        } else if line.starts_with(b"{\"in\":") {
-            name_nodes += 1;
-        } else if line.starts_with(b"{\"il\":") {
-            level_nodes += 1;
-        } else if line.starts_with(b"{\"ie\":") {
-            expr_nodes += 1;
+            "in" => {
+                if map.len() != 2 {
+                    fail!(format!("line {lineno}: invalid key count on 'in' record (nanoda_lib#96 guard)"));
+                }
+                let Some(nid) = map["in"].as_u64().and_then(|v| u32::try_from(v).ok()) else {
+                    fail!(format!("line {lineno}: invalid 'in' id"));
+                };
+                if nid as usize != names.len() {
+                    fail!(format!(
+                        "line {lineno}: non-continuous or duplicate 'in' id {nid} (expected {})",
+                        names.len()
+                    ));
+                }
+                if let Some(sobj) = map.get("str").and_then(|v| v.as_object()) {
+                    let Some(pre) = sobj.get("pre").and_then(|v| v.as_u64()).and_then(|v| u32::try_from(v).ok()) else {
+                        fail!(format!("line {lineno}: invalid str.pre"));
+                    };
+                    let Some(s) = sobj.get("str").and_then(|v| v.as_str()) else {
+                        fail!(format!("line {lineno}: invalid str.str"));
+                    };
+                    let Some(mut parent) = names.get(pre as usize).cloned() else {
+                        fail!(format!("line {lineno}: dangling str.pre {pre}"));
+                    };
+                    parent.push(NameSeg::Str(s.to_string()));
+                    names.push(parent);
+                } else if let Some(nobj) = map.get("num").and_then(|v| v.as_object()) {
+                    let Some(pre) = nobj.get("pre").and_then(|v| v.as_u64()).and_then(|v| u32::try_from(v).ok()) else {
+                        fail!(format!("line {lineno}: invalid num.pre"));
+                    };
+                    let Some(num) = nobj.get("i").and_then(|v| v.as_u64()) else {
+                        fail!(format!("line {lineno}: invalid num.i"));
+                    };
+                    let Some(mut parent) = names.get(pre as usize).cloned() else {
+                        fail!(format!("line {lineno}: dangling num.pre {pre}"));
+                    };
+                    parent.push(NameSeg::Num(num));
+                    names.push(parent);
+                } else {
+                    fail!(format!("line {lineno}: invalid 'in' payload key"));
+                }
+            }
+            "il" => {
+                if map.len() != 2 {
+                    fail!(format!("line {lineno}: invalid key count on 'il' record (nanoda_lib#96 guard)"));
+                }
+                let Some(lid) = map["il"].as_u64().and_then(|v| u32::try_from(v).ok()) else {
+                    fail!(format!("line {lineno}: invalid 'il' id"));
+                };
+                if lid as usize != levels.len() {
+                    fail!(format!(
+                        "line {lineno}: non-continuous or duplicate 'il' id {lid} (expected {})",
+                        levels.len()
+                    ));
+                }
+                let lv = if let Some(p) = map.get("succ").and_then(|v| v.as_u64()).and_then(|v| u32::try_from(v).ok()) {
+                    if (p as usize) >= levels.len() {
+                        fail!(format!("line {lineno}: dangling succ level {p}"));
+                    }
+                    RawLevel::Other
+                } else if let Some(arr) = map.get("max").and_then(|v| v.as_array()) {
+                    if arr.len() != 2 {
+                        fail!(format!("line {lineno}: invalid max level arity"));
+                    }
+                    let (Some(a), Some(b)) = (
+                        arr[0].as_u64().and_then(|v| u32::try_from(v).ok()),
+                        arr[1].as_u64().and_then(|v| u32::try_from(v).ok()),
+                    ) else {
+                        fail!(format!("line {lineno}: invalid max level ids"));
+                    };
+                    if (a as usize) >= levels.len() || (b as usize) >= levels.len() {
+                        fail!(format!("line {lineno}: dangling max level ids"));
+                    }
+                    RawLevel::Other
+                } else if let Some(arr) = map.get("imax").and_then(|v| v.as_array()) {
+                    if arr.len() != 2 {
+                        fail!(format!("line {lineno}: invalid imax level arity"));
+                    }
+                    let (Some(a), Some(b)) = (
+                        arr[0].as_u64().and_then(|v| u32::try_from(v).ok()),
+                        arr[1].as_u64().and_then(|v| u32::try_from(v).ok()),
+                    ) else {
+                        fail!(format!("line {lineno}: invalid imax level ids"));
+                    };
+                    if (a as usize) >= levels.len() || (b as usize) >= levels.len() {
+                        fail!(format!("line {lineno}: dangling imax level ids"));
+                    }
+                    RawLevel::Other
+                } else if let Some(nid) = map.get("param").and_then(|v| v.as_u64()).and_then(|v| u32::try_from(v).ok()) {
+                    if (nid as usize) >= names.len() {
+                        fail!(format!("line {lineno}: dangling param name {nid}"));
+                    }
+                    RawLevel::Param(nid)
+                } else {
+                    fail!(format!("line {lineno}: invalid 'il' payload key"));
+                };
+                levels.push(lv);
+            }
+            "ie" => {
+                if map.len() != 2 {
+                    fail!(format!("line {lineno}: invalid key count on 'ie' record (nanoda_lib#96 guard)"));
+                }
+                let Some(eid) = map["ie"].as_u64().and_then(|v| u32::try_from(v).ok()) else {
+                    fail!(format!("line {lineno}: invalid 'ie' id"));
+                };
+                if eid as usize != exprs.len() {
+                    fail!(format!(
+                        "line {lineno}: non-continuous or duplicate 'ie' id {eid} (expected {})",
+                        exprs.len()
+                    ));
+                }
+                let ex = if let Some(b) = map.get("bvar").and_then(|v| v.as_u64()).and_then(|v| u32::try_from(v).ok()) {
+                    RawExpr::BVar(b)
+                } else if let Some(_l) = map.get("sort").and_then(|v| v.as_u64()).and_then(|v| u32::try_from(v).ok()) {
+                    RawExpr::Sort
+                } else if let Some(c) = map.get("const").and_then(|v| v.as_object()) {
+                    let Some(nid) = c.get("name").and_then(|v| v.as_u64()).and_then(|v| u32::try_from(v).ok()) else {
+                        fail!(format!("line {lineno}: invalid const.name"));
+                    };
+                    let us = match parse_u32_arr(c.get("us"), "const.us", lineno) {
+                        Ok(u) => u,
+                        Err(e) => fail!(e),
+                    };
+                    RawExpr::Const(nid, us)
+                } else if let Some(a) = map.get("app").and_then(|v| v.as_object()) {
+                    let (Some(f), Some(arg)) = (
+                        a.get("fn").and_then(|v| v.as_u64()).and_then(|v| u32::try_from(v).ok()),
+                        a.get("arg").and_then(|v| v.as_u64()).and_then(|v| u32::try_from(v).ok()),
+                    ) else {
+                        fail!(format!("line {lineno}: invalid app fields"));
+                    };
+                    RawExpr::App(f, arg)
+                } else if let Some(l) = map.get("lam").and_then(|v| v.as_object()) {
+                    let (Some(t), Some(b)) = (
+                        l.get("type").and_then(|v| v.as_u64()).and_then(|v| u32::try_from(v).ok()),
+                        l.get("body").and_then(|v| v.as_u64()).and_then(|v| u32::try_from(v).ok()),
+                    ) else {
+                        fail!(format!("line {lineno}: invalid lam fields"));
+                    };
+                    RawExpr::Lam(t, b)
+                } else if let Some(f) = map.get("forallE").and_then(|v| v.as_object()) {
+                    let (Some(t), Some(b)) = (
+                        f.get("type").and_then(|v| v.as_u64()).and_then(|v| u32::try_from(v).ok()),
+                        f.get("body").and_then(|v| v.as_u64()).and_then(|v| u32::try_from(v).ok()),
+                    ) else {
+                        fail!(format!("line {lineno}: invalid forallE fields"));
+                    };
+                    RawExpr::ForallE(t, b)
+                } else if let Some(le) = map.get("letE").and_then(|v| v.as_object()) {
+                    let (Some(t), Some(v), Some(b)) = (
+                        le.get("type").and_then(|v| v.as_u64()).and_then(|v| u32::try_from(v).ok()),
+                        le.get("value").and_then(|v| v.as_u64()).and_then(|v| u32::try_from(v).ok()),
+                        le.get("body").and_then(|v| v.as_u64()).and_then(|v| u32::try_from(v).ok()),
+                    ) else {
+                        fail!(format!("line {lineno}: invalid letE fields"));
+                    };
+                    RawExpr::LetE(t, v, b)
+                } else if let Some(p) = map.get("proj").and_then(|v| v.as_object()) {
+                    let (Some(tn), Some(idx), Some(s)) = (
+                        p.get("typeName").and_then(|v| v.as_u64()).and_then(|v| u32::try_from(v).ok()),
+                        p.get("idx").and_then(|v| v.as_u64()).and_then(|v| usize::try_from(v).ok()),
+                        p.get("struct").and_then(|v| v.as_u64()).and_then(|v| u32::try_from(v).ok()),
+                    ) else {
+                        fail!(format!("line {lineno}: invalid proj fields"));
+                    };
+                    proj_sites.push((eid, tn, idx));
+                    RawExpr::Proj(tn, s)
+                } else if let Some(md) = map.get("mdata").and_then(|v| v.as_object()) {
+                    let Some(inner) = md.get("expr").and_then(|v| v.as_u64()).and_then(|v| u32::try_from(v).ok()) else {
+                        fail!(format!("line {lineno}: invalid mdata.expr"));
+                    };
+                    RawExpr::MData(inner)
+                } else if map.contains_key("natVal") || map.contains_key("strVal") {
+                    RawExpr::Lit
+                } else {
+                    fail!(format!("line {lineno}: unsupported 'ie' expr kind"));
+                };
+                exprs.push(ex);
+            }
+            "thm" | "def" | "axiom" | "opaque" | "quot" => {
+                if map.len() != 1 {
+                    fail!(format!(
+                        "line {lineno}: extra top-level keys on '{kind}' record (nanoda_lib#96 guard)"
+                    ));
+                }
+                let Some(p) = map[kind].as_object() else {
+                    fail!(format!("line {lineno}: '{kind}' payload must be an object"));
+                };
+                let Some(nid) = p.get("name").and_then(|v| v.as_u64()).and_then(|v| u32::try_from(v).ok()) else {
+                    fail!(format!("line {lineno}: missing/invalid name in '{kind}'"));
+                };
+                let lps = match parse_u32_arr(p.get("levelParams"), "levelParams", lineno) {
+                    Ok(u) => u,
+                    Err(e) => fail!(e),
+                };
+                if let Err(e) = register_decl(nid, kind, &lps) {
+                    fail!(e);
+                }
+            }
+            "inductive" => {
+                if map.len() != 1 {
+                    fail!(format!(
+                        "line {lineno}: extra top-level keys on 'inductive' record (nanoda_lib#96 guard)"
+                    ));
+                }
+                let Some(blk) = map["inductive"].as_object() else {
+                    fail!(format!("line {lineno}: 'inductive' payload must be an object"));
+                };
+                let Some(types) = blk.get("types").and_then(|v| v.as_array()) else {
+                    fail!(format!("line {lineno}: missing inductive.types"));
+                };
+                let Some(ctors) = blk.get("ctors").and_then(|v| v.as_array()) else {
+                    fail!(format!("line {lineno}: missing inductive.ctors"));
+                };
+                let Some(recs) = blk.get("recs").and_then(|v| v.as_array()) else {
+                    fail!(format!("line {lineno}: missing inductive.recs"));
+                };
+                if types.is_empty() {
+                    fail!(format!("line {lineno}: empty inductive.types"));
+                }
+
+                let mut block_type_ids: HashSet<u32> = HashSet::new();
+                let mut block_ctor_rec_ids: HashSet<u32> = HashSet::new();
+                let mut block_all_ids: HashSet<u32> = HashSet::new();
+                let mut type_lps: HashMap<u32, Vec<u32>> = HashMap::new();
+                let mut type_entries: Vec<(u32, u32, u64)> = Vec::new();
+
+                for t in types {
+                    let Some(tobj) = t.as_object() else {
+                        fail!(format!("line {lineno}: invalid inductive type entry"));
+                    };
+                    let (Some(tnid), Some(tty), Some(num_idx)) = (
+                        tobj.get("name").and_then(|v| v.as_u64()).and_then(|v| u32::try_from(v).ok()),
+                        tobj.get("type").and_then(|v| v.as_u64()).and_then(|v| u32::try_from(v).ok()),
+                        tobj.get("numIndices").and_then(|v| v.as_u64()),
+                    ) else {
+                        fail!(format!("line {lineno}: malformed inductive type fields"));
+                    };
+                    let lps = match parse_u32_arr(tobj.get("levelParams"), "types.levelParams", lineno) {
+                        Ok(u) => u,
+                        Err(e) => fail!(e),
+                    };
+                    if let Err(e) = register_decl(tnid, "inductive", &lps) {
+                        fail!(e);
+                    }
+                    block_type_ids.insert(tnid);
+                    block_all_ids.insert(tnid);
+                    type_lps.insert(tnid, lps);
+                    type_entries.push((tnid, tty, num_idx));
+                }
+
+                let mut ctor_entries: Vec<(u32, u32, u32, usize, usize, Vec<u32>)> = Vec::new();
+                for c in ctors {
+                    let Some(cobj) = c.as_object() else {
+                        fail!(format!("line {lineno}: invalid ctor entry"));
+                    };
+                    let (Some(cnid), Some(ind_nid), Some(cty), Some(nparams), Some(nfields)) = (
+                        cobj.get("name").and_then(|v| v.as_u64()).and_then(|v| u32::try_from(v).ok()),
+                        cobj.get("induct").and_then(|v| v.as_u64()).and_then(|v| u32::try_from(v).ok()),
+                        cobj.get("type").and_then(|v| v.as_u64()).and_then(|v| u32::try_from(v).ok()),
+                        cobj.get("numParams").and_then(|v| v.as_u64()).and_then(|v| usize::try_from(v).ok()),
+                        cobj.get("numFields").and_then(|v| v.as_u64()).and_then(|v| usize::try_from(v).ok()),
+                    ) else {
+                        fail!(format!("line {lineno}: malformed ctor fields"));
+                    };
+                    let lps = match parse_u32_arr(cobj.get("levelParams"), "ctors.levelParams", lineno) {
+                        Ok(u) => u,
+                        Err(e) => fail!(e),
+                    };
+                    if let Err(e) = register_decl(cnid, "ctor", &lps) {
+                        fail!(e);
+                    }
+                    block_ctor_rec_ids.insert(cnid);
+                    block_all_ids.insert(cnid);
+                    ctor_entries.push((cnid, ind_nid, cty, nparams, nfields, lps));
+                }
+
+                for r in recs {
+                    let Some(robj) = r.as_object() else {
+                        fail!(format!("line {lineno}: invalid rec entry"));
+                    };
+                    let Some(rnid) = robj.get("name").and_then(|v| v.as_u64()).and_then(|v| u32::try_from(v).ok()) else {
+                        fail!(format!("line {lineno}: malformed rec.name"));
+                    };
+                    let lps = match parse_u32_arr(robj.get("levelParams"), "recs.levelParams", lineno) {
+                        Ok(u) => u,
+                        Err(e) => fail!(e),
+                    };
+                    if let Err(e) = register_decl(rnid, "rec", &lps) {
+                        fail!(e);
+                    }
+                    block_ctor_rec_ids.insert(rnid);
+                    block_all_ids.insert(rnid);
+                }
+
+                // #100: inductive types checked before mutual block (cannot reference any name in block)
+                for &(tnid, tty, num_idx) in &type_entries {
+                    if raw_expr_contains_any_const(&exprs, tty, &block_all_ids) {
+                        fail!(format!(
+                            "line {lineno}: inductive-inductive mutual reference in type declaration (nanoda_lib#100 guard)"
+                        ));
+                    }
+                    let mut ctors_for_t: Vec<usize> = Vec::new();
+                    for &(_, ind_nid, _, _, nfields, _) in &ctor_entries {
+                        if ind_nid == tnid {
+                            ctors_for_t.push(nfields);
+                        }
+                    }
+                    ind_meta.insert(
+                        tnid,
+                        RawIndMeta {
+                            num_indices: num_idx,
+                            ctors_len: ctors_for_t.len(),
+                            is_mutual: types.len() > 1,
+                            ctor_num_fields: if ctors_for_t.len() == 1 { ctors_for_t[0] } else { 0 },
+                        },
+                    );
+                }
+
+                // #100 (ctor cannot ref block ctors/recs), #95 (imax 0 u ctor return level), #101 (self-nested)
+                for &(_cnid, ind_nid, cty, nparams, _nfields, ref ctor_lps) in &ctor_entries {
+                    if raw_expr_contains_any_const(&exprs, cty, &block_ctor_rec_ids) {
+                        fail!(format!(
+                            "line {lineno}: inductive-inductive constructor references block ctor/rec (nanoda_lib#100 guard)"
+                        ));
+                    }
+                    let Some(ind_lps) = type_lps.get(&ind_nid) else {
+                        fail!(format!("line {lineno}: ctor references unknown inductive {ind_nid}"));
+                    };
+                    if ctor_lps.len() != ind_lps.len() {
+                        fail!(format!(
+                            "line {lineno}: ctor levelParams arity mismatch (nanoda_lib#95 guard)"
+                        ));
+                    }
+                    // Unwrap forallE/letE/mdata to return type spine
+                    let mut cur = match raw_unwrap_mdata(&exprs, cty) {
+                        Some(x) => x,
+                        None => fail!(format!("line {lineno}: dangling ctor type expr {cty}")),
+                    };
+                    let mut steps = 0usize;
+                    while steps <= exprs.len() {
+                        match exprs.get(cur as usize) {
+                            Some(RawExpr::ForallE(_, body)) | Some(RawExpr::LetE(_, _, body)) => {
+                                cur = match raw_unwrap_mdata(&exprs, *body) {
+                                    Some(x) => x,
+                                    None => fail!(format!("line {lineno}: dangling ctor body expr")),
+                                };
+                                steps += 1;
+                            }
+                            _ => break,
+                        }
+                    }
+                    while let Some(RawExpr::App(f, _)) = exprs.get(cur as usize) {
+                        cur = match raw_unwrap_mdata(&exprs, *f) {
+                            Some(x) => x,
+                            None => fail!(format!("line {lineno}: dangling ctor app fn")),
+                        };
+                    }
+                    match exprs.get(cur as usize) {
+                        Some(RawExpr::Const(ret_nid, us)) if *ret_nid == ind_nid => {
+                            if us.len() != ctor_lps.len() {
+                                fail!(format!(
+                                    "line {lineno}: ctor return type level arity mismatch (nanoda_lib#95 guard)"
+                                ));
+                            }
+                            for (&u_lid, &lp_nid) in us.iter().zip(ctor_lps.iter()) {
+                                if !raw_level_is_param_matching(&levels, &names, u_lid, lp_nid) {
+                                    fail!(format!(
+                                        "line {lineno}: ctor return type uses non-parameter level e.g. imax 0 u (nanoda_lib#95 guard)"
+                                    ));
+                                }
+                            }
+                        }
+                        _ => {
+                            fail!(format!(
+                                "line {lineno}: ctor return type head does not match inductive (nanoda_lib#95 guard)"
+                            ));
+                        }
+                    }
+                    if let Err(e) = check_ctor_self_nested(
+                        &exprs,
+                        &levels,
+                        &names,
+                        cty,
+                        &block_type_ids,
+                        ctor_lps,
+                        nparams,
+                    ) {
+                        fail!(format!("line {lineno}: {e}"));
+                    }
+                }
+            }
+            _ => {
+                fail!(format!("line {lineno}: unrecognized NDJSON record kind"));
+            }
         }
     }
-    (lean_ver, exporter, fmt_ver, name_nodes, level_nodes, expr_nodes)
+
+    let meta = mk_meta(
+        &lean_ver,
+        &exporter,
+        &fmt_ver,
+        names.len().saturating_sub(1),
+        levels.len().saturating_sub(1),
+        exprs.len(),
+    );
+
+    if !saw_meta {
+        return Err((
+            meta,
+            format!(
+                "parse_export_file rejected: missing meta.format.version (expected \"{SUPPORTED_EXPORT_FORMAT_VERSION}\")"
+            ),
+        ));
+    }
+
+    // #102: Fail-closed pre-flight guard for Expr::Proj on indexed 1-ctor / non-structure inductives
+    // so wasm32 (`panic = "abort"`) returns structured `ok: false` JSON instead of trapping at tc.rs:499.
+    for (eid, tn, idx) in proj_sites {
+        match ind_meta.get(&tn) {
+            Some(m) if m.ctors_len == 1 && m.num_indices == 0 && !m.is_mutual && idx < m.ctor_num_fields => {}
+            Some(m) => {
+                return Err((
+                    meta,
+                    format!(
+                        "pre-flight rejected Expr::Proj ie:{eid} (num_indices={}, ctors={}, mutual={}, idx={}, fields={}; nanoda_lib#102 guard)",
+                        m.num_indices, m.ctors_len, m.is_mutual, idx, m.ctor_num_fields
+                    ),
+                ));
+            }
+            None => {
+                return Err((
+                    meta,
+                    format!(
+                        "pre-flight rejected Expr::Proj ie:{eid} targeting unknown inductive name id {tn} (nanoda_lib#102 guard)"
+                    ),
+                ));
+            }
+        }
+    }
+
+    Ok(meta)
 }
 
 fn collect_expr_consts<'t, 'p: 't>(
@@ -830,57 +1634,58 @@ fn compute_target_cone<'p>(
 }
 
 fn verify_impl(ndjson: &[u8], target: &str) -> VerifyReport {
-    let (lean_version, exporter, format_version, name_nodes, level_nodes, expr_nodes) =
-        parse_meta_header(ndjson);
-
     // Fail closed BEFORE invoking nanoda_lib::parse_export_file on unsupported export versions
-    // (e.g. Lean v4.38.0 NDJSON format 3.2.0 `byteArrayVal` + 5 inductive flags) so wasm32
-    // (`panic = "abort"`) returns a structured JSON error instead of trapping.
-    if format_version != SUPPORTED_EXPORT_FORMAT_VERSION {
-        let msg = if format_version.is_empty() {
-            format!(
-                "parse_export_file rejected: missing meta.format.version (expected \"{SUPPORTED_EXPORT_FORMAT_VERSION}\")"
-            )
-        } else {
-            format!(
-                "unsupported lean4export format.version \"{format_version}\" (physproof-kernel requires \"{SUPPORTED_EXPORT_FORMAT_VERSION}\")"
-            )
-        };
-        return VerifyReport {
-            ok: false,
-            engine: "nanoda_lib 0.4.33 (wasm32)",
-            lean_version,
-            exporter,
-            format_version,
-            decls_checked: 0,
-            theorems: 0,
-            definitions: 0,
-            inductives: 0,
-            constructors: 0,
-            recursors: 0,
-            quots: 0,
-            opaques: 0,
-            axioms: vec![],
-            standard_axioms_only: false,
-            zero_axioms: false,
-            name_nodes,
-            level_nodes,
-            expr_nodes,
-            target_name: target.to_string(),
-            target_found: false,
-            target_type: String::new(),
-            target_is_proof: false,
-            target_whnf_steps: 0,
-            target_ast_nodes: 0,
-            target_cone_decls: 0,
-            target_cone_axioms: vec![],
-            target_cone_quots: 0,
-            target_cone_opaques: 0,
-            target_cone_missing: 0,
-            skipped_decls: 0,
-            error: Some(msg),
-        };
-    }
+    // (Lean v4.38.0+ format 3.2.0), multi-key lines (#96), prelude Bool spoofs (#17202),
+    // imax constructor return mismatches (#95), inductive-inductive blocks (#100),
+    // self-nested inductives (#101), and indexed 1-ctor / invalid Expr::Proj (#102) so wasm32
+    // (`panic = "abort"`) returns a structured JSON error instead of trapping or hanging.
+    let preflight = match preflight_validate_ndjson(ndjson) {
+        Ok(m) => m,
+        Err((m, msg)) => {
+            return VerifyReport {
+                ok: false,
+                engine: "nanoda_lib 0.4.33 (wasm32)",
+                lean_version: m.lean_version,
+                exporter: m.exporter,
+                format_version: m.format_version,
+                decls_checked: 0,
+                theorems: 0,
+                definitions: 0,
+                inductives: 0,
+                constructors: 0,
+                recursors: 0,
+                quots: 0,
+                opaques: 0,
+                axioms: vec![],
+                standard_axioms_only: false,
+                zero_axioms: false,
+                name_nodes: m.name_nodes,
+                level_nodes: m.level_nodes,
+                expr_nodes: m.expr_nodes,
+                target_name: target.to_string(),
+                target_found: false,
+                target_type: String::new(),
+                target_is_proof: false,
+                target_whnf_steps: 0,
+                target_ast_nodes: 0,
+                target_cone_decls: 0,
+                target_cone_axioms: vec![],
+                target_cone_quots: 0,
+                target_cone_opaques: 0,
+                target_cone_missing: 0,
+                skipped_decls: 0,
+                error: Some(msg),
+            };
+        }
+    };
+    let PreflightMeta {
+        lean_version,
+        exporter,
+        format_version,
+        name_nodes,
+        level_nodes,
+        expr_nodes,
+    } = preflight;
 
     let cfg: Config = serde_json::from_str(
         r#"{
@@ -2108,5 +2913,142 @@ mod tests {
         let report = verify_impl(&b.build(), "");
         assert!(report.ok);
         assert!(!report.standard_axioms_only, "forged 0-field Nonempty must invalidate Classical.choice");
+    }
+
+    #[test]
+    fn nanoda_96_dual_key_def_and_thm_fails_closed() {
+        let payload = concat!(
+            r#"{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"test","version":"4.37.0"}}}"#, "\n",
+            r#"{"in":1,"str":{"pre":0,"str":"p"}}"#, "\n",
+            r#"{"in":2,"str":{"pre":0,"str":"d"}}"#, "\n",
+            r#"{"in":3,"str":{"pre":0,"str":"t"}}"#, "\n",
+            r#"{"ie":0,"sort":0}"#, "\n",
+            r#"{"ie":1,"bvar":0}"#, "\n",
+            r#"{"ie":2,"forallE":{"name":1,"type":0,"body":1,"binderInfo":"default"}}"#, "\n",
+            r#"{"ie":3,"lam":{"name":1,"type":0,"body":1,"binderInfo":"default"}}"#, "\n",
+            r#"{"def":{"name":2,"levelParams":[],"type":2,"value":3,"hints":"abbrev","safety":"safe"},"thm":{"name":3,"levelParams":[],"type":2,"value":2}}"#, "\n"
+        );
+        let report = verify_impl(payload.as_bytes(), "t");
+        assert!(!report.ok);
+        assert!(report.error.as_deref().unwrap_or("").contains("nanoda_lib#96"));
+    }
+
+    #[test]
+    fn lean4_17202_universe_polymorphic_bool_true_fails_closed() {
+        let payload = concat!(
+            r#"{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"test","version":"4.37.0"}}}"#, "\n",
+            r#"{"in":1,"str":{"pre":0,"str":"u"}}"#, "\n",
+            r#"{"in":2,"str":{"pre":0,"str":"Bool"}}"#, "\n",
+            r#"{"in":3,"str":{"pre":2,"str":"true"}}"#, "\n",
+            r#"{"il":1,"param":1}"#, "\n",
+            r#"{"ie":0,"sort":1}"#, "\n",
+            r#"{"inductive":{"types":[{"name":3,"levelParams":[1],"type":0,"all":[3],"ctors":[],"isRec":false,"isReflexive":false,"numIndices":0,"numNested":0,"numParams":0,"isUnsafe":false}],"ctors":[],"recs":[]}}"#, "\n"
+        );
+        let report = verify_impl(payload.as_bytes(), "");
+        assert!(!report.ok);
+        assert!(report.error.as_deref().unwrap_or("").contains("lean4#17202"));
+    }
+
+    #[test]
+    fn nanoda_95_imax_zero_u_ctor_return_fails_closed() {
+        let payload = concat!(
+            r#"{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"test","version":"4.37.0"}}}"#, "\n",
+            r#"{"in":1,"str":{"pre":0,"str":"u"}}"#, "\n",
+            r#"{"in":2,"str":{"pre":0,"str":"Foo"}}"#, "\n",
+            r#"{"in":3,"str":{"pre":2,"str":"mk"}}"#, "\n",
+            r#"{"in":4,"str":{"pre":0,"str":"α"}}"#, "\n",
+            r#"{"il":1,"param":1}"#, "\n",
+            r#"{"il":2,"succ":0}"#, "\n",
+            r#"{"il":3,"max":[2,1]}"#, "\n",
+            r#"{"il":4,"imax":[0,1]}"#, "\n",
+            r#"{"ie":0,"sort":1}"#, "\n",
+            r#"{"ie":1,"sort":3}"#, "\n",
+            r#"{"ie":2,"forallE":{"name":4,"type":0,"body":1,"binderInfo":"default"}}"#, "\n",
+            r#"{"ie":3,"bvar":0}"#, "\n",
+            r#"{"ie":4,"bvar":1}"#, "\n",
+            r#"{"ie":5,"const":{"name":2,"us":[4]}}"#, "\n",
+            r#"{"ie":6,"app":{"fn":5,"arg":4}}"#, "\n",
+            r#"{"ie":7,"forallE":{"name":4,"type":3,"body":6,"binderInfo":"default"}}"#, "\n",
+            r#"{"ie":8,"forallE":{"name":4,"type":0,"body":7,"binderInfo":"default"}}"#, "\n",
+            r#"{"inductive":{"types":[{"name":2,"levelParams":[1],"type":2,"all":[2],"ctors":[3],"isRec":false,"isReflexive":false,"numIndices":0,"numNested":0,"numParams":1,"isUnsafe":false}],"ctors":[{"name":3,"induct":2,"cidx":0,"numParams":1,"numFields":1,"levelParams":[1],"type":8,"isUnsafe":false}],"recs":[]}}"#, "\n"
+        );
+        let report = verify_impl(payload.as_bytes(), "");
+        assert!(!report.ok);
+        assert!(report.error.as_deref().unwrap_or("").contains("nanoda_lib#95"));
+    }
+
+    #[test]
+    fn nanoda_100_inductive_inductive_mutual_fails_closed() {
+        let payload = concat!(
+            r#"{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"test","version":"4.37.0"}}}"#, "\n",
+            r#"{"in":1,"str":{"pre":0,"str":"T"}}"#, "\n",
+            r#"{"in":2,"str":{"pre":0,"str":"U"}}"#, "\n",
+            r#"{"in":3,"str":{"pre":1,"str":"mk"}}"#, "\n",
+            r#"{"in":4,"str":{"pre":2,"str":"mk"}}"#, "\n",
+            r#"{"in":5,"str":{"pre":0,"str":"t"}}"#, "\n",
+            r#"{"il":1,"succ":0}"#, "\n",
+            r#"{"ie":0,"sort":1}"#, "\n",
+            r#"{"ie":1,"const":{"name":1,"us":[]}}"#, "\n",
+            r#"{"ie":2,"const":{"name":2,"us":[]}}"#, "\n",
+            r#"{"ie":3,"const":{"name":3,"us":[]}}"#, "\n",
+            r#"{"ie":4,"forallE":{"name":5,"type":1,"body":0,"binderInfo":"default"}}"#, "\n",
+            r#"{"ie":5,"app":{"fn":2,"arg":3}}"#, "\n",
+            r#"{"inductive":{"types":[{"name":1,"levelParams":[],"type":0,"all":[1,2],"ctors":[3],"isRec":false,"isReflexive":false,"numIndices":0,"numNested":0,"numParams":0,"isUnsafe":false},{"name":2,"levelParams":[],"type":4,"all":[1,2],"ctors":[4],"isRec":false,"isReflexive":false,"numIndices":1,"numNested":0,"numParams":0,"isUnsafe":false}],"ctors":[{"name":3,"induct":1,"cidx":0,"numParams":0,"numFields":0,"levelParams":[],"type":1,"isUnsafe":false},{"name":4,"induct":2,"cidx":0,"numParams":0,"numFields":0,"levelParams":[],"type":5,"isUnsafe":false}],"recs":[]}}"#, "\n"
+        );
+        let report = verify_impl(payload.as_bytes(), "");
+        assert!(!report.ok);
+        assert!(report.error.as_deref().unwrap_or("").contains("nanoda_lib#100"));
+    }
+
+    #[test]
+    fn nanoda_101_self_nested_inductive_fails_closed() {
+        let payload = concat!(
+            r#"{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"test","version":"4.37.0"}}}"#, "\n",
+            r#"{"in":1,"str":{"pre":0,"str":"Foo"}}"#, "\n",
+            r#"{"in":2,"str":{"pre":1,"str":"mk"}}"#, "\n",
+            r#"{"in":3,"str":{"pre":0,"str":"α"}}"#, "\n",
+            r#"{"il":1,"succ":0}"#, "\n",
+            r#"{"ie":0,"sort":1}"#, "\n",
+            r#"{"ie":1,"const":{"name":1,"us":[]}}"#, "\n",
+            r#"{"ie":2,"forallE":{"name":3,"type":0,"body":0,"binderInfo":"default"}}"#, "\n",
+            r#"{"ie":3,"bvar":0}"#, "\n",
+            r#"{"ie":4,"bvar":1}"#, "\n",
+            r#"{"ie":5,"app":{"fn":1,"arg":3}}"#, "\n",
+            r#"{"ie":6,"app":{"fn":1,"arg":5}}"#, "\n",
+            r#"{"ie":7,"app":{"fn":1,"arg":4}}"#, "\n",
+            r#"{"ie":8,"forallE":{"name":3,"type":6,"body":7,"binderInfo":"default"}}"#, "\n",
+            r#"{"ie":9,"forallE":{"name":3,"type":0,"body":8,"binderInfo":"default"}}"#, "\n",
+            r#"{"inductive":{"types":[{"name":1,"levelParams":[],"type":2,"all":[1],"ctors":[2],"isRec":true,"isReflexive":false,"numIndices":0,"numNested":1,"numParams":1,"isUnsafe":false}],"ctors":[{"name":2,"induct":1,"cidx":0,"numParams":1,"numFields":1,"levelParams":[],"type":9,"isUnsafe":false}],"recs":[]}}"#, "\n"
+        );
+        let report = verify_impl(payload.as_bytes(), "");
+        assert!(!report.ok);
+        assert!(report.error.as_deref().unwrap_or("").contains("nanoda_lib#101"));
+    }
+
+    #[test]
+    fn nanoda_102_indexed_single_ctor_proj_returns_json_error_without_panic() {
+        let payload = concat!(
+            r#"{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"test","version":"4.37.0"}}}"#, "\n",
+            r#"{"in":1,"str":{"pre":0,"str":"Nat"}}"#, "\n",
+            r#"{"in":2,"str":{"pre":1,"str":"zero"}}"#, "\n",
+            r#"{"in":3,"str":{"pre":0,"str":"Idx"}}"#, "\n",
+            r#"{"in":4,"str":{"pre":3,"str":"mk"}}"#, "\n",
+            r#"{"in":5,"str":{"pre":0,"str":"x"}}"#, "\n",
+            r#"{"il":1,"succ":0}"#, "\n",
+            r#"{"ie":0,"sort":1}"#, "\n",
+            r#"{"ie":1,"const":{"name":1,"us":[]}}"#, "\n",
+            r#"{"ie":2,"const":{"name":3,"us":[]}}"#, "\n",
+            r#"{"ie":3,"bvar":0}"#, "\n",
+            r#"{"ie":4,"forallE":{"name":5,"type":1,"body":0,"binderInfo":"default"}}"#, "\n",
+            r#"{"ie":5,"app":{"fn":2,"arg":3}}"#, "\n",
+            r#"{"ie":6,"forallE":{"name":5,"type":1,"body":5,"binderInfo":"default"}}"#, "\n",
+            r#"{"ie":7,"forallE":{"name":5,"type":1,"body":6,"binderInfo":"default"}}"#, "\n",
+            r#"{"ie":8,"proj":{"typeName":3,"idx":0,"struct":3}}"#, "\n",
+            r#"{"inductive":{"types":[{"name":1,"levelParams":[],"type":0,"all":[1],"ctors":[2],"isRec":false,"isReflexive":false,"numIndices":0,"numNested":0,"numParams":0,"isUnsafe":false}],"ctors":[{"name":2,"induct":1,"cidx":0,"numParams":0,"numFields":0,"levelParams":[],"type":1,"isUnsafe":false}],"recs":[]}}"#, "\n",
+            r#"{"inductive":{"types":[{"name":3,"levelParams":[],"type":4,"all":[3],"ctors":[4],"isRec":false,"isReflexive":false,"numIndices":1,"numNested":0,"numParams":0,"isUnsafe":false}],"ctors":[{"name":4,"induct":3,"cidx":0,"numParams":0,"numFields":2,"levelParams":[],"type":7,"isUnsafe":false}],"recs":[]}}"#, "\n"
+        );
+        let report = verify_impl(payload.as_bytes(), "");
+        assert!(!report.ok);
+        assert!(report.error.as_deref().unwrap_or("").contains("nanoda_lib#102"));
     }
 }

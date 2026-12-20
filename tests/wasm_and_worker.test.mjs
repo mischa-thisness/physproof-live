@@ -2511,7 +2511,8 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   // 1. Compiled chronicle.json & history.json schema + invariants
   assert.equal(chronicleDoc.schema, 'ppl-chronicle-v1');
   assert.ok(Array.isArray(chronicleDoc.milestones) && chronicleDoc.milestones.length >= 6, 'chronicle.json must have >= 6 milestones');
-  assert.equal(chronicleDoc.milestones[0].id, 'bsd-w01-soundness-zeta-cic0', 'Latest milestone must be bsd-w01-soundness-zeta-cic0');
+  assert.equal(chronicleDoc.milestones[0].id, 'autophysis-w0-quorum-manifest', 'Latest milestone must be autophysis-w0-quorum-manifest');
+  assert.ok(chronicleDoc.milestones.some((m) => m.id === 'bsd-w01-soundness-zeta-cic0'), 'bsd-w01-soundness-zeta-cic0 must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'gut-pci-w6-tauceti-upstream'), 'gut-pci-w6-tauceti-upstream must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'gut-pci-w5-simplex-tours'), 'gut-pci-w5-simplex-tours must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'bare-metal-flight-qtest-bbc-112-wasm'), 'bare-metal-flight-qtest-bbc-112-wasm must remain in chronicle milestones');
@@ -6031,9 +6032,20 @@ test('v0.18.56 significant-session live-feed DISPATCH destination links (#journa
   const milestonesDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'chronicle', 'milestones.json'), 'utf8'));
   const topMs = milestonesDoc.milestones[0];
 
-  assert.equal(topMs.id, 'bsd-w01-soundness-zeta-cic0');
+  assert.equal(topMs.id, 'autophysis-w0-quorum-manifest');
   assert.ok(topMs.adversarial_audit_catches.length >= 4);
   assert.ok(Array.isArray(topMs.links) && topMs.links.length >= 5);
+  const manifestPath = path.join(ROOT, 'public', 'data', 'epistemic_manifest.json');
+  assert.ok(fs.existsSync(manifestPath), 'epistemic_manifest.json must exist');
+  const manifestDoc = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+  assert.equal(manifestDoc._type, 'https://in-toto.io/Statement/v1');
+  assert.equal(manifestDoc.predicateType, 'https://slsa.dev/provenance/v1');
+  assert.equal(manifestDoc.predicate.epistemic.closures.total, 116);
+  assert.equal(manifestDoc.predicate.epistemic.security_advisories.length, 7);
+  assert.equal(manifestDoc.predicate.epistemic.arena_quorum.con_ron_verified.pass, 116);
+  assert.equal(manifestDoc.predicate.epistemic.arena_quorum.con_leche_verified.pass, 116);
+  const bsdMs = milestonesDoc.milestones.find((m) => m.id === 'bsd-w01-soundness-zeta-cic0');
+  assert.ok(bsdMs && bsdMs.adversarial_audit_catches.length >= 4 && Array.isArray(bsdMs.links) && bsdMs.links.length >= 5);
   const znd102Ms = milestonesDoc.milestones.find((m) => m.id === 'zero-native-decide-102-wasm');
   assert.ok(znd102Ms && znd102Ms.adversarial_audit_catches.length === 4 && Array.isArray(znd102Ms.links) && znd102Ms.links.length >= 5);
   const all4Ms = milestonesDoc.milestones.find((m) => m.id === 'all4-unification-wasm-hardening');

@@ -208,3 +208,141 @@ test('kernel.wasm accepts pure CIC0 zero-axiom theorem', async () => {
   assert.equal(rep.zero_axioms, true);
   assert.deepEqual(rep.axioms, []);
 });
+
+test('kernel.wasm rejects nanoda_lib#96 dual-key {def, thm} NDJSON line pre-parse', async () => {
+  const verify = await loadKernelWasm();
+  const payload = [
+    '{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"test","version":"4.37.0"}}}',
+    '{"in":1,"str":{"pre":0,"str":"p"}}',
+    '{"in":2,"str":{"pre":0,"str":"d"}}',
+    '{"in":3,"str":{"pre":0,"str":"t"}}',
+    '{"ie":0,"sort":0}',
+    '{"ie":1,"bvar":0}',
+    '{"ie":2,"forallE":{"name":1,"type":0,"body":1,"binderInfo":"default"}}',
+    '{"ie":3,"lam":{"name":1,"type":0,"body":1,"binderInfo":"default"}}',
+    '{"def":{"name":2,"levelParams":[],"type":2,"value":3,"hints":"abbrev","safety":"safe"},"thm":{"name":3,"levelParams":[],"type":2,"value":2}}',
+  ].join('\n');
+  const rep = verify(payload, 't');
+  assert.equal(rep.ok, false);
+  assert.equal(rep.standard_axioms_only, false);
+  assert.match(rep.error ?? '', /nanoda_lib#96/);
+});
+
+test('kernel.wasm rejects lean4#17202 universe-polymorphic Bool.true pre-parse', async () => {
+  const verify = await loadKernelWasm();
+  const payload = [
+    '{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"test","version":"4.37.0"}}}',
+    '{"in":1,"str":{"pre":0,"str":"u"}}',
+    '{"in":2,"str":{"pre":0,"str":"Bool"}}',
+    '{"in":3,"str":{"pre":2,"str":"true"}}',
+    '{"il":1,"param":1}',
+    '{"ie":0,"sort":1}',
+    '{"inductive":{"types":[{"name":3,"levelParams":[1],"type":0,"all":[3],"ctors":[],"isRec":false,"isReflexive":false,"numIndices":0,"numNested":0,"numParams":0,"isUnsafe":false}],"ctors":[],"recs":[]}}',
+  ].join('\n');
+  const rep = verify(payload, '');
+  assert.equal(rep.ok, false);
+  assert.match(rep.error ?? '', /lean4#17202/);
+});
+
+test('kernel.wasm rejects nanoda_lib#95 imax 0 u constructor return level pre-parse', async () => {
+  const verify = await loadKernelWasm();
+  const payload = [
+    '{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"test","version":"4.37.0"}}}',
+    '{"in":1,"str":{"pre":0,"str":"u"}}',
+    '{"in":2,"str":{"pre":0,"str":"Foo"}}',
+    '{"in":3,"str":{"pre":2,"str":"mk"}}',
+    '{"in":4,"str":{"pre":0,"str":"α"}}',
+    '{"il":1,"param":1}',
+    '{"il":2,"succ":0}',
+    '{"il":3,"max":[2,1]}',
+    '{"il":4,"imax":[0,1]}',
+    '{"ie":0,"sort":1}',
+    '{"ie":1,"sort":3}',
+    '{"ie":2,"forallE":{"name":4,"type":0,"body":1,"binderInfo":"default"}}',
+    '{"ie":3,"bvar":0}',
+    '{"ie":4,"bvar":1}',
+    '{"ie":5,"const":{"name":2,"us":[4]}}',
+    '{"ie":6,"app":{"fn":5,"arg":4}}',
+    '{"ie":7,"forallE":{"name":4,"type":3,"body":6,"binderInfo":"default"}}',
+    '{"ie":8,"forallE":{"name":4,"type":0,"body":7,"binderInfo":"default"}}',
+    '{"inductive":{"types":[{"name":2,"levelParams":[1],"type":2,"all":[2],"ctors":[3],"isRec":false,"isReflexive":false,"numIndices":0,"numNested":0,"numParams":1,"isUnsafe":false}],"ctors":[{"name":3,"induct":2,"cidx":0,"numParams":1,"numFields":1,"levelParams":[1],"type":8,"isUnsafe":false}],"recs":[]}}',
+  ].join('\n');
+  const rep = verify(payload, '');
+  assert.equal(rep.ok, false);
+  assert.match(rep.error ?? '', /nanoda_lib#95/);
+});
+
+test('kernel.wasm rejects nanoda_lib#100 inductive-inductive mutual block pre-parse', async () => {
+  const verify = await loadKernelWasm();
+  const payload = [
+    '{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"test","version":"4.37.0"}}}',
+    '{"in":1,"str":{"pre":0,"str":"T"}}',
+    '{"in":2,"str":{"pre":0,"str":"U"}}',
+    '{"in":3,"str":{"pre":1,"str":"mk"}}',
+    '{"in":4,"str":{"pre":2,"str":"mk"}}',
+    '{"in":5,"str":{"pre":0,"str":"t"}}',
+    '{"il":1,"succ":0}',
+    '{"ie":0,"sort":1}',
+    '{"ie":1,"const":{"name":1,"us":[]}}',
+    '{"ie":2,"const":{"name":2,"us":[]}}',
+    '{"ie":3,"const":{"name":3,"us":[]}}',
+    '{"ie":4,"forallE":{"name":5,"type":1,"body":0,"binderInfo":"default"}}',
+    '{"ie":5,"app":{"fn":2,"arg":3}}',
+    '{"inductive":{"types":[{"name":1,"levelParams":[],"type":0,"all":[1,2],"ctors":[3],"isRec":false,"isReflexive":false,"numIndices":0,"numNested":0,"numParams":0,"isUnsafe":false},{"name":2,"levelParams":[],"type":4,"all":[1,2],"ctors":[4],"isRec":false,"isReflexive":false,"numIndices":1,"numNested":0,"numParams":0,"isUnsafe":false}],"ctors":[{"name":3,"induct":1,"cidx":0,"numParams":0,"numFields":0,"levelParams":[],"type":1,"isUnsafe":false},{"name":4,"induct":2,"cidx":0,"numParams":0,"numFields":0,"levelParams":[],"type":5,"isUnsafe":false}],"recs":[]}}',
+  ].join('\n');
+  const rep = verify(payload, '');
+  assert.equal(rep.ok, false);
+  assert.match(rep.error ?? '', /nanoda_lib#100/);
+});
+
+test('kernel.wasm rejects nanoda_lib#101 self-nested inductive pre-parse without hang', async () => {
+  const verify = await loadKernelWasm();
+  const payload = [
+    '{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"test","version":"4.37.0"}}}',
+    '{"in":1,"str":{"pre":0,"str":"Foo"}}',
+    '{"in":2,"str":{"pre":1,"str":"mk"}}',
+    '{"in":3,"str":{"pre":0,"str":"α"}}',
+    '{"il":1,"succ":0}',
+    '{"ie":0,"sort":1}',
+    '{"ie":1,"const":{"name":1,"us":[]}}',
+    '{"ie":2,"forallE":{"name":3,"type":0,"body":0,"binderInfo":"default"}}',
+    '{"ie":3,"bvar":0}',
+    '{"ie":4,"bvar":1}',
+    '{"ie":5,"app":{"fn":1,"arg":3}}',
+    '{"ie":6,"app":{"fn":1,"arg":5}}',
+    '{"ie":7,"app":{"fn":1,"arg":4}}',
+    '{"ie":8,"forallE":{"name":3,"type":6,"body":7,"binderInfo":"default"}}',
+    '{"ie":9,"forallE":{"name":3,"type":0,"body":8,"binderInfo":"default"}}',
+    '{"inductive":{"types":[{"name":1,"levelParams":[],"type":2,"all":[1],"ctors":[2],"isRec":true,"isReflexive":false,"numIndices":0,"numNested":1,"numParams":1,"isUnsafe":false}],"ctors":[{"name":2,"induct":1,"cidx":0,"numParams":1,"numFields":1,"levelParams":[],"type":9,"isUnsafe":false}],"recs":[]}}',
+  ].join('\n');
+  const rep = verify(payload, '');
+  assert.equal(rep.ok, false);
+  assert.match(rep.error ?? '', /nanoda_lib#101/);
+});
+
+test('kernel.wasm returns ok:false JSON (no Wasm abort) on nanoda_lib#102 indexed 1-ctor Expr::Proj', async () => {
+  const verify = await loadKernelWasm();
+  const payload = [
+    '{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"test","version":"4.37.0"}}}',
+    '{"in":1,"str":{"pre":0,"str":"Nat"}}',
+    '{"in":2,"str":{"pre":1,"str":"zero"}}',
+    '{"in":3,"str":{"pre":0,"str":"Idx"}}',
+    '{"in":4,"str":{"pre":3,"str":"mk"}}',
+    '{"in":5,"str":{"pre":0,"str":"x"}}',
+    '{"il":1,"succ":0}',
+    '{"ie":0,"sort":1}',
+    '{"ie":1,"const":{"name":1,"us":[]}}',
+    '{"ie":2,"const":{"name":3,"us":[]}}',
+    '{"ie":3,"bvar":0}',
+    '{"ie":4,"forallE":{"name":5,"type":1,"body":0,"binderInfo":"default"}}',
+    '{"ie":5,"app":{"fn":2,"arg":3}}',
+    '{"ie":6,"forallE":{"name":5,"type":1,"body":5,"binderInfo":"default"}}',
+    '{"ie":7,"forallE":{"name":5,"type":1,"body":6,"binderInfo":"default"}}',
+    '{"ie":8,"proj":{"typeName":3,"idx":0,"struct":3}}',
+    '{"inductive":{"types":[{"name":1,"levelParams":[],"type":0,"all":[1],"ctors":[2],"isRec":false,"isReflexive":false,"numIndices":0,"numNested":0,"numParams":0,"isUnsafe":false}],"ctors":[{"name":2,"induct":1,"cidx":0,"numParams":0,"numFields":0,"levelParams":[],"type":1,"isUnsafe":false}],"recs":[]}}',
+    '{"inductive":{"types":[{"name":3,"levelParams":[],"type":4,"all":[3],"ctors":[4],"isRec":false,"isReflexive":false,"numIndices":1,"numNested":0,"numParams":0,"isUnsafe":false}],"ctors":[{"name":4,"induct":3,"cidx":0,"numParams":0,"numFields":2,"levelParams":[],"type":7,"isUnsafe":false}],"recs":[]}}',
+  ].join('\n');
+  const rep = verify(payload, '');
+  assert.equal(rep.ok, false);
+  assert.match(rep.error ?? '', /nanoda_lib#102/);
+});

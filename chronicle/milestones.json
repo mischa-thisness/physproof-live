@@ -25,6 +25,135 @@
   },
   "milestones": [
     {
+      "id": "autophysis-w0-quorum-manifest",
+      "short_label": "W0 · #96 Quorum & in-toto v1.2",
+      "date_utc": "2026-12-20T09:15:00Z",
+      "title": "CNL-20261220-3702 Wave 0 (G0-P0): Closed nanoda_lib #96/#95/#100-#102 & lean4#17202 Pre-Flight Guards, Triple-Checker 116/116 Arena Quorum (nanoda_lib + con-ron + con-leche) & in-toto v1.2 Epistemic Manifest",
+      "summary": "Completed Wave 0 (G0-P0) of the ratified Unified 5-Wave Noetheron, Autophysis & Prover-Independent Epistemology plan (CNL-20261220-3702): verified all 6 Reading Sanctuary monographs live with 0 PII findings; eliminated the live nanoda_lib#96 opposite-precedence {def, thm} parser differential plus pre-flight guards for lean4#17202, nanoda_lib#95 (imax 0 u), #100 (inductive-inductive), #101 (self-nested), and #102 (indexed 1-ctor Expr::Proj returning ok:false JSON with zero Wasm abort) across kernel.wasm (22/22 Rust + 14/14 Wasm tests, 116/116 live closures PASS), physproof-forge/guards/ndjson_pin.py (242/242 tests, 91/91 guard mutants killed), and physproof-system/scripts/ndjson_signature_gate.py; wrapped CI lake steps in bwrap --unshare-net; verified all 116/116 live closures independently across BOTH Aeneas-verified con-ron --verified (16.34s, 0 declined/rejected) AND Lean-verified con-leche --verified (65.92s, 0 declined/rejected); shipped stdlib-only physproof-forge/forge/autophysis_stream.py (dependencies = []); and extended extract_physproof.py --stamp-trust to generate content-addressed in-toto v1.2 / SLSA v1.2 public/data/epistemic_manifest.json + RO-Crate 1.3 export.",
+      "commits": {
+        "physproof": "c5379c43",
+        "physproof_system": "45b540e",
+        "physproof_live": "d2b51eb"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.18.94",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Gate G0-P0 PASS: 7/7 exploit fixtures (#17202, #94, #95, #96, #100, #101, #102) fail-closed across Rust (22/22), Wasm (14/14), and Python (242/242 tests + 91/91 guard mutants killed, G0-SPDX deps=[] PASS); triple-checker 116/116 live closure Arena quorum PASS across hardened kernel.wasm (59.89s), con-ron --verified (16.34s), and con-leche --verified (65.92s); privacy_scan 0 findings; +0 B cold boot.",
+        "escape_hatches": 0,
+        "print_axioms": "116/116 exported closures verified across hardened nanoda_lib 0.4.33 Wasm + con-ron --verified + con-leche --verified (48 pure CIC_0 zero-axiom closures, 68 standard Lean CIC closures)."
+      },
+      "metrics": {
+        "dual_b3_e3": 5,
+        "b3_edges": 18,
+        "e3_modules": 92,
+        "e3_witnesses": 2691,
+        "whole_headlines": 59,
+        "deep_dossiers": 1819,
+        "live_axioms": 72,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 7,
+        "val_404_dois": 0,
+        "wasm_proofs": 116
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.RootGates"
+        ]
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "W0-AUDIT-01",
+          "title": "Closed Opposite-Precedence nanoda_lib#96 Dual-Key {def, thm} Parser Differential",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "critical",
+          "caught_before_merge": true,
+          "rejected_shortcut": "ndjson_pin.py previously inspected thm before def without checking matched_kinds == 1, while nanoda_lib 7aa17cf6 #[serde(flatten)] matched def first and silently ignored thm on dual-key NDJSON lines.",
+          "kernel_fix": "Enforced matched_kinds == 1, exact top-level key count, and cross-kind duplicate rejection before parse_export_file across physproof-kernel/src/lib.rs, guards/ndjson_pin.py, and scripts/ndjson_signature_gate.py."
+        },
+        {
+          "id": "W0-AUDIT-02",
+          "title": "Blocked nanoda_lib#102 Indexed 1-Ctor Expr::Proj Wasm Abort & #95/#100-#101/#17202 Pre-Flight",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "nanoda_lib tc.rs:499 invoked get_structure(&struct_ty_name, true).unwrap() on indexed 1-ctor projections, crashing the browser Wasm instance instead of returning structured ok:false JSON; imax 0 u (#95), mutual inductive-inductive (#100), and self-nested (#101) payloads lacked pre-parse guards.",
+          "kernel_fix": "Implemented O(V) pre-flight validation in physproof-kernel/src/lib.rs and guards/ndjson_pin.py closing all 7/7 exploit fixtures (#17202, #94-#96, #100-#102) with clean ok:false JSON and 116/116 real live closures PASS (0 false positives)."
+        },
+        {
+          "id": "W0-AUDIT-03",
+          "title": "Eliminated Overlapping #95/#101 Guard Shadowing via Adversarial Mutation Testing (91/91 Killed)",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Initial guard_mutation.py run exposed 5/7 surviving mutants because secondary inductive scans masked disabled #95/#100/#101 checks.",
+          "kernel_fix": "Factored orthogonal _validate_single_kind_record, bool_17202_bad, _check_inductive_inductive_block, and distinct #95 return-head vs #101 binder-domain recursion guards so all 91/91 single-guard mutants kill cleanly (242/242 stdlib tests PASS, G0-SPDX deps=[] PASS)."
+        },
+        {
+          "id": "W0-AUDIT-04",
+          "title": "Fixed stage0_ Closure Classification Drift & Unified in-toto v1.2 / SLSA v1.2 Provenance",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "extract_physproof.py misclassified stage0_lrat_rv64_cic0 under PhysProof instead of system closures (40 vs 41), and TRUST.md lacked #102 advisory coverage.",
+          "kernel_fix": "Added stage0_ prefix classification (75 PhysProof + 41 system = 116), synced all 4 TRUST.md contracts, verified 116/116 live closures across both Aeneas-verified con-ron --verified (16.34s) and Lean-verified con-leche --verified (65.92s), and generated content-addressed public/data/epistemic_manifest.json."
+        }
+      ],
+      "links": [
+        {
+          "kind": "article",
+          "label": "Read Unified 5-Wave Noetheron & Autophysis Master Action Plan",
+          "repo": "physproof",
+          "target": "docs/blueprints/2026-12-19_noetheron_autophysis_epistemology_master_plan.md"
+        },
+        {
+          "kind": "article",
+          "label": "Read CNL-20261220-3702 Executive Council Decision Record",
+          "repo": "physproof",
+          "target": "docs/council/CNL-20261220-3702_noetheron_autophysis_execution_strategy.md"
+        },
+        {
+          "kind": "article",
+          "label": "Read DR-20261220-4B50 Prover-Independent CIC_0 & Epistemology Dossier",
+          "repo": "physproof",
+          "target": "docs/research/DR-20261220-4B50_prover_independent_cic0_epistemology.md"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Pure-CIC_0 Stage-0 LRAT Closure in Hardened kernel.wasm",
+          "target": "stage0_lrat_rv64_cic0"
+        },
+        {
+          "kind": "lab",
+          "label": "Open Empirical #lab/quest Verification Observatory",
+          "target": "quest"
+        }
+      ]
+    },
+    {
       "id": "bsd-w01-soundness-zeta-cic0",
       "short_label": "BSD W0-1 · #lab/zeta CIC_0",
       "date_utc": "2026-12-20T07:35:00Z",

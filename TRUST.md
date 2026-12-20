@@ -30,14 +30,14 @@ Automation (`--stamp-trust`) **never** edits or relaxes this block. Enforced off
 <!-- BEGIN TRUST-PINS -->
 | Pin Key | Value | Primary Source |
 | :--- | :--- | :--- |
-| `pinned_sha` | `87c7b0d0f23093cdfbaf3614373aa7f22a02685b` | `physproof-live` `HEAD` |
+| `pinned_sha` | `d2b51ebedfcd5f858852450ea7be1aff0b1972e9` | `physproof-live` `HEAD` |
 | `nanoda_lib_version` | `0.4.33` | `public/kernel.wasm` (`ammkrn/nanoda_lib`) |
 | `wasm_cores` | `13` | `physproof`, `edge`, `ui`, `log`, `graph`, `riscv`, `soc`, `control`, `tips`, `kernel`, `stage0_lrat`, `metal-smt`, `metal-trace` |
 | `allowlisted_source_repos` | `17` | `src/source_registry.ts` (`SOURCE_REPO_SPECS`) |
 | `verified_closures` | `116` | `public/data/proofs.json` (`75` `PhysProof` + `41` `system`) |
 | `mcp_tools` | `16` | `src/agent_interop.ts` & `public/webmcp.js` |
 | `mcp_resources` | `11` | `src/agent_interop.ts` |
-| `docs_indexed` | `98` | `public/docs_data.js` (`100%` of 4-repo `docs/**/*.md` + `4` root `TRUST.md` + `NOTICE.md`) |
+| `docs_indexed` | `97` | `public/docs_data.js` (`100%` of 4-repo `docs/**/*.md` + `4` root `TRUST.md` + `NOTICE.md`) |
 | `glossary_terms` | `119` | `public/glossary_data.js` (`7` domain categories, acyclic DAG) |
 | `app_js_cap_bytes` | `132000` | `tests/universal_source_links_glossary.test.mjs` |
 | `app_css_cap_bytes` | `160000` | `tests/universal_source_links_glossary.test.mjs` |
@@ -51,7 +51,7 @@ Automation (`--stamp-trust`) **never** edits or relaxes this block. Enforced off
 
 | Stratum | Component | Guarantee | Enforcement Gate |
 | :--- | :--- | :--- | :--- |
-| **Stratum 0 — Independent Browser Verifier** | `public/kernel.wasm` (`ammkrn/nanoda_lib v0.4.33`) in isolated Web Worker (`public/kernel_worker.js`) | Typechecks raw `lean4export 3.1.0` NDJSON proof closures client-side on the visitor's CPU; rejects ill-typed proofs, unauthorized axioms, and pure-`CIC_0` violations (zero `propext`/`Classical.choice`/`Quot.sound`/`Quot`/`opaque`) | `tests/wasm_and_worker.test.mjs` + `physproof-system` 3-axis Wasm gate |
+| **Stratum 0 — Independent Browser Verifier** | `public/kernel.wasm` (`ammkrn/nanoda_lib v0.4.33`, pre-flight hardened) in isolated Web Worker (`public/kernel_worker.js`) + `con-ron --verified` Arena parity | Typechecks raw `lean4export 3.1.0` NDJSON proof closures client-side on the visitor's CPU; pre-flight guards fail closed on `lean4#17202`, `nanoda_lib#94`–`#96`, `#100`–`#102` (returning `ok: false` JSON without Wasm abort), rejects ill-typed proofs, unauthorized/forged axioms, and pure-`CIC_0` violations (zero `propext`/`Classical.choice`/`Quot.sound`/`Quot`/`opaque`) | `tests/wasm_and_worker.test.mjs` + `tests/kernel_axiom_soundness.test.mjs` (`7/7` exploit fixtures) + `public/data/epistemic_manifest.json` (`in-toto v1.2` / `SLSA v1.2`) |
 | **Stratum 1 — Bare-Metal Rust Wasm Cores** | `13` Wasm cores (`physproof.wasm`, `edge.wasm`, `ui.wasm`, `log.wasm`, `graph.wasm`, `riscv.wasm`, `soc.wasm`, `control.wasm`, `tips.wasm`, `kernel.wasm`, `stage0_lrat.wasm`, `metal-smt.wasm`, `metal-trace.wasm`) | Zero-glue `#![no_std]` compute, deterministic `PPL3`/`PPLG`/`PPLE v1` binary parsing & CRC32 validation, `#soc` commercial bare-metal `metal-smt`/`metal-trace` verifiers pinned to `physproof-system/metal/tcb/stage0-lrat-check`, and compile-time monotonic `KIND_OFFSETS` lookup in `tips.wasm`; JS stays a thin DOM/WebSocket/WebGPU/Worker shim | `npm run build:wasm` + `npm test` |
 | **Stratum 2 — Hardened Proxy, Attestation & Forever Logs** | `GET /?src=` (`src/source_registry.ts` + `src/worker.ts`), Ed25519 `PPLE v1` (`scripts/engine_attest.mjs`), `LiveTraceRoom` & `TelemetryHub` DO SQLite + CRC32 R2 NDJSON | Strictly allowlisted to `17` public repos (incl. single-SHA-locked external benchmark `openai/math @ 25d68c07` with `strictPinnedRefsOnly: true`); `SENSITIVE_SRC_DENY_RE` blocks dot-paths (`.agents/`, `.github/`, `.env*`), build/Worker configs (`wrangler.*`, `worker-configuration.d.ts`, `package*.json`, `tsconfig*.json`, `credits.json`), and secret/key files across all SHAs; non-pinned `sha` requires 40-hex commit (`<= 2` probes); `.ts/.mjs/.js/.css/.wgsl` restricted strictly to first-party repos; unconditional `application/json; charset=utf-8` + `X-Content-Type-Options: nosniff`; forever append-only logs (`0` ring-buffer caps, `0` `DELETE FROM`, `0` truncation); `ENGINE_ATTEST_PUBKEY` WebCrypto Ed25519 verification | Negative-control CSP/deny-list unit suite + `edge.wasm::validate_pple` + `engine_attest` tests |
 | **Stratum 3 — Strict CSP, Cold Boot & Privacy Hygiene** | Pure single-URL `/`, `#000000` OLED Reading Sanctuary, `0 Hz` animation policy, offline `Gate 15 --self-test`, `privacy_scan.py` | Zero frameworks, zero inline scripts/styles, `0` `innerHTML`, `0` `.style.` mutations in lazy drawers, `< 20 ms` cold boot, explicit `LIVE R2` vs `STATIC FALLBACK` provenance on the `TRUST.md` HUD, and `0` PII / secret leaks | `npm run verify` (`Gate 15 --self-test` + `scripts/privacy_scan.py`) |
