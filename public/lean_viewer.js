@@ -521,7 +521,6 @@ export const REPO_META = {
   system: { owner: 'mischa-thisness', slug: 'physproof-system', pinnedRef: 'main', defaultEntry: 'README.md', license: 'MIT' },
   live: { owner: 'mischa-thisness', slug: 'physproof-live', pinnedRef: 'main', defaultEntry: 'README.md', license: 'MIT' },
   forge: { owner: 'mischa-thisness', slug: 'physproof-forge', pinnedRef: 'main', defaultEntry: 'README.md', license: 'MIT' },
-  quantuminfo: { owner: 'mischa-thisness', slug: 'lean-quantum-info', pinnedRef: '98e165e0348c67854470d2e568d4b39310da3a5f', defaultEntry: 'README.md', license: 'MIT' },
   mathlib4: { owner: 'leanprover-community', slug: 'mathlib4', pinnedRef: 'b19a33db3379b26e9dd8e640ee93c4f0548fca0a', defaultEntry: 'Mathlib.lean', license: 'Apache-2.0' },
   batteries: { owner: 'leanprover-community', slug: 'batteries', pinnedRef: '18769424d1fbdc9c879be31a1c59d2f3aa5622b1', defaultEntry: 'Batteries.lean', license: 'Apache-2.0' },
   aesop: { owner: 'leanprover-community', slug: 'aesop', pinnedRef: 'ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2', defaultEntry: 'Aesop.lean', license: 'Apache-2.0' },
@@ -779,7 +778,7 @@ export function repoAndRelPathForModule(modPath, opts = {}, corpusRows = null) {
     return mk(repo, cleanRel);
   }
 
-  // Dotted Lean module namespace resolution across the full 17-repo ecosystem
+  // Dotted Lean module namespace resolution across the full 16-repo ecosystem
   const slashPath = `${p.replace(/\./g, '/')}.lean`;
   if (/^(?:Cache|Mathlib|Archive|Counterexamples|MathlibTest)\./.test(p)) return mk('mathlib4', slashPath);
   if (p.startsWith('Batteries.')) return mk('batteries', slashPath);
@@ -805,9 +804,9 @@ export function repoAndRelPathForModule(modPath, opts = {}, corpusRows = null) {
   if (p.startsWith('PhysProofSoC.')) return mk('system', `silicon/${slashPath}`);
   if (p.startsWith('PhysProofSystem.')) return mk('system', `integration/${slashPath}`);
   if (p.startsWith('VerifiedMetal.')) {
-    if (/Rv64Monitor/i.test(p)) return mk('metal', 'crates/vm-stage0/src/main.rs');
+    if (/Rv64Monitor/i.test(p)) return mk('system', 'metal/tcb/vm-stage0/src/main.rs');
     if (/Stage0|VmStage0|Lrat/i.test(p)) return mk('system', 'silicon/PhysProofSoC/Lrat0.lean');
-    if (/Trace2FSM|MetalSmt/i.test(p)) return mk('metal', 'crates/vm-trace-learn/src/lstar.rs');
+    if (/Trace2FSM|MetalSmt/i.test(p)) return mk('system', 'metal/experimental/vm-trace-learn/src/lstar.rs');
     if (/Pcbm|Control/i.test(p)) return mk('forge', 'docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md');
     return mk('forge', 'docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md');
   }
@@ -815,9 +814,6 @@ export function repoAndRelPathForModule(modPath, opts = {}, corpusRows = null) {
   if (p.startsWith('OAI.')) return mk('physproof', `${oaiVendorPrefix(p)}${slashPath}`);
   if (p.startsWith('EllipticPdes.')) return mk('physproof', `vendor/elliptic-pde/${slashPath}`);
   if (p.startsWith('QuantumInfo.')) return mk('physproof', `PhysProof/${slashPath}`);
-  if (p.startsWith('ClassicalInfo.')) {
-    return mk('quantuminfo', slashPath, '98e165e0348c67854470d2e568d4b39310da3a5f');
-  }
   if (opts.repo) return mk(opts.repo, slashPath);
   return mk('physproof', slashPath);
 }
@@ -1222,8 +1218,8 @@ export function createLeanViewer(ctx = {}) {
       open(target, { kind: /\.md$/i.test(target) ? 'md' : 'lean', repo: repoHint || undefined, pushHistory: true });
       return true;
     }
-    // Cross-repo prefixed file path (e.g. physproof-live/scripts/check_lean_hygiene.py, verified-metal/TRUST.md, PhysProof/TRUST.md)
-    const crossM = /^(PhysProof|physproof-system|physproof-live|physproof-forge|verified-metal|lean-quantum-info)\/([^#?]+?)(?:#L?(\d+))?$/i.exec(href);
+    // Cross-repo prefixed file path (e.g. physproof-live/scripts/check_lean_hygiene.py, PhysProof/TRUST.md)
+    const crossM = /^(PhysProof|physproof-system|physproof-live|physproof-forge)\/([^#?]+?)(?:#L?(\d+))?$/i.exec(href);
     if (crossM && /\.(?:md|lean|v|sv|rs|py|toml|json|yaml|yml|bib|cff|txt|ts|mjs|js|css|wgsl)$/i.test(crossM[2])) {
       const repoId = REPO_BY_OWNER_SLUG.get(crossM[1].toLowerCase()) || 'physproof';
       const relPath = crossM[2].replace(/^\/+/, '');
@@ -1231,7 +1227,7 @@ export function createLeanViewer(ctx = {}) {
         kind: /\.md$/i.test(relPath) ? 'md' : 'lean',
         repo: repoId,
         relPath,
-        sha: repoId === 'quantuminfo' && !/\.md$/i.test(relPath) ? '98e165e0348c67854470d2e568d4b39310da3a5f' : 'main',
+        sha: 'main',
         line: crossM[3] ? Number(crossM[3]) : 0,
         pushHistory: true,
       });

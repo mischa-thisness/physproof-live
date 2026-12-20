@@ -256,7 +256,7 @@ def validate_chronicle_source(doc: Any, label: str = "chronicle/milestones.json"
         }
         opt_m = {"links"}
         valid_link_kinds = {"article", "verify", "lab", "soc", "os"}
-        valid_link_repos = {"physproof", "system", "live", "forge", "metal", "quantuminfo"}
+        valid_link_repos = {"physproof", "system", "live", "forge", "metal"}
         for i, m in enumerate(milestones):
             ctx = f"{label}.milestones[{i}]"
             if not isinstance(m, dict) or (set(m.keys()) - opt_m) != req_m:
@@ -371,7 +371,7 @@ def validate_chronicle_source(doc: Any, label: str = "chronicle/milestones.json"
             valid_estats = {"active", "next", "gated", "planned", "council"}
             valid_erepos = {"PhysProof", "physproof-system", "physproof-live", "physproof-forge"}
             valid_lkinds = {"article", "verify", "lab", "soc", "os"}
-            valid_lrepos = {"physproof", "system", "live", "forge", "metal", "quantuminfo"}
+            valid_lrepos = {"physproof", "system", "live", "forge", "metal"}
             issue_re = re.compile(r"^[A-Za-z0-9_-]+#\d+$")
             for i, ex in enumerate(exps):
                 ctx = f"{label}.open_expeditions[{i}]"

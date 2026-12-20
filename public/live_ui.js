@@ -623,7 +623,7 @@ export const LIVE_PKG_SOURCE_MAP = {
 };
 
 const ALLOWLISTED_GH_URL_RE =
-  /^https:\/\/github\.com\/(?:mischa-thisness\/(?:PhysProof|physproof-system|physproof-live|physproof-forge|lean-quantum-info)|leanprover-community\/(?:mathlib4|batteries|aesop|quote4|ProofWidgets4|import-graph|LeanSearchClient|plausible)|leanprover\/(?:lean4|lean4-cli)|TauCetiProject\/TauCeti|ammkrn\/nanoda_lib)(?:\/[^\s<>()'"`]*|$)/i;
+  /^https:\/\/github\.com\/(?:mischa-thisness\/(?:PhysProof|physproof-system|physproof-live|physproof-forge)|leanprover-community\/(?:mathlib4|batteries|aesop|quote4|ProofWidgets4|import-graph|LeanSearchClient|plausible)|leanprover\/(?:lean4|lean4-cli)|TauCetiProject\/TauCeti|ammkrn\/nanoda_lib)(?:\/[^\s<>()'"`]*|$)/i;
 
 const INLINE_MOD_ROOTS =
   '(?:PhysProof|QuantumInfo|ClassicalInfo|PhysProofOS|PhysProofISA|PhysProofSoC|PhysProofSystem|LeanOS|TauCeti|OAI|EllipticPdes|Mathlib|Cache|Batteries|Aesop|Qq|ProofWidgets|ImportGraph|ImportGraphLake|LeanSearchClient|Plausible|Cli|Init|Std|Lean|Lake|Archive|Counterexamples)';
@@ -2589,7 +2589,7 @@ export function parseDispatchEvent(text, fallbackMod = '') {
   let docPath = '';
   if (doc) {
     const cIdx = doc.indexOf(':');
-    if (cIdx > 0 && /^(?:physproof|system|live|forge|metal|quantuminfo)$/i.test(doc.slice(0, cIdx))) {
+    if (cIdx > 0 && /^(?:physproof|system|live|forge|metal)$/i.test(doc.slice(0, cIdx))) {
       docRepo = doc.slice(0, cIdx).toLowerCase();
       docPath = doc.slice(cIdx + 1).replace(/^\/+/, '');
     } else {

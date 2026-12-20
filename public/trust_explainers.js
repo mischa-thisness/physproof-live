@@ -1,4 +1,4 @@
-// PhysProof Live — Dual-Layer Rollover Helper for All 5 Repository TRUST.md Contracts
+// PhysProof Live — Dual-Layer Rollover Helper for All 4 Repository TRUST.md Contracts
 // Strictly lazy-loaded via /md_viewer.js (+0 B cold boot, +0 B on TRUST.md bodies, zero innerHTML, zero inline styles, 0 Hz static).
 // Dual-layer format: `${plainAndDetail}\x1e${whyItMatters}` rendered natively by /tooltips.js (#ppl-tooltip).
 
@@ -166,7 +166,7 @@ const TH_TIPS = new Map([
 
 // 4. Ratchet, Pin, Linter, Escape-Hatch, and Term Explainers (normalized lowercase key -> tip)
 const KEY_TIPS = new Map([
-  // Tier-A Ratchets & Tier-B Pins (5 repos)
+  // Tier-A Ratchets & Tier-B Pins (4 repos)
   ['forbidden_escape_hatches', tip(
     'Zero Forbidden Escape Hatches',
     'TIER-A RATCHET',
@@ -182,24 +182,24 @@ const KEY_TIPS = new Map([
     '85 self-contained proofs packaged so your own browser can re-verify them from scratch without trusting our servers.'
   )],
   ['wasm_cores', tip(
-    '10 Bare-Metal Rust Wasm Cores',
+    '13 Bare-Metal Rust Wasm Cores',
     'TIER-A RATCHET',
     'live',
-    'All heavy compute runs in 9 zero-glue #![no_std] Rust Wasm crates (physproof, edge, ui, log, graph, riscv, soc, control, tips) plus unmodified upstream nanoda_lib (kernel.wasm), keeping JS a thin DOM/network shim.',
-    'Ten tiny, fast Rust WebAssembly engines power the proof checker, RISC-V emulator, silicon simulator, and graph physics right inside your browser.'
+    'All heavy compute runs in zero-glue #![no_std] Rust Wasm crates (physproof, edge, ui, log, graph, riscv, soc, control, tips, stage0_lrat, metal-smt, metal-trace) plus unmodified upstream nanoda_lib (kernel.wasm), keeping JS a thin DOM/network shim.',
+    'Thirteen fast Rust WebAssembly engines power the proof checker, RISC-V emulator, silicon & bare-metal SMT/Trace2FSM verifiers, and graph physics right inside your browser.'
   )],
   ['allowlisted_source_repos', tip(
-    '17 Allowlisted Source Repositories',
+    '16 Allowlisted Source Repositories',
     'TIER-A RATCHET',
     'live',
-    'The edge source proxy (/?src=) only fetches from 17 explicitly pinned public GitHub repositories (5 PhysProof repos + 12 Lean 4 / Mathlib / nanoda upstream repos). Arbitrary URLs or unlisted repos are rejected with HTTP 400.',
-    'The built-in code viewer can only read from 17 approved open-source math/hardware repos—never arbitrary websites.'
+    'The edge source proxy (/?src=) only fetches from 16 explicitly pinned public GitHub repositories (4 active PhysProof repos + 12 Lean 4 / Mathlib / nanoda upstream repos). Arbitrary URLs or unlisted repos are rejected with HTTP 400.',
+    'The built-in code viewer can only read from 16 approved open-source math/hardware repos—never arbitrary websites.'
   )],
   ['mcp_tools', tip(
     '16 Read-Only MCP & WebMCP Tools',
     'TIER-A RATCHET',
     'live',
-    'Both Remote MCP (mcp.physproof.thisness.us) and Browser WebMCP (navigator.modelContext) expose the exact same 16 read-only inspection tools—including glossary, 5-repo docs, live feeds, labs, and source reading—verified by automated parity tests.',
+    'Both Remote MCP (mcp.physproof.thisness.us) and Browser WebMCP (navigator.modelContext) expose the exact same 16 read-only inspection tools—including glossary, 4-repo docs, live feeds, labs, and source reading—verified by automated parity tests.',
     'AI assistants get 16 read-only research tools to query proofs, docs, and source code directly, with zero ability to modify anything.'
   )],
   ['mcp_resources', tip(
@@ -377,34 +377,6 @@ const KEY_TIPS = new Map([
     'Gate G0-SPDX verifies that PhysProof Forge\'s core guard runtime uses Python >= 3.10 standard library only (0 third-party or GPL/LGPL dependencies).',
     'The core safety scripts need zero external Python packages, eliminating third-party supply-chain and license risk.'
   )],
-  ['archival_status', tip(
-    'ARCHIVAL_BASELINE — Frozen Historical Repo',
-    'TIER-A RATCHET',
-    'sorry',
-    'Marks lean-quantum-info as permanently read-only and superseded by the clean-room PhysProof/QuantumInfo/ spine (v4.37.0, CC0-1.0, 0 sorry).',
-    'This repository is a museum snapshot kept for historical citation links—not active code.'
-  )],
-  ['archival_commit_sha', tip(
-    'Immutable Archival Snapshot SHA',
-    'TIER-A RATCHET',
-    'sorry',
-    'Locks source-proxy resolution of ClassicalInfo.* and repo=quantuminfo to exact commit 98e165e0348c67854470d2e568d4b39310da3a5f so archival links never drift.',
-    'Pinned to one exact historical commit forever so old links always show the exact code they cited.'
-  )],
-  ['physproof_closure_custom_axioms', tip(
-    'Zero Custom Axioms in SSA Closure',
-    'TIER-A RATCHET',
-    'pure',
-    'Verifies that the Strong Subadditivity (SSA) closure originally drawn from the archival repo depended only on standard Lean axioms {propext, Classical.choice, Quot.sound}.',
-    'Even the historical quantum-entropy results used no custom shortcuts.'
-  )],
-  ['active_physproof_imports', tip(
-    'Zero Active Imports from Archival Fork',
-    'TIER-A RATCHET',
-    'pure',
-    'Confirms PhysProof/lakefile.toml has completely severed vendor/lean-quantum-info/—active builds rely exclusively on the clean-room v4.37.0 PhysProof/QuantumInfo/ modules.',
-    'Active PhysProof builds do not pull a single line of code from this archived fork.'
-  )],
   ['pinned_sha', tip(
     'Pinned Commit SHA',
     'TIER-B PIN',
@@ -416,7 +388,7 @@ const KEY_TIPS = new Map([
     'Pinned Lean 4 Compiler Toolchain',
     'TIER-B PIN',
     'live',
-    'Exact leanprover/lean4 release version from lean-toolchain (v4.37.0 across all active repos; v4.32.2 frozen in archival lean-quantum-info).',
+    'Exact leanprover/lean4 release version from lean-toolchain (v4.37.0 across all active PhysProof repositories).',
     'Exact version of the Lean proof checker required to reproduce every proof identically.'
   )],
   ['mathlib_rev', tip(
@@ -525,11 +497,11 @@ const KEY_TIPS = new Map([
     'A completely separate second referee written in Rust that runs on your own CPU inside the browser.'
   )],
   ['docs_indexed', tip(
-    'Unified 5-Repo Docs Catalog (72+ Docs)',
+    'Unified 4-Repo Docs Catalog (75+ Docs)',
     'TIER-B PIN',
     'live',
-    'Indexes 100% of docs/**/*.md across all 5 PhysProof repos plus all 5 TRUST.md contracts and NOTICE.md inside public/docs_data.js.',
-    'Every charter, research audit, spec, and trust contract across all five repos is searchable and readable right in this viewer.'
+    'Indexes 100% of docs/**/*.md across all 4 active PhysProof repos plus all 4 TRUST.md contracts and NOTICE.md inside public/docs_data.js.',
+    'Every charter, research audit, spec, and trust contract across all four repos is searchable and readable right in this viewer.'
   )],
   ['glossary_terms', tip(
     '119 Single-Source Glossary Entries',
@@ -732,13 +704,13 @@ const KEY_TIPS = new Map([
     'Bans metaprograms from tampering directly with Lean\'s internal database of proved facts.'
   )],
 
-  // Core Concepts & Technical Terms across all 5 TRUST.md files
+  // Core Concepts & Technical Terms across all 4 TRUST.md files
   ['trust-schema-v1', tip(
     'TRUST-SCHEMA-v1 — Two-Tier Contract Format',
     'TRUST TERM',
     'live',
-    'Unanimous 5-repo contract format (CNL-20261215-64E6): Tier A holds immutable human-ratified monotonic safety ratchets, Tier B holds machine-stamped inventory pins, and Gate 15 + this browser HUD cross-verify both automatically.',
-    'A standardized "nutrition label" for mathematical trust across all five repositories so nothing can silently go stale.'
+    'Unanimous 4-repo contract format (CNL-20261215-64E6): Tier A holds immutable human-ratified monotonic safety ratchets, Tier B holds machine-stamped inventory pins, and Gate 15 + this browser HUD cross-verify both automatically.',
+    'A standardized "nutrition label" for mathematical trust across all four repositories so nothing can silently go stale.'
   )],
   ['cic_0', tip(
     'Pure CIC₀ ({}) — Zero-Axiom Kernel Core',
@@ -951,7 +923,7 @@ const ROW_RULES = [
     'Stratum 2 — Hardened Proxy, Ed25519 & Forever Logs',
     'TCB STRATUM',
     'live',
-    'Enforces the 17-repo source allowlist + SENSITIVE_SRC_DENY_RE + JSON/nosniff headers, WebCrypto Ed25519 PPLE v1 shard verification, and strictly append-only DO SQLite + CRC32 R2 logs.',
+    'Enforces the 16-repo source allowlist + SENSITIVE_SRC_DENY_RE + JSON/nosniff headers, WebCrypto Ed25519 PPLE v1 shard verification, and strictly append-only DO SQLite + CRC32 R2 logs.',
     'Protects the web edge against SSRF/XSS attacks, signs experiment ledgers cryptographically, and never deletes or truncates history.'
   )],
   ['stratum 3 — explicit frontier', tip(

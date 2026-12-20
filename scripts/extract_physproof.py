@@ -1240,12 +1240,11 @@ def compute_trust_contracts(
     system_dir: Path | None,
     live_dir: Path,
     forge_dir: Path | None,
-    qi_dir: Path | None,
     trust_surface: dict[str, Any],
     proofs_doc: dict[str, Any],
     stamp_trust: bool = False,
 ) -> dict[str, Any]:
-    """Read, optionally stamp Tier-B pins, and compile offline Gate-15 trust_contracts for all 5 repos."""
+    """Read, optionally stamp Tier-B pins, and compile offline Gate-15 trust_contracts for all 4 active repos."""
     proofs = proofs_doc.get("proofs") or []
     sys_prefixes = ("leanos_", "soc_", "system_", "cmos0_")
     sys_closures = sum(1 for p in proofs if str(p.get("key", "")).startswith(sys_prefixes))
@@ -1305,10 +1304,6 @@ def compute_trust_contracts(
         if (forge_dir / "docs").is_dir():
             forge_docs = len(list((forge_dir / "docs").rglob("*.md")))
 
-    qi_lean_total = 91
-    if qi_dir and qi_dir.is_dir():
-        qi_lean_total = len([f for f in qi_dir.rglob("*.lean") if ".lake" not in f.parts])
-
     # Preserve baseline contracts for sibling repos not checked out in standalone CI (`sync-corpus`).
     prev_repos: dict[str, Any] = {}
     prev_meta_p = live_dir / "public" / "data" / "meta.json"
@@ -1318,9 +1313,9 @@ def compute_trust_contracts(
         except Exception:
             prev_repos = {}
 
-    # Count docs/**/*.md across all 5 repos (preserving committed baseline for absent CI siblings)
+    # Count docs/**/*.md across all 4 active repos (preserving committed baseline for absent CI siblings)
     total_docs = 0
-    for d_root in (physproof_dir, system_dir, live_dir, forge_dir, qi_dir):
+    for d_root in (physproof_dir, system_dir, live_dir, forge_dir):
         if d_root and (d_root / "docs").is_dir():
             total_docs += len(list((d_root / "docs").rglob("*.md")))
     if not forge_dir:
@@ -1383,7 +1378,7 @@ def compute_trust_contracts(
     # Dynamic Gate 15 counts (CNL-20261220-BC75 PR-3: zero hardcoded literals)
     live_wasm_cores = len(list((live_dir / "public").glob("*.wasm"))) + (1 if (live_dir / "src" / "edge.wasm").is_file() else 0)
     src_reg_path = live_dir / "src" / "source_registry.ts"
-    live_source_repos = 17
+    live_source_repos = 16
     if src_reg_path.is_file():
         sr_txt = src_reg_path.read_text(encoding="utf-8", errors="replace")
         m_specs = re.search(r"export const SOURCE_REPO_SPECS.*?=\s*\[(.*?)\];", sr_txt, re.S)
@@ -1448,7 +1443,7 @@ def compute_trust_contracts(
                     ("verified_closures", str(verified_closures), f"`public/data/proofs.json` (`{pp_closures}` `PhysProof` + `{sys_closures}` `system`)"),
                     ("mcp_tools", "16", "`src/agent_interop.ts` & `public/webmcp.js`"),
                     ("mcp_resources", "11", "`src/agent_interop.ts`"),
-                    ("docs_indexed", str(total_docs), "`public/docs_data.js` (`100%` of 5-repo `docs/**/*.md` + `5` root `TRUST.md` + `NOTICE.md`)"),
+                    ("docs_indexed", str(total_docs), "`public/docs_data.js` (`100%` of 4-repo `docs/**/*.md` + `4` root `TRUST.md` + `NOTICE.md`)"),
                     ("glossary_terms", "119", "`public/glossary_data.js` (`7` domain categories, acyclic DAG)"),
                     ("app_js_cap_bytes", "132000", "`tests/universal_source_links_glossary.test.mjs`"),
                     ("app_css_cap_bytes", "160000", "`tests/universal_source_links_glossary.test.mjs`"),
@@ -1526,13 +1521,6 @@ def compute_trust_contracts(
             "copyleft_runtime_deps": 0,
             "docs_count": forge_docs,
         },
-        "quantuminfo": {
-            "archival_status": "ARCHIVAL_BASELINE",
-            "archival_commit_sha": "98e165e0348c67854470d2e568d4b39310da3a5f",
-            "physproof_closure_custom_axioms": 0,
-            "active_physproof_imports": 0,
-            "lean_files_total": qi_lean_total,
-        },
     }
 
     repos_out: dict[str, Any] = {}
@@ -1541,7 +1529,6 @@ def compute_trust_contracts(
         ("system", system_dir),
         ("live", live_dir),
         ("forge", forge_dir),
-        ("quantuminfo", qi_dir),
     ]:
         if rdir and (rdir / "TRUST.md").is_file():
             parsed = parse_trust_contract(rdir / "TRUST.md")
@@ -2004,7 +1991,7 @@ def main() -> None:
     parser.add_argument("--existing-history", help="Optional existing live history.json to preserve and append to")
     parser.add_argument("--print-funnels", action="store_true", help="Print Step 2 Dual Zero-Token Discovery Funnels (A + B)")
     parser.add_argument("--write-funnels", help="Optional path to write discovery funnels JSON")
-    parser.add_argument("--stamp-trust", action="store_true", help="Stamp Tier-B TRUST-PINS in all 5 repo TRUST.md contracts (never weakens Tier-A ratchets)")
+    parser.add_argument("--stamp-trust", action="store_true", help="Stamp Tier-B TRUST-PINS in all 4 active repo TRUST.md contracts (never weakens Tier-A ratchets)")
     parser.add_argument("--vendor-only", action="store_true", help="Only extract the lazy audited vendor.bin PPL3 sidecar (vendor/openai-math + vendor/openai-pi-exponent)")
     parser.add_argument("--grad-only", action="store_true", help="Only extract the lazy Zero-Mathlib Graduation Distance sidecar (grad-frontier.json)")
     args = parser.parse_args()
@@ -2521,7 +2508,6 @@ def main() -> None:
     trust_surface = compute_trust_surface(repo, sys_dir_resolved)
     repo_root_live = Path(__file__).resolve().parent.parent
     forge_cand = (repo_root_live.parent / "physproof-forge").resolve()
-    qi_cand = (repo_root_live.parent / "lean-quantum-info").resolve()
     proofs_json_p = out_dir / "proofs.json"
     if not proofs_json_p.is_file():
         proofs_json_p = repo_root_live / "public" / "data" / "proofs.json"
@@ -2531,7 +2517,6 @@ def main() -> None:
         system_dir=sys_dir_resolved,
         live_dir=repo_root_live,
         forge_dir=forge_cand if forge_cand.is_dir() else None,
-        qi_dir=qi_cand if qi_cand.is_dir() else None,
         trust_surface=trust_surface,
         proofs_doc=proofs_doc_t,
         stamp_trust=bool(args.stamp_trust),

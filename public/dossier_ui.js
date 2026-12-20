@@ -1669,7 +1669,6 @@ export function createDossierUi(ctx) {
       system: ['mischa-thisness/physproof-system', isSoc ? 'L2 SILICON' : isInt ? 'L2↔L4 INT' : isIsa ? 'L3 RV64GC ISA' : 'L4 LEAN OS', 'MIT', true],
       live: ['mischa-thisness/physproof-live', 'L7 OBSERVATORY', 'MIT', true],
       forge: ['mischa-thisness/physproof-forge', 'L6 FORGE', 'MIT', true],
-      quantuminfo: ['mischa-thisness/lean-quantum-info', 'L6 QUANTUM', 'MIT', true],
       mathlib4: ['leanprover-community/mathlib4', 'UPSTREAM MATHLIB', 'Apache-2.0', false],
       batteries: ['leanprover-community/batteries', 'UPSTREAM BATTERIES', 'Apache-2.0', false],
       aesop: ['leanprover-community/aesop', 'UPSTREAM AESOP', 'Apache-2.0', false],

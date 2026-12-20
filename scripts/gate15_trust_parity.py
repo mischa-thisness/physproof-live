@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gate 15 — Standalone Offline (< 100 ms) 5-Repo TRUST-SCHEMA-v1, Cross-File Parity,
+"""Gate 15 — Standalone Offline (< 100 ms) 4-Repo TRUST-SCHEMA-v1, Cross-File Parity,
 Docs Panel Coverage, Glossary DAG Acyclicity & Chip Target Verifier (+ --self-test).
 
 Zero network calls. Zero subprocesses. Runs inside `npm run verify` via `verify_dossiers.py`.
@@ -47,7 +47,7 @@ CONSTITUTIONAL_FLOORS: dict[str, dict[str, tuple[str, Any]]] = {
         "forbidden_escape_hatches": ("==", 0),
         "verified_closures": (">=", 85),
         "wasm_cores": ("==", 13),
-        "allowlisted_source_repos": ("==", 17),
+        "allowlisted_source_repos": ("==", 16),
         "mcp_tools": ("==", 16),
         "mcp_resources": ("==", 11),
     },
@@ -55,11 +55,6 @@ CONSTITUTIONAL_FLOORS: dict[str, dict[str, tuple[str, Any]]] = {
         "kernel_authority": ("==", 0),
         "guard_mutants_killed": (">=", 29),
         "planted_z233_transpose_mutant_rejected": ("==", True),
-    },
-    "quantuminfo": {
-        "archival_status": ("==", "ARCHIVAL_BASELINE"),
-        "archival_commit_sha": ("==", "98e165e0348c67854470d2e568d4b39310da3a5f"),
-        "physproof_closure_custom_axioms": ("==", 0),
     },
 }
 
@@ -123,7 +118,7 @@ def verify_trust_contracts_dict(trust_contracts: dict[str, Any], proofs_doc: dic
         errs.append(f"[Gate 15] meta.json trust_contracts.schema != TRUST-SCHEMA-v1 ({trust_contracts.get('schema')!r})")
         return errs
     repos = trust_contracts.get("repos") or {}
-    expected_repos = ("physproof", "system", "live", "forge", "quantuminfo")
+    expected_repos = ("physproof", "system", "live", "forge")
     for rk in expected_repos:
         if rk not in repos:
             errs.append(f"[Gate 15] Missing trust_contracts.repos.{rk}")
@@ -403,8 +398,6 @@ def _resolve_target_repo_path(target: str, explicit_repo: str = "") -> tuple[str
         return ("physproof", f"vendor/elliptic-pde/{slash}")
     if p.startswith("QuantumInfo."):
         return ("physproof", f"PhysProof/{slash}")
-    if p.startswith("ClassicalInfo."):
-        return ("quantuminfo", slash)
     return (explicit_repo or "physproof", slash)
 
 
@@ -418,7 +411,7 @@ def verify_target_existence(
 ) -> list[str]:
     """Verify every glossary sources[] and docs[] target exists locally, in corpus, or in external lockfile."""
     errs: list[str] = []
-    first_party = {"physproof", "system", "live", "forge", "quantuminfo"}
+    first_party = {"physproof", "system", "live", "forge"}
     for e in entries:
         eid = e.get("id", "?")
         for field_name, items, key_field in (
@@ -573,7 +566,6 @@ def run_gate15(
         "system": system_dir if (system_dir and system_dir.is_dir()) else None,
         "live": repo_root,
         "forge": forge_dir if (forge_dir and forge_dir.is_dir()) else ((repo_root.parent / "physproof-forge") if (repo_root.parent / "physproof-forge").is_dir() else None),
-        "quantuminfo": qi_dir if (qi_dir and qi_dir.is_dir()) else ((repo_root.parent / "lean-quantum-info") if (repo_root.parent / "lean-quantum-info").is_dir() else None),
     }
 
     # 3. Glossary DAG acyclicity + disjoint sources/docs + 100% chip target existence

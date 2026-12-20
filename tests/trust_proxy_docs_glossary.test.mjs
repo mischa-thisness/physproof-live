@@ -29,11 +29,14 @@ test('Wave 2: ?src= SENSITIVE_SRC_DENY_RE, first-party .ts/.mjs scoping, 40-hex 
   const liveSpec = resolveSourceRepo('live');
   const ppSpec = resolveSourceRepo('physproof');
   const mathlibSpec = resolveSourceRepo('mathlib4');
-  const qiSpec = resolveSourceRepo('quantuminfo');
-  assert.ok(liveSpec && ppSpec && mathlibSpec && qiSpec);
+  assert.ok(liveSpec && ppSpec && mathlibSpec);
 
-  // Archival lean-quantum-info pinned to immutable commit SHA
-  assert.equal(qiSpec.pinnedRef, '98e165e0348c67854470d2e568d4b39310da3a5f');
+  // Retired lean-quantum-info is fully decoupled from the allowlist (fail-closed)
+  assert.equal(resolveSourceRepo('quantuminfo'), null);
+  assert.equal(resolveSourceRepo('lean-quantum-info'), null);
+  const retiredQi = await fetchAllowlistedSource({ rawPath: 'TRUST.md', repoParam: 'quantuminfo', userAgent: 'test' });
+  assert.equal(retiredQi.ok, false);
+  assert.equal(retiredQi.status, 400);
 
   // 1. SENSITIVE_SRC_DENY_RE unconditionally rejects dot-paths, build/Worker configs & secret/key filenames across ALL repos
   const deniedPaths = [
@@ -135,10 +138,10 @@ test('Wave 2: ?src= SENSITIVE_SRC_DENY_RE, first-party .ts/.mjs scoping, 40-hex 
   assert.ok(workerSrc.includes('isValidSourcePath(rawPath, repoSpec)'), 'worker.ts must validate source path against repoSpec');
 });
 
-test('Wave 2: Unified 5-repo docs_data.js covers 100% docs/**/*.md, all 5 TRUST.md contracts & contextual DOC_LOOKUP', () => {
-  assert.deepEqual(Object.keys(REPO_SLUG).sort(), ['forge', 'live', 'physproof', 'quantuminfo', 'system']);
-  assert.equal(TRUST_CONTRACTS.length, 5, 'All 5 repos must expose TRUST.md contracts');
-  assert.ok(ALL_DOCS.length >= 75, `Expected >=75 unique docs across 5 repos, got ${ALL_DOCS.length}`);
+test('Wave 2: Unified 4-repo docs_data.js covers 100% docs/**/*.md, all 4 TRUST.md contracts & contextual DOC_LOOKUP', () => {
+  assert.deepEqual(Object.keys(REPO_SLUG).sort(), ['forge', 'live', 'physproof', 'system']);
+  assert.equal(TRUST_CONTRACTS.length, 4, 'All 4 active repos must expose TRUST.md contracts');
+  assert.ok(ALL_DOCS.length >= 75, `Expected >=75 unique docs across 4 repos, got ${ALL_DOCS.length}`);
 
   // All 11 panels defined
   for (const p of ['index', 'graph', 'journal', 'os', 'soc', 'control', 'lab', 'engine', 'verify', 'live', 'telemetry']) {
@@ -150,7 +153,6 @@ test('Wave 2: Unified 5-repo docs_data.js covers 100% docs/**/*.md, all 5 TRUST.
   assert.equal(lookupDocByToken('TRUST.md', 'system')?.repo, 'system');
   assert.equal(lookupDocByToken('TRUST.md', 'live')?.repo, 'live');
   assert.equal(lookupDocByToken('TRUST.md', 'forge')?.repo, 'forge');
-  assert.equal(lookupDocByToken('TRUST.md', 'quantuminfo')?.repo, 'quantuminfo');
   assert.equal(lookupDocByToken('system:TRUST.md')?.repo, 'system');
   assert.equal(lookupDocByToken('CNL-20261215-64E6')?.repo, 'live');
   assert.equal(lookupDocByToken('DR-20261213-D264')?.repo, 'system');
@@ -163,7 +165,6 @@ test('Wave 2: Unified 5-repo docs_data.js covers 100% docs/**/*.md, all 5 TRUST.
     ['system', path.resolve(ROOT, '..', 'physproof-system')],
     ['live', ROOT],
     ['forge', path.resolve(ROOT, '..', 'physproof-forge')],
-    ['quantuminfo', path.resolve(ROOT, '..', 'lean-quantum-info')],
   ];
   for (const [rid, dir] of repoDirs) {
     if (!fs.existsSync(dir)) continue;
@@ -186,7 +187,7 @@ test('Wave 2: Unified 5-repo docs_data.js covers 100% docs/**/*.md, all 5 TRUST.
 
   assert.ok(searchDocsCatalog({ repo: 'forge' }).length >= 12, 'Expected >=12 forge docs (11 docs/ + TRUST.md)');
   assert.ok(searchDocsCatalog({ q: 'CNL-20261215-64E6' }).length >= 1);
-  assert.equal(ALLOWLISTED_REPO_IDS.length, 17);
+  assert.equal(ALLOWLISTED_REPO_IDS.length, 16);
 });
 
 test('Wave 3A: Single-source glossary_data.js, <=4KB Br-11 glossary_match.js, acyclic DAG, 3 trails & <0.15ms p95 search', async () => {
@@ -495,7 +496,6 @@ test('Wave 3C: Sanctuary md_viewer.js backtick IDs, TRUST.md HUD provenance stat
       ['physproof', path.join(ROOT, '..', 'PhysProof', 'TRUST.md')],
       ['system', path.join(ROOT, '..', 'physproof-system', 'TRUST.md')],
       ['forge', path.join(ROOT, '..', 'physproof-forge', 'TRUST.md')],
-      ['quantuminfo', path.join(ROOT, '..', 'lean-quantum-info', 'TRUST.md')],
     ];
     for (const [repoId, trustPath] of trustTargets) {
       if (!fs.existsSync(trustPath)) continue;
@@ -556,7 +556,7 @@ test('Wave 3C: Sanctuary md_viewer.js backtick IDs, TRUST.md HUD provenance stat
   }
 });
 
-test('Wave 4: 16/16 Remote MCP == WebMCP tool-name & 17-repo enum parity + physproof_glossary, physproof_docs_catalog & resources', async () => {
+test('Wave 4: 16/16 Remote MCP == WebMCP tool-name & 16-repo enum parity + physproof_glossary, physproof_docs_catalog & resources', async () => {
   const { MCP_TOOLS, MCP_RESOURCES, handleMcpRequest } = await import('../src/agent_interop.ts');
   const { READONLY_TOOLS: WEBMCP_TOOLS } = await import('../public/webmcp.js');
 
@@ -569,15 +569,15 @@ test('Wave 4: 16/16 Remote MCP == WebMCP tool-name & 17-repo enum parity + physp
   const webmcpNames = WEBMCP_TOOLS.map((t) => t.name).sort();
   assert.deepEqual(webmcpNames, remoteNames, 'WebMCP and Remote MCP tool names must match 16/16');
 
-  // Exact 17-repo enum parity on physproof_read_source
+  // Exact 16-repo enum parity on physproof_read_source
   const remoteReadSrc = MCP_TOOLS.find((t) => t.name === 'physproof_read_source');
   const webmcpReadSrc = WEBMCP_TOOLS.find((t) => t.name === 'physproof_read_source');
   assert.deepEqual(
     [...webmcpReadSrc.inputSchema.properties.repo.enum].sort(),
     [...remoteReadSrc.inputSchema.properties.repo.enum].sort(),
-    'WebMCP physproof_read_source repo enum must match all 17 allowlisted repos'
+    'WebMCP physproof_read_source repo enum must match all 16 allowlisted repos'
   );
-  assert.equal(webmcpReadSrc.inputSchema.properties.repo.enum.length, 17);
+  assert.equal(webmcpReadSrc.inputSchema.properties.repo.enum.length, 16);
 
   // Execute physproof_glossary & physproof_docs_catalog + physproof://glossary & physproof://trust via Remote MCP JSON-RPC
   const mockEnv = {
@@ -622,7 +622,7 @@ test('Wave 4: 16/16 Remote MCP == WebMCP tool-name & 17-repo enum parity + physp
   const dRes = await callRpc('tools/call', { name: 'physproof_docs_catalog', arguments: { repo: 'forge' } });
   const dPayload = JSON.parse(dRes.result.content[0].text);
   assert.ok(dPayload.matched_count >= 12);
-  assert.equal(dPayload.trust_contracts.length, 5);
+  assert.equal(dPayload.trust_contracts.length, 4);
 
   const rGloss = await callRpc('resources/read', { uri: 'physproof://glossary' });
   const rGlossJson = JSON.parse(rGloss.result.contents[0].text);
@@ -633,7 +633,7 @@ test('Wave 4: 16/16 Remote MCP == WebMCP tool-name & 17-repo enum parity + physp
   const rTrustJson = JSON.parse(rTrust.result.contents[0].text);
   assert.equal(rTrustJson.schema, 'TRUST-SCHEMA-v1');
   assert.equal(rTrustJson.exported_closures, 112);
-  assert.equal(rTrustJson.contracts.length, 5);
+  assert.equal(rTrustJson.contracts.length, 4);
 
   // Execute WebMCP local tools directly
   const wmGloss = await WEBMCP_TOOLS.find((t) => t.name === 'physproof_glossary').execute({ query: 'sv39 pmp' });

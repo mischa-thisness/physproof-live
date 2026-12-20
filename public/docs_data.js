@@ -1,13 +1,12 @@
-// PhysProof Live — Canonical Zero-DOM Pure-ESM 5-Repo Docs & TRUST.md Catalog
+// PhysProof Live — Canonical Zero-DOM Pure-ESM 4-Repo Docs & TRUST.md Catalog
 // Shared by docs_catalog.js, src/agent_interop.ts (Remote MCP #16), public/webmcp.js (WebMCP #16), and tests.
-// Indexes 100% (85/85) of docs/**/*.md across all 5 repos + all 5 root TRUST.md contracts + PhysProof/NOTICE.md.
+// Indexes 100% of docs/**/*.md across all 4 active repos + all 4 root TRUST.md contracts + PhysProof/NOTICE.md.
 
 export const REPO_SLUG = {
   physproof: 'PhysProof',
   system: 'physproof-system',
   live: 'physproof-live',
   forge: 'physproof-forge',
-  quantuminfo: 'lean-quantum-info',
 };
 
 export const ghDocUrl = (repo, relPath) =>
@@ -18,16 +17,15 @@ export const TRUST_CONTRACTS = [
   { kind: 'TRUST', tag: 'L1–L4 TRUST', title: 'physproof-system Zero-Mathlib ISA/OS/SoC & Cmos0 Trust Contract (TRUST-SCHEMA-v1)', repo: 'system', path: 'TRUST.md' },
   { kind: 'TRUST', tag: 'L5/L7 TRUST', title: 'physproof-live Observatory, nanoda_lib Wasm & ?src= Proxy Contract (TRUST-SCHEMA-v1)', repo: 'live', path: 'TRUST.md' },
   { kind: 'TRUST', tag: 'L6.5 TRUST', title: 'physproof-forge Off-Kernel Synthesis & Gate-0 Anti-Goodhart Contract (TRUST-SCHEMA-v1)', repo: 'forge', path: 'TRUST.md' },
-  { kind: 'TRUST', tag: 'ARCHIVAL', title: 'lean-quantum-info Frozen v4.32.2 Archival Baseline Boundary (TRUST-SCHEMA-v1)', repo: 'quantuminfo', path: 'TRUST.md' },
 ];
 
 export const PANEL_DOCS = {
   index: {
     title: 'PHYSPROOF RESEARCH & COUNCIL ARCHIVE',
-    subtitle: 'Executive Council decisions, primary-source Deep Research dossiers, blueprints & 5-repo TRUST.md contracts.',
+    subtitle: 'Executive Council decisions, primary-source Deep Research dossiers, blueprints & 4-repo TRUST.md contracts.',
     groups: [
       {
-        label: '5-REPO TRUST-SCHEMA-v1 CONTRACTS',
+        label: '4-REPO TRUST-SCHEMA-v1 CONTRACTS',
         items: [...TRUST_CONTRACTS],
       },
       {
@@ -138,7 +136,6 @@ export const PANEL_DOCS = {
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'QIP 2027 Paper #166 (Dupuis Rényi PA) Clean-Room CC0-1.0 Dual-Use Pilot Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-15_qip2027_166_dual_use_pilot_plan.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Clean-Room PhysProof.QuantumInfo Replacement Blueprint', repo: 'physproof', path: 'docs/blueprints/2026-12-12_cleanroom_physproof_quantuminfo_scope.md' },
           { kind: 'TRUST', tag: 'NOTICE.md', title: 'Third-Party Attributions & Apache-2.0 Boundary Notice', repo: 'physproof', path: 'NOTICE.md' },
-          { kind: 'TRUST', tag: 'ARCHIVAL', title: 'lean-quantum-info Frozen v4.32.2 Archival Baseline Boundary', repo: 'quantuminfo', path: 'TRUST.md' },
         ],
       },
     ],
@@ -355,11 +352,11 @@ export const PANEL_DOCS = {
     ],
   },
   verify: {
-    title: 'INDEPENDENT KERNEL VERIFICATION & 5-REPO TRUST CONTRACTS',
-    subtitle: 'All 5 TRUST-SCHEMA-v1 contracts, Tier-0 CIC_0 ruling, nanoda_lib Wasm verification & indigenous epistemic gates.',
+    title: 'INDEPENDENT KERNEL VERIFICATION & 4-REPO TRUST CONTRACTS',
+    subtitle: 'All 4 TRUST-SCHEMA-v1 contracts, Tier-0 CIC_0 ruling, nanoda_lib Wasm verification & indigenous epistemic gates.',
     groups: [
       {
-        label: '5-REPO TRUST-SCHEMA-v1 CONTRACTS',
+        label: '4-REPO TRUST-SCHEMA-v1 CONTRACTS',
         items: [...TRUST_CONTRACTS],
       },
       {
@@ -439,7 +436,7 @@ export const PANEL_DOCS = {
   },
 };
 
-// Deduplicated canonical flat catalog across all 5 repos (every unique repo:path pair + owning panels)
+// Deduplicated canonical flat catalog across all 4 active repos (every unique repo:path pair + owning panels)
 const _byRepoPath = new Map();
 for (const [panelKey, panel] of Object.entries(PANEL_DOCS)) {
   for (const grp of panel.groups || []) {
@@ -492,7 +489,6 @@ function normalizeCtxRepo(ctxRepo) {
   if (k === 'lean-os' || k === 'physproof-system' || k === 'soc' || k === 'os') return 'system';
   if (k === 'physproof-live') return 'live';
   if (k === 'physproof-forge') return 'forge';
-  if (k === 'lean-quantum-info') return 'quantuminfo';
   return 'physproof';
 }
 
@@ -508,7 +504,7 @@ export function lookupDocByToken(rawToken, ctxRepo = 'physproof') {
     const hit = DOC_LOOKUP.get(`${r}:${pLow}`);
     if (hit) return hit;
   }
-  const slashRepoM = /^(PhysProof|physproof-system|physproof-live|physproof-forge|lean-quantum-info)\/(.+)$/i.exec(s);
+  const slashRepoM = /^(PhysProof|physproof-system|physproof-live|physproof-forge)\/(.+)$/i.exec(s);
   if (slashRepoM) {
     const r = normalizeCtxRepo(slashRepoM[1]);
     const pLow = slashRepoM[2].trim().replace(/^\/+/, '').toLowerCase();

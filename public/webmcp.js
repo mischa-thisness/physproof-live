@@ -1,5 +1,5 @@
 // Strictly read-only W3C WebMCP tool registration (lazy-loaded post-paint ONLY when navigator.modelContext exists)
-// Zero cold-boot bytes for standard browsers; zero DOM or state mutation; 16/16 1:1 tool-name & 17-repo enum parity with Remote MCP (/mcp).
+// Zero cold-boot bytes for standard browsers; zero DOM or state mutation; 16/16 1:1 tool-name & 16-repo enum parity with Remote MCP (/mcp).
 
 import {
   GLOSSARY_CATEGORIES,
@@ -26,7 +26,7 @@ async function fetchJson(path) {
 
 const VALID_ROOMS = new Set(['main', 'lean-os', 'soc', 'lab', 'control', 'engine']);
 const ALLOWLISTED_REPOS = [
-  'physproof', 'system', 'live', 'forge', 'quantuminfo',
+  'physproof', 'system', 'live', 'forge',
   'mathlib4', 'batteries', 'aesop', 'quote4', 'proofwidgets4',
   'import-graph', 'leansearchclient', 'plausible', 'lean4-cli',
   'lean4', 'tauceti', 'nanoda',
@@ -346,13 +346,13 @@ export const READONLY_TOOLS = [
   {
     name: 'physproof_docs_catalog',
     description:
-      'Search and filter all 5-repo documentation across PhysProof, physproof-system, physproof-live, physproof-forge, and archival lean-quantum-info (all docs/**/*.md, all 5 TRUST.md contracts, CNL-*, DR-*, and panel mappings).',
+      'Search and filter all 4-repo documentation across PhysProof, physproof-system, physproof-live, and physproof-forge (all docs/**/*.md, all 4 TRUST.md contracts, CNL-*, DR-*, and panel mappings).',
     inputSchema: {
       type: 'object',
       properties: {
         query: { type: 'string' },
         token: { type: 'string' },
-        repo: { type: 'string', enum: ['physproof', 'system', 'live', 'forge', 'quantuminfo'] },
+        repo: { type: 'string', enum: ['physproof', 'system', 'live', 'forge'] },
         kind: { type: 'string', enum: ['cnl', 'dr', 'spec', 'audit', 'idx', 'trust'] },
         panel: { type: 'string', enum: ['index', 'graph', 'journal', 'os', 'soc', 'control', 'lab', 'engine', 'verify', 'live', 'telemetry'] },
         include_trust_contracts: { type: 'boolean', default: true },

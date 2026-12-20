@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Archival `lean-quantum-info` Decoupling (`v0.18.88`)
+- **4-Repo Trust Stack & `16`-Repo Source Proxy Allowlist (`src/{source_registry,agent_interop,worker}.ts`, `public/{lean_viewer,docs_data,docs_catalog,webmcp,app,dossier_ui,live_ui,trust_explainers}.js`, `public/{index.html,agent-prompt.txt,llms.txt,data/meta.json}`, `crates/physproof-tips/src/catalog.rs`, `scripts/{extract_physproof,gate15_trust_parity,chronicle_build}.py`, `chronicle/schema.v1.json`, `TRUST.md`, `tests/*.test.mjs`):**
+  - Completely decoupled the retired `mischa-thisness/lean-quantum-info` archival repository from `physproof-live` so deleting it leaves zero broken links, zero failing Gate 15 checks, and zero dead proxy targets (while preserving all clean-room `CC0-1.0` `PhysProof/QuantumInfo/` modules inside `PhysProof`).
+  - Reduced `SOURCE_REPO_SPECS` / `REPO_META` / WebMCP & Remote MCP `physproof_read_source` enum from `17` → **`16`** allowlisted repositories and `TRUST_CONTRACTS` / Gate 15 `trust_contracts` from `5` → **`4`** active repositories (`PhysProof`, `physproof-system`, `physproof-live`, `physproof-forge`).
+  - Removed the `Archival QuantumInfo` chip from `#stack-trust-card`, removed stale `ClassicalInfo.` fallback links to `lean-quantum-info`, replaced broken `<noscript>` `dossier-vendor-{quantum,classical}info.json` links with `/dossier-quantuminfo.json`, updated `VerifiedMetal.*` source links in `public/lean_viewer.js` to `physproof-system/metal/`, rebuilt `public/tips.wasm`, and added fail-closed negative-control tests asserting `resolveSourceRepo('quantuminfo') === null`. Bumped `ASSET_REV` to `0.18.88` (`/__edge_root_v122`).
+
 ### Unified Dual-Substrate Silicon Observatory (`v0.18.87` · `CNL-20261220-BC75` PR-2 + PR-3 + Zero-Trace Cleanup)
 - **Bare-Metal Commercial Silicon Workbench Integrated into `#soc` (`public/soc_metal_panel.js`, `public/metal_soc.css`, `public/soc_ui.js`, `public/index.html`, `crates/physproof-metal-{smt,trace}`):**
   - Integrated consolidated `physproof-system/metal/` directly inside the `#soc` SILICON tab (`+0 B` cold boot, strict CSP, zero inline styles): live `/metal-status.json` `E1`/`E0` strata cards, interactive in-browser `metal-smt.wasm` QF_BV CDCL + `stage0-lrat-check` prover (safe PCBM + 5/5 mutants), interactive `metal-trace.wasm` Trace2FSM `.vmt` -> `.hcd` verifier, and 4-way mechanical TCB crate source links into `physproof-system/metal/`.

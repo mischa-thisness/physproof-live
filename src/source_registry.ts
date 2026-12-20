@@ -65,17 +65,6 @@ export const SOURCE_REPO_SPECS: readonly SourceRepoSpec[] = [
     defaultEntry: 'README.md',
   },
   {
-    id: 'quantuminfo',
-    owner: 'mischa-thisness',
-    repo: 'lean-quantum-info',
-    fullName: 'mischa-thisness/lean-quantum-info',
-    pinnedRef: '98e165e0348c67854470d2e568d4b39310da3a5f',
-    fallbackRefs: ['main'],
-    license: 'MIT',
-    aliases: ['quantuminfo', 'lean-quantum-info', 'mischa-thisness/lean-quantum-info'],
-    defaultEntry: 'README.md',
-  },
-  {
     id: 'mathlib4',
     owner: 'leanprover-community',
     repo: 'mathlib4',
@@ -443,17 +432,6 @@ export async function fetchAllowlistedSource(args: {
     for (const r of refs) {
       attempts.push({ owner: spec.owner, repo: spec.repo, id: spec.id, license: spec.license, ref: r, path: p });
     }
-  }
-  // Cross-repo fallback: archival ClassicalInfo / QuantumInfo slice lives in frozen mischa-thisness/lean-quantum-info @ 98e165e
-  if (spec.id === 'physproof' && /^(?:QuantumInfo|ClassicalInfo)\//.test(rawPath)) {
-    attempts.push({
-      owner: 'mischa-thisness',
-      repo: 'lean-quantum-info',
-      id: 'quantuminfo',
-      license: 'MIT',
-      ref: '98e165e0348c67854470d2e568d4b39310da3a5f',
-      path: rawPath,
-    });
   }
 
   let matched: { res: Response; attempt: (typeof attempts)[number] } | null = null;

@@ -1,6 +1,6 @@
 // PhysProof Live — Strictly Lazy-Loaded Contextual Research & Council Docs Popover UI
 // Zero cold-boot cost (+0 B on GET /), strict CSP (zero inline styles, zero innerHTML).
-// Imports canonical 5-repo catalog from zero-DOM pure-ESM public/docs_data.js.
+// Imports canonical 4-repo catalog from zero-DOM pure-ESM public/docs_data.js.
 
 import {
   ALL_DOCS,

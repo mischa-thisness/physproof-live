@@ -151,7 +151,7 @@ test('metal-status.json schema, Worker route, and lazy size budgets hold', () =>
 
   const liveUiSrc = fs.readFileSync(path.join(ROOT, 'public/live_ui.js'), 'utf8');
   assert.ok(liveUiSrc.includes("dest.kind === 'engine'"));
-  assert.ok(liveUiSrc.includes('physproof|system|live|forge|metal|quantuminfo'));
+  assert.ok(liveUiSrc.includes('physproof|system|live|forge|metal'));
 
   const engineGz = zlib.gzipSync(fs.readFileSync(path.join(ROOT, 'public/engine_ui.js'))).length;
   assert.ok(engineGz < 48 * 1024, `engine_ui.js gzip ${engineGz} exceeded 48 KiB budget`);

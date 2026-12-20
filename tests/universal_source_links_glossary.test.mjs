@@ -5,7 +5,7 @@ import path from 'node:path';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
-test('Universal 17-repo Lean/Mathlib/leanprover-community/system module, facet & URL resolution', async () => {
+test('Universal 16-repo Lean/Mathlib/leanprover-community/system module, facet & URL resolution', async () => {
   const {
     REPO_META,
     stripLakeFacet,
@@ -14,7 +14,7 @@ test('Universal 17-repo Lean/Mathlib/leanprover-community/system module, facet &
     normalizeLeanModuleName,
   } = await import('../public/lean_viewer.js');
 
-  assert.ok(Object.keys(REPO_META).length >= 17, 'REPO_META must include all 17 allowlisted repos');
+  assert.equal(Object.keys(REPO_META).length, 16, 'REPO_META must include all 16 allowlisted repos');
 
   // Lake build facets stripped cleanly
   assert.deepEqual(stripLakeFacet('Cache.Main:c.o'), { base: 'Cache.Main', facet: 'c.o' });
@@ -87,8 +87,9 @@ test('Universal 17-repo Lean/Mathlib/leanprover-community/system module, facet &
   assert.equal(blobUrl?.sha, 'v4.37.0');
   assert.equal(blobUrl?.line, 42);
 
-  // Disallowed external GitHub repo must return null (strict allowlist)
+  // Disallowed external or retired GitHub repo must return null (strict allowlist)
   assert.equal(parseGitHubSourceUrl('https://github.com/evil-org/random-repo/blob/main/foo.lean'), null);
+  assert.equal(parseGitHubSourceUrl('https://github.com/mischa-thisness/lean-quantum-info/blob/main/TRUST.md'), null);
 
   assert.equal(normalizeLeanModuleName('Cache.Main:c.o'), 'Cache.Main');
   assert.equal(
