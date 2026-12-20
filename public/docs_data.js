@@ -1,6 +1,6 @@
 // PhysProof Live — Canonical Zero-DOM Pure-ESM 5-Repo Docs & TRUST.md Catalog
 // Shared by docs_catalog.js, src/agent_interop.ts (Remote MCP #16), public/webmcp.js (WebMCP #16), and tests.
-// Indexes 100% (83/83) of docs/**/*.md across all 5 repos + all 5 root TRUST.md contracts + PhysProof/NOTICE.md.
+// Indexes 100% (85/85) of docs/**/*.md across all 5 repos + all 5 root TRUST.md contracts + PhysProof/NOTICE.md.
 
 export const REPO_SLUG = {
   physproof: 'PhysProof',
@@ -33,6 +33,7 @@ export const PANEL_DOCS = {
       {
         label: 'EXECUTIVE COUNCIL DECISIONS',
         items: [
+          { kind: 'CNL', tag: 'CNL-20261220-BC75', title: 'Consolidate Verified Metal via Modified Option A+ Behind Hard PR-0 Gate', repo: 'system', path: 'docs/council/CNL-20261220-BC75_verified_metal_consolidation.md' },
           { kind: 'CNL', tag: 'CNL-20261215-64E6', title: 'Binding 5-Repo TRUST-SCHEMA-v1, Sanctuary Docs & Single-Source Glossary Charter', repo: 'live', path: 'docs/council/CNL-20261215-64E6_physproof_trust_docs_glossary_charter.md' },
           { kind: 'CNL', tag: 'CNL-20261214-1A9F', title: 'Pivot Strogatz RH Synthesis to Post-G1 Quantum Leaves & A-0 Confinement', repo: 'physproof', path: 'docs/council/CNL-20261214-1A9F_rh_quantum_chaos_pivot.md' },
           { kind: 'CNL', tag: 'CNL-20261214-15F6', title: 'Colab-GPU Empirical Grounding, 4 Bridges & #lab v2 Charter', repo: 'physproof', path: 'docs/council/CNL-20261214-15F6_empirical_grounding_colab_gpu_and_lab_v2.md' },
@@ -52,6 +53,7 @@ export const PANEL_DOCS = {
       {
         label: 'DEEP RESEARCH DOSSIERS',
         items: [
+          { kind: 'DR', tag: 'DR-20261220-1C48', title: 'Verified Metal & PhysProof: Architecture, Mission, Systems SOTA & Engine Synthesis', repo: 'system', path: 'docs/research/DR-20261220-1C48_verified_metal_physproof_synthesis.md' },
           { kind: 'DR', tag: 'DR-20261217-28F2', title: 'Tri-Ultra (3× Ultra-20x + RTX 5090 + Apple Silicon) Surplus Compute, PT Protopia Coordination, PhysProof Stack & Verified Metal Synthesis', repo: 'forge', path: 'docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md' },
           { kind: 'AUDIT', tag: 'QEMU · FLIGHT+BBC', title: 'Bare-Metal 3-ISA QEMU Flight (4D CartPole & 6D Quadrotor V->0) & 5-Device Headless QEMU QTest BBC Receipt (1.31M Cmds, 7,389 DMA)', repo: 'metal', path: 'docs/BARE_METAL_FLIGHT_AND_QTEST_BBC_RECEIPT.md' },
           { kind: 'AUDIT', tag: 'CEGIS · LYAPUNOV', title: 'Overnight --execute Sidecar, 3-ISA CEGIS Crypto (ChaCha20/Poly1305/P61) & U2 Acrobot/3-Qubit Toffoli Lyapunov Receipt (84/84 Mutants)', repo: 'forge', path: 'docs/research/overnight_cegis_lyapunov_receipt.md' },
@@ -148,6 +150,8 @@ export const PANEL_DOCS = {
       {
         label: 'COUNCIL & RESEARCH',
         items: [
+          { kind: 'CNL', tag: 'CNL-20261220-BC75', title: 'Consolidate Verified Metal via Modified Option A+ Behind Hard PR-0 Gate (7/7 Unanimous)', repo: 'system', path: 'docs/council/CNL-20261220-BC75_verified_metal_consolidation.md' },
+          { kind: 'DR', tag: 'DR-20261220-1C48', title: 'Verified Metal & PhysProof: Architecture, Mission, Systems SOTA & Engine Synthesis', repo: 'system', path: 'docs/research/DR-20261220-1C48_verified_metal_physproof_synthesis.md' },
           { kind: 'DR', tag: 'DR-20261217-28F2', title: 'Tri-Ultra Surplus Compute, PT Protopia Coordination, PhysProof Stack & Verified Metal Synthesis', repo: 'forge', path: 'docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Tri-Ultra Discovery, Fleet Arbiter & Verified Metal Stage-0 VCG+LRAT0 Master Plan', repo: 'forge', path: 'docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md' },
           { kind: 'DR', tag: 'GUT-PCI · W1–W6', title: 'The GUT-PCI Unification Monograph: 1,819/1,819 Dossiers v3, 100% Blind Audit, 92 E3 Bridges & TauCeti Staging', repo: 'physproof', path: 'docs/research/2026-12-18_gut_pci_unification_monograph.md' },
@@ -186,6 +190,8 @@ export const PANEL_DOCS = {
       {
         label: 'COUNCIL & DEEP RESEARCH',
         items: [
+          { kind: 'CNL', tag: 'CNL-20261220-BC75', title: 'Consolidate Verified Metal via Modified Option A+ Behind Hard PR-0 Gate', repo: 'system', path: 'docs/council/CNL-20261220-BC75_verified_metal_consolidation.md' },
+          { kind: 'DR', tag: 'DR-20261220-1C48', title: 'Verified Metal & PhysProof: Architecture, Mission, Systems SOTA & Engine Synthesis', repo: 'system', path: 'docs/research/DR-20261220-1C48_verified_metal_physproof_synthesis.md' },
           { kind: 'DR', tag: 'DR-20261217-28F2', title: 'Verified Metal Stage-0 VCG+LRAT0, Zero-OS .pcbm Runtime & Tri-Ultra Compute Synthesis', repo: 'forge', path: 'docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Verified Metal Bare-Metal Stage-0 VCG+LRAT0 & RV64GC Master Implementation Plan', repo: 'forge', path: 'docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md' },
           { kind: 'DR', tag: 'DR-20261215-97B8', title: 'arXiv:2612.15100 Headroom, ConstTime Orthogonality & Vault Anti-DoS Audit', repo: 'physproof', path: 'docs/research/DR-20261215-97B8_arxiv_2612_15100_dynamic_dictionaries_physproof.md' },
@@ -216,6 +222,8 @@ export const PANEL_DOCS = {
       {
         label: 'SILICON BLUEPRINT & COUNCIL',
         items: [
+          { kind: 'CNL', tag: 'CNL-20261220-BC75', title: 'Consolidate Verified Metal via Modified Option A+ (4-Way TCB/Experimental Split & PR-0 Gate)', repo: 'system', path: 'docs/council/CNL-20261220-BC75_verified_metal_consolidation.md' },
+          { kind: 'DR', tag: 'DR-20261220-1C48', title: 'Verified Metal & PhysProof: Dual-Substrate Silicon/Metal Synthesis & Engine Audit', repo: 'system', path: 'docs/research/DR-20261220-1C48_verified_metal_physproof_synthesis.md' },
           { kind: 'DR', tag: 'DR-20261217-28F2', title: 'Pure-CIC_0 Lrat0 Silicon Verifier, Trace2FSM .hcd Contracts & Verified Metal Synthesis', repo: 'forge', path: 'docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Tri-Ultra Discovery & Verified Metal Stage-0 VCG+LRAT0 Master Implementation Plan', repo: 'forge', path: 'docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md' },
           { kind: 'CNL', tag: 'CNL-20261214-7FEF', title: 'Option-C Hybrid CMOS Static Discipline (Cmos0 / SOC-014)', repo: 'physproof', path: 'docs/council/CNL-20261214-7FEF_tier0_zero_axiom_stack.md' },
@@ -318,6 +326,8 @@ export const PANEL_DOCS = {
       {
         label: 'TRI-ULTRA FLEET, WAVE 2 & WAVE 3 CHARTER, RECEIPTS & VERDICT CARDS',
         items: [
+          { kind: 'CNL', tag: 'CNL-20261220-BC75', title: 'Consolidate Verified Metal via Modified Option A+ Behind Hard PR-0 Gate', repo: 'system', path: 'docs/council/CNL-20261220-BC75_verified_metal_consolidation.md' },
+          { kind: 'DR', tag: 'DR-20261220-1C48', title: 'Verified Metal & PhysProof: Architecture, Mission, Systems SOTA & Engine Synthesis', repo: 'system', path: 'docs/research/DR-20261220-1C48_verified_metal_physproof_synthesis.md' },
           { kind: 'AUDIT', tag: 'LANE 1 · U2', title: 'Lane 1 Receipt: Nonlinear 4D CartPole Q4.11 Polytope CROWN (2,199 Aff4 Leaves) & Verified Metal 242-Insn .pcbm', repo: 'forge', path: 'docs/research/lane1_cartpole4d_receipt.md' },
           { kind: 'AUDIT', tag: 'LANE 2 · U1', title: 'Lane 2 Receipt: Strict-FP64 BlackJAX NUTS, IPM-BOED (Belle II Q_5 #1) & Pure-Init E4 Certs', repo: 'forge', path: 'docs/research/lane2_w2p2_fp64_receipt.md' },
           { kind: 'DR', tag: 'DR-20261217-28F2', title: 'Tri-Ultra (3× Ultra-20x + RTX 5090 + Apple Silicon) Surplus Compute, PT Protopia Coordination & Verified Metal Synthesis', repo: 'forge', path: 'docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md' },
@@ -355,6 +365,8 @@ export const PANEL_DOCS = {
       {
         label: 'DUAL-KERNEL & EPISTEMIC GOVERNANCE',
         items: [
+          { kind: 'CNL', tag: 'CNL-20261220-BC75', title: 'Consolidate Verified Metal via Modified Option A+ Behind Hard PR-0 Gate', repo: 'system', path: 'docs/council/CNL-20261220-BC75_verified_metal_consolidation.md' },
+          { kind: 'DR', tag: 'DR-20261220-1C48', title: 'Verified Metal & PhysProof: Architecture, Mission, Systems SOTA & Engine Synthesis', repo: 'system', path: 'docs/research/DR-20261220-1C48_verified_metal_physproof_synthesis.md' },
           { kind: 'DR', tag: 'DR-20261217-28F2', title: 'Pure-CIC_0 Lrat0 Verifier, Stage-0 VCG Clause-Binding & Zero-Trust Fleet Governance', repo: 'forge', path: 'docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Tri-Ultra Discovery & Verified Metal Stage-0 VCG+LRAT0 Master Plan', repo: 'forge', path: 'docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md' },
           { kind: 'DR', tag: 'PP-0210..0211', title: 'Cell-Probe CIC_0 (39.8 KiB / 29ms) Wasm Synthesis & 4 Pre-Merge Blind-Audit Catches', repo: 'physproof', path: 'docs/research/2026-12-15_dr_97b8_cell_probe_thermo_synthesis.md' },

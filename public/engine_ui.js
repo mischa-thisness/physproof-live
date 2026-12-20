@@ -132,20 +132,20 @@ export const STAGE0_VCG_OBLIGATIONS = Object.freeze([
 
 export const AARCH64_STAGE0_VCG_OBLIGATIONS = Object.freeze([
   { id: 'v1', clause: '[+1]', label: 'CFI & non-privileged A64 decode (0 MSR/MRS/ERET/HVC/SMC/BR)' },
-  { id: 'v2', clause: '[+2]', label: 'Stage-2 VTTBR_EL2 Arena loads/stores strictly within [arena_base, arena_end)' },
-  { id: 'v3', clause: '[+3]', label: 'MMIO loads/stores strictly within authorized PL011 UART aperture' },
-  { id: 'v4', clause: '[+4]', label: 'All effective addresses disjoint from Stage-0 EL2 Monitor RAM' },
+  { id: 'v2', clause: '[+2]', label: 'Arena bounds model (E0 prototype — no hardware Stage-2 page tables yet)' },
+  { id: 'v3', clause: '[+3]', label: 'MMIO loads/stores within authorized PL011 UART aperture (E0 model)' },
+  { id: 'v4', clause: '[+4]', label: 'Effective address disjointness from EL2 monitor RAM (E0 MMU-off stub)' },
   { id: 'v5', clause: '[+5]', label: 'Counted backward loops & proved WCET <= header.wcet_cycles (CSDB/DSB SY)' },
   { id: 'v6', clause: '[+6]', label: 'Every EL0 SVC #0 carries authorized exit ID (x8 == 93)' },
 ]);
 
 export const X86_64_STAGE0_VCG_OBLIGATIONS = Object.freeze([
   { id: 'v1', clause: '[+1]', label: 'CFI, zero privileged/RDTSC/WRMSR & zero secret Jcc (CMOVcc only)' },
-  { id: 'v2', clause: '[+2]', label: '4KB EPT W^X Arena bounds + mandatory LFENCE speculation barriers' },
-  { id: 'v3', clause: '[+3]', label: 'Authorized MMIO & VT-d SLPT DMA aperture bounds + MFENCE before doorbell' },
-  { id: 'v4', clause: '[+4]', label: 'All effective & DMA addresses disjoint from Stage-0 VMX Monitor RAM' },
+  { id: 'v2', clause: '[+2]', label: 'Software X86_64Core arena bounds + LFENCE barriers (E0 — no hardware VMX/EPT)' },
+  { id: 'v3', clause: '[+3]', label: 'Software MMIO aperture model + MFENCE (E0 — no hardware VT-d IOMMU)' },
+  { id: 'v4', clause: '[+4]', label: 'Software .bss GUEST_RAM disjointness model (E0 Ring-0 interpreter)' },
   { id: 'v5', clause: '[+5]', label: 'Counted backward loops & proved WCET <= header.wcet_cycles' },
-  { id: 'v6', clause: '[+6]', label: 'Authorized VMX guest exit (VMCALL / HLT with RAX == 93)' },
+  { id: 'v6', clause: '[+6]', label: 'Software interpreter exit ID check (E0 — HLT with RAX == 93)' },
 ]);
 
 export const STAGE0_VCG_CNF = Object.freeze([
@@ -1278,7 +1278,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         num: '01 · BUILD',
         tip: 'eng.gate.01',
         status: hasActiveRun ? 'active' : gStat(gates.build, 'pass'),
-        desc: gDesc(gates.build, `${ms?.crate_count || 14} zero-dep crates · RV64GC (${(rv64Isa?.rom_bytes || 10844).toLocaleString()} B) + AArch64 EL2 (${(a64Isa?.rom_bytes || 19524).toLocaleString()} B)`),
+        desc: gDesc(gates.build, `${ms?.crate_count || 15} zero-dep crates · RV64GC E1 (${rv64Isa?.rom_bytes != null ? `${rv64Isa.rom_bytes.toLocaleString()} B` : 'unmeasured'}) · AArch64 E0 (${a64Isa?.rom_bytes != null ? `${a64Isa.rom_bytes.toLocaleString()} B` : 'unmeasured'})`),
       },
       {
         num: '02 · VCG / FUZZ',
@@ -1296,7 +1296,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         num: '04 · LEAN / NANODA',
         tip: 'eng.gate.04',
         status: gStat(gates.lean_nanoda, 'pass'),
-        desc: gDesc(gates.lean_nanoda, 'Pure CIC₀ Proof #103 (PhysProofSoC.Lrat0, Dual-ISA 0 axioms, 69.8 ms Wasm)'),
+        desc: gDesc(gates.lean_nanoda, 'Pure CIC₀ Proof #103 (PhysProofSoC.Lrat0, 0 axioms, 69.8 ms Wasm · wire-codec fixtures)'),
       },
       {
         num: '05 · ED25519 ATTEST',
@@ -1397,15 +1397,15 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     const kv = el('div', 'eng-kv-grid');
     addKv(
       kv,
-      '3-ISA STAGE-0 BARE-METAL PARITY',
-      `RV64GC M-mode (${rv64Pcbm} B), AArch64 EL2 Stage-2 (${a64Pcbm} B) & x86_64 VMX EPT/VT-d (${x86Pcbm} B, 8/8 mutants killed, x86_64-unknown-none PASS): VCG -> CNF -> LRAT -> locked hardware firewall`,
+      'STAGE-0 MATURITY STRATA (CNL-20261220-BC75)',
+      `RV64GC E1 locked PMP on QEMU virt (${rv64Pcbm} B); AArch64 E0 MMU-off UART stub (${a64Pcbm} B) & x86-64 E0 Ring-0 interpreter (${x86Pcbm} B) — experimental non-TCB`,
       'eng-b-a',
       'eng.kv.tri_isa'
     );
     addKv(
       kv,
-      'VMP1 VCG -> CNF 3-ISA CLOSURE',
-      `Closed arXiv:2611.28704 dummy-CNF forgery across RV64GC, AArch64 EL2 & x86_64 VMX (ExpectedCnfMismatch); 6 dual-ISA 6D/Symplectic/2-Qubit .pcbm payloads + 242-insn 4D CartPole .pcbm`,
+      'VMP1 WIRE-CODEC & PROOF GATE',
+      `VMP1 binary RUP LRAT checker + expected-CNF binding (ExpectedCnfMismatch); imperative VCG constant-CNF & Lean-translation fixes gated on PR-0b`,
       'eng-b-a',
       'eng.kv.vmp1'
     );
@@ -1469,54 +1469,54 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         ],
       },
       {
-        name: 'vm-isa-aarch64 (EL2 Stage-2)',
-        tier: TRUST_TIERS.CLASS_A_KERNEL,
-        target: '#![no_std] A64 · 35-insn 278 B .pcbm · 11/11 tests · 5/5 mutants',
+        name: 'vm-isa-aarch64 + vm-stage0-aarch64 (E0)',
+        tier: TRUST_TIERS.CLASS_C_EMPIRICAL,
+        target: '#![no_std] A64 · 19,524 B ROM · 278 B .pcbm · E0 Non-TCB',
         detail:
-          'SHIPPED (5d88aa3): Clean-room ARMv8-A (A64) decoder/encoder, cycle-accurate VTTBR_EL2 Stage-2 hardware firewall, CSDB/DSB SY PL011 UART kernel, and zero-heap emit_aarch64_stage0_vcg_packed_cnf (aarch64-unknown-none clean).',
+          'E0 prototype_unisolated: A64 decoder/encoder + MMU-off EL2 -> EL0 flat UART stub on QEMU virt (no hardware Stage-2/DART/SMMUv3 yet; quarantined outside TCB per CNL-20261220-BC75).',
         actions: [
           makeBtn('stage0_vcg.rs', 'btn btn-xs', () => opts.onOpenSource?.('crates/vm-isa-aarch64/src/stage0_vcg.rs', { repo: 'metal', title: 'vm-isa-aarch64/src/stage0_vcg.rs' }), 'eng.btn.source'),
-          makeBtn('RECEIPT', 'btn btn-xs', () => opts.onOpenSource?.('docs/AARCH64_AND_U3_FUZZ_RECEIPT.md', { repo: 'metal', title: 'AArch64 & U3 Fuzz Receipt' }), 'eng.btn.receipt'),
+          makeBtn('CNL-BC75', 'btn btn-xs', () => opts.onOpenSource?.('docs/council/CNL-20261220-BC75_verified_metal_consolidation.md', { repo: 'system', title: 'CNL-20261220-BC75 Consolidation Council' }), 'eng.btn.receipt'),
         ],
       },
       {
-        name: 'vm-isa-x86_64 (VMX EPT + VT-d)',
-        tier: TRUST_TIERS.CLASS_A_KERNEL,
-        target: '#![no_std] x86_64 · 454 B .pcbm · 11/11 tests · 8/8 mutants',
+        name: 'vm-isa-x86_64 + vm-stage0-x86_64 (E0)',
+        tier: TRUST_TIERS.CLASS_C_EMPIRICAL,
+        target: '#![no_std] x86_64 · 23,340 B ROM · 454 B .pcbm · E0 Non-TCB',
         detail:
-          'SHIPPED (3300a1f): Clean-room Intel SDM subset decoder, 4KB EPT W^X + locked VT-d SLPT DMA firewall, branchless CMOV/LFENCE/MFENCE CT log, and Stage-0 VMX VCG (x86_64-unknown-none PASS).',
+          'E0 prototype_unisolated: Intel SDM subset decoder + PVH Ring-0 Rust X86_64Core software interpreter over .bss GUEST_RAM on QEMU q35 (no hardware VMX/EPT/VT-d; quarantined outside TCB).',
         actions: [
           makeBtn('stage0_vcg.rs', 'btn btn-xs', () => opts.onOpenSource?.('crates/vm-isa-x86_64/src/stage0_vcg.rs', { repo: 'metal', title: 'vm-isa-x86_64/src/stage0_vcg.rs' }), 'eng.btn.source'),
-          makeBtn('3-ISA RECEIPT', 'btn btn-xs btn-verify', () => opts.onOpenSource?.('docs/X86_64_BBC_AND_U3_SCALE_RECEIPT.md', { repo: 'metal', title: 'x86_64, Interleaved BBC & U3 100k/1M Receipt' }), 'eng.btn.receipt'),
+          makeBtn('DR-1C48', 'btn btn-xs', () => opts.onOpenSource?.('docs/research/DR-20261220-1C48_verified_metal_physproof_synthesis.md', { repo: 'system', title: 'DR-20261220-1C48 Verified Metal Synthesis' }), 'eng.btn.receipt'),
         ],
       },
       {
-        name: 'metal-smt (100k Z3 + 1M 3-ISA)',
-        tier: TRUST_TIERS.CLASS_A_KERNEL,
-        target: 'Zero-dep Rust · 100,000/100,000 vs Z3 5.5.0 · 6.55M LRAT steps',
+        name: 'metal-smt (Untrusted Synth · 100k Z3)',
+        tier: TRUST_TIERS.CLASS_C_EMPIRICAL,
+        target: 'Zero-dep Rust · Non-TCB · 100,000/100,000 vs Z3 5.5.0',
         detail:
-          '100,000/100,000 U3 QF_ABV differential agreements vs Z3 5.5.0 (0 dis, 53,144/53,144 UNSAT LRAT verified · 542.8 MiB wire) + 1,000,000 3-ISA structural CDCL+LRAT+VCG checks (0 failures).',
+          'Untrusted synthesizer outside TCB: 100,000/100,000 QF_ABV differential tests vs Z3 5.5.0 (0 dis, 53,144 UNSAT LRAT propositional proofs; AIG/array lowering uncertified).',
         actions: [
           makeBtn('metal-smt', 'btn btn-xs', () => opts.onOpenSource?.('crates/metal-smt/src/lib.rs', { repo: 'metal', title: 'metal-smt/src/lib.rs' }), 'eng.btn.source'),
-          makeBtn('100K/1M DOC', 'btn btn-xs', () => opts.onOpenSource?.('docs/X86_64_BBC_AND_U3_SCALE_RECEIPT.md', { repo: 'metal', title: 'x86_64, Interleaved BBC & U3 100k/1M Receipt' }), 'eng.btn.receipt'),
+          makeBtn('TRUST.md', 'btn btn-xs', () => opts.onOpenSource?.('TRUST.md', { repo: 'metal', title: 'verified-metal TRUST.md' }), 'eng.btn.receipt'),
         ],
       },
       {
-        name: 'vm-trace-learn (Interleaved BBC L*)',
-        tier: TRUST_TIERS.CLASS_A_KERNEL,
-        target: 'HCD1 · 100,000 walks / 1.74M steps · 4/4 device mutants killed',
+        name: 'vm-trace-learn (Untrusted Synth · Active L*)',
+        tier: TRUST_TIERS.CLASS_C_EMPIRICAL,
+        target: 'HCD1 · Non-TCB · 1.31M qtest ops · 0 mismatches',
         detail:
-          'Interleaved Black-Box Checking (arXiv:2512.07434) running metal-smt + LRAT BMC inside every Active L* round across VirtioNet (7 st), VirtioBlk (8 st), NvmeQueue (8 st) & Smmuv3Vtd (8 st, Round-1 CE refined).',
+          'Untrusted synthesizer outside TCB: Active L* + Interleaved BBC over 5 QEMU qtest devices (software Stage0GuardMode latches; offline m1n1 trace parser).',
         actions: [
           makeBtn('bbc.rs', 'btn btn-xs', () => opts.onOpenSource?.('crates/vm-trace-learn/src/bbc.rs', { repo: 'metal', title: 'vm-trace-learn/src/bbc.rs' }), 'eng.btn.source'),
         ],
       },
       {
         name: 'vm-integration + 3 Wasm Cores',
-        tier: TRUST_TIERS.CLASS_A_KERNEL,
+        tier: TRUST_TIERS.CLASS_C_EMPIRICAL,
         target: '6/6 integration tests · smt/trace/edge.wasm (11.7 KiB Br-11)',
         detail:
-          'Dual-ISA cross-track pipeline (RV64IM & AArch64 -> metal-smt LRAT -> .pcbm -> stage0-lrat-check -> locked-PMP/Stage-2 boot + L* .hcd IOMMU proofs) & live workbench at metal.thisness.us.',
+          'Cross-crate integration pipeline (RV64GC E1 QEMU PMP boot + E0 experimental prototypes + 3 zero-dep Wasm cores) & observatory at metal.thisness.us.',
         actions: [
           makeBtn('pipeline.rs', 'btn btn-xs', () => opts.onOpenSource?.('crates/vm-integration/tests/full_stack_pipeline.rs', { repo: 'metal', title: 'vm-integration/tests/full_stack_pipeline.rs' }), 'eng.btn.source'),
           makeExtLink('METAL ↗', 'https://metal.thisness.us/', 'btn btn-xs', 'eng.link.metal'),
@@ -1547,16 +1547,16 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
 
     const metalReceiptSpec = () => ({
       tier: 'class_a',
-      badge: `VERIFIED METAL · ${crateCount} CRATES · DUAL-ISA`,
+      badge: `VERIFIED METAL · ${crateCount} CRATES · RV64 E1`,
       title: `Verified Metal Stage-0 + Pure-CIC_0 Lrat0 (${shaShort})`,
-      subtitle: 'RV64GC M-mode (270 B .pcbm) & AArch64 EL2 Stage-2 (278 B .pcbm) · 0 External Deps',
+      subtitle: 'RV64GC E1 Locked PMP (270 B .pcbm) · AArch64/x86-64 E0 Prototypes · 0 External Deps',
       rows: [
-        ['DUAL-ISA STAGE-0', `RV64GC ${rv64Pcbm} B + AArch64 EL2 ${a64Pcbm} B .pcbm`],
-        ['METAL-SMT vs Z3', `${smtTotal}/${smtTotal} QF_ABV (0 dis · ${smtLrat} LRAT)`],
+        ['STAGE-0 STRATA', `RV64GC E1 ${rv64Pcbm} B .pcbm · AArch64/x86-64 E0`],
+        ['METAL-SMT (NON-TCB)', `${smtTotal}/${smtTotal} QF_ABV vs Z3 (${smtLrat} LRAT)`],
         ['TRACE2FSM L*', `${t2fWalks} walks / ${t2fSteps} steps (0 mismatches)`],
-        ['PURE-CIC_0 #103', 'PhysProofSoC.Lrat0 · 0 axioms · 5/5 mutants'],
+        ['PURE-CIC_0 #103', 'PhysProofSoC.Lrat0 · 0 axioms · wire-codec fixtures'],
       ],
-      footer: `mischa-thisness/verified-metal@${shaShort} · Live R2 Observatory`,
+      footer: `mischa-thisness/verified-metal@${shaShort} · CNL-20261220-BC75`,
       url: 'https://physproof.thisness.us/#engine',
       filename: `verified-metal-receipt-${shaShort}`,
     });
@@ -1571,7 +1571,8 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     footerBtns.append(
       makeBtn('VERIFY #103 LRAT0 (69.8 ms)', 'btn btn-xs btn-verify', () => opts.onVerifyProof?.('soc_lrat0_stage0_cic0')),
       makeBtn('VERIFY #109 RV64 TV (368 ms)', 'btn btn-xs btn-verify', () => opts.onVerifyProof?.('stage0_lrat_rv64_cic0')),
-      makeBtn('3-ISA x86_64 + BBC + 100K/1M RECEIPT', 'btn btn-xs', () => opts.onOpenSource?.('docs/X86_64_BBC_AND_U3_SCALE_RECEIPT.md', { repo: 'metal', title: 'x86_64, Interleaved BBC & U3 100k/1M Receipt' }), 'eng.btn.receipt'),
+      makeBtn('CNL-BC75 CONSOLIDATION', 'btn btn-xs', () => opts.onOpenSource?.('docs/council/CNL-20261220-BC75_verified_metal_consolidation.md', { repo: 'system', title: 'CNL-20261220-BC75 Consolidation Council' }), 'eng.btn.receipt'),
+      makeBtn('DR-1C48 SYNTHESIS', 'btn btn-xs', () => opts.onOpenSource?.('docs/research/DR-20261220-1C48_verified_metal_physproof_synthesis.md', { repo: 'system', title: 'DR-20261220-1C48 Verified Metal Synthesis' }), 'eng.btn.receipt'),
       makeBtn('Stage0LratValidation.lean', 'btn btn-xs', () => opts.onOpenSource?.('os/PhysProofOS/Stage0LratValidation.lean', { repo: 'system', title: 'PhysProofOS.Stage0LratValidation' }), 'eng.btn.source'),
       metalSvgBtn,
       metalMdBtn,
@@ -1715,13 +1716,13 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         'eng.isa.rv64'
       ),
       makeBtn(
-        'ISA: AARCH64 EL2 STAGE-2 (278 B .pcbm)',
+        'ISA: AARCH64 E0 PROTOTYPE (278 B .pcbm)',
         `btn btn-xs eng-preset-btn${isA64 ? ' is-active' : ''}`,
         () => { state.lratIsa = 'aarch64'; render(); },
         'eng.isa.aarch64'
       ),
       makeBtn(
-        'ISA: X86-64 VMX EPT (454 B .pcbm)',
+        'ISA: X86-64 E0 PROTOTYPE (454 B .pcbm)',
         `btn btn-xs eng-preset-btn${isX86 ? ' is-active' : ''}`,
         () => { state.lratIsa = 'x86_64'; render(); },
         'eng.isa.x86_64'
@@ -2080,13 +2081,13 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         ],
       },
       {
-        id: 'T2 · x86_64 + BBC + 100k/1M Fuzz',
-        tier: TRUST_TIERS.CLASS_A_KERNEL,
+        id: 'T2 · E0 Prototypes + BBC + 100k Fuzz',
+        tier: TRUST_TIERS.CLASS_C_EMPIRICAL,
         pool: 'U3 High-RAM (0.05 CU) + Rust',
         scope:
-          'SHIPPED (3300a1f): vm-isa-x86_64 (EPT/VT-d/CMOV/LFENCE, 8/8 mutants), Interleaved BBC Active L* (4 twins, 4/4 device mutants), 100,000/100,000 QF_ABV vs Z3 5.5.0 (53,144 LRAT) + 1M 3-ISA CDCL + 100k BBC walks.',
+          'EMPIRICAL (NON-TCB): vm-isa-x86_64 E0 software interpreter + Interleaved BBC Active L* (4 twins) + 100,000/100,000 QF_ABV vs Z3 5.5.0 (53,144 LRAT propositional proofs).',
         actions: [
-          makeBtn('3-ISA DOC', 'btn btn-xs btn-verify', () => opts.onOpenSource?.('docs/X86_64_BBC_AND_U3_SCALE_RECEIPT.md', { repo: 'metal', title: 'x86_64, Interleaved BBC & U3 100k/1M Receipt' }), 'eng.btn.receipt'),
+          makeBtn('CNL-BC75', 'btn btn-xs btn-verify', () => opts.onOpenSource?.('docs/council/CNL-20261220-BC75_verified_metal_consolidation.md', { repo: 'system', title: 'CNL-20261220-BC75 Consolidation Council' }), 'eng.btn.receipt'),
           makeExtLink('METAL ↗', 'https://metal.thisness.us/', 'btn btn-xs', 'eng.link.metal'),
         ],
       },

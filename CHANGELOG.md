@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security & Governance (`v0.18.86` · `CNL-20261220-BC75` PR-0a)
+- **Least-Privilege `METAL_STATUS_TOKEN` Edge Split, Allowlisted Isolation Gate & Live Research/Council Publication (`src/{worker,agent_interop}.ts`, `public/{docs_data.js,data/metal-status.json}`, `tests/{metal_status_and_receipts,wasm_and_worker}.test.mjs`, `package.json`, `server.json` — 2026-12-19):**
+  - Split `METAL_STATUS_TOKEN` away from global `SYNC_TOKEN` in `handleSyncUpload` (`src/worker.ts`), scoping it strictly to `PUT /` `metal-status.json` / `head/metal-status.json` (returning `401` on all other R2 targets) and enforcing allowlisted `isolation_mode` enums + fail-closed rejection (`400`) of refuted AArch64 Stage-2 / x86-64 `VMX/EPT+VT-d` claims.
+  - Replaced `public/data/metal-status.json` (and live production R2) with honest `CNL-20261220-BC75` PR-0a `E1` (`hardware_pmp_qemu` RV64GC) and `E0` (`prototype_unisolated` AArch64 MMU-off UART stub & x86-64 Ring-0 `X86_64Core` interpreter) telemetry.
+  - Indexed newly published Grade-A Deep Research Monograph `DR-20261220-1C48` and unanimous `7/7` Executive Council Decision Record `CNL-20261220-BC75` across `public/docs_data.js` (`INDEX`, `JOURNAL`, `OS`, `SILICON`, `ENGINE`, `VERIFY`, Sanctuary Markdown Viewer, Remote MCP & WebMCP). Bumped `ASSET_REV` to `0.18.86` (`/__edge_root_v120`).
+
 ### Added
 - **v0.18.85 Site-Wide Dual-Layer Italic Rollover Tooltips (`1,721` `tips.wasm` Entries, Zero Meta-Labels — `crates/physproof-tips/src/{catalog,lib}.rs`, `public/{tips.wasm,tooltips.js,trust_explainers.js,lean_tips.js,lean_viewer.js,md_viewer.js,frames.js,app.js,index.html,*.js}`, `src/{worker,agent_interop}.ts`, `package.json`, `server.json`, `tests/{copy_tooltip_sync,wasm_and_worker,chaos_hardening,lab_silicon,trust_proxy_docs_glossary,universal_source_links_glossary,wave1_lab_v2}.test.mjs`):**
   - Expanded bare-metal Rust `public/tips.wasm` site-wide dual-layer rollover tooltips across every observatory view, title frame, popover, and source/doc viewer (`980 -> 1,721` entries, `+741` new, `575,120 B` raw / `176,643 B` Br-11 lazy-loaded, `+0 B` cold boot, size cap raised `380 KB -> 640 KB`).

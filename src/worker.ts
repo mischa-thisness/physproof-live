@@ -43,6 +43,11 @@ import {
 } from './agent_interop';
 import { isScannerProbePath } from './actor_classify';
 import { processLabPiManifestPut } from './lab_pi_guard';
+import {
+  authorizeSyncPutTarget,
+  isMetalStatusTarget as isMetalStatusTargetName,
+  validateMetalStatusPayload,
+} from './metal_status_policy';
 import { processLabQuestManifestPut } from './lab_quest_guard';
 import { processLabSiliconManifestPut } from './lab_silicon_guard';
 import { processLabZetaManifestPut } from './lab_zeta_guard';
@@ -80,8 +85,8 @@ import {
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.18.85';
-const ROOT_CACHE_PATH = '/__edge_root_v119';
+const ASSET_REV = '0.18.86';
+const ROOT_CACHE_PATH = '/__edge_root_v120';
 const ROOT_MD_CACHE_PATH = '/__edge_root_md_v55';
 const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v55';
 
@@ -2804,19 +2809,29 @@ async function handleSyncUpload(
   env: Env,
   ctx: ExecutionContext
 ): Promise<Response> {
-  const expected = (env as unknown as Record<string, string | undefined>).SYNC_TOKEN;
-  if (!expected) return jsonResponse({ error: 'sync_token_not_configured' }, 503);
-  const auth = request.headers.get('Authorization') || '';
-  const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
-  if (!token || !(await constantTimeEqual(token, expected))) {
-    return jsonResponse({ error: 'unauthorized' }, 401);
-  }
-
   const url = new URL(request.url);
   const target = request.headers.get('X-PhysProof-File') || url.searchParams.get('file');
   const sha = (request.headers.get('X-PhysProof-Sha') || url.searchParams.get('sha') || '')
     .replace(/[^0-9a-f]/gi, '')
     .slice(0, 40);
+
+  const envMap = env as unknown as Record<string, string | undefined>;
+  const syncExpected = envMap.SYNC_TOKEN;
+  const metalExpected = envMap.METAL_STATUS_TOKEN;
+  const isMetalStatusTarget = isMetalStatusTargetName(target);
+
+  const auth = request.headers.get('Authorization') || '';
+  const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
+  const authVerdict = await authorizeSyncPutTarget({
+    target,
+    token,
+    syncExpected,
+    metalExpected,
+    eq: constantTimeEqual,
+  });
+  if (!authVerdict.ok) {
+    return jsonResponse({ error: authVerdict.error }, authVerdict.status);
+  }
 
   if (target === 'physproof.bin') {
     const buf = await request.arrayBuffer();
@@ -3095,29 +3110,23 @@ async function handleSyncUpload(
     return jsonResponse({ ok: true, file: 'head/lab-campaigns.json', bytes: text.length, crc32: crc });
   }
 
-  if (target === 'metal-status.json') {
+  if (isMetalStatusTarget) {
     const text = await request.text();
     if (text.length < 32 || text.length > 512 * 1024) {
       return jsonResponse({ error: 'invalid_metal_status_size', bytes: text.length }, 400);
     }
-    let parsed: {
-      schema?: string;
-      commit_sha?: string;
-      crate_count?: number;
-      metrics?: {
-        smt_fuzz_total?: number;
-        smt_fuzz_disagreements?: number;
-        lrat0_axioms?: number;
-      };
-    };
-    try {
-      parsed = JSON.parse(text);
-    } catch (_) {
-      return jsonResponse({ error: 'invalid_metal_status_json' }, 400);
+    const validation = validateMetalStatusPayload(text);
+    if (!validation.ok) {
+      return jsonResponse(
+        {
+          error: validation.error,
+          ...(validation.isa ? { isa: validation.isa } : {}),
+          ...(validation.isolation_mode !== undefined ? { isolation_mode: validation.isolation_mode } : {}),
+        },
+        validation.status
+      );
     }
-    if (!parsed || typeof parsed !== 'object' || parsed.schema !== 'vm-status-v1') {
-      return jsonResponse({ error: 'invalid_metal_status_schema' }, 400);
-    }
+    const parsed = validation.parsed;
     const crc = crc32HexWasm(text);
     await env.CORPUS_R2.put('head/metal-status.json', text, {
       httpMetadata: { contentType: 'application/json; charset=utf-8' },

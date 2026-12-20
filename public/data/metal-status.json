@@ -1,19 +1,22 @@
 {
   "schema": "vm-status-v1",
-  "generated_utc": "2026-12-18T05:35:00Z",
-  "commit_sha": "b88626c0e6728d61c013fe2be8c3eb8a675d78fb",
-  "commit_sha_short": "b88626c",
+  "generated_utc": "2026-12-20T02:33:46Z",
+  "commit_sha": "8ed2a25af17e89e75285b51593712f78a16438c7",
+  "commit_sha_short": "8ed2a25",
   "commit": {
-    "short": "b88626c",
-    "full": "b88626c0e6728d61c013fe2be8c3eb8a675d78fb"
+    "short": "8ed2a25",
+    "full": "8ed2a25af17e89e75285b51593712f78a16438c7"
   },
   "crate_count": 15,
   "external_deps": 0,
+  "council_record": "CNL-20261220-BC75",
   "isas": [
     {
       "id": "rv64gc",
       "name": "RV64GC",
-      "privilege_transition": "M-mode -> U-mode",
+      "maturity_stratum": "E1",
+      "isolation_mode": "hardware_pmp_qemu",
+      "privilege_transition": "M-mode -> U-mode (mret / ECALL)",
       "stage0_crate": "vm-stage0",
       "isa_crate": "vm-isa-rv64",
       "target": "riscv64gc-unknown-none-elf",
@@ -21,22 +24,23 @@
       "pcbm_bytes": 270,
       "text_bytes": 132,
       "proof_bytes": 66,
-      "isolation": "Locked NAPOT PMP (L=1, W^X) + vm-stage0-flight 100-Step Control",
+      "isolation": "E1 · Hardware-Enforced Locked NAPOT PMP (L=1, W^X) + vm-stage0-flight 100-Step Control (QEMU virt)",
       "qemu_machine": "virt",
       "qemu_boot_tokens": [
-        "STAGE0_TAMPER_REJECT_OK",
         "STAGE0_VCG_OK",
         "STAGE0_LRAT_OK",
         "STAGE0_VERIFIED_BOOT",
-        "FLIGHT_CONVERGED_OK",
+        "VM_PCBM_OK",
         "PCBM_HALT_OK"
       ],
       "status": "pass"
     },
     {
       "id": "aarch64",
-      "name": "AArch64 EL2",
-      "privilege_transition": "EL2 -> EL0",
+      "name": "AArch64 EL2 (Experimental E0)",
+      "maturity_stratum": "E0",
+      "isolation_mode": "prototype_unisolated",
+      "privilege_transition": "EL2 -> EL0 (MMU-off flat UART stub)",
       "stage0_crate": "vm-stage0-aarch64",
       "isa_crate": "vm-isa-aarch64",
       "target": "aarch64-unknown-none",
@@ -44,7 +48,7 @@
       "pcbm_bytes": 278,
       "text_bytes": 140,
       "proof_bytes": 66,
-      "isolation": "EL2 HCR_EL2.TGE/RW + VTTBR_EL2 Stage-2 Firewall + 1,450 B Quadrotor6D Flight",
+      "isolation": "E0 · prototype_unisolated: EL2 -> EL0 MMU-off flat UART stub (no hardware Stage-2/DART/SMMUv3 yet)",
       "qemu_machine": "virt,virtualization=on",
       "qemu_boot_tokens": [
         "STAGE0_AARCH64_VCG_OK",
@@ -53,12 +57,14 @@
         "VM_AARCH64_PCBM_OK",
         "PCBM_AARCH64_HALT_OK"
       ],
-      "status": "pass"
+      "status": "experimental"
     },
     {
       "id": "x86_64",
-      "name": "x86-64 PVH Ring-0",
-      "privilege_transition": "PVH 32->64 Ring-0 -> VMX/EPT+VT-d",
+      "name": "x86-64 PVH Ring-0 (Experimental E0)",
+      "maturity_stratum": "E0",
+      "isolation_mode": "prototype_unisolated",
+      "privilege_transition": "PVH 32->64 Ring-0 -> X86_64Core software interpreter",
       "stage0_crate": "vm-stage0-x86_64",
       "isa_crate": "vm-isa-x86_64",
       "target": "x86_64-unknown-none",
@@ -66,7 +72,7 @@
       "pcbm_bytes": 454,
       "text_bytes": 316,
       "proof_bytes": 66,
-      "isolation": "4KB EPT W^X + Locked VT-d SLPT + LFENCE/MFENCE Constant-Time",
+      "isolation": "E0 · prototype_unisolated: Ring-0 Rust X86_64Core software interpreter over .bss GUEST_RAM (no hardware VMX/EPT/VT-d)",
       "qemu_machine": "q35",
       "qemu_boot_tokens": [
         "STAGE0_X86_64_VCG_OK",
@@ -75,81 +81,81 @@
         "VM_X86_64_PCBM_OK",
         "PCBM_X86_64_HALT_OK"
       ],
-      "status": "pass"
+      "status": "experimental"
     }
   ],
   "subsystems": [
     {
       "id": "lrat0-lean",
-      "name": "PhysProofSoC.Lrat0 (#103) + Stage0LratValidation (#109) + Control (#110-#112)",
-      "layer": "Formal Kernel Spine + RV64GC TV + Neural Control",
+      "name": "PhysProofSoC.Lrat0 (#103) + Stage0LratValidation (#109)",
+      "layer": "Pure-CIC_0 RUP LRAT Checker & 35-Insn RV64GC TV",
       "in_tcb": true,
       "status": "pass",
-      "proof_surface": "Pure CIC_0 Lean 4 (0 axioms) + rustc RV64GC TV + 6D Quadrotor / Symplectic / 2-Qubit Wasm",
-      "metric": "112 Wasm · 0 axioms · L1..L6 killed"
+      "proof_surface": "Pure CIC_0 Lean 4 (0 axioms): universal RUP LRAT soundness + wire-codec fixtures + 35-insn RV64GC TV (Rust VCGs outside Lean proof)",
+      "metric": "0 axioms · 35 RV64 insns TV · 6/6 wire mutants"
     },
     {
-      "id": "stage0-flight",
-      "name": "vm-stage0-flight (QEMU Closed-Loop 4D CartPole + 6D Quadrotor)",
-      "layer": "Bare-Metal Control Flight",
+      "id": "stage0-lrat-check",
+      "name": "stage0-lrat-check",
+      "layer": "Core Proof Checker",
       "in_tcb": true,
       "status": "pass",
-      "proof_surface": "41,536 B RV64GC QEMU virt ELF: CartPole4D (V:66374->0) & Quadrotor6D (V:11777->0) + 1-LSB reject",
-      "metric": "100 steps · V_100=0 · bypass diverges 419.7x"
+      "proof_surface": "#![no_std] #![forbid(unsafe_code)] O(|P|) VMP1 binary RUP LRAT checker",
+      "metric": "0 heap · 1,396 LOC · 0 external deps"
     },
     {
       "id": "rv64-stage0",
       "name": "vm-isa-rv64 + vm-stage0",
-      "layer": "RV64GC Bare-Metal Monitor",
+      "layer": "RV64GC Bare-Metal Monitor (E1 QEMU PMP)",
       "in_tcb": true,
       "status": "pass",
-      "proof_surface": "In-TCB RV64IM VCG -> CNF + locked NAPOT PMP + QEMU virt -bios none",
-      "metric": "10844 B ROM · 270 B .pcbm"
+      "proof_surface": "Hardware NAPOT PMP (L=1, W^X) + mret/ECALL + 100-tick flight on QEMU virt (imperative VCG fixes gated on PR-0b)",
+      "metric": "10844 B ROM · 270 B .pcbm · 41,536 B flight ELF"
     },
     {
       "id": "aarch64-stage0",
       "name": "vm-isa-aarch64 + vm-stage0-aarch64",
-      "layer": "AArch64 EL2 Bare-Metal Monitor",
-      "in_tcb": true,
-      "status": "pass",
-      "proof_surface": "In-TCB A64 VCG -> CNF + EL2 HCR_EL2.TGE/VTTBR_EL2 + QEMU virt,virtualization=on",
-      "metric": "19524 B ROM · 278 B .pcbm"
+      "layer": "AArch64 Experimental Prototype (E0, Non-TCB)",
+      "in_tcb": false,
+      "status": "experimental",
+      "proof_surface": "E0 MMU-off EL2->EL0 UART stub on QEMU virt (no hardware Stage-2/DART/SMMUv3; quarantined to metal/experimental/)",
+      "metric": "19524 B ROM · 278 B UART .pcbm · E0"
     },
     {
       "id": "x86_64-stage0",
       "name": "vm-isa-x86_64 + vm-stage0-x86_64",
-      "layer": "x86-64 PVH Bare-Metal Monitor",
-      "in_tcb": true,
-      "status": "pass",
-      "proof_surface": "In-TCB x86-64 VCG -> CNF + 4KB EPT/VT-d/LFENCE CT + QEMU q35 PVH",
-      "metric": "23340 B ROM · 454 B .pcbm"
+      "layer": "x86-64 Experimental Prototype (E0, Non-TCB)",
+      "in_tcb": false,
+      "status": "experimental",
+      "proof_surface": "E0 PVH Ring-0 Rust X86_64Core software interpreter on QEMU q35 (no hardware VMX/EPT/VT-d; quarantined to metal/experimental/)",
+      "metric": "23340 B ROM · 454 B .pcbm · E0"
     },
     {
       "id": "metal-smt",
       "name": "metal-smt",
-      "layer": "QF_ABV + LRAT Solver",
+      "layer": "QF_ABV + LRAT Solver (Untrusted Synth)",
       "in_tcb": false,
       "status": "pass",
-      "proof_surface": "2WL CDCL + Wallace BV + CEGAR Arrays vs Z3 5.5.0 (U3 100k + 1M 3-ISA)",
-      "metric": "100,000/100,000 Z3 · 53,144 LRAT (6.55M steps) + 1M 3-ISA CDCL"
+      "proof_surface": "2WL CDCL + Wallace BV + CEGAR Arrays vs Z3 5.5.0 (LRAT checks propositional refutation; AIG/arrays uncertified)",
+      "metric": "100,000/100,000 Z3 · 53,144 LRAT (6.55M steps)"
     },
     {
-      "id": "qtest-bbc",
-      "name": "vm-trace-learn (Real Headless QEMU 8.2.2 QTest BBC Active L*)",
-      "layer": "Live QEMU Device Contract Learner",
+      "id": "trace2fsm",
+      "name": "vm-trace-learn + vmt-format",
+      "layer": "Trace2FSM Active L* Learner (Untrusted Synth)",
       "in_tcb": false,
       "status": "pass",
-      "proof_surface": "5/5 real QEMU devices (virtio-net/blk PCI+MMIO, nvme-pci): 1.31M qtest cmds, 7,389 live DMA completions",
-      "metric": "22/22 LRAT · 2,500 walks (0 mis) · 3/3 raw bug-hunts"
+      "proof_surface": "Active L* + Interleaved BBC over 5 QEMU qtest devices (software Stage0GuardMode latches; offline m1n1 parser)",
+      "metric": "1.31M qtest ops · 7,389 DMA · 0 mismatches"
     },
     {
       "id": "wasm-cores",
-      "name": "vm-edge-wasm + vm-smt-wasm + vm-trace-wasm + stage0_lrat.wasm",
+      "name": "vm-edge-wasm + vm-smt-wasm + vm-trace-wasm",
       "layer": "Edge & Browser Wasm Cores",
       "in_tcb": false,
       "status": "pass",
-      "proof_surface": "#![no_std] wasm32-unknown-unknown cores + 8 KiB RV64IM .pcbm browser CPU",
-      "metric": "4 cores · 0-ULP RV64IM browser execution"
+      "proof_surface": "#![no_std] wasm32-unknown-unknown (+simd128) zero-dep cores",
+      "metric": "3 cores · 11737 B Brotli-11"
     }
   ],
   "metrics": {
@@ -158,18 +164,10 @@
     "rv64_pcbm_bytes": 270,
     "aarch64_pcbm_bytes": 278,
     "x86_64_pcbm_bytes": 454,
-    "flight_cartpole_v100": 0,
-    "flight_quadrotor_v100": 0,
-    "flight_bypass_v100": 5193107,
-    "qtest_qemu_devices": 5,
-    "qtest_wire_cmds": 1312607,
-    "qtest_live_dma_completions": 7389,
-    "qtest_lrat_proofs": 22,
     "smt_fuzz_total": 100000,
     "smt_fuzz_disagreements": 0,
     "smt_lrat_verified": 53144,
     "smt_lrat_steps": 6553590,
-    "structural_3isa_checks": 1000000,
     "trace2fsm_walks": 100000,
     "trace2fsm_steps": 1743878,
     "trace2fsm_mismatches": 0,

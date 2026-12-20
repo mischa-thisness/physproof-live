@@ -28,6 +28,13 @@ import {
   evalLyapunovV,
   stepPhase2Dynamics,
 } from '../public/phase2_sim.js';
+import {
+  ALLOWED_METAL_ISOLATION_MODES,
+  authorizeSyncPutTarget,
+  isMetalStatusTarget,
+  validateMetalStatusPayload,
+} from '../src/metal_status_policy.ts';
+import { lookupDocByToken } from '../public/docs_data.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
@@ -114,16 +121,29 @@ test('vertical_ray.js proof keys exist in public/data/proofs.json and phase2_sim
 });
 
 test('metal-status.json schema, Worker route, and lazy size budgets hold', () => {
-  const metalJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/metal-status.json'), 'utf8'));
+  const metalRaw = fs.readFileSync(path.join(ROOT, 'public/data/metal-status.json'), 'utf8');
+  const metalJson = JSON.parse(metalRaw);
   assert.equal(metalJson.schema, 'vm-status-v1');
   assert.ok(metalJson.crate_count >= 12);
   assert.equal(metalJson.external_deps, 0);
   assert.equal(metalJson.isas.length, 3);
+  const validation = validateMetalStatusPayload(metalRaw);
+  assert.equal(validation.ok, true, `Committed metal-status.json failed policy validation: ${JSON.stringify(validation)}`);
+
+  const isaById = Object.fromEntries(metalJson.isas.map((x) => [x.id, x]));
+  assert.equal(isaById.rv64gc?.maturity_stratum, 'E1');
+  assert.equal(isaById.rv64gc?.isolation_mode, 'hardware_pmp_qemu');
+  assert.equal(isaById.aarch64?.maturity_stratum, 'E0');
+  assert.equal(isaById.aarch64?.isolation_mode, 'prototype_unisolated');
+  assert.equal(isaById.x86_64?.maturity_stratum, 'E0');
+  assert.equal(isaById.x86_64?.isolation_mode, 'prototype_unisolated');
+  assert.ok(!/VTTBR_EL2\s+Stage-2\s+Firewall/i.test(metalRaw));
+  assert.ok(!/PVH\s+32->64\s+Ring-0\s*->\s*VMX\/EPT/i.test(metalRaw));
 
   const workerSrc = fs.readFileSync(path.join(ROOT, 'src/worker.ts'), 'utf8');
   assert.ok(workerSrc.includes("pathname === '/metal-status.json'"));
-  assert.ok(workerSrc.includes("target === 'metal-status.json'"));
-  assert.ok(workerSrc.includes("parsed.schema !== 'vm-status-v1'"));
+  assert.ok(workerSrc.includes('authorizeSyncPutTarget('));
+  assert.ok(workerSrc.includes('validateMetalStatusPayload('));
 
   const wranglerSrc = fs.readFileSync(path.join(ROOT, 'wrangler.jsonc'), 'utf8');
   assert.ok(wranglerSrc.includes('"/metal-status.json"'));
@@ -136,6 +156,103 @@ test('metal-status.json schema, Worker route, and lazy size budgets hold', () =>
   assert.ok(engineGz < 48 * 1024, `engine_ui.js gzip ${engineGz} exceeded 48 KiB budget`);
   const receiptGz = zlib.gzipSync(fs.readFileSync(path.join(ROOT, 'public/receipt_card.js'))).length;
   assert.ok(receiptGz < 8 * 1024, `receipt_card.js gzip ${receiptGz} exceeded 8 KiB budget`);
+});
+
+test('PR-0a: METAL_STATUS_TOKEN least-privilege scoping and fail-closed isolation_mode validation', async () => {
+  const eq = async (a, b) => a === b;
+  const syncExpected = 'sync-secret-fixture-value';
+  const metalExpected = 'metal-status-only-fixture';
+
+  assert.equal(isMetalStatusTarget('metal-status.json'), true);
+  assert.equal(isMetalStatusTarget('head/metal-status.json'), true);
+  assert.equal(isMetalStatusTarget('physproof.bin'), false);
+  assert.equal(isMetalStatusTarget('proofs/manifest.json'), false);
+
+  // Scoped METAL_STATUS_TOKEN allows metal-status.json & head/metal-status.json
+  assert.deepEqual(
+    await authorizeSyncPutTarget({ target: 'metal-status.json', token: metalExpected, syncExpected, metalExpected, eq }),
+    { ok: true, via: 'metal' }
+  );
+  assert.deepEqual(
+    await authorizeSyncPutTarget({ target: 'head/metal-status.json', token: metalExpected, syncExpected, metalExpected, eq }),
+    { ok: true, via: 'metal' }
+  );
+
+  // Scoped METAL_STATUS_TOKEN MUST fail closed (401) on ALL other R2 targets
+  for (const deniedTarget of ['physproof.bin', 'proofs/manifest.json', 'soc/manifest.json', 'engine.bin', 'meta.json']) {
+    const res = await authorizeSyncPutTarget({
+      target: deniedTarget,
+      token: metalExpected,
+      syncExpected,
+      metalExpected,
+      eq,
+    });
+    assert.deepEqual(res, { ok: false, status: 401, error: 'unauthorized' }, `METAL_STATUS_TOKEN must not write ${deniedTarget}`);
+  }
+
+  // Wrong token rejected on metal-status.json
+  assert.deepEqual(
+    await authorizeSyncPutTarget({ target: 'metal-status.json', token: 'wrong-token', syncExpected, metalExpected, eq }),
+    { ok: false, status: 401, error: 'unauthorized' }
+  );
+
+  // Allowlist rejects missing or unknown isolation_mode
+  assert.equal(ALLOWED_METAL_ISOLATION_MODES.has('prototype_unisolated'), true);
+  const badMode = validateMetalStatusPayload(
+    JSON.stringify({
+      schema: 'vm-status-v1',
+      isas: [{ id: 'aarch64', isolation_mode: 'imaginary_stage2', isolation: 'test' }],
+    })
+  );
+  assert.equal(badMode.ok, false);
+  assert.equal(badMode.status, 400);
+  assert.equal(badMode.error, 'invalid_metal_isolation_mode');
+
+  // Refuted Stage-2 / VMX claims on prototype_unisolated MUST fail closed with 400
+  const refutedA64 = validateMetalStatusPayload(
+    JSON.stringify({
+      schema: 'vm-status-v1',
+      isas: [
+        {
+          id: 'aarch64',
+          isolation_mode: 'prototype_unisolated',
+          isolation: 'VTTBR_EL2 Stage-2 Firewall (4KB W^X)',
+          privilege_transition: 'EL2 -> EL0',
+        },
+      ],
+    })
+  );
+  assert.equal(refutedA64.ok, false);
+  assert.equal(refutedA64.status, 400);
+  assert.equal(refutedA64.error, 'refuted_metal_isolation_claim');
+
+  const refutedX86 = validateMetalStatusPayload(
+    JSON.stringify({
+      schema: 'vm-status-v1',
+      isas: [
+        {
+          id: 'x86_64',
+          isolation_mode: 'prototype_unisolated',
+          isolation: '4KB EPT W^X + Locked VT-d SLPT DMA',
+          privilege_transition: 'PVH 32->64 Ring-0 -> VMX/EPT',
+        },
+      ],
+    })
+  );
+  assert.equal(refutedX86.ok, false);
+  assert.equal(refutedX86.status, 400);
+  assert.equal(refutedX86.error, 'refuted_metal_isolation_claim');
+
+  // Consolidation Council & Deep Research docs resolve cleanly in docs_data.js
+  const cnl = lookupDocByToken('CNL-20261220-BC75');
+  assert.ok(cnl, 'Expected CNL-20261220-BC75 in docs_data.js');
+  assert.equal(cnl.repo, 'system');
+  assert.equal(cnl.path, 'docs/council/CNL-20261220-BC75_verified_metal_consolidation.md');
+
+  const dr = lookupDocByToken('DR-20261220-1C48');
+  assert.ok(dr, 'Expected DR-20261220-1C48 in docs_data.js');
+  assert.equal(dr.repo, 'system');
+  assert.equal(dr.path, 'docs/research/DR-20261220-1C48_verified_metal_physproof_synthesis.md');
 });
 
 test('differential parity: compiled public/stage0_lrat.wasm agrees 100% with Lean CIC_0 mirror across all 5 presets', async () => {
