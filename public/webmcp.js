@@ -26,7 +26,7 @@ async function fetchJson(path) {
 
 const VALID_ROOMS = new Set(['main', 'lean-os', 'soc', 'lab', 'control', 'engine']);
 const ALLOWLISTED_REPOS = [
-  'physproof', 'system', 'live', 'forge', 'metal', 'quantuminfo',
+  'physproof', 'system', 'live', 'forge', 'quantuminfo',
   'mathlib4', 'batteries', 'aesop', 'quote4', 'proofwidgets4',
   'import-graph', 'leansearchclient', 'plausible', 'lean4-cli',
   'lean4', 'tauceti', 'nanoda',

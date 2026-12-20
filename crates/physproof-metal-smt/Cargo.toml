@@ -1,0 +1,19 @@
+[package]
+name = "physproof-metal-smt"
+version = "0.4.0"
+edition = "2024"
+license = "MIT"
+description = "Clean-room #![no_std] Rust QF_BV bit-blaster, CDCL SAT solver & shared stage0-lrat-check LRAT verifier (pinned from physproof-system/metal/tcb/) compiled to WebAssembly."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+stage0-lrat-check = { git = "https://github.com/mischa-thisness/physproof-system", rev = "5c3a885305c4c95bed0148d0d0ba1f6bfc0203bb" }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

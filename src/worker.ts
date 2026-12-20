@@ -85,8 +85,8 @@ import {
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.18.86';
-const ROOT_CACHE_PATH = '/__edge_root_v120';
+const ASSET_REV = '0.18.87';
+const ROOT_CACHE_PATH = '/__edge_root_v121';
 const ROOT_MD_CACHE_PATH = '/__edge_root_md_v55';
 const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v55';
 
@@ -2817,7 +2817,6 @@ async function handleSyncUpload(
 
   const envMap = env as unknown as Record<string, string | undefined>;
   const syncExpected = envMap.SYNC_TOKEN;
-  const metalExpected = envMap.METAL_STATUS_TOKEN;
   const isMetalStatusTarget = isMetalStatusTargetName(target);
 
   const auth = request.headers.get('Authorization') || '';
@@ -2826,7 +2825,6 @@ async function handleSyncUpload(
     target,
     token,
     syncExpected,
-    metalExpected,
     eq: constantTimeEqual,
   });
   if (!authVerdict.ok) {
@@ -3133,7 +3131,7 @@ async function handleSyncUpload(
       customMetadata: { crc32: crc, ...(parsed.commit_sha ? { commit_sha: String(parsed.commit_sha).slice(0, 40) } : {}) },
     });
     const summary = [
-      '[VERIFIED-METAL|ENGINE-GATE] stage=attest status=pass',
+      '[PHYSPROOF-METAL|SILICON-GATE] stage=attest status=pass',
       parsed.commit_sha ? `sha=${String(parsed.commit_sha).slice(0, 12)}` : '',
       parsed.crate_count ? `crates=${parsed.crate_count}` : '',
       parsed.metrics?.smt_fuzz_total
@@ -3148,11 +3146,11 @@ async function handleSyncUpload(
         purgeEdgeCache(url.origin, ['/metal-status.json']),
         env.LIVE_TRACE.getByName('engine')
           .ingest({
-            session_id: `verified-metal-${String(parsed.commit_sha || 'ci').slice(0, 12)}`,
+            session_id: `physproof-metal-${String(parsed.commit_sha || 'ci').slice(0, 12)}`,
             active: false,
-            active_module: 'VerifiedMetal.Stage0.DualIsa',
-            model: 'Verified Metal CI',
-            events: [{ kind: 'status', module: 'VerifiedMetal.Stage0.DualIsa', text: summary }],
+            active_module: 'PhysProofSystem.Metal.Stage0',
+            model: 'PhysProof System Metal CI',
+            events: [{ kind: 'status', module: 'PhysProofSystem.Metal.Stage0', text: summary }],
           })
           .catch((err) => console.error(JSON.stringify({ event: 'metal_status_notify_err', error: String(err) }))),
       ])

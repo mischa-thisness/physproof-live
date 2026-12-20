@@ -1126,17 +1126,15 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     }
     const vmLink = document.createElement('a');
     vmLink.className = 'rv-thm-link';
-    vmLink.href = 'https://metal.thisness.us/';
-    vmLink.target = '_blank';
-    vmLink.rel = 'noopener';
-    vmLink.textContent = 'METAL.THISNESS.US ↗';
+    vmLink.href = '#soc';
+    vmLink.textContent = 'SILICON & METAL (#SOC) →';
     vmLink.dataset.tipKey = 'eng.link.metal';
     vmBadges.appendChild(vmLink);
     vmTop.append(vmName, vmBadges);
     const vmProp = document.createElement('div');
     vmProp.className = 'rv-thm-prop';
     vmProp.textContent =
-      'Dual-ISA zero-OS Stage-0 VCG (RV64GC 270 B & AArch64 EL2 278 B .pcbm) + Browser Wasm Proof #103 (Lrat0, 69.8 ms, 0 axioms) + 242-insn 4D CartPole Q4.11 ZOH .pcbm payload (1,106 B, 256/256 bit-exact).';
+      'Consolidated physproof-system/metal/tcb/ RV64GC E1 Stage-0 PMP monitor (270 B .pcbm) + Browser Wasm Proof #103 (Lrat0, 69.8 ms, 0 axioms) + 242-insn 4D CartPole Q4.11 ZOH .pcbm payload (1,106 B, 256/256 bit-exact).';
     vmRow.append(vmTop, vmProp);
     tFrag.appendChild(vmRow);
 

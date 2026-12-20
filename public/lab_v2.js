@@ -1768,10 +1768,8 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
         title: 'DR-20261217-28F2',
       })
     );
-    const aVmSite = tip(domEl('a', 'btn btn-xs', 'OPEN METAL.THISNESS.US ↗'), 'lab.v2.metal_site');
-    aVmSite.href = 'https://metal.thisness.us/';
-    aVmSite.target = '_blank';
-    aVmSite.rel = 'noopener';
+    const aVmSite = tip(domEl('a', 'btn btn-xs', 'OPEN #SOC SILICON & METAL →'), 'lab.v2.metal_site');
+    aVmSite.href = '#soc';
     vmBtns.append(bVmLrat, bVmDr, aVmSite);
     vmCard.appendChild(vmBtns);
     microGrid.appendChild(vmCard);
@@ -1909,22 +1907,20 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
         title: 'Lane 1 Phase 2: 6D Quadrotor, Symplectic & 2-Qubit Lindblad',
       })
     );
-    const bTriL3P2 = tip(domEl('button', 'btn btn-xs btn-verify', 'LANE 3: x86_64 + BBC + 100K/1M'), 'lab.v2.tri_lane3');
+    const bTriL3P2 = tip(domEl('button', 'btn btn-xs btn-verify', 'CNL-BC75: METAL CONSOLIDATION'), 'lab.v2.tri_lane3');
     bTriL3P2.type = 'button';
     bTriL3P2.addEventListener('click', () =>
-      onOpenSource?.('docs/X86_64_BBC_AND_U3_SCALE_RECEIPT.md', {
-        repo: 'metal',
-        title: 'Lane 3 Phase 2: x86_64 VMX, Interleaved BBC & 100k/1M Fuzz',
+      onOpenSource?.('docs/council/CNL-20261220-BC75_verified_metal_consolidation.md', {
+        repo: 'system',
+        title: 'CNL-20261220-BC75 Bare-Metal Consolidation Council',
       })
     );
     const bTriStorz = tip(domEl('button', 'btn btn-xs', 'VERIFY #108 (STORZ BELL)'), 'lab.quest.verify_wasm');
     bTriStorz.dataset.tipLive = 'storz_superconducting_bell_e4 · E4 raw superconducting Bell closure';
     bTriStorz.type = 'button';
     bTriStorz.addEventListener('click', () => onVerifyProof?.('storz_superconducting_bell_e4'));
-    const aTriVm = tip(domEl('a', 'btn btn-xs', 'VERIFIED METAL OBSERVATORY ↗'), 'lab.v2.metal_site');
-    aTriVm.href = 'https://metal.thisness.us/';
-    aTriVm.target = '_blank';
-    aTriVm.rel = 'noopener';
+    const aTriVm = tip(domEl('a', 'btn btn-xs', 'SILICON & METAL (#SOC) →'), 'lab.v2.metal_site');
+    aTriVm.href = '#soc';
     triActions.append(bTriL2P2, bTriL1P2, bTriL3P2, bTriStorz, aTriVm);
 
     panel.append(hdr, kpiRow, waveGrid, ctaRow, triHdr, triGrid, triActions);

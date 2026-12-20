@@ -1380,6 +1380,16 @@ def compute_trust_contracts(
             if psr_hits:
                 permanent_sorry_modules = len(psr_hits)
 
+    # Dynamic Gate 15 counts (CNL-20261220-BC75 PR-3: zero hardcoded literals)
+    live_wasm_cores = len(list((live_dir / "public").glob("*.wasm"))) + (1 if (live_dir / "src" / "edge.wasm").is_file() else 0)
+    src_reg_path = live_dir / "src" / "source_registry.ts"
+    live_source_repos = 17
+    if src_reg_path.is_file():
+        sr_txt = src_reg_path.read_text(encoding="utf-8", errors="replace")
+        m_specs = re.search(r"export const SOURCE_REPO_SPECS.*?=\s*\[(.*?)\];", sr_txt, re.S)
+        if m_specs:
+            live_source_repos = len(re.findall(r"^\s+id:\s*'[^']+',", m_specs.group(1), re.M))
+
     if stamp_trust:
         if (physproof_dir / "TRUST.md").is_file():
             stamp_trust_pins_in_file(
@@ -1433,8 +1443,8 @@ def compute_trust_contracts(
                 [
                     ("pinned_sha", _git_head_sha(live_dir), "`physproof-live` `HEAD`"),
                     ("nanoda_lib_version", "0.4.33", "`public/kernel.wasm` (`ammkrn/nanoda_lib`)"),
-                    ("wasm_cores", "10", "`physproof`, `edge`, `ui`, `log`, `graph`, `riscv`, `soc`, `control`, `tips`, `kernel`"),
-                    ("allowlisted_source_repos", "17", "`src/source_registry.ts` (`SOURCE_REPO_SPECS`)"),
+                    ("wasm_cores", str(live_wasm_cores), "`physproof`, `edge`, `ui`, `log`, `graph`, `riscv`, `soc`, `control`, `tips`, `kernel`, `stage0_lrat`, `metal-smt`, `metal-trace`"),
+                    ("allowlisted_source_repos", str(live_source_repos), "`src/source_registry.ts` (`SOURCE_REPO_SPECS`)"),
                     ("verified_closures", str(verified_closures), f"`public/data/proofs.json` (`{pp_closures}` `PhysProof` + `{sys_closures}` `system`)"),
                     ("mcp_tools", "16", "`src/agent_interop.ts` & `public/webmcp.js`"),
                     ("mcp_resources", "11", "`src/agent_interop.ts`"),
@@ -1499,8 +1509,8 @@ def compute_trust_contracts(
         "live": {
             "forbidden_escape_hatches": int(pp_surf.get("forbidden_total", 0)) + int(sys_surf.get("forbidden_total", 0)),
             "verified_closures": verified_closures,
-            "wasm_cores": 10,
-            "allowlisted_source_repos": 17,
+            "wasm_cores": live_wasm_cores,
+            "allowlisted_source_repos": live_source_repos,
             "mcp_tools": 16,
             "mcp_resources": 11,
             "docs_indexed": total_docs,

@@ -1,0 +1,113 @@
+/* PhysProof Live — Consolidated Bare-Metal Commercial Silicon Panel (#soc · lazy CSS, +0 B cold boot) */
+.soc-metal-workbench {
+  margin-top: 14px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.soc-metal-strata {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.soc-metal-card {
+  background: var(--bg-elev, #07090d);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.soc-metal-card.is-e1 {
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+.soc-metal-card.is-e0 {
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+.soc-metal-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.soc-metal-card-name {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.soc-metal-card-meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.soc-metal-card-desc {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--fg-dim, #cbd5e1);
+}
+
+.soc-metal-labs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.soc-metal-lab {
+  background: var(--bg-elev, #07090d);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.soc-metal-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.soc-metal-out {
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.5;
+  background: #000000;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 8px 10px;
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--fg);
+}
+
+.soc-metal-out.is-ok {
+  border-color: rgba(52, 211, 153, 0.55);
+  color: #6ee7b7;
+}
+
+.soc-metal-out.is-cex {
+  border-color: rgba(248, 113, 113, 0.55);
+  color: #fca5a5;
+}
+
+@media (max-width: 960px) {
+  .soc-metal-strata,
+  .soc-metal-labs {
+    grid-template-columns: 1fr;
+  }
+}

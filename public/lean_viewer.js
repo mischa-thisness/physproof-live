@@ -521,7 +521,6 @@ export const REPO_META = {
   system: { owner: 'mischa-thisness', slug: 'physproof-system', pinnedRef: 'main', defaultEntry: 'README.md', license: 'MIT' },
   live: { owner: 'mischa-thisness', slug: 'physproof-live', pinnedRef: 'main', defaultEntry: 'README.md', license: 'MIT' },
   forge: { owner: 'mischa-thisness', slug: 'physproof-forge', pinnedRef: 'main', defaultEntry: 'README.md', license: 'MIT' },
-  metal: { owner: 'mischa-thisness', slug: 'verified-metal', pinnedRef: 'main', defaultEntry: 'README.md', license: 'MIT' },
   quantuminfo: { owner: 'mischa-thisness', slug: 'lean-quantum-info', pinnedRef: '98e165e0348c67854470d2e568d4b39310da3a5f', defaultEntry: 'README.md', license: 'MIT' },
   mathlib4: { owner: 'leanprover-community', slug: 'mathlib4', pinnedRef: 'b19a33db3379b26e9dd8e640ee93c4f0548fca0a', defaultEntry: 'Mathlib.lean', license: 'Apache-2.0' },
   batteries: { owner: 'leanprover-community', slug: 'batteries', pinnedRef: '18769424d1fbdc9c879be31a1c59d2f3aa5622b1', defaultEntry: 'Batteries.lean', license: 'Apache-2.0' },

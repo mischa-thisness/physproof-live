@@ -1,0 +1,366 @@
+// PhysProof Live — Consolidated Bare-Metal Commercial Silicon Workbench (#soc · physproof-system/metal)
+// Lazy-loaded strictly inside #soc (0 B cold boot, 0 inline styles, 0 innerHTML).
+// Runs real #![no_std] Rust Wasm cores:
+//   - /metal-smt.wasm   (QF_BV CDCL + binary LRAT checked by physproof-system/metal/tcb/stage0-lrat-check)
+//   - /metal-trace.wasm (Trace2FSM 32-byte .vmt MMIO/DMA classifier & Mealy automaton verifier)
+
+const SMT_RULE_NAMES = ['NONE', 'ARENA_BOUNDS', 'FB_MMIO_WRAP', 'CAP_MMIO_FIREWALL', 'DMA_RING_ALIAS', 'WCET_LOOP_BOUND'];
+const TRACE_STATE_NAMES = ['RESET', 'INIT', 'IOMMU_LOCK', 'ARMED', 'IO_ACTIVE', 'IRQ_ACK', 'FAULT'];
+
+const SMT_PRESETS = [
+  { id: 'safe', label: 'PROVE SAFE PCBM (0x1F)', mask: 0x1f, arena: 262144, pkt: 1500, fb: 1024, wcet: 4096, cls: 'btn btn-xs btn-verify' },
+  { id: 'm1', label: 'MUTANT 1 · DROP CLAMP', mask: 0x1e, arena: 262144, pkt: 1500, fb: 1024, wcet: 4096, cls: 'btn btn-xs' },
+  { id: 'm2', label: 'MUTANT 2 · ROGUE MMIO', mask: 0x1d, arena: 262144, pkt: 1500, fb: 1024, wcet: 4096, cls: 'btn btn-xs' },
+  { id: 'm3', label: 'MUTANT 3 · DMA ALIAS', mask: 0x1b, arena: 262144, pkt: 1500, fb: 1024, wcet: 4096, cls: 'btn btn-xs' },
+  { id: 'm4', label: 'MUTANT 4 · LOOP WCET', mask: 0x17, arena: 262144, pkt: 1500, fb: 1024, wcet: 4096, cls: 'btn btn-xs' },
+  { id: 'm5', label: 'MUTANT 5 · FB WRAP', mask: 0x0f, arena: 262144, pkt: 1500, fb: 1024, wcet: 4096, cls: 'btn btn-xs' },
+];
+
+const TRACE_PRESETS = [
+  { id: 'apple_ok', label: 'APPLE SILICON DART (CLEAN)', profile: 0, fault: 0, cls: 'btn btn-xs btn-verify' },
+  { id: 'cx7_bar', label: 'CONNECTX-7 (MISSING BARRIER)', profile: 1, fault: 1, cls: 'btn btn-xs' },
+  { id: 'nvme_dma', label: 'PCIE GEN5 NVME (DMA ALIAS)', profile: 2, fault: 2, cls: 'btn btn-xs' },
+  { id: 'qcom_ok', label: 'SNAPDRAGON SMMUv3 (CLEAN)', profile: 3, fault: 0, cls: 'btn btn-xs btn-verify' },
+];
+
+const METAL_CRATE_ROWS = [
+  {
+    dir: 'metal/tcb/stage0-lrat-check',
+    stratum: 'E1 · TCB',
+    badge: 'c-pure',
+    role: '#![no_std] #![forbid(unsafe_code)] O(|P|) VMP1 binary RUP LRAT verifier (pinned into metal-smt.wasm)',
+    path: 'metal/tcb/stage0-lrat-check/src/vmp.rs',
+  },
+  {
+    dir: 'metal/tcb/vm-isa-rv64 + vm-stage0',
+    stratum: 'E1 · TCB',
+    badge: 'c-pure',
+    role: 'Hardware NAPOT PMP (L=1 W^X) + PR-0b CFG-join/signed-Lb/BLTU VCG fixes + strict cap_flags + UNIMP trap-fill (QEMU virt)',
+    path: 'metal/tcb/vm-isa-rv64/src/stage0_vcg.rs',
+  },
+  {
+    dir: 'metal/experimental/vm-stage0-aarch64',
+    stratum: 'E0 · NON-TCB',
+    badge: 'c-sorry',
+    role: 'Quarantined prototype_unisolated: MMU-off EL2 -> EL0 UART stub (no hardware Stage-2/DART/SMMUv3 yet)',
+    path: 'metal/experimental/vm-stage0-aarch64/src/main.rs',
+  },
+  {
+    dir: 'metal/experimental/vm-stage0-x86_64',
+    stratum: 'E0 · NON-TCB',
+    badge: 'c-sorry',
+    role: 'Quarantined prototype_unisolated: Ring-0 Rust X86_64Core software interpreter over .bss (no hardware VMX/EPT/VT-d)',
+    path: 'metal/experimental/vm-stage0-x86_64/src/main.rs',
+  },
+  {
+    dir: 'metal/synth/metal-smt + vm-trace-learn',
+    stratum: 'SYNTH · NON-TCB',
+    badge: 'c-live',
+    role: 'Untrusted QF_ABV + LRAT solver (100k/100k vs Z3 5.5.0) & Active L* Interleaved BBC over 5 QEMU qtest devices',
+    path: 'metal/synth/metal-smt/src/lib.rs',
+  },
+];
+
+let cssLoaded = false;
+function ensureCssLoaded() {
+  if (cssLoaded || typeof document === 'undefined') return;
+  cssLoaded = true;
+  if (document.querySelector('link[data-metal-soc-css="1"]')) return;
+  const link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = '/metal_soc.css';
+  link.dataset.metalSocCss = '1';
+  document.head.appendChild(link);
+}
+
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined && text !== null) n.textContent = String(text);
+  return n;
+}
+
+export function readSmtResultFromMemory(memory, ptr) {
+  const dv = new DataView(memory.buffer, ptr, 80);
+  const badLo = BigInt(dv.getUint32(64, true));
+  const badHi = BigInt(dv.getUint32(68, true));
+  const limLo = BigInt(dv.getUint32(72, true));
+  const limHi = BigInt(dv.getUint32(76, true));
+  return {
+    status: dv.getUint32(0, true),
+    violatedRule: dv.getUint32(4, true),
+    numVars: dv.getUint32(8, true),
+    numClauses: dv.getUint32(12, true),
+    decisions: dv.getUint32(16, true),
+    propagations: dv.getUint32(20, true),
+    conflicts: dv.getUint32(24, true),
+    learnedClauses: dv.getUint32(28, true),
+    lratSteps: dv.getUint32(32, true),
+    lratVerified: dv.getUint32(36, true),
+    propertiesChecked: dv.getUint32(40, true),
+    cexPktLen: dv.getUint32(44, true),
+    cexRxOffset: dv.getUint32(48, true),
+    cexCoordX: dv.getUint32(52, true),
+    cexCoordY: dv.getUint32(56, true),
+    cexLoopIters: dv.getUint32(60, true),
+    cexBadAddr: (badHi << 32n) | badLo,
+    cexLimit: (limHi << 32n) | limLo,
+  };
+}
+
+export function readTraceStatsFromMemory(memory, ptr) {
+  const dv = new DataView(memory.buffer, ptr, 48);
+  return {
+    profileId: dv.getUint32(0, true),
+    eventCount: dv.getUint32(4, true),
+    regCount: dv.getUint32(8, true),
+    transitionCount: dv.getUint32(12, true),
+    finalState: dv.getUint32(16, true),
+    barrierViolations: dv.getUint32(20, true),
+    iommuViolations: dv.getUint32(24, true),
+    pollLoopsBounded: dv.getUint32(28, true),
+    hcdValid: dv.getUint32(32, true),
+    iommuApertureLo: dv.getUint32(36, true),
+    iommuApertureHi: dv.getUint32(40, true),
+    faultMode: dv.getUint32(44, true),
+  };
+}
+
+export async function mountSocMetalPanel(hostEl, { onOpenSource, onVerifyProof } = {}) {
+  if (!hostEl) return;
+  ensureCssLoaded();
+
+  let metalStatus = null;
+  try {
+    const r = await fetch('/metal-status.json', { credentials: 'same-origin' });
+    if (r.ok) metalStatus = await r.json();
+  } catch (_) {}
+
+  let smtInst = null;
+  let traceInst = null;
+
+  async function ensureSmt() {
+    if (smtInst) return smtInst;
+    const res = await fetch('/metal-smt.wasm', { credentials: 'same-origin' });
+    const bytes = await res.arrayBuffer();
+    const { instance } = await WebAssembly.instantiate(bytes, {});
+    smtInst = instance;
+    return smtInst;
+  }
+
+  async function ensureTrace() {
+    if (traceInst) return traceInst;
+    const res = await fetch('/metal-trace.wasm', { credentials: 'same-origin' });
+    const bytes = await res.arrayBuffer();
+    const { instance } = await WebAssembly.instantiate(bytes, {});
+    traceInst = instance;
+    return traceInst;
+  }
+
+  const frag = document.createDocumentFragment();
+
+  // Header bar
+  const hdr = el('div', 'tel-sec-hdr');
+  const shaShort = metalStatus?.commit_sha_short || 'main';
+  const crateCount = metalStatus?.crate_count || 12;
+  hdr.append(
+    el(
+      'span',
+      '',
+      `BARE-METAL COMMERCIAL SILICON (physproof-system/metal · ${crateCount} ZERO-DEP CRATES · STAGE-0, SMT & TRACE2FSM)`
+    )
+  );
+  const hdrActs = el('span', 'tel-hdr-actions');
+  if (onOpenSource) {
+    const bCnl = el('button', 'btn btn-xs btn-verify', 'CNL-20261220-BC75');
+    bCnl.type = 'button';
+    bCnl.addEventListener('click', () =>
+      onOpenSource('docs/council/CNL-20261220-BC75_verified_metal_consolidation.md', {
+        repo: 'system',
+        title: 'CNL-20261220-BC75 Bare-Metal Consolidation Council',
+      })
+    );
+    const bDr = el('button', 'btn btn-xs', 'DR-20261220-1C48');
+    bDr.type = 'button';
+    bDr.addEventListener('click', () =>
+      onOpenSource('docs/research/DR-20261220-1C48_verified_metal_physproof_synthesis.md', {
+        repo: 'system',
+        title: 'DR-20261220-1C48 Dual-Substrate Synthesis',
+      })
+    );
+    hdrActs.append(bCnl, bDr);
+  }
+  if (onVerifyProof) {
+    const b103 = el('button', 'btn btn-xs btn-verify', 'VERIFY #103 (LRAT0)');
+    b103.type = 'button';
+    b103.addEventListener('click', () => onVerifyProof('soc_lrat0_stage0_cic0'));
+    const b109 = el('button', 'btn btn-xs btn-verify', 'VERIFY #109 (RV64 TV)');
+    b109.type = 'button';
+    b109.addEventListener('click', () => onVerifyProof('stage0_lrat_rv64_cic0'));
+    hdrActs.append(b103, b109);
+  }
+  hdrActs.append(el('span', 'pill c-pure', `physproof-system@${shaShort}`));
+  hdr.append(hdrActs);
+  frag.append(hdr);
+
+  // 1. Live Maturity Strata Cards (E1 vs E0)
+  const strataGrid = el('div', 'soc-metal-strata');
+  const isas = Array.isArray(metalStatus?.isas) ? metalStatus.isas : [];
+  for (const isa of isas) {
+    const isE1 = isa.maturity_stratum === 'E1';
+    const card = el('article', `soc-metal-card ${isE1 ? 'is-e1' : 'is-e0'}`);
+    const top = el('div', 'soc-metal-card-top');
+    top.append(
+      el('span', 'soc-metal-card-name', isa.name || isa.id),
+      el(
+        'span',
+        `badge ${isE1 ? 'c-pure' : 'c-sorry'}`,
+        isE1 ? 'E1 · HARDWARE PMP (TCB)' : 'E0 · PROTOTYPE (NON-TCB)'
+      )
+    );
+    const romTxt = isa.rom_bytes != null ? `${Number(isa.rom_bytes).toLocaleString()} B ROM` : 'unbuilt';
+    card.append(
+      top,
+      el('div', 'soc-metal-card-meta', `${isa.target || ''} · ${romTxt} · ${isa.pcbm_bytes || 0} B .pcbm · mode=${isa.isolation_mode || 'unknown'}`),
+      el('div', 'soc-metal-card-desc', isa.isolation || '')
+    );
+    strataGrid.append(card);
+  }
+  if (isas.length) frag.append(strataGrid);
+
+  // 2. Dual Interactive Bare-Metal Wasm Labs (metal-smt.wasm + metal-trace.wasm)
+  const labsGrid = el('div', 'soc-metal-labs');
+
+  // Left lab: metal-smt.wasm QF_BV + stage0-lrat-check
+  const smtBox = el('section', 'soc-metal-lab');
+  const smtHdr = el('div', 'soc-metal-card-top');
+  smtHdr.append(
+    el('span', 'soc-metal-card-name', 'IN-BROWSER METAL-SMT.WASM (QF_BV CDCL + STAGE0-LRAT-CHECK)'),
+    el('span', 'badge c-live', '31.7 KB RAW · 8.6 KB BR-11')
+  );
+  const smtBtns = el('div', 'soc-metal-btn-row');
+  const smtOut = el('pre', 'soc-metal-out', 'Initializing metal-smt.wasm (pinned to physproof-system/metal/tcb/stage0-lrat-check)…');
+
+  async function runSmtPreset(preset) {
+    try {
+      const t0 = performance.now();
+      const inst = await ensureSmt();
+      const st = inst.exports.smt_solve_pcbm(preset.arena, preset.pkt, preset.fb, preset.wcet, preset.mask);
+      const dt = (performance.now() - t0).toFixed(2);
+      const r = readSmtResultFromMemory(inst.exports.memory, inst.exports.smt_result_ptr());
+      if (st === 0) {
+        smtOut.className = 'soc-metal-out is-ok';
+        smtOut.textContent =
+          `[UNSAT PROVED · ${dt} ms] ${preset.label}\n` +
+          `  properties=${r.propertiesChecked}/5 · vars=${r.numVars} · clauses=${r.numClauses} · decisions=${r.decisions} · conflicts=${r.conflicts}\n` +
+          `  LRAT steps=${r.lratSteps} · stage0-lrat-check independent verdict=${r.lratVerified === 1 ? 'VERIFIED (empty clause □)' : 'FAILED'}`;
+      } else {
+        smtOut.className = 'soc-metal-out is-cex';
+        const ruleName = SMT_RULE_NAMES[r.violatedRule] || `RULE_${r.violatedRule}`;
+        smtOut.textContent =
+          `[SAT COUNTEREXAMPLE KILLED · ${dt} ms] ${preset.label}\n` +
+          `  violated_rule=${ruleName} · vars=${r.numVars} · clauses=${r.numClauses} · decisions=${r.decisions}\n` +
+          `  witness: pkt_len=${r.cexPktLen} · rx_off=${r.cexRxOffset} · coord=(${r.cexCoordX},${r.cexCoordY}) · loop=${r.cexLoopIters} · bad_pa=0x${r.cexBadAddr.toString(16)}`;
+      }
+    } catch (err) {
+      smtOut.className = 'soc-metal-out is-cex';
+      smtOut.textContent = `metal-smt.wasm error: ${err?.message || err}`;
+    }
+  }
+
+  for (const p of SMT_PRESETS) {
+    const b = el('button', p.cls, p.label);
+    b.type = 'button';
+    b.addEventListener('click', () => runSmtPreset(p));
+    smtBtns.append(b);
+  }
+  smtBox.append(smtHdr, smtBtns, smtOut);
+
+  // Right lab: metal-trace.wasm Trace2FSM classifier
+  const traceBox = el('section', 'soc-metal-lab');
+  const traceHdr = el('div', 'soc-metal-card-top');
+  traceHdr.append(
+    el('span', 'soc-metal-card-name', 'IN-BROWSER METAL-TRACE.WASM (TRACE2FSM .VMT -> .HCD VERIFIER)'),
+    el('span', 'badge c-live', '5.5 KB RAW · 2.1 KB BR-11')
+  );
+  const traceBtns = el('div', 'soc-metal-btn-row');
+  const traceOut = el('pre', 'soc-metal-out', 'Initializing metal-trace.wasm…');
+
+  async function runTracePreset(preset) {
+    try {
+      const t0 = performance.now();
+      const inst = await ensureTrace();
+      const cnt = inst.exports.trace_load_profile(preset.profile, preset.fault);
+      const ok = inst.exports.trace_run_classifier(cnt);
+      const dt = (performance.now() - t0).toFixed(2);
+      const st = readTraceStatsFromMemory(inst.exports.memory, inst.exports.trace_stats_ptr());
+      const stateName = TRACE_STATE_NAMES[st.finalState] || `ST_${st.finalState}`;
+      if (ok === 1) {
+        traceOut.className = 'soc-metal-out is-ok';
+        traceOut.textContent =
+          `[.HCD CONTRACT VALID · ${dt} ms] ${preset.label}\n` +
+          `  events=${st.eventCount} · registers_classified=${st.regCount} · fsm_transitions=${st.transitionCount} · final_state=${stateName}\n` +
+          `  barrier_violations=${st.barrierViolations} · iommu_violations=${st.iommuViolations} · poll_loops_bounded=${st.pollLoopsBounded}`;
+      } else {
+        traceOut.className = 'soc-metal-out is-cex';
+        traceOut.textContent =
+          `[HARDWARE FAULT TRAPPED · ${dt} ms] ${preset.label}\n` +
+          `  events=${st.eventCount} · final_state=${stateName} · hcd_valid=${st.hcdValid}\n` +
+          `  barrier_violations=${st.barrierViolations} · iommu_violations=${st.iommuViolations} (rejected fail-closed before Stage-0 admission)`;
+      }
+    } catch (err) {
+      traceOut.className = 'soc-metal-out is-cex';
+      traceOut.textContent = `metal-trace.wasm error: ${err?.message || err}`;
+    }
+  }
+
+  for (const p of TRACE_PRESETS) {
+    const b = el('button', p.cls, p.label);
+    b.type = 'button';
+    b.addEventListener('click', () => runTracePreset(p));
+    traceBtns.append(b);
+  }
+  traceBox.append(traceHdr, traceBtns, traceOut);
+
+  labsGrid.append(smtBox, traceBox);
+  frag.append(labsGrid);
+
+  // 3. 4-Way Mechanical TCB Crate Matrix (pointing directly into physproof-system/metal/)
+  const tblWrap = el('div', 'tel-tbl-wrap');
+  const tbl = el('table', 'tel-tbl');
+  const thead = el('thead');
+  const trH = el('tr');
+  for (const col of ['CONSOLIDATED CRATE PATH (physproof-system)', 'STRATUM', 'HONEST SCOPE & TCB BOUNDARY', 'SOURCE']) {
+    trH.append(el('th', '', col));
+  }
+  thead.append(trH);
+  const tbody = el('tbody');
+  for (const row of METAL_CRATE_ROWS) {
+    const tr = el('tr');
+    const tdBadge = el('td');
+    tdBadge.append(el('span', `badge ${row.badge}`, row.stratum));
+    const tdAct = el('td');
+    if (onOpenSource) {
+      const bSrc = el('button', 'btn btn-xs', 'OPEN SOURCE');
+      bSrc.type = 'button';
+      bSrc.addEventListener('click', () => onOpenSource(row.path, { repo: 'system', title: row.path }));
+      tdAct.append(bSrc);
+    }
+    tr.append(
+      el('td', 'eng-mono', row.dir),
+      tdBadge,
+      el('td', 'soc-wrap-td', row.role),
+      tdAct
+    );
+    tbody.append(tr);
+  }
+  tbl.append(thead, tbody);
+  tblWrap.append(tbl);
+  frag.append(tblWrap);
+
+  hostEl.replaceChildren(frag);
+
+  // Auto-run default safe PCBM proof + Apple Silicon clean trace once on mount (zero idle rAF)
+  runSmtPreset(SMT_PRESETS[0]);
+  runTracePreset(TRACE_PRESETS[0]);
+}

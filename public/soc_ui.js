@@ -1715,7 +1715,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     const chain = Array.isArray(manifest?.theorem_to_silicon_chain) ? manifest.theorem_to_silicon_chain : [];
     const frag = document.createDocumentFragment();
 
-    // Layer 0 Verified Metal Bridge: Pure-CIC_0 Lrat0 + Stage-0 VCG CNF Binding
+    // Layer 0 Bare-Metal Silicon Bridge (physproof-system/metal): Pure-CIC_0 Lrat0 + Stage-0 VCG CNF Binding
     const vmRow = document.createElement('div');
     vmRow.className = 'rv-thm-row';
     const vmTop = document.createElement('div');
@@ -1728,11 +1728,11 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     const vmB1 = document.createElement('span');
     vmB1.className = 'badge badge-wx';
     vmB1.dataset.tipKey = 'badge.vm_stage0';
-    vmB1.textContent = 'VERIFIED METAL · STAGE-0 VCG+LRAT0';
+    vmB1.textContent = 'PHYSPROOF-SYSTEM/METAL · STAGE-0 LRAT0';
     const vmB2 = document.createElement('span');
     vmB2.className = 'badge badge-lock';
     vmB2.dataset.tipKey = 'badge.pure_cic0';
-    vmB2.textContent = 'PURE CIC₀ · 0 AX · 4/4 MUTANTS KILLED';
+    vmB2.textContent = 'PURE CIC₀ · 0 AX · 6/6 WIRE MUTANTS';
     vmBadges.append(vmB1, vmB2);
     if (onVerifyProof) {
       const vmVerBtn = document.createElement('button');
@@ -1758,32 +1758,32 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       vmSrcBtn.addEventListener('click', () =>
         onOpenSource('silicon/PhysProofSoC/Lrat0.lean', { repo: 'system', title: 'PhysProofSoC.Lrat0' })
       );
-      const vmDrBtn = document.createElement('button');
-      vmDrBtn.type = 'button';
-      vmDrBtn.className = 'btn btn-xs';
-      vmDrBtn.dataset.tipKey = 'soc.btn.dr28f2';
-      vmDrBtn.textContent = 'DR-20261217-28F2';
-      vmDrBtn.addEventListener('click', () =>
-        onOpenSource('docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md', {
-          repo: 'forge',
-          title: 'DR-20261217-28F2',
+      const vmCnlBtn = document.createElement('button');
+      vmCnlBtn.type = 'button';
+      vmCnlBtn.className = 'btn btn-xs';
+      vmCnlBtn.dataset.tipKey = 'soc.btn.dr28f2';
+      vmCnlBtn.textContent = 'CNL-20261220-BC75';
+      vmCnlBtn.addEventListener('click', () =>
+        onOpenSource('docs/council/CNL-20261220-BC75_verified_metal_consolidation.md', {
+          repo: 'system',
+          title: 'CNL-20261220-BC75 Bare-Metal Consolidation',
         })
       );
-      vmBadges.append(vmSrcBtn, vmDrBtn);
+      vmBadges.append(vmSrcBtn, vmCnlBtn);
     }
     const vmExt = document.createElement('a');
     vmExt.className = 'btn btn-xs';
-    vmExt.href = 'https://metal.thisness.us/';
+    vmExt.href = 'https://github.com/mischa-thisness/physproof-system/tree/main/metal';
     vmExt.target = '_blank';
     vmExt.rel = 'noopener';
     vmExt.dataset.tipKey = 'eng.link.metal';
-    vmExt.textContent = 'METAL.THISNESS.US ↗';
+    vmExt.textContent = 'PHYSPROOF-SYSTEM/METAL ↗';
     vmBadges.appendChild(vmExt);
     vmTop.append(vmName, vmBadges);
     const vmProp = document.createElement('div');
     vmProp.className = 'rv-thm-prop';
     vmProp.textContent =
-      'Browser Wasm Proof #103 (69.8 ms nanoda_lib, 289 decls, 0 axioms, 0 Quot): closes arXiv:2611.28704 VMP1 dummy-CNF forgery across dual-ISA RV64GC (270 B .pcbm) & AArch64 EL2 (278 B .pcbm), backed by 10,000/10,000 metal-smt vs Z3 5.5.0 QF_ABV differential fuzz agreements (3,754/3,754 LRAT / 61.1M steps).';
+      'Browser Wasm Proof #103 (69.8 ms nanoda_lib, 289 decls, 0 axioms, 0 Quot) + Proof #109 (35-insn RV64GC translation validation): universal RUP LRAT soundness and exact-CNF binding paired with consolidated physproof-system/metal/tcb/ RV64GC E1 hardware PMP monitor (PR-0b VCG fixes).';
     vmRow.append(vmTop, vmProp);
     frag.appendChild(vmRow);
 
@@ -1855,10 +1855,10 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       tr.append(tdId, tdTier, tdLayer, tdClaim, tdScope);
       frag.appendChild(tr);
     }
-    // Layer-0 Verified Metal Stage-0 VCG + Pure-CIC_0 Lrat0 Bridge Ledger Row
+    // Layer-0 Bare-Metal Stage-0 LRAT0 Bridge Ledger Row (physproof-system/metal)
     const vmTr = document.createElement('tr');
     const vmId = document.createElement('td');
-    vmId.textContent = 'VM-LRAT0';
+    vmId.textContent = 'METAL-LRAT0';
     const vmTierTd = document.createElement('td');
     const vmBadge = document.createElement('span');
     vmBadge.className = 'badge c-pure';
@@ -1869,11 +1869,11 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     const vmClaim = document.createElement('td');
     vmClaim.className = 'soc-wrap-td';
     vmClaim.textContent =
-      'Pure-CIC₀ linear-time RUP+Delete LRAT & Stage-0 VCG 7-clause refutation soundness (PhysProofSoC.Lrat0, 0 axioms, 0 Quot, 4/4 mutants L1..L4 killed) paired with #![no_std] verified-metal VMP1 .pcbm admission.';
+      'Pure-CIC₀ linear-time RUP+Delete LRAT & exact-CNF binding soundness (PhysProofSoC.Lrat0, 0 axioms, 0 Quot, 6/6 wire mutants killed) paired with consolidated #![no_std] physproof-system/metal/tcb/ RV64GC E1 PMP monitor.';
     const vmScope = document.createElement('td');
     vmScope.className = 'soc-wrap-td soc-muted-td';
     vmScope.textContent =
-      'Binds VMP1 proof bytes strictly to Stage-0 RV64IM VCG clauses (rejecting forged [[1],[-1]] dummy CNFs); COTS IOMMU/DART/SMMUv3/VT-d DMA & speculation fences remain explicit hardware TCB (verified-metal/TRUST.md).';
+      'RV64GC E1 hardware PMP on QEMU virt (PR-0b VCG fixes); AArch64 & x86-64 remain E0 non-TCB prototypes in metal/experimental/, and COTS microarchitectural side channels sit in Stratum-3 TCB (physproof-system/TRUST.md §6).';
     vmTr.append(vmId, vmTierTd, vmLayer, vmClaim, vmScope);
     frag.appendChild(vmTr);
     ledgerBodyEl.replaceChildren(frag);
@@ -3212,6 +3212,14 @@ export async function mountSocObservatory(rootEl, opts = {}) {
   // Run native `soc_tile_selftest` cleanly on mount (silentPulse=true -> 1 crisp GPU frame, 0 idle rAF ticks!)
   loadRom('soc_tile_selftest', true, true);
   startLoop();
+
+  // Lazy-mount consolidated Bare-Metal Commercial Silicon Workbench (physproof-system/metal) directly inside #soc
+  const metalWorkbenchEl = rootEl.querySelector('#soc-metal-workbench');
+  if (metalWorkbenchEl) {
+    import('./soc_metal_panel.js')
+      .then((m) => m?.mountSocMetalPanel?.(metalWorkbenchEl, { onOpenSource, onVerifyProof }))
+      .catch(() => {});
+  }
 
   async function reloadManifest(bust = Date.now()) {
     try {

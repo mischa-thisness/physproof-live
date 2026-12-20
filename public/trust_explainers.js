@@ -76,7 +76,7 @@ const SECTION_RULES = [
     'Four-Stratum Observatory Boundary',
     'SECTION GUIDE',
     'live',
-    'Maps what physproof-live can and cannot affect: Stratum 0 is an independent browser proof verifier (nanoda_lib Wasm), Stratum 1 is 10 bare-metal Rust Wasm cores, Stratum 2 is the hardened source proxy & append-only logs, and Stratum 3 is CSP/privacy hygiene.',
+    'Maps what physproof-live can and cannot affect: Stratum 0 is an independent browser proof verifier (nanoda_lib Wasm), Stratum 1 is 13 bare-metal Rust Wasm cores, Stratum 2 is the hardened source proxy & append-only logs, and Stratum 3 is CSP/privacy hygiene.',
     'Even if this entire website were compromised, it cannot forge a Lean proof—because your own browser independently re-checks the proof math.'
   )],
   ['epistemic & tcb matrix', tip(
@@ -106,6 +106,13 @@ const SECTION_RULES = [
     'live',
     'Explains three concrete edge guarantees: (1) /?src= only fetches allowlisted public repos and blocks config/secret files as strict JSON+nosniff, (2) Remote MCP and Browser WebMCP share identical single-source code, and (3) TRUST.md badges never fake live R2 status.',
     'Prevents the source viewer from turning into an open web proxy or script-injection hole, and keeps AI agents and humans looking at the exact same data.'
+  )],
+  ['bare-metal commercial silicon', tip(
+    'Consolidated Bare-Metal Silicon (metal/)',
+    'SECTION GUIDE',
+    'live',
+    'Maps the 4-way mechanical TCB layout consolidated into physproof-system/metal/ per CNL-20261220-BC75: E1 RV64GC hardware PMP crates in metal/tcb/, quarantined E0 AArch64/x86-64 prototypes in metal/experimental/, untrusted SMT/Trace2FSM synthesizers in metal/synth/, and integration tests in metal/integration/.',
+    'Keeps hardware-enforced RISC-V monitors cleanly separated from early prototypes and untrusted solvers using automated build checks instead of promises.'
   )],
   ['bv_decide confinement', tip(
     'bv_decide Pinning & Three-Way ROM Counts',

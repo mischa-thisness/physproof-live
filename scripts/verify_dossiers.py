@@ -1416,7 +1416,7 @@ def verify_all_gates(
             if not is_ko and not mod_e3 and not emp["corpus_validation_links"] and not has_manual_repo_anchor:
                 cit_toks = _extract_tokens(" ".join(cit_titles_blob))
                 mod_toks = _extract_tokens(
-                    " ".join([mod.replace(".", " "), summ["plain_thesis"], summ["formal_envelope"], " ".join(list(m_decls)[:40])])
+                    " ".join([mod.replace(".", " "), summ["plain_thesis"], summ["formal_envelope"], " ".join(sorted(m_decls))])
                 )
                 if cit_toks and mod_toks and len(cit_toks & mod_toks) == 0:
                     errors.append(f"[Gate 17] {rel_lbl}: zero lexical domain overlap between cited paper titles and module {mod}")

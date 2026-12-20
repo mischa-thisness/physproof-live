@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Unified Dual-Substrate Silicon Observatory (`v0.18.87` · `CNL-20261220-BC75` PR-2 + PR-3 + Zero-Trace Cleanup)
+- **Bare-Metal Commercial Silicon Workbench Integrated into `#soc` (`public/soc_metal_panel.js`, `public/metal_soc.css`, `public/soc_ui.js`, `public/index.html`, `crates/physproof-metal-{smt,trace}`):**
+  - Integrated consolidated `physproof-system/metal/` directly inside the `#soc` SILICON tab (`+0 B` cold boot, strict CSP, zero inline styles): live `/metal-status.json` `E1`/`E0` strata cards, interactive in-browser `metal-smt.wasm` QF_BV CDCL + `stage0-lrat-check` prover (safe PCBM + 5/5 mutants), interactive `metal-trace.wasm` Trace2FSM `.vmt` -> `.hcd` verifier, and 4-way mechanical TCB crate source links into `physproof-system/metal/`.
+  - Added two lazy Rust `#![no_std]` Wasm cores (`public/metal-smt.wasm` `31.7 KiB` raw / `8.6 KiB` Br-11 pinned via Cargo git-dep straight to `physproof-system/metal/tcb/stage0-lrat-check`, and `public/metal-trace.wasm` `5.5 KiB` raw / `2.1 KiB` Br-11), bringing `wasm_cores` to `13`.
+  - Removed standalone `verified-metal` from `SOURCE_REPO_SPECS` (`17` allowlisted repos; `metal` alias maps to `physproof-system`), unified `PUT metal-status.json` auth under `SYNC_TOKEN` (retiring standalone `METAL_STATUS_TOKEN`), scrubbed all `metal.thisness.us` / `verified-metal` outbound links across `#soc`, `#engine`, `#os`, `#control`, `#lab`, `#live`, and `tips.wasm`, made Gate 15 `wasm_cores`/`allowlisted_source_repos` counts dynamic (`scripts/extract_physproof.py`), and fixed Gate 17 deterministic sort (`scripts/verify_dossiers.py`). Bumped `ASSET_REV` to `0.18.87` (`/__edge_root_v121`).
+
 ### Security & Governance (`v0.18.86` · `CNL-20261220-BC75` PR-0a)
 - **Least-Privilege `METAL_STATUS_TOKEN` Edge Split, Allowlisted Isolation Gate & Live Research/Council Publication (`src/{worker,agent_interop}.ts`, `public/{docs_data.js,data/metal-status.json}`, `tests/{metal_status_and_receipts,wasm_and_worker}.test.mjs`, `package.json`, `server.json` — 2026-12-19):**
   - Split `METAL_STATUS_TOKEN` away from global `SYNC_TOKEN` in `handleSyncUpload` (`src/worker.ts`), scoping it strictly to `PUT /` `metal-status.json` / `head/metal-status.json` (returning `401` on all other R2 targets) and enforcing allowlisted `isolation_mode` enums + fail-closed rejection (`400`) of refuted AArch64 Stage-2 / x86-64 `VMX/EPT+VT-d` claims.

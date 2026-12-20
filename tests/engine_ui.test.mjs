@@ -489,12 +489,12 @@ test('Proved Function Mirror (PhysProofSoC.Lrat0): valid Stage-0 witness & 4/4 m
     'PhysProof.Targets.GrandUnification'
   );
 
-  // 8. Verified Metal repository is allowlisted for Sanctuary ?src= reads behind SENSITIVE_SRC_DENY_RE
+  // 8. Consolidated metal alias resolves to physproof-system behind SENSITIVE_SRC_DENY_RE
   const { resolveSourceRepo, isValidSourcePath } = await import('../src/source_registry.ts');
   const metalSpec = resolveSourceRepo('metal');
-  assert.ok(metalSpec && metalSpec.fullName === 'mischa-thisness/verified-metal');
-  assert.equal(isValidSourcePath('crates/stage0-lrat-check/src/vmp.rs', metalSpec), true);
-  assert.equal(isValidSourcePath('crates/vm-isa-rv64/src/stage0_vcg.rs', metalSpec), true);
+  assert.ok(metalSpec && metalSpec.fullName === 'mischa-thisness/physproof-system');
+  assert.equal(isValidSourcePath('metal/tcb/stage0-lrat-check/src/vmp.rs', metalSpec), true);
+  assert.equal(isValidSourcePath('metal/tcb/vm-isa-rv64/src/stage0_vcg.rs', metalSpec), true);
   assert.equal(isValidSourcePath('wrangler.jsonc', metalSpec), false);
-  assert.equal(isValidSourcePath('.github/workflows/ci.yml', metalSpec), false);
+  assert.equal(isValidSourcePath('.github/workflows/ci-metal.yml', metalSpec), false);
 });

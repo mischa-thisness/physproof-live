@@ -11,6 +11,8 @@ export interface MetalStatusIsa {
 
 export interface MetalStatusPayload {
   schema?: string;
+  repo?: string;
+  metal_subdir?: string;
   commit_sha?: string;
   crate_count?: number;
   external_deps?: number;
@@ -41,28 +43,14 @@ export async function authorizeSyncPutTarget(args: {
   target: string | null;
   token: string;
   syncExpected?: string;
-  metalExpected?: string;
   eq: (a: string, b: string) => Promise<boolean>;
-}): Promise<
-  | { ok: true; via: 'sync' | 'metal' }
-  | { ok: false; status: 401 | 503; error: string }
-> {
-  const { target, token, syncExpected, metalExpected, eq } = args;
-  const isMetal = isMetalStatusTarget(target);
-
-  if (isMetal) {
-    if (!metalExpected && !syncExpected) {
-      return { ok: false, status: 503, error: 'metal_status_token_not_configured' };
-    }
-  } else if (!syncExpected) {
+}): Promise<{ ok: true; via: 'sync' } | { ok: false; status: 401 | 503; error: string }> {
+  const { token, syncExpected, eq } = args;
+  if (!syncExpected) {
     return { ok: false, status: 503, error: 'sync_token_not_configured' };
   }
-
-  if (token && syncExpected && (await eq(token, syncExpected))) {
+  if (token && (await eq(token, syncExpected))) {
     return { ok: true, via: 'sync' };
-  }
-  if (isMetal && token && metalExpected && (await eq(token, metalExpected))) {
-    return { ok: true, via: 'metal' };
   }
   return { ok: false, status: 401, error: 'unauthorized' };
 }

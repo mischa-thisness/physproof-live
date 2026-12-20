@@ -186,7 +186,7 @@ test('Wave 2: Unified 5-repo docs_data.js covers 100% docs/**/*.md, all 5 TRUST.
 
   assert.ok(searchDocsCatalog({ repo: 'forge' }).length >= 12, 'Expected >=12 forge docs (11 docs/ + TRUST.md)');
   assert.ok(searchDocsCatalog({ q: 'CNL-20261215-64E6' }).length >= 1);
-  assert.equal(ALLOWLISTED_REPO_IDS.length, 18);
+  assert.equal(ALLOWLISTED_REPO_IDS.length, 17);
 });
 
 test('Wave 3A: Single-source glossary_data.js, <=4KB Br-11 glossary_match.js, acyclic DAG, 3 trails & <0.15ms p95 search', async () => {
@@ -569,15 +569,15 @@ test('Wave 4: 16/16 Remote MCP == WebMCP tool-name & 17-repo enum parity + physp
   const webmcpNames = WEBMCP_TOOLS.map((t) => t.name).sort();
   assert.deepEqual(webmcpNames, remoteNames, 'WebMCP and Remote MCP tool names must match 16/16');
 
-  // Exact 18-repo enum parity on physproof_read_source
+  // Exact 17-repo enum parity on physproof_read_source
   const remoteReadSrc = MCP_TOOLS.find((t) => t.name === 'physproof_read_source');
   const webmcpReadSrc = WEBMCP_TOOLS.find((t) => t.name === 'physproof_read_source');
   assert.deepEqual(
     [...webmcpReadSrc.inputSchema.properties.repo.enum].sort(),
     [...remoteReadSrc.inputSchema.properties.repo.enum].sort(),
-    'WebMCP physproof_read_source repo enum must match all 18 allowlisted repos'
+    'WebMCP physproof_read_source repo enum must match all 17 allowlisted repos'
   );
-  assert.equal(webmcpReadSrc.inputSchema.properties.repo.enum.length, 18);
+  assert.equal(webmcpReadSrc.inputSchema.properties.repo.enum.length, 17);
 
   // Execute physproof_glossary & physproof_docs_catalog + physproof://glossary & physproof://trust via Remote MCP JSON-RPC
   const mockEnv = {

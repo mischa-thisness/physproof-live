@@ -3235,10 +3235,11 @@ function buildDispatchCardFragment(dp, { impact = null, onOpenMod = null, onOpen
       addLink('os', '⚙ #OS RV64GC', 'Inspect verified RV64GC OS in #os', { kind: 'os', target: dp.os });
     }
     if (dp.engine) {
-      addLink('engine', '⚡ #ENGINE & METAL', 'Inspect Autonomous Engine & Verified Metal Observatory in #engine', { kind: 'engine', target: dp.engine });
+      addLink('engine', '⚡ #ENGINE & METAL', 'Inspect Autonomous Engine & Bare-Metal Observatory in #engine', { kind: 'engine', target: dp.engine });
     }
     if (dp.metal) {
-      addLink('article', '⬡ VERIFIED-METAL DOC', `Open metal:${dp.metal} in Reading Sanctuary`, null, { docRepo: 'metal', docPath: dp.metal });
+      const mPath = String(dp.metal).startsWith('metal/') ? dp.metal : `metal/${dp.metal}`;
+      addLink('article', '⬡ METAL DOC', `Open system:${mPath} in Reading Sanctuary`, null, { docRepo: 'system', docPath: mPath });
     }
     frag.appendChild(links);
   }

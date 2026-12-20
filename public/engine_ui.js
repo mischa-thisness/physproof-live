@@ -118,7 +118,7 @@ export function resolveEngineTargetModule(target) {
 // ---------------------------------------------------------------------------
 // Pure-CIC_0 Proved Function Mirror: PhysProofSoC.Lrat0
 // 1:1 executable counterpart of `silicon/PhysProofSoC/Lrat0.lean` (Proof #103)
-// and `verified-metal/crates/stage0-lrat-check/src/vmp.rs` + `stage0_vcg.rs`.
+// and `physproof-system/metal/tcb/stage0-lrat-check/src/vmp.rs` + `stage0_vcg.rs`.
 // ---------------------------------------------------------------------------
 
 export const STAGE0_VCG_OBLIGATIONS = Object.freeze([
@@ -1367,8 +1367,8 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
 
   function buildVerifiedMetalProgressCard() {
     const ms = state.metalStatus;
-    const crateCount = ms?.crate_count || 14;
-    const shaShort = String(ms?.commit_sha || '3300a1f').slice(0, 8);
+    const crateCount = ms?.crate_count || 12;
+    const shaShort = String(ms?.commit_sha || '5c3a885').slice(0, 8);
     const rv64Pcbm = ms?.metrics?.rv64_pcbm_bytes || 270;
     const a64Pcbm = ms?.metrics?.aarch64_pcbm_bytes || 278;
     const x86Pcbm = ms?.metrics?.x86_64_pcbm_bytes || 454;
@@ -1381,8 +1381,8 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     const card = el('section', 'eng-card');
     const hdr = el('div', 'eng-card-hdr');
     hdr.append(
-      el('span', 'eng-card-title', 'VERIFIED METAL PROGRESS · 3-ISA STAGE-0, INTERLEAVED BBC, METAL-SMT & RV64GC TV', 'eng.metal.hdr'),
-      el('span', 'pill eng-tier-a', `${crateCount} COMMITTED CRATES · 0 EXTERNAL DEPS · RV64GC + AARCH64 + x86_64 · ${srcPill}`, 'eng.metal.pill')
+      el('span', 'eng-card-title', 'BARE-METAL COMMERCIAL SILICON (physproof-system/metal) · STAGE-0, METAL-SMT & RV64GC TV', 'eng.metal.hdr'),
+      el('span', 'pill eng-tier-a', `${crateCount} ZERO-DEP CRATES · RV64GC E1 + E0 PROTOTYPES · ${srcPill}`, 'eng.metal.pill')
     );
     card.append(hdr);
 
@@ -1390,7 +1390,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       el(
         'div',
         'eng-card-sub',
-        `Clean-room bare-metal verification stack collapsing the legacy OS/driver/runtime TCB into statically verified 3-ISA Stage-0 monitors (verified-metal ${shaShort}), bridged into PhysProof via Pure-CIC₀ Proofs #103 (PhysProofSoC.Lrat0) & #109 (Stage0LratValidation, 0 axioms).`
+        `Consolidated bare-metal commercial silicon subsystem inside physproof-system/metal/ (${shaShort}) — 4-way mechanical TCB topology bridged into PhysProof via Pure-CIC₀ Proofs #103 (PhysProofSoC.Lrat0) & #109 (Stage0LratValidation, 0 axioms). Interactive metal-smt.wasm & metal-trace.wasm labs live in the #soc SILICON tab.`
       )
     );
 
@@ -1454,18 +1454,18 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         detail:
           'Zero-heap O(|P|) linear-time RUP + Add/Delete LRAT proof verifier & VMP1 clause-binding gate (verify_vmp_container_against_vcg_cnf) deterministically rejecting forged dummy CNFs.',
         actions: [
-          makeBtn('vmp.rs', 'btn btn-xs', () => opts.onOpenSource?.('crates/stage0-lrat-check/src/vmp.rs', { repo: 'metal', title: 'stage0-lrat-check/src/vmp.rs' }), 'eng.btn.source'),
+          makeBtn('vmp.rs', 'btn btn-xs', () => opts.onOpenSource?.('metal/tcb/stage0-lrat-check/src/vmp.rs', { repo: 'system', title: 'metal/tcb/stage0-lrat-check/src/vmp.rs' }), 'eng.btn.source'),
         ],
       },
       {
-        name: 'vm-isa-rv64 + vm-stage0',
+        name: 'vm-isa-rv64 + vm-stage0 (E1 TCB)',
         tier: TRUST_TIERS.CLASS_A_KERNEL,
-        target: 'riscv64gc-unknown-none-elf · 10,844 B · 270 B .pcbm',
+        target: 'riscv64gc-unknown-none-elf · 14,524 B · 270 B .pcbm',
         detail:
-          'Real 32-bit RV64IM decoder/encoder, 8-entry locked NAPOT PMP (L=1 W^X) emulator, in-TCB emit_rv64_stage0_vcg_packed_cnf (5/5 binary mutants killed), and live QEMU virt -bios none CI boot.',
+          'Real 32-bit RV64IM decoder/encoder, 8-entry locked NAPOT PMP (L=1 W^X), PR-0b VCG fixes (CFG joins, signed Lb, full-width BLTU loops, strict cap_flags, UNIMP trap-fill), and live QEMU virt CI boot.',
         actions: [
-          makeBtn('stage0_vcg.rs', 'btn btn-xs', () => opts.onOpenSource?.('crates/vm-isa-rv64/src/stage0_vcg.rs', { repo: 'metal', title: 'vm-isa-rv64/src/stage0_vcg.rs' }), 'eng.btn.source'),
-          makeBtn('vm-stage0', 'btn btn-xs', () => opts.onOpenSource?.('crates/vm-stage0/src/main.rs', { repo: 'metal', title: 'vm-stage0/src/main.rs' }), 'eng.btn.source'),
+          makeBtn('stage0_vcg.rs', 'btn btn-xs', () => opts.onOpenSource?.('metal/tcb/vm-isa-rv64/src/stage0_vcg.rs', { repo: 'system', title: 'metal/tcb/vm-isa-rv64/src/stage0_vcg.rs' }), 'eng.btn.source'),
+          makeBtn('vm-stage0', 'btn btn-xs', () => opts.onOpenSource?.('metal/tcb/vm-stage0/src/main.rs', { repo: 'system', title: 'metal/tcb/vm-stage0/src/main.rs' }), 'eng.btn.source'),
         ],
       },
       {
@@ -1473,9 +1473,9 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         tier: TRUST_TIERS.CLASS_C_EMPIRICAL,
         target: '#![no_std] A64 · 19,524 B ROM · 278 B .pcbm · E0 Non-TCB',
         detail:
-          'E0 prototype_unisolated: A64 decoder/encoder + MMU-off EL2 -> EL0 flat UART stub on QEMU virt (no hardware Stage-2/DART/SMMUv3 yet; quarantined outside TCB per CNL-20261220-BC75).',
+          'E0 prototype_unisolated: A64 decoder/encoder + MMU-off EL2 -> EL0 flat UART stub on QEMU virt (no hardware Stage-2/DART/SMMUv3 yet; quarantined in metal/experimental/ per CNL-20261220-BC75).',
         actions: [
-          makeBtn('stage0_vcg.rs', 'btn btn-xs', () => opts.onOpenSource?.('crates/vm-isa-aarch64/src/stage0_vcg.rs', { repo: 'metal', title: 'vm-isa-aarch64/src/stage0_vcg.rs' }), 'eng.btn.source'),
+          makeBtn('stage0_vcg.rs', 'btn btn-xs', () => opts.onOpenSource?.('metal/experimental/vm-isa-aarch64/src/stage0_vcg.rs', { repo: 'system', title: 'metal/experimental/vm-isa-aarch64/src/stage0_vcg.rs' }), 'eng.btn.source'),
           makeBtn('CNL-BC75', 'btn btn-xs', () => opts.onOpenSource?.('docs/council/CNL-20261220-BC75_verified_metal_consolidation.md', { repo: 'system', title: 'CNL-20261220-BC75 Consolidation Council' }), 'eng.btn.receipt'),
         ],
       },
@@ -1484,10 +1484,10 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         tier: TRUST_TIERS.CLASS_C_EMPIRICAL,
         target: '#![no_std] x86_64 · 23,340 B ROM · 454 B .pcbm · E0 Non-TCB',
         detail:
-          'E0 prototype_unisolated: Intel SDM subset decoder + PVH Ring-0 Rust X86_64Core software interpreter over .bss GUEST_RAM on QEMU q35 (no hardware VMX/EPT/VT-d; quarantined outside TCB).',
+          'E0 prototype_unisolated: Intel SDM subset decoder + PVH Ring-0 Rust X86_64Core software interpreter over .bss GUEST_RAM on QEMU q35 (no hardware VMX/EPT/VT-d; quarantined in metal/experimental/).',
         actions: [
-          makeBtn('stage0_vcg.rs', 'btn btn-xs', () => opts.onOpenSource?.('crates/vm-isa-x86_64/src/stage0_vcg.rs', { repo: 'metal', title: 'vm-isa-x86_64/src/stage0_vcg.rs' }), 'eng.btn.source'),
-          makeBtn('DR-1C48', 'btn btn-xs', () => opts.onOpenSource?.('docs/research/DR-20261220-1C48_verified_metal_physproof_synthesis.md', { repo: 'system', title: 'DR-20261220-1C48 Verified Metal Synthesis' }), 'eng.btn.receipt'),
+          makeBtn('stage0_vcg.rs', 'btn btn-xs', () => opts.onOpenSource?.('metal/experimental/vm-isa-x86_64/src/stage0_vcg.rs', { repo: 'system', title: 'metal/experimental/vm-isa-x86_64/src/stage0_vcg.rs' }), 'eng.btn.source'),
+          makeBtn('DR-1C48', 'btn btn-xs', () => opts.onOpenSource?.('docs/research/DR-20261220-1C48_verified_metal_physproof_synthesis.md', { repo: 'system', title: 'DR-20261220-1C48 Dual-Substrate Synthesis' }), 'eng.btn.receipt'),
         ],
       },
       {
@@ -1495,10 +1495,10 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         tier: TRUST_TIERS.CLASS_C_EMPIRICAL,
         target: 'Zero-dep Rust · Non-TCB · 100,000/100,000 vs Z3 5.5.0',
         detail:
-          'Untrusted synthesizer outside TCB: 100,000/100,000 QF_ABV differential tests vs Z3 5.5.0 (0 dis, 53,144 UNSAT LRAT propositional proofs; AIG/array lowering uncertified).',
+          'Untrusted synthesizer outside TCB in metal/synth/: 100,000/100,000 QF_ABV differential tests vs Z3 5.5.0 (0 dis, 53,144 UNSAT LRAT propositional proofs; AIG/array lowering uncertified).',
         actions: [
-          makeBtn('metal-smt', 'btn btn-xs', () => opts.onOpenSource?.('crates/metal-smt/src/lib.rs', { repo: 'metal', title: 'metal-smt/src/lib.rs' }), 'eng.btn.source'),
-          makeBtn('TRUST.md', 'btn btn-xs', () => opts.onOpenSource?.('TRUST.md', { repo: 'metal', title: 'verified-metal TRUST.md' }), 'eng.btn.receipt'),
+          makeBtn('metal-smt', 'btn btn-xs', () => opts.onOpenSource?.('metal/synth/metal-smt/src/lib.rs', { repo: 'system', title: 'metal/synth/metal-smt/src/lib.rs' }), 'eng.btn.source'),
+          makeBtn('TRUST.md', 'btn btn-xs', () => opts.onOpenSource?.('TRUST.md', { repo: 'system', title: 'physproof-system TRUST.md' }), 'eng.btn.receipt'),
         ],
       },
       {
@@ -1506,20 +1506,20 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         tier: TRUST_TIERS.CLASS_C_EMPIRICAL,
         target: 'HCD1 · Non-TCB · 1.31M qtest ops · 0 mismatches',
         detail:
-          'Untrusted synthesizer outside TCB: Active L* + Interleaved BBC over 5 QEMU qtest devices (software Stage0GuardMode latches; offline m1n1 trace parser).',
+          'Untrusted synthesizer outside TCB in metal/synth/: Active L* + Interleaved BBC over 5 QEMU qtest devices (software Stage0GuardMode latches; offline m1n1 trace parser).',
         actions: [
-          makeBtn('bbc.rs', 'btn btn-xs', () => opts.onOpenSource?.('crates/vm-trace-learn/src/bbc.rs', { repo: 'metal', title: 'vm-trace-learn/src/bbc.rs' }), 'eng.btn.source'),
+          makeBtn('bbc.rs', 'btn btn-xs', () => opts.onOpenSource?.('metal/synth/vm-trace-learn/src/bbc.rs', { repo: 'system', title: 'metal/synth/vm-trace-learn/src/bbc.rs' }), 'eng.btn.source'),
         ],
       },
       {
-        name: 'vm-integration + 3 Wasm Cores',
+        name: 'vm-integration + #soc Metal Wasm Cores',
         tier: TRUST_TIERS.CLASS_C_EMPIRICAL,
-        target: '6/6 integration tests · smt/trace/edge.wasm (11.7 KiB Br-11)',
+        target: '11 integration tests · metal-smt.wasm + metal-trace.wasm (10.7 KiB Br-11)',
         detail:
-          'Cross-crate integration pipeline (RV64GC E1 QEMU PMP boot + E0 experimental prototypes + 3 zero-dep Wasm cores) & observatory at metal.thisness.us.',
+          'Cross-crate integration pipeline (RV64GC E1 QEMU PMP boot + E0 prototypes) and lazy in-browser metal-smt.wasm + metal-trace.wasm workbench integrated directly in the #soc SILICON tab.',
         actions: [
-          makeBtn('pipeline.rs', 'btn btn-xs', () => opts.onOpenSource?.('crates/vm-integration/tests/full_stack_pipeline.rs', { repo: 'metal', title: 'vm-integration/tests/full_stack_pipeline.rs' }), 'eng.btn.source'),
-          makeExtLink('METAL ↗', 'https://metal.thisness.us/', 'btn btn-xs', 'eng.link.metal'),
+          makeBtn('pipeline.rs', 'btn btn-xs', () => opts.onOpenSource?.('metal/integration/vm-integration/tests/full_stack_pipeline.rs', { repo: 'system', title: 'metal/integration/vm-integration/tests/full_stack_pipeline.rs' }), 'eng.btn.source'),
+          makeBtn('#SOC LAB →', 'btn btn-xs btn-verify', () => { location.hash = '#soc'; }, 'eng.link.metal'),
         ],
       },
     ];
@@ -1547,8 +1547,8 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
 
     const metalReceiptSpec = () => ({
       tier: 'class_a',
-      badge: `VERIFIED METAL · ${crateCount} CRATES · RV64 E1`,
-      title: `Verified Metal Stage-0 + Pure-CIC_0 Lrat0 (${shaShort})`,
+      badge: `PHYSPROOF METAL · ${crateCount} CRATES · RV64 E1`,
+      title: `PhysProof Bare-Metal Stage-0 + Pure-CIC_0 Lrat0 (${shaShort})`,
       subtitle: 'RV64GC E1 Locked PMP (270 B .pcbm) · AArch64/x86-64 E0 Prototypes · 0 External Deps',
       rows: [
         ['STAGE-0 STRATA', `RV64GC E1 ${rv64Pcbm} B .pcbm · AArch64/x86-64 E0`],
@@ -1556,9 +1556,9 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         ['TRACE2FSM L*', `${t2fWalks} walks / ${t2fSteps} steps (0 mismatches)`],
         ['PURE-CIC_0 #103', 'PhysProofSoC.Lrat0 · 0 axioms · wire-codec fixtures'],
       ],
-      footer: `mischa-thisness/verified-metal@${shaShort} · CNL-20261220-BC75`,
-      url: 'https://physproof.thisness.us/#engine',
-      filename: `verified-metal-receipt-${shaShort}`,
+      footer: `mischa-thisness/physproof-system/metal@${shaShort} · CNL-20261220-BC75`,
+      url: 'https://physproof.thisness.us/#soc',
+      filename: `physproof-metal-receipt-${shaShort}`,
     });
     const metalSvgBtn = makeBtn('COPY RECEIPT SVG', 'btn btn-xs', () => {
       loadReceiptCardMod().then((m) => m.copyReceiptSvg(metalReceiptSpec(), metalSvgBtn)).catch(() => {});
@@ -1576,8 +1576,8 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       makeBtn('Stage0LratValidation.lean', 'btn btn-xs', () => opts.onOpenSource?.('os/PhysProofOS/Stage0LratValidation.lean', { repo: 'system', title: 'PhysProofOS.Stage0LratValidation' }), 'eng.btn.source'),
       metalSvgBtn,
       metalMdBtn,
-      makeExtLink('VERIFIED METAL OBSERVATORY ↗', 'https://metal.thisness.us/', 'btn btn-xs', 'eng.link.metal'),
-      makeExtLink('VERIFIED-METAL GITHUB ↗', 'https://github.com/mischa-thisness/verified-metal', 'btn btn-xs', 'eng.link.metal_gh')
+      makeBtn('OPEN #SOC BARE-METAL LAB →', 'btn btn-xs btn-verify', () => { location.hash = '#soc'; }, 'eng.link.metal'),
+      makeExtLink('PHYSPROOF-SYSTEM/METAL ↗', 'https://github.com/mischa-thisness/physproof-system/tree/main/metal', 'btn btn-xs', 'eng.link.metal_gh')
     );
     card.append(footerBtns);
     return card;
@@ -2013,10 +2013,10 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     }, 'receipt.copy_md');
 
     const vcgSrcPath = isX86
-      ? 'crates/vm-isa-x86_64/src/stage0_vcg.rs'
+      ? 'metal/experimental/vm-isa-x86_64/src/stage0_vcg.rs'
       : isA64
-      ? 'crates/vm-isa-aarch64/src/stage0_vcg.rs'
-      : 'crates/vm-isa-rv64/src/stage0_vcg.rs';
+      ? 'metal/experimental/vm-isa-aarch64/src/stage0_vcg.rs'
+      : 'metal/tcb/vm-isa-rv64/src/stage0_vcg.rs';
     const vcgSrcLbl = isX86
       ? 'OPEN x86_64/stage0_vcg.rs'
       : isA64
@@ -2033,8 +2033,8 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         'PhysProofSoC.Lrat0 · Pure CIC₀ · 0 axioms'
       ),
       makeBtn('OPEN Lrat0.lean (CIC₀)', 'btn btn-xs', () => opts.onOpenSource?.('silicon/PhysProofSoC/Lrat0.lean', { repo: 'system', title: 'PhysProofSoC.Lrat0' }), 'eng.btn.source'),
-      makeBtn(vcgSrcLbl, 'btn btn-xs', () => opts.onOpenSource?.(vcgSrcPath, { repo: 'metal', title: 'stage0_vcg.rs' }), 'eng.btn.source'),
-      makeBtn('OPEN vmp.rs', 'btn btn-xs', () => opts.onOpenSource?.('crates/stage0-lrat-check/src/vmp.rs', { repo: 'metal', title: 'stage0-lrat-check/src/vmp.rs' }), 'eng.btn.source'),
+      makeBtn(vcgSrcLbl, 'btn btn-xs', () => opts.onOpenSource?.(vcgSrcPath, { repo: 'system', title: vcgSrcPath }), 'eng.btn.source'),
+      makeBtn('OPEN vmp.rs', 'btn btn-xs', () => opts.onOpenSource?.('metal/tcb/stage0-lrat-check/src/vmp.rs', { repo: 'system', title: 'metal/tcb/stage0-lrat-check/src/vmp.rs' }), 'eng.btn.source'),
       wbSvgBtn,
       wbMdBtn
     );
@@ -2088,7 +2088,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
           'EMPIRICAL (NON-TCB): vm-isa-x86_64 E0 software interpreter + Interleaved BBC Active L* (4 twins) + 100,000/100,000 QF_ABV vs Z3 5.5.0 (53,144 LRAT propositional proofs).',
         actions: [
           makeBtn('CNL-BC75', 'btn btn-xs btn-verify', () => opts.onOpenSource?.('docs/council/CNL-20261220-BC75_verified_metal_consolidation.md', { repo: 'system', title: 'CNL-20261220-BC75 Consolidation Council' }), 'eng.btn.receipt'),
-          makeExtLink('METAL ↗', 'https://metal.thisness.us/', 'btn btn-xs', 'eng.link.metal'),
+          makeBtn('#SOC LAB →', 'btn btn-xs', () => { location.hash = '#soc'; }, 'eng.link.metal'),
         ],
       },
       {
@@ -2198,8 +2198,8 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         opts.onOpenSource?.('silicon/PhysProofSoC/Lrat0.lean', { repo: 'system', title: 'PhysProofSoC.Lrat0' }),
         'soc.btn.lrat0_lean'
       ),
-      makeExtLink('VERIFIED METAL OBSERVATORY ↗', 'https://metal.thisness.us/', 'btn btn-xs', 'eng.link.metal'),
-      makeExtLink('VERIFIED-METAL GITHUB ↗', 'https://github.com/mischa-thisness/verified-metal', 'btn btn-xs', 'eng.link.metal_gh')
+      makeBtn('OPEN #SOC BARE-METAL LAB →', 'btn btn-xs btn-verify', () => { location.hash = '#soc'; }, 'eng.link.metal'),
+      makeExtLink('PHYSPROOF-SYSTEM/METAL ↗', 'https://github.com/mischa-thisness/physproof-system/tree/main/metal', 'btn btn-xs', 'eng.link.metal_gh')
     );
     card.append(actions);
     return card;

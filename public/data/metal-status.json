@@ -1,13 +1,15 @@
 {
   "schema": "vm-status-v1",
-  "generated_utc": "2026-12-20T02:33:46Z",
-  "commit_sha": "8ed2a25af17e89e75285b51593712f78a16438c7",
-  "commit_sha_short": "8ed2a25",
+  "generated_utc": "2026-12-20T02:50:48Z",
+  "repo": "mischa-thisness/physproof-system",
+  "metal_subdir": "metal/",
+  "commit_sha": "5c3a885305c4c95bed0148d0d0ba1f6bfc0203bb",
+  "commit_sha_short": "5c3a885",
   "commit": {
-    "short": "8ed2a25",
-    "full": "8ed2a25af17e89e75285b51593712f78a16438c7"
+    "short": "5c3a885",
+    "full": "5c3a885305c4c95bed0148d0d0ba1f6bfc0203bb"
   },
-  "crate_count": 15,
+  "crate_count": 12,
   "external_deps": 0,
   "council_record": "CNL-20261220-BC75",
   "isas": [
@@ -20,7 +22,7 @@
       "stage0_crate": "vm-stage0",
       "isa_crate": "vm-isa-rv64",
       "target": "riscv64gc-unknown-none-elf",
-      "rom_bytes": 10844,
+      "rom_bytes": 14524,
       "pcbm_bytes": 270,
       "text_bytes": 132,
       "proof_bytes": 66,
@@ -110,7 +112,7 @@
       "in_tcb": true,
       "status": "pass",
       "proof_surface": "Hardware NAPOT PMP (L=1, W^X) + mret/ECALL + 100-tick flight on QEMU virt (imperative VCG fixes gated on PR-0b)",
-      "metric": "10844 B ROM · 270 B .pcbm · 41,536 B flight ELF"
+      "metric": "14524 B ROM · 270 B .pcbm · 41,536 B flight ELF"
     },
     {
       "id": "aarch64-stage0",
@@ -155,11 +157,11 @@
       "in_tcb": false,
       "status": "pass",
       "proof_surface": "#![no_std] wasm32-unknown-unknown (+simd128) zero-dep cores",
-      "metric": "3 cores · 11737 B Brotli-11"
+      "metric": "3 cores (+simd128)"
     }
   ],
   "metrics": {
-    "crates": 15,
+    "crates": 12,
     "wasm_cores": 3,
     "rv64_pcbm_bytes": 270,
     "aarch64_pcbm_bytes": 278,

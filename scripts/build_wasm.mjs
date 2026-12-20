@@ -186,10 +186,30 @@ buildCrate({
   rustflags: `-C target-feature=${ISA_FEATURES} -C link-arg=-zstack-size=16384`,
 });
 
-// Hard guard: verify control.wasm and stage0_lrat.wasm magic bytes and size caps
+// 11. Lazy-loaded bare-metal QF_BV CDCL+LRAT SMT solver pinned to physproof-system/metal/tcb/stage0-lrat-check (#![no_std], #soc only)
+buildCrate({
+  dir: 'physproof-metal-smt',
+  artifact: 'physproof_metal_smt.wasm',
+  outPath: path.join('public', 'metal-smt.wasm'),
+  wasmOptLevel: '-Oz',
+  rustflags: `-C target-feature=${ISA_FEATURES} -C link-arg=-zstack-size=16384`,
+});
+
+// 12. Lazy-loaded bare-metal Trace2FSM hypervisor MMIO/DMA classifier & Mealy automaton learner (#![no_std], #soc only)
+buildCrate({
+  dir: 'physproof-metal-trace',
+  artifact: 'physproof_metal_trace.wasm',
+  outPath: path.join('public', 'metal-trace.wasm'),
+  wasmOptLevel: '-Oz',
+  rustflags: `-C target-feature=${ISA_FEATURES} -C link-arg=-zstack-size=16384`,
+});
+
+// Hard guard: verify control.wasm, stage0_lrat.wasm, metal-smt.wasm, and metal-trace.wasm magic bytes and size caps
 for (const [rel, cap] of [
   [path.join('public', 'control.wasm'), 512 * 1024],
-  [path.join('public', 'stage0_lrat.wasm'), 64 * 1024],
+  [path.join('public', 'stage0_lrat.wasm'), 16 * 1024],
+  [path.join('public', 'metal-smt.wasm'), 48 * 1024],
+  [path.join('public', 'metal-trace.wasm'), 32 * 1024],
 ]) {
   const wasmPath = path.join(root, rel);
   const raw = fs.readFileSync(wasmPath);

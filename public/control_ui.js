@@ -606,11 +606,9 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     }
     const aMetal = document.createElement('a');
     aMetal.className = 'btn btn-xs';
-    aMetal.href = 'https://metal.thisness.us/';
-    aMetal.target = '_blank';
-    aMetal.rel = 'noopener';
+    aMetal.href = '#soc';
     aMetal.dataset.tipKey = 'eng.link.metal';
-    aMetal.textContent = 'VERIFIED METAL ↗';
+    aMetal.textContent = 'SILICON & METAL (#SOC) →';
     actRow.appendChild(aMetal);
     frag.append(grid, note, actRow);
     const p2Host = document.createElement('div');

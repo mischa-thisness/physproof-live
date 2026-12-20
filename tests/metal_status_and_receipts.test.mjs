@@ -35,6 +35,7 @@ import {
   validateMetalStatusPayload,
 } from '../src/metal_status_policy.ts';
 import { lookupDocByToken } from '../public/docs_data.js';
+import { readSmtResultFromMemory, readTraceStatsFromMemory } from '../public/soc_metal_panel.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
@@ -158,42 +159,26 @@ test('metal-status.json schema, Worker route, and lazy size budgets hold', () =>
   assert.ok(receiptGz < 8 * 1024, `receipt_card.js gzip ${receiptGz} exceeded 8 KiB budget`);
 });
 
-test('PR-0a: METAL_STATUS_TOKEN least-privilege scoping and fail-closed isolation_mode validation', async () => {
+test('PR-0a/PR-2: unified SYNC_TOKEN auth, fail-closed isolation_mode validation, #soc Wasm cores & zero metal.thisness.us links', async () => {
   const eq = async (a, b) => a === b;
   const syncExpected = 'sync-secret-fixture-value';
-  const metalExpected = 'metal-status-only-fixture';
 
   assert.equal(isMetalStatusTarget('metal-status.json'), true);
   assert.equal(isMetalStatusTarget('head/metal-status.json'), true);
   assert.equal(isMetalStatusTarget('physproof.bin'), false);
-  assert.equal(isMetalStatusTarget('proofs/manifest.json'), false);
 
-  // Scoped METAL_STATUS_TOKEN allows metal-status.json & head/metal-status.json
+  // Unified SYNC_TOKEN authorizes metal-status.json; wrong/missing token fails closed (401)
   assert.deepEqual(
-    await authorizeSyncPutTarget({ target: 'metal-status.json', token: metalExpected, syncExpected, metalExpected, eq }),
-    { ok: true, via: 'metal' }
+    await authorizeSyncPutTarget({ target: 'metal-status.json', token: syncExpected, syncExpected, eq }),
+    { ok: true, via: 'sync' }
   );
   assert.deepEqual(
-    await authorizeSyncPutTarget({ target: 'head/metal-status.json', token: metalExpected, syncExpected, metalExpected, eq }),
-    { ok: true, via: 'metal' }
-  );
-
-  // Scoped METAL_STATUS_TOKEN MUST fail closed (401) on ALL other R2 targets
-  for (const deniedTarget of ['physproof.bin', 'proofs/manifest.json', 'soc/manifest.json', 'engine.bin', 'meta.json']) {
-    const res = await authorizeSyncPutTarget({
-      target: deniedTarget,
-      token: metalExpected,
-      syncExpected,
-      metalExpected,
-      eq,
-    });
-    assert.deepEqual(res, { ok: false, status: 401, error: 'unauthorized' }, `METAL_STATUS_TOKEN must not write ${deniedTarget}`);
-  }
-
-  // Wrong token rejected on metal-status.json
-  assert.deepEqual(
-    await authorizeSyncPutTarget({ target: 'metal-status.json', token: 'wrong-token', syncExpected, metalExpected, eq }),
+    await authorizeSyncPutTarget({ target: 'metal-status.json', token: 'wrong-token', syncExpected, eq }),
     { ok: false, status: 401, error: 'unauthorized' }
+  );
+  assert.deepEqual(
+    await authorizeSyncPutTarget({ target: 'metal-status.json', token: syncExpected, syncExpected: undefined, eq }),
+    { ok: false, status: 503, error: 'sync_token_not_configured' }
   );
 
   // Allowlist rejects missing or unknown isolation_mode
@@ -253,6 +238,41 @@ test('PR-0a: METAL_STATUS_TOKEN least-privilege scoping and fail-closed isolatio
   assert.ok(dr, 'Expected DR-20261220-1C48 in docs_data.js');
   assert.equal(dr.repo, 'system');
   assert.equal(dr.path, 'docs/research/DR-20261220-1C48_verified_metal_physproof_synthesis.md');
+
+  // Live consolidated #soc Wasm core 1: public/metal-smt.wasm (QF_BV + stage0-lrat-check)
+  const smtWasm = fs.readFileSync(path.join(ROOT, 'public/metal-smt.wasm'));
+  assert.ok(smtWasm.length < 48 * 1024, `metal-smt.wasm exceeded 48 KiB: ${smtWasm.length}`);
+  const { instance: smtInst } = await WebAssembly.instantiate(smtWasm, {});
+  assert.equal(smtInst.exports.smt_solve_pcbm(262144, 1500, 1024, 4096, 0x1f), 0);
+  const safeRes = readSmtResultFromMemory(smtInst.exports.memory, smtInst.exports.smt_result_ptr());
+  assert.equal(safeRes.lratVerified, 1);
+  assert.ok(safeRes.numClauses > 500);
+  for (const [mask, expectedRule] of [[0x1e, 1], [0x1d, 3], [0x1b, 4], [0x17, 5], [0x0f, 2]]) {
+    assert.equal(smtInst.exports.smt_solve_pcbm(262144, 1500, 1024, 4096, mask), 1);
+    const mutRes = readSmtResultFromMemory(smtInst.exports.memory, smtInst.exports.smt_result_ptr());
+    assert.equal(mutRes.violatedRule, expectedRule);
+  }
+
+  // Live consolidated #soc Wasm core 2: public/metal-trace.wasm (Trace2FSM .vmt -> .hcd)
+  const traceWasm = fs.readFileSync(path.join(ROOT, 'public/metal-trace.wasm'));
+  assert.ok(traceWasm.length < 32 * 1024, `metal-trace.wasm exceeded 32 KiB: ${traceWasm.length}`);
+  const { instance: traceInst } = await WebAssembly.instantiate(traceWasm, {});
+  const c0 = traceInst.exports.trace_load_profile(0, 0);
+  assert.equal(traceInst.exports.trace_run_classifier(c0), 1);
+  const s0 = readTraceStatsFromMemory(traceInst.exports.memory, traceInst.exports.trace_stats_ptr());
+  assert.equal(s0.hcdValid, 1);
+  assert.equal(s0.barrierViolations, 0);
+  const c1 = traceInst.exports.trace_load_profile(1, 1);
+  assert.equal(traceInst.exports.trace_run_classifier(c1), 0);
+  const s1 = readTraceStatsFromMemory(traceInst.exports.memory, traceInst.exports.trace_stats_ptr());
+  assert.ok(s1.barrierViolations >= 1);
+
+  // Zero outbound metal.thisness.us links anywhere in public/*.js
+  for (const f of fs.readdirSync(path.join(ROOT, 'public'))) {
+    if (!f.endsWith('.js')) continue;
+    const src = fs.readFileSync(path.join(ROOT, 'public', f), 'utf8');
+    assert.ok(!src.includes('metal.thisness.us'), `Stale metal.thisness.us reference found in public/${f}`);
+  }
 });
 
 test('differential parity: compiled public/stage0_lrat.wasm agrees 100% with Lean CIC_0 mirror across all 5 presets', async () => {
