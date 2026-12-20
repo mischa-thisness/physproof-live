@@ -552,8 +552,9 @@ export function buildBarHistogram({
     g.appendChild(svgEl('rect', { class: 'vk-hit', x: x0.toFixed(1), y: padT, width: slotW.toFixed(1), height: plotH }));
 
     if (i % labelStep === 0 || i === n - 1) {
+      const maxChars = paired ? 14 : Math.max(5, Math.min(11, Math.floor((slotW - 8) / 5.5)));
       const xt = svgEl('text', { class: 'vk-axis-lbl', x: (x0 + slotW * 0.5).toFixed(1), y: height - 8, 'text-anchor': 'middle' });
-      xt.textContent = String(it.label || `#${i + 1}`).slice(0, paired ? 14 : 11);
+      xt.textContent = String(it.label || `#${i + 1}`).slice(0, maxChars);
       g.appendChild(xt);
     }
 
