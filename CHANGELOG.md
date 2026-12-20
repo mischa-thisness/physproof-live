@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (`v0.19.1`)
+- **Ultrawide/4K Compact Chart Scaling & `#telemetry` Static Build-Profile Cleanup (`public/{viz_kit.js,viz_kit.css,telemetry_ui.js,journal.css}`, `package.json`, `server.json`, `src/{worker,agent_interop}.ts`, `tests/wasm_and_worker.test.mjs` — 2026-12-20):**
+  - Removed the stale static `4.36.0` `build-profile.json` Top-12 histogram from `#telemetry` so the live Colab build deck flows directly into Live Sessions without static clutter (preserving `#telemetry` section header symbology and live profiler hotspots).
+  - Refactored `viz_kit.js::buildBarHistogram` to render pure-geometry bars (`preserveAspectRatio="none"`, sleek fixed `92px` / `68px` compact heights matching Colab sparklines) paired with crisp fixed `9px` HTML Y/X axes, and bounded `buildScatterPlot` (`max-width: 560px; max-height: 176px`) so charts across `#journal`, `#os`, `#soc`, `#engine`, and `#verify` stay sharp and compact on `2560×1440` / `4K` ultrawide displays instead of scaling 3–4× vertically; fixed `#journal-history` 2K `content-visibility` clipping. Bumped `ASSET_REV` to `0.19.1` (`/__edge_root_v135`).
+
 ### Added (`v0.18.99`–`v0.19.0`)
 - **Observatory-Wide OLED Vector Symbology, Enriched Headers & Real-Data Progress Visualizations (`public/{viz_kit.js,viz_kit.css,index.html,app.css,journal.css,lab.css}`, `public/{journal,riscv_ui,soc_ui,soc_metal_panel,engine_ui,lab,lab_v2,lab_quest,lab_zeta,kernel_ui,noetheron_ui,control_ui,telemetry_ui,build_telemetry_ui,graph}.js`, `tests/ui_consistency.test.mjs`, `package.json`, `server.json`, `src/{worker,agent_interop}.ts`, `tests/wasm_and_worker.test.mjs` — 2026-12-20):**
   - **Unified Precision-Instrument Icon Grammar (`+0 B` Cold-Boot JS):** Added `10` inline `#nav-*` geometric vector symbols to `#idx-sprite` in `index.html` enriching all `9` top-nav tabs, `STACK` (`L7..L0`), and `VERIFY KERNEL` (auto-hidden below `1280px` so tablet/mobile widths never wrap; `public/app.css` `142,710 B <= 145 KB`), backed by a strictly lazy, strict-CSP shared `public/viz_kit.js` + `public/viz_kit.css` (`46` geometric `14×14` SVG glyphs, zero `innerHTML`, zero inline styles, `?v=` cache-busted, `@layer views`) decorating section headers across every Observatory view and all `9` `#lab` suite tabs.

@@ -2,6 +2,7 @@
 @layer views{
 .journal-view{position:relative}
 .j-sec-wide{grid-column:1 / -1}
+#journal-eb-matrix,#journal-history{content-visibility:visible}
 .j-brief-host,.j-exp-host,.j-history-host{display:flex;flex-direction:column;gap:8px}
 
 .j-brief-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}

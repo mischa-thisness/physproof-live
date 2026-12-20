@@ -472,15 +472,13 @@ export function buildBarHistogram({
   setReadout(items[defaultIdx]);
   card.appendChild(readout);
 
-  const padL = 34;
-  const padR = 14;
-  const padT = 12;
-  const padB = 26;
-  const plotW = width - padL - padR;
-  const plotH = height - padT - padB;
+  const plotW = 1000;
+  const plotH = 100;
+  const isCompact = height <= 96;
   const svg = svgEl('svg', {
-    class: 'vk-chart-svg',
-    viewBox: `0 0 ${width} ${height}`,
+    class: `vk-bar-chart-svg${isCompact ? ' is-compact' : ''}`,
+    viewBox: `0 0 ${plotW} ${plotH}`,
+    preserveAspectRatio: 'none',
     role: 'img',
     'aria-label': title || 'Histogram',
   });
@@ -495,12 +493,20 @@ export function buildBarHistogram({
     }
   }
 
-  const zeroY = signed ? padT + plotH * 0.5 : padT + plotH;
-  // Horizontal gridlines
-  const gridFracs = signed ? [0, 0.5, 1] : [0, 0.5, 1];
-  for (const frac of gridFracs) {
-    const gy = (padT + plotH * (1 - frac)).toFixed(1);
-    svg.appendChild(svgEl('line', { class: frac === (signed ? 0.5 : 0) ? 'vk-axis-zero' : 'vk-gridline', x1: padL, y1: gy, x2: width - padR, y2: gy }));
+  const zeroY = signed ? plotH * 0.5 : plotH;
+  const yAxis = el('div', 'vk-yaxis');
+  for (const frac of [1, 0.5, 0]) {
+    const gy = (plotH * (1 - frac)).toFixed(1);
+    svg.appendChild(
+      svgEl('line', {
+        class: frac === (signed ? 0.5 : 0) ? 'vk-axis-zero' : 'vk-gridline',
+        x1: 0,
+        y1: gy,
+        x2: plotW,
+        y2: gy,
+        'vector-effect': 'non-scaling-stroke',
+      })
+    );
     let lblTxt = '0';
     if (signed) {
       lblTxt = frac === 0.5 ? '0' : frac === 1 ? `+${formatVal(maxMag)}` : `-${formatVal(maxMag)}`;
@@ -508,18 +514,17 @@ export function buildBarHistogram({
       const raw = logScale ? Math.round(Math.pow(10, maxMag * frac) - 1) : maxMag * frac;
       lblTxt = frac === 0 ? '0' : formatVal(Math.round(raw * 10) / 10);
     }
-    const yt = svgEl('text', { class: 'vk-axis-lbl', x: padL - 5, y: Number(gy) + 3, 'text-anchor': 'end' });
-    yt.textContent = lblTxt;
-    svg.appendChild(yt);
+    yAxis.appendChild(el('span', 'vk-y-tick', lblTxt));
   }
 
   const n = items.length;
   const slotW = plotW / n;
   const labelStep = n > 12 ? Math.ceil(n / 8) : 1;
+  const xAxis = el('div', 'vk-xaxis');
 
   for (let i = 0; i < n; i++) {
     const it = items[i];
-    const x0 = padL + i * slotW;
+    const x0 = i * slotW;
     const g = svgEl('g', {
       class: `vk-bar-group${onSelect ? ' is-clickable' : ''}`,
       tabindex: '0',
@@ -528,35 +533,35 @@ export function buildBarHistogram({
     });
 
     if (paired) {
-      const bw = Math.max(4, Math.min(24, slotW * 0.36));
+      const bw = Math.max(10, Math.min(64, slotW * 0.28));
+      const gap = Math.min(10, slotW * 0.04);
       const cx = x0 + slotW * 0.5;
-      const hBase = Math.max(2, (scaleVal(it.baseValue || 0) / maxMag) * plotH);
-      const hOpt = Math.max(2, (scaleVal(it.optValue || 0) / maxMag) * plotH);
-      g.appendChild(svgEl('rect', { class: 'vk-t-muted', x: (cx - bw - 1.5).toFixed(1), y: (zeroY - hBase).toFixed(1), width: bw.toFixed(1), height: hBase.toFixed(1), rx: 1.5 }));
-      g.appendChild(svgEl('rect', { class: `vk-t-${it.tone || 'pure'}`, x: (cx + 1.5).toFixed(1), y: (zeroY - hOpt).toFixed(1), width: bw.toFixed(1), height: hOpt.toFixed(1), rx: 1.5 }));
-      if (it.deltaTag) {
-        const dt = svgEl('text', { class: 'vk-bar-top-lbl vk-c-pure', x: cx.toFixed(1), y: Math.max(10, zeroY - Math.max(hBase, hOpt) - 3).toFixed(1), 'text-anchor': 'middle' });
-        dt.textContent = it.deltaTag;
-        g.appendChild(dt);
-      }
+      const hBase = Math.max(3, (scaleVal(it.baseValue || 0) / maxMag) * (plotH - 4));
+      const hOpt = Math.max(3, (scaleVal(it.optValue || 0) / maxMag) * (plotH - 4));
+      g.appendChild(svgEl('rect', { class: 'vk-t-muted', x: (cx - bw - gap * 0.5).toFixed(1), y: (zeroY - hBase).toFixed(1), width: bw.toFixed(1), height: hBase.toFixed(1) }));
+      g.appendChild(svgEl('rect', { class: `vk-t-${it.tone || 'pure'}`, x: (cx + gap * 0.5).toFixed(1), y: (zeroY - hOpt).toFixed(1), width: bw.toFixed(1), height: hOpt.toFixed(1) }));
     } else {
-      const bw = Math.max(3, Math.min(28, slotW * 0.68));
+      const bw = Math.max(10, Math.min(96, slotW * 0.54));
       const bx = x0 + (slotW - bw) * 0.5;
       const val = Number(it.value || 0);
-      const h = val === 0 ? 1.5 : Math.max(2.5, (scaleVal(val) / maxMag) * (signed ? plotH * 0.48 : plotH));
+      const h = val === 0 ? 1.5 : Math.max(3, (scaleVal(val) / maxMag) * (signed ? plotH * 0.46 : plotH - 4));
       const by = signed ? (val >= 0 ? zeroY - h : zeroY) : zeroY - h;
-      g.appendChild(svgEl('rect', { class: `vk-t-${it.tone || 'live'}`, x: bx.toFixed(1), y: by.toFixed(1), width: bw.toFixed(1), height: h.toFixed(1), rx: 1.5 }));
+      g.appendChild(svgEl('rect', { class: `vk-t-${it.tone || 'live'}`, x: bx.toFixed(1), y: by.toFixed(1), width: bw.toFixed(1), height: h.toFixed(1) }));
     }
 
     // Full-slot invisible hit target for easy hover/click
-    g.appendChild(svgEl('rect', { class: 'vk-hit', x: x0.toFixed(1), y: padT, width: slotW.toFixed(1), height: plotH }));
+    g.appendChild(svgEl('rect', { class: 'vk-hit', x: x0.toFixed(1), y: 0, width: slotW.toFixed(1), height: plotH }));
 
+    const xSlot = el('span', `vk-x-slot${onSelect ? ' is-clickable' : ''}`);
     if (i % labelStep === 0 || i === n - 1) {
-      const maxChars = paired ? 14 : Math.max(5, Math.min(11, Math.floor((slotW - 8) / 5.5)));
-      const xt = svgEl('text', { class: 'vk-axis-lbl', x: (x0 + slotW * 0.5).toFixed(1), y: height - 8, 'text-anchor': 'middle' });
-      xt.textContent = String(it.label || `#${i + 1}`).slice(0, maxChars);
-      g.appendChild(xt);
+      if (paired && it.deltaTag) {
+        xSlot.appendChild(el('span', 'vk-x-delta vk-c-pure', it.deltaTag));
+      }
+      xSlot.appendChild(el('span', 'vk-x-lbl', String(it.label || `#${i + 1}`)));
     }
+    xSlot.addEventListener('mouseenter', () => setReadout(it));
+    if (onSelect) xSlot.addEventListener('click', () => onSelect(it));
+    xAxis.appendChild(xSlot);
 
     g.addEventListener('mouseenter', () => setReadout(it));
     g.addEventListener('focus', () => setReadout(it));
@@ -572,9 +577,9 @@ export function buildBarHistogram({
     svg.appendChild(g);
   }
 
-  const svgWrap = el('div', 'vk-svg-wrap');
-  svgWrap.appendChild(svg);
-  card.appendChild(svgWrap);
+  const plotGrid = el('div', 'vk-hist-grid');
+  plotGrid.append(yAxis, svg, xAxis);
+  card.appendChild(plotGrid);
   return card;
 }
 
@@ -638,7 +643,7 @@ export function buildScatterPlot({
   const mapX = (v) => padL + ((v - xMin) / Math.max(1e-6, xMax - xMin)) * plotW;
   const mapY = (v) => padT + plotH * (1 - (v - yMin) / Math.max(1e-6, yMax - yMin));
 
-  const svg = svgEl('svg', { class: 'vk-chart-svg', viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': title });
+  const svg = svgEl('svg', { class: 'vk-chart-svg is-scatter', viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': title });
   for (const frac of [0, 0.5, 1]) {
     const gy = (padT + plotH * (1 - frac)).toFixed(1);
     svg.appendChild(svgEl('line', { class: frac === 0 ? 'vk-axis-zero' : 'vk-gridline', x1: padL, y1: gy, x2: width - padR, y2: gy }));
