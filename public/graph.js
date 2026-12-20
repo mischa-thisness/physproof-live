@@ -73,6 +73,64 @@ const EDGE_KIND_BRIDGE_VERIFIED = 4;
 const EDGE_KIND_BRIDGE_CANDIDATE = 5;
 const EDGE_KIND_EMPIRICAL_CANDIDATE = 6;
 
+const DOMAIN_TITLES = {
+  Physics: 'Physics',
+  Foundations: 'Foundations',
+  ThirdParty: 'Vendored & Audits',
+  Validation: 'Empirical Validation',
+  Analysis: 'Analysis',
+  Targets: 'Targets & Lattice',
+  Algebra: 'Algebra',
+  Geometry: 'Geometry',
+  EllipticPdes: 'Elliptic PDEs',
+  QuantumInfo: 'Quantum Info',
+  Combinatorics: 'Combinatorics',
+  NumberTheory: 'Number Theory',
+  Util: 'Kernel Utilities',
+  Meta: 'Meta & Ledgers',
+  Mathlib: 'Mathlib Bridges',
+  Topology: 'Topology',
+  Probability: 'Probability',
+  CategoryTheory: 'Category Theory',
+  Logic: 'Logic',
+};
+
+const SUBSECTOR_TITLES = {
+  'Physics.QFT.FreeField': 'Free-Field QFT',
+  'Physics.QFT.Constructive': 'Constructive QFT',
+  'Physics.QFT.HKClustering': 'Haag-Kastler & Clustering',
+  'Physics.QFT.Axioms': 'QFT Axioms',
+  'Physics.Quantum': 'Quantum Mechanics',
+  'Physics.CondensedMatter': 'Condensed Matter',
+  'Physics.Classical': 'Classical Mechanics',
+  'Physics.GUT': 'Grand Unification',
+  'Physics.Cosmology': 'Cosmology & GR',
+  'Foundations.Complexity': 'Complexity Theory',
+  'Foundations.QuantumDarwinism': 'Quantum Darwinism',
+  'Foundations.Pregeometry': 'Pregeometry',
+  'Foundations.Metatheory': 'Metatheory',
+  'Foundations.ItFromBit': 'It From Bit',
+  'Foundations.Awareness': 'Awareness & Observers',
+  'Foundations.InformationTheory': 'Information Theory',
+  'Foundations.ComputableAnalysis': 'Computable Analysis',
+  'Foundations.InformationThermodynamics': 'Info Thermodynamics',
+  'Foundations.ProofEconomy': 'Proof Economy',
+  'Foundations.Cognition': 'Cognition',
+  'Analysis.UnboundedOperator': 'Unbounded Operators',
+  'Analysis.ComplexAnalysis': 'Complex Analysis',
+  'Analysis.ModularTheory': 'Modular Theory',
+  'Analysis.Measure': 'Measure & Integration',
+  'Analysis.SpectralTheory': 'Spectral Theory',
+  'Analysis.CoulombForm': 'Coulomb Forms',
+  'Validation.ParticlePhysics': 'Particle Physics',
+  'Validation.QuantumInfo': 'Quantum Info Certs',
+  'Validation.CondensedMatter': 'Condensed Matter Certs',
+  'Validation.CosmologyGravity': 'Cosmology & Gravity',
+  'Validation.QuantumGravity': 'Quantum Gravity',
+  'Validation.RawData': 'Raw-Data E4 Certs',
+  'Targets.Grid': 'Lattice Grid',
+};
+
 const SUBSECTOR_SHORT = {
   'Physics.QFT.FreeField': 'QFT·FREE',
   'Physics.QFT.Constructive': 'QFT·CONSTR',
@@ -106,6 +164,62 @@ const SUBSECTOR_SHORT = {
   'Validation.QuantumGravity': 'Q-GRAV',
   'Targets.Grid': 'GRID',
 };
+
+function formatDomainTitle(rawArea) {
+  const clean = String(rawArea || '').replace(/^vendor\//, '');
+  return DOMAIN_TITLES[clean] || clean.replace(/([a-z])([A-Z])/g, '$1 $2');
+}
+
+function formatSubsectorTitle(key, areaName) {
+  if (SUBSECTOR_TITLES[key]) return SUBSECTOR_TITLES[key];
+  if (key.endsWith('.(core)')) return `${formatDomainTitle(areaName)} Core`;
+  if (key.endsWith('.Other')) return `Other ${formatDomainTitle(areaName)}`;
+  const leaf = key.split('.').slice(-1)[0] || key;
+  return leaf.replace(/([a-z])([A-Z])/g, '$1 $2');
+}
+
+export function isFreshInFlightCandidate(tsMs, headTsMs, horizonStartMs, liveStreamActive = false) {
+  const ts = Number(tsMs) || 0;
+  const head = Number(headTsMs) || 0;
+  const horiz = Number(horizonStartMs) || 0;
+  if (ts <= 0) return Boolean(liveStreamActive);
+  if (head > 0 && ts <= head) return false;
+  if (horiz > 0 && ts < horiz) return false;
+  return true;
+}
+
+export function isFreshFaultCandidate(tsMs, headTsMs, horizonStartMs) {
+  const ts = Number(tsMs) || 0;
+  const head = Number(headTsMs) || 0;
+  const horiz = Number(horizonStartMs) || 0;
+  if (ts <= 0) return false;
+  if (horiz > 0 && ts < horiz) return false;
+  if (head > 0 && ts < head) return false;
+  return true;
+}
+
+function fmtRelAgeShort(tsMs, nowMs = Date.now()) {
+  if (!tsMs || tsMs <= 0) return '';
+  const diffS = Math.max(0, Math.round((nowMs - tsMs) / 1000));
+  if (diffS < 90) return 'just now';
+  const diffM = Math.round(diffS / 60);
+  if (diffM < 60) return `${diffM}m ago`;
+  const diffH = diffS / 3600;
+  if (diffH < 48) return `${diffH < 10 ? diffH.toFixed(1) : Math.round(diffH)}h ago`;
+  return `${Math.round(diffH / 24)}d ago`;
+}
+
+function fmtShortClockSpan(minTs, maxTs) {
+  if (!minTs || !maxTs) return '';
+  const pad = (n) => String(n).padStart(2, '0');
+  const d1 = new Date(minTs);
+  const d2 = new Date(maxTs);
+  const t1 = `${pad(d1.getHours())}:${pad(d1.getMinutes())}`;
+  const t2 = `${pad(d2.getHours())}:${pad(d2.getMinutes())}`;
+  const mNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const day = `${mNames[d2.getMonth()]} ${d2.getDate()}`;
+  return t1 === t2 ? `${day} · ${t2}` : `${day} · ${t1}–${t2}`;
+}
 
 const WIRE_SMART = 0;
 const WIRE_BUNDLED = 1;
@@ -328,8 +442,8 @@ fn vs(@builtin(vertex_index) vid: u32) -> VSOut {
   let is_smart = view.wire_mode < 0.5;
   let is_bundled = view.wire_mode >= 0.5 && view.wire_mode < 1.5;
 
-  // Base optical background fiber density: whisper-quiet dark sky in SMART, sleek Holten trunks in BUNDLED, classic in ALL
-  var base_a = select(select(0.16, 0.115, is_bundled), 0.024, is_smart);
+  // Base optical background fiber density: serene dark OLED sky in SMART, sleek Holten trunks in BUNDLED, classic in ALL
+  var base_a = select(select(0.15, 0.095, is_bundled), 0.011, is_smart);
   if (view.layout_mode > 0.5 && view.layout_mode < 1.5) {
     let cross_lane = abs(ns.y - nd.y) > 0.18;
     base_a = base_a * select(1.15, 0.45, cross_lane);
@@ -698,15 +812,15 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
   let is_si_cone = (z_bits & 128u) != 0u;
   let trail = st.w;
 
-  var base_col = vec3<f32>(0.14, 0.72, 0.52);
+  var base_col = vec3<f32>(0.15, 0.66, 0.49);
   var r_mult = 1.0;
-  var alpha = 0.84;
+  var alpha = 0.82;
 
   if (view.lens_mode < 0.5) {
-    if ((flags & 2u) != 0u) { base_col = vec3<f32>(0.98, 0.75, 0.14); }
-    else if ((flags & 4u) != 0u) { base_col = vec3<f32>(0.97, 0.44, 0.44); }
-    else if ((flags & 8u) != 0u) { base_col = vec3<f32>(0.42, 0.49, 0.62); }
-    if (is_pillar) { r_mult = 1.18; }
+    if ((flags & 2u) != 0u) { base_col = vec3<f32>(0.92, 0.68, 0.18); alpha = 0.90; }
+    else if ((flags & 4u) != 0u) { base_col = vec3<f32>(0.88, 0.40, 0.44); alpha = 0.90; }
+    else if ((flags & 8u) != 0u) { base_col = vec3<f32>(0.36, 0.43, 0.54); alpha = 0.68; }
+    if (is_pillar) { r_mult = 1.16; alpha = 0.92; }
   } else if (view.lens_mode < 1.5) {
     if (ep.x > 3.5 && ep.x < 4.5) {
       base_col = vec3<f32>(0.98, 0.34, 0.38);
@@ -1063,24 +1177,24 @@ fn vs(@builtin(vertex_index) vid: u32, @builtin(instance_index) iid: u32) -> VSO
     energy = 0.20 + flash * 0.45;
     r_scale = 3.0;
   } else if (view.live_focus < 0.5 && view.has_sel < 0.5 && view.has_hover < 0.5) {
-    // Restrained optical starlight on verified landmarks when idle/standby
+    // Whisper-quiet starlight on verified landmarks when idle/standby so live activity owns HDR bloom
     let role2 = (epk >> 22u) & 3u;
     if (view.lens_mode > 10.5 && role2 == 3u) {
       glow_rgb = vec3<f32>(1.00, 0.94, 0.54);
-      energy = 0.28;
-      r_scale = 3.2;
-    } else if (etier == 4u) {
-      glow_rgb = vec3<f32>(0.02, 0.96, 1.00);
       energy = 0.24;
       r_scale = 3.1;
+    } else if (etier == 4u) {
+      glow_rgb = vec3<f32>(0.02, 0.96, 1.00);
+      energy = select(0.14, 0.24, view.lens_mode > 9.5);
+      r_scale = 2.9;
     } else if (is_si_dir) {
       glow_rgb = vec3<f32>(0.98, 0.80, 0.14);
-      energy = 0.22;
-      r_scale = 2.9;
+      energy = select(0.12, 0.24, view.lens_mode > 2.5 && view.lens_mode < 3.5);
+      r_scale = 2.8;
     } else if (is_pillar) {
       glow_rgb = vec3<f32>(0.72, 0.48, 0.98);
-      energy = 0.14;
-      r_scale = 2.5;
+      energy = select(0.07, 0.15, view.zoom >= 1.15);
+      r_scale = 2.3;
     }
   }
 
@@ -1483,6 +1597,7 @@ export async function mountGraphBlueprinter({
   inspectorEl,
   rows,
   meta,
+  getMeta = null,
   proofMap,
   siliconMap,
   tagsDocPromise = null,
@@ -1497,9 +1612,12 @@ export async function mountGraphBlueprinter({
   onOpenLiveFeed,
 }) {
   ensureGraphCss();
+  let curMeta = meta || (typeof getMeta === 'function' ? getMeta() : null);
+  const graphBinRev = curMeta?.bin_sha256 || curMeta?.head_sha || '';
+  const graphBinUrl = graphBinRev ? `/graph.bin?v=${encodeURIComponent(graphBinRev)}` : '/graph.bin';
   const graphWasmUrl = assetUrl('/graph.wasm');
   const [res, tagsDoc, graphWasmMod] = await Promise.all([
-    fetch('/graph.bin').then((r) => (r.ok ? r : fetch('/data/graph.bin'))),
+    fetch(graphBinUrl).then((r) => (r.ok ? r : fetch('/data/graph.bin'))),
     (tagsDocPromise
       ? Promise.resolve(tagsDocPromise).then((d) => d || { tags: [] })
       : fetch('/tags.json')
@@ -1563,8 +1681,25 @@ export async function mountGraphBlueprinter({
   const edgesU32 = new Uint32Array(bin, edgesOff, edgeCount * 2);
 
   // DOM controls inside #graph-view
+  const mountAbort = new AbortController();
+  const sig = mountAbort.signal;
   const el = (id) => document.getElementById(id);
   const barEl = el('graph-bar');
+  const stageEl = el('graph-stage');
+  const labelsEl = el('graph-labels');
+  const atlasToggleBtn = el('graph-atlas-toggle');
+  const atlasDrawerEl = el('graph-atlas-drawer');
+  const atlasTreeEl = el('graph-atlas-tree');
+  const atlasPctEl = el('gatlas-pct');
+  const atlasBarFillEl = el('gatlas-bar-fill');
+  const atlasMetaEl = el('gatlas-meta');
+  const crumbEl = el('graph-breadcrumb');
+  const backBtn = el('graph-back-btn');
+  const horizonGroupEl = el('graph-horizon-group');
+  const freshnessEl = el('graph-freshness-pill');
+  const zoomInBtn = el('graph-zoom-in');
+  const zoomOutBtn = el('graph-zoom-out');
+  const zoomFitBtn = el('graph-zoom-fit');
   const searchInput = el('graph-search');
   const searchCntEl = el('graph-search-cnt');
   const layoutGroupEl = el('graph-layout-group');
@@ -1874,38 +2009,65 @@ export async function mountGraphBlueprinter({
     let sid = 0;
     for (const a of subGroupsByArea) {
       const domStart = angCursor;
+      const domMembers = [];
+      let domPure = 0;
+      const domSubs = [];
       for (let gi = 0; gi < a.groups.length; gi++) {
         const g = a.groups[gi];
         const span = (usableTau * Math.max(6, g.members.length)) / weightSum;
         const a0 = angCursor;
         const mid = a0 + span * 0.5;
-        subSectorMeta.push({
+        let subPure = 0;
+        for (const nid of g.members) {
+          subSectorOfNode[nid] = sid;
+          domMembers.push(nid);
+          const nf = nodeFlags[nid];
+          if ((nf & (FLAG_SORRY | FLAG_AXIOM)) === 0) subPure++;
+        }
+        domPure += subPure;
+        const subRec = {
           id: sid,
           aid: a.aid,
           areaName: a.areaName.toUpperCase(),
+          key: g.key,
+          title: formatSubsectorTitle(g.key, a.areaName),
           label: g.label,
           isSub: g.isSub,
           count: g.members.length,
+          pureCount: subPure,
+          purePct: g.members.length ? Math.round((100 * subPure) / g.members.length) : 100,
+          memberIds: g.members,
           a0,
           span,
           ang: mid,
-        });
-        for (const nid of g.members) subSectorOfNode[nid] = sid;
+        };
+        subSectorMeta.push(subRec);
+        domSubs.push(subRec);
         sid++;
         angCursor += span + (gi < a.groups.length - 1 ? subGap : 0);
       }
       const domSpan = angCursor - domStart;
-      if (a.total >= 8) {
-        parentSectorMeta.push({
-          aid: a.aid,
-          name: a.areaName.toUpperCase(),
-          count: a.total,
-          a0: domStart,
-          span: domSpan,
-          ang: domStart + domSpan * 0.5,
-          hasSubs: a.groups.length > 1,
-        });
-      }
+      // Seamless full-span tint covers half the domain gap on either side so adjacent sectors meet cleanly on hairlines
+      const fullA0 = domStart - domainGap * 0.5;
+      const fullSpan = domSpan + domainGap;
+      parentSectorMeta.push({
+        aid: a.aid,
+        rawName: a.areaName,
+        name: a.areaName.toUpperCase(),
+        title: formatDomainTitle(a.areaName),
+        count: a.total,
+        pureCount: domPure,
+        purePct: a.total ? Math.round((100 * domPure) / a.total) : 100,
+        memberIds: domMembers,
+        subs: domSubs,
+        a0: domStart,
+        span: domSpan,
+        fullA0,
+        fullSpan,
+        ang: domStart + domSpan * 0.5,
+        hasSubs: a.groups.length > 1,
+        showMacroLabel: a.total >= 8,
+      });
       angCursor += domainGap;
     }
   }
@@ -2140,16 +2302,25 @@ export async function mountGraphBlueprinter({
   }
   rebuildSiliconAndShapes(siliconMap);
 
-  // Sector metadata for RADIAL outer arc + sub-sector labels (computed cleanly from hierarchical subSectorMeta)
+  // Sector metadata for RADIAL astrolabe sectors, seamless washes & editorial headers
   const areaSectorLabels = parentSectorMeta.map((p) => ({
     aid: p.aid,
+    rawName: p.rawName,
     name: p.name,
+    title: p.title,
     count: p.count,
+    pureCount: p.pureCount,
+    purePct: p.purePct,
+    memberIds: p.memberIds,
+    subs: p.subs,
     a0: p.a0,
     span: p.span,
+    fullA0: p.fullA0,
+    fullSpan: p.fullSpan,
     ang: p.ang,
     hasSubs: p.hasSubs,
-    r: p.hasSubs ? 1.13 : 1.07,
+    showMacroLabel: p.showMacroLabel,
+    r: p.hasSubs ? 1.07 : 1.04,
   }));
 
   const layouts = [radialXY, layersXY, debtXY, pillarsXY, scaleXY];
@@ -2285,6 +2456,11 @@ function isNoiseTraceEvent(ev) {
     return matchCount;
   }
 
+  function atlasPanOffset(z, cssW, cssH) {
+    if (!atlasOpen || cssW <= 1020) return 0;
+    return 252 / (Math.max(1, cssH) * Math.max(0.25, z));
+  }
+
   function frameNodeIdSet(idSet) {
     if (!idSet || idSet.size === 0) return;
     const maskU8 = new Uint8Array(graphWasm.memory.buffer, wasmScratchPtr, nodeCount);
@@ -2303,11 +2479,14 @@ function isNoiseTraceEvent(ev) {
     const spanX = Math.max(0.24, maxX - minX);
     const spanY = Math.max(0.24, maxY - minY);
     const rect = canvas.getBoundingClientRect();
-    const aspect = Math.max(0.4, (rect.width || 1000) / Math.max(1, rect.height || 700));
-    const zx = (1.45 * aspect) / spanX;
-    const zy = 1.35 / spanY;
+    const cssW = Math.max(1, rect.width || window.innerWidth || 1000);
+    const cssH = Math.max(1, rect.height || window.innerHeight || 700);
+    const effW = atlasOpen && cssW > 1020 ? Math.max(360, cssW - 252) : cssW;
+    const aspect = Math.max(0.4, effW / cssH);
+    const zx = (1.42 * aspect) / spanX;
+    const zy = 1.32 / spanY;
     const z = Math.max(0.75, Math.min(3.6, Math.min(zx, zy)));
-    camTarget = { panX: -cx, panY: -cy + 0.04 / z, zoom: z };
+    camTarget = { panX: -cx + atlasPanOffset(z, cssW, cssH), panY: -cy + 0.04 / z, zoom: z };
   }
 
   const GATE_TARGETS = [
@@ -2664,7 +2843,7 @@ function isNoiseTraceEvent(ev) {
   const traceTimeline = []; // Chronological live events resolved to indexed nodes or in-flight frontier beacons
   const seenSeqs = new Set();
 
-  // In-Flight Frontier Satellite Beacons (for brand-new modules like PhysProof.Util.ZeroAxiomKit pending next PPLG extract)
+  // In-Flight Frontier Satellite Beacons (for genuinely new modules with ts > meta.head_ts pending next PPLG extract)
   const frontierVirtualByMod = new Map();
   const virtualLeafToPath = new Map();
   const tracesByVirtualMod = new Map();
@@ -2678,6 +2857,64 @@ function isNoiseTraceEvent(ev) {
   let lastLiveBatchAt = 0;
   let selectedVirtualMod = '';
   let hoveredVirtualMod = '';
+
+  // Lossless raw live stores + explicit Session Horizon projection ('session' [6h or active run] | '24h' | 'commit')
+  const rawActiveByMod = new Map();
+  const rawTraceEvents = [];
+  const rawSeenSeqs = new Set();
+  let rawLatestBuild = null;
+  let horizonMode = 'session';
+  let liveRailExpanded = null; // null=auto (compact in quiet standby, open on live/fail/in-flight), true=open, false=compact
+
+  // Atlas navigation state (left drawer, breadcrumbs, hovered sector highlight)
+  let drilledDomainAid = -1;
+  let drilledSubSectorId = -1;
+  let hoveredSectorAid = -1;
+  let hoveredSubSectorId = -1;
+  let atlasOpen = false;
+
+  function getHeadTsMs() {
+    const m = curMeta || (typeof getMeta === 'function' ? getMeta() : null);
+    const ts = Number(m?.head_ts || 0);
+    return ts > 0 ? (ts > 1e12 ? ts : ts * 1000) : 0;
+  }
+
+  function computeHorizonStartMs(nowMs = Date.now()) {
+    const headMs = getHeadTsMs();
+    if (horizonMode === 'commit') {
+      return headMs > 0 ? headMs : nowMs - 6 * 3600 * 1000;
+    }
+    if (horizonMode === '24h') {
+      return nowMs - 24 * 3600 * 1000;
+    }
+    // Default 'session': active session start (clamped <=12h) or rolling 6h window in standby
+    const sessStart = Number(lastSessionObj?.started_at || 0);
+    if (liveStreamActive && sessStart > nowMs - 12 * 3600 * 1000 && sessStart <= nowMs) {
+      return Math.min(sessStart, nowMs - 30 * 60 * 1000);
+    }
+    return nowMs - 6 * 3600 * 1000;
+  }
+
+  function renderFreshnessPill() {
+    const m = curMeta || (typeof getMeta === 'function' ? getMeta() : null);
+    const sha = String(m?.head_sha || '').slice(0, 8);
+    const headMs = getHeadTsMs();
+    const age = headMs ? fmtRelAgeShort(headMs) : '';
+    const horLbl = horizonMode === '24h' ? '24h' : horizonMode === 'commit' ? 'commit' : '6h';
+    if (freshnessEl) {
+      freshnessEl.textContent = sha ? `${sha}${age ? ` · ${age}` : ''}` : 'snapshot live';
+      freshnessEl.classList.toggle('is-live', liveStreamActive);
+      freshnessEl.dataset.tipLive = sha
+        ? `Corpus snapshot ${sha}${age ? ` (${age})` : ''} · active live horizon: ${horLbl}`
+        : `Active live horizon: ${horLbl}`;
+    }
+    if (atlasMetaEl) {
+      const stats = m?.stats || {};
+      const sCnt = stats.total_sorrys ?? 0;
+      const aCnt = stats.total_custom_axioms ?? 0;
+      atlasMetaEl.textContent = `${transPureTotal.toLocaleString()}/${projectTotal.toLocaleString()} pure · ${sCnt} sorry · ${aCnt} ax${sha ? ` · ${sha} (${age || 'now'})` : ''}`;
+    }
+  }
 
   function isLiveExpeditionHot() {
     return (
@@ -2721,6 +2958,10 @@ function isNoiseTraceEvent(ev) {
   function upsertFrontierVirtual(modPath, patch = {}) {
     const clean = normalizeGraphModPath(modPath);
     if (!clean || resolveModuleId(clean) >= 0) return null;
+    const candTs = Number(patch.ts || 0);
+    if (!isFreshInFlightCandidate(candTs, getHeadTsMs(), computeHorizonStartMs(), liveStreamActive)) {
+      return null;
+    }
     let rec = frontierVirtualByMod.get(clean);
     const isNew = !rec;
     if (!rec) {
@@ -2729,7 +2970,7 @@ function isNoiseTraceEvent(ev) {
         module: clean,
         leaf,
         status: LIVE_WORKING,
-        ts: Date.now(),
+        ts: candTs || Date.now(),
         elapsed_ms: 0,
         traces: 0,
         text: '',
@@ -2941,16 +3182,19 @@ function isNoiseTraceEvent(ev) {
     const rect = canvas.getBoundingClientRect();
     const cssW = Math.max(1, rect.width || window.innerWidth || 1000);
     const cssH = Math.max(1, rect.height || window.innerHeight || 700);
-    const aspect = Math.max(0.35, cssW / cssH);
+    const effW = atlasOpen && cssW > 1020 ? Math.max(360, cssW - 252) : cssW;
+    const aspect = Math.max(0.35, effW / cssH);
     const panYBias = 0.04; // Clearance above bottom replay scrubber
     if (idx === LAYOUT_LAYERS || idx === LAYOUT_SCALE) {
       const fitX = aspect / 1.38;
       const fitY = 0.84;
-      return { panX: idx === LAYOUT_LAYERS ? -0.02 : 0, panY: panYBias, zoom: Math.max(0.32, Math.min(fitX, fitY)) };
+      const z = Math.max(0.32, Math.min(fitX, fitY));
+      return { panX: (idx === LAYOUT_LAYERS ? -0.02 : 0) + atlasPanOffset(z, cssW, cssH), panY: panYBias, zoom: z };
     }
     const fitX = aspect < 0.85 ? aspect / 1.48 : aspect / 1.28;
     const fitY = idx === LAYOUT_DEBT || idx === LAYOUT_PILLARS ? 0.78 : 0.75;
-    return { panX: 0, panY: panYBias, zoom: Math.max(0.28, Math.min(fitX, fitY)) };
+    const z = Math.max(0.28, Math.min(fitX, fitY));
+    return { panX: atlasPanOffset(z, cssW, cssH), panY: panYBias, zoom: z };
   }
 
   // Replay scrubber state
@@ -3020,16 +3264,41 @@ function isNoiseTraceEvent(ev) {
   let liveRailTacticsEl = null;
   let liveRailTickerEl = null;
   let liveRailFeedBtn = null;
+  let liveRailExpandBtn = null;
   if (liveRailEl) {
+    for (const old of liveRailEl.querySelectorAll('.glr-feed-btn, .glr-expand-btn, .glr-ops, .glr-tactics, .glr-ticker')) {
+      old.remove();
+    }
     const hdr = liveRailEl.querySelector('.glr-hdr');
-    if (hdr && onOpenLiveFeed) {
-      liveRailFeedBtn = document.createElement('button');
-      liveRailFeedBtn.type = 'button';
-      liveRailFeedBtn.className = 'glr-focus-btn glr-feed-btn';
-      liveRailFeedBtn.textContent = 'FEED ↗';
-      liveRailFeedBtn.dataset.tipKey = 'graph.rail_feed';
-      liveRailFeedBtn.addEventListener('click', () => onOpenLiveFeed());
-      hdr.appendChild(liveRailFeedBtn);
+    if (hdr) {
+      if (onOpenLiveFeed) {
+        liveRailFeedBtn = document.createElement('button');
+        liveRailFeedBtn.type = 'button';
+        liveRailFeedBtn.className = 'glr-focus-btn glr-feed-btn';
+        liveRailFeedBtn.textContent = 'FEED ↗';
+        liveRailFeedBtn.dataset.tipKey = 'graph.rail_feed';
+        liveRailFeedBtn.addEventListener('click', (ev) => { ev.stopPropagation(); onOpenLiveFeed(); }, { signal: sig });
+        hdr.appendChild(liveRailFeedBtn);
+      }
+      liveRailExpandBtn = document.createElement('button');
+      liveRailExpandBtn.type = 'button';
+      liveRailExpandBtn.className = 'glr-expand-btn';
+      liveRailExpandBtn.textContent = '▾';
+      liveRailExpandBtn.dataset.tipKey = 'graph.rail_title';
+      liveRailExpandBtn.setAttribute('aria-label', 'Toggle live signal details');
+      liveRailExpandBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        const curCompact = liveRailEl.classList.contains('is-compact');
+        liveRailExpanded = curCompact ? true : false;
+        renderLiveSignalRail();
+      }, { signal: sig });
+      hdr.appendChild(liveRailExpandBtn);
+      liveRailEl.addEventListener('click', (ev) => {
+        if (liveRailEl.classList.contains('is-compact') && !ev.target.closest('button')) {
+          liveRailExpanded = true;
+          renderLiveSignalRail();
+        }
+      }, { signal: sig });
     }
     liveRailOpsEl = document.createElement('div');
     liveRailOpsEl.className = 'glr-ops';
@@ -3042,7 +3311,7 @@ function isNoiseTraceEvent(ev) {
     liveRailTickerEl.className = 'glr-ticker';
     liveRailTickerEl.hidden = true;
     liveRailTickerEl.dataset.tipKey = 'graph.rail_ticker';
-    liveRailTickerEl.addEventListener('click', () => onOpenLiveFeed?.());
+    liveRailTickerEl.addEventListener('click', () => onOpenLiveFeed?.(), { signal: sig });
     if (liveRailChipsEl) {
       liveRailEl.insertBefore(liveRailOpsEl, liveRailChipsEl);
       liveRailEl.insertBefore(liveRailTacticsEl, liveRailChipsEl);
@@ -3080,11 +3349,19 @@ function isNoiseTraceEvent(ev) {
       return;
     }
     const hot = isLiveExpeditionHot();
+    const hasUrgent = hot || failedLiveCount > 0 || workingLiveCount > 0 || frontierCnt > 0;
+    const isCompact = liveRailExpanded === false || (liveRailExpanded === null && !hasUrgent);
     liveRailEl.hidden = false;
     liveRailEl.classList.toggle('has-fail', failedLiveCount > 0);
     liveRailEl.classList.toggle('is-live', hot);
+    liveRailEl.classList.toggle('is-compact', isCompact);
+    if (liveRailExpandBtn) {
+      liveRailExpandBtn.textContent = isCompact ? '▸' : '▾';
+      liveRailExpandBtn.setAttribute('aria-expanded', isCompact ? 'false' : 'true');
+    }
     if (liveRailTitleEl) {
       liveRailTitleEl.dataset.tipKey = 'graph.rail_title';
+      const horTag = horizonMode === '24h' ? '24H' : horizonMode === 'commit' ? 'SINCE COMMIT' : 'SESSION';
       liveRailTitleEl.textContent =
         failedLiveCount > 0
           ? 'FAULT DETECTED'
@@ -3092,7 +3369,7 @@ function isNoiseTraceEvent(ev) {
             ? 'LIVE EXPEDITION'
             : hot
               ? 'LIVE SIGNAL'
-              : 'SESSION MAP';
+              : horTag;
     }
     if (liveRailCountsEl) {
       liveRailCountsEl.dataset.tipKey = 'graph.rail_counts';
@@ -3311,7 +3588,14 @@ function isNoiseTraceEvent(ev) {
 
   function setNodeLiveStatus(id, nextCode, { ts = Date.now(), elapsed_ms = 0, traces = 0, flash = 0, triggerImpulse = false, text = '' } = {}) {
     if (id < 0 || id >= nodeCount || isHiddenBarrel(id) || nextCode === LIVE_NONE) return false;
+    const horizonStartMs = computeHorizonStartMs();
+    const headTsMs = getHeadTsMs();
+    if (ts > 0 && ts < horizonStartMs) return false;
+    if (nextCode === LIVE_FAILED && !isFreshFaultCandidate(ts, headTsMs, horizonStartMs)) return false;
     const prev = sessionLiveById.get(id);
+    if (prev && ts > 0 && prev.ts > 0 && ts < prev.ts - 2000 && nextCode !== LIVE_WORKING) {
+      return false;
+    }
     let effCode = nextCode;
     // Preserve high-signal outcomes unless explicitly superseded by a newer build/working/fail state
     if (prev && prev.status !== LIVE_NONE) {
@@ -3370,8 +3654,10 @@ function isNoiseTraceEvent(ev) {
     return statusChanged;
   }
 
-  function ingestActiveModules(list, { triggerImpulses = false } = {}) {
+  function ingestActiveModules(list, { triggerImpulses = false, skipRawStore = false } = {}) {
     if (!Array.isArray(list) || !list.length) return;
+    const horizonStartMs = computeHorizonStartMs();
+    const headTsMs = getHeadTsMs();
     let changed = false;
     let newestTs = 0;
     let newestTarget = null;
@@ -3381,14 +3667,27 @@ function isNoiseTraceEvent(ev) {
       if (!cleanMod) continue;
       const code = statusStringToLiveCode(m.status || 'active');
       if (code === LIVE_NONE) continue;
-      const mTs = +m.ts || Date.now();
+      const mTs = +m.ts || 0;
+      if (!skipRawStore) {
+        const prevRaw = rawActiveByMod.get(cleanMod);
+        const isNewerRaw = !prevRaw || mTs >= (prevRaw.ts || 0);
+        rawActiveByMod.set(cleanMod, {
+          module: cleanMod,
+          ts: Math.max(prevRaw?.ts || 0, mTs),
+          traces: Math.max(prevRaw?.traces || 0, +m.traces || 0),
+          elapsed_ms: isNewerRaw ? (+m.elapsed_ms || prevRaw?.elapsed_ms || 0) : (prevRaw?.elapsed_ms || +m.elapsed_ms || 0),
+          status: isNewerRaw ? (m.status || prevRaw?.status || 'active') : (prevRaw?.status || m.status || 'active'),
+        });
+      }
+      if (mTs > 0 && mTs < horizonStartMs) continue;
       const id = resolveModuleId(cleanMod);
       if (id < 0) {
-        // Brand-new in-flight module not yet extracted into graph.bin (e.g. PhysProof.Util.ZeroAxiomKit)
+        // Only spawn an in-flight frontier beacon when strictly newer than graph.bin head_ts & inside horizon
+        if (!isFreshInFlightCandidate(mTs, headTsMs, horizonStartMs, liveStreamActive)) continue;
         const prevV = frontierVirtualByMod.get(cleanMod);
         const vRec = upsertFrontierVirtual(cleanMod, {
           status: code === LIVE_ACTIVE ? LIVE_WORKING : code,
-          ts: mTs,
+          ts: mTs || Date.now(),
           elapsed_ms: +m.elapsed_ms || 0,
           traces: +m.traces || 0,
           lastOp: code === LIVE_BUILT ? 'BUILT' : code === LIVE_FAILED ? 'FAIL' : 'IN-FLIGHT',
@@ -3410,7 +3709,7 @@ function isNoiseTraceEvent(ev) {
       const isFreshTransition = triggerImpulses && (!prev || prev.status !== code);
       if (
         setNodeLiveStatus(id, code, {
-          ts: mTs,
+          ts: mTs || Date.now(),
           elapsed_ms: +m.elapsed_ms || 0,
           traces: +m.traces || 0,
           flash: isFreshTransition ? 1.0 : 0,
@@ -3476,8 +3775,12 @@ function isNoiseTraceEvent(ev) {
     camTarget = { panX: -wx, panY: -wy + yShift, zoom: finalZoom };
     if (select) {
       selectedId = id;
+      drilledDomainAid = areaIds[id];
+      const ssId = subSectorOfNode[id];
+      drilledSubSectorId = ssId < subSectorMeta.length && subSectorMeta[ssId]?.isSub ? ssId : -1;
       const stats = computeCone(id);
       updateInspector(id, stats);
+      updateBreadcrumbs();
     }
   }
 
@@ -3784,7 +4087,8 @@ function isNoiseTraceEvent(ev) {
     scrubRangeEl.value = String(Math.max(0, Math.min(replayCursor, Math.max(0, n - 1))));
     scrubInfoEl.dataset.tipKey = 'graph.scrub_info';
     if (n === 0) {
-      scrubInfoEl.textContent = liveStreamActive ? 'LIVE · awaiting expedition trace…' : 'STANDBY · no module trace yet';
+      const horTag = horizonMode === '24h' ? '24h' : horizonMode === 'commit' ? 'since commit' : '6h session';
+      scrubInfoEl.textContent = liveStreamActive ? 'LIVE · awaiting expedition trace…' : `STANDBY · 0 traces in ${horTag}`;
     } else {
       const idx = Math.max(0, Math.min(replayCursor, n - 1));
       const item = traceTimeline[idx];
@@ -3795,7 +4099,10 @@ function isNoiseTraceEvent(ev) {
         : item?.id >= 0 && rows[item.id]
           ? shortModName(rows[item.id].path)
           : shortModName(ev.module || 'PhysProof');
-      scrubInfoEl.textContent = `${idx + 1}/${n} · #${ev.seq || 0} ${op.label} · ${shownMod}`;
+      const minTs = traceTimeline[0]?.ev?.ts || 0;
+      const maxTs = traceTimeline[n - 1]?.ev?.ts || 0;
+      const span = minTs && maxTs ? fmtShortClockSpan(minTs, maxTs) : '';
+      scrubInfoEl.textContent = `${span ? `${span} · ` : ''}${idx + 1}/${n} · ${op.label} · ${shownMod}`;
     }
     if (scrubPlayBtn) {
       scrubPlayBtn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
@@ -3853,6 +4160,7 @@ function isNoiseTraceEvent(ev) {
       selectedId = -1;
       computeCone(-1);
       updateInspector(-1, null);
+      updateBreadcrumbs();
     });
     hdrRow.append(title, closeBtn);
 
@@ -4221,6 +4529,7 @@ function isNoiseTraceEvent(ev) {
         selectedId = -1;
         computeCone(-1);
         updateInspector(-1, null);
+        updateBreadcrumbs();
       });
       actions.appendChild(clr);
     }
@@ -4296,7 +4605,7 @@ function isNoiseTraceEvent(ev) {
   const onWinResize = () => {
     if (!paused) resizeCanvases();
   };
-  window.addEventListener('resize', onWinResize, { passive: true });
+  window.addEventListener('resize', onWinResize, { passive: true, signal: sig });
 
   function screenToWorld(clientX, clientY) {
     const rect = canvas.getBoundingClientRect();
@@ -4377,7 +4686,7 @@ function isNoiseTraceEvent(ev) {
       lastX = g.mx;
       lastY = g.my;
     }
-  });
+  }, { signal: sig });
   canvas.addEventListener('pointermove', (e) => {
     if (activePointers.has(e.pointerId)) {
       activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -4432,7 +4741,7 @@ function isNoiseTraceEvent(ev) {
         }
       }
     }
-  });
+  }, { signal: sig });
   canvas.addEventListener('pointerleave', () => {
     if (hoveredVirtualMod) {
       hoveredVirtualMod = '';
@@ -4450,7 +4759,7 @@ function isNoiseTraceEvent(ev) {
         updateInspector(-1, null);
       }
     }
-  });
+  }, { signal: sig });
   function releasePointer(e, allowClick) {
     if (allowClick && activePointers.size === 1 && dragging && !moved) {
       disableFollowOnUserInput();
@@ -4458,13 +4767,20 @@ function isNoiseTraceEvent(ev) {
       const vHit = pickFrontierVirtual(e.clientX, e.clientY, rScale);
       if (vHit) {
         updateVirtualInspector(vHit);
+        updateBreadcrumbs();
         lastOverlayTs = 0;
       } else {
         selectedVirtualMod = '';
         const hit = pickNode(e.clientX, e.clientY, rScale);
         selectedId = hit;
+        if (hit >= 0) {
+          drilledDomainAid = areaIds[hit];
+          const ssId = subSectorOfNode[hit];
+          drilledSubSectorId = ssId < subSectorMeta.length && subSectorMeta[ssId]?.isSub ? ssId : -1;
+        }
         const stats = computeCone(selectedId);
         updateInspector(selectedId, selectedId >= 0 ? stats : null);
+        updateBreadcrumbs();
         if (selectedId >= 0 && window.matchMedia('(max-width: 767px)').matches) {
           const rect = canvas.getBoundingClientRect();
           if (e.clientY - rect.top > rect.height * 0.50) {
@@ -4488,8 +4804,8 @@ function isNoiseTraceEvent(ev) {
       lastPinchDist = 0;
     }
   }
-  canvas.addEventListener('pointerup', (e) => releasePointer(e, true));
-  canvas.addEventListener('pointercancel', (e) => releasePointer(e, false));
+  canvas.addEventListener('pointerup', (e) => releasePointer(e, true), { signal: sig });
+  canvas.addEventListener('pointercancel', (e) => releasePointer(e, false), { signal: sig });
   canvas.addEventListener(
     'wheel',
     (e) => {
@@ -4498,7 +4814,7 @@ function isNoiseTraceEvent(ev) {
       const factor = e.deltaY > 0 ? 0.88 : 1.14;
       zoom = Math.max(0.4, Math.min(18, zoom * factor));
     },
-    { passive: false }
+    { passive: false, signal: sig }
   );
 
   // Wire Graph Cockpit Controls
@@ -4781,7 +5097,7 @@ function isNoiseTraceEvent(ev) {
       hudLegendWrapEl.hidden = nextHidden;
       hudLegendToggleBtn.setAttribute('aria-expanded', nextHidden ? 'false' : 'true');
       hudLegendToggleBtn.textContent = nextHidden ? 'KEY ▾' : 'KEY ▴';
-    });
+    }, { signal: sig });
   }
 
   function setFollow(enabled) {
@@ -4850,6 +5166,380 @@ function isNoiseTraceEvent(ev) {
     }
   }
 
+  // =========================================================================
+  // Tau-Ceti-Inspired Atlas Drawer, Breadcrumbs, Session Horizon & Zoom Controls
+  // =========================================================================
+  function updateBreadcrumbs() {
+    if (!crumbEl) return;
+    const frag = document.createDocumentFragment();
+    const hasDrill = drilledDomainAid >= 0 || drilledSubSectorId >= 0 || selectedId >= 0;
+    const rootBtn = document.createElement('button');
+    rootBtn.type = 'button';
+    rootBtn.className = `gctx-crumb-btn${!hasDrill ? ' is-cur' : ''}`;
+    rootBtn.dataset.crumb = 'root';
+    rootBtn.textContent = 'Atlas';
+    rootBtn.addEventListener('click', () => exitDrillToAtlas());
+    frag.appendChild(rootBtn);
+
+    const activeAid =
+      selectedId >= 0
+        ? areaIds[selectedId]
+        : drilledDomainAid >= 0
+          ? drilledDomainAid
+          : drilledSubSectorId >= 0 && subSectorMeta[drilledSubSectorId]
+            ? subSectorMeta[drilledSubSectorId].aid
+            : -1;
+    const domSec = activeAid >= 0 ? areaSectorLabels.find((s) => s.aid === activeAid) : null;
+    if (domSec) {
+      const sep1 = document.createElement('span');
+      sep1.className = 'gctx-crumb-sep';
+      sep1.textContent = '›';
+      const dBtn = document.createElement('button');
+      dBtn.type = 'button';
+      dBtn.className = `gctx-crumb-btn${drilledSubSectorId < 0 && selectedId < 0 ? ' is-cur' : ''}`;
+      dBtn.textContent = domSec.title;
+      dBtn.addEventListener('click', () => drillToDomain(domSec.aid));
+      frag.append(sep1, dBtn);
+    }
+
+    const activeSubId =
+      selectedId >= 0
+        ? (subSectorOfNode[selectedId] < subSectorMeta.length && subSectorMeta[subSectorOfNode[selectedId]]?.isSub
+            ? subSectorOfNode[selectedId]
+            : -1)
+        : drilledSubSectorId >= 0
+          ? drilledSubSectorId
+          : -1;
+    const subSec = activeSubId >= 0 ? subSectorMeta[activeSubId] : null;
+    if (subSec && subSec.isSub) {
+      const sep2 = document.createElement('span');
+      sep2.className = 'gctx-crumb-sep';
+      sep2.textContent = '›';
+      const sBtn = document.createElement('button');
+      sBtn.type = 'button';
+      sBtn.className = `gctx-crumb-btn${selectedId < 0 ? ' is-cur' : ''}`;
+      sBtn.textContent = subSec.title;
+      sBtn.addEventListener('click', () => drillToSubSector(subSec.id));
+      frag.append(sep2, sBtn);
+    }
+
+    if (selectedId >= 0 && rows[selectedId]) {
+      const sep3 = document.createElement('span');
+      sep3.className = 'gctx-crumb-sep';
+      sep3.textContent = '›';
+      const mBtn = document.createElement('button');
+      mBtn.type = 'button';
+      mBtn.className = 'gctx-crumb-btn is-cur';
+      const mTags = tagsByModId.get(selectedId);
+      mBtn.textContent = mTags?.length ? mTags[0].label : shortModName(rows[selectedId].path);
+      mBtn.addEventListener('click', () => flyToNode(selectedId, Math.max(zoom, 2.5), true));
+      frag.append(sep3, mBtn);
+    }
+    crumbEl.replaceChildren(frag);
+
+    if (backBtn) {
+      backBtn.hidden = !hasDrill;
+      if (selectedId >= 0 && subSec?.isSub) {
+        backBtn.textContent = `← ${subSec.title.slice(0, 18).trim()}`;
+      } else if (selectedId >= 0 && domSec) {
+        backBtn.textContent = `← ${domSec.title.slice(0, 18).trim()}`;
+      } else if (drilledSubSectorId >= 0 && domSec) {
+        backBtn.textContent = `← ${domSec.title.slice(0, 18).trim()}`;
+      } else {
+        backBtn.textContent = '← Atlas';
+      }
+    }
+    syncAtlasActiveRow();
+  }
+
+  function exitDrillToAtlas() {
+    drilledDomainAid = -1;
+    drilledSubSectorId = -1;
+    selectedId = -1;
+    selectedVirtualMod = '';
+    activeGroupFilter = '';
+    if (groupSelectEl) groupSelectEl.value = '';
+    computeCone(-1);
+    updateInspector(-1, null);
+    refreshFlagBits();
+    camTarget = defaultCameraForLayout(layoutMode);
+    updateBreadcrumbs();
+    lastOverlayTs = 0;
+    wakeGraph(900);
+  }
+
+  function drillToDomain(aid) {
+    const sec = areaSectorLabels.find((s) => s.aid === aid);
+    if (!sec) return;
+    disableFollowOnUserInput();
+    drilledDomainAid = aid;
+    drilledSubSectorId = -1;
+    selectedId = -1;
+    selectedVirtualMod = '';
+    computeCone(-1);
+    updateInspector(-1, null);
+    if (layoutMode !== LAYOUT_RADIAL) setLayout('radial');
+    frameNodeIdSet(new Set(sec.memberIds));
+    updateBreadcrumbs();
+    lastOverlayTs = 0;
+    wakeGraph(900);
+  }
+
+  function drillToSubSector(sid) {
+    const ss = subSectorMeta[sid];
+    if (!ss) return;
+    disableFollowOnUserInput();
+    drilledDomainAid = ss.aid;
+    drilledSubSectorId = sid;
+    selectedId = -1;
+    selectedVirtualMod = '';
+    computeCone(-1);
+    updateInspector(-1, null);
+    if (layoutMode !== LAYOUT_RADIAL) setLayout('radial');
+    frameNodeIdSet(new Set(ss.memberIds));
+    updateBreadcrumbs();
+    lastOverlayTs = 0;
+    wakeGraph(900);
+  }
+
+  function syncAtlasActiveRow() {
+    if (!atlasTreeEl) return;
+    for (const row of atlasTreeEl.querySelectorAll('.gatlas-row')) {
+      const rAid = row.dataset.aid != null ? Number(row.dataset.aid) : -1;
+      const rSid = row.dataset.sid != null ? Number(row.dataset.sid) : -1;
+      const active =
+        (rSid >= 0 && rSid === drilledSubSectorId) ||
+        (rSid < 0 && rAid >= 0 && rAid === drilledDomainAid && drilledSubSectorId < 0);
+      row.classList.toggle('is-active', active);
+    }
+    for (const domEl of atlasTreeEl.querySelectorAll('.gatlas-dom')) {
+      const dAid = Number(domEl.dataset.aid ?? -1);
+      if (dAid === drilledDomainAid && dAid >= 0) domEl.classList.add('is-open');
+    }
+  }
+
+  function renderAtlasDrawer() {
+    if (atlasPctEl) atlasPctEl.textContent = `${purePct}%`;
+    if (atlasBarFillEl) atlasBarFillEl.style.width = `${Math.max(0, Math.min(100, Number(purePct) || 0))}%`;
+    renderFreshnessPill();
+    if (!atlasTreeEl) return;
+    const frag = document.createDocumentFragment();
+    for (const sec of areaSectorLabels) {
+      const domWrap = document.createElement('div');
+      domWrap.className = 'gatlas-dom';
+      domWrap.dataset.aid = String(sec.aid);
+
+      const rowBtn = document.createElement('button');
+      rowBtn.type = 'button';
+      rowBtn.className = 'gatlas-row';
+      rowBtn.dataset.aid = String(sec.aid);
+      rowBtn.dataset.tipKey = 'graph.atlas_item';
+      rowBtn.dataset.tipLive = `${sec.title} (${sec.count} modules · ${sec.purePct}% local pure)`;
+
+      const caret = document.createElement('span');
+      caret.className = 'gatlas-caret';
+      caret.textContent = sec.hasSubs ? '▸' : '·';
+      const nm = document.createElement('span');
+      nm.className = 'gatlas-nm';
+      nm.textContent = sec.title;
+      const pip = document.createElement('span');
+      pip.className = 'gatlas-pip';
+      const pipFill = document.createElement('span');
+      pipFill.className = 'gatlas-pip-fill';
+      pipFill.style.width = `${sec.purePct}%`;
+      pip.appendChild(pipFill);
+      const cnt = document.createElement('span');
+      cnt.className = 'gatlas-cnt';
+      cnt.textContent = String(sec.count);
+      rowBtn.append(caret, nm, pip, cnt);
+
+      rowBtn.addEventListener('pointerenter', () => {
+        hoveredSectorAid = sec.aid;
+        hoveredSubSectorId = -1;
+        lastOverlayTs = 0;
+        wakeGraph(350);
+      });
+      rowBtn.addEventListener('pointerleave', () => {
+        if (hoveredSectorAid === sec.aid) {
+          hoveredSectorAid = -1;
+          lastOverlayTs = 0;
+          wakeGraph(350);
+        }
+      });
+      rowBtn.addEventListener('click', () => {
+        if (sec.hasSubs) domWrap.classList.toggle('is-open');
+        drillToDomain(sec.aid);
+      });
+      domWrap.appendChild(rowBtn);
+
+      if (sec.hasSubs && sec.subs?.length) {
+        const subBox = document.createElement('div');
+        subBox.className = 'gatlas-subs';
+        for (const ss of sec.subs) {
+          const sBtn = document.createElement('button');
+          sBtn.type = 'button';
+          sBtn.className = 'gatlas-row gatlas-sub-row';
+          sBtn.dataset.aid = String(sec.aid);
+          sBtn.dataset.sid = String(ss.id);
+          sBtn.dataset.tipKey = 'graph.atlas_item';
+          sBtn.dataset.tipLive = `${ss.title} · ${ss.key} (${ss.count} modules · ${ss.purePct}% pure)`;
+          const sNm = document.createElement('span');
+          sNm.className = 'gatlas-nm';
+          sNm.textContent = ss.title;
+          const sCnt = document.createElement('span');
+          sCnt.className = 'gatlas-cnt';
+          sCnt.textContent = String(ss.count);
+          sBtn.append(sNm, sCnt);
+          sBtn.addEventListener('pointerenter', () => {
+            hoveredSectorAid = sec.aid;
+            hoveredSubSectorId = ss.id;
+            lastOverlayTs = 0;
+            wakeGraph(350);
+          });
+          sBtn.addEventListener('pointerleave', () => {
+            if (hoveredSubSectorId === ss.id) {
+              hoveredSubSectorId = -1;
+              hoveredSectorAid = -1;
+              lastOverlayTs = 0;
+              wakeGraph(350);
+            }
+          });
+          sBtn.addEventListener('click', () => drillToSubSector(ss.id));
+          subBox.appendChild(sBtn);
+        }
+        domWrap.appendChild(subBox);
+      }
+      frag.appendChild(domWrap);
+    }
+    atlasTreeEl.replaceChildren(frag);
+    syncAtlasActiveRow();
+  }
+
+  function setAtlasOpen(nextOpen, persist = false, recenter = true) {
+    const prev = atlasOpen;
+    atlasOpen = Boolean(nextOpen);
+    if (atlasDrawerEl) atlasDrawerEl.hidden = !atlasOpen;
+    if (stageEl) stageEl.classList.toggle('has-atlas', atlasOpen);
+    if (atlasToggleBtn) {
+      atlasToggleBtn.setAttribute('aria-expanded', atlasOpen ? 'true' : 'false');
+      atlasToggleBtn.classList.toggle('active', atlasOpen);
+    }
+    if (persist) {
+      try { localStorage.setItem('ppl_graph_atlas_open', atlasOpen ? '1' : '0'); } catch (_) {}
+    }
+    if (recenter && prev !== atlasOpen && selectedId < 0 && drilledDomainAid < 0 && drilledSubSectorId < 0 && !followEnabled) {
+      camTarget = defaultCameraForLayout(layoutMode);
+    }
+    lastOverlayTs = 0;
+    wakeGraph(400);
+  }
+
+  function recomputeSessionProjection() {
+    traceTimeline.length = 0;
+    seenSeqs.clear();
+    tracesByModId.clear();
+    tracesByVirtualMod.clear();
+    sessionLiveById.clear();
+    frontierVirtualByMod.clear();
+    virtualLeafToPath.clear();
+    recentFocusRing.length = 0;
+    lastFocusTarget = { id: -1, virtualMod: '' };
+    liveTacticCounts.clear();
+    for (const k of Object.keys(liveOpCounts)) liveOpCounts[k] = 0;
+    latestExpeditionHeadline = null;
+    nodeHeat.fill(0);
+    liveF32.fill(0);
+    for (let i = 0; i < nodeCount; i++) stateF32[i * 4 + 3] = 0;
+    replayCursor = -1;
+    lastTraceNode = -1;
+    lastTraceVirt = '';
+
+    if (rawActiveByMod.size > 0) {
+      ingestActiveModules([...rawActiveByMod.values()], { triggerImpulses: false, skipRawStore: true });
+    }
+    if (rawLatestBuild) {
+      ingestBuildSnapshot(rawLatestBuild, { skipRawStore: true });
+    }
+    if (rawTraceEvents.length > 0) {
+      ingestTraceEvents(rawTraceEvents, 'hello', lastSessionObj, { skipRawStore: true });
+    }
+    stateDirty = true;
+    liveDirty = true;
+    epistDirty = true;
+    renderFreshnessPill();
+    renderLiveSignalRail();
+    rebuildParticles();
+    syncScrubberUi();
+    lastOverlayTs = 0;
+    wakeGraph(600);
+  }
+
+  function setHorizon(mode) {
+    const next = mode === '24h' ? '24h' : mode === 'commit' ? 'commit' : 'session';
+    horizonMode = next;
+    if (horizonGroupEl) {
+      for (const b of horizonGroupEl.querySelectorAll('.fbtn')) {
+        const on = b.dataset.horizon === next;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+    }
+    recomputeSessionProjection();
+  }
+
+  if (atlasToggleBtn) {
+    atlasToggleBtn.addEventListener('click', () => setAtlasOpen(!atlasOpen, true), { signal: sig });
+  }
+  if (backBtn) {
+    backBtn.addEventListener('click', () => {
+      if (selectedId >= 0) {
+        selectedId = -1;
+        computeCone(-1);
+        updateInspector(-1, null);
+        if (drilledSubSectorId >= 0) drillToSubSector(drilledSubSectorId);
+        else if (drilledDomainAid >= 0) drillToDomain(drilledDomainAid);
+        else exitDrillToAtlas();
+      } else if (drilledSubSectorId >= 0 && drilledDomainAid >= 0) {
+        drillToDomain(drilledDomainAid);
+      } else {
+        exitDrillToAtlas();
+      }
+    }, { signal: sig });
+  }
+  if (horizonGroupEl) {
+    horizonGroupEl.addEventListener('click', (e) => {
+      const b = e.target.closest('.fbtn');
+      if (b?.dataset.horizon) setHorizon(b.dataset.horizon);
+    }, { signal: sig });
+  }
+  if (zoomInBtn) {
+    zoomInBtn.addEventListener('click', () => {
+      disableFollowOnUserInput();
+      camTarget = { panX, panY, zoom: Math.min(18, zoom * 1.38) };
+      wakeGraph(700);
+    }, { signal: sig });
+  }
+  if (zoomOutBtn) {
+    zoomOutBtn.addEventListener('click', () => {
+      disableFollowOnUserInput();
+      camTarget = { panX, panY, zoom: Math.max(0.35, zoom / 1.38) };
+      wakeGraph(700);
+    }, { signal: sig });
+  }
+  if (zoomFitBtn) {
+    zoomFitBtn.addEventListener('click', () => exitDrillToAtlas(), { signal: sig });
+  }
+  const onGraphKeyDown = (e) => {
+    if (paused || e.ctrlKey || e.metaKey || e.altKey) return;
+    const tag = (e.target?.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select' || e.target?.isContentEditable) return;
+    if (e.key === 'b' || e.key === 'B') {
+      e.preventDefault();
+      setAtlasOpen(!atlasOpen, true);
+    }
+  };
+  document.addEventListener('keydown', onGraphKeyDown, { signal: sig });
+
   // Populate Group View selector (domain clusters + PP-XXXX Pillars)
   if (groupSelectEl) {
     const opts = document.createDocumentFragment();
@@ -4880,7 +5570,7 @@ function isNoiseTraceEvent(ev) {
         camTarget = defaultCameraForLayout(layoutMode);
       }
       lastOverlayTs = 0;
-    });
+    }, { signal: sig });
   }
   if (frontierBtn) {
     let fCnt = 0;
@@ -4900,14 +5590,14 @@ function isNoiseTraceEvent(ev) {
         camTarget = defaultCameraForLayout(layoutMode);
       }
       lastOverlayTs = 0;
-    });
+    }, { signal: sig });
   }
 
   if (layoutGroupEl) {
     layoutGroupEl.addEventListener('click', (e) => {
       const b = e.target.closest('.fbtn');
       if (b?.dataset.layout) setLayout(b.dataset.layout);
-    });
+    }, { signal: sig });
   }
   if (lensSelectBtn && lensGroupEl) {
     lensSelectBtn.addEventListener('click', (e) => {
@@ -4915,13 +5605,13 @@ function isNoiseTraceEvent(ev) {
       const open = lensGroupEl.hidden;
       lensGroupEl.hidden = !open;
       lensSelectBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
+    }, { signal: sig });
     document.addEventListener('click', (e) => {
       if (!lensGroupEl.hidden && !e.target.closest('.g-lens-menu-wrap')) {
         lensGroupEl.hidden = true;
         lensSelectBtn.setAttribute('aria-expanded', 'false');
       }
-    });
+    }, { signal: sig });
   }
   if (lensGroupEl) {
     lensGroupEl.addEventListener('click', (e) => {
@@ -4931,34 +5621,34 @@ function isNoiseTraceEvent(ev) {
         lensGroupEl.hidden = true;
         lensSelectBtn?.setAttribute('aria-expanded', 'false');
       }
-    });
+    }, { signal: sig });
   }
   if (sizeGroupEl) {
     sizeGroupEl.addEventListener('click', (e) => {
       const b = e.target.closest('.fbtn');
       if (b?.dataset.sizeMetric) setSizeMetric(b.dataset.sizeMetric);
-    });
+    }, { signal: sig });
   }
   if (wireGroupEl) {
     wireGroupEl.addEventListener('click', (e) => {
       const b = e.target.closest('.fbtn');
       if (b?.dataset.wires) setWireMode(b.dataset.wires);
-    });
+    }, { signal: sig });
   }
   if (liveFocusBtn) {
-    liveFocusBtn.addEventListener('click', () => setLiveFocus(!liveFocusEnabled));
+    liveFocusBtn.addEventListener('click', () => setLiveFocus(!liveFocusEnabled), { signal: sig });
   }
   if (liveRailFocusBtn) {
-    liveRailFocusBtn.addEventListener('click', () => setLiveFocus(!liveFocusEnabled));
+    liveRailFocusBtn.addEventListener('click', () => setLiveFocus(!liveFocusEnabled), { signal: sig });
   }
   if (moreBtn && barEl) {
     moreBtn.addEventListener('click', () => {
       const open = barEl.classList.toggle('is-expanded');
       moreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
+    }, { signal: sig });
   }
   if (followBtn) {
-    followBtn.addEventListener('click', () => setFollow(!followEnabled));
+    followBtn.addEventListener('click', () => setFollow(!followEnabled), { signal: sig });
   }
   if (candidatesBtn) {
     candidatesBtn.addEventListener('click', () => {
@@ -4966,7 +5656,7 @@ function isNoiseTraceEvent(ev) {
       candidatesBtn.setAttribute('aria-pressed', showCandidates ? 'true' : 'false');
       candidatesBtn.classList.toggle('active', showCandidates);
       lastOverlayTs = 0;
-    });
+    }, { signal: sig });
   }
   let pcisBytes = null;
   let pcisPromise = null;
@@ -5208,10 +5898,10 @@ function isNoiseTraceEvent(ev) {
       if (doc?.milestones?.length) {
         applyDeltaMilestone(doc.milestones[0].id, true);
       }
-    });
+    }, { signal: sig });
   }
   if (deltaExitBtn) {
-    deltaExitBtn.addEventListener('click', () => clearDeltaMode());
+    deltaExitBtn.addEventListener('click', () => clearDeltaMode(), { signal: sig });
   }
   if (toursBtn) {
     toursBtn.addEventListener('click', async () => {
@@ -5223,10 +5913,10 @@ function isNoiseTraceEvent(ev) {
       if (doc?.tours?.length) {
         selectTourStop(0, 0, true);
       }
-    });
+    }, { signal: sig });
   }
   if (searchInput) {
-    searchInput.addEventListener('input', () => runGraphSearch(false));
+    searchInput.addEventListener('input', () => runGraphSearch(false), { signal: sig });
     searchInput.addEventListener('keydown', (e) => {
       if (e.key === 'Enter') {
         e.preventDefault();
@@ -5236,14 +5926,14 @@ function isNoiseTraceEvent(ev) {
         runGraphSearch(false);
         searchInput.blur();
       }
-    });
+    }, { signal: sig });
   }
   if (callCloseBtn && calloutEl) {
     callCloseBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       calloutDismissed = true;
       calloutEl.hidden = true;
-    });
+    }, { signal: sig });
   }
   if (calloutEl) {
     calloutEl.addEventListener('click', () => {
@@ -5252,7 +5942,7 @@ function isNoiseTraceEvent(ev) {
       } else if (activeCalloutEvent?.virtualMod) {
         flyToVirtual(activeCalloutEvent.virtualMod, 2.4, true);
       }
-    });
+    }, { signal: sig });
   }
   if (scrubPlayBtn) {
     scrubPlayBtn.addEventListener('click', () => {
@@ -5266,13 +5956,13 @@ function isNoiseTraceEvent(ev) {
       }
       lastReplayStepTs = performance.now();
       syncScrubberUi();
-    });
+    }, { signal: sig });
   }
   if (scrubSpeedBtn) {
     scrubSpeedBtn.addEventListener('click', () => {
       speedIdx = (speedIdx + 1) % SPEEDS.length;
       syncScrubberUi();
-    });
+    }, { signal: sig });
   }
   if (scrubRangeEl) {
     scrubRangeEl.addEventListener('input', () => {
@@ -5291,7 +5981,7 @@ function isNoiseTraceEvent(ev) {
         animateEventOnGraph(ev, { followCamera: k === idx && followEnabled, paintCallout: k === idx, resolved: item?.resolved || null });
       }
       syncScrubberUi();
-    });
+    }, { signal: sig });
   }
   if (scrubLiveBtn) {
     scrubLiveBtn.addEventListener('click', () => {
@@ -5302,7 +5992,7 @@ function isNoiseTraceEvent(ev) {
         animateEventOnGraph(item?.ev || item, { followCamera: followEnabled, paintCallout: true, resolved: item?.resolved || null });
       }
       syncScrubberUi();
-    });
+    }, { signal: sig });
   }
 
   // Initialize WebGPU (with subgroups) or fallback to WebGL2 / 2D Canvas
@@ -5855,7 +6545,7 @@ function isNoiseTraceEvent(ev) {
           } else if (liveFocusEnabled && !isSig) {
             continue;
           } else if (isSmart) {
-            stroke = 'rgba(56, 86, 128, 0.024)';
+            stroke = 'rgba(56, 86, 128, 0.011)';
           } else if (isBundled) {
             stroke = isLayers && Math.abs(y1 - y0) > 0.18 ? 'rgba(56, 86, 128, 0.045)' : 'rgba(56, 86, 128, 0.085)';
           } else {
@@ -5959,13 +6649,13 @@ function isNoiseTraceEvent(ev) {
         const epClass = epistF32[i * 4];
         const epBlast = epistF32[i * 4 + 1];
         const epColab = epistF32[i * 4 + 2];
-        let col = '#2ecc96';
+        let col = '#2bb886';
         let rMult = 1;
         let alpha = 0.90;
         if (lensMode === LENS_STATUS) {
-          if (flags & FLAG_SORRY) col = '#fbbf24';
-          else if (flags & FLAG_AXIOM) col = '#f87171';
-          else if (flags & FLAG_VENDOR) col = '#64748b';
+          if (flags & FLAG_SORRY) col = '#eab308';
+          else if (flags & FLAG_AXIOM) col = '#ef4444';
+          else if (flags & FLAG_VENDOR) col = '#475569';
           if (pillarIds.has(i)) rMult = 1.2;
         } else if (lensMode === LENS_BLAST) {
           if (epClass === 4) { col = '#f85a62'; rMult = 1.25 + epBlast * 1.4; }
@@ -6115,45 +6805,62 @@ function isNoiseTraceEvent(ev) {
       o2d.fillRect(0, 0, w, h);
     }
 
-    // 2. Backdrop Structural Guides & Domain Headers (always legible, non-intrusive)
+    // 2. Backdrop Structural Guides & Astrolabe Geometry (Tau-Ceti-inspired depth rings + open LEAN 4 · CIC_0 core)
     o2d.save();
-    o2d.font = `600 ${Math.round(10 * dpr)}px ui-monospace, monospace`;
+    o2d.font = `600 ${Math.round(9.5 * dpr)}px ui-monospace, monospace`;
     if (layoutMode === LAYOUT_RADIAL) {
-      // Precision optical instrument astrolabe: ultra-faint domain sector arcs + inner optical trunk ring + sub-sector hairlines
       const [cx0, cy0] = toPx(0, 0);
-      const [rSubArcX] = toPx(0.985, 0);
-      const rSubArcPx = Math.abs(rSubArcX - cx0);
-      const [rInnerX] = toPx(0.44, 0);
-      const rInnerPx = Math.abs(rInnerX - cx0);
+      const [rCoreX] = toPx(0.24, 0);
+      const rCorePx = Math.abs(rCoreX - cx0);
+      const [rOuterX] = toPx(0.99, 0);
+      const rOuterPx = Math.abs(rOuterX - cx0);
 
-      // Faint translucent alternating domain sector contour washes (gives immediate geography without wire clutter)
+      // Seamless alternating full-span domain sector washes meeting cleanly on hairline dividers from r=0.24 core rim
       for (let si = 0; si < areaSectorLabels.length; si++) {
         const sec = areaSectorLabels[si];
-        if (si % 2 !== 0) continue;
-        o2d.fillStyle = 'rgba(56, 189, 248, 0.022)';
+        const isHovDom = hoveredSectorAid === sec.aid && hoveredSubSectorId < 0;
+        const isDrillDom = drilledDomainAid === sec.aid && drilledSubSectorId < 0;
+        if (!isHovDom && !isDrillDom && si % 2 !== 0) continue;
+        o2d.fillStyle = isHovDom
+          ? 'rgba(56, 189, 248, 0.068)'
+          : isDrillDom
+            ? 'rgba(223, 193, 134, 0.042)'
+            : 'rgba(148, 178, 214, 0.022)';
         o2d.beginPath();
-        o2d.arc(cx0, cy0, rSubArcPx * 0.99, -sec.a0 - sec.span, -sec.a0, false);
-        o2d.arc(cx0, cy0, rInnerPx * 0.34, -sec.a0, -sec.a0 - sec.span, true);
+        o2d.arc(cx0, cy0, rOuterPx, -sec.fullA0 - sec.fullSpan, -sec.fullA0, false);
+        o2d.arc(cx0, cy0, rCorePx, -sec.fullA0, -sec.fullA0 - sec.fullSpan, true);
         o2d.closePath();
         o2d.fill();
       }
-      // Precision optical reference rings (subtle hairline astrolabe reticle)
-      o2d.strokeStyle = 'rgba(148, 163, 184, 0.08)';
-      o2d.lineWidth = 1;
-      o2d.beginPath();
-      o2d.arc(cx0, cy0, rInnerPx, 0, Math.PI * 2);
-      o2d.stroke();
-      o2d.strokeStyle = 'rgba(148, 163, 184, 0.13)';
-      o2d.beginPath();
-      o2d.arc(cx0, cy0, rSubArcPx * 0.99, 0, Math.PI * 2);
-      o2d.stroke();
+      // Subtle hovered/drilled sub-sector wedge highlight
+      const hiSubId = hoveredSubSectorId >= 0 ? hoveredSubSectorId : drilledSubSectorId;
+      if (hiSubId >= 0 && subSectorMeta[hiSubId]) {
+        const ss = subSectorMeta[hiSubId];
+        o2d.fillStyle = hoveredSubSectorId >= 0 ? 'rgba(56, 189, 248, 0.085)' : 'rgba(223, 193, 134, 0.048)';
+        o2d.beginPath();
+        o2d.arc(cx0, cy0, rOuterPx, -ss.a0 - ss.span, -ss.a0, false);
+        o2d.arc(cx0, cy0, rCorePx, -ss.a0, -ss.a0 - ss.span, true);
+        o2d.closePath();
+        o2d.fill();
+      }
 
+      // Clean radial hairline dividers separating domains (starting right at the r=0.24 core rim)
       o2d.lineWidth = 1;
+      o2d.strokeStyle = 'rgba(148, 163, 184, 0.11)';
+      for (const sec of areaSectorLabels) {
+        const aEdge = sec.fullA0;
+        const [xIn, yIn] = toPx(0.24 * Math.cos(aEdge), 0.24 * Math.sin(aEdge));
+        const [xOut, yOut] = toPx(0.99 * Math.cos(aEdge), 0.99 * Math.sin(aEdge));
+        o2d.beginPath();
+        o2d.moveTo(xIn, yIn);
+        o2d.lineTo(xOut, yOut);
+        o2d.stroke();
+      }
       o2d.setLineDash([2 * dpr, 5 * dpr]);
-      o2d.strokeStyle = 'rgba(139, 148, 165, 0.14)';
+      o2d.strokeStyle = 'rgba(139, 148, 165, 0.09)';
       for (const ss of subSectorMeta) {
         if (!ss.isSub) continue;
-        const [xIn, yIn] = toPx(0.20 * Math.cos(ss.a0), 0.20 * Math.sin(ss.a0));
+        const [xIn, yIn] = toPx(0.24 * Math.cos(ss.a0), 0.24 * Math.sin(ss.a0));
         const [xOut, yOut] = toPx(0.98 * Math.cos(ss.a0), 0.98 * Math.sin(ss.a0));
         o2d.beginPath();
         o2d.moveTo(xIn, yIn);
@@ -6162,67 +6869,52 @@ function isNoiseTraceEvent(ev) {
       }
       o2d.setLineDash([]);
 
-      // Subtle outer domain arc brackets for multi-subcategory domains (PHYSICS, FOUNDATIONS, ANALYSIS, VALIDATION, TARGETS)
-      o2d.strokeStyle = 'rgba(148, 163, 184, 0.24)';
-      o2d.lineWidth = Math.max(1, 1.1 * dpr);
-      for (const sec of areaSectorLabels) {
-        if (!sec.hasSubs) continue;
-        // Canvas Y is flipped relative to world Y, so world angle `a` maps to canvas angle `-a`
-        o2d.beginPath();
-        o2d.arc(cx0, cy0, rSubArcPx * 1.07, -sec.a0 - sec.span, -sec.a0, false);
-        o2d.stroke();
-      }
+      // Concentric depth-true astrolabe rings matching graph.wasm law: r(d) = 0.255 + 0.705 * sqrt(d / maxLayer)
+      o2d.strokeStyle = 'rgba(223, 193, 134, 0.18)';
+      o2d.lineWidth = 1;
+      o2d.beginPath();
+      o2d.arc(cx0, cy0, rCorePx, 0, Math.PI * 2);
+      o2d.stroke();
 
-      // Collision-free 2-tier labels: place macro domain headers first, then largest sub-sectors that fit cleanly
-      const placedBoxes = [];
-      const padBox = 3 * dpr;
-      const tryPlaceBox = (cx, cy, tw, th) => {
-        const x1 = cx - tw * 0.5 - padBox;
-        const y1 = cy - th * 0.5 - padBox;
-        const x2 = cx + tw * 0.5 + padBox;
-        const y2 = cy + th * 0.5 + padBox;
-        for (let b = 0; b < placedBoxes.length; b++) {
-          const o = placedBoxes[b];
-          if (x1 < o[2] && x2 > o[0] && y1 < o[3] && y2 > o[1]) return false;
-        }
-        placedBoxes.push([x1, y1, x2, y2]);
-        return true;
-      };
-      const isNarrow = cachedDims.cssW < 640;
-
-      // Outer macro domain headers (clamped gently inside viewport edges so portrait mobile never slices them)
+      const depthTicks = [15, 30, 45, 60].filter((d) => d < maxLayer);
       o2d.textAlign = 'center';
-      o2d.textBaseline = 'middle';
-      const domFs = Math.round((isNarrow ? 9.5 : 10.5) * dpr);
-      o2d.font = `700 ${domFs}px ui-monospace, monospace`;
-      const sortedDomains = areaSectorLabels.slice().sort((a, b) => b.count - a.count);
-      for (const sec of sortedDomains) {
-        const [rawX, rawY] = toPx(sec.r * Math.cos(sec.ang), sec.r * Math.sin(sec.ang));
-        if (rawX < -80 || rawX > w + 80 || rawY < -24 || rawY > h + 24) continue;
-        const txt = `${sec.name} ${sec.count}`;
-        const tw = o2d.measureText(txt).width;
-        const sx = Math.max(tw * 0.5 + 6 * dpr, Math.min(w - tw * 0.5 - 6 * dpr, rawX));
-        const sy = Math.max(domFs + 4 * dpr, Math.min(h - 44 * dpr, rawY));
-        if (!tryPlaceBox(sx, sy, tw, domFs + 2 * dpr)) continue;
-        o2d.fillStyle = sec.hasSubs ? 'rgba(226, 232, 240, 0.90)' : 'rgba(148, 163, 184, 0.78)';
-        o2d.fillText(txt, sx, sy);
+      o2d.textBaseline = 'bottom';
+      o2d.font = `500 ${Math.round(8.5 * dpr)}px ui-monospace, monospace`;
+      for (const dTick of depthTicks) {
+        const rw = 0.255 + 0.705 * Math.sqrt(dTick / Math.max(1, maxLayer));
+        const [rx] = toPx(rw, 0);
+        const rPx = Math.abs(rx - cx0);
+        o2d.strokeStyle = 'rgba(148, 163, 184, 0.08)';
+        o2d.beginPath();
+        o2d.arc(cx0, cy0, rPx, 0, Math.PI * 2);
+        o2d.stroke();
+        const [, topY] = toPx(0, rw);
+        if (topY > 14 * dpr && topY < h - 48 * dpr && cx0 > 24 * dpr && cx0 < w - 24 * dpr) {
+          o2d.fillStyle = 'rgba(148, 163, 184, 0.42)';
+          o2d.fillText(`L${dTick}`, cx0, topY - 2 * dpr);
+        }
       }
+      o2d.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+      o2d.beginPath();
+      o2d.arc(cx0, cy0, rOuterPx, 0, Math.PI * 2);
+      o2d.stroke();
 
-      // Inner-rim subcategory labels (largest first; automatic collision culling prevents any overlap)
-      const subFs = Math.round((isNarrow ? 8.0 : 8.8) * dpr);
-      o2d.font = `600 ${subFs}px ui-monospace, monospace`;
-      const minSpan = isNarrow && zoom < 0.65 ? 0.14 : 0.042;
-      const sortedSubs = subSectorMeta.filter((ss) => ss.isSub && ss.span >= minSpan).sort((a, b) => b.count - a.count);
-      for (const ss of sortedSubs) {
-        const [rawX, rawY] = toPx(1.015 * Math.cos(ss.ang), 1.015 * Math.sin(ss.ang));
-        if (rawX < -60 || rawX > w + 60 || rawY < -20 || rawY > h + 20) continue;
-        const txt = `${ss.label} ${ss.count}`;
-        const tw = o2d.measureText(txt).width;
-        const sx = Math.max(tw * 0.5 + 4 * dpr, Math.min(w - tw * 0.5 - 4 * dpr, rawX));
-        const sy = Math.max(subFs + 4 * dpr, Math.min(h - 42 * dpr, rawY));
-        if (!tryPlaceBox(sx, sy, tw, subFs + 2 * dpr)) continue;
-        o2d.fillStyle = 'rgba(125, 211, 252, 0.78)';
-        o2d.fillText(txt, sx, sy);
+      // Luminous minimal LEAN 4 · CIC_0 sun disk inside the calm central void
+      if (cx0 > -40 && cx0 < w + 40 && cy0 > -40 && cy0 < h + 40) {
+        const sunR = Math.max(3.5, Math.min(7.5, 4.8 * Math.sqrt(zoom))) * dpr;
+        const sunGrad = o2d.createRadialGradient(cx0, cy0, sunR * 0.15, cx0, cy0, sunR * 4.2);
+        sunGrad.addColorStop(0, 'rgba(255, 248, 226, 0.92)');
+        sunGrad.addColorStop(0.28, 'rgba(223, 193, 134, 0.34)');
+        sunGrad.addColorStop(0.62, 'rgba(52, 211, 153, 0.09)');
+        sunGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        o2d.fillStyle = sunGrad;
+        o2d.beginPath();
+        o2d.arc(cx0, cy0, sunR * 4.2, 0, Math.PI * 2);
+        o2d.fill();
+        o2d.fillStyle = '#fef7e4';
+        o2d.beginPath();
+        o2d.arc(cx0, cy0, sunR * 0.65, 0, Math.PI * 2);
+        o2d.fill();
       }
     } else if (layoutMode === LAYOUT_LAYERS) {
       // Horizontal domain swimlanes + vertical topological depth strata
@@ -6614,13 +7306,22 @@ function isNoiseTraceEvent(ev) {
       if (liveFocusEnabled) return liveF32[id * 4] === LIVE_NONE;
       return false;
     };
-    o2d.lineWidth = 1.3 * dpr;
+    // Soften static resting landmark rings at Universe overview (zoom < 1.15) in default STATUS lens so live signal pops!
+    const calmOverview =
+      lensMode === LENS_STATUS &&
+      layoutMode === LAYOUT_RADIAL &&
+      zoom < 1.15 &&
+      selectedId < 0 &&
+      !hasHover &&
+      !deltaMilestone &&
+      !hasSearch;
+    o2d.lineWidth = (calmOverview ? 0.95 : 1.3) * dpr;
     for (const pid of pillarIds) {
       const [px, py] = toPx(curPos[pid * 2], curPos[pid * 2 + 1]);
       if (px < -16 || px > w + 16 || py < -16 || py > h + 16) continue;
       const dim = isDimmedBeacon(pid);
-      const s = (dim ? 4.4 : 6.4) * dpr;
-      o2d.strokeStyle = dim ? 'rgba(192,132,252,0.16)' : 'rgba(192,132,252,0.85)';
+      const s = (dim ? 4.4 : calmOverview ? 5.2 : 6.4) * dpr;
+      o2d.strokeStyle = dim ? 'rgba(192,132,252,0.14)' : calmOverview ? 'rgba(192,132,252,0.34)' : 'rgba(192,132,252,0.85)';
       o2d.beginPath();
       o2d.moveTo(px, py - s);
       o2d.lineTo(px + s, py);
@@ -6635,9 +7336,9 @@ function isNoiseTraceEvent(ev) {
         if (id == null) continue;
         const [px, py] = toPx(curPos[id * 2], curPos[id * 2 + 1]);
         const dim = isDimmedBeacon(id) || (lensMode === LENS_SILICON && !siliconDirectIds.has(id));
-        o2d.strokeStyle = dim ? 'rgba(52,211,153,0.16)' : 'rgba(52,211,153,0.88)';
-        o2d.lineWidth = 1.4 * dpr;
-        traceNodeShape2d(o2d, px, py, 7.6 * dpr, SHAPE_HEX);
+        o2d.strokeStyle = dim ? 'rgba(52,211,153,0.14)' : calmOverview ? 'rgba(52,211,153,0.34)' : 'rgba(52,211,153,0.88)';
+        o2d.lineWidth = (calmOverview ? 1.0 : 1.4) * dpr;
+        traceNodeShape2d(o2d, px, py, (calmOverview ? 6.2 : 7.6) * dpr, SHAPE_HEX);
         o2d.stroke();
       }
     }
@@ -6646,9 +7347,9 @@ function isNoiseTraceEvent(ev) {
         const [px, py] = toPx(curPos[sid * 2], curPos[sid * 2 + 1]);
         if (px < -20 || px > w + 20 || py < -20 || py > h + 20) continue;
         const dimmed = isDimmedBeacon(sid);
-        o2d.strokeStyle = dimmed ? 'rgba(34,211,238,0.18)' : '#22d3ee';
-        o2d.lineWidth = (lensMode === LENS_SILICON ? 1.9 : 1.4) * dpr;
-        traceNodeShape2d(o2d, px, py, (lensMode === LENS_SILICON ? 9.8 : 8.0) * dpr, SHAPE_HEX);
+        o2d.strokeStyle = dimmed ? 'rgba(34,211,238,0.16)' : calmOverview ? 'rgba(34,211,238,0.42)' : '#22d3ee';
+        o2d.lineWidth = (lensMode === LENS_SILICON ? 1.9 : calmOverview ? 1.0 : 1.4) * dpr;
+        traceNodeShape2d(o2d, px, py, (lensMode === LENS_SILICON ? 9.8 : calmOverview ? 6.6 : 8.0) * dpr, SHAPE_HEX);
         o2d.stroke();
         if (lensMode === LENS_SILICON && !dimmed) {
           o2d.strokeStyle = 'rgba(52, 211, 153, 0.55)';
@@ -6657,6 +7358,22 @@ function isNoiseTraceEvent(ev) {
           o2d.stroke();
         }
       }
+    }
+    // Warm gold-ivory Aperture Ring framing selected module's neighborhood (Tau-Ceti-inspired focus reticle)
+    if (selectedId >= 0 && selectedId < nodeCount && !deltaMilestone) {
+      const [spx, spy] = toPx(curPos[selectedId * 2], curPos[selectedId * 2 + 1]);
+      const apR = Math.max(46, Math.min(132, 34 * Math.sqrt(zoom) + 24)) * dpr;
+      o2d.save();
+      o2d.fillStyle = 'rgba(223, 193, 134, 0.032)';
+      o2d.beginPath();
+      o2d.arc(spx, spy, apR, 0, Math.PI * 2);
+      o2d.fill();
+      o2d.strokeStyle = 'rgba(223, 193, 134, 0.48)';
+      o2d.lineWidth = 1.15 * dpr;
+      o2d.beginPath();
+      o2d.arc(spx, spy, apR, 0, Math.PI * 2);
+      o2d.stroke();
+      o2d.restore();
     }
     // 4b. Verified E3/E4 Empirical Arcs (cleanly scoped to EMPIRICAL lens or focused node — zero green wall on default STATUS!),
     //     Verified B3 Solid Gold Anchors & Opt-In Candidate Arcs (suppressed in DELTA mode)
@@ -7009,28 +7726,191 @@ function isNoiseTraceEvent(ev) {
         tryLabel(sid, lbl, '#22d3ee', '#e0f2fe', false);
       }
     }
-    // Priority 2: Meso zoom (>= 1.22, or always in PILLARS layout) -> PP-XXXX pillars, top debt culprits, major hubs
-    if (!deltaMilestone && (zoom >= 1.22 || layoutMode === LAYOUT_PILLARS)) {
-      o2d.font = `${Math.round(9.5 * dpr)}px ui-monospace, monospace`;
-      for (const id of mesoLabelIds) {
-        if (id === focusId) continue;
-        if (selectedId >= 0 && stateF32[id * 4] === 0) continue;
-        const mTags = tagsByModId.get(id);
-        const lbl = mTags?.length ? `${mTags[0].id} ${mTags[0].label}` : shortModName(rows[id].path);
-        const bCol = mTags?.length ? 'rgba(192,132,252,0.75)' : debtHop[id] === 0 ? 'rgba(251,191,36,0.65)' : 'rgba(48,55,68,0.85)';
-        const tCol = mTags?.length ? '#e9d5ff' : '#cbd5e1';
-        tryLabel(id, lbl, bCol, tCol, false);
-        if (placed.length >= 26) break;
+    // Priority 2 & 3: Render crisp vector/DOM two-line editorial sector headers + haloed borderless landmark labels in #graph-labels
+    if (labelsEl) {
+      const lFrag = document.createDocumentFragment();
+      const cssBoxes = [];
+      const padC = 6;
+      const tryCssBox = (cx, cy, bw, bh) => {
+        const x1 = cx - bw * 0.5 - padC;
+        const y1 = cy - bh * 0.5 - padC;
+        const x2 = cx + bw * 0.5 + padC;
+        const y2 = cy + bh * 0.5 + padC;
+        for (let b = 0; b < cssBoxes.length; b++) {
+          const o = cssBoxes[b];
+          if (x1 < o[2] && x2 > o[0] && y1 < o[3] && y2 > o[1]) return false;
+        }
+        cssBoxes.push([x1, y1, x2, y2]);
+        return true;
+      };
+      // Reserve space for already-pinned Canvas2D tactical badges (and focus aperture) so DOM labels never collide
+      for (const b of placed) {
+        cssBoxes.push([b[0] / dpr - 8, b[1] / dpr - 6, b[2] / dpr + 8, b[3] / dpr + 6]);
       }
-    }
-    // Priority 3: Micro zoom (>= 2.55) -> visible individual modules
-    if (!deltaMilestone && zoom >= 2.55) {
-      o2d.font = `${Math.round(9 * dpr)}px ui-monospace, monospace`;
-      for (let i = 0; i < nodeCount && i < rows.length && placed.length < 44; i++) {
-        if (i === focusId) continue;
-        if (selectedId >= 0 && stateF32[i * 4] === 0) continue;
-        tryLabel(i, shortModName(rows[i].path), null, '#94a3b8', false);
+      if (focusId >= 0 && focusId < nodeCount) {
+        const [fpx, fpy] = toPx(curPos[focusId * 2], curPos[focusId * 2 + 1]);
+        cssBoxes.push([fpx / dpr - 48, fpy / dpr - 42, fpx / dpr + 48, fpy / dpr + 42]);
       }
+      const leftSafe = atlasOpen && cssW > 1020 ? 264 : 12;
+      const rightSafe = cssW - 14;
+      const topSafe = 18;
+      const botSafe = cssH - 52;
+
+      if (layoutMode === LAYOUT_RADIAL && !deltaMilestone) {
+        // Clickable central LEAN 4 · CIC_0 sun anchor
+        const [cpx, cpy] = toPx(0, 0);
+        const cxCss = cpx / dpr;
+        const cyCss = cpy / dpr;
+        if (cxCss > leftSafe + 30 && cxCss < rightSafe - 30 && cyCss > topSafe + 20 && cyCss < botSafe - 20 && zoom < 2.6) {
+          const coreBtn = document.createElement('button');
+          coreBtn.type = 'button';
+          coreBtn.className = 'glbl-core';
+          coreBtn.dataset.tipKey = 'graph.core_anchor';
+          coreBtn.textContent = 'LEAN 4 · CIC₀';
+          coreBtn.style.left = `${Math.round(cxCss)}px`;
+          coreBtn.style.top = `${Math.round(cyCss + 16)}px`;
+          coreBtn.addEventListener('click', () => exitDrillToAtlas());
+          lFrag.appendChild(coreBtn);
+          cssBoxes.push([cxCss - 46, cyCss + 4, cxCss + 46, cyCss + 28]);
+        }
+
+        // Tier 0 & Tier 1 Macro Two-Line Editorial Domain Headers (clickable to drill into sector!)
+        const mutedMacro = zoom >= 1.45 || selectedId >= 0;
+        const sortedDom = areaSectorLabels.filter((s) => s.showMacroLabel).sort((a, b) => b.count - a.count);
+        for (const sec of sortedDom) {
+          // Place inside outer open territory of the sector so it stays crisp and grounded like Tau Ceti Atlas
+          const rLbl = zoom >= 1.35 ? 0.96 : sec.r;
+          const [rawX, rawY] = toPx(rLbl * Math.cos(sec.ang), rLbl * Math.sin(sec.ang));
+          const xCss = rawX / dpr;
+          const yCss = rawY / dpr;
+          if (xCss < leftSafe - 40 || xCss > rightSafe + 40 || yCss < topSafe - 16 || yCss > botSafe + 16) continue;
+          const estW = Math.max(76, sec.title.length * 7.6);
+          const estH = 26;
+          const sx = Math.max(leftSafe + estW * 0.5, Math.min(rightSafe - estW * 0.5, xCss));
+          const sy = Math.max(topSafe + 12, Math.min(botSafe - 12, yCss));
+          if (!tryCssBox(sx, sy, estW, estH)) continue;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `glbl-sector${mutedMacro && drilledDomainAid !== sec.aid ? ' is-muted' : ''}`;
+          btn.dataset.tipKey = 'graph.sector_title';
+          btn.dataset.tipLive = `${sec.title} (${sec.count} modules · ${sec.purePct}% pure) — click to zoom in`;
+          btn.style.left = `${Math.round(sx)}px`;
+          btn.style.top = `${Math.round(sy)}px`;
+          const tSpan = document.createElement('span');
+          tSpan.className = 'glbl-sec-t';
+          tSpan.textContent = sec.title.toUpperCase();
+          const sSpan = document.createElement('span');
+          sSpan.className = 'glbl-sec-s';
+          sSpan.textContent = `${sec.count} · ${sec.purePct}% pure`;
+          btn.append(tSpan, sSpan);
+          btn.addEventListener('click', () => drillToDomain(sec.aid));
+          lFrag.appendChild(btn);
+        }
+
+        // Reserve collision boxes around the 12-o'clock depth-ring labels (L15/L30/L45/L60) so sub-sector titles never collide
+        for (const frac of [0.25, 0.5, 0.75, 1.0]) {
+          const rr = 0.255 + 0.705 * Math.sqrt(frac);
+          const [rx, ry] = toPx(0, rr);
+          const rxCss = rx / dpr;
+          const ryCss = ry / dpr;
+          cssBoxes.push([rxCss - 18, ryCss - 10, rxCss + 24, ryCss + 10]);
+        }
+
+        // Tier 1 Sub-Sector Editorial Titles (emerge softly at wide Tier 0 and bloom cleanly at Tier 1 zoom)
+        const minSubSpan = zoom >= 1.2 ? 0.032 : cssW >= 1100 ? 0.095 : 0.16;
+        const sortedSub = subSectorMeta.filter((ss) => ss.isSub && ss.span >= minSubSpan).sort((a, b) => b.count - a.count);
+        for (const ss of sortedSub) {
+          const rSub = zoom >= 1.3 ? 0.80 : 0.90;
+          const [rawX, rawY] = toPx(rSub * Math.cos(ss.ang), rSub * Math.sin(ss.ang));
+          const xCss = rawX / dpr;
+          const yCss = rawY / dpr;
+          if (xCss < leftSafe || xCss > rightSafe || yCss < topSafe || yCss > botSafe) continue;
+          const estW = Math.max(70, ss.title.length * 6.5);
+          if (!tryCssBox(xCss, yCss, estW, 22)) continue;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `glbl-sector is-sub${zoom < 1.15 ? ' is-overview' : ''}${selectedId >= 0 && drilledSubSectorId !== ss.id ? ' is-muted' : ''}`;
+          btn.dataset.tipKey = 'graph.sector_title';
+          btn.dataset.tipLive = `${ss.title} · ${ss.key} (${ss.count} modules · ${ss.purePct}% pure) — click to zoom in`;
+          btn.style.left = `${Math.round(xCss)}px`;
+          btn.style.top = `${Math.round(yCss)}px`;
+          const tSpan = document.createElement('span');
+          tSpan.className = 'glbl-sec-t';
+          tSpan.textContent = ss.title;
+          const sSpan = document.createElement('span');
+          sSpan.className = 'glbl-sec-s';
+          sSpan.textContent = `${ss.count}`;
+          btn.append(tSpan, sSpan);
+          btn.addEventListener('click', () => drillToSubSector(ss.id));
+          lFrag.appendChild(btn);
+        }
+      }
+
+      // Tier 1/2 Haloed Borderless Landmark Labels (PP-XXXX human titles, debt roots, hubs — ZERO black boxes!)
+      if (!deltaMilestone && (zoom >= 1.15 || layoutMode === LAYOUT_PILLARS)) {
+        let lmCount = 0;
+        const lmCap = zoom >= 2.1 ? 36 : 24;
+        for (const id of mesoLabelIds) {
+          if (id === focusId || isHiddenBarrel(id) || !rows[id]) continue;
+          if (selectedId >= 0 && stateF32[id * 4] === 0) continue;
+          const [px, py] = toPx(curPos[id * 2], curPos[id * 2 + 1]);
+          const xCss = px / dpr;
+          const yCss = py / dpr - 7;
+          if (xCss < leftSafe + 20 || xCss > rightSafe - 20 || yCss < topSafe + 12 || yCss > botSafe - 8) continue;
+          const mTags = tagsByModId.get(id);
+          const lbl = mTags?.length ? mTags[0].label : shortModName(rows[id].path);
+          const estW = Math.min(200, Math.max(58, lbl.length * 6.4));
+          if (!tryCssBox(xCss, yCss - 7, estW, 16)) continue;
+          const sp = document.createElement('span');
+          sp.className = `glbl-landmark${mTags?.length ? ' is-pillar' : debtHop[id] === 0 ? ' is-debt' : ''}`;
+          sp.textContent = lbl;
+          sp.style.left = `${Math.round(xCss)}px`;
+          sp.style.top = `${Math.round(yCss)}px`;
+          lFrag.appendChild(sp);
+          if (++lmCount >= lmCap) break;
+        }
+      }
+
+      // Tier 2/3 Micro Zoom (>= 2.25) -> borderless individual module leaves around visible neighborhood
+      if (!deltaMilestone && zoom >= 2.25) {
+        let mCount = 0;
+        for (let i = 0; i < nodeCount && i < rows.length && mCount < 38; i++) {
+          if (i === focusId || isHiddenBarrel(i) || !rows[i]) continue;
+          if (selectedId >= 0 && stateF32[i * 4] === 0) continue;
+          const [px, py] = toPx(curPos[i * 2], curPos[i * 2 + 1]);
+          const xCss = px / dpr;
+          const yCss = py / dpr - 6;
+          if (xCss < leftSafe + 16 || xCss > rightSafe - 16 || yCss < topSafe + 10 || yCss > botSafe - 8) continue;
+          const lbl = (rows[i].path || '').split('.').slice(-1)[0] || shortModName(rows[i].path);
+          const estW = Math.min(180, Math.max(48, lbl.length * 5.8));
+          if (!tryCssBox(xCss, yCss - 6, estW, 14)) continue;
+          const sp = document.createElement('span');
+          sp.className = 'glbl-landmark is-micro';
+          sp.textContent = lbl;
+          sp.style.left = `${Math.round(xCss)}px`;
+          sp.style.top = `${Math.round(yCss)}px`;
+          lFrag.appendChild(sp);
+          mCount++;
+        }
+      }
+
+      // Tier 3 Deep Focus Declaration Badge below selected node when zoomed deep (>= 3.2)
+      if (!deltaMilestone && selectedId >= 0 && selectedId < rows.length && zoom >= 3.2) {
+        const r = rows[selectedId];
+        const [px, py] = toPx(curPos[selectedId * 2], curPos[selectedId * 2 + 1]);
+        const xCss = px / dpr;
+        const yCss = py / dpr + 20;
+        if (xCss > leftSafe + 20 && xCss < rightSafe - 20 && yCss > topSafe + 16 && yCss < botSafe - 10) {
+          const sp = document.createElement('span');
+          sp.className = 'glbl-landmark is-focus';
+          sp.textContent = `${r.theorems || 0} thms · ${r.decls || 0} decls · L${layerDepth[selectedId]}/${maxLayer}`;
+          sp.style.left = `${Math.round(xCss)}px`;
+          sp.style.top = `${Math.round(yCss)}px`;
+          lFrag.appendChild(sp);
+        }
+      }
+
+      labelsEl.replaceChildren(lFrag);
     }
 
     // 6. Position Floating Anchored Live Callout on Desktop (supports both indexed nodes and in-flight frontier beacons!)
@@ -7084,10 +7964,10 @@ function isNoiseTraceEvent(ev) {
   const onGraphActivity = () => wakeGraph(550);
   if (graphViewRoot) {
     for (const evName of ['pointerdown', 'pointermove', 'wheel', 'click', 'keydown', 'input', 'change']) {
-      graphViewRoot.addEventListener(evName, onGraphActivity, { passive: true, capture: true });
+      graphViewRoot.addEventListener(evName, onGraphActivity, { passive: true, capture: true, signal: sig });
     }
   }
-  window.addEventListener('resize', onGraphActivity, { passive: true });
+  window.addEventListener('resize', onGraphActivity, { passive: true, signal: sig });
 
   const onVisibilityChange = () => {
     if (document.hidden) {
@@ -7102,7 +7982,7 @@ function isNoiseTraceEvent(ev) {
       scheduleNextFrame();
     }
   };
-  document.addEventListener('visibilitychange', onVisibilityChange);
+  document.addEventListener('visibilitychange', onVisibilityChange, { signal: sig });
 
   function frame(ts) {
     rafId = 0;
@@ -7349,7 +8229,7 @@ function isNoiseTraceEvent(ev) {
     }
 
     // Only redraw Canvas2D overlay when WebGPU is absent or visual state/reticles actually animate (0Hz idle Standby!)
-    const camKey = `${panX.toFixed(4)}|${panY.toFixed(4)}|${zoom.toFixed(4)}|${hoveredId}|${selectedId}|${hoveredVirtualMod}|${selectedVirtualMod}|${layoutMode}|${lensMode}|${sizeMode}|${wireMode}|${liveFocusEnabled ? 1 : 0}|${showCandidates ? 1 : 0}|${activeShapeFilter}|${deltaMilestone?.id || ''}|${customIsolateSet?.label || ''}|${sessionLiveById.size}|${frontierVirtualByMod.size}|${w}x${h}`;
+    const camKey = `${panX.toFixed(4)}|${panY.toFixed(4)}|${zoom.toFixed(4)}|${hoveredId}|${selectedId}|${hoveredVirtualMod}|${selectedVirtualMod}|${layoutMode}|${lensMode}|${sizeMode}|${wireMode}|${liveFocusEnabled ? 1 : 0}|${showCandidates ? 1 : 0}|${activeShapeFilter}|${deltaMilestone?.id || ''}|${customIsolateSet?.label || ''}|${sessionLiveById.size}|${frontierVirtualByMod.size}|${drilledDomainAid}|${drilledSubSectorId}|${hoveredSectorAid}|${hoveredSubSectorId}|${horizonMode}|${atlasOpen ? 1 : 0}|${w}x${h}`;
     const hasAnimOverlay =
       traceArcs.length > 0 ||
       burstRings.length > 0 ||
@@ -7434,16 +8314,21 @@ function isNoiseTraceEvent(ev) {
       hudStreamEl.textContent = liveStreamActive ? `LIVE (${v}v${mdl})` : `STANDBY (${v}v · ${traceTimeline.length} ev)`;
     }
     if (prevLive !== liveStreamActive) rebuildParticles();
+    renderFreshnessPill();
     renderLiveSignalRail();
     syncScrubberUi();
   }
 
-  function ingestTraceEvents(events, kind = 'batch', session = null) {
+  function ingestTraceEvents(events, kind = 'batch', session = null, { skipRawStore = false } = {}) {
     if (session) {
       lastSessionObj = session;
       liveStreamActive = Boolean(session.active);
     }
     if (kind === 'reset') {
+      if (!skipRawStore) {
+        rawTraceEvents.length = 0;
+        rawSeenSeqs.clear();
+      }
       traceTimeline.length = 0;
       seenSeqs.clear();
       traceArcs.length = 0;
@@ -7474,8 +8359,19 @@ function isNoiseTraceEvent(ev) {
       return;
     }
 
+    // Preserve every incoming event losslessly in rawTraceEvents so toggling Session Horizon (6h / 24h / Commit) projects faithfully without data loss
+    if (!skipRawStore) {
+      for (const ev of events) {
+        if (!ev) continue;
+        if (ev.seq && rawSeenSeqs.has(ev.seq)) continue;
+        if (ev.seq) rawSeenSeqs.add(ev.seq);
+        rawTraceEvents.push(ev);
+      }
+    }
+
     const isLiveBatch = kind === 'batch';
     if (isLiveBatch) lastLiveBatchAt = performance.now();
+    const horizonStartMs = computeHorizonStartMs();
 
     const newlyResolved = [];
     let needsSort = false;
@@ -7483,6 +8379,11 @@ function isNoiseTraceEvent(ev) {
     for (const ev of events) {
       if (!ev) continue;
       if (ev.seq && seenSeqs.has(ev.seq)) continue;
+      // Project only events inside the active Session Horizon during hello/reset/reprojection (never deletes rawTraceEvents!)
+      if (!isLiveBatch && ev.ts > 0 && ev.ts < horizonStartMs) {
+        if (ev.seq) seenSeqs.add(ev.seq);
+        continue;
+      }
       const resolved = resolveEventTargets(ev);
       const { primaryId: id, primaryVirt: vMod, op } = resolved;
       const primaryMod = id >= 0 && rows[id] ? rows[id].path : vMod || normalizeGraphModPath(ev.module);
@@ -7614,20 +8515,25 @@ function isNoiseTraceEvent(ev) {
     else syncScrubberUi();
   }
 
-  function ingestBuildSnapshot(build) {
+  function ingestBuildSnapshot(build, { skipRawStore = false } = {}) {
     if (!build || !Array.isArray(build.modules)) return;
+    if (!skipRawStore) rawLatestBuild = build;
     let maxMs = 100;
     for (const m of build.modules) {
       const ms = (m.elab_ms || 0) + (m.kernel_ms || 0) + (m.elapsed_ms || 0) * 0.25;
       if (ms > maxMs) maxMs = ms;
     }
     const isRunning = build.status === 'running';
+    const horizonStartMs = computeHorizonStartMs();
     let statusChanged = false;
     for (const m of build.modules) {
       if (!m?.module) continue;
       colabModStats.set(m.module, m);
       const id = resolveModuleId(m.module);
       if (id < 0) continue;
+      const modTs = Number(m.ts || build.updated_at || 0);
+      const inHorizon = isRunning || (modTs > 0 && modTs >= horizonStartMs);
+      if (!inHorizon) continue;
       const ms = (m.elab_ms || 0) + (m.kernel_ms || 0) + (m.elapsed_ms || 0) * 0.25;
       const norm = Math.min(1, 0.35 + (0.65 * Math.log2(ms + 1)) / Math.log2(maxMs + 2));
       epistF32[id * 4 + 2] = Math.max(epistF32[id * 4 + 2], norm);
@@ -7638,7 +8544,7 @@ function isNoiseTraceEvent(ev) {
       const isFresh = isRunning && (!prev || prev.status !== nextCode);
       if (
         setNodeLiveStatus(id, nextCode, {
-          ts: build.updated_at || Date.now(),
+          ts: modTs || Date.now(),
           elapsed_ms: m.elapsed_ms || 0,
           flash: isFresh ? 1.0 : 0,
           triggerImpulse: isFresh,
@@ -7661,6 +8567,13 @@ function isNoiseTraceEvent(ev) {
 
   resizeCanvases();
   {
+    let initAtlasOpen = typeof window !== 'undefined' && window.innerWidth >= 1360;
+    try {
+      const saved = localStorage.getItem('ppl_graph_atlas_open');
+      if (saved === '1') initAtlasOpen = true;
+      else if (saved === '0') initAtlasOpen = false;
+    } catch (_) {}
+    setAtlasOpen(initAtlasOpen, false, false);
     const initCam = defaultCameraForLayout(layoutMode);
     panX = initCam.panX;
     panY = initCam.panY;
@@ -7669,7 +8582,10 @@ function isNoiseTraceEvent(ev) {
   refreshFlagBits();
   setLens('status');
   rebuildParticles();
+  renderAtlasDrawer();
   updateInspector(-1, null);
+  updateBreadcrumbs();
+  renderFreshnessPill();
   syncScrubberUi();
   scheduleNextFrame();
 
@@ -7764,7 +8680,95 @@ function isNoiseTraceEvent(ev) {
       searchInput?.focus();
       searchInput?.select();
     },
+    updateCorpusMeta(nextMeta) {
+      if (!nextMeta) return;
+      curMeta = nextMeta;
+      renderFreshnessPill();
+      recomputeSessionProjection();
+    },
+    getCameraState() {
+      const layoutNames = ['radial', 'layers', 'debt', 'pillars', 'scale'];
+      const lensNames = ['status', 'blast', 'heat', 'silicon', 'mass', 'trust', 'churn', 'constructive', 'scope', 'cost', 'empirical', 'unification'];
+      const sizeNames = ['loc', 'decls', 'hub', 'cost'];
+      const wireNames = ['smart', 'bundled', 'all'];
+      return {
+        panX,
+        panY,
+        zoom,
+        layout: layoutNames[layoutMode] || 'radial',
+        lens: lensNames[lensMode] || 'status',
+        sizeMetric: sizeNames[sizeMode] || 'loc',
+        wireMode: wireNames[wireMode] || 'smart',
+        liveFocusEnabled,
+        horizonMode,
+        atlasOpen,
+        drilledDomainAid,
+        drilledSubSectorId,
+        selectedPath: selectedId >= 0 && rows[selectedId] ? rows[selectedId].path : '',
+      };
+    },
+    restoreCameraState(st) {
+      if (!st) return;
+      if (typeof st.atlasOpen === 'boolean') setAtlasOpen(st.atlasOpen, false, false);
+      if (st.layout && st.layout !== 'radial') setLayout(st.layout);
+      if (st.lens && st.lens !== 'status') setLens(st.lens);
+      if (st.sizeMetric && st.sizeMetric !== 'loc') setSizeMetric(st.sizeMetric);
+      if (st.wireMode && st.wireMode !== 'smart') setWireMode(st.wireMode);
+      if (typeof st.liveFocusEnabled === 'boolean') setLiveFocus(st.liveFocusEnabled);
+      if (st.horizonMode) setHorizon(st.horizonMode);
+      if (typeof st.drilledDomainAid === 'number') drilledDomainAid = st.drilledDomainAid;
+      if (typeof st.drilledSubSectorId === 'number') drilledSubSectorId = st.drilledSubSectorId;
+      if (st.selectedPath) {
+        const sid = resolveModuleId(st.selectedPath);
+        if (sid >= 0) {
+          selectedId = sid;
+          const stats = computeCone(sid);
+          updateInspector(sid, stats);
+        }
+      }
+      if (Number.isFinite(st.panX) && Number.isFinite(st.panY) && Number.isFinite(st.zoom)) {
+        panX = st.panX;
+        panY = st.panY;
+        zoom = st.zoom;
+        camTarget = null;
+      }
+      updateBreadcrumbs();
+      lastOverlayTs = 0;
+      wakeGraph(500);
+    },
+    getInFlightModules() {
+      return [...frontierVirtualByMod.keys()];
+    },
+    announceLandedModules(prevInFlightList) {
+      if (!Array.isArray(prevInFlightList) || !prevInFlightList.length) return 0;
+      let landed = 0;
+      const now = performance.now();
+      for (const modPath of prevInFlightList) {
+        const id = resolveModuleId(modPath);
+        if (id < 0 || isHiddenBarrel(id)) continue;
+        landed++;
+        setNodeLiveStatus(id, LIVE_BUILT, {
+          ts: Date.now(),
+          flash: 1.0,
+          triggerImpulse: true,
+          text: 'Landed in live corpus snapshot',
+        });
+        builtToasts.push({ nodeId: id, ts: now, label: '✦ LANDED' });
+        if (builtToasts.length > 12) builtToasts.shift();
+      }
+      if (landed > 0) {
+        renderLiveSignalRail();
+        rebuildParticles();
+        lastOverlayTs = 0;
+        wakeGraph(1400);
+      }
+      return landed;
+    },
+    setHorizon,
+    setAtlasOpen,
     resetView() {
+      drilledDomainAid = -1;
+      drilledSubSectorId = -1;
       const def = defaultCameraForLayout(layoutMode);
       panX = def.panX;
       panY = def.panY;
@@ -7802,6 +8806,7 @@ function isNoiseTraceEvent(ev) {
       }
       computeCone(-1);
       updateInspector(-1, null);
+      updateBreadcrumbs();
     },
     destroy() {
       running = false;
@@ -7811,8 +8816,8 @@ function isNoiseTraceEvent(ev) {
         cancelAnimationFrame(rafId);
         rafId = 0;
       }
-      document.removeEventListener('visibilitychange', onVisibilityChange);
-      window.removeEventListener('resize', onWinResize);
+      mountAbort.abort();
+      if (labelsEl) labelsEl.replaceChildren();
       canvasRO?.disconnect();
       calloutRO?.disconnect();
       try {

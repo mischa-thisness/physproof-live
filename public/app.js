@@ -242,14 +242,10 @@ function mergeLiveActiveModules(list, opts = null) {
   for (const m of list) {
     const p = typeof m?.module === 'string' ? m.module.trim().replace(/^(PhysProof|QuantumInfo|ClassicalInfo)\.\1\./, '$1.') : '';
     if (!p || !LIVE_MOD_RE.test(p)) continue;
-    const o = liveActiveByMod.get(p), ts = Math.max(o?.ts || 0, +m.ts || 0), traces = Math.max(o?.traces || 0, +m.traces || 0);
-    const elapsed_ms = +m.elapsed_ms || o?.elapsed_ms || 0, status = m.status || o?.status || 'active';
+    const o = liveActiveByMod.get(p), mTs = +m.ts || 0, oTs = o?.ts || 0, ts = Math.max(oTs, mTs), traces = Math.max(o?.traces || 0, +m.traces || 0);
+    const n = !o || mTs >= oTs, a = n ? m : o, b = n ? o : m, elapsed_ms = +a?.elapsed_ms || +b?.elapsed_ms || 0, status = a?.status || b?.status || 'active';
     if (!o || ts !== o.ts || traces !== o.traces || status !== o.status || elapsed_ms !== o.elapsed_ms) {
-      liveActiveByMod.set(p, {
-        module: p, ts, traces, elapsed_ms, status,
-        elab_ms: +m.elab_ms || o?.elab_ms || 0, kernel_ms: +m.kernel_ms || o?.kernel_ms || 0,
-        heartbeats: +m.heartbeats || o?.heartbeats || 0, run_id: m.run_id || o?.run_id || '',
-      });
+      liveActiveByMod.set(p, { module: p, ts, traces, elapsed_ms, status, elab_ms: +a?.elab_ms || +b?.elab_ms || 0, kernel_ms: +a?.kernel_ms || +b?.kernel_ms || 0, heartbeats: +a?.heartbeats || +b?.heartbeats || 0, run_id: a?.run_id || b?.run_id || '' });
       chg = true;
     }
   }
@@ -1674,21 +1670,15 @@ function ensureGraphMounted() {
   if (graphMountPromise) return graphMountPromise;
   graphMountPromise = (async () => {
     try {
-      try {
-        await Promise.allSettled([
-          ensureProofsManifestLoaded(),
-          ensureSocManifestLoaded(),
-        ]);
-      } catch (_) {}
+      try { await Promise.allSettled([ensureProofsManifestLoaded(), ensureSocManifestLoaded()]); } catch (_) {}
       const { mountGraphBlueprinter } = await import(assetUrl('/graph.js'));
       const gc = await mountGraphBlueprinter({
         canvas: graphCanvasEl, overlayCanvas: graphOverlayEl, statusEl: graphStatusEl, inspectorEl: graphInspectorEl,
-        rows, meta, proofMap, siliconMap: siliconTheoryMap, tagsDocPromise: ensureTagsManifestLoaded(),
+        rows, meta, getMeta: () => meta, proofMap, siliconMap: siliconTheoryMap, tagsDocPromise: ensureTagsManifestLoaded(),
         loadChronicle: ensureChronicleLoaded, onVerifyModule: (p) => ensureKernelDrawer(true, p),
         onOpenSilicon: (b) => openSiliconView(b, 'block'), onOpenRiscv: () => switchView('riscv'),
         onOpenDossier: openModuleDossier, onOpenSource: openLeanViewer, onOpenLiveFeed: () => toggleLive(true, 'main'),
-        onRenderDossier: (id, h) => ensureDossierUiLoaded().then((ui) => ui.renderModuleDossier(id, h)),
-        onOpenInIndex: openInIndex,
+        onRenderDossier: (id, h) => ensureDossierUiLoaded().then((ui) => ui.renderModuleDossier(id, h)), onOpenInIndex: openInIndex,
       });
       graphController = gc;
       const ms = liveUi?.getMainSession?.() || bakedLiveSessions?.main || null;
@@ -1701,9 +1691,7 @@ function ensureGraphMounted() {
     } catch (err) {
       graphStatusEl.textContent = `GRAPH ERR: ${err.message || err}`;
       return null;
-    } finally {
-      graphMountPromise = null;
-    }
+    } finally { graphMountPromise = null; }
   })();
   return graphMountPromise;
 }
@@ -2518,9 +2506,15 @@ async function boot() {
           applyBakedLiveHeader(rm.main?.status, rm['lean-os']?.status, rm.soc?.status);
         },
         (fresh, freshBin) => {
-          meta = fresh;
-          populateHeader();
-          if (freshBin) { tagsManifestPromise = null; mountCorpusBin(freshBin, true); renderHudMicroViz(rows); runSearch(true); }
+          meta = fresh; populateHeader();
+          if (freshBin) {
+            tagsManifestPromise = null; mountCorpusBin(freshBin, true); renderHudMicroViz(rows); runSearch(true);
+            if (graphController) {
+              const pc = graphController.getCameraState?.(), pf = graphController.getInFlightModules?.() || [];
+              graphController.destroy?.(); graphController = null;
+              if (currentMode === 'graph') ensureGraphMounted().then((g) => { g?.restoreCameraState?.(pc); g?.announceLandedModules?.(pf); });
+            }
+          } else graphController?.updateCorpusMeta?.(fresh);
         },
         () => meta
       )
@@ -2538,32 +2532,16 @@ async function boot() {
   }
 
   runIdle(() => {
-    Promise.allSettled([
-      ensureTagsManifestLoaded(),
-      ensureProofsManifestLoaded(),
-      ensureSocManifestLoaded(),
-    ]).then(([tagsRes, proofsRes, socRes]) => {
-      let dirty = false;
-      if (tagsRes.status === 'fulfilled' && tagsRes.value) {
+    Promise.allSettled([ensureTagsManifestLoaded(), ensureProofsManifestLoaded(), ensureSocManifestLoaded()]).then(([tR, pR, sR]) => {
+      let dirty = (tR.status === 'fulfilled' && !!tR.value) || (sR.status === 'fulfilled' && !!sR.value);
+      if (pR.status === 'fulfilled' && Array.isArray(pR.value?.proofs)) {
         dirty = true;
-      }
-      if (proofsRes.status === 'fulfilled' && Array.isArray(proofsRes.value?.proofs)) {
-        dirty = true;
-        const pCount = proofsRes.value.proofs.length;
-        const spCnt = el('stack-proof-cnt');
-        if (spCnt) spCnt.textContent = String(pCount);
-        if (verifyToggleBtn) {
-          verifyToggleBtn.title = `Verify ${pCount} Physics, Symplectic, OS & Silicon Theorems in Browser Lean 4 Kernel (nanoda_lib Wasm) (V)`;
-        }
+        const n = pR.value.proofs.length, spCnt = el('stack-proof-cnt');
+        if (spCnt) spCnt.textContent = String(n);
+        if (verifyToggleBtn) verifyToggleBtn.title = `Verify ${n} Physics, Symplectic, OS & Silicon Theorems in Browser Lean 4 Kernel (nanoda_lib Wasm) (V)`;
         if (pathMapComplete) renderHudMicroViz(rows);
       }
-      if (socRes.status === 'fulfilled' && socRes.value) {
-        dirty = true;
-      }
-      if (dirty && currentMode === 'index') {
-        renderPool(true);
-        if (openDossierId >= 0) openModuleDossier(openDossierId);
-      }
+      if (dirty && currentMode === 'index') { renderPool(true); if (openDossierId >= 0) openModuleDossier(openDossierId); }
     });
     if (liveOnlyFilter || colPreset === 'live' || baked?.live?.active || baked?.liveLeanOs?.active || baked?.liveSoc?.active || baked?.build?.status === 'running') {
       ensureLiveUiLoaded().then((ui) => ui?.syncLiveConnections());

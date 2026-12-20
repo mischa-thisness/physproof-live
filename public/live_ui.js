@@ -7781,23 +7781,28 @@ export function createLiveUi(ctx) {
       ctx.setLatestBuild(build);
       ctx.syncIndexLivePresetChrome();
     }
-    if (Array.isArray(build.modules) && build.modules.length) {
+    if (!fromHistorySelect && Array.isArray(build.modules) && build.modules.length) {
+      const modWindowCutoff = Date.now() - 24 * 60 * 60 * 1000;
+      const buildIsRecent = build.status === 'running' || Number(build.updated_at || 0) >= modWindowCutoff;
       let modAdded = false;
       const updates = [];
       for (const m of build.modules) {
         if (m?.module) {
           if (!colabByMod.has(m.module)) modAdded = true;
           colabByMod.set(m.module, m);
-          updates.push({
-            module: m.module,
-            ts: Number(m.ts || build.updated_at || 0),
-            elapsed_ms: Number(m.elapsed_ms || 0),
-            elab_ms: Number(m.elab_ms || 0),
-            kernel_ms: Number(m.kernel_ms || 0),
-            heartbeats: Number(m.heartbeats || 0),
-            status: m.status === 'failed' ? 'failed' : 'built',
-            run_id: build.run_id || '',
-          });
+          const mTs = Number(m.ts || build.updated_at || 0);
+          if (buildIsRecent && (mTs === 0 || mTs >= modWindowCutoff)) {
+            updates.push({
+              module: m.module,
+              ts: mTs,
+              elapsed_ms: Number(m.elapsed_ms || 0),
+              elab_ms: Number(m.elab_ms || 0),
+              kernel_ms: Number(m.kernel_ms || 0),
+              heartbeats: Number(m.heartbeats || 0),
+              status: m.status === 'failed' ? 'failed' : 'built',
+              run_id: build.run_id || '',
+            });
+          }
         }
       }
       if (updates.length) ctx.mergeLiveActiveModules?.(updates);
@@ -7805,18 +7810,25 @@ export function createLiveUi(ctx) {
         ctx.scheduleIndexLiveRefresh(ctx.getLiveOnlyFilter() || ctx.getSortMode() === 12 || ctx.getSortMode() === 13, false);
       }
     }
-    if (Array.isArray(build.recent_runs) && build.recent_runs.length) {
-      const freshCutoff = Date.now() - 5 * 60 * 1000;
-      const targetUpdates = [];
+    if (!fromHistorySelect && Array.isArray(build.recent_runs) && build.recent_runs.length) {
+      const nowMs = Date.now();
+      const freshCutoff = nowMs - 5 * 60 * 1000;
+      const recentRunHorizon = nowMs - 6 * 60 * 60 * 1000;
+      const latestByTarget = new Map();
       for (const r of build.recent_runs) {
-        const isFreshRunning = r?.status === 'running' && Number(r.updated_at || 0) > freshCutoff;
+        const upd = Number(r?.updated_at || 0);
+        const isFreshRunning = r?.status === 'running' && upd > freshCutoff;
+        if (!isFreshRunning && upd < recentRunHorizon) continue;
         const st = isFreshRunning ? 'working' : r?.status === 'failed' ? 'failed' : r?.status === 'completed' ? 'built' : 'active';
         for (const tok of String(r?.target || '').split(/[\s+,]+/)) {
-          if (isValidLeanModuleName(tok)) {
-            targetUpdates.push({ module: tok, ts: Number(r.updated_at || 0), status: st, run_id: r.run_id || '' });
+          if (!isValidLeanModuleName(tok)) continue;
+          const prev = latestByTarget.get(tok);
+          if (!prev || upd > prev.ts) {
+            latestByTarget.set(tok, { module: tok, ts: upd, status: st, run_id: r.run_id || '' });
           }
         }
       }
+      const targetUpdates = [...latestByTarget.values()];
       if (targetUpdates.length && ctx.mergeLiveActiveModules?.(targetUpdates)) {
         ctx.scheduleIndexLiveRefresh(ctx.getLiveOnlyFilter() || ctx.getSortMode() === 13, false);
       }

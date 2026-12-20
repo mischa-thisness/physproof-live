@@ -541,6 +541,24 @@
         </div>
       </div>
 
+      <div id="graph-context-bar" class="graph-context-bar" role="navigation" aria-label="Atlas navigation and session horizon">
+        <div class="gctx-left">
+          <button id="graph-atlas-toggle" class="btn btn-xs gctx-atlas-btn" type="button" aria-expanded="false" aria-controls="graph-atlas-drawer" data-tip-key="graph.atlas_toggle">ATLAS</button>
+          <nav id="graph-breadcrumb" class="gctx-crumb" aria-label="Atlas breadcrumb" data-tip-key="graph.breadcrumb">
+            <button type="button" class="gctx-crumb-btn is-cur" data-crumb="root">Atlas</button>
+          </nav>
+          <button id="graph-back-btn" class="btn btn-xs gctx-back-btn" type="button" hidden data-tip-key="graph.back_atlas">← Atlas</button>
+        </div>
+        <div class="gctx-right">
+          <div id="graph-horizon-group" class="flag-group g-seg gctx-horizon" role="group" aria-label="Live session horizon" data-tip-key="graph.horizon">
+            <button class="fbtn active" data-horizon="session" type="button" aria-pressed="true">SESSION</button>
+            <button class="fbtn" data-horizon="24h" type="button" aria-pressed="false">24H</button>
+            <button class="fbtn" data-horizon="commit" type="button" aria-pressed="false">COMMIT</button>
+          </div>
+          <span id="graph-freshness-pill" class="gctx-fresh" data-tip-key="graph.freshness">—</span>
+        </div>
+      </div>
+
       <div id="graph-delta-bar" class="graph-delta-bar" hidden role="region" aria-label="Milestone DELTA Overlay Scrubber">
         <div class="gdb-left">
           <span class="pill j-pill-crown">DELTA OVERLAY</span>
@@ -565,6 +583,27 @@
       <div class="graph-stage" id="graph-stage">
         <canvas id="graph-canvas" class="graph-canvas"></canvas>
         <canvas id="graph-overlay" class="graph-overlay"></canvas>
+        <div id="graph-labels" class="graph-labels" aria-hidden="true"></div>
+
+        <!-- Collapsible Left Atlas Taxonomy Browser (Areas -> Sub-sectors -> PP-XXXX Landmarks) -->
+        <aside id="graph-atlas-drawer" class="graph-atlas-drawer" hidden aria-label="Atlas Domain and Pillar Index">
+          <div class="gatlas-hdr">
+            <div class="gatlas-kpi">
+              <span class="gatlas-pct" id="gatlas-pct">—</span>
+              <span class="gatlas-sub" id="gatlas-sub">transitive pure</span>
+            </div>
+            <div class="gatlas-bar-track" aria-hidden="true"><div class="gatlas-bar-fill" id="gatlas-bar-fill"></div></div>
+            <div class="gatlas-meta" id="gatlas-meta">—</div>
+          </div>
+          <div class="gatlas-tree" id="graph-atlas-tree" role="tree" aria-label="Formalization domains"></div>
+        </aside>
+
+        <!-- Compact Bottom-Left Map Zoom Controls -->
+        <div id="graph-zoom-ctrls" class="graph-zoom-ctrls" role="group" aria-label="Map zoom controls">
+          <button id="graph-zoom-in" class="gzoom-btn" type="button" aria-label="Zoom in" data-tip-key="graph.zoom_in">+</button>
+          <button id="graph-zoom-out" class="gzoom-btn" type="button" aria-label="Zoom out" data-tip-key="graph.zoom_out">−</button>
+          <button id="graph-zoom-fit" class="gzoom-btn" type="button" aria-label="Fit entire atlas" data-tip-key="graph.zoom_fit">⤢</button>
+        </div>
 
         <!-- Top-Left Precision Live Signal Scoreboard & Quick-Jump Rail (Session Accomplishment Map) -->
         <aside id="graph-live-rail" class="graph-live-rail" hidden aria-label="Session Build and Live Proof Signal">

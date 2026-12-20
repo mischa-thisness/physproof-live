@@ -1101,7 +1101,8 @@ pub unsafe extern "C" fn analyze_and_layout(lane_count: u32) -> u32 {
         if has_sub_sectors {
             let radial_xy = G.radial_xy_ptr as *mut f32;
             let cur_pos = G.cur_pos_ptr as *mut f32;
-            // Sort node indices in `q` by (sub_sector asc, imports_in desc, loc desc)
+            // Sort node indices in `q` by (sub_sector asc, depth asc, imports_in desc, loc desc)
+            // so each sub-sector forms a depth-true astrolabe beeswarm outside the open core void.
             i = 0;
             while i < v {
                 *q.add(i) = i as u32;
@@ -1118,6 +1119,7 @@ pub unsafe extern "C" fn analyze_and_layout(lane_count: u32) -> u32 {
                         let cur = *q.add(idx);
                         let cu = cur as usize;
                         let cs = *sub_sec.add(cu);
+                        let cd = *depth.add(cu);
                         let cin = *in_off.add(cu + 1) - *in_off.add(cu);
                         let cloc = *locs.add(cu);
                         let mut j = idx;
@@ -1125,9 +1127,15 @@ pub unsafe extern "C" fn analyze_and_layout(lane_count: u32) -> u32 {
                             let prev = *q.add(j - gap);
                             let pu = prev as usize;
                             let ps = *sub_sec.add(pu);
+                            let pd = *depth.add(pu);
                             let pin = *in_off.add(pu + 1) - *in_off.add(pu);
                             let ploc = *locs.add(pu);
-                            if ps < cs || (ps == cs && (pin > cin || (pin == cin && ploc >= cloc))) {
+                            if ps < cs
+                                || (ps == cs
+                                    && (pd < cd
+                                        || (pd == cd
+                                            && (pin > cin || (pin == cin && ploc >= cloc)))))
+                            {
                                 break;
                             }
                             *q.add(j) = prev;
@@ -1150,23 +1158,62 @@ pub unsafe extern "C" fn analyze_and_layout(lane_count: u32) -> u32 {
                     let a0 = *sub_bounds.add((s0 as usize) * 2);
                     let sp = *sub_bounds.add((s0 as usize) * 2 + 1);
                     if sp > 0.001 {
-                        let cnt = end - cur_i;
-                        let denom = if cnt > 1 { (cnt - 1) as f32 } else { 1.0 };
-                        let mut rk = 0usize;
-                        while rk < cnt {
-                            let u = *q.add(cur_i + rk) as usize;
-                            let ring_f = if cnt > 1 { (rk as f32) / denom } else { 0.42 };
-                            let r = 0.15 + 0.79 * fast_sqrt(ring_f * fast_sqrt(ring_f).max(0.08));
-                            let sub_t = frac_pos((rk as f32) * 0.61803398875);
-                            let theta = a0 + sp * (0.06 + 0.88 * sub_t);
-                            let (sn, cs) = fast_sin_cos(theta);
-                            let x = r * cs;
-                            let y = r * sn;
-                            *radial_xy.add(u * 2) = x;
-                            *radial_xy.add(u * 2 + 1) = y;
-                            *cur_pos.add(u * 2) = x;
-                            *cur_pos.add(u * 2 + 1) = y;
-                            rk += 1;
+                        // Place each depth band within the wedge as a centered, hub-first beeswarm.
+                        // Shared depth-to-radius law (mirrored in graph.js astrolabe rings):
+                        //   core void: r < 0.240 (reserved for LEAN 4 · CIC_0 sun & breathing ring)
+                        //   r_base(d) = 0.255 + 0.705 * sqrt(d / max_layer)
+                        let mut band_i = cur_i;
+                        let mut wedge_rk = 0usize;
+                        while band_i < end {
+                            let d0 = *depth.add(*q.add(band_i) as usize);
+                            let mut band_end = band_i + 1;
+                            while band_end < end
+                                && *depth.add(*q.add(band_end) as usize) == d0
+                            {
+                                band_end += 1;
+                            }
+                            let band_cnt = band_end - band_i;
+                            let d_frac = ((d0.max(0) as f32) / max_l_f).clamp(0.0, 1.0);
+                            let r_base = 0.255 + 0.705 * fast_sqrt(d_frac);
+                            // Gentle radial band thickness when many modules share an exact integer depth
+                            let spread_r = if band_cnt <= 2 {
+                                0.0
+                            } else {
+                                (0.014 + 0.0022 * ((band_cnt as f32).min(18.0))).min(0.052)
+                            };
+                            let mut bk = 0usize;
+                            while bk < band_cnt {
+                                let u = *q.add(band_i + bk) as usize;
+                                // Highest fan-in hub sits closest to wedge center; peers fan symmetrically
+                                let slot_t = if band_cnt == 1 {
+                                    0.5 + (frac_pos((wedge_rk as f32) * 0.61803398875) - 0.5) * 0.42
+                                } else {
+                                    let centered = if bk % 2 == 0 {
+                                        0.5 + ((bk / 2) as f32) / (band_cnt as f32)
+                                    } else {
+                                        0.5 - (((bk + 1) / 2) as f32) / (band_cnt as f32)
+                                    };
+                                    centered.clamp(0.0, 1.0)
+                                };
+                                let r_off = if spread_r > 0.0 {
+                                    (frac_pos((bk as f32) * 0.61803398875 + (d0 as f32) * 0.31415926) - 0.35)
+                                        * spread_r
+                                } else {
+                                    0.0
+                                };
+                                let r = (r_base + r_off).clamp(0.255, 0.968);
+                                let theta = a0 + sp * (0.06 + 0.88 * slot_t);
+                                let (sn, cs) = fast_sin_cos(theta);
+                                let x = r * cs;
+                                let y = r * sn;
+                                *radial_xy.add(u * 2) = x;
+                                *radial_xy.add(u * 2 + 1) = y;
+                                *cur_pos.add(u * 2) = x;
+                                *cur_pos.add(u * 2 + 1) = y;
+                                bk += 1;
+                                wedge_rk += 1;
+                            }
+                            band_i = band_end;
                         }
                     }
                 }
@@ -2119,9 +2166,9 @@ pub unsafe extern "C" fn compute_edge_bundles(layout_mode: u32) -> u32 {
                     let cx = sum_x[s] / (cnt[s] as f32);
                     let cy = sum_y[s] / (cnt[s] as f32);
                     let len = fast_sqrt(cx * cx + cy * cy).max(1e-4);
-                    // Optical gateway hub sits cleanly on inner trunk ring r = 0.44
-                    *hubs.add(s * 2) = (cx / len) * 0.44;
-                    *hubs.add(s * 2 + 1) = (cy / len) * 0.44;
+                    // Optical gateway hub sits cleanly on the inner astrolabe corona rim r = 0.27
+                    *hubs.add(s * 2) = (cx / len) * 0.27;
+                    *hubs.add(s * 2 + 1) = (cy / len) * 0.27;
                 } else {
                     *hubs.add(s * 2) = 0.0;
                     *hubs.add(s * 2 + 1) = 0.0;
@@ -2190,8 +2237,23 @@ pub unsafe extern "C" fn compute_edge_bundles(layout_mode: u32) -> u32 {
                             // Same parent domain: sleek intra-domain optical bridge
                             (mx * 0.34 + gx * 0.66, my * 0.34 + gy * 0.66)
                         } else {
-                            // Cross-domain: high-coherence Holten trunk through shared central optical spine
-                            (mx * 0.16 + gx * 0.58, my * 0.16 + gy * 0.58)
+                            // Cross-domain: high-coherence Holten trunk sweeping cleanly around the r=0.24 core void
+                            let bx = mx * 0.18 + gx * 0.58;
+                            let by = my * 0.18 + gy * 0.58;
+                            let blen = fast_sqrt(bx * bx + by * by);
+                            if blen < 0.245 {
+                                if blen > 1e-4 {
+                                    ((bx / blen) * 0.245, (by / blen) * 0.245)
+                                } else {
+                                    // Antipodal fallback: deflect perpendicular to chord onto core rim
+                                    let dx = x1 - x0;
+                                    let dy = y1 - y0;
+                                    let dlen = fast_sqrt(dx * dx + dy * dy).max(1e-4);
+                                    ((-dy / dlen) * 0.245, (dx / dlen) * 0.245)
+                                }
+                            } else {
+                                (bx, by)
+                            }
                         }
                     }
                 }

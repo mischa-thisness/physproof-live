@@ -682,6 +682,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
       return this.activeModulesCache.modules.slice(0, safeLimit);
     }
     const freshCutoff = now - 5 * 60 * 1000;
+    const activeWindowCutoff = now - 24 * 60 * 60 * 1000;
     const byMod = new Map<string, LiveActiveModule>();
 
     const touch = (
@@ -708,30 +709,34 @@ export class LiveTraceRoom extends DurableObject<Env> {
         byMod.set(clean, cur);
         return;
       }
+      const prevTs = cur.ts;
+      const isNewerOrSame = ts >= prevTs - 2000;
       if (ts > cur.ts) cur.ts = ts;
       if (patch.traces) cur.traces += patch.traces;
-      if (patch.elapsed_ms && !cur.elapsed_ms) cur.elapsed_ms = patch.elapsed_ms;
-      if (patch.elab_ms && !cur.elab_ms) cur.elab_ms = patch.elab_ms;
-      if (patch.kernel_ms && !cur.kernel_ms) cur.kernel_ms = patch.kernel_ms;
-      if (patch.heartbeats && !cur.heartbeats) cur.heartbeats = patch.heartbeats;
-      if (patch.run_id && !cur.run_id) cur.run_id = patch.run_id;
+      if (patch.elapsed_ms && (!cur.elapsed_ms || ts >= prevTs)) cur.elapsed_ms = patch.elapsed_ms;
+      if (patch.elab_ms && (!cur.elab_ms || ts >= prevTs)) cur.elab_ms = patch.elab_ms;
+      if (patch.kernel_ms && (!cur.kernel_ms || ts >= prevTs)) cur.kernel_ms = patch.kernel_ms;
+      if (patch.heartbeats && (!cur.heartbeats || ts >= prevTs)) cur.heartbeats = patch.heartbeats;
+      if (patch.run_id && (!cur.run_id || ts >= prevTs)) cur.run_id = patch.run_id;
       if (allowStatusUpgrade && patch.status) {
         if (cur.status === 'working') {
           if (
             (patch.status === 'built' || patch.status === 'failed') &&
-            ((patch.run_id && cur.run_id && patch.run_id === cur.run_id) || ts >= cur.ts - 2000)
+            ((patch.run_id && cur.run_id && patch.run_id === cur.run_id) || isNewerOrSame)
           ) {
             cur.status = patch.status;
           }
-        } else if (patch.status === 'working') {
+        } else if (patch.status === 'working' && isNewerOrSame) {
           cur.status = 'working';
-        } else if (cur.status === 'active') {
+        } else if (cur.status === 'active' && (isNewerOrSame || ts >= prevTs - 60_000)) {
+          cur.status = patch.status;
+        } else if (ts > prevTs + 2000 && patch.status !== 'active') {
           cur.status = patch.status;
         }
       }
     };
 
-    // 1. Recent Colab build runs (indexed by updated_at DESC)
+    // 1. Recent Colab build runs within 24h read-side horizon (indexed by updated_at DESC; zero destructive pruning)
     const recentRuns = this.ctx.storage.sql
       .exec<{
         run_id: string;
@@ -739,7 +744,10 @@ export class LiveTraceRoom extends DurableObject<Env> {
         target: string;
         started_at: number;
         updated_at: number;
-      }>('SELECT run_id, status, target, started_at, updated_at FROM build_runs ORDER BY updated_at DESC LIMIT 12')
+      }>(
+        'SELECT run_id, status, target, started_at, updated_at FROM build_runs WHERE updated_at >= ? ORDER BY updated_at DESC LIMIT 12',
+        activeWindowCutoff
+      )
       .toArray();
     for (const r of recentRuns) {
       const isFreshRunning = r.status === 'running' && r.updated_at > freshCutoff;
@@ -766,7 +774,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
       touch(sessMod, sessTs || now, { status: 'working' });
     }
 
-    // 3. Recent compiled build_modules (PK reverse tail scan, O(200))
+    // 3. Recent compiled build_modules within 24h read-side horizon (PK reverse tail scan, O(200))
     const modRows = this.ctx.storage.sql
       .exec<{
         run_id: string;
@@ -782,6 +790,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
       )
       .toArray();
     for (const m of modRows) {
+      if ((m.ts || 0) < activeWindowCutoff) continue;
       const norm = normalizeLeanModuleName(m.module);
       if (!norm) continue;
       const st: LiveActiveModule['status'] =
@@ -796,13 +805,14 @@ export class LiveTraceRoom extends DurableObject<Env> {
       });
     }
 
-    // 4. Recent live trace events (PK reverse tail scan, O(300))
+    // 4. Recent live trace events within 24h read-side horizon (PK reverse tail scan, O(300))
     const evRows = this.ctx.storage.sql
       .exec<{ ts: number; kind: string; module: string; text: string }>(
         'SELECT ts, kind, module, text FROM events ORDER BY seq DESC LIMIT 300'
       )
       .toArray();
     for (const ev of evRows) {
+      if ((ev.ts || 0) < activeWindowCutoff) continue;
       const mods = new Set<string>();
       const evMod = normalizeLeanModuleName(ev.module);
       if (evMod) mods.add(evMod);
