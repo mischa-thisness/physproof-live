@@ -179,6 +179,7 @@ export function createKernelVerifier({
   manifestPromise = null,
 }) {
   let manifest = null;
+  let coanchorMounted = false;
   let activeReq = 0;
   let activeKey = null;
   let activeDomain = 'all';
@@ -372,6 +373,24 @@ export function createKernelVerifier({
     }
     syncDomainCounts();
     renderProofList();
+    if (!coanchorMounted && listEl?.parentElement) {
+      coanchorMounted = true;
+      const host = document.createElement('div');
+      host.className = 'k-coanchor-host';
+      listEl.parentElement.insertBefore(host, listEl);
+      import(assetUrl('./noetheron_ui.js'))
+        .then(async (mod) => {
+          const mDoc = await mod.fetchEpistemicManifest();
+          host.replaceChildren(
+            mod.buildNoetheronCoAnchorPanel({
+              manifestDoc: mDoc,
+              collapsible: true,
+              autoRun: false,
+            })
+          );
+        })
+        .catch(() => {});
+    }
     return manifest;
   }
 

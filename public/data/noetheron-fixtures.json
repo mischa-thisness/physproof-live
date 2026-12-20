@@ -1,0 +1,45 @@
+{
+  "schema": "noetheron-plane1-fixtures/v1",
+  "source_repo": "mischa-thisness/physproof-system",
+  "source_dir": "metal/tcb/vm-stage0/fixtures",
+  "expected_hsig_prefix16": "76ce55b10cb8dea7",
+  "expected_edag_prefix16": "46e62f30f9d50692",
+  "fixtures": {
+    "bdag_valid": {
+      "filename": "cic0_dual_p61_lrat.bdag",
+      "kind": "bdag",
+      "bytes": 286,
+      "sha256": "ee5ef099693625c41e44cd6cf7195e6309f166e79b281f857737aeff9708faa2",
+      "expect_ok": true,
+      "description": "Pure-CIC_0 Dual-P61+LRAT .bdag (H_sig=76ce55b10cb8dea7)",
+      "base64": "QkRBRwEAAAAAAAAAAgAAAAEAAAABAAAAAQAAAAAAAAAIAAAAGgAAAAAAAACAT71uAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAA8ARHVhbFA2MUxyYXRDZXJ0AAEAAAAAAgEAAAAAAAAAAAAAAAAAAAAAAAAAAAABAQAAvJp4VjQSAAABAgAAZYepy+0PAAAPAwECAAAAAAAAAAABBAAAKgAAAAAAAAADAAMEAAAAAAAAAAABBQAAWwBa+pzEdw0OAAAFAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAgAAAAEAAQAAAAEA/////2EDAAECAA=="
+    },
+    "bdag_spoof94": {
+      "filename": "spoof94_mutant.bdag",
+      "kind": "bdag",
+      "bytes": 147,
+      "sha256": "fec5cb3c36b21ef408aeefc2f7aa2d4ef203fe18e60fc2a3238edff2de05e372",
+      "expect_ok": false,
+      "description": "Adversarial #94 single-component dotted axiom spoof",
+      "base64": "QkRBRwEAAAAAAAAAAgAAAAEAAAABAAAAAQAAAAAAAAAAAAAAAAAAAAAAAACdFMqFAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAoAUXVvdC5zb3VuZAABAAAAAAABAAAAAAAAAAAA"
+    },
+    "edag_class_a": {
+      "filename": "rb_cs_class_a.edag",
+      "kind": "edag",
+      "bytes": 190,
+      "sha256": "f214a072b03a875946462c7a8422e0a61cca08ed4a1c35fecc67a5a3546d1d8e",
+      "expect_ok": true,
+      "description": "Autophysis Rb-Cs 5.49sigma CLASS A (0x0007) .edag",
+      "base64": "RURBRwEAAAAHAAICAQIQAAwAAAAAAAAAFAAAAAAAAAABAAAAAAAAAJA6HAAAAAAAhwESgICpAwAAAAAA7P///wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlAgAAAAAAAGQAAAAAAAAAAQAAAAAAAAABAAAAAAAAAAcAAAAAAAAAAgAAAAAAAAACEREAAAAAAAAiIgAAAAAAAAgAAAAAAAAAAQAAAAAAAAACMzMAAAAAAABERAAAAAAAAA=="
+    },
+    "edag_mutant": {
+      "filename": "cal_overlap_mutant.edag",
+      "kind": "edag",
+      "bytes": 190,
+      "sha256": "5eaf34507b667ceea84fc0beb736834c0412c2d71b8e4075148e3af70075c635",
+      "expect_ok": false,
+      "description": "Adversarial Stoch_QBS shared calibration ancestor overlap",
+      "base64": "RURBRwEAAAAHAAICAQIQAAwAAAAAAAAAFAAAAAAAAAABAAAAAAAAAJA6HAAAAAAAhwESgICpAwAAAAAA7P///wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlAgAAAAAAAGQAAAAAAAAAAQAAAAAAAAABAAAAAAAAAAcAAAAAAAAAAgAAAAAAAAACEREAAAAAAAAiIgAAAAAAAAgAAAAAAAAAAQAAAAAAAAACMzMAAAAAAAAiIgAAAAAAAA=="
+    }
+  }
+}

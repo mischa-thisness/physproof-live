@@ -1367,7 +1367,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
 
   function buildVerifiedMetalProgressCard() {
     const ms = state.metalStatus;
-    const crateCount = ms?.crate_count || 12;
+    const crateCount = ms?.crate_count || 15;
     const shaShort = String(ms?.commit_sha || '5c3a885').slice(0, 8);
     const rv64Pcbm = ms?.metrics?.rv64_pcbm_bytes || 270;
     const a64Pcbm = ms?.metrics?.aarch64_pcbm_bytes || 278;

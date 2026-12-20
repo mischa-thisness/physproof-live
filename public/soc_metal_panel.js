@@ -32,6 +32,13 @@ const METAL_CRATE_ROWS = [
     path: 'metal/tcb/stage0-lrat-check/src/vmp.rs',
   },
   {
+    dir: 'metal/tcb/noetheron-core-bdag + noetheron-ext-edag',
+    stratum: 'E1 · TCB',
+    badge: 'c-pure',
+    role: 'Path C-Zero Plane-1 verifier (2,052 #![no_std] #![forbid(unsafe_code)] LOC <= 2,200): BLAKE3-256 + 13-op ConvCert + RegVM + Z^7 Dim + Stoch_QBS + ArbBall (40/40 mutants, 44.5 ms RV64GC QEMU)',
+    path: 'metal/tcb/noetheron-core-bdag/src/lib.rs',
+  },
+  {
     dir: 'metal/tcb/vm-isa-rv64 + vm-stage0',
     stratum: 'E1 · TCB',
     badge: 'c-pure',
@@ -58,6 +65,13 @@ const METAL_CRATE_ROWS = [
     badge: 'c-live',
     role: 'Untrusted QF_ABV + LRAT solver (100k/100k vs Z3 5.5.0) & Active L* Interleaved BBC over 5 QEMU qtest devices',
     path: 'metal/synth/metal-smt/src/lib.rs',
+  },
+  {
+    dir: 'metal/integration/noetheron-wasm',
+    stratum: 'WASM32 · LAZY',
+    badge: 'c-pure',
+    role: 'Zero-dep #![no_std] 3-function C ABI Wasm32 sidecar (17.8 KiB raw / 8.19 KiB gz, +0 B cold boot, bit-for-bit RV64GC digest parity)',
+    path: 'metal/integration/noetheron-wasm/src/lib.rs',
   },
 ];
 
@@ -162,7 +176,7 @@ export async function mountSocMetalPanel(hostEl, { onOpenSource, onVerifyProof }
   // Header bar
   const hdr = el('div', 'tel-sec-hdr');
   const shaShort = metalStatus?.commit_sha_short || 'main';
-  const crateCount = metalStatus?.crate_count || 12;
+  const crateCount = metalStatus?.crate_count || 15;
   hdr.append(
     el(
       'span',
@@ -324,6 +338,23 @@ export async function mountSocMetalPanel(hostEl, { onOpenSource, onVerifyProof }
 
   labsGrid.append(smtBox, traceBox);
   frag.append(labsGrid);
+
+  // 2b. Noetheron Wasm32 (8.19 KiB gz) Plane-1 Self-Check + 4 Non-Lean Co-Anchors Strip (lazy)
+  const noethHost = el('div', 'soc-noeth-host');
+  frag.append(noethHost);
+  import('./noetheron_ui.js')
+    .then(async (mod) => {
+      const mDoc = await mod.fetchEpistemicManifest();
+      noethHost.replaceChildren(
+        mod.buildNoetheronCoAnchorPanel({
+          manifestDoc: mDoc,
+          collapsible: false,
+          autoRun: true,
+          onOpenSource,
+        })
+      );
+    })
+    .catch(() => {});
 
   // 3. 4-Way Mechanical TCB Crate Matrix (pointing directly into physproof-system/metal/)
   const tblWrap = el('div', 'tel-tbl-wrap');
