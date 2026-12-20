@@ -279,7 +279,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     throw new Error('Failed to load lean-os.json manifest');
   };
 
-  const [wasmPack, initialManifest] = await Promise.all([
+  const [wasmPack, initialManifest, vizKit] = await Promise.all([
     (async () => {
       const wasmUrl = assetUrl('/riscv.wasm');
       if (typeof WebAssembly.compileStreaming === 'function') {
@@ -297,7 +297,22 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       return { mod: await WebAssembly.compile(buf), byteLength: buf.byteLength };
     })(),
     fetchManifest(0),
+    import(assetUrl('./viz_kit.js')).catch(() => null),
   ]);
+
+  if (vizKit) {
+    const pickRvIcon = (txt) => {
+      if (/UART/i.test(txt)) return 'os';
+      if (/DISASSEMBLY/i.test(txt)) return 'wire';
+      if (/SUPEROPT/i.test(txt)) return 'superopt';
+      if (/REGISTER/i.test(txt)) return 'soc';
+      if (/PRIVILEGED|CSR/i.test(txt)) return 'pmp';
+      if (/THEOREM|SECURITY/i.test(txt)) return 'verify';
+      if (/MEMORY MAP/i.test(txt)) return 'matrix';
+      return 'os';
+    };
+    rootEl.querySelectorAll('.tel-sec-hdr').forEach((h) => vizKit.decorateHeader(h, pickRvIcon(h.textContent || '')));
+  }
 
   let manifest = initialManifest;
   const wasmBuf = { byteLength: wasmPack.byteLength };
@@ -955,6 +970,29 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       empty.textContent = 'PMP bare M-mode ROM (0x80000000) · Step or run ROM to inspect locked regions.';
       mapGrid.appendChild(empty);
     }
+    if (vizKit) {
+      const pmpTiles = [];
+      for (let i = 0; i < pmpCount; i++) {
+        const p = decodePmpFromWasm(i, s.pmpaddrs[i], hasUpperPmp);
+        const on = p.a !== 0;
+        pmpTiles.push({
+          code: `PMP${i}`,
+          icon: on ? 'pmp' : 'wire',
+          label: on ? `${p.perms.replace(/\s+/g, '')}${p.locked ? ' · L' : ''}` : 'OFF',
+          tone: !on ? 'muted' : p.mOnly ? 'ax' : p.wxSafe ? 'pure' : 'live',
+          title: on ? `PMP${i} (${p.role || 'REGION'}): ${p.range}` : `PMP${i}: OFF`,
+        });
+      }
+      frag.appendChild(
+        vizKit.buildMatrixTiles({
+          title: 'LIVE 8-REGION PMP PRIVILEGE & LOCK RIBBON',
+          icon: 'pmp',
+          badge: `${activeRegions}/${pmpCount} ARMED`,
+          badgeCls: activeRegions > 0 ? 'c-pure' : 'pill-muted',
+          tiles: pmpTiles,
+        })
+      );
+    }
     frag.appendChild(mapGrid);
 
     // Opcode category histogram across loaded ROM words
@@ -968,6 +1006,23 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       else counts.alu++;
     }
     const tot = Math.max(1, allWords.length);
+    if (vizKit && allWords.length > 0) {
+      frag.appendChild(
+        vizKit.buildStackedBar({
+          title: 'ACTIVE ROM INSTRUCTION MIX (RV64GC OPCODES)',
+          icon: 'os',
+          rightBadge: `${allWords.length} INSNS · ${allWords.length * 4} B`,
+          rightTone: 'live',
+          compact: true,
+          segments: [
+            { label: 'ALU/IMM', value: counts.alu, tone: 'live' },
+            { label: 'MEM LD/ST', value: counts.mem, tone: 'sorry' },
+            { label: 'BRANCH/JMP', value: counts.ctrl, tone: 'pillar' },
+            { label: 'CSR/SYS', value: counts.sys, tone: 'pure' },
+          ],
+        })
+      );
+    }
     const prof = document.createElement('div');
     prof.className = 'rv-mm-prof';
     for (const [lbl, cnt, cls, tipK] of [
@@ -1167,6 +1222,84 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
             : '') +
       `Charon+Aeneas Rust->Lean + bv_decide + ${uartSummary}`;
     sFrag.appendChild(hdr);
+
+    if (vizKit) {
+      const vizRow = document.createElement('div');
+      vizRow.className = 'vk-two-col';
+
+      // 1. 4-Stage Verified ROM Compression Paired Bar Chart (Baseline vs Superopt)
+      const romPairs = [
+        ['Ph1 Boot', 'baseline', 'superopt'],
+        ['St2 Iso', 'isolation', 'isolation_superopt'],
+        ['St2B μK', 'microkernel', 'microkernel_superopt'],
+        ['St3 Full', 'stage3_baseline', 'stage3_superopt'],
+      ]
+        .filter(([, bK, oK]) => manifest?.roms?.[bK] && manifest?.roms?.[oK])
+        .map(([lbl, bK, oK]) => {
+          const bN = manifest.roms[bK].insn_count || manifest.roms[bK].words?.length || 0;
+          const oN = manifest.roms[oK].insn_count || manifest.roms[oK].words?.length || 0;
+          const drop = bN > 0 ? Math.round(((bN - oN) / bN) * 100) : 0;
+          return {
+            label: lbl,
+            fullLabel: `${lbl} ROM (click to load superopt into riscv.wasm)`,
+            baseValue: bN,
+            optValue: oN,
+            value: oN,
+            deltaTag: `-${drop}%`,
+            readoutVal: `${bN} → ${oN} insns (-${drop}% · ${oN * 4} B)`,
+            detail: `Baseline ${bN * 4} B vs Verified Superopt ${oN * 4} B`,
+            tone: 'pure',
+            romKey: oK,
+          };
+        });
+      if (romPairs.length) {
+        vizRow.appendChild(
+          vizKit.buildBarHistogram({
+            title: 'VERIFIED ROM COMPRESSION (BASELINE vs SUPEROPT)',
+            icon: 'superopt',
+            subtitle: 'Click any stage pair to load the superoptimized ROM into riscv.wasm',
+            badge: '0 AXIOMS',
+            badgeCls: 'c-pure',
+            items: romPairs,
+            paired: true,
+            height: 122,
+            width: 340,
+            formatVal: (v) => `${v}`,
+            onSelect: (it) => {
+              if (it.romKey && manifest?.roms?.[it.romKey]) loadRom(it.romKey);
+            },
+          })
+        );
+      }
+
+      // 2. Superoptimizer Search Trace & Verification Latency Histogram
+      const traceItems = (manifest.superopt_trace || []).map((it, idx) => ({
+        label: `#${idx + 1}`,
+        fullLabel: it.candidate,
+        value: Number(it.verify_ms || it.insns || 1),
+        readoutVal: `${it.verdict} · ${it.insns} insns (${it.bytes} B) · ${Math.round(it.verify_ms || 0)} ms`,
+        detail: String(it.detail || '').slice(0, 88),
+        tone: it.verdict === 'PROVED' ? 'pure' : 'ax',
+        highlight: idx === (manifest.superopt_trace?.length || 1) - 1,
+      }));
+      if (traceItems.length) {
+        vizRow.appendChild(
+          vizKit.buildBarHistogram({
+            title: 'SUPEROPT CANDIDATE VERIFICATION LATENCY (LOG ms)',
+            icon: 'velocity',
+            subtitle: `${traceItems.length} SMT/Lean candidates · green = PROVED winner, crimson = pruned`,
+            badge: `${traceItems.filter((x) => x.tone === 'pure').length}/${traceItems.length} PROVED`,
+            badgeCls: 'c-live',
+            items: traceItems,
+            logScale: true,
+            height: 122,
+            width: 340,
+            formatVal: (v) => `${v}ms`,
+          })
+        );
+      }
+      if (vizRow.childNodes.length) sFrag.appendChild(vizRow);
+    }
 
     for (const it of manifest.superopt_trace || []) {
       const row = document.createElement('div');

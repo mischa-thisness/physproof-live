@@ -5865,7 +5865,17 @@ function isNoiseTraceEvent(ev) {
     noteEl.textContent = stop?.note || tour.title || '';
     bodyRow.append(titleEl, noteEl);
 
-    tourBarEl.replaceChildren(topRow, bodyRow);
+    const progHost = document.createElement('div');
+    progHost.className = 'gtb-prog-host';
+    import(assetUrl('./viz_kit.js'))
+      .then((vk) => {
+        if (!vk || !stops.length) return;
+        const pct = Math.round(((activeTourStopIdx + 1) / stops.length) * 100);
+        progHost.replaceChildren(vk.buildProgressBarSvg(pct, 'neon', `Tour stop ${activeTourStopIdx + 1} of ${stops.length}`));
+      })
+      .catch(() => {});
+
+    tourBarEl.replaceChildren(topRow, progHost, bodyRow);
   }
 
   function selectTourStop(tourIdx, stopIdx, switchLens = false) {

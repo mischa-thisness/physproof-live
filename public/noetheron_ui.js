@@ -244,6 +244,31 @@ export function buildNoetheronCoAnchorPanel({
 
   const body = el('div', 'noeth-body');
 
+  // 4-Anchor Prover-Independent Quorum visual tile strip (lazy viz_kit)
+  const quorumHost = el('div', 'noeth-quorum-viz');
+  body.append(quorumHost);
+  import(assetUrl('./viz_kit.js'))
+    .then((vk) => {
+      if (!vk) return;
+      const hdrNode = root.querySelector('.noeth-summary-title, .soc-metal-card-name');
+      if (hdrNode) vk.decorateHeader(hdrNode, 'quorum');
+      quorumHost.replaceChildren(
+        vk.buildMatrixTiles({
+          title: '4 NON-LEAN PROVER-INDEPENDENT CO-ANCHORS (QUORUM)',
+          icon: 'quorum',
+          badge: `${s.nanodaPass}/${s.nanodaTotal} ARENA`,
+          badgeCls: 'c-pure',
+          tiles: [
+            { code: 'mm0-c', icon: 'audit', label: `${s.mm0Count}/8 · ${s.mm0Ms}ms`, tone: 'pure', title: 'CC0 819-LOC C verifier.c (mm0-c -DBARE)' },
+            { code: 'cake_lpr', icon: 'audit', label: `${s.cakeCount}/8 · ${s.cakeMs}ms`, tone: 'pure', title: 'HOL4/CakeML verified LRAT checker' },
+            { code: 'Ethos', icon: 'verify', label: `${s.ethosCount}/8 strict`, tone: 'live', title: 'Ethos 0.3.0 Eunoia CPC checker' },
+            { code: 'Carcara', icon: 'verify', label: `${s.carcaraCount}/8 (${s.carcaraStrict} 0-hole)`, tone: 'neon', title: 'Carcara 1.2.0 Alethe SMT checker' },
+          ],
+        })
+      );
+    })
+    .catch(() => {});
+
   // Row 1: Triple-Checker Arena + 4 Non-Lean Co-Anchors + Epistemic Ratchets
   const grid = el('div', 'noeth-grid');
   const cards = [

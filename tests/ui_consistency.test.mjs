@@ -186,3 +186,30 @@ test('UI Consistency Gate 4: all lazy CSS links & relative JS dynamic imports pr
   assert.deepEqual(unversionedCss, [], `Unversioned lazy CSS links (must use assetUrl/search):\n${unversionedCss.join('\n')}`);
   assert.deepEqual(unversionedImports, [], `Unversioned lazy JS dynamic imports (must propagate ?v=):\n${unversionedImports.join('\n')}`);
 });
+
+test('UI Consistency Gate 5: #idx-sprite nav symbols & viz_kit.js strict CSP/icon parity', async () => {
+  const html = fs.readFileSync(path.join(PUBLIC, 'index.html'), 'utf8');
+  const spriteSymbols = new Set([...html.matchAll(/<symbol\s+id="([^"]+)"/g)].map((m) => m[1]));
+  const missingUseRefs = [];
+  for (const m of html.matchAll(/<use[^>]*href="#([^"]+)"/g)) {
+    if (!spriteSymbols.has(m[1])) missingUseRefs.push(m[1]);
+  }
+  assert.deepEqual(missingUseRefs, [], `Broken <use href="#..."> references in index.html: ${missingUseRefs.join(', ')}`);
+
+  const vizMod = await import('../public/viz_kit.js');
+  const iconKeys = new Set(Object.keys(vizMod.OBS_ICON_SPECS || {}));
+  assert.ok(iconKeys.size >= 36, `Expected >= 36 geometric icons in viz_kit.js, found ${iconKeys.size}`);
+
+  const vizSrc = stripComments(fs.readFileSync(path.join(PUBLIC, 'viz_kit.js'), 'utf8')).replace(/\/\/[^\n]*/g, '');
+  assert.ok(!/\binnerHTML\b|\bouterHTML\b|\binsertAdjacentHTML\b/.test(vizSrc), 'viz_kit.js must not use innerHTML');
+  assert.ok(!/\.style\./.test(vizSrc), 'viz_kit.js must not write inline .style.* properties (strict CSP)');
+
+  const badIconCalls = [];
+  for (const f of listFiles('.js')) {
+    for (const m of f.text.matchAll(/\b(?:createObsIcon|decorateHeader)\([^,)]*['"]([a-z0-9-]+)['"]/g)) {
+      const key = m[1];
+      if (!iconKeys.has(key)) badIconCalls.push(`${f.name}: unknown icon "${key}"`);
+    }
+  }
+  assert.deepEqual(badIconCalls, [], `Unknown viz_kit icon references:\n${badIconCalls.join('\n')}`);
+});

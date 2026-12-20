@@ -323,6 +323,51 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
   hudGrid.append(kpiCu, kpiRes, kpiSolved, kpiFeed);
   wrap.appendChild(hudGrid);
 
+  // Visual 4-Wave Expedition Pipeline & Solved/Blocker Ratio Strip (lazy viz_kit)
+  const questVizHost = domEl('div', 'vk-two-col');
+  wrap.appendChild(questVizHost);
+  import(assetUrl('./viz_kit.js'))
+    .then((vk) => {
+      if (!vk) return;
+      const waveSteps = waves.map((w, idx) => {
+        const st = String(w.status || 'QUEUED').toUpperCase();
+        const status = st.includes('DONE') || st.includes('PASS') ? 'pass' : st.includes('ACTIVE') ? 'active' : st.includes('GATE') ? 'warn' : 'pending';
+        return {
+          code: w.id || `W${idx}`,
+          status,
+          statusLabel: st,
+          label: w.name || w.label || w.scope || `Wave ${idx}`,
+          sub: w.gate || w.sku || w.target || '',
+        };
+      });
+      if (waveSteps.length) {
+        questVizHost.append(
+          vk.buildGateStepper({
+            title: '4-WAVE EXPEDITION PIPELINE (W0 → W3)',
+            icon: 'lab-quest',
+            badge: `${waves.length} WAVES`,
+            badgeCls: 'c-live',
+            steps: waveSteps,
+          })
+        );
+      }
+      questVizHost.append(
+        vk.buildStackedBar({
+          title: 'EXPEDITION ARTIFACT & DISCOVERY BALANCE',
+          icon: 'goal',
+          rightBadge: `${solved.length + blockers.length + discoveries.length} RECORDS`,
+          rightTone: 'pure',
+          compact: true,
+          segments: [
+            { label: 'Kernel Verified', value: solved.length, tone: 'pure' },
+            { label: 'Blockers Cracked', value: blockers.length, tone: 'live' },
+            { label: 'Tension Cards', value: discoveries.length, tone: 'sorry' },
+          ].filter((s) => s.value > 0),
+        })
+      );
+    })
+    .catch(() => {});
+
   // === Colab SKU Badges ===
   const skus = Array.isArray(cu.active_skus) ? cu.active_skus : [];
   if (skus.length) {

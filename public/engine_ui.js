@@ -1131,6 +1131,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     activeRayId: 'stage0_tri_isa',
     rayRuns: new Map(),
     verticalRayMod: null,
+    vizKit: null,
     lratWasm: null,
     lratWasmStatus: 'loading', // 'loading' | 'ready' | 'unavailable'
     lratWasmBytes: 0,
@@ -1151,6 +1152,12 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     import(assetUrl('./vertical_ray.js'))
       .then((mod) => {
         state.verticalRayMod = mod;
+        render();
+      })
+      .catch(() => {});
+    import(assetUrl('./viz_kit.js'))
+      .then((mod) => {
+        state.vizKit = mod;
         render();
       })
       .catch(() => {});
@@ -2058,6 +2065,23 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     addKv(kv, 'ZERO-TRUST & BILLING RATCHETS', 'kernel_authority == 0 · 184/184 tests · 77/77 mutants · 103 Wasm proofs · $1.00 GCP cap', 'eng-b-a', 'eng.fleet.ratchets');
     card.append(kv);
 
+    if (state.vizKit) {
+      card.append(
+        state.vizKit.buildStackedBar({
+          title: '3× ULTRA-20X COLAB CU TREASURY & FAIR-SHARE ARBITER (9,993.22 CU BANKED · 5,500 CU FLOOR)',
+          icon: 'fleet',
+          rightBadge: '165 / 220 CU/D CAP',
+          rightTone: 'pure',
+          compact: true,
+          segments: [
+            { label: 'U1 Pool', value: 4993.6, valueText: '4,993.6 CU', tone: 'pure' },
+            { label: 'U2 Pool', value: 2499.7, valueText: '2,499.7 CU', tone: 'live' },
+            { label: 'U3 Pool', value: 2500.0, valueText: '2,500.0 CU', tone: 'neon' },
+          ],
+        })
+      );
+    }
+
     const wrap = el('div', 'eng-tbl-wrap');
     const tbl = el('table', 'tel-tbl');
     const thead = el('thead');
@@ -2638,6 +2662,84 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       if (!cells.length) {
         mapCard.append(el('div', 'eng-hint', 'No MAP-Elites cells populated in this PPLE v1 index.'));
       } else {
+        if (state.vizKit) {
+          const vizPair = el('div', 'vk-two-col');
+          // 1. MAP-Elites Behavioral Niche Scatter (Novelty x Fitness, strictly colored by honest trust tier)
+          const scatterPts = cells.map((cell) => {
+            const bestEp = episodes[cell.bestEpisodeIdx];
+            const tier = bestEp ? bestEp.trustTier : TRUST_TIERS.UNVERIFIED_IN_FLIGHT;
+            const tone = tier.id === TRUST_TIERS.CLASS_A_KERNEL.id ? 'pure' : tier.id === TRUST_TIERS.CLASS_C_EMPIRICAL.id ? 'sorry' : 'live';
+            return {
+              id: cell.cellId,
+              x: cell.noveltyScore,
+              y: cell.fitnessScore,
+              tone,
+              label: `#${cell.cellId} · ${cell.label}`,
+              valText: `${tier.shortLabel} · fit ${cell.fitnessScore.toFixed(3)} · nov ${cell.noveltyScore.toFixed(3)}`,
+              detail: `${formatLayerMask(cell.layerMask)} · ep #${bestEp?.episodeId ?? cell.bestEpisodeIdx}`,
+            };
+          });
+          vizPair.append(
+            state.vizKit.buildScatterPlot({
+              title: 'MAP-ELITES NICHE LANDSCAPE (NOVELTY × FITNESS)',
+              icon: 'pareto',
+              subtitle: 'Emerald = Class A Kernel · Amber = Class C Empirical · Cyan = In-Flight · Click dot to filter',
+              badge: `${cells.length} NICHES`,
+              badgeCls: 'c-live',
+              points: scatterPts,
+              xLabel: 'NOVELTY SCORE',
+              yLabel: 'FITNESS',
+              selectedId: state.selectedCellId,
+              onSelect: (pt) => {
+                state.selectedCellId = state.selectedCellId === pt.id ? null : pt.id;
+                render();
+              },
+              width: 380,
+              height: 168,
+            })
+          );
+
+          // 2. Per-Epoch Episode Progression Histogram
+          const byEp = new Map();
+          for (const ep of episodes) {
+            const eid = ep.epochId ?? 0;
+            let rec = byEp.get(eid);
+            if (!rec) {
+              rec = { epochId: eid, total: 0, classA: 0, classC: 0, inFlight: 0 };
+              byEp.set(eid, rec);
+            }
+            rec.total++;
+            if (ep.trustTier.id === TRUST_TIERS.CLASS_A_KERNEL.id) rec.classA++;
+            else if (ep.trustTier.id === TRUST_TIERS.CLASS_C_EMPIRICAL.id) rec.classC++;
+            else rec.inFlight++;
+          }
+          const epBars = [...byEp.values()]
+            .sort((a, b) => a.epochId - b.epochId)
+            .map((r) => ({
+              label: `EP ${r.epochId}`,
+              fullLabel: `Signed PPLE v1 Epoch ${r.epochId}`,
+              value: r.total,
+              readoutVal: `${r.total} episodes (${r.classA} Class A · ${r.classC} Class C · ${r.inFlight} In-Flight)`,
+              detail: 'Click bar to inspect lazy epoch node shard',
+              tone: r.classA > 0 ? 'pure' : r.classC > 0 ? 'sorry' : 'live',
+              epochId: r.epochId,
+            }));
+          vizPair.append(
+            state.vizKit.buildBarHistogram({
+              title: 'EPISODE THROUGHPUT BY SIGNED EPOCH',
+              icon: 'velocity',
+              subtitle: `${episodes.length} chained episodes across ${epBars.length} epoch(s) · Click bar to inspect shard`,
+              badge: `${counts.classA} CLASS A`,
+              badgeCls: 'c-pure',
+              items: epBars,
+              height: 168,
+              width: 340,
+              formatVal: (v) => `${v}`,
+              onSelect: (it) => loadEpochShard(it.epochId),
+            })
+          );
+          mapCard.append(vizPair);
+        }
         const grid = el('div', 'eng-map-grid');
         for (const cell of cells) {
           const bestEp = episodes[cell.bestEpisodeIdx];
@@ -2826,6 +2928,28 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         shardCard.append(wrap);
       }
       rootEl.append(shardCard);
+    }
+
+    if (state.vizKit) {
+      const tbTitle = rootEl.querySelector('.eng-tb-title');
+      if (tbTitle) state.vizKit.decorateHeader(tbTitle, 'engine');
+      const tipIconMap = {
+        'eng.legend.hdr': 'audit',
+        'eng.stepper.hdr': 'dispatch',
+        'eng.metal.hdr': 'soc',
+        'eng.wb.hdr': 'verify',
+        'eng.rt.hdr': 'redteam',
+        'eng.fleet.hdr': 'fleet',
+        'eng.pple.hdr': 'engine',
+        'eng.map.hdr': 'pareto',
+        'eng.ep.hdr': 'thread',
+        'eng.shard.hdr': 'wire',
+        'eng.pre.hdr': 'engine',
+      };
+      for (const tEl of rootEl.querySelectorAll('.eng-card-title')) {
+        const iconName = tipIconMap[tEl.dataset?.tipKey] || 'engine';
+        state.vizKit.decorateHeader(tEl, iconName);
+      }
     }
   }
 

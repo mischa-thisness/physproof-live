@@ -83,6 +83,72 @@ export function createTelemetryUi(ctx) {
   const telScopeComputeBtn = el('tel-scope-compute');
   const telScopeWebBtn = el('tel-scope-web');
   const telScopePillEl = el('tel-scope-pill');
+
+  // Lazy OLED symbology & Lean 4 Build-Profile Hotspot Histogram (151 profiled modules)
+  if (telemetryViewEl) {
+    import(assetUrl('/viz_kit.js'))
+      .then(async (vk) => {
+        if (!vk) return;
+        const pickTelIcon = (txt) => {
+          if (/COLAB|BUILD|LEAN 4/i.test(txt)) return 'build';
+          if (/AGENT|BOT|RADAR|MCP/i.test(txt)) return 'agent';
+          if (/GEO|COUNTRY|WORLD|WEB/i.test(txt)) return 'web';
+          if (/SESSION|INSPECTOR/i.test(txt)) return 'wire';
+          if (/HISTORY|ARCHIVE|TREND/i.test(txt)) return 'history';
+          if (/EVENT|STREAM|LIVE/i.test(txt)) return 'dispatch';
+          return 'telemetry';
+        };
+        telemetryViewEl.querySelectorAll('.tel-sec-hdr').forEach((h) => {
+          // Skip headers that already carry an explicit brand/Colab SVG logo
+          if (!h.querySelector('svg')) vk.decorateHeader(h, pickTelIcon(h.textContent || ''));
+        });
+
+        const heroEl = el('tel-colab-hero');
+        if (heroEl && heroEl.parentElement && !telemetryViewEl.querySelector('.tel-bp-hist-host')) {
+          const bpHost = document.createElement('section');
+          bpHost.className = 'tel-bp-hist-host tel-compute-block';
+          heroEl.parentElement.insertBefore(bpHost, heroEl.nextSibling);
+          const bpDoc = await fetch(assetUrl('/data/build-profile.json'))
+            .then((r) => (r.ok ? r.json() : null))
+            .catch(() => null);
+          const modsObj = bpDoc?.modules || {};
+          const ranked = Object.entries(modsObj)
+            .filter(([, m]) => m && (m.rc === 0 || m.rc === undefined) && Number(m.wall_ms || 0) > 0 && Number(m.wall_ms || 0) < 89900)
+            .map(([mod, m]) => ({
+              mod,
+              wallS: Number(m?.wall_ms || 0) / 1000,
+              elabS: Number(m?.elab_ms || 0) / 1000,
+              kernS: Number(m?.kernel_ms || 0) / 1000,
+              hbM: Number(m?.heartbeats || 0) / 1e6,
+            }))
+            .sort((a, b) => b.wallS - a.wallS)
+            .slice(0, 12);
+          if (ranked.length >= 2) {
+            bpHost.replaceChildren(
+              vk.buildBarHistogram({
+                title: `LEAN 4 BUILD-PROFILE TOP-12 HEAVIEST MODULES (${Object.keys(modsObj).length} PROFILED)`,
+                icon: 'build',
+                subtitle: `${bpDoc.lean_version || 'Lean 4'} · hover any bar to inspect wall, elaborator, kernel & heartbeat cost`,
+                badge: `${ranked[0].wallS.toFixed(1)}s PEAK`,
+                badgeCls: 'c-sorry',
+                height: 118,
+                width: 680,
+                formatVal: (v) => `${v}s`,
+                items: ranked.map((r, idx) => ({
+                  label: r.mod.split('.').pop().slice(0, 11),
+                  fullLabel: r.mod,
+                  value: Math.round(r.wallS * 10) / 10,
+                  readoutVal: `${r.wallS.toFixed(1)}s wall (elab ${r.elabS.toFixed(1)}s · kernel ${r.kernS.toFixed(1)}s)`,
+                  detail: `${r.hbM.toFixed(2)}M heartbeats`,
+                  tone: idx < 3 ? 'sorry' : 'live',
+                })),
+              })
+            );
+          }
+        }
+      })
+      .catch(() => {});
+  }
   const sessionsBody = el('sessions-body');
   const breakdownsEl = el('breakdowns');
   const inspectorEl = el('inspector');

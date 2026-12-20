@@ -874,7 +874,35 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
   }
   gatesTbl.append(thead, tbody);
   gatesWrap.appendChild(gatesTbl);
-  atlasSec.append(atlasHdr, atlasGrid, gatesHdr, gatesWrap);
+
+  const rhStepperHost = domEl('div', 'zt-rh-stepper-host');
+  import(assetUrl('./viz_kit.js'))
+    .then((vk) => {
+      if (!vk || !(doc.rh_gates || []).length) return;
+      const gSteps = (doc.rh_gates || []).map((g, idx) => {
+        const v = String(g.verdict || '').toUpperCase();
+        const status = v.includes('CLOSED') || v.includes('PASS') || v.includes('PROVED') ? 'pass' : v.includes('PARTIAL') || v.includes('ACTIVE') ? 'active' : 'warn';
+        return {
+          code: g.gate || `G${idx + 1}`,
+          status,
+          statusLabel: v.slice(0, 12),
+          label: g.name || `Gate ${idx + 1}`,
+          sub: String(g.anthropic_lineage || '').slice(0, 28),
+        };
+      });
+      rhStepperHost.replaceChildren(
+        vk.buildGateStepper({
+          title: '6-GATE RH / ERH RETIREMENT TRACK',
+          icon: 'lab-zeta',
+          badge: `${gSteps.filter((s) => s.status === 'pass').length}/${gSteps.length} CLOSED`,
+          badgeCls: 'c-live',
+          steps: gSteps,
+        })
+      );
+    })
+    .catch(() => {});
+
+  atlasSec.append(atlasHdr, atlasGrid, gatesHdr, rhStepperHost, gatesWrap);
 
   // ===========================================================================
   // 4-STAGE CAMPAIGN SCOREBOARD (live-updated on 15s poll)

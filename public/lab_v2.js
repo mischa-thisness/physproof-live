@@ -1389,7 +1389,35 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
       domEl('span', 'lv2-panel-sub', 'Zero-churn padding_ratio, containment_mode & prior_regime disclosure (0 GlobalFitQuarantined)')
     );
 
-    // Top summary + padding histogram
+    // Top summary + Omnibus Verdict Proportion Strip + padding histogram
+    const verdictHost = domEl('div', 'lv2-verdict-viz');
+    import(assetUrl('./viz_kit.js'))
+      .then((vk) => {
+        if (!vk) return;
+        const predN = counts.predictions ?? (doc.predictions || []).length;
+        const refN = counts.refutations ?? (doc.refutations || []).length;
+        const bandN = counts.bands ?? (doc.bands || []).length;
+        const padN = counts.padded_gt_10x ?? 0;
+        const rawN = counts.raw_discharges ?? (doc.raw_discharges || []).length;
+        verdictHost.replaceChildren(
+          vk.buildStackedBar({
+            title: 'OMNIBUS EMPIRICAL LEDGER VERDICT DISTRIBUTION',
+            icon: 'lab-v2',
+            rightBadge: `${predN} PREDICTIONS`,
+            rightTone: 'pure',
+            compact: true,
+            segments: [
+              { label: 'Predictions', value: predN, tone: 'pure' },
+              { label: 'Padded >10×', value: padN, tone: 'sorry' },
+              { label: 'Refutations', value: refN, tone: 'ax' },
+              { label: 'Rival Bands', value: bandN, tone: 'live' },
+              { label: 'Raw E4', value: rawN, tone: 'neon' },
+            ].filter((s) => s.value > 0),
+          })
+        );
+      })
+      .catch(() => {});
+
     const topGrid = domEl('div', 'lv2-omn-top');
     const histBox = tip(domEl('div', 'lv2-svg-box'), 'lab.v2.padding_ratio');
     histBox.append(
@@ -1661,7 +1689,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
     selSort.addEventListener('change', () => { fState.sortBy = selSort.value; page = 0; renderTable(); });
 
     renderTable();
-    panel.append(hdr, topGrid, subBar, ctrlBar, tblWrap, pager);
+    panel.append(hdr, verdictHost, topGrid, subBar, ctrlBar, tblWrap, pager);
     host.appendChild(panel);
   }
 

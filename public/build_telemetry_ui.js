@@ -981,6 +981,35 @@ export function createBuildTelemetryDeck(d) {
             chip.append(st, document.createTextNode(item.item));
             pFrag.appendChild(chip);
           }
+          const histHost = document.createElement('div');
+          histHost.className = 'build-prof-hist-host';
+          pFrag.appendChild(histHost);
+          const qSearch = (() => { try { return new URL(import.meta.url).search || ''; } catch { return ''; } })();
+          import(`./viz_kit.js${qSearch}`)
+            .then((vk) => {
+              if (!vk || top.length < 2) return;
+              histHost.replaceChildren(
+                vk.buildBarHistogram({
+                  title: 'LEAN 4 ELABORATION HOTSPOT LATENCY (ms)',
+                  icon: 'velocity',
+                  subtitle: `Top ${Math.min(10, top.length)} compiler hotspots for active run`,
+                  badge: `${Number(top[0].ms).toFixed(0)}ms MAX`,
+                  badgeCls: 'c-sorry',
+                  height: 98,
+                  width: 560,
+                  formatVal: (v) => `${v}ms`,
+                  items: top.slice(0, 10).map((it, idx) => ({
+                    label: String(it.item || `#${idx + 1}`).split('.').pop().slice(0, 10),
+                    fullLabel: String(it.item || ''),
+                    value: Number(it.ms || 0),
+                    readoutVal: `${Number(it.ms || 0).toFixed(1)} ms`,
+                    detail: 'Lean 4 profiler hotspot',
+                    tone: idx === 0 ? 'sorry' : 'live',
+                  })),
+                })
+              );
+            })
+            .catch(() => {});
         }
         buildProfilerTopEl.replaceChildren(pFrag);
       }

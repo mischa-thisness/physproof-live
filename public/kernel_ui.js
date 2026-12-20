@@ -375,6 +375,72 @@ export function createKernelVerifier({
     renderProofList();
     if (!coanchorMounted && listEl?.parentElement) {
       coanchorMounted = true;
+      const covHost = document.createElement('div');
+      covHost.className = 'k-coverage-viz';
+      listEl.parentElement.insertBefore(covHost, listEl);
+      const renderKernelCoverage = (vk) => {
+        if (!vk || !manifest?.proofs?.length) return;
+        const all = manifest.proofs;
+        const doneN = verifiedStats.size;
+        const pct = Math.round((doneN / Math.max(1, all.length)) * 100);
+        const sysN = all.filter((p) => String(p.tier || '').includes('PhysProofSoC') || String(p.tier || '').includes('PhysProof OS') || String(p.tier || '').includes('PhysProof ISA') || String(p.tier || '').includes('PhysProof-SoC') || String(p.tier || '').includes('PhysProof System') || String(p.key || '').startsWith('soc_') || String(p.key || '').startsWith('os_') || String(p.key || '').startsWith('stage0_')).length;
+        const ppN = Math.max(0, all.length - sysN);
+        const cic0N = all.filter((p) => p.zero_axioms === true || String(p.tier || '').includes('CIC₀') || String(p.tier || '').includes('0 Axioms')).length;
+        const buckets = [
+          { label: '<50 KB', max: 51200, count: 0, tone: 'pure' },
+          { label: '50–250 KB', max: 256000, count: 0, tone: 'neon' },
+          { label: '250K–1 MB', max: 1048576, count: 0, tone: 'live' },
+          { label: '1–3 MB', max: 3145728, count: 0, tone: 'pillar' },
+          { label: '>3 MB', max: Infinity, count: 0, tone: 'sorry' },
+        ];
+        for (const p of all) {
+          const gz = Number(p.gz_bytes || 0);
+          const b = buckets.find((x) => gz <= x.max) || buckets[buckets.length - 1];
+          b.count++;
+        }
+        const mobileOk = all.filter((p) => !isHeavyAuditProfile(p)).length;
+        const wrapBox = document.createElement('div');
+        wrapBox.className = 'vk-two-col';
+        wrapBox.append(
+          vk.buildGoalStrip([
+            {
+              icon: 'verify',
+              label: 'SESSION VERIFIED ON YOUR CPU',
+              valueText: `${doneN} / ${all.length}`,
+              subText: `${ppN} PhysProof · ${sysN} system · ${cic0N} CIC₀ 0-ax`,
+              deltaText: `${pct}%`,
+              pct,
+              tone: doneN > 0 ? 'pure' : 'live',
+            },
+          ]),
+          vk.buildBarHistogram({
+            title: 'CLOSURE GZIP SIZE DISTRIBUTION',
+            icon: 'velocity',
+            subtitle: `${all.length} closures · independent nanoda_lib 0.4.33 Wasm32`,
+            badge: `${mobileOk}/${all.length} MOBILE-OK`,
+            badgeCls: 'c-pure',
+            height: 82,
+            width: 360,
+            formatVal: (v) => `${v}`,
+            items: buckets.map((b) => ({
+              label: b.label,
+              fullLabel: `Closures sized ${b.label} gz`,
+              value: b.count,
+              readoutVal: `${b.count} closures (${Math.round((100 * b.count) / all.length)}%)`,
+              detail: 'Independent nanoda_lib 0.4.33 Wasm32 typechecker',
+              tone: b.tone,
+            })),
+          })
+        );
+        covHost.replaceChildren(wrapBox);
+      };
+      import(assetUrl('./viz_kit.js'))
+        .then((vk) => {
+          renderKernelCoverage(vk);
+          onVerifiedProofChange(() => renderKernelCoverage(vk));
+        })
+        .catch(() => {});
+
       const host = document.createElement('div');
       host.className = 'k-coanchor-host';
       listEl.parentElement.insertBefore(host, listEl);

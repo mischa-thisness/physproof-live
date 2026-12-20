@@ -527,15 +527,15 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   labTabBar.setAttribute('role', 'tablist');
   labTabBar.setAttribute('aria-label', 'PhysProof Experimental Verification Laboratories');
   const labTabsSpec = [
-    { id: 'lab-tab-bell', key: 'bell', label: '1. HENSEN 2015 BELL TEST (E4)' },
-    { id: 'lab-tab-landauer', key: 'landauer', label: '2. LANDAUER CALORIMETER (PP-0027)' },
-    { id: 'lab-tab-crypto', key: 'crypto', label: '3. ITS MAC61 CRYPTO (PP-0028)' },
-    { id: 'lab-tab-spectral', key: 'spectral', label: '4. SHADOW & SPECTRAL GAP (PP-0032)' },
-    { id: 'lab-tab-pi', key: 'pi', label: '5. THE π LAB · NORMALITY & BBP' },
-    { id: 'lab-tab-quest', key: 'quest', label: '6. EMPIRICAL QUEST · 4-WAVE EXPEDITION' },
-    { id: 'lab-tab-zeta', key: 'zeta', label: '7. ZETA & CHAOS · DPP & SLOCC' },
-    { id: 'lab-tab-v2', key: 'v2', label: '8. EMPIRICAL LAB v2 · 5-LENS ATLAS' },
-    { id: 'lab-tab-silicon', key: 'silicon', label: '9. SILICON · CIC₀' },
+    { id: 'lab-tab-bell', key: 'bell', icon: 'lab-bell', label: '1. HENSEN 2015 BELL TEST (E4)' },
+    { id: 'lab-tab-landauer', key: 'landauer', icon: 'lab-landauer', label: '2. LANDAUER CALORIMETER (PP-0027)' },
+    { id: 'lab-tab-crypto', key: 'crypto', icon: 'lab-crypto', label: '3. ITS MAC61 CRYPTO (PP-0028)' },
+    { id: 'lab-tab-spectral', key: 'spectral', icon: 'lab-spectral', label: '4. SHADOW & SPECTRAL GAP (PP-0032)' },
+    { id: 'lab-tab-pi', key: 'pi', icon: 'lab-pi', label: '5. THE π LAB · NORMALITY & BBP' },
+    { id: 'lab-tab-quest', key: 'quest', icon: 'lab-quest', label: '6. EMPIRICAL QUEST · 4-WAVE EXPEDITION' },
+    { id: 'lab-tab-zeta', key: 'zeta', icon: 'lab-zeta', label: '7. ZETA & CHAOS · DPP & SLOCC' },
+    { id: 'lab-tab-v2', key: 'v2', icon: 'lab-v2', label: '8. EMPIRICAL LAB v2 · 5-LENS ATLAS' },
+    { id: 'lab-tab-silicon', key: 'silicon', icon: 'lab-silicon', label: '9. SILICON · CIC₀' },
   ];
   const V2_LENS_ALIASES = Object.freeze({
     v2: 'campaigns',
@@ -807,12 +807,24 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     const b = domEl('button', `fbtn lab-suite-tab${t.key === 'bell' ? ' active' : ''}`, t.label);
     b.type = 'button';
     b.id = t.id;
+    b.dataset.labIcon = t.icon;
     b.setAttribute('role', 'tab');
     b.setAttribute('aria-selected', t.key === 'bell' ? 'true' : 'false');
     b.addEventListener('click', () => setActiveLab(t.key, true));
     labTabBtns.set(t.key, b);
     labTabBar.appendChild(b);
   }
+  import(assetUrl('./viz_kit.js'))
+    .then((vk) => {
+      if (!vk?.createObsIcon) return;
+      for (const t of labTabsSpec) {
+        const b = labTabBtns.get(t.key);
+        if (b && !b.querySelector('.lab-tab-ico')) {
+          b.prepend(vk.createObsIcon(t.icon, 'lab-tab-ico'));
+        }
+      }
+    })
+    .catch(() => {});
 
   // === 2x2 Cockpit Grid ===
   const grid = domEl('div', 'lab-grid');

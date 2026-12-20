@@ -77,7 +77,7 @@
 .lab-stage-k{font-weight:700;color:var(--ink);margin-right:6px}
 .lab-firewall-box{border:1px solid var(--rule-hi);background:#06090f;padding:7px 9px;font-size:10.5px;color:var(--ink-2);line-height:1.45}
 .lab-suite-tabs{display:flex;flex-wrap:wrap;gap:5px}
-.lab-suite-tab{min-height:var(--ctrl-h);border:1px solid var(--rule-hi);border-radius:var(--radius-ctrl);padding:0 10px;font-size:var(--fs-ctrl)}
+.lab-suite-tab{gap:5px;min-height:var(--ctrl-h);border:1px solid var(--rule-hi);border-radius:var(--radius-ctrl);padding:0 10px;font-size:var(--fs-ctrl)}
 .lab-p3-steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .lab-dl-btn{font-weight:700;padding:0 11px}
 .lab-extra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}

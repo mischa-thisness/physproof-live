@@ -611,13 +611,29 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     }
   }
 
-  const [initialManifest, wasmPack, initialDie] = await Promise.all([
+  const [initialManifest, wasmPack, initialDie, vizKit] = await Promise.all([
     sharedSocDocPromise
       ? Promise.resolve(sharedSocDocPromise).then((d) => d || fetchManifest(0)).catch(() => fetchManifest(0))
       : fetchManifest(0),
     loadSocWasm(),
     probeDieBinary(),
+    import(`./viz_kit.js${SOC_ASSET_SEARCH}`).catch(() => null),
   ]);
+
+  if (vizKit) {
+    const pickSocIcon = (txt) => {
+      if (/MUTANT/i.test(txt)) return 'mutant';
+      if (/PARETO|ECP5/i.test(txt)) return 'pareto';
+      if (/NANODA|KERNEL/i.test(txt)) return 'verify';
+      if (/LANDAUER/i.test(txt)) return 'lab-landauer';
+      if (/LEDGER|SCOPE/i.test(txt)) return 'council';
+      if (/LOGIC|WAVE|ANALYZER/i.test(txt)) return 'telemetry';
+      if (/UART|CONSOLE/i.test(txt)) return 'os';
+      if (/REGISTER|CSR/i.test(txt)) return 'wire';
+      return 'soc';
+    };
+    rootEl.querySelectorAll('.tel-sec-hdr').forEach((h) => vizKit.decorateHeader(h, pickSocIcon(h.textContent || '')));
+  }
 
   let manifest = initialManifest;
   let dieData = initialDie;
@@ -1387,6 +1403,24 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       mutantPillEl.className = feed.passed ? 'pill c-pure' : 'pill c-ax';
     }
     const frag = document.createDocumentFragment();
+    if (vizKit && list.length) {
+      const mTiles = list.map((m, idx) => ({
+        code: `M${idx + 1}`,
+        icon: m.killed_by_lean ? 'mutant' : 'fault',
+        label: String(m.id || '').replace(/^M\d+_?/i, '').slice(0, 14) || m.id,
+        tone: m.killed_by_lean ? 'pure' : 'ax',
+        title: `${m.id} · ${m.killed_by_lean ? 'KILLED' : 'SURVIVED'} (${Math.round((m.elapsed_s || 0) * 1000)} ms)`,
+      }));
+      frag.appendChild(
+        vizKit.buildMatrixTiles({
+          title: 'RTL MUTANT KILL MATRIX (LEAN 4 FAIL-CLOSED)',
+          icon: 'mutant',
+          badge: `${feed.killed_count ?? list.length}/${feed.total_count ?? list.length} KILLED`,
+          badgeCls: feed.passed ? 'c-pure' : 'c-ax',
+          tiles: mTiles,
+        })
+      );
+    }
     for (const m of list) {
       const card = document.createElement('div');
       card.className = 'soc-mutant-row';
@@ -1448,6 +1482,39 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     const entries = Object.entries(ecp5).filter(([, v]) => v && v.status === 'pass');
 
     if (ecp5BodyEl) {
+      if (vizKit && entries.length) {
+        const ecp5Wrap = ecp5BodyEl.closest('.soc-ecp5-wrap');
+        if (ecp5Wrap && ecp5Wrap.parentElement) {
+          let compHost = ecp5Wrap.parentElement.querySelector('.soc-ecp5-comp-host');
+          if (!compHost) {
+            compHost = document.createElement('div');
+            compHost.className = 'soc-ecp5-comp-host';
+            ecp5Wrap.parentElement.insertBefore(compHost, ecp5Wrap);
+          }
+          const totals = { lut4: 0, ccu2c: 0, ff: 0, dsp: 0 };
+          for (const [, st] of entries) {
+            totals.lut4 += Number(st.lut4 || 0);
+            totals.ccu2c += Number(st.ccu2c || 0);
+            totals.ff += Number(st.ff || 0);
+            totals.dsp += Number(st.dsp_mult18 || st.dsp || 0);
+          }
+          compHost.replaceChildren(
+            vizKit.buildStackedBar({
+              title: 'ECP5 CELL COMPOSITION ACROSS VERIFIED RTL BLOCKS',
+              icon: 'soc',
+              rightBadge: `${entries.length} BLOCKS`,
+              rightTone: 'live',
+              compact: true,
+              segments: [
+                { label: 'LUT4', value: totals.lut4, tone: 'live' },
+                { label: 'CCU2C', value: totals.ccu2c, tone: 'neon' },
+                { label: 'FF', value: totals.ff, tone: 'pure' },
+                { label: 'DSP18', value: totals.dsp, tone: 'pillar' },
+              ].filter((s) => s.value > 0),
+            })
+          );
+        }
+      }
       const selBlock = BLOCK_DEFS.find((b) => b.id === selectedId);
       const frag = document.createDocumentFragment();
       for (const [mod, st] of entries) {
@@ -1880,6 +1947,37 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     vmTr.append(vmId, vmTierTd, vmLayer, vmClaim, vmScope);
     frag.appendChild(vmTr);
     ledgerBodyEl.replaceChildren(frag);
+    if (vizKit && entries.length) {
+      const ledgerWrap = ledgerBodyEl.closest('.soc-ledger-wrap');
+      if (ledgerWrap && ledgerWrap.parentElement) {
+        let tierHost = ledgerWrap.parentElement.querySelector('.soc-ledger-tier-host');
+        if (!tierHost) {
+          tierHost = document.createElement('div');
+          tierHost.className = 'soc-ledger-tier-host';
+          ledgerWrap.parentElement.insertBefore(tierHost, ledgerWrap);
+        }
+        const tCounts = { lean: 1, equiv: 0, tcb: 0 }; // +1 for METAL-LRAT0 row
+        for (const it of entries) {
+          if (it.tier === 'lean_kernel_proved') tCounts.lean++;
+          else if (it.tier === 'equivalence_checked') tCounts.equiv++;
+          else tCounts.tcb++;
+        }
+        tierHost.replaceChildren(
+          vizKit.buildStackedBar({
+            title: 'SILICON SCOPE VERIFICATION BOUNDARY',
+            icon: 'council',
+            rightBadge: `${entries.length + 1} CLAIMS`,
+            rightTone: 'pure',
+            compact: true,
+            segments: [
+              { label: 'Lean Kernel Proved', value: tCounts.lean, tone: 'pure' },
+              { label: 'Yosys LEC Checked', value: tCounts.equiv, tone: 'live' },
+              { label: 'Physical TCB', value: tCounts.tcb, tone: 'sorry' },
+            ].filter((s) => s.value > 0),
+          })
+        );
+      }
+    }
   }
 
   // Digital Logic Analyzer waveform renderer over live 56-byte `soc.wasm` WireSample ring

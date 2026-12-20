@@ -266,11 +266,25 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
   const ledgerBodyEl = q('ctrl-ledger-body');
   const mlpPanelEl = q('ctrl-mlp-panel');
 
-  const [instance, certBundle, kernelMod] = await Promise.all([
+  const [instance, certBundle, kernelMod, vizKit] = await Promise.all([
     loadControlWasm(),
     loadCertBundle(),
     import(assetUrl('/kernel_ui.js')),
+    import(assetUrl('./viz_kit.js')).catch(() => null),
   ]);
+
+  if (vizKit) {
+    const pickCtrlIcon = (txt) => {
+      if (/PHASE/i.test(txt)) return 'control';
+      if (/OSCILLOSCOPE/i.test(txt)) return 'telemetry';
+      if (/CLOSED-LOOP|INTEGRATOR/i.test(txt)) return 'wire';
+      if (/KERNEL|NANODA/i.test(txt)) return 'verify';
+      if (/SCOPE LEDGER/i.test(txt)) return 'council';
+      if (/MLP|CROWN/i.test(txt)) return 'basin';
+      return 'control';
+    };
+    rootEl.querySelectorAll('.tel-sec-hdr').forEach((h) => vizKit.decorateHeader(h, pickCtrlIcon(h.textContent || '')));
+  }
   const fmtMs = kernelMod.fmtMs;
   const wasm = instance.exports;
   const ringCap = Number(wasm.ring_cap());
@@ -400,8 +414,35 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     }
   }
 
+  let ctrlProofMeterEl = null;
+  const syncCtrlProofMeter = () => {
+    if (!vizKit || !proofListEl?.parentElement) return;
+    if (!ctrlProofMeterEl) {
+      ctrlProofMeterEl = document.createElement('div');
+      ctrlProofMeterEl.className = 'ctrl-proof-meter';
+      proofListEl.parentElement.insertBefore(ctrlProofMeterEl, proofListEl);
+    }
+    const fastItems = CONTROL_PROOFS.filter((p) => p.fast);
+    const doneCnt = CONTROL_PROOFS.filter((p) => proofCardUi.get(p.key)?.btn?.classList?.contains('is-done')).length;
+    const pct = Math.round((doneCnt / Math.max(1, CONTROL_PROOFS.length)) * 100);
+    ctrlProofMeterEl.replaceChildren(
+      vizKit.buildGoalStrip([
+        {
+          icon: 'verify',
+          label: 'LOCAL TRACK 5A/5B PROOFS',
+          valueText: `${doneCnt} / ${CONTROL_PROOFS.length}`,
+          subText: `${fastItems.length} mobile-fast · 592-cell CROWN + symplectic`,
+          deltaText: `${pct}%`,
+          pct,
+          tone: doneCnt >= fastItems.length ? 'pure' : doneCnt > 0 ? 'live' : 'muted',
+        },
+      ])
+    );
+  };
+
   kernelMod.onVerifiedProofChange((key, stats) => {
     applyVerifiedUi(key, stats);
+    syncCtrlProofMeter();
   });
 
   async function runSingleProof(item, btnEl, metaEl) {
@@ -1385,6 +1426,14 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     lastHudSyncMs = 0;
   }
 
+  let basinBarWrap = null;
+  let lastBasinPct = -1;
+  if (vizKit && t5bStripEl?.parentElement) {
+    basinBarWrap = document.createElement('div');
+    basinBarWrap.className = 'ctrl-basin-gauge';
+    t5bStripEl.parentElement.insertBefore(basinBarWrap, t5bStripEl.nextSibling);
+  }
+
   function syncHudAndTable(force = false, nowMs = performance.now()) {
     if (!force && nowMs - lastHudSyncMs < 40) return;
     lastHudSyncMs = nowMs;
@@ -1392,6 +1441,35 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     const steps = Math.floor(statsView[1]);
     const simT = statsView[7];
     const is5B = sysId === 2;
+    if (vizKit && basinBarWrap) {
+      if (is5B) {
+        basinBarWrap.hidden = false;
+        const vCur = Math.max(1e-6, Math.abs(statsView[16] || 0));
+        // Log-proximity from Ω_0.5 boundary (0.5) down into certified trap V <= 1/64 (0.015625)
+        const logHi = Math.log10(0.5);
+        const logLo = Math.log10(1 / 64);
+        const pct = Math.max(4, Math.min(100, Math.round(((logHi - Math.log10(Math.min(0.5, vCur))) / (logHi - logLo)) * 100)));
+        if (Math.abs(pct - lastBasinPct) >= 2 || force) {
+          lastBasinPct = pct;
+          const inTrap = vCur <= 1 / 64;
+          basinBarWrap.replaceChildren(
+            vizKit.buildGoalStrip([
+              {
+                icon: 'basin',
+                label: 'CROWN TRAP PROXIMITY (Ω₀.₅ → V ≤ 1/64)',
+                valueText: inTrap ? `TRAPPED · V=${vCur.toExponential(2)}` : `V=${vCur.toExponential(2)}`,
+                subText: inTrap ? 'Inside certified Q4.11 Lyapunov trap region' : 'Contracting toward V ≤ 0.015625',
+                deltaText: `${pct}%`,
+                pct,
+                tone: inTrap ? 'pure' : vCur <= 0.5 ? 'live' : 'ax',
+              },
+            ])
+          );
+        }
+      } else {
+        basinBarWrap.hidden = true;
+      }
+    }
 
     if (hudStepEl) hudStepEl.textContent = steps.toLocaleString();
     if (hudTimeEl) hudTimeEl.textContent = `t=${simT.toFixed(1)}`;
@@ -1594,6 +1672,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
   buildPresets();
   syncModeLabels();
   buildProofCards();
+  syncCtrlProofMeter();
   buildScopeLedger();
   buildMlpPanel();
   resetSim();

@@ -487,6 +487,10 @@ export const DOC_META = Object.freeze({
     date: '2026-12-17', docType: 'receipt', signal: 'Strict FP64 · U1', words: 2958,
     summary: 'Lane 2 Phase 2 U1 receipt: strict-FP64 568-observable smelli + CLASS C4 charm-loop profiling and Lean v4.37.0 sandbox audit.',
   },
+  'forge:docs/research/tri_ultra_gpu_swarm_clfcbf_sbi18d_receipt.md': {
+    date: '2026-12-20', docType: 'receipt', signal: '3-Pool GPU · CIC₀', words: 1361,
+    summary: 'Tri-Ultra 3-pool parallel GPU swarm receipt: 8D/12D Neural CLF-CBF + distributed α,β-CROWN (Lean v4.37.0 0-ax + mm0-c) and 18D Neural SBI + strict-FP64 SMEFT/Cosmology BOED.',
+  },
   'system:docs/metal/X86_64_BBC_AND_U3_SCALE_RECEIPT.md': {
     date: '2026-12-17', docType: 'receipt', signal: '1M Fuzz · U3', words: 1652,
     summary: 'Lane 3 Phase 2 U3 receipt: 3-ISA x86_64 VMX (454 B .pcbm, 8/8 mutants), interleaved BBC Active L*, and 100k Z3 + 1M fuzzing.',
@@ -617,6 +621,7 @@ export const PANEL_DOCS = {
           { kind: 'DR', tag: 'DR-20261219-E82E', title: 'Noetheron: A Substrate-Reflexive Computational Physics & Information Language for Unified Evidence & Active Discovery', repo: 'physproof', path: 'docs/research/DR-20261219-E82E_noetheron_autophysis_unified_physics_language.md' },
           { kind: 'DR', tag: 'DR-20261217-39F1', title: 'Beyond Lean 4: The Strata Architecture for Verified Micro-Kernels, Zero-Header Systems Code & Hermetic Wasm64 Tactics', repo: 'physproof', path: 'docs/research/DR-20261217-39F1_robust_lean_alternative_microkernel.md' },
           { kind: 'DR', tag: 'DR-20261217-28F2', title: 'Tri-Ultra (3× Ultra-20x + RTX 5090 + Apple Silicon) Surplus Compute, PT Protopia Coordination, PhysProof Stack & Verified Metal Synthesis', repo: 'forge', path: 'docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md' },
+          { kind: 'AUDIT', tag: 'SWARM · 3-POOL', title: 'Tri-Ultra 3-Pool Parallel GPU Swarm Receipt: 8D/12D Neural CLF–CBF + α,β-CROWN (0-Ax Lean v4.37.0 + mm0-c) & 18D Neural SBI + Strict-FP64 BOED', repo: 'forge', path: 'docs/research/tri_ultra_gpu_swarm_clfcbf_sbi18d_receipt.md' },
           { kind: 'AUDIT', tag: 'QEMU · FLIGHT+BBC', title: 'Bare-Metal 3-ISA QEMU Flight (4D CartPole & 6D Quadrotor V->0) & 5-Device Headless QEMU QTest BBC Receipt (1.31M Cmds, 7,389 DMA)', repo: 'system', path: 'docs/metal/BARE_METAL_FLIGHT_AND_QTEST_BBC_RECEIPT.md' },
           { kind: 'AUDIT', tag: 'CEGIS · LYAPUNOV', title: 'Overnight --execute Sidecar, 3-ISA CEGIS Crypto (ChaCha20/Poly1305/P61) & U2 Acrobot/3-Qubit Toffoli Lyapunov Receipt (84/84 Mutants)', repo: 'forge', path: 'docs/research/overnight_cegis_lyapunov_receipt.md' },
           { kind: 'AUDIT', tag: 'PHASE 2 · U2', title: 'Lane 1 Phase 2 Receipt: 6D Planar Quadrotor, 4D Symplectic Verlet & 2-Qubit Lindblad Q4.11 CROWN (19,159 AffN Leaves, 6 Dual-ISA .pcbm, 18/18 Lean 0-Ax)', repo: 'forge', path: 'docs/research/lane1_phase2_6d_symplectic_quantum_receipt.md' },
