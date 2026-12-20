@@ -1196,7 +1196,8 @@ export function createLeanViewer(ctx = {}) {
       return true;
     }
     const gh = parseGitHubSourceUrl(href);
-    if (gh && /\.(?:md|lean|v|sv|rs|py|toml|json|yaml|yml|bib|cff|txt|ts|mjs|js|css|wgsl)$/i.test(gh.relPath)) {
+    const isProxyDenied = gh && /(?:^|\/)\.[^/]+|(?:^|\/)(?:wrangler\.(?:toml|json|jsonc)|worker-configuration\.d\.ts|package(?:-lock)?\.json|tsconfig(?:\.[A-Za-z0-9_-]+)?\.json|credits\.json)$|(?:secret|token|credential|private[_-]?key|id_rsa|id_ed25519)|\.(?:pem|key|p12|pfx)$/i.test(gh.relPath);
+    if (gh && !isProxyDenied && /\.(?:md|lean|v|sv|rs|py|toml|json|yaml|yml|bib|cff|txt|ts|mjs|js|css|wgsl)$/i.test(gh.relPath)) {
       open(gh.relPath, {
         kind: /\.md$/i.test(gh.relPath) ? 'md' : 'lean',
         repo: gh.repo,
