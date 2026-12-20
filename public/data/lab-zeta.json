@@ -5,7 +5,7 @@
   "append_only": true,
   "charter_id": "CNL-20261214-1A9F",
   "research_id": "DR-20261214-6434",
-  "updated_at_utc": "2026-12-14T04:34:30Z",
+  "updated_at_utc": "2026-12-20T07:20:00Z",
   "title": "The Zeta, Quantum Chaos & Multipartite Entanglement Lab",
   "subtitle": "Bare-Metal Rust Wasm 1D Fermion Slater DPP · Procrustean 2-Qubit SLOCC Filter · Strogatz 7-Perspective Obstruction Atlas · Clean-Room CC0-1.0 Campaign",
   "epistemic_notice": "Strict epistemic boundary: interactive Rust Wasm curves illustrate finite-N free-fermion physics and quantum-information controls; riemann_hypothesis_axiom, MontgomeryPairCorrelationHolds.placeholder, and ConnesTraceFormulaHolds.placeholder remain QUARANTINED FRONTIER AXIOMS under Gate G6 HARD NO-GO. Zero new Lean 4 theorems are marked PROVED & KERNEL-VERIFIED until Colab -Dprofiler=true, standard-axiom checks ({propext, Classical.choice, Quot.sound}), and blind 3-mode /lean-audit (3/3 genuine) pass.",
@@ -534,6 +534,30 @@
         "kernel_status": "CAMPAIGN COMPLETE · ALL 4 STAGES PROVED & KERNEL-VERIFIED"
       },
       "next_attack": "Campaign closed with clean green gates! Revisit trigger armed for 2027-01-15 under CNL-20261214-1A9F to check Gate G2/G5 progress on upstream RH/ERH formalizations and evaluate hoisting Section 1 of MultipartiteGramEntropy.lean into PhysProof/QuantumInfo/ if a second non-physics consumer arises."
+    },
+    {
+      "seq": 12,
+      "id": "zeta-disp-012",
+      "timestamp_utc": "2026-12-20T07:20:00Z",
+      "wave": 4,
+      "stage": "Wave 1 · HasseWeilSpectralBridge.lean (CNL-20261220-BEA0)",
+      "author": "physproof-synthesis-wave",
+      "status": "PROVED & KERNEL-VERIFIED",
+      "tag": "4/4 PURE CIC_0 WASM CLOSURES · #LAB/ZETA 0/112 -> 4/116",
+      "title": "HasseWeilSpectralBridge.lean Lands 4 Pure-CIC_0 Browser Wasm Closures (PP-0234..PP-0237, 0 Axioms, 107-1169ms) & Blind 3-Mode Audit 3/3 PASS!",
+      "hypothesis": "Formalize the clean-room CC0-1.0 zero-Mathlib CIC_0 algebraic core of the local Hasse-Weil Euler factor functional equation, Frobenius Newton-trace Cassini positivity, conformal Gram unitarity iff a^2 < 4p, and finite-field F_p projective point-counting certificates for Cremona curves 11a1 (7 primes, 5 | #E(F_p)) and 37a1 (8 primes, 5 not-div #E(F_3)=7), and export 4 mobile_instant nanoda_lib Wasm closures strictly disjoint from RiemannHypothesis.lean.",
+      "why_cool": "For the first time, #lab/zeta carries 4 live browser-recheckable pure-CIC_0 (0 axioms, 0 Quot, 0 opaque) Wasm closures inside hardened nanoda_lib kernel.wasm (145-213 KiB gz, 354-404 decls, 107-1169ms) alongside the DR-20261220-6205 forensic WeakBSD dossier and CNL-20261220-BEA0 council record.",
+      "blocker": "Initial compilation of bsd_benchmark_curves_11a1_37a1_hasse_verified leaked [propext, Classical.choice] via nested wildcard pattern-matching in intLtBool and nomatch in five_mul_ne_seven.",
+      "aha_pivot": "Replaced nested pattern-matching with explicit structural recursion (isPosNat/isPosInt) and direct Nat.succ.inj + Nat.noConfusion in five_mul_ne_seven — achieving 6/6 assert_zero_axioms in 3.0s on Lean v4.37.0, passing blind 3-mode /lean-audit 3/3, and verifying all 4 lean4export 3.1.0 closures in both hardened kernel.wasm (canonical 3-axiom + structural Name defense) and ndjson_pin.py --tier zero_axiom.",
+      "evidence": {
+        "summary": "PhysProof.NumberTheory.Zeta.HasseWeilSpectralBridge (730 LOC, CC0-1.0, import ZeroAxiomKit only): 6/6 assert_zero_axioms PASS (3.0s Colab); blind 3-mode /lean-audit 3/3 PASS; 4/4 lean4export 3.1.0 closures (zeta_hasse_functional_eq 176 KiB / 324ms, zeta_frobenius_cassini_positivity 163 KiB / 117ms, zeta_frobenius_gram_unitarity 214 KiB / 107ms, zeta_bsd_benchmark_curves 145 KiB / 1169ms) verified ok=true zero_axioms=true in hardened kernel.wasm & ndjson_pin --tier zero_axiom; PP-0234..PP-0237 registered.",
+        "module": "PhysProof.NumberTheory.Zeta.HasseWeilSpectralBridge",
+        "decl": "frobenius_gram_conformal_unitarity_iff_hasse",
+        "axioms": [],
+        "colab_metrics": "730 LOC · 6/6 CIC_0 (0 axioms) · 4/4 mobile_instant Wasm closures (107-1169ms) · 3/3 blind audit PASS",
+        "kernel_status": "PROVED & KERNEL-VERIFIED (PURE CIC_0 · STATIC_AUDITED · WEAKBSD REPLAY PENDING)"
+      },
+      "next_attack": "Launch CNL-20261220-BEA0 Wave 2 detached 0-LLM-token TPU v5e-1 canary (Gate G2-1) and full overnight 14,694-module WeakBSD kernel replay via trusted host relay (room=engine) + single-object GCS V4 Signed URLs."
     }
   ]
 }

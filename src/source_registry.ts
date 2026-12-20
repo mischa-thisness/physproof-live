@@ -17,6 +17,8 @@ export interface SourceRepoSpec {
   license: string;
   aliases: readonly string[];
   defaultEntry: string;
+  strictPinnedRefsOnly?: boolean;
+  allowedPathRegex?: RegExp;
 }
 
 export const SOURCE_REPO_SPECS: readonly SourceRepoSpec[] = [
@@ -196,6 +198,19 @@ export const SOURCE_REPO_SPECS: readonly SourceRepoSpec[] = [
     aliases: ['nanoda', 'nanoda_lib', 'ammkrn/nanoda_lib'],
     defaultEntry: 'README.md',
   },
+  {
+    id: 'openai-math',
+    owner: 'openai',
+    repo: 'math',
+    fullName: 'openai/math',
+    pinnedRef: '25d68c071b4859f800ddbe07a3d51f37830104d2',
+    fallbackRefs: [],
+    strictPinnedRefsOnly: true,
+    allowedPathRegex: /^(?:lean-toolchain|LICENSE|[A-Za-z0-9_.'/-]{1,220}\.(?:lean|md|tex))$/,
+    license: 'Apache-2.0 (External Benchmark · Lean v4.34.1)',
+    aliases: ['openai-math', 'openai/math'],
+    defaultEntry: 'README.md',
+  },
 ] as const;
 
 export const ALLOWLISTED_REPO_IDS = SOURCE_REPO_SPECS.map((s) => s.id);
@@ -231,6 +246,9 @@ export function isValidSourcePath(rawPath: string, spec?: SourceRepoSpec | null)
     return false;
   }
   if (SENSITIVE_SRC_DENY_RE.test(rawPath)) return false;
+  if (spec?.allowedPathRegex) {
+    return spec.allowedPathRegex.test(rawPath);
+  }
   if (spec && spec.owner === 'mischa-thisness') {
     return SAFE_SRC_PATH_FIRST_PARTY_RE.test(rawPath);
   }
@@ -240,6 +258,9 @@ export function isValidSourcePath(rawPath: string, spec?: SourceRepoSpec | null)
 export function isAllowedSourceSha(spec: SourceRepoSpec, shaParam: string): boolean {
   const req = String(shaParam || '').trim();
   if (!req) return true;
+  if (spec.strictPinnedRefsOnly) {
+    return req === spec.pinnedRef || spec.fallbackRefs.includes(req);
+  }
   if (req === spec.pinnedRef || spec.fallbackRefs.includes(req)) return true;
   if (spec.owner === 'mischa-thisness' && (req === 'main' || req === 'master')) return true;
   if (spec.owner !== 'mischa-thisness' && (req === 'main' || req === 'master')) return true;
@@ -323,6 +344,9 @@ export function buildSourcePathCandidates(spec: SourceRepoSpec, rawPath: string)
 
 export function buildSourceRefCandidates(spec: SourceRepoSpec, shaParam: string): string[] {
   const req = String(shaParam || '').trim();
+  if (spec.strictPinnedRefsOnly) {
+    return [spec.pinnedRef];
+  }
   const out: string[] = [];
   const push = (r: string) => {
     if (r && SAFE_SHA_RE.test(r) && !out.includes(r)) out.push(r);

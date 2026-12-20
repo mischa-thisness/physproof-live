@@ -25,6 +25,158 @@
   },
   "milestones": [
     {
+      "id": "bsd-w01-soundness-zeta-cic0",
+      "short_label": "BSD W0-1 · #lab/zeta CIC_0",
+      "date_utc": "2026-12-20T07:35:00Z",
+      "title": "CNL-20261220-BEA0 Wave 0-1 (STATIC_AUDITED · REPLAY_PENDING): Tri-Repo nanoda_lib#94 Soundness, <45k-VMA Module Shards, 4 #lab/zeta CIC_0 Wasm Closures & Live WeakBSD Dossier",
+      "summary": "Executed Executive Council CNL-20261220-BEA0 (5/6 APPROVE_WITH_GATES, 91% conf) Waves 0-1 grounded in Deep Research DR-20261220-6205 (STATIC_AUDITED · REPLAY_PENDING; detached 0-LLM-token TPU v5e-1 WeakBSD kernel replay queued in Wave 2): hardened canonical 3-axiom AST + structural Name escaping across kernel.wasm, physproof-forge/ndjson_pin.py, and physproof-system/ndjson_signature_gate.py (Gate G0-1); fixed GridThreeBoxClusterGapObstruction sorryAx and converted 12 Wave2 OAI bridges + 5 sharded roots to Lean v4.37.0 module + import all (slashing 63.7k -> 24.9k-44.7k VMAs, 10-15x faster); hardened ProbePremises existential spec-bundle & project-scoped .{0} auditing after 3 pre-merge blind /lean-audit catches (Gate G0-3); landed clean-room CC0-1.0 pure-CIC_0 HasseWeilSpectralBridge (PP-0234..PP-0237, whole headline 102->103) with 4 mobile_instant #lab/zeta Wasm closures (112->116); added single-SHA proxy #17 openai-math; and published DR-20261220-6205 & CNL-20261220-BEA0 live.",
+      "commits": {
+        "physproof": "f86e6548f0ba0355a9fe3049830859f0f4655e38",
+        "physproof_system": "a594411e41ae2201987ae5aeb4b8ada48256938a",
+        "physproof_live": "31406b6"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.18.93",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "STATIC_AUDITED · REPLAY_PENDING (WeakBSD 14,694-module TPU v5e-1 replay queued in Wave 2). Blind 3-mode /lean-audit: 3/3 files (9/9 mode checks) PASS on HasseWeilSpectralBridge, GridThreeBoxClusterGapObstruction, and ProbePremises (after fixing 3 pre-merge defects); 16/16 Rust + 8/8 Wasm soundness tests PASS; 15/15 system mutants + 33/33 real closures PASS; 234/234 forge tests + 84/84 mutants killed; 4/4 new #lab/zeta CIC_0 Wasm closures PASS in hardened kernel.wasm & ndjson_pin --tier zero_axiom; 0/1,783 Lean hygiene violations.",
+        "escape_hatches": 0,
+        "print_axioms": "HasseWeilSpectralBridge: 6/6 theorems pure CIC_0 (0 axioms, 0 Quot, 0 opaque); GridThreeBoxClusterGapObstruction: 6/6 pure standard Lean CIC ([propext, Classical.choice, Quot.sound], 0 sorryAx); Wave2 module shards: 100% pure standard Lean CIC."
+      },
+      "metrics": {
+        "dual_b3_e3": 5,
+        "b3_edges": 18,
+        "e3_modules": 92,
+        "e3_witnesses": 2691,
+        "whole_headlines": 59,
+        "deep_dossiers": 1819,
+        "live_axioms": 72,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 7,
+        "val_404_dois": 0,
+        "wasm_proofs": 116
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 1,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 4
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.NumberTheory.Zeta.HasseWeilSpectralBridge",
+          "PhysProof.Validation.Shards.Wave2A2Gates",
+          "PhysProof.Validation.Shards.Wave2B2Gates",
+          "PhysProof.Validation.Shards.Wave2EmpiricalGates",
+          "PhysProof.Validation.Shards.DeepMindCoreGates"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Targets.Grid.GridThreeBoxClusterGapObstruction",
+          "PhysProof.Util.ProbePremises",
+          "PhysProof.Validation.Shards.Wave2AGates",
+          "PhysProof.Validation.Shards.Wave2BGates",
+          "PhysProof.Validation.Shards.Wave2CGates"
+        ],
+        "root_gates": [
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0234",
+        "PP-0235",
+        "PP-0236",
+        "PP-0237"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "BEA0-AUDIT-01",
+          "title": "Closed Conjunction-Inside-Exists & Non-Reducible Wrapper Holes in ProbePremises",
+          "module": "PhysProof.Util.ProbePremises",
+          "severity": "critical",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Initial mkExistentialSpecRefutationTypes only descended into forallPremiseTelescope directly inside Exists (silently missing Exists Spec, P Spec /\\ (forall n, False-premises -> Spec n)) and used withReducible (whnf e) which missed non-reducible def wrappers and eta-contracted Exists predicates.",
+          "kernel_fix": "Caught by blind 3-mode /lean-audit pre-merge; rewrote collectExistentialSpecRefutationTypesAux with underExists flag across And splits, isStopRelationHead guard before full whnf, withLocalDeclD eta-expansion, and #guard_msgs self-tests (_pp_existential_conj_vacuous, _pp_wrapped_exists_vacuous)."
+        },
+        {
+          "id": "BEA0-AUDIT-02",
+          "title": "Eliminated Exponential DAG Traversal & Core/Mathlib Flood in collectZeroPinnedPolyConsts",
+          "module": "PhysProof.Util.ProbePremises",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Initial collectZeroPinnedPolyConsts walked info.type with an unmemoized List stack and no project-scope filter, flooding reports with OfNat/HAdd/LT .{0} instances and risking exponential DAG blowup during RootGates.",
+          "kernel_fix": "Caught by blind 3-mode /lean-audit pre-merge; switched to Std.HashSet Expr memoized O(V) traversal filtered by PhysProof.ProjectScope.isProjectDecl + u.normalize.isZero with #guard_msgs test asserting genuine=0, positive=1."
+        },
+        {
+          "id": "BEA0-AUDIT-03",
+          "title": "Closed Tri-Repo nanoda_lib#94 Single-Component Dotted-Name & Forged Standard Axiom Spoofing",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "critical",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Flat string comparison of dotted Names allowed single-component «Classical.choice» or forged axiom propext : Prop to impersonate Lean standard axioms across kernel.wasm, ndjson_pin.py, and ndjson_signature_gate.py.",
+          "kernel_fix": "Implemented structural Name segment escaping and exact kernel AST checks for propext, Classical.choice, Quot.sound, and prelude inductives (Eq, Iff, Nonempty, Quot, Quot.mk) plus format.version == 3.1.0 & Lean <= v4.37.x guard across all 3 repos."
+        },
+        {
+          "id": "BEA0-AUDIT-04",
+          "title": "Eliminated Silent maxSynthPendingDepth=3 sorryAx Recovery in GridThreeBoxClusterGapObstruction",
+          "module": "PhysProof.Targets.Grid.GridThreeBoxClusterGapObstruction",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "basis_inner passed under standalone lake env lean but failed typeclass synthesis under lake build maxSynthPendingDepth=3, silently injecting sorryAx during error recovery.",
+          "kernel_fix": "Rewrote basis_inner using EuclideanSpace.inner_single_left + configuration_injective.eq_iff; verified lake build rc=0 in 4.1s with 0 sorryAx and 6/6 assert_pure_kernel PASS."
+        }
+      ],
+      "links": [
+        {
+          "kind": "article",
+          "label": "Read DR-20261220-6205 Forensic OpenAI WeakBSD Audit & Synthesis Dossier",
+          "repo": "physproof",
+          "target": "docs/research/DR-20261220-6205_openai_bsd_family386_audit_synthesis.md"
+        },
+        {
+          "kind": "article",
+          "label": "Read CNL-20261220-BEA0 Executive Council Decision Record (5/6 APPROVE_WITH_GATES)",
+          "repo": "physproof",
+          "target": "docs/council/CNL-20261220-BEA0_bsd_family386_synthesis.md"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Pure-CIC_0 #lab/zeta Hasse-Weil Local Functional Eq (#113, PP-0234)",
+          "target": "zeta_hasse_functional_eq"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Pure-CIC_0 #lab/zeta Frobenius Cassini Positivity (#114, PP-0235)",
+          "target": "zeta_frobenius_cassini_positivity"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Pure-CIC_0 #lab/zeta Frobenius Gram Conformal Unitarity (#115, PP-0236)",
+          "target": "zeta_frobenius_gram_unitarity"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Pure-CIC_0 #lab/zeta Cremona 11a1 & 37a1 F_p Certificates (#116, PP-0237)",
+          "target": "zeta_bsd_benchmark_curves"
+        }
+      ]
+    },
+    {
       "id": "gut-pci-w6-tauceti-upstream",
       "short_label": "W6 · 4 TauCeti PRs Staged",
       "date_utc": "2026-12-18T18:25:00Z",

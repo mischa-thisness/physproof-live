@@ -1245,6 +1245,54 @@
       "raw_bytes": 872470,
       "zero_axioms": true,
       "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "zeta_hasse_functional_eq",
+      "tier": "PhysProof · Tier-0 CIC₀ #lab/zeta",
+      "module": "PhysProof.NumberTheory.Zeta.HasseWeilSpectralBridge",
+      "decl": "PhysProof.NumberTheory.Zeta.HasseWeilSpectralBridge.hasse_weil_local_functional_and_positivity",
+      "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) local Hasse-Weil Euler form functional equation Q_p(v, p*u) = p * Q_p(u, v) and exact positivity equivalence a^2 <= 4p <-> forall u v, 0 <= Q_p(u, v) (PP-0234; 358 decls, 171.9 KiB gz, 324.0 ms Wasm).",
+      "url": "/proof-zeta_hasse_functional_eq.ndjson.gz",
+      "gz_bytes": 176011,
+      "raw_bytes": 1097367,
+      "zero_axioms": true,
+      "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "zeta_frobenius_cassini_positivity",
+      "tier": "PhysProof · Tier-0 CIC₀ #lab/zeta",
+      "module": "PhysProof.NumberTheory.Zeta.HasseWeilSpectralBridge",
+      "decl": "PhysProof.NumberTheory.Zeta.HasseWeilSpectralBridge.frobenius_newton_trace_cassini_positivity",
+      "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) Frobenius Newton-trace recurrence Cassini identity t_{k+1}^2 - t_k t_{k+2} = (4p - a^2) p^k with strict Hasse positivity and super-Hasse sign-flip negative control (PP-0235; 354 decls, 159.4 KiB gz, 117.1 ms Wasm).",
+      "url": "/proof-zeta_frobenius_cassini_positivity.ndjson.gz",
+      "gz_bytes": 163247,
+      "raw_bytes": 1017959,
+      "zero_axioms": true,
+      "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "zeta_frobenius_gram_unitarity",
+      "tier": "PhysProof · Tier-0 CIC₀ #lab/zeta",
+      "module": "PhysProof.NumberTheory.Zeta.HasseWeilSpectralBridge",
+      "decl": "PhysProof.NumberTheory.Zeta.HasseWeilSpectralBridge.frobenius_gram_conformal_unitarity_iff_hasse",
+      "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) Frobenius companion conformal Gram unitarity F^T G F = p G, det(F^k) = p^k, and exact positive-definiteness iff a^2 < 4p with negative control at (-a, 2) (PP-0236; 404 decls, 208.6 KiB gz, 107.1 ms Wasm).",
+      "url": "/proof-zeta_frobenius_gram_unitarity.ndjson.gz",
+      "gz_bytes": 213609,
+      "raw_bytes": 1333675,
+      "zero_axioms": true,
+      "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "zeta_bsd_benchmark_curves",
+      "tier": "PhysProof · Tier-0 CIC₀ #lab/zeta",
+      "module": "PhysProof.NumberTheory.Zeta.HasseWeilSpectralBridge",
+      "decl": "PhysProof.NumberTheory.Zeta.HasseWeilSpectralBridge.bsd_benchmark_curves_11a1_37a1_hasse_verified",
+      "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) finite-field projective point-counting over F_p for Cremona 11a1 (7 primes, 5 | #E(F_p), a_p^2 < 4p) and 37a1 (8 primes, a_p^2 < 4p, 5 not-div #E(F_3)=7) (PP-0237; 387 decls, 142.1 KiB gz, 1168.9 ms Wasm).",
+      "url": "/proof-zeta_bsd_benchmark_curves.ndjson.gz",
+      "gz_bytes": 145476,
+      "raw_bytes": 917538,
+      "zero_axioms": true,
+      "wasm_profile": "mobile_instant"
     }
   ]
 }

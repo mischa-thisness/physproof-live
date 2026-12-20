@@ -1358,7 +1358,7 @@ export const MCP_TOOLS = [
     name: 'physproof_read_source',
     title: 'Read Lean 4 Proofs, Upstream Mathlib/Lean Ecosystem, Verilog RTL, Rust OS & Research Monographs',
     description:
-      'Fetch read-only raw source code or documentation directly from the 16 allowlisted public repositories (PhysProof, physproof-system, physproof-live, physproof-forge, leanprover-community/{mathlib4,batteries,aesop,quote4,ProofWidgets4,import-graph,LeanSearchClient,plausible}, leanprover/{lean4,lean4-cli}, TauCetiProject/TauCeti, and ammkrn/nanoda_lib).',
+      'Fetch read-only raw source code or documentation directly from the 17 allowlisted public repositories (PhysProof, physproof-system, physproof-live, physproof-forge, leanprover-community/{mathlib4,batteries,aesop,quote4,ProofWidgets4,import-graph,LeanSearchClient,plausible}, leanprover/{lean4,lean4-cli}, TauCetiProject/TauCeti, ammkrn/nanoda_lib, and openai/math @ 25d68c07).',
     inputSchema: {
       type: 'object',
       properties: {
@@ -1372,7 +1372,7 @@ export const MCP_TOOLS = [
           enum: [...ALLOWLISTED_REPO_IDS],
           default: 'physproof',
           description:
-            'Target repository ID: physproof, system, live, forge, mathlib4, batteries, aesop, quote4, proofwidgets4, import-graph, leansearchclient, plausible, lean4-cli, lean4, tauceti, or nanoda.',
+            'Target repository ID: physproof, system, live, forge, mathlib4, batteries, aesop, quote4, proofwidgets4, import-graph, leansearchclient, plausible, lean4-cli, lean4, tauceti, nanoda, or openai-math.',
         },
         ref: {
           type: 'string',
@@ -1637,7 +1637,7 @@ export const MCP_RESOURCE_TEMPLATES = [
     uriTemplate: 'physproof://source/{repo}/{path}',
     name: 'Raw Repository Source File',
     mimeType: 'text/plain',
-    description: 'Direct raw Lean 4 (.lean), Verilog (.v), Rust (.rs), Markdown (.md), YAML, BibTeX, or text source from all 16 allowlisted repos (incl. physproof, system, live, forge).',
+    description: 'Direct raw Lean 4 (.lean), Verilog (.v), Rust (.rs), Markdown (.md), YAML, BibTeX, or text source from all 17 allowlisted repos (incl. physproof, system, live, forge).',
   },
 ] as const;
 
@@ -1951,7 +1951,7 @@ async function readSourceFromRepo(
     rawPath,
     repoParam: repoArg,
     shaParam: refArg,
-    userAgent: 'physproof-live/0.18.92 (+https://physproof.thisness.us)',
+    userAgent: 'physproof-live/0.18.93 (+https://physproof.thisness.us)',
   });
   if (!out.ok) {
     throw new Error(out.error.startsWith('upstream_') ? `source_${out.error}` : out.error);
@@ -2947,7 +2947,7 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
     return agentJsonResponse(
       {
         name: 'physproof-live-readonly-mcp',
-        version: '0.18.92',
+        version: '0.18.93',
         transport: 'streamable-http',
         stateless: true,
         read_only: true,
@@ -3060,7 +3060,7 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
           serverInfo: {
             name: 'physproof-live',
             title: 'PhysProof Live Observatory (Read-Only MCP)',
-            version: '0.18.92',
+            version: '0.18.93',
             websiteUrl: 'https://physproof.thisness.us/',
           },
           instructions:
@@ -3311,7 +3311,7 @@ export async function handleDiscoveryRoute(
           url: 'https://github.com/mischa-thisness/physproof-live',
           source: 'github',
         },
-        version: '0.18.92',
+        version: '0.18.93',
         remotes: [
           { type: 'streamable-http', url: 'https://mcp.physproof.thisness.us/' },
           { type: 'streamable-http', url: 'https://physproof.thisness.us/mcp' },
@@ -3331,7 +3331,7 @@ export async function handleDiscoveryRoute(
         serverInfo: {
           name: 'physproof-live',
           title: 'PhysProof Live Observatory (Read-Only MCP)',
-          version: '0.18.92',
+          version: '0.18.93',
           description:
             'Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, verified Silicon RTL (PhysProofSoC), verified RISC-V OS (PhysProofOS), 96 nanoda_lib proofs, Track 3/5/Pi/Zeta labs, Epistemic Chronicle, forever Live Feeds, and Cloudflare edge/agent telemetry.',
           websiteUrl: `${origin}/`,
@@ -3454,7 +3454,7 @@ export async function handleDiscoveryRoute(
         description:
           'Read-only live formal verification observatory exposing Lean 4 mathematical physics, verified Silicon RTL (PhysProofSoC), verified RISC-V OS (PhysProofOS), 96 nanoda_lib proofs, Track 3 E4 raw-data Bell lab, Track 5A/5B control certificates, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.',
         url: `${origin}/`,
-        version: '0.18.92',
+        version: '0.18.93',
         documentationUrl: `${origin}/llms-full.txt`,
         capabilities: {
           streaming: true,
@@ -3528,7 +3528,7 @@ export async function handleDiscoveryRoute(
         openapi: '3.1.0',
         info: {
           title: 'PhysProof Live Read-Only Observatory API',
-          version: '0.18.92',
+          version: '0.18.93',
           description:
             'Open, AI-welcoming read-only live data, Lean 4 source proxy, telemetry, forever append-only feeds (JSON/NDJSON/SSE), verified Silicon RTL, verified RISC-V OS, Track 3/5/Pi/Zeta labs, and Lean 4 mathematical physics corpus APIs for PhysProof Live (CC0-1.0 / MIT · ai-train=yes · TDM-Reservation: 0).',
           license: { name: 'MIT / CC0-1.0' },

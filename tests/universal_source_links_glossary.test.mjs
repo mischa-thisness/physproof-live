@@ -14,7 +14,7 @@ test('Universal 16-repo Lean/Mathlib/leanprover-community/system module, facet &
     normalizeLeanModuleName,
   } = await import('../public/lean_viewer.js');
 
-  assert.equal(Object.keys(REPO_META).length, 16, 'REPO_META must include all 16 allowlisted repos');
+  assert.equal(Object.keys(REPO_META).length, 17, 'REPO_META must include all 17 allowlisted repos');
 
   // Lake build facets stripped cleanly
   assert.deepEqual(stripLakeFacet('Cache.Main:c.o'), { base: 'Cache.Main', facet: 'c.o' });

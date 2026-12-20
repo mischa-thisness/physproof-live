@@ -29,7 +29,7 @@ const ALLOWLISTED_REPOS = [
   'physproof', 'system', 'live', 'forge',
   'mathlib4', 'batteries', 'aesop', 'quote4', 'proofwidgets4',
   'import-graph', 'leansearchclient', 'plausible', 'lean4-cli',
-  'lean4', 'tauceti', 'nanoda',
+  'lean4', 'tauceti', 'nanoda', 'openai-math',
 ];
 const LAB_ENDPOINTS = {
   bell: '/lab.json',

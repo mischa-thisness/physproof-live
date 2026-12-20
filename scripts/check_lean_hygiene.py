@@ -1051,7 +1051,7 @@ def check_all_lean_barrel(repo: Path, violations: dict[str, list[str]]) -> None:
                 )
         s_imps = [
             m.group(1).replace("«", "").replace("»", "")
-            for m in re.finditer(r"^[ \t]*(?:public\s+)?import\s+(PhysProof\.[^\s]+)", scode, re.MULTILINE)
+            for m in re.finditer(r"^[ \t]*(?:(?:public|meta)\s+)*import\s+(?:all\s+)?(PhysProof\.[^\s]+)", scode, re.MULTILINE)
         ]
         if len(s_imps) != len(set(s_imps)):
             violations["barrel_completeness"].append(f"{srel}: duplicate PhysProof imports detected")
@@ -1072,6 +1072,34 @@ def check_all_lean_barrel(repo: Path, violations: dict[str, list[str]]) -> None:
         violations["barrel_completeness"].append(
             f"PhysProof/All.lean: imported module `{mod}` does not exist on disk"
         )
+
+
+MAX_NANODA_COMPAT_LEAN_MINOR = (4, 37)
+TOOLCHAIN_VERSION_RE = re.compile(r"leanprover/lean4:v(\d+)\.(\d+)\.(\d+)(?:-[A-Za-z0-9_.-]+)?")
+
+
+def check_lean_toolchain_compat_text(text: str) -> str | None:
+    """Block Lean >= v4.38.0 bumps until nanoda_lib implements NDJSON format 3.2.0."""
+    m = TOOLCHAIN_VERSION_RE.search(text.strip())
+    if not m:
+        return f"lean-toolchain: unrecognized Lean toolchain format ({text.strip()!r})"
+    major, minor, patch = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    if (major, minor) > MAX_NANODA_COMPAT_LEAN_MINOR:
+        return (
+            f"lean-toolchain: v{major}.{minor}.{patch} emits lean4export format 3.2.0 "
+            f"(byteArrayVal + 5 inductive flags), unsupported by pinned nanoda_lib 0.4.33 "
+            f"(max supported <= v{MAX_NANODA_COMPAT_LEAN_MINOR[0]}.{MAX_NANODA_COMPAT_LEAN_MINOR[1]}.x)"
+        )
+    return None
+
+
+def check_lean_toolchain_compat(repo: Path, violations: dict[str, list[str]]) -> None:
+    tc = repo / "lean-toolchain"
+    if not tc.is_file():
+        return
+    err = check_lean_toolchain_compat_text(tc.read_text(encoding="utf-8", errors="replace"))
+    if err:
+        violations["toolchain_nanoda_compat"].append(err)
 
 
 def run_self_test() -> None:
@@ -1130,6 +1158,12 @@ def run_self_test() -> None:
         v_hdr: dict[str, list[str]] = defaultdict(list)
         check_file("PhysProof/BadHeader.lean", bad_hdr, set(), v_hdr)
         assert v_hdr.get("module_docstring"), f"Gate 12b missed `{hdr_case}`: {dict(v_hdr)}"
+
+    # Gate G0-1: Lean >= v4.38.0 toolchain compatibility ratchet for nanoda_lib 0.4.33 (format 3.1.0)
+    assert check_lean_toolchain_compat_text("leanprover/lean4:v4.37.0\n") is None
+    assert check_lean_toolchain_compat_text("leanprover/lean4:v4.37.2-rc1\n") is None
+    assert check_lean_toolchain_compat_text("leanprover/lean4:v4.38.0\n") is not None
+    assert check_lean_toolchain_compat_text("leanprover/lean4:v4.38.0-rc1\n") is not None
 
 
 def resolve_physproof_dir(cli_dir: str | None) -> Path:
@@ -1207,6 +1241,7 @@ def main() -> int:
 
     check_all_lean_barrel(repo, violations)
     check_lakefiles(repo, violations)
+    check_lean_toolchain_compat(repo, violations)
     check_trust_md_parity(repo, violations)
     vendored_trees = check_third_party_manifest(repo, violations)
     vendor_files_scanned = 0

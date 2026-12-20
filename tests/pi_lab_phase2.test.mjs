@@ -115,7 +115,9 @@ test('Phase 2 #lab/pi: Counter-Barrier CSP, +0 B cold boot, tips.wasm parity & 1
   assert.equal(shard.area, 'NumberTheory');
   assert.equal(shard.area_slug, 'numbertheory');
   const mods = Object.keys(shard.modules);
-  assert.equal(mods.length, 8, `Expected 8 NumberTheory.Pi modules, got ${mods.length}`);
+  const piMods = mods.filter((m) => m.startsWith('PhysProof.NumberTheory.Pi.'));
+  assert.equal(piMods.length, 8, `Expected 8 NumberTheory.Pi modules, got ${piMods.length}`);
+  assert.ok(mods.includes('PhysProof.NumberTheory.Zeta.HasseWeilSpectralBridge'), 'Expected HasseWeilSpectralBridge in dossier-numbertheory.json');
   for (const m of [
     'PhysProof.NumberTheory.Pi.BorelNormality',
     'PhysProof.NumberTheory.Pi.BaileyCrandall',

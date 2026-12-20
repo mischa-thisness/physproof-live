@@ -105,7 +105,7 @@ AXIOM_RE = re.compile(
     r"^\s*(?:(?:private|protected|local|scoped)\s+)*axiom\s+([A-Za-z_][A-Za-z0-9_']*)",
     re.MULTILINE,
 )
-IMPORT_RE = re.compile(r"^\s*import\s+([A-Za-z0-9_.]+)", re.MULTILINE)
+IMPORT_RE = re.compile(r"^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([A-Za-z0-9_.]+)", re.MULTILINE)
 SORRY_WORD_RE = re.compile(r"\bsorry\b")
 NATIVE_DECIDE_RE = re.compile(r"\bnative_decide\b")
 UNSAFE_WORD_RE = re.compile(r"\bunsafe\b")
@@ -1591,7 +1591,7 @@ def extract_vendor_bin(
     lake_pkgs = repo / ".lake" / "packages"
     pp_src_dir = repo / "PhysProof"
     if lake_pkgs.is_dir() and pp_src_dir.is_dir():
-        direct_imp_re = re.compile(r"^\s*(?:public\s+)?import\s+([A-Za-z0-9_.]+)", re.M)
+        direct_imp_re = re.compile(r"^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([A-Za-z0-9_.]+)", re.M)
         direct_tc: set[str] = set()
         direct_ml: set[str] = set()
         for pf in pp_src_dir.rglob("*.lean"):
@@ -1849,7 +1849,7 @@ def extract_grad_frontier(repo: Path, out_dir: Path, head_sha: str) -> dict[str,
     Writes compact integer-pooled lazy JSON (`grad-frontier.json`, +0 B cold boot).
     """
     pp_dir = repo / "PhysProof"
-    imp_re = re.compile(r"^\s*(?:public\s+)?import\s+([A-Za-z0-9_.]+)", re.M)
+    imp_re = re.compile(r"^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([A-Za-z0-9_.]+)", re.M)
     files: list[tuple[Path, str]] = []
     if (repo / "PhysProof.lean").is_file():
         files.append((repo / "PhysProof.lean", "PhysProof"))

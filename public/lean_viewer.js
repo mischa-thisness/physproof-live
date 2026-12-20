@@ -533,6 +533,7 @@ export const REPO_META = {
   lean4: { owner: 'leanprover', slug: 'lean4', pinnedRef: 'v4.37.0', defaultEntry: 'src/Init/Prelude.lean', license: 'Apache-2.0' },
   tauceti: { owner: 'TauCetiProject', slug: 'TauCeti', pinnedRef: '5eceea9073037a033fd61c84f586d182422eb7f2', defaultEntry: 'TauCeti.lean', license: 'Apache-2.0' },
   nanoda: { owner: 'ammkrn', slug: 'nanoda_lib', pinnedRef: 'master', defaultEntry: 'README.md', license: 'Apache-2.0' },
+  'openai-math': { owner: 'openai', slug: 'math', pinnedRef: '25d68c071b4859f800ddbe07a3d51f37830104d2', defaultEntry: 'README.md', license: 'Apache-2.0 (External Benchmark · Lean v4.34.1)' },
 };
 
 const REPO_BY_OWNER_SLUG = new Map();

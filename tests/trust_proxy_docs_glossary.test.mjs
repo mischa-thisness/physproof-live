@@ -157,6 +157,8 @@ test('Wave 2: Unified 4-repo docs_data.js covers 100% docs/**/*.md, all 4 TRUST.
   assert.equal(lookupDocByToken('CNL-20261215-64E6')?.repo, 'live');
   assert.equal(lookupDocByToken('DR-20261213-D264')?.repo, 'system');
   assert.equal(lookupDocByToken('DR-20261220-4B50')?.repo, 'physproof');
+  assert.equal(lookupDocByToken('DR-20261220-6205')?.repo, 'physproof');
+  assert.equal(lookupDocByToken('CNL-20261220-BEA0')?.repo, 'physproof');
   assert.equal(lookupDocByToken('CNL-20261208-2E61')?.repo, 'forge');
 
   // Verify 100% of on-disk docs/**/*.md across sibling repos (when checked out locally) are indexed
@@ -188,7 +190,7 @@ test('Wave 2: Unified 4-repo docs_data.js covers 100% docs/**/*.md, all 4 TRUST.
 
   assert.ok(searchDocsCatalog({ repo: 'forge' }).length >= 12, 'Expected >=12 forge docs (11 docs/ + TRUST.md)');
   assert.ok(searchDocsCatalog({ q: 'CNL-20261215-64E6' }).length >= 1);
-  assert.equal(ALLOWLISTED_REPO_IDS.length, 16);
+  assert.equal(ALLOWLISTED_REPO_IDS.length, 17);
 });
 
 test('Wave 3A: Single-source glossary_data.js, <=4KB Br-11 glossary_match.js, acyclic DAG, 3 trails & <0.15ms p95 search', async () => {
@@ -346,7 +348,7 @@ test('Wave 3C: Sanctuary md_viewer.js backtick IDs, TRUST.md HUD provenance stat
   const realProofsDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'proofs.json'), 'utf8'));
   const modProofMap = new Map(realProofsDoc.proofs.map((p) => [p.module, p]));
   modProofMap.all = realProofsDoc.proofs;
-  assert.ok(modProofMap.size < 112 && modProofMap.all.length === 112, 'Module-keyed proofMap has fewer unique modules than 112 closures');
+  assert.ok(modProofMap.size < 116 && modProofMap.all.length === 116, 'Module-keyed proofMap has fewer unique modules than 116 closures');
   const realLiveTrust = fs.readFileSync(path.join(ROOT, 'TRUST.md'), 'utf8');
   const hRealLive = evaluateTrustContractHud(realLiveTrust, realMeta, modProofMap, { repo: 'live' });
   assert.equal(hRealLive.isTrustContract, true);
@@ -578,7 +580,7 @@ test('Wave 4: 16/16 Remote MCP == WebMCP tool-name & 16-repo enum parity + physp
     [...remoteReadSrc.inputSchema.properties.repo.enum].sort(),
     'WebMCP physproof_read_source repo enum must match all 16 allowlisted repos'
   );
-  assert.equal(webmcpReadSrc.inputSchema.properties.repo.enum.length, 16);
+  assert.equal(webmcpReadSrc.inputSchema.properties.repo.enum.length, 17);
 
   // Execute physproof_glossary & physproof_docs_catalog + physproof://glossary & physproof://trust via Remote MCP JSON-RPC
   const mockEnv = {
@@ -633,7 +635,7 @@ test('Wave 4: 16/16 Remote MCP == WebMCP tool-name & 16-repo enum parity + physp
   const rTrust = await callRpc('resources/read', { uri: 'physproof://trust' });
   const rTrustJson = JSON.parse(rTrust.result.contents[0].text);
   assert.equal(rTrustJson.schema, 'TRUST-SCHEMA-v1');
-  assert.equal(rTrustJson.exported_closures, 112);
+  assert.equal(rTrustJson.exported_closures, 116);
   assert.equal(rTrustJson.contracts.length, 4);
 
   // Execute WebMCP local tools directly
