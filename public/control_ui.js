@@ -446,6 +446,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       badge.textContent = `${item.tag} · ${item.kind}`;
       const title = document.createElement('span');
       title.className = 'ctrl-proof-title';
+      title.dataset.leanDecl = item.decl;
       title.textContent = item.title;
       top.append(badge, title);
 
@@ -458,9 +459,9 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       const meta = document.createElement('button');
       meta.type = 'button';
       meta.className = 'ctrl-proof-meta ctrl-proof-src-btn';
+      meta.dataset.leanDecl = item.decl;
       meta.textContent = item.fullDecl.replace(/^PhysProof\./, '');
       const modPath = item.decl.split('.').slice(0, -1).join('.');
-      meta.title = `Open ${modPath} in beautified Lean 4 viewer`;
       meta.addEventListener('click', () => {
         if (onOpenSource) onOpenSource(modPath);
         else onOpenInIndex?.(modPath);
@@ -472,7 +473,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       btn.type = 'button';
       btn.className = 'btn btn-xs btn-verify';
       btn.textContent = item.fast ? 'VERIFY' : 'VERIFY ALL 592';
-      btn.title = `Verify ${item.decl} in browser nanoda_lib kernel.wasm`;
+      btn.dataset.tipLive = item.decl;
       btn.addEventListener('click', () => runSingleProof(item, btn, meta));
       actions.append(btn);
 
@@ -535,18 +536,19 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     }
     const grid = document.createElement('div');
     grid.className = 'ctrl-mlp-grid';
-    for (const [k, v, cls] of [
-      ['ARCHITECTURE', '2 → 8 (ReLU) → 1', 'c-live'],
-      ['QUANTIZATION', 'Q4.11 fixed-point (1/2048 LSB)', 'c-pure'],
-      ['CROWN BaB CELLS', `${cells.length || 592} (${cCert} verified · ${cTrap} trap · ${cExcl} outside)`, 'c-pure'],
-      ['ZOH STEP / DAMPING', 'h = 1/16 · γ = 127/128', ''],
-      ['BASIN / TRAP', 'Ω₀.₅ (V ≤ 0.5) → B₀.₀₆₂₅ (V ≤ 1/64)', 'c-live'],
-      ['CERT SHA-256', certBundle?.sha256 ? `${certBundle.sha256.slice(0, 16)}…` : '3cebea99286e…', ''],
-      ['BARE-METAL 4D .PCBM', 'Proof #104 (0 ax, 479.7 ms) · 2,199 Aff4 · 1,106 B', 'c-pure'],
-      ['PHASE 2 6D/QUANTUM', '19,159 AffN leaves · 6D Quad · Symplectic · 2-Qubit (1.13 CU)', 'c-live'],
+    for (const [k, v, cls, tipK] of [
+      ['ARCHITECTURE', '2 → 8 (ReLU) → 1', 'c-live', 'ctrl.mlp.arch'],
+      ['QUANTIZATION', 'Q4.11 fixed-point (1/2048 LSB)', 'c-pure', 'ctrl.mlp.quant'],
+      ['CROWN BaB CELLS', `${cells.length || 592} (${cCert} verified · ${cTrap} trap · ${cExcl} outside)`, 'c-pure', 'ctrl.mlp.cells'],
+      ['ZOH STEP / DAMPING', 'h = 1/16 · γ = 127/128', '', 'ctrl.mlp.zoh'],
+      ['BASIN / TRAP', 'Ω₀.₅ (V ≤ 0.5) → B₀.₀₆₂₅ (V ≤ 1/64)', 'c-live', 'ctrl.mlp.basin'],
+      ['CERT SHA-256', certBundle?.sha256 ? `${certBundle.sha256.slice(0, 16)}…` : '3cebea99286e…', '', 'ctrl.mlp.sha'],
+      ['BARE-METAL 4D .PCBM', 'Proof #104 (0 ax, 479.7 ms) · 2,199 Aff4 · 1,106 B', 'c-pure', 'ctrl.mlp.pcbm4d'],
+      ['PHASE 2 6D/QUANTUM', '19,159 AffN leaves · 6D Quad · Symplectic · 2-Qubit (1.13 CU)', 'c-live', 'ctrl.mlp.phase2'],
     ]) {
       const box = document.createElement('div');
       box.className = 'ctrl-mlp-kv';
+      box.dataset.tipKey = tipK;
       const ek = document.createElement('span'); ek.className = 'k'; ek.textContent = k;
       const ev = document.createElement('span'); ev.className = `v ${cls}`.trim(); ev.textContent = v;
       box.append(ek, ev);
@@ -570,6 +572,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       const bLane1P2 = document.createElement('button');
       bLane1P2.type = 'button';
       bLane1P2.className = 'btn btn-xs btn-verify';
+      bLane1P2.dataset.tipKey = 'p2sim.doc';
       bLane1P2.textContent = '6D / SYMPLECTIC / 2-QUBIT RECEIPT';
       bLane1P2.addEventListener('click', () =>
         onOpenSource('docs/research/lane1_phase2_6d_symplectic_quantum_receipt.md', {
@@ -580,6 +583,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       const bLane1 = document.createElement('button');
       bLane1.type = 'button';
       bLane1.className = 'btn btn-xs';
+      bLane1.dataset.tipKey = 'ctrl.btn.cartpole_doc';
       bLane1.textContent = '4D CARTPOLE RECEIPT';
       bLane1.addEventListener('click', () =>
         onOpenSource('docs/research/lane1_cartpole4d_receipt.md', {
@@ -590,6 +594,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       const bDr = document.createElement('button');
       bDr.type = 'button';
       bDr.className = 'btn btn-xs';
+      bDr.dataset.tipKey = 'soc.btn.dr28f2';
       bDr.textContent = 'DR-20261217-28F2';
       bDr.addEventListener('click', () =>
         onOpenSource('docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md', {
@@ -604,6 +609,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     aMetal.href = 'https://metal.thisness.us/';
     aMetal.target = '_blank';
     aMetal.rel = 'noopener';
+    aMetal.dataset.tipKey = 'eng.link.metal';
     aMetal.textContent = 'VERIFIED METAL ↗';
     actRow.appendChild(aMetal);
     frag.append(grid, note, actRow);

@@ -319,6 +319,7 @@ export function createTelemetryUi(ctx) {
       if (!cFrag.childNodes.length) {
         const empty = document.createElement('span');
         empty.className = 'pill pill-muted';
+        empty.dataset.tipKey = 'pill.radar_empty';
         empty.textContent = 'Listening for AI agents & bots (try curl -H "Accept: text/markdown" https://physproof.thisness.us/ or /mcp)';
         cFrag.appendChild(empty);
       }
@@ -373,9 +374,11 @@ export function createTelemetryUi(ctx) {
           tdCls.appendChild(pill);
 
           const tdId = document.createElement('td');
+          tdId.dataset.tipKey = 'tel.radar.id';
           tdId.textContent = isAg ? s.agent_name || s.browser || 'AI Agent' : s.browser || 'Automated Bot';
 
           const tdKind = document.createElement('td');
+          tdKind.dataset.tipKey = 'tel.radar.kind';
           tdKind.textContent = isAg
             ? [s.agent_kind || 'ai-agent', s.agent_vendor || ''].filter(Boolean).join(' · ')
             : s.detail?.edge?.asOrg || s.gpu_summary || 'headless';
@@ -386,8 +389,9 @@ export function createTelemetryUi(ctx) {
               ? s.detail.client.endpoints
               : [s.path || '/'];
           const tdEp = document.createElement('td');
+          tdEp.dataset.tipKey = 'tel.radar.endpoints';
           tdEp.textContent = eps.length > 2 ? `${eps.slice(0, 2).join(', ')} (+${eps.length - 2})` : eps.join(', ');
-          tdEp.title = eps.join(', ');
+          tdEp.dataset.tipLive = eps.join(', ');
 
           const sigs = Array.isArray(s.agent_signals) && s.agent_signals.length
             ? s.agent_signals.slice(0, 3).join(' · ')
@@ -396,15 +400,18 @@ export function createTelemetryUi(ctx) {
               : s.gpu_summary || 'heuristic';
           const tdSig = document.createElement('td');
           tdSig.className = 'radar-sig-cell';
+          tdSig.dataset.tipKey = 'tel.radar.signals';
           tdSig.textContent = sigs;
-          tdSig.title = Array.isArray(s.agent_signals) ? s.agent_signals.join(' · ') : sigs;
+          tdSig.dataset.tipLive = Array.isArray(s.agent_signals) ? s.agent_signals.join(' · ') : sigs;
 
           const tdEdge = document.createElement('td');
+          tdEdge.dataset.tipKey = 'tel.radar.edge';
           tdEdge.textContent = `${s.colo || '—'} · ${s.country || '—'}`;
-          tdEdge.title = `${s.colo || '—'} · ${s.country || '—'} · ${s.http_proto || 'HTTP'}`;
+          tdEdge.dataset.tipLive = `${s.colo || '—'} · ${s.country || '—'} · ${s.http_proto || 'HTTP'}`;
 
           const tdSeen = document.createElement('td');
           tdSeen.className = 'num';
+          tdSeen.dataset.tipKey = 'tel.radar.seen';
           tdSeen.textContent = s.live ? `LIVE · ${fmtAgo(s.last_seen)}` : fmtAgo(s.last_seen);
 
           tr.append(tdCls, tdId, tdKind, tdEp, tdSig, tdEdge, tdSeen);
@@ -1072,9 +1079,10 @@ export function createTelemetryUi(ctx) {
     const grid = document.createElement('div');
     grid.className = 'tcd-grid';
 
-    const makeCard = (title, statTxt) => {
+    const makeCard = (title, statTxt, tipKey = '') => {
       const card = document.createElement('div');
       card.className = 'tcd-card';
+      if (tipKey) card.dataset.tipKey = tipKey;
       const hdr = document.createElement('div');
       hdr.className = 'tcd-hdr';
       const tl = document.createElement('span');
@@ -1090,9 +1098,9 @@ export function createTelemetryUi(ctx) {
       return { card, ro };
     };
 
-    const makeLatencyDeckCard = (title, hist, labels, edges, q, colorFn, slaVal = 0) => {
+    const makeLatencyDeckCard = (title, hist, labels, edges, q, colorFn, slaVal = 0, tipKey = '') => {
       const statTxt = q.p50 ? `p50 ${q.p50.toFixed(1)}ms · p95 ${q.p95.toFixed(1)}ms` : `${hist.valid} samples`;
-      const { card, ro } = makeCard(title, statTxt);
+      const { card, ro } = makeCard(title, statTxt, tipKey);
       const W = 280;
       const H = 104;
       const padB = 16;
@@ -1161,7 +1169,9 @@ export function createTelemetryUi(ctx) {
         TTFB_LABELS,
         TTFB_EDGES,
         qTtfb,
-        (i) => (i <= 3 ? 'hsvg-bar-pure' : i <= 5 ? 'hsvg-bar-live' : 'hsvg-bar-sorry')
+        (i) => (i <= 3 ? 'hsvg-bar-pure' : i <= 5 ? 'hsvg-bar-live' : 'hsvg-bar-sorry'),
+        0,
+        'tel.chart.ttfb'
       )
     );
 
@@ -1174,14 +1184,15 @@ export function createTelemetryUi(ctx) {
         BOOT_EDGES,
         qBoot,
         (i) => (i <= 1 ? 'hsvg-bar-pure' : i <= 4 ? 'hsvg-bar-live' : 'hsvg-bar-sorry'),
-        20
+        20,
+        'tel.chart.boot'
       )
     );
 
     // Card 3: Refresh Rate + GPU / HTTP/3 Capability Bars
     {
       const c240 = hzHist.counts[4] || 0;
-      const { card, ro } = makeCard('DISPLAY HZ · GPU · TRANSPORT', `${c240} @240Hz · ${gpuCounts[0]} +SG`);
+      const { card, ro } = makeCard('DISPLAY HZ · GPU · TRANSPORT', `${c240} @240Hz · ${gpuCounts[0]} +SG`, 'tel.chart.hz');
       const W = 280;
       const H = 96;
       const padB = 16;
@@ -1261,7 +1272,7 @@ export function createTelemetryUi(ctx) {
       let maxStack = 1;
       for (let i = 0; i < B; i++) maxStack = Math.max(maxStack, hBins[i] + aBins[i] + bBins[i]);
       const spanDays = span >= 86_400_000 ? `${(span / 86_400_000).toFixed(1)}d` : `${Math.max(1, Math.round(span / 3_600_000))}h`;
-      const { card, ro } = makeCard('SESSION ARRIVALS BY ACTOR', `${allArr.length} total · ${spanDays}`);
+      const { card, ro } = makeCard('SESSION ARRIVALS BY ACTOR', `${allArr.length} total · ${spanDays}`, 'tel.chart.actor');
       const W = 280;
       const H = 96;
       const padB = 16;
@@ -1619,6 +1630,7 @@ export function createTelemetryUi(ctx) {
       const moreBtn = document.createElement('button');
       moreBtn.type = 'button';
       moreBtn.className = 'btn btn-xs';
+      moreBtn.dataset.tipKey = 'tel.show_all_sessions';
       moreBtn.textContent = `SHOW ALL ${fmtNum(displayArr.length)} SESSIONS (${fmtNum(displayArr.length - TEL_SESSIONS_VISIBLE_CAP)} more)`;
       moreBtn.addEventListener('click', () => {
         telShowAllSessions = true;
@@ -1880,11 +1892,20 @@ export function createTelemetryUi(ctx) {
       'Protocol / TLS': { cat: 'proto', key: session.http_proto || 'unknown', label: 'PROTOCOL BREAKOUT' },
     };
 
+    const inspGrpKeys = {
+      'ACTOR & AGENT IDENTITY': 'insp.grp.actor',
+      'LIVE VIEWPORT & DISPLAY': 'insp.grp.viewport',
+      'BROWSER, ENGINE & OS': 'insp.grp.browser',
+      'HARDWARE, GPU & WASM': 'insp.grp.gpu',
+      'CLOUDFLARE EDGE (request.cf + Client Hints)': 'insp.grp.edge',
+      'NETWORK, CORE WEB VITALS & APP PERF': 'insp.grp.perf',
+    };
     const frag = document.createDocumentFragment();
     for (const [title, kvs] of groups) {
       const sec = document.createElement('div');
       sec.className = 'insp-group';
       const h4 = document.createElement('h4');
+      if (inspGrpKeys[title]) h4.dataset.tipKey = inspGrpKeys[title];
       h4.textContent = title;
       sec.appendChild(h4);
       for (const [k, v] of kvs) {
@@ -1927,8 +1948,9 @@ export function createTelemetryUi(ctx) {
             const chip = document.createElement('button');
             chip.type = 'button';
             chip.className = 'insp-agg-pill';
+            chip.dataset.tipKey = 'tel.agg_pill';
+            chip.dataset.tipLive = `${aggSpec.label} — click to expand cohort breakout`;
             chip.textContent = `${cnt}/${lastCohortAgg.total} · ${pct}%`;
-            chip.title = `Cohort share (${aggSpec.label}) — click to expand full breakout`;
             breakoutEl = document.createElement('div');
             breakoutEl.className = 'insp-agg-breakout';
             breakoutEl.hidden = true;
@@ -2017,14 +2039,18 @@ export function createTelemetryUi(ctx) {
         if (!(seqVal > 0 && applyFreshGlow(row, telFreshAt, seqVal, 'ev-fresh'))) {
           row.style.removeProperty('--fresh-delay');
         }
+        slot.sq.dataset.tipKey = 'tel.ev.row';
         slot.sq.textContent = `#${ev.seq}`;
+        slot.t.dataset.tipKey = 'tel.ev.row';
         slot.t.textContent = fmtDateClock(ev.ts, true);
-        slot.t.title = fmtFullLocalUtc(ev.ts);
+        slot.t.dataset.tipLive = fmtFullLocalUtc(ev.ts);
         slot.k.className = `tel-ev-k tel-ev-k-${ev.kind}`;
+        slot.k.dataset.tipKey = 'tel.ev.kind';
         slot.k.textContent = ev.kind === 'agent_req' ? 'AGENT' : (ev.kind || 'boot').toUpperCase();
         const sTxt = `[${ev.colo}] ${ev.summary}`;
+        slot.s.dataset.tipKey = 'tel.ev.row';
         slot.s.textContent = sTxt;
-        slot.s.title = `#${ev.seq} · sid:${ev.sid} · ${fmtFullLocalUtc(ev.ts)} · ${sTxt}`;
+        slot.s.dataset.tipLive = `#${ev.seq} · sid:${ev.sid} · ${fmtFullLocalUtc(ev.ts)} · ${sTxt}`;
         slot.boundSeq = seqVal;
         slot.boundIdx = i;
       }
@@ -2198,6 +2224,7 @@ export function createTelemetryUi(ctx) {
       if (!frag.childNodes.length) {
         const empty = document.createElement('span');
         empty.className = 'pill pill-muted';
+        empty.dataset.tipKey = 'ag.empty_pill';
         empty.textContent = 'Ready — connect any MCP client or fetch with Accept: text/markdown';
         frag.appendChild(empty);
       }
@@ -2298,7 +2325,7 @@ export function createTelemetryUi(ctx) {
       ['riscv.wasm', 'Lazy (#os)', 'Cycle-accurate RV64GC + 8-PMP + Sv39 MMU emulator'],
       ['soc.wasm', 'Lazy (#soc)', '4-phase RTL simulator, Vault CE firewall & Landauer CSRs'],
       ['control.wasm', 'Lazy (#control)', 'Q4.11 ReLU MLP ZOH & symplectic integrators'],
-      ['tips.wasm', 'Lazy (Hover)', globalThis.__pplTipsCount ? `${fmtNum(globalThis.__pplTipsCount)}-entry two-part technical + plain-English rollover catalog` : 'Dual-layer technical + plain-English rollover catalog'],
+      ['tips.wasm', 'Lazy (Hover)', globalThis.__pplTipsCount ? `${fmtNum(globalThis.__pplTipsCount)}-entry dual-layer technical + intuitive rollover catalog` : 'Dual-layer technical + intuitive rollover catalog'],
       ['kernel.wasm', 'Lazy (Worker)', 'Upstream Rust nanoda_lib 0.4.33 independent Lean 4 kernel'],
     ];
     const frag = document.createDocumentFragment();
@@ -2322,6 +2349,7 @@ export function createTelemetryUi(ctx) {
     for (const [name, tier, role] of cores) {
       const r = document.createElement('div');
       r.className = 'tel-wasm-row';
+      r.dataset.tipKey = `wasm.core.${name.replace(/\.wasm$/, '')}`;
       const c1 = document.createElement('span'); c1.className = 'tw-name'; c1.textContent = name;
       const c2 = document.createElement('span'); c2.className = 'tw-tier'; c2.textContent = tier;
       const c3 = document.createElement('span'); c3.className = 'tw-role'; c3.textContent = role;

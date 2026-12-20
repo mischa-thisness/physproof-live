@@ -250,6 +250,7 @@ export function createIndexToolbar(api) {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = state.areaFilter === val ? 'idx-pop-item active' : 'idx-pop-item';
+      b.dataset.tipKey = 'idx.area_pop.item';
       b.setAttribute('role', 'option');
       b.setAttribute('aria-selected', state.areaFilter === val ? 'true' : 'false');
       const nm = document.createElement('span');
@@ -268,6 +269,7 @@ export function createIndexToolbar(api) {
 
     const hdr = document.createElement('div');
     hdr.className = 'idx-pop-hdr';
+    hdr.dataset.tipKey = 'idx.area_pop.hdr';
     const hSp = document.createElement('span');
     hSp.textContent = `CORPUS AREAS (${state.coreAreas.length})`;
     hdr.appendChild(hSp);
@@ -283,6 +285,7 @@ export function createIndexToolbar(api) {
     if (state.vendorAreas.length) {
       const sep = document.createElement('div');
       sep.className = 'idx-pop-sep';
+      sep.dataset.tipKey = 'idx.area_pop.sep';
       sep.textContent = 'ACTIVE VENDORS';
       list.appendChild(sep);
       for (const va of state.vendorAreas) {
@@ -300,6 +303,7 @@ export function createIndexToolbar(api) {
 
     const hdr = document.createElement('div');
     hdr.className = 'idx-pop-hdr';
+    hdr.dataset.tipKey = 'idx.vendor_pop.hdr';
     const title = document.createElement('span');
     title.textContent = st.vendorLoading ? 'VENDORS · LOADING /vendor.bin…' : 'EXTERNAL & VENDORED PACKAGES';
     const acts = document.createElement('span');
@@ -308,6 +312,7 @@ export function createIndexToolbar(api) {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = active ? 'btn btn-xs active' : 'btn btn-xs';
+      b.dataset.tipKey = `idx.vendor_pop.${lbl.toLowerCase()}`;
       b.textContent = lbl;
       b.addEventListener('click', (ev) => { ev.stopPropagation(); fn(); renderVendorMenu(); });
       return b;
@@ -334,7 +339,8 @@ export function createIndexToolbar(api) {
       mainBtn.type = 'button';
       mainBtn.className = 'idx-vrow-main';
       mainBtn.setAttribute('aria-pressed', checked ? 'true' : 'false');
-      mainBtn.title = `Toggle ${spec.label} (${spec.sub})`;
+      mainBtn.dataset.tipKey = 'idx.vendor_toggle';
+      mainBtn.dataset.tipLive = `${spec.label} (${spec.sub})`;
 
       const chk = document.createElement('span');
       chk.className = checked ? 'idx-chk is-on' : 'idx-chk';
@@ -365,7 +371,8 @@ export function createIndexToolbar(api) {
       soloBtn.type = 'button';
       soloBtn.className = isSolo ? 'btn btn-xs idx-solo active' : 'btn btn-xs idx-solo';
       soloBtn.textContent = 'SOLO';
-      soloBtn.title = `Show only ${spec.label} modules in INDEX`;
+      soloBtn.dataset.tipKey = 'idx.vendor_solo';
+      soloBtn.dataset.tipLive = `Solo ${spec.label}`;
       soloBtn.addEventListener('click', (ev) => {
         ev.stopPropagation();
         api.soloVendorKey(spec.key);
@@ -379,6 +386,7 @@ export function createIndexToolbar(api) {
 
     const foot = document.createElement('div');
     foot.className = 'idx-pop-foot';
+    foot.dataset.tipKey = 'idx.vendor_pop.foot';
     foot.textContent = 'Lazy packages load from /vendor.bin (+0 B cold boot). Core packages (DeepMind, EllipticPDE) are always indexed.';
     frag.appendChild(foot);
 
@@ -459,11 +467,15 @@ export function createIndexToolbar(api) {
     if (smPill) {
       if (hq?.expanded && hq.labels?.length && outCount > 0) {
         smPill.textContent = `~ ${hq.labels.slice(0, 2).join(', ')}`;
-        smPill.title = `Concept-expanded hybrid search (${hq.typoCorrected ? 'typo recovered + ' : ''}synonyms)`;
+        smPill.removeAttribute('title');
+        smPill.dataset.tipKey = 'idx.search_hybrid';
+        smPill.dataset.tipLive = hq.typoCorrected ? 'Typo recovered + synonym cluster expansion' : 'Synonym cluster expansion';
         smPill.hidden = false;
       } else if (wasmTier === 2 && outCount > 0) {
         smPill.textContent = '≈ fuzzy';
-        smPill.title = 'Typo-tolerant Rust Wasm fuzzy fallback';
+        smPill.removeAttribute('title');
+        smPill.dataset.tipKey = 'idx.search_fuzzy';
+        delete smPill.dataset.tipLive;
         smPill.hidden = false;
       } else {
         smPill.hidden = true;
@@ -477,7 +489,8 @@ export function createIndexToolbar(api) {
         lastRayLabel = `Ray: ${tag} (${paths.length})`;
         lastRayPaths = paths;
         sgBtn.textContent = `⌖ GRAPH (${paths.length})`;
-        sgBtn.title = `Concept Ray: isolate ${paths.length} matched modules in WebGPU #graph Observatory`;
+        sgBtn.removeAttribute('title');
+        sgBtn.dataset.tipLive = `${paths.length} matched modules`;
         sgBtn.hidden = false;
         ensureToolbarCss();
       } else {

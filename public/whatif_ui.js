@@ -94,12 +94,13 @@ let selectedIds = new Set();
 let activeMask = 6; // 6 = sorry + axiom, 2 = sorry only, 4 = axiom only
 let activeCtx = null;
 
-function mkBtn(txt, cls, title, onClick) {
+function mkBtn(txt, cls, tipKey, onClick, tipLive = '') {
   const b = document.createElement('button');
   b.type = 'button';
   b.className = cls;
   b.textContent = txt;
-  if (title) b.title = title;
+  if (tipKey) b.dataset.tipKey = tipKey;
+  if (tipLive) b.dataset.tipLive = tipLive;
   if (onClick) b.addEventListener('click', onClick);
   return b;
 }
@@ -129,8 +130,9 @@ function renderWhatIfBody() {
   hdr.className = 'wi-hdr';
   const tit = document.createElement('span');
   tit.className = 'wi-title';
+  tit.dataset.tipKey = 'whatif.hdr';
   tit.textContent = `◈ WHAT-IF TRANSITIVE PURITY ATTACK BOARD · Rust ui.wasm (${dtMs} ms)`;
-  const closeBtn = mkBtn('✕', 'btn btn-xs btn-round', 'Close What-If Simulator (Esc)', closeWhatIfModal);
+  const closeBtn = mkBtn('✕', 'btn btn-xs btn-round', 'whatif.close', closeWhatIfModal);
   hdr.append(tit, closeBtn);
   frag.appendChild(hdr);
 
@@ -139,8 +141,8 @@ function renderWhatIfBody() {
   bar.className = 'wi-bar';
   const modeGrp = document.createElement('span');
   modeGrp.className = 'flag-group';
-  for (const [mVal, mLbl] of [[6, 'ALL DEBT'], [2, 'SORRY ONLY'], [4, 'AXIOMS ONLY']]) {
-    modeGrp.appendChild(mkBtn(mLbl, `fbtn${activeMask === mVal ? ' active' : ''}`, `Simulate discharging ${mLbl.toLowerCase()}`, () => {
+  for (const [mVal, mLbl, mKey] of [[6, 'ALL DEBT', 'whatif.mode_all'], [2, 'SORRY ONLY', 'whatif.mode_sorry'], [4, 'AXIOMS ONLY', 'whatif.mode_axiom']]) {
+    modeGrp.appendChild(mkBtn(mLbl, `fbtn${activeMask === mVal ? ' active' : ''}`, mKey, () => {
       activeMask = mVal;
       renderWhatIfBody();
     }));
@@ -148,7 +150,7 @@ function renderWhatIfBody() {
   const actGrp = document.createElement('span');
   actGrp.className = 'wi-acts';
   actGrp.append(
-    mkBtn('TOP 3 GREEDY', 'btn btn-xs', 'Greedily pick the 3 sequential discharges maximizing true transitive purity unlock', () => {
+    mkBtn('TOP 3 GREEDY', 'btn btn-xs', 'whatif.top3', () => {
       selectedIds.clear();
       for (let step = 0; step < 3; step++) {
         const next = uiWhatIfRankMarginal(whatIfUi, [...selectedIds], activeMask, 1);
@@ -157,14 +159,14 @@ function renderWhatIfBody() {
       }
       renderWhatIfBody();
     }),
-    mkBtn('DUAL-DEBT 5', 'btn btn-xs', 'Simulate discharging all modules carrying both direct sorrys and custom axioms', () => {
+    mkBtn('DUAL-DEBT 5', 'btn btn-xs', 'whatif.dual5', () => {
       selectedIds.clear();
       for (let i = 0; i < rows.length; i++) {
         if (rows[i]?.sorrys > 0 && rows[i]?.axioms > 0) selectedIds.add(i);
       }
       renderWhatIfBody();
     }),
-    mkBtn('RESET', 'btn btn-xs', 'Clear all simulated discharges', () => {
+    mkBtn('RESET', 'btn btn-xs', 'whatif.reset', () => {
       selectedIds.clear();
       renderWhatIfBody();
     }),
@@ -179,6 +181,7 @@ function renderWhatIfBody() {
   gTop.className = 'wi-gauge-top';
   const kpi = document.createElement('span');
   kpi.className = 'wi-kpi';
+  kpi.dataset.tipKey = 'whatif.kpi';
   kpi.textContent = sim.unlockedCount > 0
     ? `${basePct.toFixed(1)}% → ${simPct.toFixed(1)}% (+${sim.unlockedCount} newly pure · +${deltaPct.toFixed(1)} pp)`
     : `${basePct.toFixed(1)}% transitive pure (${sim.basePure.toLocaleString()}/${sim.projTotal.toLocaleString()}) · ${sim.remainingRoots} debt roots`;
@@ -187,11 +190,11 @@ function renderWhatIfBody() {
   if (sim.unlockedCount > 0) {
     const unlockedPaths = sim.unlockedIds.map((id) => rows[id]?.path).filter(Boolean);
     gActs.append(
-      mkBtn(`⌖ GRAPH (+${sim.unlockedCount})`, 'btn btn-xs search-graph-btn', 'Isolate newly unlocked pure modules in WebGPU #graph', () => {
+      mkBtn(`⌖ GRAPH (+${sim.unlockedCount})`, 'btn btn-xs search-graph-btn', 'whatif.jump_graph', () => {
         closeWhatIfModal();
         activeCtx.onIsolateGraph?.(unlockedPaths, `What-If Unlocked (+${unlockedPaths.length})`);
       }),
-      mkBtn(`INDEX (+${sim.unlockedCount})`, 'btn btn-xs', 'Filter INDEX table to the newly unlocked pure modules', () => {
+      mkBtn(`INDEX (+${sim.unlockedCount})`, 'btn btn-xs', 'whatif.jump_index', () => {
         closeWhatIfModal();
         activeCtx.onFilterIndex?.(unlockedPaths, `What-If Unlocked`);
       }),
@@ -200,6 +203,7 @@ function renderWhatIfBody() {
   gTop.append(kpi, gActs);
   const prog = document.createElement('progress');
   prog.className = sim.unlockedCount > 0 ? 'wi-prog is-boost' : 'wi-prog';
+  prog.dataset.tipKey = 'whatif.prog';
   prog.max = Math.max(1, sim.projTotal);
   prog.value = sim.simPure;
   gauge.append(gTop, prog);
@@ -211,14 +215,15 @@ function renderWhatIfBody() {
     chips.className = 'wi-chips';
     const lbl = document.createElement('span');
     lbl.className = 'wi-chips-lbl';
+    lbl.dataset.tipKey = 'whatif.chips_lbl';
     lbl.textContent = `ASSUMED DISCHARGED (${clearArr.length}):`;
     chips.appendChild(lbl);
     for (const id of clearArr) {
       const nm = (rows[id]?.path || `#${id}`).replace(/^PhysProof\./, '');
-      chips.appendChild(mkBtn(`✓ ${nm} ✕`, 'btn btn-xs wi-chip-on', 'Remove from simulated discharge set', () => {
+      chips.appendChild(mkBtn(`✓ ${nm} ✕`, 'btn btn-xs wi-chip-on', 'whatif.chip_remove', () => {
         selectedIds.delete(id);
         renderWhatIfBody();
-      }));
+      }, rows[id]?.path || nm));
     }
     frag.appendChild(chips);
   }
@@ -226,9 +231,10 @@ function renderWhatIfBody() {
   // Ranked Marginal Unlock Table
   const tblHdr = document.createElement('div');
   tblHdr.className = 'wi-tbl-hdr';
-  for (const col of ['DISCHARGE', 'DEBT ROOT MODULE', 'DEBT', 'TRUE MARGINAL', 'RAW BLAST']) {
+  for (const [col, ck] of [['DISCHARGE', 'discharge'], ['DEBT ROOT MODULE', 'module'], ['DEBT', 'debt'], ['TRUE MARGINAL', 'marginal'], ['RAW BLAST', 'blast']]) {
     const s = document.createElement('span');
     s.textContent = col;
+    s.dataset.tipKey = `whatif.col.${ck}`;
     tblHdr.appendChild(s);
   }
   frag.appendChild(tblHdr);
@@ -241,29 +247,33 @@ function renderWhatIfBody() {
     const row = document.createElement('div');
     row.className = item.marginal > 0 ? 'wi-row is-unlock' : 'wi-row is-blocked';
 
-    const tog = mkBtn('+ SIM', 'btn btn-xs wi-sim-btn', `Assume ${m.path} is discharged and recompute marginal unlocks`, () => {
+    const tog = mkBtn('+ SIM', 'btn btn-xs wi-sim-btn', 'whatif.sim_btn', () => {
       selectedIds.add(item.id);
       renderWhatIfBody();
-    });
+    }, m.path);
 
-    const modBtn = mkBtn(m.path.replace(/^PhysProof\./, ''), 'wi-mod-btn', `Inspect ${m.path} in Dossier`, () => {
+    const modBtn = mkBtn(m.path.replace(/^PhysProof\./, ''), 'wi-mod-btn', 'whatif.mod_btn', () => {
       closeWhatIfModal();
       activeCtx.onOpenDossier?.(item.id);
-    });
+    }, m.path);
+    modBtn.dataset.leanMod = m.path;
 
     const debt = document.createElement('span');
     debt.className = m.sorrys > 0 && m.axioms > 0 ? 'wi-debt c-sorry' : m.sorrys > 0 ? 'wi-debt c-sorry' : 'wi-debt c-ax';
+    debt.dataset.tipKey = 'whatif.debt';
     debt.textContent = m.sorrys > 0 && m.axioms > 0 ? `S:${m.sorrys}·A:${m.axioms}` : m.sorrys > 0 ? `S:${m.sorrys}` : `A:${m.axioms}`;
 
     const marg = document.createElement('span');
     marg.className = item.marginal > 0 ? 'wi-marg c-pure' : 'wi-marg c-dim';
     marg.textContent = item.marginal > 0 ? `+${item.marginal} pure` : '+0 co-blocked';
-    marg.title = item.marginal > 0
-      ? `Discharging this module NEXT flips ${item.marginal} project modules to 100% transitive purity`
-      : `All ${item.rawBlast} downstream modules are also blocked by at least one other debt root`;
+    marg.dataset.tipKey = item.marginal > 0 ? 'whatif.marg_unlock' : 'whatif.marg_coblocked';
+    marg.dataset.tipLive = item.marginal > 0
+      ? `+${item.marginal} modules flip to 100% transitive purity`
+      : `${item.rawBlast} downstream modules also blocked by another root`;
 
     const blast = document.createElement('span');
     blast.className = 'wi-blast';
+    blast.dataset.tipKey = 'whatif.blast';
     blast.textContent = `↓${item.rawBlast}`;
 
     row.append(tog, modBtn, debt, marg, blast);
@@ -273,6 +283,7 @@ function renderWhatIfBody() {
 
   const foot = document.createElement('div');
   foot.className = 'wi-foot';
+  foot.dataset.tipKey = 'whatif.foot';
   foot.textContent = 'Exact reverse-CSR BFS over graph.bin inside bare-metal Rust ui.wasm. Marginal unlock Δ(r|C) measures modules that flip to 100% transitive purity when r is discharged next; co-blocked roots unlock synergy waves once paired.';
   frag.appendChild(foot);
 

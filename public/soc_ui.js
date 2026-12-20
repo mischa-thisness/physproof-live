@@ -570,6 +570,13 @@ export async function mountSocObservatory(rootEl, opts = {}) {
   const rtlProofsEl = rootEl.querySelector('#soc-rtl-proofs');
   const ledgerBodyEl = rootEl.querySelector('#soc-ledger-body');
 
+  if (stageModePillEl) stageModePillEl.dataset.tipKey = 'soc.stage.mode';
+  if (waveInfoEl) waveInfoEl.dataset.tipKey = 'soc.wave.info';
+  if (canvasEl) canvasEl.dataset.tipKey = 'soc.canvas.stage';
+  if (overlayEl) overlayEl.dataset.tipKey = 'soc.canvas.stage';
+  if (waveCanvasEl) waveCanvasEl.dataset.tipKey = 'soc.canvas.wave';
+  if (paretoCanvasEl) paretoCanvasEl.dataset.tipKey = 'soc.canvas.pareto';
+
   async function fetchManifest(bust = 0) {
     const qs = bust ? `?v=${encodeURIComponent(String(bust))}` : '';
     try {
@@ -1072,14 +1079,15 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       const frag = document.createDocumentFragment();
       const grid = document.createElement('div');
       grid.className = 'soc-land-grid';
-      for (const [k, v, cls] of [
-        ['IRREVERSIBLE ERASURES (0xBC0)', `${merasure.toLocaleString('en-US')} bits (1→0)`, 'c-sorry'],
-        ['REVERSIBLE TOGGLES (0xBC1)', `${mtoggle.toLocaleString('en-US')} flips (0↔1)`, 'c-live'],
-        ['LANDAUER BOUND @ 300 K', `${eMinZj.toFixed(2)} zJ (${eMinEv.toFixed(4)} eV)`, 'c-pure'],
-        ['EST. SKY130 CMOS SWITCHING', `${cmosEstFj.toFixed(2)} fJ (~1.7×10⁴× k_B T ln 2)`, ''],
+      for (const [k, v, cls, tipK] of [
+        ['IRREVERSIBLE ERASURES (0xBC0)', `${merasure.toLocaleString('en-US')} bits (1→0)`, 'c-sorry', 'soc.land.erase'],
+        ['REVERSIBLE TOGGLES (0xBC1)', `${mtoggle.toLocaleString('en-US')} flips (0↔1)`, 'c-live', 'soc.land.toggle'],
+        ['LANDAUER BOUND @ 300 K', `${eMinZj.toFixed(2)} zJ (${eMinEv.toFixed(4)} eV)`, 'c-pure', 'soc.land.bound'],
+        ['EST. SKY130 CMOS SWITCHING', `${cmosEstFj.toFixed(2)} fJ (~1.7×10⁴× k_B T ln 2)`, '', 'soc.land.cmos'],
       ]) {
         const box = document.createElement('div');
         box.className = 'soc-land-kv';
+        box.dataset.tipKey = tipK;
         const ek = document.createElement('span'); ek.className = 'k'; ek.textContent = k;
         const ev = document.createElement('span'); ev.className = `v ${cls}`.trim(); ev.textContent = v;
         box.append(ek, ev);
@@ -1094,6 +1102,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         const srcBtn = document.createElement('button');
         srcBtn.type = 'button';
         srcBtn.className = 'btn btn-xs';
+        srcBtn.dataset.tipKey = 'soc.btn.pp0027';
         srcBtn.textContent = 'VIEW PP-0027 LEAN';
         srcBtn.addEventListener('click', () => onOpenSource('PhysProof.Foundations.InformationThermodynamics.Landauer'));
         foot.appendChild(srcBtn);
@@ -1179,6 +1188,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       tEl.textContent = st.title;
       const bEl = document.createElement('span');
       bEl.className = st.ok ? 'badge badge-lock' : 'badge';
+      bEl.dataset.tipKey = st.ok ? 'eng.status.pass' : 'eng.status.warn';
       bEl.textContent = st.ok ? 'PASS' : 'PENDING';
       top.append(nEl, tEl, bEl);
 
@@ -1210,12 +1220,15 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       const badge = document.createElement('span');
       if (dieData && sky?.status === 'pass') {
         badge.className = 'badge c-pure';
+        badge.dataset.tipKey = 'soc.badge.gdsii';
         badge.textContent = `GDSII + PPLS · DRC=${sky.magic_drc_errors ?? 0} · LVS=${sky.netgen_lvs_errors ?? 0}`;
       } else if (dieData) {
         badge.className = 'badge c-pure';
+        badge.dataset.tipKey = 'soc.badge.ppls_live';
         badge.textContent = `PPLS v${dieData.version} LIVE`;
       } else {
         badge.className = 'badge c-sorry';
+        badge.dataset.tipKey = 'soc.badge.ppls_await';
         badge.textContent = 'AWAITING SKY130 PPLS';
       }
       hdr.append(title, badge);
@@ -1374,6 +1387,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     for (const m of list) {
       const card = document.createElement('div');
       card.className = 'soc-mutant-row';
+      card.dataset.tipKey = 'soc.mutant.card';
       const top = document.createElement('div');
       top.className = 'soc-mutant-top';
       const idEl = document.createElement('span');
@@ -1383,9 +1397,11 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       right.className = 'rv-pmp-badges';
       const dtB = document.createElement('span');
       dtB.className = 'badge';
+      dtB.dataset.tipKey = 'soc.mutant.ms';
       dtB.textContent = `${Math.round((m.elapsed_s || 0) * 1000)}ms`;
       const kB = document.createElement('span');
       kB.className = m.killed_by_lean ? 'badge badge-lock' : 'badge c-ax';
+      if (!m.killed_by_lean) kB.dataset.tipKey = 'soc.mutant.survived';
       kB.textContent = m.killed_by_lean ? 'KILLED' : 'SURVIVED';
       right.append(dtB, kB);
       top.append(idEl, right);
@@ -1711,9 +1727,11 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     vmBadges.className = 'rv-pmp-badges';
     const vmB1 = document.createElement('span');
     vmB1.className = 'badge badge-wx';
+    vmB1.dataset.tipKey = 'badge.vm_stage0';
     vmB1.textContent = 'VERIFIED METAL · STAGE-0 VCG+LRAT0';
     const vmB2 = document.createElement('span');
     vmB2.className = 'badge badge-lock';
+    vmB2.dataset.tipKey = 'badge.pure_cic0';
     vmB2.textContent = 'PURE CIC₀ · 0 AX · 4/4 MUTANTS KILLED';
     vmBadges.append(vmB1, vmB2);
     if (onVerifyProof) {
@@ -1721,13 +1739,13 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       vmVerBtn.type = 'button';
       vmVerBtn.className = 'btn btn-verify';
       vmVerBtn.textContent = 'VERIFY #103';
-      vmVerBtn.title = 'Independently typecheck PhysProofSoC.Lrat0 (289 decls, 0 axioms, 69.8 ms) on your CPU via nanoda_lib Wasm';
+      vmVerBtn.dataset.tipLive = 'PhysProofSoC.Lrat0 · 289 decls · 0 axioms · ~69.8 ms Wasm';
       vmVerBtn.addEventListener('click', () => onVerifyProof('soc_lrat0_stage0_cic0'));
       const tvVerBtn = document.createElement('button');
       tvVerBtn.type = 'button';
       tvVerBtn.className = 'btn btn-verify';
       tvVerBtn.textContent = 'VERIFY #109 (RV64 TV)';
-      tvVerBtn.title = 'Independently typecheck PhysProofOS.Stage0LratValidation (rustc 1.100.1 RV64GC 35-insn 0-branch TV, 525 decls, 0 axioms, 368.4 ms)';
+      tvVerBtn.dataset.tipLive = 'PhysProofOS.Stage0LratValidation · 525 decls · 0 axioms';
       tvVerBtn.addEventListener('click', () => onVerifyProof('stage0_lrat_rv64_cic0'));
       vmBadges.append(vmVerBtn, tvVerBtn);
     }
@@ -1735,16 +1753,16 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       const vmSrcBtn = document.createElement('button');
       vmSrcBtn.type = 'button';
       vmSrcBtn.className = 'btn btn-xs btn-verify';
+      vmSrcBtn.dataset.tipKey = 'soc.btn.lrat0_lean';
       vmSrcBtn.textContent = 'LEAN (CIC₀)';
-      vmSrcBtn.title = 'Open pure-CIC_0 silicon/PhysProofSoC/Lrat0.lean in Sanctuary Viewer';
       vmSrcBtn.addEventListener('click', () =>
         onOpenSource('silicon/PhysProofSoC/Lrat0.lean', { repo: 'system', title: 'PhysProofSoC.Lrat0' })
       );
       const vmDrBtn = document.createElement('button');
       vmDrBtn.type = 'button';
       vmDrBtn.className = 'btn btn-xs';
+      vmDrBtn.dataset.tipKey = 'soc.btn.dr28f2';
       vmDrBtn.textContent = 'DR-20261217-28F2';
-      vmDrBtn.title = 'Open Tri-Ultra & Verified Metal Deep Research Monograph';
       vmDrBtn.addEventListener('click', () =>
         onOpenSource('docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md', {
           repo: 'forge',
@@ -1758,6 +1776,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     vmExt.href = 'https://metal.thisness.us/';
     vmExt.target = '_blank';
     vmExt.rel = 'noopener';
+    vmExt.dataset.tipKey = 'eng.link.metal';
     vmExt.textContent = 'METAL.THISNESS.US ↗';
     vmBadges.appendChild(vmExt);
     vmTop.append(vmName, vmBadges);
@@ -2770,11 +2789,12 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     const frag = document.createDocumentFragment();
     const hdr = document.createElement('div');
     hdr.className = 'soc-chain-hdr';
-    for (const h of ['1. PHYSPROOF THEORY', '2. ISA / OS SPEC', '3. LEAN 4.36 KERNEL', '4. VERILOG / RTL BLOCK']) {
+    ['1. PHYSPROOF THEORY', '2. ISA / OS SPEC', '3. LEAN 4.36 KERNEL', '4. VERILOG / RTL BLOCK'].forEach((h, idx) => {
       const sp = document.createElement('span');
       sp.textContent = h;
+      sp.dataset.tipKey = `soc.chain.col${idx + 1}`;
       hdr.appendChild(sp);
-    }
+    });
     frag.appendChild(hdr);
 
     const list = document.createElement('div');
@@ -2790,9 +2810,12 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         renderBlockInspector();
       });
 
-      const mkCell = (title, sub, tierCls, onBtnClick = null, btnLabel = null) => {
+      const mkCell = (title, sub, tierCls, onBtnClick = null, btnLabel = null, cellTip = null, btnTipKey = '') => {
         const c = document.createElement('div');
         c.className = `soc-chain-cell ${tierCls}`;
+        if (cellTip?.leanDecl) c.dataset.leanDecl = cellTip.leanDecl;
+        else if (cellTip?.leanMod) c.dataset.leanMod = cellTip.leanMod;
+        else if (cellTip?.tipKey) c.dataset.tipKey = cellTip.tipKey;
         const t = document.createElement('div');
         t.className = 'soc-cc-title';
         t.textContent = title;
@@ -2804,6 +2827,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
           const b = document.createElement('button');
           b.type = 'button';
           b.className = 'btn btn-xs soc-cc-btn';
+          if (btnTipKey) b.dataset.tipKey = btnTipKey;
           b.textContent = btnLabel;
           b.addEventListener('click', (ev) => { ev.stopPropagation(); onBtnClick(); });
           c.appendChild(b);
@@ -2822,19 +2846,26 @@ export async function mountSocObservatory(rootEl, opts = {}) {
           it.physproof_module || 'PhysProof Theory',
           'is-pure',
           it.physproof_module && onOpenSource ? () => onOpenSource(it.physproof_module) : null,
-          'LEAN'
+          'LEAN',
+          it.physproof_module ? { leanMod: it.physproof_module } : { tipKey: 'soc.chain.col1' },
+          'soc.chain.btn_lean'
         ),
         mkCell(
           it.leanos_module || 'PhysProofISA.Rv64Isa',
           'ISA / OS Specification',
-          'is-pure'
+          'is-pure',
+          null,
+          null,
+          { tipKey: 'soc.chain.col2' }
         ),
         mkCell(
           thmShort,
           'Lean 4.36 Kernel · 0 sorry',
           'is-pure',
           it.proof_key && onVerifyProof ? () => onVerifyProof(it.proof_key) : null,
-          'VERIFY'
+          'VERIFY',
+          it.theorem ? { leanDecl: it.theorem } : { tipKey: 'soc.chain.col3' },
+          'soc.chain.btn_verify'
         ),
         mkCell(
           it.label || it.block,
@@ -2847,7 +2878,9 @@ export async function mountSocObservatory(rootEl, opts = {}) {
             renderBlockInspector();
             requestRender();
           },
-          'BLOCK ↗'
+          'BLOCK ↗',
+          { tipKey: 'soc.chain.col4' },
+          'soc.chain.btn_block'
         )
       );
       list.appendChild(row);

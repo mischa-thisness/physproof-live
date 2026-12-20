@@ -409,7 +409,12 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
         tip(domEl('span', itBadge.cls, Number(it.etier) === 0 ? (it.scope_kind === 'pure_math' ? 'PURE MATH' : 'RUNTIME') : `etier=${it.etier ?? 0}`), etierTipKey(it.etier, it.scope_kind)),
         tip(domEl('span', 'lq-code-chip', it.causal_status || 'RetrospectiveCanonical'), 'lab.quest.causal')
       );
-      icard.append(ih, domEl('div', 'lq-item-title', it.title || ''), domEl('div', 'lq-item-sum', it.summary || ''), itags);
+      icard.append(
+        ih,
+        tip(domEl('div', 'lq-item-title', it.title || ''), 'lab.quest.wave_matrix'),
+        tip(domEl('div', 'lq-item-sum', it.summary || ''), 'lab.quest.wave_matrix'),
+        itags
+      );
       itemsWrap.appendChild(icard);
     }
     col.append(wh, itemsWrap);
@@ -435,7 +440,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     if (key && seenEventKeys.has(key)) return;
     if (key) seenEventKeys.add(key);
     totalFeedCount += 1;
-    const row = domEl('div', 'lq-ws-row');
+    const row = tip(domEl('div', 'lq-ws-row'), 'lab.quest.ticker');
     const actorEl = domEl('span', 'lq-ws-actor', actor || 'room=lab');
     if (actor && String(actor).startsWith('PhysProof') && String(actor).includes('.')) leanMod(actorEl, String(actor));
     else tip(actorEl, 'lab.quest.ticker');
@@ -573,7 +578,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
   const hdrBL = domEl('div', '');
   hdrBL.append(
     domEl('div', 'lq-panel-title', 'PANEL B · THINGS SOLVED & KERNEL-VERIFIED (IN-BROWSER nanoda_lib 0.4.33 WASM)'),
-    domEl('div', 'lq-panel-sub', 'Plain-English significance, equations, #print axioms, commit SHA, 4-tuple honesty badge & 1-click browser Wasm verification')
+    domEl('div', 'lq-panel-sub', 'Significance, equations, #print axioms, commit SHA, 4-tuple honesty badge & 1-click browser Wasm verification')
   );
   hdrB.append(hdrBL, domEl('span', 'lq-pill lq-st-done', `${solved.length} CARDS · ZERO TIER LAUNDERING`));
 
@@ -620,7 +625,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     btnVerify.type = 'button';
     if (primaryKey) btnVerify.dataset.proofKey = String(primaryKey);
     const vStatus = tip(domEl('span', 'lq-pill lq-st-queued', resolvedClosure ? 'READY · CLICK TO TYPECHECK' : 'DRAWER ONLY'), 'lab.quest.verify_wasm');
-    const vOut = domEl('div', 'lq-verify-out', '');
+    const vOut = tip(domEl('div', 'lq-verify-out', ''), 'lab.quest.verify_wasm');
     btnVerify.addEventListener('click', () => verifyClosureInCard(item, btnVerify, vStatus, vOut));
 
     actions.appendChild(btnVerify);
@@ -648,8 +653,8 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
 
     card.append(
       top,
-      domEl('h3', 'lq-sol-title', item.title || ''),
-      domEl('p', 'lq-sol-plain', item.plain_english || item.detail || '')
+      tip(domEl('h3', 'lq-sol-title', item.title || ''), 'lab.quest.solved_card'),
+      tip(domEl('p', 'lq-sol-plain', item.plain_english || item.detail || ''), 'lab.quest.solved_card')
     );
     if (item.equation) card.appendChild(tip(domEl('div', 'lq-eq-box', item.equation), 'lab.quest.solved_card'));
     card.appendChild(metaRow);
@@ -687,7 +692,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
     if (b.artifact_ref) bh.appendChild(domEl('span', 'lq-code-chip', b.artifact_ref));
     bh.appendChild(domEl('span', 'lq-ws-ts', fmtShortTs(b.timestamp_utc)));
 
-    bcard.append(bh, domEl('h3', 'lq-blk-title', b.title || ''));
+    bcard.append(bh, tip(domEl('h3', 'lq-blk-title', b.title || ''), 'lab.quest.blocker_card'));
     if (b.what_broke || b.how_broken_through) {
       const bgrid = domEl('div', 'lq-blk-grid');
       const cBroke = tip(domEl('div', 'lq-blk-cell is-broke'), 'lab.quest.blocker_card');
@@ -697,7 +702,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
       bgrid.append(cBroke, cFix);
       bcard.appendChild(bgrid);
     } else if (b.detail) {
-      bcard.appendChild(domEl('p', 'lq-sol-plain', b.detail));
+      bcard.appendChild(tip(domEl('p', 'lq-sol-plain', b.detail), 'lab.quest.blocker_card'));
     }
     if (b.metric_before || b.metric_after) {
       const delta = tip(domEl('div', 'lq-delta-row'), 'lab.quest.blocker_delta');
@@ -745,7 +750,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
       tip(domEl('span', statusPillCls(d.status || (d.detail ? 'VERIFIED' : 'QUEUED')), d.status || (d.detail ? 'LOGGED' : 'QUEUED')), isHold ? 'lab.quest.hold_status' : etierTipKey(d.etier, d.scope_kind))
     );
 
-    dcard.append(dh, domEl('h3', 'lq-disc-title', d.title || ''));
+    dcard.append(dh, tip(domEl('h3', 'lq-disc-title', d.title || ''), 'lab.quest.tension_wall'));
     if (d.sigma_pull || d.headline_stat || d.e_value_or_bf) {
       const stats = domEl('div', 'lq-disc-stats');
       const s1 = tip(domEl('div', 'lq-stat-chip'), 'lab.quest.sigma_pull');
@@ -755,7 +760,7 @@ export async function mountQuestLabPanel(rootEl, hooks = {}) {
       stats.append(s1, s2);
       dcard.appendChild(stats);
     }
-    dcard.appendChild(domEl('p', 'lq-disc-plain', d.plain_english || d.detail || ''));
+    dcard.appendChild(tip(domEl('p', 'lq-disc-plain', d.plain_english || d.detail || ''), 'lab.quest.tension_wall'));
     if ((d.etier !== undefined && d.etier !== null) || d.kernel_scope || d.off_kernel_scope) {
       dcard.appendChild(buildFourTupleBar(d));
     }

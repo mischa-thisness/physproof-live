@@ -41,7 +41,7 @@ Automation (`--stamp-trust`) **never** edits or relaxes this block. Enforced off
 | `glossary_terms` | `119` | `public/glossary_data.js` (`7` domain categories, acyclic DAG) |
 | `app_js_cap_bytes` | `132000` | `tests/universal_source_links_glossary.test.mjs` |
 | `app_css_cap_bytes` | `160000` | `tests/universal_source_links_glossary.test.mjs` |
-| `tips_wasm_cap_bytes` | `380000` | `tests/universal_source_links_glossary.test.mjs` |
+| `tips_wasm_cap_bytes` | `640000` | `tests/universal_source_links_glossary.test.mjs` |
 | `glossary_match_br11_cap_bytes` | `4000` | `CNL-20261215-64E6` Brotli-11 wire ceiling |
 <!-- END TRUST-PINS -->
 

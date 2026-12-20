@@ -1027,23 +1027,24 @@ export function inspectAttestationHeaders(headers) {
 // DOM Rendering Helpers (zero inline `style=` attributes, zero innerHTML — strict CSP)
 // ---------------------------------------------------------------------------
 
-function el(tag, cls = '', text = null) {
+function el(tag, cls = '', text = null, tipKey = '') {
   const node = document.createElement(tag);
   if (cls) node.className = cls;
   if (text !== null && text !== undefined) node.textContent = String(text);
+  if (tipKey && node.dataset) node.dataset.tipKey = tipKey;
   return node;
 }
 
-function makeBtn(label, cls, onClick, title = '') {
-  const b = el('button', cls, label);
+function makeBtn(label, cls, onClick, tipKey = '', tipLive = '') {
+  const b = el('button', cls, label, tipKey);
   b.type = 'button';
-  if (title) b.title = title;
+  if (tipLive && b.dataset) b.dataset.tipLive = tipLive;
   if (onClick) b.addEventListener('click', onClick);
   return b;
 }
 
-function makeExtLink(label, href, cls = 'btn btn-xs') {
-  const a = el('a', cls, label);
+function makeExtLink(label, href, cls = 'btn btn-xs', tipKey = '') {
+  const a = el('a', cls, label, tipKey);
   a.href = href;
   a.target = '_blank';
   a.rel = 'noopener';
@@ -1076,18 +1077,24 @@ function buildTrustLegendCard() {
   const card = el('section', 'eng-card');
   const hdr = el('div', 'eng-card-hdr');
   hdr.append(
-    el('span', 'eng-card-title', 'HARD EPISTEMIC TRUST-TIER SEPARATION (CNL-20261208-2E61)'),
-    el('span', 'pill pill-muted', 'ZERO MIXING OF CLASS A & CLASS C')
+    el('span', 'eng-card-title', 'HARD EPISTEMIC TRUST-TIER SEPARATION (CNL-20261208-2E61)', 'eng.legend.hdr'),
+    el('span', 'pill pill-muted', 'ZERO MIXING OF CLASS A & CLASS C', 'eng.legend.pill')
   );
   card.append(hdr);
 
   const grid = el('div', 'eng-tier-grid');
+  const tierTipKeys = {
+    [TRUST_TIERS.CLASS_A_KERNEL.id]: 'eng.tier.a',
+    [TRUST_TIERS.CLASS_C_EMPIRICAL.id]: 'eng.tier.c',
+    [TRUST_TIERS.UNVERIFIED_IN_FLIGHT.id]: 'eng.tier.live',
+  };
   for (const tier of [
     TRUST_TIERS.CLASS_A_KERNEL,
     TRUST_TIERS.CLASS_C_EMPIRICAL,
     TRUST_TIERS.UNVERIFIED_IN_FLIGHT,
   ]) {
-    const box = el('div', `eng-stat-box ${tier.accentClass}`);
+    const tk = tierTipKeys[tier.id] || '';
+    const box = el('div', `eng-stat-box ${tier.accentClass}`, null, tk);
     box.append(
       el('span', tier.badgeClass, tier.label),
       el('span', 'eng-stat-s', tier.description)
@@ -1269,26 +1276,31 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     const stepDefs = [
       {
         num: '01 · BUILD',
+        tip: 'eng.gate.01',
         status: hasActiveRun ? 'active' : gStat(gates.build, 'pass'),
         desc: gDesc(gates.build, `${ms?.crate_count || 14} zero-dep crates · RV64GC (${(rv64Isa?.rom_bytes || 10844).toLocaleString()} B) + AArch64 EL2 (${(a64Isa?.rom_bytes || 19524).toLocaleString()} B)`),
       },
       {
         num: '02 · VCG / FUZZ',
+        tip: 'eng.gate.02',
         status: gStat(gates.vcg_fuzz, 'pass'),
         desc: gDesc(gates.vcg_fuzz, '10,000/10,000 QF_ABV vs Z3 5.5.0 · 30k Trace2FSM walks (0 mismatches)'),
       },
       {
         num: '03 · LRAT GATE',
+        tip: 'eng.gate.03',
         status: gStat(gates.lrat, 'pass'),
         desc: gDesc(gates.lrat, '3,754/3,754 LRAT (61.1M steps) + VMP1 19 B CNF / 11 B LRAT + stage0_lrat.wasm'),
       },
       {
         num: '04 · LEAN / NANODA',
+        tip: 'eng.gate.04',
         status: gStat(gates.lean_nanoda, 'pass'),
         desc: gDesc(gates.lean_nanoda, 'Pure CIC₀ Proof #103 (PhysProofSoC.Lrat0, Dual-ISA 0 axioms, 69.8 ms Wasm)'),
       },
       {
         num: '05 · ED25519 ATTEST',
+        tip: 'eng.gate.05',
         status: r2Attested ? 'pass' : (state.sourceMode === 'loading' ? 'active' : 'warn'),
         desc: r2Attested
           ? `R2 /engine.bin verified (${state.parsed.header.episodeCount} EP · CRC32 0x${state.parsed.header.crc32Hex})`
@@ -1303,30 +1315,31 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       ? `LIVE WS room=engine · ${state.livePulses.length} PULSES`
       : 'room=engine STREAM · STANDBY';
     hdr.append(
-      el('span', 'eng-card-title', 'LIVE EPISTEMIC GATE STEPPER & IN-FLIGHT room=engine STREAM'),
-      el('span', liveBadgeCls, liveBadgeTxt)
+      el('span', 'eng-card-title', 'LIVE EPISTEMIC GATE STEPPER & IN-FLIGHT room=engine STREAM', 'eng.stepper.hdr'),
+      el('span', liveBadgeCls, liveBadgeTxt, 'eng.stepper.ws')
     );
     card.append(hdr);
 
     const stepper = el('div', 'eng-stepper');
     for (const s of stepDefs) {
-      const box = el('div', `eng-step is-${s.status === 'pass' ? 'pass' : s.status === 'active' ? 'active' : 'warn'}`);
+      const box = el('div', `eng-step is-${s.status === 'pass' ? 'pass' : s.status === 'active' ? 'active' : 'warn'}`, null, s.tip);
       const top = el('div', 'eng-step-top');
       const pillCls = s.status === 'pass' ? 'pill eng-tier-a' : s.status === 'active' ? 'pill eng-tier-live' : 'pill eng-tier-c';
       const pillTxt = s.status === 'pass' ? 'PASS' : s.status === 'active' ? 'IN-FLIGHT' : 'PENDING';
-      top.append(el('span', 'eng-step-num', s.num), el('span', pillCls, pillTxt));
+      const pillTip = s.status === 'pass' ? 'eng.status.pass' : s.status === 'active' ? 'eng.status.active' : 'eng.status.warn';
+      top.append(el('span', 'eng-step-num', s.num), el('span', pillCls, pillTxt, pillTip));
       box.append(top, el('div', 'eng-step-desc', s.desc));
       stepper.append(box);
     }
     card.append(stepper);
 
     if (state.livePulses.length || state.inFlightRuns.length) {
-      const pulseHdr = el('div', 'eng-sub-hdr', 'UNVERIFIED IN-FLIGHT STREAM · room=engine (STRICTLY QUARANTINED FROM CLASS A)');
+      const pulseHdr = el('div', 'eng-sub-hdr', 'UNVERIFIED IN-FLIGHT STREAM · room=engine (STRICTLY QUARANTINED FROM CLASS A)', 'eng.pulse.hdr');
       const feed = el('div', 'eng-pulse-feed eng-b-l');
       for (const r of state.inFlightRuns.slice(0, 4)) {
         const row = el('div', 'eng-pulse-row');
         row.append(
-          el('span', 'pill eng-tier-live', String(r.status || 'IN-FLIGHT').toUpperCase()),
+          el('span', 'pill eng-tier-live', String(r.status || 'IN-FLIGHT').toUpperCase(), 'eng.status.active'),
           el('span', 'eng-pulse-ts', fmtTime(r.updated_at || r.updated_ms || 0)),
           el('span', 'eng-pulse-txt', `${r.run_id || r.id || 'run'} · ${r.machine_type || r.cpu_model || r.runtime_tier || 'compute'}`)
         );
@@ -1335,7 +1348,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       for (const p of state.livePulses.slice(0, 8)) {
         const row = el('div', 'eng-pulse-row');
         row.append(
-          el('span', 'pill eng-tier-live', p.kind.toUpperCase()),
+          el('span', 'pill eng-tier-live', p.kind.toUpperCase(), 'eng.pulse.pill'),
           el('span', 'eng-pulse-ts', fmtTime(p.ts)),
           el('span', 'eng-pulse-txt', p.text)
         );
@@ -1346,8 +1359,8 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     return card;
   }
 
-  function addKv(grid, k, v, cls = '') {
-    const c = el('div', `eng-kv-cell ${cls}`.trim());
+  function addKv(grid, k, v, cls = '', tipKey = '') {
+    const c = el('div', `eng-kv-cell ${cls}`.trim(), null, tipKey);
     c.append(el('span', 'eng-kv-k', k), el('span', 'eng-kv-v', v));
     grid.append(c);
   }
@@ -1368,8 +1381,8 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     const card = el('section', 'eng-card');
     const hdr = el('div', 'eng-card-hdr');
     hdr.append(
-      el('span', 'eng-card-title', 'VERIFIED METAL PROGRESS · 3-ISA STAGE-0, INTERLEAVED BBC, METAL-SMT & RV64GC TV'),
-      el('span', 'pill eng-tier-a', `${crateCount} COMMITTED CRATES · 0 EXTERNAL DEPS · RV64GC + AARCH64 + x86_64 · ${srcPill}`)
+      el('span', 'eng-card-title', 'VERIFIED METAL PROGRESS · 3-ISA STAGE-0, INTERLEAVED BBC, METAL-SMT & RV64GC TV', 'eng.metal.hdr'),
+      el('span', 'pill eng-tier-a', `${crateCount} COMMITTED CRATES · 0 EXTERNAL DEPS · RV64GC + AARCH64 + x86_64 · ${srcPill}`, 'eng.metal.pill')
     );
     card.append(hdr);
 
@@ -1386,25 +1399,29 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       kv,
       '3-ISA STAGE-0 BARE-METAL PARITY',
       `RV64GC M-mode (${rv64Pcbm} B), AArch64 EL2 Stage-2 (${a64Pcbm} B) & x86_64 VMX EPT/VT-d (${x86Pcbm} B, 8/8 mutants killed, x86_64-unknown-none PASS): VCG -> CNF -> LRAT -> locked hardware firewall`,
-      'eng-b-a'
+      'eng-b-a',
+      'eng.kv.tri_isa'
     );
     addKv(
       kv,
       'VMP1 VCG -> CNF 3-ISA CLOSURE',
       `Closed arXiv:2611.28704 dummy-CNF forgery across RV64GC, AArch64 EL2 & x86_64 VMX (ExpectedCnfMismatch); 6 dual-ISA 6D/Symplectic/2-Qubit .pcbm payloads + 242-insn 4D CartPole .pcbm`,
-      'eng-b-a'
+      'eng-b-a',
+      'eng.kv.vmp1'
     );
     addKv(
       kv,
       'METAL-SMT & INTERLEAVED BBC (U3 SCALE)',
       `${smtTotal}/${smtTotal} QF_ABV vs Z3 5.5.0 (0 dis, ${smtLrat} LRAT · 6.55M steps) + 1,000,000 3-ISA CDCL checks · ${t2fWalks} BBC L* walks (0/${t2fSteps} mismatches, 4/4 device mutants)`,
-      'eng-b-a'
+      'eng-b-a',
+      'eng.kv.smt_bbc'
     );
     addKv(
       kv,
       'PURE-CIC₀ KERNEL SPINE (#103 & #109)',
       'PhysProofSoC.Lrat0 (#103, 69.8 ms) + Stage0LratValidation (#109, rustc 1.100.1 RV64GC 35-insn 0-branch TV, 368.4 ms, 0 axioms) + CartPole4DCert (#104) & 7/7 E4 (#105–#108) live on R2',
-      'eng-b-a'
+      'eng-b-a',
+      'eng.kv.cic0_spine'
     );
     card.append(kv);
 
@@ -1426,8 +1443,8 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         detail:
           'Zero-axiom universal soundness of verifyLrat0 & verifyStage0VcgLrat0 (0 propext, 0 Choice, 0 Quot, 0 opaque), concrete 7-clause Stage-0 witness, and 4/4 constructively killed mutants L1..L4.',
         actions: [
-          makeBtn('VERIFY WASM', 'btn btn-xs btn-verify', () => opts.onVerifyProof?.('soc_lrat0_stage0_cic0'), 'Run nanoda_lib Wasm verification on Proof #103 (69.8 ms)'),
-          makeBtn('Lrat0.lean', 'btn btn-xs', () => opts.onOpenSource?.('silicon/PhysProofSoC/Lrat0.lean', { repo: 'system', title: 'PhysProofSoC.Lrat0' })),
+          makeBtn('VERIFY WASM', 'btn btn-xs btn-verify', () => opts.onVerifyProof?.('soc_lrat0_stage0_cic0'), '', 'PhysProofSoC.Lrat0 · 289 decls · 0 axioms'),
+          makeBtn('Lrat0.lean', 'btn btn-xs', () => opts.onOpenSource?.('silicon/PhysProofSoC/Lrat0.lean', { repo: 'system', title: 'PhysProofSoC.Lrat0' }), 'eng.btn.source'),
         ],
       },
       {
@@ -1437,7 +1454,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         detail:
           'Zero-heap O(|P|) linear-time RUP + Add/Delete LRAT proof verifier & VMP1 clause-binding gate (verify_vmp_container_against_vcg_cnf) deterministically rejecting forged dummy CNFs.',
         actions: [
-          makeBtn('vmp.rs', 'btn btn-xs', () => opts.onOpenSource?.('crates/stage0-lrat-check/src/vmp.rs', { repo: 'metal', title: 'stage0-lrat-check/src/vmp.rs' })),
+          makeBtn('vmp.rs', 'btn btn-xs', () => opts.onOpenSource?.('crates/stage0-lrat-check/src/vmp.rs', { repo: 'metal', title: 'stage0-lrat-check/src/vmp.rs' }), 'eng.btn.source'),
         ],
       },
       {
@@ -1447,8 +1464,8 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         detail:
           'Real 32-bit RV64IM decoder/encoder, 8-entry locked NAPOT PMP (L=1 W^X) emulator, in-TCB emit_rv64_stage0_vcg_packed_cnf (5/5 binary mutants killed), and live QEMU virt -bios none CI boot.',
         actions: [
-          makeBtn('stage0_vcg.rs', 'btn btn-xs', () => opts.onOpenSource?.('crates/vm-isa-rv64/src/stage0_vcg.rs', { repo: 'metal', title: 'vm-isa-rv64/src/stage0_vcg.rs' })),
-          makeBtn('vm-stage0', 'btn btn-xs', () => opts.onOpenSource?.('crates/vm-stage0/src/main.rs', { repo: 'metal', title: 'vm-stage0/src/main.rs' })),
+          makeBtn('stage0_vcg.rs', 'btn btn-xs', () => opts.onOpenSource?.('crates/vm-isa-rv64/src/stage0_vcg.rs', { repo: 'metal', title: 'vm-isa-rv64/src/stage0_vcg.rs' }), 'eng.btn.source'),
+          makeBtn('vm-stage0', 'btn btn-xs', () => opts.onOpenSource?.('crates/vm-stage0/src/main.rs', { repo: 'metal', title: 'vm-stage0/src/main.rs' }), 'eng.btn.source'),
         ],
       },
       {
@@ -1458,8 +1475,8 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         detail:
           'SHIPPED (5d88aa3): Clean-room ARMv8-A (A64) decoder/encoder, cycle-accurate VTTBR_EL2 Stage-2 hardware firewall, CSDB/DSB SY PL011 UART kernel, and zero-heap emit_aarch64_stage0_vcg_packed_cnf (aarch64-unknown-none clean).',
         actions: [
-          makeBtn('stage0_vcg.rs', 'btn btn-xs', () => opts.onOpenSource?.('crates/vm-isa-aarch64/src/stage0_vcg.rs', { repo: 'metal', title: 'vm-isa-aarch64/src/stage0_vcg.rs' })),
-          makeBtn('RECEIPT', 'btn btn-xs', () => opts.onOpenSource?.('docs/AARCH64_AND_U3_FUZZ_RECEIPT.md', { repo: 'metal', title: 'AArch64 & U3 Fuzz Receipt' })),
+          makeBtn('stage0_vcg.rs', 'btn btn-xs', () => opts.onOpenSource?.('crates/vm-isa-aarch64/src/stage0_vcg.rs', { repo: 'metal', title: 'vm-isa-aarch64/src/stage0_vcg.rs' }), 'eng.btn.source'),
+          makeBtn('RECEIPT', 'btn btn-xs', () => opts.onOpenSource?.('docs/AARCH64_AND_U3_FUZZ_RECEIPT.md', { repo: 'metal', title: 'AArch64 & U3 Fuzz Receipt' }), 'eng.btn.receipt'),
         ],
       },
       {
@@ -1469,8 +1486,8 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         detail:
           'SHIPPED (3300a1f): Clean-room Intel SDM subset decoder, 4KB EPT W^X + locked VT-d SLPT DMA firewall, branchless CMOV/LFENCE/MFENCE CT log, and Stage-0 VMX VCG (x86_64-unknown-none PASS).',
         actions: [
-          makeBtn('stage0_vcg.rs', 'btn btn-xs', () => opts.onOpenSource?.('crates/vm-isa-x86_64/src/stage0_vcg.rs', { repo: 'metal', title: 'vm-isa-x86_64/src/stage0_vcg.rs' })),
-          makeBtn('3-ISA RECEIPT', 'btn btn-xs btn-verify', () => opts.onOpenSource?.('docs/X86_64_BBC_AND_U3_SCALE_RECEIPT.md', { repo: 'metal', title: 'x86_64, Interleaved BBC & U3 100k/1M Receipt' })),
+          makeBtn('stage0_vcg.rs', 'btn btn-xs', () => opts.onOpenSource?.('crates/vm-isa-x86_64/src/stage0_vcg.rs', { repo: 'metal', title: 'vm-isa-x86_64/src/stage0_vcg.rs' }), 'eng.btn.source'),
+          makeBtn('3-ISA RECEIPT', 'btn btn-xs btn-verify', () => opts.onOpenSource?.('docs/X86_64_BBC_AND_U3_SCALE_RECEIPT.md', { repo: 'metal', title: 'x86_64, Interleaved BBC & U3 100k/1M Receipt' }), 'eng.btn.receipt'),
         ],
       },
       {
@@ -1480,8 +1497,8 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         detail:
           '100,000/100,000 U3 QF_ABV differential agreements vs Z3 5.5.0 (0 dis, 53,144/53,144 UNSAT LRAT verified · 542.8 MiB wire) + 1,000,000 3-ISA structural CDCL+LRAT+VCG checks (0 failures).',
         actions: [
-          makeBtn('metal-smt', 'btn btn-xs', () => opts.onOpenSource?.('crates/metal-smt/src/lib.rs', { repo: 'metal', title: 'metal-smt/src/lib.rs' })),
-          makeBtn('100K/1M DOC', 'btn btn-xs', () => opts.onOpenSource?.('docs/X86_64_BBC_AND_U3_SCALE_RECEIPT.md', { repo: 'metal', title: 'x86_64, Interleaved BBC & U3 100k/1M Receipt' })),
+          makeBtn('metal-smt', 'btn btn-xs', () => opts.onOpenSource?.('crates/metal-smt/src/lib.rs', { repo: 'metal', title: 'metal-smt/src/lib.rs' }), 'eng.btn.source'),
+          makeBtn('100K/1M DOC', 'btn btn-xs', () => opts.onOpenSource?.('docs/X86_64_BBC_AND_U3_SCALE_RECEIPT.md', { repo: 'metal', title: 'x86_64, Interleaved BBC & U3 100k/1M Receipt' }), 'eng.btn.receipt'),
         ],
       },
       {
@@ -1491,7 +1508,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         detail:
           'Interleaved Black-Box Checking (arXiv:2512.07434) running metal-smt + LRAT BMC inside every Active L* round across VirtioNet (7 st), VirtioBlk (8 st), NvmeQueue (8 st) & Smmuv3Vtd (8 st, Round-1 CE refined).',
         actions: [
-          makeBtn('bbc.rs', 'btn btn-xs', () => opts.onOpenSource?.('crates/vm-trace-learn/src/bbc.rs', { repo: 'metal', title: 'vm-trace-learn/src/bbc.rs' })),
+          makeBtn('bbc.rs', 'btn btn-xs', () => opts.onOpenSource?.('crates/vm-trace-learn/src/bbc.rs', { repo: 'metal', title: 'vm-trace-learn/src/bbc.rs' }), 'eng.btn.source'),
         ],
       },
       {
@@ -1501,8 +1518,8 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         detail:
           'Dual-ISA cross-track pipeline (RV64IM & AArch64 -> metal-smt LRAT -> .pcbm -> stage0-lrat-check -> locked-PMP/Stage-2 boot + L* .hcd IOMMU proofs) & live workbench at metal.thisness.us.',
         actions: [
-          makeBtn('pipeline.rs', 'btn btn-xs', () => opts.onOpenSource?.('crates/vm-integration/tests/full_stack_pipeline.rs', { repo: 'metal', title: 'vm-integration/tests/full_stack_pipeline.rs' })),
-          makeExtLink('METAL ↗', 'https://metal.thisness.us/'),
+          makeBtn('pipeline.rs', 'btn btn-xs', () => opts.onOpenSource?.('crates/vm-integration/tests/full_stack_pipeline.rs', { repo: 'metal', title: 'vm-integration/tests/full_stack_pipeline.rs' }), 'eng.btn.source'),
+          makeExtLink('METAL ↗', 'https://metal.thisness.us/', 'btn btn-xs', 'eng.link.metal'),
         ],
       },
     ];
@@ -1545,21 +1562,21 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     });
     const metalSvgBtn = makeBtn('COPY RECEIPT SVG', 'btn btn-xs', () => {
       loadReceiptCardMod().then((m) => m.copyReceiptSvg(metalReceiptSpec(), metalSvgBtn)).catch(() => {});
-    }, 'Copy self-contained OLED SVG receipt card for Verified Metal progress');
+    }, 'receipt.copy_svg');
     const metalMdBtn = makeBtn('COPY MD', 'btn btn-xs', () => {
       loadReceiptCardMod().then((m) => m.copyReceiptMarkdown(metalReceiptSpec(), metalMdBtn)).catch(() => {});
-    }, 'Copy Markdown receipt block');
+    }, 'receipt.copy_md');
 
     const footerBtns = el('div', 'eng-btn-row');
     footerBtns.append(
       makeBtn('VERIFY #103 LRAT0 (69.8 ms)', 'btn btn-xs btn-verify', () => opts.onVerifyProof?.('soc_lrat0_stage0_cic0')),
       makeBtn('VERIFY #109 RV64 TV (368 ms)', 'btn btn-xs btn-verify', () => opts.onVerifyProof?.('stage0_lrat_rv64_cic0')),
-      makeBtn('3-ISA x86_64 + BBC + 100K/1M RECEIPT', 'btn btn-xs', () => opts.onOpenSource?.('docs/X86_64_BBC_AND_U3_SCALE_RECEIPT.md', { repo: 'metal', title: 'x86_64, Interleaved BBC & U3 100k/1M Receipt' })),
-      makeBtn('Stage0LratValidation.lean', 'btn btn-xs', () => opts.onOpenSource?.('os/PhysProofOS/Stage0LratValidation.lean', { repo: 'system', title: 'PhysProofOS.Stage0LratValidation' })),
+      makeBtn('3-ISA x86_64 + BBC + 100K/1M RECEIPT', 'btn btn-xs', () => opts.onOpenSource?.('docs/X86_64_BBC_AND_U3_SCALE_RECEIPT.md', { repo: 'metal', title: 'x86_64, Interleaved BBC & U3 100k/1M Receipt' }), 'eng.btn.receipt'),
+      makeBtn('Stage0LratValidation.lean', 'btn btn-xs', () => opts.onOpenSource?.('os/PhysProofOS/Stage0LratValidation.lean', { repo: 'system', title: 'PhysProofOS.Stage0LratValidation' }), 'eng.btn.source'),
       metalSvgBtn,
       metalMdBtn,
-      makeExtLink('VERIFIED METAL OBSERVATORY ↗', 'https://metal.thisness.us/'),
-      makeExtLink('VERIFIED-METAL GITHUB ↗', 'https://github.com/mischa-thisness/verified-metal')
+      makeExtLink('VERIFIED METAL OBSERVATORY ↗', 'https://metal.thisness.us/', 'btn btn-xs', 'eng.link.metal'),
+      makeExtLink('VERIFIED-METAL GITHUB ↗', 'https://github.com/mischa-thisness/verified-metal', 'btn btn-xs', 'eng.link.metal_gh')
     );
     card.append(footerBtns);
     return card;
@@ -1643,15 +1660,15 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     const card = el('section', 'eng-card');
     const hdr = el('div', 'eng-card-hdr');
     hdr.append(
-      el('span', 'eng-card-title', 'PROVED FUNCTION WORKBENCH · PhysProofSoC.Lrat0 (PURE CIC₀ · PROOF #103 · 3-ISA + RUST WASM)'),
-      el('span', 'pill eng-tier-a', '0 AXIOMS · 0 QUOT · 0 OPAQUE · 6/6 TRI-ISA MUTANTS KILLED')
+      el('span', 'eng-card-title', 'PROVED FUNCTION WORKBENCH · PhysProofSoC.Lrat0 (PURE CIC₀ · PROOF #103 · 3-ISA + RUST WASM)', 'eng.wb.hdr'),
+      el('span', 'pill eng-tier-a', '0 AXIOMS · 0 QUOT · 0 OPAQUE · 6/6 TRI-ISA MUTANTS KILLED', 'badge.pure_cic0')
     );
     card.append(hdr);
 
     // 1. Formal Signatures & Soundness Theorems
     const sigGrid = el('div', 'eng-fn-sigs');
 
-    const sig1 = el('div', 'eng-fn-sig-box eng-b-a');
+    const sig1 = el('div', 'eng-fn-sig-box eng-b-a', null, 'eng.wb.sig1');
     const sig1Hdr = el('div', 'eng-fn-sig-hdr');
     sig1Hdr.append(
       el('span', 'eng-fn-sig-name', 'verifyLrat0 & verifyLrat0_sound_unsat'),
@@ -1668,7 +1685,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       )
     );
 
-    const sig2 = el('div', 'eng-fn-sig-box eng-b-a');
+    const sig2 = el('div', 'eng-fn-sig-box eng-b-a', null, 'eng.wb.sig2');
     const sig2Hdr = el('div', 'eng-fn-sig-hdr');
     sig2Hdr.append(
       el('span', 'eng-fn-sig-name', 'verifyStage0VcgLrat0 & triIsaStage0VcgCnf_eq'),
@@ -1694,17 +1711,20 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       makeBtn(
         'ISA: RV64GC M-MODE (270 B .pcbm)',
         `btn btn-xs eng-preset-btn${state.lratIsa === 'rv64gc' ? ' is-active' : ''}`,
-        () => { state.lratIsa = 'rv64gc'; render(); }
+        () => { state.lratIsa = 'rv64gc'; render(); },
+        'eng.isa.rv64'
       ),
       makeBtn(
         'ISA: AARCH64 EL2 STAGE-2 (278 B .pcbm)',
         `btn btn-xs eng-preset-btn${isA64 ? ' is-active' : ''}`,
-        () => { state.lratIsa = 'aarch64'; render(); }
+        () => { state.lratIsa = 'aarch64'; render(); },
+        'eng.isa.aarch64'
       ),
       makeBtn(
         'ISA: X86-64 VMX EPT (454 B .pcbm)',
         `btn btn-xs eng-preset-btn${isX86 ? ' is-active' : ''}`,
-        () => { state.lratIsa = 'x86_64'; render(); }
+        () => { state.lratIsa = 'x86_64'; render(); },
+        'eng.isa.x86_64'
       )
     );
     const chaosBar = el('div', 'eng-btn-row');
@@ -1722,14 +1742,21 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       render();
     };
     chaosBar.append(
-      makeBtn('⚡ FLIP BIT (CNF)', 'btn btn-xs', () => flipBit('cnf'), 'Flip a random bit in the 19 B packed CNF wire and verify fail-closed parity'),
-      makeBtn('⚡ FLIP BIT (LRAT)', 'btn btn-xs', () => flipBit('lrat'), 'Flip a random bit in the binary LRAT stream and verify fail-closed parity'),
-      makeBtn('RESET WIRE', 'btn btn-xs', () => { applyPresetToWire(state.lratPresetId); render(); }, 'Restore canonical wire bytes for active preset')
+      makeBtn('⚡ FLIP BIT (CNF)', 'btn btn-xs', () => flipBit('cnf'), 'eng.chaos.cnf'),
+      makeBtn('⚡ FLIP BIT (LRAT)', 'btn btn-xs', () => flipBit('lrat'), 'eng.chaos.lrat'),
+      makeBtn('RESET WIRE', 'btn btn-xs', () => { applyPresetToWire(state.lratPresetId); render(); }, 'eng.chaos.reset')
     );
     isaRow.append(isaBar, chaosBar);
     card.append(isaRow);
 
     const presetBar = el('div', 'eng-preset-bar');
+    const presetTipMap = {
+      valid_witness: 'eng.preset.valid',
+      mutant_l1_dummy_cnf: 'eng.preset.l1',
+      mutant_l2_hint_order: 'eng.preset.l2',
+      mutant_l3_use_after_delete: 'eng.preset.l3',
+      mutant_l4_missing_empty: 'eng.preset.l4',
+    };
     for (const p of STAGE0_LRAT_PRESETS) {
       const isActive = p.id === preset.id && !state.wireMutated;
       const cls = `btn btn-xs eng-preset-btn${p.isMutant ? ' is-mutant' : ''}${isActive ? ' is-active' : ''}`;
@@ -1737,7 +1764,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         makeBtn(p.label, cls, () => {
           applyPresetToWire(p.id);
           render();
-        }, `Run proved function + Rust Wasm on ${p.theorem}`)
+        }, presetTipMap[p.id] || 'eng.preset.valid', p.theorem)
       );
     }
     card.append(presetBar);
@@ -1746,22 +1773,22 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     const oracleBar = el('div', 'eng-oracle-bar');
     const oracleLeft = el('div', 'eng-btn-row');
     oracleLeft.append(
-      el('span', 'eng-mono', 'DIFFERENTIAL EXECUTION:'),
-      el('span', evalRes.ok ? 'pill eng-tier-a' : 'pill eng-tier-fail', `LEAN CIC₀ SPEC = ${evalRes.ok ? 'ADMIT' : evalRes.reason}`)
+      el('span', 'eng-mono', 'DIFFERENTIAL EXECUTION:', 'eng.oracle.hdr'),
+      el('span', evalRes.ok ? 'pill eng-tier-a' : 'pill eng-tier-fail', `LEAN CIC₀ SPEC = ${evalRes.ok ? 'ADMIT' : evalRes.reason}`, 'eng.oracle.lean')
     );
     if (wasmRes) {
       oracleLeft.append(
-        el('span', wasmRes.ok ? 'pill eng-tier-a' : 'pill eng-tier-fail', `RUST stage0_lrat.wasm = ${wasmRes.ok ? 'ADMIT' : wasmRes.reason} (${wasmRes.elapsedUs} µs)`),
-        el('span', parityAgree ? 'pill eng-tier-a' : 'pill eng-tier-fail', parityAgree ? '100% DIFFERENTIAL PARITY' : 'PARITY DRIFT')
+        el('span', wasmRes.ok ? 'pill eng-tier-a' : 'pill eng-tier-fail', `RUST stage0_lrat.wasm = ${wasmRes.ok ? 'ADMIT' : wasmRes.reason} (${wasmRes.elapsedUs} µs)`, 'eng.oracle.wasm'),
+        el('span', parityAgree ? 'pill eng-tier-a' : 'pill eng-tier-fail', parityAgree ? '100% DIFFERENTIAL PARITY' : 'PARITY DRIFT', 'eng.oracle.parity')
       );
     } else {
       oracleLeft.append(
-        el('span', 'pill pill-muted', state.lratWasmStatus === 'loading' ? 'LOADING /stage0_lrat.wasm…' : 'RUST WASM ORACLE: STANDBY')
+        el('span', 'pill pill-muted', state.lratWasmStatus === 'loading' ? 'LOADING /stage0_lrat.wasm…' : 'RUST WASM ORACLE: STANDBY', 'eng.oracle.wasm')
       );
     }
     const oracleRight = el('span', 'eng-mono', wasmRes
       ? `${(state.lratWasmBytes / 1024).toFixed(1)} KiB Wasm · CNF CRC32 0x${wasmRes.cnfCrcHex} · LRAT CRC32 0x${wasmRes.lratCrcHex}`
-      : 'Pure-CIC₀ 1:1 Mirror Active');
+      : 'Pure-CIC₀ 1:1 Mirror Active', 'eng.oracle.crc');
     oracleBar.append(oracleLeft, oracleRight);
     card.append(oracleBar);
 
@@ -1792,9 +1819,9 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
 
     const gates = el('div', 'eng-verdict-gates');
     gates.append(
-      el('span', evalRes.cnfMatch ? 'pill eng-tier-a' : 'pill eng-tier-fail', `cnfEq(expectedVcg, container) = ${evalRes.cnfMatch}`),
-      el('span', evalRes.lratOk ? 'pill eng-tier-c' : 'pill eng-tier-fail', `verifyLrat0(container, steps) = ${evalRes.lratOk}`),
-      el('span', evalRes.ok ? 'pill eng-tier-a' : 'pill eng-tier-fail', `STAGE-0 GATE = ${evalRes.ok ? 'ADMIT' : 'FAIL-CLOSED'}`)
+      el('span', evalRes.cnfMatch ? 'pill eng-tier-a' : 'pill eng-tier-fail', `cnfEq(expectedVcg, container) = ${evalRes.cnfMatch}`, 'eng.verdict.cnfeq'),
+      el('span', evalRes.lratOk ? 'pill eng-tier-c' : 'pill eng-tier-fail', `verifyLrat0(container, steps) = ${evalRes.lratOk}`, 'eng.verdict.lrat0'),
+      el('span', evalRes.ok ? 'pill eng-tier-a' : 'pill eng-tier-fail', `STAGE-0 GATE = ${evalRes.ok ? 'ADMIT' : 'FAIL-CLOSED'}`, 'eng.verdict.gate')
     );
     verdict.append(vTop, gates, el('div', 'eng-verdict-note', state.lastFlipNote || preset.summary));
     card.append(verdict);
@@ -1804,13 +1831,13 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
 
     const leftPanel = el('div', 'eng-sub-panel');
     leftPanel.append(
-      el('div', 'eng-sub-hdr', `LIVE RUP EXECUTION TRACE (${decodedCnf.length} CONTAINER CLAUSES · ${decodedSteps.length} STEP${decodedSteps.length === 1 ? '' : 'S'})`)
+      el('div', 'eng-sub-hdr', `LIVE RUP EXECUTION TRACE (${decodedCnf.length} CONTAINER CLAUSES · ${decodedSteps.length} STEP${decodedSteps.length === 1 ? '' : 'S'})`, 'eng.trace.hdr')
     );
     const cnfLine = decodedCnf.map((c, idx) => `c${idx + 1}:${fmtClause(c)}`).join('  ');
     leftPanel.append(el('pre', 'eng-fn-code', `containerCnf = { ${cnfLine} }`));
 
     const traceList = el('div', 'eng-trace-list');
-    const bindRow = el('div', `eng-trace-row ${evalRes.cnfMatch ? 'is-ok' : 'is-fail'}`);
+    const bindRow = el('div', `eng-trace-row ${evalRes.cnfMatch ? 'is-ok' : 'is-fail'}`, null, 'eng.trace.bind');
     const bindHead = el('div', 'eng-trace-head');
     bindHead.append(
       el('span', '', `Step 0 · ${isaLabel} Stage-0 VCG Exact CNF Binding (cnfEq)`),
@@ -1842,11 +1869,11 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
 
     const rightPanel = el('div', 'eng-sub-panel');
     rightPanel.append(
-      el('div', 'eng-sub-hdr', `6 DISCHARGED STAGE-0 ${isaLabel.toUpperCase()} VCG OBLIGATIONS & LIVE WIRE (CLICK ANY BYTE TO MUTATE)`)
+      el('div', 'eng-sub-hdr', `6 DISCHARGED STAGE-0 ${isaLabel.toUpperCase()} VCG OBLIGATIONS & LIVE WIRE (CLICK ANY BYTE TO MUTATE)`, 'eng.ob.hdr')
     );
     const obList = el('div', 'eng-ob-list');
     for (const ob of activeObligations) {
-      const r = el('div', 'eng-ob-row');
+      const r = el('div', 'eng-ob-row', null, `eng.ob.${ob.id}`);
       r.append(el('span', 'eng-ob-id', `${ob.id} ${ob.clause}`), el('span', '', ob.label));
       obList.append(r);
     }
@@ -1860,11 +1887,11 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         const b = bytes[i];
         const orig = i < baselineBytes.length ? baselineBytes[i] : null;
         const isDiff = orig !== null && b !== orig;
-        const btn = el('button', `eng-byte-btn${isDiff ? ' is-mutated' : ''}`, b.toString(16).padStart(2, '0'));
+        const btn = el('button', `eng-byte-btn${isDiff ? ' is-mutated' : ''}`, b.toString(16).padStart(2, '0'), 'eng.wire.byte');
         btn.type = 'button';
-        btn.title = isDiff
-          ? `Byte [${i}]: mutated 0x${orig.toString(16).padStart(2, '0')} → 0x${b.toString(16).padStart(2, '0')} (click to XOR 0x01)`
-          : `Byte [${i}]: 0x${b.toString(16).padStart(2, '0')} (click to flip LSB 0x01)`;
+        btn.dataset.tipLive = isDiff
+          ? `Byte [${i}]: 0x${orig.toString(16).padStart(2, '0')} → 0x${b.toString(16).padStart(2, '0')}`
+          : `Byte [${i}]: 0x${b.toString(16).padStart(2, '0')} (unmodified)`;
         btn.addEventListener('click', () => onMutateByte(i));
         grid.append(btn);
       }
@@ -1913,17 +1940,19 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     const rtBox = el('div', 'eng-rt-box');
     const rtHdr = el('div', 'eng-card-hdr');
     rtHdr.append(
-      el('span', 'eng-card-title', 'RED-TEAM CHALLENGE · TRY TO BREAK STAGE-0 (arXiv:2611.28704)'),
+      el('span', 'eng-card-title', 'RED-TEAM CHALLENGE · TRY TO BREAK STAGE-0 (arXiv:2611.28704)', 'eng.rt.hdr'),
       el(
         'span',
         state.redTeamSolved.size >= 3 ? 'pill eng-tier-a' : 'pill eng-tier-c',
-        `CHALLENGES TRIGGERED: ${state.redTeamSolved.size} / 3`
+        `CHALLENGES TRIGGERED: ${state.redTeamSolved.size} / 3`,
+        'eng.rt.counter'
       )
     );
     const rtGrid = el('div', 'eng-rt-grid');
     const rtDefs = [
       {
         id: 'rt1_dummy',
+        tip: 'eng.rt.l1',
         title: 'LVL 1 · DUMMY-CNF FORGERY',
         desc: 'Sneak [[+1],[-1]] past unbound verifyLrat0 (= true) and watch verifyStage0VcgLrat0 kill it.',
         cta: 'LAUNCH LVL 1',
@@ -1931,6 +1960,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       },
       {
         id: 'rt2_rup',
+        tip: 'eng.rt.l2',
         title: 'LVL 2 · USE-AFTER-DELETE LRAT',
         desc: 'Delete Clause #1 then cite Hint #1; watch compiled stage0_lrat.wasm reject in 1 µs.',
         cta: 'LAUNCH LVL 2',
@@ -1938,6 +1968,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       },
       {
         id: 'rt3_bitflip',
+        tip: 'eng.rt.l3',
         title: 'LVL 3 · 1-BIT WIRE TAMPER',
         desc: 'Corrupt a single raw bit inside the 19 B packed CNF wire and check Lean vs Rust Wasm parity.',
         cta: 'LAUNCH LVL 3',
@@ -1946,13 +1977,13 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     ];
     for (const ch of rtDefs) {
       const done = state.redTeamSolved.has(ch.id);
-      const rc = el('div', `eng-rt-card${done ? ' is-solved' : ''}`);
+      const rc = el('div', `eng-rt-card${done ? ' is-solved' : ''}`, null, ch.tip);
       const top = el('div', 'eng-step-top');
       top.append(
         el('span', 'eng-step-num', ch.title),
-        el('span', done ? 'pill eng-tier-a' : 'pill eng-tier-c', done ? 'CAUGHT ✓' : 'UNSOLVED')
+        el('span', done ? 'pill eng-tier-a' : 'pill eng-tier-c', done ? 'CAUGHT ✓' : 'UNSOLVED', done ? 'eng.status.pass' : 'eng.status.warn')
       );
-      rc.append(top, el('div', 'eng-step-desc', ch.desc), makeBtn(ch.cta, 'btn btn-xs', ch.run));
+      rc.append(top, el('div', 'eng-step-desc', ch.desc), makeBtn(ch.cta, 'btn btn-xs', ch.run, ch.tip));
       rtGrid.append(rc);
     }
     rtBox.append(rtHdr, rtGrid);
@@ -1975,10 +2006,10 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     });
     const wbSvgBtn = makeBtn('COPY RECEIPT SVG', 'btn btn-xs', () => {
       loadReceiptCardMod().then((m) => m.copyReceiptSvg(lratReceiptSpec(), wbSvgBtn)).catch(() => {});
-    });
+    }, 'receipt.copy_svg');
     const wbMdBtn = makeBtn('COPY MD', 'btn btn-xs', () => {
       loadReceiptCardMod().then((m) => m.copyReceiptMarkdown(lratReceiptSpec(), wbMdBtn)).catch(() => {});
-    });
+    }, 'receipt.copy_md');
 
     const vcgSrcPath = isX86
       ? 'crates/vm-isa-x86_64/src/stage0_vcg.rs'
@@ -1997,11 +2028,12 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         'VERIFY soc_lrat0_stage0_cic0 IN nanoda_lib WASM (69.8 ms)',
         'btn btn-xs btn-verify',
         () => opts.onVerifyProof?.('soc_lrat0_stage0_cic0'),
-        'Independently typecheck the full Pure-CIC_0 Lrat0 bundle on your CPU'
+        '',
+        'PhysProofSoC.Lrat0 · Pure CIC₀ · 0 axioms'
       ),
-      makeBtn('OPEN Lrat0.lean (CIC₀)', 'btn btn-xs', () => opts.onOpenSource?.('silicon/PhysProofSoC/Lrat0.lean', { repo: 'system', title: 'PhysProofSoC.Lrat0' })),
-      makeBtn(vcgSrcLbl, 'btn btn-xs', () => opts.onOpenSource?.(vcgSrcPath, { repo: 'metal', title: 'stage0_vcg.rs' })),
-      makeBtn('OPEN vmp.rs', 'btn btn-xs', () => opts.onOpenSource?.('crates/stage0-lrat-check/src/vmp.rs', { repo: 'metal', title: 'stage0-lrat-check/src/vmp.rs' })),
+      makeBtn('OPEN Lrat0.lean (CIC₀)', 'btn btn-xs', () => opts.onOpenSource?.('silicon/PhysProofSoC/Lrat0.lean', { repo: 'system', title: 'PhysProofSoC.Lrat0' }), 'eng.btn.source'),
+      makeBtn(vcgSrcLbl, 'btn btn-xs', () => opts.onOpenSource?.(vcgSrcPath, { repo: 'metal', title: 'stage0_vcg.rs' }), 'eng.btn.source'),
+      makeBtn('OPEN vmp.rs', 'btn btn-xs', () => opts.onOpenSource?.('crates/stage0-lrat-check/src/vmp.rs', { repo: 'metal', title: 'stage0-lrat-check/src/vmp.rs' }), 'eng.btn.source'),
       wbSvgBtn,
       wbMdBtn
     );
@@ -2013,16 +2045,16 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     const card = el('section', 'eng-card');
     const hdr = el('div', 'eng-card-hdr');
     hdr.append(
-      el('span', 'eng-card-title', 'TRI-ULTRA + PT PROTOPIA FLEET ARBITER & VERIFIED METAL 6-TRACK MATRIX (DR-20261217-28F2)'),
-      el('span', 'pill eng-tier-a', '3× ULTRA-20X LIVE · 77/77 FORGE GUARD MUTANTS')
+      el('span', 'eng-card-title', 'TRI-ULTRA + PT PROTOPIA FLEET ARBITER & VERIFIED METAL 6-TRACK MATRIX (DR-20261217-28F2)', 'eng.fleet.hdr'),
+      el('span', 'pill eng-tier-a', '3× ULTRA-20X LIVE · 77/77 FORGE GUARD MUTANTS', 'eng.fleet.badge')
     );
     card.append(hdr);
 
     const kv = el('div', 'eng-kv-grid');
-    addKv(kv, '3× ULTRA-20X COLAB TREASURY', '9,993.22 CU banked (U1 4,993.6 · U2 2,499.7 · U3 2,500.0) · 0.35 CU burned Lanes 1–3', 'eng-b-a');
-    addKv(kv, 'PT PROTOPIA FAIR-SHARE ARBITER', '165 / 220 CU/d cap (115 PhysProof+Metal · 50 PT Protopia) · 5,500 CU floor', 'eng-b-a');
-    addKv(kv, 'DUAL-HOST NATIVE EXTREME', '24 GB Blackwell GPU (175W 0xE0) + Apple Silicon High-Power · <2s presence yield', 'eng-b-l');
-    addKv(kv, 'ZERO-TRUST & BILLING RATCHETS', 'kernel_authority == 0 · 184/184 tests · 77/77 mutants · 103 Wasm proofs · $1.00 GCP cap', 'eng-b-a');
+    addKv(kv, '3× ULTRA-20X COLAB TREASURY', '9,993.22 CU banked (U1 4,993.6 · U2 2,499.7 · U3 2,500.0) · 0.35 CU burned Lanes 1–3', 'eng-b-a', 'eng.fleet.treasury');
+    addKv(kv, 'PT PROTOPIA FAIR-SHARE ARBITER', '165 / 220 CU/d cap (115 PhysProof+Metal · 50 PT Protopia) · 5,500 CU floor', 'eng-b-a', 'eng.fleet.arbiter');
+    addKv(kv, 'DUAL-HOST NATIVE EXTREME', '24 GB Blackwell GPU (175W 0xE0) + Apple Silicon High-Power · <2s presence yield', 'eng-b-l', 'eng.fleet.hosts');
+    addKv(kv, 'ZERO-TRUST & BILLING RATCHETS', 'kernel_authority == 0 · 184/184 tests · 77/77 mutants · 103 Wasm proofs · $1.00 GCP cap', 'eng-b-a', 'eng.fleet.ratchets');
     card.append(kv);
 
     const wrap = el('div', 'eng-tbl-wrap');
@@ -2044,7 +2076,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
           'SHIPPED: 3-ISA Stage-0 VCG (RV64GC 270 B, AArch64 278 B, x86_64 454 B) + Pure-CIC₀ Lrat0 (#103, 69.8 ms) + live rustc 1.100.1 RV64GC 35-insn 0-branch translation validation (#109, 368.4 ms).',
         actions: [
           makeBtn('VERIFY #109', 'btn btn-xs btn-verify', () => opts.onVerifyProof?.('stage0_lrat_rv64_cic0')),
-          makeBtn('Stage0LratValidation', 'btn btn-xs', () => opts.onOpenSource?.('os/PhysProofOS/Stage0LratValidation.lean', { repo: 'system', title: 'PhysProofOS.Stage0LratValidation' })),
+          makeBtn('Stage0LratValidation', 'btn btn-xs', () => opts.onOpenSource?.('os/PhysProofOS/Stage0LratValidation.lean', { repo: 'system', title: 'PhysProofOS.Stage0LratValidation' }), 'eng.btn.source'),
         ],
       },
       {
@@ -2054,8 +2086,8 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         scope:
           'SHIPPED (3300a1f): vm-isa-x86_64 (EPT/VT-d/CMOV/LFENCE, 8/8 mutants), Interleaved BBC Active L* (4 twins, 4/4 device mutants), 100,000/100,000 QF_ABV vs Z3 5.5.0 (53,144 LRAT) + 1M 3-ISA CDCL + 100k BBC walks.',
         actions: [
-          makeBtn('3-ISA DOC', 'btn btn-xs btn-verify', () => opts.onOpenSource?.('docs/X86_64_BBC_AND_U3_SCALE_RECEIPT.md', { repo: 'metal', title: 'x86_64, Interleaved BBC & U3 100k/1M Receipt' })),
-          makeExtLink('METAL ↗', 'https://metal.thisness.us/'),
+          makeBtn('3-ISA DOC', 'btn btn-xs btn-verify', () => opts.onOpenSource?.('docs/X86_64_BBC_AND_U3_SCALE_RECEIPT.md', { repo: 'metal', title: 'x86_64, Interleaved BBC & U3 100k/1M Receipt' }), 'eng.btn.receipt'),
+          makeExtLink('METAL ↗', 'https://metal.thisness.us/', 'btn btn-xs', 'eng.link.metal'),
         ],
       },
       {
@@ -2070,7 +2102,8 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
             opts.onOpenSource?.('docs/research/lane1_phase2_6d_symplectic_quantum_receipt.md', {
               repo: 'forge',
               title: 'Lane 1 Phase 2: 6D Quadrotor, Symplectic & 2-Qubit Lindblad',
-            })
+            }),
+            'p2sim.doc'
           ),
         ],
       },
@@ -2082,7 +2115,8 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
           'SHIPPED: Remote PhysProof v4.36->v4.37.0 audit (20/20 zero-Mathlib PASS, 4/4 TauCeti PR slices ready) + DeskPresence-gated 00:30 overnight sidecar on V: (80/80 guard mutants, 208/208 forge tests).',
         actions: [
           makeBtn('overnight_sidecar.py', 'btn btn-xs', () =>
-            opts.onOpenSource?.('campaigns/overnight_sidecar.py', { repo: 'forge', title: 'campaigns/overnight_sidecar.py' })
+            opts.onOpenSource?.('campaigns/overnight_sidecar.py', { repo: 'forge', title: 'campaigns/overnight_sidecar.py' }),
+            'eng.btn.source'
           ),
         ],
       },
@@ -2098,7 +2132,8 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
             opts.onOpenSource?.('docs/research/lane2_phase2_fp64_class_smelli_and_v437_receipt.md', {
               repo: 'forge',
               title: 'Lane 2 Phase 2: 568-Obs FP64 smelli + CLASS & v4.37 Audit',
-            })
+            }),
+            'eng.btn.receipt'
           ),
         ],
       },
@@ -2110,10 +2145,12 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
           'SHIPPED (e687e89): Wired SOC-012 pp_ct_mul_ctrl timing invariance into SocCore.lean + spliced CEGIS p61_mul (-23.5%) & wc_mac_block_p61 (-62.5%) into SuperoptRomSplice.lean (-31.0% whole Stage-3 ROM).',
         actions: [
           makeBtn('SocCore.lean', 'btn btn-xs', () =>
-            opts.onOpenSource?.('silicon/PhysProofSoC/SocCore.lean', { repo: 'system', title: 'PhysProofSoC.SocCore' })
+            opts.onOpenSource?.('silicon/PhysProofSoC/SocCore.lean', { repo: 'system', title: 'PhysProofSoC.SocCore' }),
+            'eng.btn.source'
           ),
           makeBtn('SuperoptRomSplice', 'btn btn-xs', () =>
-            opts.onOpenSource?.('os/PhysProofOS/SuperoptRomSplice.lean', { repo: 'system', title: 'PhysProofOS.SuperoptRomSplice' })
+            opts.onOpenSource?.('os/PhysProofOS/SuperoptRomSplice.lean', { repo: 'system', title: 'PhysProofOS.SuperoptRomSplice' }),
+            'eng.btn.source'
           ),
         ],
       },
@@ -2146,19 +2183,22 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         opts.onOpenSource?.('docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md', {
           repo: 'forge',
           title: 'DR-20261217-28F2',
-        })
+        }),
+        'soc.btn.dr28f2'
       ),
       makeBtn('READ MASTER IMPLEMENTATION PLAN', 'btn btn-xs', () =>
         opts.onOpenSource?.('docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md', {
           repo: 'forge',
           title: 'Tri-Ultra & Verified Metal Master Plan',
-        })
+        }),
+        'rv.btn.blueprint'
       ),
       makeBtn('INSPECT PhysProofSoC/Lrat0.lean (CIC₀)', 'btn btn-xs', () =>
-        opts.onOpenSource?.('silicon/PhysProofSoC/Lrat0.lean', { repo: 'system', title: 'PhysProofSoC.Lrat0' })
+        opts.onOpenSource?.('silicon/PhysProofSoC/Lrat0.lean', { repo: 'system', title: 'PhysProofSoC.Lrat0' }),
+        'soc.btn.lrat0_lean'
       ),
-      makeExtLink('VERIFIED METAL OBSERVATORY ↗', 'https://metal.thisness.us/'),
-      makeExtLink('VERIFIED-METAL GITHUB ↗', 'https://github.com/mischa-thisness/verified-metal')
+      makeExtLink('VERIFIED METAL OBSERVATORY ↗', 'https://metal.thisness.us/', 'btn btn-xs', 'eng.link.metal'),
+      makeExtLink('VERIFIED-METAL GITHUB ↗', 'https://github.com/mischa-thisness/verified-metal', 'btn btn-xs', 'eng.link.metal_gh')
     );
     card.append(actions);
     return card;
@@ -2347,7 +2387,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     // 1. Toolbar
     const bar = el('div', 'eng-toolbar');
     const tbL = el('div', 'eng-tb-left');
-    tbL.append(el('span', 'eng-tb-title', 'AUTONOMOUS ENGINE & VERIFIED METAL OBSERVATORY · PPLE v1 + CIC₀'));
+    tbL.append(el('span', 'eng-tb-title', 'AUTONOMOUS ENGINE & VERIFIED METAL OBSERVATORY · PPLE v1 + CIC₀', 'eng.tb.title'));
 
     if (state.sourceMode === 'r2' && state.parsed) {
       const chainOk = state.chainStatus?.ok;
@@ -2357,7 +2397,8 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
           chainOk ? 'pill eng-tier-a' : 'pill eng-tier-c',
           chainOk
             ? `ATTESTED R2 · CRC32 OK · CHAIN OK (${state.parsed.header.episodeCount} EP)`
-            : 'R2 INDEX · CHAIN CHECK PENDING/MISMATCH'
+            : 'R2 INDEX · CHAIN CHECK PENDING/MISMATCH',
+          'eng.tb.mode'
         )
       );
     } else if (state.sourceMode === 'local' && state.parsed) {
@@ -2365,15 +2406,16 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
         el(
           'span',
           'pill eng-tier-c',
-          `LOCAL RAM INSPECTION · NOT EDGE-ATTESTED (${state.parsed.header.episodeCount} EP)`
+          `LOCAL RAM INSPECTION · NOT EDGE-ATTESTED (${state.parsed.header.episodeCount} EP)`,
+          'eng.tb.mode'
         )
       );
     } else if (state.sourceMode === 'awaiting') {
-      tbL.append(el('span', 'pill eng-tier-live', 'AWAITING FIRST ATTESTED engine.bin'));
+      tbL.append(el('span', 'pill eng-tier-live', 'AWAITING FIRST ATTESTED engine.bin', 'eng.tb.mode'));
     } else if (state.sourceMode === 'loading') {
-      tbL.append(el('span', 'pill pill-muted', 'LOADING /engine.bin…'));
+      tbL.append(el('span', 'pill pill-muted', 'LOADING /engine.bin…', 'eng.tb.mode'));
     } else {
-      tbL.append(el('span', 'pill eng-tier-fail', 'ENGINE ERROR'));
+      tbL.append(el('span', 'pill eng-tier-fail', 'ENGINE ERROR', 'eng.tb.mode'));
     }
 
     const tbR = el('div', 'eng-tb-right');
@@ -2386,15 +2428,16 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       fileIn.value = '';
     });
 
-    const inspectBtn = makeBtn('INSPECT LOCAL .BIN', 'btn btn-xs', () => fileIn.click());
-    const refreshBtn = makeBtn('REFRESH', 'btn btn-xs', () => fetchLiveData());
+    const inspectBtn = makeBtn('INSPECT LOCAL .BIN', 'btn btn-xs', () => fileIn.click(), 'eng.tb.local');
+    const refreshBtn = makeBtn('REFRESH', 'btn btn-xs', () => fetchLiveData(), 'eng.tb.refresh');
     const lratVerifyBtn = makeBtn(
       'VERIFY LRAT0 WASM',
       'btn btn-xs btn-verify',
       () => opts.onVerifyProof?.('soc_lrat0_stage0_cic0'),
-      'Verify Proof #103 (Pure-CIC_0 PhysProofSoC.Lrat0, 289 decls, 0 axioms) in browser nanoda_lib Wasm'
+      '',
+      'PhysProofSoC.Lrat0 · 289 decls · 0 axioms'
     );
-    const allProofsBtn = makeBtn('VERIFY KERNEL', 'btn btn-xs', () => opts.onVerifyProof?.());
+    const allProofsBtn = makeBtn('VERIFY KERNEL', 'btn btn-xs', () => opts.onVerifyProof?.(), 'eng.tb.kernel');
 
     tbR.append(fileIn, inspectBtn, refreshBtn, lratVerifyBtn, allProofsBtn);
     bar.append(tbL, tbR);
@@ -2465,8 +2508,8 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       const card = el('section', 'eng-card');
       const hdr = el('div', 'eng-card-hdr');
       hdr.append(
-        el('span', 'eng-card-title', 'PRE-ATTESTATION STANDBY · ZERO MOCK DATA'),
-        el('span', TRUST_TIERS.UNVERIFIED_IN_FLIGHT.badgeClass, TRUST_TIERS.UNVERIFIED_IN_FLIGHT.label)
+        el('span', 'eng-card-title', 'PRE-ATTESTATION STANDBY · ZERO MOCK DATA', 'eng.pre.hdr'),
+        el('span', TRUST_TIERS.UNVERIFIED_IN_FLIGHT.badgeClass, TRUST_TIERS.UNVERIFIED_IN_FLIGHT.label, 'eng.tier.live')
       );
       card.append(hdr);
 
@@ -2479,32 +2522,37 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       card.append(note);
 
       const kv = el('div', 'eng-kv-grid');
-      addKv(kv, 'BINARY ENDPOINT', '/engine.bin (rolling index, kind=0) · /engine-nodes-<epoch>.bin (lazy shards, kind=1)');
-      addKv(kv, 'ATTESTATION GATE', 'GitHub Actions Environment engine-attest (0 Lean binaries) + Ed25519 + edge.wasm');
+      addKv(kv, 'BINARY ENDPOINT', '/engine.bin (rolling index, kind=0) · /engine-nodes-<epoch>.bin (lazy shards, kind=1)', '', 'eng.pre.endpoint');
+      addKv(kv, 'ATTESTATION GATE', 'GitHub Actions Environment engine-attest (0 Lean binaries) + Ed25519 + edge.wasm', '', 'eng.pre.gate');
       addKv(
         kv,
         'R2 LIVE ENGINE ARCHIVE',
         state.archiveManifest
           ? `${state.archiveManifest.total_archived_events ?? state.archiveManifest.total_events ?? 0} events · ${(Array.isArray(state.archiveManifest.chunks) ? state.archiveManifest.chunks.length : state.archiveManifest.chunk_count) ?? 0} SHA-256 chunks`
-          : 'No archived room=engine chunks sealed yet'
+          : 'No archived room=engine chunks sealed yet',
+        '',
+        'eng.pre.archive'
       );
       addKv(
         kv,
         'VOLATILE room=engine RUNS',
         state.inFlightRuns.length
           ? `${state.inFlightRuns.length} run(s) reported (UNVERIFIED IN-FLIGHT)`
-          : '0 active in-flight runs'
+          : '0 active in-flight runs',
+        '',
+        'eng.pre.runs'
       );
       card.append(kv);
 
       if (state.inFlightRuns.length) {
-        card.append(el('div', 'eng-sub-hdr', 'VOLATILE room=engine TELEMETRY (UNVERIFIED IN-FLIGHT)'));
+        card.append(el('div', 'eng-sub-hdr', 'VOLATILE room=engine TELEMETRY (UNVERIFIED IN-FLIGHT)', 'eng.pulse.hdr'));
         const wrap = el('div', 'eng-tbl-wrap');
         const tbl = el('table', 'tel-tbl');
         const thead = el('thead');
         const trH = el('tr');
         for (const h of ['RUN ID', 'TRUST TIER', 'STATUS', 'HOST', 'UPDATED']) {
-          trH.append(el('th', '', h));
+          const th = el('th', '', h, h === 'STATUS' ? 'eng.th.run_status' : '');
+          trH.append(th);
         }
         thead.append(trH);
         const tbody = el('tbody');
@@ -2549,27 +2597,30 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       const kpiCard = el('section', 'eng-card');
       const kpiHdr = el('div', 'eng-card-hdr');
       kpiHdr.append(
-        el('span', 'eng-card-title', 'PPLE v1 INTEGRITY, ATTESTATION & QUOTA TELEMETRY'),
+        el('span', 'eng-card-title', 'PPLE v1 INTEGRITY, ATTESTATION & QUOTA TELEMETRY', 'eng.pple.hdr'),
         el(
           'span',
           state.chainStatus?.ok ? 'pill eng-tier-a' : 'pill eng-tier-c',
-          `CRC32 0x${header.crc32Hex} · CHAIN ${state.chainStatus?.ok ? 'VERIFIED' : state.chainStatus?.reason || 'UNCHECKED'}`
+          `CRC32 0x${header.crc32Hex} · CHAIN ${state.chainStatus?.ok ? 'VERIFIED' : state.chainStatus?.reason || 'UNCHECKED'}`,
+          'eng.pple.crc'
         )
       );
       kpiCard.append(kpiHdr);
 
       const kv = el('div', 'eng-kv-grid');
-      addKv(kv, 'CLASS A · KERNEL VERIFIED', `${counts.classA} / ${episodes.length} episodes (nanoda_lib 0.4.33)`, 'eng-b-a');
-      addKv(kv, 'CLASS C · EMPIRICAL (UNVERIFIED)', `${counts.classC} / ${episodes.length} episodes (quarantined)`, 'eng-b-c');
-      addKv(kv, 'IN-FLIGHT / UNFINALIZED', `${counts.inFlight} episodes · ${cells.length} MAP-Elites cells`, 'eng-b-l');
-      addKv(kv, 'CHAIN TIP SHA-256', fmtShortHex(header.chainTipSha256, 28));
-      addKv(kv, 'INDEX SIZE & CU CONSUMED', `${header.byteLength.toLocaleString()} B · ${totalCu.toFixed(4)} CU`);
+      addKv(kv, 'CLASS A · KERNEL VERIFIED', `${counts.classA} / ${episodes.length} episodes (nanoda_lib 0.4.33)`, 'eng-b-a', 'eng.tier.a');
+      addKv(kv, 'CLASS C · EMPIRICAL (UNVERIFIED)', `${counts.classC} / ${episodes.length} episodes (quarantined)`, 'eng-b-c', 'eng.tier.c');
+      addKv(kv, 'IN-FLIGHT / UNFINALIZED', `${counts.inFlight} episodes · ${cells.length} MAP-Elites cells`, 'eng-b-l', 'eng.tier.live');
+      addKv(kv, 'CHAIN TIP SHA-256', fmtShortHex(header.chainTipSha256, 28), '', 'eng.pple.tip');
+      addKv(kv, 'INDEX SIZE & CU CONSUMED', `${header.byteLength.toLocaleString()} B · ${totalCu.toFixed(4)} CU`, '', 'eng.pple.size');
       addKv(
         kv,
         'ATTESTATION METADATA',
         state.attestation?.hasEd25519Header
           ? `Ed25519 sig ${fmtShortHex(state.attestation.ed25519Sig, 18)} · ${state.attestation.source || 'r2'}`
-          : `${state.attestation?.source || 'r2'} · ETag ${state.attestation?.etag || '—'}`
+          : `${state.attestation?.source || 'r2'} · ETag ${state.attestation?.etag || '—'}`,
+        '',
+        'eng.pple.attest'
       );
       kpiCard.append(kv);
       rootEl.append(kpiCard);
@@ -2578,8 +2629,8 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       const mapCard = el('section', 'eng-card');
       const mapHdr = el('div', 'eng-card-hdr');
       mapHdr.append(
-        el('span', 'eng-card-title', `MAP-ELITES BEHAVIORAL ARCHIVE (${cells.length} CELLS)`),
-        el('span', 'pill pill-muted', state.selectedCellId !== null ? `FILTERED CELL #${state.selectedCellId} · CLICK TO CLEAR` : 'CLICK CELL TO FILTER WINNING EPISODE')
+        el('span', 'eng-card-title', `MAP-ELITES BEHAVIORAL ARCHIVE (${cells.length} CELLS)`, 'eng.map.hdr'),
+        el('span', 'pill pill-muted', state.selectedCellId !== null ? `FILTERED CELL #${state.selectedCellId} · CLICK TO CLEAR` : 'CLICK CELL TO FILTER WINNING EPISODE', 'eng.map.pill')
       );
       mapCard.append(mapHdr);
 
@@ -2592,7 +2643,9 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
           const tier = bestEp ? bestEp.trustTier : TRUST_TIERS.UNVERIFIED_IN_FLIGHT;
           const btn = el(
             'button',
-            `eng-map-card ${tier.accentClass}${state.selectedCellId === cell.cellId ? ' is-selected' : ''}`
+            `eng-map-card ${tier.accentClass}${state.selectedCellId === cell.cellId ? ' is-selected' : ''}`,
+            null,
+            'eng.map.cell'
           );
           btn.type = 'button';
           btn.addEventListener('click', () => {
@@ -2624,20 +2677,20 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       // Episode Hash-Chain Ledger Table
       const epCard = el('section', 'eng-card');
       const epHdr = el('div', 'eng-card-hdr');
-      epHdr.append(el('span', 'eng-card-title', 'HASH-CHAINED EPISODE LEDGER & LAZY SHARD DRILL-DOWN'));
+      epHdr.append(el('span', 'eng-card-title', 'HASH-CHAINED EPISODE LEDGER & LAZY SHARD DRILL-DOWN', 'eng.ep.hdr'));
 
       const filterBar = el('div', 'eng-btn-row');
-      for (const [fKey, fLabel] of [
-        ['all', `ALL (${episodes.length})`],
-        [TRUST_TIERS.CLASS_A_KERNEL.id, `CLASS A KERNEL (${counts.classA})`],
-        [TRUST_TIERS.CLASS_C_EMPIRICAL.id, `CLASS C EMPIRICAL (${counts.classC})`],
-        [TRUST_TIERS.UNVERIFIED_IN_FLIGHT.id, `IN-FLIGHT (${counts.inFlight})`],
+      for (const [fKey, fLabel, fTip] of [
+        ['all', `ALL (${episodes.length})`, 'eng.filter.all'],
+        [TRUST_TIERS.CLASS_A_KERNEL.id, `CLASS A KERNEL (${counts.classA})`, 'eng.tier.a'],
+        [TRUST_TIERS.CLASS_C_EMPIRICAL.id, `CLASS C EMPIRICAL (${counts.classC})`, 'eng.tier.c'],
+        [TRUST_TIERS.UNVERIFIED_IN_FLIGHT.id, `IN-FLIGHT (${counts.inFlight})`, 'eng.tier.live'],
       ]) {
         filterBar.append(
           makeBtn(fLabel, `btn btn-xs${state.tierFilter === fKey ? ' btn-verify' : ''}`, () => {
             state.tierFilter = fKey;
             render();
-          })
+          }, fTip)
         );
       }
       epHdr.append(filterBar);
@@ -2677,9 +2730,10 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
           if (resolvedMod.startsWith('PhysProof.') && typeof opts.onOpenInIndex === 'function') {
             const targetRow = el('div', 'eng-cell-acts');
             const linkBtn = makeBtn(resolvedMod, 'ctrl-proof-src-btn', () => opts.onOpenInIndex(resolvedMod));
+            linkBtn.dataset.leanMod = resolvedMod;
             targetRow.append(linkBtn);
             if (typeof opts.onOpenSource === 'function') {
-              targetRow.append(makeBtn('LEAN', 'btn btn-xs', () => opts.onOpenSource(resolvedMod)));
+              targetRow.append(makeBtn('LEAN', 'btn btn-xs', () => opts.onOpenSource(resolvedMod), 'eng.btn.source'));
             }
             tdTarget.append(targetRow);
           } else {
@@ -2690,7 +2744,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
             `${ep.flags.verifiedPass ? 'V' : '·'}${ep.flags.nanodaOk ? 'N' : '·'}${ep.flags.hygieneOk ? 'H' : '·'} · L${ep.flags.layer}`;
 
           const tdAct = el('td', 'eng-nowrap');
-          tdAct.append(makeBtn(`EPOCH ${ep.epochId} NODES`, 'btn btn-xs', () => loadEpochShard(ep.epochId)));
+          tdAct.append(makeBtn(`EPOCH ${ep.epochId} NODES`, 'btn btn-xs', () => loadEpochShard(ep.epochId), 'eng.ep.nodes'));
 
           tr.append(
             el('td', 'num eng-mono', `#${ep.episodeId}`),
@@ -2718,13 +2772,14 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
       shardCard.id = 'eng-shard-card';
       const sHdr = el('div', 'eng-card-hdr');
       sHdr.append(
-        el('span', 'eng-card-title', `LAZY EPOCH NODE SHARD · engine-nodes-${state.selectedEpochId}.bin`),
+        el('span', 'eng-card-title', `LAZY EPOCH NODE SHARD · engine-nodes-${state.selectedEpochId}.bin`, 'eng.shard.hdr'),
         el(
           'span',
           shardEntry?.status === 'ready' ? 'pill eng-tier-a' : 'pill pill-muted',
           shardEntry?.status === 'ready'
             ? `${shardEntry.data.header.nodeCount} NODES · CRC32 0x${shardEntry.data.header.crc32Hex}`
-            : (shardEntry?.status || 'IDLE').toUpperCase()
+            : (shardEntry?.status || 'IDLE').toUpperCase(),
+          'eng.shard.status'
         )
       );
       shardCard.append(sHdr);

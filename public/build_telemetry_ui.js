@@ -217,7 +217,8 @@ export function createBuildTelemetryDeck(d) {
             pillStrong,
             document.createTextNode(activeHost.machine_type ? ` · ${activeHost.machine_type}` : ` · ${aMach.label}`)
           );
-          pill.title = `${activeHost.provider || 'Google Colab'} · ${pillTitle}`;
+          pill.dataset.tipKey = 'colab.banner.tier';
+          pill.dataset.tipLive = `${activeHost.provider || 'Google Colab'} · ${pillTitle}`;
           banner.appendChild(pill);
 
           const addSep = (cls = '') => {
@@ -233,6 +234,7 @@ export function createBuildTelemetryDeck(d) {
           if (cpuShort || activeHost.cpu_cores) {
             const gCpu = document.createElement('span');
             gCpu.className = 'bib-spec-grp';
+            gCpu.dataset.tipKey = 'colab.banner.cpu';
             gCpu.appendChild(createTelIcon('cpu', 'tel-ico-sm is-cpu'));
             const stCpu = document.createElement('strong');
             stCpu.textContent = cpuShort || `${activeHost.cpu_cores} vCPU`;
@@ -250,6 +252,7 @@ export function createBuildTelemetryDeck(d) {
             addSep();
             const gRam = document.createElement('span');
             gRam.className = 'bib-spec-grp';
+            gRam.dataset.tipKey = 'colab.banner.ram';
             gRam.appendChild(createTelIcon('ram', 'tel-ico-sm is-gpu'));
             const stRam = document.createElement('strong');
             stRam.textContent = `${Math.round(Number(activeHost.ram_total_gb))}G`;
@@ -261,6 +264,7 @@ export function createBuildTelemetryDeck(d) {
             addSep('bib-hide-md');
             const gDisk = document.createElement('span');
             gDisk.className = 'bib-spec-grp bib-hide-md';
+            gDisk.dataset.tipKey = 'colab.banner.disk';
             gDisk.appendChild(createTelIcon('disk', 'tel-ico-sm'));
             gDisk.appendChild(document.createTextNode(
               activeHost.disk_free_gb != null
@@ -276,6 +280,7 @@ export function createBuildTelemetryDeck(d) {
             addSep('bib-hide-md');
             const gOs = document.createElement('span');
             gOs.className = 'bib-spec-grp bib-hide-md';
+            gOs.dataset.tipKey = 'colab.banner.os';
             gOs.appendChild(createTelIcon('os', 'tel-ico-sm'));
             gOs.appendChild(document.createTextNode([distroShort, leanShort].filter(Boolean).join(' · ')));
             banner.appendChild(gOs);
@@ -291,6 +296,7 @@ export function createBuildTelemetryDeck(d) {
             addSep();
             const gGeo = document.createElement('span');
             gGeo.className = 'bib-spec-grp';
+            gGeo.dataset.tipKey = 'colab.banner.geo';
             if (bFlags) gGeo.appendChild(bFlags);
             if (zoneLabel) {
               const zStrong = document.createElement('strong');
@@ -429,6 +435,7 @@ export function createBuildTelemetryDeck(d) {
       }
       const summarySpan = document.createElement('span');
       summarySpan.className = 'build-mod-summary';
+      summarySpan.dataset.tipKey = 'colab.mod_summary';
       const timingNote = leanProfiledCnt > 0
         ? `${leanProfiledCnt} Lean-profiled`
         : wallTimedCnt > 0
@@ -522,8 +529,9 @@ export function createBuildTelemetryDeck(d) {
         if (rawTargets.length) {
           const roleEl = document.createElement('span');
           roleEl.className = isRootTarget ? 'build-mod-role is-root' : 'build-mod-role is-dep';
+          roleEl.dataset.tipKey = 'colab.mod_role';
           roleEl.textContent = isRootTarget ? 'ROOT' : 'DEP';
-          roleEl.title = isRootTarget
+          roleEl.dataset.tipLive = isRootTarget
             ? 'Directly requested lake build target'
             : 'Transitive upstream Lean 4 dependency compiled for requested build targets';
           tdMod.appendChild(roleEl);
@@ -538,10 +546,14 @@ export function createBuildTelemetryDeck(d) {
         const shownWallMs = m.elapsed_ms || parsedWallMs;
         if (shownWallMs > 0) {
           tdWall.textContent = shownWallMs >= 1000 ? `${(shownWallMs / 1000).toFixed(2)}s` : `${Math.round(shownWallMs)}ms`;
-          if (parsedWallMs > 0) tdWall.title = 'Parsed from Lake Built duration in live feed';
+          if (parsedWallMs > 0) {
+            tdWall.dataset.tipKey = 'colab.mod_wall';
+            tdWall.dataset.tipLive = 'Parsed from Lake Built duration in live feed';
+          }
         } else if (estMs > 0) {
           tdWall.textContent = `~${estMs >= 1000 ? `${(estMs / 1000).toFixed(1)}s` : `${Math.round(estMs)}ms`}`;
-          tdWall.title = 'Arrival delta from previous module completion';
+          tdWall.dataset.tipKey = 'colab.mod_wall';
+          tdWall.dataset.tipLive = 'Arrival delta from previous module completion';
           tdWall.style.color = 'var(--ink-2)';
         } else {
           tdWall.textContent = '—';
@@ -558,8 +570,9 @@ export function createBuildTelemetryDeck(d) {
         const tdAx = document.createElement('td');
         const axList = Array.isArray(m.axioms) ? m.axioms : [];
         tdAx.className = axList.length ? (hasCustomAx ? 'ax-custom' : 'ax-ok') : '';
+        tdAx.dataset.tipKey = 'colab.mod_axioms';
         tdAx.textContent = axList.length ? axList.join(', ') : 'standard/none';
-        tdAx.title = tdAx.textContent;
+        tdAx.dataset.tipLive = tdAx.textContent;
         const tdSt = document.createElement('td');
         tdSt.className = m.status === 'ok' ? 'c-pure' : m.status === 'failed' ? 'c-ax' : 'c-live';
         tdSt.textContent = (m.status || 'ok').toUpperCase();
@@ -914,6 +927,7 @@ export function createBuildTelemetryDeck(d) {
           .filter(Boolean);
         const tgtCell = document.createElement('div');
         tgtCell.className = 'build-spec-cell is-wide';
+        tgtCell.dataset.tipKey = 'colab.spec.targets';
         const tK = document.createElement('span');
         tK.className = 'sk';
         tK.append(
@@ -1079,9 +1093,10 @@ export function createBuildTelemetryDeck(d) {
       ? `STACKED ACTIVE COMPUTE MACHINES (${plan.liveRuns.length} LIVE STREAMING IN PARALLEL)`
       : `STACKED COMPUTE MACHINES (${plan.picked.length} FULL-WIDTH RIGS · AUTO-STACKS ALL LIVE MACHINES)`;
 
-    const mkMiniSpark = (label, valCls) => {
+    const mkMiniSpark = (label, valCls, tipKey = '') => {
       const box = document.createElement('div');
       box.className = 'bsc-spark-box';
+      if (tipKey) box.dataset.tipKey = tipKey;
       const sh = document.createElement('div');
       sh.className = 'bsc-spark-hdr';
       const k = document.createElement('span');
@@ -1112,26 +1127,33 @@ export function createBuildTelemetryDeck(d) {
       dot.className = 'dot';
       const idStrong = document.createElement('strong');
       idStrong.className = 'bsc-id';
+      idStrong.dataset.tipKey = 'bsc.card';
       idStrong.textContent = runId;
       const stBadge = document.createElement('span');
       stBadge.className = 'badge';
       const machPill = document.createElement('span');
       machPill.className = 'bib-pill';
+      machPill.dataset.tipKey = 'colab.banner.tier';
       const specTxt = document.createElement('span');
       specTxt.className = 'bsc-specs';
+      specTxt.dataset.tipKey = 'bsc.specs';
       const geoSpan = document.createElement('span');
       geoSpan.className = 'bsc-geo';
+      geoSpan.dataset.tipKey = 'colab.banner.geo';
       leftGrp.append(dot, idStrong, stBadge, machPill, specTxt, geoSpan);
 
       const rightGrp = document.createElement('div');
       rightGrp.className = 'bsc-right';
       const diagPill = document.createElement('span');
       diagPill.className = 'pill';
+      diagPill.dataset.tipKey = 'bad.diagnosis';
       const metaEl = document.createElement('span');
       metaEl.className = 'bsc-meta';
+      metaEl.dataset.tipKey = 'bsc.meta';
       const focusBtn = document.createElement('button');
       focusBtn.type = 'button';
       focusBtn.className = 'btn btn-xs';
+      focusBtn.dataset.tipKey = 'bsc.inspect';
       focusBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         selectBuildRun(runId);
@@ -1142,9 +1164,9 @@ export function createBuildTelemetryDeck(d) {
 
       const sparksRow = document.createElement('div');
       sparksRow.className = 'bsc-sparks';
-      const spCpu = mkMiniSpark('CPU % & CORES', 'c-live');
-      const spRam = mkMiniSpark('MEMORY', 'c-pure');
-      const spIo = mkMiniSpark('DISK + NET IO', 'c-sorry');
+      const spCpu = mkMiniSpark('CPU % & CORES', 'c-live', 'bsc.spark.cpu');
+      const spRam = mkMiniSpark('MEMORY', 'c-pure', 'bsc.spark.ram');
+      const spIo = mkMiniSpark('DISK + NET IO', 'c-sorry', 'bsc.spark.io');
       sparksRow.append(spCpu.box, spRam.box, spIo.box);
       card.appendChild(sparksRow);
 
@@ -1152,8 +1174,10 @@ export function createBuildTelemetryDeck(d) {
       foot.className = 'bsc-foot';
       const tgtWrap = document.createElement('span');
       tgtWrap.className = 'bsc-targets';
+      tgtWrap.dataset.tipKey = 'colab.spec.targets';
       const diagTxt = document.createElement('span');
       diagTxt.className = 'bsc-diag-txt';
+      diagTxt.dataset.tipKey = 'bad.diagnosis';
       foot.append(tgtWrap, diagTxt);
       card.appendChild(foot);
 
@@ -1327,6 +1351,7 @@ export function createBuildTelemetryDeck(d) {
       const frag = document.createDocumentFragment();
       const hdr = document.createElement('div');
       hdr.className = 'bfs-hdr';
+      hdr.dataset.tipKey = 'bfs.hdr';
       const hLeft = document.createElement('span');
       hLeft.className = 'bfs-title';
       const hdrTitleTxt = document.createTextNode(headerTitleStr);
@@ -1422,9 +1447,11 @@ export function createBuildTelemetryDeck(d) {
     dHdr.className = 'bad-hdr';
     const dTitle = document.createElement('span');
     dTitle.className = 'bad-title';
+    dTitle.dataset.tipKey = 'bad.diag.hdr';
     dTitle.append(createTelIcon('gauge', 'tel-ico-sm is-cpu'), document.createTextNode('LIVE BOTTLENECK & RESOURCE DIAGNOSTICS'));
     const dBadge = document.createElement('span');
     dBadge.className = `pill ${an.diagnosis.tone}`;
+    dBadge.dataset.tipKey = 'bad.diagnosis';
     dBadge.textContent = an.diagnosis.label;
     dHdr.append(dTitle, dBadge);
 
@@ -1435,6 +1462,7 @@ export function createBuildTelemetryDeck(d) {
     // Phase split SVG stacked bar
     const phBox = document.createElement('div');
     phBox.className = 'bad-phase-box';
+    phBox.dataset.tipKey = 'bad.phase_split';
     const phTop = document.createElement('div');
     phTop.className = 'bad-sub-hdr';
     phTop.textContent = 'EXECUTION PHASE SPLIT (500MS SAMPLE SIGNATURE)';
@@ -1529,9 +1557,11 @@ export function createBuildTelemetryDeck(d) {
     mHdr.className = 'bad-hdr';
     const mTitle = document.createElement('span');
     mTitle.className = 'bad-title';
+    mTitle.dataset.tipKey = 'bad.pareto.hdr';
     mTitle.append(createTelIcon('tree', 'tel-ico-sm is-gpu'), document.createTextNode('COMPILE COST PARETO & LIVE COMPILER ACTIVITY'));
     const mBadge = document.createElement('span');
     mBadge.className = 'pill pill-muted';
+    mBadge.dataset.tipKey = 'bad.pareto.hdr';
     mBadge.textContent = an.pareto.length ? `${an.pareto.length} hotspots · ${an.namespaces.length} namespaces` : 'live compiler tail';
     mHdr.append(mTitle, mBadge);
     pMod.appendChild(mHdr);
@@ -1544,7 +1574,9 @@ export function createBuildTelemetryDeck(d) {
         const row = document.createElement('button');
         row.type = 'button';
         row.className = 'bad-pareto-row';
-        row.title = `${item.module} — ${item.wallMs >= 1000 ? `${(item.wallMs / 1000).toFixed(2)}s` : `${Math.round(item.wallMs)}ms`} (${item.sharePct.toFixed(0)}% of run compile wall) — click to open Lean 4 Viewer`;
+        row.dataset.leanMod = item.module;
+        row.dataset.tipKey = 'bad.pareto.row';
+        row.dataset.tipLive = `${item.module} — ${item.wallMs >= 1000 ? `${(item.wallMs / 1000).toFixed(2)}s` : `${Math.round(item.wallMs)}ms`} (${item.sharePct.toFixed(0)}% of run compile wall)`;
         row.addEventListener('click', () => ctx.openLeanViewer?.(item.module));
 
         const lbl = document.createElement('span');
@@ -1586,6 +1618,7 @@ export function createBuildTelemetryDeck(d) {
         for (const ns of an.namespaces) {
           const ch = document.createElement('span');
           ch.className = 'bad-ns-chip';
+          ch.dataset.tipKey = 'bad.ns_chip';
           ch.textContent = `${ns.ns} (${ns.count}m · ${ns.totalMs >= 1000 ? `${(ns.totalMs / 1000).toFixed(1)}s` : `${Math.round(ns.totalMs)}ms`} · ${Math.round(ns.sharePct)}%)`;
           nsWrap.appendChild(ch);
         }
@@ -1598,6 +1631,7 @@ export function createBuildTelemetryDeck(d) {
     tailWrap.className = 'bad-tail';
     const tailHdr = document.createElement('div');
     tailHdr.className = 'bad-sub-hdr';
+    tailHdr.dataset.tipKey = 'bad.tail';
     tailHdr.textContent = 'LIVE LEAN 4 / LAKE COMPILER STREAM TAIL (MAIN ROOM)';
     tailWrap.appendChild(tailHdr);
     const leanEvs = tailSrc
@@ -1642,12 +1676,14 @@ export function createBuildTelemetryDeck(d) {
     fHdr.className = 'bad-hdr';
     const fTitle = document.createElement('span');
     fTitle.className = 'bad-title';
+    fTitle.dataset.tipKey = 'bad.fleet.hdr';
     fTitle.append(
       createTelIcon('cloud', 'tel-ico-sm is-cpu'),
       document.createTextNode(`CLOUD COMPUTE FLEET LEDGER · LAST ${fleet.total} OF ${fmtNum(totalAllTimeRuns)} FOREVER RUNS`)
     );
     const fMeta = document.createElement('span');
     fMeta.className = 'bad-fleet-kpis';
+    fMeta.dataset.tipKey = 'bad.fleet.hdr';
     fMeta.textContent = `${fleet.ok} ok · ${fleet.fail} fail (${fleet.passRatePct.toFixed(0)}% pass) · ${fmtNum(fleet.totalMods)} mods · ${fmtDurationS(fleet.totalWallS)} compute · ${fleet.totalCu.toFixed(3)} CU ($${fleet.totalUsd.toFixed(3)})`;
     fHdr.append(fTitle, fMeta);
     pFleet.appendChild(fHdr);
@@ -1659,6 +1695,7 @@ export function createBuildTelemetryDeck(d) {
       for (const rg of fleet.regions.slice(0, 6)) {
         const chip = document.createElement('span');
         chip.className = 'bad-region-chip';
+        chip.dataset.tipKey = 'bad.fleet.region';
         const fl = createGeoFlagPair(rg);
         if (fl) chip.appendChild(fl);
         chip.appendChild(document.createTextNode(`${rg.label}${rg.edge_colo ? ` · CF ${rg.edge_colo}` : ''} (${rg.count})`));
@@ -1667,6 +1704,7 @@ export function createBuildTelemetryDeck(d) {
       for (const [tierLbl, cnt] of fleet.tiers.slice(0, 4)) {
         const tc = document.createElement('span');
         tc.className = 'bad-region-chip is-tier';
+        tc.dataset.tipKey = 'bad.fleet.region';
         tc.append(createTelIcon('cpu', 'tel-ico-sm is-cpu'), document.createTextNode(`${tierLbl} (${cnt})`));
         regBar.appendChild(tc);
       }
@@ -1677,6 +1715,7 @@ export function createBuildTelemetryDeck(d) {
     if (fleet.timeline.length >= 2) {
       const chartWrap = document.createElement('div');
       chartWrap.className = 'bad-timeline-wrap';
+      chartWrap.dataset.tipKey = 'bad.fleet.timeline';
       const W = 1000;
       const H = 48;
       const svg = document.createElementNS(SVG_NS, 'svg');
@@ -1802,8 +1841,8 @@ export function createBuildTelemetryDeck(d) {
         pinBtn.type = 'button';
         const isPinned = pinnedStackRunIds.has(r.run_id);
         pinBtn.className = `btn btn-xs${isPinned ? ' active' : ''}`;
+        pinBtn.dataset.tipKey = 'bad.fleet.stack_btn';
         pinBtn.textContent = isPinned ? 'PINNED' : '+STACK';
-        pinBtn.title = isPinned ? 'Unpin from stacked compute deck' : 'Pin this run into the stacked compute deck';
         pinBtn.addEventListener('click', (e) => {
           e.stopPropagation();
           if (pinnedStackRunIds.has(r.run_id)) pinnedStackRunIds.delete(r.run_id);

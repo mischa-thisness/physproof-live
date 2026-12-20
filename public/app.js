@@ -557,12 +557,14 @@ function initPool(minCount = 0) {
     rowEl.setAttribute('role', 'row');
     const sMod = mkEl('span', 'c-mod'), sLdot = mkEl('span', 'c-ldot'), sPp = mkEl('span', 'c-pp');
     sMod.setAttribute('role', 'gridcell');
-    const sSil = mkEl('button', 'c-sil', 'SILICON'), sVend = mkEl('span', 'c-vend', 'VENDOR', 'External vendored Lean 4 dependency audited in corpus closure'), sAg = svgEl('svg', { class: 'c-ag', 'aria-hidden': 'true' }), sAgU = svgEl('use'), sPath = mkEl('span', 'c-path'), sArea = mkEl('span', 'c-area'), sLeaf = mkEl('span', 'c-leaf'), sActs = mkEl('span', 'c-acts');
+    const sSil = mkEl('button', 'c-sil', 'SILICON'), sVend = mkEl('span', 'c-vend', 'VENDOR'), sAg = svgEl('svg', { class: 'c-ag', 'aria-hidden': 'true' }), sAgU = svgEl('use'), sPath = mkEl('span', 'c-path'), sArea = mkEl('span', 'c-area'), sLeaf = mkEl('span', 'c-leaf'), sActs = mkEl('span', 'c-acts');
+    sVend.dataset.tipKey = 'row.badge.vendor';
     sAg.appendChild(sAgU);
     sPath.append(sArea, sLeaf);
-    const btnGraph = mkEl('button', 'r-act', '⌖', 'Fly to module in #graph Observatory');
-    const btnVer = mkEl('button', 'r-act r-act-v', 'K', 'Verify in browser Lean 4 kernel (nanoda_lib Wasm)');
-    const btnSrc = mkEl('button', 'r-act r-act-src', '‹›', 'Open beautified Lean 4 source viewer');
+    const btnGraph = mkEl('button', 'r-act', '⌖');
+    const btnVer = mkEl('button', 'r-act r-act-v', 'K');
+    const btnSrc = mkEl('button', 'r-act r-act-src', '‹›');
+    btnSrc.dataset.tipKey = 'row.act.source';
     sLdot.hidden = sPp.hidden = sSil.hidden = sVend.hidden = btnVer.hidden = true;
     sActs.append(btnGraph, btnVer, btnSrc);
     sMod.append(sLdot, sAg, sPp, sSil, sVend, sPath, sActs);
@@ -645,7 +647,7 @@ const setCell = (node, slot, idx, txt, cls, i1 = '', i2 = '', sub = '', b2 = '',
     if (b2) { node._sbt.textContent = b2; node._sa.className = 'st-a st-pill st-sorry'; }
     else { node._sbt.textContent = ''; node._sa.className = 'st-a'; }
   }
-  if (tip !== node._tip) { node._tip = tip; if (tip) node.title = tip; else node.removeAttribute('title'); }
+  if (tip !== node._tip) { node._tip = tip; if (tip) { node.dataset.tipKey = 'row.stat.dual'; node.dataset.tipLive = tip; } else { delete node.dataset.tipKey; delete node.dataset.tipLive; } }
 };
 const wallCls = (ms) => (ms >= 18e4 ? 'c-wall wh-4' : ms >= 9e4 ? 'c-wall wh-3' : ms >= 3e4 ? 'c-wall wh-2' : ms >= 1e4 ? 'c-wall wh-1' : ms > 0 ? 'c-wall wh-0' : '');
 const statSpec = (m, pr) => (pr ? ['#ig-kern', `${m.status} ·K`, 'st-pill st-kern', '', '', ''] : [m.statIco, m.statLbl, m.statDual ? 'is-dual' : m.statTone, m.statTrail, m.statSecLbl || '', m.statTip || '']);
@@ -1319,7 +1321,7 @@ function populateHeader(edgeInfo) {
   if (qInput && s.total_modules) qInput.placeholder = `Search ${fmtNum(s.total_modules)} modules, concepts, PP-0001, is:nd…`;
 
   const optFrag = document.createDocumentFragment(), wFrag = document.createDocumentFragment();
-  const mkWBtn = (areaId, lbl) => { const b = Object.assign(document.createElement('button'), { type: 'button', className: areaFilter === areaId ? 'warea active' : 'warea', textContent: lbl }); b.dataset.area = String(areaId); return b; };
+  const mkWBtn = (areaId, lbl) => { const b = Object.assign(document.createElement('button'), { type: 'button', className: areaFilter === areaId ? 'warea active' : 'warea', textContent: lbl }); b.dataset.area = String(areaId); b.dataset.tipKey = 'idx.watch_area'; return b; };
   wFrag.appendChild(mkWBtn(-1, `All (${s.total_modules})`));
   for (const a of meta.areas) {
     optFrag.appendChild(Object.assign(document.createElement('option'), { value: String(a.id), textContent: `${a.name} (${a.count})` }));

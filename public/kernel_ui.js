@@ -293,6 +293,7 @@ export function createKernelVerifier({
           const xBtn = document.createElement('button');
           xBtn.type = 'button';
           xBtn.className = 'k-banner-x';
+          xBtn.dataset.tipKey = 'kernel.dismiss';
           xBtn.textContent = '✕';
           xBtn.addEventListener('click', () => {
             renderResult([]);
@@ -342,6 +343,7 @@ export function createKernelVerifier({
         const xBtn = document.createElement('button');
         xBtn.type = 'button';
         xBtn.className = 'k-banner-x';
+        xBtn.dataset.tipKey = 'kernel.dismiss';
         xBtn.textContent = '✕';
         xBtn.addEventListener('click', () => {
           renderResult([]);
@@ -388,8 +390,8 @@ export function createKernelVerifier({
         if (rightEl && btnEl) {
           const cic0Pill = document.createElement('span');
           cic0Pill.className = 'pill k-pill-cic0';
+          cic0Pill.dataset.tipKey = 'kernel.pill.cic0';
           cic0Pill.textContent = 'CIC_0';
-          cic0Pill.title = 'Pure CIC_0 target cone: 0 axioms, 0 quots, 0 opaques';
           rightEl.insertBefore(cic0Pill, btnEl);
           cic0PillByKey.set(k, cic0Pill);
         }
@@ -454,8 +456,8 @@ export function createKernelVerifier({
       if (item.zero_axioms === true || verifiedStats.get(key)?.zero_axioms === true) {
         const cic0Pill = document.createElement('span');
         cic0Pill.className = 'pill k-pill-cic0';
+        cic0Pill.dataset.tipKey = 'kernel.pill.cic0';
         cic0Pill.textContent = 'CIC_0';
-        cic0Pill.title = 'Pure CIC_0 target cone: 0 axioms, 0 quots, 0 opaques';
         right.appendChild(cic0Pill);
         cic0PillByKey.set(key, cic0Pill);
       }
@@ -463,8 +465,9 @@ export function createKernelVerifier({
       if (isHeavy) {
         const heavyPill = document.createElement('span');
         heavyPill.className = 'pill k-pill-heavy';
+        heavyPill.dataset.tipKey = 'kernel.pill.heavy';
+        heavyPill.dataset.tipLive = `${heavyAuditRamLabel(item)} peak Wasm RAM`;
         heavyPill.textContent = 'HEAVY AUDIT';
-        heavyPill.title = `${heavyAuditRamLabel(item)} RAM · Desktop Heavy Audit (requires click confirmation; skipped by Verify All)`;
         right.appendChild(heavyPill);
       }
 
@@ -472,9 +475,10 @@ export function createKernelVerifier({
       btn.type = 'button';
       btn.className = 'btn btn-xs btn-verify k-verify-btn';
       btn.textContent = 'VERIFY';
-      btn.title = isHeavy
-        ? `${heavyAuditRamLabel(item)} RAM · Desktop Heavy Audit — click to confirm before running on desktop CPU`
-        : 'Independently typecheck this exported proof closure on your browser CPU via nanoda_lib Wasm';
+      if (isHeavy) {
+        btn.dataset.tipKey = 'kernel.verify.heavy';
+        btn.dataset.tipLive = `${heavyAuditRamLabel(item)} peak Wasm RAM`;
+      }
       btn.addEventListener('click', (ev) => {
         ev.stopPropagation();
         verifyProof(item);
@@ -506,6 +510,7 @@ export function createKernelVerifier({
         const srcBtn = document.createElement('button');
         srcBtn.type = 'button';
         srcBtn.className = 'btn btn-xs';
+        srcBtn.dataset.tipKey = 'kernel.btn.source';
         srcBtn.textContent = 'LEAN SOURCE';
         srcBtn.addEventListener('click', (ev) => {
           ev.stopPropagation();
@@ -574,11 +579,12 @@ export function createKernelVerifier({
       head.className = 'k-heavy-guard-head';
       const title = document.createElement('span');
       title.className = 'k-heavy-guard-title';
+      title.dataset.tipKey = 'kernel.heavy.title';
       title.textContent = `${ram} RAM · Desktop Heavy Audit`;
       const dismissBtn = document.createElement('button');
       dismissBtn.type = 'button';
       dismissBtn.className = 'k-banner-x';
-      dismissBtn.title = 'Cancel heavy audit confirmation';
+      dismissBtn.dataset.tipKey = 'kernel.dismiss';
       dismissBtn.setAttribute('aria-label', 'Cancel heavy audit');
       dismissBtn.textContent = '✕';
       dismissBtn.addEventListener('click', () => {
@@ -607,6 +613,7 @@ export function createKernelVerifier({
       const cancelBtn = document.createElement('button');
       cancelBtn.type = 'button';
       cancelBtn.className = 'btn btn-xs';
+      cancelBtn.dataset.tipKey = 'kernel.heavy.cancel';
       cancelBtn.textContent = 'CANCEL';
       cancelBtn.addEventListener('click', () => {
         activeKey = null;
@@ -694,7 +701,7 @@ export function createKernelVerifier({
             const clearBtn = document.createElement('button');
             clearBtn.type = 'button';
             clearBtn.className = 'k-banner-x';
-            clearBtn.title = 'Dismiss pinned verification certificate';
+            clearBtn.dataset.tipKey = 'kernel.dismiss';
             clearBtn.setAttribute('aria-label', 'Dismiss certificate');
             clearBtn.textContent = '✕';
             clearBtn.addEventListener('click', () => {
@@ -707,6 +714,7 @@ export function createKernelVerifier({
             if (r.zero_axioms === true) {
               const tier0Badge = document.createElement('div');
               tier0Badge.className = 'k-tier0-badge';
+              tier0Badge.dataset.tipKey = 'kernel.tier0_badge';
               const tier0Dot = document.createElement('span');
               tier0Dot.className = 'k-tier0-dot';
               tier0Dot.setAttribute('aria-hidden', 'true');
@@ -768,6 +776,7 @@ export function createKernelVerifier({
             if (r.target_type) {
               const tyLbl = document.createElement('div');
               tyLbl.className = 'k-ty-lbl';
+              tyLbl.dataset.tipKey = 'kernel.type_sig';
               tyLbl.textContent = 'KERNEL-VERIFIED TYPE SIGNATURE (pretty-printed by nanoda_lib):';
               const pre = document.createElement('pre');
               pre.className = 'k-ty-pre';
@@ -802,6 +811,7 @@ export function createKernelVerifier({
               const copySvgBtn = document.createElement('button');
               copySvgBtn.type = 'button';
               copySvgBtn.className = 'btn btn-xs';
+              copySvgBtn.dataset.tipKey = 'receipt.copy_svg';
               copySvgBtn.textContent = 'COPY RECEIPT SVG';
               copySvgBtn.addEventListener('click', () => {
                 loadReceipt().then((mod) => mod.copyReceiptSvg(buildSpec(), copySvgBtn)).catch(() => {});
@@ -809,6 +819,7 @@ export function createKernelVerifier({
               const copyMdBtn = document.createElement('button');
               copyMdBtn.type = 'button';
               copyMdBtn.className = 'btn btn-xs';
+              copyMdBtn.dataset.tipKey = 'receipt.copy_md';
               copyMdBtn.textContent = 'COPY MD RECEIPT';
               copyMdBtn.addEventListener('click', () => {
                 loadReceipt().then((mod) => mod.copyReceiptMarkdown(buildSpec(), copyMdBtn)).catch(() => {});

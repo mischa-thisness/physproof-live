@@ -57,13 +57,16 @@ export function createCommandPalette(actions) {
     root.hidden = true;
 
     const hdr = document.createElement('div'); hdr.className = 'sp-hdr';
+    hdr.dataset.tipKey = 'palette.hdr';
     const title = document.createElement('span'); title.textContent = 'COMMAND PALETTE (⌘K)';
     const xBtn = document.createElement('button'); xBtn.type = 'button'; xBtn.className = 'btn btn-xs btn-round'; xBtn.textContent = '✕';
+    xBtn.dataset.tipKey = 'palette.close';
     xBtn.addEventListener('click', close);
     hdr.append(title, xBtn);
 
     inputEl = document.createElement('input');
     inputEl.type = 'search'; inputEl.className = 'log-search-in';
+    inputEl.dataset.tipKey = 'palette.input';
     inputEl.placeholder = 'Jump to view, What-If simulator, concept ray (e.g. consciousness)…';
     inputEl.autocomplete = 'off'; inputEl.spellcheck = false;
     inputEl.addEventListener('input', () => { activeIdx = 0; if (!hybridMod) loadHybrid().then(() => render()); render(); });

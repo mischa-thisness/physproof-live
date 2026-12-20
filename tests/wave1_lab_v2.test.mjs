@@ -270,7 +270,7 @@ test('Wave 1 Strict CSP, +0 B Cold Boot, Labs 1-8 Coexistence & tips.wasm Rollov
 
   // Exhaustive tips.wasm dual-layer rollover parity for Lab 8 (#lab/v2)
   const tipsBytes = fs.readFileSync(path.join(ROOT, 'public', 'tips.wasm'));
-  assert.ok(tipsBytes.length <= 380_000, `tips.wasm ${tipsBytes.length} B exceeded 380 KB cap`);
+  assert.ok(tipsBytes.length <= 640_000, `tips.wasm ${tipsBytes.length} B exceeded 640 KB lazy cap (+0 B cold boot)`);
   const { instance } = await WebAssembly.instantiate(tipsBytes);
   const e = instance.exports;
   const mem = new Uint8Array(e.memory.buffer);

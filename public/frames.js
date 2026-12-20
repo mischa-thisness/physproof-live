@@ -194,11 +194,12 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
     right.className = 'f-hdr-right';
     const tierEl = document.createElement('i');
     tierEl.className = 'f-tier-lbl';
+    tierEl.dataset.tipKey = 'frames.tier';
     const maxBtn = document.createElement('button');
     maxBtn.type = 'button';
     maxBtn.className = 'f-max-btn';
     maxBtn.appendChild(makeFullscreenIcon(false));
-    maxBtn.title = 'Fullscreen / Focus frame (Shift+F · Esc to exit)';
+    maxBtn.dataset.tipKey = 'frames.max';
     maxBtn.setAttribute('aria-label', `Fullscreen ${title}`);
     right.append(tierEl, maxBtn);
     hdrEl.appendChild(right);
@@ -283,7 +284,7 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
       btn.textContent = 'FRAMES ▾';
       btn.setAttribute('aria-expanded', 'false');
       btn.setAttribute('aria-controls', 'frames-pop');
-      btn.title = 'Show, hide, fold, or apply presets to modular frames (] folds right column)';
+      btn.dataset.tipKey = 'frames.menu';
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         if (menuView === viewKey && popEl && !popEl.hidden) closeMenu(false);
@@ -410,10 +411,12 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
 
     const hdr = document.createElement('div');
     hdr.className = 'sp-hdr';
+    hdr.dataset.tipKey = 'frames.pop_hdr';
     const title = document.createElement('span');
     title.textContent = `FRAMES · ${sol.bucket.toUpperCase()} TIER`;
     const xBtn = document.createElement('button');
     xBtn.type = 'button'; xBtn.className = 'btn btn-xs btn-round'; xBtn.textContent = '✕';
+    xBtn.dataset.tipKey = 'frames.close';
     xBtn.addEventListener('click', () => closeMenu(true));
     hdr.append(title, xBtn);
 
@@ -421,7 +424,7 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
     presets.className = 'frames-pop-presets';
     for (const [k, l] of [['full', 'Full'], ['focus', 'Focus P0'], ['audit', 'Audit'], ['reset', 'Reset']]) {
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'btn btn-xs'; b.dataset.ctrl = k === 'reset' ? 'ghost' : 'chip'; b.textContent = l;
+      b.type = 'button'; b.className = 'btn btn-xs'; b.dataset.ctrl = k === 'reset' ? 'ghost' : 'chip'; b.dataset.tipKey = `frames.preset_${k}`; b.textContent = l;
       b.addEventListener('click', () => applyPreset(viewKey, k));
       presets.appendChild(b);
     }
@@ -435,6 +438,7 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
       const hidden = ((st >>> 3) & 1) === 1;
       const row = document.createElement('div'); row.className = 'frames-pop-item';
       const lbl = document.createElement('label');
+      lbl.dataset.tipKey = 'frames.toggle';
       const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !hidden;
       cb.addEventListener('change', () => {
         store[sol.bucket][r.id] = { ...(store[sol.bucket][r.id] || {}), hidden: !cb.checked };
@@ -443,7 +447,7 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
       const txt = document.createElement('span'); txt.textContent = `${r.title} (${r.tier})`;
       lbl.append(cb, txt);
       const fb = document.createElement('button');
-      fb.type = 'button'; fb.className = 'btn btn-xs'; fb.dataset.ctrl = 'ghost'; fb.textContent = folded ? 'Unfold' : 'Fold';
+      fb.type = 'button'; fb.className = 'btn btn-xs'; fb.dataset.ctrl = 'ghost'; fb.dataset.tipKey = 'frames.fold'; fb.textContent = folded ? 'Unfold' : 'Fold';
       fb.addEventListener('click', () => {
         store[sol.bucket][r.id] = { ...(store[sol.bucket][r.id] || {}), folded: !folded, hidden: false };
         saveStore(store); applyViewLayout(viewKey); renderMenu(viewKey);

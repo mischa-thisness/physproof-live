@@ -591,8 +591,8 @@ function createLeanTagPill(cls = 'ev-tag ev-lean-pill') {
   const pill = document.createElement('span');
   pill.className = cls;
   pill.dataset.liveTag = 'LEAN';
+  pill.dataset.tipKey = 'live.lean_tag';
   pill.setAttribute('aria-label', 'Lean 4');
-  pill.title = 'Lean 4 compiler / Lake toolchain stream';
   pill.appendChild(createLeanLogoSvg());
   return pill;
 }
@@ -877,7 +877,8 @@ function appendRichTokensToNode(parent, tokens, { onOpenSource, onOpenDoc, onOpe
       btn.type = 'button';
       btn.className = 'ev-doc-link';
       btn.textContent = tk.value;
-      btn.title = `${tk.title || tk.relPath} — open in Markdown Viewer`;
+      btn.dataset.tipKey = 'live.doc_link';
+      btn.dataset.tipLive = tk.title || tk.relPath;
       btn.addEventListener('click', (ev) => {
         ev.stopPropagation();
         onOpenDoc?.(tk.relPath, { kind: 'md', repo: tk.repo || 'physproof', relPath: tk.relPath, sha: 'main' });
@@ -890,9 +891,8 @@ function appendRichTokensToNode(parent, tokens, { onOpenSource, onOpenDoc, onOpe
       a.target = '_blank';
       a.rel = 'noopener';
       a.textContent = tk.allowlisted ? tk.value.replace(/^https:\/\/github\.com\//i, 'github:') : tk.value;
-      a.title = tk.allowlisted
-        ? `${tk.value} — click to open in Source Viewer (Ctrl+click for GitHub)`
-        : tk.value;
+      a.dataset.tipKey = 'live.url_link';
+      a.dataset.tipLive = tk.value;
       if (tk.allowlisted && onOpenSource) {
         a.addEventListener('click', (ev) => {
           if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button) return;
@@ -912,7 +912,7 @@ function appendRichTokensToNode(parent, tokens, { onOpenSource, onOpenDoc, onOpe
       btn.dataset.tipTone = tk.entry.cat === 'epistemic' ? 'pure' : tk.entry.cat === 'silicon' ? 'sorry' : 'live';
       btn.dataset.tip = tk.entry.tech
         ? `${tk.entry.tech}\x1e${tk.entry.intuition || ''}`
-        : `Click to open ${tk.entry.term} in the PhysProof Full-Stack Glossary.\x1ePairs technical definitions, plain-English intuition, Lean source links, and live verification chips.`;
+        : `Click to open ${tk.entry.term} in the PhysProof Full-Stack Glossary.\x1eConnects technical definitions to Lean source files, interactive views, and live verification chips.`;
       hydrateGlossaryTipOnHover(btn, tk.entry.id);
       btn.textContent = tk.value;
       btn.addEventListener('click', (ev) => {
@@ -982,7 +982,8 @@ function buildLeanStripFragment(bodyTxt, richOpts = {}, parsedJob = null) {
     } else {
       vEl.textContent = job.verb;
     }
-    vEl.title = raw;
+    vEl.dataset.tipKey = 'live.lean_verb';
+    vEl.dataset.tipLive = raw;
     frag.appendChild(vEl);
 
     const modBtn = document.createElement('button');
@@ -1001,7 +1002,8 @@ function buildLeanStripFragment(bodyTxt, richOpts = {}, parsedJob = null) {
       const fPill = document.createElement('span');
       fPill.className = 'ev-pr-facet';
       fPill.textContent = `:${job.facet}`;
-      fPill.title = `Lake build facet :${job.facet} for ${job.mod}`;
+      fPill.dataset.tipKey = 'live.facet';
+      fPill.dataset.tipLive = `Lake facet :${job.facet} (${job.mod})`;
       frag.appendChild(fPill);
     }
     if (job.dur) {
@@ -1023,13 +1025,15 @@ function buildLeanStripFragment(bodyTxt, richOpts = {}, parsedJob = null) {
         cntEl.className = 'ev-lf-cnt';
         cntEl.textContent = bp.compactFrac;
         fr.append(pctEl, cntEl);
-        fr.title = `Lake DAG step ${bp.exactFrac} (${bp.pctExact}% · ${bp.remaining.toLocaleString()} remaining)`;
+        fr.dataset.tipKey = 'live.dag_progress';
+        fr.dataset.tipLive = `Lake DAG ${bp.exactFrac} (${bp.pctExact}% · ${bp.remaining.toLocaleString()} left)`;
         frag.appendChild(fr);
       } else {
         const fr = document.createElement('span');
         fr.className = 'ev-lean-frac';
         fr.textContent = job.frac;
-        fr.title = `Lake DAG job ${job.frac}`;
+        fr.dataset.tipKey = 'live.dag_progress';
+        fr.dataset.tipLive = `Lake DAG job ${job.frac}`;
         frag.appendChild(fr);
       }
     }
@@ -1081,7 +1085,8 @@ function buildToolChipsFragment(chips) {
   for (const c of chips) {
     const chip = document.createElement('span');
     chip.className = `ev-tchip ${c.tone}`;
-    chip.title = `${c.label} · ${c.rawDetail}`;
+    chip.dataset.tipKey = 'live.tool_chip';
+    chip.dataset.tipLive = `${c.label} · ${c.rawDetail}`;
     chip.setAttribute('aria-label', c.count > 1 ? `${c.code} ×${c.count}: ${c.rawDetail}` : `${c.code}: ${c.rawDetail}`);
 
     const code = document.createElement('span');
@@ -2917,8 +2922,9 @@ function buildProofReceiptFragment(receipt, onOpenMod, { breakthrough = null, im
   const badge = document.createElement('span');
   const isBt = Boolean(breakthrough);
   badge.className = `ev-pr-badge ${isBt ? 'pr-bt' : receipt.tone}`;
-  badge.title = isBt
-    ? `Breakthrough after ${breakthrough.attempts} faults (${breakthrough.faultCodes.join(', ')}) · ${receipt.raw}`
+  badge.dataset.tipKey = 'live.proof_badge';
+  badge.dataset.tipLive = isBt
+    ? `Breakthrough after ${breakthrough.attempts} faults (${breakthrough.faultCodes.join(', ')})`
     : receipt.raw;
   const code = document.createElement('span');
   code.className = 'ev-tchip-code';
@@ -2942,7 +2948,8 @@ function buildProofReceiptFragment(receipt, onOpenMod, { breakthrough = null, im
       const fPill = document.createElement('span');
       fPill.className = 'ev-pr-facet';
       fPill.textContent = `:${receipt.facet}`;
-      fPill.title = `Lake build facet :${receipt.facet} for ${receipt.mod}`;
+      fPill.dataset.tipKey = 'live.facet';
+      fPill.dataset.tipLive = `Lake facet :${receipt.facet} (${receipt.mod})`;
       frag.appendChild(fPill);
     }
 
@@ -2958,8 +2965,9 @@ function buildProofReceiptFragment(receipt, onOpenMod, { breakthrough = null, im
       const fStr = breakthrough.faultCodes.length ? ` (${breakthrough.faultCodes.join('/')})` : '';
       const dStr = breakthrough.durationMs > 0 ? ` → ${fmtShortElapsed(breakthrough.durationMs)}` : '';
       arc.textContent = `${breakthrough.attempts} faults${fStr}${dStr}`;
-      arc.title = breakthrough.tactics.length
-        ? `Overcame ${breakthrough.attempts} diagnostics using ${breakthrough.tactics.join(', ')}`
+      arc.dataset.tipKey = 'live.bt_arc';
+      arc.dataset.tipLive = breakthrough.tactics.length
+        ? `Overcame ${breakthrough.attempts} diagnostics via ${breakthrough.tactics.join(', ')}`
         : `Overcame ${breakthrough.attempts} diagnostics before compiling clean`;
       frag.appendChild(arc);
     }
@@ -2967,26 +2975,30 @@ function buildProofReceiptFragment(receipt, onOpenMod, { breakthrough = null, im
       const bl = document.createElement('span');
       bl.className = 'ev-impact-chip ic-blast';
       bl.textContent = `↓${impact.blast}`;
-      bl.title = `${impact.blast} downstream physics modules depend on ${receipt.leaf} in the Lean DAG`;
+      bl.dataset.tipKey = 'live.impact_blast';
+      bl.dataset.tipLive = `${impact.blast} downstream modules depend on ${receipt.leaf}`;
       frag.appendChild(bl);
     } else if (impact?.impIn >= 2) {
       const fi = document.createElement('span');
       fi.className = 'ev-impact-chip ic-blast';
       fi.textContent = `↙${impact.impIn}`;
-      fi.title = `Imported directly by ${impact.impIn} modules${impact.depth ? ` · DAG depth L${impact.depth}` : ''}`;
+      fi.dataset.tipKey = 'live.impact_blast';
+      fi.dataset.tipLive = `Imported directly by ${impact.impIn} modules${impact.depth ? ` · L${impact.depth}` : ''}`;
       frag.appendChild(fi);
     } else if (impact?.depth >= 12) {
       const dp = document.createElement('span');
       dp.className = 'ev-impact-chip';
       dp.textContent = `L${impact.depth}`;
-      dp.title = `DAG proof depth L${impact.depth}${impact.theorems ? ` · ${impact.theorems} theorems` : ''}`;
+      dp.dataset.tipKey = 'live.impact_depth';
+      dp.dataset.tipLive = `DAG depth L${impact.depth}${impact.theorems ? ` · ${impact.theorems} theorems` : ''}`;
       frag.appendChild(dp);
     }
     if (impact?.ppTags?.length) {
       const pp = document.createElement('span');
       pp.className = 'ev-impact-chip ic-pillar';
       pp.textContent = impact.ppTags[0];
-      pp.title = `Pillar theorem tag: ${impact.ppTags.join(', ')}`;
+      pp.dataset.tipKey = 'row.badge.pp';
+      pp.dataset.tipLive = impact.ppTags.join(', ');
       frag.appendChild(pp);
     }
     if (impact?.bridge) {
@@ -2994,7 +3006,8 @@ function buildProofReceiptFragment(receipt, onOpenMod, { breakthrough = null, im
       br.type = 'button';
       br.className = 'ev-impact-chip ic-bridge';
       br.textContent = impact.bridge.label;
-      br.title = `${impact.bridge.detail} — click to inspect`;
+      br.dataset.tipKey = 'live.impact_bridge';
+      br.dataset.tipLive = impact.bridge.detail;
       br.addEventListener('click', (e) => { e.stopPropagation(); onOpenBridge?.(impact.bridge); });
       frag.appendChild(br);
     }
@@ -3006,7 +3019,8 @@ function buildProofReceiptFragment(receipt, onOpenMod, { breakthrough = null, im
       meter.setAttribute('aria-valuemin', '0');
       meter.setAttribute('aria-valuemax', String(bp.total));
       meter.setAttribute('aria-valuenow', String(bp.done));
-      meter.title = `Lake build DAG step ${bp.exactFrac} (${bp.pctExact}% · ${bp.remaining.toLocaleString()} remaining · cached Mathlib + PhysProof compile jobs)`;
+      meter.dataset.tipKey = 'live.dag_progress';
+      meter.dataset.tipLive = `Lake DAG ${bp.exactFrac} (${bp.pctExact}% · ${bp.remaining.toLocaleString()} remaining)`;
 
       const track = document.createElement('span');
       track.className = 'ev-pr-track';
@@ -3078,6 +3092,7 @@ function buildDispatchCardFragment(dp, { impact = null, onOpenMod = null, onOpen
 
   const badge = document.createElement('span');
   badge.className = 'ev-dp-badge';
+  badge.dataset.tipKey = 'live.dp_badge';
   const bCode = document.createElement('span');
   bCode.className = 'ev-tchip-code';
   bCode.textContent = 'DISPATCH';
@@ -3086,6 +3101,7 @@ function buildDispatchCardFragment(dp, { impact = null, onOpenMod = null, onOpen
 
   const trig = document.createElement('span');
   trig.className = 'ev-dp-trig';
+  trig.dataset.tipKey = 'live.dp_badge';
   trig.textContent = dp.triggerLabel;
   head.appendChild(trig);
 
@@ -3102,6 +3118,7 @@ function buildDispatchCardFragment(dp, { impact = null, onOpenMod = null, onOpen
   if (dp.delta) {
     const dl = document.createElement('span');
     dl.className = 'ev-dp-delta';
+    dl.dataset.tipKey = 'live.dp_badge';
     dl.textContent = dp.delta;
     head.appendChild(dl);
   }
@@ -3109,13 +3126,16 @@ function buildDispatchCardFragment(dp, { impact = null, onOpenMod = null, onOpen
     const bl = document.createElement('span');
     bl.className = 'ev-impact-chip ic-blast';
     bl.textContent = `↓${impact.blast}`;
-    bl.title = `${impact.blast} downstream modules depend on ${dp.leaf || dp.module}`;
+    bl.dataset.tipKey = 'live.impact_blast';
+    bl.dataset.tipLive = `${impact.blast} downstream modules depend on ${dp.leaf || dp.module}`;
     head.appendChild(bl);
   }
   if (impact?.ppTags?.length) {
     const pp = document.createElement('span');
     pp.className = 'ev-impact-chip ic-pillar';
     pp.textContent = impact.ppTags[0];
+    pp.dataset.tipKey = 'row.badge.pp';
+    pp.dataset.tipLive = impact.ppTags.join(', ');
     head.appendChild(pp);
   }
   if (impact?.bridge) {
@@ -3123,7 +3143,8 @@ function buildDispatchCardFragment(dp, { impact = null, onOpenMod = null, onOpen
     br.type = 'button';
     br.className = 'ev-impact-chip ic-bridge';
     br.textContent = impact.bridge.label;
-    br.title = `${impact.bridge.detail} — click to inspect`;
+    br.dataset.tipKey = 'live.impact_bridge';
+    br.dataset.tipLive = impact.bridge.detail;
     br.addEventListener('click', (e) => { e.stopPropagation(); onOpenBridge?.(impact.bridge); });
     head.appendChild(br);
   }
@@ -3182,7 +3203,8 @@ function buildDispatchCardFragment(dp, { impact = null, onOpenMod = null, onOpen
       b.type = 'button';
       b.className = `ev-dp-link is-${kind}`;
       b.textContent = `${label} ↗`;
-      b.title = title;
+      b.dataset.tipKey = 'live.dp_link';
+      b.dataset.tipLive = title;
       if (attrs) {
         for (const [ak, av] of Object.entries(attrs)) b.dataset[ak] = av;
       } else {
@@ -3227,7 +3249,8 @@ function buildFaultFragment(fault, onOpenLoc, richOpts = {}) {
   const frag = document.createDocumentFragment();
   const badge = document.createElement('span');
   badge.className = `ev-fc-badge ${fault.tone}`;
-  badge.title = `${fault.label} · ${fault.raw}`;
+  badge.dataset.tipKey = 'live.fault_badge';
+  badge.dataset.tipLive = fault.label;
   const code = document.createElement('span');
   code.className = 'ev-tchip-code';
   code.textContent = fault.code;
@@ -3239,8 +3262,9 @@ function buildFaultFragment(fault, onOpenLoc, richOpts = {}) {
     locBtn.type = 'button';
     locBtn.className = 'ev-loc-btn';
     if (fault.modPath) locBtn.dataset.leanMod = fault.modPath;
+    else locBtn.dataset.tipKey = 'live.loc_btn';
     locBtn.textContent = fault.col > 0 ? `${fault.fileLeaf}:${fault.line}:${fault.col}` : `${fault.fileLeaf}:${fault.line}`;
-    locBtn.title = `Jump to ${fault.filePath || fault.modPath} line ${fault.line} in Lean 4 viewer`;
+    locBtn.dataset.tipLive = `${fault.filePath || fault.modPath}:${fault.line}`;
     locBtn.addEventListener('click', () => onOpenLoc?.(fault.modPath || fault.filePath, fault.line));
     frag.appendChild(locBtn);
   }
@@ -3248,6 +3272,7 @@ function buildFaultFragment(fault, onOpenLoc, richOpts = {}) {
   if (fault.msg) {
     const msg = document.createElement('span');
     msg.className = 'ev-fc-msg';
+    msg.dataset.tipKey = 'live.fault_badge';
     msg.title = fault.msg;
     appendRichLiveText(msg, fault.msg, { ...richOpts, maxGlossary: 3 });
     frag.appendChild(msg);
@@ -3275,7 +3300,7 @@ function buildSubtypeInlineFragment(sm, bodyTxt, richOpts = {}) {
   det.className = 'ev-st-detail';
   const clean = String(bodyTxt || '').trim();
   appendRichLiveText(det, clean, { ...richOpts, maxGlossary: 3 });
-  det.title = clean;
+  det.dataset.tipKey = 'live.status_strip';
   frag.appendChild(det);
   return frag;
 }
@@ -3284,7 +3309,7 @@ function buildStatusStripFragment(st, onOpenMod, richOpts = {}) {
   const frag = document.createDocumentFragment();
   const badge = document.createElement('span');
   badge.className = `ev-st-badge ${st.tone}`;
-  badge.title = st.raw;
+  badge.dataset.tipKey = 'live.status_strip';
   const code = document.createElement('span');
   code.className = 'ev-tchip-code';
   code.textContent = st.code;
@@ -3304,7 +3329,7 @@ function buildStatusStripFragment(st, onOpenMod, richOpts = {}) {
     const det = document.createElement('span');
     det.className = 'ev-st-detail';
     appendRichLiveText(det, st.detail, { ...richOpts, maxGlossary: 3 });
-    det.title = st.raw;
+    det.dataset.tipKey = 'live.status_strip';
     frag.appendChild(det);
   }
   return frag;
@@ -3314,7 +3339,7 @@ function buildNoticeStripFragment(nt, onOpenLoc, richOpts = {}) {
   const frag = document.createDocumentFragment();
   const badge = document.createElement('span');
   badge.className = `ev-nt-badge ${nt.tone}`;
-  badge.title = nt.raw;
+  badge.dataset.tipKey = 'live.notice_strip';
   const code = document.createElement('span');
   code.className = 'ev-tchip-code';
   code.textContent = nt.code;
@@ -3326,8 +3351,9 @@ function buildNoticeStripFragment(nt, onOpenLoc, richOpts = {}) {
     locBtn.type = 'button';
     locBtn.className = 'ev-loc-btn ev-nt-loc';
     if (nt.modPath) locBtn.dataset.leanMod = nt.modPath;
+    else locBtn.dataset.tipKey = 'live.loc_btn';
     locBtn.textContent = nt.col > 0 ? `${nt.fileLeaf}:${nt.line}:${nt.col}` : `${nt.fileLeaf}:${nt.line}`;
-    locBtn.title = `Jump to ${nt.filePath || nt.modPath} line ${nt.line} in Lean 4 viewer`;
+    locBtn.dataset.tipLive = `${nt.filePath || nt.modPath}:${nt.line}`;
     locBtn.addEventListener('click', () => onOpenLoc?.(nt.modPath || nt.filePath, nt.line));
     frag.appendChild(locBtn);
   } else if (nt.modPath && nt.fileLeaf) {
@@ -3346,7 +3372,7 @@ function buildNoticeStripFragment(nt, onOpenLoc, richOpts = {}) {
     msgEl.className = nt.isCode ? 'ev-code ev-nt-code' : 'ev-nt-msg';
     if (nt.isCode) msgEl.textContent = nt.msg;
     else appendRichLiveText(msgEl, nt.msg, { ...richOpts, maxGlossary: 3 });
-    msgEl.title = nt.raw;
+    msgEl.dataset.tipKey = 'live.notice_strip';
     frag.appendChild(msgEl);
   }
   return frag;
@@ -4371,7 +4397,8 @@ export function createLiveUi(ctx) {
     cnt.textContent = fmtNum(n);
     node.replaceChildren(createToolGlyphSvg('eye', 'live-eye-ico'), cnt);
     const tip = `${fmtNum(n)} live viewer${n === 1 ? '' : 's'} connected${roomLabel ? ` to ${roomLabel}` : ''}`;
-    node.title = tip;
+    node.dataset.tipKey = 'live.viewers';
+    node.dataset.tipLive = tip;
     node.setAttribute('aria-label', tip);
     node.hidden = false;
   }
@@ -4657,11 +4684,13 @@ export function createLiveUi(ctx) {
       ts.className = cls;
       ts.textContent = numTs ? fmtDateClock(numTs, true) : '';
       if (numTs) {
-        ts.title = seq ? `${prefix}Event #${seq}${modelTip} · ${fmtFullLocalUtc(numTs)}` : `${prefix}${fmtFullLocalUtc(numTs)}${modelTip}`;
+        ts.dataset.tipKey = 'live.timestamp';
+        ts.dataset.tipLive = seq ? `${prefix}Event #${seq}${modelTip} · ${fmtFullLocalUtc(numTs)}` : `${prefix}${fmtFullLocalUtc(numTs)}${modelTip}`;
       }
       return ts;
     }
     ts.className = `${cls} is-rollover`;
+    ts.dataset.tipKey = 'live.timestamp';
     if (numTs > 0) {
       ts.dataset.evTs = String(numTs);
       if (seq) ts.dataset.evSeq = String(seq);
@@ -4678,12 +4707,12 @@ export function createLiveUi(ctx) {
     if (!numTs) return;
     const formatted = fmtRolloverDateTime(numTs);
     if (tsEl.textContent !== formatted) tsEl.textContent = formatted;
-    if (!tsEl.title) {
+    if (!tsEl.dataset.tipLive) {
       const seq = Number(tsEl.dataset.evSeq) || 0;
       const model = tsEl.dataset.evModel || '';
       const prefix = tsEl.dataset.evPrefix ? `${tsEl.dataset.evPrefix} · ` : '';
       const modelTip = model ? ` · ${model}` : '';
-      tsEl.title = seq
+      tsEl.dataset.tipLive = seq
         ? `${prefix}Event #${seq}${modelTip} · ${fmtFullLocalUtc(numTs)}`
         : `${prefix}${fmtFullLocalUtc(numTs)}${modelTip}`;
     }
@@ -4698,7 +4727,8 @@ export function createLiveUi(ctx) {
       if (logoSpec) {
         const mdl = document.createElement('span');
         mdl.className = `ev-mdl ev-mdl-logo is-${logoSpec.kind}`;
-        mdl.title = logoSpec.label;
+        mdl.dataset.tipKey = 'live.actor_model';
+        mdl.dataset.tipLive = logoSpec.label;
         mdl.setAttribute('aria-label', logoSpec.label);
         if (logoSpec.kind === 'gemini') mdl.appendChild(createGeminiLogoSvg(logoSpec.variant));
         else if (logoSpec.kind === 'antigravity') mdl.appendChild(createAntigravityLogoSvg());
@@ -4709,7 +4739,8 @@ export function createLiveUi(ctx) {
     const mdl = document.createElement('span');
     mdl.className = 'ev-mdl';
     mdl.textContent = shortMdl;
-    mdl.title = model;
+    mdl.dataset.tipKey = 'live.actor_model';
+    mdl.dataset.tipLive = model;
     return mdl;
   }
 
@@ -4818,6 +4849,7 @@ export function createLiveUi(ctx) {
       mainGrp.className = 'ev-card-main';
       const bdg = document.createElement('span');
       bdg.className = `ev-tel-badge ${spec.badgeCls}`;
+      bdg.dataset.tipKey = 'live.tel_badge';
       const bTxt = document.createElement('span');
       bTxt.textContent = spec.badge;
       bdg.append(createToolGlyphSvg(spec.icon || 'wave', 'ev-tchip-ico'), bTxt);
@@ -4825,7 +4857,8 @@ export function createLiveUi(ctx) {
       tBtn.type = 'button';
       tBtn.className = 'ev-card-title';
       tBtn.textContent = spec.title;
-      tBtn.title = `${spec.title} · Open full #telemetry dashboard`;
+      tBtn.dataset.tipKey = 'live.tel_event';
+      tBtn.dataset.tipLive = spec.title;
       tBtn.addEventListener('click', () => {
         if (!livePaneEl.hidden) ctx.toggleLive(false);
         ctx.switchView('telemetry');
@@ -4835,7 +4868,8 @@ export function createLiveUi(ctx) {
         const cEl = document.createElement('span');
         cEl.className = 'ev-tel-colo';
         cEl.textContent = spec.colo;
-        cEl.title = `Cloudflare Edge PoP: ${spec.colo}`;
+        cEl.dataset.tipKey = 'live.tel_colo';
+        cEl.dataset.tipLive = `Cloudflare Edge PoP: ${spec.colo}`;
         mainGrp.appendChild(cEl);
       }
       const tail = document.createElement('span');
@@ -4855,6 +4889,7 @@ export function createLiveUi(ctx) {
         for (const c of spec.chips) {
           const sp = document.createElement('span');
           sp.className = `ev-tel-chip${c.tone ? ` ${c.tone}` : ''}`;
+          sp.dataset.tipKey = 'live.tel_chip';
           sp.textContent = c.txt;
           met.appendChild(sp);
         }
@@ -4885,11 +4920,10 @@ export function createLiveUi(ctx) {
         const isMutWin = Boolean(breakthrough?.isMutantSweep);
         const badge = document.createElement('span');
         badge.className = `ev-pr-badge ${isBt ? 'pr-bt' : proofReceipt.tone}`;
-        badge.title = isMutWin
-          ? `Superopt proved with ${breakthrough.mutantsKilled}/${breakthrough.mutantsKilled} adversarial ROM mutants rejected · ${proofReceipt.raw}`
-          : isBt
-            ? `Breakthrough after ${breakthrough.attempts} faults · ${proofReceipt.raw}`
-            : proofReceipt.raw;
+        badge.dataset.tipKey = 'live.proof_badge';
+        badge.dataset.tipLive = isMutWin
+          ? `${breakthrough.mutantsKilled}/${breakthrough.mutantsKilled} ROM mutants rejected`
+          : isBt ? `Breakthrough after ${breakthrough.attempts} faults` : '';
         const bCode = document.createElement('span');
         bCode.className = 'ev-tchip-code';
         bCode.textContent = isMutWin ? 'SUPEROPT' : isBt ? 'BREAKTHROUGH' : proofReceipt.code;
@@ -4930,7 +4964,8 @@ export function createLiveUi(ctx) {
       } else if (faultSpec?.isMutant) {
         const badge = document.createElement('span');
         badge.className = `ev-fc-badge ${faultSpec.tone}`;
-        badge.title = `${faultSpec.label} · ${faultSpec.raw}`;
+        badge.dataset.tipKey = 'live.fault_badge';
+        badge.dataset.tipLive = faultSpec.label;
         const bCode = document.createElement('span');
         bCode.className = 'ev-tchip-code';
         bCode.textContent = 'REJ';
@@ -4956,7 +4991,7 @@ export function createLiveUi(ctx) {
       } else if (statusStrip) {
         const badge = document.createElement('span');
         badge.className = `ev-st-badge ${statusStrip.tone}`;
-        badge.title = statusStrip.raw;
+        badge.dataset.tipKey = 'live.status_strip';
         const bCode = document.createElement('span');
         bCode.className = 'ev-tchip-code';
         bCode.textContent = statusStrip.code;
@@ -4966,7 +5001,8 @@ export function createLiveUi(ctx) {
         if (statusStrip.stageTot >= 2 && statusStrip.stageTot <= 8) {
           const pips = document.createElement('span');
           pips.className = 'ev-soc-pips';
-          pips.title = `Pipeline stage ${statusStrip.stageFrac}`;
+          pips.dataset.tipKey = 'live.soc_pips';
+          pips.dataset.tipLive = `Pipeline stage ${statusStrip.stageFrac}`;
           for (let k = 1; k <= statusStrip.stageTot; k++) {
             const p = document.createElement('span');
             p.className = `ev-soc-pip${k < statusStrip.stageIdx ? ' is-done' : k === statusStrip.stageIdx ? ' is-cur' : ''}`;
@@ -4998,7 +5034,8 @@ export function createLiveUi(ctx) {
         const dEl = document.createElement('span');
         dEl.className = 'ev-card-dur';
         dEl.textContent = durTxt;
-        dEl.title = `Kernel verification time: ${durTxt}`;
+        dEl.dataset.tipKey = 'live.card_dur';
+        dEl.dataset.tipLive = `Kernel time: ${durTxt}`;
         tail.appendChild(dEl);
       }
       tail.appendChild(ts);
@@ -5014,7 +5051,7 @@ export function createLiveUi(ctx) {
             osBtn.type = 'button';
             osBtn.className = 'ev-os-sim-btn';
             osBtn.textContent = '▶ BOOT IN #OS';
-            osBtn.title = 'Boot verified ROM inside #os RV64GC cockpit';
+            osBtn.dataset.tipKey = 'live.boot_os';
             osBtn.addEventListener('click', (e) => { e.stopPropagation(); ctx.switchView('riscv'); });
             mRow.appendChild(osBtn);
           } else {
@@ -5114,6 +5151,7 @@ export function createLiveUi(ctx) {
     if (intel) {
       const it = document.createElement('span');
       it.className = `ev-intel ${intel.cls}`;
+      it.dataset.tipKey = 'live.intel_chip';
       if (intel.icon) it.appendChild(createToolGlyphSvg(intel.icon, 'ev-intel-ico'));
       const itLbl = document.createElement('span');
       itLbl.textContent = intel.label;
@@ -5249,7 +5287,8 @@ export function createLiveUi(ctx) {
         br.type = 'button';
         br.className = 'ev-impact-chip ic-bridge';
         br.textContent = impact.bridge.label;
-        br.title = `${impact.bridge.detail} — click to inspect`;
+        br.dataset.tipKey = 'live.impact_bridge';
+        br.dataset.tipLive = impact.bridge.detail;
         br.addEventListener('click', (e) => { e.stopPropagation(); openBridgeTarget(impact.bridge); });
         hdr.appendChild(br);
       }
@@ -5269,7 +5308,8 @@ export function createLiveUi(ctx) {
       const tipLabel = isExpanded
         ? `Collapse trace (${lenLabel} chars)`
         : `Expand full trace (${lenLabel} chars)`;
-      toggleBtn.title = tipLabel;
+      toggleBtn.dataset.tipKey = 'live.expand_btn';
+      toggleBtn.dataset.tipLive = tipLabel;
       toggleBtn.setAttribute('aria-label', tipLabel);
       const caret = document.createElement('span');
       caret.className = 'ev-expand-caret';
@@ -5354,9 +5394,8 @@ export function createLiveUi(ctx) {
     toggle.type = 'button';
     toggle.className = 'ev-burst-toggle';
     toggle.setAttribute('aria-expanded', item.expanded ? 'true' : 'false');
-    toggle.title = item.expanded
-      ? `Collapse ${item.count} ${item.fault.label.toLowerCase()} diagnostics`
-      : `Expand ${item.count} ${item.fault.label.toLowerCase()} diagnostics inline`;
+    toggle.dataset.tipKey = 'live.burst';
+    toggle.dataset.tipLive = `${item.count} ${item.fault.label.toLowerCase()} diagnostics`;
 
     const caret = document.createElement('span');
     caret.className = 'ev-fold-caret';
@@ -5394,7 +5433,8 @@ export function createLiveUi(ctx) {
         b.type = 'button';
         b.className = 'ev-loc-btn ev-burst-ln';
         b.textContent = `:${ln.line}`;
-        b.title = `Jump to ${item.fileLeaf} line ${ln.line} in Lean 4 viewer`;
+        b.dataset.tipKey = 'live.loc_btn';
+        b.dataset.tipLive = `${item.fileLeaf} line ${ln.line}`;
         b.addEventListener('click', () => openSourceLocation(item.modPath, ln.line, room));
         lnWrap.appendChild(b);
       }
@@ -5421,9 +5461,8 @@ export function createLiveUi(ctx) {
     btn.type = 'button';
     btn.className = `ev-mut-sweep${item.expanded ? ' is-open' : ''}`;
     btn.setAttribute('aria-expanded', item.expanded ? 'true' : 'false');
-    btn.title = item.expanded
-      ? `Collapse ${item.count} rejected adversarial ROM mutants`
-      : `Expand ${item.count} rejected adversarial ROM mutants to inspect each injected bug & counterexample`;
+    btn.dataset.tipKey = 'live.mutant_sweep';
+    btn.dataset.tipLive = `${item.count} rejected adversarial ROM mutants`;
 
     const caret = document.createElement('span');
     caret.className = 'ev-fold-caret';
@@ -5431,6 +5470,7 @@ export function createLiveUi(ctx) {
 
     const badge = document.createElement('span');
     badge.className = 'ev-mut-badge';
+    badge.dataset.tipKey = 'live.mutant_badge';
     const bTxt = document.createElement('span');
     bTxt.textContent = `${item.count}/${item.count} MUTANTS`;
     badge.append(createToolGlyphSvg('guard', 'ev-fp-ico'), bTxt);
@@ -5474,9 +5514,8 @@ export function createLiveUi(ctx) {
     btn.type = 'button';
     btn.className = `ev ev-tool ev-inline ev-tool-burst${item.expanded ? ' is-open' : ''}`;
     btn.setAttribute('aria-expanded', item.expanded ? 'true' : 'false');
-    btn.title = item.expanded
-      ? `Collapse ${item.count} consecutive tool turns`
-      : `Expand ${item.count} consecutive tool turns inline`;
+    btn.dataset.tipKey = 'live.tool_burst';
+    btn.dataset.tipLive = `${item.count} consecutive tool turns`;
 
     const caret = document.createElement('span');
     caret.className = 'ev-fold-caret';
@@ -5490,6 +5529,7 @@ export function createLiveUi(ctx) {
 
     const turns = document.createElement('span');
     turns.className = 'ev-tb-cnt';
+    turns.dataset.tipKey = 'live.tool_count';
     turns.textContent = `${item.count}t`;
 
     const inlineTail = document.createElement('span');
@@ -5743,7 +5783,9 @@ export function createLiveUi(ctx) {
       return;
     }
     const axisSig = `${axisInfo.startLabel}|${axisInfo.spanS >= 20 ? `${axisInfo.q1Label}|${axisInfo.midLabel}|${axisInfo.q3Label}` : ''}|${axisInfo.endLabel}|${axisInfo.spanLabel}`;
-    axisEl.title = `Chart timeline: ${fmtFullLocalUtc(axisInfo.startTs)} → ${fmtFullLocalUtc(axisInfo.endTs)} (${axisInfo.spanLabel} · ${fmtNum(axisInfo.sampleCount)} samples) · Hover chart to scrub exact timestamps`;
+    axisEl.dataset.tipKey = 'rig.spark_axis';
+    axisEl.dataset.tipLive = `${fmtFullLocalUtc(axisInfo.startTs)} → ${fmtFullLocalUtc(axisInfo.endTs)} (${axisInfo.spanLabel} · ${fmtNum(axisInfo.sampleCount)} samples)`;
+    axisEl.removeAttribute('title');
     if (axisEl._lastAxisSig === axisSig && axisEl.childNodes.length > 0) return;
     axisEl._lastAxisSig = axisSig;
     const frag = document.createDocumentFragment();
@@ -5877,6 +5919,7 @@ export function createLiveUi(ctx) {
       ekgCanvasEl = document.createElement('canvas');
       ekgCanvasEl.className = 'live-ekg';
       ekgCanvasEl.height = 36;
+      ekgCanvasEl.dataset.tipKey = 'live.ekg_canvas';
       ekgCanvasEl.setAttribute('aria-label', 'Live event timeline pulse waveform; hover to scrub, click any bar to jump');
       ekgStatEl = document.createElement('span');
       ekgStatEl.className = 'live-ekg-stat';
@@ -5898,7 +5941,7 @@ export function createLiveUi(ctx) {
           paintEkgCanvas();
         }
         const s = idx >= 0 ? ekgSamples[idx] : null;
-        if (s) ekgCanvasEl.title = `${s.tip} · click to jump`;
+        if (s) ekgCanvasEl.dataset.tipLive = `${s.tip} · click to jump`;
       });
       ekgCanvasEl.addEventListener('mouseleave', () => {
         if (ekgHoverIdx !== -1) {
@@ -5926,7 +5969,7 @@ export function createLiveUi(ctx) {
       topFabEl.type = 'button';
       topFabEl.className = 'live-top-fab';
       topFabEl.tabIndex = -1;
-      topFabEl.title = 'Jump to latest at top';
+      topFabEl.dataset.tipKey = 'live.top_fab';
       topFabEl.setAttribute('aria-label', 'Jump to latest at top');
       topFabCntEl = document.createElement('span');
       topFabCntEl.className = 'live-top-cnt';
@@ -5961,11 +6004,11 @@ export function createLiveUi(ctx) {
         topFabCntEl.textContent = `+${fmtNum(unseen)}`;
         topFabCntEl.hidden = false;
         const lbl = `Jump to latest at top (+${fmtNum(unseen)} new)`;
-        topFabEl.title = lbl;
+        topFabEl.dataset.tipLive = lbl;
         topFabEl.setAttribute('aria-label', lbl);
       } else {
         topFabCntEl.hidden = true;
-        topFabEl.title = 'Jump to latest at top';
+        delete topFabEl.dataset.tipLive;
         topFabEl.setAttribute('aria-label', 'Jump to latest at top');
       }
     }
@@ -6073,14 +6116,16 @@ export function createLiveUi(ctx) {
         frag.appendChild(mkStat(`is-agent${counts.agent ? ' is-nz' : ''}`, `✦ ${fmtNum(counts.agent)} agent`));
         frag.appendChild(mkStat('is-ev', `${fmtNum(evLabel)} ev`));
         ekgStatEl.replaceChildren(frag);
-        ekgStatEl.title = `Telemetry pulse (${fmtNum(evLabel)} events · ${samples.length} bars): ${fmtNum(counts.human)} human · ${fmtNum(counts.agent)} AI agent/API`;
+        ekgStatEl.dataset.tipKey = 'live.ekg_stat';
+        ekgStatEl.dataset.tipLive = `${fmtNum(evLabel)} events · ${fmtNum(counts.human)} human · ${fmtNum(counts.agent)} agent`;
       } else {
         frag.appendChild(mkStat(`is-built${counts.proved ? ' is-nz' : ''}`, `✓ ${fmtNum(counts.proved)} built`));
         frag.appendChild(mkStat(`is-err${counts.error ? ' is-nz' : ''}`, `✕ ${fmtNum(counts.error)} err`));
         if (counts.sorry) frag.appendChild(mkStat('is-sorry is-nz', `◇ ${fmtNum(counts.sorry)} sorry`));
         else frag.appendChild(mkStat('is-ev', `${fmtNum(evLabel)} ev`));
         ekgStatEl.replaceChildren(frag);
-        ekgStatEl.title = `Pulse window (${fmtNum(evLabel)} events · ${samples.length} bars): ${fmtNum(counts.proved)} built/proved · ${fmtNum(counts.error)} errors · ${fmtNum(counts.sorry)} sorry`;
+        ekgStatEl.dataset.tipKey = 'live.ekg_stat';
+        ekgStatEl.dataset.tipLive = `${fmtNum(evLabel)} events · ${fmtNum(counts.proved)} built · ${fmtNum(counts.error)} err · ${fmtNum(counts.sorry)} sorry`;
       }
     }
 
@@ -6148,11 +6193,13 @@ export function createLiveUi(ctx) {
       ch.footerSummary = summaryTxt;
       if (opts.historyEl) {
         opts.historyEl.textContent = summaryTxt;
-        opts.historyEl.title = `Forever append-only log (${room}) · ${fmtNum(loaded)}/${fmtNum(serverTotal)} loaded`;
+        opts.historyEl.dataset.tipKey = 'live.history_ftr';
+        opts.historyEl.dataset.tipLive = `${room} · ${fmtNum(loaded)}/${fmtNum(serverTotal)} loaded`;
       }
       if (liveFtrSummaryEl && activeRooms.size === 1 && activeRooms.has(room)) {
         liveFtrSummaryEl.textContent = summaryTxt;
-        liveFtrSummaryEl.title = `Forever append-only log (${room}) · ${fmtNum(loaded)}/${fmtNum(serverTotal)} loaded`;
+        liveFtrSummaryEl.dataset.tipKey = 'live.history_ftr';
+        liveFtrSummaryEl.dataset.tipLive = `${room} · ${fmtNum(loaded)}/${fmtNum(serverTotal)} loaded`;
       }
     }
 
@@ -7389,7 +7436,8 @@ export function createLiveUi(ctx) {
     if (fp.total >= 2 && fp.buckets.length) {
       const tacWrap = document.createElement('span');
       tacWrap.className = 'lib-tactics';
-      tacWrap.title = `Active Lean 4 tactic mix (${fp.total} mentions): ${fp.buckets.map((b) => `${b.label} ${b.count} (${b.pct}%)`).join(' · ')}`;
+      tacWrap.dataset.tipKey = 'live.intel_tactics';
+      tacWrap.dataset.tipLive = `${fp.total} mentions: ${fp.buckets.map((b) => `${b.label} ${b.count} (${b.pct}%)`).join(' · ')}`;
       const svg = document.createElementNS(SVG_NS, 'svg');
       svg.setAttribute('class', 'lib-tac-svg');
       svg.setAttribute('viewBox', '0 0 46 6');
@@ -8273,7 +8321,7 @@ export function createLiveUi(ctx) {
       b.type = 'button';
       b.className = 'btn btn-xs btn-round live-pan-btn';
       b.textContent = glyph;
-      b.title = lbl;
+      b.dataset.tipKey = 'live.pan_btn';
       b.setAttribute('aria-label', lbl);
       b.addEventListener('click', () => liveStreamsEl.scrollBy({
         left: dir * Math.max(300, Math.round(liveStreamsEl.clientWidth * 0.82)),

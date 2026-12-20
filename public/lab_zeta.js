@@ -830,7 +830,7 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
     const card = domEl('article', `zt-atlas-card is-${item.tone || 'obstruction'}`);
     const top = tip(domEl('div', 'zt-atlas-hdr'), 'lab.zeta.atlas');
     top.append(domEl('span', 'zt-atlas-num', `PERSPECTIVE (${item.num})`), leanMod(domEl('span', 'zt-code-chip', item.module || 'PhysProof'), item.module || ''));
-    const name = domEl('h3', 'zt-atlas-name', item.name || '');
+    const name = tip(domEl('h3', 'zt-atlas-name', item.name || ''), 'lab.zeta.atlas');
     const bLbl = tip(domEl('span', 'zt-atlas-lbl', 'VERIFIED MATHEMATICAL BRIDGE'), 'lab.zeta.atlas_bridge');
     const bTxt = tip(domEl('div', 'zt-atlas-txt', item.bridge || ''), 'lab.zeta.atlas_bridge');
     const oLbl = tip(domEl('span', 'zt-atlas-lbl', 'RIGOROUS OBSTRUCTION / NO-GO'), 'lab.zeta.atlas_obstruction');
@@ -895,15 +895,19 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
       const sm = zetaStatusMeta(st.status);
       const top = tip(domEl('div', 'zt-stage-top'), 'lab.zeta.stages');
       top.append(domEl('span', 'zt-stage-num', `STAGE ${st.num} · ${st.owner || ''}`), domEl('span', sm.pillCls, sm.label));
-      col.append(top, domEl('h3', 'zt-stage-title', st.title || ''), domEl('p', 'zt-stage-sum', st.summary || ''));
+      col.append(
+        top,
+        tip(domEl('h3', 'zt-stage-title', st.title || ''), 'lab.zeta.stages'),
+        tip(domEl('p', 'zt-stage-sum', st.summary || ''), 'lab.zeta.stages')
+      );
 
       const tList = domEl('div', 'zt-targets-list');
       for (const tgt of st.targets || []) {
         const tm = zetaStatusMeta(tgt.status);
         const card = domEl('div', `zt-tgt-card ${tm.cardCls}`);
-        const hdr = domEl('div', 'zt-tgt-hdr');
+        const hdr = tip(domEl('div', 'zt-tgt-hdr'), 'lab.zeta.stages');
         hdr.append(domEl('span', 'zt-tgt-title', tgt.title || ''), tip(domEl('span', tm.pillCls, tm.label), tm.key === 'proved' ? 'lab.pi.status_proved' : tm.key === 'blocker' ? 'lab.zeta.kpi_blockers' : tm.key === 'audit' ? 'lab.pi.status_audit' : tm.key === 'obstruction' ? 'lab.pi.status_frontier' : 'lab.pi.status_progress'));
-        const plain = domEl('div', 'zt-tgt-plain', tgt.plain_english || '');
+        const plain = tip(domEl('div', 'zt-tgt-plain', tgt.plain_english || ''), 'lab.zeta.stages');
         const metaRow = domEl('div', 'zt-tgt-meta');
         if (tgt.module) {
           const fullDecl = tgt.decl ? `${tgt.module}.${tgt.decl}` : '';
@@ -1024,7 +1028,7 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
     for (const dp of filtered) {
       const sm = zetaStatusMeta(dp.status);
       const card = domEl('article', `zt-disp-card ${sm.cardCls}`);
-      const hdr = domEl('div', 'zt-disp-hdr');
+      const hdr = tip(domEl('div', 'zt-disp-hdr'), 'lab.zeta.notebook');
       const smTip = sm.key === 'proved' ? 'lab.pi.status_proved' : sm.key === 'blocker' ? 'lab.zeta.kpi_blockers' : sm.key === 'audit' ? 'lab.pi.status_audit' : sm.key === 'obstruction' ? 'lab.pi.status_frontier' : 'lab.pi.status_progress';
       hdr.append(
         domEl('span', 'zt-disp-seq', `#${dp.seq}`),
@@ -1034,8 +1038,8 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
         domEl('span', 'zt-disp-ts', String(dp.timestamp_utc || '').replace('T', ' ').replace('Z', ' UTC'))
       );
 
-      const title = domEl('h3', 'zt-disp-title', dp.title || '');
-      const dGrid = domEl('div', 'zt-disp-grid');
+      const title = tip(domEl('h3', 'zt-disp-title', dp.title || ''), 'lab.zeta.notebook');
+      const dGrid = tip(domEl('div', 'zt-disp-grid'), 'lab.zeta.notebook');
 
       const c1 = domEl('div', 'zt-disp-cell is-hyp');
       c1.append(domEl('span', 'zt-disp-k', '1 · HYPOTHESIS / TARGET ON THE BENCH'), domEl('div', 'zt-disp-v', dp.hypothesis || '—'));
@@ -1121,7 +1125,7 @@ export async function mountZetaLabPanel(hostEl, hooks = {}) {
         return;
       }
       for (const e of rows) {
-        const row = domEl('div', 'zt-live-row');
+        const row = tip(domEl('div', 'zt-live-row'), 'lab.zeta.notebook');
         const tsStr = e.ts ? new Date(e.ts).toISOString().slice(11, 19) + ' UTC' : '';
         const modChip = domEl('span', 'zt-code-chip', `${e._room}:${e.module || e.kind || 'live'}`);
         if (e.module && String(e.module).includes('.')) leanMod(modChip, String(e.module));

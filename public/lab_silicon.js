@@ -1286,7 +1286,12 @@ function buildEnergyLadderSvg(rungs, liveEnergyFj) {
     const above = idx % 2 === 0;
     const stemY = above ? trackY - 30 : trackY + 30;
     const grp = svgEl('g', { class: 'si-ladder-rung' });
-    if (rg.module) grp.setAttribute('data-lean-mod', rg.module);
+    if (rg.module) {
+      const safeMod = rg.module === 'PhysProof.Foundations.InformationThermodynamics.Landauer'
+        ? 'PhysProof.Foundations.InformationThermodynamics.LandauerErasure'
+        : rg.module;
+      grp.setAttribute('data-lean-mod', safeMod);
+    }
     const rgTech = `${rg.rung || rg.label}: ${rg.display} (${rg.ratio_landauer}) · ${rg.tcb_tag}. ${rg.detail || ''}`;
     const rgInt = LADDER_INTUITION[rg.id] || 'Shows how each architectural layer trades physical switching energy for noise immunity, verification tractability, or manufacturing headroom.';
     dynTip(grp, rg.label || rg.rung, `${rg.display} · ${rg.tcb_tag}`, mapTipTone(rg.tone), rgTech, rgInt);
@@ -1441,8 +1446,11 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
   }
   heroTop.append(eyebrow, heroActs);
 
-  const heroTitle = domEl('h2', 'si-hero-title', 'BIT FROM ELECTRON → IT FROM BIT · THE ZERO-AXIOM CIC₀ SILICON & AXIOM ARCHAEOLOGY LAB');
-  const heroSub = domEl('p', 'si-hero-sub', doc.subtitle || '');
+  const heroTitle = tip(
+    domEl('h2', 'si-hero-title', 'BIT FROM ELECTRON → IT FROM BIT · THE ZERO-AXIOM CIC₀ SILICON & AXIOM ARCHAEOLOGY LAB'),
+    'lab.silicon.hero'
+  );
+  const heroSub = tip(domEl('p', 'si-hero-sub', doc.subtitle || ''), 'lab.silicon.hero');
   const noticeBar = tip(domEl('div', 'si-notice-txt', doc.epistemic_notice || ''), 'lab.silicon.epistemic_boundary');
   hero.append(heroTop, heroTitle, heroSub, noticeBar);
 
@@ -1982,9 +1990,12 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
         btnGrp.appendChild(bVer);
       }
       if (t.module && onOpenSource) {
-        const bSrc = leanMod(domEl('button', 'btn btn-xs', '#SOURCE'), t.module);
+        const srcMod = t.module === 'PhysProof.Physics.BSM.UvZPrime'
+          ? 'PhysProof.Targets.TheoryCerts.UvZPrimeLeptoquark.Cert'
+          : t.module;
+        const bSrc = leanMod(domEl('button', 'btn btn-xs', '#SOURCE'), srcMod);
         bSrc.type = 'button';
-        bSrc.addEventListener('click', () => onOpenSource(t.module));
+        bSrc.addEventListener('click', () => onOpenSource(srcMod));
         btnGrp.appendChild(bSrc);
       }
       acts.appendChild(btnGrp);
@@ -2141,7 +2152,7 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
         domEl('span', 'si-disp-ts', String(dp.timestamp_utc || '').replace('T', ' ').replace('Z', ' UTC'))
       );
 
-      const dGrid = domEl('div', 'si-disp-grid');
+      const dGrid = tip(domEl('div', 'si-disp-grid'), 'lab.silicon.dispatches');
       for (const [cls, k, val] of [
         ['is-hyp', '1 · HYPOTHESIS / TARGET ON THE BENCH', dp.hypothesis],
         ['is-cool', "2 · WHY IT'S COOL (BIT FROM ELECTRON)", dp.why_cool],
@@ -2187,7 +2198,7 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
       c6.append(domEl('span', 'si-disp-k', '6 · NEXT SILICON / CIC₀ ATTACK'), domEl('div', 'si-disp-v', dp.next_attack || '—'));
       dGrid.append(c5, c6);
 
-      card.append(hdr, domEl('h3', 'si-disp-title', dp.title || ''), dGrid);
+      card.append(hdr, tip(domEl('h3', 'si-disp-title', dp.title || ''), 'lab.silicon.dispatches'), dGrid);
       feedList.appendChild(card);
     }
   }
@@ -2236,7 +2247,7 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
         return;
       }
       for (const e of rows) {
-        const row = domEl('div', 'si-live-row');
+        const row = tip(domEl('div', 'si-live-row'), 'lab.silicon.pulse_live');
         const tsStr = e.ts ? new Date(e.ts).toISOString().slice(11, 19) + ' UTC' : '';
         const modChip = domEl('span', 'si-code-chip', `${e._room}:${e.module || e.kind || 'live'}`);
         if (e.module && String(e.module).includes('.')) leanMod(modChip, String(e.module));

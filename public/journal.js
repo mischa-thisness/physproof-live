@@ -527,14 +527,16 @@ export function renderHistoryCurves(containerEl, historyDoc, { compact = false, 
 
   const grid = domEl('div', compact ? 'jh-grid jh-grid-compact' : 'jh-grid');
 
-  function buildPanel({ title, subtitle, badge, badgeCls, series }) {
+  function buildPanel({ title, subtitle, badge, badgeCls, series, tipKey }) {
     const card = domEl('div', 'jh-card');
     const hdr = domEl('div', 'jh-card-hdr');
+    if (tipKey) hdr.dataset.tipKey = tipKey;
     const left = domEl('div', 'jh-card-title-wrap');
     left.append(domEl('span', 'jh-card-title', title), domEl('span', 'jh-card-sub', subtitle));
     hdr.append(left, domEl('span', `pill ${badgeCls}`, badge));
 
     const readout = domEl('div', 'jh-readout');
+    readout.dataset.tipKey = 'journal.curve_readout';
     const svgWrap = domEl('div', 'jh-svg-wrap');
     const legend = domEl('div', 'jh-legend');
 
@@ -733,6 +735,7 @@ export function renderHistoryCurves(containerEl, historyDoc, { compact = false, 
         class: 'jh-hit',
         tabindex: '0',
         role: 'button',
+        'data-tip-key': 'journal.curve_point',
         'aria-label': `Inspect ${points[i].label} metrics`,
       });
       hit.addEventListener('pointerenter', () => selectPoint(i));
@@ -754,7 +757,6 @@ export function renderHistoryCurves(containerEl, historyDoc, { compact = false, 
       }
       const item = domEl('button', 'jh-leg-item');
       item.type = 'button';
-      item.title = `Click to isolate ${s.label} curve`;
       const sw = domEl('span', `jh-leg-swatch ${s.dotCls}`);
       const lbl = domEl('span', 'jh-leg-lbl', s.label);
       const traj = domEl('span', 'jh-leg-traj', `${fmtNum(firstVal)} → ${fmtNum(lastVal)}`);
@@ -780,6 +782,7 @@ export function renderHistoryCurves(containerEl, historyDoc, { compact = false, 
       badge: '↓ RATCHET',
       badgeCls: 'c-pure',
       series: DEBT_SERIES,
+      tipKey: 'journal.curve_debt',
     }),
     buildPanel({
       title: 'PHYSICAL & EMPIRICAL GROUNDING CLIMB',
@@ -787,6 +790,7 @@ export function renderHistoryCurves(containerEl, historyDoc, { compact = false, 
       badge: '↑ FRONTIER',
       badgeCls: 'c-live',
       series: GROUNDING_SERIES,
+      tipKey: 'journal.curve_grounding',
     })
   );
 
@@ -874,7 +878,7 @@ export async function mountJournalView(rootEl, opts = {}) {
   if (shellEl && !rootEl.querySelector('.j-top-fab')) {
     const topFab = domEl('button', 'j-top-fab', '↑ TOP');
     topFab.type = 'button';
-    topFab.title = 'Jump back to top of Journal';
+    topFab.dataset.tipKey = 'journal.top_fab';
     topFab.setAttribute('aria-label', 'Jump back to top of Journal');
     topFab.addEventListener('click', () => {
       const reduced = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
@@ -935,8 +939,10 @@ export async function mountJournalView(rootEl, opts = {}) {
 
     const hdr = domEl('div', 'j-cell-hdr');
     const left = domEl('div', 'j-cell-title-wrap');
+    const cellPill = domEl('span', isCrown ? 'pill j-pill-crown' : 'pill c-live', `${e} × ${b}`);
+    cellPill.dataset.tipKey = 'journal.cell_hdr';
     left.append(
-      domEl('span', isCrown ? 'pill j-pill-crown' : 'pill c-live', `${e} × ${b}`),
+      cellPill,
       domEl(
         'span',
         'j-cell-desc',
@@ -993,7 +999,8 @@ export async function mountJournalView(rootEl, opts = {}) {
         const b = domEl('button', m.id === activeMilestoneId ? 'fbtn active' : 'fbtn', m.short_label);
         b.type = 'button';
         b.dataset.msId = m.id;
-        b.title = `${m.short_label}: ${m.title}`;
+        b.dataset.tipKey = 'journal.ms_switch';
+        b.dataset.tipLive = `${m.short_label}: ${m.title}`;
         b.addEventListener('click', () => setActiveMilestone(m.id, false));
         frag.appendChild(b);
       }
@@ -1305,11 +1312,13 @@ export async function mountJournalView(rootEl, opts = {}) {
 
     // Side Guide beside E x B Matrix (fills empty whitespace with clear axis reference + live snapshot KPIs, #18)
     if (ebGuideEl) {
+      ebGuideEl.dataset.tipKey = 'journal.eb_guide';
       const gFrag = document.createDocumentFragment();
       gFrag.appendChild(domEl('div', 'j-guide-hdr', 'VERIFICATION AXIS GUIDE'));
       const kpiRow = domEl('div', 'j-guide-kpis');
       const addKpi = (k, v, cls) => {
         const b = domEl('div', 'j-guide-kpi');
+        b.dataset.tipKey = 'journal.guide_kpi';
         b.append(domEl('span', 'k', k), domEl('span', `v ${cls}`, v));
         kpiRow.appendChild(b);
       };
@@ -1425,8 +1434,10 @@ export async function mountJournalView(rootEl, opts = {}) {
       const hdr = domEl('div', 'j-ms-hdr');
       const hLeft = domEl('div', 'j-ms-hdr-l');
       const tagRow = domEl('div', 'j-ms-tags');
+      const phasePill = domEl('span', isActive ? 'pill c-live' : 'pill pill-muted', m.short_label.toUpperCase());
+      phasePill.dataset.tipKey = 'journal.ms_phase';
       tagRow.append(
-        domEl('span', isActive ? 'pill c-live' : 'pill pill-muted', m.short_label.toUpperCase()),
+        phasePill,
         ...(idx === 0 ? [domEl('span', 'pill j-pill-crown', 'LATEST VERIFIED HEAD')] : []),
         domEl('span', 'pill c-pure', `✓ ${m.audit_verdict?.status || 'PASS'} · ${m.audit_verdict?.escape_hatches ?? 0} ESCAPE HATCHES`),
         domEl('span', 'j-ms-date', fmtShortDate(m.date_utc))
@@ -1466,11 +1477,13 @@ export async function mountJournalView(rootEl, opts = {}) {
       addProvLink('PhysProof', 'PhysProof', m.commits?.physproof);
       addProvLink('physproof-system', 'physproof-system', m.commits?.physproof_system);
       addProvLink('physproof-live', 'physproof-live', m.commits?.physproof_live);
-      prov.append(
-        domEl('span', 'j-prov-meta', m.toolchain.replace('leanprover/lean4:', 'Lean ')),
-        domEl('span', 'j-prov-meta', `Worker ${m.worker_rev}`),
-        domEl('span', 'j-prov-meta', m.audit_verdict?.print_axioms || '')
-      );
+      const pm1 = domEl('span', 'j-prov-meta', m.toolchain.replace('leanprover/lean4:', 'Lean '));
+      const pm2 = domEl('span', 'j-prov-meta', `Worker ${m.worker_rev}`);
+      const pm3 = domEl('span', 'j-prov-meta', m.audit_verdict?.print_axioms || '');
+      pm1.dataset.tipKey = 'journal.prov_meta';
+      pm2.dataset.tipKey = 'journal.prov_meta';
+      pm3.dataset.tipKey = 'journal.prov_meta';
+      prov.append(pm1, pm2, pm3);
 
       // Delta badges strip
       const deltaWrap = domEl('div', 'j-ms-deltas');
@@ -1546,6 +1559,7 @@ export async function mountJournalView(rootEl, opts = {}) {
         for (const ch of allChipNodes.slice(MAX_INLINE_CHIPS)) hiddenWrap.appendChild(ch);
         const moreBtn = domEl('button', 'btn btn-xs j-more-chips-btn', `+${allChipNodes.length - MAX_INLINE_CHIPS} MORE MODULES`);
         moreBtn.type = 'button';
+        moreBtn.dataset.tipKey = 'journal.more_chips';
         moreBtn.addEventListener('click', (ev) => {
           ev.stopPropagation();
           const show = hiddenWrap.hidden;
@@ -1598,6 +1612,7 @@ export async function mountJournalView(rootEl, opts = {}) {
           const prefix = k === 'article' ? '⊢ ' : k === 'verify' ? '✓ ' : k === 'lab' ? '⚗ ' : k === 'soc' ? '⬡ ' : k === 'engine' ? '⚡ ' : '⚙ ';
           const btn = domEl('button', `btn btn-xs j-ms-link is-${k}`, `${prefix}${lk.label} ↗`);
           btn.type = 'button';
+          btn.dataset.tipKey = 'journal.ms_link';
           if (k === 'article' && lk.repo) {
             btn.dataset.docRepo = lk.repo;
             btn.dataset.docPath = lk.target;
@@ -1632,14 +1647,14 @@ export async function mountJournalView(rootEl, opts = {}) {
       });
       const svgBtn = domEl('button', 'btn btn-xs j-ms-link', 'COPY RECEIPT SVG');
       svgBtn.type = 'button';
-      svgBtn.title = 'Copy self-contained OLED SVG verification receipt card for this milestone';
+      svgBtn.dataset.tipKey = 'journal.copy_svg';
       svgBtn.addEventListener('click', (ev) => {
         ev.stopPropagation();
         loadReceiptCardMod().then((mod) => mod.copyReceiptSvg(msReceiptSpec(), svgBtn)).catch(() => {});
       });
       const mdBtn = domEl('button', 'btn btn-xs j-ms-link', 'COPY MD');
       mdBtn.type = 'button';
-      mdBtn.title = 'Copy Markdown receipt block for READMEs or posts';
+      mdBtn.dataset.tipKey = 'journal.copy_md';
       mdBtn.addEventListener('click', (ev) => {
         ev.stopPropagation();
         loadReceiptCardMod().then((mod) => mod.copyReceiptMarkdown(msReceiptSpec(), mdBtn)).catch(() => {});
@@ -1692,7 +1707,8 @@ export async function mountJournalView(rootEl, opts = {}) {
       const pct = st.total > 0 ? Math.round((100 * st.pure) / st.total) : 0;
       const card = domEl('button', 'j-area-card');
       card.type = 'button';
-      card.title = `Filter #index to ${st.name} (${st.total} modules)`;
+      card.dataset.tipKey = 'journal.area_card';
+      card.dataset.tipLive = `${st.name} (${st.total} modules · ${pct}% pure)`;
       const top = domEl('div', 'j-area-top');
       top.append(domEl('span', 'j-area-name', st.name), domEl('span', pct === 100 ? 'c-pure' : pct >= 75 ? 'c-live' : 'c-sorry', `${pct}% pure`));
       const metaRow = domEl('div', 'j-area-meta', `${fmtNum(st.total)} mod · ${fmtNum(st.theorems)} thm · ${fmtNum(st.loc)} LOC · max L${st.maxDepth}${st.sorrys ? ` · ${st.sorrys} sorry` : ''}`);
@@ -1728,8 +1744,9 @@ export async function mountJournalView(rootEl, opts = {}) {
     const totalCatches = milestones.reduce((a, m) => a + (m.adversarial_audit_catches?.length || 0), 0);
 
     const kpis = domEl('div', 'j-brief-kpis');
-    const addKpi = (k, v, cls, sub) => {
+    const addKpi = (k, v, cls, sub, tipKey) => {
       const b = domEl('div', 'j-bkpi');
+      b.dataset.tipKey = tipKey;
       b.append(domEl('span', 'j-bkpi-k', k), domEl('span', `j-bkpi-v ${cls}`, v), domEl('span', 'j-bkpi-sub', sub));
       kpis.appendChild(b);
     };
@@ -1739,25 +1756,29 @@ export async function mountJournalView(rootEl, opts = {}) {
       'c-pure',
       projMods > 0
         ? `${fmtNum(projMods)} Lean modules · ${fmtNum(totalThms)} theorems · ${transPct}%⊤ transitive`
-        : 'Computer-checked Lean 4 physics modules'
+        : 'Computer-checked Lean 4 physics modules',
+      'journal.kpi.physics'
     );
     addKpi(
       'REALITY ANCHORS',
       `${fmtNum(headM.e3_modules ?? ebData.e3Total)} lab · ${fmtNum(headM.b3_edges ?? ebData.b3Total)} chip`,
       'j-d-crown',
-      `${fmtNum(headM.dual_b3_e3 ?? ebData.dualMods.length)} Dual B3+E3 crowns · ${fmtNum(headM.wasm_proofs ?? 79)} nanoda_lib Wasm proofs`
+      `${fmtNum(headM.dual_b3_e3 ?? ebData.dualMods.length)} Dual B3+E3 crowns · ${fmtNum(headM.wasm_proofs ?? 79)} nanoda_lib Wasm proofs`,
+      'journal.kpi.anchors'
     );
     addKpi(
       'OPEN PROOF DEBT',
       `${fmtNum(totalSorrys)} sorry · ${fmtNum(headM.live_axioms ?? 79)} ax`,
       'c-sorry',
-      `0 forbidden escape hatches · ${totalCatches} shortcuts caught pre-merge`
+      `0 forbidden escape hatches · ${totalCatches} shortcuts caught pre-merge`,
+      'journal.kpi.debt'
     );
     addKpi(
       'JOURNAL CADENCE',
       `${fmtNum(histPts)} snapshots · ${milestones.length} phases`,
       'c-live',
-      `${autoDispatches.length} CI auto-checkpoints · ${liveDispatches.length} live dispatches`
+      `${autoDispatches.length} CI auto-checkpoints · ${liveDispatches.length} live dispatches`,
+      'journal.kpi.cadence'
     );
 
     briefHostEl.replaceChildren(kpis);
@@ -1795,11 +1816,11 @@ export async function mountJournalView(rootEl, opts = {}) {
             : 'j-disp-card';
         const card = domEl('article', cls);
         const hdr = domEl('div', 'j-disp-hdr');
-        hdr.append(
-          domEl('span', d.isLive ? 'pill c-pillar' : 'pill c-live', d.isLive ? 'LIVE DISPATCH' : 'AUTO-CHECKPOINT'),
-          domEl('span', d.severity === 'threshold_hit' || d.severity === 'milestone_jump' ? 'pill c-pure' : 'pill pill-muted', String(d.trigger || 'sync').replace(/_/g, ' ').toUpperCase()),
-          domEl('span', 'j-disp-date', fmtShortDate(d.date_utc))
-        );
+        const dpType = domEl('span', d.isLive ? 'pill c-pillar' : 'pill c-live', d.isLive ? 'LIVE DISPATCH' : 'AUTO-CHECKPOINT');
+        dpType.dataset.tipKey = 'journal.disp_type';
+        const dpTrig = domEl('span', d.severity === 'threshold_hit' || d.severity === 'milestone_jump' ? 'pill c-pure' : 'pill pill-muted', String(d.trigger || 'sync').replace(/_/g, ' ').toUpperCase());
+        dpTrig.dataset.tipKey = 'journal.disp_trigger';
+        hdr.append(dpType, dpTrig, domEl('span', 'j-disp-date', fmtShortDate(d.date_utc)));
         card.append(hdr, domEl('h3', 'j-disp-title', d.title || 'Field Dispatch'));
         if (d.summary) card.appendChild(domEl('p', 'j-disp-sum', d.summary));
         if (d.physics) {
@@ -1857,7 +1878,9 @@ export async function mountJournalView(rootEl, opts = {}) {
     const makeCol = (title, badgeTxt, badgeCls, subtitle, items, renderRow) => {
       const col = domEl('div', 'j-front-col');
       const hdr = domEl('div', 'j-front-hdr');
-      hdr.append(domEl('span', 'j-front-title', title), domEl('span', `pill ${badgeCls}`, badgeTxt));
+      const fBadge = domEl('span', `pill ${badgeCls}`, badgeTxt);
+      fBadge.dataset.tipKey = 'journal.frontier_badge';
+      hdr.append(domEl('span', 'j-front-title', title), fBadge);
       col.append(hdr, domEl('div', 'j-front-sub', subtitle));
       const list = domEl('div', 'j-front-list');
       if (!items.length) {
@@ -1877,16 +1900,22 @@ export async function mountJournalView(rootEl, opts = {}) {
       btn.dataset.leanMod = modPath;
       btn.addEventListener('click', () => onOpenModuleDossier?.(modPath));
       const bWrap = domEl('span', 'j-front-badges');
-      for (const [txt, cls] of badges) bWrap.appendChild(domEl('span', `pill ${cls}`, txt));
+      for (const [txt, cls] of badges) {
+        const bp = domEl('span', `pill ${cls}`, txt);
+        bp.dataset.tipKey = 'journal.frontier_chip';
+        bWrap.appendChild(bp);
+      }
       top.append(btn, bWrap);
       r.appendChild(top);
       if (descTxt) r.appendChild(domEl('div', 'j-front-desc', descTxt));
       const acts = domEl('div', 'j-front-acts');
       const sBtn = domEl('button', 'btn btn-xs', 'SOURCE');
       sBtn.type = 'button';
+      sBtn.dataset.tipKey = 'journal.front_source';
       sBtn.addEventListener('click', () => (onOpenSource ? onOpenSource(modPath) : onOpenModuleDossier?.(modPath)));
       const dBtn = domEl('button', 'btn btn-xs', 'DOSSIER');
       dBtn.type = 'button';
+      dBtn.dataset.tipKey = 'journal.front_dossier';
       dBtn.addEventListener('click', () => onOpenModuleDossier?.(modPath));
       acts.append(sBtn, dBtn);
       r.appendChild(acts);
@@ -1936,9 +1965,11 @@ export async function mountJournalView(rootEl, opts = {}) {
       const card = domEl('article', 'j-catch-card');
       const hdr = domEl('div', 'j-catch-hdr');
       const sevCls = ac.severity === 'critical' ? 'c-ax' : ac.severity === 'high' ? 'c-sorry' : 'c-live';
+      const phPill = domEl('span', 'pill pill-muted', ac.phase);
+      phPill.dataset.tipKey = 'journal.ms_phase';
       hdr.append(
         domEl('span', `pill ${sevCls}`, `${ac.id} · ${String(ac.severity || 'high').toUpperCase()}`),
-        domEl('span', 'pill pill-muted', ac.phase)
+        phPill
       );
       if (ac.module) {
         const mb = domEl('button', 'j-mod-chip j-chip-fix', leafMod(ac.module));
@@ -1994,21 +2025,25 @@ export async function mountJournalView(rootEl, opts = {}) {
         const card = domEl('article', `j-exp-card is-${ex.status || 'planned'}`);
         const hdr = domEl('div', 'j-exp-hdr');
         const [sTxt, sCls] = statusMeta[ex.status] || ['OPEN', 'pill-muted'];
-        hdr.append(
-          domEl('span', `pill ${sCls}`, sTxt),
-          domEl('span', 'pill pill-muted', kindLbl[ex.kind] || 'QUEST'),
-          domEl('span', 'pill pill-muted', ex.wave || '')
-        );
+        const stPill = domEl('span', `pill ${sCls}`, sTxt);
+        stPill.dataset.tipKey = 'journal.exp_status';
+        const kdPill = domEl('span', 'pill pill-muted', kindLbl[ex.kind] || 'QUEST');
+        kdPill.dataset.tipKey = 'journal.exp_kind';
+        const wvPill = domEl('span', 'pill pill-muted', ex.wave || '');
+        wvPill.dataset.tipKey = 'journal.exp_wave';
+        hdr.append(stPill, kdPill, wvPill);
         if (ex.issue && ex.issue.includes('#')) {
           const [iRepo, iNum] = ex.issue.split('#');
           const a = domEl('a', 'j-exp-issue', `${ex.issue} ↗`);
           a.href = `https://github.com/mischa-thisness/${iRepo}/issues/${iNum}`;
           a.target = '_blank';
           a.rel = 'noopener';
+          a.dataset.tipKey = 'journal.exp_issue';
           hdr.appendChild(a);
         }
         const progInfo = estimateExpeditionProgress(ex);
         const progRow = domEl('div', 'j-exp-prog-row');
+        progRow.dataset.tipKey = 'journal.exp_progress';
         const progBar = domEl('progress', `j-area-prog${progInfo.pct >= 80 ? ' is-pure' : ''}`);
         progBar.max = 100;
         progBar.value = progInfo.pct;
@@ -2032,6 +2067,7 @@ export async function mountJournalView(rootEl, opts = {}) {
             const prefix = k === 'article' ? '⊢ ' : k === 'verify' ? '✓ ' : k === 'lab' ? '⚗ ' : k === 'soc' ? '⬡ ' : '⚙ ';
             const btn = domEl('button', `btn btn-xs j-ms-link is-${k}`, `${prefix}${lk.label} ↗`);
             btn.type = 'button';
+            btn.dataset.tipKey = 'journal.ms_link';
             if (k === 'article' && lk.repo) {
               btn.dataset.docRepo = lk.repo;
               btn.dataset.docPath = lk.target;

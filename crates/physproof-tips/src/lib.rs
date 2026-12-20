@@ -601,13 +601,27 @@ fn resolve_badge(norm: &[u8], flags: u32) -> u32 {
     if contains(norm, b"SORRY") && contains(norm, b"AX") {
         return find_exact(KIND_BADGE, b"AXIOM_AUDIT");
     }
+    if starts_with(norm, b"E3.5") {
+        return find_exact(KIND_KEY, b"graph.badge_e35");
+    }
+    if contains(norm, b"PURE CIC") {
+        return find_exact(KIND_KEY, b"badge.pure_cic0");
+    }
     lookup_rules(norm, KIND_BADGE, BADGE_RULES)
 }
 
 const HREF_RULES: &[u8] = pack_rules![
     ("C", "TRUST.md", "ftr.trust"),
+    ("C", "users/mischa-thisness/projects/3", "journal.projects3"),
+    ("C", "physproof-system/tree/main/os", "ftr.leanos"),
+    ("C", "physproof-system/tree/main/silicon", "ftr.soc"),
     ("E", "/?log=archive", "dl.archive"),
     ("E", "/llms.txt", "ftr.llms"),
+    ("E", "/llms-full.txt", "ag.llms_full"),
+    ("E", "/ai.txt", "ag.ai_txt"),
+    ("E", "/.well-known/tdmrep.json", "ag.tdmrep"),
+    ("E", "/.well-known/mcp/server.json", "ag.server_json"),
+    ("C", "format=sse", "ag.live_sse"),
     ("E", "/openapi.json", "ftr.openapi"),
     ("E", "/.well-known/api-catalog", "ftr.apicatalog"),
     ("C", "/.well-known/mcp/server-card.json", "ag.server_card"),
@@ -652,6 +666,7 @@ fn resolve_href(raw: &[u8], in_footer: bool) -> u32 {
 }
 
 const ACT_BTN_RULES: &[u8] = pack_rules![
+    ("C", "ALL 592", "act.verify_592"),
     ("C", "VERIFY 592", "act.verify_592"),
     ("C", "VERIFY", "verify.cpu"),
     ("P", "\u{2713}", "verify.cpu"),
@@ -696,10 +711,15 @@ const PILL_RULES: &[u8] = pack_rules![
     ("C", "5B", "kcard.ctrl"),
     ("C", "5A", "kcard.ctrl"),
     ("C", "PHYSPROOF-SOC", "kcard.soc"),
+    ("C", "PHYSPROOFSOC", "kcard.soc"),
+    ("C", "PHYSPROOFOS", "kcard.os"),
     ("C", "RTL", "kcard.soc"),
     ("C", "PHYSPROOF OS", "kcard.os"),
     ("C", "PHYSPROOF ISA", "kcard.isa"),
     ("C", "PHYSPROOF SYSTEM", "kcard.sys"),
+    ("C", "THE \u{03C0} LAB", "kcard.pi"),
+    ("C", "WAVE 2", "kcard.wave2"),
+    ("C", "WAVE 3", "kcard.wave3"),
     ("P", "PHYSPROOF", "kcard.phys"),
 ];
 
@@ -736,6 +756,9 @@ fn resolve_action(norm: &[u8], raw: &[u8], flags: u32) -> u32 {
             if contains(norm, b"B3 SILICON") {
                 return find_exact(KIND_GRAPH_LEGEND, b"B3 SILICON");
             }
+            if contains(norm, b"NEEDS") && contains(norm, b"RTL") {
+                return 0;
+            }
             lookup_rules(norm, KIND_ACTION, PILL_RULES)
         }
         _ => 0,
@@ -749,6 +772,8 @@ const ID_ALIASES: &[u8] = pack_rules![
     ("\x01", "live-rate-main", "live-rate"),
     ("\x01", "live-rate-lean-os", "live-rate"),
     ("\x01", "live-rate-soc", "live-rate"),
+    ("\x01", "live-rate-lab", "live-rate"),
+    ("\x01", "live-rate-telemetry", "live-rate"),
     ("\x01", "ctrl-h-val", "ctrl-h-slider"),
     ("\x01", "index-cell-clear", "index-cell-pill"),
     ("\x02", "radar-view-agents", "cohort:agents"),
@@ -775,6 +800,7 @@ const TH_ALIASES: &[u8] = pack_rules![
     ("E", "U(X,V)", "U(T)"),
     ("E", "U(T) / MAX|\u{0394}H|", "U(T)"),
     ("E", "STATUS / \u{0394}H\u{0303}", "BASIN / TRAP"),
+    ("E", "COMPILED LEAN MODULE", "LEAN MODULE"),
     ("P", "GUM MEASURED", "GUM MEASURED"),
 ];
 
@@ -897,7 +923,7 @@ pub extern "C" fn resolve(kind: u32, len: u32, flags: u32) -> u32 {
                 if h != 0 { h } else { lookup_rules(norm, KIND_SEC_HDR, SEC_HDR_ALIASES) }
             }
             KIND_BUILD_SPEC => {
-                if starts_with(norm, b"BUILD TARGETS") {
+                if starts_with(norm, b"BUILD TARGETS") || starts_with(norm, b"REQUESTED BUILD TARGETS") {
                     return find_exact(KIND_BUILD_SPEC, b"BUILD TARGETS");
                 }
                 find_exact(KIND_BUILD_SPEC, norm)

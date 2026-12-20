@@ -354,3 +354,104 @@ test('v0.18.59 Wave 4 structural performance: O(1) incremental session_agg, lazy
   assert.ok(telHubSrc.includes('hub_session_agg_v1') && telHubSrc.includes('applySessionDelta'), 'src/telemetry_hub.ts must maintain O(1) incremental session_agg counters');
   assert.ok(!/DELETE\s+FROM/i.test(telHubSrc), 'src/telemetry_hub.ts must remain strictly forever append-only (zero DELETE FROM)');
 });
+
+test('tips.wasm exhaustive dual-layer hygiene, forbidden meta-label guard & literal tip-key resolution', async () => {
+  const tipsBytes = fs.readFileSync(path.join(ROOT, 'public', 'tips.wasm'));
+  assert.ok(tipsBytes.length <= 640_000, `public/tips.wasm ${tipsBytes.length} B exceeds 640,000 B lazy cap (+0 B cold boot)`);
+  const { instance } = await WebAssembly.instantiate(tipsBytes);
+  const te = instance.exports;
+  const tMem = new Uint8Array(te.memory.buffer);
+  const tIn = new Uint8Array(te.memory.buffer, te.in_ptr(), te.in_cap());
+  const enc = new TextEncoder();
+  const dec = new TextDecoder();
+
+  const readRes = () => ({
+    title: dec.decode(tMem.subarray(te.res_title_ptr(), te.res_title_ptr() + te.res_title_len())),
+    tag: dec.decode(tMem.subarray(te.res_tag_ptr(), te.res_tag_ptr() + te.res_tag_len())),
+    body: dec.decode(tMem.subarray(te.res_body_ptr(), te.res_body_ptr() + te.res_body_len())),
+  });
+  const resolveTip = (kind, key, flags = 0) => {
+    const n = enc.encodeInto(String(key), tIn).written;
+    return n && te.resolve(kind, n, flags) ? readRes() : null;
+  };
+
+  const FORBIDDEN_META_RE =
+    /plain language explainer|plain-language explainer|plain english:|in plain english|plain-english|plain-language|plain guide:|plain-spoken|\beli5\b|tl;dr:/i;
+
+  const entryCount = te.entry_count();
+  assert.ok(entryCount >= 1700, `Expected >= 1700 tips.wasm entries after full coverage merge, got ${entryCount}`);
+  for (let i = 0; i < entryCount; i++) {
+    assert.equal(te.select_entry(i), 1, `tips.wasm select_entry(${i}) failed`);
+    const { title, tag, body } = readRes();
+    const sepIdx = body.indexOf('\x1e');
+    assert.ok(sepIdx > 0 && body.indexOf('\x1e', sepIdx + 1) === -1, `tips.wasm entry #${i} (${title}) must contain exactly one \\x1e separator`);
+    assert.ok(body.slice(0, sepIdx).trim().length > 0 && body.slice(sepIdx + 1).trim().length > 0, `tips.wasm entry #${i} (${title}) has empty tech or plain half`);
+    const blob = `${title}\n${tag}\n${body}`;
+    assert.equal(blob.includes('`'), false, `tips.wasm entry #${i} (${title}) contains raw backtick`);
+    assert.equal(FORBIDDEN_META_RE.test(blob), false, `tips.wasm entry #${i} (${title}) contains forbidden meta-label: ${blob.match(FORBIDDEN_META_RE)?.[0]}`);
+  }
+
+  for (const rel of ['public/trust_explainers.js', 'public/lean_viewer.js']) {
+    const txt = readText(rel);
+    assert.equal(txt.includes('Plain English: '), false, `${rel} must not contain 'Plain English: ' prefixes`);
+  }
+
+  // Verify every literal data-tip-key / dataset.tipKey / setAttribute('data-tip-key', ...) / tip(..., '...') resolves in tips.wasm (KIND_KEY = 3)
+  const pubDir = path.join(ROOT, 'public');
+  const scanFiles = ['index.html', ...fs.readdirSync(pubDir).filter((f) => f.endsWith('.js'))];
+  const literalKeys = new Set();
+  const patterns = [
+    /data-tip-key="([^"$\\{}]+)"/g,
+    /data-tip-key='([^'$\\{}]+)'/g,
+    /dataset\.tipKey\s*=\s*['"]([a-zA-Z0-9._:-]+)['"]/g,
+    /setAttribute\(\s*['"]data-tip-key['"]\s*,\s*['"]([a-zA-Z0-9._:-]+)['"]\s*\)/g,
+    /\btip\(\s*[^,)]+,\s*['"]([a-z][a-z0-9_]*(?:\.[a-zA-Z0-9_-]+)+)['"]\s*\)/g,
+  ];
+  for (const fname of scanFiles) {
+    const src = fs.readFileSync(path.join(pubDir, fname), 'utf8');
+    for (const re of patterns) {
+      re.lastIndex = 0;
+      let m;
+      while ((m = re.exec(src))) {
+        const k = m[1].trim();
+        if (k) literalKeys.add(`${k}  (${fname})`);
+      }
+    }
+  }
+  const missingKeys = [];
+  const checkedKeys = new Set();
+  for (const entry of literalKeys) {
+    const [k] = entry.split('  (');
+    if (checkedKeys.has(k)) continue;
+    checkedKeys.add(k);
+    if (!resolveTip(3, k, 0)) missingKeys.push(entry);
+  }
+  assert.deepEqual(missingKeys, [], `Unresolved literal data-tip-key references: ${missingKeys.join(', ')}`);
+
+  // Verify new lib.rs routing rules & guards
+  assert.ok(resolveTip(1, 'live-rate-lab'), 'ID_ALIASES must resolve live-rate-lab');
+  assert.ok(resolveTip(1, 'live-rate-telemetry'), 'ID_ALIASES must resolve live-rate-telemetry');
+  assert.ok(resolveTip(5, 'COMPILED LEAN MODULE'), 'TH_ALIASES must resolve COMPILED LEAN MODULE');
+  assert.ok(resolveTip(9, 'REQUESTED BUILD TARGETS (3 goals)'), 'KIND_BUILD_SPEC must resolve REQUESTED BUILD TARGETS');
+  assert.ok(resolveTip(21, 'E3.5 PUBLIC PIPELINE'), 'BADGE_RULES must resolve E3.5');
+  assert.ok(resolveTip(21, 'PURE CIC₀ · 0 AX'), 'BADGE_RULES must resolve PURE CIC');
+  assert.equal(resolveTip(22, 'VERIFY ALL 592', 1)?.title, resolveTip(22, 'VERIFY 592', 1)?.title, 'ACT_BTN_RULES must route ALL 592 to act.verify_592');
+  assert.equal(resolveTip(22, 'PhysProofSoC · Tier-0 CIC₀', 2)?.title, resolveTip(22, 'kcard.soc', 0)?.title, 'PILL_RULES must route PhysProofSoC to kcard.soc');
+  assert.equal(resolveTip(22, 'PhysProofOS · Tier-0 CIC₀', 2)?.title, resolveTip(22, 'kcard.os', 0)?.title, 'PILL_RULES must route PhysProofOS to kcard.os');
+  assert.equal(resolveTip(22, 'The π Lab · Rung 1A', 2)?.title, resolveTip(22, 'kcard.pi', 0)?.title, 'PILL_RULES must route The π Lab to kcard.pi');
+  assert.equal(resolveTip(22, 'Wave 2 · C1', 2)?.title, resolveTip(22, 'kcard.wave2', 0)?.title, 'PILL_RULES must route Wave 2 to kcard.wave2');
+  assert.equal(resolveTip(22, 'Wave 3 · C2', 2)?.title, resolveTip(22, 'kcard.wave3', 0)?.title, 'PILL_RULES must route Wave 3 to kcard.wave3');
+  assert.equal(resolveTip(22, 'Needs B3 RTL link', 2), null, 'PILL_RULES must NOT false-match Needs B3 RTL link to kcard.soc');
+  for (const href of [
+    'https://github.com/users/mischa-thisness/projects/3',
+    'https://github.com/mischa-thisness/physproof-system/tree/main/os',
+    'https://github.com/mischa-thisness/physproof-system/tree/main/silicon',
+    '/llms-full.txt',
+    '/ai.txt',
+    '/.well-known/tdmrep.json',
+    '/.well-known/mcp/server.json',
+    '/?log=live&room=main&format=sse&follow=0&limit=10',
+  ]) {
+    assert.ok(resolveTip(22, href, 3), `HREF_RULES must resolve ${href}`);
+  }
+});

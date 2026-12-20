@@ -58,10 +58,11 @@ export const VERTICAL_PROOF_RAYS = Object.freeze([
   }),
 ]);
 
-function el(tag, cls = '', text = null) {
+function el(tag, cls = '', text = null, tipKey = '') {
   const n = document.createElement(tag);
   if (cls) n.className = cls;
   if (text !== null && text !== undefined) n.textContent = String(text);
+  if (tipKey && n.dataset) n.dataset.tipKey = tipKey;
   return n;
 }
 
@@ -96,14 +97,20 @@ export function buildVerticalProofRayCard({
       ? 'CHAIN VERIFICATION HALTED'
       : ray.badge;
   hdr.append(
-    el('span', 'eng-card-title', 'VERTICAL PROOF RAY · PHYSICS → LEAN 4 → nanoda_lib → 3-ISA .pcbm → SILICON'),
-    el('span', pillCls, pillTxt)
+    el('span', 'eng-card-title', 'VERTICAL PROOF RAY · PHYSICS → LEAN 4 → nanoda_lib → 3-ISA .pcbm → SILICON', 'eng.ray.hdr'),
+    el('span', pillCls, pillTxt, 'eng.ray.badge')
   );
   card.append(hdr);
 
   const tabBar = el('div', 'eng-preset-bar');
+  const rayTabTips = {
+    stage0_tri_isa: 'eng.ray.tab.stage0',
+    neural_control_pcbm: 'eng.ray.tab.control',
+    landauer_silicon: 'eng.ray.tab.landauer',
+    wcmac61_crypto: 'eng.ray.tab.crypto',
+  };
   for (const r of VERTICAL_PROOF_RAYS) {
-    const b = el('button', `btn btn-xs eng-preset-btn${r.id === ray.id ? ' is-active' : ''}`, r.label);
+    const b = el('button', `btn btn-xs eng-preset-btn${r.id === ray.id ? ' is-active' : ''}`, r.label, rayTabTips[r.id] || 'eng.ray.hdr');
     b.type = 'button';
     b.addEventListener('click', () => onSelectRay(r.id));
     tabBar.append(b);
@@ -118,7 +125,8 @@ export function buildVerticalProofRayCard({
         : lr.status === 'running' ? 'is-active'
         : lr.status === 'fail' ? 'is-fail'
         : '';
-    const box = el('div', `eng-ray-node ${stCls}`.trim());
+    const box = el('div', `eng-ray-node ${stCls}`.trim(), null, lyr.kind === 'lrat_wasm' ? 'eng.ray.node.wasm' : 'eng.ray.node.nanoda');
+    if (lyr.decl && box.dataset) box.dataset.leanDecl = lyr.decl;
     const top = el('div', 'eng-step-top');
     const bCls =
       lr.status === 'pass' ? 'pill eng-tier-a'
@@ -133,10 +141,10 @@ export function buildVerticalProofRayCard({
         : lr.status === 'fail'
         ? 'FAIL'
         : 'READY';
-    top.append(el('span', 'eng-step-num', lyr.layer), el('span', bCls, bTxt));
+    top.append(el('span', 'eng-step-num', lyr.layer), el('span', bCls, bTxt, 'eng.ray.status'));
     box.append(top, el('div', 'eng-ray-title', lyr.label), el('div', 'eng-step-desc', lr.note || lyr.detail));
     if (lyr.proofKey && typeof onVerifySingle === 'function') {
-      const sb = el('button', 'btn btn-xs', `INSPECT ${lyr.proofKey} ↗`);
+      const sb = el('button', 'btn btn-xs', `INSPECT ${lyr.proofKey} ↗`, 'eng.ray.inspect');
       sb.type = 'button';
       sb.addEventListener('click', () => onVerifySingle(lyr.proofKey));
       box.append(sb);
@@ -149,7 +157,8 @@ export function buildVerticalProofRayCard({
   const runBtn = el(
     'button',
     'btn btn-xs btn-verify',
-    run.status === 'running' ? 'VERIFYING ON YOUR CPU…' : '⚡ VERIFY ENTIRE VERTICAL CHAIN ON MY CPU'
+    run.status === 'running' ? 'VERIFYING ON YOUR CPU…' : '⚡ VERIFY ENTIRE VERTICAL CHAIN ON MY CPU',
+    'eng.ray.run'
   );
   runBtn.type = 'button';
   runBtn.disabled = run.status === 'running';
@@ -172,10 +181,10 @@ export function buildVerticalProofRayCard({
     filename: `physproof-vertical-ray-${ray.id}`,
   });
 
-  const svgBtn = el('button', 'btn btn-xs', 'COPY FULL-STACK RECEIPT SVG');
+  const svgBtn = el('button', 'btn btn-xs', 'COPY FULL-STACK RECEIPT SVG', 'receipt.copy_svg');
   svgBtn.type = 'button';
   svgBtn.addEventListener('click', () => onCopyReceiptSvg?.(buildReceiptSpec(), svgBtn));
-  const mdBtn = el('button', 'btn btn-xs', 'COPY MD');
+  const mdBtn = el('button', 'btn btn-xs', 'COPY MD', 'receipt.copy_md');
   mdBtn.type = 'button';
   mdBtn.addEventListener('click', () => onCopyReceiptMd?.(buildReceiptSpec(), mdBtn));
   actRow.append(svgBtn, mdBtn);

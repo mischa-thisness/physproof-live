@@ -860,7 +860,7 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
     const rungKey = rung.num === 1 ? 'lab.pi.rung1' : rung.num === 2 ? 'lab.pi.rung2' : 'lab.pi.rung3';
     const rTop = tip(domEl('div', 'pi-rung-top'), rungKey);
     rTop.append(domEl('span', 'pi-rung-num', `RUNG ${rung.num} · ${rung.owner_lane || ''}`), tip(domEl('span', rMeta.pillCls, rMeta.label), piStatusTipKey(rMeta.key)));
-    col.append(rTop, tip(domEl('h3', 'pi-rung-title', rung.title), rungKey), domEl('p', 'pi-rung-sum', rung.summary));
+    col.append(rTop, tip(domEl('h3', 'pi-rung-title', rung.title), rungKey), tip(domEl('p', 'pi-rung-sum', rung.summary), rungKey));
 
     const tgList = domEl('div', 'pi-rung-targets');
     for (const tgt of rung.targets || []) {
@@ -868,7 +868,7 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
       const card = domEl('div', `pi-tgt-card ${tm.cardCls}`);
       const hdr = tip(domEl('div', 'pi-tgt-hdr'), PI_TARGET_TIPS[tgt.id] || rungKey);
       hdr.append(domEl('span', 'pi-tgt-title', tgt.title), tip(domEl('span', tm.pillCls, tm.label), piStatusTipKey(tm.key)));
-      const plain = domEl('div', 'pi-tgt-plain', tgt.plain_english || '');
+      const plain = tip(domEl('div', 'pi-tgt-plain', tgt.plain_english || ''), PI_TARGET_TIPS[tgt.id] || rungKey);
       const metaRow = domEl('div', 'pi-tgt-meta');
       if (tgt.module) {
         const fullDecl = tgt.decl ? `${tgt.module}.${tgt.decl}` : '';
@@ -1438,7 +1438,7 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
     for (const dp of filtered) {
       const sm = statusPillMeta(dp.status);
       const card = domEl('article', `pi-disp-card ${sm.cardCls}`);
-      const hdr = domEl('div', 'pi-disp-hdr');
+      const hdr = tip(domEl('div', 'pi-disp-hdr'), 'lab.pi.notebook');
       hdr.append(
         domEl('span', 'pi-disp-seq', `#${dp.seq}`),
         tip(domEl('span', sm.pillCls, sm.label), piStatusTipKey(sm.key)),
@@ -1447,14 +1447,14 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
         domEl('span', 'pi-disp-ts', String(dp.timestamp_utc || '').replace('T', ' ').replace('Z', ' UTC'))
       );
 
-      const title = domEl('h3', 'pi-disp-title', dp.title || '');
-      const dGrid = domEl('div', 'pi-disp-grid');
+      const title = tip(domEl('h3', 'pi-disp-title', dp.title || ''), 'lab.pi.notebook');
+      const dGrid = tip(domEl('div', 'pi-disp-grid'), 'lab.pi.notebook');
 
       const c1 = domEl('div', 'pi-disp-cell');
       c1.append(domEl('span', 'pi-disp-k', '1 · WHAT WE JUST TESTED / PROVED'), domEl('div', 'pi-disp-v', dp.what_tested || '—'));
 
       const c2 = domEl('div', 'pi-disp-cell');
-      c2.append(domEl('span', 'pi-disp-k', '2 · WHY IT MATTERS (PLAIN ENGLISH)'), domEl('div', 'pi-disp-v', dp.why_it_matters || '—'));
+      c2.append(domEl('span', 'pi-disp-k', '2 · WHY IT MATTERS'), domEl('div', 'pi-disp-v', dp.why_it_matters || '—'));
 
       const ev = dp.evidence || {};
       const c3 = domEl('div', 'pi-disp-cell pi-disp-cell-wide is-ev');
@@ -1463,7 +1463,15 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
       const evMeta = domEl('div', 'pi-tgt-meta');
       if (ev.module) {
         const fullDecl = ev.decl ? `${ev.module}.${ev.decl}` : '';
-        evMeta.appendChild(leanMod(domEl('span', 'pi-code-chip', `${ev.module}${ev.decl ? '.' + ev.decl : ''}`), ev.module, fullDecl));
+        const modChip = domEl('span', 'pi-code-chip', `${ev.module}${ev.decl ? '.' + ev.decl : ''}`);
+        const isGlobOrVend = String(ev.module).includes('{') || String(ev.module).startsWith('OAI.');
+        if (isGlobOrVend) {
+          tip(modChip, 'lab.pi.notebook');
+          modChip.dataset.tipLive = fullDecl || ev.module;
+        } else {
+          leanMod(modChip, ev.module, fullDecl);
+        }
+        evMeta.appendChild(modChip);
       }
       if (Array.isArray(ev.axioms) && ev.axioms.length) evMeta.appendChild(tip(domEl('span', 'pi-code-chip', `axioms: [${ev.axioms.join(', ')}]`), 'lab.quest.axioms'));
       if (ev.kernel_status) evMeta.appendChild(tip(domEl('span', 'pi-code-chip', ev.kernel_status), piStatusTipKey(sm.key)));
@@ -1538,7 +1546,7 @@ export async function mountPiLabPanel(hostEl, hooks = {}) {
         return;
       }
       for (const e of piEvs) {
-        const row = domEl('div', 'pi-live-row');
+        const row = tip(domEl('div', 'pi-live-row'), 'lab.pi.notebook');
         const tsStr = e.ts ? new Date(e.ts).toISOString().slice(11, 19) + ' UTC' : '';
         row.append(
           domEl('span', 'pi-live-ts', tsStr),

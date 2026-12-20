@@ -215,9 +215,11 @@ export function createDossierUi(ctx) {
 
       const pEl = document.createElement('div');
       pEl.className = 'md-path';
+      pEl.dataset.tipKey = 'dossier.header';
       pEl.textContent = m.path.replace(/\./g, '.\u200b');
       const dEl = document.createElement('div');
       dEl.className = 'md-desc';
+      dEl.dataset.tipKey = 'dossier.header';
       dEl.textContent = m.desc || 'Lean 4 module';
       frag.append(pEl, dEl);
 
@@ -288,6 +290,7 @@ export function createDossierUi(ctx) {
       contractCard.setAttribute('aria-label', 'Compile-Time Assumption and Trust Contract');
       const cHdr = document.createElement('div');
       cHdr.className = 'md-sec-hdr';
+      cHdr.dataset.tipKey = 'dossier.sec.contract';
       const cTitle = document.createElement('span');
       cTitle.textContent = 'ASSUMPTION & TRUST CONTRACT';
       const cTrustLink = document.createElement('a');
@@ -396,6 +399,7 @@ export function createDossierUi(ctx) {
         sec.className = 'md-sec';
         const hdr = document.createElement('div');
         hdr.className = 'md-sec-hdr';
+        hdr.dataset.tipKey = 'dossier.sec.culprits';
         hdr.textContent = 'UPSTREAM DEBT CULPRITS (CLICK TO INSPECT)';
         const list = document.createElement('div');
         list.className = 'md-culp-list';
@@ -428,6 +432,7 @@ export function createDossierUi(ctx) {
         sec.className = 'md-sec';
         const hdr = document.createElement('div');
         hdr.className = 'md-sec-hdr';
+        hdr.dataset.tipKey = 'dossier.sec.scope';
         hdr.textContent = `HONEST SCOPE LEDGER (${mScopes.length})`;
         sec.appendChild(hdr);
         for (const sc of mScopes) {
@@ -479,6 +484,7 @@ export function createDossierUi(ctx) {
         sec.className = 'md-sec';
         const hdr = document.createElement('div');
         hdr.className = 'md-sec-hdr';
+        hdr.dataset.tipKey = 'dossier.sec.pillars';
         hdr.textContent = `PERMANENT PP-XXXX PILLARS (${mTags.length})`;
         sec.appendChild(hdr);
         for (const t of mTags) {
@@ -541,6 +547,7 @@ export function createDossierUi(ctx) {
         sec.className = 'md-sec';
         const hdr = document.createElement('div');
         hdr.className = 'md-sec-hdr';
+        hdr.dataset.tipKey = 'dossier.sec.formalization';
         hdr.textContent = `FORMALIZATION.YAML (${formalizationMeta.version || 'v0.4'})`;
         const clsWrap = document.createElement('div');
         clsWrap.className = 'g-tag-refs';
@@ -600,6 +607,7 @@ export function createDossierUi(ctx) {
         sec.className = 'md-sec';
         const hdr = document.createElement('div');
         hdr.className = 'md-sec-hdr';
+        hdr.dataset.tipKey = 'dossier.sec.traces';
         hdr.textContent = `RECENT LIVE TRACES (${tr.length})`;
         sec.appendChild(hdr);
         for (const ev of tr.slice(-4).reverse()) {
@@ -657,6 +665,7 @@ export function createDossierUi(ctx) {
           pciCard.className = 'md-v3-card is-pci';
           const pHdr = document.createElement('div');
           pHdr.className = 'md-zone-hdr';
+          pHdr.dataset.tipKey = 'dossier.pci.hdr';
           const pTit = document.createElement('span');
           const pilName = String(gp?.pillar || upci?.primary_pillar || 'operator-spectral').toUpperCase();
           const roleName = String(gp?.role || upci?.unification_role || 'domain_theorem').replace(/_/g, ' ').toUpperCase();
@@ -664,6 +673,7 @@ export function createDossierUi(ctx) {
           const pScore = document.createElement('span');
           const scNum = gp?.score != null ? Number(gp.score).toFixed(1) : '—';
           pScore.className = `md-chip ${gp?.score >= 70 ? 'is-gold' : gp?.score >= 45 ? 'is-pure' : ''}`.trim();
+          pScore.dataset.tipKey = 'dossier.pci.score';
           pScore.textContent = `${scNum} / 100 · ${roleName}`;
           pHdr.append(pTit, pScore);
           pciCard.appendChild(pHdr);
@@ -679,6 +689,7 @@ export function createDossierUi(ctx) {
           const svgNs = 'http://www.w3.org/2000/svg';
           const svg = document.createElementNS(svgNs, 'svg');
           svg.setAttribute('class', 'md-v3-pci-svg');
+          svg.dataset.tipKey = 'dossier.pci.simplex';
           svg.setAttribute('viewBox', '0 0 100 8');
           svg.setAttribute('preserveAspectRatio', 'none');
           svg.setAttribute('role', 'img');
@@ -700,6 +711,7 @@ export function createDossierUi(ctx) {
 
           const leg = document.createElement('div');
           leg.className = 'md-v3-pci-legend';
+          leg.dataset.tipKey = 'dossier.pci.simplex';
           const addLeg = (cls, txt) => {
             const sp = document.createElement('span');
             sp.className = cls;
@@ -722,8 +734,10 @@ export function createDossierUi(ctx) {
               const btn = document.createElement('button');
               btn.type = 'button';
               btn.className = 'md-culp-btn';
+              btn.dataset.leanMod = cpb.target_module;
+              btn.dataset.tipKey = 'dossier.cross_bridge';
               btn.textContent = `⇄ ${cpb.target_module.replace(/^PhysProof\./, '')}`;
-              btn.title = cpb.mechanism || cpb.target_module;
+              if (cpb.mechanism) btn.dataset.tipLive = cpb.mechanism;
               btn.addEventListener('click', () => {
                 const tid = pathToRowId?.get(cpb.target_module);
                 if (tid !== undefined && ctx.openModuleDossier) ctx.openModuleDossier(tid);
@@ -741,6 +755,7 @@ export function createDossierUi(ctx) {
         z1.className = 'md-zone md-zone-kernel';
         const z1Hdr = document.createElement('div');
         z1Hdr.className = 'md-zone-hdr';
+        z1Hdr.dataset.tipKey = 'dossier.zone.kernel';
         const z1Title = document.createElement('span');
         z1Title.textContent = 'ZONE 1 · KERNEL TRUTH';
         const z1Sub = document.createElement('span');
@@ -833,18 +848,21 @@ export function createDossierUi(ctx) {
             const sp = document.createElement('span');
             const isStd = ax === 'propext' || ax === 'Classical.choice' || ax === 'Quot.sound';
             sp.className = `md-chip ${isStd ? 'is-pure' : ax === 'sorryAx' ? 'is-warn' : 'is-err'}`;
+            sp.dataset.tipKey = isStd ? 'dossier.chip.std_axiom' : ax === 'sorryAx' ? 'dossier.chip.sorry_ax' : 'dossier.chip.custom_axiom';
             sp.textContent = ax;
             axChips.appendChild(sp);
           }
         } else {
           const sp = document.createElement('span');
           sp.className = 'md-chip is-pure';
+          sp.dataset.tipKey = 'dossier.chip.std_axiom';
           sp.textContent = '0 axioms (pure kernel)';
           axChips.appendChild(sp);
         }
         if (kt.spdx?.upstream_repo) {
           const sp = document.createElement('a');
           sp.className = 'md-chip is-warn';
+          sp.dataset.tipKey = 'dossier.chip.spdx';
           const shortUp = kt.spdx.upstream_repo.replace(/^https?:\/\/github\.com\//, '');
           sp.href = kt.spdx.upstream_commit
             ? `https://github.com/${shortUp}/tree/${kt.spdx.upstream_commit}`
@@ -863,6 +881,7 @@ export function createDossierUi(ctx) {
           dSec.className = 'md-sec';
           const dHdr = document.createElement('div');
           dHdr.className = 'md-sec-hdr';
+          dHdr.dataset.tipKey = 'dossier.sec.decls';
           dHdr.textContent = `DECLARATIONS (${declNames.length} · CLICK TO JUMP IN SOURCE)`;
           const dList = document.createElement('div');
           dList.className = 'md-culp-list';
@@ -892,6 +911,7 @@ export function createDossierUi(ctx) {
           iSec.className = 'md-sec';
           const iHdr = document.createElement('div');
           iHdr.className = 'md-sec-hdr';
+          iHdr.dataset.tipKey = 'dossier.sec.imp_audit';
           iHdr.textContent = `IMPORT AUDIT REFS (${impAuditMods.length} · CLICK FOR SOURCE)`;
           const iList = document.createElement('div');
           iList.className = 'md-culp-list';
@@ -930,6 +950,7 @@ export function createDossierUi(ctx) {
         if (ea.degenerate_signals?.length) {
           const dBox = document.createElement('div');
           dBox.className = 'md-ceiling-banner';
+          dBox.dataset.tipKey = 'dossier.degen';
           dBox.textContent = `ProbeDegenerate (${ea.degenerate_signals.length}): ${ea.degenerate_signals.slice(0, 3).map((d) => `${String(d.decl || '').split('.').slice(-1)[0]} [${d.signal}]`).join(' · ')}`;
           z1.appendChild(dBox);
         }
@@ -942,6 +963,7 @@ export function createDossierUi(ctx) {
         const empMod = rd?.empirical?.modality || (empTier === 'E3' ? 'direct_experiment' : 'none');
         const z2Hdr = document.createElement('div');
         z2Hdr.className = 'md-zone-hdr';
+        z2Hdr.dataset.tipKey = 'dossier.zone.empirical';
         const z2Title = document.createElement('span');
         z2Title.textContent = 'ZONE 2 · EMPIRICAL & METROLOGY';
         const z2Badge = document.createElement('span');
@@ -954,6 +976,7 @@ export function createDossierUi(ctx) {
         if (rd?.epistemic_audit?.permanent_e3_ceiling) {
           const cb2 = document.createElement('div');
           cb2.className = 'md-ceiling-banner';
+          cb2.dataset.tipKey = 'dossier.ceiling';
           const upgCeil = rd.empirical?.regime_and_breakdown?.missing_omnibus_upgrade;
           cb2.textContent = `PERMANENT E3 CEILING: ${upgCeil?.auto_clear_when || rd.epistemic_audit?.audit_notes || 'Ineligible for E3 promotion (toy_model / open problem).'}`;
           z2.appendChild(cb2);
@@ -1051,6 +1074,7 @@ export function createDossierUi(ctx) {
           if (upg && upg.status === 'open') {
             const ub = document.createElement('div');
             ub.className = 'md-upgrade-box';
+            ub.dataset.tipKey = 'dossier.upgrade';
             ub.textContent = `E2 → E3 UPGRADE TARGET (${upg.target_validation_module || 'Validation/'}): ${upg.bridge_theorem_sketch || upg.auto_clear_when || ''}`;
             z2.appendChild(ub);
           }
@@ -1064,6 +1088,7 @@ export function createDossierUi(ctx) {
           siCard.className = 'md-v3-card is-si';
           const siHdr = document.createElement('div');
           siHdr.className = 'md-zone-hdr';
+          siHdr.dataset.tipKey = 'dossier.zone.si';
           const siTit = document.createElement('span');
           siTit.textContent = 'SI METROLOGY & LAB FALSIFICATION PROTOCOL';
           siHdr.appendChild(siTit);
@@ -1075,6 +1100,9 @@ export function createDossierUi(ctx) {
             const e3Mod = (rd.empirical?.e3_kernel_witnesses?.[0]?.validation_module)
               || (rd.empirical?.corpus_validation_links?.[0]?.validation_module)
               || m.path;
+            exBtn.dataset.leanMod = e3Mod;
+            exBtn.dataset.leanDecl = shortEx;
+            exBtn.dataset.tipKey = 'dossier.si_check';
             exBtn.textContent = `CHECK ⊢ ${shortEx}`;
             exBtn.addEventListener('click', () => ctx.openLeanViewer?.(e3Mod, { decl: shortEx }));
             siHdr.appendChild(exBtn);
@@ -1092,6 +1120,7 @@ export function createDossierUi(ctx) {
           ]) {
             if (!v) continue;
             const cell = document.createElement('div');
+            cell.dataset.tipKey = 'dossier.si_cell';
             const kEl = document.createElement('span');
             kEl.className = 'md-v3-si-k';
             kEl.textContent = k;
@@ -1108,6 +1137,7 @@ export function createDossierUi(ctx) {
         z3.className = 'md-zone md-zone-research';
         const z3Hdr = document.createElement('div');
         z3Hdr.className = 'md-zone-hdr';
+        z3Hdr.dataset.tipKey = 'dossier.zone.research';
         const z3Title = document.createElement('span');
         z3Title.textContent = 'ZONE 3 · PRIOR WORK & BRIDGE';
         const z3Badges = document.createElement('div');
@@ -1145,6 +1175,7 @@ export function createDossierUi(ctx) {
             pedCard.className = 'md-v3-card is-ped';
             const pedHdr = document.createElement('div');
             pedHdr.className = 'md-sec-hdr';
+            pedHdr.dataset.tipKey = 'dossier.sec.pedagogy';
             pedHdr.textContent = 'PEDAGOGY & PAPER-VS-KERNEL TRAP';
             pedCard.appendChild(pedHdr);
             if (ped.physical_picture) {
@@ -1156,6 +1187,7 @@ export function createDossierUi(ctx) {
             if (ped.paper_vs_kernel_trap) {
               const trEl = document.createElement('div');
               trEl.className = 'md-v3-trap';
+              trEl.dataset.tipKey = 'dossier.trap';
               trEl.textContent = `TRAP ⊢ ${ped.paper_vs_kernel_trap}`;
               pedCard.appendChild(trEl);
             }
@@ -1172,6 +1204,7 @@ export function createDossierUi(ctx) {
                 const gb = document.createElement('button');
                 gb.type = 'button';
                 gb.className = 'md-v3-gloss-btn';
+                gb.dataset.tipKey = 'dossier.gloss_anchor';
                 gb.textContent = `#glossary/${gId}`;
                 gb.addEventListener('click', () => {
                   window.location.hash = `#glossary/${encodeURIComponent(gId)}`;
@@ -1189,6 +1222,7 @@ export function createDossierUi(ctx) {
             cfCard.className = 'md-v3-card is-cf';
             const cfHdr = document.createElement('div');
             cfHdr.className = 'md-sec-hdr';
+            cfHdr.dataset.tipKey = 'dossier.sec.counterfactuals';
             cfHdr.textContent = 'BREAK THE THEOREM · DROP-A-HYPOTHESIS COUNTERFACTUALS';
             cfCard.appendChild(cfHdr);
 
@@ -1218,6 +1252,9 @@ export function createDossierUi(ctx) {
               const insBtn = document.createElement('button');
               insBtn.type = 'button';
               insBtn.className = 'md-culp-btn';
+              insBtn.dataset.leanMod = wMod;
+              if (wDecl) insBtn.dataset.leanDecl = wDecl;
+              insBtn.dataset.tipKey = 'dossier.cf_witness';
               insBtn.textContent = cf.kernel_witness_decl ? 'INSPECT WITNESS ⊢' : 'INSPECT BINDER ⊢';
               insBtn.addEventListener('click', () => {
                 ctx.openLeanViewer?.(wMod, wDecl ? { decl: wDecl } : {});
@@ -1240,6 +1277,7 @@ export function createDossierUi(ctx) {
                 const verBtn = document.createElement('button');
                 verBtn.type = 'button';
                 verBtn.className = 'btn btn-verify';
+                verBtn.dataset.tipKey = 'dossier.verify_counterexample';
                 verBtn.textContent = 'VERIFY COUNTEREXAMPLE';
                 verBtn.addEventListener('click', () => ctx.ensureKernelDrawer(true, wasmPr));
                 actWrap.appendChild(verBtn);
@@ -1262,6 +1300,7 @@ export function createDossierUi(ctx) {
               if (!item) return;
               const row = document.createElement('div');
               row.className = 'md-tl-item';
+              row.dataset.tipKey = 'dossier.lineage';
               const yr = document.createElement('span');
               yr.className = 'md-tl-yr';
               yr.textContent = `${role} [${item.bib_key || ''}]`;
@@ -1282,6 +1321,7 @@ export function createDossierUi(ctx) {
             novChip.className = 'md-chip-row';
             const nc = document.createElement('span');
             nc.className = 'md-chip is-pure';
+            nc.dataset.tipKey = 'dossier.novelty';
             nc.textContent = `NOVELTY: ${String(epPar.novelty_class || '').replace(/_/g, ' ').toUpperCase()}`;
             novChip.appendChild(nc);
             z3.appendChild(novChip);
@@ -1358,6 +1398,7 @@ export function createDossierUi(ctx) {
               const det = document.createElement('details');
               det.className = 'md-sketch';
               const sum = document.createElement('summary');
+              sum.dataset.tipKey = 'dossier.sketch';
               sum.textContent = 'Lean 4 Falsifiable Bridge Sketch';
               const pre = document.createElement('pre');
               pre.textContent = br.lean_sketch;
@@ -1401,16 +1442,19 @@ export function createDossierUi(ctx) {
             rlCard.className = 'md-v3-card is-rlvr';
             const rlHdr = document.createElement('div');
             rlHdr.className = 'md-zone-hdr';
+            rlHdr.dataset.tipKey = 'dossier.zone.rlvr';
             const rlTit = document.createElement('span');
             rlTit.textContent = `AI / RLVR VERIFIABLE TRAINING RECORD · ${String(rl.difficulty_tier || 'grad_research').replace(/_/g, ' ').toUpperCase()}`;
             const rlActs = document.createElement('div');
             rlActs.className = 'md-v3-cf-acts';
             const licChip = document.createElement('span');
             licChip.className = `md-chip ${String(rl.license_signal || '').startsWith('CC0') ? 'is-pure' : 'is-warn'}`;
+            licChip.dataset.tipKey = 'dossier.rlvr_lic';
             licChip.textContent = rl.license_signal || 'CC0-1.0:ai-train=yes';
             const cpBtn = document.createElement('button');
             cpBtn.type = 'button';
             cpBtn.className = 'btn';
+            cpBtn.dataset.tipKey = 'dossier.copy_rlvr';
             cpBtn.textContent = 'COPY RLVR JSONL';
             cpBtn.addEventListener('click', () => {
               const payload = JSON.stringify({
@@ -1436,6 +1480,9 @@ export function createDossierUi(ctx) {
               hdBtn.type = 'button';
               hdBtn.className = 'md-culp-btn';
               const shortHd = String(rl.headline_decl).split('.').pop() || rl.headline_decl;
+              hdBtn.dataset.leanMod = m.path;
+              hdBtn.dataset.leanDecl = rl.headline_decl;
+              hdBtn.dataset.tipKey = 'dossier.rlvr_decl';
               hdBtn.textContent = `⊢ ${rl.headline_decl}`;
               hdBtn.addEventListener('click', () => ctx.openLeanViewer?.(m.path, { decl: shortHd }));
               rlCard.appendChild(hdBtn);
@@ -1452,6 +1499,7 @@ export function createDossierUi(ctx) {
               for (const t of rl.key_tactic_idioms) {
                 const sp = document.createElement('span');
                 sp.className = 'md-chip';
+                sp.dataset.tipKey = 'dossier.rlvr_tactic';
                 sp.textContent = t;
                 tacRow.appendChild(sp);
               }
@@ -1463,6 +1511,7 @@ export function createDossierUi(ctx) {
           if (rd.open_next_step) {
             const nxt = document.createElement('div');
             nxt.className = 'md-v3-next';
+            nxt.dataset.tipKey = 'dossier.next';
             nxt.textContent = `NEXT FRONTIER ⊢ ${rd.open_next_step}`;
             z3.appendChild(nxt);
           }
@@ -1517,6 +1566,7 @@ export function createDossierUi(ctx) {
               const openBtn = document.createElement('button');
               openBtn.type = 'button';
               openBtn.className = 'btn btn-xs mfp-whatif md-whatif-open';
+              openBtn.dataset.tipKey = 'dossier.whatif_open';
               openBtn.textContent = '◈ OPEN ATTACK BOARD';
               openBtn.addEventListener('click', (ev) => { ev.stopPropagation(); ctx.openWhatIf?.(modId); });
               acts.appendChild(openBtn);
@@ -1526,6 +1576,7 @@ export function createDossierUi(ctx) {
                 const gBtn = document.createElement('button');
                 gBtn.type = 'button';
                 gBtn.className = 'btn btn-xs search-graph-btn';
+                gBtn.dataset.tipKey = 'dossier.graph_unlocked';
                 gBtn.textContent = `⌖ GRAPH UNLOCKED (+${impact.unlockedCount})`;
                 gBtn.addEventListener('click', () => ctx.isolateGraphModuleSet?.(unlPaths, `Unlocked by ${curModPath.split('.').pop()}`));
                 acts.appendChild(gBtn);
@@ -1559,8 +1610,10 @@ export function createDossierUi(ctx) {
                   const cb = document.createElement('button');
                   cb.type = 'button';
                   cb.className = 'md-grad-chip';
+                  cb.dataset.leanMod = blk;
+                  cb.dataset.tipKey = 'dossier.grad_blocker';
                   cb.textContent = `↗ ${blk.replace(/^(?:Mathlib|TauCeti)\./, (p) => (p === 'Mathlib.' ? 'ML.' : 'TC.'))}`;
-                  cb.title = `Open external blocker ${blk} in Lean Source Viewer`;
+                  cb.dataset.tipLive = `Open external blocker ${blk} in Lean Source Viewer`;
                   cb.addEventListener('click', () => ctx.openLeanViewer?.(blk, { pushHistory: true }));
                   crow.appendChild(cb);
                 }
@@ -1569,10 +1622,10 @@ export function createDossierUi(ctx) {
               const fRow = document.createElement('div');
               fRow.className = 'md-frontier-row';
               const b0 = document.createElement('button');
-              b0.type = 'button'; b0.className = 'btn btn-xs'; b0.textContent = `ZERO-ML (${grad.summary?.zero_mathlib ?? 0})`;
+              b0.type = 'button'; b0.className = 'btn btn-xs'; b0.dataset.tipKey = 'dossier.grad_zero'; b0.textContent = `ZERO-ML (${grad.summary?.zero_mathlib ?? 0})`;
               b0.addEventListener('click', () => ctx.filterGrad?.('zero'));
               const b1 = document.createElement('button');
-              b1.type = 'button'; b1.className = 'btn btn-xs'; b1.textContent = `NEAR-0 ≤5 (${grad.summary?.near_zero_le5 ?? 0})`;
+              b1.type = 'button'; b1.className = 'btn btn-xs'; b1.dataset.tipKey = 'dossier.grad_near'; b1.textContent = `NEAR-0 ≤5 (${grad.summary?.near_zero_le5 ?? 0})`;
               b1.addEventListener('click', () => ctx.filterGrad?.('near'));
               fRow.append(b0, b1);
               card.appendChild(fRow);
@@ -1815,6 +1868,7 @@ export function createDossierUi(ctx) {
       iSec.className = 'md-sec';
       const iHdr = document.createElement('div');
       iHdr.className = 'md-sec-hdr';
+      iHdr.dataset.tipKey = 'dossier.sec.imports';
       iHdr.textContent = `IMPORTS (${imps.length} · CLICK TO OPEN SOURCE)`;
       const iList = document.createElement('div');
       iList.className = 'md-culp-list';
@@ -1839,6 +1893,7 @@ export function createDossierUi(ctx) {
       sec.className = 'md-sec';
       const hdr = document.createElement('div');
       hdr.className = 'md-sec-hdr';
+      hdr.dataset.tipKey = 'dossier.sec.decls';
       hdr.textContent = `DECLARATIONS (${decls.length} · CLICK TO JUMP IN SOURCE)`;
       const list = document.createElement('div');
       list.className = 'md-culp-list';
@@ -1846,8 +1901,11 @@ export function createDossierUi(ctx) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'md-culp-btn';
+        btn.dataset.leanMod = modPath;
+        btn.dataset.leanDecl = d.name;
+        btn.dataset.tipKey = 'dossier.decl_jump';
         btn.textContent = `L${d.line} · ${d.kind} ${d.name}`;
-        btn.title = `Jump to ${d.kind} ${d.name} at line ${d.line}`;
+        btn.dataset.tipLive = `Jump to ${d.kind} ${d.name} at line ${d.line}`;
         btn.addEventListener('click', () => {
           ctx.openLeanViewer?.(modPath, { repo, relPath, line: d.line });
         });

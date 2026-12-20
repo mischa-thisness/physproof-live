@@ -374,7 +374,8 @@ function appendProseText(parent, text, opts, ambBlock) {
     btn.type = 'button';
     btn.className = 'lv-md-concept';
     btn.dataset.glossaryTerm = h.entry.id;
-    btn.title = `Concept: ${h.entry.term} — open in Glossary`;
+    btn.dataset.tipKey = 'lv.md.concept';
+    btn.dataset.tipLive = h.entry.term;
     appendHighlightedText(btn, h.text, opts.qLow);
     btn.addEventListener('click', (ev) => {
       if (opts.onNavigateLink(`#glossary/${h.entry.id}`, ev) === true) ev.preventDefault();
@@ -472,7 +473,8 @@ function renderInline(text, opts, ambBlock = null) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'lv-md-code-inline is-link';
-        btn.title = ident.title;
+        btn.dataset.tipKey = 'lv.md.code_link';
+        btn.dataset.tipLive = ident.title;
         appendHighlightedText(btn, inner, qLow);
         btn.addEventListener('click', (ev) => {
           if (onNavigateLink(ident.href, ev) === true) ev.preventDefault();
@@ -661,10 +663,12 @@ function buildBlocks(lines, startLineOffset, headingByLine, opts) {
       bar.className = 'lv-md-pre-bar';
       const langSp = document.createElement('span');
       langSp.className = 'lv-md-pre-lang';
+      langSp.dataset.tipKey = 'lv.md.lang';
       langSp.textContent = lang ? lang.toUpperCase() : 'CODE';
       const cpBtn = document.createElement('button');
       cpBtn.type = 'button';
       cpBtn.className = 'btn btn-xs';
+      cpBtn.dataset.tipKey = 'lv.md.copy_code';
       cpBtn.textContent = 'COPY';
       const rawCode = codeLines.join('\n');
       cpBtn.addEventListener('click', async () => {
@@ -815,6 +819,7 @@ function buildBlocks(lines, startLineOffset, headingByLine, opts) {
         bq.className = `lv-md-quote lv-md-alert is-${kind.toLowerCase()}`;
         const hdr = document.createElement('div');
         hdr.className = 'lv-md-alert-hdr';
+        hdr.dataset.tipKey = 'lv.md.alert';
         hdr.textContent = kind;
         bq.appendChild(hdr);
         bq.appendChild(buildBlocks(qLines.slice(1), startLn, null, opts));
@@ -935,6 +940,7 @@ export function renderMarkdownDocument(analysis, opts = {}) {
   metaStrip.className = 'lv-md-meta-strip';
   const metaL = document.createElement('span');
   metaL.className = 'lv-md-meta-info';
+  metaL.dataset.tipKey = 'lv.md.meta';
   const repoLbl = opts.repoLabel || opts.repo || 'physproof';
   const pathLbl = opts.relPath || 'document.md';
   metaL.textContent = `${repoLbl}/${pathLbl} · ~${analysis?.readMins || 1}m · ${(analysis?.words || 0).toLocaleString()}w`;
@@ -962,7 +968,7 @@ export function renderMarkdownDocument(analysis, opts = {}) {
   conceptBtn.type = 'button';
   conceptBtn.className = `lv-md-concept-toggle${conceptsMode === 'off' ? ' is-off' : ''}`;
   conceptBtn.textContent = `CONCEPTS: ${conceptsMode === 'off' ? 'OFF' : 'SUBTLE'}`;
-  conceptBtn.title = 'Toggle capped ambient glossary links in Markdown prose (saved in localStorage)';
+  conceptBtn.dataset.tipKey = 'lv.md.concepts_toggle';
   conceptBtn.setAttribute('aria-pressed', conceptsMode !== 'off' ? 'true' : 'false');
   if (typeof opts.onToggleConcepts === 'function') {
     conceptBtn.addEventListener('click', () => opts.onToggleConcepts(conceptsMode === 'off' ? 'subtle' : 'off'));
@@ -1014,6 +1020,8 @@ export function renderMarkdownDocument(analysis, opts = {}) {
   article.appendChild(buildBlocks(analysis?.lines || [], 0, headingByLine, renderOpts));
   if (trustGuideActive) {
     annotateTrustDocument(article, hudEl, { lookupGlossaryTip: opts.lookupGlossaryTip || null });
+  } else if (hudEl) {
+    annotateTrustDocument(null, hudEl, { lookupGlossaryTip: opts.lookupGlossaryTip || null });
   }
   layout.appendChild(article);
 
@@ -1025,6 +1033,7 @@ export function renderMarkdownDocument(analysis, opts = {}) {
     toc.setAttribute('aria-label', 'Document sections');
     const tocHdr = document.createElement('div');
     tocHdr.className = 'lv-md-toc-hdr';
+    tocHdr.dataset.tipKey = 'lv.md.toc';
     tocHdr.textContent = `SECTIONS (${tocHeadings.length})`;
     toc.appendChild(tocHdr);
 
@@ -1036,6 +1045,7 @@ export function renderMarkdownDocument(analysis, opts = {}) {
       btn.className = `lv-md-toc-item is-h${h.level}`;
       btn.dataset.tocLine = String(h.line);
       btn.dataset.tocSlug = h.slug;
+      btn.dataset.tipKey = 'lv.md.toc_item';
       btn.textContent = h.text;
       btn.addEventListener('click', () => {
         if (typeof opts.onJumpHeading === 'function') opts.onJumpHeading(h.line);

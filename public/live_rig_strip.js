@@ -150,6 +150,7 @@ export function createLiveRigStrip(d) {
     const frag = document.createDocumentFragment();
     const lbl = document.createElement('span');
     lbl.className = 'rit-fleet-lbl';
+    lbl.dataset.tipKey = 'rig.fleet_lbl';
     lbl.textContent = `FLEET (${liveRuns.length} LIVE/${fleet.length})`;
     frag.appendChild(lbl);
 
@@ -166,10 +167,13 @@ export function createLiveRigStrip(d) {
       b.role = 'tab';
       b.className = `rig-inst-tab${isActive ? ' active' : ''}${local ? ' rit-local' : ' rit-colab'}${live ? '' : ' rit-standby'}`;
       b.setAttribute('aria-selected', isActive ? 'true' : 'false');
-      b.title = `Switch Live Feed compute strip to ${r.run_id} (${local ? 'Local Workstation · 0 CU/hr' : h?.provider || 'Google Colab'} · ${live ? 'LIVE' : 'STANDBY'})`;
+      const brand = resolveMachineBrand?.(h) || resolveMachineBrand?.(r) || (local ? '' : 'colab');
+      b.dataset.tipKey = local
+        ? (brand === 'legion' ? 'rig.fleet_tab_legion' : brand === 'apple' ? 'rig.fleet_tab_apple' : 'rig.fleet_tab_local')
+        : 'rig.fleet_tab_colab';
+      b.dataset.tipLive = `${r.run_id} (${local ? 'Local Workstation · 0 CU/hr' : h?.provider || 'Google Colab'} · ${live ? 'LIVE' : 'STANDBY'})`;
       const dot = document.createElement('span');
       dot.className = live ? 'dot streaming' : 'dot';
-      const brand = resolveMachineBrand?.(h) || resolveMachineBrand?.(r) || (local ? '' : 'colab');
       const ico = createMachineBrandLogoSvg?.(brand, brand === 'colab' ? 'rit-logo' : 'rit-brand-logo')
         || (local ? createTelIcon(mach.icon, `tel-ico-sm ${mach.tone}`) : createColabLogoSvg('rit-logo'));
       b.append(dot, ico, document.createTextNode(fleetShortLabel(r, h, local)));
@@ -245,8 +249,10 @@ export function createLiveRigStrip(d) {
     metricsEl.classList.toggle('is-right', Boolean(scrubInfo && scrubInfo.xFrac < 0.44));
     const fullTip =
       `CPU ${Number(smp.cpu_pct || 0).toFixed(1)}% (cyan) · RAM ${Number(smp.ram_used_gb || 0).toFixed(2)}/${ramTot.toFixed(0)} GB (green) · Load1 ${Number(smp.load1 || 0).toFixed(2)} · Disk IO ${diskIo.toFixed(1)} MB/s · Net ${netIo.toFixed(1)} MB/s`;
-    metricsEl.title = fullTip;
-    if (metricsEl.parentElement) metricsEl.parentElement.title = fullTip;
+    metricsEl.dataset.tipKey = 'rig.metrics';
+    metricsEl.dataset.tipLive = fullTip;
+    metricsEl.removeAttribute('title');
+    if (metricsEl.parentElement) metricsEl.parentElement.removeAttribute('title');
   }
 
   function renderRigSpecsPanel(panelEl, build, axisInfo) {
@@ -280,6 +286,8 @@ export function createLiveRigStrip(d) {
     for (const [k, v, wrap, ico, tone, showFlags] of cells) {
       const cell = document.createElement('div');
       cell.className = 'rig-spec-cell';
+      cell.dataset.tipKey = 'rig.spec_cell';
+      cell.dataset.tipLive = `${k}: ${v}`;
       const ke = document.createElement('span');
       ke.className = 'rig-spec-k';
       ke.append(createTelIcon(ico, `tel-ico-sm${tone ? ` ${tone}` : ''}`), document.createTextNode(k));
@@ -290,7 +298,6 @@ export function createLiveRigStrip(d) {
         if (flags) ve.appendChild(flags);
       }
       ve.appendChild(document.createTextNode(v));
-      ve.title = v;
       cell.append(ke, ve);
       frag.appendChild(cell);
     }
@@ -315,7 +322,7 @@ export function createLiveRigStrip(d) {
         chBtn.type = 'button';
         chBtn.className = 'btn btn-xs rig-specs-btn rig-chart-toggle';
         chBtn.textContent = 'CHART ▾';
-        chBtn.title = 'Expand or collapse CPU/RAM sparkline for last compute run';
+        chBtn.dataset.tipKey = 'rig.chart_toggle';
         chBtn.hidden = true;
         chBtn.addEventListener('click', () => {
           els._standbyExpanded = !els._standbyExpanded;
@@ -325,7 +332,7 @@ export function createLiveRigStrip(d) {
         telBtn.type = 'button';
         telBtn.className = 'btn btn-xs rig-specs-btn rig-tel-jump';
         telBtn.textContent = 'TEL ↗';
-        telBtn.title = 'Open full Compute Telemetry & historical run comparison (#telemetry)';
+        telBtn.dataset.tipKey = 'rig.tel_jump';
         telBtn.addEventListener('click', () => onOpenTelemetry?.());
         topRow.insertBefore(chBtn, els.specsBtn);
         topRow.appendChild(telBtn);
@@ -333,6 +340,7 @@ export function createLiveRigStrip(d) {
       }
     }
     if (els.spark) {
+      els.spark.dataset.tipKey = 'rig.spark';
       els.spark.addEventListener('pointermove', (e) => {
         const st = els._sparkState;
         if (!st || st.samples.length < 2) return;
@@ -433,7 +441,9 @@ export function createLiveRigStrip(d) {
       const bIco = createMachineBrandLogoSvg?.(rigBrand, 'rig-brand-logo') || createTelIcon(rigMach.icon, `tel-ico-sm ${rigMach.tone}`);
       els.badge.replaceChildren(bIco, lbl);
       const brandLabel = rigBrand === 'legion' ? 'Lenovo Legion' : rigBrand === 'apple' ? 'Apple MacBook' : h.provider || 'Local Workstation';
-      els.badge.title = `${brandLabel} (${effStatus.toUpperCase()}) · 0 CU/hr`;
+      els.badge.dataset.tipKey = rigBrand === 'legion' ? 'rig.badge_legion' : rigBrand === 'apple' ? 'rig.badge_apple' : 'rig.badge_local';
+      els.badge.dataset.tipLive = `${brandLabel} (${effStatus.toUpperCase()}) · 0 CU/hr`;
+      els.badge.removeAttribute('title');
       els.badge.setAttribute('aria-label', `${brandLabel} ${stateTag}`);
     } else if (defaultBadge === 'COLAB') {
       els.badge.className = `badge badge-colab${isRunning ? ' badge-live' : ' is-idle'}`;
@@ -441,11 +451,16 @@ export function createLiveRigStrip(d) {
       lbl.className = 'rig-colab-txt';
       lbl.textContent = stateTag;
       els.badge.replaceChildren(createColabLogoSvg('rig-colab-logo'), lbl);
-      els.badge.title = `${h.provider || 'Google Colab'} (${effStatus.toUpperCase()})`;
+      els.badge.dataset.tipKey = 'rig.badge_colab';
+      els.badge.dataset.tipLive = `${h.provider || 'Google Colab'} (${effStatus.toUpperCase()})`;
+      els.badge.removeAttribute('title');
       els.badge.setAttribute('aria-label', `Google Colab ${stateTag}`);
     } else {
       els.badge.textContent = `${defaultBadge} ${stateTag}`;
       els.badge.className = isRunning ? 'badge badge-live' : 'badge';
+      els.badge.dataset.tipKey = 'rig.badge_local';
+      els.badge.dataset.tipLive = `${defaultBadge} (${effStatus.toUpperCase()})`;
+      els.badge.removeAttribute('title');
     }
 
     const hostSummary = formatRigHostSummary(h, localRig ? 'LOCAL' : defaultBadge);
@@ -461,14 +476,14 @@ export function createLiveRigStrip(d) {
       ...(rigFlags ? [rigFlags] : []),
       hostTxt
     );
-    els.host.title = [
+    els.host.dataset.tipKey = 'rig.host';
+    els.host.dataset.tipLive = [
       `${h.provider || 'Google Colab'} · ${h.runtime_tier || ''}${h.machine_type ? ` (${h.machine_type})` : ''}`,
-      h.cpu_model ? `CPU: ${h.cpu_model} (${h.cpu_cores || '?'}c/${h.cpu_threads || '?'}t${h.cpu_cache ? ` · ${h.cpu_cache}` : ''})` : '',
-      h.accelerator ? `Accelerator: ${h.accelerator}` : '',
-      h.ram_total_gb ? `RAM: ${h.ram_total_gb} GB · Disk: ${h.disk_free_gb ?? '?'} / ${h.disk_total_gb ?? '?'} GB (${h.disk_fs || 'disk'})` : '',
-      h.distro || h.kernel ? `OS: ${[h.distro, h.kernel].filter(Boolean).join(' · ')}` : '',
-      build.run_id ? `Run: ${build.run_id} (${effStatus})${axisInfo ? ` · Started ${fmtLiveClockOnly(axisInfo.startTs)} (${axisInfo.spanLabel})` : ''}` : '',
-    ].filter(Boolean).join('\n');
+      h.cpu_model ? `${h.cpu_model} (${h.cpu_cores || '?'}c/${h.cpu_threads || '?'}t)` : '',
+      h.accelerator || '',
+      build.run_id ? `Run ${build.run_id} (${effStatus})` : '',
+    ].filter(Boolean).join(' · ');
+    els.host.removeAttribute('title');
 
     const cuRate = sm.cu_per_hr || h.cu_per_hr || 0;
     const cuUsed = localRig
@@ -505,9 +520,13 @@ export function createLiveRigStrip(d) {
       }
       els.cu.textContent = [elap, cuUsed, ...yieldBits].filter(Boolean).join(' · ');
     }
+    els.cu.dataset.tipKey = 'rig.cu';
     if (yieldStats) {
-      els.cu.title = `Proof yield: ${yieldStats.count} compiled modules · ${yieldStats.modsPerHr.toFixed(1)} modules/hr${yieldStats.medianSec > 0 ? ` · ${yieldStats.medianSec.toFixed(1)}s median` : ''}`;
+      els.cu.dataset.tipLive = `Proof yield: ${yieldStats.count} compiled modules · ${yieldStats.modsPerHr.toFixed(1)} modules/hr${yieldStats.medianSec > 0 ? ` · ${yieldStats.medianSec.toFixed(1)}s median` : ''}`;
+    } else {
+      delete els.cu.dataset.tipLive;
     }
+    els.cu.removeAttribute('title');
 
     if (els.specsPanel && !els.specsPanel.hidden) renderRigSpecsPanel(els.specsPanel, build, axisInfo);
 

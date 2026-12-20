@@ -12,7 +12,8 @@ const [
 ] = Array.from({ length: 24 }, (_, i) => i + 1);
 const LIVE_FOOTNOTE_IDS = new Set([
   'head-sha', 'stat-pure', 'stat-decls', 'stat-perf', 't-sessions',
-  't-ttfb', 't-boot', 'ghud-blast', 'live-tz-pill', 'tel-bot-badge',
+  't-ttfb', 't-boot', 't-active', 't-agents', 't-events', 't-h3', 't-webgpu', 't-hz',
+  'ghud-blast', 'live-tz-pill', 'tel-bot-badge',
 ]);
 
 const DATA_ATTRS = [
@@ -20,15 +21,21 @@ const DATA_ATTRS = [
   ['liveMode', 'liveMode:'], ['lfMode', 'lfMode:'], ['lfCat', 'lfCat:'], ['layout', 'layout:'],
   ['lens', 'lens:'], ['sizeMetric', 'sizeMetric:'], ['kDom', 'kDom:'], ['attack', 'attack:'],
   ['socView', 'socView:'], ['socLens', 'socLens:'], ['cohort', 'cohort:'], ['jJump', 'jJump:'],
+  ['telScope', 'telScope:'], ['wires', 'wires:'], ['expFilter', 'expFilter:'],
 ];
 
 const CELL_SEL = [
   ['soc-hud-cell', KIND_SOC_HUD, '.ghud-k'], ['build-kpi', KIND_BUILD_KPI, '.bk'],
   ['build-spec-cell', KIND_BUILD_SPEC, '.sk'], ['spark-box', KIND_SPARK, '.spark-hdr span'],
+  ['bsc-spark-box', KIND_SPARK, '.bsc-spark-hdr span'],
   ['soc-stage', KIND_SOC_STAGE, '.soc-stage-num'], ['ghud-row', KIND_GRAPH_HUD, '.ghud-k'],
   ['ghud-shape-btn', KIND_GRAPH_SHAPE, '.ghud-shape-lbl'], ['insp-kv', KIND_KV, '.insp-k'],
   ['md-kpi', KIND_KV, '.k'], ['md-contract-row', KIND_KV, '.md-ck'],
   ['md-bar-box', KIND_KV, '.md-bar-lbl span'], ['jh-leg-item', KIND_KV, '.jh-leg-lbl'],
+  ['tel-arch-kv', KIND_KV, '.k'], ['bad-econ-kv', KIND_KV, '.k'],
+  ['eng-kv-cell', KIND_KV, '.eng-kv-k'], ['eng-stat-box', KIND_KV, 'span:first-child'],
+  ['rig-spec-cell', KIND_KV, '.rig-spec-k'], ['soc-land-kv', KIND_KV, '.k'],
+  ['ctrl-mlp-kv', KIND_KV, '.k'],
 ];
 
 const CLS_ACT = [
@@ -122,7 +129,7 @@ function collectLiveFootnote(w, el, matchedTarget) {
     }
     if (cur === matchedTarget) break;
   }
-  const dyn = matchedTarget?.querySelector?.('#stat-pure,#stat-decls,#stat-perf,#t-sessions,#t-ttfb,#t-boot,#ghud-blast,.rv-pmp-id,.rv-pmp-range');
+  const dyn = matchedTarget?.querySelector?.('#stat-pure,#stat-decls,#stat-perf,#t-sessions,#t-ttfb,#t-boot,#t-active,#t-agents,#t-events,#t-h3,#t-webgpu,#t-hz,#ghud-blast,.rv-pmp-id,.rv-pmp-range');
   return dyn ? check(dyn.dataset?.tipLive || readTitleAttr(dyn)) : '';
 }
 
@@ -132,8 +139,8 @@ function resolveElement(w, el) {
   const cl = el.classList;
   let r = null;
 
-  if (el.id && (r = queryWasm(w, KIND_ID, el.id))) return r;
   if (ds.tipKey && (r = queryWasm(w, KIND_KEY, ds.tipKey))) return r;
+  if (el.id && (r = queryWasm(w, KIND_ID, el.id))) return r;
   if (ds.tip) return { title: ds.tipTitle || '', tag: ds.tipTag || '', tone: ds.tipTone || 'neutral', body: ds.tip };
   if ((r = leanTipsMod?.resolveLeanElement?.(el))) return r;
 
@@ -183,6 +190,7 @@ function resolveElement(w, el) {
     if (cl.contains(cls)) return queryWasm(w, KIND_ACTION, key);
   }
   if (cl.contains('radar-chip')) return queryWasm(w, KIND_ACTION, cl.contains('is-bot-chip') ? 'radar.bot_chip' : 'radar.chip');
+  if (cl.contains('r-act-src')) return queryWasm(w, KIND_KEY, 'row.act.source');
   if (cl.contains('r-act')) return queryWasm(w, KIND_KEY, cl.contains('r-act-v') ? 'row.act.verify' : el.tagName === 'A' ? 'row.act.github' : 'row.act.graph');
   if (cl.contains('c-sil')) return queryWasm(w, KIND_KEY, 'row.badge.silicon');
   if (cl.contains('c-pp')) return queryWasm(w, KIND_KEY, 'row.badge.pp');
@@ -198,7 +206,7 @@ function resolveElement(w, el) {
   if (cl.contains('badge') && (r = queryWasm(w, KIND_BADGE, el.textContent, el.closest?.('#rv-superopt') ? 1 : 0))) return r;
 
   if (
-    ((el.tagName === 'BUTTON' || el.tagName === 'A') && el.closest?.('.md-actions,.g-mod-actions,.j-cell-acts,.j-ms-hdr-r,.j-thread-acts,.ctrl-proof-btns')) ||
+    ((el.tagName === 'BUTTON' || el.tagName === 'A') && el.closest?.('.md-actions,.g-mod-actions,.j-cell-acts,.j-ms-hdr-r,.j-thread-acts,.ctrl-proof-btns,.lv-hdr-r,.lv-toolbar,.lv-lint-bar,.bad-pareto-row,.md-frontier-row,.md-v3-cf-acts,.md-v3-gloss-row,.eng-btn-row,.eng-preset-bar')) ||
     (el.tagName === 'BUTTON' && cl.contains('btn-verify'))
   ) {
     if ((r = queryWasm(w, KIND_ACTION, el.textContent, 1))) return r;

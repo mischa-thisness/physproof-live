@@ -887,9 +887,9 @@ export function createLeanViewer(ctx = {}) {
     const intTxt = glossaryDataMod.formatGlossaryProse?.(e.intuition) || e.intuition || '';
     return {
       title: glossaryDataMod.formatGlossaryProse?.(e.term) || e.term || termId,
-      tag: 'PLAIN GLOSSARY',
+      tag: 'GLOSSARY',
       tone: 'live',
-      body: intTxt ? `${tech}\x1ePlain English: ${intTxt}` : tech,
+      body: intTxt ? `${tech}\x1e${intTxt}` : tech,
     };
   }
   let beautified = true;
@@ -912,12 +912,15 @@ export function createLeanViewer(ctx = {}) {
   backBtn.id = 'lv-back';
   backBtn.type = 'button';
   backBtn.className = 'btn btn-xs btn-nav-round';
+  backBtn.dataset.tipKey = 'lv.back';
   backBtn.textContent = '← BACK';
   backBtn.hidden = true;
   const titleEl = document.createElement('span');
   titleEl.className = 'lv-title';
+  titleEl.dataset.tipKey = 'lv.title';
   const refPill = document.createElement('span');
   refPill.className = 'pill pill-muted';
+  refPill.dataset.tipKey = 'lv.ref';
   hdrL.append(backBtn, titleEl, refPill);
 
   const hdrR = document.createElement('div');
@@ -926,8 +929,8 @@ export function createLeanViewer(ctx = {}) {
   dossierBtn.id = 'lv-dossier-btn';
   dossierBtn.type = 'button';
   dossierBtn.className = 'btn btn-xs';
+  dossierBtn.dataset.tipKey = 'lv.dossier_btn';
   dossierBtn.textContent = 'DOSSIER';
-  dossierBtn.title = 'Toggle paired Module Dossier docked to the left of Source';
   dossierBtn.setAttribute('aria-pressed', 'false');
   const copyBtn = document.createElement('button');
   copyBtn.id = 'lv-copy';
@@ -948,6 +951,7 @@ export function createLeanViewer(ctx = {}) {
   const closeBtn = document.createElement('button');
   closeBtn.type = 'button';
   closeBtn.className = 'btn btn-xs btn-round';
+  closeBtn.dataset.tipKey = 'lv.close';
   closeBtn.setAttribute('aria-label', 'Close Lean source viewer');
   closeBtn.textContent = '✕';
   hdrR.append(dossierBtn, copyBtn, ghLink, maxBtn, closeBtn);
@@ -980,13 +984,16 @@ export function createLeanViewer(ctx = {}) {
   searchIn.spellcheck = false;
   const matchCntEl = document.createElement('span');
   matchCntEl.className = 'lv-match-cnt';
+  matchCntEl.dataset.tipKey = 'lv.matches';
   const prevBtn = document.createElement('button');
   prevBtn.type = 'button';
   prevBtn.className = 'btn btn-xs btn-round';
+  prevBtn.dataset.tipKey = 'lv.prev';
   prevBtn.textContent = '↑';
   const nextBtn = document.createElement('button');
   nextBtn.type = 'button';
   nextBtn.className = 'btn btn-xs btn-round';
+  nextBtn.dataset.tipKey = 'lv.next';
   nextBtn.textContent = '↓';
   searchWrap.append(searchIn, matchCntEl, prevBtn, nextBtn);
   toolbar.append(modeBtn, foldBtn, outlineSel, searchWrap);
@@ -1142,22 +1149,23 @@ export function createLeanViewer(ctx = {}) {
 
   function renderMdSummaryBar(mdAnalysis) {
     const frag = document.createDocumentFragment();
-    const addChip = (label, cls, line = 0) => {
+    const addChip = (label, cls, line = 0, tipKey = 'lv.lint.md_section') => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = `lv-lint-chip ${cls}`.trim();
+      b.dataset.tipKey = tipKey;
       b.textContent = label;
       if (line > 0) b.addEventListener('click', () => jumpToLine(line));
       frag.appendChild(b);
     };
-    addChip(`MARKDOWN · ~${mdAnalysis.readMins} min read · ${mdAnalysis.lines.length} lines · ${mdAnalysis.words.toLocaleString()} words`, 'is-info');
-    if (mdAnalysis.headings.length) addChip(`${mdAnalysis.headings.length} sections`, '');
-    if (mdAnalysis.tables > 0) addChip(`${mdAnalysis.tables} table${mdAnalysis.tables === 1 ? '' : 's'}`, 'is-pure');
-    if (mdAnalysis.codeBlocks > 0) addChip(`${mdAnalysis.codeBlocks} code block${mdAnalysis.codeBlocks === 1 ? '' : 's'}`, '');
+    addChip(`MARKDOWN · ~${mdAnalysis.readMins} min read · ${mdAnalysis.lines.length} lines · ${mdAnalysis.words.toLocaleString()} words`, 'is-info', 0, 'lv.lint.md_meta');
+    if (mdAnalysis.headings.length) addChip(`${mdAnalysis.headings.length} sections`, '', 0, 'lv.lint.md_meta');
+    if (mdAnalysis.tables > 0) addChip(`${mdAnalysis.tables} table${mdAnalysis.tables === 1 ? '' : 's'}`, 'is-pure', 0, 'lv.lint.md_meta');
+    if (mdAnalysis.codeBlocks > 0) addChip(`${mdAnalysis.codeBlocks} code block${mdAnalysis.codeBlocks === 1 ? '' : 's'}`, '', 0, 'lv.lint.md_meta');
     const topSecs = mdAnalysis.headings.filter((h) => h.level === 2).slice(0, 5);
     for (const h of topSecs) {
       const short = h.text.length > 26 ? `${h.text.slice(0, 25)}…` : h.text;
-      addChip(`§ ${short}`, '', h.line);
+      addChip(`§ ${short}`, '', h.line, 'lv.lint.md_section');
     }
     lintBar.replaceChildren(frag);
   }
@@ -1384,6 +1392,7 @@ export function createLeanViewer(ctx = {}) {
     const frag = document.createDocumentFragment();
     const head = document.createElement('div');
     head.className = 'lv-live-head';
+    head.dataset.tipKey = 'lv.live.head';
     const parts = [];
     if (colab) {
       const wall = colab.elapsed_ms ? `${(colab.elapsed_ms / 1000).toFixed(2)}s wall` : '';
@@ -1405,14 +1414,17 @@ export function createLeanViewer(ctx = {}) {
         row.className = 'lv-live-ev';
         const tag = document.createElement('span');
         tag.className = 'lv-live-ev-tag';
+        tag.dataset.tipKey = 'lv.live.event';
         tag.textContent = String(ev.kind || 'status').toUpperCase();
         const ts = document.createElement('span');
         ts.className = 'lv-live-ev-ts';
+        ts.dataset.tipKey = 'lv.live.event';
         ts.textContent = ctx.fmtDateClock ? ctx.fmtDateClock(ev.ts || Date.now()) : '';
         const txt = document.createElement('span');
         txt.className = 'lv-live-ev-txt';
+        txt.dataset.tipKey = 'lv.live.event';
         txt.textContent = String(ev.text || '').replace(/\s+/g, ' ');
-        txt.title = ev.text || '';
+        if (ev.text) txt.dataset.tipLive = ev.text;
         row.append(tag, ts, txt);
         list.appendChild(row);
       }
@@ -1424,29 +1436,30 @@ export function createLeanViewer(ctx = {}) {
   function renderLintBar(analysis) {
     const { lint, lines } = analysis;
     const frag = document.createDocumentFragment();
-    const addChip = (label, cls, line = 0) => {
+    const addChip = (label, cls, line = 0, tipKey = 'lv.lint.metrics') => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = `lv-lint-chip ${cls}`.trim();
+      b.dataset.tipKey = tipKey;
       b.textContent = label;
       if (line > 0) b.addEventListener('click', () => jumpToLine(line));
       frag.appendChild(b);
     };
 
-    addChip(`${lines.length} LOC · ${lint.theorems} thms / ${lint.decls} decls`, '');
+    addChip(`${lines.length} LOC · ${lint.theorems} thms / ${lint.decls} decls`, '', 0, 'lv.lint.metrics');
     if (analysis.imports?.length > 0) {
-      addChip(`IMPORTS ×${analysis.imports.length}`, 'is-info', analysis.imports[0].line);
+      addChip(`IMPORTS ×${analysis.imports.length}`, 'is-info', analysis.imports[0].line, 'lv.lint.imports');
     }
     if (lint.sorrys.length === 0 && lint.axioms.length === 0 && lint.escapes.length === 0) {
-      addChip('LINT PASS · 0 SORRY · 0 ESCAPES', 'is-pure');
+      addChip('LINT PASS · 0 SORRY · 0 ESCAPES', 'is-pure', 0, 'lv.lint.pass');
     } else {
-      if (lint.sorrys.length > 0) addChip(`SORRY ×${lint.sorrys.length} (L${lint.sorrys[0]})`, 'is-warn', lint.sorrys[0]);
-      if (lint.axioms.length > 0) addChip(`AXIOM ×${lint.axioms.length} (${lint.axioms[0].name})`, 'is-err', lint.axioms[0].line);
-      if (lint.escapes.length > 0) addChip(`ESCAPE ×${lint.escapes.length} (L${lint.escapes[0]})`, 'is-err', lint.escapes[0]);
+      if (lint.sorrys.length > 0) addChip(`SORRY ×${lint.sorrys.length} (L${lint.sorrys[0]})`, 'is-warn', lint.sorrys[0], 'lv.lint.sorry');
+      if (lint.axioms.length > 0) addChip(`AXIOM ×${lint.axioms.length} (${lint.axioms[0].name})`, 'is-err', lint.axioms[0].line, 'lv.lint.axiom');
+      if (lint.escapes.length > 0) addChip(`ESCAPE ×${lint.escapes.length} (L${lint.escapes[0]})`, 'is-err', lint.escapes[0], 'lv.lint.escape');
     }
-    if (lint.nativeDecide.length > 0) addChip(`!ND ×${lint.nativeDecide.length} (L${lint.nativeDecide[0]})`, 'is-warn', lint.nativeDecide[0]);
-    if (lint.guards.length > 0) addChip(`assert_pure_kernel ×${lint.guards.length}`, 'is-pure', lint.guards[0]);
-    for (const pp of lint.ppTags.slice(0, 4)) addChip(pp.tag, 'is-info', pp.line);
+    if (lint.nativeDecide.length > 0) addChip(`!ND ×${lint.nativeDecide.length} (L${lint.nativeDecide[0]})`, 'is-warn', lint.nativeDecide[0], 'lv.lint.nd');
+    if (lint.guards.length > 0) addChip(`assert_pure_kernel ×${lint.guards.length}`, 'is-pure', lint.guards[0], 'lv.lint.guard');
+    for (const pp of lint.ppTags.slice(0, 4)) addChip(pp.tag, 'is-info', pp.line, 'row.badge.pp');
 
     lintBar.replaceChildren(frag);
   }
@@ -1509,6 +1522,7 @@ export function createLeanViewer(ctx = {}) {
         btn.type = 'button';
         btn.className = 'lv-fold-pill';
         btn.dataset.line = String(lineNo);
+        btn.dataset.tipKey = 'lv.fold_pill';
         btn.textContent = `▸ proof body folded (${pr.endLine - pr.startLine + 1} lines · click to expand)`;
         btn.addEventListener('click', () => {
           expandedFolds.add(pr.startLine);
@@ -1533,9 +1547,14 @@ export function createLeanViewer(ctx = {}) {
         row.dataset.tipTitle = `${declMeta.kind} ${declMeta.name}`;
         row.dataset.tipTag = `LEAN 4 · L${lineNo}`;
         row.dataset.tipTone = declMeta.kind === 'axiom' ? 'ax' : (declMeta.kind === 'theorem' || declMeta.kind === 'lemma') ? 'pure' : 'live';
+        const declIntuition = declMeta.kind === 'axiom'
+          ? 'An explicit assumption entered into Lean without a proof body; tracked in the axiom inventory so every postulate stays visible.'
+          : (declMeta.kind === 'theorem' || declMeta.kind === 'lemma')
+            ? 'A mathematical claim verified step-by-step by Lean\'s proof checker directly from its stated assumptions.'
+            : `A formal Lean 4 ${declMeta.kind} building block used by declarations and proofs inside this module.`;
         row.dataset.tip = declMeta.doc
-          ? `${declMeta.doc}\x1e${declMeta.sig || `${declMeta.kind} ${declMeta.name}`}`
-          : (declMeta.sig || `Lean 4 ${declMeta.kind} declaration at line ${lineNo}`);
+          ? `${declMeta.doc}\x1e${declMeta.sig || declIntuition}`
+          : `${declMeta.sig || `Lean 4 ${declMeta.kind} declaration at line ${lineNo}`}\x1e${declIntuition}`;
       } else if (impMatch) {
         row.dataset.leanMod = impMatch[1];
       }
@@ -1548,18 +1567,19 @@ export function createLeanViewer(ctx = {}) {
       const gEl = document.createElement('span');
       if (escSet.has(lineNo) || axSet.has(lineNo)) {
         gEl.className = 'lv-gutter g-ax';
+        gEl.dataset.tipKey = 'lv.gutter.ax';
         gEl.textContent = '!';
-        gEl.title = 'Axiom or escape-hatch boundary';
       } else if (sorrySet.has(lineNo)) {
         gEl.className = 'lv-gutter g-sorry';
+        gEl.dataset.tipKey = 'lv.gutter.sorry';
         gEl.textContent = '?';
-        gEl.title = 'Open sorry placeholder';
       } else if (guardSet.has(lineNo)) {
         gEl.className = 'lv-gutter g-guard';
+        gEl.dataset.tipKey = 'lv.gutter.guard';
         gEl.textContent = '✓';
-        gEl.title = 'Compile-time pure-kernel guard';
       } else if (declSet.has(lineNo)) {
         gEl.className = 'lv-gutter g-decl';
+        gEl.dataset.tipKey = 'lv.gutter.decl';
         gEl.textContent = '·';
       } else {
         gEl.className = 'lv-gutter';
@@ -1584,8 +1604,9 @@ export function createLeanViewer(ctx = {}) {
           const gBtn = document.createElement('button');
           gBtn.type = 'button';
           gBtn.className = 'lv-imp-graph';
+          gBtn.dataset.tipKey = 'lv.imp_graph';
+          gBtn.dataset.tipLive = `Locate ${modName} in #graph Import DAG`;
           gBtn.textContent = '⌖';
-          gBtn.title = `Locate ${modName} in #graph Import DAG`;
           gBtn.addEventListener('click', (ev) => {
             ev.stopPropagation();
             ctx.flyToGraphModule(modName);
@@ -1747,7 +1768,7 @@ export function createLeanViewer(ctx = {}) {
       drawerEl.hidden = false;
       drawerEl.dataset.viewerKind = 'glossary';
       titleEl.textContent = 'PHYSPROOF FULL STACK GLOSSARY';
-      titleEl.title = 'Lean 4, Lake/Mathlib, Epistemic Trust, Empirical E×B, Physics, RV64GC OS & SKY130A Silicon Terminology';
+      titleEl.dataset.tipLive = 'Lean 4, Lake/Mathlib, Epistemic Trust, Empirical E×B, Physics, RV64GC OS & SKY130A Silicon Terminology';
       refPill.textContent = '#glossary';
       liveStrip.hidden = true;
       liveStrip.replaceChildren();
@@ -1860,7 +1881,7 @@ export function createLeanViewer(ctx = {}) {
     drawerEl.hidden = false;
     drawerEl.dataset.viewerKind = isMd ? 'md' : 'lean';
     titleEl.textContent = resolved.facet ? `${displayMod} :${resolved.facet}` : displayMod;
-    titleEl.title = directUrl || `${repoLabel}/${relPath}`;
+    titleEl.dataset.tipLive = directUrl || `${repoLabel}/${relPath}`;
     refPill.textContent = directUrl ? 'physproof.thisness.us' : `${repoLabel} @ ${String(sha).slice(0, 8)}`;
     ghLink.href = resolved.githubUrl || opts.githubUrl || repoGithubBlobUrl(repo, sha, relPath);
     ghLink.textContent = directUrl ? 'RAW ↗' : 'GITHUB ↗';

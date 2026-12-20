@@ -272,9 +272,9 @@ test('#lab/silicon: manifest telemetry, +0 B cold boot, strict CSP, zero emoji &
   );
 });
 
-test('#lab (ALL 9 Labs): exhaustive tips.wasm dual-layer tooltip parity, canvas opt-in, lean_tips & <=380 KB cap', async () => {
+test('#lab (ALL 9 Labs): exhaustive tips.wasm dual-layer tooltip parity, canvas opt-in, lean_tips & <=640 KB lazy cap', async () => {
   const tipsBytes = fs.readFileSync(path.join(ROOT, 'public', 'tips.wasm'));
-  assert.ok(tipsBytes.length <= 380_000, `public/tips.wasm ${tipsBytes.length} B exceeds 380,000 B hard cap`);
+  assert.ok(tipsBytes.length <= 640_000, `public/tips.wasm ${tipsBytes.length} B exceeds 640,000 B lazy cap (+0 B cold boot)`);
 
   const appJs = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
   const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');

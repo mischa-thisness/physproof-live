@@ -2276,6 +2276,7 @@ function isNoiseTraceEvent(ev) {
       stateF32[i * 4 + 2] = bits;
     }
     if (searchCntEl) {
+      searchCntEl.dataset.tipKey = 'graph.search_cnt';
       if (customIsolateSet) searchCntEl.textContent = `${customIsolateSet.label}`;
       else if (anyFilter) searchCntEl.textContent = searchModeLabel ? `${searchModeLabel} · ${matchCount}` : `${matchCount}`;
       else searchCntEl.textContent = '';
@@ -2391,12 +2392,14 @@ function isNoiseTraceEvent(ev) {
       b.type = 'button';
       b.className = m.id === deltaMilestone.id ? 'fbtn active' : 'fbtn';
       b.textContent = m.short_label;
-      b.title = `${m.short_label}: ${m.title}`;
+      b.dataset.tipKey = 'graph.delta_pill';
+      b.dataset.tipLive = `${m.short_label}: ${m.title}`;
       b.addEventListener('click', () => applyDeltaMilestone(m.id, true));
       frag.appendChild(b);
     }
     deltaPillsEl.replaceChildren(frag);
     if (deltaMetaEl) {
+      deltaMetaEl.dataset.tipKey = 'graph.delta_meta';
       deltaMetaEl.textContent = `${deltaMilestone.short_label} · ${deltaRoleById.size} nodes · ${deltaGhostEdges.length} ghost arcs → RootGates`;
     }
   }
@@ -3024,7 +3027,7 @@ function isNoiseTraceEvent(ev) {
       liveRailFeedBtn.type = 'button';
       liveRailFeedBtn.className = 'glr-focus-btn glr-feed-btn';
       liveRailFeedBtn.textContent = 'FEED ↗';
-      liveRailFeedBtn.title = 'Open Live Verification Feed drawer alongside Graph (L)';
+      liveRailFeedBtn.dataset.tipKey = 'graph.rail_feed';
       liveRailFeedBtn.addEventListener('click', () => onOpenLiveFeed());
       hdr.appendChild(liveRailFeedBtn);
     }
@@ -3038,7 +3041,7 @@ function isNoiseTraceEvent(ev) {
     liveRailTickerEl.type = 'button';
     liveRailTickerEl.className = 'glr-ticker';
     liveRailTickerEl.hidden = true;
-    liveRailTickerEl.title = 'Click to open Live Feed drawer';
+    liveRailTickerEl.dataset.tipKey = 'graph.rail_ticker';
     liveRailTickerEl.addEventListener('click', () => onOpenLiveFeed?.());
     if (liveRailChipsEl) {
       liveRailEl.insertBefore(liveRailOpsEl, liveRailChipsEl);
@@ -3081,6 +3084,7 @@ function isNoiseTraceEvent(ev) {
     liveRailEl.classList.toggle('has-fail', failedLiveCount > 0);
     liveRailEl.classList.toggle('is-live', hot);
     if (liveRailTitleEl) {
+      liveRailTitleEl.dataset.tipKey = 'graph.rail_title';
       liveRailTitleEl.textContent =
         failedLiveCount > 0
           ? 'FAULT DETECTED'
@@ -3091,6 +3095,7 @@ function isNoiseTraceEvent(ev) {
               : 'SESSION MAP';
     }
     if (liveRailCountsEl) {
+      liveRailCountsEl.dataset.tipKey = 'graph.rail_counts';
       const frag = document.createDocumentFragment();
       const pushStat = (cls, txt) => {
         const sp = document.createElement('span');
@@ -3130,7 +3135,8 @@ function isNoiseTraceEvent(ev) {
           const chip = document.createElement('span');
           const pulsing = liveOpPulseAt[key] > 0 && now - liveOpPulseAt[key] < 1600;
           chip.className = `glr-op ${cls}${pulsing ? ' is-pulsing' : ''}`;
-          chip.title = `${tip} (${val})`;
+          chip.dataset.tipKey = 'graph.rail_op';
+          chip.dataset.tipLive = `${tip} (${val})`;
           if (key === 'lean') {
             chip.appendChild(createGraphLeanSvg('glr-lean-svg'));
           } else {
@@ -3190,6 +3196,8 @@ function isNoiseTraceEvent(ev) {
         txt.className = 'glr-tac-txt';
         txt.textContent = tacBuckets.slice(0, 3).map((b) => `${b.label} ${b.count}`).join(' · ');
         tFrag.append(lbl, svg, txt);
+        liveRailTacticsEl.dataset.tipKey = 'graph.rail_tactics';
+        liveRailTacticsEl.dataset.tipLive = `Tactics (${tacTotal}): ${tacBuckets.map((b) => `${b.label} ${b.count}`).join(' · ')}`;
         liveRailTacticsEl.replaceChildren(tFrag);
         liveRailTacticsEl.hidden = false;
       } else {
@@ -3221,7 +3229,8 @@ function isNoiseTraceEvent(ev) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'glr-chip st-frontier';
-        btn.title = `${v.module} (in-flight frontier module pending next graph snapshot) — click to fly & inspect (Shift+click for Lean source)`;
+        btn.dataset.tipKey = 'graph.rail_frontier';
+        btn.dataset.tipLive = v.module;
         const dot = document.createElement('span');
         dot.className = 'glr-chip-dot';
         const nm = document.createElement('span');
@@ -3235,7 +3244,8 @@ function isNoiseTraceEvent(ev) {
           const sBtn = document.createElement('span');
           sBtn.className = 'glr-chip-src';
           sBtn.textContent = '⊢';
-          sBtn.title = `Open ${v.module} in Lean 4 Source Viewer`;
+          sBtn.dataset.tipKey = 'graph.rail_src';
+          sBtn.dataset.tipLive = v.module;
           sBtn.addEventListener('click', (ev) => { ev.stopPropagation(); onOpenSource(v.module); });
           btn.appendChild(sBtn);
         }
@@ -3265,7 +3275,8 @@ function isNoiseTraceEvent(ev) {
                   ? 'st-sorry'
                   : 'st-active';
         btn.className = `glr-chip ${stCls}`;
-        btn.title = `${rows[id].path} — click to fly & inspect dependency cone (Shift+click for Lean source)`;
+        btn.dataset.leanMod = rows[id].path;
+        btn.dataset.tipLive = `${rows[id].path} — click to fly & inspect cone (Shift+click for Lean source)`;
         const dot = document.createElement('span');
         dot.className = 'glr-chip-dot';
         const nm = document.createElement('span');
@@ -3283,7 +3294,8 @@ function isNoiseTraceEvent(ev) {
           const sBtn = document.createElement('span');
           sBtn.className = 'glr-chip-src';
           sBtn.textContent = '⊢';
-          sBtn.title = `Open ${rows[id].path} in Lean 4 Source Viewer`;
+          sBtn.dataset.tipKey = 'graph.rail_src';
+          sBtn.dataset.tipLive = rows[id].path;
           sBtn.addEventListener('click', (ev) => { ev.stopPropagation(); onOpenSource(rows[id].path); });
           btn.appendChild(sBtn);
         }
@@ -3433,6 +3445,7 @@ function isNoiseTraceEvent(ev) {
     calloutEl.className = `graph-callout ${kindClassName(ev)}`;
     const op = classifyLiveActivityOp(ev);
     if (callTagEl) {
+      callTagEl.dataset.tipKey = 'graph.callout_tag';
       if (op.kind === 'lean') {
         callTagEl.replaceChildren(createGraphLeanSvg('glr-lean-svg'));
       } else {
@@ -3441,7 +3454,10 @@ function isNoiseTraceEvent(ev) {
     }
     const clock = ev.ts ? fmtLocalClock(ev.ts) : '';
     const bits = [ev.seq ? `#${ev.seq}` : '', clock, ev.model || ''].filter(Boolean);
-    if (callMetaEl) callMetaEl.textContent = bits.join(' · ');
+    if (callMetaEl) {
+      callMetaEl.dataset.tipKey = 'graph.callout_meta';
+      callMetaEl.textContent = bits.join(' · ');
+    }
     const shownMod = virtualMod
       ? `✦ ${virtualMod} (IN-FLIGHT)`
       : (normalizeGraphModPath(ev.module) || rows[nodeId]?.path || '');
@@ -3493,6 +3509,7 @@ function isNoiseTraceEvent(ev) {
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.className = 'gcall-x';
+    closeBtn.dataset.tipKey = 'graph.insp_close';
     closeBtn.setAttribute('aria-label', 'Close in-flight frontier dossier');
     closeBtn.textContent = '✕';
     closeBtn.addEventListener('click', () => {
@@ -3509,11 +3526,13 @@ function isNoiseTraceEvent(ev) {
     badgeRow.className = 'g-mod-blast';
     const pill = document.createElement('span');
     pill.className = 'badge badge-live';
+    pill.dataset.tipKey = 'graph.badge_frontier';
     pill.textContent = `✦ IN-FLIGHT FRONTIER · ${v.lastOp || 'LIVE'}`;
     badgeRow.appendChild(pill);
     if (v.traces > 0) {
       const trPill = document.createElement('span');
       trPill.className = 'badge';
+      trPill.dataset.tipKey = 'graph.badge_traces';
       trPill.textContent = `${v.traces} LIVE TRACES`;
       badgeRow.appendChild(trPill);
     }
@@ -3524,6 +3543,7 @@ function isNoiseTraceEvent(ev) {
       sec.className = 'g-why-sec';
       const lbl = document.createElement('div');
       lbl.className = 'g-why-lbl';
+      lbl.dataset.tipKey = 'graph.virtual_anchors';
       lbl.textContent = `STRUCTURAL ANCHOR SIBLINGS (${v.anchorIds.length})`;
       const list = document.createElement('div');
       list.className = 'g-why-list';
@@ -3554,6 +3574,7 @@ function isNoiseTraceEvent(ev) {
       for (const ev of vTraces.slice(-4).reverse()) {
         const row = document.createElement('div');
         row.className = `g-trace-mini ${kindClassName(ev)}`;
+        row.dataset.tipKey = 'graph.trace_mini';
         const st = document.createElement('strong');
         st.textContent = `${classifyLiveActivityOp(ev).code} #${ev.seq || 0} `;
         row.append(st, document.createTextNode((ev.text || '').replace(/\s+/g, ' ').slice(0, 140)));
@@ -3569,7 +3590,8 @@ function isNoiseTraceEvent(ev) {
       sb.type = 'button';
       sb.className = 'btn btn-verify';
       sb.textContent = 'SOURCE';
-      sb.title = `Open ${v.module} in Lean 4 source viewer`;
+      sb.dataset.tipKey = 'graph.mod_source';
+      sb.dataset.tipLive = v.module;
       sb.addEventListener('click', () => onOpenSource(v.module));
       actions.appendChild(sb);
     }
@@ -3760,6 +3782,7 @@ function isNoiseTraceEvent(ev) {
     const n = traceTimeline.length;
     scrubRangeEl.max = String(Math.max(0, n - 1));
     scrubRangeEl.value = String(Math.max(0, Math.min(replayCursor, Math.max(0, n - 1))));
+    scrubInfoEl.dataset.tipKey = 'graph.scrub_info';
     if (n === 0) {
       scrubInfoEl.textContent = liveStreamActive ? 'LIVE · awaiting expedition trace…' : 'STANDBY · no module trace yet';
     } else {
@@ -3823,6 +3846,7 @@ function isNoiseTraceEvent(ev) {
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.className = 'gcall-x';
+    closeBtn.dataset.tipKey = 'graph.insp_close';
     closeBtn.setAttribute('aria-label', 'Close module dossier');
     closeBtn.textContent = '✕';
     closeBtn.addEventListener('click', () => {
@@ -3838,6 +3862,7 @@ function isNoiseTraceEvent(ev) {
 
     const metaRow = document.createElement('div');
     metaRow.className = 'g-mod-meta';
+    metaRow.dataset.tipKey = 'graph.mod_meta';
     metaRow.textContent =
       `${r.status} · L${layerDepth[id]}/${maxLayer} · ${r.locStr} LOC · ${r.declsStr} decls · in/out ${r.impStr}` +
       (coneStats ? ` · cone ↑${coneStats.up} / ↓${coneStats.down}` : '');
@@ -3891,6 +3916,7 @@ function isNoiseTraceEvent(ev) {
               : et === 2
                 ? 'E2 VALIDATION LINKED'
                 : 'E1 INDIRECT/BENCHMARK';
+      if (et === 5) ePill.dataset.tipKey = 'graph.badge_e35';
       blastRow.appendChild(ePill);
     }
 
@@ -3912,6 +3938,7 @@ function isNoiseTraceEvent(ev) {
         top.className = 'g-tag-top';
         const idBadge = document.createElement('span');
         idBadge.className = 'g-tag-id';
+        idBadge.dataset.tipKey = 'row.badge.pp';
         idBadge.textContent = t.id;
         const lbl = document.createElement('span');
         lbl.className = 'g-tag-lbl';
@@ -3935,13 +3962,15 @@ function isNoiseTraceEvent(ev) {
               a.href = rf.url;
               a.target = '_blank';
               a.rel = 'noopener';
-              if (rf.citation) a.title = rf.citation;
+              a.dataset.tipKey = 'graph.ref_chip';
+              if (rf.citation) a.dataset.tipLive = rf.citation;
               a.textContent = `${rf.kind}:${rf.id}${rf.note ? ' · ' + rf.note : ''} ↗`;
               refWrap.appendChild(a);
             } else {
               const sp = document.createElement('span');
               sp.className = 'g-ref-chip';
-              if (rf.citation) sp.title = rf.citation;
+              sp.dataset.tipKey = 'graph.ref_chip';
+              if (rf.citation) sp.dataset.tipLive = rf.citation;
               sp.textContent = `${rf.kind} ${rf.id}${rf.note ? ' · ' + rf.note : ''}`;
               refWrap.appendChild(sp);
             }
@@ -3986,6 +4015,7 @@ function isNoiseTraceEvent(ev) {
       if (silInfo) {
         const sbNote = document.createElement('div');
         sbNote.className = 'g-why-sil';
+        sbNote.dataset.tipKey = 'graph.why_sil';
         sbNote.textContent = `B3 Silicon Bridge → ${silInfo.block} (${silInfo.label})`;
         whyBody.appendChild(sbNote);
       }
@@ -4042,7 +4072,8 @@ function isNoiseTraceEvent(ev) {
           more.type = 'button';
           more.className = 'g-why-more g-why-more-btn';
           more.textContent = `+${sorted.length - 8} more`;
-          more.title = `Show all ${sorted.length} ${label.toLowerCase()}`;
+          more.dataset.tipKey = 'graph.why_more';
+          more.dataset.tipLive = `Show all ${sorted.length} ${label.toLowerCase()}`;
           more.addEventListener('click', () => {
             more.remove();
             renderChipRange(sorted.slice(8));
@@ -4061,13 +4092,13 @@ function isNoiseTraceEvent(ev) {
         igSrc.type = 'button';
         igSrc.className = 'g-why-tool-btn';
         igSrc.textContent = '⊢ ImportGraph.lean';
-        igSrc.title = 'Open leanprover-community/import-graph source in Viewer';
+        igSrc.dataset.tipKey = 'graph.why_importgraph';
         igSrc.addEventListener('click', () => onOpenSource('ImportGraph', { repo: 'import-graph' }));
         const igGloss = document.createElement('button');
         igGloss.type = 'button';
         igGloss.className = 'g-why-tool-btn';
         igGloss.textContent = '? Import Graph Glossary';
-        igGloss.title = 'Open ImportGraph & Blast Radius definition in Glossary';
+        igGloss.dataset.tipKey = 'graph.why_glossary';
         igGloss.addEventListener('click', () => onOpenSource('glossary', { kind: 'glossary', term: 'import-graph' }));
         igTools.append(igSrc, igGloss);
         whyBody.appendChild(igTools);
@@ -4081,6 +4112,7 @@ function isNoiseTraceEvent(ev) {
     if (cb) {
       const cBox = document.createElement('div');
       cBox.className = 'g-mod-colab';
+      cBox.dataset.tipKey = 'graph.mod_colab';
       const axTxt = Array.isArray(cb.axioms) && cb.axioms.length ? cb.axioms.join(', ') : 'standard';
       cBox.textContent = `COLAB PROFILER: ${(cb.elapsed_ms / 1000).toFixed(2)}s wall · elab ${Math.round(cb.elab_ms || 0)}ms · kernel ${Math.round(cb.kernel_ms || 0)}ms · ${(cb.heartbeats || 0).toLocaleString()} hb · axioms [${axTxt}]`;
       frag.appendChild(cBox);
@@ -4094,6 +4126,7 @@ function isNoiseTraceEvent(ev) {
       for (const ev of recent.slice(-3).reverse()) {
         const row = document.createElement('div');
         row.className = `g-trace-mini ${kindClassName(ev)}`;
+        row.dataset.tipKey = 'graph.trace_mini';
         if (ev.seq > 0) {
           const bornAt = freshTraceAt.get(ev.seq);
           if (bornAt !== undefined) {
@@ -4110,7 +4143,7 @@ function isNoiseTraceEvent(ev) {
         st.textContent = `${(ev.kind || 'status').toUpperCase()} #${ev.seq || 0} `;
         const txt = document.createTextNode((ev.text || '').replace(/\s+/g, ' ').slice(0, 120));
         row.append(st, txt);
-        row.title = 'Click to pulse this trace event';
+        row.dataset.tipKey = 'graph.trace_mini';
         row.addEventListener('click', () => animateEventOnGraph(ev, { followCamera: false, paintCallout: true }));
         trBox.appendChild(row);
       }
@@ -4125,7 +4158,8 @@ function isNoiseTraceEvent(ev) {
       sbSrc.type = 'button';
       sbSrc.className = 'btn';
       sbSrc.textContent = 'SOURCE';
-      sbSrc.title = 'Open beautified Lean 4 source viewer';
+      sbSrc.dataset.tipKey = 'graph.mod_source';
+      sbSrc.dataset.tipLive = r.path;
       sbSrc.addEventListener('click', () => onOpenSource(r.path));
       actions.appendChild(sbSrc);
     } else {
@@ -4555,7 +4589,6 @@ function isNoiseTraceEvent(ev) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'ghud-shape-btn' + (activeShapeFilter === sm.id ? ' active' : '');
-      btn.title = `${sm.title} — click to isolate/unisolate`;
       const glyph = document.createElement('span');
       glyph.className = `ghud-shape-glyph ${sm.cls}`.trim();
       glyph.textContent = sm.sym;
@@ -4603,6 +4636,7 @@ function isNoiseTraceEvent(ev) {
       if (lensSelectBtn) lensSelectBtn.textContent = `LENS: ${activeLabel} ▾`;
     }
     if (hudColorHdrEl) {
+      hudColorHdrEl.dataset.tipKey = 'graph.color_hdr';
       hudColorHdrEl.textContent =
         lensMode === LENS_BLAST
           ? 'COLOR · BLAST LENS (TRANSITIVE TAINT)'
@@ -4724,7 +4758,6 @@ function isNoiseTraceEvent(ev) {
       for (const [cls, sym, txt, sub] of items) {
         const sp = document.createElement('span');
         sp.className = 'ghud-leg-item';
-        sp.title = `${txt}: ${sub}`;
         const dot = document.createElement('span');
         dot.className = cls;
         dot.textContent = sym;
@@ -5057,7 +5090,8 @@ function isNoiseTraceEvent(ev) {
       b.type = 'button';
       b.className = `fbtn${ti === activeTourIdx ? ' active' : ''}`;
       b.textContent = t.short_label || `TOUR ${ti + 1}`;
-      b.title = t.title || t.short_label || '';
+      b.dataset.tipKey = 'graph.tour_tab';
+      b.dataset.tipLive = t.title || t.short_label || '';
       b.addEventListener('click', () => selectTourStop(ti, 0, true));
       tourGroup.appendChild(b);
     }
@@ -5070,6 +5104,7 @@ function isNoiseTraceEvent(ev) {
     prevBtn.type = 'button';
     prevBtn.className = 'fbtn';
     prevBtn.textContent = '◀ PREV';
+    prevBtn.dataset.tipKey = 'graph.tour_prev';
     prevBtn.disabled = activeTourStopIdx <= 0;
     prevBtn.addEventListener('click', () => {
       if (activeTourStopIdx > 0) selectTourStop(activeTourIdx, activeTourStopIdx - 1, false);
@@ -5081,7 +5116,8 @@ function isNoiseTraceEvent(ev) {
       sb.type = 'button';
       sb.className = `fbtn${si === activeTourStopIdx ? ' active' : ''}`;
       sb.textContent = String(si + 1);
-      sb.title = `${stops[si].headline || stops[si].module}`;
+      sb.dataset.tipKey = 'graph.tour_stop';
+      sb.dataset.tipLive = `${stops[si].headline || stops[si].module}`;
       sb.addEventListener('click', () => selectTourStop(activeTourIdx, si, false));
       stopGroup.appendChild(sb);
     }
@@ -5090,6 +5126,7 @@ function isNoiseTraceEvent(ev) {
     nextBtn.type = 'button';
     nextBtn.className = 'fbtn';
     nextBtn.textContent = 'NEXT ▶';
+    nextBtn.dataset.tipKey = 'graph.tour_next';
     nextBtn.disabled = activeTourStopIdx >= stops.length - 1;
     nextBtn.addEventListener('click', () => {
       if (activeTourStopIdx < stops.length - 1) selectTourStop(activeTourIdx, activeTourStopIdx + 1, false);
@@ -5103,7 +5140,7 @@ function isNoiseTraceEvent(ev) {
       dosBtn.type = 'button';
       dosBtn.className = 'btn btn-xs btn-verify';
       dosBtn.textContent = 'DOSSIER ⊢';
-      dosBtn.title = 'Open full 3-Zone Dossier v3 for this tour stop';
+      dosBtn.dataset.tipKey = 'graph.tour_dossier';
       dosBtn.addEventListener('click', () => onOpenDossier(stopNodeId));
       actGroup.appendChild(dosBtn);
     }
@@ -5112,7 +5149,7 @@ function isNoiseTraceEvent(ev) {
       srcBtn.type = 'button';
       srcBtn.className = 'btn btn-xs';
       srcBtn.textContent = 'SOURCE ↗';
-      srcBtn.title = 'Inspect raw Lean 4 source in Sanctuary Viewer';
+      srcBtn.dataset.tipKey = 'graph.tour_source';
       srcBtn.addEventListener('click', () => onOpenSource(stop.module));
       actGroup.appendChild(srcBtn);
     }
@@ -5120,7 +5157,7 @@ function isNoiseTraceEvent(ev) {
     exitBtn.type = 'button';
     exitBtn.className = 'btn btn-xs';
     exitBtn.textContent = 'EXIT TOUR';
-    exitBtn.title = 'Close Guided Curriculum Tour bar';
+    exitBtn.dataset.tipKey = 'graph.tour_exit';
     exitBtn.addEventListener('click', () => clearTourMode());
     actGroup.appendChild(exitBtn);
 

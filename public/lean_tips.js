@@ -165,16 +165,18 @@ export function formatLeanHoverTip(rawQuery, cat = leanCatalog) {
     const scopeLine = tagHit.scope?.detail
       ? `${tagHit.scope.grade ? `[${tagHit.scope.grade}] ` : ''}${tagHit.scope.detail}`
       : (tagHit.scope?.grade ? `[${tagHit.scope.grade}]` : '');
-    const tech = [tagHit.label, scopeLine].filter(Boolean).join(' — ') || (modRow?.desc || tagHit.decl || tagHit.id);
-    const ctxBits = [];
-    if (tagHit.module) ctxBits.push(tagHit.module);
-    if (modRow?.desc && modRow.desc !== tech) ctxBits.push(modRow.desc);
-    if (modRow) ctxBits.push(`${modRow.theorems || 0} thm · L${modRow.depth || 0} · ${modRow.status || 'PURE'}`);
+    const techBits = [tagHit.label, scopeLine].filter(Boolean);
+    if (tagHit.module) techBits.push(`in ${tagHit.module}`);
+    if (modRow) techBits.push(`${modRow.theorems || 0} thm, L${modRow.depth || 0}, ${modRow.status || 'PURE'}`);
+    const tech = techBits.join(' — ') || (modRow?.desc || tagHit.decl || tagHit.id);
+    const intuition = modRow?.desc && modRow.desc !== tagHit.label
+      ? `Tracked pillar claim anchoring this module in the formal corpus: ${modRow.desc}`
+      : 'Permanent pillar theorem tracked with explicit scope grading and literature citations so claims never drift silently.';
     return {
       title: tagHit.decl || tagHit.label || tagHit.id,
       tag: `LEAN THEOREM · ${tagHit.id || 'PILLAR'}`,
       tone: 'pillar',
-      body: ctxBits.length ? `${tech}\x1e${ctxBits.join(' · ')}` : tech,
+      body: `${tech}\x1e${intuition}`,
     };
   }
 
@@ -182,18 +184,15 @@ export function formatLeanHoverTip(rawQuery, cat = leanCatalog) {
   const proofHit = cat.proofByDecl?.get(dotted) || cat.proofByDecl?.get(leaf);
   if (proofHit) {
     const modRow = proofHit.module ? cat.rowByPath?.get(proofHit.module) : null;
-    const desc = proofHit.summary || proofHit.desc || proofHit.title || modRow?.desc || 'Independent nanoda_lib 0.4.33 kernel-verified Lean 4 proof closure.';
-    const foot = [
-      proofHit.module,
-      proofHit.tier,
-      modRow?.area ? `Area: ${modRow.area}` : '',
-      'Independently verifiable in browser Wasm',
-    ].filter(Boolean).join(' · ');
+    const rawDesc = proofHit.summary || proofHit.desc || proofHit.title || modRow?.desc || 'Independent nanoda_lib 0.4.33 kernel-verified Lean 4 proof closure.';
+    const meta = [proofHit.module, proofHit.tier, modRow?.area ? `Area: ${modRow.area}` : ''].filter(Boolean).join(' · ');
+    const tech = meta ? `${rawDesc} (${meta})` : rawDesc;
+    const intuition = 'Packaged as a standalone proof closure so your own browser CPU can re-check every logical step independently without trusting any server.';
     return {
       title: proofHit.decl || proofHit.key || dotted,
       tag: 'KERNEL PROOF · NANODA_LIB',
       tone: 'pure',
-      body: foot ? `${desc}\x1e${foot}` : desc,
+      body: `${tech}\x1e${intuition}`,
     };
   }
 
@@ -202,16 +201,15 @@ export function formatLeanHoverTip(rawQuery, cat = leanCatalog) {
   if (osHit) {
     const desc = osHit.property || `Formally verified Lean OS security theorem in ${osHit.module || 'PhysProofOS'}.`;
     const axCnt = Array.isArray(osHit.axioms) ? osHit.axioms.length : 0;
-    const foot = [
-      osHit.module,
-      `${osHit.sorrys ?? 0} sorry`,
-      axCnt ? `${axCnt} std axioms (${osHit.axioms.join(', ')})` : '0 custom axioms',
-    ].filter(Boolean).join(' · ');
+    const tech = `${desc} (${osHit.module || 'PhysProofOS'}, ${osHit.sorrys ?? 0} sorry, ${axCnt ? `${axCnt} std axioms: ${osHit.axioms.join(', ')}` : '0 custom axioms'}).`;
+    const intuition = axCnt
+      ? 'Machine-checked rule guaranteeing how the microkernel isolates processes, traps, or memory on RV64GC hardware using standard logic only.'
+      : 'Zero-axiom machine-checked operating-system guarantee proving memory or privilege isolation down to bare hardware behavior.';
     return {
       title: osHit.module ? `${osHit.module}.${osHit.name}` : osHit.name,
       tag: 'LEAN OS THEOREM · RV64GC',
       tone: 'pure',
-      body: foot ? `${desc}\x1e${foot}` : desc,
+      body: `${tech}\x1e${intuition}`,
     };
   }
 
@@ -222,17 +220,19 @@ export function formatLeanHoverTip(rawQuery, cat = leanCatalog) {
     const blk = socHit.label || socHit.block || socHit.rtl_block || 'PhysProof-SoC';
     const desc = linkedProof?.summary || socHit.summary || socHit.desc || socHit.prop
       || `Kernel-verified Silicon RTL theorem (${socHit.tier || (socHit.pure_kernel ? 'pure_kernel' : 'B3')}) proving hardware invariants for ${blk}.`;
-    const foot = [
+    const meta = [
       socHit.module || socHit.physproof_module,
       socHit.block ? `RTL: ${socHit.block}` : '',
       socHit.leanos_module ? `OS: ${socHit.leanos_module}` : '',
       Array.isArray(socHit.axioms) ? `Axioms: ${socHit.axioms.join(', ')}` : '',
     ].filter(Boolean).join(' · ');
+    const tech = meta ? `${desc} (${meta})` : desc;
+    const intuition = 'Hardware-level proof tying formal logic straight to the digital circuit block so unauthorized state transitions cannot slip past synthesis.';
     return {
       title: socHit.theorem || socHit.decl || dotted,
       tag: 'SILICON THEOREM · B3',
       tone: 'pure',
-      body: foot ? `${desc}\x1e${foot}` : desc,
+      body: `${tech}\x1e${intuition}`,
     };
   }
 
@@ -253,16 +253,24 @@ export function formatLeanHoverTip(rawQuery, cat = leanCatalog) {
     }
     const metaParts = [
       row.area ? `Area: ${row.area}` : '',
-      `${row.theorems || 0} theorems / ${row.decls || 0} decls`,
+      `${row.theorems || 0} thm / ${row.decls || 0} decls`,
       row.loc ? `${Number(row.loc).toLocaleString('en-US')} LOC` : '',
-      row.blast > 0 ? `↓${row.blast} downstream` : '',
+      row.blast > 0 ? `blast ${row.blast}` : '',
       row.scopeGrade ? `scope: ${row.scopeGrade}` : '',
     ].filter(Boolean);
+    const tech = metaParts.length ? `${descParts.join(' · ')} (${metaParts.join(' · ')})` : descParts.join(' · ');
+    const intuition = row.sorrys > 0
+      ? 'This file still holds an open proof gap or frontier placeholder, so downstream theorems depending on it are flagged honestly until closed.'
+      : row.axioms > 0
+        ? 'This module introduces explicit assumptions tracked in the axiom inventory so every postulate stays visible rather than buried.'
+        : row.vendored
+          ? 'External library module bundled with the project and audited against the same zero-sorry, zero-custom-axiom bar.'
+          : 'A completed Lean 4 theory file with zero open proof gaps inside this module; click any linked reference to read its verified source.';
     return {
       title: row.path,
       tag: tagBits.join(' · '),
       tone,
-      body: `${descParts.join(' · ')}\x1e${metaParts.join(' · ')}`,
+      body: `${tech}\x1e${intuition}`,
     };
   }
 

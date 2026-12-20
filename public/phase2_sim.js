@@ -229,10 +229,11 @@ export function stepPhase2Dynamics(sys, state, u) {
   return [q1 + h * f1, q2 + h * f2, q3 + h * f3, q4 + h * f4];
 }
 
-function el(tag, cls = '', text = null) {
+function el(tag, cls = '', text = null, tipKey = '') {
   const n = document.createElement(tag);
   if (cls) n.className = cls;
   if (text !== null && text !== undefined) n.textContent = String(text);
+  if (tipKey && n.dataset) n.dataset.tipKey = tipKey;
   return n;
 }
 
@@ -602,9 +603,9 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
 
     const card = el('section', 'eng-card');
     const hdr = el('div', 'eng-card-hdr');
-    const liveBadge = el('span', 'pill eng-tier-a', `VERIFIED Q4.11 .pcbm · ${sys.cert.leaf_count.toLocaleString()} LEAVES · 0 AXIOMS`);
+    const liveBadge = el('span', 'pill eng-tier-a', `VERIFIED Q4.11 .pcbm · ${sys.cert.leaf_count.toLocaleString()} LEAVES · 0 AXIOMS`, 'p2sim.badge');
     hdr.append(
-      el('span', 'eng-card-title', 'LIVE CERTIFIED Q4.11 .pcbm PHYSICS & DISTURBANCE SIMULATOR (PHASE 2 · 6D / 2-QUBIT / SYMPLECTIC)'),
+      el('span', 'eng-card-title', 'LIVE CERTIFIED Q4.11 .pcbm PHYSICS & DISTURBANCE SIMULATOR (PHASE 2 · 6D / 2-QUBIT / SYMPLECTIC)', 'p2sim.hdr'),
       liveBadge
     );
     card.append(hdr);
@@ -615,7 +616,7 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
     for (const sid of SYS_ORDER) {
       const sObj = data.systems[sid];
       if (!sObj) continue;
-      const b = el('button', `btn btn-xs eng-preset-btn${sid === activeSysId ? ' is-active' : ''}`, `${sObj.label.toUpperCase()} (${sObj.cert.leaf_count.toLocaleString()} LEAVES)`);
+      const b = el('button', `btn btn-xs eng-preset-btn${sid === activeSysId ? ' is-active' : ''}`, `${sObj.label.toUpperCase()} (${sObj.cert.leaf_count.toLocaleString()} LEAVES)`, `p2sim.sys.${sid}`);
       b.type = 'button';
       b.addEventListener('click', () => {
         activeSysId = sid;
@@ -631,7 +632,7 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
       ['forged_cnf', 'FORGED DUMMY CNF', true],
       ['passive', 'PASSIVE u = 0', true],
     ]) {
-      const b = el('button', `btn btn-xs eng-preset-btn${isMut ? ' is-mutant' : ''}${ctrlMode === mId ? ' is-active' : ''}`, mLbl);
+      const b = el('button', `btn btn-xs eng-preset-btn${isMut ? ' is-mutant' : ''}${ctrlMode === mId ? ' is-active' : ''}`, mLbl, `p2sim.mode.${mId}`);
       b.type = 'button';
       b.addEventListener('click', () => {
         ctrlMode = mId;
@@ -643,10 +644,10 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
     const gateBtn = el(
       'button',
       `btn btn-xs eng-preset-btn${bypassStage0 ? ' is-mutant is-active' : ' is-active'}`,
-      bypassStage0 ? 'STAGE-0: BYPASSED (UNSAFE)' : 'STAGE-0 GATE: ARMED'
+      bypassStage0 ? 'STAGE-0: BYPASSED (UNSAFE)' : 'STAGE-0 GATE: ARMED',
+      'p2sim.stage0_gate'
     );
     gateBtn.type = 'button';
-    gateBtn.title = 'Toggle Stage-0 VMP1+LRAT+CRC32 hardware enforcement before RV64IM execution';
     gateBtn.addEventListener('click', () => {
       bypassStage0 = !bypassStage0;
       renderShell();
@@ -658,13 +659,12 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
 
     const simGrid = el('div', 'eng-sim-grid');
     const cWrap = el('div', 'eng-sim-canvas-wrap');
-    canvasEl = el('canvas', 'eng-sim-canvas');
+    canvasEl = el('canvas', 'eng-sim-canvas', null, 'p2sim.canvas');
     ctx2d = canvasEl.getContext('2d');
     const ctrlRow = el('div', 'eng-btn-row');
     const dm = DISTURBANCE_META[activeSysId];
-    const gustBtn = el('button', 'btn btn-xs btn-verify', dm.btn);
+    const gustBtn = el('button', 'btn btn-xs btn-verify', dm.btn, `p2sim.inject.${activeSysId}`);
     gustBtn.type = 'button';
-    gustBtn.title = dm.note;
     gustBtn.addEventListener('click', () => {
       if (!curState.length) return;
       curState = dm.kick(curState);
@@ -672,10 +672,10 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
       updateMetricsDom();
       drawFrame();
     });
-    const resetBtn = el('button', 'btn btn-xs', 'RESET STATE');
+    const resetBtn = el('button', 'btn btn-xs', 'RESET STATE', 'p2sim.reset');
     resetBtn.type = 'button';
     resetBtn.addEventListener('click', () => resetSim(false));
-    const pauseBtn = el('button', 'btn btn-xs', running ? 'PAUSE' : 'RESUME');
+    const pauseBtn = el('button', 'btn btn-xs', running ? 'PAUSE' : 'RESUME', 'p2sim.pause');
     pauseBtn.type = 'button';
     pauseBtn.addEventListener('click', () => {
       running = !running;
@@ -685,21 +685,21 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
     cWrap.append(canvasEl, ctrlRow);
 
     const infoPanel = el('div', 'eng-sub-panel');
-    infoPanel.append(el('div', 'eng-sub-hdr', `${sys.arch} Q4.11 VERIFIED .pcbm TELEMETRY & NEGATIVE CONTROLS`));
+    infoPanel.append(el('div', 'eng-sub-hdr', `${sys.arch} Q4.11 VERIFIED .pcbm TELEMETRY & NEGATIVE CONTROLS`, 'p2sim.tel_hdr'));
     const kv = el('div', 'eng-kv-grid');
-    const addStat = (k, v) => {
-      const box = el('div', 'eng-kv-cell');
+    const addStat = (k, v, tipKey) => {
+      const box = el('div', 'eng-kv-cell', null, tipKey);
       const vEl = el('span', 'eng-kv-v', v);
       box.append(el('span', 'eng-kv-k', k), vEl);
       kv.append(box);
       return vEl;
     };
-    const stepEl = addStat('DISCRETE TICK', 'k=0');
-    const vEl = addStat('LYAPUNOV V(x)', '0.000000');
-    const dvEl = addStat('ΔV = V(x+) − ρV(x)', '0.000000');
-    const uEl = addStat('RV64IM CONTROL u', '[0.000]');
-    const cpuEl = addStat('BARE-METAL WASM CPU', `RV64IM ${sys.pcbm.rv64im.instruction_count} insns (${sys.pcbm.rv64im.pcbm_size_bytes} B)`);
-    addStat('LEAN v4.37.0 PURE CIC₀', `${sys.cert.leaf_count.toLocaleString()} leaves · 0 axioms · Passive u=0 ΔV=+${sys.negative_controls.passive_u0_leaf_dv_q20}/2²⁰`);
+    const stepEl = addStat('DISCRETE TICK', 'k=0', 'p2sim.kv.tick');
+    const vEl = addStat('LYAPUNOV V(x)', '0.000000', 'p2sim.kv.lyap');
+    const dvEl = addStat('ΔV = V(x+) − ρV(x)', '0.000000', 'p2sim.kv.dv');
+    const uEl = addStat('RV64IM CONTROL u', '[0.000]', 'p2sim.kv.u');
+    const cpuEl = addStat('BARE-METAL WASM CPU', `RV64IM ${sys.pcbm.rv64im.instruction_count} insns (${sys.pcbm.rv64im.pcbm_size_bytes} B)`, 'p2sim.kv.cpu');
+    addStat('LEAN v4.37.0 PURE CIC₀', `${sys.cert.leaf_count.toLocaleString()} leaves · 0 axioms · Passive u=0 ΔV=+${sys.negative_controls.passive_u0_leaf_dv_q20}/2²⁰`, 'p2sim.kv.lean');
     infoPanel.append(kv);
 
     const foot = el('div', 'eng-btn-row');
@@ -710,10 +710,10 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
       pBtn.addEventListener('click', () => opts.onVerifyProof?.(pMeta.key));
       foot.append(pBtn);
     }
-    const cpBtn = el('button', 'btn btn-xs', 'VERIFY #104 (4D CARTPOLE)');
+    const cpBtn = el('button', 'btn btn-xs btn-verify', 'VERIFY #104 (4D CARTPOLE)');
     cpBtn.type = 'button';
     cpBtn.addEventListener('click', () => opts.onVerifyProof?.('cartpole4d_crown_e4'));
-    const docBtn = el('button', 'btn btn-xs', 'PHASE-2 RECEIPT DOC');
+    const docBtn = el('button', 'btn btn-xs', 'PHASE-2 RECEIPT DOC', 'p2sim.doc');
     docBtn.type = 'button';
     docBtn.addEventListener('click', () =>
       opts.onOpenSource?.('docs/research/lane1_phase2_6d_symplectic_quantum_receipt.md', {

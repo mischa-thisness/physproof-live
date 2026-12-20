@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **v0.18.85 Site-Wide Dual-Layer Italic Rollover Tooltips (`1,721` `tips.wasm` Entries, Zero Meta-Labels — `crates/physproof-tips/src/{catalog,lib}.rs`, `public/{tips.wasm,tooltips.js,trust_explainers.js,lean_tips.js,lean_viewer.js,md_viewer.js,frames.js,app.js,index.html,*.js}`, `src/{worker,agent_interop}.ts`, `package.json`, `server.json`, `tests/{copy_tooltip_sync,wasm_and_worker,chaos_hardening,lab_silicon,trust_proxy_docs_glossary,universal_source_links_glossary,wave1_lab_v2}.test.mjs`):**
+  - Expanded bare-metal Rust `public/tips.wasm` site-wide dual-layer rollover tooltips across every observatory view, title frame, popover, and source/doc viewer (`980 -> 1,721` entries, `+741` new, `575,120 B` raw / `176,643 B` Br-11 lazy-loaded, `+0 B` cold boot, size cap raised `380 KB -> 640 KB`).
+  - Stripped all `162/162` `'Plain English: '` meta-label prefixes across `public/trust_explainers.js` and `public/lean_viewer.js` (pure italic `.ppl-tip-int` styling only, zero forbidden meta-labels) and rewrote `public/lean_tips.js` Branches 1–5 with plain-language physical intuition.
+  - Fixed `KIND_SOC_STAGE` (`01..05`) and `r-act-src` / `crates/physproof-tips/src/lib.rs` tooltip routing, added exhaustive tooltip parity and forbidden-label regression checks in `tests/copy_tooltip_sync.test.mjs`, and bumped `ASSET_REV` to `0.18.85` (`/__edge_root_v119`).
+
 ### Fixed
 - **v0.18.84 Live Feed Compute Strip Idle Auto-Timeout (`public/{live_rig_strip.js,live_ui.js}`, `src/{worker,agent_interop}.ts`, `package.json`, `server.json`, `tests/wasm_and_worker.test.mjs`):**
   - Added a 15-minute idle cooldown (`RIG_IDLE_HIDE_MS`) to `#live-rig-strip` and `#lean-os-rig-strip` via `isLiveRigActive()` + a one-shot `setTimeout` recheck timer (`els._idleHideTimer`), automatically hiding the `#live` compute widget and filtering expired standby tabs once compute has been idle >15 min (while keeping all historical runs intact on `#telemetry` and re-showing immediately when a new run starts). Bumped `ASSET_REV` to `0.18.84` (`/__edge_root_v118`).

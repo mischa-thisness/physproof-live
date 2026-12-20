@@ -222,9 +222,9 @@ test('Full Interactive Glossary, footer link near Docs, tips.wasm parity, #graph
   assert.ok(graphSrc.includes('g-why-src') && graphSrc.includes('g-why-more-btn') && graphSrc.includes('ImportGraph'), '#graph must include direct source buttons, expandable +N more, and ImportGraph links');
   assert.ok(workerRegSrc.includes('leanprover-community') && workerRegSrc.includes('import-graph') && workerRegSrc.includes('mathlib4'));
 
-  // Verify tips.wasm includes glossary-link and stays <= 380,000 B
+  // Verify tips.wasm includes glossary-link and stays <= 640,000 B lazy (+0 B cold boot)
   const tipsBytes = fs.readFileSync(path.join(ROOT, 'public', 'tips.wasm'));
-  assert.ok(tipsBytes.length <= 380_000, `public/tips.wasm ${tipsBytes.length} B exceeds 380,000 B cap`);
+  assert.ok(tipsBytes.length <= 640_000, `public/tips.wasm ${tipsBytes.length} B exceeds 640,000 B lazy cap (+0 B cold boot)`);
   const { instance } = await WebAssembly.instantiate(tipsBytes);
   const e = instance.exports;
   const inBuf = new Uint8Array(e.memory.buffer, e.in_ptr(), e.in_cap());

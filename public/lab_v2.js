@@ -936,7 +936,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
           tip(domEl('span', 'lv2-camp-id', `${c.id} · ${c.wave || 'W?'}`), 'lab.v2.lens_campaigns'),
           tip(domEl('span', 'lv2-pill lv2-st-gate', `GATE ${c.gate || 'G0'}`), 'lab.quest.go_gate')
         );
-        const title = domEl('h3', 'lv2-camp-title', c.title || c.id);
+        const title = tip(domEl('h3', 'lv2-camp-title', c.title || c.id), tm.tipKey);
 
         const spentNum = c.cu_spent !== undefined && c.cu_spent !== null ? Number(c.cu_spent) : null;
         const budgetNum = Number(c.cu_budget ?? 0);
@@ -1033,7 +1033,13 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
         if (c.lean_module && !mods.includes(c.lean_module)) mods.unshift(String(c.lean_module));
         if (mods.length === 0 && c.id === 'C1') mods.push('PhysProof.Validation.RawData.MicroKernel');
         for (const m of mods) {
-          const bMod = leanMod(domEl('button', 'btn btn-xs', `LEAN: ${m.split('.').pop()}`), m);
+          const bMod = domEl('button', 'btn btn-xs', `LEAN: ${m.split('.').pop()}`);
+          if (m === 'PhysProof.Validation.CosmologyGravity.CosmologyDistanceBridge') {
+            tip(bMod, 'lab.v2.b4_cosmo');
+            bMod.dataset.tipLive = m;
+          } else {
+            leanMod(bMod, m);
+          }
           bMod.type = 'button';
           bMod.addEventListener('click', () => onOpenSource?.(m));
           actions.appendChild(bMod);
@@ -1270,14 +1276,17 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
 
       // Right column: Epistemic honesty 4-tuple + formal bridge formula + negative control + Lean source chips
       right.append(
-        domEl(
-          'div',
-          'lv2-panel-title',
-          bm.merged
-            ? `FORMAL BRIDGE CONTRACT · ${bMeta.theorem_count || bMeta.theorems?.length || 0} KERNEL-PROVED THEOREMS`
-            : 'PLANNED BRIDGE CONTRACT (W1 LEAN PENDING — NOT KERNEL-CHECKED)'
+        tip(
+          domEl(
+            'div',
+            'lv2-panel-title',
+            bm.merged
+              ? `FORMAL BRIDGE CONTRACT · ${bMeta.theorem_count || bMeta.theorems?.length || 0} KERNEL-PROVED THEOREMS`
+              : 'PLANNED BRIDGE CONTRACT (W1 LEAN PENDING — NOT KERNEL-CHECKED)'
+          ),
+          'lab.v2.bridge_contract'
         ),
-        domEl('div', 'lv2-panel-sub', bMeta.headline || ''),
+        tip(domEl('div', 'lv2-panel-sub', bMeta.headline || ''), bridgeTipKeys[activeBridge] || 'lab.v2.bridge_contract'),
         buildFourTupleBar(bMeta, bm),
         tip(domEl('div', 'lv2-eq-box', eqText), bridgeTipKeys[activeBridge] || 'lab.v2.lens_bridges'),
         tip(domEl('div', 'lv2-neg-box', bm.merged && metrics.provedNegativeControl ? metrics.provedNegativeControl : metrics.negativeControl), 'lab.v2.neg_control')
@@ -1478,7 +1487,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
     ctrlBar.append(searchIn, selDom, selPr, selCm, selPad, selSort);
 
     const tblWrap = domEl('div', 'lv2-tbl-wrap');
-    const pager = domEl('div', 'lv2-pager');
+    const pager = tip(domEl('div', 'lv2-pager'), 'lab.v2.pager');
 
     function renderTable() {
       const srcRows = Array.isArray(doc[regKind]) ? doc[regKind] : [];
@@ -1545,7 +1554,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
             const c0 = document.createElement('td');
             const modSub = domEl('span', 'lv2-exp-sub', r.module || '');
             if (r.module) leanMod(modSub, r.module);
-            c0.append(domEl('span', 'lv2-exp-name', r.id), modSub);
+            c0.append(tip(domEl('span', 'lv2-exp-name', r.id), 'lab.quest.etier_e4'), modSub);
             const c1 = document.createElement('td');
             const em = etierV2Meta(r.etier);
             c1.append(tip(domEl('span', em.cls, em.short), em.tipKey), tip(domEl('span', 'lv2-exp-sub', r.causal_status || 'RetrospectiveCanonical'), 'lab.quest.causal'));
@@ -1746,12 +1755,12 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
       )
     );
     const vmBtns = domEl('div', 'lv2-actions');
-    const bVmLrat = domEl('button', 'btn btn-xs btn-verify', 'INSPECT Lrat0.lean (CIC₀)');
+    const bVmLrat = leanMod(domEl('button', 'btn btn-xs btn-verify', 'INSPECT Lrat0.lean (CIC₀)'), 'PhysProofSoC.Lrat0');
     bVmLrat.type = 'button';
     bVmLrat.addEventListener('click', () =>
       onOpenSource?.('silicon/PhysProofSoC/Lrat0.lean', { repo: 'system', title: 'PhysProofSoC.Lrat0' })
     );
-    const bVmDr = domEl('button', 'btn btn-xs', 'READ DR-20261217-28F2');
+    const bVmDr = tip(domEl('button', 'btn btn-xs', 'READ DR-20261217-28F2'), 'lab.v2.vm_dr');
     bVmDr.type = 'button';
     bVmDr.addEventListener('click', () =>
       onOpenSource?.('docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md', {
@@ -1759,7 +1768,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
         title: 'DR-20261217-28F2',
       })
     );
-    const aVmSite = domEl('a', 'btn btn-xs', 'OPEN METAL.THISNESS.US ↗');
+    const aVmSite = tip(domEl('a', 'btn btn-xs', 'OPEN METAL.THISNESS.US ↗'), 'lab.v2.metal_site');
     aVmSite.href = 'https://metal.thisness.us/';
     aVmSite.target = '_blank';
     aVmSite.rel = 'noopener';
@@ -1768,7 +1777,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
     microGrid.appendChild(vmCard);
 
     // Shard byte-budget & provenance manifest card
-    const provHdr = domEl('div', 'lv2-panel-title', '3-SHARD PROVENANCE & COLD-BOOT INVARIANTS');
+    const provHdr = tip(domEl('div', 'lv2-panel-title', '3-SHARD PROVENANCE & COLD-BOOT INVARIANTS'), 'lab.v2.architecture');
     const provGrid = domEl('div', 'lv2-meta-grid');
     const sh = v2Doc.shards || {};
     const pr = v2Doc.provenance || {};
@@ -1864,10 +1873,13 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
     ctaRow.append(bFull, bIdx, tip(domEl('span', 'lv2-pill lv2-st-e4', `Ed25519 pubkey ${ENGINE_ATTEST_PUBKEY_PREFIX}…`), 'lab.v2.cu_receipt'));
 
     // Tri-Ultra (3x Ultra-20x) + Dual-Host Native Extreme + PT Protopia Coordinated Compute Pool
-    const triHdr = domEl(
-      'div',
-      'lv2-panel-title',
-      'TRI-ULTRA (3× ULTRA-20X) + DUAL-HOST NATIVE EXTREME + PT PROTOPIA FLEET GOVERNANCE (DR-20261217-28F2)'
+    const triHdr = tip(
+      domEl(
+        'div',
+        'lv2-panel-title',
+        'TRI-ULTRA (3× ULTRA-20X) + DUAL-HOST NATIVE EXTREME + PT PROTOPIA FLEET GOVERNANCE (DR-20261217-28F2)'
+      ),
+      'lab.v2.tri_ultra'
     );
     const triGrid = domEl('div', 'lv2-meta-grid');
     for (const [k, v, cls] of [
@@ -1881,7 +1893,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
       triGrid.appendChild(kv);
     }
     const triActions = domEl('div', 'lv2-actions');
-    const bTriL2P2 = domEl('button', 'btn btn-xs btn-verify', 'LANE 2 PHASE 2: 568-OBS FP64 + v4.37');
+    const bTriL2P2 = tip(domEl('button', 'btn btn-xs btn-verify', 'LANE 2 PHASE 2: 568-OBS FP64 + v4.37'), 'lab.v2.tri_lane2');
     bTriL2P2.type = 'button';
     bTriL2P2.addEventListener('click', () =>
       onOpenSource?.('docs/research/lane2_phase2_fp64_class_smelli_and_v437_receipt.md', {
@@ -1889,7 +1901,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
         title: 'Lane 2 Phase 2: 568-Obs FP64 smelli + CLASS & v4.37 Sandbox',
       })
     );
-    const bTriL1P2 = domEl('button', 'btn btn-xs btn-verify', 'LANE 1 PHASE 2: 6D / 2-QUBIT');
+    const bTriL1P2 = tip(domEl('button', 'btn btn-xs btn-verify', 'LANE 1 PHASE 2: 6D / 2-QUBIT'), 'lab.v2.tri_lane1');
     bTriL1P2.type = 'button';
     bTriL1P2.addEventListener('click', () =>
       onOpenSource?.('docs/research/lane1_phase2_6d_symplectic_quantum_receipt.md', {
@@ -1897,7 +1909,7 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
         title: 'Lane 1 Phase 2: 6D Quadrotor, Symplectic & 2-Qubit Lindblad',
       })
     );
-    const bTriL3P2 = domEl('button', 'btn btn-xs btn-verify', 'LANE 3: x86_64 + BBC + 100K/1M');
+    const bTriL3P2 = tip(domEl('button', 'btn btn-xs btn-verify', 'LANE 3: x86_64 + BBC + 100K/1M'), 'lab.v2.tri_lane3');
     bTriL3P2.type = 'button';
     bTriL3P2.addEventListener('click', () =>
       onOpenSource?.('docs/X86_64_BBC_AND_U3_SCALE_RECEIPT.md', {
@@ -1905,10 +1917,11 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
         title: 'Lane 3 Phase 2: x86_64 VMX, Interleaved BBC & 100k/1M Fuzz',
       })
     );
-    const bTriStorz = domEl('button', 'btn btn-xs', 'VERIFY #108 (STORZ BELL)');
+    const bTriStorz = tip(domEl('button', 'btn btn-xs', 'VERIFY #108 (STORZ BELL)'), 'lab.quest.verify_wasm');
+    bTriStorz.dataset.tipLive = 'storz_superconducting_bell_e4 · E4 raw superconducting Bell closure';
     bTriStorz.type = 'button';
     bTriStorz.addEventListener('click', () => onVerifyProof?.('storz_superconducting_bell_e4'));
-    const aTriVm = domEl('a', 'btn btn-xs', 'VERIFIED METAL OBSERVATORY ↗');
+    const aTriVm = tip(domEl('a', 'btn btn-xs', 'VERIFIED METAL OBSERVATORY ↗'), 'lab.v2.metal_site');
     aTriVm.href = 'https://metal.thisness.us/';
     aTriVm.target = '_blank';
     aTriVm.rel = 'noopener';

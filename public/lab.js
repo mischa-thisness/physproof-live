@@ -491,7 +491,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   const toolbar = domEl('div', 'lab-toolbar');
   const tbLeft = domEl('div', 'lab-tb-left');
   const tbBadge = domEl('span', 'badge badge-live lab-e4-badge', 'E4 RAW-DATA LAB');
-  const tbTitle = domEl('span', 'lab-tb-title', manifest.title || 'Hensen 2015 Loophole-Free Bell Test');
+  const tbTitle = tip(domEl('span', 'lab-tb-title', manifest.title || 'Hensen 2015 Loophole-Free Bell Test'), 'lab.toolbar.title');
   const causalPill = domEl('span', 'pill lab-causal-pill lab-causal-retro', 'CAUSAL: RetrospectiveCanonical');
   causalPill.id = 'lab-causal-pill';
   tbLeft.append(tbBadge, tbTitle, causalPill);
@@ -500,7 +500,6 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   const btnSource = domEl('button', 'btn btn-xs', 'MICROKERNEL LEAN');
   btnSource.type = 'button';
   btnSource.dataset.leanMod = 'PhysProof.Validation.RawData.MicroKernel';
-  btnSource.title = 'Open PhysProof.Validation.RawData.MicroKernel in beautified Lean 4 viewer';
   btnSource.addEventListener('click', () => {
     if (onOpenSource) onOpenSource('PhysProof.Validation.RawData.MicroKernel');
     else onOpenInIndex?.('PhysProof.Validation.RawData');
@@ -777,6 +776,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
       jsonLink.href = isPi ? '/lab-pi.json' : isQuest ? '/lab-quest.json' : isZeta ? '/lab-zeta.json' : isSilicon ? '/lab-silicon.json' : '/lab.json';
       jsonLink.textContent = isPi ? 'LAB-PI.JSON ↗' : isQuest ? 'LAB-QUEST.JSON ↗' : isZeta ? 'LAB-ZETA.JSON ↗' : isSilicon ? 'LAB-SILICON.JSON ↗' : 'LAB.JSON ↗';
     }
+    jsonLink.dataset.tipLive = `Active manifest shard: ${jsonLink.href}`;
   }
 
   function setActiveLab(key, notify = true) {
@@ -867,7 +867,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   verifyStatus.id = 'lab-verify-status';
   verifyBar.append(btnVerify, btnDrawer, verifyStatus);
 
-  const verifyOut = domEl('div', 'lab-verify-out');
+  const verifyOut = tip(domEl('div', 'lab-verify-out'), 'lab.bell.verify_out');
   verifyOut.id = 'lab-verify-out';
   verifyOut.appendChild(
     domEl(
@@ -994,7 +994,10 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   // Interactive Sandbox Controls (Kill Switch K2)
   const sbBox = domEl('div', 'lab-sb-controls');
   sbBox.appendChild(
-    domEl('div', 'lab-sub-hdr', 'INTERACTIVE SETTING-CONDITIONAL BET EXPLORER (TOUCHING ANY SLIDER LOCKS SANDBOX WATERMARK)')
+    tip(
+      domEl('div', 'lab-sub-hdr', 'INTERACTIVE SETTING-CONDITIONAL BET EXPLORER (TOUCHING ANY SLIDER LOCKS SANDBOX WATERMARK)'),
+      'lab.bell.firewall_states'
+    )
   );
 
   const slRow = domEl('div', 'lab-slider-row');
@@ -1038,7 +1041,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   btnReset.id = 'lab-sandbox-reset-btn';
   sbBtns.append(btnAttack, btnReset);
 
-  const attackNote = domEl('div', 'lab-attack-note');
+  const attackNote = tip(domEl('div', 'lab-attack-note'), 'lab.bell.neg_controls');
   attackNote.id = 'lab-attack-note';
   attackNote.hidden = true;
 
@@ -1180,7 +1183,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   btnClearDrop.type = 'button';
   dropBtns.append(btnSelfTest, btnClearDrop);
 
-  const dropOut = domEl('div', 'lab-drop-out');
+  const dropOut = tip(domEl('div', 'lab-drop-out'), 'lab.bell.drop_out');
   dropOut.id = 'lab-drop-out';
   dropOut.appendChild(
     domEl('div', 'lab-verify-hint', 'Waiting for local file drop (zero network transfer; local 16-cell contingency table stays strictly in volatile client RAM).')
@@ -1418,7 +1421,10 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     const c1 = domEl('section', 'lab-card');
     const h1 = tip(domEl('div', 'lab-card-hdr'), 'lab.landauer.emin');
     h1.append(domEl('span', 'lab-card-title', 'LANDAUER THERMODYNAMIC CALORIMETER · E_min = N · k_B T ln 2'), domEl('span', 'pill c-pure', 'PP-0027 · DUAL B3+E3'));
-    const intro = domEl('div', 'lab-verify-hint', 'Every logically irreversible bit erasure (1→0) must dissipate at least k_B T ln 2 joules as heat. Adjust reservoir temperature T and erased bits N to compare against experimental optical-trap calorimeters and PhysProof-SoC hardware CSR merasure.');
+    const intro = tip(
+      domEl('div', 'lab-verify-hint', 'Every logically irreversible bit erasure (1→0) must dissipate at least k_B T ln 2 joules as heat. Adjust reservoir temperature T and erased bits N to compare against experimental optical-trap calorimeters and PhysProof-SoC hardware CSR merasure.'),
+      'lab.landauer.emin'
+    );
     const slRow = domEl('div', 'lab-slider-row');
     const tWrap = tip(domEl('label', 'lab-slider-lbl'), 'lab.landauer.temp');
     const tVal = domEl('span', 'pill', 'T = 300 K (room temp)');
@@ -1461,8 +1467,8 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     const acts = domEl('div', 'lab-verify-bar');
     const bSrc = domEl('button', 'btn btn-xs', 'OPEN LANDAUER LEAN SOURCE');
     bSrc.type = 'button';
-    bSrc.dataset.leanMod = 'PhysProof.Foundations.InformationThermodynamics.Landauer';
-    bSrc.addEventListener('click', () => onOpenSource?.('PhysProof.Foundations.InformationThermodynamics.Landauer'));
+    bSrc.dataset.leanMod = 'PhysProof.Foundations.InformationThermodynamics.LandauerErasure';
+    bSrc.addEventListener('click', () => onOpenSource?.('PhysProof.Foundations.InformationThermodynamics.LandauerErasure'));
     const bVer = tip(domEl('button', 'btn btn-xs btn-verify', 'VERIFY LANDAUER RTL IN KERNEL'), 'lab.quest.verify_wasm');
     bVer.dataset.tipLive = 'soc_landauer_erasure · PhysProof-SoC Landauer RTL closure';
     bVer.type = 'button';
@@ -1480,7 +1486,10 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     const c1 = domEl('section', 'lab-card');
     const h1 = tip(domEl('div', 'lab-card-hdr'), 'lab.crypto.tag');
     h1.append(domEl('span', 'lab-card-title', 'WEGMAN–CARTER MAC61 OVER MERSENNE PRIME F_{2^61−1}'), domEl('span', 'pill c-pure', 'PP-0028 · P=NP-INVARIANT'));
-    const intro = domEl('div', 'lab-verify-hint', 'Unlike RSA or AES (which assume computational hardness), Wegman–Carter polynomial authentication over p = 2⁶¹ − 1 = 2,305,843,009,213,693,951 gives an exact information-theoretic forgery bound ε ≤ 1/p even against an unbounded adversary.');
+    const intro = tip(
+      domEl('div', 'lab-verify-hint', 'Unlike RSA or AES (which assume computational hardness), Wegman–Carter polynomial authentication over p = 2⁶¹ − 1 = 2,305,843,009,213,693,951 gives an exact information-theoretic forgery bound ε ≤ 1/p even against an unbounded adversary.'),
+      'lab.crypto.tag'
+    );
     const inputs = domEl('div', 'lab-slider-row');
     const mkNum = (lbl, val, tk) => {
       const w = tip(domEl('label', 'lab-slider-lbl'), tk);
@@ -1540,7 +1549,10 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     const c1 = domEl('section', 'lab-card');
     const h1 = tip(domEl('div', 'lab-card-hdr'), 'lab.spectral.shadow');
     h1.append(domEl('span', 'lab-card-title', 'EXACT SHADOW HAMILTONIAN & SPECTRAL GAP CALCULATOR'), domEl('span', 'pill c-live', 'PP-0016 · PP-0032'));
-    const intro = domEl('div', 'lab-verify-hint', 'Explore the exact kernel-proved modified (shadow) Hamiltonian H̃_HO of Störmer–Verlet versus explicit Euler geometric blowup (1 + h²ω²)^k, plus Hastings exponential correlation length ξ = v_LR / Δ.');
+    const intro = tip(
+      domEl('div', 'lab-verify-hint', 'Explore the exact kernel-proved modified (shadow) Hamiltonian H̃_HO of Störmer–Verlet versus explicit Euler geometric blowup (1 + h²ω²)^k, plus Hastings exponential correlation length ξ = v_LR / Δ.'),
+      'lab.spectral.shadow'
+    );
     const slRow = domEl('div', 'lab-slider-row');
     const hWrap = tip(domEl('label', 'lab-slider-lbl'), 'lab.spectral.step');
     const hLbl = domEl('span', 'pill', 'step h = 0.35');
@@ -1582,8 +1594,8 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     const acts = domEl('div', 'lab-verify-bar');
     const bSrc = domEl('button', 'btn btn-xs', 'OPEN SYMPLECTIC LEAN');
     bSrc.type = 'button';
-    bSrc.dataset.leanMod = 'PhysProof.Physics.Classical.Symplectic';
-    bSrc.addEventListener('click', () => onOpenSource?.('PhysProof.Physics.Classical.Symplectic'));
+    bSrc.dataset.leanMod = 'PhysProof.Physics.Classical.Symplectic.ShadowHamiltonian';
+    bSrc.addEventListener('click', () => onOpenSource?.('PhysProof.Physics.Classical.Symplectic.ShadowHamiltonian'));
     const bVer = tip(domEl('button', 'btn btn-xs btn-verify', 'VERIFY SHADOW IN KERNEL'), 'lab.spectral.shadow');
     bVer.dataset.tipLive = 'symplectic_verlet_shadow · verletHO_shadow_iterate_kernel';
     bVer.type = 'button';

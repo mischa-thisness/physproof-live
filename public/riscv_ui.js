@@ -431,6 +431,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
 
     const pillEl = document.createElement('span');
     pillEl.className = 'badge badge-lock';
+    pillEl.dataset.tipKey = 'rv.attack.result';
     pillEl.textContent = pill;
 
     const txtEl = document.createElement('span');
@@ -448,7 +449,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
         vBtn.type = 'button';
         vBtn.className = 'btn btn-verify';
         vBtn.textContent = p.label || 'VERIFY THEOREM IN WASM';
-        vBtn.title = `Independently typecheck ${p.key} in-browser via nanoda_lib Wasm`;
+        vBtn.dataset.tipLive = `Target proof key: ${p.key}`;
         vBtn.addEventListener('click', () => onVerifyProof(p.key));
         actions.appendChild(vBtn);
       }
@@ -652,6 +653,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     if (activeUmodeWords.length) {
       const mHdr = document.createElement('div');
       mHdr.className = 'rv-sec-div';
+      mHdr.dataset.tipKey = 'rv.sec.mmode';
       const mTitle = document.createElement('span');
       mTitle.textContent = `M-MODE FIRMWARE + TRAP HANDLER (0x80000000 · ${activeWords.length} insns)`;
       const mTag = document.createElement('span');
@@ -665,6 +667,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       const uBase = 0x80000000n + BigInt(activeUmodeOffset);
       const uHdr = document.createElement('div');
       uHdr.className = 'rv-sec-div is-umode';
+      uHdr.dataset.tipKey = 'rv.sec.umode';
       const uTitle = document.createElement('span');
       const defaultUmodeTitle = activeDomainBWords.length
         ? 'DOMAIN A U-MODE PAYLOAD'
@@ -680,6 +683,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       const bBase = 0x80000000n + BigInt(activeDomainBOffset);
       const bHdr = document.createElement('div');
       bHdr.className = 'rv-sec-div is-domb';
+      bHdr.dataset.tipKey = 'rv.sec.domb';
       const bTitle = document.createElement('span');
       bTitle.textContent = `DOMAIN B U-MODE PAYLOAD (0x${bBase.toString(16)} · ${activeDomainBWords.length} insns)`;
       const bTag = document.createElement('span');
@@ -732,6 +736,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       if (!nextFaultEntry.faultTag) {
         const tag = document.createElement('span');
         tag.className = 'rv-fault-tag';
+        tag.dataset.tipKey = 'rv.fault_tag';
         nextFaultEntry.cAsm.appendChild(tag);
         nextFaultEntry.faultTag = tag;
       }
@@ -928,6 +933,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       activeRegions++;
       const card = document.createElement('div');
       card.className = 'rv-mm-card' + (p.mOnly ? ' is-monly' : p.locked ? ' is-locked' : '');
+      card.dataset.tipKey = 'rv.mm.card';
       const top = document.createElement('div');
       top.className = 'rv-mm-top';
       const rRole = document.createElement('span');
@@ -964,14 +970,15 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     const tot = Math.max(1, allWords.length);
     const prof = document.createElement('div');
     prof.className = 'rv-mm-prof';
-    for (const [lbl, cnt, cls] of [
-      ['ALU/IMM', counts.alu, 'c-live'],
-      ['MEM LD/ST', counts.mem, 'c-sorry'],
-      ['BRANCH/JMP', counts.ctrl, 'c-pillar'],
-      ['CSR/SYS', counts.sys, 'c-pure'],
+    for (const [lbl, cnt, cls, tipK] of [
+      ['ALU/IMM', counts.alu, 'c-live', 'rv.mm.alu'],
+      ['MEM LD/ST', counts.mem, 'c-sorry', 'rv.mm.mem'],
+      ['BRANCH/JMP', counts.ctrl, 'c-pillar', 'rv.mm.ctrl'],
+      ['CSR/SYS', counts.sys, 'c-pure', 'rv.mm.sys'],
     ]) {
       const item = document.createElement('span');
       item.className = 'rv-mm-stat';
+      item.dataset.tipKey = tipK;
       const k = document.createElement('span');
       k.className = 'k';
       k.textContent = lbl;
@@ -1034,7 +1041,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
         srcBtn.type = 'button';
         srcBtn.className = 'rv-thm-link';
         srcBtn.textContent = 'LEAN';
-        srcBtn.title = `Open ${pkgDir}/${modPath}.lean in beautified Lean Viewer`;
+        srcBtn.dataset.leanMod = th.module;
         srcBtn.addEventListener('click', () => {
           if (onOpenSource) onOpenSource(`${pkgDir}/${modPath}.lean`, { repo: 'system', title: th.module });
           else window.open(`https://github.com/mischa-thisness/physproof-system/blob/main/${pkgDir}/${modPath}.lean`, '_blank', 'noopener');
@@ -1046,7 +1053,6 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
         vBtn.type = 'button';
         vBtn.className = 'btn btn-verify';
         vBtn.textContent = 'VERIFY WASM';
-        vBtn.title = 'Independently typecheck this theorem in-browser via nanoda_lib Wasm';
         vBtn.addEventListener('click', () => onVerifyProof(th.proof_key));
         badges.appendChild(vBtn);
       }
@@ -1068,14 +1074,17 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     vmTop.className = 'rv-thm-top';
     const vmName = document.createElement('span');
     vmName.className = 'rv-thm-name';
+    vmName.dataset.leanDecl = 'PhysProofSoC.Lrat0.verifyStage0VcgLrat0_sound_unsat';
     vmName.textContent = 'PhysProofSoC.Lrat0.verifyStage0VcgLrat0_sound_unsat (Verified Metal vm-stage0)';
     const vmBadges = document.createElement('span');
     vmBadges.className = 'rv-pmp-badges';
     const vmPureB = document.createElement('span');
     vmPureB.className = 'badge badge-lock';
+    vmPureB.dataset.tipKey = 'badge.pure_cic0';
     vmPureB.textContent = 'PURE CIC₀ · 0 AX';
     const vmBinB = document.createElement('span');
     vmBinB.className = 'badge badge-wx';
+    vmBinB.dataset.tipKey = 'badge.vm_pcbm';
     vmBinB.textContent = '10,844 B STAGE-0 · 270 B .PCBM';
     vmBadges.append(vmPureB, vmBinB);
     if (onVerifyProof) {
@@ -1083,13 +1092,13 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       vmVerBtn.type = 'button';
       vmVerBtn.className = 'btn btn-verify';
       vmVerBtn.textContent = 'VERIFY #103';
-      vmVerBtn.title = 'Independently typecheck PhysProofSoC.Lrat0 (289 decls, 0 axioms, 69.8 ms) on your CPU via nanoda_lib Wasm';
+      vmVerBtn.dataset.tipLive = 'PhysProofSoC.Lrat0 · 289 decls · 0 axioms · ~69.8 ms Wasm';
       vmVerBtn.addEventListener('click', () => onVerifyProof('soc_lrat0_stage0_cic0'));
       const tvVerBtn = document.createElement('button');
       tvVerBtn.type = 'button';
       tvVerBtn.className = 'btn btn-verify';
       tvVerBtn.textContent = 'VERIFY #109 (RV64 TV)';
-      tvVerBtn.title = 'Independently typecheck Stage0LratValidation (live rustc 1.100.1 RV64GC 35-insn 0-branch TV, 0 axioms, 368.4 ms)';
+      tvVerBtn.dataset.tipLive = 'Stage0LratValidation · 35-insn 0-branch RV64GC TV · 0 axioms';
       tvVerBtn.addEventListener('click', () => onVerifyProof('stage0_lrat_rv64_cic0'));
       vmBadges.append(vmVerBtn, tvVerBtn);
     }
@@ -1098,7 +1107,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       lratBtn.type = 'button';
       lratBtn.className = 'rv-thm-link';
       lratBtn.textContent = 'LEAN (Lrat0)';
-      lratBtn.title = 'Open silicon/PhysProofSoC/Lrat0.lean in Sanctuary Lean Viewer';
+      lratBtn.dataset.leanMod = 'PhysProofSoC.Lrat0';
       lratBtn.addEventListener('click', () =>
         onOpenSource('silicon/PhysProofSoC/Lrat0.lean', { repo: 'system', title: 'PhysProofSoC.Lrat0' })
       );
@@ -1106,7 +1115,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
       planBtn.type = 'button';
       planBtn.className = 'rv-thm-link';
       planBtn.textContent = 'BLUEPRINT';
-      planBtn.title = 'Open Tri-Ultra & Verified Metal Master Implementation Plan';
+      planBtn.dataset.tipKey = 'rv.btn.blueprint';
       planBtn.addEventListener('click', () =>
         onOpenSource('docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md', {
           repo: 'forge',
@@ -1121,6 +1130,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     vmLink.target = '_blank';
     vmLink.rel = 'noopener';
     vmLink.textContent = 'METAL.THISNESS.US ↗';
+    vmLink.dataset.tipKey = 'eng.link.metal';
     vmBadges.appendChild(vmLink);
     vmTop.append(vmName, vmBadges);
     const vmProp = document.createElement('div');
@@ -1137,6 +1147,7 @@ export async function mountRiscvCockpit(rootEl, opts = {}) {
     const sFrag = document.createDocumentFragment();
     const hdr = document.createElement('div');
     hdr.className = 'rv-proof-banner';
+    hdr.dataset.tipKey = 'rv.superopt.banner';
     const hasStage3 = Boolean(manifest?.roms?.stage3_superopt || manifest?.roms?.stage3_baseline);
     const hasStage2 = Boolean(manifest?.roms?.microkernel_superopt || manifest?.roms?.microkernel);
     const hasStage1 = Boolean(manifest?.roms?.isolation_superopt || manifest?.roms?.isolation);
