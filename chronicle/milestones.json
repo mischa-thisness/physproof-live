@@ -25,6 +25,143 @@
   },
   "milestones": [
     {
+      "id": "autophysis-w1a-epistemic-ratchet",
+      "short_label": "W1A · Quotient Chart & Dual-P61",
+      "date_utc": "2026-12-20T11:45:00Z",
+      "title": "CNL-20261220-3702 Wave 1A (G1A): Quotient UnitChart, 4 Validation Epistemic Ratchets, Clean-Room CC0-1.0 ArbBall & 244-Bit Dual-P61 MAC",
+      "summary": "Completed Wave 1A (G1A) across PhysProof (b71ac40a) and physproof-system (68aeff0): replaced PhysicalConstants.lean's rank-5 .val=1 collapse (det=+2) with chart-free PhysQty d vs symbolic quotient Coord U d (SI, Natural rank 3, Planck rank 4, det(M_U)!=0 preserving alpha ~ 1/137.036 and 10^34*l_P < 1 m); enforced dimension equality on Measurement.addValues/subValues; split InequalityPrediction vs exact-rational PointPrediction (pullSq, CorrelatedChi2Test, compositional SAVI e-process product killing the 25.71-sigma transposed-alpha mutant); ratcheted Omnibus.lean PriorRegimeAudit (validationUnauditedPriorCeiling=244, 0 slack + transitive constant taint scan); unified all 11/11 zero-axiom pure-CIC_0 raw-data certs under e4CertificateRegistry verified by auditZeroAxiomCone; added clean-room CC0-1.0 ArbBall (0 floats, 0 B copyleft), Stoch_QBS CalAncestors disjointness, >3.0-sigma BranchedConstant quarantine, ProspectivePreCommitted OED lock, and non-zero pre-ADC ApparatusModel systematics to E4DischargeCore.lean plus 15 #check_failure controls in Wave1AMutantControls.lean; and proved 244-bit independent dual-P61 MAC (< 1.881e-37 * d^2, 0 sorry) across ISA, RV64GC OS (both authentic acceptance and tamper rejection), and Silicon.",
+      "commits": {
+        "physproof": "b71ac40a",
+        "physproof_system": "68aeff0",
+        "physproof_live": "f96e6ec"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.18.95",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Gate G1A PASS: Blind 3-mode /lean-audit (vacuity_hunter, warrant_fidelity_auditor, axiom_and_def_surface_auditor) returned PASS across all 13 Wave 1A target files in PhysProof and physproof-system after catching and fixing 6 pre-merge defects; PhysProof built 25,349/25,349 jobs (9/9 RootGates.lean linters, 0 errors across 66,750 decls, unusedPhysicsHyp=7, 11/11 zero-axiom CIC_0 raw certs, 4/4 RSI pins, 0/1,784 hygiene violations); physproof-system built isa(15)+os(43)+silicon(39)+integration(67) with 0 sorryAx/0 ofReduceBool/0 custom axioms.",
+        "escape_hatches": 0,
+        "print_axioms": "All 25 PhysicalConstants theorems, ArbBall.mul_sound, and 11/11 Dual-P61 ISA/OS/Silicon theorems verified kernel-pure (dual_p61_forgery_bound_lt_1881e37 = 0 axioms; 11/11 e4CertificateRegistry closures verified clean via auditZeroAxiomCone)."
+      },
+      "metrics": {
+        "dual_b3_e3": 5,
+        "b3_edges": 18,
+        "e3_modules": 92,
+        "e3_witnesses": 2691,
+        "whole_headlines": 59,
+        "deep_dossiers": 1819,
+        "live_axioms": 72,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 7,
+        "val_404_dois": 0,
+        "wasm_proofs": 116
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Foundations.PhysicalConstants",
+          "PhysProof.Physics.Quantum.SchrodingerEquation",
+          "PhysProof.Validation.Measurement",
+          "PhysProof.Validation.Consistency",
+          "PhysProof.Validation.TestablePrediction",
+          "PhysProof.Validation.MutationTest",
+          "PhysProof.Validation.RawData.E4DischargeCore",
+          "PhysProof.Validation.Omnibus"
+        ],
+        "root_gates": [
+          "PhysProof.Validation.RootGates"
+        ]
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "W1A-AUDIT-01",
+          "title": "Caught Unsound Rounded Dual-P61 Constant (1.88e-37 < 1/P61^2)",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "critical",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Master-plan prose rounded 1/(2^61-1)^2 ~ 1.88079e-37 down to 1.88e-37, which makes 10^39 < 188 * P61^2 mathematically FALSE.",
+          "kernel_fix": "Replaced with the exact zero-axiom kernel-verified upper bound dual_p61_forgery_bound_lt_1881e37 : 10^40 < 1881 * (P61 * P61) (< 1.881e-37) across ItsCrypto.lean, P61Rv64Mac.lean, and Mac61Tile.lean."
+        },
+        {
+          "id": "W1A-AUDIT-02",
+          "title": "Eliminated Hardcoded <1> Natural/Planck Constants & 10^9 Temperature Scale Bug",
+          "module": "PhysProof.Foundations.PhysicalConstants",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Initial draft used hardcoded Coord <1> for Natural/Planck constants, placed k_B in current column 3 instead of temperature column 4, and mis-scaled Natural temperature by 10^9.",
+          "kernel_fix": "Derived all four *Chart projections directly from exact symbolic PhysQty.toCoord (with Natural temperature = M_GeV*c^2/k_B and k_B in col 4) and proved all 7 chart-unity theorems non-tautologically."
+        },
+        {
+          "id": "W1A-AUDIT-03",
+          "title": "Closed Duplicate calAncestors Field Bypass & ArbBall Exponent Alignment",
+          "module": "PhysProof.Validation.RawData.E4DischargeCore",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "IndependentEProcessReceipt carried a redundant top-level calAncestors list disconnected from apparatus.calAncestors, and ArbBall.add/sub lacked exponent-equality checks.",
+          "kernel_fix": "Removed duplicate calAncestors so combineIndependentEProcesses reads p.apparatus.calAncestors directly with non-empty ApparatusModel proof, enforced hexp : a.exp = b.exp on addSameExp/subSameExp, and proved sorry-free ArbBall.mul_sound."
+        },
+        {
+          "id": "W1A-AUDIT-04",
+          "title": "Closed Omnibus Arity-5 Drift, 9-Slot PriorRegime Slack & Dual-P61 Acceptance Gap",
+          "module": "PhysProof.Validation.Omnibus",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Omnibus.lean still checked ValidatedPrediction.mk arity 5 instead of 6, validationUnauditedPriorCeiling left 9 slots of slack, and dualWcVerify61Routine_accepts_and_rejects_tamper initially proved only rejection without authentic-tag acceptance.",
+          "kernel_fix": "Aligned arity 6 across Omnibus/RootGates, tightened ceiling to 244 (0 slack) with fail-closed evalPriorRegimeAuditExpr=none, added auditZeroAxiomCone over all 11 raw certs, and added dualWcVerify61Routine_accepts_authentic (= 1#64) alongside tamper rejection (= 0#64)."
+        }
+      ],
+      "links": [
+        {
+          "kind": "article",
+          "label": "Read Unified 5-Wave Noetheron & Autophysis Master Action Plan",
+          "repo": "physproof",
+          "target": "docs/blueprints/2026-12-19_noetheron_autophysis_epistemology_master_plan.md"
+        },
+        {
+          "kind": "article",
+          "label": "Read DR-20261219-E82E Noetheron & Autophysis Physics Language Dossier",
+          "repo": "physproof",
+          "target": "docs/research/DR-20261219-E82E_noetheron_autophysis_unified_physics_language.md"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Pure-CIC_0 Cosmology LDL^T Raw-Data Closure in Browser Wasm",
+          "target": "c4_cosmology_ldlt_e35"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Pure-CIC_0 NIST Bell 2015 E4 Closure in Browser Wasm",
+          "target": "nist_19_45_e4"
+        },
+        {
+          "kind": "lab",
+          "label": "Open Empirical #lab/quest Verification Observatory",
+          "target": "quest"
+        }
+      ]
+    },
+    {
       "id": "autophysis-w0-quorum-manifest",
       "short_label": "W0 · #96 Quorum & in-toto v1.2",
       "date_utc": "2026-12-20T09:15:00Z",

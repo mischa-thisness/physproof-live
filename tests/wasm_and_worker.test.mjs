@@ -2511,7 +2511,8 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   // 1. Compiled chronicle.json & history.json schema + invariants
   assert.equal(chronicleDoc.schema, 'ppl-chronicle-v1');
   assert.ok(Array.isArray(chronicleDoc.milestones) && chronicleDoc.milestones.length >= 6, 'chronicle.json must have >= 6 milestones');
-  assert.equal(chronicleDoc.milestones[0].id, 'autophysis-w0-quorum-manifest', 'Latest milestone must be autophysis-w0-quorum-manifest');
+  assert.equal(chronicleDoc.milestones[0].id, 'autophysis-w1a-epistemic-ratchet', 'Latest milestone must be autophysis-w1a-epistemic-ratchet');
+  assert.ok(chronicleDoc.milestones.some((m) => m.id === 'autophysis-w0-quorum-manifest'), 'autophysis-w0-quorum-manifest must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'bsd-w01-soundness-zeta-cic0'), 'bsd-w01-soundness-zeta-cic0 must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'gut-pci-w6-tauceti-upstream'), 'gut-pci-w6-tauceti-upstream must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'gut-pci-w5-simplex-tours'), 'gut-pci-w5-simplex-tours must remain in chronicle milestones');
@@ -6032,7 +6033,7 @@ test('v0.18.56 significant-session live-feed DISPATCH destination links (#journa
   const milestonesDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'chronicle', 'milestones.json'), 'utf8'));
   const topMs = milestonesDoc.milestones[0];
 
-  assert.equal(topMs.id, 'autophysis-w0-quorum-manifest');
+  assert.equal(topMs.id, 'autophysis-w1a-epistemic-ratchet');
   assert.ok(topMs.adversarial_audit_catches.length >= 4);
   assert.ok(Array.isArray(topMs.links) && topMs.links.length >= 5);
   const manifestPath = path.join(ROOT, 'public', 'data', 'epistemic_manifest.json');
