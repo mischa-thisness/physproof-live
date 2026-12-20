@@ -470,7 +470,11 @@ export const DOC_META = Object.freeze({
     summary: 'Multi-repo /swarm /goal expedition prompt coordinating Colab GPU empirical campaigns and live #lab/quest streaming.',
   },
 
-  // --- Campaign Receipts & Verdict Cards (15) ---
+  // --- Campaign Receipts & Verdict Cards (16) ---
+  'forge:docs/research/2026-12-20_slean_v437_ab_benchmark_receipt.md': {
+    date: '2026-12-20', docType: 'receipt', signal: 'ABBA · 14.7x / -97% VMA', words: 1993,
+    summary: '12-part Colab EPYC ABBA benchmark of stock Lean v4.37.0 vs. vjeux/slean 1.7.0: 14.73x Mathlib import (-97% VMAs), 2.70x-2.84x system builds, 11.78x shared REPL (-83% RAM), 0-error leanchecker parity & 4/4 mutants killed.',
+  },
   'system:docs/metal/BARE_METAL_FLIGHT_AND_QTEST_BBC_RECEIPT.md': {
     date: '2026-12-18', docType: 'receipt', signal: 'QEMU · 3-ISA', words: 1916,
     summary: 'Proves bare-metal 3-ISA QEMU flight for 4D CartPole & 6D Quadrotor plus 5-device headless QTest BBC across 1.31M commands.',
@@ -916,6 +920,7 @@ export const PANEL_DOCS = {
       {
         label: 'TRI-ULTRA FLEET, WAVE 2 & WAVE 3 CHARTER, RECEIPTS & VERDICT CARDS',
         items: [
+          { kind: 'AUDIT', tag: 'SLEAN 1.7.0', title: 'Lean v4.37.0 vs. vjeux/slean 1.7.0 ABBA Receipt: 14.7x Mathlib Import, -97% VMAs, 11.8x Shared REPL & 0 False Greens', repo: 'forge', path: 'docs/research/2026-12-20_slean_v437_ab_benchmark_receipt.md' },
           { kind: 'CNL', tag: 'CNL-20261220-3702', title: 'Noetheron & Autophysis Execution Architecture: Narrow-Waist .bdag/.edag Strangler-Fig IR', repo: 'physproof', path: 'docs/council/CNL-20261220-3702_noetheron_autophysis_execution_strategy.md' },
           { kind: 'DR', tag: 'DR-20261219-E82E', title: 'Noetheron & Autophysis: Substrate-Reflexive Computational Physics & Active Discovery Language', repo: 'physproof', path: 'docs/research/DR-20261219-E82E_noetheron_autophysis_unified_physics_language.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Unified 5-Wave Master Action Plan: Noetheron, Autophysis & Prover-Independent Epistemology', repo: 'physproof', path: 'docs/blueprints/2026-12-19_noetheron_autophysis_epistemology_master_plan.md' },
@@ -959,6 +964,7 @@ export const PANEL_DOCS = {
       {
         label: 'DUAL-KERNEL & EPISTEMIC GOVERNANCE',
         items: [
+          { kind: 'AUDIT', tag: 'SLEAN 1.7.0', title: 'Lean v4.37.0 vs. vjeux/slean 1.7.0 ABBA Receipt: Cross-Kernel leanchecker Parity, -97% VMAs & 4/4 Mutants Killed', repo: 'forge', path: 'docs/research/2026-12-20_slean_v437_ab_benchmark_receipt.md' },
           { kind: 'CNL', tag: 'CNL-20261220-3702', title: 'Noetheron & Autophysis Execution Architecture: .bdag/.edag Strangler-Fig & Dual Checkers', repo: 'physproof', path: 'docs/council/CNL-20261220-3702_noetheron_autophysis_execution_strategy.md' },
           { kind: 'DR', tag: 'DR-20261220-4B50', title: 'Beyond Lean: Prover-Independent Pure CIC_0, Alternative Verifiers & Formal Epistemologies', repo: 'physproof', path: 'docs/research/DR-20261220-4B50_prover_independent_cic0_epistemology.md' },
           { kind: 'DR', tag: 'DR-20261217-39F1', title: 'Beyond Lean 4: Strata Verified Micro-Kernel, .bdag Packfiles & Hermetic Wasm64 Tactics', repo: 'physproof', path: 'docs/research/DR-20261217-39F1_robust_lean_alternative_microkernel.md' },
@@ -1026,6 +1032,7 @@ export const PANEL_DOCS = {
       {
         label: 'LIVE PRODUCTION AUDITS',
         items: [
+          { kind: 'AUDIT', tag: 'SLEAN 1.7.0', title: 'Lean v4.37.0 vs. vjeux/slean 1.7.0 12-Part Colab EPYC ABBA & Shared-REPL Benchmark Receipt', repo: 'forge', path: 'docs/research/2026-12-20_slean_v437_ab_benchmark_receipt.md' },
           { kind: 'AUDIT', tag: '2026-12-16', title: 'Full Performance, Reliability & Usability Audit (v0.18.54 → v0.18.59)', repo: 'live', path: 'docs/audits/2026-12-16_live_site_audit_v0_18_54.md' },
           { kind: 'AUDIT', tag: '2026-12-07', title: 'Full Re-Audit: Wasm, Usability & tips.wasm Rollovers', repo: 'live', path: 'docs/audits/2026-12-07_live_site_re_audit.md' },
           { kind: 'AUDIT', tag: '2026-12-07', title: 'Live Site Performance, Reliability & Edge/DO/R2 Audit', repo: 'live', path: 'docs/audits/2026-12-07_live_site_audit.md' },

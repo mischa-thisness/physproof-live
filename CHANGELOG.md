@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (`v0.19.2`)
+- **Off-Kernel `vjeux/slean` `v4.37.0-slean.1.7.0` 12-Part ABBA Benchmark Receipt & Epistemic Chronicle Milestone (`public/docs_data.js`, `chronicle/milestones.json`, `public/data/{chronicle,history}.json`, `package.json`, `server.json`, `src/{worker,agent_interop}.ts`, `tests/wasm_and_worker.test.mjs` — 2026-12-20):**
+  - Indexed the zero-PII 12-dimension Colab EPYC ABBA benchmark & cross-kernel verification receipt (`forge:docs/research/2026-12-20_slean_v437_ab_benchmark_receipt.md` — `14.73×` faster full `import Mathlib` with `56,626 → 1,671` VMAs [`-97.05%`], `2.70×–2.84×` faster `physproof-system` cold builds, `1.73×` faster `PhysProof.QuantumInfo`, `11.78×` faster shared-REPL 8-seed probing at `3.82 GiB` vs. `22.63 GiB` RAM, `0`-error stock `leanchecker --fresh` & `7.40M`-line NDJSON parity, and `4/4` adversarial mutants killed) across `#engine`, `#verify`, `#telemetry`, the Documentation Archive Sidebar, and Remote MCP / WebMCP `#16`.
+  - Recorded curated Chronicle Milestone `slean-v437-offkernel-ab-benchmark` (`#journal/slean-v437-offkernel-ab-benchmark`) with `4` pre-merge TCB/guardrail catches (`SLEAN-AUDIT-01..04`) and recompiled `public/data/{chronicle,history}.json`. Bumped `ASSET_REV` to `0.19.2` (`/__edge_root_v136`).
+
 ### Fixed (`v0.19.1`)
 - **Ultrawide/4K Compact Chart Scaling & `#telemetry` Static Build-Profile Cleanup (`public/{viz_kit.js,viz_kit.css,telemetry_ui.js,journal.css}`, `package.json`, `server.json`, `src/{worker,agent_interop}.ts`, `tests/wasm_and_worker.test.mjs` — 2026-12-20):**
   - Removed the stale static `4.36.0` `build-profile.json` Top-12 histogram from `#telemetry` so the live Colab build deck flows directly into Live Sessions without static clutter (preserving `#telemetry` section header symbology and live profiler hotspots).

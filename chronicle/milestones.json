@@ -25,6 +25,134 @@
   },
   "milestones": [
     {
+      "id": "slean-v437-offkernel-ab-benchmark",
+      "short_label": "slean 1.7.0 · ABBA & REPL",
+      "date_utc": "2026-12-20T23:20:00Z",
+      "title": "Off-Kernel vjeux/slean v4.37.0-slean.1.7.0 ABBA Benchmark & Shared-REPL Integration: 14.73x Mathlib Import, -97.05% VMAs, 2.70x-2.84x System Builds, 11.78x Shared REPL & 0 False Greens",
+      "summary": "Executed a 12-dimension counterbalanced ABBA & epistemic-parity benchmark of pure-Rust vjeux/slean v4.37.0-slean.1.7.0 against canonical stock leanprover/lean4:v4.37.0 on a dedicated Google Colab High-RAM EPYC VM (0.22 CU, torn down to 0.00 CU/hr) and wired off-kernel inner-loop acceleration across physproof-colab (--slean / --verify-stock), physproof-forge (stdlib forge/slean_repl_prober.py, kernel_authority == 0), and /theorem-solve while preserving stock Lean v4.37.0 + hardened kernel.wasm + Triple-Checker Arena as the sole canonical TCB. Key verified results: (1) full `import Mathlib` (9,211 modules) + `fun_prop` dropped from 81.17 s and 56,626 VMAs (86.4% of Linux vm.max_map_count = 65,530) to 5.51 s (14.73x faster) and 1,671 VMAs (33.89x reduction / -97.05%) while collapsing 132,155 Mathlib build files (6.71 GiB) into 1 pointer-free .slean pack (2.47 GiB); (2) zero-Mathlib physproof-system (isa+silicon+os) 4-pass cold ABBA dropped from 221.11 s to 82.04 s (2.70x faster; 77.77 s / 2.84x unpacked, PhysProofOS 3.30x faster); (3) 15-module PhysProof.QuantumInfo cold ABBA dropped 85.28 s -> 49.39 s (1.73x faster, -33.6% tree RAM, TraceDistance 4.37x, DPI 3.52x), 15-module GapCorrectness symbolic-BF reflection dropped 138.27 s -> 91.32 s (1.51x faster, -34.3% RAM), and 9,460-job TauCeti + 9-linter DeepMindCoreGates finished in 322.91 s vs >421.2 s stock timeout; (4) 8-seed shared `slean repl` evaluated candidate proofs at 35.3 ms median/seed and 3.82 GiB RAM vs 22.63 GiB across 8 stock processes (11.78x faster warm batch, 5.92x less RAM); and (5) stock leanchecker --fresh and --from-export (379.17 MiB / 7.40M-line NDJSON) verified 100% of slean outputs with 0 errors and 4/4 adversarial epistemic mutants killed.",
+      "commits": {
+        "physproof": "a5072911",
+        "physproof_system": "73a50f6",
+        "physproof_live": "572df34"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.2",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "12-Part ABBA & Cross-Kernel Parity Audit PASS: stock leanprover/lean4:v4.37.0 leanchecker --fresh verified 100% of slean-compiled PhysProofOS/PhysProofISA .olean artifacts (rc=0, 173.22 s) and 379.17 MiB / 7,399,775-line NDJSON export (rc=0, 91.48 s stock vs 37.73 s slean [2.42x]); exact user + auto-generated declaration count parity confirmed (520 + 825 = 1,345/1,345 match); all 9 root linters PASS on DeepMindCoreGates (1,494 + 1,989 decls); 4/4 adversarial negative-control mutants killed; 0 PII findings.",
+        "escape_hatches": 0,
+        "print_axioms": "Canonical lean-toolchain remains strictly leanprover/lean4:v4.37.0 across all repositories; forge.slean_repl_prober enforces kernel_authority == 0 (trust_class = C_off_kernel_probe) + child-env #print axioms checks for standard and CIC_0 zero_axiom tiers; physproof-colab --slean suppresses canonical .olean cache uploads unless --verify-stock stock v4.37.0 verification passes."
+      },
+      "metrics": {
+        "dual_b3_e3": 5,
+        "b3_edges": 18,
+        "e3_modules": 92,
+        "e3_witnesses": 2691,
+        "whole_headlines": 59,
+        "deep_dossiers": 1819,
+        "live_axioms": 72,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 7,
+        "val_404_dois": 0,
+        "wasm_proofs": 116
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.RootGates"
+        ]
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "SLEAN-AUDIT-01",
+          "title": "Blocked Unverified Off-Kernel `.slean` Artifacts From Poisoning Canonical `.olean` Caches",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Allowing `physproof-colab build --slean` to auto-upload `.lake/build` directly to GitHub Releases or GCS would mix `.slean` pack artifacts and NbE-accepted edge cases into canonical stock `.olean` caches.",
+          "kernel_fix": "Hard-gated `physproof-colab --slean` to suppress implicit auto-cache-save on off-kernel runs and forcibly enable `--verify-stock` (`SLEAN_PACK=0` + canonical stock `leanprover/lean4:v4.37.0` `lake build`) whenever `--save-cache` is requested."
+        },
+        {
+          "id": "SLEAN-AUDIT-02",
+          "title": "Verified `#guard_msgs` ID Normalization Does Not Mask Linter Count or Hypothesis Regressions",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Because `slean` normalizes fresh `?m.N`/`_uniq.N` IDs inside `#guard_msgs`, assuming `#guard_msgs`-pinned root linters (`unusedPhysicsHyp`) still fail closed without adversarial testing risks silent false greens.",
+          "kernel_fix": "Executed 4 planted negative-control mutants (`sorryInDef`, `unusedPhysicsHyp` `#guard_msgs` drift, Stratum-0 `CIC_0` `Classical.choice` smuggling, and forged NDJSON unknown-field injection) plus exact `520 + 825` auto-declaration count parity, confirming 4/4 identical rejections."
+        },
+        {
+          "id": "SLEAN-AUDIT-03",
+          "title": "Enforced `kernel_authority == 0` & Child-Env `#print axioms` Checks on Shared `slean repl` Prober",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Treating `slean repl` JSON success (`0` error messages) as sufficient during `/theorem-solve` leaf screening would miss custom-axiom or `Classical.choice` smuggling into Stratum-0 `CIC_0` targets.",
+          "kernel_fix": "Stamped every `forge.slean_repl_prober` verdict with `kernel_authority = 0` (`trust_class = C_off_kernel_probe`, `requires_stock_lean_verification = true`) and added automatic child-env `#print axioms <decl>` enforcement for both `standard` and `zero_axiom` (`CIC_0`) tiers."
+        },
+        {
+          "id": "SLEAN-AUDIT-04",
+          "title": "Bypassed `lean --slean-version` (`0.0.0`) Metadata Quirk via `SHA256SUMS` Pinning & Stock `leanchecker` Cross-Check",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Relying on `lean --slean-version` (which currently prints `slean 0.0.0` in release binaries) for toolchain version validation would misidentify active `slean` releases.",
+          "kernel_fix": "Validated `v4.37.0-slean.1.7.0` installers and archives directly against release `SHA256SUMS`, matched `elan` toolchain tags dynamically to `lean-toolchain`, and cross-verified `slean` outputs with stock `leanchecker --fresh` (`rc=0`) and `7.40M`-line NDJSON replay (`rc=0`)."
+        }
+      ],
+      "links": [
+        {
+          "kind": "article",
+          "label": "Read Full 12-Part Lean v4.37.0 vs. slean 1.7.0 ABBA Benchmark Receipt",
+          "repo": "forge",
+          "target": "docs/research/2026-12-20_slean_v437_ab_benchmark_receipt.md"
+        },
+        {
+          "kind": "article",
+          "label": "Inspect physproof-forge Layer 6.5 Zero-Trust Contract (TRUST.md)",
+          "repo": "forge",
+          "target": "TRUST.md"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Pure-CIC_0 Cell-Probe Closure in Browser Wasm",
+          "target": "cell_probe_cic0"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Pure-CIC_0 Stage-0 LRAT Closure in Browser Wasm",
+          "target": "stage0_lrat_rv64_cic0"
+        },
+        {
+          "kind": "lab",
+          "label": "Open Empirical #lab/quest Verification Observatory",
+          "target": "quest"
+        }
+      ]
+    },
+    {
       "id": "noetheron-autophysis-v1-cutover",
       "short_label": "W1B-β · Noetheron v1 Cutover",
       "date_utc": "2026-12-20T12:12:00Z",
