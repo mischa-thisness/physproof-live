@@ -143,7 +143,11 @@ test('Docs Archive: 100% bidirectional on-disk existence, GitHub icon click safe
   assert.equal(classifyBacktickIdentifier('STATUS.md'), null, 'Unindexed bare .md filenames must not link');
   assert.equal(classifyBacktickIdentifier('Stage0LratValidation.lean'), null, 'Bare non-root .lean filenames must not link');
   assert.equal(classifyBacktickIdentifier('head/metal-status.json'), null, 'R2 object keys must not link');
-  assert.equal(classifyBacktickIdentifier('lakefile.toml')?.href, 'lakefile.toml', 'Known root config files must still link');
+  assert.equal(classifyBacktickIdentifier('lakefile.toml', 'physproof')?.href, 'lakefile.toml', 'PhysProof root lakefile.toml must link');
+  assert.equal(classifyBacktickIdentifier('lakefile.toml', 'system'), null, 'Multi-package physproof-system has no root lakefile.toml and must not link');
+  assert.equal(classifyBacktickIdentifier('lakefile.toml', 'live'), null, 'physproof-live has no lakefile.toml and must not link');
+  const journalSrc = fs.readFileSync(path.join(ROOT, 'public', 'journal.js'), 'utf8');
+  assert.ok(journalSrc.includes("if (ev.target?.closest?.('[data-doc-repo]')) return;"), 'journal.js must not re-render cards when clicking article doc buttons');
   assert.equal(
     classifyBacktickIdentifier('PhysProofISA.ItsCrypto.wcMac61')?.href,
     'ppl-src::PhysProofISA.ItsCrypto#decl=wcMac61',

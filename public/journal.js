@@ -1599,7 +1599,8 @@ export async function mountJournalView(rootEl, opts = {}) {
         auditBox.append(sum, list);
       }
 
-      card.addEventListener('click', () => {
+      card.addEventListener('click', (ev) => {
+        if (ev.target?.closest?.('[data-doc-repo]')) return;
         if (activeMilestoneId !== m.id) setActiveMilestone(m.id, false);
       });
 

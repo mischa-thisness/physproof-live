@@ -41,17 +41,19 @@ const BACKTICK_DOC_ID_RE = /^(?:CNL|DR)-\d{8}-[A-Z0-9]+$/;
 const BACKTICK_LEAN_MOD_RE = /^(?:PhysProof|PhysProofISA|PhysProofOS|PhysProofSoC|PhysProofSystem|OAI|EllipticPdes|QuantumInfo|ClassicalInfo|Mathlib|Cache|Batteries|Aesop|Qq|ProofWidgets|ImportGraph|LeanSearchClient|Plausible|Cli|TauCeti|Init|Std|Lean|Lake)\.[A-Za-z0-9_'.]+$/;
 const BACKTICK_FILE_PATH_RE = /^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:lean|md|py|rs|v|sv|ts|mjs|js|css|wgsl|json|toml|yaml|yml|bib|cff|txt)$/i;
 const SENSITIVE_BT_RE = /(?:^|\/)\.[^/]+|(?:^|\/)(?:wrangler\.(?:toml|json|jsonc)|worker-configuration\.d\.ts|package(?:-lock)?\.json|tsconfig(?:\.[A-Za-z0-9_-]+)?\.json|credits\.json)$|(?:secret|token|credential|private[_-]?key|id_rsa|id_ed25519)|\.(?:pem|key|p12|pfx)$/i;
-const KNOWN_ROOT_FILES = new Set([
+const SHARED_ROOT_FILES = new Set([
+  'trust.md',
+  'readme.md',
+  'changelog.md',
+  'lean-toolchain',
+]);
+const PHYSPROOF_ROOT_FILES = new Set([
   'lakefile.toml',
   'lakefile.lean',
   'physproof.lean',
   'references.bib',
   'citation.cff',
   'formalization.yaml',
-  'lean-toolchain',
-  'trust.md',
-  'readme.md',
-  'changelog.md',
   'notice.md',
 ]);
 const KNOWN_ROOT_PREFIX_RE = /^(?:PhysProof|physproof-system|physproof-live|physproof-forge|vendor|docs|isa|os|os-aeneas|silicon|integration|metal|rtl|firmware|crates|src|public|scripts|dossiers|chronicle|tests|campaigns|guards|wave2|tools|LICENSES)\//i;
@@ -85,7 +87,9 @@ export function classifyBacktickIdentifier(rawInner, ctxRepo = 'physproof') {
     const doc = inner.toLowerCase().endsWith('.md') ? lookupDocByToken(inner, ctxRepo) : null;
     if (doc) return { href: `ppl-doc:${doc.repo}:${doc.path}`, title: `Open ${doc.repo}/${doc.path} in Markdown Viewer` };
     if (!inner.includes('/')) {
-      if (KNOWN_ROOT_FILES.has(inner.toLowerCase())) {
+      const low = inner.toLowerCase();
+      const isPpCtx = !ctxRepo || String(ctxRepo).toLowerCase() === 'physproof';
+      if (SHARED_ROOT_FILES.has(low) || (isPpCtx && PHYSPROOF_ROOT_FILES.has(low))) {
         return { href: inner, title: `Open ${inner} in Viewer` };
       }
       return null;
