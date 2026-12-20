@@ -1104,7 +1104,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         srcBtn.className = 'btn btn-xs';
         srcBtn.dataset.tipKey = 'soc.btn.pp0027';
         srcBtn.textContent = 'VIEW PP-0027 LEAN';
-        srcBtn.addEventListener('click', () => onOpenSource('PhysProof.Foundations.InformationThermodynamics.Landauer'));
+        srcBtn.addEventListener('click', () => onOpenSource('PhysProof.Foundations.InformationThermodynamics.LandauerSiliconBridge'));
         foot.appendChild(srcBtn);
       }
       frag.append(grid, foot);

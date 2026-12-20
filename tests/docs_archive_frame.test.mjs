@@ -94,9 +94,61 @@ test('Docs Archive: recency sorting, date formatting, buckets & multi-field sear
   const byDate = searchDocsCatalog({ q: '2026-11-29' });
   assert.ok(byDate.some((d) => d.path.includes('2026-11-29')), 'Search must match ISO dates');
 
-  // System repo filter also surfaces consolidated metal receipts
+  // System repo filter also surfaces consolidated docs/metal/ receipts & specs
   const sysDocs = searchDocsCatalog({ repo: 'system', limit: 100 });
-  assert.ok(sysDocs.some((d) => d.repo === 'metal'), 'repo=system filter must include consolidated metal receipts');
+  assert.ok(sysDocs.some((d) => d.path.startsWith('docs/metal/')), 'repo=system filter must include consolidated docs/metal/ specs & receipts');
+  assert.ok(ALL_DOCS.every((d) => ['physproof', 'system', 'live', 'forge'].includes(d.repo)), 'ALL_DOCS must only use canonical 4-repo IDs (no phantom metal repo)');
+});
+
+test('Docs Archive: 100% bidirectional on-disk existence, GitHub icon click safety & viewer navigation guards', async () => {
+  const repoDirs = {
+    physproof: path.resolve(ROOT, '..', 'PhysProof'),
+    system: path.resolve(ROOT, '..', 'physproof-system'),
+    live: ROOT,
+    forge: path.resolve(ROOT, '..', 'physproof-forge'),
+  };
+  const checkedRepos = Object.entries(repoDirs).filter(([, dir]) => fs.existsSync(dir));
+  assert.ok(checkedRepos.length >= 1, 'Expected at least physproof-live repo on disk');
+  for (const doc of ALL_DOCS) {
+    const dir = repoDirs[doc.repo];
+    if (!dir || !fs.existsSync(dir)) continue;
+    const full = path.join(dir, doc.path);
+    assert.ok(fs.existsSync(full) && fs.statSync(full).isFile(), `Indexed doc missing on disk: ${doc.repo}:${doc.path}`);
+  }
+
+  // Verify app.js only intercepts [data-doc-repo][data-doc-path] so docs_catalog.js GitHub ↗ icon is never swallowed
+  const appSrc = fs.readFileSync(path.join(ROOT, 'public', 'app.js'), 'utf8');
+  const docsCatSrc = fs.readFileSync(path.join(ROOT, 'public', 'docs_catalog.js'), 'utf8');
+  const lvSrc = fs.readFileSync(path.join(ROOT, 'public', 'lean_viewer.js'), 'utf8');
+  assert.ok(appSrc.includes("closest?.('[data-doc-repo][data-doc-path]')"), 'app.js must require both data-doc-repo and data-doc-path');
+  assert.ok(docsCatSrc.includes("closest?.('[data-open-github=\"1\"]')) {\n      ev.stopPropagation();"), 'docs_catalog.js must stopPropagation on GitHub external icon clicks');
+  assert.ok(lvSrc.includes("REPO_BY_OWNER_SLUG.set('metal', 'system')"), 'lean_viewer.js must map legacy metal alias to system');
+  assert.ok(lvSrc.includes("clean.replace(/-+/g, '-')"), 'lean_viewer.js jumpToSlug must accept GitHub double-hyphen anchors');
+
+  // Verify source_registry backward-compatible fallback for legacy metal doc & crate paths
+  const { buildSourcePathCandidates, resolveSourceRepo } = await import('../src/source_registry.ts');
+  const sysSpec = resolveSourceRepo('metal');
+  assert.equal(sysSpec?.id, 'system');
+  assert.ok(
+    buildSourcePathCandidates(sysSpec, 'docs/BARE_METAL_FLIGHT_AND_QTEST_BBC_RECEIPT.md').includes('docs/metal/BARE_METAL_FLIGHT_AND_QTEST_BBC_RECEIPT.md'),
+    'source_registry must fall back legacy metal receipt paths to docs/metal/'
+  );
+  assert.ok(
+    buildSourcePathCandidates(sysSpec, 'crates/stage0-lrat-check/src/lib.rs').includes('metal/tcb/stage0-lrat-check/src/lib.rs'),
+    'source_registry must fall back legacy crates/ paths to metal/tcb/'
+  );
+
+  // Verify md_viewer.js does not turn arbitrary bare filenames or R2 keys into dead 404 buttons, and splits Lean decls
+  const { classifyBacktickIdentifier } = await import('../public/md_viewer.js');
+  assert.equal(classifyBacktickIdentifier('STATUS.md'), null, 'Unindexed bare .md filenames must not link');
+  assert.equal(classifyBacktickIdentifier('Stage0LratValidation.lean'), null, 'Bare non-root .lean filenames must not link');
+  assert.equal(classifyBacktickIdentifier('head/metal-status.json'), null, 'R2 object keys must not link');
+  assert.equal(classifyBacktickIdentifier('lakefile.toml')?.href, 'lakefile.toml', 'Known root config files must still link');
+  assert.equal(
+    classifyBacktickIdentifier('PhysProofISA.ItsCrypto.wcMac61')?.href,
+    'ppl-src::PhysProofISA.ItsCrypto#decl=wcMac61',
+    'Dotted Lean declarations must route to parent module + #decl anchor'
+  );
 });
 
 test('Docs Archive Frame: strict CSP, +0 B cold boot, 0 Hz CSS, SVG iconography & tips.wasm parity', async () => {

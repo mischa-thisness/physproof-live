@@ -362,7 +362,23 @@ export const DOC_META = Object.freeze({
     summary: 'Hardware benchmarks on RTX 5090 (238 Hz) proving virtualized GPU-composited DOM + SIMD128 Wasm beats JS frameworks by orders of magnitude.',
   },
 
-  // --- Blueprints, Master Plans & Locked Specs (16) ---
+  // --- Blueprints, Master Plans & Locked Specs (20) ---
+  'system:docs/metal/ARCHITECTURE.md': {
+    date: '2026-12-16', docType: 'blueprint', signal: 'Metal Spec', words: 1454,
+    summary: 'Specifies Proof-Carrying Bare-Metal (.pcbm) total bounded state machines across x86_64, AArch64, RV64GC, and SmartNIC hardware.',
+  },
+  'system:docs/metal/HARDWARE_90PCT.md': {
+    date: '2026-12-16', docType: 'blueprint', signal: 'Hardware Matrix', words: 1163,
+    summary: 'Maps boot admission, memory firewalls, IOMMU DMA containment, and owner bootability across the top 90% of global commercial silicon.',
+  },
+  'system:docs/metal/SMT_SOLVER_PLAN.md': {
+    date: '2026-12-16', docType: 'blueprint', signal: 'QF_ABV + LRAT', words: 1053,
+    summary: 'Engineering plan for the clean-room #![no_std] Rust QF_ABV SMT solver (metal-smt) emitting linear-time checkable LRAT proofs.',
+  },
+  'system:docs/metal/TRACE2FSM_PLAN.md': {
+    date: '2026-12-16', docType: 'blueprint', signal: 'Trace2FSM Plan', words: 1175,
+    summary: 'Zero-datasheet hypervisor trace learning pipeline inducing mathematically checkable Mealy FSM (.hcd) hardware contract descriptors.',
+  },
   'physproof:docs/blueprints/2026-12-19_noetheron_autophysis_epistemology_master_plan.md': {
     date: '2026-12-19', docType: 'blueprint', signal: 'Master Plan', words: 4116,
     summary: 'Unified 5-wave execution blueprint connecting Strata .bdag micro-kernel, Noetheron .edag physics IR, Autophysis OED, and dual checkers.',
@@ -454,9 +470,9 @@ export const DOC_META = Object.freeze({
     summary: 'Multi-repo /swarm /goal expedition prompt coordinating Colab GPU empirical campaigns and live #lab/quest streaming.',
   },
 
-  // --- Campaign Receipts & Verdict Cards (13) ---
-  'metal:docs/BARE_METAL_FLIGHT_AND_QTEST_BBC_RECEIPT.md': {
-    date: '2026-12-18', docType: 'receipt', signal: 'QEMU · 3-ISA', words: 1450,
+  // --- Campaign Receipts & Verdict Cards (15) ---
+  'system:docs/metal/BARE_METAL_FLIGHT_AND_QTEST_BBC_RECEIPT.md': {
+    date: '2026-12-18', docType: 'receipt', signal: 'QEMU · 3-ISA', words: 1916,
     summary: 'Proves bare-metal 3-ISA QEMU flight for 4D CartPole & 6D Quadrotor plus 5-device headless QTest BBC across 1.31M commands.',
   },
   'forge:docs/research/overnight_cegis_lyapunov_receipt.md': {
@@ -471,9 +487,13 @@ export const DOC_META = Object.freeze({
     date: '2026-12-17', docType: 'receipt', signal: 'Strict FP64 · U1', words: 2958,
     summary: 'Lane 2 Phase 2 U1 receipt: strict-FP64 568-observable smelli + CLASS C4 charm-loop profiling and Lean v4.37.0 sandbox audit.',
   },
-  'metal:docs/X86_64_BBC_AND_U3_SCALE_RECEIPT.md': {
-    date: '2026-12-17', docType: 'receipt', signal: '1M Fuzz · U3', words: 1620,
+  'system:docs/metal/X86_64_BBC_AND_U3_SCALE_RECEIPT.md': {
+    date: '2026-12-17', docType: 'receipt', signal: '1M Fuzz · U3', words: 1652,
     summary: 'Lane 3 Phase 2 U3 receipt: 3-ISA x86_64 VMX (454 B .pcbm, 8/8 mutants), interleaved BBC Active L*, and 100k Z3 + 1M fuzzing.',
+  },
+  'system:docs/metal/AARCH64_AND_U3_FUZZ_RECEIPT.md': {
+    date: '2026-12-17', docType: 'receipt', signal: 'AArch64 · U3', words: 962,
+    summary: 'Dual-ISA AArch64 EL2 Stage-0 VCG + LRAT verification receipt paired with U3 metal-smt vs Z3 differential fuzzing.',
   },
   'forge:docs/research/lane1_cartpole4d_receipt.md': {
     date: '2026-12-17', docType: 'receipt', signal: '2,199 Aff4 Leaves', words: 928,
@@ -597,11 +617,12 @@ export const PANEL_DOCS = {
           { kind: 'DR', tag: 'DR-20261219-E82E', title: 'Noetheron: A Substrate-Reflexive Computational Physics & Information Language for Unified Evidence & Active Discovery', repo: 'physproof', path: 'docs/research/DR-20261219-E82E_noetheron_autophysis_unified_physics_language.md' },
           { kind: 'DR', tag: 'DR-20261217-39F1', title: 'Beyond Lean 4: The Strata Architecture for Verified Micro-Kernels, Zero-Header Systems Code & Hermetic Wasm64 Tactics', repo: 'physproof', path: 'docs/research/DR-20261217-39F1_robust_lean_alternative_microkernel.md' },
           { kind: 'DR', tag: 'DR-20261217-28F2', title: 'Tri-Ultra (3× Ultra-20x + RTX 5090 + Apple Silicon) Surplus Compute, PT Protopia Coordination, PhysProof Stack & Verified Metal Synthesis', repo: 'forge', path: 'docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md' },
-          { kind: 'AUDIT', tag: 'QEMU · FLIGHT+BBC', title: 'Bare-Metal 3-ISA QEMU Flight (4D CartPole & 6D Quadrotor V->0) & 5-Device Headless QEMU QTest BBC Receipt (1.31M Cmds, 7,389 DMA)', repo: 'metal', path: 'docs/BARE_METAL_FLIGHT_AND_QTEST_BBC_RECEIPT.md' },
+          { kind: 'AUDIT', tag: 'QEMU · FLIGHT+BBC', title: 'Bare-Metal 3-ISA QEMU Flight (4D CartPole & 6D Quadrotor V->0) & 5-Device Headless QEMU QTest BBC Receipt (1.31M Cmds, 7,389 DMA)', repo: 'system', path: 'docs/metal/BARE_METAL_FLIGHT_AND_QTEST_BBC_RECEIPT.md' },
           { kind: 'AUDIT', tag: 'CEGIS · LYAPUNOV', title: 'Overnight --execute Sidecar, 3-ISA CEGIS Crypto (ChaCha20/Poly1305/P61) & U2 Acrobot/3-Qubit Toffoli Lyapunov Receipt (84/84 Mutants)', repo: 'forge', path: 'docs/research/overnight_cegis_lyapunov_receipt.md' },
           { kind: 'AUDIT', tag: 'PHASE 2 · U2', title: 'Lane 1 Phase 2 Receipt: 6D Planar Quadrotor, 4D Symplectic Verlet & 2-Qubit Lindblad Q4.11 CROWN (19,159 AffN Leaves, 6 Dual-ISA .pcbm, 18/18 Lean 0-Ax)', repo: 'forge', path: 'docs/research/lane1_phase2_6d_symplectic_quantum_receipt.md' },
           { kind: 'AUDIT', tag: 'PHASE 2 · U1', title: 'Lane 2 Phase 2 Receipt: Strict-FP64 568-Obs smelli + CLASS C4 Charm-Loop Profiling (Delta N_eff<=0.2973) & PhysProof v4.37.0 Sandbox Audit', repo: 'forge', path: 'docs/research/lane2_phase2_fp64_class_smelli_and_v437_receipt.md' },
-          { kind: 'AUDIT', tag: 'PHASE 2 · U3', title: 'Lane 3 Phase 2 Receipt: 3-ISA x86_64 VMX (454 B .pcbm, 8/8 Mutants), Interleaved BBC Active L* (4/4 Mutants) & 100k Z3 + 1M 3-ISA Fuzzing', repo: 'metal', path: 'docs/X86_64_BBC_AND_U3_SCALE_RECEIPT.md' },
+          { kind: 'AUDIT', tag: 'PHASE 2 · U3', title: 'Lane 3 Phase 2 Receipt: 3-ISA x86_64 VMX (454 B .pcbm, 8/8 Mutants), Interleaved BBC Active L* (4/4 Mutants) & 100k Z3 + 1M 3-ISA Fuzzing', repo: 'system', path: 'docs/metal/X86_64_BBC_AND_U3_SCALE_RECEIPT.md' },
+          { kind: 'AUDIT', tag: 'AARCH64 · U3', title: 'Dual-ISA AArch64 (EL2) & U3 metal-smt Differential Fuzzing Receipt', repo: 'system', path: 'docs/metal/AARCH64_AND_U3_FUZZ_RECEIPT.md' },
           { kind: 'AUDIT', tag: 'LANE 1 · U2', title: 'Lane 1 Receipt: 4D CartPole Q4.11 Polytope CROWN (2,199 Aff4 Leaves), Lean v4.36.0 Cert & Verified Metal 242-Insn RV64IM .pcbm', repo: 'forge', path: 'docs/research/lane1_cartpole4d_receipt.md' },
           { kind: 'AUDIT', tag: 'LANE 2 · U1', title: 'Lane 2 Receipt: Strict-FP64 Wave 2 Phase 2 BlackJAX NUTS, IPM-BOED (Belle II Q_5 #1) & Pure-Init Landauer/AlphaRecoil E4 Certs', repo: 'forge', path: 'docs/research/lane2_w2p2_fp64_receipt.md' },
           { kind: 'DR', tag: 'GUT-PCI · W1–W6', title: 'The GUT-PCI Unification Monograph: 1,819/1,819 Dossiers v3, 100% Blind Audit, 92 E3 Bridges, 72 Axioms & TauCeti Staging', repo: 'physproof', path: 'docs/research/2026-12-18_gut_pci_unification_monograph.md' },
@@ -635,6 +656,10 @@ export const PANEL_DOCS = {
           { kind: 'SPEC', tag: 'LAUNCH', title: 'Autonomous /goal & /swarm Launch Prompt: Noetheron, Autophysis & Prover-Independent Epistemology', repo: 'physproof', path: 'docs/blueprints/2026-12-19_noetheron_autophysis_epistemology_launch_prompt.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Tri-Ultra Discovery, Fleet Arbiter & Verified Metal Stage-0 VCG+LRAT0 Master Implementation Plan', repo: 'forge', path: 'docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Corpus-Wide Module & Dossier v3 Upgrade, 9-Pillar GUT-PCI Unification, TauCeti Upstream & 54-Cone Master Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-16_corpus_dossier_v3_gut_pci_master_plan.md' },
+          { kind: 'SPEC', tag: 'METAL SPEC', title: 'Verified Metal — Deep Architectural Specification (PCBM Total Bounded State Machines)', repo: 'system', path: 'docs/metal/ARCHITECTURE.md' },
+          { kind: 'SPEC', tag: 'HARDWARE', title: 'Top 90% Global Hardware Target Matrix (x86_64, AArch64, RV64GC & SmartNIC Silicon)', repo: 'system', path: 'docs/metal/HARDWARE_90PCT.md' },
+          { kind: 'SPEC', tag: 'SMT PLAN', title: 'Custom QF_ABV SMT Solver (metal-smt) & #![no_std] LRAT Engineering Plan', repo: 'system', path: 'docs/metal/SMT_SOLVER_PLAN.md' },
+          { kind: 'SPEC', tag: 'TRACE2FSM', title: 'Automated Hypervisor Trace Learning (Trace2FSM) & .hcd Hardware Contract Plan', repo: 'system', path: 'docs/metal/TRACE2FSM_PLAN.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'QIP 2027 Formalization Evaluation & Paper #166 (Dupuis Rényi PA) Dual-Use Pilot Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-15_qip2027_166_dual_use_pilot_plan.md' },
           { kind: 'SPEC', tag: 'LAUNCH', title: 'Clean-Room arXiv:2612.15100 Synthesis (Phases A, B & C) Launch Prompt', repo: 'physproof', path: 'docs/blueprints/2026-12-15_arxiv_2612_15100_phases_a_b_c_launch_prompt.md' },
           { kind: 'SPEC', tag: 'LAUNCH', title: 'Waves 1–4 Trust, Sanctuary Docs & Glossary Launch Prompt', repo: 'live', path: 'docs/blueprints/2026-12-15_trust_docs_glossary_waves_1_to_4_launch_prompt.md' },
@@ -759,6 +784,13 @@ export const PANEL_DOCS = {
       {
         label: 'CONTRACTS & ARCHIVE',
         items: [
+          { kind: 'SPEC', tag: 'METAL SPEC', title: 'Verified Metal — Deep Architectural Specification (PCBM Total Bounded State Machines)', repo: 'system', path: 'docs/metal/ARCHITECTURE.md' },
+          { kind: 'SPEC', tag: 'HARDWARE', title: 'Top 90% Global Hardware Target Matrix (x86_64, AArch64, RV64GC)', repo: 'system', path: 'docs/metal/HARDWARE_90PCT.md' },
+          { kind: 'SPEC', tag: 'SMT PLAN', title: 'Custom QF_ABV SMT Solver (metal-smt) & LRAT Engineering Plan', repo: 'system', path: 'docs/metal/SMT_SOLVER_PLAN.md' },
+          { kind: 'SPEC', tag: 'TRACE2FSM', title: 'Automated Hypervisor Trace Learning (Trace2FSM) Plan', repo: 'system', path: 'docs/metal/TRACE2FSM_PLAN.md' },
+          { kind: 'AUDIT', tag: 'QEMU · FLIGHT+BBC', title: 'Bare-Metal 3-ISA QEMU Flight & 5-Device Headless QTest BBC Receipt', repo: 'system', path: 'docs/metal/BARE_METAL_FLIGHT_AND_QTEST_BBC_RECEIPT.md' },
+          { kind: 'AUDIT', tag: 'PHASE 2 · U3', title: '3-ISA x86_64 VMX, Interleaved BBC Active L* & 100k Z3 + 1M Fuzzing Receipt', repo: 'system', path: 'docs/metal/X86_64_BBC_AND_U3_SCALE_RECEIPT.md' },
+          { kind: 'AUDIT', tag: 'AARCH64 · U3', title: 'Dual-ISA AArch64 (EL2) & U3 metal-smt Differential Fuzzing Receipt', repo: 'system', path: 'docs/metal/AARCH64_AND_U3_FUZZ_RECEIPT.md' },
           { kind: 'TRUST', tag: 'TRUST.md', title: 'Layers 1–4 Zero-Mathlib Trust Contract (TRUST-SCHEMA-v1)', repo: 'system', path: 'TRUST.md' },
           { kind: 'INDEX', tag: 'physproof-system', title: 'All physproof-system Docs (docs/README.md)', repo: 'system', path: 'docs/README.md' },
         ],
@@ -1199,7 +1231,7 @@ function normalizeCtxRepo(ctxRepo) {
   if (k === 'lean-os' || k === 'physproof-system' || k === 'soc' || k === 'os') return 'system';
   if (k === 'physproof-live') return 'live';
   if (k === 'physproof-forge') return 'forge';
-  if (k === 'metal' || k === 'verified-metal') return 'metal';
+  if (k === 'metal' || k === 'verified-metal') return 'system';
   return 'physproof';
 }
 

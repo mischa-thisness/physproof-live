@@ -483,7 +483,10 @@ function buildDocCard(doc, compact, onOpenDoc) {
   }
 
   card.addEventListener('click', (ev) => {
-    if (ev.target?.closest?.('[data-open-github="1"]')) return;
+    if (ev.target?.closest?.('[data-open-github="1"]')) {
+      ev.stopPropagation();
+      return;
+    }
     if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button) return;
     ev.preventDefault();
     if (typeof onOpenDoc === 'function') {

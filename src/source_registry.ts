@@ -321,6 +321,29 @@ export function buildSourcePathCandidates(spec: SourceRepoSpec, rawPath: string)
     }
     if (rawPath === 'os/PhysProofOS/Firmware.lean') push('os-aeneas/PhysProofOS/Firmware.lean');
     if (rawPath === 'os/PhysProofOS/FirmwareRefinement.lean') push('os-aeneas/PhysProofOS/FirmwareRefinement.lean');
+    // Backward-compatible mapping for docs & crates migrated from archived verified-metal -> physproof-system/metal/
+    const legacyMetalDocM = /^docs\/((?:BARE_METAL_FLIGHT_AND_QTEST_BBC_RECEIPT|X86_64_BBC_AND_U3_SCALE_RECEIPT|AARCH64_AND_U3_FUZZ_RECEIPT|ARCHITECTURE|HARDWARE_90PCT|SMT_SOLVER_PLAN|TRACE2FSM_PLAN)\.md)$/i.exec(rawPath);
+    if (legacyMetalDocM) push(`docs/metal/${legacyMetalDocM[1]}`);
+    const legacyCrateM = /^crates\/([a-z0-9_-]+)\/(.+)$/i.exec(rawPath);
+    if (legacyCrateM) {
+      const crateBuckets: Record<string, string> = {
+        'stage0-lrat-check': 'metal/tcb',
+        'vm-isa-rv64': 'metal/tcb',
+        'vm-pcbm-format': 'metal/tcb',
+        'vm-stage0': 'metal/tcb',
+        'vm-isa-aarch64': 'metal/experimental',
+        'vm-isa-x86_64': 'metal/experimental',
+        'vm-stage0-aarch64': 'metal/experimental',
+        'vm-stage0-x86_64': 'metal/experimental',
+        'metal-smt': 'metal/synth',
+        'vm-trace-learn': 'metal/synth',
+        'vmt-format': 'metal/synth',
+        'vm-integration': 'metal/integration',
+        'vmt-qemu-capture': 'metal/tools',
+      };
+      const bucket = crateBuckets[legacyCrateM[1].toLowerCase()];
+      if (bucket) push(`${bucket}/${legacyCrateM[1]}/${legacyCrateM[2]}`);
+    }
     push(rawPath);
     return out;
   }
@@ -505,11 +528,11 @@ export async function fetchAllowlistedSource(args: {
 
   const { res, attempt } = matched;
   const contentLen = Number(res.headers.get('Content-Length') || '0');
-  if (Number.isFinite(contentLen) && contentLen > 600_000) {
+  if (Number.isFinite(contentLen) && contentLen > 1_000_000) {
     return { ok: false, status: 413, error: 'source_too_large', repo: attempt.repo, ref: attempt.ref, path: attempt.path };
   }
   const content = await res.text();
-  if (content.length > 600_000) {
+  if (content.length > 1_000_000) {
     return { ok: false, status: 413, error: 'source_too_large', repo: attempt.repo, ref: attempt.ref, path: attempt.path };
   }
   const lines = content ? content.split('\n').length : 0;

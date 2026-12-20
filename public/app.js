@@ -2030,7 +2030,7 @@ function wireEvents() {
       import(assetUrl('/docs_catalog.js')).then((m) => m.toggleDocsPopover(dBtn.dataset.docsPanel, dBtn, openLeanViewer, ctxFn));
       return;
     }
-    const dEl = e.target?.closest?.('[data-doc-repo]');
+    const dEl = e.target?.closest?.('[data-doc-repo][data-doc-path]');
     if (dEl) { e.preventDefault(); setStackOpen(false); openLeanViewer(dEl.dataset.docPath, { kind: 'md', repo: dEl.dataset.docRepo, relPath: dEl.dataset.docPath, sha: 'main' }); return; }
     const a = e.target?.closest?.('a[href]');
     const h = a && a.id !== 'lv-gh-link' ? a.getAttribute('href') || '' : '';

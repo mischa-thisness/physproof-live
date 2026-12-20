@@ -547,6 +547,8 @@ REPO_BY_OWNER_SLUG.set('qq', 'quote4');
 REPO_BY_OWNER_SLUG.set('proofwidgets', 'proofwidgets4');
 REPO_BY_OWNER_SLUG.set('importgraph', 'import-graph');
 REPO_BY_OWNER_SLUG.set('cli', 'lean4-cli');
+REPO_BY_OWNER_SLUG.set('metal', 'system');
+REPO_BY_OWNER_SLUG.set('verified-metal', 'system');
 
 function getRepoMeta(repoId) {
   const key = REPO_BY_OWNER_SLUG.get(String(repoId || 'physproof').toLowerCase()) || 'physproof';
@@ -636,7 +638,13 @@ function resolveRelativePath(baseRelPath, href) {
       segs.push(seg);
     }
   }
-  return { relPath: segs.join('/'), anchor: hashPart ? decodeURIComponent(hashPart) : '' };
+  const rawAnchor = hashPart ? decodeURIComponent(hashPart) : '';
+  const lineM = /^L(\d+)/i.exec(rawAnchor);
+  return {
+    relPath: segs.join('/'),
+    anchor: lineM ? '' : rawAnchor,
+    line: lineM ? Number(lineM[1]) : 0,
+  };
 }
 
 function oaiVendorPrefix(pathOrMod) {
@@ -744,9 +752,9 @@ export function repoAndRelPathForModule(modPath, opts = {}, corpusRows = null) {
   if (/^(?:lean-toolchain|LICENSE)$/i.test(p) || /\.(?:md|v|sv|rs|py|toml|json|yaml|yml|bib|cff|txt|ts|mjs|js|css|wgsl)$/i.test(p)) {
     const cleanRel = p.replace(/^\/+/, '');
     if (/^rtl\//i.test(cleanRel)) return mk('system', `silicon/${cleanRel}`);
-    if (/^(?:silicon|os|os-aeneas|isa|integration)\//i.test(cleanRel)) return mk('system', cleanRel);
+    if (/^(?:silicon|os|os-aeneas|isa|integration|metal)\//i.test(cleanRel)) return mk('system', cleanRel);
     if (/^firmware\//i.test(cleanRel)) return mk('system', `os/${cleanRel}`);
-    if (/^(?:crates|src|scripts|public|dossiers|chronicle)\//i.test(cleanRel) && !opts.repo) return mk('live', cleanRel);
+    if (/^(?:crates|src|scripts|public|dossiers|chronicle|tests)\//i.test(cleanRel) && !opts.repo) return mk('live', cleanRel);
     if (/^(?:campaigns|guards|wave2|tools)\//i.test(cleanRel) && !opts.repo) return mk('forge', cleanRel);
     const defRepo = opts.repo || 'physproof';
     return mk(defRepo, cleanRel, defRepo === 'physproof' || defRepo === 'system' || defRepo === 'live' || defRepo === 'forge' || defRepo === 'metal' ? 'main' : '');
@@ -1140,8 +1148,11 @@ export function createLeanViewer(ctx = {}) {
   function jumpToSlug(slug) {
     if (!slug) return false;
     const clean = slug.replace(/^#/, '').toLowerCase();
+    const collapsed = clean.replace(/-+/g, '-');
+    const allSlugs = [...bodyEl.querySelectorAll('[data-slug]')];
     const hit = bodyEl.querySelector(`[data-slug="${CSS.escape ? CSS.escape(clean) : clean}"]`)
-      || [...bodyEl.querySelectorAll('[data-slug]')].find((el) => (el.dataset.slug || '').toLowerCase() === clean);
+      || allSlugs.find((el) => (el.dataset.slug || '').toLowerCase() === clean)
+      || allSlugs.find((el) => (el.dataset.slug || '').toLowerCase().replace(/-+/g, '-') === collapsed);
     if (hit) {
       for (const prev of bodyEl.querySelectorAll('.is-target')) prev.classList.remove('is-target');
       hit.classList.add('is-target');
@@ -1223,8 +1234,11 @@ export function createLeanViewer(ctx = {}) {
     if (href.startsWith('ppl-src:')) {
       const spec = href.slice(8);
       const colonIdx = spec.indexOf(':');
-      const [repoHint, target] = colonIdx >= 0 ? [spec.slice(0, colonIdx), spec.slice(colonIdx + 1)] : ['', spec];
-      open(target, { kind: /\.md$/i.test(target) ? 'md' : 'lean', repo: repoHint || undefined, pushHistory: true });
+      const [repoHint, rawTarget] = colonIdx >= 0 ? [spec.slice(0, colonIdx), spec.slice(colonIdx + 1)] : ['', spec];
+      const declIdx = rawTarget.indexOf('#decl=');
+      const target = declIdx >= 0 ? rawTarget.slice(0, declIdx) : rawTarget;
+      const decl = declIdx >= 0 ? decodeURIComponent(rawTarget.slice(declIdx + 6)) : '';
+      open(target, { kind: /\.md$/i.test(target) ? 'md' : 'lean', repo: repoHint || undefined, decl: decl || undefined, pushHistory: true });
       return true;
     }
     // Cross-repo prefixed file path (e.g. physproof-live/scripts/check_lean_hygiene.py, PhysProof/TRUST.md)
@@ -1246,8 +1260,46 @@ export function createLeanViewer(ctx = {}) {
       open(href, { kind: 'md', directUrl: href, pushHistory: true });
       return true;
     }
-    if (!/^https?:\/\//i.test(href) && !/^mailto:/i.test(href) && /\.(?:md|lean|v|sv|rs|py|toml|json|yaml|yml|bib|ts|mjs|js|css|wgsl)(?:$|[?#])/i.test(href) && curSource) {
-      const { relPath, anchor } = resolveRelativePath(curSource.relPath, href);
+    if (!/^https?:\/\//i.test(href) && !/^mailto:/i.test(href) && /^(?:lean-toolchain|LICENSE|[A-Za-z0-9_.'/-]+\.(?:md|lean|v|sv|rs|py|toml|json|yaml|yml|bib|cff|txt|ts|mjs|js|css|wgsl))(?:$|[?#])/i.test(href) && curSource) {
+      const [rawHrefPath, rawHrefHash = ''] = String(href).split('#');
+      const cleanHref = rawHrefPath.split('?')[0];
+      const hrefHash = rawHrefHash ? decodeURIComponent(rawHrefHash) : '';
+      const hrefLineM = /^L(\d+)/i.exec(hrefHash);
+      const hrefLine = hrefLineM ? Number(hrefLineM[1]) : 0;
+      const hrefAnchor = hrefLineM ? '' : hrefHash;
+      // Repo-root prefixed paths (e.g. PhysProof/..., src/worker.ts, silicon/..., docs/..., lakefile.toml)
+      // must NOT be joined relative to docs/council/ or docs/research/.
+      if (!cleanHref.startsWith('./') && !cleanHref.startsWith('../')) {
+        let rootRepo = null;
+        if (/^(?:PhysProof|vendor|LICENSES)\//i.test(cleanHref) || /^(?:PhysProof\.lean|references\.bib|CITATION\.cff|formalization\.yaml)$/i.test(cleanHref)) {
+          rootRepo = 'physproof';
+        } else if (/^(?:isa|os|os-aeneas|silicon|integration|metal|rtl|firmware)\//i.test(cleanHref)) {
+          rootRepo = 'system';
+        } else if (/^(?:campaigns|guards|wave2|tools)\//i.test(cleanHref)) {
+          rootRepo = 'forge';
+        } else if (/^(?:src|public|dossiers|chronicle|tests)\//i.test(cleanHref)) {
+          rootRepo = 'live';
+        } else if (/^crates\//i.test(cleanHref)) {
+          rootRepo = curSource.repo === 'system' ? 'system' : 'live';
+        } else if (/^scripts\//i.test(cleanHref)) {
+          rootRepo = curSource.repo === 'physproof' ? 'live' : curSource.repo;
+        } else if (/^docs\//i.test(cleanHref) || /^(?:lakefile\.(?:toml|lean)|lean-toolchain|TRUST\.md|README\.md|CHANGELOG\.md|NOTICE\.md)$/i.test(cleanHref)) {
+          rootRepo = curSource.repo;
+        }
+        if (rootRepo) {
+          open(cleanHref, {
+            kind: /\.md$/i.test(cleanHref) ? 'md' : 'lean',
+            repo: rootRepo,
+            relPath: cleanHref,
+            sha: rootRepo === curSource.repo ? (curSource.ref || 'main') : 'main',
+            anchor: hrefAnchor,
+            line: hrefLine,
+            pushHistory: true,
+          });
+          return true;
+        }
+      }
+      const { relPath, anchor, line } = resolveRelativePath(curSource.relPath, href);
       if (relPath) {
         open(relPath, {
           kind: /\.md$/i.test(relPath) ? 'md' : 'lean',
@@ -1255,6 +1307,7 @@ export function createLeanViewer(ctx = {}) {
           relPath,
           sha: curSource.ref || 'main',
           anchor,
+          line,
           pushHistory: true,
         });
         return true;
@@ -1770,6 +1823,7 @@ export function createLeanViewer(ctx = {}) {
       // Fresh external click resets navigation history cleanly
       navHistory.length = 0;
     }
+    backBtn.hidden = navHistory.length === 0;
 
     // Dismiss top popovers (e.g., STACK or PROVENANCE) when opening a document from inside them
     for (const pid of ['stack-pop', 'prov-pop', 'agents-pop']) {

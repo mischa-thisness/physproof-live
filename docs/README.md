@@ -21,6 +21,7 @@ All documents in this archive have been scrubbed of local workstation paths, hos
 | Date | Scope | Document |
 | :--- | :--- | :--- |
 | `DR-20261215-8109` (2026-12-15) | Grade `A` · 96% · 5-Repo `TRUST.md`, Docs Catalog, `md_viewer.js` & `tips.wasm` Glossary | [PhysProof 5-Repo `TRUST.md`, Docs Ecosystem & Wasm SIMD128 Glossary Architecture Audit](research/DR-20261215-8109_physproof_trust_docs_glossary_audit.md) |
+| 2026-12-08 | Binary Wire Format & Hash-Chain Attestation | [Split `PPLE v1` Autonomous Engine Attestation & Ledger Specification](PPLE_V1_SPEC.md) |
 | 2026-12-04 | Rust Wasm SIMD128 · 240Hz GPU · Cloudflare Edge | [Bare-Metal Wasm, 240Hz Chrome GPU & Cloudflare Full-Stack Benchmark Dossier](research/2026-12-04_bare_metal_benchmark_dossier.md) |
 | 2026-12-04 | Product Scope & Telemetry Instrument Spec | [`physproof-live` Design Spec & Bare-Metal Research Plan](research/2026-12-04_physproof_live_spec.md) |
 

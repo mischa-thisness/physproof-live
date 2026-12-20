@@ -1751,8 +1751,8 @@
         {
           "kind": "article",
           "label": "Read Bare-Metal 3-ISA QEMU Flight & 5-Device QTest BBC Receipt",
-          "repo": "metal",
-          "target": "docs/BARE_METAL_FLIGHT_AND_QTEST_BBC_RECEIPT.md"
+          "repo": "system",
+          "target": "docs/metal/BARE_METAL_FLIGHT_AND_QTEST_BBC_RECEIPT.md"
         },
         {
           "kind": "article",
@@ -1901,8 +1901,8 @@
         {
           "kind": "article",
           "label": "Read Lane 3 Phase 2: x86_64 VMX, Interleaved BBC & 100k/1M Fuzz",
-          "repo": "metal",
-          "target": "docs/X86_64_BBC_AND_U3_SCALE_RECEIPT.md"
+          "repo": "system",
+          "target": "docs/metal/X86_64_BBC_AND_U3_SCALE_RECEIPT.md"
         }
       ],
       "adversarial_audit_catches": [

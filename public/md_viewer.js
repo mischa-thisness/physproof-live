@@ -41,6 +41,20 @@ const BACKTICK_DOC_ID_RE = /^(?:CNL|DR)-\d{8}-[A-Z0-9]+$/;
 const BACKTICK_LEAN_MOD_RE = /^(?:PhysProof|PhysProofISA|PhysProofOS|PhysProofSoC|PhysProofSystem|OAI|EllipticPdes|QuantumInfo|ClassicalInfo|Mathlib|Cache|Batteries|Aesop|Qq|ProofWidgets|ImportGraph|LeanSearchClient|Plausible|Cli|TauCeti|Init|Std|Lean|Lake)\.[A-Za-z0-9_'.]+$/;
 const BACKTICK_FILE_PATH_RE = /^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_.-]+\.(?:lean|md|py|rs|v|sv|ts|mjs|js|css|wgsl|json|toml|yaml|yml|bib|cff|txt)$/i;
 const SENSITIVE_BT_RE = /(?:^|\/)\.[^/]+|(?:^|\/)(?:wrangler\.(?:toml|json|jsonc)|worker-configuration\.d\.ts|package(?:-lock)?\.json|tsconfig(?:\.[A-Za-z0-9_-]+)?\.json|credits\.json)$|(?:secret|token|credential|private[_-]?key|id_rsa|id_ed25519)|\.(?:pem|key|p12|pfx)$/i;
+const KNOWN_ROOT_FILES = new Set([
+  'lakefile.toml',
+  'lakefile.lean',
+  'physproof.lean',
+  'references.bib',
+  'citation.cff',
+  'formalization.yaml',
+  'lean-toolchain',
+  'trust.md',
+  'readme.md',
+  'changelog.md',
+  'notice.md',
+]);
+const KNOWN_ROOT_PREFIX_RE = /^(?:PhysProof|physproof-system|physproof-live|physproof-forge|vendor|docs|isa|os|os-aeneas|silicon|integration|metal|rtl|firmware|crates|src|public|scripts|dossiers|chronicle|tests|campaigns|guards|wave2|tools|LICENSES)\//i;
 
 export function classifyBacktickIdentifier(rawInner, ctxRepo = 'physproof') {
   const inner = String(rawInner || '').trim();
@@ -57,12 +71,28 @@ export function classifyBacktickIdentifier(rawInner, ctxRepo = 'physproof') {
     return null;
   }
   if (BACKTICK_LEAN_MOD_RE.test(inner)) {
+    // If trailing dot-segment begins with lowercase/underscore (e.g. PhysProofISA.ItsCrypto.wcMac61),
+    // treat it as a declaration inside the parent module rather than a non-existent leaf .lean file.
+    const parts = inner.split('.');
+    const lastSeg = parts[parts.length - 1] || '';
+    if (parts.length >= 3 && /^[a-z_]/.test(lastSeg)) {
+      const parentMod = parts.slice(0, -1).join('.');
+      return { href: `ppl-src::${parentMod}#decl=${encodeURIComponent(lastSeg)}`, title: `Open ${lastSeg} in Lean module ${parentMod}` };
+    }
     return { href: `ppl-src::${inner}`, title: `Open Lean module ${inner} in Source Viewer` };
   }
   if (BACKTICK_FILE_PATH_RE.test(inner) && !SENSITIVE_BT_RE.test(inner) && !inner.includes('..')) {
     const doc = inner.toLowerCase().endsWith('.md') ? lookupDocByToken(inner, ctxRepo) : null;
     if (doc) return { href: `ppl-doc:${doc.repo}:${doc.path}`, title: `Open ${doc.repo}/${doc.path} in Markdown Viewer` };
-    return { href: inner, title: `Open ${inner} in Viewer` };
+    if (!inner.includes('/')) {
+      if (KNOWN_ROOT_FILES.has(inner.toLowerCase())) {
+        return { href: inner, title: `Open ${inner} in Viewer` };
+      }
+      return null;
+    }
+    if (KNOWN_ROOT_PREFIX_RE.test(inner)) {
+      return { href: inner, title: `Open ${inner} in Viewer` };
+    }
   }
   return null;
 }
