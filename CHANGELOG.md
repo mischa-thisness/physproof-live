@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- **v0.18.89 Live Feed Inline Line-3 Overflow Toggle (`public/{app.css,live_ui.js}`, `src/{worker,agent_interop}.ts`, `package.json`, `server.json`, `tests/wasm_and_worker.test.mjs`):**
+  - Moved the collapsed trace expand control (`··· ▾`) onto the right end of line 3 (replacing the duplicate native `-webkit-line-clamp` ellipsis and eliminating the extra 4th row) via a `3lh` height clamp + `2lh` float-right spacer (`::before`) with zero DOM/text truncation; expanded cards place `··· ▴` inline at the end of the final line.
+  - Added single-pass batched overflow detection (`scrollHeight > clientHeight + 2`) plus column-width resize invalidation so the overflow toggle renders only when a card genuinely overflows 3 lines at the active column width, and tightened the virtual scroller clamped row estimate (`92px -> 81px`). Bumped `ASSET_REV` to `0.18.89` (`/__edge_root_v123`).
+
 ### Archival `lean-quantum-info` Decoupling (`v0.18.88`)
 - **4-Repo Trust Stack & `16`-Repo Source Proxy Allowlist (`src/{source_registry,agent_interop,worker}.ts`, `public/{lean_viewer,docs_data,docs_catalog,webmcp,app,dossier_ui,live_ui,trust_explainers}.js`, `public/{index.html,agent-prompt.txt,llms.txt,data/meta.json}`, `crates/physproof-tips/src/catalog.rs`, `scripts/{extract_physproof,gate15_trust_parity,chronicle_build}.py`, `chronicle/schema.v1.json`, `TRUST.md`, `tests/*.test.mjs`):**
   - Completely decoupled the retired `mischa-thisness/lean-quantum-info` archival repository from `physproof-live` so deleting it leaves zero broken links, zero failing Gate 15 checks, and zero dead proxy targets (while preserving all clean-room `CC0-1.0` `PhysProof/QuantumInfo/` modules inside `PhysProof`).

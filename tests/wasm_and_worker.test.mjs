@@ -3311,7 +3311,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.18.88');
+  assert.equal(initJson.result.serverInfo.version, '0.18.89');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3344,7 +3344,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.18.88');
+    assert.equal(doc.version, '0.18.89');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -6064,9 +6064,9 @@ test('v0.18.62 clamped 3-line error cards, rollover date+time pills, multi-day d
   const telIconsSrc = fs.readFileSync(path.join(ROOT, 'public', 'tel_icons.js'), 'utf8');
   const workerSrc = fs.readFileSync(path.join(ROOT, 'src', 'worker.ts'), 'utf8');
 
-  // 1. Clamped 3-line fault cards with zero destructive truncation
+  // 1. Clamped 3-line fault cards with zero destructive truncation & inline Line-3 overflow toggle
   assert.ok(liveSrc.includes('const isLongFaultCard = Boolean(') && liveSrc.includes('ev-body ev-body-fault-card'));
-  assert.ok(liveCss.includes('.ev-body-fault-card{') && appCss.includes('.ev-body.is-clamped{display:-webkit-box;-webkit-line-clamp:3;'));
+  assert.ok(liveCss.includes('.ev-body-fault-card{') && appCss.includes('.ev-body.is-clamped{display:block;position:relative;max-height:calc(3 * 1.48em);max-height:3lh;overflow:hidden}'));
 
   // 2. Multi-date demarcations + rollover date+time pill hydration
   const tDay1 = new Date(2026, 11, 16, 12, 5, 34).getTime();
@@ -6617,4 +6617,23 @@ test('v0.18.84 #live compute strip idle auto-timeout (15m cooldown -> hides back
   assert.ok(rigJs.includes('hideCompactRigStrip(els)') && rigJs.includes('els._idleHideTimer = setTimeout('));
   assert.ok(rigJs.includes('if (runLastActivityTs(r) < recentCutoff) continue;'));
   assert.ok(!/\.style\.|innerHTML\s*=/.test(rigJs));
+});
+
+test('Live feed inline Line-3 overflow toggle replaces redundant ellipsis & 4th row', () => {
+  const appCss = fs.readFileSync(path.join(ROOT, 'public', 'app.css'), 'utf8');
+  const liveJs = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
+
+  // 1. No -webkit-line-clamp on .ev-body.is-clamped (prevents duplicate native ellipsis alongside ... ▾)
+  assert.ok(appCss.includes('.ev-body.is-clamped{display:block;position:relative;max-height:calc(3 * 1.48em);max-height:3lh;overflow:hidden}'));
+  assert.ok(appCss.includes('.ev-body.is-clamped::before{content:"";display:none;float:right;width:0;height:calc(2 * 1.48em);height:2lh}'));
+  assert.ok(appCss.includes('.ev-body.is-clamped.has-overflow::before{display:block}'));
+  assert.ok(appCss.includes('.ev-body.is-clamped > .ev-expand-btn{display:none}'));
+  assert.ok(appCss.includes('.ev-body.is-clamped.has-overflow > .ev-expand-btn{display:inline-flex;float:right;clear:right;height:1.48em;height:1lh;'));
+  assert.ok(!appCss.includes('.ev-body.is-clamped{display:-webkit-box'));
+
+  // 2. Toggle lives inside body (floated on Line 3 when clamped, inline at end when expanded) + batched true overflow detection & resize invalidation
+  assert.ok(liveJs.includes('body.insertBefore(toggleBtn, body.firstChild)') && liveJs.includes('wrap._clampBody = body;'));
+  assert.ok(liveJs.includes('body.appendChild(toggleBtn)'));
+  assert.ok(liveJs.includes('cb.scrollHeight > cb.clientHeight + 2') && liveJs.includes("cb.classList.add('has-overflow')"));
+  assert.ok(liveJs.includes('Math.abs(curFeedW - lastFeedW) >= 4'));
 });

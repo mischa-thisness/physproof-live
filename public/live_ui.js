@@ -5204,8 +5204,10 @@ export function createLiveUi(ctx) {
     const bodyKey = `${room}:${ev.seq || 0}:${ev.ts || 0}`;
     const shownBodyTxt = isLongFaultCard ? faultSpec.msg : isLongStatusCard ? statusStrip.detail : bodyTxt;
     const isLong = !rawMode && !isInline && (isLongFaultCard || shownBodyTxt.length > 180 || (shownBodyTxt.match(/\n/g) || []).length >= 3);
+    const canClamp = !rawMode && !isInline && (isLong || shownBodyTxt.length > 90 || shownBodyTxt.includes('\n'));
     const isExpanded = expandedBodyKeys.has(bodyKey);
 
+    let clampableBody = false;
     const body = document.createElement('div');
     if (toolChips) {
       body.className = 'ev-body ev-body-tools';
@@ -5219,7 +5221,8 @@ export function createLiveUi(ctx) {
         richOpts,
       }));
     } else if (isLongFaultCard) {
-      body.className = `ev-body ev-body-fault-card${isLong && !isExpanded ? ' is-clamped' : ''}`;
+      clampableBody = canClamp;
+      body.className = `ev-body ev-body-fault-card${clampableBody && !isExpanded ? ' is-clamped' : ''}`;
       appendRichLiveText(body, faultSpec.msg, { ...richOpts, maxGlossary: 3 });
     } else if (faultSpec) {
       body.className = 'ev-body ev-body-fault';
@@ -5238,13 +5241,16 @@ export function createLiveUi(ctx) {
       body.className = 'ev-body ev-body-status';
       body.appendChild(buildSubtypeInlineFragment(sm, bodyTxt, richOpts));
     } else if (!rawMode && effSub === SUB_THINK) {
-      body.className = `ev-body ev-body-think${isLong && !isExpanded ? ' is-clamped' : ''}`;
+      clampableBody = canClamp;
+      body.className = `ev-body ev-body-think${clampableBody && !isExpanded ? ' is-clamped' : ''}`;
       body.appendChild(buildThinkFragment(bodyTxt, richOpts));
     } else if (isLongStatusCard) {
-      body.className = `ev-body ev-body-st-card${isLong && !isExpanded ? ' is-clamped' : ''}`;
+      clampableBody = canClamp;
+      body.className = `ev-body ev-body-st-card${clampableBody && !isExpanded ? ' is-clamped' : ''}`;
       appendRichLiveText(body, statusStrip.detail, { ...richOpts, maxGlossary: 4 });
     } else {
-      body.className = `ev-body${isLong && !isExpanded ? ' is-clamped' : ''}`;
+      clampableBody = canClamp;
+      body.className = `ev-body${clampableBody && !isExpanded ? ' is-clamped' : ''}`;
       appendRichLiveText(body, bodyTxt, { ...richOpts, maxGlossary: rawMode ? 2 : 4 });
     }
 
@@ -5300,12 +5306,12 @@ export function createLiveUi(ctx) {
       hdr.appendChild(tail);
       wrap.append(hdr, body);
     }
-    if (isLong) {
+    if (clampableBody) {
       const toggleBtn = document.createElement('button');
       toggleBtn.type = 'button';
       toggleBtn.className = `ev-expand-btn${isExpanded ? ' is-open' : ''}`;
       toggleBtn.setAttribute('aria-expanded', isExpanded ? 'true' : 'false');
-      const lenLabel = fmtNum(bodyTxt.length);
+      const lenLabel = fmtNum(shownBodyTxt.length);
       const tipLabel = isExpanded
         ? `Collapse trace (${lenLabel} chars)`
         : `Expand full trace (${lenLabel} chars)`;
@@ -5322,7 +5328,12 @@ export function createLiveUi(ctx) {
         else expandedBodyKeys.add(bodyKey);
         onBodyToggle?.(ev.seq || 0);
       });
-      wrap.appendChild(toggleBtn);
+      if (isExpanded) {
+        body.appendChild(toggleBtn);
+      } else {
+        body.insertBefore(toggleBtn, body.firstChild);
+        wrap._clampBody = body;
+      }
     }
     return wrap;
   }
@@ -6131,6 +6142,7 @@ export function createLiveUi(ctx) {
     }
 
     const heightBySeq = new Map();
+    let lastFeedW = 0;
     const FOLD_ROW_H = 24;
     const BURST_ROW_H = 28;
     const DAY_SEP_H = 22;
@@ -6155,7 +6167,7 @@ export function createLiveUi(ctx) {
       }
       const bodyKey = `${room}:${ev?.seq || 0}:${ev?.ts || 0}`;
       const isLong = liveViewMode !== 'raw' && (isLongErr || text.length > 180 || (text.match(/\n/g) || []).length >= 3);
-      if (isLong && !expandedBodyKeys.has(bodyKey)) return 92;
+      if (isLong && !expandedBodyKeys.has(bodyKey)) return 81;
       const w = Math.max(240, (opts.feedEl.clientWidth || 380) - 34);
       const cpl = Math.max(28, Math.floor(w / 7.2));
       let lines = 0;
@@ -6169,6 +6181,7 @@ export function createLiveUi(ctx) {
         }
       }
       lines += Math.max(1, Math.ceil(lineLen / cpl));
+      if (liveViewMode !== 'raw' && !expandedBodyKeys.has(bodyKey) && lines > 3) return 81;
       return Math.min(2400, 34 + lines * 18);
     }
 
@@ -6424,6 +6437,12 @@ export function createLiveUi(ctx) {
     function renderVisibleWindow(force = false) {
       ch.renderScheduled = false;
       if (livePaneEl.hidden) return;
+      const curFeedW = Math.round(opts.feedEl.clientWidth || 0);
+      if (curFeedW > 0 && lastFeedW > 0 && Math.abs(curFeedW - lastFeedW) >= 4) {
+        heightBySeq.clear();
+        ch.renderVer++;
+      }
+      if (curFeedW > 0) lastFeedW = curFeedW;
       if (force || ch.lastWinVer !== ch.renderVer) renderEkgTape();
       const n = ch.displayItems.length;
       if (n === 0) {
@@ -6507,6 +6526,14 @@ export function createLiveUi(ctx) {
       }
       vWin.style.transform = `translate3d(0,${ch.offsets[first]}px,0)`;
       vWin.replaceChildren(frag);
+
+      // Batched read -> write: reveal inline Line-3 overflow button only when body genuinely overflows 3 lines
+      const overflowBodies = [];
+      for (const [, , node] of renderedPairs) {
+        const cb = node._clampBody;
+        if (cb && cb.scrollHeight > cb.clientHeight + 2) overflowBodies.push(cb);
+      }
+      for (const cb of overflowBodies) cb.classList.add('has-overflow');
 
       let deltaTotal = 0;
       let deltaAbove = 0;
