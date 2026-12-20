@@ -1438,7 +1438,7 @@ def compute_trust_contracts(
                 [
                     ("pinned_sha", _git_head_sha(live_dir), "`physproof-live` `HEAD`"),
                     ("nanoda_lib_version", "0.4.33", "`public/kernel.wasm` (`ammkrn/nanoda_lib`)"),
-                    ("wasm_cores", str(live_wasm_cores), "`physproof`, `edge`, `ui`, `log`, `graph`, `riscv`, `soc`, `control`, `tips`, `kernel`, `stage0_lrat`, `metal-smt`, `metal-trace`"),
+                    ("wasm_cores", str(live_wasm_cores), "`physproof`, `edge`, `ui`, `log`, `graph`, `riscv`, `soc`, `control`, `tips`, `kernel`, `stage0_lrat`, `metal-smt`, `metal-trace`, `noetheron`"),
                     ("allowlisted_source_repos", str(live_source_repos), "`src/source_registry.ts` (`SOURCE_REPO_SPECS`)"),
                     ("verified_closures", str(verified_closures), f"`public/data/proofs.json` (`{pp_closures}` `PhysProof` + `{sys_closures}` `system`)"),
                     ("mcp_tools", "16", "`src/agent_interop.ts` & `public/webmcp.js`"),
@@ -2600,6 +2600,7 @@ def main() -> None:
         ("physproof-live:TRUST.md", repo_root_live / "TRUST.md"),
         ("physproof-live:public/data/proofs.json", proofs_json_p),
         ("physproof-live:public/kernel.wasm", repo_root_live / "public" / "kernel.wasm"),
+        ("physproof-live:public/noetheron.wasm", repo_root_live / "public" / "noetheron.wasm"),
         ("physproof-live:public/data/meta.json", out_dir / "meta.json"),
     ):
         digest = _file_sha256(spath)
@@ -2612,10 +2613,37 @@ def main() -> None:
     pp_cnt_m = len(proofs_list) - sys_cnt_m
     zero_ax_cnt_m = sum(1 for p in proofs_list if p.get("zero_axioms") is True)
 
+    existing_manifest_p = out_dir / "epistemic_manifest.json"
+    baseline_manifest_p = existing_manifest_p if existing_manifest_p.is_file() else (repo_root_live / "public" / "data" / "epistemic_manifest.json")
+    existing_co_anchors: dict[str, Any] = {"mm0_c": [], "cakeml": [], "carcara": [], "ethos": []}
+    existing_jl: dict[str, Any] = {"claims": [], "defeaters": []}
+    prev_arena: dict[str, Any] = {}
+    prev_extra_ep: dict[str, Any] = {}
+    prev_extra_pred: dict[str, Any] = {}
+    if baseline_manifest_p.is_file():
+        try:
+            prev_m = json.loads(baseline_manifest_p.read_text(encoding="utf-8"))
+            prev_pred = prev_m.get("predicate") or {}
+            prev_ep = prev_pred.get("epistemic") or {}
+            if isinstance(prev_ep.get("co_anchors"), dict):
+                existing_co_anchors = prev_ep["co_anchors"]
+            if isinstance(prev_ep.get("justification_logic"), dict):
+                existing_jl = prev_ep["justification_logic"]
+            if isinstance(prev_ep.get("arena_quorum"), dict):
+                prev_arena = prev_ep["arena_quorum"]
+            for ek, ev in prev_ep.items():
+                if ek not in ("schema", "closures", "security_advisories", "arena_quorum", "co_anchors", "justification_logic", "trust_contracts_summary"):
+                    prev_extra_ep[ek] = ev
+            for pk, pv in prev_pred.items():
+                if pk not in ("buildDefinition", "runDetails", "epistemic"):
+                    prev_extra_pred[pk] = pv
+        except Exception:
+            pass
+
     arena_data: dict[str, Any] = {
-        "nanoda_lib_hardened": {"version": "0.4.33", "preflight_guards": ["#17202", "#94", "#95", "#96", "#100", "#101", "#102"], "pass": len(proofs_list), "total": len(proofs_list)},
-        "con_ron_verified": {"pass": len(proofs_list), "total": len(proofs_list)},
-        "con_leche_verified": {"status": "configured"},
+        "nanoda_lib_hardened": prev_arena.get("nanoda_lib_hardened") if isinstance(prev_arena.get("nanoda_lib_hardened"), dict) else {"version": "0.4.33", "preflight_guards": ["#17202", "#94", "#95", "#96", "#100", "#101", "#102"], "pass": len(proofs_list), "total": len(proofs_list)},
+        "con_ron_verified": prev_arena.get("con_ron_verified") if isinstance(prev_arena.get("con_ron_verified"), dict) else {"pass": len(proofs_list), "total": len(proofs_list)},
+        "con_leche_verified": prev_arena.get("con_leche_verified") if isinstance(prev_arena.get("con_leche_verified"), dict) else {"status": "configured"},
     }
     if args.arena_report and Path(args.arena_report).is_file():
         try:
@@ -2639,20 +2667,6 @@ def main() -> None:
                         "elapsed_s": arena_override.get("elapsed_s"),
                         "report_sha256": ar_sha,
                     }
-        except Exception:
-            pass
-
-    existing_manifest_p = out_dir / "epistemic_manifest.json"
-    existing_co_anchors: dict[str, list[Any]] = {"mm0_c": [], "cakeml": [], "carcara": [], "ethos": []}
-    existing_jl: dict[str, list[Any]] = {"claims": [], "defeaters": []}
-    if existing_manifest_p.is_file():
-        try:
-            prev_m = json.loads(existing_manifest_p.read_text(encoding="utf-8"))
-            prev_ep = ((prev_m.get("predicate") or {}).get("epistemic")) or {}
-            if isinstance(prev_ep.get("co_anchors"), dict):
-                existing_co_anchors = prev_ep["co_anchors"]
-            if isinstance(prev_ep.get("justification_logic"), dict):
-                existing_jl = prev_ep["justification_logic"]
         except Exception:
             pass
 
@@ -2704,6 +2718,7 @@ def main() -> None:
                 "arena_quorum": arena_data,
                 "co_anchors": existing_co_anchors,
                 "justification_logic": existing_jl,
+                **prev_extra_ep,
                 "trust_contracts_summary": {
                     rk: {
                         "schema": rv.get("schema", ""),
@@ -2714,6 +2729,7 @@ def main() -> None:
                     for rk, rv in (trust_contracts.get("repos") or {}).items()
                 },
             },
+            **prev_extra_pred,
         },
     }
     manifest_json = json.dumps(epistemic_manifest, indent=2, ensure_ascii=False) + "\n"

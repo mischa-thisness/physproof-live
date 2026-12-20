@@ -46,7 +46,7 @@ CONSTITUTIONAL_FLOORS: dict[str, dict[str, tuple[str, Any]]] = {
     "live": {
         "forbidden_escape_hatches": ("==", 0),
         "verified_closures": (">=", 85),
-        "wasm_cores": ("==", 13),
+        "wasm_cores": ("==", 14),
         "allowlisted_source_repos": ("==", 17),
         "mcp_tools": ("==", 16),
         "mcp_resources": ("==", 11),
