@@ -75,6 +75,15 @@ const METAL_CRATE_ROWS = [
   },
 ];
 
+const ASSET_V = (() => {
+  try {
+    return new URL(import.meta.url).searchParams.get('v') || '';
+  } catch (_) {
+    return '';
+  }
+})();
+const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
+
 let cssLoaded = false;
 function ensureCssLoaded() {
   if (cssLoaded || typeof document === 'undefined') return;
@@ -82,7 +91,7 @@ function ensureCssLoaded() {
   if (document.querySelector('link[data-metal-soc-css="1"]')) return;
   const link = document.createElement('link');
   link.rel = 'stylesheet';
-  link.href = '/metal_soc.css';
+  link.href = assetUrl('/metal_soc.css');
   link.dataset.metalSocCss = '1';
   document.head.appendChild(link);
 }
@@ -342,7 +351,7 @@ export async function mountSocMetalPanel(hostEl, { onOpenSource, onVerifyProof }
   // 2b. Noetheron Wasm32 (8.19 KiB gz) Plane-1 Self-Check + 4 Non-Lean Co-Anchors Strip (lazy)
   const noethHost = el('div', 'soc-noeth-host');
   frag.append(noethHost);
-  import('./noetheron_ui.js')
+  import(assetUrl('./noetheron_ui.js'))
     .then(async (mod) => {
       const mDoc = await mod.fetchEpistemicManifest();
       noethHost.replaceChildren(

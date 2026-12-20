@@ -7,6 +7,9 @@
 //   - Live Loop Conveyor, 6/6 HW Mutant Kill-Feed, Real Yosys ECP5 Pareto Frontier, nanoda_lib RTL Kernel Verification & SiliconScopeLedger
 
 const KB_T_LN2_ZJ_300K = 2.87108; // k_B * 300 K * ln(2) in zeptojoules (10^-21 J) per erased bit
+const SOC_ASSET_SEARCH = (() => {
+  try { return new URL(import.meta.url).search || ''; } catch { return ''; }
+})();
 
 const PHASE_NAMES = ['FETCH', 'DECODE', 'EXEC', 'WB'];
 const PRIV_NAMES = { 0: 'U-MODE', 1: 'S-MODE', 3: 'M-MODE' };
@@ -3216,7 +3219,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
   // Lazy-mount consolidated Bare-Metal Commercial Silicon Workbench (physproof-system/metal) directly inside #soc
   const metalWorkbenchEl = rootEl.querySelector('#soc-metal-workbench');
   if (metalWorkbenchEl) {
-    import('./soc_metal_panel.js')
+    import(`./soc_metal_panel.js${SOC_ASSET_SEARCH}`)
       .then((m) => m?.mountSocMetalPanel?.(metalWorkbenchEl, { onOpenSource, onVerifyProof }))
       .catch(() => {});
   }

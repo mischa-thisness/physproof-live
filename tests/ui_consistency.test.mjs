@@ -169,3 +169,20 @@ test('UI Consistency Gate 3: zero legacy #05f5ff cyan drift, strict border-radiu
   assert.deepEqual(radiusIssues, [], `Non-canonical border-radius values:\n${radiusIssues.join('\n')}`);
   assert.deepEqual(sizeIssues, [], `Splintered font-size values (use canonical scale tokens):\n${sizeIssues.join('\n')}`);
 });
+
+test('UI Consistency Gate 4: all lazy CSS links & relative JS dynamic imports propagate ?v= cache-busting', () => {
+  const unversionedCss = [];
+  const unversionedImports = [];
+
+  for (const f of listFiles('.js')) {
+    for (const m of f.text.matchAll(/\.href\s*=\s*['"]([^'"]+\.css)['"]/g)) {
+      unversionedCss.push(`${f.name}: .href = '${m[1]}'`);
+    }
+    for (const m of f.text.matchAll(/\bimport\(\s*['"](\.?\/[^'"]+\.js)['"]\s*\)/g)) {
+      unversionedImports.push(`${f.name}: import('${m[1]}')`);
+    }
+  }
+
+  assert.deepEqual(unversionedCss, [], `Unversioned lazy CSS links (must use assetUrl/search):\n${unversionedCss.join('\n')}`);
+  assert.deepEqual(unversionedImports, [], `Unversioned lazy JS dynamic imports (must propagate ?v=):\n${unversionedImports.join('\n')}`);
+});
