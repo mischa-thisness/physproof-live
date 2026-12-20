@@ -9,8 +9,111 @@ export const REPO_SLUG = {
   forge: 'physproof-forge',
 };
 
+export const REPO_INFO = Object.freeze({
+  physproof: { id: 'physproof', slug: 'PhysProof', layer: 'L6', label: 'PhysProof (L6 Physics)', short: 'PhysProof' },
+  system: { id: 'system', slug: 'physproof-system', layer: 'L1–L4', label: 'physproof-system (L1–L4 OS/SoC)', short: 'system' },
+  forge: { id: 'forge', slug: 'physproof-forge', layer: 'L6.5', label: 'physproof-forge (L6.5 Discovery)', short: 'forge' },
+  live: { id: 'live', slug: 'physproof-live', layer: 'L5/L7', label: 'physproof-live (L5/L7 Observatory)', short: 'live' },
+  metal: { id: 'metal', slug: 'physproof-system', layer: 'L1–L4', label: 'physproof-system / metal (Bare-Metal)', short: 'system/metal' },
+});
+
+export const DOC_TYPES = Object.freeze({
+  council: {
+    id: 'council',
+    label: 'Council',
+    fullLabel: 'Executive Council',
+    plural: 'Council Decisions',
+    badgeClass: 'is-council',
+    descriptor: 'Adversarial multi-seat rulings, empirical tie-breakers & binding architectural charters.',
+    order: 0,
+  },
+  research: {
+    id: 'research',
+    label: 'Research',
+    fullLabel: 'Deep Research',
+    plural: 'Deep Research',
+    badgeClass: 'is-research',
+    descriptor: 'Primary-source technical dossiers, forensic repo audits & synthesis monographs.',
+    order: 1,
+  },
+  blueprint: {
+    id: 'blueprint',
+    label: 'Blueprint',
+    fullLabel: 'Blueprint & Spec',
+    plural: 'Blueprints & Specs',
+    badgeClass: 'is-blueprint',
+    descriptor: 'System architecture blueprints, locked wire/UI specifications & multi-wave master plans.',
+    order: 2,
+  },
+  receipt: {
+    id: 'receipt',
+    label: 'Receipt',
+    fullLabel: 'Campaign Receipt',
+    plural: 'Campaign Receipts',
+    badgeClass: 'is-receipt',
+    descriptor: 'Reproducible Colab GPU, QEMU flight, CEGIS synthesis & empirical verification receipts.',
+    order: 3,
+  },
+  launch: {
+    id: 'launch',
+    label: 'Launch',
+    fullLabel: 'Launch Playbook',
+    plural: 'Launch Playbooks',
+    badgeClass: 'is-launch',
+    descriptor: 'Executable /goal & /swarm session launch prompts for autonomous campaign runs.',
+    order: 4,
+  },
+  audit: {
+    id: 'audit',
+    label: 'Audit',
+    fullLabel: 'Site Audit',
+    plural: 'Production Audits',
+    badgeClass: 'is-audit',
+    descriptor: 'Live production performance, Chrome V8/DOM, telemetry & usability audits.',
+    order: 5,
+  },
+  trust: {
+    id: 'trust',
+    label: 'Trust',
+    fullLabel: 'Trust Contract',
+    plural: 'Trust Contracts',
+    badgeClass: 'is-trust',
+    descriptor: 'Binding TRUST-SCHEMA-v1 kernel boundaries, escape-hatch ratchets & legal notices.',
+    order: 6,
+  },
+  archive: {
+    id: 'archive',
+    label: 'Archive',
+    fullLabel: 'Archive & Index',
+    plural: 'Archive & Indexes',
+    badgeClass: 'is-archive',
+    descriptor: 'Superseded historical plans preserved for provenance & per-repo docs directory indexes.',
+    order: 7,
+  },
+});
+
+export const DOC_TYPE_ORDER = Object.freeze([
+  'council',
+  'research',
+  'blueprint',
+  'receipt',
+  'launch',
+  'audit',
+  'trust',
+  'archive',
+]);
+
+export const DOC_SORT_MODES = Object.freeze([
+  { id: 'newest', label: 'Newest First', desc: 'Chronological timeline grouped by recency (latest publications first).' },
+  { id: 'oldest', label: 'Oldest First', desc: 'Chronological history from the earliest blueprints to today.' },
+  { id: 'type', label: 'By Document Type', desc: 'Grouped into the 8 document archetypes with full descriptors.' },
+  { id: 'curated', label: 'Curated for View', desc: 'Editorial groupings tailored to the selected observatory view.' },
+  { id: 'repo', label: 'By Repository', desc: 'Grouped across the 4 active repositories by stack layer.' },
+  { id: 'depth', label: 'Deepest Monographs', desc: 'Sorted by reading depth and word count (major treatises first).' },
+]);
+
 export const ghDocUrl = (repo, relPath) =>
-  `https://github.com/mischa-thisness/${REPO_SLUG[repo] || 'PhysProof'}/blob/main/${relPath}`;
+  `https://github.com/mischa-thisness/${REPO_SLUG[repo] || (repo === 'metal' ? 'physproof-system' : 'PhysProof')}/blob/main/${relPath}`;
 
 export const TRUST_CONTRACTS = [
   { kind: 'TRUST', tag: 'L6 TRUST', title: 'PhysProof Layer 6 Trust Surface & 9-Linter Contract (TRUST-SCHEMA-v1)', repo: 'physproof', path: 'TRUST.md' },
@@ -18,6 +121,441 @@ export const TRUST_CONTRACTS = [
   { kind: 'TRUST', tag: 'L5/L7 TRUST', title: 'physproof-live Observatory, nanoda_lib Wasm & ?src= Proxy Contract (TRUST-SCHEMA-v1)', repo: 'live', path: 'TRUST.md' },
   { kind: 'TRUST', tag: 'L6.5 TRUST', title: 'physproof-forge Off-Kernel Synthesis & Gate-0 Anti-Goodhart Contract (TRUST-SCHEMA-v1)', repo: 'forge', path: 'TRUST.md' },
 ];
+
+// Canonical per-document metadata (single source of truth across all 11 views, MCP & WebMCP):
+// date (YYYY-MM-DD), docType (8 archetypes), signal (concise status/grade), words, living?, summary (plain-English abstract).
+export const DOC_META = Object.freeze({
+  'physproof:TRUST.md': {
+    date: '2026-12-19', living: true, docType: 'trust', signal: 'TRUST-SCHEMA-v1', words: 1489,
+    summary: 'Defines the Layer 6 Lean 4 trust boundary, 9-linter escape-hatch ratchet, and constructive vs. classical axiom ledger.',
+  },
+  'system:TRUST.md': {
+    date: '2026-12-19', living: true, docType: 'trust', signal: 'TRUST-SCHEMA-v1', words: 1385,
+    summary: 'Locks the zero-Mathlib boundary across RV64IMW ISA, Stage-3 Sv39 microkernel, pure-CIC0 CMOS0 spine, and SKY130A RTL.',
+  },
+  'live:TRUST.md': {
+    date: '2026-12-19', living: true, docType: 'trust', signal: 'TRUST-SCHEMA-v1', words: 922,
+    summary: 'Governs the in-browser nanoda_lib Wasm kernel verifier, allowlisted ?src= source proxy, and read-only MCP/WebMCP surface.',
+  },
+  'forge:TRUST.md': {
+    date: '2026-12-19', living: true, docType: 'trust', signal: 'TRUST-SCHEMA-v1', words: 747,
+    summary: 'Enforces strictly zero proof-kernel authority for off-kernel synthesis, Q4.11 CROWN replay, and Gate-0 anti-Goodhart quarantine.',
+  },
+  'physproof:NOTICE.md': {
+    date: '2026-12-18', living: true, docType: 'trust', signal: 'CC0 / Apache-2.0', words: 1409,
+    summary: 'Documents CC0-1.0 public-domain scope and separates third-party Apache-2.0 attribution boundaries across vendored libraries.',
+  },
+
+  // --- Executive Council Decisions (21) ---
+  'physproof:docs/council/CNL-20261220-BEA0_bsd_family386_synthesis.md': {
+    date: '2026-12-20', docType: 'council', signal: 'Approved · 5/6', words: 4020,
+    summary: 'Ratifies the 4-repo OpenAI WeakBSD / Family 386 clean-room synthesis wave behind Gate-0 soundness, VMA sharding, and detached replay.',
+  },
+  'physproof:docs/council/CNL-20261220-3702_noetheron_autophysis_execution_strategy.md': {
+    date: '2026-12-20', docType: 'council', signal: 'Approved · 6/7', words: 4027,
+    summary: 'Approves two-step Path C narrow-waist .bdag/.edag strangler-fig IR while keeping Lean 4 + physproof-forge as the authoring surface.',
+  },
+  'system:docs/council/CNL-20261220-BC75_verified_metal_consolidation.md': {
+    date: '2026-12-20', docType: 'council', signal: 'Approved · 7/7', words: 4652,
+    summary: 'Unanimously consolidates Verified Metal into physproof-system/metal via Modified Option A+ behind a hard PR-0 security and claim gate.',
+  },
+  'live:docs/council/CNL-20261215-64E6_physproof_trust_docs_glossary_charter.md': {
+    date: '2026-12-15', docType: 'council', signal: 'Approved · 7/7', words: 3990,
+    summary: 'Establishes unified TRUST-SCHEMA-v1 contracts, Sanctuary Markdown docs, single-source Glossary, and 16-tool MCP/WebMCP parity.',
+  },
+  'physproof:docs/council/CNL-20261214-1A9F_rh_quantum_chaos_pivot.md': {
+    date: '2026-12-14', docType: 'council', signal: 'Pivot · 7/7', words: 4614,
+    summary: 'Pivots Strogatz Riemann Hypothesis synthesis to clean-room quantum chaos leaves, DPP/SLOCC verification, and A-0 confinement.',
+  },
+  'physproof:docs/council/CNL-20261214-15F6_empirical_grounding_colab_gpu_and_lab_v2.md': {
+    date: '2026-12-14', docType: 'council', signal: 'Approved · 7/7', words: 5096,
+    summary: 'Charters 4-wave Colab-GPU empirical campaigns, 4 Cross-Domain Measure Bridges, and the sharded #lab v2 observatory.',
+  },
+  'physproof:docs/council/CNL-20261214-7FEF_tier0_zero_axiom_stack.md': {
+    date: '2026-12-14', docType: 'council', signal: 'Approved · 7/7', words: 4062,
+    summary: 'Approves a stratified pure-CIC0 zero-axiom micro-kernel spine spanning CMOS0 static discipline, RV64 OS, and E4 lab proofs.',
+  },
+  'system:docs/council/CNL-20261212-8DD8_verified_kernel_rsi_charter.md': {
+    date: '2026-12-12', docType: 'council', signal: 'Deferred · 5/7', words: 4698,
+    summary: 'Defers full four-plane kernel RSI in favor of a bounded 3-card RV64 superopt and verification spike with hard exit gates.',
+  },
+  'system:docs/council/CNL-20261209-2612_alphaproof_code_charter.md': {
+    date: '2026-12-09', docType: 'council', signal: 'Approved · 7/7', words: 4782,
+    summary: 'Governs clean-room adoption of challenge-first bwrap verification patterns from AlphaProof Code without polluting TCB boundaries.',
+  },
+  'system:docs/council/CNL-20261209-F1FD_nocompiler_rejection_epistemic_gates.md': {
+    date: '2026-12-09', docType: 'council', signal: 'Rejected · 7/7', words: 3763,
+    summary: 'Hard-rejects NoCompiler integration and mandates three indigenous CI epistemic gates protecting SPDX, TCB, and axiom hygiene.',
+  },
+  'forge:docs/council/CNL-20261208-2E61_wave2_physproof_forge_charter.md': {
+    date: '2026-12-08', docType: 'council', signal: 'Approved · 6/7', words: 4273,
+    summary: 'Ratifies Wave 2 physproof-forge falsification engine with strict green Class-A vs. amber Class-C epistemic UI separation.',
+  },
+  'physproof:docs/council/CNL-20261208-15A8_physproof_rsi_charter.md': {
+    date: '2026-12-08', docType: 'council', signal: 'Approved · 7/7', words: 4690,
+    summary: 'Locks Gate-0 hardening, split PPLE v1 engine attestation, and air-gapped Ed25519 ledger signing for verifier-gated RSI.',
+  },
+  'physproof:docs/council/CNL-20261208-CE02_physproof_six_upgrades_blueprint.md': {
+    date: '2026-12-08', docType: 'council', signal: 'Approved · 7/7', words: 3042,
+    summary: 'Approves six 2026 stack upgrades wrapped around four irreversible trust-surface firewalls and formal TRUST.md hygiene.',
+  },
+  'physproof:docs/council/CNL-20261208-BE56_abc_vojta_physproof.md': {
+    date: '2026-12-08', docType: 'council', signal: 'Pivot · 7/7', words: 4014,
+    summary: 'Blocks unlicensed abc/Vojta tarball vendoring and pivots to indigenous CyclicUniverse and StatementFidelity verification gates.',
+  },
+  'live:docs/council/CNL-20261208-E8E3_physproof_live_ui_redesign.md': {
+    date: '2026-12-08', docType: 'council', signal: 'Approved · 5/5', words: 4051,
+    summary: 'Ratifies the contract-first #000000 Deep Obsidian OLED precision-instrument UI refit and 6-tier modular frame architecture.',
+  },
+  'system:docs/council/CNL-20261207-3370_phase1_physproof_nullg_tacit.md': {
+    date: '2026-12-07', docType: 'council', signal: 'Approved · 7/7', words: 3685,
+    summary: 'Locks Phase 1 zero-churn boundaries for physproof-system to prevent dependency diamond traps during Tacit-inspired superopt work.',
+  },
+  'physproof:docs/council/CNL-20261207-D1C5_track5_floatlib_symlean_numeric_tiles.md': {
+    date: '2026-12-07', docType: 'council', signal: 'Pivot · 7/7', words: 4176,
+    summary: 'Pivots Track 5 to a two-plane 1D core and locks physproof-system strictly to its zero-Mathlib 2A boundary.',
+  },
+  'physproof:docs/council/CNL-20261207-F8B5_track5_neural_control_symplectic.md': {
+    date: '2026-12-07', docType: 'council', signal: 'Approved · 7/7', words: 4229,
+    summary: 'Sequences Track 5A symplectic mechanics first and gates Track 5B quantized neural Lyapunov control behind exact integer replay.',
+  },
+  'physproof:docs/council/CNL-20261207-D2AB_track3_e4_raw_data_verification.md': {
+    date: '2026-12-07', docType: 'council', signal: 'Approved · 7/7', words: 4324,
+    summary: 'Approves the Track 3 E4 raw-data two-cone micro-kernel, PPLG v3 graph format, and static #lab observatory cockpit.',
+  },
+  'physproof:docs/council/2026-12-06_physproof_monorepo_council_audit.md': {
+    date: '2026-12-06', docType: 'council', signal: 'Council Audit', words: 3344,
+    summary: 'Audits monorepo consolidation proposals and establishes the cohesion-aligned split across PhysProof, system, and live repos.',
+  },
+  'physproof:docs/council/2026-12-06_ergodis_council_evaluation.md': {
+    date: '2026-12-06', docType: 'council', signal: 'Hard Reject', words: 2403,
+    summary: 'Rejects integrating AGPL-3.0 Ergodis into CC0/MIT PhysProof repos due to copyleft licensing conflict and architecture mismatch.',
+  },
+
+  // --- Deep Research Dossiers & Monographs (32) ---
+  'physproof:docs/research/DR-20261220-6205_openai_bsd_family386_audit_synthesis.md': {
+    date: '2026-12-20', docType: 'research', signal: 'Grade A · 96%', words: 3545,
+    summary: 'Forensic audit of OpenAI WeakBSD (Family 386: 896-page LaTeX & 14,694 Lean 4.34.1 files) with cross-stack soundness synthesis.',
+  },
+  'physproof:docs/research/DR-20261220-4B50_prover_independent_cic0_epistemology.md': {
+    date: '2026-12-20', docType: 'research', signal: 'Grade A · 91%', words: 7174,
+    summary: 'Evaluates non-Lean proof checkers, interchange formats, and formal epistemologies for true prover-independent pure CIC0 verification.',
+  },
+  'system:docs/research/DR-20261220-1C48_verified_metal_physproof_synthesis.md': {
+    date: '2026-12-20', docType: 'research', signal: 'Grade A · 91%', words: 6128,
+    summary: 'Synthesizes Verified Metal and PhysProof systems SOTA, evaluating dual-substrate silicon/metal unification and engine boundaries.',
+  },
+  'physproof:docs/research/DR-20261219-E82E_noetheron_autophysis_unified_physics_language.md': {
+    date: '2026-12-19', docType: 'research', signal: 'Grade A · 95%', words: 6241,
+    summary: 'Designs Noetheron (.noeth/.bdag/.edag): a +350-LOC dimensional, quantum/Landauer resource, and cohesive physics verification kernel.',
+  },
+  'physproof:docs/research/2026-12-18_gut_pci_unification_monograph.md': {
+    date: '2026-12-18', docType: 'research', signal: 'Monograph', words: 2048,
+    summary: 'Chronicles all 6 GUT-PCI unification waves: 1,819 v3 dossiers, 100% blind audit, Lens 11 simplex, 92 E3 bridges, and TauCeti staging.',
+  },
+  'physproof:docs/research/DR-20261217-39F1_robust_lean_alternative_microkernel.md': {
+    date: '2026-12-17', docType: 'research', signal: 'Grade A · 94%', words: 6586,
+    summary: 'Proposes the Strata ~3,000-LOC #![no_std] micro-kernel over single-VMA BLAKE3 .bdag packfiles and layout-polymorphic QTT-Rep erasure.',
+  },
+  'forge:docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md': {
+    date: '2026-12-17', docType: 'research', signal: 'Grade A · 94%', words: 1734,
+    summary: 'Verifies 3-pool Tri-Ultra Colab + RTX 5090 + Apple Silicon surplus compute governance, Fleet Arbiter, and Verified Metal integration.',
+  },
+  'physproof:docs/research/DR-20261216-A1C3_corpus_module_unification_audit.md': {
+    date: '2026-12-16', docType: 'research', signal: 'Grade A · 96%', words: 3002,
+    summary: 'Audits every corpus module and dossier schema, designing 9-pillar GUT-PCI unification scoring, TauCeti upstreaming, and 54-cone swarms.',
+  },
+  'physproof:docs/research/2026-12-15_dr_97b8_cell_probe_thermo_synthesis.md': {
+    date: '2026-12-15', docType: 'research', signal: 'Synthesis', words: 1655,
+    summary: 'Synthesizes PP-0210..0211 clean-room cell-probe CIC0 micro-kernel proofs (39.8 KiB / 29 ms), Landauer/LHL bounds, and 4 blind-audit catches.',
+  },
+  'physproof:docs/research/DR-20261215-97B8_arxiv_2612_15100_dynamic_dictionaries_physproof.md': {
+    date: '2026-12-15', docType: 'research', signal: 'Grade A · 96%', words: 3816,
+    summary: 'Audits arXiv:2612.15100 dynamic dictionary lower bounds and scopes CC0-1.0 clean-room synthesis across complexity and thermodynamics.',
+  },
+  'live:docs/research/DR-20261215-8109_physproof_trust_docs_glossary_audit.md': {
+    date: '2026-12-15', docType: 'research', signal: 'Grade A · 96%', words: 6158,
+    summary: 'Primary-source audit across all 5 repos designing TRUST-SCHEMA-v1, Sanctuary Markdown docs, and the SIMD128 glossary architecture.',
+  },
+  'physproof:docs/research/DR-20261215-E0D7_openai_math_physproof_unification_audit.md': {
+    date: '2026-12-15', docType: 'research', signal: 'Grade A · 100%', words: 7239,
+    summary: 'Exhaustive mathematical and kernel audit of openai/math (380 families / 211k Lean files) mapping 3-wave PhysProof unification.',
+  },
+  'physproof:docs/research/DR-20261214-6434_rh_quantum_chaos_atg_physproof.md': {
+    date: '2026-12-14', docType: 'research', signal: 'Grade A · 95%', words: 5750,
+    summary: 'Audits Strogatz 7 Riemann Hypothesis perspectives, OpenAI ERH Lean artifacts, and Arithmetic Tensor Geometry for #lab/zeta.',
+  },
+  'physproof:docs/research/2026-12-14_pi_lab_campaign_monograph.md': {
+    date: '2026-12-14', docType: 'research', signal: 'Monograph', words: 9122,
+    summary: 'Comprehensive campaign monograph on The pi Lab: independent Rust kernel audit of mu(pi) = 2, BBP series, and the Borel normality wall.',
+  },
+  'physproof:docs/research/2026-12-14_pi_deep_analysis_dossier.md': {
+    date: '2026-12-14', docType: 'research', signal: 'Dossier', words: 4869,
+    summary: 'Analyzes 10M verified decimal digits of pi, 255k live contiguous digit probes, and the 4-tier decidability frontier of normality.',
+  },
+  'physproof:docs/research/DR-20261214-CE6C_colab_gpu_empirical_bridges_and_lab_v2.md': {
+    date: '2026-12-14', docType: 'research', signal: 'Grade A · 93%', words: 7236,
+    summary: 'Designs 5 open experimental physics GPU campaigns (C1–C5), 4 Cross-Domain Measure Bridges (B1–B4), and the #lab v2 cockpit.',
+  },
+  'system:docs/research/DR-20261213-D264_proof_carrying_global_compute_blueprint.md': {
+    date: '2026-12-13', docType: 'research', signal: 'Grade A · 92%', words: 11813,
+    summary: '11.8k-word treatise on Proof-Carrying Global Compute: engineering architecture, Citizen-PoVW economics, and statutory policy design.',
+  },
+  'system:docs/research/DR-20261209-0407_alphaproof_code_physproof.md': {
+    date: '2026-12-09', docType: 'research', signal: 'Grade B · 88%', words: 5722,
+    summary: 'Primary due diligence on DeepMind AlphaProof Code identifying five verification upgrades including bwrap challenge comparators.',
+  },
+  'system:docs/research/DR-20261209-9BB2_agentic_verified_rsi_nl_lean_kernel.md': {
+    date: '2026-12-09', docType: 'research', signal: 'Grade B · 82%', words: 8611,
+    summary: 'Maps end-to-end agentic verified RSI pipelines from natural language through Lean 4 proofs down to verified machine code.',
+  },
+  'system:docs/research/DR-20261209-7728_nocompiler_physproof_integration.md': {
+    date: '2026-12-09', docType: 'research', signal: 'Grade A · 95%', words: 3377,
+    summary: 'Forensic audit of NoCompiler v0.1.5 concluding against deep integration across all four PhysProof repositories.',
+  },
+  'forge:docs/research/DR-20261208-D203_wave2_physproof_forge_unified_physics.md': {
+    date: '2026-12-08', docType: 'research', signal: 'Grade A · 92%', words: 7624,
+    summary: 'Validates solo RTX 5090 + batched Colab feasibility for Wave 2 theory discovery and multi-experiment BSM/physics falsification.',
+  },
+  'physproof:docs/research/DR-20261208-35C9_physproof_rsi_methodologies.md': {
+    date: '2026-12-08', docType: 'research', signal: 'Grade A · 93%', words: 6527,
+    summary: 'Analyzes verifier-gated Recursive Self-Improvement loops across all 8 layers from mathematical physics down to silicon.',
+  },
+  'physproof:docs/research/DR-20261208-DDFC_alphaxiv_physproof_relevance.md': {
+    date: '2026-12-08', docType: 'research', signal: 'Grade A · 94%', words: 6090,
+    summary: 'Evaluates alphaXiv MCP/publishing tooling and 2026 preprints, recommending indigenous zero-auth endpoints over external lock-in.',
+  },
+  'physproof:docs/research/DR-20261208-538B_abc_vojta_physproof.md': {
+    date: '2026-12-08', docType: 'research', signal: 'Grade A · 90%', words: 3500,
+    summary: 'Audits the Dec 2026 abc/Vojta Lean tarball, flagging unlicensed All-Rights-Reserved status and charting clean-room alternatives.',
+  },
+  'physproof:docs/research/DR-20261207-LPDE_leanpde_physproof_applicability.md': {
+    date: '2026-12-07', docType: 'research', signal: 'Grade A · 91%', words: 6018,
+    summary: 'Assesses FloatLib, SymLean, PDEAtlas, and BlowupZoo, keeping them out of root Lake dependencies to protect kernel purity.',
+  },
+  'system:docs/research/DR-20261206-TACIT_tacit_research_physproof_nullg.md': {
+    date: '2026-12-06', docType: 'research', signal: 'Grade A · 91%', words: 5974,
+    summary: 'Investigates Tacit Research kernel-checked machine-code superoptimization and clean-room RV64GC equivalence proofs.',
+  },
+  'physproof:docs/research/DR-20261206-T5NC_track5_neural_control_symplectic_live_viz.md': {
+    date: '2026-12-06', docType: 'research', signal: 'Grade B · 86%', words: 4098,
+    summary: 'Establishes Track 5 viability pairing off-kernel neural synthesis with Lean 4.36 verified symplectic integrators and 240Hz visualization.',
+  },
+  'physproof:docs/research/DR-20261206-T3E4_track3_raw_data_e4_discovery_loop.md': {
+    date: '2026-12-06', docType: 'research', signal: 'Grade B · 87%', words: 4404,
+    summary: 'Charts upgrading PhysProof from E3 summary intervals to pure-kernel E4 raw experimental data verification loops.',
+  },
+  'physproof:docs/research/2026-12-05_deepmind_formal_papers_physproof_proposal.md': {
+    date: '2026-12-05', docType: 'research', signal: 'Survey · 43 Repos', words: 5995,
+    summary: 'Enumerates all 43 DeepMind formal-papers repos (26,478 papers / 308,845 Lean files, 99.90% pure) and charts integration strategy.',
+  },
+  'physproof:docs/research/2026-12-05_physproof_full_stack_and_restructuring_report.md': {
+    date: '2026-12-05', docType: 'research', signal: 'Architecture Report', words: 4675,
+    summary: 'Clarifies the 8-layer boundary separating RISC-V ISA contracts, silicon RTL, firmware/OS, and Layer 6 mathematical physics.',
+  },
+  'physproof:docs/research/2026-12-05_physproof_metadata_cleanup_proposal.md': {
+    date: '2026-12-05', docType: 'research', signal: 'Corpus Audit', words: 4043,
+    summary: 'Quantifies 248k lines of legacy frontmatter and stray diagnostics across 1,376 Lean files, proposing out-of-band Metadata v2.',
+  },
+  'live:docs/research/2026-12-04_bare_metal_benchmark_dossier.md': {
+    date: '2026-12-04', docType: 'research', signal: '240Hz Benchmark', words: 2846,
+    summary: 'Hardware benchmarks on RTX 5090 (238 Hz) proving virtualized GPU-composited DOM + SIMD128 Wasm beats JS frameworks by orders of magnitude.',
+  },
+
+  // --- Blueprints, Master Plans & Locked Specs (16) ---
+  'physproof:docs/blueprints/2026-12-19_noetheron_autophysis_epistemology_master_plan.md': {
+    date: '2026-12-19', docType: 'blueprint', signal: 'Master Plan', words: 4116,
+    summary: 'Unified 5-wave execution blueprint connecting Strata .bdag micro-kernel, Noetheron .edag physics IR, Autophysis OED, and dual checkers.',
+  },
+  'forge:docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md': {
+    date: '2026-12-17', docType: 'blueprint', signal: 'Master Plan', words: 1234,
+    summary: 'Operationalizes 3× Tri-Ultra Colab pools (U1/U2/U3), the 6-track Fleet Arbiter, and Verified Metal Stage-0 VCG+LRAT0 execution.',
+  },
+  'physproof:docs/blueprints/2026-12-16_corpus_dossier_v3_gut_pci_master_plan.md': {
+    date: '2026-12-16', docType: 'blueprint', signal: 'Master Plan', words: 4621,
+    summary: '6-wave roadmap upgrading all dossiers to v3, adding Lens 11 GUT-PCI simplex visualization, TauCeti upstreaming, and 54-cone swarms.',
+  },
+  'physproof:docs/blueprints/2026-12-15_qip2027_166_dual_use_pilot_plan.md': {
+    date: '2026-12-15', docType: 'blueprint', signal: 'Pilot Plan', words: 2089,
+    summary: 'Scopes clean-room CC0-1.0 formalization of QIP 2027 Paper #166 (Dupuis Renyi privacy amplification without smoothing).',
+  },
+  'physproof:docs/blueprints/2026-12-14_zeta_quantum_chaos_lab_master_plan.md': {
+    date: '2026-12-14', docType: 'blueprint', signal: 'Master Plan', words: 4765,
+    summary: 'Ratified 4-wave execution plan for #lab/zeta covering Fermion Slater DPP, Procrustean SLOCC entanglement, and prime-box spectra.',
+  },
+  'physproof:docs/blueprints/2026-12-14_empirical_grounding_and_lab_v2_master_plan.md': {
+    date: '2026-12-14', docType: 'blueprint', signal: 'Master Plan', words: 2563,
+    summary: 'Phase 0 blueprint coordinating PhysProof, Forge, and Live for Colab-GPU empirical grounding while keeping #index at +0 B cold boot.',
+  },
+  'physproof:docs/blueprints/2026-12-13_tier0_cic0_implementation_plan.md': {
+    date: '2026-12-13', docType: 'blueprint', signal: '5-Stage Plan', words: 1359,
+    summary: 'Five-stage blueprint building the pure-CIC0 zero-axiom spine from silicon Cmos0 and RV64 microkernel up to E4 Bell tests.',
+  },
+  'physproof:docs/blueprints/2026-12-12_cleanroom_physproof_quantuminfo_scope.md': {
+    date: '2026-12-12', docType: 'blueprint', signal: 'Replacement Plan', words: 915,
+    summary: 'Scopes retiring the archived lean-quantum-info fork and replacing vendored dependencies with clean-room PhysProof.QuantumInfo.',
+  },
+  'forge:docs/research/engine_observatory_activation_plan.md': {
+    date: '2026-12-09', docType: 'blueprint', signal: 'Activation Plan', words: 742,
+    summary: 'Activates the #engine Autonomous Engine Observatory with split PPLE v1 binaries and air-gapped Ed25519 attestation.',
+  },
+  'live:docs/PPLE_V1_SPEC.md': {
+    date: '2026-12-08', docType: 'blueprint', signal: 'Wire Spec', words: 757,
+    summary: 'Binary wire-format specification for split PPLE v1 rolling index engine.bin, lazy epoch shards, and SHA-256 hash-chain attestation.',
+  },
+  'live:docs/council/CNL-20261208-E8E3_physproof_locked_ux_spec.md': {
+    date: '2026-12-08', docType: 'blueprint', signal: 'Locked UX Spec', words: 1925,
+    summary: 'Locked visual contract specifying the >=88% #000000 OLED canvas, neutral obsidian surface ladder, and 6-tier modular frames.',
+  },
+  'physproof:docs/blueprints/2026-12-07_track5_session_plan.md': {
+    date: '2026-12-07', docType: 'blueprint', signal: 'Execution Plan', words: 2122,
+    summary: 'Council-locked implementation specification executing Track 5A symplectic integrators and Track 5B certified neural control.',
+  },
+  'physproof:docs/blueprints/2026-12-07_track3_e4_session_plan.md': {
+    date: '2026-12-07', docType: 'blueprint', signal: 'Execution Plan', words: 2060,
+    summary: 'Council-locked specification implementing Track 3 v1 E4 raw-data Hensen Bell verification and the static #lab cockpit.',
+  },
+  'system:docs/blueprints/2026-12-05_physproof_soc_blueprint.md': {
+    date: '2026-12-05', docType: 'blueprint', signal: 'Silicon Spec', words: 1821,
+    summary: 'Foundational PhysProof-SoC hardware blueprint tracing Lean 4 RTL theorems through Yosys LEC down to SKY130A silicon.',
+  },
+  'physproof:docs/blueprints/2026-12-05_metadata_architecture_deep_upgrade.md': {
+    date: '2026-12-05', docType: 'blueprint', signal: 'Architecture Spec', words: 1979,
+    summary: 'Locks out-of-band Metadata v2, content-addressed citation_lock.json, and PPLG v3 binary graph architecture.',
+  },
+  'live:docs/research/2026-12-04_physproof_live_spec.md': {
+    date: '2026-12-04', docType: 'blueprint', signal: 'Core Design Spec', words: 985,
+    summary: 'Original locked design spec for single-URL bare-metal physproof-live, forever append-only DO/R2 telemetry, and zero-framework Wasm.',
+  },
+
+  // --- Launch Playbooks (6) ---
+  'physproof:docs/blueprints/2026-12-19_noetheron_autophysis_epistemology_launch_prompt.md': {
+    date: '2026-12-19', docType: 'launch', signal: '/goal Playbook', words: 1530,
+    summary: 'Ready-to-run /goal and /swarm launch prompt executing the 5-wave Noetheron, Autophysis & prover-independent CIC0 roadmap.',
+  },
+  'physproof:docs/blueprints/2026-12-15_arxiv_2612_15100_phases_a_b_c_launch_prompt.md': {
+    date: '2026-12-15', docType: 'launch', signal: '/goal Playbook', words: 2041,
+    summary: 'Fresh-session /goal launch prompt for clean-room arXiv:2612.15100 cell-probe micro-kernel and Landauer/LHL synthesis.',
+  },
+  'live:docs/blueprints/2026-12-15_trust_docs_glossary_waves_1_to_4_launch_prompt.md': {
+    date: '2026-12-15', docType: 'launch', signal: '/goal Playbook', words: 2495,
+    summary: 'Four-wave launch prompt shipping 5-repo TRUST-SCHEMA-v1, Sanctuary Markdown reader, SIMD128 glossary, and 16-tool MCP parity.',
+  },
+  'physproof:docs/blueprints/2026-12-14_zeta_quantum_chaos_lab_launch_prompts.md': {
+    date: '2026-12-14', docType: 'launch', signal: '/swarm Playbook', words: 4419,
+    summary: 'End-to-end Waves 0–3 autonomous launch playbook for #lab/zeta quantum chaos, Slater DPP, and SLOCC entanglement proofs.',
+  },
+  'physproof:docs/blueprints/2026-12-14_pi_campaign_launch_prompt.md': {
+    date: '2026-12-14', docType: 'launch', signal: '/goal Playbook', words: 1441,
+    summary: '3-rung launch prompt driving The pi Lab irrationality measure audit, BBP extraction, and normality obstruction formalization.',
+  },
+  'physproof:docs/blueprints/2026-12-14_empirical_grounding_swarm_launch_prompt.md': {
+    date: '2026-12-14', docType: 'launch', signal: '/swarm Playbook', words: 2383,
+    summary: 'Multi-repo /swarm /goal expedition prompt coordinating Colab GPU empirical campaigns and live #lab/quest streaming.',
+  },
+
+  // --- Campaign Receipts & Verdict Cards (13) ---
+  'metal:docs/BARE_METAL_FLIGHT_AND_QTEST_BBC_RECEIPT.md': {
+    date: '2026-12-18', docType: 'receipt', signal: 'QEMU · 3-ISA', words: 1450,
+    summary: 'Proves bare-metal 3-ISA QEMU flight for 4D CartPole & 6D Quadrotor plus 5-device headless QTest BBC across 1.31M commands.',
+  },
+  'forge:docs/research/overnight_cegis_lyapunov_receipt.md': {
+    date: '2026-12-18', docType: 'receipt', signal: '84/84 Mutants', words: 1325,
+    summary: 'Documents overnight sidecar 3-ISA CEGIS crypto (ChaCha20/Poly1305/P61) and U2 Acrobot/3-Qubit Toffoli Lyapunov proofs.',
+  },
+  'forge:docs/research/lane1_phase2_6d_symplectic_quantum_receipt.md': {
+    date: '2026-12-17', docType: 'receipt', signal: '18/18 Lean 0-Ax', words: 1333,
+    summary: 'Lane 1 Phase 2 U2 receipt: 6D Quadrotor, 4D Symplectic Verlet, and 2-Qubit Lindblad Q4.11 CROWN (19,159 leaves, 6 .pcbm).',
+  },
+  'forge:docs/research/lane2_phase2_fp64_class_smelli_and_v437_receipt.md': {
+    date: '2026-12-17', docType: 'receipt', signal: 'Strict FP64 · U1', words: 2958,
+    summary: 'Lane 2 Phase 2 U1 receipt: strict-FP64 568-observable smelli + CLASS C4 charm-loop profiling and Lean v4.37.0 sandbox audit.',
+  },
+  'metal:docs/X86_64_BBC_AND_U3_SCALE_RECEIPT.md': {
+    date: '2026-12-17', docType: 'receipt', signal: '1M Fuzz · U3', words: 1620,
+    summary: 'Lane 3 Phase 2 U3 receipt: 3-ISA x86_64 VMX (454 B .pcbm, 8/8 mutants), interleaved BBC Active L*, and 100k Z3 + 1M fuzzing.',
+  },
+  'forge:docs/research/lane1_cartpole4d_receipt.md': {
+    date: '2026-12-17', docType: 'receipt', signal: '2,199 Aff4 Leaves', words: 928,
+    summary: 'Lane 1 U2 receipt certifying nonlinear 4D CartPole Q4.11 polytope CROWN in Lean v4.36.0 and 242-instruction RV64IM .pcbm.',
+  },
+  'forge:docs/research/lane2_w2p2_fp64_receipt.md': {
+    date: '2026-12-17', docType: 'receipt', signal: 'Strict FP64 · U1', words: 1888,
+    summary: 'Lane 2 U1 receipt: 4-chain BlackJAX NUTS posteriors, differentiable IPM-BOED (Belle II Q5 #1), and pure-Init E4 certs.',
+  },
+  'forge:docs/research/W3_campaign_receipts.md': {
+    date: '2026-12-14', docType: 'receipt', signal: 'Wave 3 · Colab', words: 1729,
+    summary: 'Wave 3 Colab-first empirical campaign receipts covering C4+B4 cosmology, C2 benchmarks, and planted DESI DR2 mutant rejection.',
+  },
+  'forge:docs/research/W2_campaign_receipts.md': {
+    date: '2026-12-14', docType: 'receipt', signal: 'Wave 2 · Colab', words: 1456,
+    summary: 'Wave 2 Colab-first empirical execution receipts across C1 NIST, C5 QPU, C3a, and C3b open-data campaigns.',
+  },
+  'forge:docs/research/C3B_OPEN_ACCESS_AUDIT.md': {
+    date: '2026-12-14', docType: 'receipt', signal: 'Primary Audit', words: 955,
+    summary: 'Open-access primary-source audit of CMS-EXO-22-013 (arXiv:2503.20023) enforcing strict anti-bot compliance without CAPTCHA bypass.',
+  },
+  'forge:docs/research/G6_cosmology_tex_tables.md': {
+    date: '2026-12-13', docType: 'receipt', signal: 'Gate G6 · TeX', words: 3833,
+    summary: 'Read-only primary arXiv LaTeX parameter and zero-point extraction dossier grounding Wave 1 B4 and Wave 3 C4 cosmology checks.',
+  },
+  'forge:docs/research/G2_phase2_readiness_audit.md': {
+    date: '2026-12-09', docType: 'receipt', signal: 'GO · 4/4 Gates', words: 2437,
+    summary: 'Clears all four Gate G2-Phase2 prerequisites across Colab CLASS/smelli and RTX 5090 simulation-based inference under Class-C quarantine.',
+  },
+  'forge:docs/uv_sweep_verdict_card.md': {
+    date: '2026-12-09', docType: 'receipt', signal: 'Pass · Blind Hold', words: 816,
+    summary: 'Human Verdict Card #2 for UvZPrimeLeptoquark: passes technical gates across 4 cumulative trials and holds pending blind review.',
+  },
+  'forge:docs/mvw2_pilot_verdict_card.md': {
+    date: '2026-12-08', docType: 'receipt', signal: 'Pass · Gate G1', words: 310,
+    summary: 'Human Verdict Card #1 clearing Gate G1-MVW2 pilot with explicit boundary separating kernel Class-A vs. empirical Class-C rows.',
+  },
+
+  // --- Live Site Performance & Usability Audits (4) ---
+  'live:docs/audits/2026-12-16_live_site_audit_v0_18_54.md': {
+    date: '2026-12-16', docType: 'audit', signal: 'v0.18.54 → .59', words: 3248,
+    summary: 'Full 4-wave production performance, reliability, and usability audit fixing O(1) session aggregation, lazy view splits, and 1280px layouts.',
+  },
+  'live:docs/audits/2026-12-07_live_site_re_audit.md': {
+    date: '2026-12-07', docType: 'audit', signal: 'v0.14.1 → .2', words: 3893,
+    summary: 'Live production re-audit verifying bare-metal Wasm cores, usability ergonomics, and tips.wasm rollover coverage across all tabs.',
+  },
+  'live:docs/audits/2026-12-07_live_site_audit.md': {
+    date: '2026-12-07', docType: 'audit', signal: 'v0.13.10 → .11', words: 4046,
+    summary: 'Cloudflare Worker, DO SQLite, and R2 forever-telemetry audit across 13,745 live RUM events and 98 production sessions.',
+  },
+  'live:docs/audits/2026-12-05_performance_audit.md': {
+    date: '2026-12-05', docType: 'audit', signal: 'Chrome CDP', words: 3280,
+    summary: 'Headless Chrome V8 CPU, Blink layout invalidation, and Cloudflare Edge cold-boot trace profiling v0.12.5 under 240Hz load.',
+  },
+
+  // --- Historical Archive Notes & Repo Indexes (6) ---
+  'physproof:docs/blueprints/2026-12-05_physproof_monorepo_migration_plan.md': {
+    date: '2026-12-05', docType: 'archive', signal: 'Superseded', words: 1293,
+    summary: 'Archived 4-in-1 monorepo consolidation proposal preserved for provenance after the 2026-12-06 multi-repo cohesion split.',
+  },
+  'physproof:docs/blueprints/2026-11-29_physproof_v2_rebuild_strategy.md': {
+    date: '2026-11-29', docType: 'archive', signal: 'Superseded', words: 1319,
+    summary: 'Earliest Astro/Cloudflare Pages v2 monograph strategy preserved for provenance after pivoting to bare-metal Rust Wasm physproof-live.',
+  },
+  'physproof:docs/README.md': {
+    date: '2026-12-19', living: true, docType: 'archive', signal: 'Repo Index', words: 1197,
+    summary: 'Master directory index of all Executive Council decisions, Deep Research dossiers, and blueprints inside mischa-thisness/PhysProof.',
+  },
+  'system:docs/README.md': {
+    date: '2026-12-19', living: true, docType: 'archive', signal: 'Repo Index', words: 475,
+    summary: 'Directory index of hardware, ISA, microkernel, silicon, and consolidated metal/ docs inside mischa-thisness/physproof-system.',
+  },
+  'live:docs/README.md': {
+    date: '2026-12-19', living: true, docType: 'archive', signal: 'Repo Index', words: 521,
+    summary: 'Directory index of OLED UI specs, bare-metal Wasm/WebGPU benchmarks, and production audits inside mischa-thisness/physproof-live.',
+  },
+  'forge:docs/README.md': {
+    date: '2026-12-19', living: true, docType: 'archive', signal: 'Repo Index', words: 772,
+    summary: 'Directory index of Wave 2/3 discovery dossiers, Tri-Ultra blueprints, and campaign receipts inside mischa-thisness/physproof-forge.',
+  },
+});
 
 export const PANEL_DOCS = {
   index: {
@@ -31,6 +569,8 @@ export const PANEL_DOCS = {
       {
         label: 'EXECUTIVE COUNCIL DECISIONS',
         items: [
+          { kind: 'CNL', tag: 'CNL-20261220-BEA0', title: 'Execute 4-Repo OpenAI WeakBSD / Family 386 Synthesis Wave Behind Gate-0 Soundness, VMA Sharding & Detached Replay', repo: 'physproof', path: 'docs/council/CNL-20261220-BEA0_bsd_family386_synthesis.md' },
+          { kind: 'CNL', tag: 'CNL-20261220-3702', title: 'Noetheron & Autophysis Execution Architecture: Two-Step Path C Narrow-Waist .bdag/.edag Strangler-Fig IR', repo: 'physproof', path: 'docs/council/CNL-20261220-3702_noetheron_autophysis_execution_strategy.md' },
           { kind: 'CNL', tag: 'CNL-20261220-BC75', title: 'Consolidate Verified Metal via Modified Option A+ Behind Hard PR-0 Gate', repo: 'system', path: 'docs/council/CNL-20261220-BC75_verified_metal_consolidation.md' },
           { kind: 'CNL', tag: 'CNL-20261215-64E6', title: 'Binding 5-Repo TRUST-SCHEMA-v1, Sanctuary Docs & Single-Source Glossary Charter', repo: 'live', path: 'docs/council/CNL-20261215-64E6_physproof_trust_docs_glossary_charter.md' },
           { kind: 'CNL', tag: 'CNL-20261214-1A9F', title: 'Pivot Strogatz RH Synthesis to Post-G1 Quantum Leaves & A-0 Confinement', repo: 'physproof', path: 'docs/council/CNL-20261214-1A9F_rh_quantum_chaos_pivot.md' },
@@ -51,8 +591,11 @@ export const PANEL_DOCS = {
       {
         label: 'DEEP RESEARCH DOSSIERS',
         items: [
+          { kind: 'DR', tag: 'DR-20261220-6205', title: 'Forensic Primary-Source Audit of OpenAI WeakBSD (Family 386, 896-Page LaTeX & 14,694-Module Lean 4.34.1), Cross-Stack Soundness & Clean-Room PhysProof Synthesis', repo: 'physproof', path: 'docs/research/DR-20261220-6205_openai_bsd_family386_audit_synthesis.md' },
           { kind: 'DR', tag: 'DR-20261220-4B50', title: 'Beyond Lean: Prover-Independent Pure CIC_0, Alternative Verifiers & Formal Epistemologies for PhysProof', repo: 'physproof', path: 'docs/research/DR-20261220-4B50_prover_independent_cic0_epistemology.md' },
           { kind: 'DR', tag: 'DR-20261220-1C48', title: 'Verified Metal & PhysProof: Architecture, Mission, Systems SOTA & Engine Synthesis', repo: 'system', path: 'docs/research/DR-20261220-1C48_verified_metal_physproof_synthesis.md' },
+          { kind: 'DR', tag: 'DR-20261219-E82E', title: 'Noetheron: A Substrate-Reflexive Computational Physics & Information Language for Unified Evidence & Active Discovery', repo: 'physproof', path: 'docs/research/DR-20261219-E82E_noetheron_autophysis_unified_physics_language.md' },
+          { kind: 'DR', tag: 'DR-20261217-39F1', title: 'Beyond Lean 4: The Strata Architecture for Verified Micro-Kernels, Zero-Header Systems Code & Hermetic Wasm64 Tactics', repo: 'physproof', path: 'docs/research/DR-20261217-39F1_robust_lean_alternative_microkernel.md' },
           { kind: 'DR', tag: 'DR-20261217-28F2', title: 'Tri-Ultra (3× Ultra-20x + RTX 5090 + Apple Silicon) Surplus Compute, PT Protopia Coordination, PhysProof Stack & Verified Metal Synthesis', repo: 'forge', path: 'docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md' },
           { kind: 'AUDIT', tag: 'QEMU · FLIGHT+BBC', title: 'Bare-Metal 3-ISA QEMU Flight (4D CartPole & 6D Quadrotor V->0) & 5-Device Headless QEMU QTest BBC Receipt (1.31M Cmds, 7,389 DMA)', repo: 'metal', path: 'docs/BARE_METAL_FLIGHT_AND_QTEST_BBC_RECEIPT.md' },
           { kind: 'AUDIT', tag: 'CEGIS · LYAPUNOV', title: 'Overnight --execute Sidecar, 3-ISA CEGIS Crypto (ChaCha20/Poly1305/P61) & U2 Acrobot/3-Qubit Toffoli Lyapunov Receipt (84/84 Mutants)', repo: 'forge', path: 'docs/research/overnight_cegis_lyapunov_receipt.md' },
@@ -88,6 +631,8 @@ export const PANEL_DOCS = {
       {
         label: 'BLUEPRINTS, NOTICES & ARCHIVE INDEXES',
         items: [
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Unified 5-Wave Master Action Plan: Noetheron, Autophysis & Prover-Independent Epistemology', repo: 'physproof', path: 'docs/blueprints/2026-12-19_noetheron_autophysis_epistemology_master_plan.md' },
+          { kind: 'SPEC', tag: 'LAUNCH', title: 'Autonomous /goal & /swarm Launch Prompt: Noetheron, Autophysis & Prover-Independent Epistemology', repo: 'physproof', path: 'docs/blueprints/2026-12-19_noetheron_autophysis_epistemology_launch_prompt.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Tri-Ultra Discovery, Fleet Arbiter & Verified Metal Stage-0 VCG+LRAT0 Master Implementation Plan', repo: 'forge', path: 'docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Corpus-Wide Module & Dossier v3 Upgrade, 9-Pillar GUT-PCI Unification, TauCeti Upstream & 54-Cone Master Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-16_corpus_dossier_v3_gut_pci_master_plan.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'QIP 2027 Formalization Evaluation & Paper #166 (Dupuis Rényi PA) Dual-Use Pilot Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-15_qip2027_166_dual_use_pilot_plan.md' },
@@ -148,9 +693,14 @@ export const PANEL_DOCS = {
       {
         label: 'COUNCIL & RESEARCH',
         items: [
-          { kind: 'DR', tag: 'DR-20261220-4B50', title: 'Beyond Lean: Prover-Independent Pure CIC_0, Alternative Verifiers & Formal Epistemologies for PhysProof', repo: 'physproof', path: 'docs/research/DR-20261220-4B50_prover_independent_cic0_epistemology.md' },
+          { kind: 'CNL', tag: 'CNL-20261220-BEA0', title: 'Execute 4-Repo OpenAI WeakBSD / Family 386 Synthesis Wave Behind Gate-0 Soundness', repo: 'physproof', path: 'docs/council/CNL-20261220-BEA0_bsd_family386_synthesis.md' },
+          { kind: 'CNL', tag: 'CNL-20261220-3702', title: 'Noetheron & Autophysis Execution Architecture: Two-Step Path C Narrow-Waist IR', repo: 'physproof', path: 'docs/council/CNL-20261220-3702_noetheron_autophysis_execution_strategy.md' },
+          { kind: 'DR', tag: 'DR-20261220-4B50', title: 'Beyond Lean: Prover-Independent Pure CIC_0, Alternative Verifiers & Formal Epistemologies', repo: 'physproof', path: 'docs/research/DR-20261220-4B50_prover_independent_cic0_epistemology.md' },
+          { kind: 'DR', tag: 'DR-20261219-E82E', title: 'Noetheron: Substrate-Reflexive Computational Physics & Information Language', repo: 'physproof', path: 'docs/research/DR-20261219-E82E_noetheron_autophysis_unified_physics_language.md' },
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Unified 5-Wave Master Action Plan: Noetheron, Autophysis & Prover-Independent Epistemology', repo: 'physproof', path: 'docs/blueprints/2026-12-19_noetheron_autophysis_epistemology_master_plan.md' },
           { kind: 'CNL', tag: 'CNL-20261220-BC75', title: 'Consolidate Verified Metal via Modified Option A+ Behind Hard PR-0 Gate (7/7 Unanimous)', repo: 'system', path: 'docs/council/CNL-20261220-BC75_verified_metal_consolidation.md' },
           { kind: 'DR', tag: 'DR-20261220-1C48', title: 'Verified Metal & PhysProof: Architecture, Mission, Systems SOTA & Engine Synthesis', repo: 'system', path: 'docs/research/DR-20261220-1C48_verified_metal_physproof_synthesis.md' },
+          { kind: 'DR', tag: 'DR-20261217-39F1', title: 'Beyond Lean 4: Strata Verified Micro-Kernel, .bdag Packfiles & Hermetic Wasm64 Tactics', repo: 'physproof', path: 'docs/research/DR-20261217-39F1_robust_lean_alternative_microkernel.md' },
           { kind: 'DR', tag: 'DR-20261217-28F2', title: 'Tri-Ultra Surplus Compute, PT Protopia Coordination, PhysProof Stack & Verified Metal Synthesis', repo: 'forge', path: 'docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Tri-Ultra Discovery, Fleet Arbiter & Verified Metal Stage-0 VCG+LRAT0 Master Plan', repo: 'forge', path: 'docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md' },
           { kind: 'DR', tag: 'GUT-PCI · W1–W6', title: 'The GUT-PCI Unification Monograph: 1,819/1,819 Dossiers v3, 100% Blind Audit, 92 E3 Bridges & TauCeti Staging', repo: 'physproof', path: 'docs/research/2026-12-18_gut_pci_unification_monograph.md' },
@@ -191,6 +741,7 @@ export const PANEL_DOCS = {
         items: [
           { kind: 'CNL', tag: 'CNL-20261220-BC75', title: 'Consolidate Verified Metal via Modified Option A+ Behind Hard PR-0 Gate', repo: 'system', path: 'docs/council/CNL-20261220-BC75_verified_metal_consolidation.md' },
           { kind: 'DR', tag: 'DR-20261220-1C48', title: 'Verified Metal & PhysProof: Architecture, Mission, Systems SOTA & Engine Synthesis', repo: 'system', path: 'docs/research/DR-20261220-1C48_verified_metal_physproof_synthesis.md' },
+          { kind: 'DR', tag: 'DR-20261217-39F1', title: 'Beyond Lean 4: Strata Micro-Kernel, Zero-Header Systems Code & Verified QTT-Rep Erasure', repo: 'physproof', path: 'docs/research/DR-20261217-39F1_robust_lean_alternative_microkernel.md' },
           { kind: 'DR', tag: 'DR-20261217-28F2', title: 'Verified Metal Stage-0 VCG+LRAT0, Zero-OS .pcbm Runtime & Tri-Ultra Compute Synthesis', repo: 'forge', path: 'docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Verified Metal Bare-Metal Stage-0 VCG+LRAT0 & RV64GC Master Implementation Plan', repo: 'forge', path: 'docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md' },
           { kind: 'DR', tag: 'DR-20261215-97B8', title: 'arXiv:2612.15100 Headroom, ConstTime Orthogonality & Vault Anti-DoS Audit', repo: 'physproof', path: 'docs/research/DR-20261215-97B8_arxiv_2612_15100_dynamic_dictionaries_physproof.md' },
@@ -274,6 +825,8 @@ export const PANEL_DOCS = {
       {
         label: 'ZETA, QUANTUM CHAOS & ENTANGLEMENT LAB (#LAB/ZETA)',
         items: [
+          { kind: 'CNL', tag: 'CNL-20261220-BEA0', title: 'Execute 4-Repo OpenAI WeakBSD / Family 386 Synthesis Wave (Hasse-Weil CIC_0, Gate-0 Soundness & Detached Replay)', repo: 'physproof', path: 'docs/council/CNL-20261220-BEA0_bsd_family386_synthesis.md' },
+          { kind: 'DR', tag: 'DR-20261220-6205', title: 'Forensic Primary-Source Audit of OpenAI WeakBSD (Family 386, 896-Page LaTeX & 14,694-Module Lean 4.34.1)', repo: 'physproof', path: 'docs/research/DR-20261220-6205_openai_bsd_family386_audit_synthesis.md' },
           { kind: 'DR', tag: 'DR-20261215-E0D7', title: 'Exhaustive openai/math Audit (380 Families / 211k Lean Files) & 3-Wave Unification Roadmap', repo: 'physproof', path: 'docs/research/DR-20261215-E0D7_openai_math_physproof_unification_audit.md' },
           { kind: 'CNL', tag: 'CNL-20261214-1A9F', title: 'Pivot Strogatz RH Synthesis to Post-G1 Quantum Leaves & A-0 Confinement', repo: 'physproof', path: 'docs/council/CNL-20261214-1A9F_rh_quantum_chaos_pivot.md' },
           { kind: 'DR', tag: 'DR-20261214-6434', title: 'Strogatz 7 RH Perspectives, Arithmetic Tensor Geometry & PhysProof Blueprint', repo: 'physproof', path: 'docs/research/DR-20261214-6434_rh_quantum_chaos_atg_physproof.md' },
@@ -321,11 +874,15 @@ export const PANEL_DOCS = {
   },
   engine: {
     title: 'AUTONOMOUS ENGINE (PPLE v1) & PHYSPROOF-FORGE DOCS',
-    subtitle: 'All 15 physproof-forge Wave 2/3 & Tri-Ultra dossiers, blueprints, campaign receipts, Gate-0 charters, PPLE v1 spec & L6.5 TRUST.md.',
+    subtitle: 'All physproof-forge Wave 2/3, Tri-Ultra & Autophysis dossiers, blueprints, campaign receipts, Gate-0 charters, PPLE v1 spec & L6.5 TRUST.md.',
     groups: [
       {
         label: 'TRI-ULTRA FLEET, WAVE 2 & WAVE 3 CHARTER, RECEIPTS & VERDICT CARDS',
         items: [
+          { kind: 'CNL', tag: 'CNL-20261220-3702', title: 'Noetheron & Autophysis Execution Architecture: Narrow-Waist .bdag/.edag Strangler-Fig IR', repo: 'physproof', path: 'docs/council/CNL-20261220-3702_noetheron_autophysis_execution_strategy.md' },
+          { kind: 'DR', tag: 'DR-20261219-E82E', title: 'Noetheron & Autophysis: Substrate-Reflexive Computational Physics & Active Discovery Language', repo: 'physproof', path: 'docs/research/DR-20261219-E82E_noetheron_autophysis_unified_physics_language.md' },
+          { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Unified 5-Wave Master Action Plan: Noetheron, Autophysis & Prover-Independent Epistemology', repo: 'physproof', path: 'docs/blueprints/2026-12-19_noetheron_autophysis_epistemology_master_plan.md' },
+          { kind: 'SPEC', tag: 'LAUNCH', title: 'Autonomous /goal & /swarm Launch Prompt: Noetheron & Autophysis', repo: 'physproof', path: 'docs/blueprints/2026-12-19_noetheron_autophysis_epistemology_launch_prompt.md' },
           { kind: 'CNL', tag: 'CNL-20261220-BC75', title: 'Consolidate Verified Metal via Modified Option A+ Behind Hard PR-0 Gate', repo: 'system', path: 'docs/council/CNL-20261220-BC75_verified_metal_consolidation.md' },
           { kind: 'DR', tag: 'DR-20261220-1C48', title: 'Verified Metal & PhysProof: Architecture, Mission, Systems SOTA & Engine Synthesis', repo: 'system', path: 'docs/research/DR-20261220-1C48_verified_metal_physproof_synthesis.md' },
           { kind: 'AUDIT', tag: 'LANE 1 · U2', title: 'Lane 1 Receipt: Nonlinear 4D CartPole Q4.11 Polytope CROWN (2,199 Aff4 Leaves) & Verified Metal 242-Insn .pcbm', repo: 'forge', path: 'docs/research/lane1_cartpole4d_receipt.md' },
@@ -356,7 +913,7 @@ export const PANEL_DOCS = {
   },
   verify: {
     title: 'INDEPENDENT KERNEL VERIFICATION & 4-REPO TRUST CONTRACTS',
-    subtitle: 'All 4 TRUST-SCHEMA-v1 contracts, Tier-0 CIC_0 ruling, nanoda_lib Wasm verification & indigenous epistemic gates.',
+    subtitle: 'All 4 TRUST-SCHEMA-v1 contracts, prover-independent CIC_0 research, nanoda_lib Wasm verification & indigenous epistemic gates.',
     groups: [
       {
         label: '4-REPO TRUST-SCHEMA-v1 CONTRACTS',
@@ -365,7 +922,9 @@ export const PANEL_DOCS = {
       {
         label: 'DUAL-KERNEL & EPISTEMIC GOVERNANCE',
         items: [
-          { kind: 'DR', tag: 'DR-20261220-4B50', title: 'Beyond Lean: Prover-Independent Pure CIC_0, Verified Micro-Kernels, Interchange Formats & Formal Epistemologies', repo: 'physproof', path: 'docs/research/DR-20261220-4B50_prover_independent_cic0_epistemology.md' },
+          { kind: 'CNL', tag: 'CNL-20261220-3702', title: 'Noetheron & Autophysis Execution Architecture: .bdag/.edag Strangler-Fig & Dual Checkers', repo: 'physproof', path: 'docs/council/CNL-20261220-3702_noetheron_autophysis_execution_strategy.md' },
+          { kind: 'DR', tag: 'DR-20261220-4B50', title: 'Beyond Lean: Prover-Independent Pure CIC_0, Alternative Verifiers & Formal Epistemologies', repo: 'physproof', path: 'docs/research/DR-20261220-4B50_prover_independent_cic0_epistemology.md' },
+          { kind: 'DR', tag: 'DR-20261217-39F1', title: 'Beyond Lean 4: Strata Verified Micro-Kernel, .bdag Packfiles & Hermetic Wasm64 Tactics', repo: 'physproof', path: 'docs/research/DR-20261217-39F1_robust_lean_alternative_microkernel.md' },
           { kind: 'CNL', tag: 'CNL-20261220-BC75', title: 'Consolidate Verified Metal via Modified Option A+ Behind Hard PR-0 Gate', repo: 'system', path: 'docs/council/CNL-20261220-BC75_verified_metal_consolidation.md' },
           { kind: 'DR', tag: 'DR-20261220-1C48', title: 'Verified Metal & PhysProof: Architecture, Mission, Systems SOTA & Engine Synthesis', repo: 'system', path: 'docs/research/DR-20261220-1C48_verified_metal_physproof_synthesis.md' },
           { kind: 'DR', tag: 'DR-20261217-28F2', title: 'Pure-CIC_0 Lrat0 Verifier, Stage-0 VCG Clause-Binding & Zero-Trust Fleet Governance', repo: 'forge', path: 'docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md' },
@@ -440,6 +999,74 @@ export const PANEL_DOCS = {
   },
 };
 
+function extractRefId(tag, relPath) {
+  const s = `${tag || ''} ${relPath || ''}`;
+  const m = /\b((?:CNL|DR)-\d{8}-[A-Z0-9]+)\b/i.exec(s);
+  return m ? m[1].toUpperCase() : '';
+}
+
+function inferDateFallback(tag, relPath) {
+  const s = `${relPath || ''} ${tag || ''}`;
+  const iso = /(\d{4}-\d{2}-\d{2})/.exec(s);
+  if (iso) return iso[1];
+  const comp = /(?:CNL|DR)-(\d{4})(\d{2})(\d{2})-/.exec(s);
+  if (comp) return `${comp[1]}-${comp[2]}-${comp[3]}`;
+  return '2026-12-05';
+}
+
+function inferDocTypeFallback(item) {
+  const k = String(item.kind || '').toUpperCase();
+  const t = String(item.tag || '').toUpperCase();
+  const p = String(item.path || '').toLowerCase();
+  if (k === 'CNL') return 'council';
+  if (k === 'DR') return 'research';
+  if (k === 'TRUST') return 'trust';
+  if (k === 'INDEX' || t === 'HISTORICAL') return 'archive';
+  if (t === 'LAUNCH' || p.includes('launch_prompt')) return 'launch';
+  if (k === 'AUDIT' && p.includes('docs/audits/')) return 'audit';
+  if (k === 'AUDIT' || t.startsWith('VERDICT') || p.includes('receipt') || p.includes('verdict_card')) return 'receipt';
+  return 'blueprint';
+}
+
+export function getDocMeta(repo, relPath) {
+  const direct = DOC_META[`${repo}:${relPath}`];
+  if (direct) return direct;
+  const low = `${repo}:${String(relPath || '').toLowerCase()}`;
+  for (const [k, v] of Object.entries(DOC_META)) {
+    if (k.toLowerCase() === low) return v;
+  }
+  return null;
+}
+
+export function enrichDocItem(item, panels = null) {
+  const meta = getDocMeta(item.repo, item.path);
+  const docType = (meta && DOC_TYPES[meta.docType] ? meta.docType : inferDocTypeFallback(item));
+  const date = meta?.date || inferDateFallback(item.tag, item.path);
+  const words = Number(meta?.words || 0);
+  const readMin = words > 0 ? Math.max(1, Math.round(words / 230)) : 0;
+  const refId = extractRefId(item.tag, item.path);
+  const repoInfo = REPO_INFO[item.repo] || REPO_INFO.physproof;
+  return {
+    kind: item.kind,
+    tag: item.tag,
+    title: item.title,
+    repo: item.repo,
+    repo_slug: REPO_SLUG[item.repo] || repoInfo.slug || item.repo,
+    repo_layer: repoInfo.layer,
+    path: item.path,
+    github_url: ghDocUrl(item.repo, item.path),
+    doc_type: docType,
+    date,
+    living: Boolean(meta?.living),
+    signal: meta?.signal || DOC_TYPES[docType]?.label || '',
+    summary: meta?.summary || '',
+    ref_id: refId,
+    words,
+    read_min: readMin,
+    panels: panels ? [...panels] : Array.isArray(item.panels) ? [...item.panels] : [],
+  };
+}
+
 // Deduplicated canonical flat catalog across all 4 active repos (every unique repo:path pair + owning panels)
 const _byRepoPath = new Map();
 for (const [panelKey, panel] of Object.entries(PANEL_DOCS)) {
@@ -448,16 +1075,7 @@ for (const [panelKey, panel] of Object.entries(PANEL_DOCS)) {
       const rpKey = `${item.repo}:${(item.path || '').toLowerCase()}`;
       let rec = _byRepoPath.get(rpKey);
       if (!rec) {
-        rec = {
-          kind: item.kind,
-          tag: item.tag,
-          title: item.title,
-          repo: item.repo,
-          repo_slug: REPO_SLUG[item.repo] || item.repo,
-          path: item.path,
-          github_url: ghDocUrl(item.repo, item.path),
-          panels: [],
-        };
+        rec = enrichDocItem(item, []);
         _byRepoPath.set(rpKey, rec);
       }
       if (!rec.panels.includes(panelKey)) rec.panels.push(panelKey);
@@ -466,6 +1084,94 @@ for (const [panelKey, panel] of Object.entries(PANEL_DOCS)) {
 }
 
 export const ALL_DOCS = [..._byRepoPath.values()];
+
+export const LATEST_DOC_DATE = ALL_DOCS.reduce(
+  (best, d) => (d.date && d.date > best ? d.date : best),
+  '2026-12-01'
+);
+
+export const EARLIEST_DOC_DATE = ALL_DOCS.reduce(
+  (best, d) => (d.date && d.date < best ? d.date : best),
+  LATEST_DOC_DATE
+);
+
+const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+export function formatDocDate(isoDate) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoDate || ''));
+  if (!m) return String(isoDate || '');
+  const mo = MONTHS_SHORT[Number(m[2]) - 1] || m[2];
+  return `${mo} ${Number(m[3])}, ${m[1]}`;
+}
+
+export function diffDaysIso(olderIso, newerIso) {
+  const a = Date.parse(`${olderIso}T00:00:00Z`);
+  const b = Date.parse(`${newerIso}T00:00:00Z`);
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return 999;
+  return Math.round((b - a) / 86400000);
+}
+
+export function formatRelativeRecency(isoDate, refIso = LATEST_DOC_DATE) {
+  const d = diffDaysIso(isoDate, refIso);
+  if (d <= 0) return 'Latest';
+  if (d === 1) return '1d ago';
+  if (d < 7) return `${d}d ago`;
+  if (d < 14) return '1w ago';
+  if (d < 30) return `${Math.floor(d / 7)}w ago`;
+  return `${Math.max(1, Math.floor(d / 30))}mo ago`;
+}
+
+export function getRecencyBucket(isoDate, refIso = LATEST_DOC_DATE, living = false) {
+  if (living) return { key: 'living', label: 'LIVING CONTRACTS & REPO INDEXES', desc: 'Continuously synced trust ratchets & directory guides' };
+  const d = diffDaysIso(isoDate, refIso);
+  if (d <= 2) return { key: 'latest', label: 'LATEST · LAST 48 HOURS', desc: 'Newest Council rulings, dossiers & launch waves' };
+  if (d <= 7) return { key: 'week', label: 'PAST 7 DAYS', desc: 'Recent campaigns, blueprints & empirical receipts' };
+  if (String(isoDate || '').startsWith('2026-12')) return { key: 'dec', label: 'EARLIER IN DEC 2026', desc: 'Foundational December 2026 charters, audits & studies' };
+  return { key: 'earlier', label: 'NOV 2026 & EARLIER', desc: 'Early project strategy & historical provenance' };
+}
+
+export function sortDocs(list, mode = 'newest') {
+  const arr = [...list];
+  const typeRank = (d) => DOC_TYPES[d.doc_type]?.order ?? 9;
+  const repoRank = (d) => ({ physproof: 0, system: 1, metal: 1, forge: 2, live: 3 }[d.repo] ?? 4);
+  if (mode === 'curated') return arr;
+  if (mode === 'oldest') {
+    return arr.sort((a, b) =>
+      String(a.date || '').localeCompare(String(b.date || ''))
+      || typeRank(a) - typeRank(b)
+      || a.title.localeCompare(b.title)
+    );
+  }
+  if (mode === 'type') {
+    return arr.sort((a, b) =>
+      typeRank(a) - typeRank(b)
+      || String(b.date || '').localeCompare(String(a.date || ''))
+      || a.title.localeCompare(b.title)
+    );
+  }
+  if (mode === 'repo') {
+    return arr.sort((a, b) =>
+      repoRank(a) - repoRank(b)
+      || String(b.date || '').localeCompare(String(a.date || ''))
+      || typeRank(a) - typeRank(b)
+      || a.title.localeCompare(b.title)
+    );
+  }
+  if (mode === 'depth') {
+    return arr.sort((a, b) =>
+      (b.words || 0) - (a.words || 0)
+      || String(b.date || '').localeCompare(String(a.date || ''))
+      || a.title.localeCompare(b.title)
+    );
+  }
+  // Default: 'newest' — newest date first, fixed docs ahead of living indexes within same date, then archetype priority
+  return arr.sort((a, b) =>
+    String(b.date || '').localeCompare(String(a.date || ''))
+    || (a.living ? 1 : 0) - (b.living ? 1 : 0)
+    || typeRank(a) - typeRank(b)
+    || a.title.localeCompare(b.title)
+  );
+}
 
 // Context-safe lookup map: repo-qualified keys (`${repo}:${path}`) take absolute priority over bare basenames.
 const DOC_LOOKUP = new Map();
@@ -493,6 +1199,7 @@ function normalizeCtxRepo(ctxRepo) {
   if (k === 'lean-os' || k === 'physproof-system' || k === 'soc' || k === 'os') return 'system';
   if (k === 'physproof-live') return 'live';
   if (k === 'physproof-forge') return 'forge';
+  if (k === 'metal' || k === 'verified-metal') return 'metal';
   return 'physproof';
 }
 
@@ -554,24 +1261,33 @@ export function lookupDocByToken(rawToken, ctxRepo = 'physproof') {
   return null;
 }
 
-export function searchDocsCatalog({ q = '', repo = '', kind = '', panel = '', limit = 50 } = {}) {
+export function searchDocsCatalog({ q = '', repo = '', kind = '', docType = '', panel = '', sort = '', limit = 50 } = {}) {
   const qTokens = String(q || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
   const rFilter = repo ? normalizeCtxRepo(repo) : '';
   const kFilter = String(kind || '').trim().toUpperCase();
+  const dtFilter = String(docType || '').trim().toLowerCase();
   const pFilter = String(panel || '').trim().toLowerCase();
   const maxN = Math.max(1, Math.min(200, Number(limit) || 50));
 
   const out = [];
   for (const doc of ALL_DOCS) {
-    if (rFilter && doc.repo !== rFilter) continue;
+    if (rFilter) {
+      if (rFilter === 'system') {
+        if (doc.repo !== 'system' && doc.repo !== 'metal') continue;
+      } else if (doc.repo !== rFilter) {
+        continue;
+      }
+    }
     if (kFilter && doc.kind !== kFilter) continue;
-    if (pFilter && !doc.panels.includes(pFilter)) continue;
+    if (dtFilter && doc.doc_type !== dtFilter) continue;
+    if (pFilter && pFilter !== 'all' && !doc.panels.includes(pFilter)) continue;
     if (qTokens.length) {
-      const hay = `${doc.tag} ${doc.title} ${doc.repo} ${doc.repo_slug} ${doc.path} ${doc.kind} ${doc.panels.join(' ')}`.toLowerCase();
+      const tm = DOC_TYPES[doc.doc_type];
+      const hay = `${doc.tag} ${doc.ref_id} ${doc.title} ${doc.summary} ${doc.signal} ${doc.date} ${doc.doc_type} ${tm?.fullLabel || ''} ${doc.repo} ${doc.repo_slug} ${doc.path} ${doc.kind} ${doc.panels.join(' ')}`.toLowerCase();
       if (!qTokens.every((t) => hay.includes(t))) continue;
     }
     out.push(doc);
-    if (out.length >= maxN) break;
   }
-  return out;
+  const ordered = sort ? sortDocs(out, sort) : out;
+  return ordered.slice(0, maxN);
 }

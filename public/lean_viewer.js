@@ -920,6 +920,13 @@ export function createLeanViewer(ctx = {}) {
 
   const hdrR = document.createElement('div');
   hdrR.className = 'lv-hdr-r';
+  const docsBtn = document.createElement('button');
+  docsBtn.id = 'lv-docs-btn';
+  docsBtn.type = 'button';
+  docsBtn.className = 'btn btn-xs';
+  docsBtn.dataset.tipKey = 'lv.docs_archive';
+  docsBtn.textContent = 'DOCS';
+  docsBtn.hidden = true;
   const dossierBtn = document.createElement('button');
   dossierBtn.id = 'lv-dossier-btn';
   dossierBtn.type = 'button';
@@ -949,7 +956,7 @@ export function createLeanViewer(ctx = {}) {
   closeBtn.dataset.tipKey = 'lv.close';
   closeBtn.setAttribute('aria-label', 'Close Lean source viewer');
   closeBtn.textContent = '✕';
-  hdrR.append(dossierBtn, copyBtn, ghLink, maxBtn, closeBtn);
+  hdrR.append(docsBtn, dossierBtn, copyBtn, ghLink, maxBtn, closeBtn);
   hdr.append(hdrL, hdrR);
 
   const toolbar = document.createElement('div');
@@ -1087,6 +1094,7 @@ export function createLeanViewer(ctx = {}) {
     const isMd = kind === 'md';
     const isGloss = kind === 'glossary';
     modeBtn.hidden = isGloss;
+    docsBtn.hidden = !(isMd || isGloss);
     foldBtn.hidden = isMd || isGloss;
     copyBtn.hidden = isGloss;
     ghLink.hidden = isGloss;
@@ -1690,6 +1698,12 @@ export function createLeanViewer(ctx = {}) {
       setTimeout(() => { copyBtn.textContent = 'COPY'; }, 1200);
     } catch (_) {}
   });
+  docsBtn.addEventListener('click', () => {
+    close();
+    import(assetUrl('/docs_catalog.js'))
+      .then((m) => m.reopenDocsFrame?.())
+      .catch(() => document.getElementById('footer-docs-btn')?.click());
+  });
   dossierBtn.addEventListener('click', () => {
     const dEl = ctx.getModDossierEl?.() || document.getElementById('mod-dossier');
     const dossierOpen = Boolean(dEl && !dEl.hidden);
@@ -1875,6 +1889,7 @@ export function createLeanViewer(ctx = {}) {
 
     drawerEl.hidden = false;
     drawerEl.dataset.viewerKind = isMd ? 'md' : 'lean';
+    docsBtn.hidden = !isMd;
     titleEl.textContent = resolved.facet ? `${displayMod} :${resolved.facet}` : displayMod;
     titleEl.dataset.tipLive = directUrl || `${repoLabel}/${relPath}`;
     refPill.textContent = directUrl ? 'physproof.thisness.us' : `${repoLabel} @ ${String(sha).slice(0, 8)}`;
