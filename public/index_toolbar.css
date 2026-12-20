@@ -1,4 +1,5 @@
 /* PhysProof Live — Strictly Lazy INDEX Toolbar Popovers (Area Symbology + Multi-Vendor Selector) */
+@layer views{
 .idx-pop{position:absolute;top:calc(100% + 5px);left:0;z-index:48;background:var(--s1);border:1px solid var(--rule-hi);border-radius:var(--radius-ctrl);box-shadow:0 14px 36px rgba(0,0,0,.94);display:flex;flex-direction:column;max-height:min(68vh,460px);overflow:hidden}
 .idx-pop-area{width:252px}
 .idx-pop-vendor{width:340px}
@@ -57,5 +58,6 @@
 .md-frontier-card{margin-top:8px;padding:7px 9px;border:1px solid var(--rule-hi);background:#02050a;display:flex;flex-direction:column;gap:5px;font-size:10.5px}
 .md-frontier-hdr{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:9.5px;font-weight:700;letter-spacing:.07em;color:var(--ink-2)}
 .md-frontier-row{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
-.md-grad-chip{font-size:9.5px;padding:1px 6px;border:1px solid var(--rule-hi);background:var(--s1);color:var(--live);cursor:pointer;font:inherit}
+.md-grad-chip{display:inline-flex;align-items:center;min-height:var(--pill-h-sm);font:inherit;font-size:var(--fs-xs);line-height:14px;padding:0 5px;border:1px solid var(--rule-hi);border-radius:var(--radius-ctrl);background:var(--s1);color:var(--live);cursor:pointer}
 .md-grad-chip:hover{border-color:var(--neon);color:#fff}
+}

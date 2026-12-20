@@ -1,7 +1,8 @@
 /* PhysProof Live — Strictly Lazy #lab/pi OLED Stylesheet (+0 B cold boot on /, zero inline styles) */
+@layer views{
 .pi-lab-root{display:flex;flex-direction:column;gap:12px;min-width:0}
 
-.pi-notice-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:7px 11px;border:1px solid rgba(5,245,255,.32);border-left:3px solid var(--neon);background:linear-gradient(90deg,rgba(5,245,255,.07),#03060b 55%);font-size:11px;line-height:1.45;color:var(--ink-1)}
+.pi-notice-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:7px 11px;border:1px solid rgba(56,232,255,.32);border-left:3px solid var(--neon);background:linear-gradient(90deg,rgba(56,232,255,.07),#03060b 55%);font-size:11px;line-height:1.45;color:var(--ink-1)}
 .pi-notice-tag{font-size:9.5px;font-weight:700;letter-spacing:.08em;color:var(--neon);margin-right:8px;white-space:nowrap}
 
 .pi-kpi-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
@@ -17,12 +18,12 @@
 .pi-sec-sub{font-size:10.5px;color:var(--ink-3)}
 
 /* Status Pills */
-.pi-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border:1px solid var(--rule-hi);font-size:9.5px;font-weight:700;letter-spacing:.06em;white-space:nowrap;line-height:1.35}
+.pi-pill{display:inline-flex;align-items:center;gap:4px;min-height:var(--pill-h);padding:1px 6px;border:1px solid var(--rule-hi);border-radius:var(--radius-ctrl);font-size:var(--fs-sm);font-weight:700;letter-spacing:.06em;white-space:nowrap;line-height:1.3}
 .pi-st-proved{border-color:rgba(52,211,153,.55);background:rgba(16,185,129,.14);color:var(--pure)}
 .pi-st-falsified{border-color:rgba(248,113,113,.6);background:rgba(239,68,68,.16);color:#fca5a5}
 .pi-st-audit{border-color:rgba(251,191,36,.55);background:rgba(245,158,11,.14);color:var(--sorry)}
 .pi-st-obstruction{border-color:rgba(192,132,252,.58);background:rgba(168,85,247,.15);color:var(--pillar)}
-.pi-st-progress{border-color:rgba(5,245,255,.45);background:rgba(5,245,255,.1);color:var(--neon)}
+.pi-st-progress{border-color:rgba(56,232,255,.45);background:rgba(56,232,255,.1);color:var(--neon)}
 .pi-st-empirical{border-color:rgba(56,189,248,.45);background:rgba(56,189,248,.11);color:var(--live)}
 
 /* 3-Rung Campaign Scoreboard */
@@ -45,21 +46,21 @@
 .pi-tgt-title{font-size:11.5px;font-weight:700;color:var(--ink-0);line-height:1.32}
 .pi-tgt-plain{font-size:10.5px;color:var(--ink-1);line-height:1.45}
 .pi-tgt-meta{display:flex;flex-wrap:wrap;gap:5px;font-size:10px;color:var(--ink-3);overflow-wrap:anywhere}
-.pi-code-chip{padding:1px 5px;border:1px solid var(--rule);background:#020408;color:var(--ink-2);font-size:10px;overflow-wrap:anywhere}
+.pi-code-chip{display:inline-flex;align-items:center;min-height:var(--pill-h);padding:1px 6px;border:1px solid var(--rule);border-radius:var(--radius-ctrl);background:#020408;color:var(--ink-2);font-size:var(--fs-sm);line-height:1.35;overflow-wrap:anywhere}
 .pi-tgt-acts{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding-top:2px}
 
 /* Wasm Interactive Bench */
 .pi-bench-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:10px;align-items:stretch}
 @media (max-width:1120px){.pi-bench-grid{grid-template-columns:1fr}}
 .pi-ctrl-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
-.pi-num-in{width:128px;padding:4px 7px;border:1px solid var(--rule-hi);background:#010306;color:var(--ink-0);font:inherit;font-size:11.5px;font-variant-numeric:tabular-nums}
+.pi-num-in{width:128px;height:var(--ctrl-h);padding:0 7px;border:1px solid var(--rule-hi);border-radius:var(--radius-ctrl);background:#010306;color:var(--ink-0);font:inherit;font-size:11.5px;font-variant-numeric:tabular-nums}
 .pi-num-in:focus{outline:none;border-color:var(--neon)}
-.pi-sel{padding:4px 7px;border:1px solid var(--rule-hi);background:#010306;color:var(--ink-0);font:inherit;font-size:11px}
+.pi-sel{height:var(--ctrl-h);padding:0 7px;border:1px solid var(--rule-hi);border-radius:var(--radius-ctrl);background:#010306;color:var(--ink-0);font:inherit;font-size:var(--fs-ctrl)}
 .pi-presets{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
 
-.pi-bbp-stage{border:1px solid rgba(5,245,255,.32);background:#010408;padding:10px 11px;display:flex;flex-direction:column;gap:7px}
+.pi-bbp-stage{border:1px solid rgba(56,232,255,.32);background:#010408;padding:10px 11px;display:flex;flex-direction:column;gap:7px}
 .pi-bbp-hex-lbl{font-size:9.5px;font-weight:700;letter-spacing:.08em;color:var(--ink-3)}
-.pi-bbp-hex{font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--neon);font-variant-numeric:tabular-nums;word-break:break-all;line-height:1.35}
+.pi-bbp-hex{font-size:var(--fs-kpi);font-weight:700;letter-spacing:.12em;color:var(--neon);font-variant-numeric:tabular-nums;word-break:break-all;line-height:1.35}
 .pi-bbp-bin{font-size:10.5px;letter-spacing:.06em;color:var(--ink-2);word-break:break-all;line-height:1.45;background:#03060c;border:1px solid var(--rule);padding:6px 8px}
 .pi-bbp-match{padding:4px 8px;border:1px solid rgba(52,211,153,.45);background:rgba(16,185,129,.1);color:var(--pure);font-size:10.5px;font-weight:600}
 .pi-bbp-formula{font-size:10.5px;color:var(--ink-2);line-height:1.45;padding:6px 8px;border-left:2px solid var(--rule-hi);background:#020408}
@@ -88,7 +89,7 @@
 .pi-svg-curve-bc{fill:none;stroke:var(--neon);stroke-width:1.8}
 .pi-svg-curve-lin{fill:none;stroke:var(--pure);stroke-width:1.8}
 .pi-svg-slope-1{fill:none;stroke:rgba(52,211,153,.4);stroke-width:1;stroke-dasharray:4 3}
-.pi-svg-slope-half{fill:none;stroke:rgba(5,245,255,.4);stroke-width:1;stroke-dasharray:4 3}
+.pi-svg-slope-half{fill:none;stroke:rgba(56,232,255,.4);stroke-width:1;stroke-dasharray:4 3}
 .pi-svg-leg-bc{fill:var(--neon);font-size:8.5px;font-weight:700}
 .pi-svg-leg-lin{fill:var(--pure);font-size:8.5px;font-weight:700}
 
@@ -168,3 +169,4 @@
 .pi-lab-root [data-tip-key]:hover>.pi-kpi-k,.pi-lab-root [data-tip-key]:hover>.lab-kv-k,.pi-lab-root [data-tip-key]:hover>.pi-chart-title{text-decoration:underline dotted var(--live);text-underline-offset:3px}
 .pi-lab-root [data-lean-mod]{cursor:pointer}
 .pi-lab-root [data-lean-mod]:hover{border-color:var(--pure);color:var(--ink-0)}
+}

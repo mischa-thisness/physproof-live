@@ -1,8 +1,9 @@
 /* PhysProof Live — Strictly Lazy #lab/v2 5-Lens OLED Instrument Stylesheet (+0 B cold boot on /, zero inline styles) */
+@layer views{
 .lv2-root{display:flex;flex-direction:column;gap:14px;min-width:0;color:var(--ink-1)}
 
 /* Charter / Shard Telemetry Strip */
-.lv2-banner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:9px 12px;border:1px solid rgba(5,245,255,.36);border-left:3px solid var(--neon);background:linear-gradient(90deg,rgba(5,245,255,.08),#000000 58%);font-size:11px;line-height:1.45;color:var(--ink-1)}
+.lv2-banner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:9px 12px;border:1px solid rgba(56,232,255,.36);border-left:3px solid var(--neon);background:linear-gradient(90deg,rgba(56,232,255,.08),#000000 58%);font-size:11px;line-height:1.45;color:var(--ink-1)}
 .lv2-banner-left{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0}
 .lv2-banner-tag{font-size:9.5px;font-weight:700;letter-spacing:.09em;color:var(--neon);white-space:nowrap}
 .lv2-banner-right{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
@@ -13,7 +14,7 @@
 @media (max-width:640px){.lv2-lens-bar{grid-template-columns:1fr}}
 .lv2-lens-btn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:8px 10px;border:1px solid var(--rule);border-top:2px solid var(--rule-hi);background:#000000;color:var(--ink-2);text-align:left;cursor:pointer;font:inherit;transition:border-color .15s,background .15s,color .15s}
 .lv2-lens-btn:hover{border-color:var(--live);color:var(--ink-0)}
-.lv2-lens-btn.active{border-color:rgba(5,245,255,.55);border-top-color:var(--neon);background:linear-gradient(180deg,rgba(5,245,255,.11),#000000 72%);color:var(--ink-0)}
+.lv2-lens-btn.active{border-color:rgba(56,232,255,.55);border-top-color:var(--neon);background:linear-gradient(180deg,rgba(56,232,255,.11),#000000 72%);color:var(--ink-0)}
 .lv2-lens-num{font-size:9px;font-weight:700;letter-spacing:.09em;color:var(--neon)}
 .lv2-lens-lbl{font-size:11.5px;font-weight:700;color:inherit;line-height:1.25}
 .lv2-lens-meta{font-size:9.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
@@ -24,7 +25,7 @@
 @media (max-width:620px){.lv2-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .lv2-kpi{border:1px solid var(--rule-hi);background:#000000;padding:9px 11px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .lv2-kpi-k{font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--ink-3);display:flex;align-items:center;justify-content:space-between;gap:5px}
-.lv2-kpi-v{font-size:16px;font-weight:700;color:var(--ink-0);font-variant-numeric:tabular-nums;line-height:1.2}
+.lv2-kpi-v{font-size:var(--fs-kpi);font-weight:700;color:var(--ink-0);font-variant-numeric:tabular-nums;line-height:1.2}
 .lv2-kpi-v.is-neon{color:var(--neon)}
 .lv2-kpi-v.is-pure{color:var(--pure)}
 .lv2-kpi-v.is-sorry{color:var(--sorry)}
@@ -40,11 +41,11 @@
 .lv2-hdr-right{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 
 /* Pills & Badges (Epistemic Tier, SPDX, Containment, Padding, Prior Regime) */
-.lv2-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border:1px solid var(--rule-hi);font-size:9.5px;font-weight:700;letter-spacing:.05em;white-space:nowrap;line-height:1.35;background:#02050a;color:var(--ink-1);font-variant-numeric:tabular-nums}
+.lv2-pill{display:inline-flex;align-items:center;gap:4px;min-height:var(--pill-h);padding:1px 6px;border:1px solid var(--rule-hi);border-radius:var(--radius-ctrl);font-size:var(--fs-sm);font-weight:700;letter-spacing:.05em;white-space:nowrap;line-height:1.3;background:#02050a;color:var(--ink-1);font-variant-numeric:tabular-nums}
 .lv2-st-e4,.lv2-st-pure,.lv2-st-cc0,.lv2-st-tight{border-color:rgba(52,211,153,.58);background:rgba(16,185,129,.14);color:var(--pure)}
 .lv2-st-e5,.lv2-st-warn,.lv2-st-ccby,.lv2-st-padded{border-color:rgba(251,191,36,.58);background:rgba(245,158,11,.14);color:var(--sorry)}
 .lv2-st-e3,.lv2-st-live,.lv2-st-perm,.lv2-st-mod{border-color:rgba(56,189,248,.54);background:rgba(56,189,248,.12);color:var(--live)}
-.lv2-st-neon,.lv2-st-active{border-color:rgba(5,245,255,.55);background:rgba(5,245,255,.11);color:var(--neon)}
+.lv2-st-neon,.lv2-st-active{border-color:rgba(56,232,255,.55);background:rgba(56,232,255,.11);color:var(--neon)}
 .lv2-st-crit,.lv2-st-null,.lv2-st-wide{border-color:rgba(248,113,113,.62);background:rgba(239,68,68,.15);color:#fca5a5}
 .lv2-st-gate,.lv2-st-cond{border-color:rgba(192,132,252,.55);background:rgba(168,85,247,.14);color:var(--pillar)}
 .lv2-st-target{border:1px dashed rgba(251,191,36,.62);background:rgba(245,158,11,.08);color:var(--sorry)}
@@ -58,11 +59,11 @@
 
 /* Filter Bar */
 .lv2-filter-row{display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding:7px 9px;border:1px solid var(--rule);background:#020408}
-.lv2-chip-btn{padding:3px 9px;border:1px solid var(--rule-hi);background:#000000;color:var(--ink-2);font:inherit;font-size:10px;font-weight:700;letter-spacing:.05em;cursor:pointer}
+.lv2-chip-btn{display:inline-flex;align-items:center;min-height:var(--pill-h-lg);padding:0 7px;border:1px solid var(--rule-hi);border-radius:var(--radius-ctrl);background:#000000;color:var(--ink-2);font:inherit;font-size:var(--fs-ctrl);font-weight:700;letter-spacing:.05em;cursor:pointer}
 .lv2-chip-btn:hover{border-color:var(--live);color:var(--ink-0)}
-.lv2-chip-btn.active{border-color:var(--neon);background:rgba(5,245,255,.12);color:var(--neon)}
-.lv2-search{flex:1 1 210px;min-width:160px;padding:4px 8px;border:1px solid var(--rule-hi);background:#000000;color:var(--ink-0);font:inherit;font-size:11px}
-.lv2-select{padding:4px 7px;border:1px solid var(--rule-hi);background:#000000;color:var(--ink-1);font:inherit;font-size:10.5px}
+.lv2-chip-btn.active{border-color:var(--neon);background:rgba(56,232,255,.12);color:var(--neon)}
+.lv2-search{flex:1 1 210px;min-width:160px;height:var(--ctrl-h);padding:0 8px;border:1px solid var(--rule-hi);border-radius:var(--radius-ctrl);background:#000000;color:var(--ink-0);font:inherit;font-size:11px}
+.lv2-select{height:var(--ctrl-h);padding:0 7px;border:1px solid var(--rule-hi);border-radius:var(--radius-ctrl);background:#000000;color:var(--ink-1);font:inherit;font-size:var(--fs-ctrl)}
 
 /* Lens 1: Campaigns Grid & Firewall Strip */
 .lv2-firewall-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
@@ -95,7 +96,7 @@
 .lv2-kv-v.is-sorry{color:var(--sorry)}
 .lv2-kv-v.is-crit{color:#fca5a5}
 .lv2-tags-row{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
-.lv2-code-chip{padding:2px 6px;border:1px solid var(--rule);background:#010306;color:var(--ink-2);font-size:10px;overflow-wrap:anywhere}
+.lv2-code-chip{display:inline-flex;align-items:center;min-height:var(--pill-h);padding:1px 6px;border:1px solid var(--rule);border-radius:var(--radius-ctrl);background:#010306;color:var(--ink-2);font-size:var(--fs-sm);line-height:1.35;overflow-wrap:anywhere}
 .lv2-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding-top:2px}
 
 /* Lens 2: 4 Measure Bridges Interactive Explorers */
@@ -104,7 +105,7 @@
 @media (max-width:520px){.lv2-bridge-tabs{grid-template-columns:1fr}}
 .lv2-bridge-tab{border:1px solid var(--rule-hi);border-top:2px solid var(--rule-hi);background:#02050a;padding:8px 10px;display:flex;flex-direction:column;gap:3px;text-align:left;cursor:pointer;font:inherit;color:var(--ink-1)}
 .lv2-bridge-tab:hover{border-color:var(--live)}
-.lv2-bridge-tab.active{border-color:rgba(5,245,255,.55);border-top-color:var(--neon);background:linear-gradient(180deg,rgba(5,245,255,.09),#02050a 70%)}
+.lv2-bridge-tab.active{border-color:rgba(56,232,255,.55);border-top-color:var(--neon);background:linear-gradient(180deg,rgba(56,232,255,.09),#02050a 70%)}
 .lv2-bt-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .lv2-bt-id{font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--neon)}
 .lv2-bt-title{font-size:11.5px;font-weight:700;color:var(--ink-0);line-height:1.3}
@@ -123,17 +124,17 @@
 .lv2-svg-lbl{fill:#e2e8f0;font-size:10px;font-weight:700;font-family:inherit}
 .lv2-svg-val{fill:#94a3b8;font-size:9.5px;font-family:inherit}
 .lv2-svg-bar-pure{fill:#34d399}
-.lv2-svg-bar-neon{fill:#05f5ff}
+.lv2-svg-bar-neon{fill:var(--neon)}
 .lv2-svg-bar-warn{fill:#fbbf24}
 .lv2-svg-bar-crit{fill:#f87171}
 .lv2-svg-bar-live{fill:#38bdf8}
 .lv2-svg-bar-pillar{fill:#c084fc}
 .lv2-svg-err{stroke:#e2e8f0;stroke-width:1.6}
 .lv2-svg-band{fill:rgba(52,211,153,.14);stroke:rgba(52,211,153,.5);stroke-width:1}
-.lv2-svg-ell-lcdm{fill:rgba(5,245,255,.12);stroke:#05f5ff;stroke-width:1.5}
+.lv2-svg-ell-lcdm{fill:rgba(56,232,255,.12);stroke:var(--neon);stroke-width:1.5}
 .lv2-svg-ell-shift{fill:rgba(251,191,36,.14);stroke:#fbbf24;stroke-width:1.5;stroke-dasharray:4 3}
 .lv2-svg-note{fill:#fbbf24;font-size:8.5px;font-weight:700;font-family:inherit}
-.lv2-eq-box{padding:7px 9px;border:1px solid rgba(5,245,255,.26);background:#000000;color:var(--neon);font-size:11px;font-weight:600;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.lv2-eq-box{padding:7px 9px;border:1px solid rgba(56,232,255,.26);background:#000000;color:var(--neon);font-size:11px;font-weight:600;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
 .lv2-warn-box{padding:7px 9px;border:1px dashed rgba(251,191,36,.52);border-left:3px solid var(--sorry);background:rgba(245,158,11,.08);font-size:10.5px;color:#fde68a;line-height:1.45}
 .lv2-neg-box{padding:7px 9px;border:1px solid rgba(248,113,113,.42);border-left:3px solid #f87171;background:rgba(239,68,68,.07);font-size:10.5px;color:var(--ink-1);line-height:1.45}
 
@@ -144,7 +145,7 @@
 .lv2-tbl{width:100%;border-collapse:collapse;font-size:10.5px;font-variant-numeric:tabular-nums}
 .lv2-tbl th{position:sticky;top:0;z-index:2;background:#050a12;border-bottom:1px solid var(--rule-hi);padding:6px 8px;text-align:left;font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--ink-3);white-space:nowrap}
 .lv2-tbl td{padding:6px 8px;border-bottom:1px solid #0d1522;vertical-align:top;color:var(--ink-1);line-height:1.38}
-.lv2-tbl tr:hover td{background:rgba(5,245,255,.04)}
+.lv2-tbl tr:hover td{background:rgba(56,232,255,.04)}
 .lv2-tbl .num{text-align:right;white-space:nowrap}
 .lv2-exp-name{font-weight:700;color:var(--ink-0);display:block}
 .lv2-exp-sub{font-size:9.5px;color:var(--ink-3);display:block;overflow-wrap:anywhere}
@@ -178,3 +179,4 @@
 .lv2-root [data-tip-key]:hover>.lv2-kpi-k,.lv2-root [data-tip-key]:hover>.lv2-kv-k{text-decoration:underline dotted var(--live);text-underline-offset:3px}
 .lv2-root [data-lean-mod],.lv2-root [data-lean-decl]{cursor:pointer}
 .lv2-root [data-lean-mod]:hover,.lv2-root [data-lean-decl]:hover{border-color:var(--pure);color:var(--ink-0)}
+}

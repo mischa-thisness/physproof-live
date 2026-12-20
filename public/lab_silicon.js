@@ -399,7 +399,7 @@ function drawSiliconDie(ctx, W, H, vtc, timeS) {
   ctx.restore();
 
   ctx.fillStyle = vddCol;
-  ctx.font = '700 12px monospace';
+  ctx.font = '700 12px "Google Sans Code", ui-monospace, monospace';
   ctx.fillText(`METAL-1 · V_DD = ${(vtc.vddMv / 1000).toFixed(2)} V`, 62, vddY - 11);
   if (mut === 1) {
     ctx.fillStyle = '#fbbf24';
@@ -424,7 +424,7 @@ function drawSiliconDie(ctx, W, H, vtc, timeS) {
   ctx.stroke();
   ctx.restore();
   ctx.fillStyle = '#6ec8e8';
-  ctx.font = '700 12px monospace';
+  ctx.font = '700 12px "Google Sans Code", ui-monospace, monospace';
   ctx.fillText('METAL-1 · GND (0.00 V · P-SUBSTRATE BULK)', 62, gndY + 20);
 
   // === Upper PMOS Pull-Up Well (or MutantC1 Swapped NMOS / MutantC2 Open) ===
@@ -456,7 +456,7 @@ function drawSiliconDie(ctx, W, H, vtc, timeS) {
     ctx.lineTo(cx - 14, pmosY + 14);
     ctx.stroke();
     ctx.fillStyle = '#ff7a95';
-    ctx.font = '700 11px monospace';
+    ctx.font = '700 11px "Google Sans Code", ui-monospace, monospace';
     ctx.fillText('OPEN PULL-UP', cx + 22, pmosY - 2);
     ctx.fillText('HIGH-Z (MetaX)', cx + 22, pmosY + 14);
   } else {
@@ -491,10 +491,10 @@ function drawSiliconDie(ctx, W, H, vtc, timeS) {
       ctx.stroke();
     }
     ctx.fillStyle = mut === 1 ? '#fbbf24' : '#f5b841';
-    ctx.font = '700 11px monospace';
+    ctx.font = '700 11px "Google Sans Code", ui-monospace, monospace';
     ctx.fillText(mut === 1 ? 'SWAPPED NMOS!' : 'PMOS PULL-UP', cx + 24, pmosY - 6);
     ctx.fillStyle = '#94a3b8';
-    ctx.font = '600 10px monospace';
+    ctx.font = '600 10px "Google Sans Code", ui-monospace, monospace';
     ctx.fillText(`I_p = ${vtc.opIp.toFixed(1)} uA`, cx + 24, pmosY + 11);
   }
 
@@ -546,10 +546,10 @@ function drawSiliconDie(ctx, W, H, vtc, timeS) {
   ctx.stroke();
 
   ctx.fillStyle = '#38e8ff';
-  ctx.font = '700 11px monospace';
+  ctx.font = '700 11px "Google Sans Code", ui-monospace, monospace';
   ctx.fillText('NMOS PULL-DN', cx + 24, nmosY - 6);
   ctx.fillStyle = '#94a3b8';
-  ctx.font = '600 10px monospace';
+  ctx.font = '600 10px "Google Sans Code", ui-monospace, monospace';
   ctx.fillText(`I_n = ${vtc.opIn.toFixed(1)} uA`, cx + 24, nmosY + 11);
 
   // Source trace NMOS -> GND
@@ -584,13 +584,13 @@ function drawSiliconDie(ctx, W, H, vtc, timeS) {
   ctx.lineWidth = 1.6;
   ctx.stroke();
   ctx.fillStyle = '#94a3b8';
-  ctx.font = '700 10px monospace';
+  ctx.font = '700 10px "Google Sans Code", ui-monospace, monospace';
   ctx.fillText('POLY GATE IN', 32, midY - 14);
   ctx.fillStyle = inCol;
-  ctx.font = '800 15px monospace';
+  ctx.font = '800 15px "Google Sans Code", ui-monospace, monospace';
   ctx.fillText(`${vtc.opVin.toFixed(0)} mV`, 32, midY + 7);
   ctx.fillStyle = '#cbd5e1';
-  ctx.font = '600 10px monospace';
+  ctx.font = '600 10px "Google Sans Code", ui-monospace, monospace';
   ctx.fillText(mut === 5 ? 'BURIDAN LOCK' : `V_M=${vtc.vM.toFixed(0)}mV`, 32, midY + 23);
 
   // === Right Output Node + Load Capacitor C_L ===
@@ -644,10 +644,10 @@ function drawSiliconDie(ctx, W, H, vtc, timeS) {
   ctx.fillRect(meterX + 8, meterY + meterH - 12 - fillH, 66, 3);
 
   ctx.fillStyle = '#94a3b8';
-  ctx.font = '700 9.5px monospace';
+  ctx.font = '700 9.5px "Google Sans Code", ui-monospace, monospace';
   ctx.fillText('V_OUT NODE', meterX + 8, meterY + 16);
   ctx.fillStyle = latCol;
-  ctx.font = '800 13px monospace';
+  ctx.font = '800 13px "Google Sans Code", ui-monospace, monospace';
   ctx.fillText(`${vtc.opVout.toFixed(0)} mV`, meterX + 8, meterY + 34);
 
   // Lattice pill card
@@ -658,10 +658,10 @@ function drawSiliconDie(ctx, W, H, vtc, timeS) {
   ctx.lineWidth = 1.6;
   ctx.stroke();
   ctx.fillStyle = '#94a3b8';
-  ctx.font = '700 9px monospace';
+  ctx.font = '700 9px "Google Sans Code", ui-monospace, monospace';
   ctx.fillText(`C_L = ${(1 + 0.65 * (vtc.fanout - 1)).toFixed(2)} fF (FO=${vtc.fanout})`, meterX - 34, meterY + meterH + 30);
   ctx.fillStyle = latCol;
-  ctx.font = '800 12px monospace';
+  ctx.font = '800 12px "Google Sans Code", ui-monospace, monospace';
   ctx.fillText(`LATTICE: ${vtc.latticeName}`, meterX - 34, meterY + meterH + 50);
 
   // === Animated Carrier Particle Streams ===
@@ -749,7 +749,7 @@ function drawSiliconDie(ctx, W, H, vtc, timeS) {
       ctx.stroke();
     }
     ctx.fillStyle = '#e9d5ff';
-    ctx.font = '800 12px monospace';
+    ctx.font = '800 12px "Google Sans Code", ui-monospace, monospace';
     ctx.fillText('? MetaX', cx + 82, midY - 12);
     ctx.restore();
   }
@@ -764,7 +764,7 @@ function drawSiliconDie(ctx, W, H, vtc, timeS) {
     ctx.fill();
     ctx.stroke();
     ctx.fillStyle = '#ff809a';
-    ctx.font = '700 10px monospace';
+    ctx.font = '700 10px "Google Sans Code", ui-monospace, monospace';
     ctx.fillText('DC STATIC PASSES — BUT DFF', 30, 80);
     ctx.fillText('phi1 ^ phi2 OVERLAP RACES BELOW', 30, 96);
     ctx.restore();
@@ -772,7 +772,7 @@ function drawSiliconDie(ctx, W, H, vtc, timeS) {
 
   // Subtle supply-level micro-bar in top-right corner
   ctx.fillStyle = '#64748b';
-  ctx.font = '600 9.5px monospace';
+  ctx.font = '600 9.5px "Google Sans Code", ui-monospace, monospace';
   ctx.fillText(`V_DD SCALE ${(vddFrac * 100).toFixed(0)}%`, W - 124, 24);
 }
 
@@ -795,7 +795,7 @@ function drawButterflyVtc(ctx, W, H, vtc) {
   const mapY = (v) => padT + plotH - (Math.max(0, Math.min(vdd, v)) / vdd) * plotH;
 
   // Grid & axis labels
-  ctx.font = '600 10px monospace';
+  ctx.font = '600 10px "Google Sans Code", ui-monospace, monospace';
   for (let i = 0; i <= 4; i++) {
     const mv = (vdd * i) / 4;
     const x = mapX(mv);
@@ -838,7 +838,7 @@ function drawButterflyVtc(ctx, W, H, vtc) {
     ctx.strokeRect(xIl, padT, xIh - xIl, plotH);
     ctx.setLineDash([]);
     ctx.fillStyle = '#c084fc';
-    ctx.font = '700 9.5px monospace';
+    ctx.font = '700 9.5px "Google Sans Code", ui-monospace, monospace';
     ctx.fillText('BURIDAN CHASM (V_IL, V_IH)', xIl + 4, padT + 13);
   }
 
@@ -855,7 +855,7 @@ function drawButterflyVtc(ctx, W, H, vtc) {
     ctx.lineWidth = 1.2;
     ctx.strokeRect(ux, uy, uw, uh);
     ctx.fillStyle = '#f5b841';
-    ctx.font = '700 10px monospace';
+    ctx.font = '700 10px "Google Sans Code", ui-monospace, monospace';
     ctx.fillText(`NM_H ${vtc.nmH.toFixed(0)}mV`, ux + 6, uy + 15);
 
     // Lower-right NM_L square: x in [vIh, vOh], y in [vOl, vIl]
@@ -877,7 +877,7 @@ function drawButterflyVtc(ctx, W, H, vtc) {
     ctx.lineWidth = 1.4;
     ctx.stroke();
     ctx.fillStyle = '#ff809a';
-    ctx.font = '800 11px monospace';
+    ctx.font = '800 11px "Google Sans Code", ui-monospace, monospace';
     ctx.textAlign = 'center';
     ctx.fillText(
       vtc.mutantId === 1
@@ -984,7 +984,7 @@ function drawButterflyVtc(ctx, W, H, vtc) {
   ctx.restore();
 
   // Top Legend
-  ctx.font = '700 10px monospace';
+  ctx.font = '700 10px "Google Sans Code", ui-monospace, monospace';
   ctx.fillStyle = '#38e8ff';
   ctx.fillText('― V_out(V_in)', padL, 18);
   ctx.fillStyle = '#f5b841';
@@ -1012,7 +1012,7 @@ function drawDffScope(ctx, W, H, dff) {
   const mapX = (t) => padL + (t / 1000) * plotW;
 
   // Time grid (every 100 ps)
-  ctx.font = '600 10px monospace';
+  ctx.font = '600 10px "Google Sans Code", ui-monospace, monospace';
   for (let t = 0; t <= 1000; t += 100) {
     const x = mapX(t);
     ctx.strokeStyle = t === 500 ? '#23344d' : '#111b29';
@@ -1044,11 +1044,11 @@ function drawDffScope(ctx, W, H, dff) {
     ctx.fillStyle = 'rgba(255,64,102,0.26)';
     ctx.fillRect(ovX0, padT, Math.max(4, ovX1 - ovX0), plotH);
     ctx.fillStyle = '#ff7a95';
-    ctx.font = '800 10px monospace';
+    ctx.font = '800 10px "Google Sans Code", ui-monospace, monospace';
     ctx.fillText(`OVERLAP ${dff.effOverlapPs.toFixed(0)}ps (ShortConflict!)`, ovX0 + 4, padT + 12);
   } else {
     ctx.fillStyle = '#c084fc';
-    ctx.font = '700 9.5px monospace';
+    ctx.font = '700 9.5px "Google Sans Code", ui-monospace, monospace';
     ctx.fillText(`t_su / t_h WINDOW`, suX0 + 3, padT + 12);
   }
 
@@ -1095,7 +1095,7 @@ function drawDffScope(ctx, W, H, dff) {
 
     // Channel label
     ctx.fillStyle = ln.col;
-    ctx.font = '700 10.5px monospace';
+    ctx.font = '700 10.5px "Google Sans Code", ui-monospace, monospace';
     ctx.fillText(ln.label, 10, yBase + laneH * 0.58);
 
     // Waveform path

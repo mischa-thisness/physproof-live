@@ -1,7 +1,8 @@
 /* PhysProof Live — Consolidated Bare-Metal Commercial Silicon Panel (#soc · lazy CSS, +0 B cold boot) */
+@layer views {
 .soc-metal-workbench {
   margin-top: 14px;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--rule-hi);
   padding-top: 12px;
   display: flex;
   flex-direction: column;
@@ -15,9 +16,9 @@
 }
 
 .soc-metal-card {
-  background: var(--bg-elev, #07090d);
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  background: var(--s1);
+  border: 1px solid var(--rule-hi);
+  border-radius: var(--radius-pane);
   padding: 10px 12px;
   display: flex;
   flex-direction: column;
@@ -41,22 +42,22 @@
 }
 
 .soc-metal-card-name {
-  font-family: var(--mono);
-  font-size: 12px;
+  font-family: var(--font);
+  font-size: var(--fs-md);
   font-weight: 700;
-  color: var(--fg);
+  color: var(--ink-0);
 }
 
 .soc-metal-card-meta {
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 11px;
-  color: var(--muted);
+  color: var(--ink-2);
 }
 
 .soc-metal-card-desc {
-  font-size: 11.5px;
+  font-size: var(--fs);
   line-height: 1.45;
-  color: var(--fg-dim, #cbd5e1);
+  color: var(--ink-1);
 }
 
 .soc-metal-labs {
@@ -66,9 +67,9 @@
 }
 
 .soc-metal-lab {
-  background: var(--bg-elev, #07090d);
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  background: var(--s1);
+  border: 1px solid var(--rule-hi);
+  border-radius: var(--radius-pane);
   padding: 10px 12px;
   display: flex;
   flex-direction: column;
@@ -82,17 +83,17 @@
 }
 
 .soc-metal-out {
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 11px;
   line-height: 1.5;
-  background: #000000;
-  border: 1px solid var(--border);
-  border-radius: 4px;
+  background: var(--s0);
+  border: 1px solid var(--rule-hi);
+  border-radius: var(--radius-ctrl);
   padding: 8px 10px;
   margin: 0;
   white-space: pre-wrap;
   word-break: break-word;
-  color: var(--fg);
+  color: var(--ink-0);
 }
 
 .soc-metal-out.is-ok {
@@ -106,9 +107,9 @@
 }
 
 .noeth-coanchor-box.is-drawer {
-  background: var(--bg-elev, #07090d);
+  background: var(--s1);
   border: 1px solid rgba(52, 211, 153, 0.35);
-  border-radius: 6px;
+  border-radius: var(--radius-pane);
   padding: 8px 10px;
   margin-bottom: 10px;
 }
@@ -128,10 +129,10 @@
 }
 
 .noeth-summary-title {
-  font-family: var(--mono);
+  font-family: var(--font);
   font-size: 11px;
   font-weight: 700;
-  color: var(--fg);
+  color: var(--ink-0);
 }
 
 .noeth-body {
@@ -148,9 +149,9 @@
 }
 
 .noeth-stat {
-  background: #000000;
-  border: 1px solid var(--border);
-  border-radius: 5px;
+  background: var(--s0);
+  border: 1px solid var(--rule-hi);
+  border-radius: var(--radius-pane);
   padding: 7px 9px;
   display: flex;
   flex-direction: column;
@@ -170,17 +171,17 @@
 }
 
 .noeth-stat-lbl {
-  font-family: var(--mono);
-  font-size: 10.5px;
+  font-family: var(--font);
+  font-size: var(--fs-ctrl);
   font-weight: 700;
-  color: var(--fg);
+  color: var(--ink-0);
 }
 
 .noeth-stat-meta {
-  font-family: var(--mono);
-  font-size: 10.5px;
+  font-family: var(--font);
+  font-size: var(--fs-ctrl);
   line-height: 1.4;
-  color: var(--muted);
+  color: var(--ink-2);
 }
 
 @media (max-width: 960px) {
@@ -189,4 +190,5 @@
   .noeth-grid {
     grid-template-columns: 1fr;
   }
+}
 }

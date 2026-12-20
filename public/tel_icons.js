@@ -422,7 +422,7 @@ export function createCountryFlagSvg(codeRaw) {
       fill: '#94a3b8',
       'font-size': 7,
       'font-weight': 700,
-      'font-family': 'ui-monospace, monospace',
+      'font-family': '"Google Sans Code", ui-monospace, monospace',
     });
     txt.textContent = code;
     svg.appendChild(txt);

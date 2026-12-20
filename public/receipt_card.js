@@ -57,8 +57,8 @@ export function buildReceiptSvg(spec = {}) {
     return (
       `  <g transform="translate(${x},${y})">\n` +
       `    <rect width="${cellW}" height="${cellH}" rx="4" fill="#090c10" stroke="#1e293b" stroke-width="1"/>\n` +
-      `    <text x="12" y="16" fill="#94a3b8" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="0.8">${escXml(k)}</text>\n` +
-      `    <text x="12" y="34" fill="#f8fafc" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="600">${escXml(v)}</text>\n` +
+      `    <text x="12" y="16" fill="#94a3b8" font-family="'Google Sans Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="9.5" letter-spacing="0.8">${escXml(k)}</text>\n` +
+      `    <text x="12" y="34" fill="#f8fafc" font-family="'Google Sans Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12" font-weight="600">${escXml(v)}</text>\n` +
       `  </g>`
     );
   }).join('\n');
@@ -70,16 +70,16 @@ export function buildReceiptSvg(spec = {}) {
     `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340" role="img" aria-label="${escXml(title)}">\n` +
     `  <rect width="760" height="340" rx="8" fill="#000000" stroke="${theme.border}" stroke-width="1.5"/>\n` +
     `  <rect x="0" y="0" width="760" height="4" rx="2" fill="${theme.accent}"/>\n` +
-    `  <text x="28" y="34" fill="${theme.accent}" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="700" letter-spacing="1.4">PHYSPROOF · VERIFICATION RECEIPT</text>\n` +
+    `  <text x="28" y="34" fill="${theme.accent}" font-family="'Google Sans Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11" font-weight="700" letter-spacing="1.4">PHYSPROOF · VERIFICATION RECEIPT</text>\n` +
     `  <rect x="${pillX.toFixed(0)}" y="18" width="${pillW.toFixed(0)}" height="22" rx="11" fill="${theme.accentBg}" stroke="${theme.border}" stroke-width="1"/>\n` +
-    `  <text x="${(pillX + pillW / 2).toFixed(0)}" y="32.5" text-anchor="middle" fill="${theme.pillText}" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="0.6">${escXml(badge)}</text>\n` +
-    `  <text x="28" y="70" fill="#ffffff" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="17" font-weight="700">${escXml(title)}</text>\n` +
-    `  <text x="28" y="94" fill="#94a3b8" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5">${escXml(subtitle)}</text>\n` +
+    `  <text x="${(pillX + pillW / 2).toFixed(0)}" y="32.5" text-anchor="middle" fill="${theme.pillText}" font-family="'Google Sans Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="700" letter-spacing="0.6">${escXml(badge)}</text>\n` +
+    `  <text x="28" y="70" fill="#ffffff" font-family="'Google Sans Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="17" font-weight="700">${escXml(title)}</text>\n` +
+    `  <text x="28" y="94" fill="#94a3b8" font-family="'Google Sans Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="11.5">${escXml(subtitle)}</text>\n` +
     `  <line x1="28" y1="108" x2="732" y2="108" stroke="#1e293b" stroke-width="1"/>\n` +
     `${gridCells}\n` +
     `  <line x1="28" y1="292" x2="732" y2="292" stroke="#1e293b" stroke-width="1"/>\n` +
-    `  <text x="28" y="317" fill="#64748b" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10">${escXml(footer)}</text>\n` +
-    `  <text x="732" y="317" text-anchor="end" fill="${theme.accent}" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="600">${escXml(url)}</text>\n` +
+    `  <text x="28" y="317" fill="#64748b" font-family="'Google Sans Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10">${escXml(footer)}</text>\n` +
+    `  <text x="732" y="317" text-anchor="end" fill="${theme.accent}" font-family="'Google Sans Code',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="10" font-weight="600">${escXml(url)}</text>\n` +
     `</svg>\n`
   );
 }

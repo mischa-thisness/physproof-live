@@ -1,4 +1,5 @@
 /* PhysProof Live — Strictly Lazy #graph Precision Optical Instrument Styles (+0 B cold boot on app.css) */
+@layer views {
 .graph-live-rail {
   position: absolute;
   top: 10px;
@@ -284,17 +285,21 @@
   border-radius: 0 2px 2px 0;
   background: rgba(52, 211, 153, 0.08);
   color: #6ee7b7;
-  font: 600 10px/1 var(--font-mono, ui-monospace, monospace);
+  font: 600 var(--fs-sm)/1 var(--font);
   cursor: pointer;
 }
 .g-why-src:hover { background: rgba(52, 211, 153, 0.22); border-color: #34d399; color: #fff; }
 .g-why-more-btn {
-  padding: 2px 7px;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--pill-h);
+  padding: 1px 6px;
   border: 1px dashed rgba(56, 189, 248, 0.36);
-  border-radius: 2px;
+  border-radius: var(--radius-ctrl);
   background: rgba(56, 189, 248, 0.06);
   color: #7dd3fc;
   font: inherit;
+  font-size: var(--fs-sm);
   cursor: pointer;
 }
 .g-why-more-btn:hover { background: rgba(56, 189, 248, 0.18); color: #fff; }
@@ -307,12 +312,15 @@
   border-top: 1px solid rgba(56, 189, 248, 0.14);
 }
 .g-why-tool-btn {
-  padding: 2px 6px;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--pill-h);
+  padding: 1px 6px;
   border: 1px solid rgba(56, 189, 248, 0.3);
-  border-radius: 2px;
+  border-radius: var(--radius-ctrl);
   background: #04080f;
   color: #7dd3fc;
-  font: 600 9.5px/1.3 var(--font-mono, ui-monospace, monospace);
+  font: 600 var(--fs-xs)/1.3 var(--font);
   cursor: pointer;
 }
 .g-why-tool-btn:hover { border-color: #7dd3fc; background: rgba(56, 189, 248, 0.16); color: #fff; }
@@ -357,7 +365,7 @@
 .gtb-title {
   font-weight: 700;
   color: #fef08a;
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-family: var(--font);
 }
 .gtb-note {
   color: #cbd5e1;
@@ -368,7 +376,7 @@
 .g-lens-cat{display:flex;flex-direction:column;gap:4px}
 .g-lens-cat-lbl{font-size:9px;letter-spacing:.08em;color:var(--ink-3)}
 .g-lens-cat-btns{display:flex;flex-wrap:wrap;gap:4px}
-.g-lens-cat-btns .fbtn{border:1px solid var(--rule-hi);padding:3px 7px;font-size:10.5px}
+.g-lens-cat-btns .fbtn{border:1px solid var(--rule-hi);border-radius:var(--radius-ctrl);min-height:var(--ctrl-h-sm);padding:0 7px;font-size:var(--fs-ctrl)}
 #graph-search-cnt:not(:empty){background:#02060c;padding:0 5px;border:1px solid rgba(56,189,248,.35);border-radius:2px;color:var(--live)}
 
 /* Context & Breadcrumb Strip + Session Horizon + Snapshot Freshness */
@@ -403,8 +411,8 @@
   gap: 4px;
   min-width: 0;
   color: var(--ink-3);
-  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
-  font-size: 11.5px;
+  font-family: var(--font);
+  font-size: 11px;
 }
 .gctx-crumb-sep {
   color: #475569;
@@ -432,18 +440,22 @@
 .gctx-back-btn:hover { border-color: #dfc186; color: #fff; background: rgba(223, 193, 134, 0.12); }
 .gctx-back-btn[hidden] { display: none; }
 .gctx-horizon .fbtn {
-  padding: 1.5px 6px;
-  font-size: 9.5px;
+  min-height: var(--ctrl-h-xs);
+  padding: 0 6px;
+  font-size: var(--fs-xs);
   letter-spacing: 0.05em;
 }
 .gctx-fresh {
-  font-family: var(--font-mono, ui-monospace, monospace);
-  font-size: 9.5px;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--pill-h);
+  font-family: var(--font);
+  font-size: var(--fs-xs);
   color: var(--ink-3);
   padding: 1px 6px;
   border: 1px solid #16202e;
   background: #03060b;
-  border-radius: 2px;
+  border-radius: var(--radius-ctrl);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
@@ -479,8 +491,8 @@
   gap: 6px;
 }
 .gatlas-pct {
-  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
-  font-size: 19px;
+  font-family: var(--font);
+  font-size: var(--fs-kpi);
   font-weight: 700;
   letter-spacing: -0.02em;
   color: #f8fafc;
@@ -530,10 +542,10 @@
   padding: 4px 6px;
   background: transparent;
   border: 1px solid transparent;
-  border-radius: 2px;
+  border-radius: var(--radius-ctrl);
   color: var(--ink-2);
-  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
-  font-size: 11.5px;
+  font-family: var(--font);
+  font-size: 11px;
   text-align: left;
   cursor: pointer;
   min-width: 0;
@@ -570,7 +582,7 @@
 }
 .gatlas-cnt {
   flex: 0 0 auto;
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-family: var(--font);
   font-size: 9.5px;
   color: #64748b;
   font-variant-numeric: tabular-nums;
@@ -661,7 +673,7 @@
   border: 0;
   border-right: 1px solid #16202e;
   color: var(--ink-2);
-  font: 600 13px/1 var(--font-mono, ui-monospace, monospace);
+  font: 600 13px/1 var(--font);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -689,7 +701,7 @@
   border: 0;
   padding: 3px 6px;
   text-align: center;
-  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  font-family: var(--font);
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -710,6 +722,8 @@
   border: 0;
   padding: 2px 5px;
   text-align: center;
+  font: inherit;
+  font-size: 11px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -717,7 +731,7 @@
   transition: opacity 160ms ease;
 }
 .glbl-sec-t {
-  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  font-family: var(--font);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.10em;
@@ -728,7 +742,7 @@
 }
 .glbl-sector:hover .glbl-sec-t { color: #ffffff; text-shadow: 0 0 10px rgba(56, 189, 248, 0.55), 0 0 4px #000; }
 .glbl-sec-s {
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-family: var(--font);
   font-size: 9px;
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -761,7 +775,7 @@
   transform: translate(-50%, -100%);
   pointer-events: none;
   text-align: center;
-  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  font-family: var(--font);
   font-size: 11px;
   font-weight: 500;
   color: rgba(226, 234, 244, 0.92);
@@ -775,19 +789,19 @@
 .glbl-landmark.is-pillar { color: #e9d5ff; font-weight: 600; }
 .glbl-landmark.is-debt { color: #fde68a; }
 .glbl-landmark.is-micro {
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-family: var(--font);
   font-size: 9.5px;
   color: rgba(186, 198, 214, 0.86);
 }
 .glbl-landmark.is-focus {
-  font-family: var(--font-mono, ui-monospace, monospace);
+  font-family: var(--font);
   font-size: 11px;
   font-weight: 700;
   color: #ffffff;
   background: rgba(2, 6, 12, 0.88);
   border: 1px solid rgba(56, 189, 248, 0.72);
   padding: 1.5px 6px;
-  border-radius: 2px;
+  border-radius: var(--radius-ctrl);
   max-width: 340px;
 }
 .glbl-focus-sub {
@@ -797,7 +811,8 @@
   color: #93c5fd;
   margin-top: 1px;
 }
-
+}
+@layer responsive {
 @container (max-width: 1020px) {
   .graph-atlas-drawer {
     width: min(264px, 82vw);
@@ -816,4 +831,5 @@
   .graph-hud { top: 6px; bottom: auto; height: auto; }
   .graph-zoom-ctrls { bottom: 44px; left: 6px; }
   .graph-stage.has-atlas .graph-live-rail { left: 6px; max-width: calc(100% - 12px); }
+}
 }

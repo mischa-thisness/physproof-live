@@ -6807,7 +6807,7 @@ function isNoiseTraceEvent(ev) {
 
     // 2. Backdrop Structural Guides & Astrolabe Geometry (Tau-Ceti-inspired depth rings + open LEAN 4 · CIC_0 core)
     o2d.save();
-    o2d.font = `600 ${Math.round(9.5 * dpr)}px ui-monospace, monospace`;
+    o2d.font = `600 ${Math.round(9.5 * dpr)}px "Google Sans Code", ui-monospace, monospace`;
     if (layoutMode === LAYOUT_RADIAL) {
       const [cx0, cy0] = toPx(0, 0);
       const [rCoreX] = toPx(0.24, 0);
@@ -6879,7 +6879,7 @@ function isNoiseTraceEvent(ev) {
       const depthTicks = [15, 30, 45, 60].filter((d) => d < maxLayer);
       o2d.textAlign = 'center';
       o2d.textBaseline = 'bottom';
-      o2d.font = `500 ${Math.round(8.5 * dpr)}px ui-monospace, monospace`;
+      o2d.font = `500 ${Math.round(8.5 * dpr)}px "Google Sans Code", ui-monospace, monospace`;
       for (const dTick of depthTicks) {
         const rw = 0.255 + 0.705 * Math.sqrt(dTick / Math.max(1, maxLayer));
         const [rx] = toPx(rw, 0);
@@ -7261,7 +7261,7 @@ function isNoiseTraceEvent(ev) {
       }
 
       // Ephemeral rising optical activity & confirmation tags ("✓ BUILT 1.4s", "READ ×5", "EXEC", "AUDIT", "THINK", "DISPATCH")
-      o2d.font = `700 ${Math.round(9.2 * dpr)}px ui-monospace, monospace`;
+      o2d.font = `700 ${Math.round(9.2 * dpr)}px "Google Sans Code", ui-monospace, monospace`;
       o2d.textAlign = 'center';
       o2d.textBaseline = 'bottom';
       for (let i = builtToasts.length - 1; i >= 0; i--) {
@@ -7562,7 +7562,7 @@ function isNoiseTraceEvent(ev) {
       return true;
     }
 
-    o2d.font = `${Math.round(10.5 * dpr)}px ui-monospace, monospace`;
+    o2d.font = `${Math.round(10.5 * dpr)}px "Google Sans Code", ui-monospace, monospace`;
     // Priority 1: Focused / hovered / active live node
     const focusId = selectedId >= 0 ? selectedId : hoveredId;
     if (focusId >= 0 && focusId < rows.length) {
@@ -7572,7 +7572,7 @@ function isNoiseTraceEvent(ev) {
     }
     // Priority 1.1: Always pin crisp optical labels for In-Flight Frontier Satellites, FAILED, WORKING, & Live Focus nodes
     if (!deltaMilestone && frontierVirtualByMod.size > 0) {
-      o2d.font = `700 ${Math.round(9.5 * dpr)}px ui-monospace, monospace`;
+      o2d.font = `700 ${Math.round(9.5 * dpr)}px "Google Sans Code", ui-monospace, monospace`;
       for (const [, v] of frontierVirtualByMod.entries()) {
         const [vwx, vwy] = computeVirtualPos(v);
         const [px, py] = toPx(vwx, vwy);
@@ -7597,7 +7597,7 @@ function isNoiseTraceEvent(ev) {
       }
     }
     if (!deltaMilestone && sessionLiveById.size > 0) {
-      o2d.font = `600 ${Math.round(9.5 * dpr)}px ui-monospace, monospace`;
+      o2d.font = `600 ${Math.round(9.5 * dpr)}px "Google Sans Code", ui-monospace, monospace`;
       for (const [id, info] of sessionLiveById.entries()) {
         if (id === focusId || isHiddenBarrel(id) || !rows[id]) continue;
         const leaf = (rows[id].path || '').split('.').slice(-1)[0] || shortModName(rows[id].path);
@@ -7689,7 +7689,7 @@ function isNoiseTraceEvent(ev) {
       o2d.restore();
 
       // Priority DELTA labels (Dual -> New -> B3 -> E3 -> Fix -> Gates)
-      o2d.font = `600 ${Math.round(9.5 * dpr)}px ui-monospace, monospace`;
+      o2d.font = `600 ${Math.round(9.5 * dpr)}px "Google Sans Code", ui-monospace, monospace`;
       for (const role of ['dual', 'added', 'b3', 'e3', 'fix', 'gate']) {
         const st = ROLE_STYLES[role];
         for (const id of idsByRole.get(role)) {
@@ -7700,7 +7700,7 @@ function isNoiseTraceEvent(ev) {
       }
     }
     if (customIsolateSet && customIsolateSet.ids.size > 0 && !deltaMilestone) {
-      o2d.font = `600 ${Math.round(9.5 * dpr)}px ui-monospace, monospace`;
+      o2d.font = `600 ${Math.round(9.5 * dpr)}px "Google Sans Code", ui-monospace, monospace`;
       let shown = 0;
       for (const cid of customIsolateSet.ids) {
         if (cid === focusId) continue;
@@ -7717,7 +7717,7 @@ function isNoiseTraceEvent(ev) {
     }
     // Priority 1.5: Always label PhysProof-SoC Silicon RTL modules when SILICON lens is active
     if (!deltaMilestone && lensMode === LENS_SILICON && siliconDirectIds.size > 0) {
-      o2d.font = `600 ${Math.round(9.5 * dpr)}px ui-monospace, monospace`;
+      o2d.font = `600 ${Math.round(9.5 * dpr)}px "Google Sans Code", ui-monospace, monospace`;
       for (const sid of siliconDirectIds) {
         if (sid === focusId) continue;
         const silMeta = siliconMap?.get(rows[sid]?.path);

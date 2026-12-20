@@ -932,12 +932,12 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       ctx.stroke();
 
       ctx.fillStyle = '#34d399';
-      ctx.font = '10px ui-monospace, monospace';
+      ctx.font = '10px "Google Sans Code", ui-monospace, monospace';
       ctx.fillText('Ω₀.₅ (V ≤ 0.5)', Math.min(toX(0.32), w - 92), Math.max(24, toY(0.78)));
       ctx.fillStyle = '#38bdf8';
       ctx.fillText('B₀.₀₆₂₅ / V≤1/64', Math.min(toX(0.08), w - 106), toY(-0.14));
       ctx.fillStyle = '#64748b';
-      ctx.font = '11px ui-monospace, monospace';
+      ctx.font = '11px "Google Sans Code", ui-monospace, monospace';
       ctx.fillText('x = q − 1 →', w - 88, toY(0) - 6);
       ctx.fillText('↑ v (velocity)', Math.min(toX(0) + 6, w - 96), 14);
       const hint5b = w < 440
@@ -999,7 +999,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
         ctx.arc(ex, ey, 3, 0, Math.PI * 2);
         ctx.fill();
         ctx.fillStyle = '#576070';
-        ctx.font = '10px ui-monospace, monospace';
+        ctx.font = '10px "Google Sans Code", ui-monospace, monospace';
         ctx.fillText(eq.lbl, ex + 5, ey - 5);
       }
     } else {
@@ -1015,7 +1015,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     }
 
     ctx.fillStyle = '#64748b';
-    ctx.font = '11px ui-monospace, monospace';
+    ctx.font = '11px "Google Sans Code", ui-monospace, monospace';
     ctx.fillText('q (position) →', w - 98, toY(0) - 6);
     ctx.fillText('↑ p (momentum)', toX(0) + 6, 14);
     ctx.fillText('CLICK PHASE PLANE TO RE-SEED (q₀, p₀)', 10, h - 10);
@@ -1098,7 +1098,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       }
     }
 
-    phaseCtx.font = '11px ui-monospace, monospace';
+    phaseCtx.font = '11px "Google Sans Code", ui-monospace, monospace';
     const legItems = [];
     let maxLegW = 72;
     for (const ig of traces) {
@@ -1136,7 +1136,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       const sxSad = Math.round(toX(-1.0)) + 0.5;
       const sadY = Math.min(h - 28, Math.max(legendBottom + 14, 72));
       const sadLbl = 'saddle x=−1';
-      phaseCtx.font = '10px ui-monospace, monospace';
+      phaseCtx.font = '10px "Google Sans Code", ui-monospace, monospace';
       const sw = Math.ceil(phaseCtx.measureText(sadLbl).width) + 8;
       phaseCtx.fillStyle = 'rgba(0, 0, 0, 0.82)';
       phaseCtx.fillRect(sxSad + 3, sadY - 10, sw, 14);
@@ -1201,7 +1201,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       oscCtx.setLineDash([]);
 
       oscCtx.fillStyle = '#64748b';
-      oscCtx.font = '10px ui-monospace, monospace';
+      oscCtx.font = '10px "Google Sans Code", ui-monospace, monospace';
       oscCtx.fillText(`V=${vMax.toFixed(2)}`, 4, padT + 8);
       oscCtx.fillStyle = '#34d399';
       oscCtx.fillText('c=0.50', 4, Math.max(padT + 18, yC + 3));
@@ -1250,7 +1250,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       }
 
       oscCtx.fillStyle = '#94a3b8';
-      oscCtx.font = '10px ui-monospace, monospace';
+      oscCtx.font = '10px "Google Sans Code", ui-monospace, monospace';
       oscCtx.fillText('SOLID: V(x,v) LYAPUNOV   |   DASHED WHITE: Q4.11 u(x,v) ∈ [−4,4]', padL + 4, 12);
       oscCtx.fillText(`window: last ${win} steps (h = 1/16, γ = 127/128)`, w - 252, h - 5);
       return;
@@ -1281,7 +1281,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     oscCtx.stroke();
 
     oscCtx.fillStyle = '#64748b';
-    oscCtx.font = '10px ui-monospace, monospace';
+    oscCtx.font = '10px "Google Sans Code", ui-monospace, monospace';
     oscCtx.fillText(`+${fmtSci(yMax)}`, 4, padT + 8);
     oscCtx.fillText('0.0', 24, y0 + 3);
     oscCtx.fillText(`-${fmtSci(yMax)}`, 4, padT + ph - 2);
@@ -1326,7 +1326,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     }
 
     oscCtx.fillStyle = '#94a3b8';
-    oscCtx.font = '10px ui-monospace, monospace';
+    oscCtx.font = '10px "Google Sans Code", ui-monospace, monospace';
     const shadowLbl = sysId === 1 ? 'ΔH̃_HO(t) [EXACT INVARIANT]' : 'ΔH̃₂(t) [2ND-ORDER BCH SHADOW]';
     oscCtx.fillText(`SOLID: ΔH(t) = H(t) − H₀   |   DASHED WHITE: ${shadowLbl}`, padL + 4, 12);
     oscCtx.fillText(`window: last ${win} steps (dt = ${hStep.toFixed(2)})`, w - 196, h - 5);

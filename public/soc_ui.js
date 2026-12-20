@@ -1537,7 +1537,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     const mapY = (v) => padT + ph - ((Math.log10(Math.max(5, v)) - yMinLog) / (yMaxLog - yMinLog)) * ph;
 
     // Top compact legend strip
-    ctx.font = '10px ui-monospace, Consolas, monospace';
+    ctx.font = '10px "Google Sans Code", ui-monospace, Consolas, monospace';
     const legItems = [
       ['#34d399', 'Yosys Equiv'],
       ['#38bdf8', 'Submod Equiv'],
@@ -1566,7 +1566,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     // Log gridlines & readable ticks
     const xTicks = [10, 50, 100, 500, 1000, 2000].filter((v) => Math.log10(v) <= xMaxLog);
     const yTicks = [10, 50, 100, 500, 1000].filter((v) => Math.log10(v) <= yMaxLog);
-    ctx.font = '9.5px ui-monospace, Consolas, monospace';
+    ctx.font = '9.5px "Google Sans Code", ui-monospace, Consolas, monospace';
     for (const tv of xTicks) {
       const gx = mapX(tv);
       ctx.strokeStyle = tv === 10 || tv === 100 || tv === 1000 ? '#1b2330' : '#10151d';
@@ -1587,7 +1587,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     }
     ctx.textAlign = 'left';
     ctx.fillStyle = '#9aa3b2';
-    ctx.font = '700 9.5px ui-monospace, Consolas, monospace';
+    ctx.font = '700 9.5px "Google Sans Code", ui-monospace, Consolas, monospace';
     ctx.fillText('LUT4', 6, padT + 6);
     ctx.textAlign = 'center';
     ctx.fillText('ECP5 Total Cells (log₁₀)', padL + pw * 0.5, ch - 4);
@@ -1642,7 +1642,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
 
     // Collision-free label placement with leader lines (guaranteed zero overlap at all widths)
     const placedBoxes = pts.map((p) => [p.x - p.r - 3, p.y - p.r - 3, p.x + p.r + 3, p.y + p.r + 3]);
-    ctx.font = '10px ui-monospace, Consolas, monospace';
+    ctx.font = '10px "Google Sans Code", ui-monospace, Consolas, monospace';
     const lh = 14;
     for (const p of pts) {
       const lbl = p.mod.replace(/^pp_|^tt_um_/, '');
@@ -1924,7 +1924,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     ctx.strokeStyle = '#1d2129';
     ctx.beginPath(); ctx.moveTo(lblW + 0.5, 0); ctx.lineTo(lblW + 0.5, ch); ctx.stroke();
 
-    ctx.font = '9.5px ui-monospace, Consolas, monospace';
+    ctx.font = '9.5px "Google Sans Code", ui-monospace, Consolas, monospace';
     for (let t = 0; t < tracks.length; t++) {
       const tr = tracks[t];
       const y0 = t * rowH;
@@ -2315,11 +2315,11 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         const sky = manifest?.eda?.sky130_librelane || manifest?.eda?.sky130 || null;
         const cellsTxt = sky?.total_cells ? `${sky.total_cells.toLocaleString()} SKY130A cells` : '4,467 SKY130A cells · 160.5×154.7 µm · DRC=0';
         octx.fillStyle = '#38bdf8';
-        octx.font = '700 12px ui-monospace, Consolas, monospace';
+        octx.font = '700 12px "Google Sans Code", ui-monospace, Consolas, monospace';
         octx.fillText('SKY130A DIE LAYOUT — REAL PLACED CELLS ONLY', bx + 16, by + 26);
 
         octx.fillStyle = '#e4e7ec';
-        octx.font = '11px ui-monospace, Consolas, monospace';
+        octx.font = '11px "Google Sans Code", ui-monospace, Consolas, monospace';
         octx.fillText('GET /soc-die.bin (LibreLane PPLS binary) is not cached on this host (404).', bx + 16, by + 52);
         octx.fillStyle = '#9aa5b6';
         octx.fillText('PhysProof never renders synthetic/placeholder standard-cell artwork.', bx + 16, by + 74);
@@ -2377,7 +2377,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         octx.fillStyle = 'rgba(0, 0, 0, 0.86)';
         octx.fillRect(0, 0, cssW, vp.padTop - 2);
         octx.fillStyle = '#34d399';
-        octx.font = '700 11px ui-monospace, Consolas, monospace';
+        octx.font = '700 11px "Google Sans Code", ui-monospace, Consolas, monospace';
         const wUm = (dieData.dieWNm / 1000).toFixed(1);
         const hUm = (dieData.dieHNm / 1000).toFixed(1);
         octx.fillText(
@@ -2389,7 +2389,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         // Bottom legend + hovered cell micrometer inspector
         octx.fillStyle = 'rgba(0, 0, 0, 0.88)';
         octx.fillRect(0, cssH - vp.padBot, cssW, vp.padBot);
-        octx.font = '10px ui-monospace, Consolas, monospace';
+        octx.font = '10px "Google Sans Code", ui-monospace, Consolas, monospace';
         if (hoveredDieCell) {
           const cxUm = (hoveredDieCell.x * dieData.dieWNm / 1000).toFixed(2);
           const cyUm = ((1 - hoveredDieCell.y - hoveredDieCell.h) * dieData.dieHNm / 1000).toFixed(2);
@@ -2438,10 +2438,10 @@ export async function mountSocObservatory(rootEl, opts = {}) {
           : cssW < 420
             ? 'Tap block to inspect & verify'
             : 'Click any block to inspect wires & verify in Wasm';
-      octx.font = '700 9.5px ui-monospace, Consolas, monospace';
+      octx.font = '700 9.5px "Google Sans Code", ui-monospace, Consolas, monospace';
       let legendNeedW = 12;
       for (const [, lbl] of items) legendNeedW += measureCachedWidth(octx, lbl) + 26;
-      octx.font = '9.5px ui-monospace, Consolas, monospace';
+      octx.font = '9.5px "Google Sans Code", ui-monospace, Consolas, monospace';
       const hintW = measureCachedWidth(octx, lensHint);
       const stackHint = legendNeedW + hintW + 18 > cssW;
       const barH = stackHint ? Math.max(40, cssH * 0.125) : Math.max(24, cssH * 0.082);
@@ -2454,7 +2454,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       octx.lineTo(cssW, barH + 0.5);
       octx.stroke();
       const legY = stackHint ? 12 : Math.max(12, cssH * 0.042);
-      octx.font = '700 9.5px ui-monospace, Consolas, monospace';
+      octx.font = '700 9.5px "Google Sans Code", ui-monospace, Consolas, monospace';
       octx.textBaseline = 'middle';
       let lx = 12;
       for (const [col, lbl] of items) {
@@ -2465,7 +2465,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         lx += measureCachedWidth(octx, lbl) + 26;
       }
       octx.fillStyle = '#64748b';
-      octx.font = '9.5px ui-monospace, Consolas, monospace';
+      octx.font = '9.5px "Google Sans Code", ui-monospace, Consolas, monospace';
       if (stackHint) {
         octx.textAlign = 'left';
         octx.fillText(lensHint, 12, Math.min(barH - 10, legY + 17));
@@ -2483,7 +2483,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         [0.77, '04 · VERILOG + ECP5 SILICON'],
       ];
       octx.fillStyle = '#8b94a5';
-      octx.font = '700 10px ui-monospace, Consolas, monospace';
+      octx.font = '700 10px "Google Sans Code", ui-monospace, Consolas, monospace';
       for (const [cx, lbl] of colHeaders) octx.fillText(lbl, cx * cssW, 18);
     }
 
@@ -2604,7 +2604,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       let titleMaxW = innerW;
       if (viewMode === 'block' && rw >= 165) {
         const chipTxt = n.tier === 'lean_kernel_proved' ? 'PROVED' : n.tier === 'equivalence_checked' ? 'EQUIV' : 'TCB';
-        octx.font = '700 8.5px ui-monospace, Consolas, monospace';
+        octx.font = '700 8.5px "Google Sans Code", ui-monospace, Consolas, monospace';
         const cw2 = measureCachedWidth(octx, chipTxt) + 8;
         const cx2 = rx + rw - pad - cw2;
         const cy2 = ry + 7;
@@ -2619,12 +2619,12 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       }
 
       octx.fillStyle = isSel || isHov ? '#ffffff' : '#edf2f7';
-      octx.font = `700 ${rw < 155 ? 10 : 11}px ui-monospace, Consolas, monospace`;
+      octx.font = `700 ${rw < 155 ? 10 : 11}px "Google Sans Code", ui-monospace, Consolas, monospace`;
       octx.fillText(ellipsize(octx, n.short, titleMaxW), rx + pad, ry + 18);
 
       if (rh >= 36) {
         octx.fillStyle = '#94a3b8';
-        octx.font = '10px ui-monospace, Consolas, monospace';
+        octx.font = '10px "Google Sans Code", ui-monospace, Consolas, monospace';
         const line2Y = rh >= 66 ? ry + 39 : ry + 33;
         octx.fillText(ellipsize(octx, n.sub, innerW), rx + pad, line2Y);
       }
@@ -2633,7 +2633,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         const line3Y = rh >= 74 ? ry + 62 : ry + 52;
         const ecp5 = n.ecp5Key ? manifest?.eda?.yosys_ecp5?.modules?.[n.ecp5Key] : null;
         const sky = manifest?.eda?.sky130_librelane;
-        octx.font = '600 10px ui-monospace, Consolas, monospace';
+        octx.font = '600 10px "Google Sans Code", ui-monospace, Consolas, monospace';
         if (n.id === 'tt_um_physproof_guard' && sky?.status === 'pass') {
           octx.fillStyle = tc.css;
           octx.fillText(
@@ -2687,7 +2687,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
 
     // Crisp pill micro-labels on Manhattan bus wires (drawn on top of gutters, never inside boxes)
     if (deferredEdgeLabels.length) {
-      octx.font = '600 9px ui-monospace, Consolas, monospace';
+      octx.font = '600 9px "Google Sans Code", ui-monospace, Consolas, monospace';
       octx.textAlign = 'center';
       octx.textBaseline = 'middle';
       for (const lbl of deferredEdgeLabels) {
@@ -2710,7 +2710,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       const v = nodeMap.get('pp_vault_gate');
       if (v) {
         const msg = '✖ U-MODE BLOCKED (mcause=5) · VAULT_CE=0 · RDATA=0x0';
-        octx.font = '700 10px ui-monospace, Consolas, monospace';
+        octx.font = '700 10px "Google Sans Code", ui-monospace, Consolas, monospace';
         const mw = octx.measureText(msg).width + 14;
         const sx = Math.min(cssW - mw - 8, Math.max(8, v.x * cssW));
         const sy = Math.max(26, v.y * cssH - 18);

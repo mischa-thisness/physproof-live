@@ -478,7 +478,7 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
       c.restore();
 
       c.fillStyle = '#94a3b8';
-      c.font = '10px ui-monospace, SFMono-Regular, Menlo, monospace';
+      c.font = '10px "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace';
       c.fillText(`6D QUADROTOR · x=${qx.toFixed(3)} z=${qz.toFixed(3)} θ=${th.toFixed(3)} rad`, 12, 18);
     } else if (sys.id === 'lindblad2q4d') {
       // Bell-manifold coherence disk + fidelity ring
@@ -517,7 +517,7 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
       const r2 = curState.reduce((a, b) => a + b * b, 0);
       const fidelity = Math.max(0, Math.min(1, 1 - 0.5 * r2));
       c.fillStyle = '#94a3b8';
-      c.font = '10px ui-monospace, SFMono-Regular, Menlo, monospace';
+      c.font = '10px "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace';
       c.fillText(`2-QUBIT |Φ+⟩ BELL MANIFOLD · Fidelity F=${(fidelity * 100).toFixed(2)}%`, 12, 18);
     } else {
       // 4D Symplectic Verlet phase portraits (q1, p1) & (q2, p2)
@@ -543,7 +543,7 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
       drawPhase(0, 2, modeColor);
       drawPhase(1, 3, '#38bdf8');
       c.fillStyle = '#94a3b8';
-      c.font = '10px ui-monospace, SFMono-Regular, Menlo, monospace';
+      c.font = '10px "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace';
       c.fillText(`4D SYMPLECTIC VERLET · (q1,p1) & (q2,p2) PHASE ORBIT`, 12, 18);
     }
 
@@ -553,7 +553,7 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
     const ry = 30;
     const rh = cssH - 48;
     c.fillStyle = '#94a3b8';
-    c.font = '10px ui-monospace, SFMono-Regular, Menlo, monospace';
+    c.font = '10px "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace';
     c.fillText(`LYAPUNOV V(x) = xᵀPx · ρ=${sys.rho_fraction}`, rx, 18);
 
     c.strokeStyle = '#1e293b';
