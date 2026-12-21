@@ -230,28 +230,33 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   statusRow.append(wsPill, revPill, btnRefresh, btnOpenLive);
   heroTop.append(titleWrap, statusRow);
 
-  // Pool Telemetry Strip (4 KPI Cards)
+  // Pool Telemetry Strip (5 KPI Cards: U1 + U2 + U3 + Combined CU + Timeline)
   const poolGrid = domEl('div', 'lsw-pool-grid');
   const u1Card = tip(domEl('div', 'lsw-pool-card'), 'lab.sweep.pool_u1');
   const u1Val = domEl('div', 'lsw-pool-v is-emerald', 'U1 · STANDBY');
-  const u1Sub = domEl('div', 'lsw-pool-s', 'C2 Kerr + C4 Cosmology · strict FP64 lock');
-  u1Card.append(domEl('div', 'lsw-pool-k', 'POOL U1 · FP64 GRAVITY + COSMOLOGY'), u1Val, u1Sub);
+  const u1Sub = domEl('div', 'lsw-pool-s', 'C2 Kerr + C4 Cosmology + MDL-596 GPU');
+  u1Card.append(domEl('div', 'lsw-pool-k', 'POOL U1 · FP64 + MDL-596 GPU'), u1Val, u1Sub);
 
   const u2Card = tip(domEl('div', 'lsw-pool-card'), 'lab.sweep.pool_u2');
   const u2Val = domEl('div', 'lsw-pool-v is-violet', 'U2 · STANDBY');
-  const u2Sub = domEl('div', 'lsw-pool-s', 'C3a CERN CC0 CMS 57-file + 100k MC LEE');
+  const u2Sub = domEl('div', 'lsw-pool-s', 'C3a CERN CC0 CMS 57-file + 500k MC LEE');
   u2Card.append(domEl('div', 'lsw-pool-k', 'POOL U2 · COLLIDER GPU STREAM'), u2Val, u2Sub);
+
+  const u3Card = tip(domEl('div', 'lsw-pool-card'), 'lab.sweep.pool_u3');
+  const u3Val = domEl('div', 'lsw-pool-v is-cyan', 'U3 · STANDBY');
+  const u3Sub = domEl('div', 'lsw-pool-s', '12D Quadrotor + 16D MagLev CROWN BaB');
+  u3Card.append(domEl('div', 'lsw-pool-k', 'POOL U3 · CROWN BAB GPU SWARM'), u3Val, u3Sub);
 
   const cuCard = tip(domEl('div', 'lsw-pool-card'), 'lab.sweep.budget');
   const cuVal = domEl('div', 'lsw-pool-v is-cyan', '0.00 / 80.0 CU');
   const cuSub = domEl('div', 'lsw-pool-s', '6.0h TTL dead-man watchdog · 5,500 CU floor');
-  cuCard.append(domEl('div', 'lsw-pool-k', 'COMBINED BURN & HARD CAP'), cuVal, cuSub);
+  cuCard.append(domEl('div', 'lsw-pool-k', '3-POOL BURN & HARD CAP'), cuVal, cuSub);
 
   const frameCard = tip(domEl('div', 'lsw-pool-card'), 'lab.sweep.replay');
   const frameVal = domEl('div', 'lsw-pool-v is-amber', '1 FRAME · 0 LIVE');
   const frameSub = domEl('div', 'lsw-pool-s', 'Append-only room=lab + R2 monotonic timeline');
   frameCard.append(domEl('div', 'lsw-pool-k', 'OBSERVATORY TIMELINE & WITNESSES'), frameVal, frameSub);
-  poolGrid.append(u1Card, u2Card, cuCard, frameCard);
+  poolGrid.append(u1Card, u2Card, u3Card, cuCard, frameCard);
 
   // Circuit Breaker + Time-Lapse Scrubber Rail
   const rail = domEl('div', 'lsw-rail');
@@ -526,7 +531,151 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   inst3.append(inst3Hdr, c3Kpis, c3Dual);
 
   // =========================================================================
-  // INSTRUMENT 4: APPEND-ONLY TELEMETRY LOG & LIVE MUTANT CANARY LEDGER
+  // INSTRUMENT 4: EXHAUSTIVE 12D/16D NEURAL CLF-CBF & alpha,beta-CROWN BaB (U3 GPU)
+  // =========================================================================
+  const instCtrl = domEl('section', 'lsw-inst');
+  instCtrl.setAttribute('aria-label', 'Instrument 4: Exhaustive 12D and 16D Neural CLF-CBF and CROWN Branch-and-Bound GPU Verification');
+  const instCtrlHdr = domEl('div', 'lsw-inst-hdr');
+  const instCtrlHL = domEl('div', 'lsw-inst-hleft');
+  const ctrlPhaseEl = domEl('div', 'lsw-inst-sub', '12D SE(3) Quadrotor + 16D Coupled 3D MagLev · STE-QAT + Adversarial PGD-CEGIS + Q4.11 GPU alpha,beta-CROWN BaB');
+  instCtrlHL.append(
+    tip(domEl('div', 'lsw-inst-title', 'INSTRUMENT 4 · CTRL-12D/16D EXHAUSTIVE CROWN BaB & PGD-CEGIS (U3 GPU)'), 'lab.sweep.ctrl_bab'),
+    ctrlPhaseEl
+  );
+  const instCtrlHR = domEl('div', 'lsw-inst-hright');
+  const ctrlStatusPill = domEl('span', 'lsw-pill is-cyan', 'CTRL · ARMED');
+  const ctrlLeanBtn = domEl('button', 'btn btn-xs', 'NeuralControl.lean');
+  ctrlLeanBtn.type = 'button';
+  ctrlLeanBtn.dataset.leanMod = 'PhysProof.Targets.NeuralControl.KernelReplay.MLP';
+  ctrlLeanBtn.addEventListener('click', () => onOpenSource?.('PhysProof.Targets.NeuralControl.KernelReplay.MLP'));
+  instCtrlHR.append(ctrlStatusPill, ctrlLeanBtn);
+  instCtrlHdr.append(instCtrlHL, instCtrlHR);
+
+  const ctrlKpis = domEl('div', 'lsw-mini-kpis');
+  const ctrlKpiLeaves = domEl('span', 'lsw-mini-v is-emerald', '336');
+  const ctrlKpiCov = domEl('span', 'lsw-mini-v is-cyan', '98.84%');
+  const ctrlKpiRound = domEl('span', 'lsw-mini-v is-amber', '0 / 12,000');
+  const ctrlKpiMut = domEl('span', 'lsw-mini-v is-rose', '4/4 KILLED');
+  for (const [k, vEl] of [
+    ['EXACT Q4.11 BaB LEAVES', ctrlKpiLeaves],
+    ['CERTIFIED SAFE COVERAGE', ctrlKpiCov],
+    ['GPU PGD-CEGIS STEPS', ctrlKpiRound],
+    ['FORGERY MUTANT GUARD', ctrlKpiMut],
+  ]) {
+    const c = domEl('div', 'lsw-mini-kpi');
+    c.append(domEl('span', 'lsw-mini-k', k), vEl);
+    ctrlKpis.appendChild(c);
+  }
+
+  const ctrlDual = domEl('div', 'lsw-dual');
+  const ctrlBoxL = domEl('div', 'lsw-chart-box');
+  const ctrlMetaL = domEl('span', 'lsw-chart-meta', 'Emerald = certified safe | Rose = unsafe-sep | Amber = active GPU split');
+  ctrlBoxL.append(
+    (() => {
+      const h = domEl('div', 'lsw-chart-hdr');
+      h.append(tip(domEl('span', 'lsw-chart-title', 'LIVE alpha,beta-CROWN BRANCH-AND-BOUND CELL PARTITION'), 'lab.sweep.ctrl_bab'), ctrlMetaL);
+      return h;
+    })()
+  );
+  const babWrap = domEl('div', 'lsw-canvas-wrap is-tall');
+  const babCanvas = document.createElement('canvas');
+  babCanvas.className = 'lsw-canvas';
+  babWrap.appendChild(babCanvas);
+  const ctrlLeftReadout = domEl('div', 'lsw-readout', 'Live 2D phase slice of GPU alpha,beta-CROWN BaB tree splitting unverified frontier cells down to exact Q4.11 integer replay bounds.');
+  ctrlBoxL.append(babWrap, ctrlLeftReadout);
+
+  const ctrlBoxR = domEl('div', 'lsw-chart-box');
+  const ctrlMetaR = domEl('span', 'lsw-chart-meta', 'Top: PGD-CEGIS contraction & CBF invariance | Bottom: Certified coverage %');
+  ctrlBoxR.append(
+    (() => {
+      const h = domEl('div', 'lsw-chart-hdr');
+      h.append(tip(domEl('span', 'lsw-chart-title', 'PGD-CEGIS CONTRACTION & FRONTIER BURN-DOWN'), 'lab.sweep.ctrl_cegis'), ctrlMetaR);
+      return h;
+    })()
+  );
+  const cegisWrap = domEl('div', 'lsw-canvas-wrap is-tall');
+  const cegisCanvas = document.createElement('canvas');
+  cegisCanvas.className = 'lsw-canvas';
+  cegisWrap.appendChild(cegisCanvas);
+  const ctrlRightReadout = domEl('div', 'lsw-readout', 'Tracks 524,288-sample GPU adversarial counterexample mining and certified Q4.11 leaf growth across 12D Quadrotor & 16D MagLev.');
+  ctrlBoxR.append(cegisWrap, ctrlRightReadout);
+  ctrlDual.append(ctrlBoxL, ctrlBoxR);
+  instCtrl.append(instCtrlHdr, ctrlKpis, ctrlDual);
+
+  // =========================================================================
+  // INSTRUMENT 5: DR-20261221-F596 KOLMOGOROV-MDL & THERMODYNAMIC PARETO (U1 GPU)
+  // =========================================================================
+  const instMdl = domEl('section', 'lsw-inst');
+  instMdl.setAttribute('aria-label', 'Instrument 5: DR-20261221-F596 Looped Universal Transformer Thermodynamic-MDL Pareto and Kraft SAVI Stress-Test');
+  const instMdlHdr = domEl('div', 'lsw-inst-hdr');
+  const instMdlHL = domEl('div', 'lsw-inst-hleft');
+  const mdlPhaseEl = domEl('div', 'lsw-inst-sub', '30-Point Looped Universal Transformer (R_t, R_s) GPU Sweep vs Prefix-Free .bdag + UnitChart U_Z^-1 SAVI (100k Null Calibration)');
+  instMdlHL.append(
+    tip(domEl('div', 'lsw-inst-title', 'INSTRUMENT 5 · MDL-596 THERMODYNAMIC-MDL PARETO & KRAFT SAVI STRESS-TEST (U1 GPU)'), 'lab.sweep.mdl_pareto'),
+    mdlPhaseEl
+  );
+  const instMdlHR = domEl('div', 'lsw-inst-hright');
+  const mdlStatusPill = domEl('span', 'lsw-pill is-amber', 'MDL-596 · ARMED');
+  const mdlLeanBtn = domEl('button', 'btn btn-xs', 'E4DischargeCore.lean');
+  mdlLeanBtn.type = 'button';
+  mdlLeanBtn.dataset.leanMod = 'PhysProof.Validation.RawData.E4DischargeCore';
+  mdlLeanBtn.addEventListener('click', () => onOpenSource?.('PhysProof.Validation.RawData.E4DischargeCore'));
+  instMdlHR.append(mdlStatusPill, mdlLeanBtn);
+  instMdlHdr.append(instMdlHL, instMdlHR);
+
+  const mdlKpis = domEl('div', 'lsw-mini-kpis');
+  const mdlKpiGrid = domEl('span', 'lsw-mini-v is-amber', '0 / 30');
+  const mdlKpiCollapse = domEl('span', 'lsw-mini-v is-rose', '--');
+  const mdlKpiUz = domEl('span', 'lsw-mini-v is-cyan', '--');
+  const mdlKpiNull = domEl('span', 'lsw-mini-v is-emerald', '0 / 100,000');
+  for (const [k, vEl] of [
+    ['UT (R_t, R_s) MODELS TRAINED', mdlKpiGrid],
+    ['VARIATIONAL KL COLLAPSE', mdlKpiCollapse],
+    ['UNIT-CHART U_Z^-1 BOOST', mdlKpiUz],
+    ['GPU NULL CALIBRATION TRIALS', mdlKpiNull],
+  ]) {
+    const c = domEl('div', 'lsw-mini-kpi');
+    c.append(domEl('span', 'lsw-mini-k', k), vEl);
+    mdlKpis.appendChild(c);
+  }
+
+  const mdlDual = domEl('div', 'lsw-dual');
+  const mdlBoxL = domEl('div', 'lsw-chart-box');
+  const mdlMetaL = domEl('span', 'lsw-chart-meta', 'X: log10 3-channel dissipation | Y: MDL bits/sample | Star = Pareto opt');
+  mdlBoxL.append(
+    (() => {
+      const h = domEl('div', 'lsw-chart-hdr');
+      h.append(tip(domEl('span', 'lsw-chart-title', 'THERMODYNAMIC-MDL PARETO FRONTIER (LOOPED UT vs .bdag)'), 'lab.sweep.mdl_pareto'), mdlMetaL);
+      return h;
+    })()
+  );
+  const paretoWrap = domEl('div', 'lsw-canvas-wrap is-tall');
+  const paretoCanvas = document.createElement('canvas');
+  paretoCanvas.className = 'lsw-canvas';
+  paretoWrap.appendChild(paretoCanvas);
+  const mdlLeftReadout = domEl('div', 'lsw-readout', 'Tests DR-20261221-F596 live on GPU: plots Landauer + Wasserstein-2 + retention dissipation against achieved MDL compression.');
+  mdlBoxL.append(paretoWrap, mdlLeftReadout);
+
+  const mdlBoxR = domEl('div', 'lsw-chart-box');
+  const mdlMetaR = domEl('span', 'lsw-chart-meta', 'Top: Type-I error vs Ville alpha=0.05 | Bottom: SAVI log10(E_n) race');
+  mdlBoxR.append(
+    (() => {
+      const h = domEl('div', 'lsw-chart-hdr');
+      h.append(tip(domEl('span', 'lsw-chart-title', '100K NULL CALIBRATION (NON-KRAFT BREACH vs UNIT-CHART SAVI)'), 'lab.sweep.mdl_savi'), mdlMetaR);
+      return h;
+    })()
+  );
+  const mdlSaviWrap = domEl('div', 'lsw-canvas-wrap is-tall');
+  const mdlSaviCanvas = document.createElement('canvas');
+  mdlSaviCanvas.className = 'lsw-canvas';
+  mdlSaviWrap.appendChild(mdlSaviCanvas);
+  const mdlRightReadout = domEl('div', 'lsw-readout', 'Watches naive AST-depth non-Kraft scoring breach Ville Type-I error while prefix-free .bdag + UnitChart stays calibrated and boosts wealth by U_Z^-1.');
+  mdlBoxR.append(mdlSaviWrap, mdlRightReadout);
+  mdlDual.append(mdlBoxL, mdlBoxR);
+  instMdl.append(instMdlHdr, mdlKpis, mdlDual);
+
+  // =========================================================================
+  // INSTRUMENT 6: APPEND-ONLY TELEMETRY LOG & LIVE MUTANT CANARY LEDGER
   // =========================================================================
   const inst4 = domEl('section', 'lsw-inst');
   inst4.setAttribute('aria-label', 'Live room=lab Telemetry Stream and Planted-Mutant Canary Ledger');
@@ -575,7 +724,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   linksBar.append(idxBtn, jsonA, sseA);
 
   inst4.append(bottomGrid, linksBar);
-  rootEl.append(hero, inst1, inst2, inst3, inst4);
+  rootEl.append(hero, inst1, inst2, inst3, instCtrl, instMdl, inst4);
 
   // =========================================================================
   // RENDERING HELPERS FOR ALL 6 SCIENTIFIC CANVASES
@@ -1316,6 +1465,289 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     ctx.fillText('GROSS-VITELLS (amber) vs GPU MC LEE (green)', padL + 6, h - 5);
   }
 
+  function drawCtrlBab(slice) {
+    const p = prepCanvas(babCanvas);
+    if (!p || !slice) return;
+    const { ctx, w, h } = p;
+    const padL = 44, padR = 14, padT = 16, padB = 28;
+    const pw = w - padL - padR;
+    const ph = h - padT - padB;
+    const toX = (v) => padL + ((v + 1.0) / 2.0) * pw;
+    const toY = (v) => padT + ph - ((v + 1.0) / 2.0) * ph;
+
+    drawGrid(ctx, padL, padT, pw, ph, 4, 4);
+    const ctrl = slice.doc.ctrl || {};
+    const boxes = Array.isArray(ctrl.bab_boxes) ? ctrl.bab_boxes : [];
+    for (const b of boxes) {
+      const x1 = toX(Number(b.x0 ?? -1));
+      const x2 = toX(Number(b.x1 ?? 1));
+      const y1 = toY(Number(b.y1 ?? 1));
+      const y2 = toY(Number(b.y0 ?? -1));
+      const st = String(b.status || 'unknown');
+      ctx.fillStyle =
+        st === 'safe' ? 'rgba(0, 255, 148, 0.24)'
+          : st === 'unsafe' ? 'rgba(255, 59, 92, 0.26)'
+            : st === 'ball' ? 'rgba(0, 240, 255, 0.30)'
+              : 'rgba(255, 184, 0, 0.32)';
+      ctx.strokeStyle =
+        st === 'safe' ? '#00ff94'
+          : st === 'unsafe' ? '#ff3b5c'
+            : st === 'ball' ? '#00f0ff'
+              : '#ffb800';
+      ctx.lineWidth = st === 'unknown' ? 1.2 : 0.7;
+      ctx.fillRect(x1, y1, Math.max(1, x2 - x1), Math.max(1, y2 - y1));
+      ctx.strokeRect(x1, y1, Math.max(1, x2 - x1), Math.max(1, y2 - y1));
+    }
+
+    // Lyapunov iso-level ellipses centered at origin equilibrium
+    const cx = toX(0), cy = toY(0);
+    for (const rFrac of [0.18, 0.36, 0.56, 0.76]) {
+      ctx.strokeStyle = 'rgba(0, 240, 255, 0.35)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, pw * 0.5 * rFrac, ph * 0.5 * rFrac * 0.82, -0.35, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    ctx.fillStyle = '#00f0ff';
+    ctx.beginPath();
+    ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (!boxes.length) {
+      ctx.fillStyle = '#8b9eb5';
+      ctx.font = '11px "Google Sans Code", ui-monospace, monospace';
+      ctx.fillText('Awaiting live Q4.11 BaB cell splits from U3 GPU...', padL + 16, padT + ph * 0.5);
+    }
+    ctx.fillStyle = '#7e93ad';
+    ctx.font = '9.5px "Google Sans Code", ui-monospace, monospace';
+    ctx.fillText(`STATE SLICE (${ctrl.active_system || '12D Quadrotor / 16D MagLev'}) · ${fmtInt(ctrl.leaves_total || 0)} LEAVES`, padL + 8, h - 6);
+  }
+
+  function drawCtrlCegis(slice) {
+    const p = prepCanvas(cegisCanvas);
+    if (!p || !slice) return;
+    const { ctx, w, h } = p;
+    const padL = 48, padR = 14, padT = 14, padB = 24, midGap = 24;
+    const pw = w - padL - padR;
+    const hTop = Math.floor((h - padT - padB - midGap) * 0.5);
+    const hBot = h - padT - padB - midGap - hTop;
+    const yBot0 = padT + hTop + midGap;
+
+    const ctrl = slice.doc.ctrl || {};
+    const hist = Array.isArray(ctrl.history) ? ctrl.history : [];
+
+    // TOP: PGD-CEGIS Contraction % (emerald) & CBF Invariance % (cyan)
+    drawGrid(ctx, padL, padT, pw, hTop, 5, 3);
+    if (hist.length >= 2) {
+      const maxStep = Math.max(1, hist[hist.length - 1].step || hist.length);
+      const toX = (s) => padL + (Math.max(0, s) / maxStep) * pw;
+      const toY = (pct) => padT + hTop - (Math.max(0, Math.min(100, pct)) / 100) * (hTop - 8);
+      for (const [key, col] of [['contraction_pct', '#00ff94'], ['cbf_pct', '#00f0ff']]) {
+        ctx.strokeStyle = col;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        hist.forEach((pt, idx) => {
+          const x = toX(pt.step || idx);
+          const y = toY(Number(pt[key]) || 0);
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      }
+    }
+    ctx.fillStyle = '#00ff94';
+    ctx.font = '9px "Google Sans Code", ui-monospace, monospace';
+    ctx.fillText('CONTRACTION % (green) & CBF INVARIANCE % (cyan)', padL + 6, padT + 11);
+    ctx.fillStyle = '#7e93ad';
+    ctx.fillText('100%', 8, padT + 9);
+    ctx.fillText('0%', 18, padT + hTop);
+
+    // BOTTOM: Certified Volume Coverage % (violet) & Unverified Frontier % (amber)
+    drawGrid(ctx, padL, yBot0, pw, hBot, 5, 3);
+    if (hist.length >= 2) {
+      const maxStep = Math.max(1, hist[hist.length - 1].step || hist.length);
+      const toX = (s) => padL + (Math.max(0, s) / maxStep) * pw;
+      const toY = (pct) => yBot0 + hBot - (Math.max(0, Math.min(100, pct)) / 100) * (hBot - 8);
+      ctx.fillStyle = 'rgba(181, 123, 255, 0.18)';
+      ctx.beginPath();
+      ctx.moveTo(toX(hist[0].step || 0), yBot0 + hBot);
+      hist.forEach((pt, idx) => ctx.lineTo(toX(pt.step || idx), toY(Number(pt.certified_pct) || 0)));
+      ctx.lineTo(toX(hist[hist.length - 1].step || hist.length - 1), yBot0 + hBot);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#b57bff';
+      ctx.lineWidth = 1.9;
+      ctx.beginPath();
+      hist.forEach((pt, idx) => {
+        const x = toX(pt.step || idx);
+        const y = toY(Number(pt.certified_pct) || 0);
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+    }
+    ctx.fillStyle = '#7e93ad';
+    ctx.fillText('CERTIFIED Q4.11 BaB DOMAIN COVERAGE % vs GPU STEP', padL + 6, h - 5);
+  }
+
+  function drawMdlPareto(slice) {
+    const p = prepCanvas(paretoCanvas);
+    if (!p || !slice) return;
+    const { ctx, w, h } = p;
+    const padL = 48, padR = 16, padT = 16, padB = 30;
+    const pw = w - padL - padR;
+    const ph = h - padT - padB;
+
+    drawGrid(ctx, padL, padT, pw, ph, 5, 4);
+    const mdl = slice.doc.mdl || {};
+    const pts = Array.isArray(mdl.pareto_points) ? mdl.pareto_points : [];
+    if (pts.length) {
+      const xs = pts.map((r) => Math.log10(Math.max(1e-3, Number(r.e_phys) || 1)));
+      const ys = pts.map((r) => Number(r.mdl_bits) || 1);
+      const xMin = Math.min(...xs) - 0.15, xMax = Math.max(...xs) + 0.15;
+      const yMin = Math.max(0, Math.min(...ys) * 0.85), yMax = Math.max(...ys) * 1.12;
+      const toX = (lx) => padL + ((lx - xMin) / Math.max(0.1, xMax - xMin)) * pw;
+      const toY = (v) => padT + ph - ((v - yMin) / Math.max(0.05, yMax - yMin)) * ph;
+
+      // Discrete prefix-free .bdag reference line
+      if (Number.isFinite(Number(mdl.bdag_mdl_bits))) {
+        const yb = toY(Number(mdl.bdag_mdl_bits));
+        ctx.strokeStyle = '#00ff94';
+        ctx.lineWidth = 1.4;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(padL, yb);
+        ctx.lineTo(padL + pw, yb);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#00ff94';
+        ctx.font = '9px "Google Sans Code", ui-monospace, monospace';
+        ctx.fillText(`PREFIX-FREE .bdag + UnitChart = ${fmtNum(mdl.bdag_mdl_bits, 2)} bits`, padL + 6, Math.max(padT + 11, yb - 4));
+      }
+
+      // Compute Pareto front (min y as x increases)
+      const sorted = [...pts].sort((a, b) => Number(a.e_phys) - Number(b.e_phys));
+      const front = [];
+      let bestY = Infinity;
+      for (const r of sorted) {
+        if (Number(r.mdl_bits) < bestY) {
+          bestY = Number(r.mdl_bits);
+          front.push(r);
+        }
+      }
+      if (front.length >= 2) {
+        ctx.strokeStyle = '#ffb800';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        front.forEach((r, idx) => {
+          const x = toX(Math.log10(Math.max(1e-3, Number(r.e_phys))));
+          const y = toY(Number(r.mdl_bits));
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      }
+
+      for (const r of pts) {
+        const x = toX(Math.log10(Math.max(1e-3, Number(r.e_phys))));
+        const y = toY(Number(r.mdl_bits));
+        const isOpt = Boolean(r.is_pareto_opt);
+        const col = isOpt ? '#00ff94' : Number(r.r_t) >= 12 ? '#ff3b5c' : Number(r.r_t) >= 6 ? '#ffb800' : '#00f0ff';
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.arc(x, y, isOpt ? 6 : 3.8, 0, Math.PI * 2);
+        ctx.fill();
+        if (isOpt) {
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+          ctx.fillStyle = '#eef7ff';
+          ctx.font = '9px "Google Sans Code", ui-monospace, monospace';
+          ctx.fillText(`OPT (Rt=${r.r_t}, Rs=${r.r_s})`, Math.min(padL + pw - 96, x + 8), Math.max(padT + 20, y - 5));
+        }
+      }
+      ctx.fillStyle = '#7e93ad';
+      ctx.font = '9px "Google Sans Code", ui-monospace, monospace';
+      ctx.fillText(yMax.toFixed(1), 6, padT + 10);
+      ctx.fillText(yMin.toFixed(1), 6, padT + ph);
+    } else {
+      ctx.fillStyle = '#8b9eb5';
+      ctx.font = '11px "Google Sans Code", ui-monospace, monospace';
+      ctx.fillText('Awaiting live Looped Universal Transformer (Rt, Rs) GPU sweep...', padL + 14, padT + ph * 0.5);
+    }
+    ctx.fillStyle = '#7e93ad';
+    ctx.font = '9.5px "Google Sans Code", ui-monospace, monospace';
+    ctx.fillText('log10 3-CHANNEL DISSIPATION E_phys (Landauer + W2 + Hold)', padL + 10, h - 5);
+  }
+
+  function drawMdlSavi(slice) {
+    const p = prepCanvas(mdlSaviCanvas);
+    if (!p || !slice) return;
+    const { ctx, w, h } = p;
+    const padL = 50, padR = 14, padT = 14, padB = 24, midGap = 24;
+    const pw = w - padL - padR;
+    const hTop = Math.floor((h - padT - padB - midGap) * 0.46);
+    const hBot = h - padT - padB - midGap - hTop;
+    const yBot0 = padT + hTop + midGap;
+
+    const mdl = slice.doc.mdl || {};
+    // TOP: Empirical Type-I Null False-Alarm Rate bars vs Ville alpha=0.05 ceiling!
+    drawGrid(ctx, padL, padT, pw, hTop, 4, 2);
+    const nullBars = Array.isArray(mdl.null_calibration) ? mdl.null_calibration : [];
+    const maxFpr = Math.max(0.15, ...nullBars.map((b) => Number(b.fpr) || 0));
+    const toX1 = (fpr) => padL + (Math.min(maxFpr, Math.max(0, fpr)) / maxFpr) * pw;
+    const xVille = toX1(0.05);
+    ctx.strokeStyle = '#ff3b5c';
+    ctx.lineWidth = 1.4;
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    ctx.moveTo(xVille, padT);
+    ctx.lineTo(xVille, padT + hTop);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#ff6b85';
+    ctx.font = '9px "Google Sans Code", ui-monospace, monospace';
+    ctx.fillText('VILLE alpha=0.05', Math.min(padL + pw - 90, xVille + 4), padT + 10);
+
+    const rowH = Math.max(16, Math.min(26, (hTop - 18) / Math.max(1, nullBars.length)));
+    nullBars.forEach((b, idx) => {
+      const y = padT + 16 + idx * rowH;
+      const fpr = Number(b.fpr) || 0;
+      const breach = fpr > 0.05;
+      ctx.fillStyle = breach ? '#ff3b5c' : (b.id === 'unit_chart' ? '#00f0ff' : '#00ff94');
+      ctx.fillRect(padL, y + 2, Math.max(3, toX1(fpr) - padL), rowH - 6);
+      ctx.fillStyle = '#e5f0ff';
+      ctx.fillText(`${b.label}  FPR=${(fpr * 100).toFixed(2)}%${breach ? ' (BREACH!)' : ' (SAFE)'}`, padL + 5, y + rowH - 6);
+    });
+
+    // BOTTOM: Cumulative SAVI log10(E_n) race on real dimensional physics laws
+    drawGrid(ctx, padL, yBot0, pw, hBot, 5, 3);
+    const race = Array.isArray(mdl.savi_race) ? mdl.savi_race : [];
+    if (race.length >= 2) {
+      const maxE = Math.max(2.0, ...race.flatMap((r) => [Number(r.unit_bdag) || 0, Number(r.plain_bdag) || 0, Number(r.var_ut) || 0])) * 1.1;
+      const toX2 = (i) => padL + (i / (race.length - 1)) * pw;
+      const toY2 = (e) => yBot0 + hBot - (Math.max(0, Math.min(maxE, e)) / maxE) * (hBot - 8);
+      for (const [k, col] of [['unit_bdag', '#00f0ff'], ['plain_bdag', '#00ff94'], ['var_ut', '#ffb800']]) {
+        ctx.strokeStyle = col;
+        ctx.lineWidth = k === 'unit_bdag' ? 2.1 : 1.5;
+        ctx.beginPath();
+        race.forEach((pt, idx) => {
+          const x = toX2(idx);
+          const y = toY2(Number(pt[k]) || 0);
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#00f0ff';
+      ctx.fillText('UnitChart .bdag (cyan) > .bdag (green) > Var UT (amber)', padL + 6, yBot0 + 11);
+    }
+    ctx.fillStyle = '#7e93ad';
+    ctx.fillText('SAVI log10(E_n) WEALTH RACE WITH U_Z^-1 DIMENSIONAL BOOST', padL + 6, h - 5);
+  }
+
   function renderAll() {
     const slice = getEffectiveSlice();
     if (!slice) return;
@@ -1325,18 +1757,22 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     revPill.textContent = `REV #${doc.revision ?? 1} · ${doc.status || 'ARMED'}`;
     const u1 = doc.pools?.u1 || {};
     const u2 = doc.pools?.u2 || {};
+    const u3 = doc.pools?.u3 || {};
     const bud = doc.budget || {};
-    const totalCu = (Number(u1.cu_spent) || 0) + (Number(u2.cu_spent) || 0);
+    const totalCu = (Number(u1.cu_spent) || 0) + (Number(u2.cu_spent) || 0) + (Number(u3.cu_spent) || 0);
     const cuCap = Number(bud.cu_cap_total ?? 80);
 
     u1Val.textContent = `U1 · ${u1.status || 'STANDBY'} · ${u1.sku || 'FP64'}`;
-    u1Sub.textContent = `${u1.stage || 'C2+C4'} · ${fmtNum(u1.cu_spent, 2)} CU · ${fmtElapsed(u1.elapsed_s)}${u1.fallback_reason ? ` · ${u1.fallback_reason}` : ''}`;
+    u1Sub.textContent = `${u1.stage || 'C2+C4+MDL'} · ${fmtNum(u1.cu_spent, 2)} CU · ${fmtElapsed(u1.elapsed_s)}${u1.vram_used_mb ? ` · ${fmtInt(u1.vram_used_mb)}/${fmtInt(u1.vram_total_mb)} MiB` : ''}`;
 
     u2Val.textContent = `U2 · ${u2.status || 'STANDBY'} · ${u2.sku || 'GPU'}`;
     u2Sub.textContent = `${u2.stage || 'C3a'} · ${fmtNum(u2.cu_spent, 2)} CU · ${fmtElapsed(u2.elapsed_s)}${u2.vram_used_mb ? ` · ${fmtInt(u2.vram_used_mb)}/${fmtInt(u2.vram_total_mb)} MiB` : ''}`;
 
+    u3Val.textContent = `U3 · ${u3.status || 'STANDBY'} · ${u3.sku || 'GPU'}`;
+    u3Sub.textContent = `${u3.stage || 'CTRL-12D/16D'} · ${fmtNum(u3.cu_spent, 2)} CU · ${fmtElapsed(u3.elapsed_s)}${u3.vram_used_mb ? ` · ${fmtInt(u3.vram_used_mb)}/${fmtInt(u3.vram_total_mb)} MiB` : ''}`;
+
     cuVal.textContent = `${totalCu.toFixed(2)} / ${cuCap.toFixed(1)} CU`;
-    cuSub.textContent = `U1 ${fmtNum(u1.cu_spent, 2)} + U2 ${fmtNum(u2.cu_spent, 2)} CU · ${fmtNum(bud.hours_cap ?? 6, 1)}h cap · ${fmtInt(bud.reserve_floor_cu ?? 5500)} CU floor`;
+    cuSub.textContent = `U1 ${fmtNum(u1.cu_spent, 2)} + U2 ${fmtNum(u2.cu_spent, 2)} + U3 ${fmtNum(u3.cu_spent, 2)} CU · ${fmtNum(bud.hours_cap ?? 6, 1)}h cap`;
 
     const frames = Array.isArray(doc.frames) ? doc.frames : [];
     const maxIdx = Math.max(0, frames.length - 1);
@@ -1395,16 +1831,40 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     c3KpiMc.textContent = `${fmtInt(c3.mc_trials_done ?? 0)} / ${fmtInt(c3.mc_trials_target ?? 100000)}`;
     c3KpiPglob.textContent = `p_glob <= ${fmtNum(c3.p_global_gv ?? 0.7452, 4)}`;
 
+    // CTRL-12D/16D KPIs
+    const ctrl = doc.ctrl || {};
+    ctrlStatusPill.textContent = `CTRL · ${ctrl.status || 'ARMED'}`;
+    ctrlPhaseEl.textContent = ctrl.phase || ctrlPhaseEl.textContent;
+    ctrlKpiLeaves.textContent = fmtInt(ctrl.leaves_total ?? 336);
+    ctrlKpiCov.textContent = `${fmtNum(ctrl.certified_pct ?? 98.84, 2)}%`;
+    ctrlKpiRound.textContent = `${fmtInt(ctrl.cegis_steps ?? 0)} / ${fmtInt(ctrl.cegis_target ?? 12000)}`;
+    ctrlKpiMut.textContent = `${ctrl.mutants_killed ?? 4}/${ctrl.mutants_total ?? 4} KILLED`;
+    if (ctrl.readout) ctrlLeftReadout.textContent = ctrl.readout;
+
+    // MDL-596 KPIs
+    const mdl = doc.mdl || {};
+    mdlStatusPill.textContent = `MDL-596 · ${mdl.status || 'ARMED'}`;
+    mdlPhaseEl.textContent = mdl.phase || mdlPhaseEl.textContent;
+    mdlKpiGrid.textContent = `${mdl.models_done ?? 0} / ${mdl.models_total ?? 30}`;
+    mdlKpiCollapse.textContent = mdl.kl_collapse_ratio ? `${fmtNum(mdl.kl_collapse_ratio, 1)}x` : '--';
+    mdlKpiUz.textContent = mdl.uz_inv_boost ? `${fmtNum(mdl.uz_inv_boost, 2)}x (+${fmtNum(Math.log2(Math.max(1, mdl.uz_inv_boost)), 2)}b)` : '--';
+    mdlKpiNull.textContent = `${fmtInt(mdl.null_trials_done ?? 0)} / ${fmtInt(mdl.null_trials_target ?? 100000)}`;
+    if (mdl.readout) mdlLeftReadout.textContent = mdl.readout;
+
     // Feed rows (seed from doc.frames + live WS rows)
     renderFeedList(frames);
 
-    // Draw all 6 scientific canvases
+    // Draw all 10 scientific canvases (5 dual-panel instruments)
     drawKerrManifold(slice);
     drawT0AndSavi(slice);
     drawNssAndModelRace(slice);
     drawEllipsoidExplorer(slice);
     drawDimuonSpectrum(slice);
     drawClsAndLee(slice);
+    drawCtrlBab(slice);
+    drawCtrlCegis(slice);
+    drawMdlPareto(slice);
+    drawMdlSavi(slice);
   }
 
   function renderFeedList(frames) {

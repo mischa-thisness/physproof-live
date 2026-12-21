@@ -20,9 +20,9 @@ export interface LabSweepPutResult {
   body: Record<string, unknown>;
 }
 
-const MAX_SWEEP_BYTES = 1_572_864; // 1.5 MiB hard cap for fast edge hydration
-const MAX_STORED_FRAMES = 600;
-const ALLOWED_LANES = new Set(['full', 'u1_c2', 'u1_c4', 'u2_c3a']);
+const MAX_SWEEP_BYTES = 2_097_152; // 2.0 MiB hard cap for 5-instrument live observatory
+const MAX_STORED_FRAMES = 750;
+const ALLOWED_LANES = new Set(['full', 'u1_c2', 'u1_c4', 'u2_c3a', 'u3_ctrl', 'u1_mdl']);
 
 interface SweepFrame {
   seq?: number;
@@ -146,6 +146,12 @@ export async function processLabSweepManifestPut(
     }
     if (mergeLane === 'u2_c3a' && incoming.c3a && typeof incoming.c3a === 'object') {
       merged.c3a = incoming.c3a;
+    }
+    if (mergeLane === 'u3_ctrl' && incoming.ctrl && typeof incoming.ctrl === 'object') {
+      merged.ctrl = incoming.ctrl;
+    }
+    if (mergeLane === 'u1_mdl' && incoming.mdl && typeof incoming.mdl === 'object') {
+      merged.mdl = incoming.mdl;
     }
     if (incoming.budget && typeof incoming.budget === 'object') {
       const prevBud =
