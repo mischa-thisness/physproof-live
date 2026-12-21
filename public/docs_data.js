@@ -232,7 +232,11 @@ export const DOC_META = Object.freeze({
     summary: 'Rejects integrating AGPL-3.0 Ergodis into CC0/MIT PhysProof repos due to copyleft licensing conflict and architecture mismatch.',
   },
 
-  // --- Deep Research Dossiers & Monographs (32) ---
+  // --- Deep Research Dossiers & Monographs (33) ---
+  'physproof:docs/research/DR-20261221-F596_arxiv_2509_22445_kolmogorov_transformers_gut_pci.md': {
+    date: '2026-12-20', docType: 'research', signal: 'Grade A · 96%', words: 6089,
+    summary: 'Audits arXiv:2509.22445v3 (Kolmogorov MDL & Transformers): repairs 5 proof defects, derives Witten-CLPW/Landauer/SAVI bridges, and blueprints PP-0241..PP-0246.',
+  },
   'physproof:docs/research/DR-20261220-6205_openai_bsd_family386_audit_synthesis.md': {
     date: '2026-12-20', docType: 'research', signal: 'Grade A · 96%', words: 3545,
     summary: 'Forensic audit of OpenAI WeakBSD (Family 386: 896-page LaTeX & 14,694 Lean 4.34.1 files) with cross-stack soundness synthesis.',
@@ -631,6 +635,7 @@ export const PANEL_DOCS = {
       {
         label: 'DEEP RESEARCH DOSSIERS',
         items: [
+          { kind: 'DR', tag: 'DR-20261221-F596', title: 'Bridging Kolmogorov Complexity & Transformers (arXiv:2509.22445v3) in PhysProof GUT-PCI: Five Kernel Repairs, Witten-CLPW / Landauer / SAVI Bridges & PP-0241..PP-0246 Blueprint', repo: 'physproof', path: 'docs/research/DR-20261221-F596_arxiv_2509_22445_kolmogorov_transformers_gut_pci.md' },
           { kind: 'DR', tag: 'DR-20261220-6205', title: 'Forensic Primary-Source Audit of OpenAI WeakBSD (Family 386, 896-Page LaTeX & 14,694-Module Lean 4.34.1), Cross-Stack Soundness & Clean-Room PhysProof Synthesis', repo: 'physproof', path: 'docs/research/DR-20261220-6205_openai_bsd_family386_audit_synthesis.md' },
           { kind: 'DR', tag: 'DR-20261220-4B50', title: 'Beyond Lean: Prover-Independent Pure CIC_0, Alternative Verifiers & Formal Epistemologies for PhysProof', repo: 'physproof', path: 'docs/research/DR-20261220-4B50_prover_independent_cic0_epistemology.md' },
           { kind: 'DR', tag: 'DR-20261220-1C48', title: 'Verified Metal & PhysProof: Architecture, Mission, Systems SOTA & Engine Synthesis', repo: 'system', path: 'docs/research/DR-20261220-1C48_verified_metal_physproof_synthesis.md' },
@@ -710,6 +715,7 @@ export const PANEL_DOCS = {
       {
         label: 'DAG & METADATA ARCHITECTURE',
         items: [
+          { kind: 'DR', tag: 'DR-20261221-F596', title: 'Bridging Kolmogorov Complexity & Transformers (arXiv:2509.22445v3) in PhysProof GUT-PCI (PP-0241..PP-0246)', repo: 'physproof', path: 'docs/research/DR-20261221-F596_arxiv_2509_22445_kolmogorov_transformers_gut_pci.md' },
           { kind: 'DR', tag: 'GUT-PCI · W1–W6', title: 'The GUT-PCI Unification Monograph: 1,819/1,819 Dossiers v3, Lens 11 Simplex, 92 E3 Bridges & TauCeti Staging', repo: 'physproof', path: 'docs/research/2026-12-18_gut_pci_unification_monograph.md' },
           { kind: 'DR', tag: 'DR-20261216-A1C3', title: 'Corpus-Wide Module & Dossier v3 Audit, 9-Pillar GUT-PCI Scoring & TauCeti Upstream Matrix', repo: 'physproof', path: 'docs/research/DR-20261216-A1C3_corpus_module_unification_audit.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: '6-Wave Dossier v3, Lens 11 GUT-PCI Unification Simplex & 54-Cone Swarm Master Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-16_corpus_dossier_v3_gut_pci_master_plan.md' },
@@ -739,6 +745,7 @@ export const PANEL_DOCS = {
       {
         label: 'COUNCIL & RESEARCH',
         items: [
+          { kind: 'DR', tag: 'DR-20261221-F596', title: 'Bridging Kolmogorov Complexity & Transformers (arXiv:2509.22445v3) in PhysProof GUT-PCI: Five Kernel Repairs & PP-0241..PP-0246 Blueprint', repo: 'physproof', path: 'docs/research/DR-20261221-F596_arxiv_2509_22445_kolmogorov_transformers_gut_pci.md' },
           { kind: 'CNL', tag: 'CNL-20261220-BEA0', title: 'Execute 4-Repo OpenAI WeakBSD / Family 386 Synthesis Wave Behind Gate-0 Soundness', repo: 'physproof', path: 'docs/council/CNL-20261220-BEA0_bsd_family386_synthesis.md' },
           { kind: 'CNL', tag: 'CNL-20261220-3702', title: 'Noetheron & Autophysis Execution Architecture: Two-Step Path C Narrow-Waist IR', repo: 'physproof', path: 'docs/council/CNL-20261220-3702_noetheron_autophysis_execution_strategy.md' },
           { kind: 'DR', tag: 'DR-20261220-4B50', title: 'Beyond Lean: Prover-Independent Pure CIC_0, Alternative Verifiers & Formal Epistemologies', repo: 'physproof', path: 'docs/research/DR-20261220-4B50_prover_independent_cic0_epistemology.md' },
@@ -936,6 +943,7 @@ export const PANEL_DOCS = {
           { kind: 'AUDIT', tag: 'U2 PQC CT', title: 'Post-Quantum CT Superoptimizer Receipt: ML-KEM/X25519/Keccak (140M GPU Evals, 21/21 Z3 & SuperoptPQC.lean)', repo: 'forge', path: 'docs/research/pqc_superopt_receipt.md' },
           { kind: 'AUDIT', tag: 'U3 2M FUZZ', title: 'Metal-SMT 2M-Query Differential LRAT Fuzz & 81-Mutant physproof_soc.v RTL/Yosys Audit Receipt', repo: 'forge', path: 'docs/research/metal_smt_silicon_fuzz_receipt.md' },
           { kind: 'AUDIT', tag: 'SLEAN 1.7.0', title: 'Lean v4.37.0 vs. vjeux/slean 1.7.0 ABBA Receipt: 14.7x Mathlib Import, -97% VMAs, 11.8x Shared REPL & 0 False Greens', repo: 'forge', path: 'docs/research/2026-12-20_slean_v437_ab_benchmark_receipt.md' },
+          { kind: 'DR', tag: 'DR-20261221-F596', title: 'Bridging Kolmogorov Complexity & Transformers (arXiv:2509.22445v3) in PhysProof GUT-PCI & physproof-forge occam.py Kraft Audit', repo: 'physproof', path: 'docs/research/DR-20261221-F596_arxiv_2509_22445_kolmogorov_transformers_gut_pci.md' },
           { kind: 'CNL', tag: 'CNL-20261220-3702', title: 'Noetheron & Autophysis Execution Architecture: Narrow-Waist .bdag/.edag Strangler-Fig IR', repo: 'physproof', path: 'docs/council/CNL-20261220-3702_noetheron_autophysis_execution_strategy.md' },
           { kind: 'DR', tag: 'DR-20261219-E82E', title: 'Noetheron & Autophysis: Substrate-Reflexive Computational Physics & Active Discovery Language', repo: 'physproof', path: 'docs/research/DR-20261219-E82E_noetheron_autophysis_unified_physics_language.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Unified 5-Wave Master Action Plan: Noetheron, Autophysis & Prover-Independent Epistemology', repo: 'physproof', path: 'docs/blueprints/2026-12-19_noetheron_autophysis_epistemology_master_plan.md' },
