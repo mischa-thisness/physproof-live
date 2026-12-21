@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Targets.NeuralControl.AsymptoticEncoderMDL",
+  "fingerprints": {
+    "decl_sig_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs a clean-room looped hard-attention encoder emulating fuel-bounded Partrec code, proving repaired Theorem 1.",
+    "formal_envelope": "Self-delimiting ternary prompt tape, exact Q avgHardmax readout, product-measure Rademacher Theorem 2.",
+    "proof_engine": "Explicit tape encode/decode roundtrip, pure CIC_0 ternary pairing injectivity, exact."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Clean-room CC0-1.0 PP-0243 module (clauses grade; 0 sorry, 0 custom axioms, 0."
+  },
+  "literature": {
+    "bib_keys": [
+      "Kolmogorov1965",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Kolmogorov1965",
+        "ref": "Sec. 2",
+        "role": "Universal machine simulation and additive invariance"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PP-0243 / DR-20261221-F596",
+        "role": "Constructive looped-encoder MDL theorems repairing arXiv:2509.22445v3"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Uses exact rational avgHardmax and discrete ternary codebooks instead of singular Dirac-in-softplus-Gaussian.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Computability.TMComputable",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Weight-shared (R_t + 2)-layer looped encoders with ternary prompt tapes.",
+      "where_idealization_breaks": [
+        "Finite-temperature floating-point softmax attention without exact rational hardmax readout"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Shows how a fixed-weight looped transformer with a ternary prompt tape acts.",
+    "paper_vs_kernel_trap": "Evaluating a Dirac mass inside a strictly positive softplus Gaussian mixture is singular, and beta.",
+    "key_equation_ascii": "L_encoder(D; R_t, R_s) <= C_twoPart_TR(D) + 2*log2(|z|+1) + O_T(1)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Self-delimiting prompt tape encoding with zero side-cha",
+      "formal_binder": "encodeSelfDelimitingTape / decodeSelfDelimitingTape",
+      "what_breaks_if_dropped": "Passing prompt length |z| as an unencoded side-channel argument undercounts codelength.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.55,
+    "information_weight": 0.35,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.NeuralControl.AsymptoticEncoderMDL.repaired_theorem1_encoder_asymptotic_twoPart",
+    "informal_claim": "A fixed-weight looped hard-attention encoder with self-delimiting ternary prompt tape asymptotically matches.",
+    "key_tactic_idioms": [
+      "have",
+      "rw",
+      "simp",
+      "exact"
+    ],
+    "anti_goodhart_lesson": "Never pass program length outside the tape; encode length self-delimitingly.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Compile the transition step directly onto explicit integer matrix-multiply."
+}

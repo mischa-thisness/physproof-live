@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.InformationTheory.VariationalGibbsMDL",
+  "fingerprints": {
+    "decl_sig_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves the exact beta = ln 2 diagonal density-matrix isomorphism between variational ELBO-MDL.",
+    "formal_envelope": "Finite-dimensional diagonal MState models with modular Hamiltonian H_{X,Y}(h) = -log2 alpha(h) .",
+    "proof_engine": "Diagonal Matrix/MState trace identities, CrossedProductEntropyBridge free energy, and log-base-2 conversion."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Clean-room CC0-1.0 whole-graded PP-0245 bridge (20 decls, 0 sorry, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Witten2022CrossedProduct",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Witten2022CrossedProduct",
+        "ref": "Sec. 3",
+        "role": "Type II_inf crossed-product generalized entropy and trace shift"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PP-0245 / DR-20261221-F596",
+        "role": "Exact beta = ln 2 Witten-CLPW Gibbs-state isomorphism for variational MDL"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Specializes crossed-product generalized entropy to diagonal finite-dimensional MState ensembles at inverse temperature.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "none",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite positive-prior hypothesis models embedded as diagonal density matrices.",
+      "where_idealization_breaks": [
+        "Non-commuting quantum hypothesis operators with coherence off the model."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Identifies the Bayes posterior with the thermal Gibbs state of the code-length Hamiltonian.",
+    "paper_vs_kernel_trap": "Missing the factor 1 / Real.log 2 mixes nats and bits; exact scaling equates -S_gen(rho_q).",
+    "key_equation_ascii": "-S_gen(rho_q) / ln 2 = L_var_ELBO(Y|X; q),  sigma_{ln 2} = p_posterior",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Exact inverse temperature beta = Real.log 2 matching ba",
+      "formal_binder": "beta = Real.log 2",
+      "what_breaks_if_dropped": "Any beta != ln 2 tempers the likelihood-prior product to (alpha.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.15,
+    "information_weight": 0.4,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.InformationTheory.VariationalGibbsMDL.variational_gibbs_mdl_isomorphism",
+    "informal_claim": "At beta = ln 2, the partition function of the two-part codelength.",
+    "key_tactic_idioms": [
+      "rw",
+      "simp",
+      "field_simp",
+      "ring"
+    ],
+    "anti_goodhart_lesson": "Keep nat-to-bit scaling explicit via Real.log 2 and verify Gibbs.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Generalize the diagonal Gibbs-MDL isomorphism to non-commuting Petz recovery channels."
+}

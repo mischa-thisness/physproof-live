@@ -2511,7 +2511,8 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   // 1. Compiled chronicle.json & history.json schema + invariants
   assert.equal(chronicleDoc.schema, 'ppl-chronicle-v1');
   assert.ok(Array.isArray(chronicleDoc.milestones) && chronicleDoc.milestones.length >= 6, 'chronicle.json must have >= 6 milestones');
-  assert.equal(chronicleDoc.milestones[0].id, 'public-readonly-api-mcp-2025-11-25', 'Latest milestone must be public-readonly-api-mcp-2025-11-25');
+  assert.equal(chronicleDoc.milestones[0].id, 'gut-pci-w2-cic0-closures-mdl-silicon-tauceti', 'Latest milestone must be gut-pci-w2-cic0-closures-mdl-silicon-tauceti');
+  assert.ok(chronicleDoc.milestones.some((m) => m.id === 'public-readonly-api-mcp-2025-11-25'), 'public-readonly-api-mcp-2025-11-25 must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'bsd-w02-weakbsd-kernel-replayed'), 'bsd-w02-weakbsd-kernel-replayed must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'gut-pci-variational-asymptotic-mdl-pp0241-pp0247'), 'gut-pci-variational-asymptotic-mdl-pp0241-pp0247 must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'chacha-poly-acrobot-toffoli-purity-combo'), 'chacha-poly-acrobot-toffoli-purity-combo must remain in chronicle milestones');
@@ -2534,7 +2535,7 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
       chronicleDoc.milestones[0].adversarial_audit_catches.length >= 3,
     'Phase 4 must document >= 3 transparent pre-merge adversarial_audit_catches'
   );
-  assert.equal(chronicleDoc.vertical_threads.length, 3, 'chronicle.json must define 3 vertical L6->L0 proof threads');
+  assert.equal(chronicleDoc.vertical_threads.length, 4, 'chronicle.json must define 4 vertical L6->L0 proof threads');
   assert.ok(
     Array.isArray(chronicleDoc.open_expeditions) && chronicleDoc.open_expeditions.length >= 10,
     'chronicle.json must expose >= 10 open_expeditions synced with GitHub Project #3'
@@ -2545,8 +2546,8 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   );
   assert.deepEqual(
     chronicleDoc.vertical_threads.map((t) => t.pp_tag),
-    ['PP-0027', 'PP-0028', 'PP-0029'],
-    'Vertical L6->L0 proof threads must cover PP-0027, PP-0028, PP-0029'
+    ['PP-0027', 'PP-0028', 'PP-0029', 'PP-0248'],
+    'Vertical L6->L0 proof threads must cover PP-0027, PP-0028, PP-0029, PP-0248'
   );
   assert.equal(
     chronicleDoc.eb_matrix.total_modules,
@@ -3322,7 +3323,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.19.7');
+  assert.equal(initJson.result.serverInfo.version, '0.19.8');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3355,7 +3356,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.19.7');
+    assert.equal(doc.version, '0.19.8');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -6041,7 +6042,7 @@ test('v0.18.56 significant-session live-feed DISPATCH destination links (#journa
   const milestonesDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'chronicle', 'milestones.json'), 'utf8'));
   const topMs = milestonesDoc.milestones[0];
 
-  assert.equal(topMs.id, 'public-readonly-api-mcp-2025-11-25');
+  assert.equal(topMs.id, 'gut-pci-w2-cic0-closures-mdl-silicon-tauceti');
   assert.ok(topMs.adversarial_audit_catches.length >= 4);
   assert.ok(Array.isArray(topMs.links) && topMs.links.length >= 5);
   const manifestPath = path.join(ROOT, 'public', 'data', 'epistemic_manifest.json');
@@ -6049,7 +6050,7 @@ test('v0.18.56 significant-session live-feed DISPATCH destination links (#journa
   const manifestDoc = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   assert.equal(manifestDoc._type, 'https://in-toto.io/Statement/v1');
   assert.equal(manifestDoc.predicateType, 'https://slsa.dev/provenance/v1');
-  assert.equal(manifestDoc.predicate.epistemic.closures.total, 121);
+  assert.equal(manifestDoc.predicate.epistemic.closures.total, 124);
   assert.equal(manifestDoc.predicate.epistemic.security_advisories.length, 7);
   assert.equal(manifestDoc.predicate.epistemic.arena_quorum.con_ron_verified.pass, 121);
   assert.equal(manifestDoc.predicate.epistemic.arena_quorum.con_leche_verified.pass, 116);

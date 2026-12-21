@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.InformationThermodynamics.PhysicalDescriptionLength",
+  "fingerprints": {
+    "decl_sig_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves the three-channel physical dissipation floor (Landauer overwrite, W_2 layer clock transport, register retention AM-GM).",
+    "formal_envelope": "Couples LandauerErasure, SpaceBoundedCellProbeThermo, WassersteinLandauerBridge, and EReal C_twoPart_TR over (R_t + 2)-layer, (|V| + R_s.",
+    "proof_engine": "Cauchy-Schwarz over nonuniform layer durations, AM-GM lower bound, coercivity box truncation."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Clean-room CC0-1.0 whole-graded PP-0246 module (26 decls, 0 sorry, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Landauer1961",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Landauer1961",
+        "ref": "Sec. 2",
+        "role": "Thermodynamic cost of irreversible bit erasure"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PP-0246 / DR-20261221-F596",
+        "role": "Three-channel physical dissipation and finite thermo-MDL Pareto optimum"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Refuses unconditional R_t * k_B T ln 2 Landauer heat; isolates overwrite erasure.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "none",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Overdamped finite-time layer transport with positive mobility, positive minimum W_2 shift.",
+      "where_idealization_breaks": [
+        "Ballistic adiabatic superconducting circuits where P_hold approaches zero"
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Running a deeper or wider looped encoder faster lowers register-retention leakage but spikes Wasserstein-2 clock transport.",
+    "paper_vs_kernel_trap": "Claiming every recurrent layer automatically pays k_B T ln 2 heat is false for Bennett-reversible bijections; only.",
+    "key_equation_ascii": "E_dyn(R_t, R_s, tau) >= 2*(R_t+2)*w_min*sqrt((|V|+R_s+3)*P_hold/mu)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive register holding power P_hold > 0",
+      "formal_binder": "(hholdPower : 0 < holdPower)",
+      "what_breaks_if_dropped": "If P_hold = 0, sending layer duration tau -> infinity drives dynamic transport.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.25,
+    "information_weight": 0.3,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.InformationThermodynamics.PhysicalDescriptionLength.physical_description_length_synthesis",
+    "informal_claim": "The three-channel encoder dissipation satisfies the AM-GM lower bound attained at optimalLayerDuration, contrasts zero-heat.",
+    "key_tactic_idioms": [
+      "have",
+      "nlinarith",
+      "field_simp",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Never assert unconditional k_B T ln 2 heat per computational step without.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Couple the abstract PhysicalEncoderThermoSpec parameters directly to measured CMOS gate capacitance."
+}

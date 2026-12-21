@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Foundations.Metatheory.AsymptoticMDLCompressionBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves the formal dichotomy separating idealized asymptotic MDL compiler existence from the uncomputability.",
+    "formal_envelope": "Read-only bridge importing CompressionIntelligence without touching its 3 PermanentSorryRegistry sorrys, coupled.",
+    "proof_engine": "Direct synthesis of compiler optimality witnesses with no_computable_finder_up_to_additive_bits via exact."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Clean-room CC0-1.0 PP-0244 bridge (clauses grade; 4 decls, 0 sorry, 0 custom."
+  },
+  "literature": {
+    "bib_keys": [
+      "Kolmogorov1965",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Kolmogorov1965",
+        "ref": "Sec. 3",
+        "role": "Uncomputability of minimal description programs"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PP-0244 / DR-20261221-F596",
+        "role": "Formal dichotomy between global-minimum MDL existence and computable search"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Separates existential global-minimum asymptotic optimality (PP-0243) from algorithmic findability (KolmogorovUncomputable) while leaving.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Computability.Halting",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Unbounded partial recursive program search vs.",
+      "where_idealization_breaks": [
+        "Restricted decidable hypothesis classes where exact MDL minimization."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Clarifies why a neural architecture can represent Kolmogorov-optimal predictors in principle while no computable.",
+    "paper_vs_kernel_trap": "Conflating existence of an optimal prompt z* with computability of finding z* via SGD hides.",
+    "key_equation_ascii": "(Exists compiler achieving K_TR) /\\ (Not Exists computable c-optimal K finder)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unbounded universal partial-recursive program class",
+      "formal_binder": "no_computable_finder_up_to_additive_bits",
+      "what_breaks_if_dropped": "Over a fixed finite hypothesis table, brute-force enumeration can compute.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.05,
+    "computation_weight": 0.55,
+    "information_weight": 0.4,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Metatheory.AsymptoticMDLCompressionBridge.asymptotic_mdl_compression_dichotomy",
+    "informal_claim": "Idealized resource-bounded variational MDL encoders attain asymptotic Kolmogorov two-part bounds, yet no.",
+    "key_tactic_idioms": [
+      "obtain",
+      "exact",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Never claim SGD achieves global Kolmogorov optimality; keep existential representability.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Quantify finite-horizon search regret bounds under bounded gradient-step oracles."
+}

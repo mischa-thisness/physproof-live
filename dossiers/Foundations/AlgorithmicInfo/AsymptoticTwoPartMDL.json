@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.AlgorithmicInfo.AsymptoticTwoPartMDL",
+  "fingerprints": {
+    "decl_sig_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Constructs clean-room CIC_0 self-delimiting prefix coding over Nat.Partrec.Code, finite-domain K_TR stabilization, and the 4-level.",
+    "formal_envelope": "Pure CIC_0 unary+payload prefix code (0 axioms), Sigma^0_1 prefix prior, Finset-bounded K_TR.",
+    "proof_engine": "Structural induction on BitList, Nat.Partrec.Code.evaln completeness, Finset.sup, and EReal infima."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Clean-room CC0-1.0 PP-0242 module (clauses grade; 0 sorry, 0 custom axioms)."
+  },
+  "literature": {
+    "bib_keys": [
+      "Kolmogorov1965",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Kolmogorov1965",
+        "ref": "Sec. 1-3",
+        "role": "Algorithmic complexity and universal description length"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PP-0242 / DR-20261221-F596",
+        "role": "Repaired finite-domain K_TR and Sigma^0_1 prefix-MDL sandwich"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Repairs the empty infinite-domain uniform resource set Z_{T,R} using finite query sets.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "Computability.PartrecCode",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Partial recursive predictors evaluated on finite input sets S .",
+      "where_idealization_breaks": [
+        "Uniform fuel bounds over infinite input domains without domain."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Connects finite-resource model compression to universal algorithmic complexity via self-delimiting programs whose resource-bounded MDL.",
+    "paper_vs_kernel_trap": "Requiring uniform halting over an infinite input domain makes the resource-bounded set Z_{T,R} empty; restricting.",
+    "key_equation_ascii": "K(Y|X) <=+ C_bayes(Y|X) <=+ L_var*(Y|X) <=+ C_twoPart(Y|X)",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Finite input domain S : Finset X for uniform fuel bound",
+      "formal_binder": "(S : Finset X)",
+      "what_breaks_if_dropped": "Over an infinite input domain, halting programs with unbounded runtime.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.5,
+    "information_weight": 0.4,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.AlgorithmicInfo.AsymptoticTwoPartMDL.codelength_four_level_sandwich",
+    "informal_claim": "Under a prior dominated by the universal Sigma^0_1 prefix prior, prefix Kolmogorov.",
+    "key_tactic_idioms": [
+      "induction",
+      "rw",
+      "have",
+      "calc"
+    ],
+    "anti_goodhart_lesson": "Avoid non-prefix plain Kolmogorov complexity in Bayes sums; prove Kraft.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Discharge the PriorDominatedBy constant explicitly for universal semimeasures constructed."
+}

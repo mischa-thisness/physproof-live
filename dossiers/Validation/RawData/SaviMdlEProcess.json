@@ -1,0 +1,127 @@
+{
+  "module": "PhysProof.Validation.RawData.SaviMdlEProcess",
+  "fingerprints": {
+    "decl_sig_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Proves Bayesian/hyper-Bayesian redundancy e-variables, pointwise.",
+    "formal_envelope": "Couples VariationalMDLCode to E4DischargeCore.",
+    "proof_engine": "Finite expectation sums, Jensen/ELBO monotonicity."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Clean-room CC0-1.0 PP-0247 module (clauses grade; 20."
+  },
+  "literature": {
+    "bib_keys": [
+      "Ville1939"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Ville1939",
+        "ref": "Ch. 4",
+        "role": "Anytime-valid supermartingale maximal inequality"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Ville1939",
+        "ref": "PP-0247 / DR-20261221-F596",
+        "role": "SAVI MDL e-process domination and UnitChart dimensional wealth boost"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Lifts single-shot real redundancy domination.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "none",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E4",
+    "modality": "direct_experiment",
+    "observable": "Empirical observable linked to SaviMdlEProcess.",
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Kraft-valid Bayesian, two-part, and Eq.",
+      "where_idealization_breaks": [
+        "Non-Kraft scoring rules such as Shaw et."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Turns any Kraft-valid variational or two-part MDL compressor into an anytime-valid.",
+    "paper_vs_kernel_trap": "Using Shaw et al. Eq. (10) makes expected null wealth 2^(2/5) > 1.",
+    "key_equation_ascii": "0 <= E_twoPart <= E_ELBO <= E_bayes,  E_P0[E_baye",
+    "glossary_anchors": [
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Kraft-valid Eq. (9) ELBO rather than Eq. (10)",
+      "formal_binder": "jensen_eq10_breaks_savi_supermartingale",
+      "what_breaks_if_dropped": "Under uniform null on Fin 2, Eq.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.15,
+    "computation_weight": 0.25,
+    "information_weight": 0.6,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": {
+    "si_dimensions": "dimensionless / rational SI observable",
+    "codata_or_pdg_anchor": "CODATA 2022 / PDG 2024 rational constants",
+    "characteristic_lab_scale": "Published laboratory regime",
+    "breakdown_scale": "Outside certified PriorRegime domain",
+    "falsification_protocol": {
+      "observable_inequality": "|y_obs - y_th| <= k * sigma",
+      "apparatus_class": "Peer-reviewed experimental setup",
+      "refuting_outcome": "Measured band disjoint from theoretical",
+      "executable_check_ref": null
+    }
+  },
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.Validation.RawData.SaviMdlEProcess.bayesian_redundancy_e_expectation_le_one",
+    "informal_claim": "A Kraft-valid Bayesian mixture redundancy factor has.",
+    "key_tactic_idioms": [
+      "have",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Quarantine non-Kraft heuristics and asymptotic BIC.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Lift real-valued sequential prequential."
+}

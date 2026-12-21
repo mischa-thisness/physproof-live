@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Foundations.InformationThermodynamics.PhysicalMDLSiliconBridge",
+  "fingerprints": {
+    "decl_sig_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Vertical L6-to-L0 bridge coupling C_twoPart_TR and 3-channel encoder dissipation directly to PhysProofSoC.LandauerTile 64-bit hardware.",
+    "formal_envelope": "Pure-CIC_0 register-bank erasure envelope, exact bitVec64ToBits correspondence to LandauerTile, finite-bath Reeb-Wolf heat.",
+    "proof_engine": "Single-scrutinee structural induction (0 axioms), Fin.sum_univ_def flatten identities, Reeb-Wolf register."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Clean-room CC0-1.0 PP-0248 Vertical Thread #4 bridge (clauses grade; 58 decls, 0."
+  },
+  "literature": {
+    "bib_keys": [
+      "Landauer1961",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Landauer1961",
+        "ref": "Sec. 2",
+        "role": "Physical heat lower bound on irreversible logical erasure"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PP-0248 / Vertical Thread #4",
+        "role": "Coupling PP-0246/PP-0242 MDL Pareto fronts directly to PhysProofSoC.LandauerTile"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Guards finite-bath Reeb-Wolf bounds with 0 < epsilon <= 1/2 against Nernst.",
+    "ecosystem_parity": {
+      "novelty_class": "first_in_lean4",
+      "mathlib4": "none",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Register-grid (R_t + 2) x (|V| + R_s + 3).",
+      "where_idealization_breaks": [
+        "Unconstrained trace families without cycle-accurate RTL execution semantics."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Links abstract Kolmogorov two-part compression all the way down to bit-level 1->0 flip-flop erasures.",
+    "paper_vs_kernel_trap": "Allowing epsilon = 0 in a finite-dimensional bath is vacuously unsatisfiable by Nernst's Third Law.",
+    "key_equation_ascii": "bankListErasures(traceToBankList T) = traceTotalBitErasures T <= 64*(R_t+2)*(|V|+R_s+",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "lean4",
+      "mathlib4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Strictly positive finite-bath erasure error tolerance 0",
+      "formal_binder": "(hε0 : 0 < ε) (hε : ε ≤ 1 / 2)",
+      "what_breaks_if_dropped": "In any finite-dimensional Gibbs bath, erasureError > 0 by Nernst's Third.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.35,
+    "computation_weight": 0.35,
+    "information_weight": 0.3,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.InformationThermodynamics.PhysicalMDLSiliconBridge.physical_mdl_silicon_vertical_bridge",
+    "informal_claim": "64-bit LandauerTile register-bank erasures equal the pure-CIC_0 bit-list erasure counter, lower-bound finite-bath.",
+    "key_tactic_idioms": [
+      "induction",
+      "rw",
+      "simp",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Couple hardware erasure terms directly inside the Pareto objective.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Bind EncoderHardwareTrace transitions directly to cycle-accurate PhysProofOS/PhysProofSoC RV64I instruction traces."
+}
