@@ -164,7 +164,7 @@ function agentLabelFor(r: SessionScalarInput, cls: ActorClass): string {
 
 function mcpToolFor(pathStr?: string): string {
   if (typeof pathStr !== 'string') return '';
-  const m = pathStr.match(/^\/mcp\/((?:tool|res|method):[a-zA-Z0-9_/:.-]+)$/);
+  const m = pathStr.match(/^\/mcp\/((?:tool|res|method|prompt):[a-zA-Z0-9_/:.-]+)$/);
   return m ? m[1] : '';
 }
 

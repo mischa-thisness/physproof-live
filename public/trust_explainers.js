@@ -175,45 +175,45 @@ const KEY_TIPS = new Map([
     'Guarantees zero trapdoors around Lean\'s math referee anywhere in the repository.'
   )],
   ['verified_closures', tip(
-    'Verified Standalone Proof Closures (85)',
+    'Verified Standalone Proof Closures (121)',
     'TIER-A RATCHET',
     'pure',
-    'Total exported lean4export 3.1.0 proof closures (46 from Layer-6 PhysProof + 39 from Layers 1–4 physproof-system, including 6 pure-CIC₀ cmos0_* closures) that anyone can independently re-check in their browser via nanoda_lib kernel.wasm.',
-    '85 self-contained proofs packaged so your own browser can re-verify them from scratch without trusting our servers.'
+    'Total exported lean4export 3.1.0 proof closures (79 from Layer-6 PhysProof + 42 from Layers 1–4 physproof-system, including 6 pure-CIC₀ cmos0_* closures) that anyone can independently re-check in their browser via nanoda_lib kernel.wasm (constitutional floor >= 85).',
+    '121 self-contained proofs packaged so your own browser can re-verify them from scratch without trusting our servers.'
   )],
   ['wasm_cores', tip(
-    '13 Bare-Metal Rust Wasm Cores',
+    '14 Bare-Metal Rust Wasm Cores',
     'TIER-A RATCHET',
     'live',
-    'All heavy compute runs in zero-glue #![no_std] Rust Wasm crates (physproof, edge, ui, log, graph, riscv, soc, control, tips, stage0_lrat, metal-smt, metal-trace) plus unmodified upstream nanoda_lib (kernel.wasm), keeping JS a thin DOM/network shim.',
-    'Thirteen fast Rust WebAssembly engines power the proof checker, RISC-V emulator, silicon & bare-metal SMT/Trace2FSM verifiers, and graph physics right inside your browser.'
+    'All heavy compute runs in zero-glue #![no_std] Rust Wasm crates (physproof, edge, ui, log, graph, riscv, soc, control, tips, stage0_lrat, metal-smt, metal-trace, noetheron) plus unmodified upstream nanoda_lib (kernel.wasm), keeping JS a thin DOM/network shim.',
+    'Fourteen fast Rust WebAssembly engines power the proof checker, RISC-V emulator, silicon & bare-metal SMT/Trace2FSM/Noetheron verifiers, and graph physics right inside your browser.'
   )],
   ['allowlisted_source_repos', tip(
-    '16 Allowlisted Source Repositories',
+    '17 Allowlisted Source Repositories',
     'TIER-A RATCHET',
     'live',
-    'The edge source proxy (/?src=) only fetches from 16 explicitly pinned public GitHub repositories (4 active PhysProof repos + 12 Lean 4 / Mathlib / nanoda upstream repos). Arbitrary URLs or unlisted repos are rejected with HTTP 400.',
-    'The built-in code viewer can only read from 16 approved open-source math/hardware repos—never arbitrary websites.'
+    'The edge source proxy (/?src=) only fetches from 17 explicitly pinned public GitHub repositories (4 active PhysProof repos + 13 Lean 4 / Mathlib / nanoda / pinned openai/math upstream repos). Arbitrary URLs or unlisted repos are rejected with HTTP 400.',
+    'The built-in code viewer can only read from 17 approved open-source math/hardware repos—never arbitrary websites.'
   )],
   ['mcp_tools', tip(
-    '16 Read-Only MCP & WebMCP Tools',
+    '22 Read-Only MCP & WebMCP Tools',
     'TIER-A RATCHET',
     'live',
-    'Both Remote MCP (mcp.physproof.thisness.us) and Browser WebMCP (navigator.modelContext) expose the exact same 16 read-only inspection tools—including glossary, 4-repo docs, live feeds, labs, and source reading—verified by automated parity tests.',
-    'AI assistants get 16 read-only research tools to query proofs, docs, and source code directly, with zero ability to modify anything.'
+    'Both Remote MCP (mcp.physproof.thisness.us, protocol 2025-11-25) and Browser WebMCP (navigator.modelContext) expose the exact same 22 read-only inspection tools—covering epistemic quorum, metal/, Forge, decoded PPLE v1 Engine, citations, RLVR, graph cones, glossary, 4-repo docs, live feeds, labs, and source reading—verified by automated parity tests.',
+    'AI assistants get 22 read-only research tools to query proofs, hardware, citations, docs, and source code directly, with zero ability to modify anything.'
   )],
   ['mcp_resources', tip(
-    '11 Read-Only MCP Resources',
+    '19 Read-Only MCP Resources (+6 Templates, 5 Prompts)',
     'TIER-A RATCHET',
     'live',
-    'Static and live URI resources (physproof://overview, proofs, glossary, trust, chronicle, lab, silicon, etc.) exposed via JSON-RPC resources/list for structured AI ingestion.',
-    'Eleven direct data feeds that let AI tools pull structured summaries of proofs, glossary terms, and trust contracts in one call.'
+    'Static and live URI resources (physproof://overview, epistemic, metal, forge, engine, grad-frontier, citations, datasets, changes, proofs, glossary, trust, chronicle, lab, silicon, etc.) exposed via JSON-RPC resources/list alongside 6 URI templates, 5 guided prompts, and completions/complete.',
+    'Nineteen direct data feeds plus templates, guided prompts, and auto-completion that let AI tools pull structured summaries of proofs, quorum receipts, and trust contracts in one call.'
   )],
   ['privacy_scan_findings', tip(
     'Zero PII / Secret Findings',
     'TIER-A RATCHET',
     'pure',
-    'scripts/privacy_scan.py scans every tracked text file (208+ files) on every verify run for surnames, personal emails, private/Tailscale IPs, workstation home paths, and API tokens. Must stay == 0.',
+    'scripts/privacy_scan.py scans every tracked text file (2,000+ files) on every verify run for surnames, personal emails, private/Tailscale IPs, workstation home paths, and API tokens. Must stay == 0.',
     'An automated privacy guard ensures no personal info, local file paths, or secret keys ever slip into a commit.'
   )],
   ['cold_boot_inline_scripts', tip(

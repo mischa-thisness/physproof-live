@@ -277,7 +277,7 @@
         },
         "live": {
           "schema": "TRUST-SCHEMA-v1",
-          "trust_md_sha256": "c51c429f1fb55ad9324904f385756cbcf3897457eb772660240a151c8792e64f",
+          "trust_md_sha256": "ec11851755f22103e157a96ae8e0c838f83783c36f7eb6740b57f9a1e962c119",
           "ratchets_count": 8,
           "contract_pins": {
             "pinned_sha": "f393e846fb36b9df1fb089e802eb68a3528260b0",
@@ -285,9 +285,9 @@
             "wasm_cores": "14",
             "allowlisted_source_repos": "17",
             "verified_closures": "121",
-            "mcp_tools": "16",
-            "mcp_resources": "11",
-            "docs_indexed": "109",
+            "mcp_tools": "22",
+            "mcp_resources": "19",
+            "docs_indexed": "116",
             "glossary_terms": "119",
             "app_js_cap_bytes": "132000",
             "app_css_cap_bytes": "160000",
@@ -297,12 +297,12 @@
         },
         "forge": {
           "schema": "TRUST-SCHEMA-v1",
-          "trust_md_sha256": "508e4a79f3b2408d367e28f3cb00fb3d1bb10bef202dc2f52c08246b82b12224",
+          "trust_md_sha256": "fdc940adb62aa829d3b44fd9f8c56d7c57658b3a2c887e799b85e40188f87f98",
           "ratchets_count": 5,
           "contract_pins": {
-            "pinned_sha": "99860bc06296ef032f6d18410fd7861c470bb977",
+            "pinned_sha": "5afe96836b9811f35589034af0c1e080873f5445",
             "core_runtime": "Python >= 3.10 stdlib (0 third-party deps)",
-            "guard_mutants_killed": "109",
+            "guard_mutants_killed": "112",
             "planted_z233_transpose_mutant_rejected": "true",
             "docs_count": "23",
             "duffing_certified_cells": "592"

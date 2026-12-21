@@ -799,18 +799,31 @@ const DEDICATED_DC_BLOB: &[u8] = concat!(
 .as_bytes();
 
 const DISCOVERY_PREFIX_BLOB: &[u8] = concat!(
-    "/llms.txt\0/llms-full.txt\0/ai.txt\0/openapi.json\0/sitemap.xml\0",
+    "/llms.txt\0/llms-full.txt\0/agent-prompt.txt\0/server.json\0/ai.txt\0/openapi.json\0/sitemap.xml\0",
+    "/ro-crate-metadata.json\0/datasets.json\0/feed.xml\0/citation.cff\0/formalization.yaml\0",
     "/.well-known/mcp\0/.well-known/agent-skills\0/.well-known/api-catalog\0",
     "/.well-known/agent.json\0/.well-known/agent-card.json\0/.well-known/search\0",
-    "/.well-known/ai.txt\0/.well-known/tdmrep.json\0"
+    "/.well-known/graph\0/.well-known/ai.txt\0/.well-known/tdmrep.json\0"
 )
 .as_bytes();
 
-const LIVE_DATA_EXACT_BLOB: &[u8] = concat!(
-    "/meta.json\0/soc.json\0/lean-os.json\0/proofs.json\0/tags.json\0",
-    "/env-manifest.json\0/chronicle.json\0/history.json\0/control-cert.json\0",
-    "/lab.json\0/lab-pi.json\0/lab-quest.json\0/lab-zeta.json\0/lab-v2.json\0/lab-omnibus.json\0/lab-campaigns.json\0",
-    "/engine.bin\0/physproof.bin\0/graph.bin\0/soc-die.bin\0"
+const LIVE_DATA_JSON_STEMS: &[u8] = concat!(
+    "meta\0epistemic-manifest\0soc\0metal-status\0noetheron-fixtures\0lean-os\0forge-status\0",
+    "proofs\0tags\0env-manifest\0grad-frontier\0citation-lock\0chronicle\0history\0changes\0",
+    "control-cert\0phase2-controllers\0tours\0lab\0lab-pi\0lab-quest\0lab-silicon\0lab-sweep\0",
+    "lab-zeta\0lab-v2\0lab-omnibus\0lab-campaigns\0engine\0"
+)
+.as_bytes();
+
+const LIVE_DATA_OTHER_BLOB: &[u8] = concat!(
+    "/rlvr-dossiers.jsonl\0/engine.bin\0/physproof.bin\0/vendor.bin\0/graph.bin\0",
+    "/pci-simplex.bin\0/soc-die.bin\0"
+)
+.as_bytes();
+
+const MACHINE_ACCEPT_BLOB: &[u8] = concat!(
+    "application/json\0application/ld+json\0application/atom+xml\0",
+    "application/x-ndjson\0application/x-protobuf\0application/yaml\0text/yaml\0"
 )
 .as_bytes();
 
@@ -945,7 +958,7 @@ fn ends_with(hay: &[u8], suffix: &[u8]) -> bool {
 
 #[inline(never)]
 fn match_nul_blob(hay: &[u8], blob: &[u8], mode: u8) -> bool {
-    // mode: 0 = contains, 1 = ends_with, 2 = starts_with, 3 = exact_eq
+    // mode: 0 = contains, 1 = ends_with, 2 = starts_with, 3 = exact_eq, 4 = contains_word
     if hay.is_empty() {
         return false;
     }
@@ -960,6 +973,7 @@ fn match_nul_blob(hay: &[u8], blob: &[u8], mode: u8) -> bool {
                 0 => contains_bytes(hay, seg),
                 1 => ends_with(hay, seg),
                 2 => starts_with(hay, seg),
+                4 => contains_word(hay, seg),
                 _ => eq_bytes(hay, seg),
             };
             if hit {
@@ -1038,7 +1052,14 @@ fn is_valid_slug_segment(seg: &[u8]) -> bool {
 }
 
 fn is_live_data_path(path: &[u8]) -> bool {
-    if match_nul_blob(path, LIVE_DATA_EXACT_BLOB, 3) {
+    if path.len() > 6
+        && unsafe { *path.as_ptr() } == b'/'
+        && ends_with(path, b".json")
+        && match_nul_blob(unsafe { path.get_unchecked(1..path.len() - 5) }, LIVE_DATA_JSON_STEMS, 3)
+    {
+        return true;
+    }
+    if match_nul_blob(path, LIVE_DATA_OTHER_BLOB, 3) {
         return true;
     }
     if starts_with(path, b"/dossier-") && ends_with(path, b".json") && path.len() > 14 {
@@ -1074,7 +1095,7 @@ fn is_live_data_path(path: &[u8]) -> bool {
     }
     if p < path.len() && unsafe { *path.as_ptr().add(p) } == b'?' {
         let q = unsafe { path.get_unchecked(p + 1..) };
-        if starts_with(q, b"log=") {
+        if starts_with(q, b"log=") || starts_with(q, b"src=") || starts_with(q, b"src&") {
             return true;
         }
         if starts_with(q, b"format=md") && (q.len() == 9 || !is_word(unsafe { *q.as_ptr().add(9) })) {
@@ -1373,10 +1394,7 @@ pub unsafe extern "C" fn classify_actor(buf_ptr: u32, buf_len: u32) -> u64 {
 
         // 7. Direct non-JS edge programmatic reads of live feeds / Silicon / OS / Lean data
         if access_mode == ACCESS_EDGE_HTTP && is_live_data_path(path) {
-            let wants_machine = cli_idx != 0
-                || contains_word(accept, b"application/json")
-                || contains_word(accept, b"application/x-ndjson")
-                || contains_word(accept, b"application/x-protobuf");
+            let wants_machine = cli_idx != 0 || match_nul_blob(accept, MACHINE_ACCEPT_BLOB, 4);
             if wants_machine && actor_class == CLASS_HUMAN {
                 actor_class = CLASS_AGENT;
                 kind_idx = KIND_API_AGENT;

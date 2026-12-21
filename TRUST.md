@@ -17,8 +17,8 @@ Automation (`--stamp-trust`) **never** edits or relaxes this block. Enforced off
 | `verified_closures` | `>=` | `85` | `public/data/proofs.json` + `Gate 15` parity verifier |
 | `wasm_cores` | `==` | `14` | `scripts/build_wasm.mjs` (11 `#![no_std]` crates + `kernel.wasm` + `soc.wasm` + lazy `noetheron.wasm`) |
 | `allowlisted_source_repos` | `==` | `17` | `src/source_registry.ts` (`SOURCE_REPO_SPECS`) + `public/lean_viewer.js` (`REPO_META`) |
-| `mcp_tools` | `==` | `16` | `src/agent_interop.ts` == `public/webmcp.js` automated parity test |
-| `mcp_resources` | `==` | `11` | `src/agent_interop.ts` resource registry |
+| `mcp_tools` | `==` | `22` | `src/agent_interop.ts` == `public/webmcp.js` automated parity test |
+| `mcp_resources` | `==` | `19` | `src/agent_interop.ts` resource registry (`+6` URI templates, `5` prompts, `completions/complete`) |
 | `privacy_scan_findings` | `==` | `0` | `scripts/privacy_scan.py` (zero PII, zero surnames, zero emails, zero local paths, zero secrets) |
 | `cold_boot_inline_scripts` | `==` | `0` | Strict CSP (`script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'`) |
 <!-- END TRUST-RATCHETS -->
@@ -35,9 +35,9 @@ Automation (`--stamp-trust`) **never** edits or relaxes this block. Enforced off
 | `wasm_cores` | `14` | `physproof`, `edge`, `ui`, `log`, `graph`, `riscv`, `soc`, `control`, `tips`, `kernel`, `stage0_lrat`, `metal-smt`, `metal-trace`, `noetheron` |
 | `allowlisted_source_repos` | `17` | `src/source_registry.ts` (`SOURCE_REPO_SPECS`) |
 | `verified_closures` | `121` | `public/data/proofs.json` (`78` `PhysProof` + `43` `system`) |
-| `mcp_tools` | `16` | `src/agent_interop.ts` & `public/webmcp.js` |
-| `mcp_resources` | `11` | `src/agent_interop.ts` |
-| `docs_indexed` | `109` | `public/docs_data.js` (`100%` of 4-repo `docs/**/*.md` + `4` root `TRUST.md` + `NOTICE.md`) |
+| `mcp_tools` | `22` | `src/agent_interop.ts` & `public/webmcp.js` |
+| `mcp_resources` | `19` | `src/agent_interop.ts` (`+6` URI templates, `5` prompts, `completions/complete`) |
+| `docs_indexed` | `116` | `public/docs_data.js` (`100%` of 4-repo `docs/**/*.md` + `4` root `TRUST.md` + `NOTICE.md`) |
 | `glossary_terms` | `119` | `public/glossary_data.js` (`7` domain categories, acyclic DAG) |
 | `app_js_cap_bytes` | `132000` | `tests/universal_source_links_glossary.test.mjs` |
 | `app_css_cap_bytes` | `160000` | `tests/universal_source_links_glossary.test.mjs` |
@@ -61,5 +61,5 @@ Automation (`--stamp-trust`) **never** edits or relaxes this block. Enforced off
 ## 4. Security & Provenance Guarantees (`GET /?src=` & Remote MCP)
 
 - **Zero Open-Proxy SSRF / Zero CSP-Gadget Escalation:** `handleSourceQuery` (`src/worker.ts`) fetches exclusively from `raw.githubusercontent.com` over the `17`-repo allowlist (with `strictPinnedRefsOnly: true` on external benchmark `openai/math` blocking `main`/`master` and arbitrary fork-PR commit SHAs), applies `SENSITIVE_SRC_DENY_RE` before any upstream request, caps non-pinned commit refs to lowercase 40-hex SHAs (`<= 2` upstream probes), and unconditionally emits `Content-Type: application/json; charset=utf-8` and `X-Content-Type-Options: nosniff` regardless of caller `Accept` headers.
-- **Single-Source Agent Parity:** Remote MCP (`https://mcp.physproof.thisness.us/`, `src/agent_interop.ts`) and Browser WebMCP (`navigator.modelContext`, `public/webmcp.js`) import the same zero-DOM pure-ESM modules (`public/glossary_data.js`, `public/docs_data.js`) and expose identical read-only tool surfaces (`16/16` tools, `17/17` allowlisted source repos, `32 KiB` POST body cap, batch `<= 8` cap, zero authentication required).
+- **Single-Source Agent Parity & Read-Only Public Surface:** Remote MCP (`https://mcp.physproof.thisness.us/`, `MCP-Protocol-Version: 2025-11-25`, `src/agent_interop.ts`) and Browser WebMCP (`navigator.modelContext`, `public/webmcp.js`) import the same zero-DOM pure-ESM modules (`public/glossary_data.js`, `public/docs_data.js`) and expose identical read-only tool surfaces (`22/22` tools, `19` static resources, `6` URI templates, `5` guided prompts, `completions/complete`, `17/17` allowlisted source repos, `32 KiB` POST body cap, batch `<= 8` cap, zero authentication required). All newly opened root GET endpoints (`/epistemic-manifest.json`, `/ro-crate-metadata.json`, `/datasets.json`, `/rlvr-dossiers.jsonl`, `/metal-status.json`, `/forge-status.json`, `/engine.json` [CRC32-verified `PPLE v1` edge decode preserving hard Class A vs. Class C separation], `/phase2-controllers.json`, `/grad-frontier.json`, `/citation-lock.json`, `/tours.json`, `/noetheron-fixtures.json`, `/changes.json`, `/feed.xml`, `/CITATION.cff`, `/formalization.yaml`, `/.well-known/graph`) are strictly read-only, open-CORS, edge-cached, and classified in bare-metal `src/edge.wasm::classify_actor`.
 - **Live vs Fallback Honesty:** Whenever `md_viewer.js` renders any repository `TRUST.md`, the Contract-vs-Reality HUD explicitly badges whether live metrics came from **`SOURCE: LIVE R2 @ <sha7>`** or **`SOURCE: STATIC FALLBACK @ <sha7>`**, preventing stale fallback snapshots from masquerading as live R2 state.

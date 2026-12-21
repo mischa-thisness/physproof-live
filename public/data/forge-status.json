@@ -1,0 +1,461 @@
+{
+  "schema": "ppl-forge-status-v1",
+  "repo": "mischa-thisness/physproof-forge",
+  "layer": "Layer 6.5 (Zero-Trust Off-Kernel Synthesis & Gate-0 Anti-Goodhart Guards)",
+  "license": "MIT",
+  "generated_at_utc": "2026-12-21T18:14:44Z",
+  "head_sha": "5afe96836b9811f35589034af0c1e080873f5445",
+  "head_sha_short": "5afe96836b98",
+  "head_commit_iso": "2026-12-21T01:56:42-08:00",
+  "target_toolchain": "leanprover/lean4:v4.37.0",
+  "kernel_authority": 0,
+  "autonomous_rsi_default_enabled": false,
+  "core_runtime_zero_deps": true,
+  "trust_contract": {
+    "schema": "TRUST-SCHEMA-v1",
+    "path": "TRUST.md",
+    "sha256": "fdc940adb62aa829d3b44fd9f8c56d7c57658b3a2c887e799b85e40188f87f98",
+    "ratchets": [
+      {
+        "key": "kernel_authority",
+        "op": "==",
+        "bound": "0",
+        "enforcing_gate": "Three-zone privilege separation (`CNL-20261208-15A8` & `CNL-20261208-2E61`)"
+      },
+      {
+        "key": "guard_mutants_killed",
+        "op": ">=",
+        "bound": "66",
+        "enforcing_gate": "`python -m guards.guard_mutation --repo .` (100% kill rate required across Ubuntu + Windows CI)"
+      },
+      {
+        "key": "planted_z233_transpose_mutant_rejected",
+        "op": "==",
+        "bound": "true",
+        "enforcing_gate": "Wave-3 DESI DR2 13-point BAO covariance transpose negative control (`docs/research/W3_campaign_receipts.md`)"
+      },
+      {
+        "key": "autonomous_rsi_default_enabled",
+        "op": "==",
+        "bound": "false",
+        "enforcing_gate": "Autonomous `rsi/auto/*` loops remain disabled by default unless explicitly operator-activated"
+      },
+      {
+        "key": "copyleft_runtime_deps",
+        "op": "==",
+        "bound": "0",
+        "enforcing_gate": "`guards/spdx_audit.py` (Gate `G0-SPDX` zero-dep stdlib core firewall)"
+      }
+    ],
+    "pins": {
+      "pinned_sha": "99860bc06296ef032f6d18410fd7861c470bb977",
+      "core_runtime": "Python >= 3.10 stdlib (0 third-party deps)",
+      "guard_mutants_killed": "112",
+      "planted_z233_transpose_mutant_rejected": "true",
+      "docs_count": "23",
+      "duffing_certified_cells": "592"
+    }
+  },
+  "counts": {
+    "guard_modules": 8,
+    "campaign_modules": 23,
+    "control_modules": 9,
+    "wave2_modules": 12,
+    "forge_modules": 7,
+    "test_files": 42,
+    "test_cases": 357,
+    "guard_mutants_defined": 0,
+    "guard_mutants_killed_pinned": 112,
+    "docs_count": 23
+  },
+  "guards": [
+    {
+      "path": "guards/blind_review.py",
+      "name": "blind_review",
+      "loc": 365,
+      "summary": "Pure-stdlib Blind Failure-Mode Review & Clean-Room Reproduction Gate for physproof-forge."
+    },
+    {
+      "path": "guards/guard_mutation.py",
+      "name": "guard_mutation",
+      "loc": 1331,
+      "summary": ""
+    },
+    {
+      "path": "guards/ndjson_pin.py",
+      "name": "ndjson_pin",
+      "loc": 2230,
+      "summary": ""
+    },
+    {
+      "path": "guards/pple_receipt.py",
+      "name": "pple_receipt",
+      "loc": 449,
+      "summary": "Pure-stdlib Split PPLE v1 Binary Encoder & Class-C Epistemic Receipt Validator."
+    },
+    {
+      "path": "guards/rsi_guard.py",
+      "name": "rsi_guard",
+      "loc": 1021,
+      "summary": ""
+    },
+    {
+      "path": "guards/saturation.py",
+      "name": "saturation",
+      "loc": 369,
+      "summary": "Pure-stdlib Information-Saturation Early Stoppers for physproof-forge (Wave 1A & Wave 2)."
+    },
+    {
+      "path": "guards/spdx_audit.py",
+      "name": "spdx_audit",
+      "loc": 1063,
+      "summary": ""
+    },
+    {
+      "path": "guards/spec_amendment_critic.py",
+      "name": "spec_amendment_critic",
+      "loc": 359,
+      "summary": ""
+    }
+  ],
+  "campaigns": [
+    {
+      "path": "campaigns/c1_nist_bell.py",
+      "name": "c1_nist_bell",
+      "loc": 1269,
+      "summary": "Campaign C1: NIST Shalm 2015 / Bierhorst 2018 Photonic Bell E4 Reducer & Verifier."
+    },
+    {
+      "path": "campaigns/c2_lvk_kerr_area.py",
+      "name": "c2_lvk_kerr_area",
+      "loc": 1618,
+      "summary": ""
+    },
+    {
+      "path": "campaigns/c3a_cern_dimuon.py",
+      "name": "c3a_cern_dimuon",
+      "loc": 720,
+      "summary": "Campaign C3a: CERN Open Data CC0-1.0 CMS DoubleMuon NanoAODv9 Dimuon LEE & u1_b_minus_l."
+    },
+    {
+      "path": "campaigns/c3b_hepdata_pyhf.py",
+      "name": "c3b_hepdata_pyhf",
+      "loc": 281,
+      "summary": "Campaign C3b: Decoupled HEPData ins2904423 CMS 138 fb^-1 t-Channel Leptoquark Harness."
+    },
+    {
+      "path": "campaigns/c4_jax_cosmology.py",
+      "name": "c4_jax_cosmology",
+      "loc": 2103,
+      "summary": ""
+    },
+    {
+      "path": "campaigns/c5_qpu_shots.py",
+      "name": "c5_qpu_shots",
+      "loc": 1025,
+      "summary": ""
+    },
+    {
+      "path": "campaigns/colab_runner.py",
+      "name": "colab_runner",
+      "loc": 1354,
+      "summary": ""
+    },
+    {
+      "path": "campaigns/fleet_arbiter.py",
+      "name": "fleet_arbiter",
+      "loc": 669,
+      "summary": ""
+    },
+    {
+      "path": "campaigns/lyapunov_swingup_discovery.py",
+      "name": "lyapunov_swingup_discovery",
+      "loc": 2016,
+      "summary": ""
+    },
+    {
+      "path": "campaigns/metal_smt_silicon_fuzz.py",
+      "name": "metal_smt_silicon_fuzz",
+      "loc": 3808,
+      "summary": ""
+    },
+    {
+      "path": "campaigns/nightly_orchestrator.py",
+      "name": "nightly_orchestrator",
+      "loc": 374,
+      "summary": "Zero-Trust 6-Track Overnight Discovery & Verification Orchestrator (`DR-20261217-28F2`)."
+    },
+    {
+      "path": "campaigns/omnibus_extractor.py",
+      "name": "omnibus_extractor",
+      "loc": 1442,
+      "summary": ""
+    },
+    {
+      "path": "campaigns/overnight_combo_a_sweep.py",
+      "name": "overnight_combo_a_sweep",
+      "loc": 1600,
+      "summary": "Overnight Combo A Live Empirical GPU Observatory Sweep (U1: C2+C4 FP64, U2: C3a CERN GPU)."
+    },
+    {
+      "path": "campaigns/overnight_sidecar.py",
+      "name": "overnight_sidecar",
+      "loc": 884,
+      "summary": ""
+    },
+    {
+      "path": "campaigns/overnight_wave2_gpu_sweep.py",
+      "name": "overnight_wave2_gpu_sweep",
+      "loc": 1014,
+      "summary": "Wave 2 Heavy Multi-Pool GPU Marathon for #lab/sweep (U3 CROWN-BaB + U1 MDL-596 + U2 5M-MC C3a)."
+    },
+    {
+      "path": "campaigns/pple_fixtures.py",
+      "name": "pple_fixtures",
+      "loc": 405,
+      "summary": "Deterministic Split PPLE v1 Fixture Generator (`engine.bin` + `engine-nodes-1.bin`)."
+    },
+    {
+      "path": "campaigns/pqc_superopt_swarm.py",
+      "name": "pqc_superopt_swarm",
+      "loc": 2645,
+      "summary": ""
+    },
+    {
+      "path": "campaigns/purity_graduation_worker.py",
+      "name": "purity_graduation_worker",
+      "loc": 1828,
+      "summary": ""
+    },
+    {
+      "path": "campaigns/purity_overnight_runner.py",
+      "name": "purity_overnight_runner",
+      "loc": 943,
+      "summary": ""
+    },
+    {
+      "path": "campaigns/quest_publisher.py",
+      "name": "quest_publisher",
+      "loc": 650,
+      "summary": ""
+    },
+    {
+      "path": "campaigns/rtx5090_cegis_crypto.py",
+      "name": "rtx5090_cegis_crypto",
+      "loc": 1207,
+      "summary": ""
+    },
+    {
+      "path": "campaigns/tri_ultra_swarm_runner.py",
+      "name": "tri_ultra_swarm_runner",
+      "loc": 1117,
+      "summary": ""
+    },
+    {
+      "path": "campaigns/weakbsd_replay_runner.py",
+      "name": "weakbsd_replay_runner",
+      "loc": 2956,
+      "summary": ""
+    }
+  ],
+  "control": [
+    {
+      "path": "control/alpha_crown_synth.py",
+      "name": "alpha_crown_synth",
+      "loc": 1074,
+      "summary": "Wave 1A Off-Kernel Asymmetric Alpha-CROWN Dual-Witness Synthesizer (`CNL-20261208-15A8`)."
+    },
+    {
+      "path": "control/cegis_duffing.py",
+      "name": "cegis_duffing",
+      "loc": 360,
+      "summary": "GPU PyTorch Quantize-Before-Verify CEGIS trainer for dissipative ZOH 2D double-well Duffing."
+    },
+    {
+      "path": "control/clf_cbf_crown_nd.py",
+      "name": "clf_cbf_crown_nd",
+      "loc": 2177,
+      "summary": ""
+    },
+    {
+      "path": "control/emit_lean_shards.py",
+      "name": "emit_lean_shards",
+      "loc": 470,
+      "summary": "Emit balanced pure-Lean shards and Canvas2D replay JSON from a synthesized duffing_cert.json."
+    },
+    {
+      "path": "control/polytope_crown_6d.py",
+      "name": "polytope_crown_6d",
+      "loc": 3481,
+      "summary": ""
+    },
+    {
+      "path": "control/polytope_crown_nd.py",
+      "name": "polytope_crown_nd",
+      "loc": 2165,
+      "summary": ""
+    },
+    {
+      "path": "control/q411_crown.py",
+      "name": "q411_crown",
+      "loc": 736,
+      "summary": "Bit-for-bit Python mirror of PhysProof.Targets.NeuralControl.KernelReplay.{Dyadic,MLP,CertTree}."
+    },
+    {
+      "path": "control/sdp_crown_synth.py",
+      "name": "sdp_crown_synth",
+      "loc": 655,
+      "summary": "Wave 1A Off-Kernel SDP-CROWN Rational Ball Dual-Witness Synthesizer (`CNL-20261208-15A8`)."
+    },
+    {
+      "path": "control/verify_cert.py",
+      "name": "verify_cert",
+      "loc": 61,
+      "summary": "Standalone CLI verifier for synthesized Track 5B duffing_cert.json bundles."
+    }
+  ],
+  "wave2": [
+    {
+      "path": "wave2/benchmarks/colab_class_smelli_bench.py",
+      "name": "colab_class_smelli_bench",
+      "loc": 630,
+      "summary": "Gate G2-Phase2 Bounded Colab CPU High-RAM Linux Benchmark (`CNL-20261208-2E61` §5)."
+    },
+    {
+      "path": "wave2/benchmarks/rtx5090_sbi_calibration.py",
+      "name": "rtx5090_sbi_calibration",
+      "loc": 569,
+      "summary": ""
+    },
+    {
+      "path": "wave2/charm_loop_fp64_audit.py",
+      "name": "charm_loop_fp64_audit",
+      "loc": 1081,
+      "summary": ""
+    },
+    {
+      "path": "wave2/emit_theory_cert.py",
+      "name": "emit_theory_cert",
+      "loc": 490,
+      "summary": "Pure-Init Class A Lean 4.37 TheoryCert Emitter, nanoda_lib Wasm Verifier & Verdict Card."
+    },
+    {
+      "path": "wave2/grammar.py",
+      "name": "grammar",
+      "loc": 224,
+      "summary": "Stage 1 Grammar, Gauge-Anomaly & Positivity Firewall (bit-exact mirror of Contract.lean)."
+    },
+    {
+      "path": "wave2/ipm_boed_fp64.py",
+      "name": "ipm_boed_fp64",
+      "loc": 1478,
+      "summary": ""
+    },
+    {
+      "path": "wave2/likelihood.py",
+      "name": "likelihood",
+      "loc": 442,
+      "summary": "Stage 2 Native Windows 11 MVW2 Correlated Likelihood Engine (Class C)."
+    },
+    {
+      "path": "wave2/occam.py",
+      "name": "occam",
+      "loc": 598,
+      "summary": "Stage 2 Anti-Epicycle 4-Diagnostic Occam Panel & Persistent Trial-Factor Ledger."
+    },
+    {
+      "path": "wave2/run_mvw2_pilot.py",
+      "name": "run_mvw2_pilot",
+      "loc": 415,
+      "summary": ""
+    },
+    {
+      "path": "wave2/run_uv_sweep.py",
+      "name": "run_uv_sweep",
+      "loc": 1642,
+      "summary": ""
+    },
+    {
+      "path": "wave2/sbi_flow_boed_18d.py",
+      "name": "sbi_flow_boed_18d",
+      "loc": 1319,
+      "summary": ""
+    },
+    {
+      "path": "wave2/uv_models.py",
+      "name": "uv_models",
+      "loc": 919,
+      "summary": ""
+    }
+  ],
+  "forge_core": [
+    {
+      "path": "forge/autophysis_stream.py",
+      "name": "autophysis_stream",
+      "loc": 229,
+      "summary": "Stdlib-only Live Telemetry & Dispatch Streamer for Autophysis Epistemology."
+    },
+    {
+      "path": "forge/bdag_exporter.py",
+      "name": "bdag_exporter",
+      "loc": 572,
+      "summary": "Noetheron `.bdag` v0.1 binary exporter & Plane-2 `(H_sig, H_cert)` cone pruner."
+    },
+    {
+      "path": "forge/metrology_edag.py",
+      "name": "metrology_edag",
+      "loc": 442,
+      "summary": "Stdlib Metrology Adapters (PDG 2026.0, HEPData 1.0.1, HS3, CODATA 2022, BIPM GUM/D-SI)"
+    },
+    {
+      "path": "forge/mm0_edag_coanchor.py",
+      "name": "mm0_edag_coanchor",
+      "loc": 1342,
+      "summary": "Clean-room stdlib Metamath Zero (`.mm0` + `.mmb` v1), CakeML (`cake_lpr` CNF+LPR),"
+    },
+    {
+      "path": "forge/prover_swarm.py",
+      "name": "prover_swarm",
+      "loc": 2944,
+      "summary": ""
+    },
+    {
+      "path": "forge/slean_repl_prober.py",
+      "name": "slean_repl_prober",
+      "loc": 533,
+      "summary": "Off-kernel shared-environment `vjeux/slean` REPL seed prober for `/theorem-solve`."
+    },
+    {
+      "path": "forge/units_hnf.py",
+      "name": "units_hnf",
+      "loc": 703,
+      "summary": "Kennedy Integer-HNF Z^7 Dimensional Solver & Quotient UnitChart Typechecker."
+    }
+  ],
+  "docs": [
+    "docs/README.md",
+    "docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md",
+    "docs/council/CNL-20261208-2E61_wave2_physproof_forge_charter.md",
+    "docs/mvw2_pilot_verdict_card.md",
+    "docs/research/2026-12-20_slean_v437_ab_benchmark_receipt.md",
+    "docs/research/C3B_OPEN_ACCESS_AUDIT.md",
+    "docs/research/DR-20261208-D203_wave2_physproof_forge_unified_physics.md",
+    "docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md",
+    "docs/research/G2_phase2_readiness_audit.md",
+    "docs/research/G6_cosmology_tex_tables.md",
+    "docs/research/W2_campaign_receipts.md",
+    "docs/research/W3_campaign_receipts.md",
+    "docs/research/engine_observatory_activation_plan.md",
+    "docs/research/forge_prover_swarm_receipt.md",
+    "docs/research/lane1_cartpole4d_receipt.md",
+    "docs/research/lane1_phase2_6d_symplectic_quantum_receipt.md",
+    "docs/research/lane2_phase2_fp64_class_smelli_and_v437_receipt.md",
+    "docs/research/lane2_w2p2_fp64_receipt.md",
+    "docs/research/metal_smt_silicon_fuzz_receipt.md",
+    "docs/research/overnight_cegis_lyapunov_receipt.md",
+    "docs/research/pqc_superopt_receipt.md",
+    "docs/research/tri_ultra_gpu_swarm_clfcbf_sbi18d_receipt.md",
+    "docs/uv_sweep_verdict_card.md"
+  ],
+  "source_proxy_base": "https://physproof.thisness.us/?repo=forge&src="
+}

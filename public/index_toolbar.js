@@ -646,11 +646,11 @@ export async function runLiveMcpTest({ btn, outEl, fmtNum, onAfter }) {
     const pureStr = typeof ls.pure_pct === 'number' ? `${ls.pure_pct.toFixed(1)}%` : '?';
     outEl.className = 'ag-mcp-test-out is-ok';
     outEl.textContent = [
-      `✓ HTTP ${res.status} · ${ms} ms · X-MCP-Action: ${actionHdr} · read-only`,
+      `✓ HTTP ${res.status} · ${ms} ms · X-MCP-Action: ${actionHdr} · read-only (22 tools · 19 res · 6 tmpl · 5 prompts · completions)`,
       `  Lean 4: ${fmtNum(ls.project_modules ?? ls.total_modules ?? 0)} modules · ${pureStr} pure · ${fmtNum(ls.total_sorrys ?? 0)} sorrys · ${sc?.kernel_proofs?.count ?? '?'} nanoda_lib proofs`,
       `  Silicon: ${soc.kernel_theorems ?? '?'} thms · ${soc.mutants_killed ?? '?'}/${soc.mutants_total ?? '?'} mutants · OS: Stage ${os.stage || '?'} (${os.sorrys ?? 0} sorry)`,
       `  Telemetry: ${fmtNum(tel.agent_totals?.total_sessions ?? 0)} AI agents · ${fmtNum(tel.human_totals?.total_sessions ?? 0)} humans · ${fmtNum(tel.totals?.total_sessions ?? 0)} total sessions`,
-      `  Endpoints: /llms-full.txt · /.well-known/mcp/server.json · /?log=live&room=main&format=sse`,
+      `  Endpoints: /llms-full.txt · /epistemic-manifest.json · /datasets.json · /.well-known/graph · /engine.json · /feed.xml`,
     ].join('\n');
     onAfter?.();
   } catch (err) {

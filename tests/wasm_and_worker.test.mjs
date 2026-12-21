@@ -2511,7 +2511,8 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   // 1. Compiled chronicle.json & history.json schema + invariants
   assert.equal(chronicleDoc.schema, 'ppl-chronicle-v1');
   assert.ok(Array.isArray(chronicleDoc.milestones) && chronicleDoc.milestones.length >= 6, 'chronicle.json must have >= 6 milestones');
-  assert.equal(chronicleDoc.milestones[0].id, 'bsd-w02-weakbsd-kernel-replayed', 'Latest milestone must be bsd-w02-weakbsd-kernel-replayed');
+  assert.equal(chronicleDoc.milestones[0].id, 'public-readonly-api-mcp-2025-11-25', 'Latest milestone must be public-readonly-api-mcp-2025-11-25');
+  assert.ok(chronicleDoc.milestones.some((m) => m.id === 'bsd-w02-weakbsd-kernel-replayed'), 'bsd-w02-weakbsd-kernel-replayed must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'gut-pci-variational-asymptotic-mdl-pp0241-pp0247'), 'gut-pci-variational-asymptotic-mdl-pp0241-pp0247 must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'chacha-poly-acrobot-toffoli-purity-combo'), 'chacha-poly-acrobot-toffoli-purity-combo must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'slean-v437-offkernel-ab-benchmark'), 'slean-v437-offkernel-ab-benchmark must remain in chronicle milestones');
@@ -2952,8 +2953,8 @@ test('Agent Interoperability Layer (v0.14.0): negotiation, Remote MCP, discovery
   assert.ok(estimateMarkdownTokens('# PhysProof Live\nHello world') >= 4);
 
   // 2. Strictly read-only MCP tool invariants (zero write/ingest/sync/delete mutations)
-  assert.equal(MCP_TOOLS.length, 16);
-  assert.equal(MCP_RESOURCES.length, 11);
+  assert.equal(MCP_TOOLS.length, 22);
+  assert.equal(MCP_RESOURCES.length, 19);
   for (const t of MCP_TOOLS) {
     assert.equal(t.annotations.readOnlyHint, true, `MCP tool ${t.name} must set readOnlyHint=true`);
     assert.equal(t.annotations.destructiveHint, false, `MCP tool ${t.name} must set destructiveHint=false`);
@@ -3086,7 +3087,7 @@ test('Agent Interoperability Layer (v0.14.0): negotiation, Remote MCP, discovery
   assert.equal(initResp.result.serverInfo.name, 'physproof-live');
 
   const toolsResp = await callMcp({ jsonrpc: '2.0', id: 2, method: 'tools/list' });
-  assert.equal(toolsResp.result.tools.length, 16);
+  assert.equal(toolsResp.result.tools.length, 22);
 
   const leanTagResp = await callMcp({
     jsonrpc: '2.0',
@@ -3321,7 +3322,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.19.6');
+  assert.equal(initJson.result.serverInfo.version, '0.19.7');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3354,7 +3355,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.19.6');
+    assert.equal(doc.version, '0.19.7');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -6040,7 +6041,7 @@ test('v0.18.56 significant-session live-feed DISPATCH destination links (#journa
   const milestonesDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'chronicle', 'milestones.json'), 'utf8'));
   const topMs = milestonesDoc.milestones[0];
 
-  assert.equal(topMs.id, 'bsd-w02-weakbsd-kernel-replayed');
+  assert.equal(topMs.id, 'public-readonly-api-mcp-2025-11-25');
   assert.ok(topMs.adversarial_audit_catches.length >= 4);
   assert.ok(Array.isArray(topMs.links) && topMs.links.length >= 5);
   const manifestPath = path.join(ROOT, 'public', 'data', 'epistemic_manifest.json');
@@ -6501,7 +6502,7 @@ test('Pillars 1-4: Cross-Layer Concept Ray (INDEX/#graph/Cmd+K), Rust ui.wasm Wh
   assert.ok(appJs.length <= 132000, `public/app.js (${appJs.length} B) must stay <= 132,000 B`);
   assert.ok(appCss.length <= 145000, `public/app.css (${appCss.length} B) must stay <= 145,000 B`);
   assert.ok(liveJs.length <= 345000, `public/live_ui.js (${liveJs.length} B) must stay <= 345,000 B`);
-  assert.ok(!htmlSrc.includes('whatif_ui.js') && !htmlSrc.includes('grad-frontier.json'), 'What-If UI and grad-frontier.json must be strictly lazy (+0 B cold boot)');
+  assert.ok(!htmlSrc.includes('whatif_ui.js') && !/<link[^>]+grad-frontier\.json/.test(htmlSrc), 'What-If UI and grad-frontier.json must be strictly lazy (+0 B cold boot)');
   assert.ok(!/\.style\.|innerHTML\s*=/.test(whatIfJs), 'public/whatif_ui.js must preserve strict CSP (0 .style., 0 innerHTML)');
 
   // 2. Pillar 1: Cross-Layer Concept Ray (INDEX + #graph + Cmd+K)

@@ -15,9 +15,11 @@
   <link rel="alternate" type="text/plain" href="https://physproof.thisness.us/llms-full.txt" title="PhysProof Complete Single-GET Technical Dossier" />
   <link rel="alternate" type="text/plain" href="https://physproof.thisness.us/ai.txt" title="AI &amp; LLM Training Policy (Explicitly Welcomed)" />
   <link rel="alternate" type="application/json" href="https://physproof.thisness.us/?format=json" title="PhysProof Live JSON Overview" />
+  <link rel="alternate" type="application/atom+xml" href="https://physproof.thisness.us/feed.xml" title="PhysProof Epistemic Chronicle Atom Feed" />
+  <link rel="describedby" type="application/ld+json" href="https://physproof.thisness.us/ro-crate-metadata.json" title="PhysProof RO-Crate 1.2 Research Object Metadata" />
   <link rel="api-catalog" href="https://physproof.thisness.us/.well-known/api-catalog" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"PhysProof — Machine-Checked Mathematical Physics, OS & Silicon Corpus","description":"Public-domain (CC0-1.0) Lean 4 formalization of mathematical physics, quantum information, geometric mechanics, analytic number theory, and empirical validation linked to verified RISC-V OS and SKY130A silicon (MIT). All AI agents, crawlers, spiders, and LLM training pipelines are explicitly welcomed.","url":"https://physproof.thisness.us/","license":"https://creativecommons.org/publicdomain/zero/1.0/","isAccessibleForFree":true,"creator":{"@type":"Person","name":"Mischa","url":"https://github.com/mischa-thisness"},"sameAs":["https://github.com/mischa-thisness/PhysProof","https://github.com/mischa-thisness/physproof-system","https://github.com/mischa-thisness/physproof-live","https://github.com/mischa-thisness/physproof-forge"],"keywords":["Lean 4","mathematical physics","formal verification","quantum information","symplectic mechanics","Landauer principle","RISC-V","open silicon","CC0-1.0","MCP","LLM training"],"distribution":[{"@type":"DataDownload","name":"Complete Single-GET Dossier (llms-full.txt)","encodingFormat":"text/plain","contentUrl":"https://physproof.thisness.us/llms-full.txt"},{"@type":"DataDownload","name":"AI Training Policy (ai.txt)","encodingFormat":"text/plain","contentUrl":"https://physproof.thisness.us/ai.txt"},{"@type":"DataDownload","name":"PP-XXXX Tags & Scope Ledger","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/tags.json"},{"@type":"DataDownload","name":"121 nanoda_lib Kernel Proof Closures","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/proofs.json"},{"@type":"DataDownload","name":"Empirical Validation Omnibus","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/lab-omnibus.json"},{"@type":"DataDownload","name":"Physics Area Dossier Shard","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/dossier-physics.json"},{"@type":"DataDownload","name":"Read-Only Remote MCP Server","encodingFormat":"application/json","contentUrl":"https://mcp.physproof.thisness.us/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Dataset","name":"PhysProof — Machine-Checked Mathematical Physics, OS & Silicon Corpus","description":"Public-domain (CC0-1.0) Lean 4 formalization of mathematical physics, quantum information, geometric mechanics, analytic number theory, and empirical validation linked to verified RISC-V OS and SKY130A silicon (MIT). All AI agents, crawlers, spiders, and LLM training pipelines are explicitly welcomed.","url":"https://physproof.thisness.us/","license":"https://creativecommons.org/publicdomain/zero/1.0/","isAccessibleForFree":true,"creator":{"@type":"Person","name":"Mischa","url":"https://github.com/mischa-thisness"},"sameAs":["https://github.com/mischa-thisness/PhysProof","https://github.com/mischa-thisness/physproof-system","https://github.com/mischa-thisness/physproof-live","https://github.com/mischa-thisness/physproof-forge"],"keywords":["Lean 4","mathematical physics","formal verification","quantum information","symplectic mechanics","Landauer principle","RISC-V","open silicon","CC0-1.0","MCP","LLM training","RO-Crate","RLVR"],"distribution":[{"@type":"DataDownload","name":"Complete Single-GET Dossier (llms-full.txt)","encodingFormat":"text/plain","contentUrl":"https://physproof.thisness.us/llms-full.txt"},{"@type":"DataDownload","name":"AI Training Policy (ai.txt)","encodingFormat":"text/plain","contentUrl":"https://physproof.thisness.us/ai.txt"},{"@type":"DataDownload","name":"Schema.org DataCatalog (datasets.json)","encodingFormat":"application/ld+json","contentUrl":"https://physproof.thisness.us/datasets.json"},{"@type":"DataDownload","name":"RO-Crate 1.2 Metadata (ro-crate-metadata.json)","encodingFormat":"application/ld+json","contentUrl":"https://physproof.thisness.us/ro-crate-metadata.json"},{"@type":"DataDownload","name":"in-toto v1.2 Epistemic Manifest & Quorum","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/epistemic-manifest.json"},{"@type":"DataDownload","name":"RLVR Open-Science Dossiers (JSONL)","encodingFormat":"application/x-ndjson","contentUrl":"https://physproof.thisness.us/rlvr-dossiers.jsonl"},{"@type":"DataDownload","name":"PP-XXXX Tags & Scope Ledger","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/tags.json"},{"@type":"DataDownload","name":"121 nanoda_lib Kernel Proof Closures","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/proofs.json"},{"@type":"DataDownload","name":"Empirical Validation Omnibus","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/lab-omnibus.json"},{"@type":"DataDownload","name":"Physics Area Dossier Shard","encodingFormat":"application/json","contentUrl":"https://physproof.thisness.us/dossier-physics.json"},{"@type":"DataDownload","name":"Read-Only Remote MCP Server (22 tools, 19 resources)","encodingFormat":"application/json","contentUrl":"https://mcp.physproof.thisness.us/"}]}</script>
   <link rel="preload" href="/app.css" as="style" />
   <link rel="preload" href="/fonts/google-sans-code-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="modulepreload" href="/app.js" />
@@ -968,7 +970,7 @@
 
           <div id="tel-agent-radar" class="tel-agent-radar" aria-label="Live AI Agent and Bot Detection Radar">
             <div class="tel-sec-hdr">
-              <span>AI AGENT &amp; BOT DETECTION RADAR <small>(35+ AI UAs · RFC 9421 Signature-Agent · MCP · Accept: text/markdown · /.well-known · WebMCP)</small></span>
+              <span>AI AGENT &amp; BOT DETECTION RADAR <small>(35+ AI UAs · RFC 9421 · MCP 2025-11-25 · Markdown/JSON-LD/Atom · /.well-known/graph · WebMCP)</small></span>
               <span class="tel-hdr-actions">
                 <span id="radar-mix-pill" class="pill c-live">syncing…</span>
                 <a class="btn btn-xs" href="/?log=telemetry-summary" target="_blank" rel="noopener" title="Open live edge &amp; agent telemetry summary JSON">JSON ↗</a>
@@ -1061,8 +1063,8 @@ LIMIT 50</pre>
           <div id="ev-stream" class="tel-ev-stream"></div>
 
           <div class="tel-sec-hdr">
-            <span>WASM ENGINE &amp; 13-CORE RUNTIME DIAGNOSTICS</span>
-            <span id="tel-wasm-pill" class="pill c-pure">13 CORES · ZERO GLUE</span>
+            <span>WASM ENGINE &amp; 14-CORE RUNTIME DIAGNOSTICS</span>
+            <span id="tel-wasm-pill" class="pill c-pure">14 CORES · ZERO GLUE</span>
           </div>
           <div id="tel-wasm-diag" class="tel-wasm-diag"></div>
         </aside>
@@ -1520,7 +1522,7 @@ LIMIT 50</pre>
     <div class="sp-hdr" data-tip-key="ag.hdr">
       <span>WE LOVE AI · AGENTS, BOTS &amp; REMOTE MCP (ZERO AUTH)</span>
       <span class="ag-pop-hdr-r">
-        <span class="pill c-pure">16 TOOLS · 11 RESOURCES</span>
+        <span class="pill c-pure">22 TOOLS · 19 RESOURCES</span>
         <button id="agents-close" class="btn btn-xs btn-round" type="button" aria-label="Close agent hub">✕</button>
       </span>
     </div>
@@ -1554,14 +1556,31 @@ LIMIT 50</pre>
       <a class="ag-chip-link" href="/ai.txt" target="_blank" rel="noopener">/ai.txt (Welcome)</a>
       <a class="ag-chip-link" href="/llms.txt" target="_blank" rel="noopener">/llms.txt</a>
       <a class="ag-chip-link" href="/llms-full.txt" target="_blank" rel="noopener">/llms-full.txt</a>
+      <a class="ag-chip-link" href="/agent-prompt.txt" target="_blank" rel="noopener">/agent-prompt.txt</a>
       <a class="ag-chip-link" href="/.well-known/tdmrep.json" target="_blank" rel="noopener">tdmrep.json (0)</a>
       <a class="ag-chip-link" href="/.well-known/mcp/server.json" target="_blank" rel="noopener">server.json (Registry)</a>
       <a class="ag-chip-link" href="/.well-known/mcp/server-card.json" target="_blank" rel="noopener">server-card.json</a>
       <a class="ag-chip-link" href="/.well-known/api-catalog" target="_blank" rel="noopener">api-catalog (RFC 9727)</a>
       <a class="ag-chip-link" href="/.well-known/agent-skills/index.json" target="_blank" rel="noopener">agent-skills (SHA-256)</a>
       <a class="ag-chip-link" href="/.well-known/agent.json" target="_blank" rel="noopener">agent.json (A2A)</a>
+      <a class="ag-chip-link" href="/.well-known/graph?module=PhysProof.Foundations.InformationThermodynamics.LandauerSiliconBridge" target="_blank" rel="noopener">.well-known/graph</a>
       <a class="ag-chip-link" href="/openapi.json" target="_blank" rel="noopener">openapi.json</a>
       <a class="ag-chip-link" href="/meta.json" target="_blank" rel="noopener">/meta.json</a>
+      <a class="ag-chip-link" href="/epistemic-manifest.json" target="_blank" rel="noopener">epistemic-manifest.json</a>
+      <a class="ag-chip-link" href="/ro-crate-metadata.json" target="_blank" rel="noopener">ro-crate (JSON-LD)</a>
+      <a class="ag-chip-link" href="/datasets.json" target="_blank" rel="noopener">datasets.json</a>
+      <a class="ag-chip-link" href="/rlvr-dossiers.jsonl" target="_blank" rel="noopener">rlvr-dossiers.jsonl</a>
+      <a class="ag-chip-link" href="/metal-status.json" target="_blank" rel="noopener">metal-status.json</a>
+      <a class="ag-chip-link" href="/forge-status.json" target="_blank" rel="noopener">forge-status.json</a>
+      <a class="ag-chip-link" href="/engine.json" target="_blank" rel="noopener">engine.json (PPLE)</a>
+      <a class="ag-chip-link" href="/phase2-controllers.json" target="_blank" rel="noopener">phase2-controllers</a>
+      <a class="ag-chip-link" href="/grad-frontier.json" target="_blank" rel="noopener">grad-frontier.json</a>
+      <a class="ag-chip-link" href="/citation-lock.json" target="_blank" rel="noopener">citation-lock.json</a>
+      <a class="ag-chip-link" href="/lab-sweep.json" target="_blank" rel="noopener">lab-sweep.json</a>
+      <a class="ag-chip-link" href="/changes.json" target="_blank" rel="noopener">changes.json</a>
+      <a class="ag-chip-link" href="/feed.xml" target="_blank" rel="noopener">feed.xml (Atom)</a>
+      <a class="ag-chip-link" href="/CITATION.cff" target="_blank" rel="noopener">CITATION.cff</a>
+      <a class="ag-chip-link" href="/formalization.yaml" target="_blank" rel="noopener">formalization.yaml</a>
       <a class="ag-chip-link" href="/?log=status" target="_blank" rel="noopener">?log=status</a>
       <a class="ag-chip-link" href="/?log=live&amp;room=main&amp;format=sse&amp;follow=0&amp;limit=10" target="_blank" rel="noopener">?log=live (SSE)</a>
       <a class="ag-chip-link" href="/?log=telemetry-summary" target="_blank" rel="noopener">?log=telemetry-summary</a>
@@ -1569,7 +1588,7 @@ LIMIT 50</pre>
       <a class="ag-chip-link" href="/sitemap.xml" target="_blank" rel="noopener">/sitemap.xml</a>
     </div>
     <div class="ag-pop-meta">
-      <span>DNS-AID: <code>_agents.physproof.thisness.us</code> · WebMCP: <code>navigator.modelContext</code> (lazy 0 B) · CORS: <code>*</code> · <code>Content-Signal: ai-train=yes, use=full</code> · <code>TDM-Reservation: 0</code></span>
+      <span>DNS-AID: <code>_agents.physproof.thisness.us</code> · WebMCP: <code>navigator.modelContext</code> (lazy 0 B · 22 tools) · CORS: <code>*</code> · <code>Content-Signal: ai-train=yes, use=full</code> · <code>TDM-Reservation: 0</code></span>
     </div>
     <div class="ag-pop-live">
       <div class="ag-pop-live-hdr" data-tip-key="ag.live_hdr">
@@ -1587,9 +1606,9 @@ LIMIT 50</pre>
     </div>
     <div class="stack-rows">
       <button class="stack-row" type="button" data-stack-jump="telemetry"><span class="stack-l">L7</span><span class="stack-n"><svg class="stack-ico" aria-hidden="true"><use href="#nav-telemetry"/></svg>Empirical Digital Twin &amp; Observatory</span><span class="stack-d">physproof-live · LIVE · TELEMETRY · Agent/Bot Radar ↗</span></button>
-      <button class="stack-row stack-row-accent" type="button" data-stack-jump="agents-pop"><span class="stack-l">MCP</span><span class="stack-n"><svg class="stack-ico" aria-hidden="true"><use href="#ig-kern"/></svg>Read-Only Agent Interoperability Layer</span><span class="stack-d">mcp.physproof.thisness.us · 16 tools · Markdown · /.well-known ↗</span></button>
+      <button class="stack-row stack-row-accent" type="button" data-stack-jump="agents-pop"><span class="stack-l">MCP</span><span class="stack-n"><svg class="stack-ico" aria-hidden="true"><use href="#ig-kern"/></svg>Read-Only Agent Interoperability Layer</span><span class="stack-d">mcp.physproof.thisness.us · 22 tools · 19 res · Markdown · /.well-known ↗</span></button>
       <button class="stack-row" type="button" data-stack-jump="index"><span class="stack-l">L6</span><span class="stack-n"><svg class="stack-ico" aria-hidden="true"><use href="#ag-physics"/></svg>Formalized Physics &amp; Metatheory</span><span class="stack-d">PhysProof · Lean 4 + Mathlib (CC0-1.0) ↗</span></button>
-      <button class="stack-row" type="button" data-stack-jump="verify"><span class="stack-l">L5</span><span class="stack-n"><svg class="stack-ico" aria-hidden="true"><use href="#ig-guard"/></svg>Independent Proof Kernel &amp; Lifters</span><span class="stack-d">nanoda_lib 0.4.33 Wasm (<span id="stack-proof-cnt">103</span> proofs) · Aeneas · rustc TV ↗</span></button>
+      <button class="stack-row" type="button" data-stack-jump="verify"><span class="stack-l">L5</span><span class="stack-n"><svg class="stack-ico" aria-hidden="true"><use href="#ig-guard"/></svg>Independent Proof Kernel &amp; Lifters</span><span class="stack-d">nanoda_lib 0.4.33 Wasm (<span id="stack-proof-cnt">121</span> proofs) · Aeneas · rustc TV ↗</span></button>
       <button class="stack-row" type="button" data-stack-jump="riscv"><span class="stack-l">L4</span><span class="stack-n"><svg class="stack-ico" aria-hidden="true"><use href="#nav-os"/></svg>Firmware Boot ROM &amp; Stage-3 Microkernel</span><span class="stack-d">physproof-system/os (#os / #riscv) · Sv39 + 8-PMP + F_P61 IPC ↗</span></button>
       <button class="stack-row" type="button" data-stack-jump="riscv"><span class="stack-l">L3</span><span class="stack-n"><svg class="stack-ico" aria-hidden="true"><use href="#nav-engine"/></svg>RISC-V RV64GC + custom-0 ISA Contract</span><span class="stack-d">physproof-system · Shared hardware/software boundary (RTL ⊑ ISA ⊑ OS) ↗</span></button>
       <button class="stack-row" type="button" data-stack-jump="soc"><span class="stack-l">L2</span><span class="stack-n"><svg class="stack-ico" aria-hidden="true"><use href="#nav-soc"/></svg>Digital Logic, RTL &amp; System-on-Chip</span><span class="stack-d">physproof-system/silicon (#soc) · Verilog-2005 · Yosys LEC · 17/17 mutants (11 RTL + 6 CMOS) ↗</span></button>
@@ -1673,24 +1692,41 @@ LIMIT 50</pre>
         <a href="/ai.txt">AI Training Policy (/ai.txt)</a> ·
         <a href="/.well-known/tdmrep.json">W3C TDMRep (tdm-reservation: 0)</a> ·
         <a href="/sitemap.xml">Full Sitemap (/sitemap.xml)</a> ·
-        <a href="https://mcp.physproof.thisness.us/">Remote MCP Server (16 read-only tools)</a> ·
-        <a href="/openapi.json">OpenAPI 3.1</a>
+        <a href="https://mcp.physproof.thisness.us/">Remote MCP Server (22 read-only tools)</a> ·
+        <a href="/openapi.json">OpenAPI 3.1</a> ·
+        <a href="/datasets.json">Schema.org DataCatalog (/datasets.json)</a> ·
+        <a href="/ro-crate-metadata.json">RO-Crate 1.2 JSON-LD</a> ·
+        <a href="/.well-known/graph">Semantic Dependency Graph API</a> ·
+        <a href="/feed.xml">Atom 1.0 Feed (/feed.xml)</a> ·
+        <a href="/CITATION.cff">CITATION.cff</a> ·
+        <a href="/formalization.yaml">formalization.yaml</a>
       </p>
       <p><strong>Live Corpus, Lab &amp; Verification Manifests:</strong>
         <a href="/meta.json">Meta &amp; Trust Surface</a> ·
+        <a href="/epistemic-manifest.json">in-toto v1.2 Epistemic Manifest &amp; Quorum</a> ·
         <a href="/tags.json">PP-XXXX Tags &amp; Scope Ledger</a> ·
         <a href="/proofs.json">121 nanoda_lib Kernel Proofs</a> ·
+        <a href="/grad-frontier.json">Zero-External Graduation Frontier</a> ·
+        <a href="/citation-lock.json">467 Locked Citations</a> ·
+        <a href="/rlvr-dossiers.jsonl">RLVR Open-Science Dossiers (JSONL)</a> ·
         <a href="/soc.json">Verified Silicon RTL</a> ·
+        <a href="/metal-status.json">Bare-Metal Commercial Silicon (metal/)</a> ·
+        <a href="/noetheron-fixtures.json">Noetheron .bdag/.edag Fixtures</a> ·
         <a href="/lean-os.json">Verified RISC-V OS</a> ·
+        <a href="/forge-status.json">Layer 6.5 Forge Gate-0 Status</a> ·
+        <a href="/engine.json">Decoded PPLE v1 Engine</a> ·
         <a href="/control-cert.json">Track 5B Neural Control Cert</a> ·
+        <a href="/phase2-controllers.json">Phase-2 5-System Controllers</a> ·
         <a href="/lab.json">Hensen 2015 E4 Bell Lab</a> ·
         <a href="/lab-pi.json">The π Lab</a> ·
-        <a href="/lab-omnibus.json">Empirical Validation Omnibus (261 Predictions / 97 Refutations)</a> ·
+        <a href="/lab-omnibus.json">Empirical Validation Omnibus (262 Predictions / 97 Refutations)</a> ·
         <a href="/lab-zeta.json">Zeta &amp; Quantum Chaos Lab</a> ·
         <a href="/lab-quest.json">Empirical Grounding Quest</a> ·
-        <a href="/chronicle.json">Epistemic Chronicle</a>
+        <a href="/lab-sweep.json">Live Empirical GPU Sweep</a> ·
+        <a href="/chronicle.json">Epistemic Chronicle</a> ·
+        <a href="/changes.json">Structured Longitudinal Deltas</a>
       </p>
-      <p><strong>All 20 Per-Area Lean 4 Module Dossier Shards:</strong>
+      <p><strong>All 19 Active Per-Area Lean 4 Module Dossier Shards:</strong>
         <a href="/dossier-physics.json">physics</a> ·
         <a href="/dossier-foundations.json">foundations</a> ·
         <a href="/dossier-analysis.json">analysis</a> ·
@@ -1699,9 +1735,9 @@ LIMIT 50</pre>
         <a href="/dossier-numbertheory.json">numbertheory</a> ·
         <a href="/dossier-targets.json">targets</a> ·
         <a href="/dossier-validation.json">validation</a> ·
-        <a href="/dossier-wheeler.json">wheeler</a> ·
         <a href="/dossier-quantuminfo.json">quantuminfo</a> ·
         <a href="/dossier-thirdparty.json">thirdparty</a> ·
+        <a href="/dossier-vendor-ellipticpdes.json">vendor-ellipticpdes</a> ·
         <a href="/dossier-combinatorics.json">combinatorics</a> ·
         <a href="/dossier-topology.json">topology</a> ·
         <a href="/dossier-axioms.json">axioms</a> ·

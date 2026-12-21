@@ -43,11 +43,18 @@ def load_truth() -> dict:
     if hensen is None:
         raise RuntimeError("public/data/proofs.json missing hensen2015_e4")
 
-    # Count MCP tools in MCP_TOOLS array
+    # Count MCP tools and static resources in src/agent_interop.ts
     m_block = re.search(r"export const MCP_TOOLS\b.*?=\s*\[(.*?)\n\](?:\s+as\s+const)?;", agent_ts, re.S)
     if not m_block:
         raise RuntimeError("src/agent_interop.ts missing MCP_TOOLS declaration")
     mcp_tool_count = len(re.findall(r"^\s*name:\s*'physproof_[a-z0-9_]+',", m_block.group(1), re.M))
+
+    m_res = re.search(r"export const MCP_RESOURCES\b.*?=\s*\[(.*?)\n\](?:\s+as\s+const)?;", agent_ts, re.S)
+    if not m_res:
+        raise RuntimeError("src/agent_interop.ts missing MCP_RESOURCES declaration")
+    mcp_resource_count = len(re.findall(r"\buri:\s*'physproof://[^']+'", m_res.group(1)))
+    if mcp_resource_count < 1:
+        raise RuntimeError("src/agent_interop.ts MCP_RESOURCES regex matched 0 resources")
 
     # Extract cone decls from proofs.json summary if present, fallback to lab.json
     m_decls = re.search(r"(\d+)\s+cone decls", str(hensen.get("summary", "")))
@@ -57,6 +64,7 @@ def load_truth() -> dict:
         "version": str(pkg["version"]),
         "proof_count": len(proof_list),
         "mcp_tool_count": mcp_tool_count,
+        "mcp_resource_count": mcp_resource_count,
         "hensen_gz_bytes": int(hensen["gz_bytes"]),
         "hensen_raw_bytes": int(hensen["raw_bytes"]),
         "hensen_kb": f"{int(hensen['gz_bytes']) / 1024:.1f}",
@@ -82,6 +90,7 @@ def run(do_write: bool) -> int:
     t = load_truth()
     n = t["proof_count"]
     mcp_n = t["mcp_tool_count"]
+    mcp_r = t["mcp_resource_count"]
     decls = t["hensen_decls"]
     kb = t["hensen_kb"]
     findings: list[str] = []
@@ -97,7 +106,7 @@ def run(do_write: bool) -> int:
         findings,
     )
 
-    # 2. public/index.html (proof count + MCP tool count + clean favicon)
+    # 2. public/index.html (proof count + MCP tool/resource count + clean favicon)
     apply_regex_rules(
         "public/index.html",
         [
@@ -105,7 +114,22 @@ def run(do_write: bool) -> int:
             (r"\b\d+ nanoda_lib Kernel Proof Closures\b", f"{n} nanoda_lib Kernel Proof Closures"),
             (r"\b\d+ nanoda_lib Kernel Proofs\b", f"{n} nanoda_lib Kernel Proofs"),
             (r"Remote MCP Server \(\d+ read-only tools\)", f"Remote MCP Server ({mcp_n} read-only tools)"),
+            (r"Remote MCP Server \(\d+ tools, \d+ resources\)", f"Remote MCP Server ({mcp_n} tools, {mcp_r} resources)"),
+            (r"\b\d+ TOOLS · \d+ RESOURCES\b", f"{mcp_n} TOOLS · {mcp_r} RESOURCES"),
+            (r"mcp\.physproof\.thisness\.us · \d+ tools · \d+ res", f"mcp.physproof.thisness.us · {mcp_n} tools · {mcp_r} res"),
             (r"/favicon\.svg\?v=[^\"]+", "/favicon.svg"),
+        ],
+        do_write,
+        findings,
+    )
+
+    # 2b. public/glossary_data.js (DEFAULT_GLOSSARY_METRICS parity)
+    apply_regex_rules(
+        "public/glossary_data.js",
+        [
+            (r"proofs_total:\s*'\d+'", f"proofs_total: '{n}'"),
+            (r"mcp_tools:\s*'\d+'", f"mcp_tools: '{mcp_n}'"),
+            (r"mcp_resources:\s*'\d+'", f"mcp_resources: '{mcp_r}'"),
         ],
         do_write,
         findings,
@@ -136,11 +160,15 @@ def run(do_write: bool) -> int:
         else:
             findings.append("DRIFT public/data/lab.json")
 
-    # 4. crates/physproof-tips/src/catalog.rs (proof counts, MCP tool count, hensen decls/size)
+    # 4. crates/physproof-tips/src/catalog.rs (proof counts, MCP tool/resource counts, hensen decls/size)
     apply_regex_rules(
         "crates/physproof-tips/src/catalog.rs",
         [
             (r"exposing \d+ strictly read-only JSON-RPC 2\.0 tools", f"exposing {mcp_n} strictly read-only JSON-RPC 2.0 tools"),
+            (r"read-only Remote MCP server \(\d+ tools, \d+ resources\)", f"read-only Remote MCP server ({mcp_n} tools, {mcp_r} resources)"),
+            (r"Streamable HTTP MCP server \(\d+ read-only tools, \d+ resources\)", f"Streamable HTTP MCP server ({mcp_n} read-only tools, {mcp_r} resources)"),
+            (r"exposing \d+ read-only Remote MCP tools, \d+ resources", f"exposing {mcp_n} read-only Remote MCP tools, {mcp_r} resources"),
+            (r"Advertises \d+ strictly read-only Streamable HTTP MCP tools and \d+ live resources", f"Advertises {mcp_n} strictly read-only Streamable HTTP MCP tools and {mcp_r} live resources"),
             (r"NANODA_LIB \\u\{00B7\} \d+ DECLS", f"NANODA_LIB \\\\u{{00B7}} {decls} DECLS"),
             (r"/proof-hensen2015_e4\.ndjson\.gz \(\d+\.\d+ KB\)", f"/proof-hensen2015_e4.ndjson.gz ({kb} KB)"),
             (r"all \d+ Lean declarations step by step", f"all {decls} Lean declarations step by step"),
@@ -181,7 +209,7 @@ def run(do_write: bool) -> int:
         return 0 if do_write else 1
 
     print(
-        f"sync_copy_counts OK: v{t['version']} · {n} proofs · {mcp_n} MCP tools · hensen2015_e4 ({kb} KB gz, {decls} decls)"
+        f"sync_copy_counts OK: v{t['version']} · {n} proofs · {mcp_n} MCP tools · {mcp_r} resources · hensen2015_e4 ({kb} KB gz, {decls} decls)"
     )
     return 0
 

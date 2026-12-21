@@ -242,7 +242,7 @@ test('Wave 3A: Single-source glossary_data.js, <=4KB Br-11 glossary_match.js, ac
   // Multi-word ranked + 1-edit fuzzy search benchmark (< 0.15 ms p95)
   assert.ok(searchGlossary('sv39 pmp').some((e) => e.id === 'sv39'));
   assert.ok(searchGlossary('symplectik').some((e) => e.id === 'symplectic-integrators'), '1-edit fuzzy fallback must match');
-  assert.equal(formatGlossaryProse('{{proofs_total}} closures, {{mutants_killed}}'), '103 closures, 17/17');
+  assert.equal(formatGlossaryProse('{{proofs_total}} closures, {{mutants_killed}}'), '121 closures, 17/17');
   const queries = ['sv39 pmp', 'nanoda', 'landauer silicon', 'bv_decide', 'cmos0', 'epistemic ratchet', 'symplectik', 'mac61'];
   for (const q of queries) searchGlossary(q); // warmup
   const times = [];
@@ -284,12 +284,12 @@ test('Wave 3B: KIND_OFFSETS tips.wasm <=640,000 B lazy (+0 B cold boot), 0 raw b
     assert.ok(!body.includes('`'), `tips.wasm record #${i} still contains raw backtick`);
   }
 
-  // Verify KIND_ACTION PILL_RULES resolves "16 TOOLS" -> pill.mcp_tools with "16 strictly read-only"
+  // Verify KIND_ACTION PILL_RULES resolves "22 TOOLS" -> pill.mcp_tools with "22 strictly read-only"
   const inBuf = new Uint8Array(e.memory.buffer, e.in_ptr(), e.in_cap());
-  const { written } = enc.encodeInto('16 TOOLS · 11 RESOURCES', inBuf);
-  assert.equal(e.resolve(22, written, 2), 1, 'tips.wasm must resolve 16 TOOLS pill');
+  const { written } = enc.encodeInto('22 TOOLS · 19 RESOURCES', inBuf);
+  assert.equal(e.resolve(22, written, 2), 1, 'tips.wasm must resolve 22 TOOLS pill');
   const mcpBody = dec.decode(mem.subarray(e.res_body_ptr(), e.res_body_ptr() + e.res_body_len()));
-  assert.ok(mcpBody.includes('16 strictly read-only'), `Expected 16 tools in pill.mcp_tools, got: ${mcpBody}`);
+  assert.ok(mcpBody.includes('22 strictly read-only'), `Expected 22 tools in pill.mcp_tools, got: ${mcpBody}`);
 });
 
 test('Wave 3C: Sanctuary md_viewer.js backtick IDs, TRUST.md HUD provenance states, ambient caps, <15ms 2500-line render & 0Hz/CSP caps', async () => {
@@ -559,18 +559,18 @@ test('Wave 3C: Sanctuary md_viewer.js backtick IDs, TRUST.md HUD provenance stat
   }
 });
 
-test('Wave 4: 16/16 Remote MCP == WebMCP tool-name & 16-repo enum parity + physproof_glossary, physproof_docs_catalog & resources', async () => {
+test('Wave 4: 22/22 Remote MCP == WebMCP tool-name & 17-repo enum parity + physproof_glossary, physproof_docs_catalog & resources', async () => {
   const { MCP_TOOLS, MCP_RESOURCES, handleMcpRequest } = await import('../src/agent_interop.ts');
   const { READONLY_TOOLS: WEBMCP_TOOLS } = await import('../public/webmcp.js');
 
-  assert.equal(MCP_TOOLS.length, 16, 'Remote MCP must expose exactly 16 tools');
-  assert.equal(MCP_RESOURCES.length, 11, 'Remote MCP must expose exactly 11 static resources');
-  assert.equal(WEBMCP_TOOLS.length, 16, 'WebMCP must expose exactly 16 tools');
+  assert.equal(MCP_TOOLS.length, 22, 'Remote MCP must expose exactly 22 tools');
+  assert.equal(MCP_RESOURCES.length, 19, 'Remote MCP must expose exactly 19 static resources');
+  assert.equal(WEBMCP_TOOLS.length, 22, 'WebMCP must expose exactly 22 tools');
 
-  // Exact 16/16 1:1 tool-name parity
+  // Exact 22/22 1:1 tool-name parity
   const remoteNames = MCP_TOOLS.map((t) => t.name).sort();
   const webmcpNames = WEBMCP_TOOLS.map((t) => t.name).sort();
-  assert.deepEqual(webmcpNames, remoteNames, 'WebMCP and Remote MCP tool names must match 16/16');
+  assert.deepEqual(webmcpNames, remoteNames, 'WebMCP and Remote MCP tool names must match 22/22');
 
   // Exact 16-repo enum parity on physproof_read_source
   const remoteReadSrc = MCP_TOOLS.find((t) => t.name === 'physproof_read_source');
@@ -609,9 +609,9 @@ test('Wave 4: 16/16 Remote MCP == WebMCP tool-name & 16-repo enum parity + physp
   };
 
   const listTools = await callRpc('tools/list');
-  assert.equal(listTools.result.tools.length, 16);
+  assert.equal(listTools.result.tools.length, 22);
   const listRes = await callRpc('resources/list');
-  assert.equal(listRes.result.resources.length, 11);
+  assert.equal(listRes.result.resources.length, 19);
 
   const gRes = await callRpc('tools/call', { name: 'physproof_glossary', arguments: { query: 'sv39 pmp' } });
   const gPayload = JSON.parse(gRes.result.content[0].text);

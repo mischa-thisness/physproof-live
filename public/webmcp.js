@@ -1,5 +1,5 @@
 // Strictly read-only W3C WebMCP tool registration (lazy-loaded post-paint ONLY when navigator.modelContext exists)
-// Zero cold-boot bytes for standard browsers; zero DOM or state mutation; 16/16 1:1 tool-name & 16-repo enum parity with Remote MCP (/mcp).
+// Zero cold-boot bytes for standard browsers; zero DOM or state mutation; 22/22 1:1 tool-name & 17-repo enum parity with Remote MCP (/mcp).
 
 import {
   GLOSSARY_CATEGORIES,
@@ -38,6 +38,7 @@ const LAB_ENDPOINTS = {
   zeta: '/lab-zeta.json',
   silicon: '/lab-silicon.json',
   quest: '/lab-quest.json',
+  sweep: '/lab-sweep.json',
   campaigns: '/lab-campaigns.json',
   v2: '/lab-v2.json',
 };
@@ -132,17 +133,21 @@ export const READONLY_TOOLS = [
   },
   {
     name: 'physproof_chronicle',
-    description: 'Return compiler-verified Epistemic Chronicle milestones, 4x5 E×B frontier matrix, L6→L0 threads, and optional longitudinal history (/chronicle.json, /history.json).',
+    description: 'Return compiler-verified Epistemic Chronicle milestones, 4x5 E×B frontier matrix, L6→L0 threads, optional longitudinal history, or since-filtered metric deltas (/chronicle.json, /history.json, /changes.json).',
     inputSchema: {
       type: 'object',
       properties: {
         include_history: { type: 'boolean', default: true },
         milestone_id: { type: 'string' },
+        since: { type: 'string' },
       },
       additionalProperties: false,
     },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true },
     async execute(args = {}) {
+      if (typeof args.since === 'string' && args.since.trim()) {
+        return fetchJson(`/changes.json?since=${encodeURIComponent(args.since.trim())}`);
+      }
       const [chronicle, history] = await Promise.all([
         fetchJson('/chronicle.json'),
         args.include_history !== false ? fetchJson('/history.json') : Promise.resolve(null),
@@ -240,11 +245,11 @@ export const READONLY_TOOLS = [
   },
   {
     name: 'physproof_lab_query',
-    description: 'Inspect any of the 8 Experimental & Mathematical Physics Lab manifests (bell, pi, omnibus, zeta, silicon, quest, campaigns, v2).',
+    description: 'Inspect any of the 9 Experimental & Mathematical Physics Lab manifests (bell, pi, omnibus, zeta, silicon, quest, sweep, campaigns, v2).',
     inputSchema: {
       type: 'object',
       properties: {
-        suite: { type: 'string', enum: ['bell', 'pi', 'omnibus', 'zeta', 'silicon', 'quest', 'campaigns', 'v2'], default: 'v2' },
+        suite: { type: 'string', enum: ['bell', 'pi', 'omnibus', 'zeta', 'silicon', 'quest', 'sweep', 'campaigns', 'v2'], default: 'v2' },
       },
       additionalProperties: false,
     },
@@ -258,11 +263,25 @@ export const READONLY_TOOLS = [
   },
   {
     name: 'physproof_control_status',
-    description: 'Inspect the Track 5B Q4.11 Neural ZOH Duffing control certificate (/control-cert.json).',
-    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+    description: 'Inspect the Track 5B Q4.11 Neural ZOH Duffing control certificate (/control-cert.json) and 5-system Phase-2 RV64IM controller bundle (/phase2-controllers.json).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        include_phase2: { type: 'boolean', default: true },
+        system: { type: 'string', enum: ['quadrotor6d', 'symplectic4d', 'lindblad2q4d', 'acrobot_hybrid4d', 'toffoli3q6d'] },
+      },
+      additionalProperties: false,
+    },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true },
-    async execute() {
-      return fetchJson('/control-cert.json');
+    async execute(args = {}) {
+      const [cert, phase2] = await Promise.all([
+        fetchJson('/control-cert.json'),
+        args.include_phase2 !== false || args.system ? fetchJson('/phase2-controllers.json') : Promise.resolve(null),
+      ]);
+      if (typeof args.system === 'string' && args.system && phase2?.systems) {
+        return { track5b_duffing: cert, system_id: args.system, system: phase2.systems[args.system] || null };
+      }
+      return phase2 ? { ...cert, phase2_controllers: phase2 } : cert;
     },
   },
   {
@@ -287,10 +306,30 @@ export const READONLY_TOOLS = [
   },
   {
     name: 'physproof_graph_query',
-    description: 'Inspect compiler-verified Lean 4 module dependency graph metrics & network audit (/env-manifest.json).',
-    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+    description: 'Inspect compiler-verified Lean 4 dependency graph, 1-2 hop semantic edge cones, shortest paths (/.well-known/graph), and zero-external graduation frontier (/grad-frontier.json).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        module: { type: 'string' },
+        direction: { type: 'string', enum: ['none', 'upstream', 'downstream', 'both'], default: 'none' },
+        depth: { type: 'integer', minimum: 1, maximum: 2, default: 1 },
+        path_to: { type: 'string' },
+        only_zero_external: { type: 'boolean', default: false },
+      },
+      additionalProperties: false,
+    },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true },
-    async execute() {
+    async execute(args = {}) {
+      if (typeof args.module === 'string' && args.module.trim() && ((args.direction && args.direction !== 'none') || args.path_to)) {
+        const qs = new URLSearchParams({
+          module: args.module.trim(),
+          direction: String(args.direction && args.direction !== 'none' ? args.direction : 'both'),
+          depth: String(Number(args.depth) || 1),
+        });
+        if (typeof args.path_to === 'string' && args.path_to.trim()) qs.set('path_to', args.path_to.trim());
+        return fetchJson(`/.well-known/graph?${qs.toString()}`);
+      }
+      if (args.only_zero_external) return fetchJson('/grad-frontier.json');
       return fetchJson('/env-manifest.json');
     },
   },
@@ -380,6 +419,147 @@ export const READONLY_TOOLS = [
         limit: Math.max(1, Math.min(100, Number(args.limit) || 30)),
       });
       return { total_docs: ALL_DOCS.length, repos: Object.keys(REPO_SLUG), panels: Object.keys(PANEL_DOCS), matched_count: matched.length, docs: matched.map(hydrate), ...(includeTrust ? { trust_contracts: TRUST_CONTRACTS.map(hydrate) } : {}) };
+    },
+  },
+  {
+    name: 'physproof_epistemic_quorum',
+    description: 'Inspect the prover-independent in-toto v1.2 / SLSA v1.2 epistemic manifest (/epistemic-manifest.json) and Noetheron fixtures (/noetheron-fixtures.json).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        section: { type: 'string', enum: ['summary', 'quorum', 'co_anchors', 'advisories', 'defeaters', 'fixtures', 'all'], default: 'summary' },
+      },
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true },
+    async execute(args = {}) {
+      if (args.section === 'fixtures') return fetchJson('/noetheron-fixtures.json');
+      return fetchJson('/epistemic-manifest.json');
+    },
+  },
+  {
+    name: 'physproof_metal_status',
+    description: 'Inspect the consolidated physproof-system/metal/ bare-metal enclave workbench manifest (/metal-status.json).',
+    inputSchema: {
+      type: 'object',
+      properties: { isa: { type: 'string', enum: ['rv64gc', 'x86_64', 'aarch64'] } },
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true },
+    async execute(args = {}) {
+      const doc = await fetchJson('/metal-status.json');
+      if (typeof args.isa === 'string' && args.isa && Array.isArray(doc?.isas)) {
+        return { ...doc, isa: doc.isas.find((x) => String(x.id || '').toLowerCase() === args.isa.toLowerCase()) || null };
+      }
+      return doc;
+    },
+  },
+  {
+    name: 'physproof_forge_status',
+    description: 'Inspect Layer 6.5 physproof-forge Gate-0 guards, mutation kill rates, stdlib test inventory & campaigns (/forge-status.json).',
+    inputSchema: {
+      type: 'object',
+      properties: { section: { type: 'string', enum: ['summary', 'guards', 'campaigns', 'control', 'wave2', 'forge_core', 'docs', 'all'], default: 'summary' } },
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true },
+    async execute() {
+      return fetchJson('/forge-status.json');
+    },
+  },
+  {
+    name: 'physproof_engine_status',
+    description: 'Inspect decoded PPLE v1 Autonomous Synthesis Engine & Autophysis OED JSON (/engine.json).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        epoch: { type: 'integer', minimum: 1, maximum: 999999 },
+        trust_tier: { type: 'string', enum: ['all', 'class_a_kernel_verified', 'class_c_empirical_unverified_by_kernel', 'unverified_in_flight'], default: 'all' },
+        limit: { type: 'integer', minimum: 1, maximum: 200, default: 50 },
+      },
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true },
+    async execute(args = {}) {
+      const qs = new URLSearchParams();
+      if (typeof args.epoch === 'number') qs.set('epoch', String(args.epoch));
+      if (typeof args.trust_tier === 'string' && args.trust_tier !== 'all') qs.set('trust_tier', args.trust_tier);
+      if (typeof args.limit === 'number') qs.set('limit', String(args.limit));
+      const q = qs.toString();
+      return fetchJson(q ? `/engine.json?${q}` : '/engine.json');
+    },
+  },
+  {
+    name: 'physproof_citations',
+    description: 'Search and look up canonical locked references in /citation-lock.json (467 entries).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        key: { type: 'string' },
+        query: { type: 'string' },
+        kind: { type: 'string' },
+        limit: { type: 'integer', minimum: 1, maximum: 100, default: 25 },
+      },
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true },
+    async execute(args = {}) {
+      const doc = await fetchJson('/citation-lock.json');
+      const entriesMap = doc?.entries || {};
+      const bibMap = doc?.bib_to_canonical || {};
+      const all = Object.values(entriesMap);
+      const lim = Math.max(1, Math.min(100, Number(args.limit) || 25));
+      const key = String(args.key || '').trim();
+      if (key) {
+        const canon = entriesMap[key] ? key : bibMap[key] || '';
+        const hit = canon ? entriesMap[canon] : null;
+        return { total_entries: all.length, matched_count: hit ? 1 : 0, entry: hit, entries: hit ? [hit] : [] };
+      }
+      const q = String(args.query || '').trim().toLowerCase();
+      const kind = String(args.kind || '').trim().toLowerCase();
+      const matched = all.filter((e) => (!kind || String(e.kind || '').toLowerCase() === kind) && (!q || JSON.stringify(e).toLowerCase().includes(q)));
+      return { total_entries: all.length, matched_count: matched.length, entries: matched.slice(0, lim) };
+    },
+  },
+  {
+    name: 'physproof_rlvr_query',
+    description: 'Filter and sample the CC0-1.0:ai-train=yes RLVR formal-physics dossier training corpus (/rlvr-dossiers.jsonl).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        pillar: { type: 'string' },
+        scope_grade: { type: 'string' },
+        empirical_tier: { type: 'string' },
+        bridge_tier: { type: 'string' },
+        min_score: { type: 'number', minimum: 0, maximum: 100 },
+        query: { type: 'string' },
+        limit: { type: 'integer', minimum: 1, maximum: 100, default: 25 },
+      },
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true },
+    async execute(args = {}) {
+      const res = await fetch('/rlvr-dossiers.jsonl');
+      if (!res.ok) throw new Error(`HTTP ${res.status} for /rlvr-dossiers.jsonl`);
+      const text = await res.text();
+      const rows = text.split('\n').map((l) => l.trim()).filter(Boolean).map((l) => JSON.parse(l));
+      const lim = Math.max(1, Math.min(100, Number(args.limit) || 25));
+      const pillar = String(args.pillar || '').trim().toLowerCase();
+      const scope = String(args.scope_grade || '').trim().toLowerCase();
+      const emp = String(args.empirical_tier || '').trim().toLowerCase();
+      const br = String(args.bridge_tier || '').trim().toLowerCase();
+      const minScore = typeof args.min_score === 'number' ? args.min_score : -1;
+      const q = String(args.query || '').trim().toLowerCase();
+      const matched = rows.filter((r) =>
+        (!pillar || String(r.pillar || '').toLowerCase() === pillar) &&
+        (!scope || String(r.scope_grade || '').toLowerCase() === scope) &&
+        (!emp || String(r.empirical_tier || '').toLowerCase() === emp) &&
+        (!br || String(r.bridge_tier || '').toLowerCase() === br) &&
+        (minScore < 0 || (Number(r.gut_pci_score) || 0) >= minScore) &&
+        (!q || JSON.stringify(r).toLowerCase().includes(q))
+      );
+      matched.sort((a, b) => (Number(b.gut_pci_score) || 0) - (Number(a.gut_pci_score) || 0));
+      return { total_rows: rows.length, matched_count: matched.length, rows: matched.slice(0, lim) };
     },
   },
 ];

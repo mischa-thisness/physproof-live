@@ -8,28 +8,34 @@ OPTION A — ZERO-AUTH REMOTE MCP SERVER (Preferred)
 Endpoint (Streamable HTTP, JSON-RPC 2.0, MCP-Protocol-Version: 2025-11-25):
   POST https://mcp.physproof.thisness.us/   (alias: https://physproof.thisness.us/mcp)
 
-16 Read-Only MCP Tools:
-  1. physproof_overview       — Live multi-layer summary (Lean, Silicon, OS, 85 Proofs, Chronicle, 6 Live rooms, Telemetry)
-  2. physproof_lean_query     — Filter/query Lean 4 modules by area, trust/purity flags, sorry/axiom debt, blast radius, PP-XXXX tags
-  3. physproof_proofs_list    — List & inspect all 85 in-browser nanoda_lib (incl. 6 pure-CIC_0 cmos0_*) kernel-verified proof closures
-  4. physproof_silicon_status — Verified PhysProof-SoC RTL & pure-CIC_0 CMOS0, 17/17 killed HW mutants (11 RTL + 6 CMOS), ECP5/SKY130 PPA, 14-entry SiliconScopeLedger (SOC-001..SOC-014) & chain
-  5. physproof_os_status      — Verified RV64GC OS (8 Wasm / 10 ledger / 11 QEMU ROMs, superopt wins, QEMU UART, security theorems)
-  6. physproof_chronicle      — Epistemic Chronicle milestones, 4x5 E x B Verification Frontier Matrix, L6->L0 proof threads
-  7. physproof_live_feed      — Query forever append-only live rooms (main, lean-os, soc, lab, control, engine, or "all") with kind/module/q filters
-  8. physproof_telemetry      — Edge, browser, Web Vitals & AI-agent/MCP cohort telemetry
-  9. physproof_search         — Unified full-text search across modules, dossiers, chronicle, proofs, labs, and live logs
- 10. physproof_read_source    — Read verbatim source files across all 16 allowlisted repos (PhysProof, physproof-system, physproof-forge, physproof-live, Mathlib, Batteries, Lean 4, nanoda_lib)
- 11. physproof_lab_query      — Query all experimental & math lab suites (bell/e4, pi, omnibus, zeta, quest, silicon, campaigns)
- 12. physproof_control_status — Track 5B Q4.11 Neural ZOH Duffing control certificate (592 cells, SHA-256)
- 13. physproof_build_profile  — Live & archived Colab build rig telemetry, CPU/RAM/IO profiles, and per-module build timings
- 14. physproof_graph_query    — Query the PPLG v3 import dependency DAG (upstream/downstream cones, blast radius, E0-E4 tiers)
- 15. physproof_glossary       — Search/get/DAG/curriculum-trail queries across all 119 formal verification, Lean 4, physics, OS & silicon concepts
- 16. physproof_docs_catalog   — Filter/lookup across all 4-repo technical docs, research dossiers, council charters & 4 TRUST.md contracts
+22 Read-Only MCP Tools (+ completions/complete):
+  1. physproof_overview         — Live multi-layer summary (Lean, Silicon, OS, 121 Proofs, Chronicle, 6 Live rooms, Telemetry)
+  2. physproof_lean_query       — Filter/query Lean 4 modules by area (22 shards), trust/purity flags, sorry/axiom debt, PP-XXXX tags
+  3. physproof_proofs_list      — List & inspect all 121 in-browser nanoda_lib + con-ron kernel-verified proof closures
+  4. physproof_silicon_status   — Verified PhysProof-SoC RTL & pure-CIC_0 CMOS0, 17/17 killed HW mutants (11 RTL + 6 CMOS), ECP5/SKY130 PPA, 14-entry SiliconScopeLedger
+  5. physproof_os_status        — Verified RV64GC OS (8 Wasm / 10 ledger / 11 QEMU ROMs, superopt wins, QEMU UART, security theorems)
+  6. physproof_chronicle        — Epistemic Chronicle milestones, 4x5 E x B Matrix, L6->L0 threads, optional history & since-filtered metric deltas
+  7. physproof_live_feed        — Query forever append-only live rooms (main, lean-os, soc, lab, control, engine, or "all") with kind/module/q filters
+  8. physproof_telemetry        — Edge, browser, Web Vitals & AI-agent/MCP cohort telemetry
+  9. physproof_search           — Unified full-text search across modules, dossiers, chronicle, proofs, labs, sweep, metal, forge, and live logs
+ 10. physproof_read_source      — Read verbatim source files across all 17 allowlisted repos (PhysProof, physproof-system, physproof-forge, physproof-live, Mathlib, Batteries, Lean 4, TauCeti, nanoda_lib, openai-math)
+ 11. physproof_lab_query        — Query all 9 experimental & math lab suites (bell, pi, omnibus, zeta, silicon, quest, sweep, campaigns, v2)
+ 12. physproof_control_status   — Track 5B Duffing control cert (/control-cert.json) + 5-system Phase-2 RV64IM bundle (/phase2-controllers.json)
+ 13. physproof_build_profile    — Live & archived Colab build rig telemetry, CPU/RAM/IO profiles, and per-module build timings
+ 14. physproof_graph_query      — Query PPLG v3 dependency topology, 1-2 hop weighted semanticEdges cones, shortest paths (path_to) & zero-external frontier
+ 15. physproof_glossary         — Search/get/DAG/curriculum-trail queries across all 119 formal verification, Lean 4, physics, OS & silicon concepts
+ 16. physproof_docs_catalog     — Filter/lookup across all 4-repo technical docs, research dossiers, council charters & 4 TRUST.md contracts
+ 17. physproof_epistemic_quorum — Prover-independent in-toto/SLSA manifest, nanoda_lib/con-ron quorum, 4 non-Lean co-anchors, advisories, defeaters & Noetheron fixtures
+ 18. physproof_metal_status     — Consolidated physproof-system/metal/ bare-metal workbench (15 crates, RV64GC E1 vs x86_64/AArch64 E0)
+ 19. physproof_forge_status     — Layer 6.5 physproof-forge status (kernel_authority == 0, Gate-0 guards, 112 mutants, 357 stdlib tests, campaigns)
+ 20. physproof_engine_status    — Edge-decoded PPLE v1 Autonomous Engine & Autophysis OED JSON (/engine.json + optional epoch shard)
+ 21. physproof_citations        — Search/lookup 467 locked scientific citations & BibTeX-to-canonical provenance (/citation-lock.json)
+ 22. physproof_rlvr_query       — Sample/filter CC0-1.0 RLVR formal-physics dossier training corpus (/rlvr-dossiers.jsonl)
 
-11 Static Resources:
-  physproof://overview | physproof://meta | physproof://silicon | physproof://os | physproof://proofs | physproof://chronicle | physproof://telemetry/summary | physproof://rooms | physproof://control | physproof://glossary | physproof://trust
-5 Dynamic Templates:
-  physproof://live/{room} | physproof://dossier/{area} | physproof://lab/{suite} | physproof://builds/{room}/{run_id} | physproof://source/{repo}/{path}
+19 Static Resources:
+  physproof://overview | physproof://meta | physproof://silicon | physproof://os | physproof://proofs | physproof://chronicle | physproof://telemetry/summary | physproof://rooms | physproof://control | physproof://glossary | physproof://trust | physproof://epistemic | physproof://metal | physproof://forge | physproof://engine | physproof://grad-frontier | physproof://citations | physproof://datasets | physproof://changes
+6 Dynamic Templates:
+  physproof://live/{room} | physproof://dossier/{area} | physproof://lab/{suite} | physproof://builds/{room}/{run_id} | physproof://source/{repo}/{path} | physproof://engine/{epoch}
 
 ====================================================================
 OPTION B — ZERO-AUTH DIRECT HTTP / MARKDOWN / JSON / NDJSON API
@@ -42,7 +48,7 @@ Single-GET Complete Dossiers & Discovery:
   GET https://physproof.thisness.us/.well-known/search?q=<query>
   GET https://physproof.thisness.us/openapi.json
 
-Universal 16-Repo Raw Source Proxy (Lean 4, Verilog, Rust, Markdown, JSON):
+Universal 17-Repo Raw Source Proxy (Lean 4, Verilog, Rust, Markdown, JSON):
   GET https://physproof.thisness.us/?src=<ModuleOrPath>[&repo=physproof|system|live|forge]
   Examples:
     /?src=PhysProof.Physics.Thermodynamics.Landauer
@@ -57,8 +63,18 @@ Live Structured JSON Manifests:
   /lean-os.json           — Verified RV64GC OS ROMs, superopt wins & security proofs
   /soc.json               — Verified PhysProof-SoC RTL, mutants, PPA & theorem-to-silicon chain
   /control-cert.json      — Track 5B Q4.11 Neural ZOH Duffing control certificate
-  /lab.json, /lab-pi.json, /lab-omnibus.json, /lab-zeta.json, /lab-quest.json, /lab-silicon.json
-  /dossier-<area>.json    — 20 per-area Lean 4 module shards (physics, foundations, analysis, algebra, geometry, numbertheory, targets, validation, wheeler, etc.)
+  /lab.json, /lab-pi.json, /lab-omnibus.json, /lab-zeta.json, /lab-quest.json, /lab-silicon.json, /lab-sweep.json
+  /epistemic-manifest.json — Prover-independent in-toto v1.2 / SLSA v1.2 quorum & 4 non-Lean co-anchors (/ro-crate-metadata.json)
+  /metal-status.json       — Consolidated physproof-system/metal/ bare-metal enclave workbench
+  /forge-status.json       — Layer 6.5 physproof-forge Gate-0 guards, mutations & campaigns
+  /engine.json             — Edge-decoded PPLE v1 Autonomous Synthesis Engine JSON (?epoch=N)
+  /phase2-controllers.json — 5-system Phase-2 RV64IM neural/quantum controller bundle
+  /grad-frontier.json      — Zero-external / zero-Mathlib graduation frontier
+  /citation-lock.json      — 467 locked scientific citations & BibTeX provenance
+  /rlvr-dossiers.jsonl     — CC0-1.0 RLVR formal-physics training corpus (/datasets.json for DataCatalog)
+  /changes.json, /feed.xml — Longitudinal milestone diff & Atom 1.0 syndication feed
+  /CITATION.cff, /formalization.yaml, /.well-known/graph?module=<Module>&direction=both&depth=1
+  /dossier-<area>.json     — 22 per-area Lean 4 module shards (physics, quantuminfo, foundations, analysis, algebra, geometry, numbertheory, targets, validation, vendor-ellipticpdes, etc.)
 
 Forever Append-Only Live Feeds & Telemetry (JSON, NDJSON, or SSE):
   /?log=status                                                    (atomic status across all 6 DO rooms)
@@ -70,7 +86,7 @@ Primary GitHub Repositories:
   https://github.com/mischa-thisness/PhysProof         (Lean 4 Physics Corpus, CC0-1.0)
   https://github.com/mischa-thisness/physproof-system  (RV64GC OS + SKY130 Silicon RTL, MIT)
   https://github.com/mischa-thisness/physproof-forge   (Off-kernel GPU CEGIS / CROWN / guards, MIT)
-  https://github.com/mischa-thisness/physproof-live    (Edge Worker, 10 Rust->Wasm cores & MCP, MIT)
+  https://github.com/mischa-thisness/physproof-live    (Edge Worker, 14 Rust->Wasm cores & 22-tool MCP, MIT)
 
 ====================================================================
 EPISTEMIC ANALYSIS GROUND RULES

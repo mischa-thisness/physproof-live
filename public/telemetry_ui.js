@@ -1706,7 +1706,7 @@ export function createTelemetryUi(ctx) {
       const m = new Map();
       const addMcpPath = (ep) => {
         if (typeof ep !== 'string') return;
-        const match = ep.match(/^\/mcp\/((?:tool|res|method):[a-zA-Z0-9_/:.-]+)$/);
+        const match = ep.match(/^\/mcp\/((?:tool|res|method|prompt):[a-zA-Z0-9_/:.-]+)$/);
         if (match) m.set(match[1], (m.get(match[1]) || 0) + 1);
       };
       for (const s of arr) {
@@ -2339,12 +2339,16 @@ export function createTelemetryUi(ctx) {
     const medUs = [...hist].sort((a, b) => a - b)[Math.floor(hist.length / 2)] || lastUs;
     const cores = [
       ['physproof.wasm', 'Eager (inlined)', 'SIMD128 corpus search, v4 query parser, HUD stats & E×B tally'],
-      ['edge.wasm', 'CF Worker Edge', 'Scanner path firewall & 16-token SSR hydration'],
+      ['edge.wasm', 'CF Worker Edge', 'SIMD128 AI-agent/bot classifier, scanner firewall, PPLE/PPLG validator & 16-token SSR'],
       ['ui.wasm', 'Lazy (UI)', '6-tier modular frames solver, command palette ranker & E4 heralding'],
       ['log.wasm', 'Lazy (Live/Tel)', 'Zero-alloc forever log FTS, noise folding & quantile/sparkline math'],
       ['graph.wasm', 'Lazy (#graph)', 'O(V+E) 5-layout DAG solver, blast cone BFS & spatial picking'],
       ['riscv.wasm', 'Lazy (#os)', 'Cycle-accurate RV64GC + 8-PMP + Sv39 MMU emulator'],
       ['soc.wasm', 'Lazy (#soc)', '4-phase RTL simulator, Vault CE firewall & Landauer CSRs'],
+      ['stage0_lrat.wasm', 'Lazy (#soc)', 'Zero-dep RUP+Delete LRAT SAT proof checker matching pure-CIC0 Lrat0'],
+      ['metal-smt.wasm', 'Lazy (#soc)', 'QF_BV CDCL bit-vector solver & stage0-lrat-check VMP1 enclave prover'],
+      ['metal-trace.wasm', 'Lazy (#soc)', 'Trace2FSM .vmt -> .hcd bare-metal hardware FSM trace verifier'],
+      ['noetheron.wasm', 'Lazy (#soc)', 'Noetheron .bdag/.edag structural proof-DAG validator & mutant gate'],
       ['control.wasm', 'Lazy (#control)', 'Q4.11 ReLU MLP ZOH & symplectic integrators'],
       ['tips.wasm', 'Lazy (Hover)', globalThis.__pplTipsCount ? `${fmtNum(globalThis.__pplTipsCount)}-entry dual-layer technical + intuitive rollover catalog` : 'Dual-layer technical + intuitive rollover catalog'],
       ['kernel.wasm', 'Lazy (Worker)', 'Upstream Rust nanoda_lib 0.4.33 independent Lean 4 kernel'],

@@ -164,9 +164,9 @@ test('Chaos 2: MCP POST DoS guards (32 KiB limit, batch <= 8 cap, non-object rej
   const payload = JSON.parse(labJson.result.content[0].text);
   assert.equal(payload.room, 'lab');
 
-  // 6. DOSSIER_AREAS has no nonexistent 'vendor-ellipticpdes'
-  assert.ok(!DOSSIER_AREAS.includes('vendor-ellipticpdes'));
-  assert.equal(DOSSIER_AREAS.length, 20);
+  // 6. DOSSIER_AREAS covers all 22 live verified areas (19 on disk incl. quantuminfo & vendor-ellipticpdes + 3 R2-retained)
+  assert.ok(DOSSIER_AREAS.includes('quantuminfo') && DOSSIER_AREAS.includes('vendor-ellipticpdes'));
+  assert.equal(DOSSIER_AREAS.length, 22);
 });
 
 test('Chaos 3: /.well-known/search emits Vary: Accept for both Markdown and JSON', async () => {
@@ -325,5 +325,5 @@ test('Chaos 6: Wasm byte caps, SIMD graph.wasm shrink, & frontend/worker hardeni
   assert.ok(appSrc.includes("currentMode !== 'control' || Boolean(st['ctrl-phase'] && st['ctrl-osc'])"));
 
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
-  assert.ok(htmlSrc.includes('id="stack-proof-cnt">103<'));
+  assert.ok(htmlSrc.includes('id="stack-proof-cnt">121<'));
 });

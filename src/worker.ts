@@ -40,6 +40,7 @@ import {
   handleMcpRequest,
   handleRootAgentNegotiation,
   negotiateRootFormat,
+  readEngineDecodedData,
 } from './agent_interop';
 import { isScannerProbePath } from './actor_classify';
 import { processLabPiManifestPut } from './lab_pi_guard';
@@ -86,10 +87,10 @@ import {
 export { LiveTraceRoom, TelemetryHub };
 void SSR_TOKEN_RE;
 
-const ASSET_REV = '0.19.6';
-const ROOT_CACHE_PATH = '/__edge_root_v140';
-const ROOT_MD_CACHE_PATH = '/__edge_root_md_v55';
-const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v55';
+const ASSET_REV = '0.19.7';
+const ROOT_CACHE_PATH = '/__edge_root_v141';
+const ROOT_MD_CACHE_PATH = '/__edge_root_md_v57';
+const ROOT_JSON_CACHE_PATH = '/__edge_root_json_v57';
 
 const DO_TIMEOUT = Symbol('do_timeout');
 const MAX_R2_CHUNKS_PER_REQ = 450;
@@ -386,20 +387,35 @@ const ALLOWED_EDGE_AGENT_EXACT = new Set<string>([
   '/llms.txt',
   '/llms-full.txt',
   '/agent-prompt.txt',
+  '/server.json',
   '/ai.txt',
   '/openapi.json',
   '/robots.txt',
   '/sitemap.xml',
   '/meta.json',
+  '/epistemic-manifest.json',
+  '/ro-crate-metadata.json',
+  '/datasets.json',
+  '/rlvr-dossiers.jsonl',
   '/soc.json',
   '/metal-status.json',
+  '/noetheron-fixtures.json',
   '/lean-os.json',
+  '/forge-status.json',
   '/proofs.json',
   '/tags.json',
   '/env-manifest.json',
+  '/grad-frontier.json',
+  '/citation-lock.json',
   '/chronicle.json',
   '/history.json',
+  '/changes.json',
+  '/feed.xml',
+  '/CITATION.cff',
+  '/formalization.yaml',
   '/control-cert.json',
+  '/phase2-controllers.json',
+  '/tours.json',
   '/lab.json',
   '/lab-pi.json',
   '/lab-quest.json',
@@ -410,9 +426,11 @@ const ALLOWED_EDGE_AGENT_EXACT = new Set<string>([
   '/lab-omnibus.json',
   '/lab-campaigns.json',
   '/engine.bin',
+  '/engine.json',
   '/physproof.bin',
   '/vendor.bin',
   '/graph.bin',
+  '/pci-simplex.bin',
   '/soc-die.bin',
 ]);
 const EDGE_AGENT_DEDUPE_MS = 10_000;
@@ -443,6 +461,10 @@ function buildSafeTelemetryTarget(url: URL): string {
   if (pathname === '/' && searchParams.has('format')) {
     const fmt = (searchParams.get('format') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 16);
     if (fmt) return `/?format=${fmt}`;
+  }
+  if (pathname === '/' && searchParams.has('src')) {
+    const repo = (searchParams.get('repo') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 24);
+    return repo ? `/?src&repo=${repo}` : '/?src';
   }
   return pathname.slice(0, 128) || '/';
 }
@@ -3548,7 +3570,7 @@ async function handleSyncUpload(
       target === 'engine/engine.bin'
         ? '/engine.bin'
         : `/${target.slice('engine/'.length)}`;
-    ctx.waitUntil(purgeEdgeCache(url.origin, [publicPath]));
+    ctx.waitUntil(purgeEdgeCache(url.origin, [publicPath, '/engine.json']));
     return jsonResponse({
       ok: true,
       file: target,
@@ -3557,6 +3579,71 @@ async function handleSyncUpload(
       ed25519_verified: true,
       ...(sha ? { sha } : {}),
     });
+  }
+
+  const genericJsonTargets: Record<string, { r2Key: string; purge: string[]; maxBytes: number }> = {
+    'epistemic_manifest.json': {
+      r2Key: 'head/epistemic_manifest.json',
+      purge: ['/epistemic-manifest.json', '/ro-crate-metadata.json', '/datasets.json'],
+      maxBytes: 2 * 1024 * 1024,
+    },
+    'epistemic-manifest.json': {
+      r2Key: 'head/epistemic_manifest.json',
+      purge: ['/epistemic-manifest.json', '/ro-crate-metadata.json', '/datasets.json'],
+      maxBytes: 2 * 1024 * 1024,
+    },
+    'grad-frontier.json': {
+      r2Key: 'head/grad-frontier.json',
+      purge: ['/grad-frontier.json', '/datasets.json'],
+      maxBytes: 4 * 1024 * 1024,
+    },
+    'citation-lock.json': {
+      r2Key: 'head/citation-lock.json',
+      purge: ['/citation-lock.json', '/datasets.json'],
+      maxBytes: 4 * 1024 * 1024,
+    },
+    'phase2-controllers.json': {
+      r2Key: 'control/phase2-controllers.json',
+      purge: ['/phase2-controllers.json', '/datasets.json'],
+      maxBytes: 2 * 1024 * 1024,
+    },
+    'tours.json': {
+      r2Key: 'head/tours.json',
+      purge: ['/tours.json'],
+      maxBytes: 512 * 1024,
+    },
+    'noetheron-fixtures.json': {
+      r2Key: 'soc/noetheron-fixtures.json',
+      purge: ['/noetheron-fixtures.json'],
+      maxBytes: 512 * 1024,
+    },
+    'forge/status.json': {
+      r2Key: 'forge/status.json',
+      purge: ['/forge-status.json', '/datasets.json'],
+      maxBytes: 1024 * 1024,
+    },
+    'forge-status.json': {
+      r2Key: 'forge/status.json',
+      purge: ['/forge-status.json', '/datasets.json'],
+      maxBytes: 1024 * 1024,
+    },
+  };
+  if (target && Object.prototype.hasOwnProperty.call(genericJsonTargets, target)) {
+    const spec = genericJsonTargets[target];
+    const text = await request.text();
+    if (!text || text.length > spec.maxBytes) {
+      return jsonResponse({ error: 'json_payload_out_of_bounds', max_bytes: spec.maxBytes }, 413);
+    }
+    try {
+      JSON.parse(text);
+    } catch (_) {
+      return jsonResponse({ error: 'invalid_json_payload' }, 400);
+    }
+    await env.CORPUS_R2.put(spec.r2Key, text, {
+      httpMetadata: { contentType: 'application/json; charset=utf-8' },
+    });
+    ctx.waitUntil(purgeEdgeCache(url.origin, spec.purge));
+    return jsonResponse({ ok: true, file: target, r2_key: spec.r2Key, bytes: text.length });
   }
 
   if (target === 'meta.json') {
@@ -3704,6 +3791,61 @@ async function dispatchFetch(
 
   if (pathname === '/metal-status.json') {
     return handleMetalStatus(request, env, ctx);
+  }
+
+  if (pathname === '/epistemic-manifest.json') {
+    return handleLabShardJson(request, env, ctx, '/epistemic-manifest.json', 'head/epistemic_manifest.json', '/data/epistemic_manifest.json');
+  }
+
+  if (pathname === '/grad-frontier.json') {
+    return handleLabShardJson(request, env, ctx, '/grad-frontier.json', 'head/grad-frontier.json', '/data/grad-frontier.json');
+  }
+
+  if (pathname === '/citation-lock.json') {
+    return handleLabShardJson(request, env, ctx, '/citation-lock.json', 'head/citation-lock.json', '/data/citation-lock.json');
+  }
+
+  if (pathname === '/phase2-controllers.json') {
+    return handleLabShardJson(request, env, ctx, '/phase2-controllers.json', 'control/phase2-controllers.json', '/data/phase2-controllers.json');
+  }
+
+  if (pathname === '/tours.json') {
+    return handleLabShardJson(request, env, ctx, '/tours.json', 'head/tours.json', '/data/tours.json');
+  }
+
+  if (pathname === '/noetheron-fixtures.json') {
+    return handleLabShardJson(request, env, ctx, '/noetheron-fixtures.json', 'soc/noetheron-fixtures.json', '/data/noetheron-fixtures.json');
+  }
+
+  if (pathname === '/forge-status.json') {
+    return handleLabShardJson(request, env, ctx, '/forge-status.json', 'forge/status.json', '/data/forge-status.json');
+  }
+
+  if (pathname === '/engine.json') {
+    const epochRaw = url.searchParams.get('epoch');
+    const epochNum = epochRaw ? parseInt(epochRaw, 10) : undefined;
+    const tierRaw = (url.searchParams.get('trust_tier') || 'all').trim();
+    const limRaw = parseInt(url.searchParams.get('limit') || '50', 10);
+    const cacheKeyUrl = `${url.origin}/engine.json${epochNum ? `?epoch=${epochNum}&tier=${encodeURIComponent(tierRaw)}&limit=${Number.isFinite(limRaw) ? limRaw : 50}` : tierRaw !== 'all' ? `?tier=${encodeURIComponent(tierRaw)}&limit=${Number.isFinite(limRaw) ? limRaw : 50}` : ''}`;
+    const bypass = url.searchParams.has('nocache') && (await isAuthorizedSyncBypass(request, env));
+    return withEdgeCache(
+      cacheKeyUrl,
+      request,
+      ctx,
+      async () => {
+        const data = await readEngineDecodedData(env, url.origin, {
+          epoch: typeof epochNum === 'number' && Number.isFinite(epochNum) ? epochNum : undefined,
+          trust_tier: tierRaw,
+          include_cells: true,
+          include_live_room: true,
+          limit: Number.isFinite(limRaw) ? limRaw : 50,
+        });
+        return readonlyJsonResponse(data, 200, {
+          'Cache-Control': bypass ? 'no-store' : 'public, max-age=60, stale-while-revalidate=600',
+        });
+      },
+      bypass
+    );
   }
 
   if (pathname === '/soc.wasm') {

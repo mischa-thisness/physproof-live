@@ -185,9 +185,9 @@ export const KNOWN_AGENT_SIGNATURES: ReadonlyArray<{
 ];
 
 const AGENT_DISCOVERY_PATH_RE =
-  /^\/(?:llms(?:-full)?\.txt|ai\.txt|openapi\.json|sitemap\.xml|mcp(?:\b|\/)|\.well-known\/(?:mcp|agent-skills|api-catalog|agent(?:-card)?\.json|search|ai\.txt|tdmrep\.json))/i;
+  /^\/(?:llms(?:-full)?\.txt|agent-prompt\.txt|server\.json|ai\.txt|openapi\.json|sitemap\.xml|ro-crate-metadata\.json|datasets\.json|feed\.xml|citation\.cff|formalization\.yaml|mcp(?:\b|\/)|\.well-known\/(?:mcp|agent-skills|api-catalog|agent(?:-card)?\.json|search|graph|ai\.txt|tdmrep\.json))/i;
 const LIVE_DATA_PATH_RE =
-  /^\/(?:meta\.json|soc\.json|lean-os\.json|proofs\.json|tags\.json|env-manifest\.json|chronicle\.json|history\.json|control-cert\.json|lab\.json|lab-pi\.json|lab-quest\.json|lab-sweep\.json|lab-zeta\.json|lab-v2\.json|lab-omnibus\.json|lab-campaigns\.json|engine\.bin|engine-nodes-[0-9]+\.bin|dossier-[a-zA-Z0-9_-]+\.json|proof-[a-zA-Z0-9_-]+\.ndjson\.gz|physproof\.bin|graph\.bin|soc-die\.bin)$|^\/*\?(?:log=|format=(?:md|markdown|json)\b)/i;
+  /^\/(?:meta\.json|epistemic-manifest\.json|soc\.json|metal-status\.json|noetheron-fixtures\.json|lean-os\.json|forge-status\.json|proofs\.json|tags\.json|env-manifest\.json|grad-frontier\.json|citation-lock\.json|chronicle\.json|history\.json|changes\.json|control-cert\.json|phase2-controllers\.json|tours\.json|rlvr-dossiers\.jsonl|lab\.json|lab-pi\.json|lab-quest\.json|lab-silicon\.json|lab-sweep\.json|lab-zeta\.json|lab-v2\.json|lab-omnibus\.json|lab-campaigns\.json|engine\.bin|engine\.json|engine-nodes-[0-9]+\.bin|dossier-[a-zA-Z0-9_-]+\.json|proof-[a-zA-Z0-9_-]+\.ndjson\.gz|physproof\.bin|vendor\.bin|graph\.bin|pci-simplex\.bin|soc-die\.bin)$|^\/*\?(?:log=|src(?:=|&)|format=(?:md|markdown|json)\b)/i;
 const CLI_CLIENT_RE =
   /\b(curl|wget|python-httpx|python-requests|aiohttp|urllib|Go-http-client|node-fetch|undici|axios|reqwest|Bun|Deno|httpie|PowerShell)\b/i;
 
@@ -517,7 +517,8 @@ export function classifyTelemetryActorFallback(info: ActorTelemetryInput): Actor
   // 7. Direct non-JS edge programmatic reads of live feeds / Silicon / OS / Lean data
   if (accessMode === 'edge-http' && LIVE_DATA_PATH_RE.test(path)) {
     const wantsMachineData =
-      /\bapplication\/(?:json|x-ndjson|x-protobuf)\b/i.test(accept) || Boolean(cliName);
+      /\b(?:application\/(?:json|ld\+json|atom\+xml|x-ndjson|x-protobuf|yaml)|text\/yaml)\b/i.test(accept) ||
+      Boolean(cliName);
     if (wantsMachineData && actorClass === 'human') {
       actorClass = 'agent';
       agentKind = 'api-agent';

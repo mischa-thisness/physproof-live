@@ -25,6 +25,138 @@
   },
   "milestones": [
     {
+      "id": "public-readonly-api-mcp-2025-11-25",
+      "short_label": "API & MCP 2025-11-25",
+      "date_utc": "2026-12-21T18:20:00Z",
+      "title": "Tier 1 + Tier 2 Public Read-Only Remote API, MCP 2025-11-25 (22 Tools / 19 Resources / Completions), Edge Wasm Telemetry Parity & 4-Repo Docs Sync (v0.19.7)",
+      "summary": "Expanded PhysProof Live's strictly read-only, zero-auth remote API and MCP 2025-11-25 surface across all 4 repositories while keeping +0 B cold-boot JS/CSS impact: (1) promoted every previously internal manifest to edge-cached, R2-first, open-CORS root endpoints (/epistemic-manifest.json, /ro-crate-metadata.json RO-Crate 1.2, /datasets.json Schema.org DataCatalog, /rlvr-dossiers.jsonl, /metal-status.json, /forge-status.json @ 5afe968 / 112 mutants, /engine.json edge-decoded PPLE v1 with hard Class A vs. Class C separation, /phase2-controllers.json, /grad-frontier.json, /citation-lock.json 467 citations, /tours.json, /noetheron-fixtures.json, /lab-sweep.json, /changes.json, /feed.xml Atom 1.0, /CITATION.cff, /formalization.yaml, and surgical 1-2 hop /.well-known/graph over semanticEdges with automatic PPL3+PPLG v3 binary fallback); (2) upgraded Remote MCP & 1:1 browser WebMCP from 16 -> 22 tools, 11 -> 19 static resources, 5 -> 6 URI templates, 4 -> 5 prompts, and added MCP 2025-11-25 completions/complete; (3) updated bare-metal src/edge.wasm::classify_actor (16,031 B < 16 KB cap) and src/actor_classify.ts to track every new discovery/data route and JSON-LD/Atom/YAML negotiation, fixed prompt: tracking in session_agg.ts + telemetry_ui.js, and expanded #telemetry Wasm diagnostics to all 14 cores; and (4) synchronized #agents-pop, #stack-pop, <noscript>, tips.wasm, TRUST-SCHEMA-v1 ratchets, and README/llms.txt across PhysProof, physproof-system, physproof-forge, and physproof-live.",
+      "commits": {
+        "physproof": "e7bb4825",
+        "physproof_system": "0b4037b",
+        "physproof_live": "d8a67d9"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.7",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Zero Lean corpus mutations; full npm run verify PASS (all 12 Rust->Wasm crates incl. src/edge.wasm 16,031 B < 16 KB cap & public/tips.wasm < 640 KB cap, tsc --noEmit 0 errors, 200+ unit tests incl. edge.wasm-vs-JS classify_actor parity across all Tier 1+2 endpoints, 20-gate verify_dossiers.py incl. Gate 15 TRUST-SCHEMA-v1 ratchet parity 22 tools / 19 resources, sync_copy_counts.py --check, and privacy_scan.py 0 findings).",
+        "escape_hatches": 0,
+        "print_axioms": "No Lean proof modifications; PhysProof Layer-6 RootGates, 0 forbidden hooks, and 121/121 nanoda_lib + con-ron Wasm closures unchanged."
+      },
+      "metrics": {
+        "dual_b3_e3": 5,
+        "b3_edges": 18,
+        "e3_modules": 92,
+        "e3_witnesses": 2691,
+        "whole_headlines": 63,
+        "deep_dossiers": 1819,
+        "live_axioms": 72,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 7,
+        "val_404_dois": 0,
+        "wasm_proofs": 121
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.RootGates"
+        ]
+      },
+      "pp_tags": [
+        "PP-0027",
+        "PP-0028",
+        "PP-0029"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "API-AUDIT-01",
+          "title": "Caught Silent prompt: Drop in Telemetry Session Aggregator & Telemetry UI Breakdown",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "src/worker.ts emitted X-MCP-Action=prompt:<name> headers for MCP prompts/get calls, while src/session_agg.ts and public/telemetry_ui.js only matched (tool|res|method):, silently dropping every prompt invocation from TOP MCP TOOLS analytics.",
+          "kernel_fix": "Aligned both src/session_agg.ts::mcpToolFor and public/telemetry_ui.js::addMcpPath to match (tool|res|method|prompt): and added unit-test coverage verifying prompt telemetry aggregation."
+        },
+        {
+          "id": "API-AUDIT-02",
+          "title": "Prevented Empty /.well-known/graph Responses When env-manifest.json Omits semanticEdges",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Reading only env-manifest.json semanticEdges returns 0 modules and 0 edges on corpora whose compact manifest does not yet inline semanticEdges, causing /.well-known/graph and physproof_graph_query to return found=false in production.",
+          "kernel_fix": "Added bounds-checked zero-dependency PPL3 + PPLG v3 binary fallback decoding (decodePpl3AndPplgGraph, skipping ekind=6 candidate edges) inside runGraphNeighborhoodQuery so 1-2 hop cones and BFS shortest paths resolve over all 1,835 modules immediately."
+        },
+        {
+          "id": "API-AUDIT-03",
+          "title": "Eliminated Edge Wasm Telemetry Blind Spot Across 20+ New Routes While Holding <16 KB Cap",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Updating only src/actor_classify.ts leaves Cloudflare production's native src/edge.wasm::classify_actor blind to /epistemic-manifest.json, /ro-crate-metadata.json, /datasets.json, /feed.xml, /engine.json, /.well-known/graph, and JSON-LD/Atom/YAML Accept negotiation—while naive string duplication pushes edge.wasm past the 16,384 B cap.",
+          "kernel_fix": "Refactored crates/physproof-edge/src/lib.rs with stem-packed LIVE_DATA_JSON_STEMS and mode-4 word-boundary MACHINE_ACCEPT_BLOB (16,031 B raw / 7,426 B Br-11 via wasm-opt -Oz) with 100% automated edge.wasm-vs-JS parity tests."
+        },
+        {
+          "id": "API-AUDIT-04",
+          "title": "Upgraded TRUST-SCHEMA-v1 Ratchets, Gate 15 Floors & Copy-Sync Rules Against Stale 16-Tool Drift",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Expanding MCP_TOOLS from 16 -> 22 without raising TRUST.md ratchets, scripts/gate15_trust_parity.py CONSTITUTIONAL_FLOORS, meta.json/epistemic_manifest.json live_actuals, glossary defaults, and tips.wasm pill rules leaves stale 16-tool / 11-resource claims across the UI and trust HUD.",
+          "kernel_fix": "Raised TRUST.md ratchets and Gate 15 constitutional floors to mcp_tools == 22 & mcp_resources == 19, extended scripts/sync_copy_counts.py to enforce automated tool+resource count parity across index.html, catalog.rs, and glossary_data.js, and synchronized all 4 repo README/llms.txt docs."
+        }
+      ],
+      "links": [
+        {
+          "kind": "article",
+          "label": "Read physproof-live TRUST.md (TRUST-SCHEMA-v1 · 22 MCP Tools / 19 Resources)",
+          "repo": "live",
+          "target": "TRUST.md"
+        },
+        {
+          "kind": "article",
+          "label": "Read physproof-forge TRUST.md (Layer 6.5 Zero-Kernel Authority & /forge-status.json)",
+          "repo": "forge",
+          "target": "TRUST.md"
+        },
+        {
+          "kind": "soc",
+          "label": "Open #soc — Silicon RTL & Consolidated metal/ Workbench (/metal-status.json)",
+          "target": ""
+        },
+        {
+          "kind": "os",
+          "label": "Open #os — Verified RV64GC OS Cockpit (/lean-os.json)",
+          "target": ""
+        },
+        {
+          "kind": "lab",
+          "label": "Open #lab/sweep — Live Empirical GPU Observatory (/lab-sweep.json)",
+          "target": "sweep"
+        }
+      ]
+    },
+    {
       "id": "bsd-w02-weakbsd-kernel-replayed",
       "short_label": "BSD W2 · KERNEL_REPLAYED",
       "date_utc": "2026-12-21T10:25:00Z",
