@@ -105,7 +105,15 @@ test('lab_sweep_guard: supports concurrent U1+U2 lane-scoped merges without clob
   );
   assert.equal(rBadLane.status, 400);
 
-  // 5. Concurrent ETag race -> 409
+  // 5. Sanitize bare Python NaN / -Infinity floats in live sweep JSON payloads
+  const rNan = await processLabSweepManifestPut(
+    '{"schema":"ppl-lab-sweep-v1","merge_lane":"u1_c4","c4":{"status":"RUNNING","nss_trace":[{"neg_ln_x":0.5,"weight":0.0,"ln_z":-Infinity},{"neg_ln_x":1.0,"weight":NaN,"ln_z":-12.5}]}}',
+    r2,
+    crc32Fake
+  );
+  assert.equal(rNan.status, 200, 'bare NaN/-Infinity must be sanitized to null instead of HTTP 400');
+
+  // 6. Concurrent ETag race -> 409
   const racingR2 = {
     async get() {
       return { etag: 'stale-etag', async text() { return seed; } };

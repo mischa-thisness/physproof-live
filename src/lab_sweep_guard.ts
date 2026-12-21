@@ -63,7 +63,8 @@ export async function processLabSweepManifestPut(
   }
   let incoming: Record<string, unknown>;
   try {
-    incoming = JSON.parse(text) as Record<string, unknown>;
+    const cleanText = text.replace(/(?<=[:,\[\s])(?:-?Infinity|NaN)(?=[,\}\]\s])/g, 'null');
+    incoming = JSON.parse(cleanText) as Record<string, unknown>;
   } catch {
     return { status: 400, body: { error: 'invalid_lab_sweep_json' } };
   }
