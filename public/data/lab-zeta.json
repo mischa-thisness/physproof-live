@@ -5,7 +5,7 @@
   "append_only": true,
   "charter_id": "CNL-20261214-1A9F",
   "research_id": "DR-20261214-6434",
-  "updated_at_utc": "2026-12-20T07:20:00Z",
+  "updated_at_utc": "2026-12-21T10:25:00Z",
   "title": "The Zeta, Quantum Chaos & Multipartite Entanglement Lab",
   "subtitle": "Bare-Metal Rust Wasm 1D Fermion Slater DPP · Procrustean 2-Qubit SLOCC Filter · Strogatz 7-Perspective Obstruction Atlas · Clean-Room CC0-1.0 Campaign",
   "epistemic_notice": "Strict epistemic boundary: interactive Rust Wasm curves illustrate finite-N free-fermion physics and quantum-information controls; riemann_hypothesis_axiom, MontgomeryPairCorrelationHolds.placeholder, and ConnesTraceFormulaHolds.placeholder remain QUARANTINED FRONTIER AXIOMS under Gate G6 HARD NO-GO. Zero new Lean 4 theorems are marked PROVED & KERNEL-VERIFIED until Colab -Dprofiler=true, standard-axiom checks ({propext, Classical.choice, Quot.sound}), and blind 3-mode /lean-audit (3/3 genuine) pass.",
@@ -164,7 +164,11 @@
           "module": "PhysProof.ThirdParty.DeepMind.BerryKeatingDilation.Dilation",
           "decl": "pointSpectrum_dilationClosure",
           "plain_english": "Pins already-proved empty point spectrum, purely continuous L^2(R_+) dilation closure, empty BBM point spectrum, and strict Hermite–Biehler failure directly in RootGates.lean — eliminating duplicate/proxy A-3.",
-          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
           "evidence_note": "PINNED & VERIFIED (commit d6030e2e): 5/5 assert_pure_kernel PASS, 0 #guard_msgs drift (64,415 decls, unusedPhysicsHyp=28)."
         }
       ]
@@ -184,7 +188,11 @@
           "module": "PhysProof.Physics.Quantum.MultipartiteGramEntropy",
           "decl": "Sᵥₙ_le_hadamardChannel",
           "plain_english": "Proves von Neumann entropy adds across tensor products (mutual information = 0) and constructs trace-preserving Schur–Hadamard dephasing channels obeying Data Processing and unital entropy non-decrease.",
-          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
           "evidence_note": "PASS 3/3 genuine blind audit · Section 1 (97 LOC, hoist-ready, 0 arithmetic types) · Colab 6.37s EXIT 0."
         },
         {
@@ -194,7 +202,11 @@
           "module": "PhysProof.Physics.Quantum.MultipartiteGramEntropy",
           "decl": "slocc_localFilter_Sᵥₙ_not_monotone",
           "plain_english": "Proves discrete Schmidt rank cannot increase under single-copy local SLOCC filtering, AND constructs an explicit 2-qubit Procrustean filter raising S_vN strictly to ln 2 (refuting naive entropy monotonicity).",
-          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
           "evidence_note": "PASS 3/3 genuine blind audit · Section 2 (115 LOC) · exact binEntropy(9/25) < log 2 via log_lt_sub_one_of_pos."
         },
         {
@@ -204,7 +216,11 @@
           "module": "PhysProof.Physics.Quantum.MultipartiteGramEntropy",
           "decl": "primeCutoffKet_qMutualInfo_pos",
           "plain_english": "Shows a full prime-exponent grid factorizes cleanly across primes 2 and 3 (I(A:B) = 0), whereas imposing an additive cutoff 2^a * 3^b <= 6 breaks tensor factorization and generates strict entanglement (I(A:B) > 0).",
-          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
           "evidence_note": "PASS 3/3 genuine blind audit · Section 3 (26 LOC <= 60 cap) · 22/22 pure theorems certified."
         }
       ]
@@ -224,7 +240,11 @@
           "module": "PhysProof.Physics.Quantum.FermionSineDPP",
           "decl": "slaterTwoPoint_pauli_exclusion",
           "plain_english": "Consumes IteratedTensor's antiTensor determinant identity to prove N free fermions on a ring satisfy 0 <= R_2^(N) <= K_N(x,x)K_N(y,y) with exact Pauli exclusion R_2(x,x) = 0, contrasted with Poisson/distinguishable (1) and bosonic symTensor (2) coincidence controls.",
-          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
           "evidence_note": "PASS 3/3 genuine blind audit · exact 0 : 1 : 2 Pauli/Poisson/HBT coincidence separation · 37.06s Colab."
         },
         {
@@ -234,7 +254,11 @@
           "module": "PhysProof.Physics.Quantum.FermionSineDPP",
           "decl": "fermionSineKernel_pairCorrelation_isBigO",
           "plain_english": "Proves the finite-N Dirichlet projection kernel converges at unfolded spacing r/N to Dyson's 1 - sinc^2(pi*r) and proves the exact quadratic (pi^2/3)r^2 + O(r^4) short-range pair-correlation Taylor sandwich and IsBigO law.",
-          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
           "evidence_note": "PASS 3/3 genuine blind audit · sharp |R_2(r) - (pi^2/3)r^2| <= (pi^4/20)r^4 (2/45 < 1/20) + IsBigO."
         },
         {
@@ -244,7 +268,11 @@
           "module": "PhysProof.Physics.Quantum.FermionSineDPP",
           "decl": "unit_tent_structureFactor_duality",
           "plain_english": "Proves via TauCeti Real.fourier_convolution_eq and Mathlib Lp.fourierTransform that the self-convolution tent function Lambda_{2*lambda} is the exact Plancherel dual of sinc^2 — in just 79 LOC with zero fallback.",
-          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
           "evidence_note": "PASS 3/3 genuine blind audit · Clause 1d 79 LOC <= 110 cap (Clause 1e 0 LOC) · 21/21 pure theorems."
         }
       ]
@@ -264,7 +292,11 @@
           "module": "PhysProof.All",
           "decl": "assert_pure_kernel",
           "plain_english": "Both new clean-room quantum leaves (514 LOC, 43/43 pure theorems) cleared independent 3-mode blind audit (3/3 genuine each) and compiled cleanly inside the full 1,683-module PhysProof barrel on Colab with zero new axioms, zero sorrys, zero hygiene violations, and zero PII.",
-          "axioms": ["propext", "Classical.choice", "Quot.sound"],
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
           "evidence_note": "COMPLETE (commits d6030e2e + fd4a8846): 19,913/19,913 jobs EXIT 0 (692s) · 64,482 decls · 79 axioms · 38 headlines · 0 violations."
         }
       ]
@@ -289,7 +321,9 @@
         "summary": "DR-20261214-6434 (Grade A, 95% confidence, 35/37 primary sources): G1 PARTIAL, G2 FAIL, G3 PASS, G4 PASS, G5 HARD FAIL (v4.34.1 vs v4.36.0 vs v4.37.0-rc1), G6 HARD NO-GO. PhysProof/Targets/RiemannHypothesis.lean (359 LOC) stays 100% frozen.",
         "module": "PhysProof.Targets.RiemannHypothesis",
         "decl": "riemann_hypothesis_axiom",
-        "axioms": ["riemann_hypothesis_axiom"],
+        "axioms": [
+          "riemann_hypothesis_axiom"
+        ],
         "colab_metrics": "0 LOC mutated in Targets/RiemannHypothesis.lean",
         "kernel_status": "QUARANTINED FRONTIER AXIOM (G6 NO-GO)"
       },
@@ -361,7 +395,11 @@
         "summary": "Colab run colab-check-1797219421-7594: assert_pure_kernel Sᵥₙ_prod and assert_pure_kernel Sᵥₙ_le_hadamardChannel already green; Procrustean binEntropy(9/25) < log 2 kernel-checked; lean_epistemic_scan == 0 findings; check_lean_hygiene == 0 violations.",
         "module": "PhysProof.Physics.Quantum.MultipartiteGramEntropy",
         "decl": "Sᵥₙ_le_hadamardChannel",
-        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
         "colab_metrics": "Pass 1: 458 LOC -> Pass 2 targeting <= 255 LOC on room=lab",
         "kernel_status": "PARTIAL PASS — COMPRESSING PASS 2 ON COLAB"
       },
@@ -409,7 +447,11 @@
         "summary": "Colab standalone check EXIT 0 (11s, 0 warnings, colab-check-1797220403-4b80); -Dprofiler=true: 6.37s (elab=308ms, kernel=383ms, 8.361 GiB RSS <= 16 GiB, 0.00174 CU); 22/22 public theorems pure [propext, Classical.choice, Quot.sound]; lean_epistemic_scan == 0; check_lean_hygiene == 0 on file; rsi_guard verify-pin 6/6 PASS; commit fc2add21.",
         "module": "PhysProof.Physics.Quantum.MultipartiteGramEntropy",
         "decl": "slocc_localFilter_Sᵥₙ_not_monotone",
-        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
         "colab_metrics": "257 LOC (S1:97, S2:115, S3:26) · 6.37s (-Dprofiler=true) · 8.361 GiB RSS · 0.00174 CU",
         "kernel_status": "KERNEL-COMPILED (22/22 PURE) — ROUTED TO BLIND 3-MODE AUDIT"
       },
@@ -433,7 +475,11 @@
         "summary": "Colab check #4 (colab-check-1797220687-6504, room=lab): EXIT 0 in 40s, 0 errors, 0 warnings, 8/8 root assert_pure_kernel gates certifying all 20 theorems, 12/12 rsi_guard verify-pin PASS, 0 banned identifiers, 0 epistemic scan findings, 0 file-level hygiene violations.",
         "module": "PhysProof.Physics.Quantum.FermionSineDPP",
         "decl": "fermionSineKernel_pairCorrelation_quadratic",
-        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
         "colab_metrics": "257 LOC (Clause 1d: 79 LOC <= 110 cap) · 40s Colab check EXIT 0 · 8/8 assert_pure_kernel · 12/12 rsi_guard",
         "kernel_status": "KERNEL-COMPILED (20/20 PURE) — PROFILING FOR BLIND 3-MODE AUDIT"
       },
@@ -457,7 +503,11 @@
         "summary": "Colab -Dprofiler=true (fermion-dpp-profile-01): 37.06s (elab=1600ms, kernel=1990ms, import=9810ms, 0.00438 CU, EXIT 0); peak RSS 8.361 GiB (8767024 KB); 21/21 public theorems verified pure [propext, Classical.choice, Quot.sound]; 12/12 rsi_guard verify-pin PASS; 0 hygiene/epistemic findings; commit 25a48856.",
         "module": "PhysProof.Physics.Quantum.FermionSineDPP",
         "decl": "unit_tent_structureFactor_duality",
-        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
         "colab_metrics": "257 LOC (Clause 1d: 79 LOC) · 37.06s (-Dprofiler=true) · 8.361 GiB RSS · 0.00438 CU",
         "kernel_status": "PROFILED GREEN (21/21 PURE) — ROUTED TO BLIND 3-MODE AUDIT"
       },
@@ -481,7 +531,11 @@
         "summary": "Combined 514 / 520 LOC (257 + 257; Sec. 3 = 26/60 LOC; Clause 1d = 77–79/110 LOC; Clause 1e = 0 LOC); lean_epistemic_scan == 0; check_lean_hygiene --vendor-audit == 0 file violations; banned-ID & forbidden-import scan == 0 hits; 43/43 public theorems pure [propext, Classical.choice, Quot.sound]; Blind 3-Mode /lean-audit: 3/3 genuine PASS on MultipartiteGramEntropy.lean AND 3/3 genuine PASS on FermionSineDPP.lean!",
         "module": "PhysProof.Physics.Quantum.MultipartiteGramEntropy",
         "decl": "slocc_localFilter_Sᵥₙ_not_monotone",
-        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
         "colab_metrics": "514 LOC combined · 43/43 pure theorems · 3/3 genuine + 3/3 genuine blind audit PASS",
         "kernel_status": "PROVED & KERNEL-VERIFIED (3/3 GENUINE ON BOTH LEAVES)"
       },
@@ -505,7 +559,11 @@
         "summary": "SSH-signed commit d6030e2e (+13 LOC in RootGates.lean, 0 decls added): physproof-colab build PhysProof.Validation.RootGates EXIT 0 in 4.9s (19,890/19,890 jobs); 2/2 carrier confinement locks + 5/5 BerryKeatingDilation assert_pure_kernel pins PASS; 0 #guard_msgs drift (64,415 decls + 50,422 auto, unusedPhysicsHyp = 28).",
         "module": "PhysProof.Validation.RootGates",
         "decl": "assert_axiom_carriers_confined",
-        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
         "colab_metrics": "+13 LOC, 0 decls · 4.9s build (19,890/19,890 jobs) · 0 #guard_msgs drift",
         "kernel_status": "PROVED & KERNEL-VERIFIED (STAGE 0 GREEN — WAVE 2 BARREL ACTIVE)"
       },
@@ -529,7 +587,11 @@
         "summary": "Colab full build (run colab-1797222054-3d38): EXIT 0, 19,913/19,913 jobs in 692s (RootGates.lean 681s); 0 errors across all 7 zero-error root linters over 64,482 decls (+50,499 auto-gen); unusedPhysicsHyp locked at 28 (0 new @[nolint], 0 new _-hyps); 79 live axioms untouched; 38 headlines untouched; 12 protected sorrys untouched; check_lean_hygiene --vendor-audit: 0 violations across 1,683 project .lean files; SSH-signed commits d6030e2e (Stage 0) + fd4a8846 (Wave 2); all 4 dec45848 docs synced into DOCS.",
         "module": "PhysProof.Validation.RootGates",
         "decl": "assert_pure_kernel",
-        "axioms": ["propext", "Classical.choice", "Quot.sound"],
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
         "colab_metrics": "19,913/19,913 jobs EXIT 0 (692s) · 64,482 decls · 514 LOC · 43/43 pure · 0/1,683 hygiene violations",
         "kernel_status": "CAMPAIGN COMPLETE · ALL 4 STAGES PROVED & KERNEL-VERIFIED"
       },
@@ -558,6 +620,34 @@
         "kernel_status": "PROVED & KERNEL-VERIFIED (PURE CIC_0 · STATIC_AUDITED · WEAKBSD REPLAY PENDING)"
       },
       "next_attack": "Launch CNL-20261220-BEA0 Wave 2 detached 0-LLM-token TPU v5e-1 canary (Gate G2-1) and full overnight 14,694-module WeakBSD kernel replay via trusted host relay (room=engine) + single-object GCS V4 Signed URLs."
+    },
+    {
+      "seq": 13,
+      "id": "zeta-disp-013",
+      "timestamp_utc": "2026-12-21T10:25:00Z",
+      "wave": 4,
+      "stage": "Wave 2 · OpenAI WeakBSD Kernel Replay (CNL-20261220-BEA0)",
+      "author": "physproof-synthesis-wave",
+      "status": "PROVED & KERNEL-VERIFIED",
+      "tag": "CNL-20261220-BEA0 WAVE 2 · KERNEL_REPLAYED (STOCK LEANCHECKER RC=0)",
+      "title": "OpenAI WeakBSD (14,695/14,695 Modules) Cleared by 100% Stock Unmodified Lean v4.34.1 leanchecker --fresh (rc=0, 123.9m, 158.97 GiB HWM, 129,891 VMAs)!",
+      "hypothesis": "Independently reconstruct all 14,695 transitive .olean files of openai/math @ 25d68c071b4859f800ddbe07a3d51f37830104d2 (OAI.NumberTheory.BSD.WeakBSD) over unpatched Mathlib @ d13f23b723b8 under stock leanprover/lean4:v4.34.1, confirm exact Clay/Formal-Conjectures definitional equivalence and standard axioms [propext, Classical.choice, Quot.sound], and pass full canonical stock leanchecker --fresh with zero VM secrets and +0 B vendor bloat in PhysProof.",
+      "why_cool": "This upgrades CNL-20261220-BEA0 from STATIC_AUDITED (REPLAY_PENDING) to KERNEL_REPLAYED using 100% unmodified stock Lean v4.34.1 leanchecker --fresh (ZERO LD_PRELOAD, ZERO patches), empirically mapping the full 123.9-minute memory climax (158.97 GiB VmHWM at minute 113.5, then releasing 143 GiB back to Linux at minute 116.7) while keeping PhysProof completely clean-room (+0 B third-party BSD vendoring).",
+      "blocker": "Flat leanchecker --fresh natively maps 129,891 Linux VMAs (1.98x the default 65,530 limit) and climbs linearly at +2.6 GiB/min during the heavy RADCOM reduction phase, aborting at 48.63 GiB on 51 GiB Colab High-RAM (93.1m) and peaking at 158.97 GiB VmHWM — exceeding a 155 GiB guard on 167-176 GiB MMAP=OFF runtimes while Colab high-RAM GPU/TPU pools returned sustained HTTP 503.",
+      "aha_pivot": "After completing all 14,695/14,695 .oleans via MMAP=OFF TPU checkpoints (2.75 GB SHA-256-verified archive ckpt-006.tar.zst), pivoted final stock leanchecker --fresh to an ephemeral zero-service-account 251.69 GiB RAM Linux VM with native sysctl vm.max_map_count=262144 ($0.00 net spend, hypervisor auto-delete + finally: teardown): eliminated LD_PRELOAD from the TCB entirely, cleared the 158.97 GiB climax with 92.7 GiB to spare, exited rc=0 in 7,435.6s, and verified WeakBSD.lean elab (11.2s), [propext, Classical.choice, Quot.sound] + weakBSD_matches_clay_statement DefEq (10.3s), and ComparatorChallenges/BSD.lean parity (10.3s).",
+      "evidence": {
+        "summary": "Pinned openai/math @ 25d68c071b48 + unpatched Mathlib @ d13f23b723b8 (8,548 .oleans) + stock leanprover/lean4:v4.34.1 (5045d0056413): 14,695/14,695 .oleans SHA-256 verified (3fd9c8075880a73b386f1d571d6b5d85ef4d5c93647fd2e7a0e007cc4d05c39e); radcomOptions scoped ok=True; stock leanchecker --fresh OAI.NumberTheory.BSD.WeakBSD PASS rc=0 in 7,435.6s (123.9m, peak 158.97 GiB VmHWM / 149.19 GiB sys RSS, 129,891 native VMAs, ZERO LD_PRELOAD); WeakBSD.lean elab rc=0 (11.2s); #print axioms + Clay DefEq rc=0 (10.3s, strictly [propext, Classical.choice, Quot.sound], 0 sorryAx/ofReduceBool/trustCompiler); VM deleted ($0.00 net). Receipt published in PhysProof/docs/research/2026-12-21_weakbsd_wave2_kernel_replay_receipt.md & milestone bsd-w02-weakbsd-kernel-replayed.",
+        "module": "PhysProof.NumberTheory.Zeta.HasseWeilSpectralBridge",
+        "decl": "hasse_weil_local_functional_and_positivity",
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "colab_metrics": "14,695/14,695 .oleans · stock leanchecker --fresh rc=0 (123.9m, 158.97 GiB HWM, 129,891 VMAs, ZERO LD_PRELOAD) · $0.00 net",
+        "kernel_status": "KERNEL_REPLAYED (STOCK LEAN v4.34.1 LEANCHECKER --FRESH PASS · HUMAN REFEREE & NANODA FRONTIER HONESTLY PRESERVED)"
+      },
+      "next_attack": "Wave 2 expedition weakbsd-wave2-kernel-replay is cleanly retired; continue Wave 3 clean-room CC0-1.0 mathematical-physics leaves (CompanionExponentialGauge, GramSecondMomentRank, MagneticTranslationTheta) while keeping Gate G6 RH quarantine intact."
     }
   ]
 }

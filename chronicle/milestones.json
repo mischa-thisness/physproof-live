@@ -25,6 +25,149 @@
   },
   "milestones": [
     {
+      "id": "bsd-w02-weakbsd-kernel-replayed",
+      "short_label": "BSD W2 · KERNEL_REPLAYED",
+      "date_utc": "2026-12-21T10:25:00Z",
+      "title": "CNL-20261220-BEA0 Wave 2 (KERNEL_REPLAYED): Full 14,695/14,695 OpenAI WeakBSD Replay & 100% Stock Lean v4.34.1 leanchecker --fresh PASS (123.9m, 158.97 GiB HWM, 129,891 VMAs)",
+      "summary": "Completed Executive Council CNL-20261220-BEA0 Wave 2 independent kernel verification of OpenAI WeakBSD (Family 386, pinned openai/math @ 25d68c071b4859f800ddbe07a3d51f37830104d2 over completely unpatched Mathlib @ d13f23b723b8a846827a245b89c10fc7d3f11612 and stock leanprover/lean4:v4.34.1 commit 5045d0056413), upgrading our Wave 0-1 status from STATIC_AUDITED · REPLAY_PENDING to KERNEL_REPLAYED while keeping +0 B third-party BSD vendor bloat in PhysProof: (1) reconstructed all 14,695/14,695 .olean artifacts from pinned upstream source (WeakBSD.trace synthetic=false, 0 warnings/sorry, SHA-256 verified 2,754,757,069 B archive ckpt-006.tar.zst) via zero-secret host-minted GCS V4 Signed URLs and verified strict radcomOptions scoping (0 global leaks); (2) passed fresh source elaboration of OAI/NumberTheory/BSD/WeakBSD.lean (rc=0 in 96.1s Colab MMAP=OFF / 11.2s native) and clean module-mode #print axioms + direct Clay/Formal-Conjectures definitional type-equivalence weakBSD_matches_clay_statement (rc=0 in 99.8s / 10.3s; strictly [propext, Classical.choice, Quot.sound] with 0 sorryAx, 0 ofReduceBool, 0 trustCompiler, 0 custom axioms); and (3) cleared 100% stock unmodified lake env leanchecker --fresh OAI.NumberTheory.BSD.WeakBSD (rc=0 in 7,435.6 s / 123.9 min, ZERO LD_PRELOAD, ZERO GLIBC_TUNABLES overrides, 129,891 native Linux VMAs under vm.max_map_count=262144, peaking at 158.97 GiB VmHWM / 149.19 GiB sys RSS at minute 113.5 before releasing 143 GiB at minute 116.7 on an ephemeral zero-service-account 251.69 GiB VM at $0.00 net spend). Retired weakbsd-wave2-kernel-replay in open_expeditions and preserved honest boundaries (human analytic-NT refereeing & nanoda_lib multi-GB replay remain separate upstream frontiers; Gate G6 RH quarantine unchanged).",
+      "commits": {
+        "physproof": "e7bb4825",
+        "physproof_system": "bb0bbf4",
+        "physproof_live": "380cd95"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.6",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "KERNEL_REPLAYED (stock leanprover/lean4:v4.34.1 commit 5045d0056413 + unpatched Mathlib d13f23b723b8, 8,548 official .oleans): 14,695/14,695 .oleans built & SHA-256 verified (3fd9c8075880a73b386f1d571d6b5d85ef4d5c93647fd2e7a0e007cc4d05c39e); radcomOptions scoping audit ok=True (0 global leaks); fresh WeakBSD.lean elab rc=0 (96.1s Colab MMAP=OFF / 11.2s native); module-mode #print axioms + Clay DefEq rc=0 (99.8s / 10.3s); 100% stock unmodified leanchecker --fresh OAI.NumberTheory.BSD.WeakBSD PASS rc=0 in 7,435.6s (123.9m, 158.97 GiB peak VmHWM, 129,891 native VMAs, ZERO LD_PRELOAD); ComparatorChallenges/BSD.lean challenge spec parity rc=0 (10.3s); ephemeral zero-SA VM deleted (0 running VMs, $0.00 net spend); PhysProof corpus untouched (+0 B BSD vendor bloat); publish_session_docs.py audit PASS (0 privacy findings, 0 broken links); privacy_scan.py 0 findings.",
+        "escape_hatches": 0,
+        "print_axioms": "Both WeierstrassCurve.Affine.Rat.weakBSD and weakBSD_matches_clay_statement depend strictly on [propext, Classical.choice, Quot.sound] (0 sorryAx, 0 Lean.ofReduceBool, 0 Lean.trustCompiler, 0 custom axioms); PhysProof Layer-6 RootGates & 121 Wasm closures unchanged."
+      },
+      "metrics": {
+        "dual_b3_e3": 5,
+        "b3_edges": 18,
+        "e3_modules": 92,
+        "e3_witnesses": 2691,
+        "whole_headlines": 63,
+        "deep_dossiers": 1819,
+        "live_axioms": 72,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 7,
+        "val_404_dois": 0,
+        "wasm_proofs": 121
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.NumberTheory.Zeta.HasseWeilSpectralBridge",
+          "PhysProof.Analysis.Operator.IntegerGramPSDCert"
+        ],
+        "root_gates": [
+          "PhysProof.Validation.RootGates"
+        ]
+      },
+      "pp_tags": [
+        "PP-0234",
+        "PP-0235",
+        "PP-0236",
+        "PP-0237",
+        "PP-0240"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "W2BSD-AUDIT-01",
+          "title": "Measured 129,891 Native Linux VMAs (1.98x Default Limit) & Removed LD_PRELOAD from Final leanchecker --fresh TCB",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Relying exclusively on LD_PRELOAD mmap-interception inside locked 65,530-VMA containers leaves a custom C shim in the verification runtime and blocks glibc munmap() memory reclamation during peak kernel reductions.",
+          "kernel_fix": "Executed final canonical stock Lean v4.34.1 leanchecker --fresh natively with sysctl vm.max_map_count=262144 and ZERO LD_PRELOAD / ZERO GLIBC_TUNABLES overrides on a 251.69 GiB VM, measuring 129,891 peak native VMAs and cleanly returning 143 GiB to Linux post-peak."
+        },
+        {
+          "id": "W2BSD-AUDIT-02",
+          "title": "Exposed Exact 158.97 GiB VmHWM (149.19 GiB Sys RSS) RADCOM Climax That Breaks <=176 GiB MMAP=OFF Runtimes",
+          "module": "PhysProof.NumberTheory.Zeta.HasseWeilSpectralBridge",
+          "severity": "critical",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Assuming a 51 GiB Colab High-RAM or 167-176 GiB MMAP=OFF runtime suffices for flat leanchecker --fresh risks silent OOM kills at minute 93-113 during the linear +2.6 GiB/min RADCOM reduction ramp.",
+          "kernel_fix": "Provisioned a 251.69 GiB RAM host, empirically profiled the complete 123.9-minute memory trajectory (peaking at 158.97 GiB VmHWM at minute 113.5 before dropping to 16.05 GiB at minute 116.7 and exiting rc=0), and published the >=192-256 GiB reproducibility floor."
+        },
+        {
+          "id": "W2BSD-AUDIT-03",
+          "title": "Prevented Destructive lake build Trace Invalidation & Eager 15+ GiB .olean.private Loading During Audits",
+          "module": "PhysProof.Analysis.Operator.IntegerGramPSDCert",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Running lake build after restoring a .lake/build/lib/lean/-only checkpoint (without .lake/build/ir/*.c) invalidates traces and triggers a 14,695-module rebuild, while non-module imports eagerly map 15+ GiB of .olean.private files and expose private RADCOM imports as errors.",
+          "kernel_fix": "Invoked lake env lean / lake env leanchecker --fresh directly over exact SHA-256-verified ckpt-006.tar.zst and audited WeierstrassCurve.Affine.Rat.weakBSD + weakBSD_matches_clay_statement via strict Lean v4.34.1 module + public import mode (rc=0 in 10.3s)."
+        },
+        {
+          "id": "W2BSD-AUDIT-04",
+          "title": "Enforced Zero-VM-Secret Boundary (--no-service-account --no-scopes) & Strict Scope Boundaries (No Referee/nanoda Inflation)",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Attaching default GCE service accounts or Cloudflare/1Password tokens to a third-party proof-replay VM violates Pre-Mortem P1, and conflating stock Lean kernel replay with human analytic-NT peer review or nanoda_lib Wasm verification overclaims provenance.",
+          "kernel_fix": "Enforced --no-service-account --no-scopes + host-minted short-lived single-object GCS V4 Signed GET URLs + hypervisor auto-delete + finally: teardown (0 VMs remaining, $0.00 net spend), and stamped explicit human-referee, nanoda_lib, zero-vendor, and Gate G6 boundaries in the receipt."
+        }
+      ],
+      "links": [
+        {
+          "kind": "article",
+          "label": "Read Wave 2 WeakBSD KERNEL_REPLAYED & Stock leanchecker --fresh Receipt",
+          "repo": "physproof",
+          "target": "docs/research/2026-12-21_weakbsd_wave2_kernel_replay_receipt.md"
+        },
+        {
+          "kind": "article",
+          "label": "Read DR-20261220-6205 Forensic OpenAI WeakBSD Static Audit & Synthesis Dossier",
+          "repo": "physproof",
+          "target": "docs/research/DR-20261220-6205_openai_bsd_family386_audit_synthesis.md"
+        },
+        {
+          "kind": "article",
+          "label": "Read CNL-20261220-BEA0 Executive Council Decision Record (5/6 APPROVE_WITH_GATES)",
+          "repo": "physproof",
+          "target": "docs/council/CNL-20261220-BEA0_bsd_family386_synthesis.md"
+        },
+        {
+          "kind": "lab",
+          "label": "Open #lab/zeta — Zeta, Quantum Chaos & BSD Dispatch Ledger",
+          "target": "zeta"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Pure-CIC_0 #lab/zeta Hasse-Weil Local Functional Eq (#113, PP-0234)",
+          "target": "zeta_hasse_functional_eq"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify Pure-CIC_0 Integer Gram PSD Closure (#119, PP-0240, BEA0 Wave 3 PR 3A)",
+          "target": "integer_gram_psd_cic0"
+        }
+      ]
+    },
+    {
       "id": "gut-pci-variational-asymptotic-mdl-pp0241-pp0247",
       "short_label": "GUT-PCI · PP-0241..0247",
       "date_utc": "2026-12-21T09:58:00Z",
@@ -1130,7 +1273,7 @@
       "short_label": "BSD W0-1 · #lab/zeta CIC_0",
       "date_utc": "2026-12-20T07:35:00Z",
       "title": "CNL-20261220-BEA0 Wave 0-1 (STATIC_AUDITED · REPLAY_PENDING): Tri-Repo nanoda_lib#94 Soundness, <45k-VMA Module Shards, 4 #lab/zeta CIC_0 Wasm Closures & Live WeakBSD Dossier",
-      "summary": "Executed Executive Council CNL-20261220-BEA0 (5/6 APPROVE_WITH_GATES, 91% conf) Waves 0-1 grounded in Deep Research DR-20261220-6205 (STATIC_AUDITED · REPLAY_PENDING; detached 0-LLM-token TPU v5e-1 WeakBSD kernel replay queued in Wave 2): hardened canonical 3-axiom AST + structural Name escaping across kernel.wasm, physproof-forge/ndjson_pin.py, and physproof-system/ndjson_signature_gate.py (Gate G0-1); fixed GridThreeBoxClusterGapObstruction sorryAx and converted 12 Wave2 OAI bridges + 5 sharded roots to Lean v4.37.0 module + import all (slashing 63.7k -> 24.9k-44.7k VMAs, 10-15x faster); hardened ProbePremises existential spec-bundle & project-scoped .{0} auditing after 3 pre-merge blind /lean-audit catches (Gate G0-3); landed clean-room CC0-1.0 pure-CIC_0 HasseWeilSpectralBridge (PP-0234..PP-0237, whole headline 102->103) with 4 mobile_instant #lab/zeta Wasm closures (112->116); added single-SHA proxy #17 openai-math; and published DR-20261220-6205 & CNL-20261220-BEA0 live.",
+      "summary": "Executed Executive Council CNL-20261220-BEA0 (5/6 APPROVE_WITH_GATES, 91% conf) Waves 0-1 grounded in Deep Research DR-20261220-6205 (STATIC_AUDITED · REPLAY_PENDING; detached 0-LLM-token TPU v5e-1 WeakBSD kernel replay queued in Wave 2): hardened canonical 3-axiom AST + structural Name escaping across kernel.wasm, physproof-forge/ndjson_pin.py, and physproof-system/ndjson_signature_gate.py (Gate G0-1); fixed GridThreeBoxClusterGapObstruction sorryAx and converted 12 Wave2 OAI bridges + 5 sharded roots to Lean v4.37.0 module + import all (slashing 63.7k -> 24.9k-44.7k VMAs, 10-15x faster); hardened ProbePremises existential spec-bundle & project-scoped .{0} auditing after 3 pre-merge blind /lean-audit catches (Gate G0-3); landed clean-room CC0-1.0 pure-CIC_0 HasseWeilSpectralBridge (PP-0234..PP-0237, whole headline 102->103) with 4 mobile_instant #lab/zeta Wasm closures (112->116); added single-SHA proxy #17 openai-math; and published DR-20261220-6205 & CNL-20261220-BEA0 live. [SUPERSEDED BY WAVE 2 KERNEL_REPLAYED: full 14,695/14,695 .olean replay + 100% stock Lean v4.34.1 leanchecker --fresh PASS rc=0 in milestone bsd-w02-weakbsd-kernel-replayed.]",
       "commits": {
         "physproof": "f86e6548f0ba0355a9fe3049830859f0f4655e38",
         "physproof_system": "a594411e41ae2201987ae5aeb4b8ada48256938a",
@@ -1140,7 +1283,7 @@
       "worker_rev": "0.18.93",
       "audit_verdict": {
         "status": "PASS",
-        "lean_audit": "STATIC_AUDITED · REPLAY_PENDING (WeakBSD 14,694-module TPU v5e-1 replay queued in Wave 2). Blind 3-mode /lean-audit: 3/3 files (9/9 mode checks) PASS on HasseWeilSpectralBridge, GridThreeBoxClusterGapObstruction, and ProbePremises (after fixing 3 pre-merge defects); 16/16 Rust + 8/8 Wasm soundness tests PASS; 15/15 system mutants + 33/33 real closures PASS; 234/234 forge tests + 84/84 mutants killed; 4/4 new #lab/zeta CIC_0 Wasm closures PASS in hardened kernel.wasm & ndjson_pin --tier zero_axiom; 0/1,783 Lean hygiene violations.",
+        "lean_audit": "STATIC_AUDITED · REPLAY_PENDING (WeakBSD 14,694-module TPU v5e-1 replay queued in Wave 2). Blind 3-mode /lean-audit: 3/3 files (9/9 mode checks) PASS on HasseWeilSpectralBridge, GridThreeBoxClusterGapObstruction, and ProbePremises (after fixing 3 pre-merge defects); 16/16 Rust + 8/8 Wasm soundness tests PASS; 15/15 system mutants + 33/33 real closures PASS; 234/234 forge tests + 84/84 mutants killed; 4/4 new #lab/zeta CIC_0 Wasm closures PASS in hardened kernel.wasm & ndjson_pin --tier zero_axiom; 0/1,783 Lean hygiene violations. [Upgraded to KERNEL_REPLAYED in Wave 2 milestone bsd-w02-weakbsd-kernel-replayed.]",
         "escape_hatches": 0,
         "print_axioms": "HasseWeilSpectralBridge: 6/6 theorems pure CIC_0 (0 axioms, 0 Quot, 0 opaque); GridThreeBoxClusterGapObstruction: 6/6 pure standard Lean CIC ([propext, Classical.choice, Quot.sound], 0 sorryAx); Wave2 module shards: 100% pure standard Lean CIC."
       },
@@ -4018,31 +4161,6 @@
     }
   ],
   "open_expeditions": [
-    {
-      "id": "weakbsd-wave2-kernel-replay",
-      "kind": "expedition",
-      "status": "active",
-      "title": "CNL-20261220-BEA0 Wave 2 — Full 14,694-Module WeakBSD Kernel Replay (Zero-Secret TPU v5e-1)",
-      "repo": "physproof-forge",
-      "issue": "PhysProof#37",
-      "wave": "Wave 2",
-      "summary": "Reconstruct and independently verify openai/math WeakBSD (14,694 modules, Lean v4.34.1) on Colab TPU v5e-1 using LD_PRELOAD MMAP=OFF, scoped radcomOptions, zero VM secrets, GCS V4 Signed URL checkpoints, and K2 kill switches.",
-      "done": "Gate G2-1 PASSED (714 deep Wick/Fermion/RADCOM.Chase modules in 333.5 s, 0.332 CU, peak 30.13 GiB RSS / 103 VMAs, 87.5 MiB SHA-256 roundtrip PASS); full replay reached 2,795/14,694 .oleans and saved verified 500 MiB GCS checkpoint (ckpt-001.tar.zst) before cleanly stopping on K2 RSS guard.",
-      "remaining": "Resume from GCS ckpt-001.tar.zst at -j 10..12 concurrency to clear EllipticRank/RankCircuits peak RAM and emit full WeakBSD #print axioms + lean4export receipt.",
-      "links": [
-        {
-          "kind": "article",
-          "label": "CNL-20261220-BEA0 Council",
-          "repo": "physproof",
-          "target": "docs/council/CNL-20261220-BEA0_bsd_family386_synthesis.md"
-        },
-        {
-          "kind": "lab",
-          "label": "Open #lab/zeta",
-          "target": "zeta"
-        }
-      ]
-    },
     {
       "id": "zero-mathlib-purity-graduation",
       "kind": "expedition",

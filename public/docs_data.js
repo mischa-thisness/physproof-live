@@ -475,6 +475,11 @@ export const DOC_META = Object.freeze({
   },
 
   // --- Campaign Receipts & Verdict Cards (19) ---
+  // --- Campaign Receipts (16) ---
+  'physproof:docs/research/2026-12-21_weakbsd_wave2_kernel_replay_receipt.md': {
+    date: '2026-12-21', docType: 'receipt', signal: 'KERNEL_REPLAYED · rc=0', words: 2062,
+    summary: 'Full 14,695/14,695 independent Lean v4.34.1 WeakBSD kernel replay & 100% stock leanchecker --fresh rc=0 (123.9m, 158.97 GiB HWM, 129,891 VMAs, [propext, Classical.choice, Quot.sound], Clay DefEq).',
+  },
   'forge:docs/research/forge_prover_swarm_receipt.md': {
     date: '2026-12-21', docType: 'receipt', signal: 'U1 L4 · 14/24 Stock', words: 2210,
     summary: 'Live Colab U1 NVIDIA L4 DeepSeek-Prover-V2-7B + shared slean repl swarm: 14/24 stock Lean v4.37.0 verified (6/14 pure CIC_0, 78.6x inner loop, 100% stock parity, 4/4 mutants killed, 2.73 CU).',
@@ -635,6 +640,7 @@ export const PANEL_DOCS = {
       {
         label: 'DEEP RESEARCH DOSSIERS',
         items: [
+          { kind: 'AUDIT', tag: 'KERNEL_REPLAYED', title: 'CNL-20261220-BEA0 Wave 2 Receipt: Full 14,695/14,695 OpenAI WeakBSD Replay & Stock Lean v4.34.1 leanchecker --fresh PASS (123.9m, 158.97 GiB HWM, 129,891 VMAs)', repo: 'physproof', path: 'docs/research/2026-12-21_weakbsd_wave2_kernel_replay_receipt.md' },
           { kind: 'DR', tag: 'DR-20261221-F596', title: 'Bridging Kolmogorov Complexity & Transformers (arXiv:2509.22445v3) in PhysProof GUT-PCI: Five Kernel Repairs, Witten-CLPW / Landauer / SAVI Bridges & PP-0241..PP-0246 Blueprint', repo: 'physproof', path: 'docs/research/DR-20261221-F596_arxiv_2509_22445_kolmogorov_transformers_gut_pci.md' },
           { kind: 'DR', tag: 'DR-20261220-6205', title: 'Forensic Primary-Source Audit of OpenAI WeakBSD (Family 386, 896-Page LaTeX & 14,694-Module Lean 4.34.1), Cross-Stack Soundness & Clean-Room PhysProof Synthesis', repo: 'physproof', path: 'docs/research/DR-20261220-6205_openai_bsd_family386_audit_synthesis.md' },
           { kind: 'DR', tag: 'DR-20261220-4B50', title: 'Beyond Lean: Prover-Independent Pure CIC_0, Alternative Verifiers & Formal Epistemologies for PhysProof', repo: 'physproof', path: 'docs/research/DR-20261220-4B50_prover_independent_cic0_epistemology.md' },
@@ -745,6 +751,7 @@ export const PANEL_DOCS = {
       {
         label: 'COUNCIL & RESEARCH',
         items: [
+          { kind: 'AUDIT', tag: 'KERNEL_REPLAYED', title: 'CNL-20261220-BEA0 Wave 2 WeakBSD Kernel Replay & Stock Lean v4.34.1 leanchecker --fresh PASS Receipt (14,695/14,695 .oleans, 158.97 GiB HWM)', repo: 'physproof', path: 'docs/research/2026-12-21_weakbsd_wave2_kernel_replay_receipt.md' },
           { kind: 'DR', tag: 'DR-20261221-F596', title: 'Bridging Kolmogorov Complexity & Transformers (arXiv:2509.22445v3) in PhysProof GUT-PCI: Five Kernel Repairs & PP-0241..PP-0246 Blueprint', repo: 'physproof', path: 'docs/research/DR-20261221-F596_arxiv_2509_22445_kolmogorov_transformers_gut_pci.md' },
           { kind: 'CNL', tag: 'CNL-20261220-BEA0', title: 'Execute 4-Repo OpenAI WeakBSD / Family 386 Synthesis Wave Behind Gate-0 Soundness', repo: 'physproof', path: 'docs/council/CNL-20261220-BEA0_bsd_family386_synthesis.md' },
           { kind: 'CNL', tag: 'CNL-20261220-3702', title: 'Noetheron & Autophysis Execution Architecture: Two-Step Path C Narrow-Waist IR', repo: 'physproof', path: 'docs/council/CNL-20261220-3702_noetheron_autophysis_execution_strategy.md' },
@@ -885,6 +892,7 @@ export const PANEL_DOCS = {
       {
         label: 'ZETA, QUANTUM CHAOS & ENTANGLEMENT LAB (#LAB/ZETA)',
         items: [
+          { kind: 'AUDIT', tag: 'KERNEL_REPLAYED', title: 'CNL-20261220-BEA0 Wave 2 Receipt: Full 14,695/14,695 OpenAI WeakBSD Replay & Stock Lean v4.34.1 leanchecker --fresh PASS (123.9m, 158.97 GiB HWM)', repo: 'physproof', path: 'docs/research/2026-12-21_weakbsd_wave2_kernel_replay_receipt.md' },
           { kind: 'CNL', tag: 'CNL-20261220-BEA0', title: 'Execute 4-Repo OpenAI WeakBSD / Family 386 Synthesis Wave (Hasse-Weil CIC_0, Gate-0 Soundness & Detached Replay)', repo: 'physproof', path: 'docs/council/CNL-20261220-BEA0_bsd_family386_synthesis.md' },
           { kind: 'DR', tag: 'DR-20261220-6205', title: 'Forensic Primary-Source Audit of OpenAI WeakBSD (Family 386, 896-Page LaTeX & 14,694-Module Lean 4.34.1)', repo: 'physproof', path: 'docs/research/DR-20261220-6205_openai_bsd_family386_audit_synthesis.md' },
           { kind: 'DR', tag: 'DR-20261215-E0D7', title: 'Exhaustive openai/math Audit (380 Families / 211k Lean Files) & 3-Wave Unification Roadmap', repo: 'physproof', path: 'docs/research/DR-20261215-E0D7_openai_math_physproof_unification_audit.md' },
@@ -939,6 +947,7 @@ export const PANEL_DOCS = {
       {
         label: 'TRI-ULTRA FLEET, WAVE 2 & WAVE 3 CHARTER, RECEIPTS & VERDICT CARDS',
         items: [
+          { kind: 'AUDIT', tag: 'KERNEL_REPLAYED', title: 'CNL-20261220-BEA0 Wave 2 WeakBSD Receipt: 14,695/14,695 .oleans & Stock Lean v4.34.1 leanchecker --fresh rc=0 (123.9m, 158.97 GiB HWM, 129,891 VMAs)', repo: 'physproof', path: 'docs/research/2026-12-21_weakbsd_wave2_kernel_replay_receipt.md' },
           { kind: 'AUDIT', tag: 'U1 PROVER', title: 'Forge Prover Swarm Receipt: DeepSeek-Prover-V2-7B + slean repl (14/24 Stock Lean v4.37.0, 78.6x Inner Loop)', repo: 'forge', path: 'docs/research/forge_prover_swarm_receipt.md' },
           { kind: 'AUDIT', tag: 'U2 PQC CT', title: 'Post-Quantum CT Superoptimizer Receipt: ML-KEM/X25519/Keccak (140M GPU Evals, 21/21 Z3 & SuperoptPQC.lean)', repo: 'forge', path: 'docs/research/pqc_superopt_receipt.md' },
           { kind: 'AUDIT', tag: 'U3 2M FUZZ', title: 'Metal-SMT 2M-Query Differential LRAT Fuzz & 81-Mutant physproof_soc.v RTL/Yosys Audit Receipt', repo: 'forge', path: 'docs/research/metal_smt_silicon_fuzz_receipt.md' },
@@ -987,6 +996,7 @@ export const PANEL_DOCS = {
       {
         label: 'DUAL-KERNEL & EPISTEMIC GOVERNANCE',
         items: [
+          { kind: 'AUDIT', tag: 'KERNEL_REPLAYED', title: 'CNL-20261220-BEA0 Wave 2 WeakBSD Receipt: Stock Lean v4.34.1 leanchecker --fresh rc=0 (14,695/14,695 .oleans, 158.97 GiB HWM, Clay DefEq)', repo: 'physproof', path: 'docs/research/2026-12-21_weakbsd_wave2_kernel_replay_receipt.md' },
           { kind: 'AUDIT', tag: 'SLEAN 1.7.0', title: 'Lean v4.37.0 vs. vjeux/slean 1.7.0 ABBA Receipt: Cross-Kernel leanchecker Parity, -97% VMAs & 4/4 Mutants Killed', repo: 'forge', path: 'docs/research/2026-12-20_slean_v437_ab_benchmark_receipt.md' },
           { kind: 'CNL', tag: 'CNL-20261220-3702', title: 'Noetheron & Autophysis Execution Architecture: .bdag/.edag Strangler-Fig & Dual Checkers', repo: 'physproof', path: 'docs/council/CNL-20261220-3702_noetheron_autophysis_execution_strategy.md' },
           { kind: 'DR', tag: 'DR-20261220-4B50', title: 'Beyond Lean: Prover-Independent Pure CIC_0, Alternative Verifiers & Formal Epistemologies', repo: 'physproof', path: 'docs/research/DR-20261220-4B50_prover_independent_cic0_epistemology.md' },
@@ -1025,6 +1035,7 @@ export const PANEL_DOCS = {
       {
         label: 'RECENT CAMPAIGN RECEIPTS',
         items: [
+          { kind: 'AUDIT', tag: 'KERNEL_REPLAYED', title: 'CNL-20261220-BEA0 Wave 2 WeakBSD Kernel Replay & Stock leanchecker --fresh PASS Receipt (14,695/14,695 .oleans, 158.97 GiB HWM)', repo: 'physproof', path: 'docs/research/2026-12-21_weakbsd_wave2_kernel_replay_receipt.md' },
           { kind: 'AUDIT', tag: 'LANE 1 · U2', title: 'Lane 1 Receipt: 4D CartPole Q4.11 Polytope CROWN (2,199 Leaves) & Verified Metal 242-Insn .pcbm', repo: 'forge', path: 'docs/research/lane1_cartpole4d_receipt.md' },
           { kind: 'AUDIT', tag: 'LANE 2 · U1', title: 'Lane 2 Receipt: Strict-FP64 BlackJAX NUTS, IPM-BOED & Pure-Init Landauer/AlphaRecoil E4 Certs', repo: 'forge', path: 'docs/research/lane2_w2p2_fp64_receipt.md' },
           { kind: 'DR', tag: 'DR-20261217-28F2', title: 'Tri-Ultra Fleet + PT Protopia Coordination & Verified Metal Live Telemetry Synthesis', repo: 'forge', path: 'docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md' },
