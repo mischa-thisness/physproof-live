@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **Constitutional `Neon` Model-Floor Policy Charter (`AGENTS.md` — 2026-12-21):**
+  - Pinned the PhysProof Constitutional Model Policy (`>= Gemini Neon` everywhere; `Gemini Helium` strictly for `run_scope="corpus_module_swarm"` with `target_module_count >= 50`; `0` `Argon`/`Flash`/`Carbon`/`Hydrogen`) in `AGENTS.md`.
+
 ### Added (`v0.19.9` — Live Animated Progress Bars & Reversible Build Wave Consolidation in `#live`)
 - **Animated Live Progress-Bar Widget (`public/live_progress.js`, `public/live_ui.js`, `public/live_intel.css`, `crates/physproof-tips/src/catalog.rs`, `public/tips.wasm` — 2026-12-21):**
   - Consolidated consecutive percentage/file-count progress bursts (`Updating files: XX% (n/total)`, `Receiving objects`, `Resolving deltas`, `Checking out files`, Mathlib/TauCeti `Downloaded: N file(s) [attempted a/b = XX%, rate]`, and generic `<Phase>: XX% (a/b)` lines) into one animated 39px OLED progress-bar widget right inside `#live` (`SIGNAL` and `CLEAN` modes, including under the `BUILD` filter chip; `RAW` and search remain verbatim).
