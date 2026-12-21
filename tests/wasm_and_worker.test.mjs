@@ -3323,7 +3323,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.19.8');
+  assert.equal(initJson.result.serverInfo.version, '0.19.9');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3356,7 +3356,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.19.8');
+    assert.equal(doc.version, '0.19.9');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -6659,4 +6659,246 @@ test('Live feed inline Line-3 overflow toggle replaces redundant ellipsis & 4th 
   assert.ok(liveJs.includes('body.appendChild(toggleBtn)'));
   assert.ok(liveJs.includes('cb.scrollHeight > cb.clientHeight + 2') && liveJs.includes("cb.classList.add('has-overflow')"));
   assert.ok(liveJs.includes('Math.abs(curFeedW - lastFeedW) >= 4'));
+});
+
+test('Live feed animated progress-bar widget consolidates git Updating files & cache download percentage spam', async () => {
+  const {
+    parseProgressTick,
+    groupDiagnosticBursts,
+    buildEkgTapeSamples,
+    insertDayDividers,
+  } = await import('../public/live_ui.js');
+  const liveJs = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
+  const progJs = fs.readFileSync(path.join(ROOT, 'public', 'live_progress.js'), 'utf8');
+  const liveCss = fs.readFileSync(path.join(ROOT, 'public', 'live_intel.css'), 'utf8');
+  const catalogSrc = fs.readFileSync(path.join(ROOT, 'crates', 'physproof-tips', 'src', 'catalog.rs'), 'utf8');
+
+  // 1. Parser covers git checkout/clone progress, Mathlib/TauCeti cache downloads, and generic % ticks without false positives
+  const g1 = parseProgressTick('Updating files:  73% (8183/11061)');
+  assert.deepEqual(
+    { family: g1?.family, code: g1?.code, label: g1?.label, pct: g1?.pct, done: g1?.done, total: g1?.total, isDone: g1?.isDone },
+    { family: 'git', code: 'SYNC', label: 'Updating files', pct: 73, done: 8183, total: 11061, isDone: false }
+  );
+  const gDone = parseProgressTick('Updating files: 100% (11061/11061), done.');
+  assert.equal(gDone?.isDone, true);
+  assert.equal(gDone?.explicitDone, true);
+  assert.equal(gDone?.pct, 100);
+  assert.equal(gDone?.phaseKey, g1?.phaseKey);
+
+  const gNet = parseProgressTick('Receiving objects:  65% (12345/18992), 14.23 MiB | 5.60 MiB/s');
+  assert.equal(gNet?.code, 'CLONE');
+  assert.equal(gNet?.bytes, '14.23 MiB');
+  assert.equal(gNet?.rate, '5.60 MiB/s');
+
+  const c1 = parseProgressTick('Downloaded: 821 file(s) [attempted 821/9211 = 8%, 395 KB/s]');
+  assert.equal(c1?.family, 'cache');
+  assert.equal(c1?.code, 'CACHE');
+  assert.equal(c1?.pct, 8);
+  assert.equal(c1?.done, 821);
+  assert.equal(c1?.total, 9211);
+  assert.equal(c1?.rate, '395 KB/s');
+  assert.equal(c1?.isDone, false);
+
+  const cDone = parseProgressTick('Downloaded: 9211 file(s) [attempted 9211/9211 = 100%, 2292 KB/s]');
+  assert.equal(cDone?.isDone, true);
+  assert.equal(cDone?.rate, '2.2 MB/s');
+  assert.equal(cDone?.phaseKey, c1?.phaseKey);
+
+  assert.equal(parseProgressTick('Cloning into \'/content/PhysProof\'...'), null);
+  assert.equal(parseProgressTick('error: build failed (50%)', 5), null);
+
+  // 2. groupDiagnosticBursts folds 29 git Updating files ticks + 3 cache ticks into 1 progress_burst each (newest-first)
+  const baseTs = 1797879600000;
+  const updatingEvents = [];
+  for (let p = 100; p >= 73; p--) {
+    const done = p === 100 ? 11061 : Math.round((p / 100) * 11061);
+    const seq = 997708 + (p - 73);
+    if (p === 100) {
+      updatingEvents.push({
+        type: 'ev', sub: 3, inFold: false,
+        ev: { seq: 997736, ts: baseTs + 4200, module: 'PhysProof.git', model: 'antigravity', text: 'Updating files: 100% (11061/11061), done.' },
+      });
+    }
+    updatingEvents.push({
+      type: 'ev', sub: 3, inFold: false,
+      ev: { seq, ts: baseTs + (p - 73) * 140, module: 'PhysProof.git', model: 'antigravity', text: `Updating files: ${String(p).padStart(3, ' ')}% (${done}/11061)` },
+    });
+  }
+  const stream = [
+    { type: 'ev', sub: 3, inFold: false, ev: { seq: 997760, ts: baseTs + 12000, module: 'PhysProof.git', text: 'Downloaded: 9211 file(s) [attempted 9211/9211 = 100%, 2292 KB/s]' } },
+    { type: 'ev', sub: 3, inFold: false, ev: { seq: 997759, ts: baseTs + 10000, module: 'PhysProof.git', text: 'Downloaded: 4576 file(s) [attempted 4576/9211 = 49%, 2528 KB/s]' } },
+    { type: 'ev', sub: 3, inFold: false, ev: { seq: 997758, ts: baseTs + 8000, module: 'PhysProof.git', text: 'Downloaded: 821 file(s) [attempted 821/9211 = 8%, 395 KB/s]' } },
+    { type: 'ev', sub: 3, inFold: false, ev: { seq: 997737, ts: baseTs + 5000, module: 'PhysProof.git', text: '=== Ensuring Lean toolchain ===' } },
+    ...updatingEvents,
+    { type: 'ev', sub: 3, inFold: false, ev: { seq: 997707, ts: baseTs - 200, module: 'PhysProof.git', text: "Cloning into '/content/PhysProof'..." } },
+  ];
+
+  const grouped = groupDiagnosticBursts(stream, new Set());
+  assert.equal(grouped.length, 4);
+  assert.equal(grouped[0].type, 'progress_burst');
+  assert.equal(grouped[0].code, 'CACHE');
+  assert.equal(grouped[0].count, 3);
+  assert.equal(grouped[0].key, 'pb-997758');
+  assert.equal(grouped[0].isDone, true);
+  assert.equal(grouped[1].type, 'ev');
+  assert.equal(grouped[2].type, 'progress_burst');
+  assert.equal(grouped[2].code, 'SYNC');
+  assert.equal(grouped[2].count, 29);
+  assert.equal(grouped[2].key, 'pb-997708');
+  assert.equal(grouped[2].minSeq, 997708);
+  assert.equal(grouped[2].maxSeq, 997736);
+  assert.equal(grouped[2].firstPct, 73);
+  assert.equal(grouped[2].pct, 100);
+  assert.ok(grouped[2].rate.length > 0, 'Derived files/s rate should be computed when elapsed >= 500ms');
+
+  // 3. Expanding a progress_burst reveals all 29 raw forever-log lines losslessly inline
+  const expanded = groupDiagnosticBursts(stream, new Set(['pb-997708']));
+  assert.equal(expanded.length, 4 + 29);
+  assert.equal(expanded[2].expanded, true);
+  assert.equal(expanded[3].inFold, true);
+  assert.equal(expanded[3].ev.seq, 997736);
+
+  // 4. Stable key across incremental live ticks (minSeq invariant) & monotonic reset splits back-to-back runs
+  const liveTick1 = groupDiagnosticBursts([
+    { type: 'ev', sub: 3, inFold: false, ev: { seq: 500, ts: baseTs, module: 'PhysProof.git', text: 'Updating files:  12% (1327/11061)' } },
+  ], new Set());
+  const liveTick2 = groupDiagnosticBursts([
+    { type: 'ev', sub: 3, inFold: false, ev: { seq: 501, ts: baseTs + 300, module: 'PhysProof.git', text: 'Updating files:  13% (1438/11061)' } },
+    { type: 'ev', sub: 3, inFold: false, ev: { seq: 500, ts: baseTs, module: 'PhysProof.git', text: 'Updating files:  12% (1327/11061)' } },
+  ], new Set());
+  assert.equal(liveTick1[0].key, 'pb-500');
+  assert.equal(liveTick2[0].key, 'pb-500');
+  assert.equal(liveTick2[0].pct, 13);
+
+  const twoBackToBack = groupDiagnosticBursts([
+    { type: 'ev', sub: 3, inFold: false, ev: { seq: 610, ts: baseTs + 5000, module: 'PhysProof.git', text: 'Updating files: 100% (100/100), done.' } },
+    { type: 'ev', sub: 3, inFold: false, ev: { seq: 609, ts: baseTs + 4000, module: 'PhysProof.git', text: 'Updating files:  10% (10/100)' } },
+    { type: 'ev', sub: 3, inFold: false, ev: { seq: 605, ts: baseTs + 2000, module: 'PhysProof.git', text: 'Updating files: 100% (100/100), done.' } },
+    { type: 'ev', sub: 3, inFold: false, ev: { seq: 604, ts: baseTs + 1000, module: 'PhysProof.git', text: 'Updating files:  20% (20/100)' } },
+  ], new Set());
+  assert.equal(twoBackToBack.length, 2);
+  assert.equal(twoBackToBack[0].key, 'pb-609');
+  assert.equal(twoBackToBack[1].key, 'pb-604');
+
+  // 5. EKG minimap, day dividers, lazy CSS shimmer, tips.wasm keys & live_ui.js size cap
+  const withDays = insertDayDividers(grouped, baseTs + 15000);
+  assert.equal(withDays[0].type, 'day_sep');
+  const ekg = buildEkgTapeSamples(grouped, 64);
+  assert.equal(ekg.samples.length, 4);
+  assert.ok(ekg.samples.some((s) => s.tip.includes('Updating files 100%')));
+  assert.ok(liveCss.includes('.ev-prog-burst{') && liveCss.includes('@keyframes ev-pb-shimmer') && liveCss.includes('.ev-pb-fill.is-active::before'));
+  assert.ok(progJs.includes('role') && progJs.includes('progressbar') && !/\binnerHTML\b/.test(progJs));
+  assert.ok(catalogSrc.includes('"live.progress_burst"') && catalogSrc.includes('"live.progress_bar"') && catalogSrc.includes('"live.progress_rate"'));
+  assert.ok(liveJs.length <= 345_000, `live_ui.js must stay <= 345,000 B, got ${liveJs.length}`);
+});
+
+test('Reversible Option A: Live Build Wave accordion card, inline warning merge, breakthrough promotion & toggle', async () => {
+  const {
+    groupBuildWaves,
+    parseProofReceipt,
+    parseLeanJobLine,
+    buildEkgTapeSamples,
+    insertDayDividers,
+  } = await import('../public/live_ui.js');
+  const { parseCompileDurMs, fmtBuildWaveDur } = await import('../public/live_build_wave.js');
+  const liveJs = fs.readFileSync(path.join(ROOT, 'public', 'live_ui.js'), 'utf8');
+  const waveJs = fs.readFileSync(path.join(ROOT, 'public', 'live_build_wave.js'), 'utf8');
+  const liveCss = fs.readFileSync(path.join(ROOT, 'public', 'live_intel.css'), 'utf8');
+  const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
+  const catalogSrc = fs.readFileSync(path.join(ROOT, 'crates', 'physproof-tips', 'src', 'catalog.rs'), 'utf8');
+
+  assert.equal(parseCompileDurMs('8.5s'), 8500);
+  assert.equal(parseCompileDurMs('989ms'), 989);
+  assert.equal(parseCompileDurMs('1m12s'), 72000);
+  assert.equal(fmtBuildWaveDur(108000), '1m48s');
+
+  const baseTs = 1797879600000;
+  const localDayKey = (ts) => new Date(ts).toISOString().slice(0, 10);
+  const impactMap = new Map([
+    ['PhysProof.InformationThermodynamics.PhysicalDescriptionComplexity', { ppTags: ['PP-0246'], impIn: 2 }],
+    ['PhysProof.AlgorithmicInfo.AsymptoticTwoPartMDL', { ppTags: ['PP-0242'], impIn: 5 }],
+    ['PhysProof.ItFromBit.UltimateLaptop', { bridge: { label: 'L6→L2 RTL', view: 'soc', detail: 'Silicon RTL bridge' }, impIn: 4 }],
+  ]);
+
+  // Newest-first stream modeled directly after real Colab build spam:
+  // [fold for PhysicalDescription] -> [BUILT PhysicalDescription] -> [fold for Asymptotic] -> [BUILT Asymptotic] -> [PROVED UltimateLaptop]
+  // PLUS a standalone BREAKTHROUGH above that must NOT be swallowed, and an ERROR below that splits waves.
+  const btSeq = 998050;
+  const items = [
+    { type: 'ev', sub: 4, inFold: false, ev: { seq: btSeq, ts: baseTs + 30000, module: 'PhysProof.Quantum.Bell', model: 'antigravity', text: '✔ [8100/8100] Built PhysProof.Quantum.Bell (4.2s)' } },
+    { type: 'fold', key: 998041, count: 18, counts: { warn: 4, note: 4, hint: 10, step: 0 }, mod: 'PhysProof.InformationThermodynamics.PhysicalDescriptionComplexity', latestTs: baseTs + 24000, maxSeq: 998049, expanded: false },
+    { type: 'ev', sub: 4, inFold: false, ev: { seq: 998040, ts: baseTs + 23500, module: 'PhysProof.InformationThermodynamics.PhysicalDescriptionComplexity', model: 'antigravity', text: '⚠ [8096/8100] Built PhysProof.InformationThermodynamics.PhysicalDescriptionComplexity (8.5s)' } },
+    { type: 'fold', key: 998021, count: 37, counts: { warn: 13, note: 2, hint: 22, step: 0 }, mod: 'PhysProof.AlgorithmicInfo.AsymptoticTwoPartMDL', latestTs: baseTs + 15000, maxSeq: 998039, expanded: false },
+    { type: 'ev', sub: 4, inFold: false, ev: { seq: 998020, ts: baseTs + 14500, module: 'PhysProof.AlgorithmicInfo.AsymptoticTwoPartMDL', model: 'antigravity', text: '⚠ [8094/8098] Built PhysProof.AlgorithmicInfo.AsymptoticTwoPartMDL (3.5s)' } },
+    { type: 'ev', sub: 4, inFold: false, ev: { seq: 998010, ts: baseTs + 10000, module: 'PhysProof.ItFromBit.UltimateLaptop', model: 'antigravity', text: '✔ [8062/8098] Built PhysProof.ItFromBit.UltimateLaptop (2.1s)' } },
+    { type: 'ev', sub: 5, inFold: false, ev: { seq: 998005, ts: baseTs + 5000, module: 'PhysProof.Quantum.Bell', text: 'error: PhysProof/Quantum/Bell.lean:12:4: type mismatch' } },
+    // Single isolated built module below error -> must stay standalone (threshold is >=2 built_mod)
+    { type: 'ev', sub: 4, inFold: false, ev: { seq: 998001, ts: baseTs + 1000, module: 'PhysProof.Util.ZeroAxiomKit', text: '✔ [7496/7762] Built PhysProof.Util.ZeroAxiomKit (874ms)' } },
+  ];
+
+  const deps = {
+    breakthroughs: new Map([[btSeq, { attempts: 3, faultCodes: ['TYPE'], tactics: ['simp'], durationMs: 25000 }]]),
+    parseProofReceipt,
+    parseLeanJobLine,
+    localDayKey,
+    lookupModuleImpact: (m) => impactMap.get(m) || null,
+  };
+
+  // 1. Collapsed wave: BREAKTHROUGH stays standalone, 3 builds + 2 warning folds collapse into 1 build_wave, error + single build stay standalone
+  const waved = groupBuildWaves(items, new Set(), deps);
+  assert.equal(waved.length, 4);
+  assert.equal(waved[0].type, 'ev');
+  assert.equal(waved[0].ev.seq, btSeq);
+  assert.equal(waved[1].type, 'build_wave');
+  assert.equal(waved[1].key, 'bw-998010');
+  assert.equal(waved[1].builtCount, 3);
+  assert.equal(waved[1].provedCount, 1);
+  assert.equal(waved[1].warnBuiltCount, 2);
+  assert.deepEqual(waved[1].notices, { warn: 17, note: 6, hint: 32, step: 0 });
+  assert.equal(waved[1].foldedLines, 55);
+  assert.equal(waved[1].dagDone, 8096);
+  assert.equal(waved[1].dagTotal, 8100);
+  assert.equal(waved[1].latestBuilt?.leaf, 'PhysicalDescriptionComplexity');
+  assert.equal(waved[1].ppTags.length, 2);
+  assert.equal(waved[1].bridges[0]?.label, 'L6→L2 RTL');
+  assert.equal(waved[2].type, 'ev');
+  assert.equal(waved[2].sub, 5);
+  assert.equal(waved[3].type, 'ev');
+  assert.equal(waved[3].ev.seq, 998001);
+
+  // 2. Expanded wave: 3 modules emit inline with attachedFold merged directly onto each BUILT row (no duplicate fold rows!)
+  const expanded = groupBuildWaves(items, new Set(['bw-998010']), deps);
+  assert.equal(expanded.length, 4 + 3);
+  assert.equal(expanded[1].expanded, true);
+  assert.equal(expanded[2].inBuildWave, true);
+  assert.equal(expanded[2].mergedFold?.key, 998041);
+  assert.equal(expanded[3].mergedFold?.key, 998021);
+  assert.equal(expanded[4].mergedFold, null);
+
+  // 3. Expanding a module's inline warning fold emits its verbatim raw warning lines right underneath that BUILT row
+  const itemsWithOpenFold = [
+    items[1],
+    { type: 'ev', sub: 8, inFold: true, ev: { seq: 998045, ts: baseTs + 23800, text: 'warning: PhysicalDescriptionComplexity.lean:12:4: deprecated' } },
+    items[2],
+    items[4],
+  ];
+  itemsWithOpenFold[0] = { ...items[1], expanded: true };
+  const expFold = groupBuildWaves(itemsWithOpenFold, new Set(['bw-998020']), deps);
+  assert.equal(expFold[0].type, 'build_wave');
+  assert.equal(expFold[1].ev.seq, 998040);
+  assert.equal(expFold[1].mergedFold?.expanded, true);
+  assert.equal(expFold[2].ev.seq, 998045);
+  assert.equal(expFold[2].inFold, true);
+
+  // 4. EKG minimap, day dividers, reversible toggle button, CSS, tips.wasm keys & byte caps
+  const withDays = insertDayDividers(waved, baseTs + 35000);
+  assert.equal(withDays[0].type, 'day_sep');
+  const ekg = buildEkgTapeSamples(waved, 64);
+  assert.ok(ekg.samples.some((s) => s.tip.includes('Build wave · 3 mods')));
+  assert.ok(htmlSrc.includes('id="live-wave-toggle"') && htmlSrc.includes('data-tip-key="live.wave_toggle"'));
+  assert.ok(liveJs.includes('pp_live_build_waves') && liveJs.includes('liveBuildWavesEnabled'));
+  assert.ok(liveCss.includes('.ev-build-wave{') && liveCss.includes('.ev-inline-fold-btn{') && liveCss.includes('.lf-wave-btn{'));
+  assert.ok(waveJs.includes('createInlineMergedFoldChip') && !/\binnerHTML\b/.test(waveJs));
+  assert.ok(catalogSrc.includes('"live.build_wave"') && catalogSrc.includes('"live.build_wave_notices"') && catalogSrc.includes('"live.wave_toggle"'));
+  assert.ok(liveJs.length <= 345_000, `live_ui.js cap: ${liveJs.length}`);
 });

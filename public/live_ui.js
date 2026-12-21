@@ -79,12 +79,17 @@ const [
     resolveActorLogoSpec,
   },
   { createLiveRigStrip, isLiveRigActive },
+  { parseProgressTick, buildProgressBurstItem, renderProgressBurstRow },
+  { groupBuildWaves, renderBuildWaveRow, createInlineMergedFoldChip },
 ] = await Promise.all([
   import(`./glossary_match.js${LIVE_ASSET_SEARCH}`),
   import(`./docs_data.js${LIVE_ASSET_SEARCH}`),
   import(`./tel_icons.js${LIVE_ASSET_SEARCH}`),
   import(`./live_rig_strip.js${LIVE_ASSET_SEARCH}`),
+  import(`./live_progress.js${LIVE_ASSET_SEARCH}`),
+  import(`./live_build_wave.js${LIVE_ASSET_SEARCH}`),
 ]);
+export { parseProgressTick, groupBuildWaves };
 export { createColabLogoSvg, createLegionLogoSvg, createAppleLogoSvg, resolveMachineBrand, createMachineBrandLogoSvg, createGeminiLogoSvg, createAntigravityLogoSvg, resolveActorLogoSpec };
 let _liveGlossDataP = null;
 let _liveGlossDataMod = null;
@@ -1830,7 +1835,7 @@ export function insertDayDividers(items, nowMs = Date.now()) {
   for (let i = 0; i < items.length; i++) {
     const it = items[i];
     if (!it.inFold) {
-      const tsVal = (it.type === 'fold' || it.type === 'burst' || it.type === 'tool_burst' || it.type === 'mutant_sweep')
+      const tsVal = (it.type === 'fold' || it.type === 'burst' || it.type === 'tool_burst' || it.type === 'mutant_sweep' || it.type === 'progress_burst' || it.type === 'build_wave')
         ? Number(it.latestTs || 0)
         : Number(it.ev?.ts || 0);
       if (tsVal > 0) {
@@ -2917,7 +2922,7 @@ function buildThinkFragment(text, richOpts = {}) {
   return frag;
 }
 
-function buildProofReceiptFragment(receipt, onOpenMod, { breakthrough = null, impact = null, onOpenBridge = null, richOpts = {} } = {}) {
+function buildProofReceiptFragment(receipt, onOpenMod, { breakthrough = null, impact = null, onOpenBridge = null, richOpts = {}, compactMeter = false } = {}) {
   const frag = document.createDocumentFragment();
   const badge = document.createElement('span');
   const isBt = Boolean(breakthrough);
@@ -3011,7 +3016,7 @@ function buildProofReceiptFragment(receipt, onOpenMod, { breakthrough = null, im
       br.addEventListener('click', (e) => { e.stopPropagation(); onOpenBridge?.(impact.bridge); });
       frag.appendChild(br);
     }
-    if (receipt.total > 0 && receipt.done > 0) {
+    if (receipt.total > 0 && receipt.done > 0 && !compactMeter) {
       const bp = fmtBuildProgress(receipt.done, receipt.total);
       const meter = document.createElement('span');
       meter.className = `ev-pr-meter${bp.done >= bp.total ? ' is-done' : ''}`;
@@ -3389,6 +3394,25 @@ export function groupDiagnosticBursts(rawItems, expandedSet) {
   let toolRun = [];
   let mutantRun = [];
   let mutantKey = '';
+  let progressRun = [];
+  let progressKey = '';
+  let progressPrevDone = Infinity;
+  let progressPrevTs = 0;
+  let progressPrevExplicitDone = false;
+
+  const flushProgressRun = () => {
+    if (!progressRun.length) return;
+    const pbItem = buildProgressBurstItem(progressRun, expandedSet, out.length);
+    out.push(pbItem);
+    if (pbItem.expanded) {
+      for (const pr of progressRun) out.push({ ...pr.item, inFold: true });
+    }
+    progressRun = [];
+    progressKey = '';
+    progressPrevDone = Infinity;
+    progressPrevTs = 0;
+    progressPrevExplicitDone = false;
+  };
 
   const flushMutantRun = () => {
     if (!mutantRun.length) return;
@@ -3539,6 +3563,7 @@ export function groupDiagnosticBursts(rawItems, expandedSet) {
     if (item.type === 'ev' && !item.inFold && item.sub === SUB_TOOL) {
       const chips = parseToolInvocations(item.ev?.text || '');
       if (chips) {
+        flushProgressRun();
         flushBurst();
         flushMutantRun();
         if (toolRun.length && itemDay && toolRunDay && itemDay !== toolRunDay) {
@@ -3551,6 +3576,33 @@ export function groupDiagnosticBursts(rawItems, expandedSet) {
     }
     flushToolRun();
     toolRunDay = '';
+    if (item.type === 'ev' && !item.inFold && (item.sub === SUB_LEAN || item.sub === SUB_STATUS || item.sub === SUB_STEP)) {
+      const tick = parseProgressTick(item.ev?.text || '', item.sub);
+      if (tick) {
+        flushBurst();
+        flushMutantRun();
+        const pk = `${itemDay}|${item.ev?.module || ''}|${tick.phaseKey}`;
+        const curTs = Number(item.ev?.ts) || 0;
+        const timeGapTooLarge = progressPrevTs > 0 && curTs > 0 && Math.abs(progressPrevTs - curTs) > 120_000;
+        const monotonicReset = tick.done > progressPrevDone;
+        const duplicateDoneEnd = progressPrevExplicitDone && tick.explicitDone;
+        if (pk === progressKey && !timeGapTooLarge && !monotonicReset && !duplicateDoneEnd) {
+          progressRun.push({ item, tick });
+          progressPrevDone = tick.done;
+          if (curTs > 0) progressPrevTs = curTs;
+          progressPrevExplicitDone = tick.explicitDone;
+          continue;
+        }
+        flushProgressRun();
+        progressRun = [{ item, tick }];
+        progressKey = pk;
+        progressPrevDone = tick.done;
+        progressPrevTs = curTs;
+        progressPrevExplicitDone = tick.explicitDone;
+        continue;
+      }
+    }
+    flushProgressRun();
     if (item.type === 'ev' && !item.inFold && item.sub === SUB_STATUS && /^\[REJECTED\]\s+/i.test(String(item.ev?.text || '').trim())) {
       const fault = parseFaultEvent(item.ev?.text || '', item.sub, item.ev?.module || '');
       if (fault?.isMutant) {
@@ -3588,6 +3640,7 @@ export function groupDiagnosticBursts(rawItems, expandedSet) {
     out.push(item);
   }
   flushToolRun();
+  flushProgressRun();
   flushMutantRun();
   flushBurst();
   return out;
@@ -3797,6 +3850,21 @@ export function buildEkgTapeSamples(displayItems, maxSlots = 192) {
       heightFrac = Math.min(0.86, 0.62 + Math.log2((it.count || 1) + 1) * 0.09);
       counts.sorry += it.count;
       tip = `${it.count}/${it.count} mutants rejected · ${it.modLeaf}`;
+    } else if (it.type === 'build_wave') {
+      const allClean = it.warnBuiltCount === 0 && (it.notices?.warn || 0) === 0;
+      color = allClean ? '#34d399' : '#eab308';
+      peak = allClean ? '#a7f3d0' : '#fef08a';
+      heightFrac = Math.min(1.0, 0.72 + Math.log2((it.builtCount || it.jobCount || 1) + 1) * 0.06);
+      counts.proved += it.provedCount || 0;
+      const bp = it.dagTotal > 0 ? fmtBuildProgress(it.dagDone, it.dagTotal) : null;
+      const nMod = it.builtCount > 0 ? `${it.builtCount} mods` : `${it.jobCount} jobs`;
+      tip = `Build wave · ${nMod}${it.provedCount ? ` (${it.provedCount} proved)` : ''}${bp ? ` · ${bp.pctLabel}` : ''}`;
+    } else if (it.type === 'progress_burst') {
+      color = it.isDone ? '#34d399' : '#22d3ee';
+      peak = it.isDone ? '#a7f3d0' : '#bae6fd';
+      heightFrac = it.isDone ? 0.62 : Math.max(0.28, 0.24 + (it.pct / 100) * 0.44);
+      const bp = fmtBuildProgress(it.done, it.total);
+      tip = `${it.label} ${bp.pctLabel} (${bp.exactFrac}${it.count > 1 ? ` · ${it.count} updates` : ''})`;
     } else if (it.type === 'tool_burst') {
       color = '#f59e0b';
       heightFrac = Math.min(0.76, 0.42 + Math.log2((it.count || 1) + 1) * 0.11);
@@ -3910,7 +3978,7 @@ function mapSeqToDisplayIdx(displayItems, seq) {
   for (let i = 0; i < displayItems.length; i++) {
     const it = displayItems[i];
     if (!it || it.inFold || it.type === 'day_sep') continue;
-    const s = (it.type === 'fold' || it.type === 'burst' || it.type === 'tool_burst' || it.type === 'mutant_sweep')
+    const s = (it.type === 'fold' || it.type === 'burst' || it.type === 'tool_burst' || it.type === 'mutant_sweep' || it.type === 'progress_burst' || it.type === 'build_wave')
       ? Number(it.maxSeq || 0)
       : Number(it.ev?.seq || 0);
     if (s > 0 && s <= seq) return i;
@@ -4324,6 +4392,7 @@ export function createLiveUi(ctx) {
   const liveSearchEl = el('live-search');
   const liveSearchBarEl = el('live-search-bar');
   const liveSearchToggleEl = el('live-search-toggle');
+  const liveWaveToggleEl = el('live-wave-toggle');
   const liveJumpStartBtn = el('live-jump-start');
   const liveJumpEndBtn = el('live-jump-end');
   const liveViewModeEl = el('live-view-mode');
@@ -4587,6 +4656,9 @@ export function createLiveUi(ctx) {
   const activeRooms = new Set(['main']); // Multi-select room toggles: 'main', 'lean-os', 'soc' (#38)
   let liveMode = 'main'; // derived: 'parallel' if >=2 rooms else single room name
   let liveViewMode = 'signal'; // 'signal' | 'clean' | 'diag' | 'raw'
+  let liveBuildWavesEnabled = (() => {
+    try { return localStorage.getItem('pp_live_build_waves') !== '0'; } catch { return true; }
+  })();
   const liveCatFilters = new Set(); // 'agent' | 'build' | 'issues'
   const expandedBodyKeys = new Set();
   let currentRenderedBuild = null;
@@ -4745,7 +4817,7 @@ export function createLiveUi(ctx) {
     return mdl;
   }
 
-  function renderTraceEventNode(ev, room, sub = null, { inFold = false, rawMode = false, breakthrough = null, onBodyToggle = null, ctxMod = '', useClockOnly = false } = {}) {
+  function renderTraceEventNode(ev, room, sub = null, { inFold = false, inBuildWave = false, mergedFold = null, onToggleFold = null, rawMode = false, breakthrough = null, onBodyToggle = null, ctxMod = '', useClockOnly = false } = {}) {
     const effSub = sub != null ? sub : classifyEventLight(ev);
     const sm = SUB_META[effSub] || SUB_META[SUB_STATUS];
     const richOpts = makeRichOpts(room);
@@ -5219,6 +5291,7 @@ export function createLiveUi(ctx) {
         impact,
         onOpenBridge: openBridgeTarget,
         richOpts,
+        compactMeter: inBuildWave,
       }));
     } else if (isLongFaultCard) {
       clampableBody = canClamp;
@@ -5269,6 +5342,10 @@ export function createLiveUi(ctx) {
       const tailMdl = makeModelNode();
       const inlineTail = document.createElement('span');
       inlineTail.className = 'ev-inline-tail';
+      if (mergedFold) {
+        const mfBtn = createInlineMergedFoldChip(mergedFold, onToggleFold, createToolGlyphSvg);
+        if (mfBtn) inlineTail.appendChild(mfBtn);
+      }
       if (tailMod) inlineTail.appendChild(tailMod);
       else if (tailSrc) inlineTail.appendChild(tailSrc);
       if (tailMdl) inlineTail.appendChild(tailMdl);
@@ -5568,6 +5645,34 @@ export function createLiveUi(ctx) {
     btn.append(caret, strip, inlineTail);
     btn.addEventListener('click', () => onToggle(item.key));
     return btn;
+  }
+
+  function renderProgressBurstRowNode(item, room, onToggle, ctxMod = '', prevPctMap = null, nowMs = Date.now()) {
+    return renderProgressBurstRow(item, room, onToggle, {
+      ctxMod,
+      prevPctMap,
+      nowMs,
+      fmtBuildProgress,
+      fmtShortElapsed,
+      createToolGlyphSvg,
+      resolveLiveEventSourceTarget,
+      openSourceLocation,
+      makeActorModelNode,
+      makeEventTimestampNode,
+    });
+  }
+
+  function renderBuildWaveRowNode(item, room, onToggle, prevPctMap = null, nowMs = Date.now()) {
+    return renderBuildWaveRow(item, room, onToggle, {
+      prevPctMap,
+      nowMs,
+      fmtBuildProgress,
+      createToolGlyphSvg,
+      openSourceLocation,
+      openBridgeTarget,
+      makeActorModelNode,
+      makeEventTimestampNode,
+    });
   }
 
   function drawSparkline(canvas, seriesList, maxVal, isLive = false, opts = null) {
@@ -5878,6 +5983,7 @@ export function createLiveUi(ctx) {
       pinnedTop: true,
       unseenLive: 0,
       freshAt: new Map(),
+      progressPrevPct: new Map(),
       didInitialGlow: false,
       wantConnected: false,
       session: null,
@@ -5995,7 +6101,7 @@ export function createLiveUi(ctx) {
     if (!opts.feedEl._rolloverWired) {
       opts.feedEl._rolloverWired = true;
       const onRowReveal = (ev) => {
-        const row = ev.target?.closest?.('.ev, .ev-fold, .ev-burst, .ev-mut-sweep');
+        const row = ev.target?.closest?.('.ev, .ev-fold, .ev-burst, .ev-mut-sweep, .ev-prog-burst, .ev-build-wave');
         if (!row) return;
         const tsEl = row.querySelector('.ev-ts.is-rollover, .ev-fold-ts.is-rollover');
         if (tsEl) hydrateRolloverTimestamp(tsEl);
@@ -6145,11 +6251,15 @@ export function createLiveUi(ctx) {
     let lastFeedW = 0;
     const FOLD_ROW_H = 24;
     const BURST_ROW_H = 28;
+    const PROGRESS_ROW_H = 39;
+    const WAVE_ROW_H = 48;
     const DAY_SEP_H = 22;
 
     function estimateItemHeight(item) {
       if (item.type === 'day_sep') return DAY_SEP_H;
       if (item.type === 'fold') return FOLD_ROW_H;
+      if (item.type === 'progress_burst') return PROGRESS_ROW_H;
+      if (item.type === 'build_wave') return WAVE_ROW_H;
       if (item.type === 'burst' || item.type === 'tool_burst' || item.type === 'mutant_sweep') return BURST_ROW_H;
       const ev = item.ev;
       const cached = ev?.seq > 0 ? heightBySeq.get(ev.seq) : null;
@@ -6365,13 +6475,23 @@ export function createLiveUi(ctx) {
         }
       }
 
-      const groupedItems = (useFolding || (liveViewMode === 'clean' && !hasFilterOverride))
+      const useBurstGrouping = (liveViewMode === 'signal' || liveViewMode === 'clean') && !parsed.freeQuery && !parsed.hasExplicitFilter;
+      const groupedItems = useBurstGrouping
         ? groupDiagnosticBursts(items, ch.expandedFolds)
         : items;
       const breakthroughs = liveViewMode !== 'raw' ? detectBreakthroughArcs(groupedItems) : new Map();
+      const wavedItems = (useBurstGrouping && liveBuildWavesEnabled)
+        ? groupBuildWaves(groupedItems, ch.expandedFolds, {
+          breakthroughs,
+          parseProofReceipt,
+          parseLeanJobLine,
+          localDayKey,
+          lookupModuleImpact,
+        })
+        : groupedItems;
 
       // Insert calendar day demarcations anytime the date changes across all view modes (SIGNAL, CLEAN & RAW)
-      const finalItems = groupedItems.length ? insertDayDividers(groupedItems, Date.now()) : groupedItems;
+      const finalItems = wavedItems.length ? insertDayDividers(wavedItems, Date.now()) : wavedItems;
 
       ch.displayItems = finalItems;
       ch.breakthroughMap = breakthroughs;
@@ -6390,11 +6510,14 @@ export function createLiveUi(ctx) {
         ch.heights[i] = h;
         ch.offsets[i] = y;
         if (reason === 'live' && prevMaxSeq > 0) {
-          const seqVal = (it.type === 'fold' || it.type === 'burst' || it.type === 'tool_burst' || it.type === 'mutant_sweep')
-            ? it.maxSeq
-            : it.type === 'day_sep'
-              ? 0
-              : Number(it.ev?.seq) || 0;
+          const isInPlaceBar = (it.type === 'progress_burst' || it.type === 'build_wave') && it.minSeq > 0 && it.minSeq <= prevMaxSeq;
+          const seqVal = isInPlaceBar
+            ? 0
+            : (it.type === 'fold' || it.type === 'burst' || it.type === 'tool_burst' || it.type === 'mutant_sweep' || it.type === 'progress_burst' || it.type === 'build_wave')
+              ? it.maxSeq
+              : it.type === 'day_sep'
+                ? 0
+                : Number(it.ev?.seq) || 0;
           if (seqVal > prevMaxSeq) addedAboveH += h;
         }
         y += h;
@@ -6480,6 +6603,7 @@ export function createLiveUi(ctx) {
         const pm = probe?.type === 'ev' ? probe.ev?.module : probe?.mod || probe?.modPath || '';
         if (pm && pm !== 'PhysProof.git') { nearestCtxMod = pm; break; }
       }
+      const nowMs = Date.now();
       for (let i = first; i < last; i++) {
         const item = ch.displayItems[i];
         if (!item) continue;
@@ -6497,9 +6621,16 @@ export function createLiveUi(ctx) {
           node = renderMutantSweepRowNode(item, room, toggleFoldKey, useClock);
         } else if (item.type === 'tool_burst') {
           node = renderToolBurstRowNode(item, room, toggleFoldKey, nearestCtxMod, useClock);
+        } else if (item.type === 'progress_burst') {
+          node = renderProgressBurstRowNode(item, room, toggleFoldKey, nearestCtxMod, ch.progressPrevPct, nowMs);
+        } else if (item.type === 'build_wave') {
+          node = renderBuildWaveRowNode(item, room, toggleFoldKey, ch.progressPrevPct, nowMs);
         } else {
           node = renderTraceEventNode(item.ev, room, item.sub, {
             inFold: item.inFold,
+            inBuildWave: Boolean(item.inBuildWave),
+            mergedFold: item.mergedFold || null,
+            onToggleFold: toggleFoldKey,
             rawMode: isRaw,
             useClockOnly: useClock,
             breakthrough: ch.breakthroughMap?.get(Number(item.ev?.seq) || 0) || null,
@@ -6515,17 +6646,41 @@ export function createLiveUi(ctx) {
             applyFreshGlow(node, ch.freshAt, glowKey, 'ev-fresh');
           }
         }
-        const itemSeq = (item.type === 'fold' || item.type === 'burst' || item.type === 'tool_burst' || item.type === 'mutant_sweep')
-          ? (item.maxSeq || 0)
-          : item.type === 'day_sep'
-            ? 0
-            : (Number(item.ev?.seq) || 0);
+        const isInPlaceBar = (item.type === 'progress_burst' || item.type === 'build_wave') && slideSeq > 0 && item.minSeq > 0 && item.minSeq <= slideSeq;
+        const itemSeq = isInPlaceBar
+          ? 0
+          : (item.type === 'fold' || item.type === 'burst' || item.type === 'tool_burst' || item.type === 'mutant_sweep' || item.type === 'progress_burst' || item.type === 'build_wave')
+            ? (item.maxSeq || 0)
+            : item.type === 'day_sep'
+              ? 0
+              : (Number(item.ev?.seq) || 0);
         if (slideSeq > 0 && itemSeq > slideSeq) node.classList.add('ev-enter');
         frag.appendChild(node);
         renderedPairs.push([i, item, node, itemSeq]);
       }
       vWin.style.transform = `translate3d(0,${ch.offsets[first]}px,0)`;
       vWin.replaceChildren(frag);
+
+      // Animate live progress-bar fill glides smoothly across incremental ticks (respecting reduced-motion)
+      const reduceMotion = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches);
+      if (!reduceMotion) {
+        for (const [, , node] of renderedPairs) {
+          const anim = node._pbAnim;
+          if (!anim) continue;
+          if (typeof anim.fill?.animate === 'function') {
+            anim.fill.animate(
+              [{ width: `${anim.from.toFixed(1)}%` }, { width: `${anim.to.toFixed(1)}%` }],
+              { duration: 240, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' }
+            );
+          }
+          if (typeof anim.pctEl?.animate === 'function') {
+            anim.pctEl.animate(
+              [{ filter: 'brightness(1.45)' }, { filter: 'brightness(1)' }],
+              { duration: 260, easing: 'ease-out' }
+            );
+          }
+        }
+      }
 
       // Batched read -> write: reveal inline Line-3 overflow button only when body genuinely overflows 3 lines
       const overflowBodies = [];
@@ -8234,6 +8389,22 @@ export function createLiveUi(ctx) {
     labLiveRoom.refilter();
     telemetryLiveRoom.refilter();
   };
+  const syncWaveToggleUi = () => {
+    if (!liveWaveToggleEl) return;
+    const active = liveBuildWavesEnabled && liveViewMode !== 'raw';
+    liveWaveToggleEl.setAttribute('aria-pressed', active ? 'true' : 'false');
+    liveWaveToggleEl.classList.toggle('is-active', active);
+    liveWaveToggleEl.classList.toggle('is-raw-muted', liveViewMode === 'raw');
+  };
+  syncWaveToggleUi();
+  if (liveWaveToggleEl) {
+    liveWaveToggleEl.addEventListener('click', () => {
+      liveBuildWavesEnabled = !liveBuildWavesEnabled;
+      try { localStorage.setItem('pp_live_build_waves', liveBuildWavesEnabled ? '1' : '0'); } catch {}
+      syncWaveToggleUi();
+      refilterAllLiveRooms();
+    });
+  }
   if (liveViewModeEl) {
     liveViewModeEl.addEventListener('click', (e) => {
       const btn = e.target.closest('.fbtn');
@@ -8244,6 +8415,7 @@ export function createLiveUi(ctx) {
         b.classList.toggle('active', on);
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
       }
+      syncWaveToggleUi();
       refilterAllLiveRooms();
     });
   }
