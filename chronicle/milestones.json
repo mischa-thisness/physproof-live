@@ -25,6 +25,173 @@
   },
   "milestones": [
     {
+      "id": "gut-pci-variational-asymptotic-mdl-pp0241-pp0247",
+      "short_label": "GUT-PCI · PP-0241..0247",
+      "date_utc": "2026-12-21T09:58:00Z",
+      "title": "GUT-PCI Variational & Asymptotic MDL Unification (PP-0241..PP-0247): 7 Clean-Room CC0-1.0 Modules, Witten-CLPW Modular Gibbs Isomorphism, Three-Channel Landauer-Wasserstein Bounds, SAVI .edag Domination & Kraft-Valid Forge MDL",
+      "summary": "Executed the end-to-end PhysProof GUT-PCI formalization of Deep Research Dossier DR-20261221-F596 (arXiv:2509.22445v3, Shaw et al., ICLR 2026) across 7 new 100% clean-room CC0-1.0 pure-kernel Lean v4.37.0 modules (PP-0241..PP-0247, +3 whole root headlines 60 -> 63, +4 clauses 26 -> 30, 77 root / 113 total graded headlines, 44/47 0F5X premise heads witnessed, 0 sorry, 0 custom axioms, 0 native_decide, unchanged 7 unusedPhysicsHyp across 68,069 audited user + 57,174 auto decls) paired with a Kraft-valid off-kernel MDL upgrade in physproof-forge (5afe968, 112/112 guard mutants killed, G0-SPDX deps=[] PASS) and an out-of-tree Apache-2.0 TauCeti PR staging slice (T1-5-variational-mdl, 3 files / 1,716 LOC under TauCeti.InformationTheory.MDL): (1) PP-0241 VariationalMDLCode (whole) proved countable fiber factorization, exact PDF Eq. (9) ELBO posterior-KL even for sub-unit priors, elementary general finite Jensen gap, the exact rational 3/5-bit Fin 2 Kraft refutation of PDF Eq. (10)/(86) (sum 2^{-L(y)} = 2^{2/5} > 1), guarded Dirac equivalence, discrete codebook N*H_b(p), Rademacher prompt KL, and Pareto optimality; (2) PP-0242 AsymptoticTwoPartMDL (clauses) built a pure-CIC_0 self-delimiting prefix code (assert_zero_axioms, Kraft <= 1) over Nat.Partrec.Code, repaired finite-domain K_TR / C_twoPart_TR and Sigma^0_1 prefix priors, proved eventual convergence, universal optimality, and both 4-level and infimum MDL sandwiches; (3) PP-0243 AsymptoticEncoderMDL (clauses) constructed a 100% CC0-1.0 self-delimiting LoopedHardAttentionEncoder over Mathlib Turing.PartrecToTM2 (zero Apache-2.0 imports, zero external length side-channel), proving repaired Theorem 1, exact 3^{R_s} product-measure discrete Theorem 2, Kraft-valid log2(R_s+1) Table 2 hierarchy, and List Bool Elias gamma Kraft optimality; (4) PP-0244 AsymptoticMDLCompressionBridge (clauses) proved the read-only dichotomy separating idealized asymptotic MDL compilers from computable additive-constant program finders without touching CompressionIntelligence.lean or PermanentSorryRegistry.lean; (5) PP-0245 VariationalGibbsMDL (whole) proved the exact beta = ln 2 Witten-CLPW diagonal MState modular free-energy & trace-shift SAVI isomorphism; (6) PP-0246 PhysicalDescriptionLength (whole) proved the three-channel space-capped Landauer + Cauchy-Schwarz W2 transport + register retention AM-GM floor and EReal C_twoPart_TR Pareto optimum; and (7) PP-0247 SaviMdlEProcess (clauses) proved Bayesian/hyper-Bayesian SAVI supermartingales, pointwise two-part/ELBO domination coupled into E4DischargeCore Ville bounds (+ pure-CIC_0 block cert), Eq. (10) supermartingale violation, and UnitChart prior conditioning wealth boost.",
+      "commits": {
+        "physproof": "769ea716",
+        "physproof_system": "bb0bbf4",
+        "physproof_live": "0cb87ea"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.5",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Full RootGates.lean build SUCCEEDED (rc=0) on Colab U1 Lean v4.37.0 (9/9 root linters: 0 errors across 68,069 audited user + 57,174 auto decls, unchanged 7 unusedPhysicsHyp, 77 root / 113 total graded headlines, 77 headlines probed: 0 refutable, 0 bumped-universe, 44/47 0F5X premise heads witnessed); blind 3-mode /lean-audit (vacuity_hunter, warrant_fidelity_auditor, axiom_and_def_surface_auditor) PASS after fixing all 6 pre-merge audit catches across PP-0241..PP-0247 and wave2/occam.py; check_lean_hygiene.py 0 violations across 1,794 project files; privacy_scan.py 0 findings; physproof-forge 5afe968 unittest PASS + 112/112 guard mutants killed + G0-SPDX deps=[] PASS; out-of-tree TauCeti slice T1-5-variational-mdl staged cleanly (3 files, 1,716 LOC, 0 Apache-2.0 bleed, 0 set_option).",
+        "escape_hatches": 0,
+        "print_axioms": "All 7 new modules (PP-0241..PP-0247) pass assert_pure_kernel ([propext, Classical.choice, Quot.sound] only, 0 sorry, 0 custom axioms, 0 native_decide); pure-CIC_0 kernels prefixEncode_length, prefixEncode_prefixFree, prefix_mdl_cic0_certificate (PP-0242), tm2SymbolToTernaryPair_injective (PP-0243), dyadic_dominated_block_linked, and savi_mdl_block_domination_cic0_certificate (PP-0247) depend on ZERO axioms (assert_zero_axioms PASS)."
+      },
+      "metrics": {
+        "dual_b3_e3": 5,
+        "b3_edges": 18,
+        "e3_modules": 92,
+        "e3_witnesses": 2691,
+        "whole_headlines": 63,
+        "deep_dossiers": 1819,
+        "live_axioms": 72,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 7,
+        "val_404_dois": 0,
+        "wasm_proofs": 121
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 3,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.InformationTheory.VariationalMDLCode",
+          "PhysProof.Foundations.AlgorithmicInfo.AsymptoticTwoPartMDL",
+          "PhysProof.Targets.NeuralControl.AsymptoticEncoderMDL",
+          "PhysProof.Foundations.Metatheory.AsymptoticMDLCompressionBridge",
+          "PhysProof.Foundations.InformationTheory.VariationalGibbsMDL",
+          "PhysProof.Foundations.InformationThermodynamics.PhysicalDescriptionLength",
+          "PhysProof.Validation.RawData.SaviMdlEProcess"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.All",
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.TagRegistry"
+        ],
+        "root_gates": [
+          "PhysProof.Validation.RootGates"
+        ]
+      },
+      "pp_tags": [
+        "PP-0241",
+        "PP-0242",
+        "PP-0243",
+        "PP-0244",
+        "PP-0245",
+        "PP-0246",
+        "PP-0247"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "GUT-AUDIT-01",
+          "title": "Eliminated Apache-2.0 TuringSimulation Import, External z_len Side-Channel & Single-Tape Theorem 2 Shortcut",
+          "module": "PhysProof.Targets.NeuralControl.AsymptoticEncoderMDL",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Importing protected Apache-2.0 TuringSimulation violated 100% CC0-1.0 clean-room provenance; passing z_len externally into the encoder leaked program length outside the prompt tape; evaluating Theorem 2 on a single tape instead of the full 3^{R_s} product measure and using log2(R_s) instead of log2(R_s+1) broke exact Rademacher expectation and Table 2 Kraft validity.",
+          "kernel_fix": "Rewrote PP-0243 cleanly on Mathlib Turing.PartrecToTM2.Γ' (0 Apache-2.0 imports), introduced self-delimiting encodeSelfDelimitingTape/decodeSelfDelimitingTape with suffix invariance, proved discrete_theorem2_variational_free_bit_mdl as the exact sum over all 3^{R_s} ternary prompt tapes under promptTapeProb, fixed Table 2 uniform header to log2(R_s+1), and proved List Bool Elias gamma Kraft <= 1."
+        },
+        {
+          "id": "GUT-AUDIT-02",
+          "title": "Hardened SAVI Redundancy E-Processes Against logb 2 0 = 0, Coupled Ville Bounds Directly to E4DischargeCore & Non-Vacuous UnitChart Boost",
+          "module": "PhysProof.Validation.RawData.SaviMdlEProcess",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Unguarded Real.logb 2 0 = 0 in redundancy e-values risked assigning e = 1 on zero-probability outcomes; an uncoupled Ville theorem or decorative unused chart parameter would leave the E4DischargeCore and UnitChart bridges unlinked.",
+          "kernel_fix": "Guarded all 5 *RedundancyE definitions on positive null/model probability, proved E[E_n] <= 1 directly on bayesRedundancyE and hyperBayesRedundancyE, coupled f_mdl directly into foldRealizedNullProb_mul_foldWealthExact_le (plus pure-CIC_0 savi_mdl_block_domination_cic0_certificate), and lifted U_Z^{-1} > 1 directly onto bayesMarginalProb and bayesRedundancyE."
+        },
+        {
+          "id": "GUT-AUDIT-03",
+          "title": "Added Unconditional Infimum MDL Sandwich & Pure-CIC_0 Zero-Axiom Prefix Uniqueness",
+          "module": "PhysProof.Foundations.AlgorithmicInfo.AsymptoticTwoPartMDL",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Requiring an externally assumed optimal variational posterior hβ_opt weakens the sandwich relative to the true infimum over a Dirac-containing variational family, and Nat.add_left_cancel silently pulls propext into a pure-CIC_0 prefix certificate.",
+          "kernel_fix": "Proved codelength_three_level_inf_sandwich directly over the infimum of any VariationalCode containing Diracs, guarded positivity in codelength_four_level_sandwich, added C_twoPart_TR_eq_inf_K_TR and K_TR_antitone, and replaced Nat.add_left_cancel with Init-only structural cancellation so prefixEncode_prefixFree and prefix_mdl_cic0_certificate pass assert_zero_axioms."
+        },
+        {
+          "id": "GUT-AUDIT-04",
+          "title": "Unified Three-Channel Landauer + Non-Uniform Cauchy-Schwarz Transport Floor & Coupled EReal C_twoPart_TR Pareto Optimum",
+          "module": "PhysProof.Foundations.InformationThermodynamics.PhysicalDescriptionLength",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Restricting transport to uniform layer durations and stating Pareto optimality only on an abstract real surrogate left non-uniform schedules and the direct C_twoPart_TR frontier unproved.",
+          "kernel_fix": "Proved layerTransportWork_nonuniform_cauchy_schwarz, unified Channel A + B + C in threeChannelDissipation_ge_erasure_add_floor, and instantiated finite_thermo_twoPart_pareto_optimum directly on C_twoPart_TR over EReal with Bennett 0-heat and divergence packaged in physical_description_length_synthesis."
+        },
+        {
+          "id": "GUT-AUDIT-05",
+          "title": "Eliminated Two Bumped-Universe Type* Signatures Caught by #probe_headline_premises",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Declaring {X Y : Type*} on repaired_theorem1_encoder_asymptotic_twoPart and asymptotic_mdl_compression_dichotomy introduced max u_1 u_2 universe bumps on D : List (X × Y) and hD.",
+          "kernel_fix": "Unified both signatures to .{u} {X Y : Type u}, restoring 0 bumped-universe across all 77 probed root headlines (0 refutable, 44/47 project premise heads witnessed) in RootGates.lean."
+        },
+        {
+          "id": "GUT-AUDIT-06",
+          "title": "Closed Harmonic-Divergent AST Coding, M=2/N=2 Kraft=2.5>1 Codebook & k>0 BIC SAVI Leaks in physproof-forge/wave2/occam.py",
+          "module": "PhysProof.Foundations.InformationTheory.VariationalMDLCode",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Allowing vocab_size=None in AST token coding (harmonic Kraft divergence), omitting the type-class hyperprior header L^Psi on empirical codebook coding (Kraft = 2.5 > 1 at M=2, N=2), or marking asymptotic k > 0 BIC eligible for anytime SAVI e-values undermines Kraft-valid scoring.",
+          "kernel_fix": "Hardened physproof-forge/wave2/occam.py (5afe968) to require fixed vocab_size >= 2, add exact self-delimiting L^Psi = L_gamma(M) + L_gamma(N+1) + log2 C(N+M-1, M-1), quarantine k > 0 BIC and raw unverified codelengths as savi_evalue_eligible=False, and locked all 3 checks in guards/guard_mutation.py (112/112 mutants killed)."
+        }
+      ],
+      "links": [
+        {
+          "kind": "article",
+          "label": "Read Grade-A Deep Research Dossier DR-20261221-F596 (arXiv:2509.22445v3 GUT-PCI Audit)",
+          "repo": "physproof",
+          "target": "docs/research/DR-20261221-F596_arxiv_2509_22445_kolmogorov_transformers_gut_pci.md"
+        },
+        {
+          "kind": "article",
+          "label": "Inspect PhysProof Trust Surface & 9-Linter RootGates Contract (TRUST.md)",
+          "repo": "physproof",
+          "target": "TRUST.md"
+        },
+        {
+          "kind": "article",
+          "label": "Inspect physproof-forge Gate-0 Anti-Goodhart & 112-Mutant Contract (TRUST.md)",
+          "repo": "forge",
+          "target": "TRUST.md"
+        },
+        {
+          "kind": "lab",
+          "label": "Explore Landauer & Information Thermodynamics Lab (#lab/silicon)",
+          "target": "silicon"
+        },
+        {
+          "kind": "lab",
+          "label": "Explore Omnibus & Empirical Grounding Campaigns (#lab/v2)",
+          "target": "v2"
+        }
+      ]
+    },
+    {
       "id": "chacha-poly-acrobot-toffoli-purity-combo",
       "short_label": "121 Wasm · ChaCha/Poly · Purity 110",
       "date_utc": "2026-12-21T03:30:00Z",

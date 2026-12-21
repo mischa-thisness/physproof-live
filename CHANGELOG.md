@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (`v0.19.5`)
+- **GUT-PCI Variational & Asymptotic MDL Corpus Sync & Epistemic Chronicle Milestone (`PP-0241`–`PP-0247`, `chronicle/milestones.json`, `public/data/{physproof.bin,graph.bin,tags.json,meta.json,chronicle.json,history.json,epistemic_manifest.json,grad-frontier.json,dossier-*.json}`, `package.json`, `server.json`, `src/{worker,agent_interop}.ts`, `tests/wasm_and_worker.test.mjs` — 2026-12-21):**
+  - Synced all `7` clean-room `CC0-1.0` pure-kernel Lean `v4.37.0` GUT-PCI modules (`PP-0241`–`PP-0247` at `PhysProof @ 769ea716`, `whole` root headlines `60 → 63`, `clauses` `26 → 30`, `77` root / `113` total graded headlines, `68,069` audited user + `57,174` auto decls, unchanged `7` `unusedPhysicsHyp`, `44/47` `0F5X` premise heads witnessed) and `physproof-forge @ 5afe968` (`wave2/occam.py` Kraft-valid `.bdag`/AST MDL + `112/112` guard mutants killed) into live `PPL3`/`PPLG` binaries and dossiers.
+  - Recorded curated signed Chronicle Milestone `gut-pci-variational-asymptotic-mdl-pp0241-pp0247` (`#journal/gut-pci-variational-asymptotic-mdl-pp0241-pp0247`) documenting all `6` pre-merge blind 3-mode `/lean-audit` & `#probe_headline_premises` catches (`GUT-AUDIT-01..06`). Bumped `ASSET_REV` to `0.19.5` (`/__edge_root_v139`).
+
 ### Added (`v0.19.4` + `#lab/sweep`)
 - **Live Empirical GPU Observatory (`#lab/sweep`, `/lab-sweep.json`, `public/{lab_sweep.js,lab_sweep.css,data/lab-sweep.json,lab.js,lab_v2.js,viz_kit.js,tips.wasm}`, `src/{lab_sweep_guard.ts,worker.ts,actor_classify.ts}`, `crates/physproof-tips/src/catalog.rs`, `tests/lab_sweep.test.mjs` — 2026-12-21):**
   - Added Lab 10 (`#lab/sweep` · `LIVE SWEEP · GPU OBSERVATORY`) with strictly lazy loading (`+0 B` cold boot on `/`), pure `#000000` OLED aesthetic, strict CSP (`0` inline styles, `0` `innerHTML`, `0` `@keyframes`, `0` emojis, `"Google Sans Code"` canvas typography), and `17` new dual-layer `tips.wasm` tooltips.
