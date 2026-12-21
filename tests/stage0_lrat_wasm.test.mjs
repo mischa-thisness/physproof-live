@@ -386,6 +386,8 @@ test('Bare-metal RV64IM .pcbm v1 execution in stage0_lrat.wasm: 0-ULP parity, 1-
     ['quadrotor6d', 295],
     ['symplectic4d', 201],
     ['lindblad2q4d', 235],
+    ['acrobot_hybrid4d', 72],
+    ['toffoli3q6d', 328],
   ]) {
     const sys = ctrlDoc.systems[sid];
     const pcbm = decodeBase64Bytes(sys.pcbm.rv64im.pcbm_b64);

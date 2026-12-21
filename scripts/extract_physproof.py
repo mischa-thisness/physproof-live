@@ -1417,7 +1417,7 @@ def compute_trust_contracts(
                     ("lean_files", str(sys_surf.get("lean_files", 48)), "`scripts/check_trust_surface.py`"),
                     ("forbidden_escape_hatches", str(sys_surf.get("forbidden_total", 0)), "`scripts/check_trust_surface.py --self-test`"),
                     ("native_decide_hits", str(sys_surf.get("native_decide_hits", 0)), "`scripts/check_trust_surface.py --self-test`"),
-                    ("bv_decide_hits", str(sys_surf.get("bv_decide", 8)), "`isa/PhysProofISA/Rv64Isa.lean:1040,1045,1050` (`3`) + `os/PhysProofOS/BootProof.lean:122,128,413,420,429` (`5`)"),
+                    ("bv_decide_hits", str(sys_surf.get("bv_decide", 0)), "All `8/8` legacy sites in `Rv64Isa.lean` + `BootProof.lean` permanently retired (`0` `Lean.ofReduceBool` / `0` `Lean.trustCompiler`)"),
                     ("silicon_scope_entries", str(soc_entries), "`silicon/PhysProofSoC/SiliconScopeLedger.lean` (`SOC-001..SOC-014`)"),
                     ("cmos0_theorems", str(cmos0_thms), "`silicon/PhysProofSoC/Cmos0.lean` (pure `CIC_0` `{}`)"),
                     ("cmos_mutants_theorems", str(cmos_mut_thms), "`silicon/PhysProofSoC/CmosMutants0.lean` (`6/6` CMOS mutants killed)"),

@@ -348,7 +348,7 @@ test('Wave 3C: Sanctuary md_viewer.js backtick IDs, TRUST.md HUD provenance stat
   const realProofsDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'proofs.json'), 'utf8'));
   const modProofMap = new Map(realProofsDoc.proofs.map((p) => [p.module, p]));
   modProofMap.all = realProofsDoc.proofs;
-  assert.ok(modProofMap.size < 116 && modProofMap.all.length === 116, 'Module-keyed proofMap has fewer unique modules than 116 closures');
+  assert.ok(modProofMap.size < 121 && modProofMap.all.length === 121, 'Module-keyed proofMap has fewer unique modules than 121 closures');
   const realLiveTrust = fs.readFileSync(path.join(ROOT, 'TRUST.md'), 'utf8');
   const hRealLive = evaluateTrustContractHud(realLiveTrust, realMeta, modProofMap, { repo: 'live' });
   assert.equal(hRealLive.isTrustContract, true);
@@ -635,7 +635,7 @@ test('Wave 4: 16/16 Remote MCP == WebMCP tool-name & 16-repo enum parity + physp
   const rTrust = await callRpc('resources/read', { uri: 'physproof://trust' });
   const rTrustJson = JSON.parse(rTrust.result.contents[0].text);
   assert.equal(rTrustJson.schema, 'TRUST-SCHEMA-v1');
-  assert.equal(rTrustJson.exported_closures, 116);
+  assert.equal(rTrustJson.exported_closures, 121);
   assert.equal(rTrustJson.contracts.length, 4);
 
   // Execute WebMCP local tools directly

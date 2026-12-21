@@ -29,6 +29,8 @@ const PROOF_KEY_BY_SYS = Object.freeze({
   quadrotor6d: { key: 'quadrotor6d_crown_e4', label: 'VERIFY #110 (6D QUADROTOR)' },
   symplectic4d: { key: 'symplectic4d_crown_e4', label: 'VERIFY #111 (4D SYMPLECTIC)' },
   lindblad2q4d: { key: 'lindblad2q_crown_e4', label: 'VERIFY #112 (2-QUBIT LINDBLAD)' },
+  acrobot_hybrid4d: { key: 'acrobot_hybrid4d_crown_e4', label: 'VERIFY #117 (4D ACROBOT)' },
+  toffoli3q6d: { key: 'toffoli3q6d_crown_e4', label: 'VERIFY #118 (3-QUBIT TOFFOLI)' },
 });
 
 export function decodeBase64Bytes(b64) {
@@ -140,15 +142,19 @@ export function evalQ411Controller(sys, state, mode = 'verified') {
   const hDim = ctrl.hidden_dim;
   const inDim = ctrl.in_dim;
   const hidden = new Float64Array(hDim);
+  const lsb = ctrl.lsb_real || (1 / 2048);
+  const w1Tamper = mode === 'tamper_1lsb' && sys.id === 'acrobot_hybrid4d' ? lsb : 0;
   for (let i = 0; i < hDim; i++) {
     let acc = ctrl.b1[i];
     const row = ctrl.w1[i];
-    for (let j = 0; j < inDim; j++) acc += row[j] * state[j];
+    for (let j = 0; j < inDim; j++) {
+      const w = row[j] + (i === 0 && j === 0 ? w1Tamper : 0);
+      acc += w * state[j];
+    }
     hidden[i] = acc > 0 ? acc : 0;
   }
   const u = new Array(outDim).fill(0);
-  const lsb = ctrl.lsb_real || (1 / 2048);
-  const tamperDelta = mode === 'tamper_1lsb'
+  const tamperDelta = mode === 'tamper_1lsb' && sys.id !== 'acrobot_hybrid4d'
     ? (sys.id === 'symplectic4d' ? -lsb : lsb)
     : 0;
   for (let o = 0; o < outDim; o++) {
@@ -213,6 +219,47 @@ export function stepPhase2Dynamics(sys, state, u) {
     const [f11, f21] = force(q1n, q2n);
     return [q1n, q2n, p1h + p.h_half * (f11 + p.b1 * u0), p2h + p.h_half * (f21 + p.b2 * u0)];
   }
+  if (sys.id === 'acrobot_hybrid4d') {
+    const [th1, th2, w1, w2] = state;
+    const u0 = Math.max(-p.u_clamp, Math.min(p.u_clamp, u[0] || 0));
+    const th12 = th1 + th2;
+    const sin1 = th1 - p.c_sin3 * th1 * th1 * th1;
+    const sin2 = th2 - p.c_sin3 * th2 * th2 * th2;
+    const sin12 = th12 - p.c_sin3 * th12 * th12 * th12;
+    const gSin1 = p.c_g1 * sin1;
+    const gSin12 = p.c_g12 * sin12;
+    const elSin2 = p.k_el * sin2;
+    const d1W1 = p.d1 * w1;
+    const d2W2 = p.d2 * w2;
+    const cor1 = p.c_cor * w2 * w2 * th2;
+    const cor2 = p.c_cor * w1 * w1 * th2;
+    const a1 = gSin1 + elSin2 + p.b_u1 * u0 + 0.5 * (d2W2 - d1W1) + cor1;
+    const a2 = (gSin12 - gSin1 - elSin2) + p.b_u2 * u0 + (0.5 * d1W1 - 1.5 * d2W2) - cor2;
+    const h = p.h;
+    const w1N = w1 + h * a1;
+    const w2N = w2 + h * a2;
+    return [th1 + h * w1N, th2 + h * w2N, w1N, w2N];
+  }
+  if (sys.id === 'toffoli3q6d') {
+    const [x1, y1, x2, y2, x3, y3] = state;
+    const u1 = Math.max(-p.u1_clamp, Math.min(p.u1_clamp, u[0] || 0));
+    const u2 = Math.max(-p.u2_clamp, Math.min(p.u2_clamp, u[1] || 0));
+    const u3 = Math.max(-p.u3_clamp, Math.min(p.u3_clamp, u[2] || 0));
+    const r2 = x1 * x1 + y1 * y1 + x2 * x2 + y2 * y2 + x3 * x3 + y3 * y3;
+    const pur = 1.0 - p.c_curv * r2;
+    const u1e = u1 * pur;
+    const u2e = u2 * pur;
+    const u3e = u3 * pur;
+    const kr2 = p.c_kerr * r2;
+    const fx1 = p.omega_d * y1 + p.j12 * y2 + p.j13 * y3 + p.gamma_deph * x1 + p.gx * u1e + p.c_bi * u1 * x2 - kr2 * y1;
+    const fy1 = -p.omega_d * x1 - p.j12 * x2 - p.j13 * x3 - p.gamma_rel * y1 + p.gy * u1e - p.c_bi * u1 * y2 + kr2 * x1;
+    const fx2 = p.omega_d * y2 + p.j12 * y1 + p.j23 * y3 + p.gamma_deph * x2 + p.gx * u2e + p.c_bi * u2 * x3 - kr2 * y2;
+    const fy2 = -p.omega_d * x2 - p.j12 * x1 - p.j23 * x3 - p.gamma_rel * y2 + p.gy * u2e - p.c_bi * u2 * y3 + kr2 * x2;
+    const fx3 = p.omega_d * y3 + p.j23 * y2 + p.j13 * y1 + p.gamma_deph * x3 + p.gx * u3e + p.c_bi * u3 * x1 - kr2 * y3;
+    const fy3 = -p.omega_d * x3 - p.j23 * x2 - p.j13 * x1 - p.gamma_rel * y3 + p.gy * u3e - p.c_bi * u3 * y1 + kr2 * x3;
+    const h = p.h;
+    return [x1 + h * fx1, y1 + h * fy1, x2 + h * fx2, y2 + h * fy2, x3 + h * fx3, y3 + h * fy3];
+  }
   // lindblad2q4d
   const [q1, q2, q3, q4] = state;
   const u1 = Math.max(-p.u1_clamp, Math.min(p.u1_clamp, u[0] || 0));
@@ -237,13 +284,23 @@ function el(tag, cls = '', text = null, tipKey = '') {
   return n;
 }
 
-const SYS_ORDER = ['quadrotor6d', 'lindblad2q4d', 'symplectic4d'];
+const SYS_ORDER = ['quadrotor6d', 'acrobot_hybrid4d', 'toffoli3q6d', 'lindblad2q4d', 'symplectic4d'];
 
 const DISTURBANCE_META = {
   quadrotor6d: {
     btn: '💨 INJECT WIND GUST',
     kick: (s) => [s[0] + 0.045, s[1] - 0.035, s[2] + 0.055, s[3] + 0.14, s[4] - 0.12, s[5] + 0.22],
     note: 'Applies a lateral wind gust + pitch torque impulse inside the certified 6D sublevel.',
+  },
+  acrobot_hybrid4d: {
+    btn: '🌀 INJECT JOINT TORQUE KICK',
+    kick: (s) => [s[0] + 0.014, s[1] - 0.022, s[2] + 0.028, s[3] - 0.032],
+    note: 'Perturbs the underactuated 2-link Acrobot upright catch basin (216 energy-pump tiles + 981 Aff4 leaves).',
+  },
+  toffoli3q6d: {
+    btn: '⚡ INJECT 3-QUBIT PHASE KICK',
+    kick: (s) => [s[0] + 0.026, s[1] - 0.024, s[2] - 0.022, s[3] + 0.025, s[4] + 0.024, s[5] - 0.022],
+    note: 'Applies a correlated 3-qubit ZZ crosstalk & dephasing kick inside the 17,847-leaf Aff6 basin.',
   },
   lindblad2q4d: {
     btn: '⚡ INJECT DEPHASING NOISE',
@@ -480,6 +537,121 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
       c.fillStyle = '#94a3b8';
       c.font = '10px "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace';
       c.fillText(`6D QUADROTOR · x=${qx.toFixed(3)} z=${qz.toFixed(3)} θ=${th.toFixed(3)} rad`, 12, 18);
+    } else if (sys.id === 'acrobot_hybrid4d') {
+      // 4D Global Acrobot Swing-Up + Upright Catch (2-link arm around upright θ1=θ2=0)
+      const baseX = cx;
+      const baseY = cssH * 0.78;
+      const L1 = Math.min(splitX * 0.22, cssH * 0.28);
+      const L2 = L1 * 0.92;
+      const [th1, th2, w1, w2] = curState;
+      const a1 = Math.max(-1.4, Math.min(1.4, th1 * 3.2));
+      const a2 = Math.max(-1.4, Math.min(1.4, (th1 + th2) * 3.2));
+      const j1x = baseX + Math.sin(a1) * L1;
+      const j1y = baseY - Math.cos(a1) * L1;
+      const tipX = j1x + Math.sin(a2) * L2;
+      const tipY = j1y - Math.cos(a2) * L2;
+
+      // Catch basin target ring around upright tip
+      c.strokeStyle = 'rgba(52, 211, 153, 0.35)';
+      c.lineWidth = 1.2;
+      c.beginPath();
+      c.arc(baseX, baseY - (L1 + L2), 18, 0, Math.PI * 2);
+      c.stroke();
+
+      // Tip trajectory trail
+      c.strokeStyle = 'rgba(56, 189, 248, 0.75)';
+      c.lineWidth = 1.4;
+      c.beginPath();
+      for (let i = 0; i < trail.length; i++) {
+        const ta1 = Math.max(-1.4, Math.min(1.4, trail[i][0] * 3.2));
+        const ta2 = Math.max(-1.4, Math.min(1.4, (trail[i][0] + trail[i][1]) * 3.2));
+        const tx = baseX + Math.sin(ta1) * L1 + Math.sin(ta2) * L2;
+        const ty = baseY - Math.cos(ta1) * L1 - Math.cos(ta2) * L2;
+        if (i === 0) c.moveTo(tx, ty);
+        else c.lineTo(tx, ty);
+      }
+      c.stroke();
+
+      // Link 1 (passive shoulder) & Link 2 (actuated elbow)
+      c.strokeStyle = '#94a3b8';
+      c.lineWidth = 3.2;
+      c.beginPath();
+      c.moveTo(baseX, baseY);
+      c.lineTo(j1x, j1y);
+      c.stroke();
+      c.strokeStyle = modeColor;
+      c.lineWidth = 3.2;
+      c.beginPath();
+      c.moveTo(j1x, j1y);
+      c.lineTo(tipX, tipY);
+      c.stroke();
+      c.fillStyle = '#e2e8f0';
+      c.beginPath();
+      c.arc(baseX, baseY, 4.5, 0, Math.PI * 2);
+      c.fill();
+      c.fillStyle = '#f59e0b';
+      c.beginPath();
+      c.arc(j1x, j1y, 5, 0, Math.PI * 2);
+      c.fill();
+      c.fillStyle = modeColor;
+      c.beginPath();
+      c.arc(tipX, tipY, 4.5, 0, Math.PI * 2);
+      c.fill();
+
+      c.fillStyle = '#94a3b8';
+      c.font = '10px "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace';
+      c.fillText(`4D ACROBOT CATCH · θ1=${th1.toFixed(3)} θ2=${th2.toFixed(3)} ω=[${w1.toFixed(2)},${w2.toFixed(2)}]`, 12, 18);
+    } else if (sys.id === 'toffoli3q6d') {
+      // 6D 3-Qubit Toffoli Stabilizer: 3 coupled Pauli planes (x1,y1), (x2,y2), (x3,y3)
+      const rad = Math.min(splitX * 0.14, cssH * 0.27);
+      const qCenters = [
+        [splitX * 0.2, cy + 6, 0, 1, modeColor, 'Q1'],
+        [splitX * 0.5, cy + 6, 2, 3, '#38bdf8', 'Q2'],
+        [splitX * 0.8, cy + 6, 4, 5, '#c084fc', 'Q3'],
+      ];
+      c.strokeStyle = '#1e293b';
+      c.lineWidth = 1;
+      c.beginPath();
+      c.moveTo(qCenters[0][0] + rad, cy + 6);
+      c.lineTo(qCenters[1][0] - rad, cy + 6);
+      c.moveTo(qCenters[1][0] + rad, cy + 6);
+      c.lineTo(qCenters[2][0] - rad, cy + 6);
+      c.stroke();
+      for (const [qx, qy, ix, iy, col, lbl] of qCenters) {
+        c.strokeStyle = '#1e293b';
+        c.lineWidth = 1.2;
+        c.beginPath();
+        c.arc(qx, qy, rad, 0, Math.PI * 2);
+        c.stroke();
+        c.strokeStyle = 'rgba(52, 211, 153, 0.35)';
+        c.beginPath();
+        c.arc(qx, qy, rad * 0.38, 0, Math.PI * 2);
+        c.stroke();
+        c.strokeStyle = col;
+        c.lineWidth = 1.5;
+        c.beginPath();
+        for (let i = 0; i < trail.length; i++) {
+          const px = qx + Math.max(-1.1, Math.min(1.1, trail[i][ix] * 5.0)) * rad;
+          const py = qy - Math.max(-1.1, Math.min(1.1, trail[i][iy] * 5.0)) * rad;
+          if (i === 0) c.moveTo(px, py);
+          else c.lineTo(px, py);
+        }
+        c.stroke();
+        const lx = qx + Math.max(-1.1, Math.min(1.1, curState[ix] * 5.0)) * rad;
+        const ly = qy - Math.max(-1.1, Math.min(1.1, curState[iy] * 5.0)) * rad;
+        c.fillStyle = col;
+        c.beginPath();
+        c.arc(lx, ly, 3.8, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = '#94a3b8';
+        c.font = '10px "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace';
+        c.fillText(lbl, qx - 7, qy + rad + 14);
+      }
+      const r2 = curState.reduce((a, b) => a + b * b, 0);
+      const fidelity = Math.max(0, Math.min(1, 1 - 0.5 * r2));
+      c.fillStyle = '#94a3b8';
+      c.font = '10px "Google Sans Code", ui-monospace, SFMono-Regular, Menlo, monospace';
+      c.fillText(`6D 3-QUBIT TOFFOLI STABILIZER · 17,847 LEAVES · F=${(fidelity * 100).toFixed(2)}%`, 12, 18);
     } else if (sys.id === 'lindblad2q4d') {
       // Bell-manifold coherence disk + fidelity ring
       const rad = Math.min(splitX * 0.34, cssH * 0.36);
@@ -605,7 +777,7 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
     const hdr = el('div', 'eng-card-hdr');
     const liveBadge = el('span', 'pill eng-tier-a', `VERIFIED Q4.11 .pcbm · ${sys.cert.leaf_count.toLocaleString()} LEAVES · 0 AXIOMS`, 'p2sim.badge');
     hdr.append(
-      el('span', 'eng-card-title', 'LIVE CERTIFIED Q4.11 .pcbm PHYSICS & DISTURBANCE SIMULATOR (PHASE 2 · 6D / 2-QUBIT / SYMPLECTIC)', 'p2sim.hdr'),
+      el('span', 'eng-card-title', 'LIVE CERTIFIED Q4.11 .pcbm PHYSICS & DISTURBANCE SIMULATOR (5 SYSTEMS · 6D / ACROBOT / 3Q-TOFFOLI / 2Q-LINDBLAD / SYMPLECTIC)', 'p2sim.hdr'),
       liveBadge
     );
     card.append(hdr);

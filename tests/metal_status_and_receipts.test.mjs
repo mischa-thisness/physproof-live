@@ -102,7 +102,7 @@ test('vertical_ray.js proof keys exist in public/data/proofs.json and phase2_sim
 
   const p2Doc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/phase2-controllers.json'), 'utf8'));
   assert.equal(p2Doc.schema, 'pp-phase2-ctrl-v1');
-  for (const id of ['quadrotor6d', 'symplectic4d', 'lindblad2q4d']) {
+  for (const id of ['quadrotor6d', 'symplectic4d', 'lindblad2q4d', 'acrobot_hybrid4d', 'toffoli3q6d']) {
     const sys = p2Doc.systems[id];
     let s = sys.sample_initial_state.slice();
     const v0 = evalLyapunovV(sys, s);

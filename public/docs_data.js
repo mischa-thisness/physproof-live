@@ -470,7 +470,19 @@ export const DOC_META = Object.freeze({
     summary: 'Multi-repo /swarm /goal expedition prompt coordinating Colab GPU empirical campaigns and live #lab/quest streaming.',
   },
 
-  // --- Campaign Receipts & Verdict Cards (16) ---
+  // --- Campaign Receipts & Verdict Cards (19) ---
+  'forge:docs/research/forge_prover_swarm_receipt.md': {
+    date: '2026-12-21', docType: 'receipt', signal: 'U1 L4 · 14/24 Stock', words: 2210,
+    summary: 'Live Colab U1 NVIDIA L4 DeepSeek-Prover-V2-7B + shared slean repl swarm: 14/24 stock Lean v4.37.0 verified (6/14 pure CIC_0, 78.6x inner loop, 100% stock parity, 4/4 mutants killed, 2.73 CU).',
+  },
+  'forge:docs/research/pqc_superopt_receipt.md': {
+    date: '2026-12-21', docType: 'receipt', signal: 'U2 L4 · 21 PQC Kernels', words: 2034,
+    summary: 'Constant-time PQC superoptimizer across ML-KEM, X25519 & Keccak-f[1600] (RV64IM/AArch64/x86_64): 140M GPU evals (0 mismatches), 21/21 Z3 unsat & 3,493-line stock Lean v4.37.0 SuperoptPQC.lean (5/5 mutants killed).',
+  },
+  'forge:docs/research/metal_smt_silicon_fuzz_receipt.md': {
+    date: '2026-12-21', docType: 'receipt', signal: '2M LRAT · 81 RTL Mutants', words: 1894,
+    summary: 'Ephemeral GCP U3 Spot 2,000,000-query metal-smt differential QF_ABV + 1.07M stage0-lrat-check replays (0 disagreements) & 81-mutant physproof_soc.v RTL/Yosys audit (~$0.027 free credits, 0 orphans).',
+  },
   'forge:docs/research/2026-12-20_slean_v437_ab_benchmark_receipt.md': {
     date: '2026-12-20', docType: 'receipt', signal: 'ABBA · 14.7x / -97% VMA', words: 1993,
     summary: '12-part Colab EPYC ABBA benchmark of stock Lean v4.37.0 vs. vjeux/slean 1.7.0: 14.73x Mathlib import (-97% VMAs), 2.70x-2.84x system builds, 11.78x shared REPL (-83% RAM), 0-error leanchecker parity & 4/4 mutants killed.',
@@ -920,6 +932,9 @@ export const PANEL_DOCS = {
       {
         label: 'TRI-ULTRA FLEET, WAVE 2 & WAVE 3 CHARTER, RECEIPTS & VERDICT CARDS',
         items: [
+          { kind: 'AUDIT', tag: 'U1 PROVER', title: 'Forge Prover Swarm Receipt: DeepSeek-Prover-V2-7B + slean repl (14/24 Stock Lean v4.37.0, 78.6x Inner Loop)', repo: 'forge', path: 'docs/research/forge_prover_swarm_receipt.md' },
+          { kind: 'AUDIT', tag: 'U2 PQC CT', title: 'Post-Quantum CT Superoptimizer Receipt: ML-KEM/X25519/Keccak (140M GPU Evals, 21/21 Z3 & SuperoptPQC.lean)', repo: 'forge', path: 'docs/research/pqc_superopt_receipt.md' },
+          { kind: 'AUDIT', tag: 'U3 2M FUZZ', title: 'Metal-SMT 2M-Query Differential LRAT Fuzz & 81-Mutant physproof_soc.v RTL/Yosys Audit Receipt', repo: 'forge', path: 'docs/research/metal_smt_silicon_fuzz_receipt.md' },
           { kind: 'AUDIT', tag: 'SLEAN 1.7.0', title: 'Lean v4.37.0 vs. vjeux/slean 1.7.0 ABBA Receipt: 14.7x Mathlib Import, -97% VMAs, 11.8x Shared REPL & 0 False Greens', repo: 'forge', path: 'docs/research/2026-12-20_slean_v437_ab_benchmark_receipt.md' },
           { kind: 'CNL', tag: 'CNL-20261220-3702', title: 'Noetheron & Autophysis Execution Architecture: Narrow-Waist .bdag/.edag Strangler-Fig IR', repo: 'physproof', path: 'docs/council/CNL-20261220-3702_noetheron_autophysis_execution_strategy.md' },
           { kind: 'DR', tag: 'DR-20261219-E82E', title: 'Noetheron & Autophysis: Substrate-Reflexive Computational Physics & Active Discovery Language', repo: 'physproof', path: 'docs/research/DR-20261219-E82E_noetheron_autophysis_unified_physics_language.md' },

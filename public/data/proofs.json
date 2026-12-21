@@ -1293,6 +1293,63 @@
       "raw_bytes": 917538,
       "zero_axioms": true,
       "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "acrobot_hybrid4d_crown_e4",
+      "tier": "PhysProof · Tier-0 CIC₀ Neural Control",
+      "module": "PhysProof.Targets.NeuralControl.KernelReplay.AcrobotHybrid4DCert",
+      "decl": "PhysProof.NeuralControl.KernelReplay.AcrobotHybrid4DCert.acrobot_hybrid4d_crown_e4_certificate",
+      "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) 4D Global Acrobot Swing-Up + Upright Catch Q4.11 4->8->1 ReLU MLP exact integer certificate: 216 global energy-pumping tiles (rho_e=127/128), kernel-computed catch-box Lyapunov handoff (41,944 < 44,814), 981 upright Aff4 leaves (rho=31/32, ball trap, 4x4 Bareiss-Sylvester SPD), plus constructive refutations of 1-LSB bias/weight tampers & passive u=0 (570 decls, 138.7 KiB gz, 2,468.7 ms Wasm).",
+      "url": "/proof-acrobot_hybrid4d_crown_e4.ndjson.gz",
+      "gz_bytes": 142015,
+      "raw_bytes": 904372,
+      "zero_axioms": true,
+      "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "toffoli3q6d_crown_e4",
+      "tier": "PhysProof · Tier-0 CIC₀ Neural Control",
+      "module": "PhysProof.Targets.NeuralControl.KernelReplay.Toffoli3Q6DCert",
+      "decl": "PhysProof.NeuralControl.KernelReplay.Toffoli3Q6DCert.toffoli3q6d_crown_e4_certificate",
+      "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) 6D 3-Qubit Toffoli / Phase-Flip Stabilizer Q4.11 6->12->3 ReLU MLP exact integer Aff6 oblique-parallelotope certificate: 17,847 certified partition leaves (15,554 decrease + 2,292 outside + 1 insideBall, depth 24, rho=31/32, ball trap, 6x6 Bareiss-Sylvester SPD, full 17,847-leaf geometry proof), plus constructive refutations of 1-LSB bias/weight tampers & passive u=0 (1,033 decls, 411.1 KiB gz, 4,160.0 ms Wasm).",
+      "url": "/proof-toffoli3q6d_crown_e4.ndjson.gz",
+      "gz_bytes": 420991,
+      "raw_bytes": 2680753,
+      "zero_axioms": true,
+      "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "integer_gram_psd_cic0",
+      "tier": "PhysProof · Tier-0 CIC₀ Operator Theory",
+      "module": "PhysProof.Analysis.Operator.IntegerGramPSDCert",
+      "decl": "PhysProof.Analysis.Operator.IntegerGramPSDCert.integer_gram_psd_cic0_certificate",
+      "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) exact integer Gram matrix PSD/SPD kernel certificate (CNL-20261220-BEA0 Wave 3 PR 3A): universal G^T G symmetry, exact sum-of-squares quadratic form identity, nullspace characterization, congruence invariance, fraction-free 3x3 & 4x4 Bareiss-Sylvester SPD witnesses, plus constructive singular, indefinite (non-Gram) & non-symmetric negative controls (559 decls, 248.7 KiB gz, 291.9 ms Wasm).",
+      "url": "/proof-integer_gram_psd_cic0.ndjson.gz",
+      "gz_bytes": 254698,
+      "raw_bytes": 1596388,
+      "zero_axioms": true,
+      "wasm_profile": "mobile_instant"
+    },
+    {
+      "key": "leanos_superopt_chacha20",
+      "tier": "PhysProof OS · Superopt & CT",
+      "module": "PhysProofOS.SuperoptChaChaPoly",
+      "decl": "PhysProofOS.SuperoptChaChaPoly.superopt_chacha20_headline_bundle",
+      "summary": "RFC 8439 ChaCha20 ARX quarter-round constant-time RV64IM superopt certificate: 25->21 insns (-16.0%), official RFC 8439 §2.1.1 test vector, locked-PMP LeafFuncSysCtEquiv across all 4 words + 2 kernel-rejected mutants (rotl 15, secret beq branch; 3,793 decls, 3.14 MiB gz, 3,152 ms 1T Wasm, 0 bv_decide).",
+      "url": "/proof-leanos_superopt_chacha20.ndjson.gz",
+      "gz_bytes": 3293896,
+      "raw_bytes": 21846084
+    },
+    {
+      "key": "leanos_superopt_poly1305",
+      "tier": "PhysProof OS · Superopt & CT",
+      "module": "PhysProofOS.SuperoptChaChaPoly",
+      "decl": "PhysProofOS.SuperoptChaChaPoly.superopt_poly1305_headline_bundle",
+      "summary": "RFC 8439 Poly1305 F_{2^130-5} 5x26-bit carry propagation & branchless conditional subtraction RV64IM superopt certificate: 67->55 insns (-17.9%), exact boundary c=2^130-5->0 witness, locked-PMP LeafFuncSysCtEquiv across all 5 limbs + 2 kernel-rejected mutants (2^130-4 modulus, secret ld; 3,957 decls, 3.43 MiB gz, 4,260 ms 1T Wasm, 0 bv_decide).",
+      "url": "/proof-leanos_superopt_poly1305.ndjson.gz",
+      "gz_bytes": 3595027,
+      "raw_bytes": 23776148
     }
-  ]
+  ],
+  "proof_count": 121
 }
