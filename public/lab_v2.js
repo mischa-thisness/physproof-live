@@ -1893,10 +1893,13 @@ export async function mountLabV2Panel(rootEl, opts = {}) {
     const bFull = tip(domEl('button', 'btn btn-verify', 'OPEN FULL #LAB/QUEST COCKPIT (LIVE room=lab WS & CARDS) ->'), 'lab.v2.lens_telemetry');
     bFull.type = 'button';
     bFull.addEventListener('click', () => onSwitchLabTab?.('quest'));
+    const bSweep = tip(domEl('button', 'btn btn-verify', 'OPEN #LAB/SWEEP LIVE GPU OBSERVATORY ->'), 'lab.sweep.epistemic');
+    bSweep.type = 'button';
+    bSweep.addEventListener('click', () => onSwitchLabTab?.('sweep'));
     const bIdx = tip(domEl('button', 'btn btn-xs', 'OPEN VALIDATION IN #INDEX'), 'lab.v2.lens_omnibus');
     bIdx.type = 'button';
     bIdx.addEventListener('click', () => onOpenInIndex?.('PhysProof.Validation'));
-    ctaRow.append(bFull, bIdx, tip(domEl('span', 'lv2-pill lv2-st-e4', `Ed25519 pubkey ${ENGINE_ATTEST_PUBKEY_PREFIX}…`), 'lab.v2.cu_receipt'));
+    ctaRow.append(bFull, bSweep, bIdx, tip(domEl('span', 'lv2-pill lv2-st-e4', `Ed25519 pubkey ${ENGINE_ATTEST_PUBKEY_PREFIX}…`), 'lab.v2.cu_receipt'));
 
     // Tri-Ultra (3x Ultra-20x) + Dual-Host Native Extreme + PT Protopia Coordinated Compute Pool
     const triHdr = tip(

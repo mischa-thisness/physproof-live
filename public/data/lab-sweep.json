@@ -1,0 +1,208 @@
+{
+  "schema": "ppl-lab-sweep-v1",
+  "revision": 1,
+  "run_id": "combo-a-baseline-v1",
+  "status": "ARMED",
+  "title": "Live Empirical GPU Observatory — Combo A (C2 Kerr + C4 FP64 Cosmology + C3a CERN Dimuon)",
+  "subtitle": "Real-time multi-pool Tri-Ultra GPU sweep streaming every Kerr event, Malmquist 1/P_det reweight, BlackJAX NSS compression tick, and CMS Run2016G/H dimuon resonance file over room=lab",
+  "updated_at_utc": "2026-12-21T07:40:00Z",
+  "epistemic_notice": "Off-kernel empirical GPU computations (Class C / etier=4..5, kernel_authority = 0). Rational ArbBall, LDL^T, and Poisson CL_s witness digests are emitted alongside every completed step for independent Lean 4 / nanoda_lib verification.",
+  "budget": {
+    "cu_cap_total": 80.0,
+    "hours_cap": 6.0,
+    "u1_cu_cap": 55.0,
+    "u2_cu_cap": 25.0,
+    "reserve_floor_cu": 5500.0
+  },
+  "pools": {
+    "u1": {
+      "slot": "U1",
+      "lanes": ["C2-Full", "C4-Full"],
+      "status": "BASELINE_READY",
+      "sku": "Pending H100/A100 FP64 allocation",
+      "fp64_eps": 1.1102230246251565e-15,
+      "cu_spent": 0.0,
+      "elapsed_s": 0,
+      "vram_used_mb": 0,
+      "vram_total_mb": 0,
+      "gpu_watts": 0,
+      "stage": "Awaiting Combo A U1 launch",
+      "fallback_reason": ""
+    },
+    "u2": {
+      "slot": "U2",
+      "lanes": ["C3a-Full"],
+      "status": "BASELINE_READY",
+      "sku": "Pending L4/G4 allocation",
+      "cu_spent": 0.0,
+      "elapsed_s": 0,
+      "vram_used_mb": 0,
+      "vram_total_mb": 0,
+      "gpu_watts": 0,
+      "stage": "Awaiting Combo A U2 launch",
+      "fallback_reason": ""
+    }
+  },
+  "canaries": [
+    {
+      "id": "baseline-c2-imr-overlap",
+      "lane": "C2",
+      "name": "c2_full_imr_tautology_overlap",
+      "verdict": "KILLED",
+      "detail": "DisjointInspiralRingdownGate rejected overlapping inspiral/ringdown window"
+    },
+    {
+      "id": "baseline-c2-malmquist-blind",
+      "lane": "C2",
+      "name": "c2_malmquist_blind_region_pdet",
+      "verdict": "KILLED",
+      "detail": "Malmquist reweighter rejected P_det <= 0 blind-region injection"
+    },
+    {
+      "id": "baseline-c4-desi-transpose",
+      "lane": "C4",
+      "name": "c4_desi_lya_dh_dm_transpose",
+      "verdict": "KILLED",
+      "detail": "Typed (z_bin, ObservableTag) guard caught DESI DR2 Lya z=2.330 DH/DM swap"
+    },
+    {
+      "id": "baseline-c3a-lmu-ltau-hold",
+      "lane": "C3a",
+      "name": "c3a_u1_lmu_ltau_hold_enforced",
+      "verdict": "KILLED",
+      "detail": "Zero valence-quark coupling model u1_lmu_ltau kept strictly on HOLD"
+    }
+  ],
+  "c2": {
+    "status": "BASELINE_SEEDED",
+    "phase": "Wave 3 GW250114 baseline loaded; awaiting O4 GWTC-4.0 population GPU sweep",
+    "events_done": 1,
+    "events_total": 40,
+    "a_init_bench_km2": 237223.1,
+    "o4b_gr_concordance": "Zenodo 24860081: 76.9%-79.8% quantile (14 O4b events, 90% CI [-0.043, +0.122])",
+    "savi_log10_wealth": 0.0,
+    "events": [
+      {
+        "id": "GW250114_082203",
+        "snr": 80.0,
+        "m_raw": 63.71,
+        "chi_raw": 0.7242,
+        "m_rew": 61.49,
+        "chi_rew": 0.6699,
+        "a_init_km2": 237223.1,
+        "a_final_km2": 375615.0,
+        "delta_a_km2": 138391.9,
+        "p_det": 0.6521,
+        "malmquist_w": 1.5335,
+        "schw_overest_pct": 15.56,
+        "savi_log10_e": 1.42,
+        "witness_rational": "375615/237223"
+      }
+    ],
+    "t0_sweeps": [
+      { "t0_m": 0, "mode": "220", "af_med": 533387.7, "af_lo90": 498336.8, "af_hi90": 564100.4 },
+      { "t0_m": 12, "mode": "220", "af_med": 408061.0, "af_lo90": 354601.4, "af_hi90": 456019.4 },
+      { "t0_m": 15, "mode": "220", "af_med": 344828.0, "af_lo90": 267759.3, "af_hi90": 417856.9 },
+      { "t0_m": 18, "mode": "220", "af_med": 350063.7, "af_lo90": 257290.3, "af_hi90": 429973.3 },
+      { "t0_m": 20, "mode": "220", "af_med": 341070.2, "af_lo90": 250320.9, "af_hi90": 443815.0 },
+      { "t0_m": 0, "mode": "220+221", "af_med": 408668.0, "af_lo90": 372027.4, "af_hi90": 442896.5 },
+      { "t0_m": 6, "mode": "220+221", "af_med": 375615.0, "af_lo90": 328256.6, "af_hi90": 423929.1 },
+      { "t0_m": 9, "mode": "220+221", "af_med": 360817.4, "af_lo90": 300099.3, "af_hi90": 425529.4 },
+      { "t0_m": 12, "mode": "220+221", "af_med": 345578.6, "af_lo90": 260322.3, "af_hi90": 435800.8 },
+      { "t0_m": 15, "mode": "220+221", "af_med": 343123.8, "af_lo90": 250024.1, "af_hi90": 519144.1 },
+      { "t0_m": 18, "mode": "220+221", "af_med": 318433.2, "af_lo90": 228415.9, "af_hi90": 456492.9 },
+      { "t0_m": 20, "mode": "220+221", "af_med": 277502.9, "af_lo90": 198732.9, "af_hi90": 468961.2 }
+    ],
+    "savi_trajectory": [
+      { "n": 0, "event": "prior", "log10_e": 0.0 },
+      { "n": 1, "event": "GW250114_082203", "log10_e": 1.42 }
+    ]
+  },
+  "c4": {
+    "status": "BASELINE_SEEDED",
+    "phase": "Wave 3 DESI DR2 + Union3 + DESY5 baseline loaded; awaiting deep FP64 NSS + 17-pt dM_zp sweep",
+    "models_done": 4,
+    "models_total": 6,
+    "active_model": "w0waCDM",
+    "fp64_vs_fp32_ratio": 565400000.0,
+    "nss_trace": [
+      { "neg_ln_x": 0.5, "weight": 0.01, "ln_z": -18.4, "model": "w0waCDM" },
+      { "neg_ln_x": 3.0, "weight": 0.08, "ln_z": -15.2, "model": "w0waCDM" },
+      { "neg_ln_x": 6.0, "weight": 0.35, "ln_z": -13.1, "model": "w0waCDM" },
+      { "neg_ln_x": 9.0, "weight": 0.92, "ln_z": -12.3, "model": "w0waCDM" },
+      { "neg_ln_x": 11.5, "weight": 1.0, "ln_z": -12.15, "model": "w0waCDM" },
+      { "neg_ln_x": 14.0, "weight": 0.42, "ln_z": -12.12, "model": "w0waCDM" },
+      { "neg_ln_x": 17.0, "weight": 0.05, "ln_z": -12.11, "model": "w0waCDM" }
+    ],
+    "models": [
+      { "id": "lcdm", "label": "LCDM (Baseline)", "delta_ln_z": 0.0, "d_g": 2.98, "rhat": 1.0001, "ess": 12000, "verdict": "REFERENCE" },
+      { "id": "w0wa_union3", "label": "w0waCDM · Union3", "delta_ln_z": 2.58, "d_g": 4.80, "rhat": 1.0002, "ess": 11400, "verdict": "PRIOR_ROBUST" },
+      { "id": "w0wa_desy5", "label": "w0waCDM · DESY5 (0.00)", "delta_ln_z": 3.46, "d_g": 4.97, "rhat": 1.0001, "ess": 11200, "verdict": "DMZP_SENSITIVE" },
+      { "id": "w0wa_dovekie", "label": "w0waCDM · Dovekie", "delta_ln_z": -0.37, "d_g": 5.70, "rhat": 1.0003, "ess": 10800, "verdict": "PRIOR_SENSITIVE_HOLD" },
+      { "id": "w0wa_pantheon", "label": "w0waCDM · Pantheon+", "delta_ln_z": -2.03, "d_g": 4.92, "rhat": 1.0002, "ess": 11600, "verdict": "PRIOR_SENSITIVE_HOLD" }
+    ],
+    "ellipsoid": {
+      "w0_0": -0.7535,
+      "wa_0": -0.8445,
+      "dw0_ddm": 3.868,
+      "dwa_ddm": -11.312,
+      "cov": [[0.0033, -0.0122], [-0.0122, 0.0561]],
+      "dm_zp_star": -0.02688,
+      "ldl_witness": "L10=-122/33, D=[33/10000, 3629/330000]",
+      "grid": [
+        { "dm_zp": -0.040, "w0": -0.9026, "wa": -0.4250, "d2": 3.4534, "delta_ln_b": -4.43 },
+        { "dm_zp": -0.036, "w0": -0.8871, "wa": -0.4648, "d2": 4.4694, "delta_ln_b": -4.11 },
+        { "dm_zp": 0.000, "w0": -0.7535, "wa": -0.8445, "d2": 19.1366, "delta_ln_b": 3.46 },
+        { "dm_zp": 0.036, "w0": -0.6041, "wa": -1.2985, "d2": 47.8395, "delta_ln_b": 18.05 },
+        { "dm_zp": 0.040, "w0": -0.5933, "wa": -1.3304, "d2": 46.7869, "delta_ln_b": 20.11 }
+      ]
+    }
+  },
+  "c3a": {
+    "status": "BASELINE_SEEDED",
+    "phase": "Wave 2 57-file baseline loaded; awaiting U2 GPU full 2-3000 GeV crystallization + 100k MC LEE sweep",
+    "files_done": 0,
+    "files_total": 57,
+    "events_scanned": 94148416,
+    "dimuon_pairs": 12222327,
+    "xrdcp_mb_s": 78.88,
+    "mc_trials_done": 0,
+    "mc_trials_target": 100000,
+    "p_global_gv": 0.7452,
+    "u_max_obs": 3.8532,
+    "u1_lmu_ltau_status": "HOLD (0 valence-quark charges)",
+    "spectrum_edges_gev": [],
+    "spectrum_counts": [],
+    "dy_fit_gev": [],
+    "dy_fit_counts": [],
+    "cls_grid": {
+      "masses_gev": [500, 1000, 1500, 2100],
+      "g_values": [0.20, 0.50],
+      "cls_95_g_curve": [
+        { "mass_gev": 500, "g_excl_95": 0.11, "cls_at_020": 1.07e-13, "excluded_020": true },
+        { "mass_gev": 1000, "g_excl_95": 0.18, "cls_at_020": 0.019406, "excluded_020": true },
+        { "mass_gev": 1500, "g_excl_95": 0.27, "cls_at_020": 0.228799, "excluded_020": false },
+        { "mass_gev": 2100, "g_excl_95": 0.39, "cls_at_020": 0.45, "excluded_020": false }
+      ]
+    },
+    "lee_curve": [
+      { "u": 1.0, "p_gv": 0.99, "p_mc": 0.98 },
+      { "u": 2.0, "p_gv": 0.89, "p_mc": 0.86 },
+      { "u": 3.85, "p_gv": 0.7452, "p_mc": 0.71 },
+      { "u": 6.0, "p_gv": 0.35, "p_mc": 0.32 },
+      { "u": 9.0, "p_gv": 0.088, "p_mc": 0.081 },
+      { "u": 12.0, "p_gv": 0.020, "p_mc": 0.018 },
+      { "u": 16.0, "p_gv": 0.0027, "p_mc": 0.0024 }
+    ]
+  },
+  "frames": [
+    {
+      "id": "frame-0-baseline",
+      "seq": 0,
+      "ts_utc": "2026-12-21T07:40:00Z",
+      "lane": "SYSTEM",
+      "kind": "baseline",
+      "summary": "Combo A Live Observatory seeded from verified Wave 2 & Wave 3 baselines; armed for U1 (C2+C4 FP64) and U2 (C3a CERN GPU) real-time telemetry"
+    }
+  ]
+}

@@ -50,6 +50,7 @@ import {
 } from './metal_status_policy';
 import { processLabQuestManifestPut } from './lab_quest_guard';
 import { processLabSiliconManifestPut } from './lab_silicon_guard';
+import { processLabSweepManifestPut } from './lab_sweep_guard';
 import { processLabZetaManifestPut } from './lab_zeta_guard';
 import {
   crc32HexWasm,
@@ -403,6 +404,7 @@ const ALLOWED_EDGE_AGENT_EXACT = new Set<string>([
   '/lab-pi.json',
   '/lab-quest.json',
   '/lab-silicon.json',
+  '/lab-sweep.json',
   '/lab-zeta.json',
   '/lab-v2.json',
   '/lab-omnibus.json',
@@ -3034,6 +3036,15 @@ async function handleSyncUpload(
     return jsonResponse(res.body, res.status);
   }
 
+  if (target === 'head/lab-sweep.json' || target === 'lab-sweep.json' || target === 'lab/sweep.json') {
+    const text = await request.text();
+    const res = await processLabSweepManifestPut(text, env.CORPUS_R2, crc32HexWasm);
+    if (res.status === 200) {
+      ctx.waitUntil(purgeEdgeCache(url.origin, ['/lab-sweep.json']));
+    }
+    return jsonResponse(res.body, res.status);
+  }
+
   if (target === 'head/lab-v2.json' || target === 'lab-v2.json') {
     const text = await request.text();
     if (text.length > 262144) {
@@ -3669,6 +3680,10 @@ async function dispatchFetch(
 
   if (pathname === '/lab-quest.json') {
     return handleLabShardJson(request, env, ctx, '/lab-quest.json', 'head/lab-quest.json', '/data/lab-quest.json');
+  }
+
+  if (pathname === '/lab-sweep.json') {
+    return handleLabShardJson(request, env, ctx, '/lab-sweep.json', 'head/lab-sweep.json', '/data/lab-sweep.json');
   }
 
   if (pathname === '/lab-v2.json') {

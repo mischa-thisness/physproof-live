@@ -129,6 +129,11 @@ export const OBS_ICON_SPECS = Object.freeze({
   'lab-silicon': [
     ['path', { d: 'M2 7h3.2M5.2 3.4v7.2M7.2 4.3v5.4M7.2 4.8h2.6V2.2M7.2 9.2h2.6v2.6M9.8 7h2.2' }],
   ],
+  'lab-sweep': [
+    ['circle', { cx: 7, cy: 7, r: 5.1 }],
+    ['path', { d: 'M7 7L10.8 3.8M3.2 9.2c1.2-1.8 2.4-2.2 3.8-2.2 1.3 0 2.5-.6 3.7-2.2' }],
+    ['circle', { cx: 7, cy: 7, r: 1.1, fill: 'currentColor', stroke: 'none' }],
+  ],
   goal: [
     ['circle', { cx: 7, cy: 7, r: 5.1 }],
     ['circle', { cx: 7, cy: 7, r: 2.6 }],
