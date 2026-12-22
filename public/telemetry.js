@@ -96,6 +96,7 @@ function readNavTiming() {
     dnsMs: +Math.max(0, nav.domainLookupEnd - nav.domainLookupStart).toFixed(2),
     tlsMs: nav.secureConnectionStart > 0 ? +Math.max(0, nav.connectEnd - nav.secureConnectionStart).toFixed(2) : 0,
     domInteractiveMs: +Math.max(0, nav.domInteractive).toFixed(2),
+    fullLoadMs: +(nav.loadEventEnd > 0 ? nav.loadEventEnd : Math.max(0, performance.now())).toFixed(2),
     transferBytes: nav.transferSize || 0,
   };
 }

@@ -199,6 +199,13 @@ jobs:
           if [ -n "$SYNC_TOKEN" ] && [ -n "$SYNC_URL" ]; then
             SHA=$(python -c "import json; print(json.load(open('_fresh/meta.json'))['head_sha'])")
             curl -fsS -A "physproof-live-ci/1.0" -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: physproof.bin" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/physproof.bin "$SYNC_URL/"
+            python scripts/build_physproof_deltas.py --current _fresh/physproof.bin --git-history 5 --out-dir _fresh/deltas || true
+            TARGET_SHA256=$(python -c "import hashlib; print(hashlib.sha256(open('_fresh/physproof.bin','rb').read()).hexdigest())")
+            for delta in _fresh/deltas/*.dcb _fresh/deltas/*.dcz; do
+              [ -f "$delta" ] || continue
+              dname=$(basename "$delta")
+              curl -fsS -A "physproof-live-ci/1.0" -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: physproof-deltas/${dname}" -H "X-PhysProof-Target-Sha256: $TARGET_SHA256" -H "X-PhysProof-Sha: $SHA" --data-binary @"$delta" "$SYNC_URL/"
+            done
             if [ -f "_fresh/vendor.bin" ]; then
               curl -fsS -A "physproof-live-ci/1.0" -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: vendor.bin" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/vendor.bin "$SYNC_URL/"
             fi

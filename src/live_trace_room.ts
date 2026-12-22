@@ -283,6 +283,8 @@ export interface LiveEventsPage {
   total_events: number;
   has_more_before: boolean;
   has_more_after: boolean;
+  next_before_seq?: number;
+  next_after_seq?: number;
   events: StoredTraceEvent[];
   filtered?: boolean;
   scanned_window?: number;
@@ -932,6 +934,8 @@ export class LiveTraceRoom extends DurableObject<Env> {
         total_events: bounds.total_events || 0,
         has_more_before: events.length > 0 && bounds.first_seq > 0 && firstInPage > bounds.first_seq,
         has_more_after: events.length > 0 && bounds.latest_seq > 0 && lastInPage < bounds.latest_seq,
+        next_before_seq: firstInPage,
+        next_after_seq: lastInPage,
         events,
       };
     }
@@ -983,16 +987,20 @@ export class LiveTraceRoom extends DurableObject<Env> {
     const windowLastSeq = rawWindow.length ? rawWindow[rawWindow.length - 1].seq : 0;
     const firstInPage = events.length ? events[0].seq : windowFirstSeq;
     const lastInPage = events.length ? events[events.length - 1].seq : windowLastSeq;
+    const nextBeforeSeq = !isForward && matched.length > lim ? firstInPage : windowFirstSeq;
+    const nextAfterSeq = isForward && matched.length > lim ? lastInPage : windowLastSeq;
     return {
       first_seq: bounds.first_seq || 0,
       latest_seq: bounds.latest_seq || 0,
       total_events: bounds.total_events || 0,
       has_more_before:
         (matched.length > lim && !isForward) ||
-        (windowFirstSeq > 0 && bounds.first_seq > 0 && firstInPage > bounds.first_seq),
+        (windowFirstSeq > 0 && bounds.first_seq > 0 && nextBeforeSeq > bounds.first_seq),
       has_more_after:
         (matched.length > lim && isForward) ||
-        (windowLastSeq > 0 && bounds.latest_seq > 0 && lastInPage < bounds.latest_seq),
+        (windowLastSeq > 0 && bounds.latest_seq > 0 && nextAfterSeq < bounds.latest_seq),
+      next_before_seq: nextBeforeSeq,
+      next_after_seq: nextAfterSeq,
       events,
       filtered: true,
       scanned_window: rawWindow.length,

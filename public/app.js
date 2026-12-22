@@ -173,7 +173,7 @@ let soloVendorKey = '';
 let vendorOnlyMode = false;
 const WIDE_INDEX_MIN_PX = 1480;
 let searchLatencyHist = [];
-let coldBootMsLast = 0;
+let coldBootMsLast = 0, wasmComputeMsLast = 0;
 let sortMode = 13;
 let sortDir = 0; // 0 = default (desc / A-Z), 1 = reversed (asc / Z-A)
 let openDossierId = -1;
@@ -1517,7 +1517,7 @@ function ensureTelemetryUiLoaded() {
     onBuildSnapshot: (b) => ensureLiveUiLoaded().then((lui) => lui?.scheduleBuildTelemetryRender(b, false)),
     onBuildDelta: (d) => ensureLiveUiLoaded().then((lui) => lui?.applyBuildDelta(d, false)),
     setAgentsOpen: (open) => setAgentsOpenRef(open),
-    getEngineStats: () => ({ coldBootMs: coldBootMsLast, searchLatencyHist, binBytes: meta?.bin_bytes || 0, modCount: rows.length }),
+    getEngineStats: () => ({ coldBootMs: coldBootMsLast, wasmComputeMs: wasmComputeMsLast, searchLatencyHist, binBytes: meta?.bin_bytes || 0, modCount: rows.length }),
   }))).catch((err) => { telemetryUiPromise = null; console.error('telemetry_ui load failed:', err); return null; });
   return telemetryUiPromise;
 }
@@ -1822,21 +1822,23 @@ function switchView(mode, subTab = null) {
   engineController?.setPaused?.(mode !== 'engine');
   if (!isTel) telemetryUi?.deactivate();
   const setHash = (h) => { if (location.hash !== h) history.replaceState(null, '', h); };
+  const doneR = (p, m) => Promise.resolve(p).finally(() => window.__pplRouteReady?.(m));
   if (isTel) {
     livePaneEl.hidden = true;
-    ensureTelemetryUiLoaded().then((ui) => { if (currentMode === 'telemetry') ui?.activate(); });
+    doneR(ensureTelemetryUiLoaded().then((ui) => currentMode === 'telemetry' && ui?.activate()), 'telemetry');
     if (!/^#telemetry(?:\/|$)/.test(location.hash)) setHash('#telemetry');
-  } else if (isGraph) { ensureGraphMounted(); setHash('#graph'); }
-  else if (isRiscv) { ensureRiscvMounted(); if (location.hash !== '#os') history.replaceState(null, '', '#os'); }
-  else if (isSoc) { ensureSocMounted(); setHash('#soc'); }
-  else if (mode === 'journal') { ensureJournalMounted(); setHash('#journal'); }
-  else if (isControl) { ensureControlMounted(); setHash('#control'); }
+  } else if (isGraph) { doneR(ensureGraphMounted(), 'graph'); setHash('#graph'); }
+  else if (isRiscv) { doneR(ensureRiscvMounted(), 'riscv'); if (location.hash !== '#os') history.replaceState(null, '', '#os'); }
+  else if (isSoc) { doneR(ensureSocMounted(), 'soc'); setHash('#soc'); }
+  else if (mode === 'journal') { doneR(ensureJournalMounted(), 'journal'); setHash('#journal'); }
+  else if (isControl) { doneR(ensureControlMounted(), 'control'); setHash('#control'); }
   else if (mode === 'lab') {
-    ensureLabMounted(subTab);
+    doneR(ensureLabMounted(subTab), 'lab');
     const effTab = subTab || labController?.getActiveLab?.() || null;
     setHash(effTab && effTab !== 'bell' ? `#lab/${effTab}` : (parseLabHash(location.hash) ? location.hash : '#lab'));
-  } else if (mode === 'engine') { ensureEngineMounted(); setHash('#engine'); }
+  } else if (mode === 'engine') { doneR(ensureEngineMounted(), 'engine'); setHash('#engine'); }
   else {
+    window.__pplRouteReady?.('index');
     const h = location.hash;
     const keepVerify = h === '#verify' && !kernelDrawerEl.hidden;
     if (!keepVerify && /^#(?:telemetry(?:\/[a-z0-9_-]+)?|graph|os|riscv|soc|journal|control|lab(?:\/[a-z0-9_-]+)?|engine|verify|live(?:-physproof|-lean-os|-soc)?)$/.test(h)) history.replaceState(null, '', '/');
@@ -2313,6 +2315,7 @@ async function boot() {
     latestLeanOsBuild = baked.buildLeanOs;
   }
 
+  const tWasm0 = performance.now();
   const { instance } = await WebAssembly.instantiate(wasmBytes, { env: { memory: mem } });
   wasmInstance = instance;
   wasmMemory = mem;
@@ -2464,57 +2467,43 @@ async function boot() {
   initPool();
   syncResponsiveIndexPreset(false);
   const firstSearchUs = +Math.max(1, runSearch(true)).toFixed(1);
+  wasmComputeMsLast = +(performance.now() - tWasm0).toFixed(1);
   const bootMs = +(performance.now() - tBoot).toFixed(1);
   coldBootMsLast = bootMs;
   const wasmLen = wasmBytes.byteLength || baked?.wasmBytes || 0;
-  el('stat-perf').title = `Single-URL boot: ${bootMs} ms | Inlined Wasm: ${wasmLen} B`;
+  el('stat-perf').title = `Wasm compute: ${wasmComputeMsLast} ms | Full load: ${bootMs} ms | Wasm: ${wasmLen} B`;
   renderEngineHudViz();
 
   if (location.hash) routeHash();
+  else window.__pplRouteReady?.('index');
   const bootSrc = new URLSearchParams(location.search).get('src');
   if (bootSrc) {
     const sp = new URLSearchParams(location.search);
     openLeanViewer(bootSrc, { repo: sp.get('repo') || undefined, sha: sp.get('sha') || undefined, line: Number(sp.get('line')) || 0, kind: sp.get('kind') || undefined });
   }
 
-  import(assetUrl('/telemetry.js'))
-    .then(({ startTelemetry }) =>
-      startTelemetry(
-        { coldBootMs: bootMs, wasmBytes: wasmLen, wasmSearchUs: firstSearchUs },
-        (rm) => {
-          if (!rm) return;
-          if (mergeLiveActiveModules(rm.main?.active_modules)) scheduleIndexLiveRefresh(sortMode === 13 || liveOnlyFilter, false);
-          if (!livePaneEl.hidden) return;
-          if (rm.main?.build) latestBuild = rm.main.build;
-          if (rm['lean-os']?.build) latestLeanOsBuild = rm['lean-os'].build;
-          applyBakedLiveHeader(rm.main?.status, rm['lean-os']?.status, rm.soc?.status);
-        },
-        (fresh, freshBin) => {
-          meta = fresh; populateHeader();
-          if (freshBin) {
-            tagsManifestPromise = null; mountCorpusBin(freshBin, true); renderHudMicroViz(rows); runSearch(true);
-            if (graphController) {
-              const pc = graphController.getCameraState?.(), pf = graphController.getInFlightModules?.() || [];
-              graphController.destroy?.(); graphController = null;
-              if (currentMode === 'graph') ensureGraphMounted().then((g) => { g?.restoreCameraState?.(pc); g?.announceLandedModules?.(pf); });
-            }
-          } else graphController?.updateCorpusMeta?.(fresh);
-        },
-        () => meta
-      )
-    )
-    .catch(() => {});
+  import(assetUrl('/telemetry.js')).then(({ startTelemetry }) => startTelemetry({ coldBootMs: bootMs, wasmComputeMs: wasmComputeMsLast, wasmBytes: wasmLen, wasmSearchUs: firstSearchUs }, (rm) => {
+    if (!rm) return;
+    if (mergeLiveActiveModules(rm.main?.active_modules)) scheduleIndexLiveRefresh(sortMode === 13 || liveOnlyFilter, false);
+    if (!livePaneEl.hidden) return;
+    if (rm.main?.build) latestBuild = rm.main.build;
+    if (rm['lean-os']?.build) latestLeanOsBuild = rm['lean-os'].build;
+    applyBakedLiveHeader(rm.main?.status, rm['lean-os']?.status, rm.soc?.status);
+  }, (fresh, freshBin) => {
+    meta = fresh; populateHeader();
+    if (freshBin) {
+      tagsManifestPromise = null; mountCorpusBin(freshBin, true); renderHudMicroViz(rows); runSearch(true);
+      if (graphController) {
+        const pc = graphController.getCameraState?.(), pf = graphController.getInFlightModules?.() || [];
+        graphController.destroy?.(); graphController = null;
+        if (currentMode === 'graph') ensureGraphMounted().then((g) => { g?.restoreCameraState?.(pc); g?.announceLandedModules?.(pf); });
+      }
+    } else graphController?.updateCorpusMeta?.(fresh);
+  }, () => meta)).catch(() => {});
 
   if ('modelContext' in navigator || 'modelContext' in document) {
-    runIdle(() => {
-      import(assetUrl('/webmcp.js'))
-        .then((mod) => {
-          if (typeof mod.registerWebMcpTools === 'function') mod.registerWebMcpTools();
-        })
-        .catch(() => {});
-    });
+    runIdle(() => import(assetUrl('/webmcp.js')).then((m) => m.registerWebMcpTools?.()).catch(() => {}));
   }
-
   runIdle(() => {
     Promise.allSettled([ensureTagsManifestLoaded(), ensureProofsManifestLoaded(), ensureSocManifestLoaded()]).then(([tR, pR, sR]) => {
       let dirty = (tR.status === 'fulfilled' && !!tR.value) || (sR.status === 'fulfilled' && !!sR.value);
@@ -2527,13 +2516,7 @@ async function boot() {
       }
       if (dirty && currentMode === 'index') { renderPool(true); if (openDossierId >= 0) openModuleDossier(openDossierId); }
     });
-    if (liveOnlyFilter || colPreset === 'live' || baked?.live?.active || baked?.liveLeanOs?.active || baked?.liveSoc?.active || baked?.build?.status === 'running') {
-      ensureLiveUiLoaded().then((ui) => ui?.syncLiveConnections());
-    }
+    if (liveOnlyFilter || colPreset === 'live' || baked?.live?.active || baked?.liveLeanOs?.active || baked?.liveSoc?.active || baked?.build?.status === 'running') ensureLiveUiLoaded().then((ui) => ui?.syncLiveConnections());
   });
 }
-
-boot().catch((err) => {
-  matchCountEl.textContent = 'LOAD ERR';
-  console.error('physproof-live boot failed:', err);
-});
+boot().catch((err) => { matchCountEl.textContent = 'LOAD ERR'; console.error('physproof-live boot failed:', err); });

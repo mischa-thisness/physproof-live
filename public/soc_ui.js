@@ -3319,7 +3319,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
   // Lazy-mount consolidated Bare-Metal Commercial Silicon Workbench (physproof-system/metal) directly inside #soc
   const metalWorkbenchEl = rootEl.querySelector('#soc-metal-workbench');
   if (metalWorkbenchEl) {
-    import(`./soc_metal_panel.js${SOC_ASSET_SEARCH}`)
+    await import(`./soc_metal_panel.js${SOC_ASSET_SEARCH}`)
       .then((m) => m?.mountSocMetalPanel?.(metalWorkbenchEl, { onOpenSource, onVerifyProof }))
       .catch(() => {});
   }

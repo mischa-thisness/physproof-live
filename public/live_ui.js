@@ -6765,7 +6765,10 @@ export function createLiveUi(ctx) {
         }
         syncTopFab();
         paintEkgCanvas();
-        if (!ch.hydratedAll && !ch.hydrating && ch.wantConnected && ch.totalHeight > 0) {
+        if (ch.query && ch.searcher && ch.totalHeight > 0) {
+          const rem = ch.totalHeight - (sTop + (opts.feedEl.clientHeight || 500));
+          if (rem < 900) ch.searcher.loadNextPage();
+        } else if (!ch.hydratedAll && !ch.hydrating && ch.wantConnected && ch.totalHeight > 0) {
           const rem = ch.totalHeight - (sTop + (opts.feedEl.clientHeight || 500));
           if (rem < 900) hydrateFullHistory(2);
         }
@@ -7017,12 +7020,34 @@ export function createLiveUi(ctx) {
       }
     }
 
+    const isRoomVisible = () => !livePaneEl.hidden && activeRooms.has(room);
     function setSearchQuery(q) {
       ch.query = q || '';
       rebuildIndexAndOffsets('search', 0);
-      if (ch.query.trim() && !ch.hydratedAll && ch.wantConnected) {
-        hydrateFullHistory(Infinity);
+      if (!ch.query.trim()) {
+        ch.searcher?.cancel?.();
+        return;
       }
+      if (ch.hydratedAll || !ch.wantConnected || !isRoomVisible()) return;
+      const runS = () => ch.searcher?.schedule(ch.query);
+      if (ch.searcher) { runS(); return; }
+      import(liveAssetUrl('/live_search.js')).then((m) => {
+        if (!ch.searcher && m?.createRoomServerSearcher) {
+          ch.searcher = m.createRoomServerSearcher({
+            room,
+            isTelemetryHub: Boolean(opts.isTelemetryHub),
+            debounceMs: 250,
+            isVisible: () => Boolean(ch.wantConnected && isRoomVisible()),
+            normalizeEvent: normalizeTelemetryEvent,
+            onBatch: (evs, page) => {
+              if (Number(page?.total_events) > ch.totalServerEvents) ch.totalServerEvents = Number(page.total_events);
+              if (ingestBatch(evs) > 0) rebuildIndexAndOffsets('search-page', 0);
+            },
+            onStateChange: (st) => { ch.searchState = st; updateHistoryFooter(); },
+          });
+        }
+        runS();
+      }).catch(() => {});
     }
 
     async function jumpToStart() {
@@ -7218,6 +7243,7 @@ export function createLiveUi(ctx) {
         clearTimeout(ch.flushTimer);
         ch.flushTimer = null;
       }
+      if (ch.searcher) ch.searcher.cancel();
       if (ch.hydrateAbort) {
         try { ch.hydrateAbort.abort(); } catch (_) {}
         ch.hydrateAbort = null;
@@ -8448,7 +8474,11 @@ export function createLiveUi(ctx) {
     liveSearchEl.addEventListener('input', () => {
       const q = liveSearchEl.value;
       if (liveSearchToggleEl) liveSearchToggleEl.classList.toggle('has-query', Boolean(q.trim()));
-      for (const r of allLiveRooms) r.setSearchQuery(q);
+      for (const [rm, r] of [
+        ['main', mainLiveRoom], ['lean-os', leanOsLiveRoom], ['soc', socLiveRoom], ['lab', labLiveRoom], ['telemetry', telemetryLiveRoom],
+      ]) {
+        if (activeRooms.has(rm) || !q.trim()) r.setSearchQuery(q);
+      }
     });
     liveSearchEl.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {

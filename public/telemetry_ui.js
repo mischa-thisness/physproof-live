@@ -76,6 +76,7 @@ export function createTelemetryUi(ctx) {
   } = ctx;
 
   ensureTelemetryVizCss(assetUrl);
+  let lastFieldBootQ = null;
 
   const telemetryViewEl = el('telemetry-view');
   const telScopeGroupEl = el('tel-scope-group');
@@ -1444,10 +1445,15 @@ export function createTelemetryUi(ctx) {
     const qBoot = useSnapTotals
       ? { p50: Number(snapCohortTotals.median_boot_ms) || 0, p95: Number(snapCohortTotals.p95_boot_ms) || 0 }
       : calcQ(arr.map((s) => s.cold_boot_ms));
+    lastFieldBootQ = qBoot;
     el('t-ttfb').textContent = qTtfb.p50 ? `${qTtfb.p50.toFixed(1)}ms` : '—';
     el('t-ttfb').title = qTtfb.p95 ? `p50 ${qTtfb.p50.toFixed(1)}ms · p95 ${qTtfb.p95.toFixed(1)}ms (log.wasm)` : '';
     el('t-boot').textContent = qBoot.p50 ? `${qBoot.p50.toFixed(1)}ms` : '—';
-    el('t-boot').title = qBoot.p95 ? `p50 ${qBoot.p50.toFixed(1)}ms · p95 ${qBoot.p95.toFixed(1)}ms (log.wasm)` : '';
+    const localWasmMs = ctx.getEngineStats?.()?.wasmComputeMs || 0;
+    el('t-boot').title = qBoot.p95
+      ? `Full load (field): p50 ${qBoot.p50.toFixed(1)}ms · p95 ${qBoot.p95.toFixed(1)}ms | Client Wasm compute: ${localWasmMs > 0 ? `${localWasmMs.toFixed(1)}ms` : '—'}`
+      : '';
+    renderWasmDiagnostics();
     el('t-h3').textContent = useSnapTotals
       ? `${Number(snapCohortTotals.http3_pct) || 0}%`
       : `${arr.length ? Math.round((100 * arr.filter((s) => s.http_proto === 'HTTP/3').length) / total) : 0}%`;
@@ -2356,9 +2362,15 @@ export function createTelemetryUi(ctx) {
     const frag = document.createDocumentFragment();
     const kpiRow = document.createElement('div');
     kpiRow.className = 'tel-arch-grid';
+    const wasmComputeLabel = st.wasmComputeMs > 0
+      ? `${st.wasmComputeMs.toFixed(1)} ms (${medUs}µs search)`
+      : `${medUs}µs med / ${lastUs}µs last`;
+    const fieldLoadLabel = lastFieldBootQ && lastFieldBootQ.p50 > 0
+      ? `p50 ${lastFieldBootQ.p50.toFixed(1)} ms · p95 ${lastFieldBootQ.p95.toFixed(1)} ms`
+      : (st.coldBootMs > 0 ? `${st.coldBootMs.toFixed(1)} ms (local)` : 'awaiting telemetry');
     for (const [k, v, cls] of [
-      ['COLD BOOT', st.coldBootMs > 0 ? `${st.coldBootMs.toFixed(1)} ms` : '<20 ms', 'c-pure'],
-      ['WASM SEARCH (MED / LAST)', `${medUs}µs / ${lastUs}µs`, 'c-live'],
+      ['WASM COMPUTE TIME', wasmComputeLabel, 'c-pure'],
+      ['FULL LOAD TIME (FIELD)', fieldLoadLabel, 'c-live'],
       ['PPL3 CORPUS INDEX', st.binBytes ? `${(st.binBytes / 1024).toFixed(0)} KB (${fmtNum(st.modCount || 0)} mod)` : 'Loaded', ''],
       ['ACTIVE ARCHITECTURE', 'Zero-glue #![no_std] Rust Wasm · Strict CSP', 'c-pure'],
     ]) {

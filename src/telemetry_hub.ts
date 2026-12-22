@@ -1331,51 +1331,121 @@ export class TelemetryHub extends DurableObject<Env> {
     after_seq?: number;
     limit?: number;
     include_payload?: boolean;
+    query?: string;
   } = {}) {
     const bounds = this.readBounds();
     const lim = Math.max(1, Math.min(2000, Math.floor(opts.limit || 500)));
+    const qFilter = typeof opts.query === 'string' ? opts.query.trim().toLowerCase() : '';
     const cols = opts.include_payload
       ? 'seq, ts, sid, kind, vw, vh, dpr, hz, browser, colo, summary, source, payload_json'
       : 'seq, ts, sid, kind, vw, vh, dpr, hz, browser, colo, summary, source';
 
-    let events: StoredTelemetryEvent[];
+    if (!qFilter) {
+      let events: StoredTelemetryEvent[];
+      if (typeof opts.before_seq === 'number' && opts.before_seq > 0) {
+        events = this.ctx.storage.sql
+          .exec<StoredTelemetryEvent>(
+            `SELECT ${cols} FROM telemetry_events WHERE seq < ? ORDER BY seq DESC LIMIT ?`,
+            Math.floor(opts.before_seq),
+            lim
+          )
+          .toArray();
+      } else if (typeof opts.after_seq === 'number' && opts.after_seq >= 0) {
+        events = this.ctx.storage.sql
+          .exec<StoredTelemetryEvent>(
+            `SELECT ${cols} FROM telemetry_events WHERE seq > ? ORDER BY seq ASC LIMIT ?`,
+            Math.floor(opts.after_seq),
+            lim
+          )
+          .toArray();
+      } else {
+        events = this.ctx.storage.sql
+          .exec<StoredTelemetryEvent>(
+            `SELECT ${cols} FROM telemetry_events ORDER BY seq DESC LIMIT ?`,
+            lim
+          )
+          .toArray();
+      }
+
+      let minSeqInPage = Infinity;
+      let maxSeqInPage = 0;
+      for (const e of events) {
+        if (e.seq < minSeqInPage) minSeqInPage = e.seq;
+        if (e.seq > maxSeqInPage) maxSeqInPage = e.seq;
+      }
+
+      return {
+        ...bounds,
+        has_more_before: events.length > 0 && bounds.first_seq > 0 && minSeqInPage > bounds.first_seq,
+        has_more_after: events.length > 0 && bounds.latest_seq > 0 && maxSeqInPage < bounds.latest_seq,
+        next_before_seq: Number.isFinite(minSeqInPage) ? minSeqInPage : 0,
+        next_after_seq: maxSeqInPage,
+        events,
+      };
+    }
+
+    const SCAN_WINDOW = 5000;
+    const isForward = !(typeof opts.before_seq === 'number' && opts.before_seq > 0) &&
+      typeof opts.after_seq === 'number' && opts.after_seq >= 0;
+    let rawWindow: StoredTelemetryEvent[];
     if (typeof opts.before_seq === 'number' && opts.before_seq > 0) {
-      events = this.ctx.storage.sql
+      rawWindow = this.ctx.storage.sql
         .exec<StoredTelemetryEvent>(
           `SELECT ${cols} FROM telemetry_events WHERE seq < ? ORDER BY seq DESC LIMIT ?`,
           Math.floor(opts.before_seq),
-          lim
+          SCAN_WINDOW
         )
         .toArray();
-    } else if (typeof opts.after_seq === 'number' && opts.after_seq >= 0) {
-      events = this.ctx.storage.sql
+    } else if (isForward) {
+      rawWindow = this.ctx.storage.sql
         .exec<StoredTelemetryEvent>(
           `SELECT ${cols} FROM telemetry_events WHERE seq > ? ORDER BY seq ASC LIMIT ?`,
-          Math.floor(opts.after_seq),
-          lim
+          Math.floor(opts.after_seq!),
+          SCAN_WINDOW
         )
         .toArray();
     } else {
-      events = this.ctx.storage.sql
+      rawWindow = this.ctx.storage.sql
         .exec<StoredTelemetryEvent>(
           `SELECT ${cols} FROM telemetry_events ORDER BY seq DESC LIMIT ?`,
-          lim
+          SCAN_WINDOW
         )
         .toArray();
     }
 
-    let minSeqInPage = Infinity;
-    let maxSeqInPage = 0;
-    for (const e of events) {
-      if (e.seq < minSeqInPage) minSeqInPage = e.seq;
-      if (e.seq > maxSeqInPage) maxSeqInPage = e.seq;
+    let winMin = Infinity;
+    let winMax = 0;
+    const matched: StoredTelemetryEvent[] = [];
+    for (const e of rawWindow) {
+      if (e.seq < winMin) winMin = e.seq;
+      if (e.seq > winMax) winMax = e.seq;
+      const hay = `${e.kind || ''}\n${e.browser || ''}\n${e.colo || ''}\n${e.sid || ''}\n${e.source || ''}\n${e.summary || ''}`.toLowerCase();
+      if (hay.includes(qFilter)) matched.push(e);
     }
-
+    const events = matched.slice(0, lim);
+    let minHit = Infinity;
+    let maxHit = 0;
+    for (const e of events) {
+      if (e.seq < minHit) minHit = e.seq;
+      if (e.seq > maxHit) maxHit = e.seq;
+    }
+    const windowFirstSeq = Number.isFinite(winMin) ? winMin : 0;
+    const windowLastSeq = winMax;
+    const nextBeforeSeq = !isForward && matched.length > lim && Number.isFinite(minHit) ? minHit : windowFirstSeq;
+    const nextAfterSeq = isForward && matched.length > lim && maxHit > 0 ? maxHit : windowLastSeq;
     return {
       ...bounds,
-      has_more_before: events.length > 0 && bounds.first_seq > 0 && minSeqInPage > bounds.first_seq,
-      has_more_after: events.length > 0 && bounds.latest_seq > 0 && maxSeqInPage < bounds.latest_seq,
+      has_more_before:
+        (matched.length > lim && !isForward) ||
+        (windowFirstSeq > 0 && bounds.first_seq > 0 && nextBeforeSeq > bounds.first_seq),
+      has_more_after:
+        (matched.length > lim && isForward) ||
+        (windowLastSeq > 0 && bounds.latest_seq > 0 && nextAfterSeq < bounds.latest_seq),
+      next_before_seq: nextBeforeSeq,
+      next_after_seq: nextAfterSeq,
       events,
+      filtered: true,
+      scanned_window: rawWindow.length,
     };
   }
 

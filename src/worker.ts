@@ -43,6 +43,7 @@ import {
   readEngineDecodedData,
 } from './agent_interop';
 import { isScannerProbePath } from './actor_classify';
+import { produceBinaryCorpusResponse, resolveCorpusDeltaRequest } from './corpus_delta';
 import { processLabPiManifestPut } from './lab_pi_guard';
 import {
   authorizeSyncPutTarget,
@@ -1405,6 +1406,7 @@ async function handleLogQuery(
       after_seq: afterSeq,
       limit,
       include_payload: includePayload,
+      query: url.searchParams.get('q')?.trim() || undefined,
     });
     return readonlyJsonResponse(page, 200, { 'Cache-Control': 'no-store' });
   }
@@ -1662,35 +1664,19 @@ async function handleBinaryCorpus(
   ctx: ExecutionContext
 ): Promise<Response> {
   const url = new URL(request.url);
-  return withEdgeCache(`${url.origin}/physproof.bin`, request, ctx, async () => {
-    try {
-      const obj = await env.CORPUS_R2.get('head/physproof.bin');
-      if (obj) {
-        return new Response(obj.body, {
-          status: 200,
-          headers: {
-            'Content-Type': 'application/x-protobuf',
-            'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
-            'Use-As-Dictionary': 'match="/physproof.bin"',
-            ETag: obj.httpEtag,
-            'X-Corpus-Source': 'r2',
-            ...SECURITY_HEADERS,
-            ...READONLY_AGENT_HEADERS,
-          },
-        });
-      }
-    } catch (err) {
-      console.error(JSON.stringify({ event: 'r2_bin_fallback', error: String(err) }));
-    }
-
-    const assetRes = await env.ASSETS.fetch(new Request(new URL('/data/physproof.bin', request.url)));
-    return withReadonlyAgentHeaders(assetRes, {
-      'Content-Type': 'application/x-protobuf',
-      'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
-      'Use-As-Dictionary': 'match="/physproof.bin"',
-      'X-Corpus-Source': 'assets',
-    });
-  });
+  const { dictHex, deltaEnc, cacheUrl } = resolveCorpusDeltaRequest(request, url.origin);
+  return withEdgeCache(cacheUrl, request, ctx, async () =>
+    produceBinaryCorpusResponse({
+      request,
+      dictHex,
+      deltaEnc,
+      getR2: (k) => env.CORPUS_R2.get(k),
+      fetchFallbackAsset: () => env.ASSETS.fetch(new Request(new URL('/data/physproof.bin', request.url))),
+      securityHeaders: SECURITY_HEADERS,
+      readonlyAgentHeaders: READONLY_AGENT_HEADERS,
+      withReadonlyAgentHeaders,
+    })
+  );
 }
 
 async function handleVendorBinary(
@@ -2866,20 +2852,56 @@ async function handleSyncUpload(
       return jsonResponse({ error: 'invalid_ppl2_wasm_check', code: errCode }, 400);
     }
     const crc = crc32HexWasm(new Uint8Array(buf));
+    const digestBuf = await crypto.subtle.digest('SHA-256', buf);
+    const binSha256 = Array.from(new Uint8Array(digestBuf), (b) => b.toString(16).padStart(2, '0')).join('');
     await env.CORPUS_R2.put('head/physproof.bin', buf, {
       httpMetadata: { contentType: 'application/x-protobuf' },
-      customMetadata: { crc32: crc },
+      customMetadata: { crc32: crc, sha256: binSha256 },
     });
     if (sha) {
       await env.CORPUS_R2.put(`snapshots/${sha}/physproof.bin`, buf, {
         httpMetadata: { contentType: 'application/x-protobuf' },
-        customMetadata: { crc32: crc },
+        customMetadata: { crc32: crc, sha256: binSha256 },
       });
     }
     ctx.waitUntil(
       purgeEdgeCache(url.origin, ['/physproof.bin', '/llms-full.txt', ROOT_CACHE_PATH, ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH])
     );
-    return jsonResponse({ ok: true, file: 'physproof.bin', bytes: buf.byteLength, crc32: crc, sha });
+    return jsonResponse({ ok: true, file: 'physproof.bin', bytes: buf.byteLength, crc32: crc, sha256: binSha256, sha });
+  }
+
+  const deltaMatch = target ? target.match(/^physproof-deltas\/([a-f0-9]{64})\.(dcb|dcz)$/) : null;
+  if (deltaMatch) {
+    const [, dictHex, enc] = deltaMatch;
+    const buf = await request.arrayBuffer();
+    const u8 = new Uint8Array(buf);
+    const hdrLen = enc === 'dcb' ? 36 : 40;
+    if (u8.byteLength <= hdrLen || u8.byteLength > 896 * 1024) {
+      return jsonResponse({ error: 'physproof_delta_size_out_of_bounds' }, 400);
+    }
+    const magicOk =
+      enc === 'dcb'
+        ? u8[0] === 0xff && u8[1] === 0x44 && u8[2] === 0x43 && u8[3] === 0x42
+        : u8[0] === 0x5e && u8[1] === 0x2a && u8[2] === 0x4d && u8[3] === 0x18 && u8[4] === 0x20 && u8[5] === 0x00 && u8[6] === 0x00 && u8[7] === 0x00;
+    if (!magicOk) {
+      return jsonResponse({ error: 'invalid_rfc9842_delta_magic', enc }, 400);
+    }
+    const hashOff = enc === 'dcb' ? 4 : 8;
+    const embeddedHex = Array.from(u8.subarray(hashOff, hashOff + 32), (b) => b.toString(16).padStart(2, '0')).join('');
+    if (embeddedHex !== dictHex) {
+      return jsonResponse({ error: 'delta_dict_sha256_mismatch' }, 400);
+    }
+    const targetSha256 = (request.headers.get('X-PhysProof-Target-Sha256') || '').trim().toLowerCase();
+    await env.CORPUS_R2.put(`head/physproof-deltas/${dictHex}.${enc}`, buf, {
+      httpMetadata: { contentType: 'application/x-protobuf', contentEncoding: enc },
+      customMetadata: {
+        dict_sha256: dictHex,
+        target_sha256: /^[a-f0-9]{64}$/.test(targetSha256) ? targetSha256 : '',
+        encoding: enc,
+      },
+    });
+    ctx.waitUntil(purgeEdgeCache(url.origin, [`/physproof.bin?dict=${dictHex}&enc=${enc}`]));
+    return jsonResponse({ ok: true, file: target, bytes: u8.byteLength, dict_sha256: dictHex, encoding: enc, sha });
   }
 
   if (target === 'vendor.bin') {

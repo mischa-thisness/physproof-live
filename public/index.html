@@ -24,6 +24,7 @@
   <link rel="preload" href="/fonts/google-sans-code-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="modulepreload" href="/app.js" />
   <link rel="stylesheet" href="/app.css" />
+  <script src="/pre_route.js"></script>
   <link rel="preload" href="/physproof.bin" as="fetch" crossorigin="anonymous" />
   <!--PPL_BOOT-->
 </head>
@@ -860,8 +861,8 @@
           <span class="hud-main"><span class="k">MED TTFB</span><span class="v c-pure" id="t-ttfb">—</span></span>
           <span class="hud-viz tel-viz" id="tel-viz-ttfb" aria-hidden="true"></span>
         </button>
-        <button class="hud-cell hud-btn" id="hud-tel-boot" type="button" title="Sort Live Sessions by fastest cold boot">
-          <span class="hud-main"><span class="k">MED BOOT</span><span class="v c-pure" id="t-boot">—</span></span>
+        <button class="hud-cell hud-btn" id="hud-tel-boot" type="button" title="Sort Live Sessions by fastest full load time (live telemetry field p50 / p95)">
+          <span class="hud-main"><span class="k">FULL LOAD</span><span class="v c-pure" id="t-boot">—</span></span>
           <span class="hud-viz tel-viz" id="tel-viz-boot" aria-hidden="true"></span>
         </button>
         <button class="hud-cell hud-btn" id="hud-tel-h3" type="button" title="Filter Live Sessions to HTTP/3 QUIC connections">
@@ -1675,6 +1676,10 @@ LIMIT 50</pre>
         <div class="sp-row"><kbd>Esc</kbd><span>Unwind popover → maximize → drawer</span></div>
         <div class="sp-row"><kbd>?</kbd><span>Toggle this shortcut card</span></div>
       </div>
+    </div>
+    <div class="sp-pref">
+      <span class="sp-pref-lbl">READING SIZE (OPT-IN)</span>
+      <button id="reading-size-toggle" class="btn btn-xs" type="button" aria-pressed="false" title="Switch between default compact density and a larger reading size">DEFAULT</button>
     </div>
   </div>
 
