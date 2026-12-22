@@ -2511,7 +2511,8 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   // 1. Compiled chronicle.json & history.json schema + invariants
   assert.equal(chronicleDoc.schema, 'ppl-chronicle-v1');
   assert.ok(Array.isArray(chronicleDoc.milestones) && chronicleDoc.milestones.length >= 6, 'chronicle.json must have >= 6 milestones');
-  assert.equal(chronicleDoc.milestones[0].id, 'crsi-sim-wave2-bakeoff-cross-isa-138-mutants', 'Latest milestone must be crsi-sim-wave2-bakeoff-cross-isa-138-mutants');
+  assert.equal(chronicleDoc.milestones[0].id, 'bsd-w03-radcom-cliff-conron-and-cleanroom-gems', 'Latest milestone must be bsd-w03-radcom-cliff-conron-and-cleanroom-gems');
+  assert.ok(chronicleDoc.milestones.some((m) => m.id === 'crsi-sim-wave2-bakeoff-cross-isa-138-mutants'), 'crsi-sim-wave2-bakeoff-cross-isa-138-mutants must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'gut-pci-w2-cic0-closures-mdl-silicon-tauceti'), 'gut-pci-w2-cic0-closures-mdl-silicon-tauceti must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'public-readonly-api-mcp-2025-11-25'), 'public-readonly-api-mcp-2025-11-25 must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'bsd-w02-weakbsd-kernel-replayed'), 'bsd-w02-weakbsd-kernel-replayed must remain in chronicle milestones');
@@ -3324,7 +3325,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.19.10');
+  assert.equal(initJson.result.serverInfo.version, '0.19.11');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3357,7 +3358,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.19.10');
+    assert.equal(doc.version, '0.19.11');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -6043,7 +6044,7 @@ test('v0.18.56 significant-session live-feed DISPATCH destination links (#journa
   const milestonesDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'chronicle', 'milestones.json'), 'utf8'));
   const topMs = milestonesDoc.milestones[0];
 
-  assert.equal(topMs.id, 'crsi-sim-wave2-bakeoff-cross-isa-138-mutants');
+  assert.equal(topMs.id, 'bsd-w03-radcom-cliff-conron-and-cleanroom-gems');
   assert.ok(topMs.adversarial_audit_catches.length >= 4);
   assert.ok(Array.isArray(topMs.links) && topMs.links.length >= 5);
   const gutPciW2Ms = milestonesDoc.milestones.find((m) => m.id === 'gut-pci-w2-cic0-closures-mdl-silicon-tauceti');
@@ -6053,7 +6054,7 @@ test('v0.18.56 significant-session live-feed DISPATCH destination links (#journa
   const manifestDoc = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   assert.equal(manifestDoc._type, 'https://in-toto.io/Statement/v1');
   assert.equal(manifestDoc.predicateType, 'https://slsa.dev/provenance/v1');
-  assert.equal(manifestDoc.predicate.epistemic.closures.total, 124);
+  assert.equal(manifestDoc.predicate.epistemic.closures.total, 125);
   assert.equal(manifestDoc.predicate.epistemic.security_advisories.length, 7);
   assert.equal(manifestDoc.predicate.epistemic.arena_quorum.con_ron_verified.pass, 121);
   assert.equal(manifestDoc.predicate.epistemic.arena_quorum.con_leche_verified.pass, 116);

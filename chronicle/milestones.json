@@ -25,6 +25,145 @@
   },
   "milestones": [
     {
+      "id": "bsd-w03-radcom-cliff-conron-and-cleanroom-gems",
+      "short_label": "BSD W3 · con-ron · 125 Wasm",
+      "date_utc": "2026-12-22T01:05:00Z",
+      "title": "CNL-20261220-BEA0 Wave 3: Single-Lemma Pinpoint of Lean 4's 142 GiB RADCOM Cliff (ST.Frob.abs_finite), Aeneas-Verified Rust con-ron Multi-Kernel Corroboration of WeakBSD & Clean-Room CC0-1.0 Gems (PP-0249–PP-0251, #125 Wasm, v0.19.11)",
+      "summary": "Executed all three Wave 3 WeakBSD follow-up bets unlocked by the golden 14,695/14,695 ckpt-006.tar.zst checkpoint while preserving +0 B third-party BSD vendor bloat and $0.00 net spend (all ephemeral zero-SA cloud VMs verified deleted): (1) instrumented stock Lean v4.34.1 Kernel.Environment.replay across all 25,959 modules / 1,223,701 decls (rc=0 in 7,637.4 s, 159.10 GiB VmHWM matching Wave 2's 158.97 GiB to 0.08%) and pinpointed the entire 64.37-minute / +141.95 GiB cliff to ONE 5-line, 37-constant private lemma (_private...RADCOM.ST.Frob.0...AV.IsFrob.abs_finite, seq=944,320, 3,862.38 s = 50.84% of replay, 199.7x slower and 153.4x larger in HWM than #2; its 18 sibling decls took 0.272 s total), caused by omitting rw [Emb.abs_av] before exact DFunLike.congr_fun; isolated --module (isModule := true) A/B testing on ST.Frob alone reproduced the +3.0 GiB/min cliff in 12 s (3.50 -> 45.49 GiB in 15 min, 25,812 VMAs), falsifying module-encapsulation mitigation and yielding a 1-module reproducible benchmark; (2) independently corroborated WeierstrassCurve.Affine.Rat.weakBSD in unmodified Aeneas-verified Rust con-ron @ 204009c7 across all 5 passes (rc=0): acyclic DAG (25,959 modules, 137,072 edges), --olean --constant (457,753 decls in 137.2 s, strictly [propext, Quot.sound, Classical.choice]), formally proved --olean --compare (ComparatorChallenges.BSD vs WeakBSD, 266.2 s, 3.37 GiB), full flat --olean (1,223,701 decls in 166.5 s, 2.77 GiB, 44.7x faster than C++ leanchecker), and zero-.olean-trust plain-text 8.682 GiB (165.3M lines) lean4export 3.1.0 NDJSON replay (rc=0 in 131.2 s, 7.25 GiB HWM, exact 457,753-decl / 3-axiom parity), alongside lean4lean @ arena-v4.34.0 benchmarks (12.44 GiB flat HWM on NDJSON at 1,200 s cap; 247.69 GiB / 4.3 min RADCOM blowup); and (3) shipped 3 clean-room CC0-1.0 operator-spectral modules in PhysProof (1,630 LOC, PP-0249 ExtendedTraceIdealTransport, PP-0250 CompanionExponentialGauge, Tier-0 pure-CIC_0 PP-0251 CompanionExponentialGaugeCert; 81 root / 117 total headlines, whole 63 -> 66) plus mobile_instant browser Wasm closure #125 companion_exponential_gauge_cic0 (423 decls, 210.9 KiB gz, 92.4 ms 1T nanoda_lib 0.4.33 kernel.wasm, 0 axioms/quots/opaques).",
+      "commits": {
+        "physproof": "4dd87951",
+        "physproof_system": "228bc716",
+        "physproof_live": "a5b2c02"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.11",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Blind 3-mode /lean-audit (vacuity_hunter, warrant_fidelity_auditor, axiom_and_def_surface_auditor) caught and repaired 4 pre-merge issues across PP-0249..PP-0251 before re-audit PASS; Colab U1 Lean v4.37.0 RootGates.lean PASS (rc=0, 9/9 linters: 0 errors across 68,261 user + 57,477 auto decls, unchanged 7 unusedPhysicsHyp, 81 headlines probed with 0 refutable / 0 bumped-universe / 46/49 project premise heads witnessed); check_lean_hygiene.py --git-diff 0 violations across 1,798 files; closure #125 verified by ndjson_pin --tier zero_axiom (policy_ok=true) + unmodified nanoda_lib 0.4.33 kernel.wasm (92.4 ms, 0 axioms/quots/opaques); both zero-SA GCE VMs confirmed deleted (0 remaining VMs, $0.00 net); publish_session_docs.py audit & privacy_scan.py 0 findings.",
+        "escape_hatches": 0,
+        "print_axioms": "WeakBSD multi-kernel: C++ leanchecker + Rust con-ron (.olean & 8.682 GiB NDJSON) agree 1-to-1 on strictly [propext, Quot.sound, Classical.choice]; PP-0249..0250 pure-kernel ([propext, Classical.choice, Quot.sound]); PP-0251 & closure #125 strictly pure CIC_0 ({}, 0 axioms / 0 Quot / 0 opaque)."
+      },
+      "metrics": {
+        "dual_b3_e3": 5,
+        "b3_edges": 18,
+        "e3_modules": 92,
+        "e3_witnesses": 2691,
+        "whole_headlines": 66,
+        "deep_dossiers": 1827,
+        "live_axioms": 72,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 7,
+        "val_404_dois": 0,
+        "wasm_proofs": 125
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 3,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 1
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Analysis.CStarAlgebra.ExtendedTraceIdealTransport",
+          "PhysProof.Analysis.Matrix.CompanionExponentialGauge",
+          "PhysProof.Analysis.Matrix.CompanionExponentialGaugeCert"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": [
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.TagRegistry",
+          "PhysProof.Validation.RootGates"
+        ]
+      },
+      "pp_tags": [
+        "PP-0249",
+        "PP-0250",
+        "PP-0251"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "W3BSD-AUDIT-01",
+          "title": "Blocked Matrix.exp(z N) & Unbundled Rank/Witness Overclaims in PP-0250 / PP-0251 Ledger Entries",
+          "module": "PhysProof.Analysis.Matrix.CompanionExponentialGauge",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Draft HeadlineScopeLedger source strings referenced exp(z N) and rank <= 1 over arbitrary CommRings while pointing at companion_exponential_gauge_conjugation alone, and CompanionExponentialGaugeCert claimed conjugation/rank-one and an unbundled 3x3 witness.",
+          "kernel_fix": "Bundled companion_exponential_gauge_synthesis over [CommRing K] [StrongRankCondition K] (all 6 properties directly in the theorem signature) and companion_exponential_gauge_cic0_certificate (unit diagonal + universal intertwining + 3x3 z=2 witness), while tightening all source (<=200 chars) and not_verified (<=160 chars) strings."
+        },
+        {
+          "id": "W3BSD-AUDIT-02",
+          "title": "Eliminated Unscoped Global Typeclass Instances & Duplicate PartialOrder Diamond",
+          "module": "PhysProof.Analysis.CStarAlgebra.ExtendedTraceIdealTransport",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Draft ExtendedTraceIdealTransport declared unscoped global CoeFun, SetLike, and PartialOrder instances that tripped check_lean_hygiene.py --git-diff and risked instance diamonds.",
+          "kernel_fix": "Converted all three instances to strictly scoped instances inside PhysProof.Analysis.CStarAlgebra.ExtendedTraceIdealTransport paired with open scoped in TagRegistry.lean (0 violations under --git-diff across 1,798 files)."
+        },
+        {
+          "id": "W3BSD-AUDIT-03",
+          "title": "Eliminated Bumped max u v Universe in Non-Unital C*-Algebra Trace-Cone Ideal Transport",
+          "module": "PhysProof.Analysis.CStarAlgebra.ExtendedTraceIdealTransport",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Declaring {A : Type u} {B : Type v} introduced a bumped universe max u v in Equiv (ExtendedTrace A) (ExtendedTrace B), flagged by RootGates #probe_headline_premises.",
+          "kernel_fix": "Unified universe parameter to {A B : Type u}, achieving 81 headlines probed: 0 refutable, 0 bumped-universe, 46/49 project premise heads witnessed."
+        },
+        {
+          "id": "W3BSD-AUDIT-04",
+          "title": "Eliminated Hidden Init propext Leak (Nat.succ_ne_zero) in Pure-CIC_0 Certificate",
+          "module": "PhysProof.Analysis.Matrix.CompanionExponentialGaugeCert",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Calling Init's Nat.succ_ne_zero inside pascal_jordan_intertwine pulled propext into the axiom closure, failing assert_zero_axioms.",
+          "kernel_fix": "Replaced Nat.succ_ne_zero with direct structural Nat.noConfusion so all 6 assert_zero_axioms gates and #125 nanoda_lib Wasm closure verify with strictly [] axioms, 0 Quot, and 0 opaque."
+        }
+      ],
+      "links": [
+        {
+          "kind": "article",
+          "repo": "physproof",
+          "label": "Read Wave 3 RADCOM Cliff, con-ron Multi-Kernel & Clean-Room Gems Receipt",
+          "target": "docs/research/2026-12-21_weakbsd_wave3_radcom_multikernel_gems_receipt.md"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify #125 companion_exponential_gauge_cic0 (Pure CIC_0, 92.4 ms Wasm)",
+          "target": "companion_exponential_gauge_cic0"
+        },
+        {
+          "kind": "article",
+          "repo": "physproof",
+          "label": "Read Wave 2 WeakBSD KERNEL_REPLAYED & Stock leanchecker --fresh Receipt",
+          "target": "docs/research/2026-12-21_weakbsd_wave2_kernel_replay_receipt.md"
+        },
+        {
+          "kind": "article",
+          "repo": "physproof",
+          "label": "Read CNL-20261220-BEA0 Executive Council WeakBSD Synthesis Charter",
+          "target": "docs/council/CNL-20261220-BEA0_bsd_family386_synthesis.md"
+        },
+        {
+          "kind": "lab",
+          "label": "Open #lab/zeta — Zeta, BSD & Quantum Chaos Lab",
+          "target": "zeta"
+        }
+      ]
+    },
+    {
       "id": "crsi-sim-wave2-bakeoff-cross-isa-138-mutants",
       "short_label": "CRSI · SIM +7 Blind · 138 Mutants",
       "date_utc": "2026-12-22T00:45:00Z",

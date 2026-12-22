@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (`v0.19.11` — `CNL-20261220-BEA0` Wave 3 Milestone, Receipt Indexing & Pure-`CIC_0` Browser Closure `#125`)
+- **Pure-`CIC_0` Browser Wasm Closure `#125` (`public/data/proofs.json`, R2 `proofs/companion_exponential_gauge_cic0.ndjson.gz` — 2026-12-21):**
+  - Published `companion_exponential_gauge_cic0` (`PP-0251`, `423` decls, `210.9 KiB` gz / `1,342,835 B` raw, `92.4 ms` 1T unmodified `nanoda_lib 0.4.33` `kernel.wasm`, `ndjson_pin --tier zero_axiom` `policy_ok = true`, `0` axioms / `0` Quot / `0` opaque, `mobile_instant`), expanding curated Wasm coverage `124 → 125` (`82` `PhysProof` + `43` `physproof-system`, `55` pure-`CIC_0`).
+- **Wave 3 WeakBSD `#journal` Milestone & Reading Sanctuary Indexing (`chronicle/milestones.json`, `public/data/{chronicle,history}.json`, `public/docs_data.js` — 2026-12-21):**
+  - Recorded signed Chronicle Milestone `bsd-w03-radcom-cliff-conron-and-cleanroom-gems` (`4dd87951`, `PP-0249`–`PP-0251`, `whole` `63 → 66`, `wasm_proofs` `124 → 125`, 4 pre-merge blind `/lean-audit` catches `W3BSD-AUDIT-01..04`) and indexed `PhysProof/docs/research/2026-12-21_weakbsd_wave3_radcom_multikernel_gems_receipt.md` across Reading Sanctuary, Remote MCP `#16`, and WebMCP `#16`, bumping `ASSET_REV` to `0.19.11` (`/__edge_root_v145`).
+
 ### Added (`v0.19.10` — CRSI + Self-Improvement Memory Wave 2: Docs Indexing, `/forge-status.json` `sim_memory` & Signed `#journal` Milestone)
 - **4-Repo CRSI + SIM Docs Indexing & `/forge-status.json` `sim_memory` Telemetry (`public/docs_data.js`, `scripts/generate_forge_status.py`, `public/data/forge-status.json`, `src/{agent_interop,worker}.ts`, `tests/public_readonly_tier12.test.mjs` — 2026-12-21):**
   - Indexed `physproof:docs/research/2026-12-21_arxiv_2611_18856_crsi_sim_physproof_synthesis.md`, `forge:docs/research/2026-12-21_crsi_sim_bakeoff_and_cross_isa_receipt.md`, and `forge:docs/research/2026-12-21_lab_sweep_wave1_wave2_gpu_marathon_receipt.md` across `DOC_META` and `PANEL_DOCS` (`index`, `journal`, `engine`, `verify`, `live`, `lab`), restoring `100%` 4-repo `docs/**/*.md` archive parity (`+0 B` cold boot).

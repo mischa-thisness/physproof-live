@@ -1367,6 +1367,18 @@
       "wasm_profile": "mobile_instant"
     },
     {
+      "key": "companion_exponential_gauge_cic0",
+      "tier": "PhysProof \u00b7 Tier-0 CIC\u2080 Operator-Spectral",
+      "module": "PhysProof.Analysis.Matrix.CompanionExponentialGaugeCert",
+      "decl": "PhysProof.Analysis.Matrix.CompanionExponentialGaugeCert.companion_exponential_gauge_cic0_certificate",
+      "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) integer Pascal exponential gauge certificate (PP-0251, CNL-20261220-BEA0 Wave 3): unit diagonal P(z)_{ii}=1, universal companion intertwining C(a)P(z)=P(z)(J+zI)+D(a,z) for all m >= 0, and exact 3x3 Jordan-decoupling witness at z=2 (423 decls, 210.9 KiB gz, 92.4 ms Wasm).",
+      "url": "/proof-companion_exponential_gauge_cic0.ndjson.gz",
+      "gz_bytes": 215971,
+      "raw_bytes": 1342835,
+      "zero_axioms": true,
+      "wasm_profile": "mobile_instant"
+    },
+    {
       "key": "leanos_superopt_chacha20",
       "tier": "PhysProof OS \u00b7 Superopt & CT",
       "module": "PhysProofOS.SuperoptChaChaPoly",
@@ -1387,5 +1399,5 @@
       "raw_bytes": 23776148
     }
   ],
-  "proof_count": 124
+  "proof_count": 125
 }
