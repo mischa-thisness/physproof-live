@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (Six Wasm Files Put Back)
+- **The Previous Builds Are Back (`public/kernel.wasm`, `public/metal-smt.wasm`, `public/metal-trace.wasm`, `public/physproof.wasm`, `public/riscv.wasm`, `public/stage0_lrat.wasm` — 2026-12-22):**
+  - `583dd5c` replaced them by accident with a rebuild of the unchanged source. `npm run verify` rebuilds these files in place, and the bytes differ from machine to machine.
+  - `/epistemic-manifest.json` names the hash of the previous `kernel.wasm`, the checker that visitors run in their browser. The rebuilt files were never deployed.
+
 ### Added (`CNL-20261221-1D2A` Wave 1 Sync & Gate G5 Static Helium Corpus Audit)
 - **Wave 1 (`G1`–`G4`) + `F596` `AF-1..AF-4` Dossier Parity & Signed Milestone (`chronicle/milestones.json`, `dossiers/**/*.json`, `public/data/*`, `tests/wasm_and_worker.test.mjs` — 2026-12-22):**
   - Refreshed AST `decl_sig_sha256` fingerprints and prose across all `15` Wave-1-modified modules (`VariationalGibbsMDL` renamed to `finite_diagonal_gibbs_mdl_isomorphism` and downgraded `whole → toy_model`, `PhysicalDescriptionLength`, `PhysicalMDLSiliconBridge`, `PhysicalConstants`, `PhysicalConstantsSI`, `CompactSimple`, `SOConnectivity`, `ThermodynamicLimit`, `Linter`, `SorryCarriers`, `PermanentSorryRegistry`, `Wave1Gates`, `Wave2A2Gates`, `Wave2BGates`, `Wave1AMutantControls`) plus `citation-lock.json`, `grad-frontier.json`, and `env-manifest.json` against `PhysProof` `9dda3185` (`1,854/1,854` dossiers at 100% AST HEAD parity).
