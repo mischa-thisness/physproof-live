@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerConcentration",
   "fingerprints": {
-    "decl_sig_sha256": "776e68960260ec70d224d1f4cef821918932d3d6c396a56df9ab8adef68a42b5",
+    "decl_sig_sha256": "625e55c06e2d2f4de97ea35adfdac77ee6872cfbbb03152f5a3af2a98ee48154",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Proves 64/n variance and Chebyshev concentration around 1/2 for the empirical ordering fraction.",
-    "formal_envelope": "Pure-kernel measure theory proves disjoint-pair score independence, Var(causalCount) <= 4*n^3, Var(causalFraction) <=.",
+    "formal_envelope": "Pure-kernel measure theory proves disjoint-pair score independence, variance(causalCount) at most 4n^3, and variance(causalFraction) at most 64/n.",
     "proof_engine": "U-statistic covariance decomposition, combinatorial overlap counting, and Chebyshev bounds."
   },
   "epistemic_audit": {
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "Uniformly sprinkled events in a flat 1+1D Minkowski causal diamond yield an empirical causal.",
     "paper_vs_kernel_trap": "Pairwise causal indicators share endpoints and correlate on overlapping indices, so the kernel proves IndepFun.",
-    "key_equation_ascii": "Var(causalFraction_n) <= 64 / n,  P(|causalFraction_n - 1/2| >= eps) <= 64 / (n * eps",
+    "key_equation_ascii": "Var(causalFraction_n) <= 64 / n,  P(|causalFraction_n - 1/2| >= eps) <= 64 / (n * eps)",
     "glossary_anchors": [
       "causal-set-pregeometry",
       "mathlib4"

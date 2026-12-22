@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.RawData.MicroKernel",
   "fingerprints": {
-    "decl_sig_sha256": "a3f39daa99716ba12bd7ae94e0801f17ccdf38cd47001a6eb91ee65da004437d",
+    "decl_sig_sha256": "adadd9c622374826bd005e70768cb3eb6ff21635c39f815edcd65e54ada71704",
     "axiom_closure_sha256": "81657e02572e4cc2b5ba3b117b03dd405fea9e270a1dee0c62fd634d81ff744c",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -63,7 +63,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Finite sequential Bell experiments with arbitrary.",
       "where_idealization_breaks": [
-        "Readout durations exceeding L / c (~4.27."
+        "Readout durations exceeding L / c (~4.27)."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,8 +77,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Models a sequential Bell test as a finite-horizon betting game against any Formalized and typechecked directly inside.",
-    "paper_vs_kernel_trap": "Does not compute an exact real Ville p-value or formalize measure-theoretic filtrations Formalized and typechecked directly inside the Lean.",
+    "physical_picture": "Models sequential Bell trials as finite-horizon betting games bounded by DyadicLBInt wealth products.",
+    "paper_vs_kernel_trap": "Computes downward-rounded Bell16Counts wealthLB bounds in Init without measure-theoretic filtrations.",
     "key_equation_ascii": "W_LB <= prod_{t=1}^N f(a_t, b_t, x_t, y_t) = W_ex",
     "glossary_anchors": [
       "dyadic-lb-int"
@@ -87,8 +87,8 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Strictly downward-rounded dyadic mantissa",
-      "formal_binder": "Bell16Factors.leBet (downward factor inequali",
-      "what_breaks_if_dropped": "Bell16Counts.wealthLB_sound and.",
+      "formal_binder": "Bell16Factors.leBet (downward factor inequali)",
+      "what_breaks_if_dropped": "Bell16Counts.wealthLB_sound loses its safe wealth lower bound over exact products.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Validation.RawData.MicroKernel.Bell16Counts.wealthLB_sound",
       "witness_module": "PhysProof.Validation.RawData.MicroKernel"
@@ -103,12 +103,12 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless trial counts N, rational",
+    "si_dimensions": "1 (dimensionless trial counts N, rational)",
     "codata_or_pdg_anchor": "CODATA 2022 exact speed of light in vacuum c",
-    "characteristic_lab_scale": "L = 1.28 km Delft campus separation (L / c =",
+    "characteristic_lab_scale": "L = 1.28 km Delft campus separation.",
     "breakdown_scale": "Spin/photon readout windows >= L / c = 4.27",
     "falsification_protocol": {
-      "observable_inequality": "W_LB >= 1 / alpha (certified",
+      "observable_inequality": "W_LB >= 1 / alpha (certified)",
       "apparatus_class": "Spacelike-separated heralded diamond",
       "refuting_outcome": "Achieving W_LB >= 1/alpha",
       "executable_check_ref": null

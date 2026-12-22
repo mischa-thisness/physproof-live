@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Mathlib.SymMapDescent",
   "fingerprints": {
-    "decl_sig_sha256": "39fb885ef0db465e57823d0eaf4e0660c04425284738b8674e968524fbf491ad",
+    "decl_sig_sha256": "a3bfed098443c1d36bbae97c0f3596e8483f71283491982819588e038e3a6abd",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -59,7 +59,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Exact linear-algebraic injectivity over characteristic-zero fields (C) where 1 /.",
+      "validity_envelope": "Exact linear-algebraic injectivity over characteristic-zero fields (C) where 1.",
       "where_idealization_breaks": [
         "Symmetric quotient-to-subspace averaging fails in positive characteristic dividing n!"
       ],
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Provides pure algebraic scaffolding motivating bosonic Fock constructions by linking symmetric tensor quotient classes.",
-    "paper_vs_kernel_trap": "Textbooks silently equate iterated binary tensor products with indexed PiTensorProduct, whereas Lean requires an explicit.",
+    "paper_vs_kernel_trap": "Textbooks equate iterated binary tensors with PiTensorProduct; Lean requires piTensorOfIter to prove elemMap_injective.",
     "key_equation_ascii": "piTensorOfIter (elemMap a) = a  ==>  Injective elemMap",
     "glossary_anchors": [
       "mathlib4",
@@ -105,7 +105,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "prependMulti",
+    "headline_decl": "PhysProof.prependMulti_apply",
     "informal_claim": "Currying PiTensorProduct.tprod builds a linear left inverse piTensorOfIter to elemMap, proving elemMap.",
     "key_tactic_idioms": [
       "rw",
@@ -113,7 +113,7 @@
       "exact",
       "have"
     ],
-    "anti_goodhart_lesson": "Pulling back an inner product along a non-injective map creates.",
+    "anti_goodhart_lesson": "Pulling back an inner product along a non-injective map creates a degenerate seminorm, so elemMap_injective must be proved first.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

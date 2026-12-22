@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridThreeBoxClusterMarginals",
   "fingerprints": {
-    "decl_sig_sha256": "21a84185d2e0872495a849f54a07d816ee55d2253e98c10c7b229dfc8d0996ef",
+    "decl_sig_sha256": "2eb7e4b631b71fb88ce44fd8cb9f4537db0b3c9ee8a99bf23b724cb72ac5b776",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel CC0-1.0 9-qubit 3x3 finite-grid proof (perm_sorry=False, 0 custom axioms, E0 static."
+    "audit_notes": "Pure-kernel CC0-1.0 9-qubit 3x3 finite-grid proof (perm_sorry=False, 0 custom axioms, E0 static)."
   },
   "literature": {
     "bib_keys": [
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Upgrades <=2-site local expectation equality to full reduced-density matrix equality across all.",
+    "hypothesis_delta": "Upgrades 2-site expectation equality to full reduced-density equality on all subsets of size at most 2.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses Finset.card and Matrix; partial-trace.",

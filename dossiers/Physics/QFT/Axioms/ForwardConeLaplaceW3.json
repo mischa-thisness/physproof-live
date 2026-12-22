@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Axioms.ForwardConeLaplaceW3",
   "fingerprints": {
-    "decl_sig_sha256": "d5277aef05563a75c8a4c9fbeb96fe44f9552b764bbe0652d7fe10feb06b683d",
+    "decl_sig_sha256": "752519c38cfd2685d24bba9efe9343aa4cee5f457b6a83f7ec09f76854f39d59",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "All twelve theorems pass AssertPureKernel without sorrys; WightmanAxioms enters solely."
+    "audit_notes": "All twelve theorems pass AssertPureKernel; WightmanAxioms enters solely for metric definitions."
   },
   "literature": {
     "bib_keys": [
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Forward-lightcone four-momenta acquire exponential damping when spacetime coordinates shift into the imaginary Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Both modules share mostly-plus signature without sign flip, but separate cone definitions Formalized and typechecked directly inside the Lean 4 kernel.",
+    "physical_picture": "Four-momenta in forwardLightCone acquire exponential damping when spacetime points enter forwardTube, yielding analyticity of coneLaplace_hasFDerivAt_W3.",
+    "paper_vs_kernel_trap": "Both imported modules use mostly-plus metric signatures, yet separate cone constants require explicit equalities like forwardLightCone_eq_closedForwardCone to transport analyticity.",
     "key_equation_ascii": "ae q in forwardLightCone -> AnalyticOn C (coneLaplace mu) forwardTube",
     "glossary_anchors": [
       "aqft-wightman",

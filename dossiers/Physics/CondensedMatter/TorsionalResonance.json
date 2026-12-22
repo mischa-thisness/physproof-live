@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.CondensedMatter.TorsionalResonance",
   "fingerprints": {
-    "decl_sig_sha256": "50e69819230c4c40f78f509e5b6c111bede5e67ab08231aeb5dc2c98f4a8eb50",
+    "decl_sig_sha256": "bac1b4e4e9332ab128fe4dba4b906cddea487926e85b84919d259caf7a5fe88c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1f27b7aea8732db4f05606bcbf8de6a161afff5f3dd1acef23efff0d6f099189"
   },
@@ -43,7 +43,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Enforces HasDerivAt F g z, positive inertia and bare.",
+    "hypothesis_delta": "Enforces HasDerivAt F g z, positive inertia I > 0, and bare spring stiffness k > 0 explicitly.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Builds resonance metrology, square-root perturbation.",
@@ -71,7 +71,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "High-Q small-amplitude MEMS torsional oscillation.",
       "where_idealization_breaks": [
-        "Pull-in instability when b^2 * F'(z) <=."
+        "Pull-in instability when b^2 * F'(z)."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -85,9 +85,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Rotating closer into an attractive gradient opposes spring torque, lowering effective Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "First-order shifts -b^2*g/(2*k) drop quadratic sqrt_remainder_bounds errors, and Lean total Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "key_equation_ascii": "K = k + b^2 * F'(z); w^2 = K / I; F'(z) = (I * w^",
+    "physical_picture": "Rotating closer into an attractive force gradient opposes spring torque, lowering effective stiffness and resonant frequency.",
+    "paper_vs_kernel_trap": "First-order frequency shifts drop quadratic sqrt_remainder_bounds errors, and total division requires explicit nonzero inertia guards.",
+    "key_equation_ascii": "K = k + b^2 * F'(z); w^2 = K / I; F'(z) = (I * w^)",
     "glossary_anchors": [
       "assert-pure-kernel"
     ]
@@ -111,12 +111,12 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "N m (torque); N m^-1 (stiffness/gradient, kg",
+    "si_dimensions": "N m (torque); N m^-1 (stiffness/gradient, kg)",
     "codata_or_pdg_anchor": "CODATA 2022 hbar*c = 3.16152677e-26 J m",
     "characteristic_lab_scale": "Polysilicon MEMS torsional oscillator at z ~",
     "breakdown_scale": "Pull-in threshold F'(z) <= -k / b^2 where",
     "falsification_protocol": {
-      "observable_inequality": "|(I*(w^2 - w_0^2)) / b^2 - F'_Casimir(z)| <=",
+      "observable_inequality": "|(I*(w^2 - w_0^2)) / b^2 - F'_Casimir(z)|.",
       "apparatus_class": "High-vacuum phase-locked MEMS polysilicon",
       "refuting_outcome": "Frequency-shift gradient residuals exceeding",
       "executable_check_ref": "PhysProof.CasimirResonanceBridge.cas_res_s995_two_point_gradient_secant_in_frequency_matches_derived"
@@ -125,7 +125,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.TorsionalResonance.harmonic_frequency_forced",
-    "informal_claim": "Any cosine mode with nonzero amplitude A satisfying.",
+    "informal_claim": "Any cosine mode with nonzero amplitude A solving OscillatorAt at time zero must satisfy w^2 = K/I.",
     "key_tactic_idioms": [
       "have",
       "ring"

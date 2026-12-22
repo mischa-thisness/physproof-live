@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.PlanarConnectionC1",
   "fingerprints": {
-    "decl_sig_sha256": "d88b6fca480966d28eb29769d42002e34b68659288f2f54a309a1dd2b95541ae",
+    "decl_sig_sha256": "7e422fdf416a99f9079bfe83893e7a66a258a8937deb696b1cf5e1e1953b78f6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Planar non-Abelian field strength sums spatial cross-derivative curl and algebraic potential noncommutativity Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Omitting either cross-partial curl or algebraic commutator still typechecks, so constPlanarC1 and sinShear Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "key_equation_ascii": "F(s, t) = d_1 A_2(s, t) - d_2 A_1(s, t) + A_1(s, t) * A_2(s, t) - A_2(s, t) * A_1(s, ",
+    "physical_picture": "Planar non-Abelian field strength sums the spatial cross-derivative curl and the algebraic commutator of noncommuting potentials.",
+    "paper_vs_kernel_trap": "Dropping either cross-partial curl or algebraic commutator still typechecks, so constPlanarC1 and sinShear test both terms separately.",
+    "key_equation_ascii": "F(s, t) = d_1 A_2(s, t) - d_2 A_1(s, t) + A_1(s, t) * A_2(s, t) - A_2(s, t) * A_1(s)",
     "glossary_anchors": [
       "lean4",
       "assert-pure-kernel"

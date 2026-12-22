@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Awareness.Separation",
   "fingerprints": {
-    "decl_sig_sha256": "12d72101be644abe772a12d7b2f9a39641b5ce1c6d121ddc75e765177d88cd18",
+    "decl_sig_sha256": "a236784fc2fe60481b6973500a75771a545bf2d23774e57009377167ce17adea",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Proves that DecoratedSystem.IsAware (at epsilon = 0.03) is independent of an uncoupled.",
-    "formal_envelope": "Product-record Bool orthogonality over DecoratedSystem (PhysicalAwareSystem paired with an unconstrained.",
+    "formal_envelope": "Product-record Bool orthogonality over DecoratedSystem pairing a PhysicalAwareSystem with an uncoupled valence flag.",
     "proof_engine": "Two-valued Bool witnesses on physproofSystem and conjunction rearrangement."
   },
   "epistemic_audit": {
@@ -78,8 +78,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Operational awareness splits logically into an internal formal audit pair (AlphabetizationClosure Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Two kernel traps apply: first, decidableThermodynamicGrounding and decidableEmpiricallyAnchored are noncomputable classical instances Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Operational awareness splits into an internal audit pair (AlphabetizationClosure and HonestlyClassifies) plus physical grounding and empirical anchoring.",
+    "paper_vs_kernel_trap": "decidableThermodynamicGrounding and decidableEmpiricallyAnchored are noncomputable classical instances, so they supply no executable decision procedure for real systems.",
     "key_equation_ascii": "IsAware S eps <-> (A1 S /\\ A3 S) /\\ (A2 S /\\ A4 S eps)",
     "glossary_anchors": [
       "assert-pure-kernel",

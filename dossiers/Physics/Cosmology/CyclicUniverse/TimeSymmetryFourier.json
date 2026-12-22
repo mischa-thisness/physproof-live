@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Cosmology.CyclicUniverse.TimeSymmetryFourier",
   "fingerprints": {
-    "decl_sig_sha256": "674de042f989f99e47667646dd593d3ff59676cf4673946e2c58750afacce08d",
+    "decl_sig_sha256": "30bb3643504656021cc207bf9720cd43e3fced58c11ef389b775d7807896acee",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "Under stationary finite-spectrum phase evolution, macrostate weights pa(t) decompose over Bohr difference.",
     "paper_vs_kernel_trap": "Carroll-Diachenko-Dulani Eq. (25) gives modewise vanishing Im(freqCoeff) = 0, which suffices for SQB(-t).",
-    "key_equation_ascii": "(forall t, S_QB(-t) = S_QB(t)) <-> forall omega, sum_a log(dim_a) * Im(freqCoeff(a, o",
+    "key_equation_ascii": "(forall t, S_QB(-t) = S_QB(t)) <-> forall omega, sum_a log(dim_a) * Im(freqCoeff(a, o))",
     "glossary_anchors": [
       "assert-pure-kernel",
       "blind-lean-audit",

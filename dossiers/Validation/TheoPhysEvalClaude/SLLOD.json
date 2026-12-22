@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.TheoPhysEvalClaude.SLLOD",
   "fingerprints": {
-    "decl_sig_sha256": "0096b1d42912c12032b2d6fa91f0e7c13976c0c31ac16e36a5d476ec2bc801db",
+    "decl_sig_sha256": "e8d96391eb6c6e3b84ae9698234546b13e196f718fadd8f7fda4ca55de4d241e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

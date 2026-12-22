@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ProofEconomy.ExpositionChannel",
   "fingerprints": {
-    "decl_sig_sha256": "232a5af7b87395673d419b0b6eb140319561049c886c6db56454fef03d8b6686",
+    "decl_sig_sha256": "cdea40488eaf9b6c3942a0082c54c9cc2d764ad552ec9859ca32cf0fdf2477e1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Models proof reading cost as discrete cross-entropy readingCost d a := crossEntropy d a between finite.",
+    "plain_thesis": "Models reading cost as discrete cross-entropy readingCost d a := crossEntropy d a on FinDist.",
     "formal_envelope": "Cross-entropy alias readingCost d a := crossEntropy d a on FinDist alpha [Fintype alpha].",
     "proof_engine": "Gibbs inequality reduction, logarithm algebra, simp, and linarith."
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Models exposition purely via static finite probability vectors FinDist alpha (no Markov transition channel.",
+    "hypothesis_delta": "Models proof exposition via static finite probability vectors FinDist alpha rather than sequential Markov transition channels.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib4 has measure-theoretic klDiv; this.",
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Information-theoretic coding analogy (no physical dynamics): matching explanation share a to step-difficulty share d achieves minimal.",
-    "paper_vs_kernel_trap": "Because Mathlib defines Real.log 0 = 0 rather than -infinity, zero attention mass collapses -d.prob i *.",
+    "physical_picture": "Information-theoretic coding analogy: matching exposition share a to step-difficulty share d minimizes cross-entropy readingCost at the Shannon entropy H d.",
+    "paper_vs_kernel_trap": "Because Mathlib defines Real.log 0 = 0 instead of negative infinity, readingCost_ge_entropy requires strictly positive attention weights ha.",
     "key_equation_ascii": "readingCost(d, a) - H(d) = D_KL(d || a) >= 0",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Strictly positive allocated emphasis",
       "formal_binder": "(ha : ∀ i, 0 < a.prob i)",
-      "what_breaks_if_dropped": "Dropping ha : forall i, 0 < a.prob i allows zero-mass allocations such.",
+      "what_breaks_if_dropped": "Dropping ha : forall i, 0 < a.prob i permits zero-mass allocations breaking Gibbs bounds.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,7 +106,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "slick_exposition_unbounded",
-    "informal_claim": "For any real bound B, there exists an interior emphasis weight eps in (0.",
+    "informal_claim": "For any skew weight distribution emphasis eps in (0, 1), cross-entropy readingCost exceeds Shannon entropy whenever emphasis differs from the true difficulty profile.",
     "key_tactic_idioms": [
       "rw",
       "have",

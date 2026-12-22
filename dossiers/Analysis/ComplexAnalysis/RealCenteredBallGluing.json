@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ComplexAnalysis.RealCenteredBallGluing",
   "fingerprints": {
-    "decl_sig_sha256": "b32857716b07e3c79bd1b6e7f649a6365b7e8953e43f72ff83b2ab1ac58ec2ed",
+    "decl_sig_sha256": "9550b98e5dcb705ad494a5c1a02fc968000b905c7fa75547e7ca23b74f459fc1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Projecting complex points onto real coordinates contracts distance to real centers, anchoring Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Informal proofs assume real agreement determines holomorphic functions everywhere, whereas nonreal balls can Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "key_equation_ascii": "||realEmbed(Re z) - realEmbed(c)|| <= ||z - realEmbed(c)|| => EqOn f g (B(c,r) cap B(",
+    "physical_picture": "Projecting complex vectors onto real coordinates shrinks distance to real centers, anchoring overlap uniqueness via verticalLine.",
+    "paper_vs_kernel_trap": "Real agreement only determines holomorphic maps on real-centered balls, as nonreal_center_control illustrates.",
+    "key_equation_ascii": "||realEmbed(Re z) - realEmbed(c)|| <= ||z - realEmbed(c)|| => EqOn f g (B(c,r) cap B)",
     "glossary_anchors": [
       "aqft-wightman",
       "assert-pure-kernel"
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Real-subspace ball centers",
       "formal_binder": "(c d : Fin n → ℝ)",
-      "what_breaks_if_dropped": "Allowing nonreal centers permits open balls disjoint from real.",
+      "what_breaks_if_dropped": "Allowing nonreal centers permits open balls disjoint from the real subspace, breaking overlap agreement as shown by nonreal_center_control.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.RealCenteredBallGluing.nonreal_center_control",
       "witness_module": "PhysProof.Analysis.ComplexAnalysis.RealCenteredBallGluing"

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.SpectralTheory.BorelPVMIsometricCompression",
   "fingerprints": {
-    "decl_sig_sha256": "d00854d1d4e7c4055b413255a31b8a37b9661a310beac444e513003fc0cdac5e",
+    "decl_sig_sha256": "8c2596c3cc358c3b1817e20a52e2c1c4a430b46112edacd111df0fb00fa92e75",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Pulls back a joint four-variable Borel PVM along a range-invariant linear isometry.",
     "formal_envelope": "Intertwines compressed joint Borel projections, coordinate marginal scalar measures, marginal.",
-    "proof_engine": "Conjugates ambient projections by the isometry and its."
+    "proof_engine": "Conjugates ambient projections by the isometry and its adjoint to pull back the PVM."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -77,8 +77,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Motivated by invariant Hilbert sectors, an isometrically embedded subspace preserved by ambient Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Compressing a projection onto an arbitrary subspace yields a non-idempotent contraction unless range Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "An isometrically embedded sector invariant under ambient projections pulls a joint Borel PVM back via `compress`.",
+    "paper_vs_kernel_trap": "Compressing a projection onto a noninvariant range loses idempotence, so `compressProjection` requires explicit range invariance.",
     "key_equation_ascii": "E_H(S) = J* E_K(S) J,  J (E_H(S) x) = E_K(S) (J x)  when E_K(S)(ran J) <= ran J",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -89,7 +89,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Range invariance under ambient spectral projections",
-      "formal_binder": "(hE : ∀ S hS x, (E.proj S hS).toClm (J x) ∈ Set.range J",
+      "formal_binder": "(hE : ∀ S hS x, (E.proj S hS).toClm (J x) ∈ Set.range J)",
       "what_breaks_if_dropped": "Without range invariance hE, adjoint compression loses idempotence.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.BorelPVMIsometricCompression.Controls.noninvariant_compression_not_idempotent",

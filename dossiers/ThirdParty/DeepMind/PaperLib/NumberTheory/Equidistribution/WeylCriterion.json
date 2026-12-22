@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.NumberTheory.Equidistribution.WeylCriterion",
   "fingerprints": {
-    "decl_sig_sha256": "b43062f3f033383d3b624967ada3fc4ddc86fa7e49be657dcaa6e633a4c89126",
+    "decl_sig_sha256": "832e87405601285cb585ad5cd08ae37d18e0ebdea63f11254ffde36a49285dff",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -17,16 +17,16 @@
     }
   },
   "summary": {
-    "plain_thesis": "Pure harmonic-analysis module proving Weyl's equidistribution criterion, Petersen's uniform well-distribution criterion.",
+    "plain_thesis": "Proves Weyl's equidistribution and Petersen's uniform well-distribution criteria.",
     "formal_envelope": "Equates interval equidistribution and shift-uniform well-distribution with vanishing exponential-sum averages.",
-    "proof_engine": "1-periodic continuous trapezoidal-ramp squeezing of indicators combined."
+    "proof_engine": "1-periodic continuous trapezoidal ramps squeeze interval indicators against harmonics."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Vendored Apache-2.0 PaperLib harmonic-analysis module with zero sorrys, zero custom."
+    "audit_notes": "Pure-math Apache-2.0 PaperLib port; zero sorrys, zero custom axioms."
   },
   "literature": {
     "bib_keys": [
@@ -80,9 +80,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Weyl's criterion converts interval-counting discrepancy on the unit circle into asymptotic cancellation Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Discontinuous interval indicators fail continuity on UnitAddCircle, so the kernel lifts one-periodic continuous Formalized and typechecked directly inside the Lean 4.",
-    "key_equation_ascii": "IsEquidistributedModOne s <-> forall h >= 1, lim_{N->inf} (1/N) sum_{n=1..N} stdExp(h",
+    "physical_picture": "Weyl's criterion turns circle interval-counting discrepancy into asymptotic cancellation of nonzero integer harmonic averages.",
+    "paper_vs_kernel_trap": "Discontinuous interval indicators break continuity on UnitAddCircle, so Lean squeezes them using continuous_periodicRamp functions.",
+    "key_equation_ascii": "IsEquidistributedModOne s <-> forall h >= 1, lim_{N->inf} (1/N) sum_{n=1..N} stdExp(h)",
     "glossary_anchors": [
       "lean4",
       "mathlib4",
@@ -93,7 +93,7 @@
     {
       "hypothesis_label": "Period-1 boundary matching for UnitAddCircle quotient l",
       "formal_binder": "(hper : Function.Periodic f 1)",
-      "what_breaks_if_dropped": "Without period-one invariance matching f(0) and f(1), a continuous.",
+      "what_breaks_if_dropped": "Without period-one invariance matching f(0) and f(1), a continuous function on [0,1] cannot descend to UnitAddCircle.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -118,7 +118,7 @@
       "exact",
       "simp"
     ],
-    "anti_goodhart_lesson": "Uniform supremum over m inside the limit prevents.",
+    "anti_goodhart_lesson": "Keep the uniform supremum over shift m inside the limit to block pointwise-only convergence shortcuts.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

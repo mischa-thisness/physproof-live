@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.MetrologyDetectionChannel",
   "fingerprints": {
-    "decl_sig_sha256": "8ad37d027d5298f990997a21e3cf5f8c615486b62d1060bb6af3c7497fc341c2",
+    "decl_sig_sha256": "375930a1e9a1e8c2d0fc5020ded5151020bfac76469bb47ac22a39211b4587c5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "0ec2eb4978071aaff655ea30530545fe80d0214bc06196e37e7ac4f01117b412"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Models photon loss and independent dark counts as an explicit.",
+    "plain_thesis": "Models photon loss and dark counts as a binary event channel.",
     "formal_envelope": "Finite probability weights over Boolean triples.",
     "proof_engine": "Derives exact algebraic variance-gap identities."
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces heuristic visibility rescaling with an explicit.",
+    "hypothesis_delta": "Replaces visibility rescaling with an explicit Bool-triple channel.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Finite Fintype sums used; noisy.",
@@ -83,8 +83,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A realistic photon detector misses true arrivals with probability 1 - eff Formalized.",
-    "paper_vs_kernel_trap": "Metrology papers often condition on heralded clicks or rescale visibility while ignoring Formalized Formalized.",
+    "physical_picture": "Lossy detectors miss clicks and add dark counts, bounding Fisher info via channel_data_processing.",
+    "paper_vs_kernel_trap": "Heralded-click postselection drops lost trials unless scaled by herald_acceptance.",
     "key_equation_ascii": "clickProb = dark + eff*(1 - dark)*p; I_obs <= eff",
     "glossary_anchors": [
       "gate0-anti-goodhart"
@@ -110,7 +110,7 @@
   },
   "metrology_si": {
     "si_dimensions": "rad^-2 (Fisher phase information per photon)",
-    "codata_or_pdg_anchor": "Nagata 2007 four-photon NOON visibility V =",
+    "codata_or_pdg_anchor": "Nagata 2007 four-photon NOON visibility V.",
     "characteristic_lab_scale": "780 nm 4-photon SPDC coincidence detection",
     "breakdown_scale": "Dark rate dark -> 1 or eff -> 0 extinguishes",
     "falsification_protocol": {
@@ -128,7 +128,7 @@
       "simp",
       "linarith"
     ],
-    "anti_goodhart_lesson": "Controls dark_only_control and.",
+    "anti_goodhart_lesson": "Includes dark_only_control to rule out false sensitivity gains.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarComplexTimeCorrelation",
   "fingerprints": {
-    "decl_sig_sha256": "09c999ef18ac3b5b8d693d5cad8cfdf0b66f747863937eb2dc9e1107e53b5ae7",
+    "decl_sig_sha256": "650196d650499bc397029eaf5a24313da855196fdc828310e3d59cb6b2543f58",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Integrates thresholded exponential symbols against the massive Fock energy PVM for two-point correlations, unlike.",
+    "hypothesis_delta": "Integrates thresholded symbols against energy PVM rather than assuming boundary distributions.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Has parametric integral derivatives; lacks.",
@@ -105,16 +105,16 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.FreeScalarComplexTimeCorrelation.norm_correlation_le",
-    "informal_claim": "For nonnegative Im z, massive connected correlation norms are bounded by exp(-2 pi m.",
+    "informal_claim": "For Im z >= 0, massive correlations decay as exp(-2 * pi * m * Im z) times centered norms.",
     "key_tactic_idioms": [
       "have",
       "rw",
       "exact",
       "simp"
     ],
-    "anti_goodhart_lesson": "Bounding derivativeSymbol uniformly by 1 / a on Im z >=.",
+    "anti_goodhart_lesson": "Bounding derivativeSymbol by 1 / a on Im z >= a avoids boundary singularities.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend upper-half-plane spectral continuation to finite-temperature periodic KMS strips."
+  "open_next_step": "Extend upper-half-plane spectral continuation to finite-temperature KMS boundary bands."
 }

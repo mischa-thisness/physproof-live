@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.Chaitin.Sorites",
   "fingerprints": {
-    "decl_sig_sha256": "7c524bafc2cd0c2ae3d63d5b5912cd9938485bbfd2dd0817c3abcabbca8f4fd1",
+    "decl_sig_sha256": "a6460da99d1a28c5c24e4af533f6b694956bb7e7d6b27b32ced5d382e7b9f3c6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

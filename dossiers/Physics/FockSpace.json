@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FockSpace",
   "fingerprints": {
-    "decl_sig_sha256": "1cc577b5d5b5a6dcbf566c19ce3e403d1d406aee1c1bc9d12fb2cde2533da1b3",
+    "decl_sig_sha256": "b4b10398c8aab9019845cf9eeae0a907d9beedfcc0d0cfed895058e0ddd3ec6c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "36214e08fe4e94c4afd6c4dd55575668b296b444ffbff5741b1e41737b712150"
   },
@@ -77,14 +77,14 @@
     "corpus_validation_links": [],
     "benchmarks": [
       {
-        "experiment": "VIP-2 LNGS open-system electron Pauli Exclusion Principle limit (beta^",
+        "experiment": "VIP-2 LNGS Pauli exclusion limit (beta^2 / 2).",
         "bib_key": "Napolitano2022",
         "citation_key": "doi:10.3390/sym14050893",
         "year": 2022,
         "method_apparatus": "Napolitano et al. (VIP-2 Collaboration), Symmetry 14(5), 893 (2022)",
         "measured_value": "0",
         "error_budget": {
-          "stat_1sigma": "combined_only (17/2500000000000000000000000000000000000",
+          "stat_1sigma": "68/10^43 (combined).",
           "sys_1sigma": "not_separately_reported",
           "theory_or_model_err": "Exact rational kernel bound"
         },
@@ -111,9 +111,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Fock space takes the l^2 direct sum of completed n-particle Hilbert sectors Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Textbooks write bosonic [a(f), a^+(g)] = <f, g> without explicit domain guards Formalized Formalized and typechecked directly inside the Lean 4.",
-    "key_equation_ascii": "[a(f), a^+(g)]_- = <f, g> (on FP domain); {b(f),",
+    "physical_picture": "BoseFockSpace completes the l2 direct sum of symmetric n-particle Hilbert state spaces.",
+    "paper_vs_kernel_trap": "Textbooks apply CCR globally; Lean enforces explicit l2 domain guards on creation.",
+    "key_equation_ascii": "annihilation h f (creation h g Ψ) - creation h g (annihilation h f Ψ) = (inner (𝕜 := ℂ) f g : ℂ) • Ψ",
     "glossary_anchors": []
   },
   "counterfactuals": [
@@ -135,7 +135,7 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless Pauli-violation probability",
+    "si_dimensions": "1 (dimensionless Pauli-violation probability)",
     "codata_or_pdg_anchor": "CODATA 2022 h and e X-ray energy scale",
     "characteristic_lab_scale": "~7.73 keV Pauli-forbidden Cu K-alpha shift",
     "breakdown_scale": "2D fractional-Hall braid regimes",
@@ -153,7 +153,7 @@
     "key_tactic_idioms": [
       "permanent-positivi"
     ],
-    "anti_goodhart_lesson": "Totalizing an unbounded operator in Lean.",
+    "anti_goodhart_lesson": "creation returns zero outside l2; check domain guards.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

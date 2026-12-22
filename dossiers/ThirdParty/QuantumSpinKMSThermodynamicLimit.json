@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.QuantumSpinKMS.ThermodynamicLimit",
   "fingerprints": {
-    "decl_sig_sha256": "9a2f6b5da483fc6e2448e6e5ba3e173433dbd8c5064f7a05cd7490f638fe8e46",
+    "decl_sig_sha256": "a2bf45c9e2d3f7e8a7772f6d7531451ad57a375277709444b1a03ce144e2324a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -18,7 +18,7 @@
   },
   "summary": {
     "plain_thesis": "Proves Filter.atTop net convergence of finite-volume Gibbs states to an infinite-volume limit state.",
-    "formal_envelope": "Assuming [NeZero q], IsGappedOnSite (h x), IsRelFormBounded R h v (liA D.",
+    "formal_envelope": "Assumes [NeZero q], IsGappedOnSite (h x), and IsRelFormBounded R h v.",
     "proof_engine": "Combines local-indistinguishability Cauchy-net estimates over growing lattice balls, positive-map extension."
   },
   "epistemic_audit": {
@@ -26,7 +26,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Apache-2.0 vendored DeepMind formal-papers capstone module (Papers.arxiv_2508_15907, 30 local declarations, 0 sorrys."
+    "audit_notes": "Apache-2.0 vendored DeepMind formal-papers capstone module (Papers.arxiv_2508_15907, 30 local declarations, 0 sorrys)."
   },
   "literature": {
     "bib_keys": [
@@ -41,7 +41,7 @@
       },
       "direct_formalized_source": {
         "bib_key": "DeepMindFormalPapers2026",
-        "ref": "Papers.arxiv_2508_15907 (QuantumSpinKMS.ThermodynamicLi",
+        "ref": "Papers.arxiv_2508_15907 (QuantumSpinKMS.ThermodynamicLi)",
         "role": "Direct Lean 4 proof of thermodynamic-limit Gibbs state convergence, uniform LI, uniform."
       },
       "modern_refinements": []
@@ -81,7 +81,7 @@
   },
   "pedagogy": {
     "physical_picture": "When local interactions between gapped lattice spins are sufficiently weak relative to the on-site.",
-    "paper_vs_kernel_trap": "The kernel proves existence of a beta-KMS state (exists omega, Formalized and typechecked directly inside.",
+    "paper_vs_kernel_trap": "Rather than quoting Banach-Alaoglu existence, cor_thermodynamic_limit establishes explicit Filter.atTop convergence of finite-volume Gibbs functionals.",
     "key_equation_ascii": "omega_Lambda^beta --> omega_{Z^D}^beta (KMS_beta),  |omega(A B) - omega(A) omega(B)| ",
     "glossary_anchors": [
       "aqft-wightman",
@@ -93,7 +93,7 @@
     {
       "hypothesis_label": "Interaction form-bound below threshold liA D q R = docA",
       "formal_binder": "(hfb : IsRelFormBounded R h v (liA D q R))",
-      "what_breaks_if_dropped": "Dropping hfb breaks the thm_LI_explicit call inside norm_gibbsExp_sub_le_of_ball_subset (for R >=.",
+      "what_breaks_if_dropped": "Dropping hfb breaks the thm_LI_explicit call inside norm_gibbsExp_sub_le_of_ball_subset.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -118,9 +118,9 @@
       "exact",
       "obtain"
     ],
-    "anti_goodhart_lesson": "Proving existence of a thermodynamic-limit Gibbs state via compactness (Banach-Alaoglu.",
+    "anti_goodhart_lesson": "Prove thermodynamic limits via Cauchy nets, not Banach-Alaoglu compactness.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Connect uniform-in-temperature LocalIndistinguishability and exponential correlation decay as beta ->."
+  "open_next_step": "Connect uniform-in-temperature LocalIndistinguishability and exponential correlation decay as beta."
 }

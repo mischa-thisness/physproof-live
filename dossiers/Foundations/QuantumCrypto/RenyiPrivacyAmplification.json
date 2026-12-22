@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumCrypto.RenyiPrivacyAmplification",
   "fingerprints": {
-    "decl_sig_sha256": "5ad9951b46cae5e5b85597ac84a04935c08995b93e7086fc051b20f75de09958",
+    "decl_sig_sha256": "fc32c8a49c2fe38ac6cae9bf7348d4eb3a487bfa3bb83c7c18e13247853cf06c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.Foundations.QuantumCrypto.constHash_not_exactTwoUniversal"
     ],
-    "audit_notes": "Clean-room CC0-1.0 quantum-side-information PA & MAC composition (scope=whole, PP-0233/PP-0039, 0 custom axioms, 0."
+    "audit_notes": "Clean-room CC0-1.0 quantum-side-information PA & MAC composition (scope=whole, PP-0233/PP-0039, 0 custom axioms, 0)."
   },
   "literature": {
     "bib_keys": [
@@ -34,7 +34,7 @@
     "lineage": {
       "origin": {
         "bib_key": "Dupuis2021",
-        "ref": "IEEE Trans. Inf. Theory 69(12), 7784-7792 (arXiv:2105.0",
+        "ref": "IEEE Trans. Inf. Theory 69(12), 7784-7792 (arXiv:2105.0)",
         "role": "Direct unsmoothed sandwiched Renyi-alpha privacy amplification against quantum side information"
       },
       "direct_formalized_source": {
@@ -49,7 +49,7 @@
       "novelty_class": "first_in_lean4",
       "mathlib4": "Builds on Mathlib4 Phragmen-Lindelof complex strip analysis, inner-product.",
       "physlib_physlean": "No quantum key distribution or sandwiched Renyi privacy.",
-      "coq_rocq": "Extends diagonal post-processing models (such as Deng 2026.",
+      "coq_rocq": "Extends diagonal post-processing models (such as Deng 2026).",
       "isabelle_afp": "Isabelle/AFP covers classical Carter-Wegman hashing and basic projective.",
       "other_lean": "Upgrades Lean-QuantumInfo HermitianMat/MState infrastructure with SVD Schatten norms."
     }
@@ -78,9 +78,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Even when Eve holds a coherent quantum memory entangled with Alice's raw key bits, applying.",
-    "paper_vs_kernel_trap": "Textbook proofs invoke operator-monotone functional calculus implicitly; the kernel proof constructs explicit SVD Schatten norms.",
-    "key_equation_ascii": "TrDist(AuthCQPA(rho_XE), unif x rho_E) <= pForge + 2^((2-a)/a - 1) * |Y|^((a-1)/a) * ",
+    "physical_picture": "Applying a two-universal hash to Alice's raw key decouples it from Eve's entangled quantum memory up to the sandwiched Rényi error bound.",
+    "paper_vs_kernel_trap": "Textbook privacy-amplification proofs invoke operator-monotone calculus implicitly, whereas authenticated_cq_renyi_pa_composable_security constructs explicit SVD Schatten norms.",
+    "key_equation_ascii": "TrDistance (wcMac61AuthCQRenyiPAState h ρ m₁ m₂ hne t₁ t₂ ρForged) ((MState.uniform : MState (K × C)) ⊗ᴹ ρ.traceLeft) ≤ (2 : ℝ) ^ (2 / α - 2) * (2 : ℝ) ^ (((α - 1) / α) * (Real.logb 2 (Fintype.card C) - sandwichedRenyiCond α ρ.m σ.m)) + 1 / (P61 : ℝ)",
     "glossary_anchors": [
       "mac61",
       "assert-pure-kernel",

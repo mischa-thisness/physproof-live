@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiSimplicity",
   "fingerprints": {
-    "decl_sig_sha256": "0ea725e6b6c02f8bf4fb740e32e7e1987470706210287c5729192fcda809f0cf",
+    "decl_sig_sha256": "3cafa8fcc8e39bfda3e4564806a839864a78895325a3b748c31e70515765d186",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Proves that the infinite-volume Minkowski Poisson sample measure is almost surely simple.",
-    "formal_envelope": "Establishes within-shell almost-sure noncollision and global cross-shell injectivity so every.",
+    "formal_envelope": "Establishes shellwise noncollision and global injectivity so sampleMeasure assigns mass at most one.",
     "proof_engine": "Combines atomlessness of normalized Lebesgue shell measures."
   },
   "epistemic_audit": {
@@ -43,7 +43,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Proves global simplicity directly on countable radial-shell product samples rather.",
+    "hypothesis_delta": "Proves global simplicity directly on countable radial-shell products rather than abstract theorems.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Provides NoAtoms for Lebesgue volume.",
@@ -77,9 +77,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Because continuum spacetime shells assign zero four-volume to single points, independently sprinkled Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
-    "paper_vs_kernel_trap": "Textbooks cite zero singleton volume directly, whereas the kernel requires countable infinite-product intersections Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
-    "key_equation_ascii": "forall_ae omega in samplingLaw rho, forall x : Spacetime, sampleMeasure omega {x} <= ",
+    "physical_picture": "Atomless shell volumes ensure independently placed Minkowski points avoid collisions across shells almost surely.",
+    "paper_vs_kernel_trap": "Zero singleton volume alone is insufficient; samplingLaw_ae_goodSample intersects countably many shell events.",
+    "key_equation_ascii": "∀ᵐ ω ∂samplingLaw ρ, ∀ x : Spacetime, sampleMeasure ω {x} ≤ 1",
     "glossary_anchors": [
       "causal-set-pregeometry",
       "mathlib4"

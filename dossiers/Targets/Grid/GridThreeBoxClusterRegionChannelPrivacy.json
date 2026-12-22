@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridThreeBoxClusterRegionChannelPrivacy",
   "fingerprints": {
-    "decl_sig_sha256": "3435940334a7cb0ed61d78f469f55b0c7ccf85a2cc1ee92f06d184985ff4ecbb",
+    "decl_sig_sha256": "6f11bc77b9014c2379b990b16b7e7c511c9816367f862176cae22a7217513fe5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel CC0-1.0 9-qubit 3x3 finite-grid proof (perm_sorry=False, 0 custom axioms, E0 finite."
+    "audit_notes": "Pure-kernel CC0-1.0 9-qubit 3x3 finite-grid proof (perm_sorry=False, 0 custom axioms, E0 finite)."
   },
   "literature": {
     "bib_keys": [
@@ -86,8 +86,8 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Classical pointer-readout eligibility on region A",
-      "formal_binder": "(hC : (1, 2) ∈ A ∨ (1, 1) ∈ A ∨ ((0, 1) ∈ A ∧ (0, 0) ∈ ",
-      "what_breaks_if_dropped": "Without hC, the regional readout POVM threeBoxClusterCoherentRegionReadout A hC cannot be.",
+      "formal_binder": "(hC : (1, 2) ∈ A ∨ (1, 1) ∈ A ∨ ((0, 1) ∈ A ∧ (0, 0) ∈))",
+      "what_breaks_if_dropped": "Without hC, the readout POVM on region A is undefined.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.GridAreaLaw.threeBoxClusterRegionNoise_replacement_iff",
       "witness_module": "PhysProof.Targets.Grid.GridThreeBoxClusterRegionChannelPrivacy"
@@ -110,9 +110,9 @@
       "rw and simp composing me",
       "apply records_eq_iff to "
     ],
-    "anti_goodhart_lesson": "Prove exact CPTPMap equality (replacement channel on private regions.",
+    "anti_goodhart_lesson": "Proves exact CPTPMap equality to a constant replacement channel on every private region.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Connect redundant disjoint classical-pointer regions (such as {F}, {G}."
+  "open_next_step": "Connect redundant disjoint classical-pointer regions (such as {F}, {G})."
 }

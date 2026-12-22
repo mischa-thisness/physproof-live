@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastConditionalIndependence",
   "fingerprints": {
-    "decl_sig_sha256": "b89e9a76039e13f5c93c2d375c46bb664b43bb592a8855424b99c3b6af6f6c91",
+    "decl_sig_sha256": "66c1e803f3e88c10b4a2e6c1c7e64a2fcaba9fcba5b9aad287f6c850abe3d864",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes pre-measurement tripartite quantum conditional total correlation on finite mixed states, proving.",
+    "plain_thesis": "Formalizes pre-measurement tripartite quantum conditional total correlation and its exact dephasing-gap identity.",
     "formal_envelope": "Proves conditional_subadditivity, nonnegativity of conditionalTotalCorrelation, and an exact dephasing-gap decomposition.",
-    "proof_engine": "Strong subadditivity reductions, marginal permutation equivalences, and explicit."
+    "proof_engine": "Strong subadditivity reductions, marginal permutation equivalences, and explicit dephasing-gap identities."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -77,8 +77,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Even when local environment fragments carry classical pointer records, unmeasured conditional total Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Informal treatments often evaluate conditional mutual information after projective measurement on the system Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "Even with classical pointer records on fragments, unmeasured conditionalTotalCorrelation detects hidden global coherence.",
+    "paper_vs_kernel_trap": "Papers evaluate conditional mutual information after measurement; Lean uses unmeasured conditionalTotalCorrelation via fragment_dephase.",
     "key_equation_ascii": "C_cond(rho) = sum_{k=1..3} S(S F_k) - S(S F_1 F_2 F_3) - 2 S(S) = C_cond(Delta(rho)) ",
     "glossary_anchors": [
       "quantum-darwinism",

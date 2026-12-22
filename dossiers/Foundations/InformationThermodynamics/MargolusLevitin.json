@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationThermodynamics.MargolusLevitin",
   "fingerprints": {
-    "decl_sig_sha256": "18371ec1849c24a9d0788aa17836584ca5d05a91c4d8a925331d31c91ed7926b",
+    "decl_sig_sha256": "f674882024736c4208f9222b3a5849564d57220eb8d7f749987cc944eed12fa6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "5c7d409ad39884a7c3624e80517f1eaa6f7de7de280e8756c0854e1527f92579"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Re-exports the pure-kernel Margolus-Levitin action.",
-    "formal_envelope": "Pure-kernel verified (in-file.",
+    "formal_envelope": "In-file pure-kernel checks over MathLibDebt.",
     "proof_engine": "Transfers the spectral cosine."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel (in-file assert_pure_kernel."
+    "audit_notes": "Pure-kernel (in-file assert_pure_kernel)."
   },
   "literature": {
     "bib_keys": [
@@ -32,13 +32,13 @@
     "lineage": {
       "origin": {
         "bib_key": "Bekenstein1981",
-        "ref": "Phys. Rev. D 23, 287 (",
+        "ref": "Phys. Rev. D 23, 287",
         "role": "Foundational physical bound linking."
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
         "ref": "Foundations.InformationThermodynamics.MargolusLevitin a",
-        "role": "Spectral probability-measure derivation of E * tau >= pi * hbar /."
+        "role": "Spectral probability-measure derivation of E * tau >= pi * hbar."
       },
       "modern_refinements": []
     },
@@ -102,15 +102,15 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "To rotate a quantum state into an orthogonal distinguishable configuration Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Although this module imports MathLibDebt and delegates Formalized Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "key_equation_ascii": "E_mean * tau >= pi * hbar / 2 =",
+    "physical_picture": "Orthogonalizing a quantum state with positive mean energy takes time bounded below by pi*hbar/(2*E) in margolus_levitin_action_lower_bound.",
+    "paper_vs_kernel_trap": "This wrapper delegates margolus_levitin_action_lower_bound to MathLibDebt's axiom rather than re-proving the spectral cosine bound inside this file.",
+    "key_equation_ascii": "e.meanEnergyJoules * e.durationSeconds ≥ piHbarHalfJouleSeconds",
     "glossary_anchors": []
   },
   "counterfactuals": [
     {
       "hypothesis_label": "Nonnegative ground-shifted",
-      "formal_binder": "(e : OrthogonalizingEvolutio",
+      "formal_binder": "(e : OrthogonalizingEvolutio)",
       "what_breaks_if_dropped": "Without nonnegative ground-shifted.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,

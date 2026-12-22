@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GridVariational",
   "fingerprints": {
-    "decl_sig_sha256": "cae6adf9404aa8a366bf58b8f8053d3fe8423e7d9239f6aac8b7b2a30b263dbc",
+    "decl_sig_sha256": "cc6831eef3b2bf5a495c06d9f78ccdccaf9cbcfc39575b89c72dbb537f53ec27",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,9 +77,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "When a trial state reaches the global floor of a Hermitian energy landscape, it must be.",
+    "physical_picture": "A grid state attaining a Hermitian operator's global Rayleigh floor E satisfies minimizing_vector_eigen as an eigenvector.",
     "paper_vs_kernel_trap": "Textbooks differentiate Rayleigh quotients via Lagrange multipliers, whereas the kernel proves the shifted Hermitian matrix is positive.",
-    "key_equation_ascii": "(forall psi, E * ||psi||^2 <= Re <psi, H psi>) -> Re <v, H v> = E * ||v||^2 -> H v = ",
+    "key_equation_ascii": "asMap H ψ = (E : ℂ) • ψ",
     "glossary_anchors": [
       "assert-pure-kernel",
       "lean4"
@@ -89,7 +89,7 @@
     {
       "hypothesis_label": "Hermiticity of grid Hamiltonian operator",
       "formal_binder": "(hH : H.IsHermitian)",
-      "what_breaks_if_dropped": "Non-Hermitian operators with nonzero skew-Hermitian parts have vanishing real inner products everywhere without.",
+      "what_breaks_if_dropped": "Skew-Hermitian operators have vanishing real inner products everywhere, invalidating the PSD argument.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -114,7 +114,7 @@
       "rw",
       "apply"
     ],
-    "anti_goodhart_lesson": "Forces deriving exact operator-vector collinearity solely from real quadratic-form minimization rather.",
+    "anti_goodhart_lesson": "Derive operator-vector collinearity from quadratic-form minimization instead of assuming a spectral theorem shortcut.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

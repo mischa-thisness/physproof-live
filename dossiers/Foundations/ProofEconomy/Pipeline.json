@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ProofEconomy.Pipeline",
   "fingerprints": {
-    "decl_sig_sha256": "3e6cdb8f419bbed622f8ebcf4de2b3da2da8999d8ab2a80d3d40998ff8894f89",
+    "decl_sig_sha256": "a86e481a9205782d8b010f130554be30b5f3c08c4aa74642d85e0e7642481385",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "71c46574b0e626f755dd796991209eff83bbf289e688c75d827fc7850ddc3adb"
   },
@@ -85,9 +85,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Purely algebraic workflow model (no physical dynamics formalized): by hydraulic analogy Formalized and typechecked directly inside the Lean 4 kernel.",
-    "paper_vs_kernel_trap": "Because Net.stage accepts arbitrary reals without a nonnegativity invariant, adding a parallel Formalized and typechecked directly inside the Lean 4 kernel.",
-    "key_equation_ascii": "cap(series a b) = min(cap a, cap b) ; cap(series",
+    "physical_picture": "Series stages in Net bottleneck at minimum capacity while parallel bypasses sum capacities.",
+    "paper_vs_kernel_trap": "Net.stage accepts arbitrary real capacities without nonnegativity, so negative bypass branches can lower parallel_capacity.",
+    "key_equation_ascii": "cap(series a b) = min(cap a, cap b) ; cap(series)",
     "glossary_anchors": [
       "assert-pure-kernel"
     ]
@@ -96,7 +96,7 @@
     {
       "hypothesis_label": "Strictly positive bottleneck stage capacity",
       "formal_binder": "(hpos : 0 < a.capacity)",
-      "what_breaks_if_dropped": "In Net.speedup_le_amdahl, dropping (hpos : 0 <.",
+      "what_breaks_if_dropped": "In Net.speedup_le_amdahl, dropping hpos : 0 < a.capacity or hle : a.capacity <= b.capacity invalidates the ratio bound b.capacity / a.capacity.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

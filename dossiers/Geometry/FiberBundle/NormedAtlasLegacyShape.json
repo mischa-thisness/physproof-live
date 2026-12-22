@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.NormedAtlasLegacyShape",
   "fingerprints": {
-    "decl_sig_sha256": "cb1ea5fbf68881d08440fe44fac7540ab79957a9249630ee1adef5526af2bc60",
+    "decl_sig_sha256": "75c1b70baf17aab7b9e233fc938ea2d051fa056e6cd7568a52550cf17f1b0c40",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -83,7 +83,7 @@
   },
   "pedagogy": {
     "physical_picture": "When local connection charts cover the entire base space without gaps, parallel transport uniquely.",
-    "paper_vs_kernel_trap": "Universally quantifying IsHorizontal over chart pieces makes discontinuous sections vacuously horizontal on uncovered paths, so.",
+    "paper_vs_kernel_trap": "Quantifying horizontality over chart pieces makes discontinuous sections vacuously horizontal on uncovered paths, as seen in emptyAtlas_horizontal.",
     "key_equation_ascii": "CoversBase(B) => exists! f, IsHorizontal(gamma, f) /\\ f(a) = z",
     "glossary_anchors": [
       "gate0-anti-goodhart",
@@ -112,7 +112,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "horizontal_exists_of_start",
-    "informal_claim": "If a NormedTransportAtlas satisfies CoversBase, every ordered compact base path admits.",
+    "informal_claim": "Under CoversBase, every compact path admits a unique horizontal lift.",
     "key_tactic_idioms": [
       "have",
       "simp",

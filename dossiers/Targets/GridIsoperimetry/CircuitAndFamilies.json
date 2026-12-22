@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.GridIsoperimetry.CircuitAndFamilies",
   "fingerprints": {
-    "decl_sig_sha256": "7442d4fd34c3be3fa80df3c3b6176e14beb222257792981ad88eadf7b220e3b0",
+    "decl_sig_sha256": "3b6fabc5586035943512a0f86506ab9b70abed574c5cfa62008898902b23f049",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -14,14 +14,14 @@
   "summary": {
     "plain_thesis": "Establishes per-edge-bounded nearest-neighbor circuit area-law bounds (scaling with 2 * D * Real.log q).",
     "formal_envelope": "On finite L by L qudit grids (local dimension q), bounds S.",
-    "proof_engine": "Combines Core 2D isoperimetric dichotomies and GridCircuitBoundary allowances via have."
+    "proof_engine": "Combines Core 2D isoperimetric dichotomies with GridCircuitBoundary cut allowances."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel parallel shard importing GridIsoperimetry.Core (120 declarations, 0 sorrys, 0 custom axioms."
+    "audit_notes": "Pure-kernel parallel shard importing GridIsoperimetry.Core (120 declarations, 0 sorrys, 0 custom axioms)."
   },
   "literature": {
     "bib_keys": [
@@ -59,7 +59,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Open L by L qudit grids for circuits with <=.",
+      "validity_envelope": "Open L by L qudit grids for circuits with.",
       "where_idealization_breaks": [
         "Unbounded circuit depth D = Theta(L) degrades 2 D."
       ],
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Capping nearest-neighbor gate reuse at D gates per lattice edge limits entanglement generation Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Because S(A|B), I(A:B|C), and I_3(A:B:C) can be negative, proving two-sided |.| bounds via abs_le requires.",
-    "key_equation_ascii": "S_{U_i A_i}(C|c>) <= 2 D log q * sum_i |dA_i|; |I_3(A:B:C)| <= O(D log q) * (|dA|+|dB",
+    "physical_picture": "Capping reuse at D gates per lattice edge bounds region entropy linearly by 2 D log q times cut perimeter.",
+    "paper_vs_kernel_trap": "Because conditional and tripartite information can be negative, two-sided abs bounds need both upper and lower sign proofs.",
+    "key_equation_ascii": "S_{U_i A_i}(C|c>) <= 2 D log q * sum_i |dA_i|; |I_3(A:B:C)| <= O(D log q) * (|dA|+|dB)",
     "glossary_anchors": [
       "holographic-entropy",
       "assert-pure-kernel",

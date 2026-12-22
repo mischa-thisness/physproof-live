@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.TubeDensity.Transmutation",
   "fingerprints": {
-    "decl_sig_sha256": "27e300f5bf4dbce1e042af021d2703fb98e760b6ebe954211d23e497efc25394",
+    "decl_sig_sha256": "ed683d707b0966995f1646e7ced08a64e1fbc02b48e7e7d5f534757b85a0b5ae",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Exact on 4D Minkowski free Klein-Gordon one-particle vectors with m.",
       "where_idealization_breaks": [
-        "Relies on exact flat-spacetime dispersion omega^2 = ||p||^2 +."
+        "Relies on exact flat-spacetime dispersion omega^2 = ||p||^2."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "On the relativistic mass shell, squared energy equals squared momentum plus squared mass, converting.",
+    "physical_picture": "On the mass shell, squared energy splits into momentum plus mass, turning spatial Gaussians into temporal ones.",
     "paper_vs_kernel_trap": "Informal proofs freely swap oscillatory time and momentum integrals under exp(i(ω τ + p·x)).",
     "key_equation_ascii": "exp(-pi^2 * omega(p)^2 / l) = exp(-pi^2 * m^2 / l) * exp(-pi^2 * ||p||^2 / l)",
     "glossary_anchors": [

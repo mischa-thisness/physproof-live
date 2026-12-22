@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GridEntropy",
   "fingerprints": {
-    "decl_sig_sha256": "4fcdf3e23e65cef5845db8cc6bebf5b3e9afc835db808f1b2d828678b42c6ccf",
+    "decl_sig_sha256": "2bc4b3c65020257e34c12ea00ed8a326b501ef3fe7d7db4d3a6ca275819fc028",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Bridges normalized 2D square-grid pure states and reduced density matrices.",
-    "formal_envelope": "Constructs configurationEquiv, reducedMState, and splitKet under norm(Omega) = 1, proving.",
+    "formal_envelope": "Constructs configurationEquiv, reducedMState, and splitKet under unit norm, proving nonnegativity and the volume entropy ceiling.",
     "proof_engine": "Uses finite-configuration equivalence bijections, Hermitian positive-semidefinite matrix trace."
   },
   "epistemic_audit": {
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Splitting a finite L-by-L qudit grid into region A and its complement Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "In the Lean kernel, reducedDensity_trace_re proves that the reduced density trace equals norm(Omega)^2 Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "Partitioning a finite qudit grid into region A and its complement maps a pure lattice ket to its reducedMState across the cut.",
+    "paper_vs_kernel_trap": "Because MState bundles unit trace, reducedDensity_trace_re must verify the trace equals the squared norm before constructing reducedMState.",
     "key_equation_ascii": "0 <= S_vN(Omega, A) <= min(|A|, |A^c|) * log(q)  (for ||Omega|| = 1 on L x L grid)",
     "glossary_anchors": [
       "assert-pure-kernel",

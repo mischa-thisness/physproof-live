@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.RepeatedMeasurementWitness",
   "fingerprints": {
-    "decl_sig_sha256": "8abff16ca86a8c74d8fd148347631da348647475d7010b713710068d66ede687",
+    "decl_sig_sha256": "21246c71ec3a67ed7ef5aaf4532511ef8332e9f3f190d937d3a2a3a62b90d326",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "3c7eeaebeba68b4d36ffe35648e338b7717485758b9849050aacc38feb7d899b"
   },
@@ -84,7 +84,7 @@
   },
   "pedagogy": {
     "physical_picture": "Repeating an imperfect binary quantum witness across n freshly prepared copies exponentially.",
-    "paper_vs_kernel_trap": "Papers write p^n for multi-run statistics directly, whereas the kernel constructs normalized Formalized.",
+    "paper_vs_kernel_trap": "Notes write p^n directly, whereas trials constructs normalized finite Sample product distributions and proves trials_normalized.",
     "key_equation_ascii": "|p - ideal| <= delta /\\ ideal <= c ==> allSuccess",
     "glossary_anchors": [
       "quantum-darwinism"
@@ -109,14 +109,14 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless n-trial joint acceptance",
+    "si_dimensions": "1 (dimensionless n-trial joint acceptance)",
     "codata_or_pdg_anchor": "Exact Bernoulli i.i.d. law p^n; Omnibus Chen",
     "characteristic_lab_scale": "Linear-optical multi-photon branching",
     "breakdown_scale": "Inter-pulse correlation faster than detector",
     "falsification_protocol": {
       "observable_inequality": "allSuccess(D, n) = p^n <= (c + delta)^n",
       "apparatus_class": "Heralded multi-trial photonic polarization",
-      "refuting_outcome": "Observed n-trial all-success rate exceeding (c",
+      "refuting_outcome": "Observed n-trial all-success rate exceeding (c)",
       "executable_check_ref": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w34_bound_ideal_matches_derived"
     }
   },

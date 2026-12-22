@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.QuantumInfo.HermitianMat",
   "fingerprints": {
-    "decl_sig_sha256": "9df4ff25e3f8162383094468b8c1a41625aca1e657102ff61affb746d474a940",
+    "decl_sig_sha256": "e5d920806bc78c961fcb1f536b0575af25b694e6fa3f316248adf68699cb1804",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "3008bd45162002e316666fb32ecb738e789f6ee7c1a7558e267c6b8ce54d759a"
   },
@@ -137,8 +137,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Quantum observables and density matrices are Hermitian operators, guaranteeing real Formalized and typechecked directly inside the Lean 4 kernel without.",
-    "paper_vs_kernel_trap": "Informal proofs treat Hermitian product traces as real and partial traces as positive Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "Observables and density states live in HermitianMat, ensuring real eigenvalues and functional calculus cfc.",
+    "paper_vs_kernel_trap": "Papers assume real product traces and positive partial traces, whereas conj_nonneg and HermitianMat prove them explicitly.",
     "key_equation_ascii": "<<A, B>>_R = Re(Tr(A * B)),   Tr(Tr_A(M)) = Tr(M)",
     "glossary_anchors": [
       "quantum-darwinism"
@@ -163,12 +163,12 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless real Hilbert-Schmidt trace",
-    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h =",
+    "si_dimensions": "1 (dimensionless real Hilbert-Schmidt trace)",
+    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h.",
     "characteristic_lab_scale": "780-810 nm multi-photon polarization",
     "breakdown_scale": "Accidental coincidence dark-count fractions",
     "falsification_protocol": {
-      "observable_inequality": "|<<P_target, Tr_env(rho)>> - F_meas| <= 2 *",
+      "observable_inequality": "|<<P_target, Tr_env(rho)>> - F_meas| <= 2.",
       "apparatus_class": "Multi-photon polarization branching",
       "refuting_outcome": "Calibrated coincidence fidelity outside [0, 1]",
       "executable_check_ref": "PhysProof.AharonovBohmPhaseChannelBridge.ab_chan_w3_reduced_path_coherence_and_fringe_complement_matches_derived"
@@ -177,7 +177,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "HermitianMat.cfc_conj_unitary",
-    "informal_claim": "Continuous functional calculus on a finite-dimensional.",
+    "informal_claim": "Continuous functional calculus commutes with unitary conjugation on Hermitian matrices.",
     "key_tactic_idioms": [
       "have",
       "rw"

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.NeuralControl.DuffingCert.Shard12",
   "fingerprints": {
-    "decl_sig_sha256": "4cea7cef19e2aabaa4b31c6b12f8fca2e58e765c8bfa96981cd11da578cf1532",
+    "decl_sig_sha256": "2cd9f831671b0ee540e3d22aa0348513164641db92e8891f8973adde29c946a7",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Fine dyadic x and v splits across sub-box 12 tighten interval bounds until every leaf passes.",
-    "paper_vs_kernel_trap": "Proves only Boolean tree acceptance on integer box shardBox12; real soundness and full domain union live outside.",
+    "paper_vs_kernel_trap": "Discharges shardTree12 by kernel reduction on shardBox12; real stability follows via RealBridge.",
     "key_equation_ascii": "checkCertTree duffingSpec shardBox12 shardTree12 = true",
     "glossary_anchors": [
       "lyapunov-crown",

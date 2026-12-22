@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.NeuralControl.AlphaCrownBridge",
   "fingerprints": {
-    "decl_sig_sha256": "69f64b2427832dff10189db7d1f9c8b56d8486eee437fe247040e8611c3a5afc",
+    "decl_sig_sha256": "df66e4269400b95a4160f3f8c1af30da59d052a17c587f8cfb657421db8a0f51",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -37,12 +37,12 @@
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PhysProof.Targets.NeuralControl.AlphaCrownBridge (PP-01",
+        "ref": "PhysProof.Targets.NeuralControl.AlphaCrownBridge (PP-01)",
         "role": "Real-number soundness proof for zero-Mathlib Q4.11 asymmetric affReLUWithAlpha and checkAlphaReLUWitness"
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces unverified IEEE-754 floating-point Alpha-CROWN slope propagation with directed-rounding Q4.11 integer arithmetic (Aff2Bounds separating lower.",
+    "hypothesis_delta": "Replaces floating-point Alpha-CROWN propagation with directed-rounding Q4.11 arithmetic in Aff2Bounds separating lower and upper slopes.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib4 supplies linear ordered real rings and max algebra, without neural CROWN or Alpha-CROWN bound propagation.",
@@ -77,8 +77,8 @@
   },
   "pedagogy": {
     "physical_picture": "An unstable ReLU neuron straddling zero is trapped from above by the secant chord connecting its box endpoints.",
-    "paper_vs_kernel_trap": "Floating-point Alpha-CROWN implementations optimize alpha via gradient descent and ignore ULP rounding errors that can silently flip a negative.",
-    "key_equation_ascii": "0 <= alpha <= 1 & y in [l, u]  ==>  alpha * y - slack <= relu(y) <= chord(l, u; y) + ",
+    "paper_vs_kernel_trap": "Floating-point Alpha-CROWN ignores ULP rounding errors that can silently flip a negative pre-activation bound into an unsound enclosure.",
+    "key_equation_ascii": "Aff2BoundsContains out dx dv (max y 0)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "lyapunov-crown",
@@ -89,7 +89,7 @@
     {
       "hypothesis_label": "Successful slope-range and radius validation in affReLU",
       "formal_binder": "(hok : affReLUWithAlpha rx rv b α = some out)",
-      "what_breaks_if_dropped": "If alpha < 0 or alpha > qScale (rejected when affReLUWithAlpha returns none), alpha *.",
+      "what_breaks_if_dropped": "If alpha < 0 or alpha > qScale (rejected when affReLUWithAlpha returns none), alpha.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

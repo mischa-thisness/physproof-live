@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.CondensedMatter.JosephsonTwoMode",
   "fingerprints": {
-    "decl_sig_sha256": "28f716b3f53e0e170097f03aae57ca046ef79306537e1bfcd617c431fe0d39bd",
+    "decl_sig_sha256": "bcc0c7a399bc9e54f61cbdef2ab533d9fc86db105d0aae008540c926f685c20b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "This module formalizes linear two-mode Josephson tunneling ODEs, proving population conservation, sinusoidal phase current.",
-    "formal_envelope": "The formalization covers pointwise differentiable complex amplitudes with real energies and coupling.",
+    "formal_envelope": "Covers pointwise differentiable complex amplitudes with real energies EL, ER, coupling K, and nonzero hbar.",
     "proof_engine": "Real and imaginary derivative projections, polar coherence algebra, and complex."
   },
   "epistemic_audit": {
@@ -44,7 +44,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "The formalization replaces global polar angles with pointwise slitPlane membership and explicit.",
+    "hypothesis_delta": "The formalization replaces global polar angles with pointwise slitPlane membership and explicit nonzero-amplitude guards.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Extends Mathlib4 complex HasDerivAt and.",

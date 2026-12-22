@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.ScalarMassShell",
   "fingerprints": {
-    "decl_sig_sha256": "0fa28ef8376bea7af07e73217580b96428bed7f0ca14716f6f049420a69ceae2",
+    "decl_sig_sha256": "5be8aec44a07de35c166c1be3b0292d1d17b1c9e8e5877ac6ac37f6a1e4e1012",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,8 +13,8 @@
   },
   "summary": {
     "plain_thesis": "Builds the acyclic pure-kernel one-particle mass-shell measure, relativistic dispersion bounds, and separable Hilbert space underlying.",
-    "formal_envelope": "Defines onShellEnergy and massShellMeasure for m > 0, proves multi-particle energy thresholds n *.",
-    "proof_engine": "Bounds the Lorentz-invariant density 1 / (2 E(p)) uniformly by 1 /."
+    "formal_envelope": "Defines onShellEnergy and massShellMeasure for positive mass, proving n-particle energy thresholds.",
+    "proof_engine": "Bounds the Lorentz-invariant mass-shell density uniformly by half the reciprocal mass."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -106,7 +106,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.OneParticleSpace.separableSpace",
-    "informal_claim": "For m > 0, the relativistic one-particle Hilbert space L^2(R^3, dp / (2 sqrt(|p|^2.",
+    "informal_claim": "For positive mass m, OneParticleSpace models L2 on 3-momentum space with density dp over twice onShellEnergy.",
     "key_tactic_idioms": [
       "uniform Radon-Nikodym de",
       "smooth hyperboloid graph"

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.QMAReversible",
   "fingerprints": {
-    "decl_sig_sha256": "354a64d41e296c9e89eb44ea5a71911cdc726c6797d530e78992cd058da8ed4f",
+    "decl_sig_sha256": "fc00efc4c8bad8de166a545fc72e082bc0f35d06c327e9f6016a4f4127d2425c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -17,7 +17,7 @@
     }
   },
   "summary": {
-    "plain_thesis": "Pure mathematical quantum gate-synthesis module without physical dynamics proving that the 6-gate Clifford+T sequence [H, T.",
+    "plain_thesis": "Proves the six-gate Clifford+T sequence H, T, T, T, T, H realizes an exact Pauli-X bit flip on any wire.",
     "formal_envelope": "Proves phaseT_four (qmaPhaseT^4 = Z) and hadamard_phaseT_four_hadamard (H * T^4 * H = X).",
     "proof_engine": "Matrix extensionality, complex phase simplification, and tensor permutation lifting via simp."
   },
@@ -26,7 +26,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Original PhysProof Apache-2.0 integration module (not an upstream file in openai/math, building."
+    "audit_notes": "Original PhysProof Apache-2.0 integration module (not an upstream file in openai/math), building exact classical bit-flip permutations from the six-gate H-T^4-H sequence."
   },
   "literature": {
     "bib_keys": [
@@ -46,7 +46,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Proves exact zero-error permutation synthesis in the restricted {H, T, CNOT} gate set without.",
+    "hypothesis_delta": "Synthesizes exact zero-error permutations inside the restricted H, T, CNOT gate alphabet without ancillas or approximation.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Verifies exact Clifford+T bit-flip synthesis.",
@@ -81,7 +81,7 @@
   },
   "pedagogy": {
     "physical_picture": "Four consecutive pi/4 phase-T gates accumulate an exact pi phase flip Z = diag(1, -1).",
-    "paper_vs_kernel_trap": "Pure algebraic matrix gate synthesis without physical dynamics; because qmaCircuitMatrix evaluates gate lists left-to-right via List.foldl (fun.",
+    "paper_vs_kernel_trap": "Because qmaCircuitMatrix folds gate lists left-to-right via matrix left-multiplication, circuitMatrix_append reverses composition order relative to circuit diagrams.",
     "key_equation_ascii": "qmaPhaseT^4 = Z;  qmaHadamard * qmaPhaseT^4 * qmaHadamard = X;  len(qmaNotGates) = 6",
     "glossary_anchors": [
       "computability-bb-ck",
@@ -110,7 +110,7 @@
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
     "headline_decl": "PhysProof.Complexity.Quantum.not_implements",
-    "informal_claim": "For every register parameter work, witness count, and target wire in Fin (work +.",
+    "informal_claim": "For any work size, witness count, and target wire in Fin (work + 1), qmaNotGates implements qmaNOTPermutation.",
     "key_tactic_idioms": [
       "simp",
       "have",

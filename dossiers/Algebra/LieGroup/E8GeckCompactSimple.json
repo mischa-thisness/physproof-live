@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactSimple",
   "fingerprints": {
-    "decl_sig_sha256": "93681025804352eb6a2728896845aa4cb738c336f0865b68242bbaf62a82dc12",
+    "decl_sig_sha256": "d1c5cf8dab189f8633da4259e69262f8d1a345eba19d3a6376b423307bddabca",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -24,7 +24,7 @@
       "PhysProof.E8GeckCompactSimple.abelian_excluded",
       "PhysProof.E8GeckCompactSimple.identity_neighborhood_control"
     ],
-    "audit_notes": "Pure-kernel certification instantiating CompactSimpleLieGroup on the compact E8 identity component via faithful."
+    "audit_notes": "Pure-kernel certification instantiating CompactSimpleLieGroup on the compact E8 identity component via a faithful Banach-algebra homomorphism."
   },
   "literature": {
     "bib_keys": [
@@ -80,7 +80,7 @@
   },
   "pedagogy": {
     "physical_picture": "A centerless compact simple Lie group forms an indivisible continuous symmetry lacking proper nontrivial.",
-    "paper_vs_kernel_trap": "Physics texts often call a group simple when only its Lie algebra is simple, ignoring.",
+    "paper_vs_kernel_trap": "Simple Lie algebras alone miss connectedness, center, and normal_control at group level.",
     "key_equation_ascii": "Subgroup.center(Carrier) = bot /\\ (Normal(N) -> N = bot \\/ N = top)",
     "glossary_anchors": [
       "lean4",
@@ -109,7 +109,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.E8GeckCompactSimple.compactSimple",
+    "headline_decl": "PhysProof.E8GeckCompactSimple.identity_neighborhood_control",
     "informal_claim": "The identity component of the compact E8 automorphism group is a centerless.",
     "key_tactic_idioms": [
       "exact",

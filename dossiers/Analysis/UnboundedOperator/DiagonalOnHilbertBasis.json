@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.DiagonalOnHilbertBasis",
   "fingerprints": {
-    "decl_sig_sha256": "6bb03ae20f49839c62100d2b04c47c4990a80ed18bf4aeeb8aa75b1b02d9cd6b",
+    "decl_sig_sha256": "8ad1658505f27c28178c1a345f94d39adeecb698e4e0b13bea1495c5bb6ff469",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Uniform supremum bound on complex multipliers",
       "formal_binder": "(hM : ∀ i, ‖c i‖ ≤ M)",
-      "what_breaks_if_dropped": "Dropping uniform bound hM lets unbounded multipliers map l2 coordinates outside.",
+      "what_breaks_if_dropped": "Dropping bound hM lets unbounded multipliers map l2 coordinates outside lp space.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -105,8 +105,8 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.UnboundedOperator.diagOnBasis",
-    "informal_claim": "Every complex sequence bounded by M on a nonempty HilbertBasis induces.",
+    "headline_decl": "PhysProof.UnboundedOperator.diagOnBasis_repr_apply_zero",
+    "informal_claim": "Every complex sequence bounded by M on a nonempty HilbertBasis induces a bounded diagOnBasis map.",
     "key_tactic_idioms": [
       "rw",
       "simp",

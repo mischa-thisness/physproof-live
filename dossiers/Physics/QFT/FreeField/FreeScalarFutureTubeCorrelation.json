@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarFutureTubeCorrelation",
   "fingerprints": {
-    "decl_sig_sha256": "ece3c6cc2cba62ef6f3682523ebff226883ca532b5948f0c6c899bdd4e8b6662",
+    "decl_sig_sha256": "f28c8782d074752154bb6efe7317f791e1c0e368458f44fb5e2e27b5da72559c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -76,9 +76,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Positive-mass four-momenta pair positively with future-timelike imaginary spacetime shifts, turning oscillatory translation Formalized and typechecked directly inside.",
-    "paper_vs_kernel_trap": "Extending imaginary-time damping to four-dimensional futureTube holomorphy requires explicit massiveBand indicator cutoffs Formalized and typechecked directly inside the Lean.",
-    "key_equation_ascii": "q in massiveBand(m) and ||vec y|| <= y_0 ==> 2*pi*m * sqrt(-y.y) <= phasePairing(q, y",
+    "physical_picture": "Massive four-momenta pair positively with future-timelike imaginary shifts, converting translation phases into exponential damping.",
+    "paper_vs_kernel_trap": "Four-variable futureTube holomorphy requires explicit massiveBand indicator cutoffs in cutSymbol to control boundary growth.",
+    "key_equation_ascii": "q in massiveBand(m) and ||vec y|| <= y_0 ==> 2*pi*m * sqrt(-y.y) <= phasePairing(q, y)",
     "glossary_anchors": [
       "aqft-wightman",
       "mathlib4"

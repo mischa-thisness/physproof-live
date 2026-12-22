@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.SpectralGapTilingBridge",
   "fingerprints": {
-    "decl_sig_sha256": "07f5bcda8dc6a26377c34a563f19ab32713cab95bf0301f28dbb4bc39972532b",
+    "decl_sig_sha256": "de9b854807ff1df3746da458de6b262fab7c27fd01e48e00d76524890a0cbe62",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Couples local Wang-tile bond-defect energy floors (`0` iff frustration-free, `≥ 1` on any defect).",
-    "formal_envelope": "Covers polymorphic 4-edge `WangTileSet C` bond matchers, finite bond-defect lists, Feynman-Kitaev clock.",
+    "plain_thesis": "Links Wang-tile defect floors and clock-gap decay to gap undecidability.",
+    "formal_envelope": "Covers WangTileSet matchers, defect lists, clock gaps, and LatticeHamiltonianDesc.",
     "proof_engine": "Combines list-induction defect-sum characterization, Archimedean `exists_nat_gt (π / √ε)` quadratic."
   },
   "epistemic_audit": {
@@ -42,7 +42,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Proves the exact frustration-free vs unit-gap Wang-defect dichotomy, `π^2/(T+1)^2 < ε` clock-gap.",
+    "hypothesis_delta": "Pairs zero-vs-unit defect floors with O(1/T^2) clock decay and finite decidability.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses Mathlib4 `Nat.Partrec.Code`, `ComputablePred`, and.",
@@ -76,8 +76,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In Cubitt-Perez-Garcia-Wolf Hamiltonians, any invalid Wang tiling pays at least 1 unit of bond-defect.",
-    "paper_vs_kernel_trap": "Undecidability holds only after taking the thermodynamic limit `L → ∞`; for every fixed `L.",
+    "physical_picture": "Invalid Wang bonds pay unit bondDefectPenalty while clock gaps decay as pi^2/(T+1)^2.",
+    "paper_vs_kernel_trap": "Undecidability requires the infinite limit; every fixed finite lattice size stays decidable.",
     "key_equation_ascii": "sum(defects) = 0 <-> all d = 0,   pi^2 / (T + 1)^2 < eps  (T >= T_0),   finite L deci",
     "glossary_anchors": [
       "assert-pure-kernel"
@@ -104,8 +104,8 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "WangTileSet",
-    "informal_claim": "Couples local Wang-tile bond-defect energy floors (`0` iff frustration-free, `≥ 1`.",
+    "headline_decl": "PhysProof.Targets.SpectralGapTilingBridge.finite_volume_decidable_vs_thermodynamic_undecidable",
+    "informal_claim": "Links Wang-tile defect floors, clock-gap decay, and finite-volume decidability.",
     "key_tactic_idioms": [
       "have",
       "simp",

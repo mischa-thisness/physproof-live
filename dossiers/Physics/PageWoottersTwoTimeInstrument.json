@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.PageWoottersTwoTimeInstrument",
   "fingerprints": {
-    "decl_sig_sha256": "9ac46d6718cdeaf4b970d7f88cfef97678dc45df631d3925af606c37c17216c9",
+    "decl_sig_sha256": "2c9e49809e7b559d39542be526d581a15daa64a1920aeeb2ce50493feb2cf02c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "f7d904d2c3f6feb55d3709177eb97e070541da4823fd2c64041b0b20292883ca"
   },
@@ -31,12 +31,12 @@
     "lineage": {
       "origin": {
         "bib_key": "Wheeler1990",
-        "ref": "Sec. 3 (Relational qua",
+        "ref": "Sec. 3 (Relational qua)",
         "role": "Conceptual origin of extracting multi-time."
       },
       "direct_formalized_source": {
         "bib_key": "Wheeler1990",
-        "ref": "Appendix / arXiv:1310.4691v1 Eqs. 7–13 (Sequential two-",
+        "ref": "Appendix / arXiv:1310.4691v1 Eqs. 7–13 (Sequential two)",
         "role": "Direct equation-by-equation specification of initial projection, product birefringent evolution, final detector readout."
       },
       "modern_refinements": []
@@ -115,9 +115,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Measuring the clock photon projectively before local birefringent rotation forms Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Two distinct traps arise between paper derivations and the kernel: first Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "key_equation_ascii": "K_{a,z}(phi, delta) = Pi_z * U(phi, delt",
+    "physical_picture": "Sequential initial clock projection, birefringent rotation, and finalDetector readout generate two-time conditional distributions.",
+    "paper_vs_kernel_trap": "Papers swap conditional averaging and division silently, whereas averaging_order_control proves those two operations differ.",
+    "key_equation_ascii": "K_{a,z}(phi, delta) = Pi_z * U(phi, delt)",
     "glossary_anchors": []
   },
   "counterfactuals": [
@@ -140,11 +140,11 @@
   },
   "metrology_si": {
     "si_dimensions": "Dimensionless Kraus branch",
-    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h =",
+    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h.",
     "characteristic_lab_scale": "808 nm degenerate SPDC photon pairs",
     "breakdown_scale": "Ancilla-entangled non-demolition",
     "falsification_protocol": {
-      "observable_inequality": "C_Michelson(two-time Lüders HV/VV) <",
+      "observable_inequality": "C_Michelson(two-time Lüders HV/VV).",
       "apparatus_class": "Two-stage sequential",
       "refuting_outcome": "Observation of unattenuated",
       "executable_check_ref": "PhysProof.pw_twoTime_michelson_contrast_below_moreva_external_visibility"

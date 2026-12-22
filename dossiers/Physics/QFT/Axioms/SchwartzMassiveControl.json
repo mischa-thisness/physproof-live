@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Axioms.SchwartzMassiveControl",
   "fingerprints": {
-    "decl_sig_sha256": "c739bd597a31654c737ccfb6fdfb24d6568d9b6823fa568d575beb6b6e09903d",
+    "decl_sig_sha256": "7c69180b2bd625412a504d724520b5ea56d071608a360fd75bc37a263c2ca02f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -81,8 +81,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Splitting Euclidean spacetime into imaginary time and space isolates exponential two-point correlation Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
-    "paper_vs_kernel_trap": "Lean requires WithLp continuous linear projections and temperate-growth seminorm bounds, while factorized massive Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "physical_picture": "Splitting Euclidean Spacetime4 into time coordinate coord0 and spatial coordinates isolates exponential imaginary-time decay in massive Gaussian two-point controls.",
+    "paper_vs_kernel_trap": "Lean demands continuous linear projections coord0 through coord3 and seminorm bounds on SchwartzSpace4, using an anisotropic factorized Gaussian witness.",
     "key_equation_ascii": "coord0(timeReflect(x)) = -coord0(x); ||x||^2 = sum_{mu=0..3} coord_mu(x)^2",
     "glossary_anchors": [
       "aqft-wightman",

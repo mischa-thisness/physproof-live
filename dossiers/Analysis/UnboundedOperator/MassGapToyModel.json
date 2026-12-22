@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.MassGapToyModel",
   "fingerprints": {
-    "decl_sig_sha256": "12bd834e06aa27a0c1456d43fa7befccde2f6eb821d7c53bc310e062d3ee43b4",
+    "decl_sig_sha256": "db40130fdc68ba310b89942dd8bb28f62cdaec986699c415006e38b7e32d00af",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Computes Lebesgue essential range via closedness of gapSet and positive-measure open intervals, then proves.",
+    "hypothesis_delta": "Computes essential range via `isClosed_gapSet` and positive-measure intervals, then separates point and continuous spectrum.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Extends Mathlib4 MeasureTheory.essRange to unbounded.",
@@ -106,7 +106,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "gappedOperator_has_gap",
-    "informal_claim": "For strictly positive Delta, zero lies in the spectrum of gappedOperator while the open.",
+    "informal_claim": "For positive Delta, zero lies in gappedOperator.spectrum while (0, Delta) is excluded.",
     "key_tactic_idioms": [
       "have",
       "rw",

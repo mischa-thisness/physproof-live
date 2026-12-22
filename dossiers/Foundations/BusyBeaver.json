@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.AlgorithmicInfo.BusyBeaver",
   "fingerprints": {
-    "decl_sig_sha256": "fb1b9b97d81ea617e259c7dd58179c65c63f8607810a9f9bb14ac9aa8c8ac8d9",
+    "decl_sig_sha256": "6dbb2521aa5769a3c326d30786f86004467f354acbdf84b953878d5bf072159c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -40,12 +40,12 @@
     "lineage": {
       "origin": {
         "bib_key": "NielsenChuang2010",
-        "ref": "Ch. 3.1 (Turing computability, halting undecidability, ",
+        "ref": "Ch. 3.1 (Turing computability, halting undecidability)",
         "role": "Foundational computability treatment underlying Rado-style Busy Beaver non-computability and dominance"
       },
       "direct_formalized_source": {
         "bib_key": "Mathlib4",
-        "ref": "Computability.PartrecCode (Nat.Partrec.Code, eval, eval",
+        "ref": "Computability.PartrecCode (Nat.Partrec.Code, eval, eval)",
         "role": "Concrete partial-recursive code syntax and step-indexed evaluator over which codeSize and BBFuelSize."
       },
       "modern_refinements": []
@@ -86,7 +86,7 @@
   "pedagogy": {
     "physical_picture": "Among all programs up to a fixed syntactic size that eventually halt, the Busy Beaver.",
     "paper_vs_kernel_trap": "Paper treatments take the maximum over halting programs informally, whereas the Lean kernel requires a total.",
-    "key_equation_ascii": "BBFuelSize(k) = max_{codeSize(c) <= k, c halts} haltFuelCode(c); forall computable f,",
+    "key_equation_ascii": "∃ N : ℕ, ∀ k : ℕ, N ≤ k → f k < BBFuelSize k",
     "glossary_anchors": [
       "computability-bb-ck",
       "assert-pure-kernel",
@@ -117,7 +117,7 @@
     "headline_decl": "PhysProof.BusyBeaver.BBFuelSize_eventually_gt",
     "informal_claim": "For every total computable function on natural numbers, the AST-size Busy Beaver halting.",
     "key_tactic_idioms": [
-      "Classical.by_cases on (e",
+      "Classical.by_cases on (e)",
       "Finset.le_sup over codes",
       "Nat.Partrec.Code.evaln f"
     ],

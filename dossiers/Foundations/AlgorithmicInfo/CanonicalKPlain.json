@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.AlgorithmicInfo.CanonicalKPlain",
   "fingerprints": {
-    "decl_sig_sha256": "f16511ae8239ee8752e2d65a4ba28c2f650dd95ca86b745412c6d1e3ee2f2c25",
+    "decl_sig_sha256": "6fdbc84862707f14d350f25ba1f6384094811bd8c3f18e25f8e14b229e85afca",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Establishes canonical `Nat.Partrec.Code` bit-length plain Kolmogorov complexity `K_plain x = bitLen (Kc x)`, proves additive bit-length.",
-    "formal_envelope": "Covers partial-recursive `Nat.Partrec.Code` Gödel encodings (`K_plain`) and `List UInt8`-valued `UniversalInterpreter` pairs under bit-length vs.",
+    "plain_thesis": "Defines canonical bit-length `K_plain` over partial-recursive codes and proves additive simulation.",
+    "formal_envelope": "Covers `K_plain` over `Nat.Partrec.Code` and byte-list interpreters under `CanSimulateBitLen`.",
     "proof_engine": "Combines `KolmogorovUncomputable.bitLen_Kc_is_min`, `Nat.log_mul_base` parity tagging (`q = 2 * p`)."
   },
   "epistemic_audit": {
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.AlgorithmicInfo.unary_canSimulate_refuted_on_multiplexed_universal_pair"
     ],
-    "audit_notes": "Clean-room CC0-1.0 algorithmic-information hardening module (5 assert_pure_kernel theorems, 0 axioms, 0 sorrys); explicitly refutes."
+    "audit_notes": "CC0-1.0 module (5 assert_pure_kernel theorems, 0 sorrys); refutes unary CanSimulate on a multiplexed pair."
   },
   "literature": {
     "bib_keys": [
@@ -78,7 +78,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Prepending a 1-bit interpreter selector tag doubles the numerical program integer (`q = 2p`), adding only.",
+    "physical_picture": "Prepending a 1-bit selector tag doubles the integer program code, adding one bit in `twoWayTaggedInterpreter`.",
     "paper_vs_kernel_trap": "Defining program size as the raw Gödel natural number `p` instead of `bitLen p` falsifies the invariance.",
     "key_equation_ascii": "K_plain(x) = bitLen(Kc(x))  and  bitLen(2*p) <= bitLen(p) + 1  while  not CanSimulate",
     "glossary_anchors": [
@@ -106,8 +106,8 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "K_plain",
-    "informal_claim": "Establishes canonical `Nat.Partrec.Code` bit-length plain Kolmogorov complexity `K_plain x = bitLen (Kc x)`, proves.",
+    "headline_decl": "PhysProof.AlgorithmicInfo.K_plain_optimal_bitLen",
+    "informal_claim": "Establishes bit-length Kolmogorov complexity `K_plain` and refutes unary simulation on multiplexed interpreters.",
     "key_tactic_idioms": [
       "have",
       "omega",

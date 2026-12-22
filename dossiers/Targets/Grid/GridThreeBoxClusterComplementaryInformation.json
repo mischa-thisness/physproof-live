@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridThreeBoxClusterComplementaryInformation",
   "fingerprints": {
-    "decl_sig_sha256": "7b5db99a2b70eb01f0ace1147ffb563893d514c3d61bb2a3b2aaa0a597689ea0",
+    "decl_sig_sha256": "df168367f54eb7acb4b305164cac9c7be84c58f0a73973e4e952f15325ef926c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves an exact complementary regional-information dichotomy across every bipartition (A, A^c) of the finite.",
-    "formal_envelope": "Proves threeBoxCluster_complementary_reducedDensity (reduced densities of threeBoxClusterState and threeBoxClusterPartner differ on A iff.",
+    "plain_thesis": "Proves a complementary information dichotomy across every bipartition (A, A^c) of the 3x3 grid.",
+    "formal_envelope": "Proves reduced densities differ on A for the original pair iff they match on A^c for the coherent pair.",
     "proof_engine": "Boolean De Morgan duality combining ClusterRegionInformation and CoherentRegionInformation via decide."
   },
   "epistemic_audit": {
@@ -31,7 +31,7 @@
     "lineage": {
       "origin": {
         "bib_key": "Pastawski2015",
-        "ref": "Sec. 3 (complementary cleaning and dual-basis logical o",
+        "ref": "Sec. 3 (complementary cleaning and dual-basis logical o)",
         "role": "Explains why logical X reconstructibility on A is equivalent to logical Z."
       },
       "direct_formalized_source": {
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Specializes abstract stabilizer complementary-cleaning duality (Pastawski et al.",
+    "hypothesis_delta": "Instantiates complementary cleaning duality explicitly on the 9-qubit cluster and coherent pairs.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Combines classical De Morgan logic.",
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "When the 9-qubit 3 by 3 grid is partitioned into Alice's region Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Stabilizer and holographic papers invoke the algebraic cleaning lemma for general stabilizer codes Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "Across every cut (A, A^c) of the 3 by 3 grid, criterion_compl splits log 2 information exclusively to one side.",
+    "paper_vs_kernel_trap": "General cleaning lemmas stay abstract, whereas criterion_compl pairs De Morgan logic directly with reduced-density theorems.",
     "key_equation_ascii": "I_meas(orig, A) = log 2 <-> I_meas(coh, A^c) = 0 (and vice versa for all A)",
     "glossary_anchors": [
       "holographic-entropy",

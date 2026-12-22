@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.SecondOrderProduct",
   "fingerprints": {
-    "decl_sig_sha256": "855efb6dfe420a820e3ce3fa9bf2bf6181883fb600ce371fe65bfc54c5a3ca66",
+    "decl_sig_sha256": "87b188e25de5f40ea0c5a2108543f0a37aeeb7a1dffe63742aaecd1780201954",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Establishes quantitative second-order normed-ring product error bounds for two and four factors, lowering composite remainder floors.",
-    "formal_envelope": "Bounds two-factor and four-factor quadratic approximations in NormedRing via ten-term budget prodErr2 and compares.",
+    "formal_envelope": "Bounds two-factor and four-factor quadratic approximations via prodErr2 and contrasts cubic against quadratic remainder floors.",
     "proof_engine": "Algebraic residual telescoping, submultiplicative norm inequalities, and explicit polynomial floor identities."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Kernel-pure via AssertPureKernel with zero sorrys or custom axioms; pure Banach-algebra perturbation arithmetic without."
+    "audit_notes": "Pure-kernel Banach-algebra perturbation bounds; zero sorrys or custom axioms."
   },
   "literature": {
     "bib_keys": [
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Resolving order-epsilon-squared plaquette curvature from four approximate edge transports requires keeping quadratic models so product errors.",
-    "paper_vs_kernel_trap": "Big-O notation hides that first-order prodErr leaves a quadratic cross-product floor, requiring X * Y inside.",
+    "paper_vs_kernel_trap": "Big-O hides that first-order prodErr stalls at ε^2 without X * Y.",
     "key_equation_ascii": "||x*y - (1 + (X+Y) + (Q+R+X*Y))|| <= prodErr2(rx, mx, qx, ry, my, qy) = O(eps^3)",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -104,8 +104,8 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "prodErr2",
-    "informal_claim": "Defines ten-term error polynomial prodErr2 bounding two-factor second-order product residuals and achieving a cubic.",
+    "headline_decl": "PhysProof.UnitaryBundleLift.SecondOrder.prodErr2_cubic_floor",
+    "informal_claim": "Ten-term prodErr2 bounds two-factor residuals with a cubic floor.",
     "key_tactic_idioms": [
       "have",
       "refine",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarTubeBudgetControls",
   "fingerprints": {
-    "decl_sig_sha256": "a79b772ee5392aae9c7b16203f7a22fdbc9a57712c45c313eba21af993d5d91d",
+    "decl_sig_sha256": "ea8e9026514235f692ac1158c406c123102b74a5fe50443c62dd2513917bc93c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

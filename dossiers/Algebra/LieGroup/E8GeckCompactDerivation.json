@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactDerivation",
   "fingerprints": {
-    "decl_sig_sha256": "fd35ff8fcf4754855fb5ef5ef913bbc5ec3e400c03f0227159e7658813aef7c3",
+    "decl_sig_sha256": "9f03f5f0acdf0cceaedcc9458fceb87ff9dce651495b5594f637ca581d6a0e16",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -63,7 +63,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Exact characteristic-zero finite-dimensional real Lie derivation theory for compact E8.",
       "where_idealization_breaks": [
-        "Over fields of positive characteristic (p = 2, 3."
+        "Over fields of positive characteristic (p = 2, 3)."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -114,7 +114,7 @@
       "rw",
       "simp"
     ],
-    "anti_goodhart_lesson": "Pair positive classification theorems with negative witnesses like identity_not_derivation so.",
+    "anti_goodhart_lesson": "Pair innerEquiv classification with negative witnesses excluding non-derivations from Derivation.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

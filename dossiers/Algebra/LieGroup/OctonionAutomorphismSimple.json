@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.OctonionAutomorphismSimple",
   "fingerprints": {
-    "decl_sig_sha256": "213ef35bc4358ec85acf81e996299f798fc5251b2647cee329047879597e0e7d",
+    "decl_sig_sha256": "fad3d5264dae6381e846ca532742063b00d8196d42785f635f5617392a74b6eb",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves connected-normal simplicity of the real octonion automorphism group, showing every nontrivial.",
+    "plain_thesis": "Proves connected-normal simplicity of real octonion automorphisms: every nontrivial connected normal subgroup equals Aut.",
     "formal_envelope": "Establishes normal_connected_eq_top_of_ne_bot and the dichotomy theorem normal_connected_eq_bot_or_top for arbitrary normal.",
     "proof_engine": "Combines nontrivial intersection of N with the SU(2)."
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Proves connected-normal simplicity directly at the topological group level without.",
+    "hypothesis_delta": "Proves connected-normal simplicity topologically in normal_connected_eq_bot_or_top without differentiating into Lie ideals.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Contains abstract LieAlgebra.IsSimple definitions without.",
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Octonion multiplication couples all rotation planes so tightly that any continuous normal Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Textbooks differentiate connected normal subgroups into Lie ideals, whereas Lean intersects N Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Octonion multiplication couples rotation planes tightly, so normal_connected_eq_bot_or_top leaves only trivial or full connected normal subgroups.",
+    "paper_vs_kernel_trap": "Textbooks differentiate normal subgroups into Lie ideals, whereas Lean applies normal_connected_eq_top_of_ne_bot directly at group level.",
     "key_equation_ascii": "forall N <| Aut(O), ConnectedSpace(N) -> (N = {1} \\/ N = Aut(O))",
     "glossary_anchors": [
       "lean4",

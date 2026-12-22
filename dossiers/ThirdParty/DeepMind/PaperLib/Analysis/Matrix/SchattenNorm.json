@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.Matrix.SchattenNorm",
   "fingerprints": {
-    "decl_sig_sha256": "0f3252ab784ca0f6678cf067581aea5d0f3e5830c08c1e716ca68cfd478b1c59",
+    "decl_sig_sha256": "00822d1a343ed0ad51f27e867cc054bd8af72f330dc4461efd5fe3f94c0404b8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -81,7 +81,7 @@
   },
   "pedagogy": {
     "physical_picture": "Singular values measure orthogonal Euclidean stretching factors of a matrix, whose p-power sums interpolate between total.",
-    "paper_vs_kernel_trap": "Pure matrix module where empty index types break zero-exponent norm identities and sub-unit p yields quasinorms without.",
+    "paper_vs_kernel_trap": "Empty index types break zero-exponent norms, so `norm_rpow_of_pos` requires strictly positive exponents.",
     "key_equation_ascii": "||A||_2->2 = sigma_0(A) <= ||A||_p = (sum_k sigma_k(A)^p)^(1/p)",
     "glossary_anchors": [
       "lean4",
@@ -117,7 +117,7 @@
       "exact",
       "simp"
     ],
-    "anti_goodhart_lesson": "Forces deriving singular values from Courant-Fischer minimax geometry and CFC modulus rather.",
+    "anti_goodhart_lesson": "Courant-Fischer minimax and `abs_mul_self` replace ad hoc coordinate decompositions.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

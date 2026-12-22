@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialRepresentation",
   "fingerprints": {
-    "decl_sig_sha256": "6448860290643425417cb114597f73c10c99d42548600ee480b36543b10a3e7f",
+    "decl_sig_sha256": "166d43044d584ca1a4ce6cc0f3973a83bf5c72c250ceccb7aed09675e8254a3f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "8a5d8fa1935776be746e9e4a27f9140fbb0886aec7100520ce786b619f04daf9"
   },
@@ -137,9 +137,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Models spin-n/2 kinematic multiplets algebraically as degree-n homogeneous polynomials in two Formalized and typechecked directly inside the Lean 4 kernel.",
-    "paper_vs_kernel_trap": "Physics texts use inverse matrices for left polynomial actions, whereas Lean substitutes Formalized and typechecked directly inside the Lean 4 kernel.",
-    "key_equation_ascii": "(U . P)(X_0, X_1) = P(U_00 X_0 + U_10 X_1, U_01 X",
+    "physical_picture": "Models spin-n/2 multiplets algebraically as degree-n Homogeneous polynomials in two variables under SU2 substitution.",
+    "paper_vs_kernel_trap": "Texts often use inverse matrices for left actions, whereas substitute composes covariantly via substitute_mul.",
+    "key_equation_ascii": "(U . P)(X_0, X_1) = P(U_00 X_0 + U_10 X_1, U_01 X)",
     "glossary_anchors": [
       "assert-pure-kernel"
     ]
@@ -163,7 +163,7 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless twice-spin label n",
+    "si_dimensions": "1 (dimensionless twice-spin label n)",
     "codata_or_pdg_anchor": "CODATA 2022 hbar = 1.054571817e-34 J s",
     "characteristic_lab_scale": "Atomic Zeeman and Stern-Gerlach 2j + 1 beam",
     "breakdown_scale": "Planck curvature scale l_P ~ 1.6e-35 m",
@@ -182,7 +182,7 @@
       "simp",
       "ext"
     ],
-    "anti_goodhart_lesson": "Do not axiomatize spin-j spaces solely by their.",
+    "anti_goodhart_lesson": "Realize spin-n spaces as concrete Homogeneous degree-n polynomials rather than abstract dimensions.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

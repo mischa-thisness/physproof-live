@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonLinkReflectionPositivity",
   "fingerprints": {
-    "decl_sig_sha256": "e73170fe6d0983431427312105fcb9c30a688b235aa70058a4f0f60081636b16",
+    "decl_sig_sha256": "da2105f28902f2e331f7b4382e6b88129d03277ec22b65f5d7d7932de7c60f12",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Proves Osterwalder-Seiler link reflection positivity and matrix pairing Cauchy-Schwarz bounds for the SU(N) Wilson measure.",
-    "formal_envelope": "Holds for nonnegative beta and SU(N) doubled half-configurations on the 4x4x4x4 torus, lifting.",
+    "formal_envelope": "Holds for beta >= 0 and SU(N) half-configs on the 4^4 torus, lifting to matrixPairing.",
     "proof_engine": "Pushes product half-measures through configuration gluing and expands positive-definite crossing Boltzmann weights."
   },
   "epistemic_audit": {
@@ -59,7 +59,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Four-dimensional side-four periodic torus SU(N) Wilson-Gibbs measure at ferromagnetic coupling beta >=.",
+      "validity_envelope": "Four-dimensional side-four periodic torus SU(N) Wilson-Gibbs measure at ferromagnetic coupling beta.",
       "where_idealization_breaks": [
         "Antiferromagnetic coupling beta < 0 breaks crossing-kernel positivity."
       ],
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Bisecting the periodic four-torus across two link planes splits gauge fields into reflected halves coupled.",
-    "paper_vs_kernel_trap": "Paper proofs informally gauge-fix cut links to unity, whereas the kernel pushes product half-measures through glue without.",
+    "paper_vs_kernel_trap": "Papers gauge-fix cut links, whereas Lean glues product half-measures via doubledWeight directly.",
     "key_equation_ascii": "<F, G>_beta^2 <= <F, F>_beta * <G, G>_beta,   0 <= E_beta[F * (F o Theta_nu)]",
     "glossary_anchors": [
       "aqft-wightman",
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Internal half-space observable support",
       "formal_binder": "(hFl : DependsOn F {e | Internal ν e})",
-      "what_breaks_if_dropped": "Without internal half-space support, F evaluated on glued configurations mixes both halves.",
+      "what_breaks_if_dropped": "Without internal half-space support, F on glued configurations depends on both reflected sectors.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

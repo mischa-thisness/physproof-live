@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.QuantumInfo.SuperdenseCapacityTest",
   "fingerprints": {
-    "decl_sig_sha256": "68f5bec867d913ca06d06599215c0f43cbddd000591cb17e5a710de768d91860",
+    "decl_sig_sha256": "981da2c75ffdf271ae580b7f7c7dd558c3b74d3e098dbe65b01a008ca14a9faa",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e6f16c5cb6f31d32cced124c1b6f9d1e2b4b3ec2a10c91d7c9e37d0bb55f3e7f"
   },

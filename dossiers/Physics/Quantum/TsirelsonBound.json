@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.TsirelsonBound",
   "fingerprints": {
-    "decl_sig_sha256": "0ed799c41e4f642a49819e7e0fd1f2f192d0eb94c422f04afa88c211185fb0ca",
+    "decl_sig_sha256": "2cd99b418763262c7266043e809f11080fc2afed79d70a9bbd8fc12167b23cc6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -59,7 +59,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Bounded dichotomic (+/-1) self-adjoint observables satisfying exact microcausal commutativity [a_i.",
+      "validity_envelope": "Bounded dichotomic (+/-1) self-adjoint observables satisfying exact microcausal commutativity [a_i].",
       "where_idealization_breaks": [
         "Signaling cross-talk violates [a_i, b_j] = 0 and allows."
       ],
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Squaring the CHSH Bell operator cancels cross terms between commuting laboratories, leaving four times.",
-    "paper_vs_kernel_trap": "Informal proofs assume any operator squaring to the identity has norm one Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Informal proofs assume self-adjoint involutions have unit norm, whereas norm_selfAdjoint_involution_le_one derives it from C*-algebra axioms.",
     "key_equation_ascii": "B^2 = 4*1 - [a0, a1]*[b0, b1]  ==>  ||B|| <= sqrt(4 + 2*2) = 2*sqrt(2)",
     "glossary_anchors": [
       "hensen-bell",

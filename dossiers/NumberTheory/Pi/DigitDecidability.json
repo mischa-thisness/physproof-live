@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.NumberTheory.Pi.DigitDecidability",
   "fingerprints": {
-    "decl_sig_sha256": "d71e1c73560b3f93a14da882a03664560cd1b957e6e2748dd3a481492d5aa7ee",
+    "decl_sig_sha256": "106504506fae2722d6809d485819b60176f901163cb61e65bb370e996cb51a93",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -27,7 +27,7 @@
       "PhysProof.NumberTheory.Pi.piBinarySeq_not_MLRandom",
       "PhysProof.NumberTheory.Pi.piBinarySeq_not_computableMLRandom"
     ],
-    "audit_notes": "CC0-1.0 pure-kernel computability module (assert_pure_kernel; PP-0167, PP-0168; scope=whole; zero sorrys; zero custom axioms."
+    "audit_notes": "CC0-1.0 pure-kernel computability module (assert_pure_kernel; PP-0167, PP-0168; scope=whole; zero sorrys; zero custom axioms)."
   },
   "literature": {
     "bib_keys": [
@@ -67,7 +67,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Pure recursion theory, computable analysis, and diophantine approximation for ComputableReal numbers.",
       "where_idealization_breaks": [
-        "Rationals have infinite trailing runs of 0 or (b ."
+        "Rationals have infinite trailing runs of 0 or (b)."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -83,7 +83,7 @@
   "pedagogy": {
     "physical_picture": "Base-b extraction stalls only across long 0 or (b - 1) carry runs; effective irrationality.",
     "paper_vs_kernel_trap": "ComputableReals lack decidable digits in general: fixed-depth totalBaseDigit requires HasEffectiveIrrationalityBound, while piBinarySeq is computable via irrational_pi.",
-    "key_equation_ascii": "RunLength_b(alpha, n) <= (M - 1)*n + K; K_plain(pi[0..n)) <= log_2(n) + c, not Comput",
+    "key_equation_ascii": "RunLength_b(alpha, n) <= (M - 1)*n + K; K_plain(pi[0..n <= log_2(n) + c, not Comput])",
     "glossary_anchors": [
       "computability-bb-ck",
       "pi-normality",

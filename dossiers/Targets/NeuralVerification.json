@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.NeuralVerification",
   "fingerprints": {
-    "decl_sig_sha256": "91d588107227817369e2e22ae473bc1bf02ba4287710d0c94824623efdf87587",
+    "decl_sig_sha256": "3f5219730cd8e7ae17779598309a4cdd079307c103037598d6b79ac064c0ea2f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Constructs explicit uniform-grid finite-difference ReLU hinge weights for 1D functions on compact.",
+    "hypothesis_delta": "Builds explicit grid finite-difference ReLU hinge weights for continuous scalar maps on compact intervals.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Builds on Mathlib Matrix, Continuous.",
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "A single-hidden-layer scalar ReLU network reconstructs any continuous 1D curve on a closed interval.",
-    "paper_vs_kernel_trap": "Despite the module header framing neural networks as universal spectral gap detectors, universal_approximation_scalar_unconditional only approximates.",
+    "paper_vs_kernel_trap": "Despite gap-detector framing, universal_approximation_scalar_unconditional builds a finite cybenkoMLP approximating continuous scalar functions.",
     "key_equation_ascii": "x <= a + N*h -> cybenkoMLP a h N y x = cybenkoPL a h N y x",
     "glossary_anchors": [
       "assert-pure-kernel",

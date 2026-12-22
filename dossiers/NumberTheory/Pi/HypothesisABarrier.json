@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.NumberTheory.Pi.HypothesisABarrier",
   "fingerprints": {
-    "decl_sig_sha256": "8d2773b8201c82a4601d3ad96858bc7f54b172e41caac57d2543a1c87650b7e0",
+    "decl_sig_sha256": "15b900810b8a4fbacf21eb7bc508f7475bfcd3bda0213b6555a2437a6a2e4858",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Pure number-theory and dynamical-systems module (no physical dynamics) proving exact 1/(64 n^2) BBP tail asymptotics.",
-    "formal_envelope": "Characterizes BaileyCrandallHypothesisA via Weyl sums, proves pi's orbit has infinite range without finite.",
+    "formal_envelope": "Characterizes BaileyCrandallHypothesisA via Weyl sums; proves pi's orbit has infinite range and cannot tend to a finite set.",
     "proof_engine": "Uses odd-denominator 2-adic valuation growth under multiplication by 16 to exclude."
   },
   "epistemic_audit": {
@@ -25,7 +25,7 @@
       "PhysProof.NumberTheory.Pi.HypothesisABarrier.baileyCrandallOrbit_not_tendsto_finite_set",
       "PhysProof.NumberTheory.Pi.HypothesisABarrier.baileyCrandallOrbit_not_tendsto_modOne"
     ],
-    "audit_notes": "CC0-1.0 pure-kernel dynamical number-theory module (PP-0169; scope=whole; zero sorrys; zero custom axioms; no."
+    "audit_notes": "CC0-1.0 pure-kernel dynamical number theory (PP-0169; 0 sorrys; 0 custom axioms; no physics)."
   },
   "literature": {
     "bib_keys": [
@@ -41,7 +41,7 @@
       },
       "direct_formalized_source": {
         "bib_key": "BaileyCrandall2002",
-        "ref": "Hypothesis A for BBP-type dynamical systems x_{n+1} = {",
+        "ref": "Hypothesis A for BBP-type dynamical systems x_{n+1}.",
         "role": "Formulates Hypothesis A for rational polynomial-quotient kicks r_n = P(n)/Q(n) governing BBP."
       },
       "modern_refinements": []
@@ -64,9 +64,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Pure mathematical dynamical analysis of base-16 BBP recurrences x_{n+1} = fract(16.",
+      "validity_envelope": "Pure mathematical dynamical analysis of base-16 BBP recurrences x_{n+1} = fract(16).",
       "where_idealization_breaks": [
-        "Proves pi's Bailey-Crandall orbit is NOT well-distributed modulo one (uniformly."
+        "Proves pi's Bailey-Crandall orbit is NOT well-distributed modulo one (uniformly)."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -80,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In x_{n+1} = fract(16 * x_n + r_{n+1}), multiplying by 16 deepens 2-adic valuation past.",
+    "physical_picture": "In decay_and_irrationality_insufficient_for_hypothesisA, multiplying x_n by 16 in x_{n+1} = fract(16 * x_n + r_{n+1}) deepens 2-adic valuation on the barrierAlpha witness.",
     "paper_vs_kernel_trap": "Naive magnitude heuristics suggest positive kicks bounded by baileyCrandallR (~15/(64 n^2)) with an irrational BBP sum.",
     "key_equation_ascii": "bbpTail(n) ~ 1/(64 * n^2); exists irrational barrierAlpha with 0 < r_n <= C/n^2 and n",
     "glossary_anchors": [
@@ -92,8 +92,8 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Algebraic polynomial-rational perturbation structure vs",
-      "formal_binder": "(r_n = P(n) / Q(n) polynomial-rational structure of Bai",
-      "what_breaks_if_dropped": "Dropping the odd-denominator rational structure of baileyCrandallR and keeping only 0 <.",
+      "formal_binder": "(r_n = P(n) / Q(n) polynomial-rational structure of Bai)",
+      "what_breaks_if_dropped": "Dropping the odd-denominator rational structure of baileyCrandallR and keeping only 0.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.NumberTheory.Pi.HypothesisABarrier.decay_and_irrationality_insufficient_for_hypothesisA",
       "witness_module": "PhysProof.NumberTheory.Pi.HypothesisABarrier"
@@ -111,13 +111,13 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.NumberTheory.Pi.HypothesisABarrier.decay_and_irrationality_insufficient_for_hypothesisA",
-    "informal_claim": "There exist an irrational constant alpha and positive kicks 0 < rho_n <.",
+    "informal_claim": "There exist an irrational constant barrierAlpha and positive kicks bounded by C over n squared whose orbit fails equidistribution.",
     "key_tactic_idioms": [
       "odd-denominator 2-adic v",
       "positivity and linarith ",
       "lacunary super-exponenti"
     ],
-    "anti_goodhart_lesson": "Constructing a concrete counter-model (barrierAlpha) satisfying all coarse analytic hypotheses (positive.",
+    "anti_goodhart_lesson": "Constructing barrierAlpha shows coarse bounds on positive kicks and tail decay cannot imply Hypothesis A alone.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

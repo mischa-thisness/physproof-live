@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.ListDefinability",
   "fingerprints": {
-    "decl_sig_sha256": "d47692bc03630a684a3c0deec26ec55224655289e6adcd0e50da51d5235a0cf2",
+    "decl_sig_sha256": "80a2322e087f5c5e1834c919a74ec91e829365a1620887d36000a81558a934d6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -81,8 +81,8 @@
   },
   "pedagogy": {
     "physical_picture": "Represents a computed list lazily through two polynomial-bounded expression queries: its total length (Def).",
-    "paper_vs_kernel_trap": "Paper Cook-Levin proofs concatenate padded initial tape rows as concrete strings, whereas BoundedExpr has no.",
-    "key_equation_ascii": "Def n ==> LDef (fun x a => List.replicate (n x a) v)  /\\  (LDef l /\\ LDef m ==> LDef ",
+    "paper_vs_kernel_trap": "Informal Cook-Levin proofs concatenate concrete strings, whereas BoundedExpr has no string type and represents lists by length and lookup.",
+    "key_equation_ascii": "Def n ==> LDef (fun x a => List.replicate (n x a) v)  /\\  (LDef l /\\ LDef m ==> LDef)",
     "glossary_anchors": [
       "expr-dag",
       "constructivity",

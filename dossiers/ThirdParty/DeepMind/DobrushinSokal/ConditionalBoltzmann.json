@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.DobrushinSokal.ConditionalBoltzmann",
   "fingerprints": {
-    "decl_sig_sha256": "bbc35b1c7fd93c9bcb3fbc5c05b64250212c6cc7c5ccdf21967e9c71df52cd63",
+    "decl_sig_sha256": "10acaa98de58b30ea77389520b721ba92ab8887576f7833a17e4aa33b46007f8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -80,8 +80,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Finite-particle Boltzmann weights factorize into Poisson convolution exponentials of connected Ursell clusters Formalized and typechecked directly inside.",
-    "paper_vs_kernel_trap": "Proves formal pointwise identities on finite Finsupp configurations for WithTop Complex potentials, deferring Formalized and typechecked directly inside.",
+    "physical_picture": "Finite-particle Boltzmann factors factorize into Poisson convolution exponentials of connected Ursell cluster functions via boltzmannFactor_eq_convExp_ursellFun.",
+    "paper_vs_kernel_trap": "ConditionalBoltzmann proves pointwise algebraic identities on finite Finsupp configurations ConfigIdx, deferring infinite-volume analytic convergence to later modules.",
     "key_equation_ascii": "boltzmannFactor(V) = convExp(ursellFun(V))  and  condBoltzmann V (m + n) b = condBolt",
     "glossary_anchors": [
       "mathlib4",

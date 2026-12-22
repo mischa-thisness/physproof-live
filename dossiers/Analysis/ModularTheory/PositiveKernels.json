@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ModularTheory.PositiveKernels",
   "fingerprints": {
-    "decl_sig_sha256": "251e03832824c68ac232ecbd11c4cfddd54788235c0ae2f94da9aed875b6a4f0",
+    "decl_sig_sha256": "b009897219e9090d38ce7b441328ff5e2ad04ca1775e7d5bb1cb49512556e56f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -80,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Certifies positivity of operator-valued correlation matrices by testing symmetric anticommutator expectations against a faithful.",
+    "physical_picture": "Certifies positivity of operator correlation matrices by testing symmetric anticommutator expectations against a faithful state.",
     "paper_vs_kernel_trap": "Papers pass freely to operator matrix kernels, whereas the kernel builds von Neumann StarOrderedRing instances.",
     "key_equation_ascii": "(forall y >= 0, Re phi(x y + y x) >= 0) -> 0 <= x",
     "glossary_anchors": [
@@ -117,7 +117,7 @@
       "weighted CStarMatrix fai",
       "separating vector inject"
     ],
-    "anti_goodhart_lesson": "Testing Re phi(x y + y x) >= 0 against.",
+    "anti_goodhart_lesson": "Testing Jordan pairings against only one positive element fails to guarantee positivity of `modularGram`.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

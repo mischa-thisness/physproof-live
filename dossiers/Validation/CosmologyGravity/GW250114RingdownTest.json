@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.CosmologyGravity.GW250114RingdownTest",
   "fingerprints": {
-    "decl_sig_sha256": "23eecc4abbaffa64f15985c67e56685184411bfafece7df9bfb6c8706e6acaa7",
+    "decl_sig_sha256": "a423e19d0c14a7fb96019cb292fe203f7663568ed63f3012ed9439dabe096169",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "00a59c50ccec3afca71377ebdc4fc33fd239114004b90226c7342bc34b39ee92"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "The loudest black-hole merger yet recorded, analysed as a.",
+    "plain_thesis": "Analyses the GW250114 black-hole merger ringdown as a Kerr spectroscopy experiment.",
     "formal_envelope": "Checks 68 kernel declarations in GW250114RingdownTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, rw)."
   },

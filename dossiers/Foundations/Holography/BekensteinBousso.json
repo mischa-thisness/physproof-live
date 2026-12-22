@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Holography.BekensteinBousso",
   "fingerprints": {
-    "decl_sig_sha256": "7e403f30bde162d6417c6d81f48f37af6414ac32576973f66714bb1d70b9a1f7",
+    "decl_sig_sha256": "1591c0643c1748a18a7036f9420b6b07a2c1a172323877712e29b1b1be2a4f36",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Packages four imported benchmark Measurement constants (m87_mass, Egan-Lineweaver log10 cosmic entropy, unit saturation ratio.",
+    "plain_thesis": "Bundles imported benchmark Measurement constants (m87_mass, cosmic entropy log10, and saturation ratio) into Triangle and Tetrahedron records.",
     "formal_envelope": "Pure-kernel rfl and norm_num lemmas verify field projections, dimension tags, positivity.",
     "proof_engine": "Record projections discharged via simp, norm_num, and refine."
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Packages unconstrained 3-field and 4-field Measurement records over imported rational constants rather.",
+    "hypothesis_delta": "Packages unconstrained Measurement records over imported rational constants rather than deriving holographic bounds.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Simple algebraic structure and rational.",
@@ -105,7 +105,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Holography.canonicalTriangle_bousso_consistent",
-    "informal_claim": "The canonical 3-field Triangle and 4-field Tetrahedron of imported Measurement constants have.",
+    "informal_claim": "The canonical BekensteinBoussoTriangle and BekensteinBoussoTetrahedron records carry strictly positive values and expected dimension tags.",
     "key_tactic_idioms": [
       "simp",
       "norm_num",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.CondensedMatter.TorsionalPotentialError",
   "fingerprints": {
-    "decl_sig_sha256": "eff699b1081fde50a47080d6a841e15a5e070704c9d183b5e0509431a79e79b2",
+    "decl_sig_sha256": "95756a012a7f12d163a62ac46ff7b584e60d9f2269c3508e8d654f5daed961bf",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -87,7 +87,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Cubic-corrected anharmonic barrier criterion",
-      "formal_binder": "(hc : BarrierCriterion I (stiffness k b (deriv F z)) C ",
+      "formal_binder": "(hc : BarrierCriterion I (stiffness k b (deriv F z)) C)",
       "what_breaks_if_dropped": "Without BarrierCriterion cubic remainder slack, anharmonic softening can lower boundary potentials.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.QACParityBridge",
   "fingerprints": {
-    "decl_sig_sha256": "6e26cfd8f992fa3605ca9e249afb0f05563a4995fe3030186e303803ea05b786",
+    "decl_sig_sha256": "6293763442971990c873bed1bfd81cd7a4beb5f597eca4a0582f3f10e2d5991b",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Re-exports the unconditional quantum circuit-complexity lower bound separating n-bit parity from constant-depth QAC circuits with polynomial ancillas, bridging.",
-    "formal_envelope": "Re-exports upstream OAI.QAC.parity_lower_bound : OAI.QAC.ParityStatement as a zero-binder pure-kernel theorem verified by assert_no_sorry and assert_pure_kernel (scope=whole.",
+    "formal_envelope": "Re-exports OAI.QAC.parity_lower_bound as a zero-binder pure-kernel theorem under assert_no_sorry and assert_pure_kernel.",
     "proof_engine": "Direct kernel term projection from vendored OAI.QAC combined with build-gated pure-kernel axiom verification."
   },
   "epistemic_audit": {
@@ -44,7 +44,7 @@
     },
     "hypothesis_delta": "Matches the full polynomial-ancilla constant-depth QAC parity separation formalized in vendored OAI.QAC.ParityStatement without added simplifying assumptions.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Mathlib4 provides finite-field and Fourier prerequisites but no quantum circuit complexity classes.",
       "physlib_physlean": "Not covered in PhysLean/HepLean.",
       "coq_rocq": "No constant-depth QAC0 parity separation formalized in Rocq/Coq libraries.",
@@ -88,8 +88,8 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Constant circuit depth bound",
-      "formal_binder": "d : Nat (fixed constant circuit depth inside OAI.QAC.Pa",
-      "what_breaks_if_dropped": "Allowing logarithmic circuit depth O(log n) permits a balanced binary CNOT fan-in tree that computes.",
+      "formal_binder": "d : Nat (fixed constant circuit depth inside OAI.QAC.Pa)",
+      "what_breaks_if_dropped": "Allowing logarithmic circuit depth O(log n) permits a balanced binary CNOT fan-in tree that computes exact n-bit parity with zero ancillas, escaping the constant-depth lower bound.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

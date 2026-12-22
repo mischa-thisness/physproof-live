@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.NumberTheory.Equidistribution.Polynomial",
   "fingerprints": {
-    "decl_sig_sha256": "89da2dfefedb97e1ed2cac1e9c72d89d816f3a7c43dc29c14caf56b849397e0a",
+    "decl_sig_sha256": "31185d4da8f50f798fafa42dd2797edf16f9683bdd7dc6eebdf294e4b191a105",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -29,7 +29,7 @@
       "Real.not_isEquidistributedModOne_nat_mul_add_of_not_irrational",
       "Real.not_isEquidistributedModOne_polynomial_of_forall_not_irrational"
     ],
-    "audit_notes": "Vendored Apache-2.0 PaperLib number-theory formalization with zero sorrys, zero custom."
+    "audit_notes": "Pure-math Apache-2.0 PaperLib port; zero sorrys, zero custom axioms."
   },
   "literature": {
     "bib_keys": [
@@ -83,9 +83,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Repeated finite differencing of shifted polynomial evaluations lowers the degree inductively until Formalized and typechecked directly.",
-    "paper_vs_kernel_trap": "Textbooks assume an irrational leading coefficient, whereas the kernel clears rational higher-degree denominators Formalized and typechecked directly.",
-    "key_equation_ascii": "IsEquidistributedModOne (fun n => P.eval (n : R)) <-> exists k >= 1, Irrational (P.co",
+    "physical_picture": "Iterated finite differencing lowers polynomial degree step by step until Kronecker irrational-slope equidistribution finishes the induction.",
+    "paper_vs_kernel_trap": "Papers assume an irrational leading coefficient, whereas Lean clears rational higher-degree denominators to reach an irrational term.",
+    "key_equation_ascii": "IsEquidistributedModOne (fun n => P.eval (n : R)) <-> exists k >= 1, Irrational (P.co)",
     "glossary_anchors": [
       "lean4",
       "mathlib4",
@@ -96,7 +96,7 @@
     {
       "hypothesis_label": "Irrationality of at least one nonconstant polynomial co",
       "formal_binder": "(hα : Irrational α)",
-      "what_breaks_if_dropped": "When every nonconstant coefficient is rational, clearing denominators makes.",
+      "what_breaks_if_dropped": "When every nonconstant coefficient is rational, clearing denominators makes the fractional parts periodic.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "Real.exists_pos_nat_mul_eq_int_of_forall_not_irrational",
       "witness_module": "PhysProof.ThirdParty.DeepMind.PaperLib.NumberTheory.Equidistribution.Polynomial"

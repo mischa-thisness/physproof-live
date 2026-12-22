@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.DobrushinSokal.CorrelationHierarchy",
   "fingerprints": {
-    "decl_sig_sha256": "0f8d0a8f0f324dded5314d7ce6e2ad7ff1c9da46eccf847de714ad6285fc198a",
+    "decl_sig_sha256": "11798b67213ed145ff0769ebefceb22b657a36bec6802546a6ed04e29f80c03d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -26,7 +26,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Kernel-verified Lean 4 port with zero sorrys, zero custom axioms, and explicit."
+    "audit_notes": "Apache-2.0 Lean 4 port with zero sorrys and explicit ENNReal dominating series bounds."
   },
   "literature": {
     "bib_keys": [

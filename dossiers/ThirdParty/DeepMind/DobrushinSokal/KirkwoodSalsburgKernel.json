@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.DobrushinSokal.KirkwoodSalsburgKernel",
   "fingerprints": {
-    "decl_sig_sha256": "613ebd440030fc2aca72130d0c27e27c080f6069942ac11ff48d6d522dc1ff80",
+    "decl_sig_sha256": "ddfbf325a92282e6cdef9254d13a5382ff2e2ee7f654e0da02ed4b7393f2d63f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -26,7 +26,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel Lean 4 formalization with zero sorrys and zero custom axioms, proving."
+    "audit_notes": "Lean 4 formalization with zero sorrys proving Kirkwood-Salsburg convolutional identities."
   },
   "literature": {
     "bib_keys": [
@@ -66,7 +66,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Exact finite-configuration algebraic identities for arbitrary multi-body interaction potentials.",
       "where_idealization_breaks": [
-        "Infinite-volume operator inversion outside the contractive Kirkwood-Salsburg norm <."
+        "Infinite-volume operator inversion outside the contractive Kirkwood-Salsburg norm."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -82,7 +82,7 @@
   "pedagogy": {
     "physical_picture": "Isolating one pinned particle factors multi-body interactions into a boundary conditional Boltzmann weight times.",
     "paper_vs_kernel_trap": "Paper proofs equate labeled tuples with particle subsets implicitly, whereas Lean requires explicit Equiv.finsetCongr bijections.",
-    "key_equation_ascii": "K_V(delta_x, x_J, b) = W_V(delta_x | b) * sum_{H in Span(J)} prod_{e in H} f_V(e | de",
+    "key_equation_ascii": "K_V(delta_x, x_J, b) = W_V(delta_x | b) * sum_{H in Span(J)} prod_{e in H} f_V(e | de)",
     "glossary_anchors": [
       "mathlib4",
       "lean4"
@@ -92,7 +92,7 @@
     {
       "hypothesis_label": "Boundary-anchor projection equality on sum-type hypered",
       "formal_binder": "(hR : S₁.toRight = S₂.toRight)",
-      "what_breaks_if_dropped": "Without hR in toLeft_toRight_ext, sum-type subsets with empty left projections can.",
+      "what_breaks_if_dropped": "Without hR in toLeft_toRight_ext, sum-type subsets sharing left projections can still differ on right elements.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

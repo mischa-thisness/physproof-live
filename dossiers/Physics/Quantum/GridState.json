@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GridState",
   "fingerprints": {
-    "decl_sig_sha256": "9b26311b310e50d6bc38c2cb101b591b48d1ab1e3ed951a35a24024c42d41fcb",
+    "decl_sig_sha256": "187f5c1d69f1c2528386b46feedfc7e1e16af1272e8ff8014773c385d518a8be",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -80,9 +80,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "An L-by-L open square grid of q-level qudits defines a finite tensor-product Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "This module is purely definitional kinematics plus reducedDensity_isHermitian: predicates such as IsGridHamiltonian, UniqueGround Formalized and typechecked directly inside the Lean 4.",
-    "key_equation_ascii": "H = sum_v h_v + sum_{e=(v,w)} h_e,  rho_A = M_A * (M_A)^H = (rho_A)^H  (on (C^q)^(x L",
+    "physical_picture": "An L-by-L square grid of q-level qudits defines finite State vectors, liftLocal operators, and Hermitian reducedDensity matrices.",
+    "paper_vs_kernel_trap": "This file gives finite kinematics plus reducedDensity_isHermitian; spectral claims require extra hypotheses on IsGridHamiltonian and FullSystemGap.",
+    "key_equation_ascii": "H = sum_v h_v + sum_{e=(v,w)} h_e,  rho_A = M_A * (M_A)^H = (rho_A)^H  (on (C^q)^(x L))",
     "glossary_anchors": [
       "import-graph",
       "mathlib4",

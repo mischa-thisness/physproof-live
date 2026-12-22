@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.NormedBaseGeometry",
   "fingerprints": {
-    "decl_sig_sha256": "2ee43c8cdbe74a513f2757106ff7a44886a1948f035f0485a6e0be182d06bb6e",
+    "decl_sig_sha256": "84dd9f8fbec26c175c2d04fc0ec360b587a1495f66017dfb30fa6615063974d2",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "An Ehresmann connection decomposes bundle motion into base transport and vertical fiber rotation Formalized and typechecked directly inside the Lean 4 kernel without.",
+    "physical_picture": "An Ehresmann connection separates bundle motion into horizontal base transport and vertical fiber rotation equivariant under rightAction.",
     "paper_vs_kernel_trap": "Informal proofs conflate sphere tangents with imaginary quaternions, whereas Lean reverses star products explicitly.",
     "key_equation_ascii": "((v.comp u).gauge P).form = (v.gauge (u.gauge P)).form; R_k^* omega = star(k) * omega",
     "glossary_anchors": [
@@ -105,7 +105,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.UnitaryBundleLift.BaseUnitaryFrame.gauge_comp_form",
-    "informal_claim": "Gauging a connection sequentially by unitary frames u then v produces.",
+    "informal_claim": "Gauging a connection sequentially by unitary frames u then v matches gauging once by the composite frame.",
     "key_tactic_idioms": [
       "rw",
       "simp",

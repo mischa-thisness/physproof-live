@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.HolographicEntropyCone",
   "fingerprints": {
-    "decl_sig_sha256": "50628d4c12837f531d96fe57e764582a985eb1bfc4f48af82cc600bf3b07a1f8",
+    "decl_sig_sha256": "4dc50624405347c51ebe99a67d6d88d7ee5fee620791d6dc829ab359a011daeb",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In holographic systems, leading-order Ryu-Takayanagi entropies obey submodularity and monogamy of mutual Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "IsHolographic E does not derive monogamy of mutual information from graph minimal cuts Formalized and typechecked directly inside the Lean 4.",
-    "key_equation_ascii": "S(A u B) + S(A n B) <= S(A) + S(B),  S(A u B u C) + S(A) + S(B) + S(C) <= S(A u B) + ",
+    "physical_picture": "Finite-set cutEntropyVector models discrete Ryu-Takayanagi entropies obeying submodularity, subadditivity, and strong subadditivity.",
+    "paper_vs_kernel_trap": "Graph min-cut submodularity proves SSA, yet IsHolographic still assumes MonogamyMI instead of deriving it from cutEntropyVector.",
+    "key_equation_ascii": "StrongSubadditivity (cutEntropyVector G)",
     "glossary_anchors": [
       "holographic-entropy",
       "mathlib4"
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Graph min-cut holographic realizability",
       "formal_binder": "(h : IsHolographic E)",
-      "what_breaks_if_dropped": "In subadditivity_and_ssa_of_isHolographic and conic-closure lemmas, dropping (h : IsHolographic.",
+      "what_breaks_if_dropped": "In subadditivity_and_ssa_of_isHolographic and conic-closure lemmas, dropping (h : IsHolographic).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -105,7 +105,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Targets.HolographicEntropyCone.cutEntropyVector_strongSubadditivity",
-    "informal_claim": "For every finite decidable unweighted simple graph G, the direct.",
+    "informal_claim": "For every finite simple graph G, cutEntropyVector G satisfies subadditivity, SSA, and monogamy.",
     "key_tactic_idioms": [
       "have",
       "intro",

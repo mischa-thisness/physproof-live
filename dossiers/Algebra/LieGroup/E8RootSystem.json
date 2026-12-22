@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.E8RootSystem",
   "fingerprints": {
-    "decl_sig_sha256": "1242bac0a6cabb56fbacff38058555307e096050343236bbd7c593b38b76e4f9",
+    "decl_sig_sha256": "f47bf908e87d559d299217dfecceb05f5c9249be51aea4aea533b7299dd0d721",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Pure discrete Euclidean geometry encoding the 240 equal-length E8 root vectors and their closed.",
+    "physical_picture": "Pure discrete Euclidean geometry encoding the 240 equal-length E8 root vectors and their closed reflection system.",
     "paper_vs_kernel_trap": "Textbooks split E8 into 112 integer and 128 half-integer vectors, whereas Lean transports reflections uniformly.",
     "key_equation_ascii": "|Root(E8)| = 240, reflectRoot(x, y) = y - (x . y) * x in Root(E8)",
     "glossary_anchors": [
@@ -104,7 +104,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.E8RootSystem.pairing_isRootSystem",
+    "headline_decl": "PhysProof.E8RootSystem.invariant_root_membership",
     "informal_claim": "The 240 concrete E8 root vectors in eight-dimensional real Euclidean space form.",
     "key_tactic_idioms": [
       "Weyl-tree induction via ",

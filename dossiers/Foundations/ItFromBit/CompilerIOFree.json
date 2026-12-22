@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ItFromBit.CompilerIOFree",
   "fingerprints": {
-    "decl_sig_sha256": "e04154811cd4c76356ec3371fcd7b848a727b135c44f65399bcf06c0166968fc",
+    "decl_sig_sha256": "9b86f5c10ca82e1f40f638037b7f4263b2ebc8cf30ff873d8b89a003ce45a664",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -80,8 +80,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A pure arithmetic compute core mutates internal tape registers silently; until coupled Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Saying a register-machine compiler targets Brainfuck can mislead readers into writing observable-output specs Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "A compiled compute core mutates tape cells silently; only wrapping it in ioShim produces an output byte.",
+    "paper_vs_kernel_trap": "Targeting Brainfuck suggests observable output, yet noIOL_compile proves compile emits no input or output instruction.",
     "key_equation_ascii": "NoIOL p -> (bfRunOnInput p inp k = none \\/ bfRunOnInput p inp k = some [])",
     "glossary_anchors": [
       "blind-lean-audit",

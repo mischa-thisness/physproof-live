@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.GaugePiThree.GaugeQuotientExamples",
   "fingerprints": {
-    "decl_sig_sha256": "2d8349db59e2eb633e827c9cd3ef9c438db65b6dc917e5e4c5b567c47b0d8572",
+    "decl_sig_sha256": "d88a8a7e74a49e3fe9b7f44af83b84ccfa6df04d91fc382c57c4953bfd05ebc8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,12 +41,12 @@
       },
       "direct_formalized_source": {
         "bib_key": "DeepMindFormalPapers2026",
-        "ref": "GaugePiThree.GaugeQuotientExamples (arXiv:2502.16151, S",
+        "ref": "GaugePiThree.GaugeQuotientExamples (arXiv:2502.16151, S)",
         "role": "Formalizes the direct-product physical gauge quotient and concrete U(1) and SU(2) instantiations."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Makes path-connectedness and boundarylessness explicit so constant commutators are nullhomotopic, and constructs.",
+    "hypothesis_delta": "States path-connectedness and boundarylessness explicitly so commutators vanish in homotopy, computing S¹ and SU(2) quotients.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Combines Mathlib HomotopyGroup and unit.",
@@ -109,7 +109,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
-    "headline_decl": "boundaryConstantModExpEquivPiThreeProd",
+    "headline_decl": "Papers.arxiv_2502_16151.comm_with_const_mem_expGeneratedSubgroup",
     "informal_claim": "For a finite-dimensional, boundaryless, path-connected smooth Lie group, the boundary-constant quotient modulo.",
     "key_tactic_idioms": [
       "rw",

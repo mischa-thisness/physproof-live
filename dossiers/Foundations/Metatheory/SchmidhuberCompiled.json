@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Metatheory.SchmidhuberCompiled",
   "fingerprints": {
-    "decl_sig_sha256": "2400f8923d9e0ab3f133c0d2396405b02020d92a3d410503f0324aba71da8337",
+    "decl_sig_sha256": "733bed4e4783923600e0f7e90b71677d03ecd1b4f18cfbf62fdd1410fd152569",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Audits 50 claims from Schmidhuber (2009) in discrete finite-alphabet information theory and Nat.Partrec computability.",
-    "formal_envelope": "Classifies all 50 SchmidhuberClaim tags via schmidhuber_claims_audit (4 provenInHouse, 1 correctedInHouse, 6.",
+    "formal_envelope": "Classifies 50 SchmidhuberClaim tags across eight verdict buckets (17 outOfScope, 17 scopeBoundary, 4 provenInHouse).",
     "proof_engine": "Combines Partrec diagonalization, Kraft-Shannon prefix bounds, telescoping Finset sums."
   },
   "epistemic_audit": {
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.Metatheory.SchmidhuberCompiled.in_tree_K_not_computable_of_simulates"
     ],
-    "audit_notes": "Pure kernel theorems verified by assert_no_sorry and assert_pure_kernel across all declarations (perm_sorry=False."
+    "audit_notes": "Pure kernel theorems verified by assert_no_sorry and assert_pure_kernel across all declarations (perm_sorry=False)."
   },
   "literature": {
     "bib_keys": [
@@ -43,7 +43,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces informal continuous time-derivatives of bit counts and universal-prior prose with discrete.",
+    "hypothesis_delta": "Replaces continuous bit-rate prose with discrete finite-alphabet bounds.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Nat.Partrec computability; no compression-progress curiosity.",
@@ -77,8 +77,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Models an algorithmic learner observing a discrete symbol stream whose step-t compression-progress reward Formalized and typechecked directly inside the Lean.",
-    "paper_vs_kernel_trap": "Differentiating a real-scaled integer bit-count curve s |-> c * (f s : Real) yields.",
+    "physical_picture": "Audits 50 curiosity and compression-progress claims using Partrec diagonalization, prefix codes, and discrete progress sums.",
+    "paper_vs_kernel_trap": "integer_bit_count_derivative_vanishes shows differentiating a locally constant real-cast integer bit count yields zero.",
     "key_equation_ascii": "totalProgress(C, n) = sum_{t<n} marginalCost(C, t) + C(0,0) - C(n,n);  Hb(p) <= cross",
     "glossary_anchors": [
       "computability-bb-ck",

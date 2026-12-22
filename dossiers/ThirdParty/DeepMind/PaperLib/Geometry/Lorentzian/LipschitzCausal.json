@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lorentzian.LipschitzCausal",
   "fingerprints": {
-    "decl_sig_sha256": "fe64569a2aef3becdd315cb0eb71fc5f1505732098aabfb347737847f5be71dc",
+    "decl_sig_sha256": "4317f50dcc7fe3824896e851fafd7d42b102e3f7a1e66b1787cfbaf06474e94c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -36,12 +36,12 @@
     "lineage": {
       "origin": {
         "bib_key": "Haag1996",
-        "ref": "Ch. I–II (Lorentzian c",
+        "ref": "Ch. I–II (Lorentzian c)",
         "role": "Foundational mathematical-physics treatment."
       },
       "direct_formalized_source": {
         "bib_key": "DeepMindFormalPapers2026",
-        "ref": "PaperLib.Geometry.Lorentzian.LipschitzCausal (Chruściel",
+        "ref": "PaperLib.Geometry.Lorentzian.LipschitzCausal (Chruściel)",
         "role": "Direct Apache-2.0 Lean 4 formalization of locally Lipschitz curves, manifold Rademacher differentiability."
       },
       "modern_refinements": []
@@ -80,8 +80,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Sequences of relativistic worldlines converging inside causal diamonds need not remain smooth Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Monographs switch freely between chart-local Lipschitz curves and Riemannian arc length Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Limits of relativistic worldlines in causal diamonds stay causal almost everywhere via `IsLipFutureCausalCurveOn` even without smoothness.",
+    "paper_vs_kernel_trap": "Monographs switch freely between chart-local Lipschitz bounds and arc length, while `IsLocalLipschitzCurveOn` pins chart maps explicitly.",
     "key_equation_ascii": "IsLipFutureCausalCurveOn(gamma, [a, b]) <=> Lip_l",
     "glossary_anchors": [
       "mathlib4"

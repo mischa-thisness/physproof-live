@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
   "fingerprints": {
-    "decl_sig_sha256": "4bd1bdceae529b04d6abbc4d07d6a3dd7f0fbd01a96c40202ddb65766f69e9db",
+    "decl_sig_sha256": "4154bcf0fcc811823a87db7bfadd679a6eb5241750d3e95e55e9d7e6c7305af2",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "An unbounded observable can be reconstructed on finite-variance states as the strong limit Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Unbounded observables emerge on `clampDomain` as strong limits of symmetrically clipped `clampId` integrals.",
     "paper_vs_kernel_trap": "Paper proofs integrate unbounded symbols directly against Borel spectral measures, whereas Lean proves clampIntegral norms.",
     "key_equation_ascii": "clampDomain E = {x | BddAbove (range (N |-> ||clampIntegral E N x||))}",
     "glossary_anchors": [
@@ -86,7 +86,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Uniform upper bound on clamped integral norms",
-      "formal_binder": "(hx : BddAbove (Set.range (fun N : ℕ => ‖clampIntegral ",
+      "formal_binder": "(hx : BddAbove (Set.range (fun N : ℕ => ‖clampIntegral)))",
       "what_breaks_if_dropped": "Without a uniform upper bound on clampIntegral norms, the monotone norm-squared.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,

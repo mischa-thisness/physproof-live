@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.QuantumSpinKMS.WlogShift",
   "fingerprints": {
-    "decl_sig_sha256": "8bdc207ebfa9c00e7b113539ccd928cec4776573b995d39429a90decb1e94db1",
+    "decl_sig_sha256": "a249a2a84771512918a0060347fa989e5df78967b486ca1f64f93d5587c89b80",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -26,7 +26,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Apache-2.0 DeepMind port of Adhikari, Henheik, Lemm, and Wessel (2025) proves all."
+    "audit_notes": "Apache-2.0 DeepMind port of Adhikari, Henheik, Lemm, and Wessel (2025); preserves H, Z, gap, and form bounds."
   },
   "literature": {
     "bib_keys": [
@@ -47,7 +47,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces uniform bulk on-site scaling with site-dependent interior ball cover counts so.",
+    "hypothesis_delta": "Replaces uniform bulk on-site scaling with site-dependent ballCoverCount weights so shifted finite-volume Hamiltonians match identically.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Specializes finset double-sum fiber swapping.",
@@ -83,7 +83,7 @@
   "pedagogy": {
     "physical_picture": "Transferring local free energy from each interaction ball into covered single-site terms renders form-bounded.",
     "paper_vs_kernel_trap": "Uniformly scaling every site by one plus the form bound fails near finite boundaries covered.",
-    "key_equation_ascii": "H(shiftedH, shiftedV, Lambda) = H(h, v, Lambda) with shiftedV_x = v_x - (a / |B_R(0)|",
+    "key_equation_ascii": "H(shiftedH, shiftedV, Lambda) = H(h, v, Lambda) with shiftedV_x = v_x - (a / |B_R(0))",
     "glossary_anchors": [
       "lean4",
       "gate0-anti-goodhart"

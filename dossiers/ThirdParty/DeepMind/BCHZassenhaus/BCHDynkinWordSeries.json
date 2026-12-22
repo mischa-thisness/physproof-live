@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.BCHZassenhaus.BCHDynkinWordSeries",
   "fingerprints": {
-    "decl_sig_sha256": "4793448c94d5d6284eefd9e4fe3faf83956b286e98fa31382fbd3afeb5989730",
+    "decl_sig_sha256": "c2d3c1649e0d2c4adfb37fb86951c82c1866ac0407b539e916af78a9deaeaad2",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -18,7 +18,7 @@
   },
   "summary": {
     "plain_thesis": "Algebraic construction in rational word series equating the recursive Baker-Campbell-Hausdorff Lie series.",
-    "formal_envelope": "Proved over two-letter rational free-monoid word series via formal time-series ODEs without.",
+    "formal_envelope": "Proved over two-letter rational free-monoid word series via formal time-series ODEs without analytic convergence hypotheses.",
     "proof_engine": "Homogeneous word-degree filtration, formal linear ODE derivative identities, rational hockey-stick."
   },
   "epistemic_audit": {
@@ -64,7 +64,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Exact formal identity in rational free-monoid word series WordSeries (Fin.",
+      "validity_envelope": "Exact formal identity in rational free-monoid word series WordSeries (Fin).",
       "where_idealization_breaks": [
         "Formal logarithm series diverge outside unit-ball spectral radii when."
       ],
@@ -80,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Non-commuting generator products behave algebraically like two-letter words, enabling exact formal logarithm expansions without.",
+    "physical_picture": "Non-commuting evolution generators behave like two-letter words, letting bchPhiWS match the formal logarithm log(exp(X0) * exp(X1)) term by term.",
     "paper_vs_kernel_trap": "Informal proofs manipulate formal logarithms freely, whereas Lean requires explicit vanishing constant-coefficient witnesses for exp.",
     "key_equation_ascii": "Phi(X0, X1) = log(1 + (exp(X0)*exp(X1) - 1)) in WordSeries (Fin 2) Q",
     "glossary_anchors": [
@@ -111,7 +111,7 @@
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
     "headline_decl": "evalBinaryLieWS_isHomogeneous",
-    "informal_claim": "Evaluating any syntactic binary Lie expression in two-letter rational word series yields.",
+    "informal_claim": "Evaluating any syntactic binary Lie expression via evalBinaryLieWS in rational word series yields a homogeneous element of degree e.deg.",
     "key_tactic_idioms": [
       "rw",
       "simp",
@@ -122,5 +122,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend two-letter rational word-series BCH identities to multi-generator symmetric splitting."
+  "open_next_step": "Extend binary rational word-series BCH identities to multi-generator symmetric Trotter decompositions."
 }

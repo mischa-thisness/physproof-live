@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GridBellGapObstruction",
   "fingerprints": {
-    "decl_sig_sha256": "bda6d0324de2f179d467c731cc87c062d2d311782ad9f59b2b73acec1ed59d92",
+    "decl_sig_sha256": "307fcfd2df0eecfad97edabeb1643f110ce478d560144a33ff4921a6d6eb03f9",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves no nearest-neighbor Hamiltonian on a four-qubit square grid admits oppositeCornerBell as a unique.",
+    "plain_thesis": "Proves no nearest-neighbor 2x2 grid Hamiltonian admits oppositeCornerBell as a unique gapped ground state.",
     "formal_envelope": "Defines oppositeCornerBellMinus on State 2 2 and proves oppositeCornerBell_no_positive_gap_local_ground for every nearest-neighbor.",
     "proof_engine": "Equates onsite and edge expectations across orthogonal Bell partners."
   },

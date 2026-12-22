@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.TubeDensity.GaussianDecay",
   "fingerprints": {
-    "decl_sig_sha256": "a70e4f24e2f31b0ef7a1c57dbf08ddfb678e5baa4f176b4a926c9ae883db9611",
+    "decl_sig_sha256": "5d37ea2203c5bc36eb52ef2162c33b3222a3625f8f119d39cafd0b8448a39660",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "Under wave-to-Gaussian transmutation, vanishing inside a narrow spatial cylinder forces tilted spatial Gaussian averages to decay.",
     "paper_vs_kernel_trap": "Distributional Klein-Gordon functionals are not pointwise bounded, so the kernel requires an explicit uniform bound C.",
-    "key_equation_ascii": "u = 0 on (-T',T') x B(c0,eps) & |t| < T' => |int exp(-l*||x-c0||^2 + <a,x>) u dx| <= ",
+    "key_equation_ascii": "∃ K l₀ : ℝ, 0 < l₀ ∧ ∀ l, l₀ ≤ l →",
     "glossary_anchors": [
       "aqft-wightman",
       "linarith"
@@ -105,7 +105,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "gaussian_decay_of_cylinder",
-    "informal_claim": "Any bounded profile satisfying GaussianTransmutation and vanishing on (-T', T') x B(c0, eps) has.",
+    "informal_claim": "Bounded u satisfying GaussianTransmutation and vanishing on a spacetime cylinder exhibits quadratic Gaussian decay.",
     "key_tactic_idioms": [
       "have",
       "rw",

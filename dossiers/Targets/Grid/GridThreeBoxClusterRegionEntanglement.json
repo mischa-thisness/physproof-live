@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridThreeBoxClusterRegionEntanglement",
   "fingerprints": {
-    "decl_sig_sha256": "7e82a2d3f592a167e11abca10aff81df16416e76b202e52b4d0b07341bdd1964",
+    "decl_sig_sha256": "e806572ed3fce63f239f0d26e4981f436239be1d0bef51410692f1e6d45c69b8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel CC0-1.0 9-qubit 3x3 finite-grid proof (perm_sorry=False, 0 custom axioms, verified."
+    "audit_notes": "Pure-kernel CC0-1.0 9-qubit 3x3 finite-grid proof (perm_sorry=False, 0 custom axioms, verified)."
   },
   "literature": {
     "bib_keys": [
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Proves that single-input Choi-Bell separability on MState.pure (Ket.MES (Fin 2)) is both.",
+    "hypothesis_delta": "Proves Choi-Bell separability on MES is both necessary and sufficient for regional privacy.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses Fintype products; MState.IsSeparable and.",
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "Sending half of a logical Bell pair into the 9-qubit 3x3 cluster code leaves.",
     "paper_vs_kernel_trap": "Entanglement-breaking immediately gives Choi-Bell separability, but the converse requires proving that local CPTP decoding cannot.",
-    "key_equation_ascii": "IsSeparable((RegionNoise(A) x id_2)(|MES><MES|)) <=> not(F,G in A and (H in A or K in",
+    "key_equation_ascii": "IsSeparable((RegionNoise(A) x id_2)(|MES><MES|)) <=> not(F,G in A and (H in A or K in))",
     "glossary_anchors": [
       "lean4",
       "holographic-entropy"

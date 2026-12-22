@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.PoissonSpatialLaw",
   "fingerprints": {
-    "decl_sig_sha256": "08ec15b222c1437f0c3c576a041227efc74e884b72859f32a25b9bb5150a9188",
+    "decl_sig_sha256": "9dbbbc80dd6ae0e7a740f73bb0bbcabb9fb31d6c7851d820fd0b28b596c4ca60",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "Retaining only sampled points that land inside a measurable subregion A thins a rate-r.",
     "paper_vs_kernel_trap": "Because Mathlib's charFun and Measure.ext_of_charFun act on Measure R while poissonMeasure lives on Measure Nat.",
-    "key_equation_ascii": "charFun(countIn A)(t) = exp(r * mu(A) * (exp(i*t) - 1)) ==> countIn A ~ Poisson(r * m",
+    "key_equation_ascii": "charFun(countIn A)(t) = exp(r * mu(A) * (exp(i*t) - 1)) ==> countIn A ~ Poisson(r * m)",
     "glossary_anchors": [
       "causal-set-pregeometry",
       "mathlib4"
@@ -112,7 +112,7 @@
       "exact",
       "simp"
     ],
-    "anti_goodhart_lesson": "Prove the full distributional identity countIn_law (Measure.map equality), not merely.",
+    "anti_goodhart_lesson": "Prove the full distributional identity countIn_law as a Measure.map equality, not merely matching first or second moments.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

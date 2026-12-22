@@ -13,6 +13,7 @@ import math
 import random
 import re
 import struct
+import subprocess
 from collections import Counter, defaultdict, deque
 from pathlib import Path
 from typing import Any
@@ -262,9 +263,9 @@ def wire_compact_dossier(doc: dict[str, Any]) -> dict[str, Any]:
     if tier == "standard" and isinstance(out.get("pedagogy"), dict):
         pd = out["pedagogy"]
         out["pedagogy"] = [
-            pd.get("physical_picture", ""),
-            pd.get("paper_vs_kernel_trap", ""),
-            pd.get("key_equation_ascii", ""),
+            pd.get("physical_picture") or "",
+            pd.get("paper_vs_kernel_trap") or "",
+            pd.get("key_equation_ascii") or "",
             pd.get("glossary_anchors") or [],
         ]
     if isinstance(out.get("unification_pci"), dict):
@@ -621,6 +622,250 @@ def normalize_doi(raw: str) -> str:
 def sha256_canonical(obj: Any) -> str:
     raw = json.dumps(obj, separators=(",", ":"), ensure_ascii=False, sort_keys=True).encode("utf-8")
     return hashlib.sha256(raw).hexdigest()
+
+
+_LEAN_IDENT_CHAR = r"[\w'\u0370-\u03ff\u1d00-\u1eff\u2070-\u209f\u2100-\u214f\u2c7c]"
+_LEAN_IDENT = rf"(?:{_LEAN_IDENT_CHAR}+(?:(?:\.{_LEAN_IDENT_CHAR}+))*)"
+_LEAN_DECL_HEAD_RE = re.compile(
+    r"^[ \t]*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|partial|unsafe|meta|public|scoped|local)\s+)*"
+    rf"(theorem|lemma|def|abbrev|structure|class|inductive|axiom|opaque|instance|example)\b(?:\s+({_LEAN_IDENT}))?",
+)
+_LEAN_NS_RE = re.compile(rf"^[ \t]*(namespace|section|end)(?:\s+({_LEAN_IDENT}))?\s*$")
+_LEAN_SIG_END_RE = re.compile(r":=|\bwhere\b")
+
+
+def strip_lean_comments_keep_strings(src: str) -> str:
+    """Strip Lean line (`--`) and nested block (`/- ... -/`) comments while preserving string literals and newlines."""
+    out: list[str] = []
+    i = 0
+    n = len(src)
+    while i < n:
+        ch = src[i]
+        nxt = src[i + 1] if i + 1 < n else ""
+        if ch == "/" and nxt == "-":
+            depth = 1
+            i += 2
+            while i < n and depth > 0:
+                if i + 1 < n and src[i] == "/" and src[i + 1] == "-":
+                    depth += 1
+                    i += 2
+                elif i + 1 < n and src[i] == "-" and src[i + 1] == "/":
+                    depth -= 1
+                    i += 2
+                else:
+                    if src[i] == "\n":
+                        out.append("\n")
+                    i += 1
+        elif ch == "-" and nxt == "-":
+            while i < n and src[i] != "\n":
+                i += 1
+        elif ch == '"':
+            out.append(ch)
+            i += 1
+            while i < n:
+                c = src[i]
+                out.append(c)
+                if c == "\\" and i + 1 < n:
+                    out.append(src[i + 1])
+                    i += 2
+                elif c == '"':
+                    i += 1
+                    break
+                else:
+                    i += 1
+        else:
+            out.append(ch)
+            i += 1
+    return "".join(out)
+
+
+def _find_lean_sig_end(text: str) -> int | None:
+    """Find the index of the first body delimiter (`:=`, standalone `where`, or match-arm `|`)
+    strictly at bracket depth 0 (outside `()`, `[]`, `{}`, `⟨⟩` and string literals).
+    Never stops on lambda arrows `=>` or nested `:=` inside binders/brackets.
+    """
+    n = len(text)
+    depth = 0
+    in_str = False
+    i = 0
+    at_line_start = True
+    while i < n:
+        ch = text[i]
+        if in_str:
+            if ch == "\\" and i + 1 < n:
+                i += 2
+                continue
+            if ch == '"':
+                in_str = False
+            if ch == "\n":
+                at_line_start = True
+            i += 1
+            continue
+        if ch == '"':
+            in_str = True
+            at_line_start = False
+            i += 1
+            continue
+        if ch in "([{⟨":
+            depth += 1
+            at_line_start = False
+            i += 1
+            continue
+        if ch in ")]}⟩":
+            if depth > 0:
+                depth -= 1
+            at_line_start = False
+            i += 1
+            continue
+        if depth == 0:
+            if ch == ":" and i + 1 < n and text[i + 1] == "=":
+                return i
+            if text[i:i + 5] == "where":
+                prev_ok = (i == 0) or not (text[i - 1].isalnum() or text[i - 1] in "_'")
+                nxt_ok = (i + 5 >= n) or not (text[i + 5].isalnum() or text[i + 5] in "_'")
+                if prev_ok and nxt_ok:
+                    return i
+            if at_line_start and ch == "|":
+                return i
+            # Inline equation-compiler `| pat =>` at depth 0 (avoid `||` boolean or)
+            if ch == "|" and (i + 1 >= n or text[i + 1] != "|") and (i == 0 or text[i - 1] != "|"):
+                # Only treat as match arm if preceded by whitespace (not inside single-line norm `|x|`)
+                if i > 0 and text[i - 1] in " \t" and (i + 1 < n and text[i + 1] in " \t"):
+                    return i
+        if ch == "\n":
+            at_line_start = True
+        elif ch not in " \t\r":
+            at_line_start = False
+        i += 1
+    return None
+
+
+def extract_lean_decl_sigs_from_source(source_text: str, module_name: str = "") -> list[list[str]]:
+    """Deterministically extract normalized `[qualified_name, kind, signature_norm]` rows from Lean 4 source.
+
+    Comment-insensitive and line-number-insensitive, while sensitive to any declaration
+    addition, removal, rename, kind change, binder edit, or result-type edit — including
+    conclusions after lambda `=>` arrows and multi-line (>24 line) signatures.
+    """
+    code = strip_lean_comments_keep_strings(source_text)
+    lines = code.splitlines()
+    ns_stack: list[tuple[str, str]] = []
+    rows: list[list[str]] = []
+    i = 0
+    n = len(lines)
+    while i < n:
+        line = lines[i]
+        m_ns = _LEAN_NS_RE.match(line)
+        if m_ns:
+            kw, name = m_ns.group(1), m_ns.group(2) or ""
+            if kw in ("namespace", "section"):
+                ns_stack.append((kw, name))
+            elif kw == "end" and ns_stack:
+                if name:
+                    while ns_stack:
+                        _, top_name = ns_stack.pop()
+                        if top_name == name:
+                            break
+                else:
+                    ns_stack.pop()
+            i += 1
+            continue
+        m_d = _LEAN_DECL_HEAD_RE.match(line)
+        if m_d and (len(line) - len(line.lstrip(" \t"))) <= 4:
+            kind = m_d.group(1)
+            raw_name = m_d.group(2) or ""
+            if kind == "example" or not raw_name:
+                i += 1
+                continue
+            if kind == "instance" and raw_name in ("where", "by", "with"):
+                i += 1
+                continue
+            ns_parts = [nm for kw, nm in ns_stack if kw == "namespace" and nm]
+            prefix = ".".join(ns_parts)
+            qname = f"{prefix}.{raw_name}" if (prefix and not raw_name.startswith(prefix + ".")) else (raw_name if raw_name else f"{module_name}.<anon>")
+            # Collect signature text up to depth-0 body delimiter (`:=`, `where`, or match-arm `|`) with no line cap
+            sig_start = line[m_d.end(2):] if m_d.group(2) else ""
+            chunks = [sig_start]
+            end_pos = _find_lean_sig_end(sig_start)
+            j = i + 1
+            while end_pos is None and j < n:
+                nxt_line = lines[j]
+                if not nxt_line.strip():
+                    j += 1
+                    continue
+                if _LEAN_DECL_HEAD_RE.match(nxt_line) and (len(nxt_line) - len(nxt_line.lstrip(" \t"))) == 0:
+                    break
+                if _LEAN_NS_RE.match(nxt_line):
+                    break
+                chunks.append(nxt_line)
+                joined_so_far = "\n".join(chunks)
+                end_pos = _find_lean_sig_end(joined_so_far)
+                if end_pos is not None:
+                    break
+                j += 1
+            raw_sig = "\n".join(chunks)
+            if end_pos is not None:
+                raw_sig = raw_sig[:end_pos]
+            sig_norm = re.sub(r"\s+", " ", raw_sig).strip()
+            rows.append([qname, kind, sig_norm])
+            i += 1
+            continue
+        i += 1
+    rows.sort()
+    return rows
+
+
+def compute_lean_decl_sig_sha256(source_text: str, module_name: str = "") -> str:
+    """Compute canonical SHA-256 of normalized live Lean AST declaration signatures."""
+    return sha256_canonical(extract_lean_decl_sigs_from_source(source_text, module_name))
+
+
+def read_repo_source_text(repo: Path | None, rel: str, git_ref: str | None = None) -> str | None:
+    """Read a repo file either from committed `git_ref` (preferred on dirty trees) or working tree."""
+    if not repo or not rel:
+        return None
+    if git_ref:
+        res = subprocess.run(
+            ["git", "-C", str(repo), "show", f"{git_ref}:{rel}"],
+            capture_output=True,
+            text=True,
+        )
+        if res.returncode == 0:
+            return res.stdout
+    p = repo / rel
+    if p.is_file():
+        return p.read_text(encoding="utf-8", errors="replace")
+    return None
+
+
+def pack_compact_semantic_edges(sem_edge_lookup: dict[tuple[str, str], tuple[int, int]]) -> dict[str, Any]:
+    """Pack `(src_mod, tgt_mod) -> (const_uses, type_uses)` into compact integer-indexed JSON."""
+    mod_names: list[str] = sorted({m for pair in sem_edge_lookup for m in pair})
+    idx_map: dict[str, int] = {m: i for i, m in enumerate(mod_names)}
+    edges: list[list[int]] = []
+    for (src, tgt), (cu, tu) in sorted(sem_edge_lookup.items()):
+        edges.append([idx_map[src], idx_map[tgt], int(cu), int(tu)])
+    return {"modules": mod_names, "edges": edges}
+
+
+def unpack_compact_semantic_edges(raw_obj: Any) -> dict[str, list[dict[str, Any]]]:
+    """Unpack compact integer-indexed `semanticEdges` into per-source edge lists."""
+    by_src: dict[str, list[dict[str, Any]]] = {}
+    if not isinstance(raw_obj, dict):
+        return by_src
+    mod_names = raw_obj.get("modules") or []
+    edges = raw_obj.get("edges") or []
+    if not isinstance(mod_names, list) or not isinstance(edges, list):
+        return by_src
+    n = len(mod_names)
+    for row in edges:
+        if isinstance(row, list) and len(row) >= 4:
+            si, ti, cu, tu = int(row[0]), int(row[1]), int(row[2]), int(row[3])
+            if 0 <= si < n and 0 <= ti < n:
+                by_src.setdefault(str(mod_names[si]), []).append(
+                    {"target": str(mod_names[ti]), "const_uses": cu, "type_uses": tu}
+                )
+    return by_src
 
 
 def load_third_party_manifest(repo: Path) -> dict[str, dict[str, Any]]:
@@ -1208,6 +1453,7 @@ def build_metadata_v2_and_pplg(
     citation_lock_path: Path | None = None,
     soc_json_path: Path | None = None,
     proofs_json_path: Path | None = None,
+    git_ref: str | None = None,
 ) -> dict[str, Any]:
     """Merge Engine 2A + Engine 2B + third-party manifest + soc.json + citation_lock + dossiers,
     and emit PPLG v2 (`graph.bin`), compact `env-manifest.json` (`v2`), lazy `dossier-<area>.json` shards,
@@ -1228,6 +1474,7 @@ def build_metadata_v2_and_pplg(
 
     raw_mod_metrics: dict[str, Any] = env_raw.get("moduleMetrics") or {}
     emp_dump: dict[str, Any] = env_raw.get("empiricalDump") or {}
+    compact_se_by_src: dict[str, list[dict[str, Any]]] = unpack_compact_semantic_edges(env_raw.get("semanticEdges"))
 
     # 1b. If using a compacted env-manifest.json (missing declSigs/semanticEdges), preserve
     # decl_names and semantic_edges from existing compiled dossier-*.json shards so CI `--out-dir _fresh`
@@ -1493,19 +1740,34 @@ def build_metadata_v2_and_pplg(
         rm = raw_mod_metrics.get(mpath) or {}
         bp = build_profiles.get(mpath) or {}
 
-        # Decl names & signatures
+        # Decl names & signatures — compute live AST SHA-256 directly from `.lean` source when `declSigs` is omitted
         prev_kt = prev_shard_kt.get(mpath) or {}
         decl_sigs = rm.get("declSigs") or []
+        src_text = read_repo_source_text(repo, str(m.get("rel") or ""), git_ref=git_ref)
+        live_decl_sigs = extract_lean_decl_sigs_from_source(src_text, mpath) if src_text is not None else []
+        ast_decl_sig_sha = sha256_canonical(live_decl_sigs) if src_text is not None else ""
         if decl_sigs:
             decl_names = [str(row[0]) for row in decl_sigs if isinstance(row, list) and row]
             decl_sig_sha = sha256_canonical(decl_sigs)
         else:
-            decl_names = [str(x) for x in (rm.get("declNames") or prev_kt.get("decl_names") or [])]
-            decl_sig_sha = (
-                (rm.get("fingerprints") or {}).get("decl_sig_sha256")
-                or (prev_kt.get("fingerprints") or {}).get("decl_sig_sha256")
-                or sha256_canonical(decl_names)
-            )
+            prev_names = [str(x) for x in (rm.get("declNames") or prev_kt.get("decl_names") or [])]
+            if src_text is not None:
+                live_names = [row[0] for row in live_decl_sigs if row]
+                # Preserve existing qualified kernel decl names (Gate 3) and union any newly parsed live names
+                seen_dn = set(prev_names)
+                decl_names = list(prev_names)
+                for ln in live_names:
+                    if ln not in seen_dn:
+                        seen_dn.add(ln)
+                        decl_names.append(ln)
+                decl_sig_sha = ast_decl_sig_sha
+            else:
+                decl_names = prev_names
+                decl_sig_sha = (
+                    (rm.get("fingerprints") or {}).get("decl_sig_sha256")
+                    or (prev_kt.get("fingerprints") or {}).get("decl_sig_sha256")
+                    or sha256_canonical(decl_names)
+                )
 
         axioms_list = sorted({str(a) for a in (rm.get("axioms") or prev_kt.get("axioms") or [])})
         axiom_sha = (
@@ -1626,13 +1888,25 @@ def build_metadata_v2_and_pplg(
             "profiled": bool(bp),
         }
 
-        # Semantic edges (preserves from raw Engine 2A or previous compiled shard on compact round-trip)
-        sem_edges = rm.get("semanticEdges") or prev_kt.get("semantic_edges") or []
+        # Semantic edges (preserves from raw Engine 2A, compact env-manifest semanticEdges, or previous compiled shard)
+        def _se_uses(se: dict[str, Any]) -> tuple[int, int]:
+            cu = int(se.get("constUses") if se.get("constUses") is not None else (se.get("const_uses") or 0))
+            tu = int(se.get("typeUses") if se.get("typeUses") is not None else (se.get("type_uses") or 0))
+            return cu, tu
+
+        rm_se = rm.get("semanticEdges") or []
+        prev_se = prev_kt.get("semantic_edges") or []
+        comp_se = compact_se_by_src.get(mpath) or []
+        if rm_se:
+            sem_edges = rm_se
+        elif comp_se and (not prev_se or all(_se_uses(x) == (0, 0) for x in prev_se)):
+            sem_edges = comp_se
+        else:
+            sem_edges = prev_se or comp_se
         for se in sem_edges:
             tgt = str(se.get("target") or "")
             if tgt:
-                cu = int(se.get("constUses") if se.get("constUses") is not None else (se.get("const_uses") or 0))
-                tu = int(se.get("typeUses") if se.get("typeUses") is not None else (se.get("type_uses") or 0))
+                cu, tu = _se_uses(se)
                 sem_edge_lookup[(mpath, tgt)] = (cu, tu)
 
         # Epistemic audit
@@ -1900,6 +2174,7 @@ def build_metadata_v2_and_pplg(
         # Compact per-module metrics entry for env-manifest.json (omits raw declSigs to keep file lean)
         compact_module_metrics[mpath] = {
             "fingerprints": fingerprints,
+            **({"astDeclSigSha256": ast_decl_sig_sha} if ast_decl_sig_sha else {}),
             "declCount": len(decl_names) if decl_names else m["decls"],
             "constructivity": constructivity,
             "axiomMask": axiom_mask,
@@ -1943,8 +2218,8 @@ def build_metadata_v2_and_pplg(
                 "semantic_edges": [
                     {
                         "target": se.get("target"),
-                        "const_uses": int(se.get("constUses") or 0),
-                        "type_uses": int(se.get("typeUses") or 0),
+                        "const_uses": _se_uses(se)[0],
+                        "type_uses": _se_uses(se)[1],
                     }
                     for se in sem_edges
                 ],
@@ -2374,6 +2649,7 @@ def build_metadata_v2_and_pplg(
         env_out["head_sha"] = head_sha
         env_out["toolchain"] = toolchain
         env_out["moduleMetrics"] = compact_module_metrics
+        env_out["semanticEdges"] = pack_compact_semantic_edges(sem_edge_lookup)
         env_out["profiledModulesCount"] = len(build_profiles)
         env_out["dossierShardsCount"] = len(shards_by_slug)
         env_out["deepDossierCount"] = len(layer3_by_mod)

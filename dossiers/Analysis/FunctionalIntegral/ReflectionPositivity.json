@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity",
   "fingerprints": {
-    "decl_sig_sha256": "aec9f39b97b467b3bbb97be2da993e7184358680dd1af3d656dac573f1352729",
+    "decl_sig_sha256": "cc37af0b45c7c1b93f76b0af1c3b70710987340060b48a28c0f6a1ccbc432e86",
     "axiom_closure_sha256": "94585242f8133a8f491a150b843ab09ae85aed329055471fc37d8aa0ece9a1f5",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Defines 4D Euclidean time reflection and a reflection-positive quotient-completion type, while leaving the reconstructed.",
-    "formal_envelope": "Equips raw positive-time functions on R4 with a pre-inner product and uniform.",
+    "formal_envelope": "Equips raw positive-time functions on R4 with a pre-inner product and uniform completion, while postulating OSHamiltonian via axiom.",
     "proof_engine": "Reflected bilinear nonnegativity induces a seminorm quotient and uniform completion."
   },
   "epistemic_audit": {
@@ -104,7 +104,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "euclideanTimeReflection",
+    "headline_decl": "PhysProof.ReflPos.euclideanTimeReflection_involutive",
     "informal_claim": "Defines involutive 4D Euclidean time reflection, builds the positive-time reflection-positive quotient completion.",
     "key_tactic_idioms": [
       "simp",

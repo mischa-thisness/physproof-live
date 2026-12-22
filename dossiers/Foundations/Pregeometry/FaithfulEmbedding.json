@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.FaithfulEmbedding",
   "fingerprints": {
-    "decl_sig_sha256": "76398575195a3d78c5901cb269c3b9d011f095cc1befaea9f56cd567ae93b1d3",
+    "decl_sig_sha256": "c2f5081fdf090793ce641db3e948b86acfcfe42e829ed50b46ccd0284b6cc49b",
     "axiom_closure_sha256": "ce0d35b19b3891a864d16b52e9139c958c419268344239530ed43ee07df7db55",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Formalizes order-faithful and volume-faithful embeddings of causal sets into abstract causal-volume spacetimes with constructive separation.",
     "formal_envelope": "Proves causal-order preservation and reflection, constructs counting, floor, Bool, and PUnit toy spacetimes.",
-    "proof_engine": "Combines elementary order-equivalence rewriting and finite counterexample constructions (rw, simp, intro."
+    "proof_engine": "Combines elementary order-equivalence rewriting and finite counterexample constructions using rw, simp, intro, and explicit witnesses."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -34,12 +34,12 @@
     "lineage": {
       "origin": {
         "bib_key": "BrunettiFredenhagenVerch2003",
-        "ref": "Sec. 2 (Covariant Lorentzian causal structure and embed",
+        "ref": "Sec. 2 (Covariant Lorentzian causal structure and embed)",
         "role": "Lorentzian causal-order background motivating causal-structure-preserving spacetime embeddings"
       },
       "direct_formalized_source": {
         "bib_key": "Surya2019",
-        "ref": "Sec. 3–4 (Faithful embeddings, Hauptvermutung, Malament",
+        "ref": "Sec. 3–4 (Faithful embeddings, Hauptvermutung, Malament)",
         "role": "Direct source for order-and-volume faithful embeddings and the three axiomatized frontier statements"
       },
       "modern_refinements": []
@@ -91,7 +91,7 @@
     {
       "hypothesis_label": "Volume-proportionality condition on causal embeddings",
       "formal_binder": "(e : VolumeFaithfulEmbedding C M) extending FaithfulEmb",
-      "what_breaks_if_dropped": "Dropping interval_volume allows order-faithful embeddings into zero-volume spacetimes (such as floorEmbedding.",
+      "what_breaks_if_dropped": "Dropping interval_volume allows order-faithful embeddings into zero-volume spacetimes (such as floorEmbedding).",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Pregeometry.floorSpacetime_no_volumeFaithfulEmbedding",
       "witness_module": "PhysProof.Foundations.Pregeometry.FaithfulEmbedding"

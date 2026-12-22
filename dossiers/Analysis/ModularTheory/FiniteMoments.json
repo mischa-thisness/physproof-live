@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ModularTheory.FiniteMoments",
   "fingerprints": {
-    "decl_sig_sha256": "9e66f970f8593b902ac6769736d3935e99a54081c30847e553bf837dbf484c0c",
+    "decl_sig_sha256": "98263fd788d26a8470ac3ce6996d3392b4eeff07681cf3230ad3c294287e67ba",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -18,7 +18,7 @@
   },
   "summary": {
     "plain_thesis": "Defines finite weighted modular averages and establishes probability norm contraction alongside exact covariant sandwich.",
-    "formal_envelope": "Applies to Fintype sums over StandardModularData on complete complex Hilbert spaces, requiring.",
+    "formal_envelope": "Applies to finite probability-weighted sums over StandardModularData on complete complex Hilbert spaces.",
     "proof_engine": "Uses star-automorphism linearity of sigma and state modular invariance."
   },
   "epistemic_audit": {
@@ -80,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Replacing continuous modular time averages by finite probability mixtures simultaneously contracts vector fluctuations Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Finite probability mixtures in `modularAverage` contract vector fluctuations while preserving operator norms and covariant sandwiches.",
     "paper_vs_kernel_trap": "Informal proofs mix real weights into complex von Neumann algebras implicitly, whereas Lean requires algebraMap_smul.",
     "key_equation_ascii": "sum_i p_i * (star (sigma (t_i) y) * sigma (t_i) y) = modularAverage p t (star y * y)",
     "glossary_anchors": [

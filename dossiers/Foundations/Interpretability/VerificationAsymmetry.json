@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Interpretability.VerificationAsymmetry",
   "fingerprints": {
-    "decl_sig_sha256": "5c0406b5cc8fb7198e02f7cab0dcaf74f3b80fd9e78671944c33d61d4f994ac6",
+    "decl_sig_sha256": "d43ad2c721ef22e85936d4c785a928ab1f3d8396a4d3545124e1824b9d123016",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Packages Mathlib recursion-theoretic verification asymmetry over Nat.Partrec.Code: step-bounded evaluation evaln is computable.",
-    "formal_envelope": "Unbounded Turing computability and undecidability over Mathlib Nat.Partrec.Code (wrapping primrec_evaln.to_comp.",
+    "formal_envelope": "Turing computability and undecidability over Nat.Partrec.Code using bounded evaln.",
     "proof_engine": "Bounded evaln computability, halting diagonalization reductions, and decidable."
   },
   "epistemic_audit": {
@@ -78,8 +78,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Checking whether a program produces an output within k steps Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Informal AI verification discussions often conflate check-versus-search asymmetry with polynomial-time NP verification Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Checking whether code c halts within k steps via certificate_check_computable contrasts with uncomputable halting search.",
+    "paper_vs_kernel_trap": "AI discussions conflate unbounded halting undecidability in certificate_search_uncomputable with polynomial-time NP verification.",
     "key_equation_ascii": "Computable(evaln) /\\ (forall n, not ComputablePred(fun c => (eval c n).Dom))",
     "glossary_anchors": [
       "computability-bb-ck",
@@ -90,8 +90,8 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Non-trivial semantic alternative",
-      "formal_binder": "(hne : ∃ c, Nat.Partrec.Code.eval c ≠ Nat.Partrec.Code.",
-      "what_breaks_if_dropped": "In an abstract programming model where every code computes.",
+      "formal_binder": "(hne : ∃ c, Nat.Partrec.Code.eval c ≠ Nat.Partrec.Code)",
+      "what_breaks_if_dropped": "In an abstract programming model where every code computes a total terminating function, certificate_search_uncomputable would lose its halting-problem reduction.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -109,7 +109,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "verification_asymmetry",
-    "informal_claim": "Step-bounded evaluation Nat.Partrec.Code.evaln of partial recursive codes is a computable.",
+    "informal_claim": "Step-bounded evaluation Nat.Partrec.Code.evaln of partial recursive codes is primitive recursive (certificate_check_computable), whereas unbounded certificate search and equivalence are uncomputable.",
     "key_tactic_idioms": [
       "simp",
       "intro",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.QuantumGravity.GravitonDispersionTest",
   "fingerprints": {
-    "decl_sig_sha256": "a5b01f111b013c80d3fbea4af9767fd69c3ac0f1253f177056d2fceb40625060",
+    "decl_sig_sha256": "8e0f158e679a624e74b37fc52f210931cf8905a0b01548c112de526ea732fb95",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "d92b459feb7162408c5d552cc5ea4275f2eaa99d390b317d03c26e6f7bb1010f"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Two further laboratory/observational channels onto quantum.",
+    "plain_thesis": "Tests graviton mass dispersion and analog Hawking ratios.",
     "formal_envelope": "Checks 36 kernel declarations in GravitonDispersionTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, rw)."
   },

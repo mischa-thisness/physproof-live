@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.OctonionQuaternionStabilizer",
   "fingerprints": {
-    "decl_sig_sha256": "820c98b2b1d84556bd38e8011b9e09590cd323dc4430812331852505222672cc",
+    "decl_sig_sha256": "b3b0908de51d4632dba1ce369655bde42eece1f2c303ba0fdd876d62348a3666",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -62,7 +62,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Exact real Cayley-Dickson octonion algebra O = H.",
       "where_idealization_breaks": [
-        "Bioctonions or complexified octonions where normSq =."
+        "Bioctonions or complexified octonions where normSq."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -76,8 +76,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Fixing the four-dimensional quaternion subalgebra inside eight-dimensional octonions leaves a three-sphere Formalized and typechecked directly inside the Lean 4 kernel.",
-    "paper_vs_kernel_trap": "Textbooks invoke Lie-algebra dimension counting, whereas Lean proves surjectivity from twisted commutation Formalized and typechecked directly inside the Lean 4 kernel.",
+    "physical_picture": "Fixing the quaternion subalgebra inside the octonions leaves a unit-quaternion three-sphere captured by quaternionSubalgebraFixer.",
+    "paper_vs_kernel_trap": "Textbooks invoke Lie-algebra dimension counting, whereas Lean forces surjectivity via quaternion_eq_zero_of_twisted_commutation.",
     "key_equation_ascii": "g in quaternionSubalgebraFixer <-> exists q : UnitQuaternion, g(a, b) = (a, q * b)",
     "glossary_anchors": [
       "lean4",
@@ -113,7 +113,7 @@
       "have",
       "ext"
     ],
-    "anti_goodhart_lesson": "Derive stabilizer surjectivity from Cayley-Dickson twisted-commutation algebra rather.",
+    "anti_goodhart_lesson": "Derive stabilizer surjectivity from twisted commutation rather than assuming dimension counts.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

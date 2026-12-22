@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.MetrologySensitivity",
   "fingerprints": {
-    "decl_sig_sha256": "b9356602b4bc4ac06da356a7d6a2c710e0e40650f501791851053490624911a6",
+    "decl_sig_sha256": "6f40e7e73a3915ca37ff3baf37ed70f6ab19412c643ee8a04d06e22dc815f192",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "93d5c3cbecb2a078f438f227153ed957cf70277431c26f34840efe4e775800ff"
   },
@@ -122,7 +122,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Independent N-photon interferometer trials.",
       "where_idealization_breaks": [
-        "Low coincidence efficiency eta * V^2 <=."
+        "Low coincidence efficiency eta * V^2."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -136,9 +136,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "An N-photon interference fringe oscillates N times faster than single-photon fringes Formalized and typechecked directly inside the Lean 4 kernel.",
-    "paper_vs_kernel_trap": "Optics papers jump directly from multi-photon fringe visibility to super-sensitivity Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
-    "key_equation_ascii": "Var(count_n) = n*p*(1-p); I_photon(N,eta",
+    "physical_picture": "An N-photon fringe oscillates N times faster, yet loss caps informationPerPhoton via information_efficiency_ceiling.",
+    "paper_vs_kernel_trap": "Papers equate high fringe visibility with super-sensitivity, whereas high_visibility_insufficient_efficiency proves loss alone destroys SQL gain.",
+    "key_equation_ascii": "Var(count_n) = n*p*(1-p); I_photon(N,eta)",
     "glossary_anchors": [
       "assert-pure-kernel"
     ]
@@ -162,10 +162,10 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "rad^-2 (local Fisher phase",
+    "si_dimensions": "rad^-2 (local Fisher phase)",
     "codata_or_pdg_anchor": "Nagata 2007 four-photon NOON",
     "characteristic_lab_scale": "N = 4 entangled 780 nm photons",
-    "breakdown_scale": "Efficiency dropping below 1 / (N *",
+    "breakdown_scale": "Efficiency dropping below 1.",
     "falsification_protocol": {
       "observable_inequality": "informationPerPhoton(N, eta, V, phi)",
       "apparatus_class": "N-photon coincidence Mach-Zehnder",

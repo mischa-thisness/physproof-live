@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridThreeBoxClusterRegionReadout",
   "fingerprints": {
-    "decl_sig_sha256": "5b484961a92cde4a7cb9fe01eb718787ffc15e3850cdfc543f08f26de2c982f2",
+    "decl_sig_sha256": "91fcc396a02fba34bfff87f561fd76e177313403e6c4ecf0b71d6621189de6f9",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Constructs an explicit PosSemidef-certified binary POVM on every eligible subset A of the 9-qubit 3x3 grid containing (1.",
+    "plain_thesis": "Constructs an explicit PSD-certified binary POVM on every eligible subset of the 3x3 qubit grid.",
     "formal_envelope": "Defines threeBoxClusterRegionReadout : POVM (Fin 2) (RegionConfiguration 2 A) for every subset A satisfying (1, 2).",
     "proof_engine": "Parametric sparse Hermitian branch-exchange decomposition over arbitrary eligible grid subsets."
   },
@@ -42,7 +42,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Parametrically constructs the 2^|A|-dimensional binary effectPOVM directly on any eligible subset A of Vertex 3 (rather.",
+    "hypothesis_delta": "Builds the binary POVM directly on any eligible subset A instead of embedding from FGH.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses Matrix.PosSemidef and Matrix.single over dependent Fintype regions",
@@ -60,7 +60,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Exact finite-dimensional binary POVM effect positivity and unit-accuracy discrimination on all eligible subsets (sizes.",
+      "validity_envelope": "Exact finite-dimensional binary POVM effect positivity and unit-accuracy discrimination on all eligible subsets (sizes).",
       "where_idealization_breaks": [
         "Ineligible regions omitting F, G, or both H and K"
       ],
@@ -76,7 +76,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "An observer holding qubits F = (1, 2), G = (1, 1), and either H = (0, 1).",
+    "physical_picture": "An observer holding eligible subset A applies threeBoxClusterRegionReadout to separate cluster and partner with certainty.",
     "paper_vs_kernel_trap": "On an arbitrary eligible region A of size |A| >= 3, the four restricted cluster branches span only 4.",
     "key_equation_ascii": "eligible(A) => 1 + Q(A) >= 0 and 1 - Q(A) >= 0 and POVM_A separates cluster vs partne",
     "glossary_anchors": [
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Three-box eligibility predicate on grid region A",
       "formal_binder": "(hA : eligible A)",
-      "what_breaks_if_dropped": "Dropping eligible A breaks readout via two distinct mechanisms: omitting (1, 2) or omitting both.",
+      "what_breaks_if_dropped": "Dropping eligible A omits (1, 2) or both HK sites, breaking the readout POVM.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -111,7 +111,7 @@
       "have and simp proving re",
       "exact and decide dischar"
     ],
-    "anti_goodhart_lesson": "Construct a parametric PosSemidef-certified binary POVM uniformly over every eligible subset A of any.",
+    "anti_goodhart_lesson": "Constructs one parametric PSD-certified binary POVM uniformly over every eligible subset.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

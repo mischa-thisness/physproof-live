@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ComplexAnalysis.ForwardConeLaplaceOpenSet",
   "fingerprints": {
-    "decl_sig_sha256": "124693bf3ebef219b6dcbaf703193af955b31dac014f2e7eef99f4bc87bbaa05",
+    "decl_sig_sha256": "78ede956ab6100c2bf2730ab34be51fe9f4fc7b0df4fb42bc8a877b0cac61506",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -109,7 +109,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.ForwardConeLaplaceOpenSet.measure_eq_of_euclideanLaplace_eqOn_open",
-    "informal_claim": "Two finite 4D closed-forward-cone measures are equal whenever their Euclidean Laplace transforms.",
+    "informal_claim": "Two finite 4D closed-forward-cone measures are equal whenever their Euclidean Laplace transforms agree on a nonempty open subcone.",
     "key_tactic_idioms": [
       "have",
       "simp",

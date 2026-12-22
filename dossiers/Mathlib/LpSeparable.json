@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Mathlib.LpSeparable",
   "fingerprints": {
-    "decl_sig_sha256": "fe9a1a0a65070501f8e1c292553f6bd7bec087f7e41d5877bd5a417502e8aa91",
+    "decl_sig_sha256": "b68f53c8ef68d0d2ca2f865e92cefd9974aa019315dc4fee9f30695580f93376",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -42,7 +42,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Generalizes scalar l^p over Nat to dependent separable NormedAddCommGroup fibers over arbitrary countable indices without assuming.",
+    "hypothesis_delta": "Generalizes scalar l^p over Nat to dependent separable NormedAddCommGroup fibers over arbitrary countable indices without assuming a fixed fiber.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Supplies missing SeparableSpace and SecondCountableTopology instances for Mathlib lp.",

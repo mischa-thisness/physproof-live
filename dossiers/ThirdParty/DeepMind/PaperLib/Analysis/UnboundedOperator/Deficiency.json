@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.UnboundedOperator.Deficiency",
   "fingerprints": {
-    "decl_sig_sha256": "e32ae9db7b2e0af9812c124b834c61aa88ec6aa616f6926f6db791e9ba66ef64",
+    "decl_sig_sha256": "939e5e0ebff28d469cc66db9b6d1ccbe177ce55bf505e76f2e3cbd9179ac56c6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -28,7 +28,7 @@
     "adversarial_guards": [
       "LinearPMap.linComb_w_not_mem_diagDom"
     ],
-    "audit_notes": "Verified Apache-2.0 port from DeepMind formal-papers proved cleanly in the Lean kernel."
+    "audit_notes": "Pure-math Apache-2.0 PaperLib port; zero sorrys, zero custom axioms."
   },
   "literature": {
     "bib_keys": [
@@ -82,7 +82,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Motivated by quantum boundary problems, nonzero imaginary-eigenvalue deficiency subspaces measure obstructions preventing a symmetric.",
+    "physical_picture": "Nonzero imaginary-eigenvalue deficiency subspaces measure obstructions blocking self-adjoint extensions of symmetric operators.",
     "paper_vs_kernel_trap": "Proves abstract Hilbert-space submodule decompositions and an l2 diagonal witness rather than differential operators.",
     "key_equation_ascii": "Dom(T*) = Dom(cl(T)) + ker(T* - i I) + ker(T* + i I)",
     "glossary_anchors": [

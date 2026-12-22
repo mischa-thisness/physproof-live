@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.RawData.LandauerRawBridge",
   "fingerprints": {
-    "decl_sig_sha256": "1c1ef35f31018b533f179b77bebe1cf89ec2e70af514d331248d2a3e40a5fc26",
+    "decl_sig_sha256": "689278cc9bbd1d28338e286bb4efcd60bae8a9862ee55c884a30f62884c715ef",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Couples pure-CIC_0 Bérut (2012) and Jun (2014) Tier-E4 colloidal.",
-    "formal_envelope": "Links `ln2Lo1e6 / 10^6 < H fairCoin < ln2Hi1e6 /.",
+    "formal_envelope": "Couples ln2Lo1e6 and ln2Hi1e6 brackets directly to H fairCoin.",
     "proof_engine": "Combines `LandauerErasure.H_fairCoin`."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Clean-room CC0-1.0 E4-to-continuum bridge (3."
+    "audit_notes": "Clean-room CC0-1.0 E4-to-continuum bridge (3)."
   },
   "literature": {
     "bib_keys": [
@@ -30,7 +30,7 @@
     "lineage": {
       "origin": {
         "bib_key": "Berut2012",
-        "ref": "Nature 483, 187-189 & ",
+        "ref": "Nature 483, 187-189.",
         "role": "Optical-tweezer and virtual-potential colloidal."
       },
       "direct_formalized_source": {
@@ -75,7 +75,7 @@
   },
   "pedagogy": {
     "physical_picture": "The exact same `H(fairCoin) = ln 2 ≈ 0.693147` constant that bounds.",
-    "paper_vs_kernel_trap": "`LandauerRawTrajectoryCert` lives in `ZeroAxiomKit` without `ℝ`, whereas `LandauerErasure` Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Bridges Init-only LandauerRawTrajectoryCert records into real-valued LandauerErasure without adding custom axioms.",
     "key_equation_ascii": "0.693147 < H(fairCoin) < 0.693148 < 0.710000  and",
     "glossary_anchors": [
       "assert-pure-kernel"
@@ -113,7 +113,7 @@
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "berut2012SummaryProvenance",
+    "headline_decl": "PhysProof.Validation.RawData.LandauerRawBridge.berut_and_jun_asymptotic_clear_continuum_fairCoin_floor",
     "informal_claim": "Couples pure-CIC_0 Bérut (2012) and Jun (2014) Tier-E4.",
     "key_tactic_idioms": [
       "linarith",

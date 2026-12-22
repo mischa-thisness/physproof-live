@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.UnaryDecision",
   "fingerprints": {
-    "decl_sig_sha256": "6afb1c71356f04b2a216559ff0f19aba6d7c012b3f98cb0eae9892043b77eaf0",
+    "decl_sig_sha256": "7b7497e202d9f5ef9bb733a2cb0c3ef5b130fba0243cb4743672aa03ecee77f0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Serializes both operands onto single input stack 0 (natBits a ++ natBits b.",
+    "hypothesis_delta": "Serializes both unary operands onto input stack 0 as natBits a ++ natBits b and drains residuals before halting.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Provides composable clean-halt unary comparator.",
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Unary natBits framing on serialized operands",
       "formal_binder": "(a b : ℕ)",
-      "what_breaks_if_dropped": "Without the terminating false delimiter inside natBits a in inputBits (a, b) =.",
+      "what_breaks_if_dropped": "Without the terminating false delimiter inside natBits a in inputBits (a, b).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -104,7 +104,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.CookLevin.Machines.UnaryDecision.equality",
+    "headline_decl": "PhysProof.CookLevin.Machines.UnaryDecision.drainCounterTrace",
     "informal_claim": "Equality of ContextClosure.pairEncoding natBits natBits-encoded natural number pairs is computed by a clean-halting polynomial-time.",
     "key_tactic_idioms": [
       "congr",

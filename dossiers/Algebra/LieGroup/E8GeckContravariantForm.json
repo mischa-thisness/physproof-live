@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.E8GeckContravariantForm",
   "fingerprints": {
-    "decl_sig_sha256": "384e8d4679b4e04bbbee49c6febd729b8730c6aa486aa02bdbcbc4fd0b631005",
+    "decl_sig_sha256": "d6b32b97dfb58ccfd3f9ce5657dab233da1f652fec975dd897ef950f4d4114f5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -78,7 +78,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A weighted Euclidean inner product on DefiningSpace pairs Chevalley raising and lowering operators Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "A weighted inner product on DefiningSpace makes raising and lowering operators mutually adjoint under adjoint.",
     "paper_vs_kernel_trap": "Unweighted matrix transpose fails contravariance, proved in unweighted_transpose_fails, because Geck raising and lowering blocks differ.",
     "key_equation_ascii": "x^T * gram * x = x_H^T * cartanGram * x_H + ||x_root||^2 > 0",
     "glossary_anchors": [
@@ -91,7 +91,7 @@
     {
       "hypothesis_label": "Positive-definiteness of the 8x8 Cartan Gram block",
       "formal_binder": "(hA : A.PosDef)",
-      "what_breaks_if_dropped": "Without PosDef on the 8x8 Cartan block A, block-diagonal gram loses.",
+      "what_breaks_if_dropped": "Without PosDef on the 8x8 Cartan block A, the block-diagonal matrix gram loses positive-definiteness.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

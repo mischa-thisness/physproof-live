@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Topology.CompactGroup.Defs",
   "fingerprints": {
-    "decl_sig_sha256": "a51de98449d3b7242295e920bc859c781d513c6918d36d2fd630858b91e7471d",
+    "decl_sig_sha256": "a15a3cc13ab85cc535bc2b51eee2d5098a3f1321425a3e18eab54126f980611e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -124,5 +124,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove the compact Levi-Malcev covering decomposition G = (Z(G)_0 x."
+  "open_next_step": "Prove the compact Levi-Malcev covering decomposition G = (Z(G)_0 x)."
 }

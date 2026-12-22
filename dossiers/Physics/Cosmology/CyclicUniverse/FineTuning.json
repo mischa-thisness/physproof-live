@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Cosmology.CyclicUniverse.FineTuning",
   "fingerprints": {
-    "decl_sig_sha256": "a8f62bed0ae032c880f3d766bbdbefa7554d25169065bf1307b5b5a441607f07",
+    "decl_sig_sha256": "690f17fb2ead9ac543a2082f13f6e4ed6b3580f8c103924dab6a6509f7581df3",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "b5fceb644c36873c49eb747363e75f7e40d3640bde1fc2a08a9077d867573ea4"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Requires an explicit non-negativity hypothesis (forall.",
+    "hypothesis_delta": "Requires an explicit non-negativity hypothesis on coarse-grained probabilities pa across every macrostate.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses Mathlib Real.log and StrictMono.",
@@ -84,8 +84,8 @@
   },
   "pedagogy": {
     "physical_picture": "Concentrating all macrostate weight in a single cell of dimension label C.dim.",
-    "paper_vs_kernel_trap": "Because Coarsegraining stores raw quadratic-form matrices without type-level Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "key_equation_ascii": "dim(a_0) = 1 /\\ (forall a != a_0, p_a(t) = 0) ->",
+    "paper_vs_kernel_trap": "Because Coarsegraining stores raw matrices, past_hypothesis_is_entropy_minimum carries an explicit non-negativity binder for macrostate probabilities.",
+    "key_equation_ascii": "SQB C α E t = 0 ∧ ∀ (β : Fin D → ℂ) (s : ℝ), (∀ a, 0 ≤ pa C β E a s) → 0 ≤ SQB C β E s",
     "glossary_anchors": [
       "lean4"
     ]

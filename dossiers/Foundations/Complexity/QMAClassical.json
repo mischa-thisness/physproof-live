@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.QMAClassical",
   "fingerprints": {
-    "decl_sig_sha256": "39c464e2a2587a86aa87e3ff838c573c38af6fb5d5030dffda9c328adcec384f",
+    "decl_sig_sha256": "3a55beb6f93a7044623661e802cfa00c4bd61c022e73f833c522985055a6b597",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -26,7 +26,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Original PhysProof Apache-2.0 integration module (not an upstream file."
+    "audit_notes": "Original PhysProof Apache-2.0 integration module (not an upstream file)."
   },
   "literature": {
     "bib_keys": [
@@ -80,8 +80,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "When a quantum verifier circuit acts purely as a permutation on computational Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Pure finite-dimensional Hilbert-space algebra without physical dynamics; whereas informal NP-subset-QMA arguments often check Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "When a verifier circuit permutes computational basis vectors via ImplementsPermutation, quantum acceptance collapses to the summed squared witness amplitudes of accepting pads.",
+    "paper_vs_kernel_trap": "Informal NP-subset-QMA proofs check only classical basis inputs, whereas permutation_soundness must quantify over arbitrary complex superposition witnesses psi.",
     "key_equation_ascii": "qmaAcceptance c hc psi = sum_w (if r(pad w)_last = 1 then |psi(w)|^2 else 0)",
     "glossary_anchors": [
       "computability-bb-ck",
@@ -93,7 +93,7 @@
     {
       "hypothesis_label": "Computational-basis permutation action of circuit matri",
       "formal_binder": "(hr : c.ImplementsPermutation r)",
-      "what_breaks_if_dropped": "If circuit c introduces off-diagonal unitary interference rather.",
+      "what_breaks_if_dropped": "If circuit c introduces off-diagonal unitary interference rather than permuting computational basis states, basisWitness_acceptance and permutation_soundness fail to reduce acceptance to classical rejection.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

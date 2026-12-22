@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.DiagonalOperatorMaximal",
   "fingerprints": {
-    "decl_sig_sha256": "d281df7f108bc29d7df6f17492633aff754f3b24ff2939e4e820eb1b7255ec3b",
+    "decl_sig_sha256": "96dca9cb4dfe2bacb765962bf8b6f54a6ca27a6720982249893e34ab88052fb5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Constructs the closed, self-adjoint maximal multiplication operator diagOpMax on complex l2 sequences.",
-    "formal_envelope": "Covers arbitrary real multiplier sequences lam from Nat to Real.",
+    "formal_envelope": "Covers arbitrary real multiplier sequences lam indexed by Nat.",
     "proof_engine": "Verifies graph closure, adjoint-domain inclusion, and properness."
   },
   "epistemic_audit": {
@@ -61,7 +61,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Discrete l^2(Nat, Complex) maximal domain {x | sum.",
+      "validity_envelope": "Discrete l^2(Nat, Complex) maximal domain {x | sum}.",
       "where_idealization_breaks": [
         "Continuous-variable position or differential operators require measure-theoretic."
       ],
@@ -77,8 +77,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "An unbounded mode-energy observable acts legally only on quantum states whose energy-weighted Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Hellinger-Toeplitz forbids total symmetric unbounded operators, and maxMulToFun requires an explicit Memℓp proof Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "An unbounded mode-energy operator `diagOpMax` acts strictly on sequences with finite energy-weighted squared norm.",
+    "paper_vs_kernel_trap": "Hellinger-Toeplitz forbids total symmetric unbounded maps, so `maxDomain` enforces explicit square-summable weights.",
     "key_equation_ascii": "maxDomain(lam) = { x in l^2 | sum_k |lam_k * x_k|^2 < inf },   domWitness_k = 1/(k+1)",
     "glossary_anchors": [
       "mathlib4",
@@ -114,7 +114,7 @@
       "simp",
       "intro"
     ],
-    "anti_goodhart_lesson": "An unbounded operator definition is incomplete without proving.",
+    "anti_goodhart_lesson": "Defining an unbounded diagonal operator requires proving closedness and `diagOpMax_isSelfAdjoint_direct`.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

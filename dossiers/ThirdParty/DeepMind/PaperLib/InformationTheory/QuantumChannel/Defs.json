@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.InformationTheory.QuantumChannel.Defs",
   "fingerprints": {
-    "decl_sig_sha256": "0f811859821f092e74890cf7a47aec3d8033be80220e212b2fc89f2eb9faaef4",
+    "decl_sig_sha256": "aeac6757082f5d2f060545d5ea3463634d808760bdf5e4b2aa2c713d307f8194",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -110,14 +110,14 @@
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
     "headline_decl": "Matrix.IsQuantumInstrument.sum_isQuantumChannel",
-    "informal_claim": "Summing all outcome-indexed completely positive maps of a finite-dimensional quantum instrument yields.",
+    "informal_claim": "Summing a finite-dimensional quantum instrument's CP outcome maps yields a quantum channel.",
     "key_tactic_idioms": [
       "rw",
       "have",
       "simp",
       "ext"
     ],
-    "anti_goodhart_lesson": "Do not define quantum instruments solely via Born probabilities without.",
+    "anti_goodhart_lesson": "Model quantum instruments with CP state-update maps, not Born probabilities alone.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ItFromBit.TuringComplete",
   "fingerprints": {
-    "decl_sig_sha256": "3187d1c14ab0415f1daaa42d262e4934e0e0ca2ab6eb3cdb83b50d0ef756f4bb",
+    "decl_sig_sha256": "0070a436f9a3bd6031c001d9e8cafbbeb2a6c7b46c2b34c0c0972e2bd0fe605e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -24,7 +24,7 @@
       "PhysProof.bfStep_nil_impossible",
       "PhysProof.hWfPC_unsatisfiable"
     ],
-    "audit_notes": "Pure-kernel axiom closure (three standard Lean axioms, zero sorrys, zero."
+    "audit_notes": "Pure-kernel axiom closure (three standard Lean axioms, zero sorrys, zero)."
   },
   "literature": {
     "bib_keys": [
@@ -34,7 +34,7 @@
     "lineage": {
       "origin": {
         "bib_key": "NielsenChuang2010",
-        "ref": "Ch. 3.1 (Simulation between counter/register machines a",
+        "ref": "Ch. 3.1 (Simulation between counter/register machines a)",
         "role": "Classical reduction architecture translating register control flow into tape-head sweeps"
       },
       "direct_formalized_source": {
@@ -44,7 +44,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Retains 8-bit UInt8 Brainfuck tape semantics by assuming rm.instructions.length <=.",
+    "hypothesis_delta": "Assumes instruction count and registers stay at most 256 for UInt8 cells.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib proves Partrec/TM equivalences over.",
@@ -78,9 +78,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Each non-halting register-machine step maps to a deterministic sequence of Brainfuck head Formalized Formalized.",
-    "paper_vs_kernel_trap": "Despite the module name TuringComplete, a fixed one-cell-per-register compiler on 8-bit UInt8 cells Formalized.",
-    "key_equation_ascii": "pc_len <= 256 and trace_regs < 256 => (RM halts -> BFMultiStep N (compile rm, initBF)",
+    "physical_picture": "Each register-machine step maps to deterministic Brainfuck tape moves tracked by the bfEncodesRM invariant.",
+    "paper_vs_kernel_trap": "Despite its name, the simulation theorem assumes bounded instruction length and byte-valued registers.",
+    "key_equation_ascii": "pc_len <= 256 and trace_regs < 256 => (RM halts -> BFMultiStep N (compile rm, initBF))",
     "glossary_anchors": [
       "assert-pure-kernel",
       "omega",
@@ -91,7 +91,7 @@
     {
       "hypothesis_label": "Byte-bounded register trace invariant (< 256) preventin",
       "formal_binder": "(forall trace_step r, reg_val < 256)",
-      "what_breaks_if_dropped": "Dropping (hTraceSmall : rmTraceSmall rm (rmInitialState rm.numRegisters) fuel) allows.",
+      "what_breaks_if_dropped": "Dropping rmTraceSmall allows register counts to overflow UInt8 cells, breaking bfEncodesRM.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

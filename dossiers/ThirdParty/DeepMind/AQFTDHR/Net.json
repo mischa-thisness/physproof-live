@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.AQFTDHR.Net",
   "fingerprints": {
-    "decl_sig_sha256": "1d0537a32230a5106499e8294867f32828ea0e69991244579b04caab1cb497ab",
+    "decl_sig_sha256": "22f9bb04799239f86087d0c7318f9a3a6c723961cf0ee2feb6cb269ced84abce",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -80,8 +80,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Algebraic quantum field theory assigns von Neumann algebras of bounded observables Formalized and typechecked directly inside the Lean 4 kernel.",
-    "paper_vs_kernel_trap": "Because Monoid P lacks inverses, ObservableNet.covariant requires bidirectional membership equivalence, whereas ofGroupCovariance derives Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "Assigns regional von Neumann algebras of bounded observables to causally ordered spacetime regions via ObservableNet, generating globalVN and globalCStar.",
+    "paper_vs_kernel_trap": "Because symmetry Monoid P need not have inverses, ObservableNet demands bidirectional covariance while ofGroupCovariance recovers it from group inverses.",
     "key_equation_ascii": "o <= a => A(o) <= A(a); perp(o1, o2) => A(o1) <= A(o2)'; globalCStar'' = globalVN",
     "glossary_anchors": [
       "aqft-wightman",

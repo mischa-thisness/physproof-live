@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.SpecialUnitaryNormalReduction",
   "fingerprints": {
-    "decl_sig_sha256": "2ac8db7618cf77202e18271cea8080b535826e1a85e8a7e3ebe8acd8ffa466a6",
+    "decl_sig_sha256": "b304b0fe5d1450f6194cabece8bcac5e4ec98cb95f67d24be3d5441460cf4f53",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Any non-central normal matrix transformation distinguishes two coordinates, fills one embedded SU(2) plane Formalized and typechecked directly inside the Lean 4 kernel without.",
+    "physical_picture": "A noncentral normal subgroup fills one embedded SU(2) plane and spreads across coordinates to exhaust SU(n).",
     "paper_vs_kernel_trap": "Textbooks differentiate normal subgroups into su(n) ideals, whereas Lean reduces globally to an explicit hSU2.",
     "key_equation_ascii": "N <| SU(n) /\\ ~(N <= Z(SU(n))) ==> N = SU(n)  (n >= 2, given SU(2) case)",
     "glossary_anchors": [

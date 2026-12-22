@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.DobrushinSokal.PartitionMayerBounds",
   "fingerprints": {
-    "decl_sig_sha256": "0373d652465c106b0179b3253a4617b826eea829640f37f6c77c350599d3bbef",
+    "decl_sig_sha256": "43f55bb48698ced67d07b6a756c86e95346c25e7de69b47bb4c089ccc6800671",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -17,7 +17,7 @@
     }
   },
   "summary": {
-    "plain_thesis": "Proves zero-free partition function bounds, Mayer series summability, and exponential free-energy identities on finite.",
+    "plain_thesis": "Proves zero-free partition bounds, Mayer summability, and exponential free-energy identities on finite volumes.",
     "formal_envelope": "Covers simple potentials, complex fugacities, and weight-finite volumes where single-site absolute correlation.",
     "proof_engine": "Inducts over single-site volume insertions and exhausts infinite weight-finite volumes."
   },
@@ -46,7 +46,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Extends zero-free partition and Mayer series bounds from finite subsets to arbitrary.",
+    "hypothesis_delta": "Extends zero-free partition and Mayer series bounds from finite subsets to arbitrary potentials.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Uses ENNReal-to-Real tsum bridges; zero-free.",
@@ -80,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Bounding single-site effective activities across weight-finite regions keeps partition functions nonzero and equal Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Uniform single-site bounds on effective activities across weight-finite regions keep partition functions volPartitionFun nonzero and finite along volume exhaustions.",
     "paper_vs_kernel_trap": "Non-summable real or complex tsum expressions return zero in Mathlib, requiring finite ENNReal upper bounds.",
     "key_equation_ascii": "Z_Lambda(z) = sum_{S subseteq Lambda} z^S * exp(-V(1_S)),  |log Z_Lambda(z)| < inf",
     "glossary_anchors": [

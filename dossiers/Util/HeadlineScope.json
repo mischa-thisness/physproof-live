@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Util.HeadlineScope",
   "fingerprints": {
-    "decl_sig_sha256": "88fe327ebd3d2753bbd417da2d87a72b82f60ea2f03f241dbf797c8f21581196",
+    "decl_sig_sha256": "1b42392b48b2913d4d4b5a181257195236055f903f8cc59e4a002df52580db5f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "headline_scope writes one ledger line for a declaration, in.",
+    "plain_thesis": "Command emitting one ledger line recording a declaration's axiom footprint.",
     "formal_envelope": "Checks 74 kernel declarations in HeadlineScope.",
     "proof_engine": "Verified via Lean 4 kernel (exact, simp)."
   },

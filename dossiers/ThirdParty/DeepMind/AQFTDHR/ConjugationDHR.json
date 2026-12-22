@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.AQFTDHR.ConjugationDHR",
   "fingerprints": {
-    "decl_sig_sha256": "adca4d49ff02db31a6957fe270c74eadbaf1e943273eba33d892d8569a3c8e24",
+    "decl_sig_sha256": "00b10d657db5ae35d0d8b3910c6a50a0c0ba7750cea8e1b02f85b6195ffed148",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -80,9 +80,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Within algebraic quantum field theory, every localized covariant cocycle sector with finite Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
-    "paper_vs_kernel_trap": "Paper proofs implicitly assume nontrivial Hilbert spaces and local algebras, whereas Lean splits Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
-    "key_equation_ascii": "(rbar^* tensor id_X) o (id_X tensor r) = id_X; (r^* tensor id_Xbar) o (id_Xbar tensor",
+    "physical_picture": "Constructs AQFT conjugate sectors for every finite-statistics cocycle FiniteStatCocycle in a rigid tensor category.",
+    "paper_vs_kernel_trap": "Papers assume nonzero spaces tacitly; Lean demands explicit Nontrivial H in hasConjugate_of_hasFiniteStatistics.",
+    "key_equation_ascii": "(rbar^* tensor id_X) o (id_X tensor r) = id_X; (r^* tensor id_Xbar) o (id_Xbar tensor)",
     "glossary_anchors": [
       "aqft-wightman",
       "lean4",
@@ -111,16 +111,16 @@
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
     "headline_decl": "CovariantCocycle.IsIrreducible.hasConjugate",
-    "informal_claim": "Every irreducible covariant 1-cocycle with finite DHR statistics admits.",
+    "informal_claim": "Every irreducible covariant cocycle with finite DHR statistics admits a conjugate cocycle and intertwiners.",
     "key_tactic_idioms": [
       "have",
       "rw",
       "simp",
       "exact"
     ],
-    "anti_goodhart_lesson": "Without [Nontrivial H], zero-dimensional Hilbert spaces collapse every.",
+    "anti_goodhart_lesson": "Without Nontrivial H, zero-dimensional Hilbert spaces collapse intertwiners to zero.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Apply Doplicher-Roberts Tannaka-Krein reconstruction to recover the compact."
+  "open_next_step": "Add Doplicher-Roberts reconstruction to recover the compact internal gauge group from conjugate sectors."
 }

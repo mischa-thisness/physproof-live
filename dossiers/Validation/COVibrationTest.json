@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.COVibrationTest",
   "fingerprints": {
-    "decl_sig_sha256": "846bc72a04558f75eb31e60726c518f0f1cea1f5d4a43e4f21516a38d0201b09",
+    "decl_sig_sha256": "bee4febf31504ac057e4007d740b28eba43d8cec74d63771178701fa53aa9254",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "2480c62bb412dece823f9f506885159db79ac9e3048568b3aa900099e5eb9f69"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "the harmonic oscillator's honest miss — The harmonic.",
+    "plain_thesis": "CO vibrational spacing ratio diverges from equal harmonic levels.",
     "formal_envelope": "Checks 33 kernel declarations in COVibrationTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, ring)."
   },

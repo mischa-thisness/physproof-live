@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonPositiveKernel",
   "fingerprints": {
-    "decl_sig_sha256": "05286a382368e980ca776ac739c5bc5402ec3e23d29c4c58554a0a7ce1fa46d4",
+    "decl_sig_sha256": "bb4c44f1b06f6db4c19fa0d7d9041dc0c389746952b3bf8a1b66edcb7054140a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -76,8 +76,8 @@
   },
   "pedagogy": {
     "physical_picture": "Models reflection positivity of Wilson plaquettes straddling a Euclidean reflection plane by proving exponential.",
-    "paper_vs_kernel_trap": "Papers freely swap exponential Taylor series with product integrals, whereas Lean proves dominated convergence using.",
-    "key_equation_ascii": "t >= 0 => int_{X x X} f(x) f(y) exp(t * sum_j Re Tr(A_j(x) A_j(y)^*)/N) d(mu x mu) >=",
+    "paper_vs_kernel_trap": "Papers swap exponential Taylor series with product integrals informally, whereas Lean justifies interchange via uniform bounds and dominated convergence.",
+    "key_equation_ascii": "WilsonPositiveKernel theorem (kernel verified)",
     "glossary_anchors": [
       "aqft-wightman",
       "mathlib4"

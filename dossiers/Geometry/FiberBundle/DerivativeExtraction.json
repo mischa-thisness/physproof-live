@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.DerivativeExtraction",
   "fingerprints": {
-    "decl_sig_sha256": "bf49c00f4ec502249d4b2dc957fa2aa16807e84bedeedf89b495278d129958f1",
+    "decl_sig_sha256": "c2235f3b69fb23220d2669a549dfbb941281fe8044c2f0b95ace24143e9c9c94",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -76,7 +76,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Integrating opposing parallel edges of a small planar loop subtracts shifted gauge potentials Formalized and typechecked directly inside.",
+    "physical_picture": "Integrating opposing planar loop edges extracts the origin curl of shifted potentials.",
     "paper_vs_kernel_trap": "Paper proofs invoke two-dimensional Stokes theorem, whereas the kernel integrates one-dimensional coordinate slices via integral_eq_sub_of_hasDerivAt.",
     "key_equation_ascii": "|| firstOrderTerm(S, T) - S*T*(d2A1(0,0) - d1A2(0,0)) || <= eps*S*T",
     "glossary_anchors": [
@@ -113,7 +113,7 @@
       "exact",
       "obtain"
     ],
-    "anti_goodhart_lesson": "Include both exact-zero constant witnesses and nonzero sinShear_quat_extraction_ne_zero checks so.",
+    "anti_goodhart_lesson": "Include constant controls and nonzero sinShear_quat_extraction_ne_zero checks.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

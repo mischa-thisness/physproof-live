@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus",
   "fingerprints": {
-    "decl_sig_sha256": "4ca9d6a363ada9c4412d5282bf051e2a8e49e0108e12ff45e03bd35d31ac895e",
+    "decl_sig_sha256": "62992458902ceb49f9d87683b0e95a67dfbc3c7f00fa6a4b04ac73cbec808fcc",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -81,7 +81,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Enables sharp spectral indicator projections and bounded measurable functions of an observable represented Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Sharp indicator projections and bounded measurable observables arise from polarized `offDiagOpB` spectral integrals.",
     "paper_vs_kernel_trap": "Textbooks integrate against complex spectral measures directly, whereas Mathlib Measure takes ENNReal values, requiring four-term.",
     "key_equation_ascii": "<x, (int f dE) y> = offDiagIntegralB E f x y, ||int f dE|| <= sup_t ||f(t)||",
     "glossary_anchors": [
@@ -123,5 +123,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend bounded Borel calculus on commuting BorelPVM pairs to joint."
+  "open_next_step": "Extend bounded Borel calculus on commuting BorelPVM pairs to joint product measures."
 }

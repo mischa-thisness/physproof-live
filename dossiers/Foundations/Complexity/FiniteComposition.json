@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.FiniteComposition",
   "fingerprints": {
-    "decl_sig_sha256": "f1903da21ff5b19335a2ebe74e72e30b22292876fadc2dc75d90c911abb43d02",
+    "decl_sig_sha256": "4f848026efc4fc422ef819207c21d0fda83df6c36001768e500f33438eb1a778",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -18,7 +18,7 @@
   },
   "summary": {
     "plain_thesis": "Pure computational complexity infrastructure without physical dynamics formalizing sequential composition of clean Boolean-interface FinTM2.",
-    "formal_envelope": "Defines clean Boolean-interface Machine wrappers, step-simulating Embedding structures, two-phase auxiliary-stack transfers (Compose.transfer_all.",
+    "formal_envelope": "Defines Boolean-interface Machine wrappers, step-simulating Embedding records, and two-phase stack composition proofs.",
     "proof_engine": "Simulates left and right phases across disjoint sum types."
   },
   "epistemic_audit": {
@@ -26,7 +26,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure mathematical TM2 sequential-composition formalization adapted under Apache-2.0 from OpenAI math (Composition.lean."
+    "audit_notes": "Pure mathematical TM2 sequential-composition formalization adapted under Apache-2.0 from OpenAI math (Composition.lean)."
   },
   "literature": {
     "bib_keys": [
@@ -46,7 +46,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Constructs explicit stack, state, and label sum embeddings (Key = M.K ⊕.",
+    "hypothesis_delta": "Embeds source stacks, states, and labels explicitly into disjoint sum types using Embedding records.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Supplies missing tm2PolyTimeComp closure theorem.",
@@ -80,9 +80,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Two standalone discrete multi-stack pipeline stages are wired end-to-end inside one combined controller, using.",
+    "physical_picture": "Wires two standalone multi-stack machines end-to-end inside one controller by transferring output bits across auxiliary stacks.",
     "paper_vs_kernel_trap": "Pure discrete machine composition without physical dynamics: whereas textbook Turing composition hands M's output tape.",
-    "key_equation_ascii": "TM2ComputableInPolyTime f -> TM2ComputableInPolyTime g -> TM2ComputableInPolyTime (g ",
+    "key_equation_ascii": "TM2ComputableInPolyTime f -> TM2ComputableInPolyTime g -> TM2ComputableInPolyTime (g)",
     "glossary_anchors": [
       "computability-bb-ck",
       "assert-pure-kernel",
@@ -93,7 +93,7 @@
     {
       "hypothesis_label": "Instruction-embedding compatibility across control labe",
       "formal_binder": "(hm : ∀ l, m' (E.label l) = E.stmt (m l))",
-      "what_breaks_if_dropped": "Without label-wise agreement (hm : ∀ l, m' (E.label l) =.",
+      "what_breaks_if_dropped": "Without label-wise agreement hm on E.label, composed executions diverge.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

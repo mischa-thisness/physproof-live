@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.Measure.RapidDecreaseDiagonalGaussian",
   "fingerprints": {
-    "decl_sig_sha256": "4daea4dc5c8f47c3149c41e43479d12dd3ef21110660b5d46ce5de9b8e689b9a",
+    "decl_sig_sha256": "5eb327a8a4eef1ca364be34df0d7d0b5b16c109c1c4c41f30d6ccb82f9e34625",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure-kernel construction of centred diagonal Gaussian probability measures on WeakDual RapidDecrease for tempered covariances.",
+    "plain_thesis": "Constructs centered diagonal Gaussian probability laws on WeakDual RapidDecrease for tempered covariances.",
     "formal_envelope": "Requires a real sequence c satisfying polynomial Tempered growth bounds and pointwise.",
     "proof_engine": "Proves bilinear continuity and positivity on RapidDecrease, then invokes Gaussian."
   },
@@ -116,7 +116,7 @@
       "simp",
       "exact"
     ],
-    "anti_goodhart_lesson": "Covariance injectivity and unit-sequence marginals pin every coordinate variance, blocking.",
+    "anti_goodhart_lesson": "Proving `diagGaussian_injective` via unit marginals pins every variance and blocks collisions.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

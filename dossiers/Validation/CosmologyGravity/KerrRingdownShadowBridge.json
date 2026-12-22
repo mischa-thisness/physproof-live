@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.CosmologyGravity.KerrRingdownShadowBridge",
   "fingerprints": {
-    "decl_sig_sha256": "0aa8371460ca50f6e9b7b639954f6c95e7783692006084ddd65522bfdfaceb2a",
+    "decl_sig_sha256": "7d43cc5487d40a792d9e5be8448397c319e2f4216dbf9dd13e4ade4808cded44",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "2de1faa389bc70cbbf6c795d03d491fa651f1c5e0d4150fbd24be6e33c40af7d"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Mass-independent ringdown quality factor refutes a.",
+    "plain_thesis": "Mass-independent ringdown quality factor refutes a non-spinning GW250114 remnant.",
     "formal_envelope": "Checks 27 kernel declarations in KerrRingdownShadowBridge.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, obtain)."
   },

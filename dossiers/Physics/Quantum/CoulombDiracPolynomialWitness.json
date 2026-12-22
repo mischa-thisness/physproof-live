@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.CoulombDiracPolynomialWitness",
   "fingerprints": {
-    "decl_sig_sha256": "40b1a24f81e5399103cc8dd6d6de03e5c6a3282165523a26794170e1c7b892e3",
+    "decl_sig_sha256": "d19ab70de693d12b6b5a69333ad07783285fc24e0909648b3059fd0d8221eba4",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "5260d65fad253e4f211803aebe6c73fd7dd755af2c3daeb91d2ee68d0cc8d679"
   },
@@ -109,8 +109,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Separating the relativistic Dirac equation in a Coulomb potential yields two coupled Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Conditional quantization theorems stating every polynomial solution has energy E_n hold Formalized and typechecked directly inside the Lean 4 kernel without.",
+    "physical_picture": "Separating the Dirac equation in a Coulomb field produces coupled radial polynomials built explicitly from finiteLaguerre solutions.",
+    "paper_vs_kernel_trap": "Conditional quantization lemmas could be vacuous unless hydrogen_four_levels_exist constructs nonzero polynomial witnesses for each atomic level.",
     "key_equation_ascii": "deg(p) = N, p(0) != 0, kappa^2 > a^2 => exists Re",
     "glossary_anchors": [
       "gate0-anti-goodhart"
@@ -135,12 +135,12 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "s^-1 (Hz optical transition frequency",
+    "si_dimensions": "s^-1 (Hz optical transition frequency)",
     "codata_or_pdg_anchor": "CODATA 2022 alpha, R_inf; Matveev 2013 H",
-    "characteristic_lab_scale": "Atomic hydrogen 1S-2S (243 nm two-photon",
+    "characteristic_lab_scale": "Atomic hydrogen 1S-2S (243 nm two-photon)",
     "breakdown_scale": "MHz-to-kHz precision floor where nuclear",
     "falsification_protocol": {
-      "observable_inequality": "|nu_2S6P / nu_1S2S - R_Dirac(alpha)| <=",
+      "observable_inequality": "|nu_2S6P / nu_1S2S - R_Dirac(alpha)|.",
       "apparatus_class": "Cryogenic atomic hydrogen beam",
       "refuting_outcome": "High-precision 2S-6P vs 1S-2S ratio excluding",
       "executable_check_ref": "PhysProof.hrecoil_w6_radial_exclusion_and_fittability_matches_derived"
@@ -158,5 +158,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Generalize finiteLaguerre from."
+  "open_next_step": "Generalize finiteLaguerre from SupportedRadialDegree to all N by induction."
 }

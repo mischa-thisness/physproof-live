@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Classical.Hamiltonian",
   "fingerprints": {
-    "decl_sig_sha256": "251f3ec045e81353e12e2fc56d4ba8f3312dd102fb7c27b3ddcf35916a704f8f",
+    "decl_sig_sha256": "ebe537eba21a0410f2a5bef27789bb5c07bbc50a073eedd0f0b71062f8495f96",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes the real Legendre-Fenchel transform and its finite-dimensional involutivity under convexity and supercoercivity, proves equivalence between.",
+    "plain_thesis": "Formalizes the Legendre-Fenchel transform, proves finite-dimensional involutivity under convexity and supercoercivity, and equates Hamilton and Euler-Lagrange flows.",
     "formal_envelope": "Legendre involutivity on FiniteDimensional real inner-product spaces V for globally finite ConvexOn and IsSupercoercive.",
     "proof_engine": "Hahn-Banach subgradient separation, supremum optimality, and Fréchet chain-rule cancellation via have, rw."
   },
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Maps velocity space to conjugate momentum phase space Q x Q via the Legendre supremum H(q.",
-    "paper_vs_kernel_trap": "Physics textbooks write H(q, p) = p * qdot - L(q, qdot) by implicitly inverting p =.",
+    "physical_picture": "Maps velocity space to conjugate momentum phase space Q x Q via the Legendre supremum in lagrangianToHamiltonian.",
+    "paper_vs_kernel_trap": "Textbooks write H = p*qdot - L by silently inverting p = dL/dqdot, whereas legendreTransform_involutive requires convexity and supercoercivity.",
     "key_equation_ascii": "f*(p) = sup_v (<p, v> - f(v));  f** = f;  dq/dt = dH/dp, dp/dt = -dH/dq => dH/dt = 0",
     "glossary_anchors": [
       "assert-pure-kernel",

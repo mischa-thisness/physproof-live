@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.MassShellConjugation",
   "fingerprints": {
-    "decl_sig_sha256": "bfe76f719c48f0154ccaaf14dd60aa5e54f97e4bc64b592eac6df879e81b8a4b",
+    "decl_sig_sha256": "a610a0b35de7384a16c46d4f0350780f808a44c338faea59ad00d2d21198eb42",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -78,7 +78,7 @@
   "pedagogy": {
     "physical_picture": "Reflecting all four spacetime coordinates of a real scalar wavepacket conjugates its mass-shell momentum.",
     "paper_vs_kernel_trap": "Paper proofs treat L2 conjugation pointwise, whereas Lean Lp quotients require lifting starL via compLpL.",
-    "key_equation_ascii": "<J u, J v> = <v, u>,  J(U_mu(t) u) = U_mu(-t)(J u),  J(restrict(f)) = restrict(reflec",
+    "key_equation_ascii": "<J u, J v> = <v, u>,  J(U_mu(t) u) = U_mu(-t)(J u),  J(restrict(f)) = restrict(reflec)",
     "glossary_anchors": [
       "cpt-theorem",
       "aqft-wightman",

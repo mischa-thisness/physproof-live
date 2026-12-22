@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.Measure.MinlosSupport",
   "fingerprints": {
-    "decl_sig_sha256": "fceb954f55a5b27bd668864cff9b3de49dac0711facf9a309f511700992bf6e8",
+    "decl_sig_sha256": "d76fbebf41fd4b0c178ed70e1023a437d032742070c9e037a682ebecadea3734",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -82,7 +82,7 @@
   "pedagogy": {
     "physical_picture": "In probability intuition, averaging a characteristic function against a Gaussian kernel converts Fourier-space oscillation.",
     "paper_vs_kernel_trap": "Paper proofs swap expectation and Gaussian Fourier integrals immediately, whereas Lean requires product-measure Bochner integrability.",
-    "key_equation_ascii": "integral (1 - exp(-sigma^2*||y||^2/2)) dmu = Z^(-1) * integral gauss(sigma,x)*(1 - Re",
+    "key_equation_ascii": "integral (1 - exp(-sigma^2*||y||^2/2)) dmu = Z^(-1) * integral gauss(sigma,x)*(1 - Re)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "mathlib4",
@@ -118,7 +118,7 @@
       "simp",
       "ring"
     ],
-    "anti_goodhart_lesson": "Coupling the probability measure to its exact Fourier transform requires.",
+    "anti_goodhart_lesson": "Coupling the probability measure to its exact Fourier transform in `fubini_gaussian_charFun` requires explicit Gaussian integrability guards.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

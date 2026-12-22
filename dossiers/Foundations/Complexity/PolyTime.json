@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.PolyTime",
   "fingerprints": {
-    "decl_sig_sha256": "52d21d02cbb210b00221e004a4b470f82a04a8ef512f79b2630a2ab3c700fb2f",
+    "decl_sig_sha256": "996d12579162b9228b1e921f425bc918ff42b46dba6a9c4f6f5cc0e9e36ce363",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Pure discrete computational complexity foundation without physical dynamics defining Boolean decision-problem classes InP, InNP, and PNeNP.",
-    "formal_envelope": "Defines DecisionProblem := List Bool -> Bool, InP, InNP, and PNeNP over Turing.TM2ComputableInPolyTime; proves.",
+    "formal_envelope": "Defines DecisionProblem, InP, InNP, and PNeNP over TM2ComputableInPolyTime and proves p_subset_np.",
     "proof_engine": "Embeds deterministic TM2 deciders into certificate-ignoring verifiers via simp and exact."
   },
   "epistemic_audit": {
@@ -117,5 +117,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Link InP and EncodedSAT via TimedTableau.originalNP_reduces and InP.precompose to state P =."
+  "open_next_step": "Link InP and EncodedSAT via TimedTableau.originalNP_reduces and InP.precompose to state P."
 }

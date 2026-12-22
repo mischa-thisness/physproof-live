@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Algebra.Lie.Normed",
   "fingerprints": {
-    "decl_sig_sha256": "a174be855159a853b98704b8193fe2cc5e74cba91f302aa31f66ec03d01f698e",
+    "decl_sig_sha256": "632799c36a2d81b3148c0b4017b05518cabe0d0ef3dff44cf0b6b30df4e95aaf",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -80,8 +80,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Uniformly bounding Lie brackets by input norms ensures infinitesimal symmetry commutators vary Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
-    "paper_vs_kernel_trap": "Informal texts implicitly give normed algebras commutator brackets, whereas Lean keeps ofNormedRing Formalized and typechecked directly inside the Lean 4 kernel without unverified domain.",
+    "physical_picture": "Bounding Lie brackets by input norms in `NormedLieRing` guarantees infinitesimal commutators act continuously as `lieBracketCLM`.",
+    "paper_vs_kernel_trap": "Informal texts assign commutator brackets implicitly, whereas `ofNormedRing` and `ofNormedAlgebra` prevent Lean typeclass diamonds.",
     "key_equation_ascii": "||[x, y]|| <= C * ||x|| * ||y|| (C = 2 for [x, y] = x*y - y*x)",
     "glossary_anchors": [
       "elaboration",
@@ -93,7 +93,7 @@
     {
       "hypothesis_label": "Finite dimensionality for automatic bilinear norm bound",
       "formal_binder": "[FiniteDimensional 𝕜 E]",
-      "what_breaks_if_dropped": "On infinite-dimensional normed spaces, algebraic bilinear maps can be.",
+      "what_breaks_if_dropped": "On infinite-dimensional normed spaces, algebraic bilinear brackets need not satisfy norm bounds.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -110,7 +110,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
-    "headline_decl": "PaperLib.NormedLieAlgebra.lieBracketCLM",
+    "headline_decl": "PaperLib.NormedLieAlgebra.lieBracketCLM_apply",
     "informal_claim": "Every NormedLieAlgebra over a nontrivially normed field admits a bundled.",
     "key_tactic_idioms": [
       "simp",
@@ -122,5 +122,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Establish local Baker-Campbell-Hausdorff series convergence balls on complete."
+  "open_next_step": "Establish local Baker-Campbell-Hausdorff series convergence balls on complete normed Lie algebras."
 }

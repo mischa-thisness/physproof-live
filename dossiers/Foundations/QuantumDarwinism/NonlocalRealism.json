@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.NonlocalRealism",
   "fingerprints": {
-    "decl_sig_sha256": "5cd222df019efb6b3228cf81f1ac27bfd785df4b3f4e6c7e0cb35d8f48a3dc39",
+    "decl_sig_sha256": "955fba405111347ea1fd0d998bc9ace052eddf747936ed5ae6e2f43334d5bd26",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -34,7 +34,7 @@
     "lineage": {
       "origin": {
         "bib_key": "Wheeler1990",
-        "ref": "Proc. 3rd Int. Symp. Foundations of Quantum Mechanics (",
+        "ref": "Proc. 3rd Int. Symp. Foundations of Quantum Mechanics",
         "role": "Formulates it-from-bit emergence of classical outcomes without pre-existing hidden variables."
       },
       "direct_formalized_source": {
@@ -78,9 +78,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Objective classical records require no local hidden values: singlet correlations exclude local Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Informal essays present it-from-bit emergence as one unified dynamical derivation, whereas the kernel Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "key_equation_ascii": "~Exists(LHV matching singlet CHSH) /\\ ObjectiveQuantumToClassicalChain.redundancy >= ",
+    "physical_picture": "Objective classical records require no local hidden variables: singlet correlations rule out local-hidden-variable models while preserving redundant macroscopic records.",
+    "paper_vs_kernel_trap": "Essays present Wheeler's it-from-bit emergence as one unified derivation, whereas wheeler_survives_bell simply pairs Bell refutation with uncoupled redundancy records.",
+    "key_equation_ascii": "¬ ∃ (model : LocalHiddenVariableModel), model.correlation 0 0 = quantumCorrelation_singlet 0 (π / 4) ∧ model.correlation 0 1 = quantumCorrelation_singlet 0 (-(π / 4)) ∧ model.correlation 1 0 = quantumCorrelation_singlet (π / 2) (π / 4) ∧ model.correlation 1 1 = quantumCorrelation_singlet (π / 2) (-(π / 4))",
     "glossary_anchors": [
       "quantum-darwinism",
       "hensen-bell"
@@ -89,7 +89,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Local hidden-variable singlet realization",
-      "formal_binder": "(h : ∃ (model : LocalHiddenVariableModel), model.correl",
+      "formal_binder": "(h : ∃ (model : LocalHiddenVariableModel), model.correl)",
       "what_breaks_if_dropped": "Assuming a local hidden-variable model matches the four singlet.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.wheeler_survives_bell",

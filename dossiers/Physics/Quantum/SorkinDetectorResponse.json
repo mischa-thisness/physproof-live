@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.SorkinDetectorResponse",
   "fingerprints": {
-    "decl_sig_sha256": "db52bbb405a09457bbfb6bca119a5ea1efdbe251f9f6f2179a127e86fb059190",
+    "decl_sig_sha256": "eac287a8677e595d40505a1df52ed1d1c0b79d039f59aea704e9f614be78626c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "208ed43b4e483ee8de05b6fbc8fd1e661008cbd2b134b9e36fbdb8ea65a6783f"
   },
@@ -85,18 +85,18 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Cycling three interferometer shutters through all eight open-closed combinations cancels.",
-    "paper_vs_kernel_trap": "Papers often omit the all-closed reading assuming zero dark counts Formalized and typechecked.",
-    "key_equation_ascii": "kappa(affine(r, g, d)) = (g * residual(r)) / (g *",
+    "physical_picture": "Three shutters in eight open-closed states isolate triple-slit interference.",
+    "paper_vs_kernel_trap": "Dropping the closed reading biases residual, shown by omitted_background_counterexample.",
+    "key_equation_ascii": "kappa(affine(r, g, d)) = (g * residual(r)) / (g)",
     "glossary_anchors": [
       "assert-pure-kernel"
     ]
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Affine detector linearity (r.affine g d vs",
+      "hypothesis_label": "Affine detector linearity (r.affine g d vs)",
       "formal_binder": "(g d : ℝ)",
-      "what_breaks_if_dropped": "Replacing affine detector response with quadratic.",
+      "what_breaks_if_dropped": "Quadratic detector response creates nonzero kappa without interference.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Quantum.SorkinDetectorResponse.quadratic_counterexample",
       "witness_module": "PhysProof.Physics.Quantum.SorkinDetectorResponse"
@@ -111,14 +111,14 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless ratio of photon count rates",
-    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h =",
+    "si_dimensions": "1 (dimensionless ratio of photon count rates)",
+    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h.",
     "characteristic_lab_scale": "810 nm photons at 10^3 to 10^6 s^-1, |kappa|",
     "breakdown_scale": "APD dead-time nonlinearity above ~10^6 s^-1",
     "falsification_protocol": {
       "observable_inequality": "|kappa_meas| <= 8 * eta / pairScale",
       "apparatus_class": "Three-slit single-photon or stabilized laser",
-      "refuting_outcome": "Calibrated linear-regime |kappa_meas| > 8 *",
+      "refuting_outcome": "Calibrated linear-regime |kappa_meas| > 8.",
       "executable_check_ref": "PhysProof.sorkin_three_background_and_shutter_controls_matches_derived"
     }
   },

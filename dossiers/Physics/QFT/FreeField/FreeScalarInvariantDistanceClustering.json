@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarInvariantDistanceClustering",
   "fingerprints": {
-    "decl_sig_sha256": "ecd14759e1a44fe3bfbd3c334394f7a5d840a415492868bed642fec5596dca16",
+    "decl_sig_sha256": "301bc62907c5b265f0512f965fc95a1821faf75fbb22f6c0ddc465728a790d55",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.FreeScalarInvariantDistanceClustering.zero_distance_negative_control"
     ],
-    "audit_notes": "Verified CC0-1.0 proof with zero sorrys, zero custom axioms, pure-kernel checks throughout."
+    "audit_notes": "Verified CC0-1.0 proof with zero sorrys, zero custom axioms, and pure-kernel checks on all 14 declarations."
   },
   "literature": {
     "bib_keys": [
@@ -77,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Local observables in spacelike-separated bounded hypercubes exhibit exponentially decaying connected vacuum correlations uniformly Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Local observables in Poincare-transformed bounded boxes show exponential vacuum covariance decay controlled by invariant Lorentz separation.",
     "paper_vs_kernel_trap": "Minkowski temporal box thickness subtracts four from spatial separation squared, requiring translations exceeding four.",
     "key_equation_ascii": "||actualCovariance m hm g L A B|| <= exp(8*pi*m) * exp(-2*pi*m*d) * ||A|| * ||B||",
     "glossary_anchors": [

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.Sobolev.EuclideanRellichAdapter",
   "fingerprints": {
-    "decl_sig_sha256": "39abcdd06b6c845a29e0828292042d2f6a95ef676d0ad07415252ecb09a680e4",
+    "decl_sig_sha256": "f0fdf2865ffd28f16f634b2287862e5abd9782e117d2b448b3a098f3e8f475a0",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel CC0-1.0 adapter (12 theorems, scope=whole, perm_sorry=False, E0 pure Sobolev."
+    "audit_notes": "Pure-kernel CC0-1.0 adapter (12 theorems, scope=whole, perm_sorry=False, E0 pure Sobolev)."
   },
   "literature": {
     "bib_keys": [
@@ -43,7 +43,7 @@
     },
     "hypothesis_delta": "Isometric zero-extension lemmas (lpExtendByZero_norm_eq, h01_extendByZero_translation_modulus) require only MeasurableSet Omega.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Mathlib4 provides Lp, ContDiff, Haar.",
       "physlib_physlean": "Not present in PhysLean/HepLean.",
       "coq_rocq": "Coq/Rocq numerical PDE libraries formalize.",
@@ -59,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Pure mathematical Sobolev embedding theory (E0, no direct.",
+      "validity_envelope": "Pure mathematical Sobolev embedding theory (E0, no direct).",
       "where_idealization_breaks": [
-        "Unbounded scattering domains (such as exterior regions."
+        "Unbounded scattering domains (such as exterior regions)."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Confining square-integrable fields to a bounded measurable domain while bounding their Dirichlet Formalized Formalized and typechecked directly inside.",
-    "paper_vs_kernel_trap": "Textbooks identify H^1_0(Omega) functions with zero-extended ambient L2 functions implicitly, whereas Lean separates Formalized.",
+    "physical_picture": "Bounding Dirichlet energy on a measurable domain controls translation moduli in `h01_extendByZero_translation_modulus` for compactness.",
+    "paper_vs_kernel_trap": "Textbooks identify H01 maps with zero-extended L2 functions implicitly, whereas `lpExtendByZero_norm_eq` keeps the extension explicit.",
     "key_equation_ascii": "||tau_h(ext0 u) - ext0 u||_{L2(R^d)} <= ||h|| * ||u||_{H01(Omega)} ==> embL2(Omega) c",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Boundedness of spatial domain Omega",
       "formal_binder": "(hΩb : Bornology.IsBounded Ω)",
-      "what_breaks_if_dropped": "Without hOmegab : Bornology.IsBounded Omega (for example on Omega.",
+      "what_breaks_if_dropped": "Without hOmegab : Bornology.IsBounded Omega (for example on Omega).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ComplexAnalysis.Hadamard.Growth",
   "fingerprints": {
-    "decl_sig_sha256": "f63f89d63cfac5995ae89fa50bde6a4d44c4f96e798f2e0791fc56288b014728",
+    "decl_sig_sha256": "3533ab6c93c4806e406b99096cdf99a1836743eccc23081d1f4b9b445a1b9319",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -17,7 +17,7 @@
     }
   },
   "summary": {
-    "plain_thesis": "Pure complex-analysis culmination module proving Hadamard canonical product factorization for nontrivial entire functions satisfying.",
+    "plain_thesis": "Proves Hadamard factorization for nontrivial entire functions satisfying global order-ρ exponential growth bounds.",
     "formal_envelope": "Factors nontrivial entire functions under order-rho logarithmic growth into a floor-rho-degree exponential.",
     "proof_engine": "Combines zero-avoiding Cartan circle lower bounds with maximum-modulus propagation."
   },
@@ -64,7 +64,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Nontrivial entire functions f : C -> C satisfying log(1.",
+      "validity_envelope": "Nontrivial entire functions f : C -> C satisfying log(1).",
       "where_idealization_breaks": [
         "Functions with essential singularities at finite points or super-polynomial."
       ],
@@ -82,7 +82,7 @@
   "pedagogy": {
     "physical_picture": "Analytically, finite-order growth forces an entire function such as Riemann xi to be reconstructible.",
     "paper_vs_kernel_trap": "Because reciprocal zero sums may diverge at rho, Lean picks intermediate tau > rho sharing.",
-    "key_equation_ascii": "log(1 + ||f(z)||) <= C*(1 + ||z||)^rho -> f(z) = exp(P(z)) * z^k * Prod_p E_m(z/a_p),",
+    "key_equation_ascii": "∃ (P : Polynomial ℂ), P.degree ≤ Nat.floor ρ ∧ ∀ z : ℂ, f z = Complex.exp (Polynomial.eval z P) * z ^ (analyticOrderNatAt f 0) * divisorCanonicalProduct (Nat.floor ρ) f (Set.univ : Set ℂ) z",
     "glossary_anchors": [
       "rh-quantum-chaos",
       "mathlib4"
@@ -90,8 +90,8 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Finite-order polynomial growth bound on log(1 + ||f(z)|",
-      "formal_binder": "(hgrowth : ∃ C > 0, ∀ z : ℂ, Real.log (1 + ‖f z‖) ≤ C *",
+      "hypothesis_label": "Finite-order polynomial growth bound on log(1 + ||f(z)|)",
+      "formal_binder": "(hgrowth : ∃ C > 0, ∀ z : ℂ, Real.log (1 + ‖f z‖) ≤ C)",
       "what_breaks_if_dropped": "Dropping hgrowth breaks fixed-genus zero summability and allows infinite-order zero-free functions.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -117,7 +117,7 @@
       "intro",
       "simp"
     ],
-    "anti_goodhart_lesson": "Weakening deg(P) <= floor(rho) to an unconstrained entire multiplier reduces.",
+    "anti_goodhart_lesson": "Weakening deg(P) ≤ floor(ρ) to an arbitrary entire factor misses the finite-order content of hadamard_factorization_of_growth.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

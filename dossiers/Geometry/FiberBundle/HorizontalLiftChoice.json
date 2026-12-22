@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.HorizontalLiftChoice",
   "fingerprints": {
-    "decl_sig_sha256": "ca0dc49d38defa086ab1a49aaced7913b3ab3a4cfaaecece2b1cdc1d43dfd199",
+    "decl_sig_sha256": "755d8a5c917143d6e2d2b5b834600a4c3d3ddea4fb037a32c6dc100a29255094",
     "axiom_closure_sha256": "00b23c1a5b56aa554336332928ba2802e9f79839f8b04a275b3fd9da115522c3",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -84,8 +84,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "As a specification metatheory audit, omitting differential calculus linking zero velocity Formalized and typechecked.",
-    "paper_vs_kernel_trap": "Selecting velocity via Classical.choose from constant path vanishing alone leaves uniqueness choice dependent Formalized.",
+    "physical_picture": "Omitting calculus linking curves to velocities lets V0 and Vstar disagree on uniqueness.",
+    "paper_vs_kernel_trap": "Choosing velocity from constant-path vanishing leaves UniqSchema tied to VelFamily.",
     "key_equation_ascii": "UniqSchema(V) <-> (forall G sigma, (forall t, V G sigma t = 0) -> sigma const)",
     "glossary_anchors": [
       "assert-pure-kernel",

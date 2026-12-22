@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.CoulombRelativeBound",
   "fingerprints": {
-    "decl_sig_sha256": "3a61f3f5b485f75495a13a4bf3f55d73f8434acd467ee3cf0a4251f959ed68a7",
+    "decl_sig_sha256": "4e9a00586bddd0aa53b189235e2a21156870557b8712f15746f3f399b160bb19",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Kinetic energy resists Coulomb collapse because squeezing a three-dimensional wavepacket toward the origin raises.",
+    "physical_picture": "Kinetic energy resists Coulomb collapse because squeezing a 3D wavepacket raises gradient energy faster than potential.",
     "paper_vs_kernel_trap": "Textbook Kato-Rellich proofs often split the Coulomb potential into bounded exterior and singular interior pieces.",
     "key_equation_ascii": "||V_Z f|| <= eps * ||T_0 f|| + (2 * Z^2 / eps) * ||f||  (eps > 0)",
     "glossary_anchors": [
@@ -112,7 +112,7 @@
       "ring",
       "calc"
     ],
-    "anti_goodhart_lesson": "Quantifies over arbitrary positive epsilon with explicit 2*Z^2/epsilon trade-off, preventing.",
+    "anti_goodhart_lesson": "Quantifies over every positive epsilon with explicit constant 2*Z^2/epsilon, preventing a weak non-infinitesimal relative bound.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

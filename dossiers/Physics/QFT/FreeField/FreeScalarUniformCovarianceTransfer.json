@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarUniformCovarianceTransfer",
   "fingerprints": {
-    "decl_sig_sha256": "3963f2206f0e1647ebfc11403de8aa123d848089b01aa91c022cea38bda22c9a",
+    "decl_sig_sha256": "43b554bf30fff19d7962375f3f24f3efa0d64f58f46b35b40a1179bc0533495a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Operators in unbounded spacetime regions admit norm-controlled bounded-subregion vacuum approximations, extending exponential Formalized Formalized and typechecked.",
-    "paper_vs_kernel_trap": "Informal density arguments ignore operator-norm growth, whereas the kernel requires adjoint vacuum convergence Formalized.",
+    "physical_picture": "Bounded-subregion approximations with controlled norms transfer exponential vacuum-covariance decay to unbounded spacetime regions.",
+    "paper_vs_kernel_trap": "Informal density ignores operator norm growth; uniform_covariance_of_bounded requires strong adjoint vacuum convergence.",
     "key_equation_ascii": "BoundedCovarianceEstimate(m, Delta, C) -> |Cov(A, B)| <= C * exp(-Delta * d) * ||A|| ",
     "glossary_anchors": [
       "aqft-wightman",
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Bounded-region uniform covariance decay estimate",
       "formal_binder": "(hbounded : BoundedCovarianceEstimate m hm Δ C)",
-      "what_breaks_if_dropped": "Without the bounded-subregion decay premise, the approximating sequence lacks.",
+      "what_breaks_if_dropped": "Without BoundedCovarianceEstimate on bounded subregions, vacuum-approximating sequences lack a uniform decay constant.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -105,7 +105,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.FreeScalarUniformCovarianceTransfer.hasMassGap_of_bounded_estimate",
-    "informal_claim": "Exponential vacuum covariance decay across bounded spacelike subregions at positive.",
+    "informal_claim": "Exponential vacuum-covariance decay on bounded spacelike subregions transfers uniformly to arbitrary local regions.",
     "key_tactic_idioms": [
       "have",
       "exact",

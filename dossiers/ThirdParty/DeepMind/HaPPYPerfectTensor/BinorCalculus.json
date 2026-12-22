@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.HaPPYPerfectTensor.BinorCalculus",
   "fingerprints": {
-    "decl_sig_sha256": "f9a7f9fd795f29248ec030cd527f3d4f5014a146bf40ad4b853bb9406ecdcc5e",
+    "decl_sig_sha256": "f40824d082605f05ff88ddbbd93f4486efbb0f325f53a0c364b57c2dc7eed6eb",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -47,7 +47,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces Appendix B's planar Penrose binor diagrams (which carry negative crossing signs.",
+    "hypothesis_delta": "Replaces planar Penrose crossing signs with sign-free `wirePerm` matrices and `symProj` symmetrizers.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Extends Mathlib Equiv.Perm and Matrix.",
@@ -81,9 +81,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Sequentially coupling m + 1 spin-half qubits traces a branching SpinPath m d Formalized and typechecked.",
+    "physical_picture": "Coupling qubits builds a branching `SpinPath` tree composed via `symProj` and `contractStep`.",
     "paper_vs_kernel_trap": "Appendix B derives symmetrizer partial traces and theta-network orthogonality pictorially by isotopy of planar binor.",
-    "key_equation_ascii": "symProj(d) = (1 / d!) * sum_{sigma in S_d} wirePerm(sigma); [wirePerm(sigma), M^{otim",
+    "key_equation_ascii": "Commute (wirePerm σ) (Matrix.piKronecker fun _ : Fin d ↦ M)",
     "glossary_anchors": [
       "holographic-entropy",
       "lean4",

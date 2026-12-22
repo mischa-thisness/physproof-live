@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.HaPPYPerfectTensor.Limitations",
   "fingerprints": {
-    "decl_sig_sha256": "d53cb661945732ba081b553f8bc54142fcfee02a43adcf4f754b78dc55ab6ad2",
+    "decl_sig_sha256": "435b5ce2fa5e6cada6a5b556e06b3c463bd431b9aa080fc418425085d7a6addf",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -38,12 +38,12 @@
     "lineage": {
       "origin": {
         "bib_key": "Almheiri2015QEC",
-        "ref": "Sec. 2–4 (Bulk localit",
+        "ref": "Sec. 2–4 (Bulk localit)",
         "role": "Holographic entanglement-wedge reconstruction paradigm."
       },
       "direct_formalized_source": {
         "bib_key": "DeepMindFormalPapers2026",
-        "ref": "HaPPYPerfectTensor.Limitations (SU(2)-invariant perfect",
+        "ref": "HaPPYPerfectTensor.Limitations (SU(2)-invariant perfect)",
         "role": "Direct Apache-2.0 Lean 4 source formalizing intertwinerSubrep, character products, even-valence equal-spin rigidity."
       },
       "modern_refinements": []
@@ -82,9 +82,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Perfect tensors act as proportional isometries from any subset of at most Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Informal proofs reshape tensor legs into intertwiners implicitly; the kernel twists input legs Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "key_equation_ascii": "even n & IsInvariantPerfectTensor(I) => d_1 = ...",
+    "physical_picture": "An even-valence SU(2)-invariant perfect tensor acts as a proportional isometry across balanced leg cuts, forcing equal leg spins.",
+    "paper_vs_kernel_trap": "Informal proofs bend tensor legs into intertwiners implicitly, whereas spin_eq_of_even_valence carries explicit unitary representation equivalences.",
+    "key_equation_ascii": "∀ i j : Fin n, d i = d j",
     "glossary_anchors": [
       "holographic-entropy"
     ]
@@ -113,7 +113,7 @@
     "headline_decl": "PhysProof.ThirdParty.DeepMind.HaPPYPerfectTensor.spin_eq_of_even_valence",
     "informal_claim": "Every nonzero even-valence SU(2)-invariant perfect.",
     "key_tactic_idioms": [
-      "Tensor-product SU(",
+      "Tensor-product SU",
       "Schur-lemma scalar"
     ],
     "anti_goodhart_lesson": "Never conflate SU(2)-invariant tensors.",

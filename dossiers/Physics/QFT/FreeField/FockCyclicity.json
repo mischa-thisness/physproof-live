@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FockCyclicity",
   "fingerprints": {
-    "decl_sig_sha256": "05ba3fd1703d44ff59b72c5e2a62a30403f11085162a6f019808cb21aca46b4d",
+    "decl_sig_sha256": "db9b4db1582bd15cea8428aae0c55abf037187b367c501c81288fcd317b83291",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Uses finite particle Segal field words over any complex span dense subset without requiring.",
+    "hypothesis_delta": "Builds finite-particle segalWordSpan from any complex-span-dense subset without requiring closed test subspaces or real-linearity assumptions.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Provides ContinuousMultilinearMap and topological closures.",
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Repeatedly applying smeared Segal field operators to the vacuum builds multiparticle superpositions that approximate every bosonic.",
+    "physical_picture": "Applying smeared Segal fields to the vacuum builds multiparticle states dense in bosonic Fock space.",
     "paper_vs_kernel_trap": "Textbooks isolate creation operators by multiplying labels by i, whereas the kernel inductively subtracts lower particle annihilation.",
     "key_equation_ascii": "closure (span_C { Phi(f_1)...Phi(f_k) Omega : f_i in S }) = Fock(h)",
     "glossary_anchors": [
@@ -112,7 +112,7 @@
       "rw",
       "intro"
     ],
-    "anti_goodhart_lesson": "Proves a real one-mode cyclicity control verifying that restricted real-axis labels still.",
+    "anti_goodhart_lesson": "The real_one_mode_cyclicity_control lemma checks that real-axis labels still span a dense complex subspace of one-mode Fock space.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.Distribution.OVDAdjointCounterexample",
   "fingerprints": {
-    "decl_sig_sha256": "739567fac5ad7f120de109a9f4b0b2bdf1779da8f6d5fe9718ba9419b1a674f6",
+    "decl_sig_sha256": "22c65f045658cf00ad6233224aed76602403ce0ff3421e1f9b2e7ca38be8c5db",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Constructs a pure-kernel counterexample proving operator-valued distributions without an explicit adjoint-existence field need not.",
+    "plain_thesis": "Constructs a pure-kernel counterexample proving `OVDWithoutAdjointExistence` does not imply existence of Hilbert adjoint vectors.",
     "formal_envelope": "Zero-dimensional Schwartz test functions smeared by an unbounded rank-one operator.",
     "proof_engine": "Mapping basis vector m to m times b0 forces linear."
   },
@@ -84,7 +84,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Continuity in the test function for fixed state vectors fails to bound inner products.",
+    "physical_picture": "In zero dimensions, `A` maps basis vector `b` m to m times `b` 0, creating an unbounded rank-one functional without a Hilbert adjoint vector.",
     "paper_vs_kernel_trap": "Conditional adjoint-domain invariance holds vacuously whenever no representing Hilbert vector exists, making explicit adjoint existence.",
     "key_equation_ascii": "forall m, <b_m, z> = m * kappa (kappa != 0) => False",
     "glossary_anchors": [
@@ -96,7 +96,7 @@
     {
       "hypothesis_label": "Nonzero scalar multiple in linearly growing basis pairi",
       "formal_binder": "(hκ : κ ≠ 0)",
-      "what_breaks_if_dropped": "When the scalar weight vanishes, the zero Hilbert vector satisfies every.",
+      "what_breaks_if_dropped": "When the scalar weight vanishes, the zero Hilbert vector satisfies every inner-product constraint vacuously.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -113,8 +113,8 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "OVDWithoutAdjointExistence",
-    "informal_claim": "Freezes the operator-valued distribution axioms without explicit adjoint-vector existence and admits.",
+    "headline_decl": "PhysProof.OVDAdjointCounterexample.adjointFieldMap_exists_hypothesis_yields_false",
+    "informal_claim": "Freezes the operator-valued distribution axioms without explicit adjoint-vector existence and admits a rank-one model lacking adjoint vectors.",
     "key_tactic_idioms": [
       "rw",
       "have",

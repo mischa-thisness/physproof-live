@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.QuaternionBaseManifold",
   "fingerprints": {
-    "decl_sig_sha256": "4cbf281819eb3e8da228e366e00e88511b8e5518752a07e0a4741cb1196e931e",
+    "decl_sig_sha256": "93d818304f9eda035f9c9f5d73b77d192b0e57a73586af39d7f88dbd7faa3840",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -24,7 +24,7 @@
       "PhysProof.UnitaryBundleLift.QuaternionBase.fourCoordinateConnection_domain_proper",
       "PhysProof.UnitaryBundleLift.QuaternionBase.not_horizontal_of_ne"
     ],
-    "audit_notes": "Pure-kernel differential geometry generalizing planar base R^2 to open domains of arbitrary."
+    "audit_notes": "Pure-kernel differential geometry generalizing planar base R^2 to open domains of arbitrary real normed spaces E."
   },
   "literature": {
     "bib_keys": [

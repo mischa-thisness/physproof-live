@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Classical.Symplectic.ShadowHamiltonian",
   "fingerprints": {
-    "decl_sig_sha256": "9289db46be716f2f9e5002935f603e392cae1800b2218b09bf5d540940a69a17",
+    "decl_sig_sha256": "d4ad86c57af72ccc326cbed82345d2f77cd39f40144209ae36818f0e47ca36a0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves exact quadratic shadow-Hamiltonian invariance for 1-DOF harmonic-oscillator Stormer-Verlet, uniform all-time energy bounds under |h * omega| <.",
+    "plain_thesis": "Proves exact quadratic shadow-Hamiltonian invariance for 1-DOF harmonic-oscillator Stormer-Verlet and all-time energy bounds for |h*omega| < 2.",
     "formal_envelope": "1-DOF unit-mass linear harmonic oscillator on R x R: unrestricted real omega, h for shadow invariance.",
     "proof_engine": "Constructs hoShadowHamiltonian algebraically, proves one-step invariance by ring identities, sandwiches true energy against shadow."
   },
@@ -77,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "When |h * omega| < 2, symmetric Stormer-Verlet advances 1-DOF harmonic-oscillator states along axis-aligned shadow ellipses (with rescaled.",
+    "physical_picture": "When |h*omega| < 2, verletHO advances harmonic-oscillator states along conserved ellipses of hoShadowHamiltonian.",
     "paper_vs_kernel_trap": "General anharmonic shadow Hamiltonians are divergent asymptotic BCH series that only bound energy over finite horizons, whereas hoShadowHamiltonian.",
     "key_equation_ascii": "|h*w| < 2  ==>  |E(Verlet^k z) - E(z)| <= ((h*w)^2 / (4 - (h*w)^2)) * E(z)  for all k",
     "glossary_anchors": [

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.CosmologyGravity.PPNSchwarzschildCassiniTie",
   "fingerprints": {
-    "decl_sig_sha256": "2035c685764901881a92319369f38436154a450b3fd6613fa9559a0063c3bba0",
+    "decl_sig_sha256": "1ea9911c0a72029662ce273daaee531a68132c6d8eda0d6f418208411709d30b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Routes the iff theorems of SchwarzschildPPN (the isotropic.",
+    "plain_thesis": "Routes isotropic Schwarzschild PPN expansion theorems into Cassini and LLR bounds.",
     "formal_envelope": "Checks 30 kernel declarations in PPNSchwarzschildCassiniTie.",
     "proof_engine": "Verified via Lean 4 kernel (rw, norm_num)."
   },

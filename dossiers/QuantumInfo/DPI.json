@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.QuantumInfo.DPI",
   "fingerprints": {
-    "decl_sig_sha256": "d78e8dbd5a560105207903ee53eaf6423017619026cc455bea3babf5d5fbe74d",
+    "decl_sig_sha256": "e58c672e02b69272f59786bdf9799e5013b1ebeae188241a6627daf41cbfd5ac",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Physical post-processing cannot make two quantum states easier to distinguish Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Quantum post-processing by any CPTPMap cannot increase state distinguishability, proved as qRelativeEnt_DPI.",
     "paper_vs_kernel_trap": "Textbook proofs invert singular reference states by appealing informally to continuity from full-rank perturbations.",
     "key_equation_ascii": "D(Phi(rho) || Phi(sigma)) <= D(rho || sigma)  for all CPTPMap Phi",
     "glossary_anchors": [

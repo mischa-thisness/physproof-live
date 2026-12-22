@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.CStarAlgebra.KMSLimit",
   "fingerprints": {
-    "decl_sig_sha256": "98357e617a4dfe867bbff66280eab1095dbc1386cb45fbbea996001f3572998f",
+    "decl_sig_sha256": "fc8f98832604454dbb2cf928f25cb7982cfb50a98df488a8e232ff87db90513f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -80,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Models persistence of thermal equilibrium correlations when approximating C*-algebraic time evolutions, inverse temperatures Formalized and typechecked directly inside the Lean 4 kernel without.",
+    "physical_picture": "Models persistence of thermal equilibrium correlations under strongly converging dynamics and inverse temperatures via `isKMSState_of_tendsto_action_of_tendsto`.",
     "paper_vs_kernel_trap": "Textbooks assume fixed analytic observables, whereas Lean smears each observable separately under every approximating action.",
     "key_equation_ascii": "lim_i alpha_i(t)(a) = alpha_0(t)(a) /\\ lim_i omega_i = omega_0 /\\ lim_i beta_i = beta",
     "glossary_anchors": [

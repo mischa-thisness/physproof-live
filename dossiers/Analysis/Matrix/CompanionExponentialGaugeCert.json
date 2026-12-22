@@ -1,0 +1,129 @@
+{
+  "module": "PhysProof.Analysis.Matrix.CompanionExponentialGaugeCert",
+  "fingerprints": {
+    "decl_sig_sha256": "e3a66a815596f0b63212753f266a91b23ec6c0d38125cee686bf816be6d24637",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Provides a pure-CIC_0 zero-axiom integer certificate proving unit diagonal, universal companion-Pascal intertwining into a bottom-row defect, and an exact 3x3 z=2 Jordan witness.",
+    "formal_envelope": "Proves companion_exponential_gauge_cic0_certificate over ZeroAxiomKit with strictly empty axiom closure, zero Quot, and zero opaque.",
+    "proof_engine": "Tier-0 structural induction over Init and ZeroAxiomKit with browser nanoda_lib Wasm closure #125."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure CIC_0 zero-axiom certificate exported as browser Wasm closure #125 (companion_exponential_gauge_cic0)."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "PP-0251",
+        "role": "Tier-0 zero-axiom integer companion-Pascal gauge intertwining certificate."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Analysis.Matrix.CompanionExponentialGaugeCert",
+        "role": "Constructive integer intertwining identity and 3x3 z=2 witness verified in nanoda_lib Wasm."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Eliminates Mathlib, `propext`, `Classical.choice`, and `Quot.sound` by proving the integer intertwining equation directly over `ZeroAxiomKit`.",
+    "ecosystem_parity": {
+      "mathlib4": "None: zero-axiom pure-CIC_0 integer Pascal-companion intertwining certificate is absent from Mathlib.",
+      "coq_rocq": "None.",
+      "isabelle_afp": "None.",
+      "physlib_physlean": "None.",
+      "other_lean": "None.",
+      "novelty_class": "first_known_formalization"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact integer companion and Pascal matrices of arbitrary finite dimension m+1.",
+      "where_idealization_breaks": [
+        "Proves one-sided intertwining C(a)P(z) = P(z)(zI+J) + defect rather than two-sided inversion or matrix rank over general CommRings."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "open_next_step": "Extend pure-CIC_0 integer matrix certificates to two-sided Pascal inversion and unimodular determinant checks.",
+  "pedagogy": {
+    "physical_picture": "Every integer companion matrix `companionEntry a` intertwines with the lower-triangular integer Pascal matrix `pascalEntry z` into a shifted Jordan step plus a defect supported solely on the final row `m`, verified down to a concrete 3x3 `z = 2` Jordan block.",
+    "paper_vs_kernel_trap": "In pure CIC_0 with zero axioms, even `Init`'s `Nat.succ_ne_zero` drags `propext` into the axiom closure, so the intertwining proof replaces it with structural `Nat.noConfusion` and custom `bcond`/`finSum` recursion.",
+    "key_equation_ascii": "(C(a) * P(z))_{i,j} = (P(z) * (z*I + J))_{i,j} + defectEntry a z i j",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "nanoda-lib"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Unit-diagonal lower-triangular Pascal recurrence",
+      "formal_binder": "binom",
+      "what_breaks_if_dropped": "Altering Pascal's identity `binom (n+1) (k+1) = binom n k + binom n (k+1)` breaks the superdiagonal cancellation in `companionEntry` intertwining.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.25,
+    "computation_weight": 0.45,
+    "information_weight": 0.3,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "companion_exponential_gauge_cic0_certificate",
+    "informal_claim": "Over pure CIC_0 with zero axioms, integer Pascal matrices have unit diagonal, intertwine every companion matrix into a shifted Jordan step plus bottom-row defect, and match an explicit 3x3 z=2 Jordan witness.",
+    "key_tactic_idioms": [
+      "Nat.noConfusion",
+      "unfold",
+      "rw",
+      "cases"
+    ],
+    "anti_goodhart_lesson": "Check `#print axioms` and `assert_zero_axioms` on every helper because even `Nat.succ_ne_zero` leaks `propext` in Lean v4.37.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [
+      "companion_exponential_gauge_cic0"
+    ],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      "companion_exponential_gauge_cic0_certificate"
+    ]
+  }
+}

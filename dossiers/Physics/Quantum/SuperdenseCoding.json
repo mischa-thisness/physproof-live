@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.SuperdenseCoding",
   "fingerprints": {
-    "decl_sig_sha256": "478a154887ddc956a658461895e32c559a81de8542ce78c00980405e70652d3c",
+    "decl_sig_sha256": "b8b672b34efb1e26e2a6bfc9708920d9c336e9178327e2b271399d5d0ed14018",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1f63941aae43b66fe6ae5466c16d4ed971240d36c2c06cb7369ffd40a1748f04"
   },
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Proves the sharp single-use superdense coding theorem: one.",
     "formal_envelope": "Arbitrary local CPTPMap encoders into one Fin 2 qubit.",
-    "proof_engine": "Pauli-twirling operator inequality bounding."
+    "proof_engine": "Pauli-twirling operator bound on local encodings."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -86,8 +86,8 @@
   },
   "pedagogy": {
     "physical_picture": "Because Alice touches only her transmitted qubit, Bob's reduced state stays fixed.",
-    "paper_vs_kernel_trap": "Textbooks typically derive the two-bit ceiling from asymptotic von Neumann entropy Formalized Formalized.",
-    "key_equation_ascii": "sum_{a=1..M} Re(Tr(D_a * E_a)) <= Tr(2 * (I_2 kro",
+    "paper_vs_kernel_trap": "Textbooks derive the two-bit cap asymptotically, whereas sharp_single_use proves it for one qubit via pauli_twirl.",
+    "key_equation_ascii": "sum_{a=1..M} Re(Tr(D_a * E_a)) <= Tr(2 * (I_2 kro))",
     "glossary_anchors": [
       "empirical-omnibus"
     ]
@@ -111,14 +111,14 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless bits or message count per",
-    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h =",
+    "si_dimensions": "1 (dimensionless bits or message count per)",
+    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h.",
     "characteristic_lab_scale": "Single-photon polarization qubits",
-    "breakdown_scale": "Multi-photon pair-emission probability >",
+    "breakdown_scale": "Multi-photon pair-emission probability.",
     "falsification_protocol": {
       "observable_inequality": "sum_{a=1..M} Pr(decode = a | message = a) <= 4",
       "apparatus_class": "Polarization-entangled photon source",
-      "refuting_outcome": "Single-shot success probability sum > 4 at >=",
+      "refuting_outcome": "Single-shot success probability sum > 4 at.",
       "executable_check_ref": "PhysProof.sdc_w31_bell_matrix_sum_matches_derived"
     }
   },
@@ -130,7 +130,7 @@
       "norm_num",
       "simp"
     ],
-    "anti_goodhart_lesson": "Proving the four-message bound only for unitary.",
+    "anti_goodhart_lesson": "Bounding only unitaries misses noisy CPTPMap encoders.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.ObjectivitySharpness",
   "fingerprints": {
-    "decl_sig_sha256": "43f55344054c8e0546a7a4589fd3bfd0a22bea51ccee01b76bd78f38b1c97105",
+    "decl_sig_sha256": "8cb268ca089291e364f78a24699ce48785019a6747987d38e048afa48c260475",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -79,7 +79,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Classical fragments share at most their own entropy with a system, whereas entangled halves.",
+    "physical_picture": "Classical fragments share at most their own entropy with a system, whereas entangled halves in bellPairSetup reach mutual information equal to twice their fragment entropy.",
     "paper_vs_kernel_trap": "Rather than taking partial traces of four-qubit Bell states, bellPairSetup assigns linear fragment entropies directly.",
     "key_equation_ascii": "Classical (I <= S_F): R_delta*(1-delta)*S_S <= N*L ; Quantum (Bell witness): R_0*S_S ",
     "glossary_anchors": [
@@ -91,7 +91,7 @@
     {
       "hypothesis_label": "Sub-quantum prefactor below two",
       "formal_binder": "(hc : c < 2)",
-      "what_breaks_if_dropped": "Dropping the strict upper bound below two invalidates the refutation because.",
+      "what_breaks_if_dropped": "Dropping the strict upper bound below two invalidates capacity_constant_lt_two_fails because the factor c = 2 itself holds as an upper bound for bellPairSetup.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.QuantumDarwinism.capacity_constant_lt_two_fails",
       "witness_module": "PhysProof.Foundations.QuantumDarwinism.ObjectivitySharpness"
@@ -131,5 +131,5 @@
       }
     ]
   },
-  "open_next_step": "Prove monogamy-sharpened asymptotic prefactors approaching 1 as redundancy R_delta ->."
+  "open_next_step": "Prove monogamy-sharpened asymptotic prefactors approaching 1 as redundancy R_delta."
 }

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lie.BiInvariantSplitting",
   "fingerprints": {
-    "decl_sig_sha256": "f26452abf31c78e4cd2e35291792a5fcc25a670d6612410a4efcc78fd439e47c",
+    "decl_sig_sha256": "2a0f3d78db61b244edf9a128278d641709e6fa5165ab25f7a23afe460ba2f169",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -80,8 +80,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Cyclic 3D rotation brackets lock every adjoint-invariant positive-definite inner product on so(3) Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Textbooks invoke complexified Schur lemmas casually, whereas Lean uses compact unit-sphere operator shifts Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "Cyclic three-dimensional rotation brackets force every adjoint-invariant inner product on the rotation algebra to rescale `so3InnerBilin`.",
+    "paper_vs_kernel_trap": "Textbooks invoke complexified Schur lemmas casually, whereas `isScalar_of_isAdEquivariant_so3` stays purely real using `so3InnerBilin`.",
     "key_equation_ascii": "B symm, PosDef, ad-invariant on so(3) => exists c > 0, B = c * <., .>_Euclid",
     "glossary_anchors": [
       "mathlib4",
@@ -93,7 +93,7 @@
     {
       "hypothesis_label": "Adjoint equivariance on so(3)",
       "formal_binder": "(hT : IsAdEquivariant T)",
-      "what_breaks_if_dropped": "Without IsAdEquivariant, linear maps on Milnor3(1,1,1) need not be.",
+      "what_breaks_if_dropped": "Without IsAdEquivariant, coordinate projections on Milnor3(1,1,1) are not scalar multiples of the identity map.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "LieAlgebra.Milnor3.exists_not_isAdEquivariant_so3",
       "witness_module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lie.BiInvariantSplitting"

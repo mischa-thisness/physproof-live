@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonLoopClustering",
   "fingerprints": {
-    "decl_sig_sha256": "68f903e0c57f74a9f937233164fdce99ebe7307927e3d8355a35d72e2d0f588e",
+    "decl_sig_sha256": "24e2201661e4244fa880ed21e4eeb91f7087a49fc368cdde266847bc71eee850",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Certifies rectangular Wilson loops as bounded gauge-invariant observables with exponential covariance decay at strong.",
-    "formal_envelope": "Proved for SU(N) on 4D periodic tori with nonzero L at positive.",
+    "formal_envelope": "Proved for SU(N) on 4D periodic tori with nonzero L and 0 < beta < 1/80.",
     "proof_engine": "Bounds rectangle edge supports and feeds measurable local observables."
   },
   "epistemic_audit": {
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "At strong gauge coupling, correlations between disjoint rectangular Wilson loops decay exponentially Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "physical_picture": "At strong coupling, covariances between disjoint rectangular Wilson loops with separated rectangleEdges decay exponentially as coupling drops below threshold.",
     "paper_vs_kernel_trap": "Lattice strong-coupling decay for beta below 1/80 does not establish the continuum Yang-Mills mass gap.",
     "key_equation_ascii": "|Cov_beta(W(R_1), W(R_2))| <= C(|R_1|, |R_2|) * r(beta)^m   (small beta)",
     "glossary_anchors": [
@@ -86,7 +86,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Disjoint rectangular loop edge supports",
-      "formal_binder": "(hST : Disjoint (rectangleEdges x μ ν I J) (rectangleEd",
+      "formal_binder": "(hST : Disjoint (rectangleEdges x μ ν I J) (rectangleEd))",
       "what_breaks_if_dropped": "When two rectangles coincide instead of having disjoint edge supports, covariance.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.WilsonLoopClustering.four_rectangle_variance_pos",
@@ -112,7 +112,7 @@
       "norm_num",
       "exact"
     ],
-    "anti_goodhart_lesson": "Pair every upper bound on correlation decay with an explicit.",
+    "anti_goodhart_lesson": "Pair upper decay bounds with explicit positive-variance controls like four_rectangle_variance_pos.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

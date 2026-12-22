@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.DiagonalPointSpectrum",
   "fingerprints": {
-    "decl_sig_sha256": "288307e6a4322051c85cb73ccbf201b923cd0daf3c68719e8d37bbebc27c2f6f",
+    "decl_sig_sha256": "9b4fd038bcade09589466be858bec2a2575addc787f8a574366e1c2440fdb3c1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Proves point-spectrum superset inclusion via Set.countable_iff_exists_subset_range rather than exact spectral equality, avoiding.",
+    "hypothesis_delta": "Proves point-spectrum superset inclusion via countable enumeration, avoiding exact spectral equality claims.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Extends Mathlib4 countability and lp.",
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Assigning independent real multipliers to decoupled orthonormal basis modes trivially realizes any countable eigenvalue.",
-    "paper_vs_kernel_trap": "Informal Hilbert-Polya slogans seek self-adjoint zeta-ordinate spectra, whereas zetaDiagonalOperator embeds every zero imaginary part without.",
+    "paper_vs_kernel_trap": "Unlike Hilbert-Polya ambitions, `zetaDiagonalOperator` embeds zeta zero ordinates with no spectral-equality or dynamical constraint.",
     "key_equation_ascii": "S.Countable -> exists lam : N -> R, IsSelfAdjoint(diagOpMax lam) /\\ S subset pointSpe",
     "glossary_anchors": [
       "rh-quantum-chaos",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.TheoryCerts.Mvw2Pilot.Cert",
   "fingerprints": {
-    "decl_sig_sha256": "88190e96a9be2e9db329d87901e1213897974d9d275eaa4690236fa673d9f099",
+    "decl_sig_sha256": "3ad57b5644683208a5b08aa003ede6c89e54ac87895b4f1f156ebdbccbb2789e",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,8 +77,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Validating a model-screening pipeline requires both a null baseline control (one anomaly-free Formalized and typechecked directly.",
-    "paper_vs_kernel_trap": "This certificate does not derive Standard Model loop predictions for muon g-2 Formalized and typechecked directly inside.",
+    "physical_picture": "Tests anomaly and positivity screening on null baseline candidateSpec and three broken mutant contracts.",
+    "paper_vs_kernel_trap": "Rather than computing loops, Cert compares hardcoded mutantObsoleteWp20BsmShift integers against wp25MuonResidual1e12 via decide.",
     "key_equation_ascii": "checkContract candidateSpec = true /\\ all (!checkContract) [anom, negPos, wp20Mutant]",
     "glossary_anchors": [
       "class-a-vs-c",

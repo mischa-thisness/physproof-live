@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.Measure.RokhlinMixingBridge",
   "fingerprints": {
-    "decl_sig_sha256": "3bb648514fb89fee478bf75eed28415d489f46835bbc57922a8d6910768f72a3",
+    "decl_sig_sha256": "10839ec5b7b2b74f1e7459b0af2baaf684de0bb4a9bf9a5ff0c951c186120fe7",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -14,14 +14,14 @@
   "summary": {
     "plain_thesis": "Pure-kernel mathematical bridge (scope=whole, E0, no physical dynamics) re-exporting upstream OpenAIMath2026 OAI.Rokhlin.mixing_all_finite_orders.",
     "formal_envelope": "Quantifies over any measurable space Omega with probability measure mu.",
-    "proof_engine": "Forwards the upstream OAI.Rokhlin proof directly via exact."
+    "proof_engine": "Forwards OAI.Rokhlin.mixing_all_finite_orders directly as a term-mode alias."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel CC0-1.0 1-line term-mode bridge (scope=whole, perm_sorry=False, E0 ergodic measure."
+    "audit_notes": "Pure-kernel CC0-1.0 1-line term-mode bridge (scope=whole, perm_sorry=False, E0 ergodic measure)."
   },
   "literature": {
     "bib_keys": [
@@ -41,9 +41,9 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Uses Mathlib MeasurableSpace, IsProbabilityMeasure, MeasurableEquiv, and MeasurePreserving for the dynamical.",
+    "hypothesis_delta": "Uses Mathlib MeasurableSpace, IsProbabilityMeasure, MeasurableEquiv, and MeasurePreserving for the dynamical system.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Mathlib4 supplies MeasurePreserving and ergodic.",
       "physlib_physlean": "Not present in PhysLean/HepLean.",
       "coq_rocq": "No formalization of higher-order ergodic.",
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In discrete-time abstract ergodic theory on a probability space, two-fold strong mixing Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Because Rokhlin's 1949 multiple-mixing problem is a famous classical conjecture, readers must note Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "On a probability-preserving system, two-fold strong mixing forces mixing of every finite order k at least three.",
+    "paper_vs_kernel_trap": "Rokhlin multiple mixing is a major theorem, so note `mixing_all_finite_orders` re-exports the upstream proof directly.",
     "key_equation_ascii": "IsMixing(mu, T) ==> forall k >= 3, MixingOfOrder(mu, T, k)",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -107,10 +107,7 @@
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Analysis.Measure.RokhlinMixing.mixing_all_finite_orders",
     "informal_claim": "For every probability space (Omega, mu) and measure-preserving measurable equivalence.",
-    "key_tactic_idioms": [
-      "exact",
-      "simp"
-    ],
+    "key_tactic_idioms": [],
     "anti_goodhart_lesson": "A pure-kernel theorem check only guarantees type-level derivability.",
     "difficulty_tier": "grad_research"
   },

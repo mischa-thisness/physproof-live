@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.CosmologyGravity.HulseTaylorPetersMathews",
   "fingerprints": {
-    "decl_sig_sha256": "fcd643b45290bf7f174a221310f0c3431c572b3387e5e16100769feae9fea0f1",
+    "decl_sig_sha256": "549565536a8920ac865d0136b478e3f932dc23718f690e8b8664978e2b7d1fb2",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "The binary pulsar PSR B1913+16 loses orbital energy to.",
+    "plain_thesis": "Computes PSR B1913+16 orbital period decay from post-Keplerian timing elements.",
     "formal_envelope": "Checks 81 kernel declarations in HulseTaylorPetersMathews.",
     "proof_engine": "Verified via Lean 4 kernel (have, rw)."
   },

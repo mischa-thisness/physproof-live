@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ComplexAnalysis.Hadamard.Products",
   "fingerprints": {
-    "decl_sig_sha256": "08a6392538c483313b612b5e383ac8d392615beb13cdb1c1ef381cace8b58078",
+    "decl_sig_sha256": "7dbac02f6a7c1a6e4d2410ca81f4757c6f6f30983c0b531200cc9b3bd87a2307",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -18,7 +18,7 @@
   },
   "summary": {
     "plain_thesis": "Pure complex-analysis module (no physical dynamics) formalizing genus-m elementary Weierstrass factors, truncated logarithmic Taylor polynomials, geometric tail bounds.",
-    "formal_envelope": "Establishes power-series decomposition of -log(1 - z) on the open unit disk, quadratic-style 2 * ||z||^(m.",
+    "formal_envelope": "Decomposes -log(1 - z) on the open unit disk with logTail bounded by 2 * ‖z‖^(m + 1) for ‖z‖ ≤ 1/2.",
     "proof_engine": "Combines Finset geometric-series derivatives, complex logarithm tsum identities, triangle-inequality tail estimates, and real-part lower."
   },
   "epistemic_audit": {
@@ -83,7 +83,7 @@
   "pedagogy": {
     "physical_picture": "An infinite product over slowly growing roots diverges unless each linear factor 1 - z/z_n is damped.",
     "paper_vs_kernel_trap": "Paper proofs freely manipulate log E_m(z) across branch cuts on C; the Lean 4 formalization restricts -log(1 - z).",
-    "key_equation_ascii": "-log(1 - z) = partialLogSum m z + logTail m z, with ||logTail m z|| <= 2 * ||z||^(m +",
+    "key_equation_ascii": "-log(1 - z) = partialLogSum m z + logTail m z, with ||logTail m z|| <= 2 * ||z||^(m)",
     "glossary_anchors": [
       "mathlib4",
       "lean4",
@@ -123,7 +123,7 @@
       "geometric tail norm boun",
       "HasDerivAt polynomial su"
     ],
-    "anti_goodhart_lesson": "Complex logarithm identities fail globally due to branch cuts; confining -log(1 - z) =.",
+    "anti_goodhart_lesson": "Branch cuts break global complex log identities; restrict neg_log_one_sub_eq_partialLogSum_add_logTail to ‖z‖ < 1.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lie.BiInvariant",
   "fingerprints": {
-    "decl_sig_sha256": "5387c18a92b3b053f7a9cf1d19d1ef4b9b7d8ebfc6b359ba619b86fa6c6ce534",
+    "decl_sig_sha256": "c710d55985c481df25cf81d6f98a4ed51c307017418de90d8966b1297bc46577",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -48,7 +48,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Defines unimodularity over commutative rings via vanishing traceAd and encodes.",
+    "hypothesis_delta": "Defines `IsUnimodular` over general commutative rings via vanishing `traceAd` before specializing to real Lie-group curvature.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Adds LieAlgebra.IsUnimodular and bi-invariant Levi-Civita.",
@@ -82,9 +82,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Two-sided translation symmetry on a Lie group turns invariant vector fields Formalized and typechecked directly inside the Lean 4 kernel.",
-    "paper_vs_kernel_trap": "Textbooks conflate identity tangent spaces with invariant vector fields, whereas Lean transports explicitly Formalized and typechecked directly inside the Lean 4.",
-    "key_equation_ascii": "IsUnimodular(L) <-> tr(ad x) = 0; bi-invariant => nabla R = 0, Ric >= 0, (R_scalar = ",
+    "physical_picture": "Two-sided translation symmetry on a Lie group yields parallel curvature `derivCurvatureTensor_eq_zero` and nonnegative Ricci curvature.",
+    "paper_vs_kernel_trap": "Textbooks identify identity tangent spaces with invariant vector fields silently, whereas `ricciTensor_mulInvariantVectorField` tracks transport explicitly.",
+    "key_equation_ascii": "IsUnimodular(L) <-> tr(ad x) = 0; bi-invariant => nabla R = 0, Ric >= 0, (R_scalar)",
     "glossary_anchors": [
       "mathlib4",
       "lean4",

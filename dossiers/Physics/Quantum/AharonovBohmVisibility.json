@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.AharonovBohmVisibility",
   "fingerprints": {
-    "decl_sig_sha256": "3148b635215530cb069af0925285812e5cc9482db77a70d96b9ee95b7334f119",
+    "decl_sig_sha256": "89adf3dd8333cc002d4e94c7ed221364960d4cbcfd2a77542867e6e9a8ad3ab3",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "cbbbf549e563398b5a7e428ca7c4502b0d09fff6c94dfb3b15baabd775e8e8e8"
   },
@@ -42,7 +42,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Lifts two-state orthogonal path records to arbitrary.",
+    "hypothesis_delta": "Lifts two-state orthogonal path records to unit vectors in any complex InnerProductSpace.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "InnerProductSpace and PiLp 2 only.",
@@ -55,7 +55,7 @@
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Two-port interference fringe visibility V =.",
+    "observable": "Fringe contrast equals unit record-vector overlap.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmPhaseChannelBridge",
@@ -137,9 +137,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "When each interferometer arm imprints a unit vector onto an environment space Formalized and typechecked directly.",
-    "paper_vs_kernel_trap": "Papers implicitly normalize two-branch record states, whereas the kernel constructs PiLp 2 Formalized and typechecked directly inside.",
-    "key_equation_ascii": "born(a, b, alpha, beta) = (1 + Re(exp(i*(beta - a",
+    "physical_picture": "Unit record vectors a and b imprinted by arms set fringe contrast via their overlap.",
+    "paper_vs_kernel_trap": "Papers assume normalized branches; pathState_normalized checks unit PiLp norms.",
+    "key_equation_ascii": "born(a, b, alpha, beta) = (1 + Re(exp(i*(beta - a))))",
     "glossary_anchors": [
       "quantum-darwinism"
     ]
@@ -163,8 +163,8 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless visibility contrast in [0",
-    "codata_or_pdg_anchor": "CODATA 2022 flux quantum Phi_0 = h/(2e) =",
+    "si_dimensions": "1 (dimensionless visibility contrast in [0])",
+    "codata_or_pdg_anchor": "CODATA 2022 flux quantum Phi_0 = h/(2e).",
     "characteristic_lab_scale": "Fractional-fluxon AB or Mach-Zehnder",
     "breakdown_scale": "Splitter reflectivity asymmetry above 1%",
     "falsification_protocol": {

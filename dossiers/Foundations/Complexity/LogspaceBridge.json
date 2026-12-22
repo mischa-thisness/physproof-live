@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.LogspaceBridge",
   "fingerprints": {
-    "decl_sig_sha256": "cbb2dd99a65c36e2ba2288432d37e349b1fd871a287e227e84b909f073732923",
+    "decl_sig_sha256": "cb772f9d8a7a25d97c38140e74cd62c90329ba96bb8b75c3a06c821536c2a4cd",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Thin zero-parameter pure-kernel bridge re-exporting upstream TauCeti.",
-    "formal_envelope": "Whole-scope pure-kernel wrapper (assert_pure_kernel: three.",
+    "formal_envelope": "Whole-scope pure-kernel wrapper asserting three standard axioms for L = RL = BPL.",
     "proof_engine": "Directly delegates to upstream."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel via assert_pure_kernel (0 sorrys."
+    "audit_notes": "Pure-kernel via assert_pure_kernel (0 sorrys)."
   },
   "literature": {
     "bib_keys": [
@@ -31,19 +31,19 @@
     "lineage": {
       "origin": {
         "bib_key": "NielsenChuang2010",
-        "ref": "Ch. 3.2 (Deterministic",
+        "ref": "Ch. 3.2 (Deterministic)",
         "role": "Foundational textbook hierarchy for logarithmic-space."
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
-        "ref": "OAI.ExactDerandomization (exact logarithmic-space deran",
+        "ref": "OAI.ExactDerandomization (exact logarithmic-space deran)",
         "role": "Upstream TauCeti proof of OAI.ExactDerandomization.L = RL and RL = BPL"
       },
       "modern_refinements": []
     },
     "hypothesis_delta": "Wraps the upstream OAI.ExactDerandomization class.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Mathlib currently lacks L, RL.",
       "physlib_physlean": "No computational complexity class formalizations.",
       "coq_rocq": "Coq complexity libraries cover time/space.",
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A memory-starved verifier granted only logarithmic scratchpad bits gains no asymptotic Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Unconditional L = RL = BPL is an unsolved open problem for standard Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "A memory-starved verifier with logarithmic scratchpad bits gains zero extra asymptotic power from unbiased random coin flips in exact_logarithmic_space_derandomization.",
+    "paper_vs_kernel_trap": "This bridge re-exports OAI.ExactDerandomization directly, so the underlying complexity collapse lives upstream rather than being proved in bpl_subset_l.",
     "key_equation_ascii": "OAI.ExactDerandomization.L = OAI.ExactDerandomiza",
     "glossary_anchors": [
       "assert-pure-kernel"

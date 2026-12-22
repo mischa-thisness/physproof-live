@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonTransferL2Real",
   "fingerprints": {
-    "decl_sig_sha256": "a80b068ad067e79dc501a563ad4574e3144622250af9d0c09a5155f87b1dff5d",
+    "decl_sig_sha256": "878f1d86c6455383a3474f752923446bba0f5b5c4224b878fb12a55c607bd389",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Constructs the real L2 glued Wilson transfer operator on the 4^4 SU(N) torus and proves contractivity.",
     "formal_envelope": "Holds for any SU(N) rank, axis nu, and nonnegative beta on the fixed 4^4.",
-    "proof_engine": "Uses extreme-value lower bounds on compact configuration space, Haar positivity of nonzero."
+    "proof_engine": "Uses compact extreme-value lower bounds and Haar positivity of nonzero nonnegative L2 states."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -81,7 +81,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Because the Boltzmann kernel has a positive minimum on compact configurations, one transfer step makes every.",
+    "physical_picture": "Because the Wilson kernel has a positive minimum on compact slice configurations, one realApply step maps nonnegative nonzero states strictly positive.",
     "paper_vs_kernel_trap": "Authors infer positivity-improving action from pointwise kernel positivity, whereas Lean requires a uniform compact minimum, positive integral.",
     "key_equation_ascii": "f >= 0, f != 0 in L2_R => (realTransfer f)(X) >= c * integral f dY > 0 a.e.",
     "glossary_anchors": [

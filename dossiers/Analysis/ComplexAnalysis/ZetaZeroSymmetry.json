@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ComplexAnalysis.ZetaZeroSymmetry",
   "fingerprints": {
-    "decl_sig_sha256": "faf4f0bab05b7804301f23b651928379b15374963bf0213e2fb75579eebec285",
+    "decl_sig_sha256": "7d3524e9ba89074e89a189ab2d8393043278c086988d8f923199cc3536ba7a5a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -44,7 +44,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Extends Mathlib4 HardyZ and ZetaZeros, proving zero-reflection equivalence requires both.",
+    "hypothesis_delta": "Extends Mathlib HardyZ and zeta results, proving reflection_iff_needs_both_bounds requires both critical-strip inequalities.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Has functional equation, lacked critical-zero.",
@@ -78,8 +78,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Geometrically, reflection across one-half and conjugation across the real axis split any Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Informal proofs assume functional-equation symmetry preserves zeros everywhere, whereas Lean requires nonvanishing Gamma-cosine Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Reflection across Re(s) = 1/2 and complex conjugation split any off-line zero in criticalZeros into a quartet of distinct zeros.",
+    "paper_vs_kernel_trap": "Informal proofs apply the functional equation globally, whereas Lean proves functionalEquation_factor_ne_zero inside the open strip.",
     "key_equation_ascii": "s in criticalZeros /\\ Re(s) != 1/2 => Nodup [s, conj s, 1 - s, 1 - conj s]; hardyZ(0)",
     "glossary_anchors": [
       "rh-quantum-chaos",
@@ -109,7 +109,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.ZetaZeroSymmetry.offLine_criticalZero_four_distinct",
-    "informal_claim": "Every critical-strip zero of riemannZeta outside real part one-half generates.",
+    "informal_claim": "Every zero of riemannZeta in criticalZeros off the critical line generates four distinct symmetric zeros.",
     "key_tactic_idioms": [
       "Gamma and cosine prefact",
       "compactness plus isolate",
@@ -130,5 +130,5 @@
       }
     ]
   },
-  "open_next_step": "Prove hardyZ t >= 0 near t =."
+  "open_next_step": "Prove hardyZ t >= 0 near t."
 }

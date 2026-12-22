@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridThreeBoxClusterCoherentPair",
   "fingerprints": {
-    "decl_sig_sha256": "e0cf4f48f1fd7c61a5e2ea56dc3ac813af135228c817a27a73b7e6c0104da199",
+    "decl_sig_sha256": "591eff3a80150cac4069b1f8641495d8d062493477f14fd69f4a25a617c67e71",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -59,7 +59,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Exact finite-dimensional 9-qubit Hilbert space (3-by-3 square grid, q =.",
+      "validity_envelope": "Exact finite-dimensional 9-qubit Hilbert space.",
       "where_idealization_breaks": [
         "Dephasing noise at active cluster sites collapses coherent plus/minus."
       ],
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Active cluster-box site placement (1, 2) for single-sit",
       "formal_binder": "support := ({(1, 2)} : Finset (Vertex 3)) in threeBoxCl",
-      "what_breaks_if_dropped": "Moving the single-site Z-phase gate from active vertex (1, 2) (where.",
+      "what_breaks_if_dropped": "Moving the Z-phase gate off vertex (1, 2) fails to exchange cluster and partner states.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -117,5 +117,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Generalize the 3-by-3 four-box cluster coherent pair to an arbitrary."
+  "open_next_step": "Generalize the 3-by-3 four-box cluster coherent pair to arbitrary grid sizes."
 }

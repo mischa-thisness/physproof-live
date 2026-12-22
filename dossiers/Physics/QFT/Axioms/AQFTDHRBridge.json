@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Axioms.AQFTDHRBridge",
   "fingerprints": {
-    "decl_sig_sha256": "a6ab1be92bc0494c6d0dc925299de7d24b79d8d173d2d34eec8fb3b24c018c2b",
+    "decl_sig_sha256": "8b36a22073a68a8e639b212b973fe9f3884cd4516a28958f98acb2119afb5205",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Clean-room CC0-1.0 AQFT-DHR synthesis module (3 assert_pure_kernel theorems, 0 custom."
+    "audit_notes": "Clean-room CC0-1.0 AQFT-DHR synthesis module (3 assert_pure_kernel theorems, 0 custom)."
   },
   "literature": {
     "bib_keys": [
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Localized DHR charge excitations transported around causal regions form a rigid C*-tensor.",
-    "paper_vs_kernel_trap": "Unit modulus `‖ε‖ = 1` alone does not force Bose-Fermi statistics: `semionBraidPhase =.",
+    "paper_vs_kernel_trap": "Unit modulus alone does not force Bose-Fermi statistics: semionBraidPhase equals i with unit norm yet violates IsInvolutiveStatisticsPhase.",
     "key_equation_ascii": "eps^2 = 1 <-> (eps = 1 or eps = -1)   while   ||i|| = 1 and not (i^2 = 1)",
     "glossary_anchors": [
       "assert-pure-kernel"
@@ -84,7 +84,7 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Involutive symmetric-group double exchange (3+1D permut",
+      "hypothesis_label": "Involutive symmetric-group double exchange (3+1D permut)",
       "formal_binder": "(IsInvolutiveStatisticsPhase ε : ε ^ 2 = 1)",
       "what_breaks_if_dropped": "Dropping involutive double exchange in favor of unit-norm braid.",
       "witness_kind": "structural_boundary",
@@ -103,7 +103,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "IsInvolutiveStatisticsPhase",
+    "headline_decl": "PhysProof.Physics.QFT.AQFTDHRBridge.semion_braid_violates_involutive_permutation_statistics",
     "informal_claim": "Synthesizes the infinite-dimensional concrete_infiniteDim_latticeNet AQFT witness with Doplicher-Haag-Roberts covariant cocycle.",
     "key_tactic_idioms": [
       "have",

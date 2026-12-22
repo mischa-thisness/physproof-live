@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.Measure.Minlos",
   "fingerprints": {
-    "decl_sig_sha256": "4308e23d37bad0dc91f01f14914312c6f6915628e5343216d916d88a3c0b36e3",
+    "decl_sig_sha256": "1826b2c5539f5de631ee4f054fdfd18336dfacd9e0737b2dcb592fa0084abd93",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pushes the Kolmogorov measure on all real functions through measurableProjection onto WeakDual over separable.",
-    "formal_envelope": "Proves minlos_extension on separable real Hilbert-nuclear spaces for continuous characteristic functionals plus.",
+    "plain_thesis": "Pushes Kolmogorov law through measurableProjection onto WeakDual.",
+    "formal_envelope": "Proves minlos_extension on separable Hilbert-nuclear spaces for continuous charFn.",
     "proof_engine": "Combines CylindricalExtension product law with measurableProjection from MinlosProjection so pushforward."
   },
   "epistemic_audit": {
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Kolmogorov builds a measure on arbitrary real functions on E, and nuclearity projects samples.",
-    "paper_vs_kernel_trap": "Because WeakDual is non-measurable inside the uncountable product space, Lean pushes Kolmogorov measure forward along.",
+    "paper_vs_kernel_trap": "WeakDual is non-measurable in product space, so Lean maps Kolmogorov law along measurableProjection.",
     "key_equation_ascii": "nu_WeakDual := nu_prod.map(measurableProjection)  ==>  CylindricalMeasure.Extends nu_",
     "glossary_anchors": [
       "aqft-wightman",

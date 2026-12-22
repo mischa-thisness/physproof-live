@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Probability.MartinLofRandomness",
   "fingerprints": {
-    "decl_sig_sha256": "d0109460abe1370ddc5188099bf4e3881f0a944f67fc34501cbef449e75ecc12",
+    "decl_sig_sha256": "b77bc4c689aad23e62713fca55bbba3bc6613e36e96c7817afc289b75c3e6840",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -78,8 +78,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "No infinite bitstring looks random against an omniscient adversary tailored specifically Formalized and typechecked directly inside the Lean 4 kernel.",
-    "paper_vs_kernel_trap": "Two kernel traps arise here: omitting effectivity makes MLRandom unsatisfiable via singletonTest (mlrandom_false Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "An omniscient adversary can rule out any single infinite bitstring via singletonTest, forcing Martin-Löf randomness onto computable test families.",
+    "paper_vs_kernel_trap": "Omitting effectivity lets singletonTest refute unrestricted MLRandom in mlrandom_false, so meaningful randomness requires EffectiveMLRandom with computable tests.",
     "key_equation_ascii": "(forall s, not (MLRandom s)) /\\ card(compressibleAtLength U n m) <= 2^(n - m) - 1",
     "glossary_anchors": [
       "blind-lean-audit",
@@ -120,5 +120,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove positive Lebesgue/coin-flip measure (or explicit non-emptiness."
+  "open_next_step": "Prove positive Lebesgue/coin-flip measure (or explicit non-emptiness)."
 }

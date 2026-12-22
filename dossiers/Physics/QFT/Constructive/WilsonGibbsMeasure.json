@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonGibbsMeasure",
   "fingerprints": {
-    "decl_sig_sha256": "2c1a86921cbef72551514d172ebdc6e3f9e283cbe14c3d97809f7386f31c1a1e",
+    "decl_sig_sha256": "1ba450f87f6d1d51b8a37ab5d6e73728b3b9457e65d04c6d2c186257693ee2bf",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "Weighting finite-edge compact Haar link configurations by the exponential Wilson action yields a rigorously.",
     "paper_vs_kernel_trap": "Normalizing an ENNReal density measure in Lean requires proving both Boltzmann integrability and strict partition-function.",
-    "key_equation_ascii": "d(wilsonGibbs P beta)(U) = Z(beta)^(-1) * exp(-beta * wilsonGibbsAction P U) d(config",
+    "key_equation_ascii": "d(wilsonGibbs P beta)(U) = Z(beta)^(-1) * exp(-beta * wilsonGibbsAction P U) d(config)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "mathlib4"
@@ -105,7 +105,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.WilsonGibbs.wilsonGibbs_isProbability",
-    "informal_claim": "For every finite edge set, finite plaquette tuple set, and real coupling.",
+    "informal_claim": "For every finite edge set, finite plaquette set, and real coupling, wilsonGibbs defines a normalized Borel probability measure.",
     "key_tactic_idioms": [
       "have",
       "rw",

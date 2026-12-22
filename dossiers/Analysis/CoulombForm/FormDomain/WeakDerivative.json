@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.CoulombForm.FormDomain.WeakDerivative",
   "fingerprints": {
-    "decl_sig_sha256": "2720b51618860db915b6c04c337644f0c366a6cf3fe6a50683cd7e15e7e1958a",
+    "decl_sig_sha256": "aa2eb6cb1c789acb317286c38f3ba561dea604c850a872852bb10f7e06a778f0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -80,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Provides mathematical scaffolding later used for quantum wavefunctions with nuclear cusps that lack classical.",
+    "physical_picture": "Models distributional directional derivatives IsWeakDerivative on L2 wavefunctions, capturing cusps where classical derivatives fail while keeping weakGraph complete.",
     "paper_vs_kernel_trap": "Informal analysis conflates functions with L2 classes, whereas Lean bridges raw functions and Lp quotients.",
     "key_equation_ascii": "integral(f * lineDeriv phi v) = - integral(g * phi)",
     "glossary_anchors": [

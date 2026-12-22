@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarTubeErrorAttainment",
   "fingerprints": {
-    "decl_sig_sha256": "76b1b2e7f9b79e391c668b1f1c769a580c81d9a0bcd64d7694d68e5346ae212e",
+    "decl_sig_sha256": "ca0adc457f7866443b37872e41c6d55d41477f8a3c189e28037a881e87960871",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Approximating target vacuum states by norm-bounded local tube operators yields an exact Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Informal arguments assume bounded local operator balls have closed vacuum images, conflating C*-subalgebras Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "Minimizing vacuum approximation error over norm-budgeted tube operators reduces to Hilbert projection onto feasibleImages.",
+    "paper_vs_kernel_trap": "Bounded local operator balls need not have closed vacuum images, so attainment requires proving IsClosed feasibleImages.",
     "key_equation_ascii": "(forall D, HasLocalMinimizer(D, K, n)) <-> IsClosed(feasibleImages(K, n))",
     "glossary_anchors": [
       "aqft-wightman",
@@ -105,14 +105,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.FreeScalarTubeErrorAttainment.all_targets_have_local_minimizer_iff_isClosed",
-    "informal_claim": "Every bounded target operator admits a norm-budgeted local minimizer if.",
+    "informal_claim": "Every bounded target operator admits a norm-budgeted local minimizer iff feasibleImages is closed.",
     "key_tactic_idioms": [
       "rw",
       "exact",
       "have",
       "obtain"
     ],
-    "anti_goodhart_lesson": "Proving both directions via rank-one vacuum probes prevents.",
+    "anti_goodhart_lesson": "Testing both directions with rankOne_vacuum_image probes avoids assuming feasibleImages is automatically closed.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

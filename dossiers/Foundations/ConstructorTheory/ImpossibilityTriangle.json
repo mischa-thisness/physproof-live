@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ConstructorTheory.ImpossibilityTriangle",
   "fingerprints": {
-    "decl_sig_sha256": "1a74aefc0e0fd8346442054459c0b571345d5b5945d8e17a9ec36af0d6aba9c2",
+    "decl_sig_sha256": "19f092dbc9a4b5113a28cf245806c8f2204c17ff16e43c9496b8525a59c750cd",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Defines a three-field taxonomy structure ImpossibilityTriangle bundling FundamentalImpossibility enum tags and proves.",
+    "plain_thesis": "Defines the three-field ImpossibilityTriangle record over FundamentalImpossibility tags and proves pairwise distinctness.",
     "formal_envelope": "Purely enumerative three-field record over imported FundamentalImpossibility constructors with rfl.",
     "proof_engine": "Discharges field projections and pairwise constructor inequalities."
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Encodes only a three-field record of inductive FundamentalImpossibility tags rather.",
+    "hypothesis_delta": "Stores inductive FundamentalImpossibility constructor tags rather than linking the three physical impossibility proofs.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Elementary inductive constructor inequality specific.",
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Serves solely as a meta-theoretical catalogue card grouping quantum no-cloning, relativistic no-signaling Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Readers must not confuse this enumerative taxonomy record with physical impossibility proofs: canonicalImpossibilityTriangle Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "Groups no-cloning, no-signaling, and mass-gap labels into one catalogue record ImpossibilityTriangle with three distinct FundamentalImpossibility fields.",
+    "paper_vs_kernel_trap": "This file checks only constructor inequality on canonicalImpossibilityTriangle via rfl and distinctness, proving zero physical dynamics for any leg.",
     "key_equation_ascii": "noCloning != noSignaling /\\ noSignaling != massGap /\\ noCloning != massGap",
     "glossary_anchors": [
       "constructor-theory",
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Canonical distinct constructor assignment",
       "formal_binder": "canonicalImpossibilityTriangle : ImpossibilityTriangle",
-      "what_breaks_if_dropped": "The headline theorem triangle_sides_pairwise_distinct takes zero hypothesis binders because.",
+      "what_breaks_if_dropped": "triangle_sides_pairwise_distinct takes no binders because it decides fixed enum tags.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

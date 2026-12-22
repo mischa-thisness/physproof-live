@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.QuaternionSphereAction",
   "fingerprints": {
-    "decl_sig_sha256": "31021eb92c9860a4b8eb918751843ec4702161e9d92811f4b5c338a5c390ccb2",
+    "decl_sig_sha256": "bb96bfe849ec0ba5b12597e08b375d0d907d42711ab0fdec8ec55aca721170b1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Differentiates right multiplication on the unit quaternion sphere and proves adjoint equivariance for smooth.",
+    "plain_thesis": "Differentiates right multiplication on the unit quaternion sphere and proves adjoint equivariance for smooth planar quaternion connections.",
     "formal_envelope": "Defines intrinsic right-translation differential dRight on QuaternionSphere, proves dInclude_dRight, and derives connectionForm_right_equivariant.",
     "proof_engine": "Manifold differential chain rule through sphere inclusion and associative star-algebra."
   },
@@ -111,7 +111,7 @@
       "rw",
       "exact"
     ],
-    "anti_goodhart_lesson": "Prove Ad-equivariance on intrinsic chart-modeled tangent spaces via mfderiv rather.",
+    "anti_goodhart_lesson": "Prove adjoint equivariance on intrinsic chart-modeled tangent spaces via dRight rather than ambient coordinate differentiation.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

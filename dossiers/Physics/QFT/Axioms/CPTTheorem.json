@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Axioms.CPTTheorem",
   "fingerprints": {
-    "decl_sig_sha256": "7bcf3657a6cc2e405300aa3a6a4e141dc627bbfff47b43a1aaef0cc44b9862f3",
+    "decl_sig_sha256": "4504d16a1b78bab0b648675640b206905091235053a842f4fb27dd7c1e032dd8",
     "axiom_closure_sha256": "510b677de00861afd1b304ccd59790a226c6865afc04da2ebb48c815aba00808",
     "empirical_links_sha256": "384c0fdd268521c114b503b348f23c54a09d06e38e7805d4c7a484d7f6040705"
   },
@@ -76,8 +76,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In relativistic quantum field theory, positive-energy spectrum allows real Lorentz boosts Formalized and typechecked.",
-    "paper_vs_kernel_trap": "Jost derives CPT via n-point BHW continuation; here BHW/Jost are LorentzGroupC wrappers, wightman_forward_tube_analyticity_axiom Formalized.",
+    "physical_picture": "Positive-energy support pushes correlators into forwardTube, linking Lorentz boosts to CPTOperator.",
+    "paper_vs_kernel_trap": "Jost proves CPT via n-point continuation; here BHW and Jost wrap Lorentz data plus wightman_forward_tube_analyticity_axiom.",
     "key_equation_ascii": "<Theta x, Theta y> = conj(<x, y>), Theta^2 = id; ForwardTube(qft) -> BHW -> JostRefle",
     "glossary_anchors": [
       "cpt-theorem",
@@ -89,7 +89,7 @@
     {
       "hypothesis_label": "Forward-tube holomorphic continuation property",
       "formal_binder": "(h : WightmanForwardTubeProperty qft)",
-      "what_breaks_if_dropped": "In the kernel, dropping h : WightmanForwardTubeProperty qft prevents.",
+      "what_breaks_if_dropped": "In the kernel, dropping h : WightmanForwardTubeProperty qft prevents constructing tubeBasePoint and the analytic extension.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

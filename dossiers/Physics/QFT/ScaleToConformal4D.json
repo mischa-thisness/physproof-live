@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.ScaleToConformal4D",
   "fingerprints": {
-    "decl_sig_sha256": "80b7e575694d5890bfb16ee981002e6477e8a8263f086acfda3d774038e9555a",
+    "decl_sig_sha256": "d8af44781162a4f2992cce3d60852d94994c948762fb16c800d207dd1ffeed72",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "dd125ea362f984d0677b75d3fba1086d6236816f3060a9f427f1c2205fb362ad"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel module verified by AssertPureKernel (zero custom axioms, zero sorrys."
+    "audit_notes": "Pure-kernel module verified by AssertPureKernel (zero custom axioms, zero sorrys)."
   },
   "literature": {
     "bib_keys": [
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "When a conserved stress tensor has a double-divergence trace, local Polchinski improvement.",
     "paper_vs_kernel_trap": "Whether unitary Poincare- and scale-invariant 4D quantum field theories are automatically conformal remains.",
-    "key_equation_ascii": "d_mu(x_nu T^{mu nu}) = T^mu_mu; T_imp^{mu nu} = T^{mu nu} + Delta T^{mu nu} => (T_imp",
+    "key_equation_ascii": "d_mu(x_nu T^{mu nu}) = T^mu_mu; T_imp^{mu nu} = T^{mu nu} + Delta T^{mu nu} => (T_imp)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
@@ -87,7 +87,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Directional differentiability and double-divergence exa",
-      "formal_binder": "(hT : ∀ ν : Fin 4, HasDerivAt (fun s : ℝ => T (coordShi",
+      "formal_binder": "(hT : ∀ ν : Fin 4, HasDerivAt (fun s : ℝ => T (coordShi)))",
       "what_breaks_if_dropped": "Dropping hT breaks the coordShift derivative-to-jet link; dropping virial_trace.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -115,5 +115,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Formalize the 2D Zamolodchikov-Polchinski c-theorem positivity argument (unitarity."
+  "open_next_step": "Formalize the 2D Zamolodchikov-Polchinski c-theorem positivity argument (unitarity)."
 }

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.SATHardnessTest",
   "fingerprints": {
-    "decl_sig_sha256": "9c16f111024f102d993d858b614be5b5795de2db96b319b1698b38806acc3d1b",
+    "decl_sig_sha256": "c6cb7493f22552d253cd396da2940d0e9ede51d3dd5d862d55b08c5f0c9b54f4",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "f0224d86c772640d2b6aa8ff9ef32fb0e350bbfe20196fa87d323dfdccaa7900"
   },
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Empirical anchor for The Polynomial Haystack, Compiled, the.",
+    "plain_thesis": "Anchors empirical 3-SAT phase-transition data to polynomial verification asymmetry.",
     "formal_envelope": "Checks 68 kernel declarations in SATHardnessTest.",
-    "proof_engine": "Verified via Lean 4 kernel (norm_num, have)."
+    "proof_engine": "Kernel proofs via norm_num, unfold."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",

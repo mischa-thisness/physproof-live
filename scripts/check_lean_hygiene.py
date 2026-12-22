@@ -33,6 +33,7 @@ import argparse
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 from collections import defaultdict
@@ -507,6 +508,124 @@ def lex_lean(src: str) -> tuple[list[BlockComment], str]:
 
     lex_span(0, stop_on_rbrace=False)
     return blocks, "".join(code_chars)
+
+
+# Forward-only scoped ceilings synced with G4 (3cf2cffb + RootGates.lean `#ratchet_simp_and_mathlib_instances`)
+UNSCOPED_AT_SIMP_ALL_CEILING = 4203
+UNSCOPED_AT_SIMP_NON_TP_CEILING = 1380
+UNSCOPED_ATTR_SIMP_ALL_CEILING = 2
+UNSCOPED_ATTR_SIMP_NON_TP_CEILING = 0
+
+AT_SIMP_RE = re.compile(r"@\[([^\]]*(?<!-)\bsimp\b[^\]]*)\]")
+ATTR_SIMP_RE = re.compile(r"\battribute\s*\[([^\]]*(?<!-)\bsimp\b[^\]]*)\]")
+INSTANCE_DECL_RE = re.compile(
+    r"^[ \t]*(?:@\[[^\]]*\]\s*)*(?:(?:scoped|local|noncomputable|private|protected|public|meta|unsafe|partial)\s+)*instance\b[^\n]*",
+    re.MULTILINE,
+)
+DIFF_HUNK_RE = re.compile(r"^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@")
+
+
+def find_unscoped_simp_hits(code_only: str) -> list[tuple[int, str, str]]:
+    """Return `(line_no, kind, raw)` for unscoped `@[simp]` (`kind='at'`) and `attribute [simp]` (`kind='attr'`) hits."""
+    code_s = mask_backtick_names(code_only)
+    hits: list[tuple[int, str, str]] = []
+    for kind, rx in (("at", AT_SIMP_RE), ("attr", ATTR_SIMP_RE)):
+        for m in rx.finditer(code_s):
+            inner = m.group(1)
+            if re.search(r"\b(?:scoped|local)\b", inner):
+                continue
+            ls_start = code_s.rfind("\n", 0, m.start()) + 1
+            prefix = code_s[ls_start : m.start()]
+            if re.search(r"\b(?:scoped|local)\b", prefix):
+                continue
+            ln = code_s.count("\n", 0, m.start()) + 1
+            hits.append((ln, kind, m.group(0).strip()))
+    hits.sort(key=lambda t: t[0])
+    return hits
+
+
+def find_unscoped_instance_hits(code_only: str) -> list[tuple[int, str]]:
+    """Return `(line_no, raw)` for unscoped `instance` / `private instance` declarations.
+
+    Lean 4 exports `private instance` globally in `instanceExtension`, so only
+    explicit `scoped` or `local` suppresses the finding.
+    """
+    code_s = mask_backtick_names(code_only)
+    hits: list[tuple[int, str]] = []
+    for m in INSTANCE_DECL_RE.finditer(code_s):
+        raw_line = m.group(0)
+        # Inspect declaration prefix up to `instance` keyword
+        inst_pos = re.search(r"\binstance\b", raw_line)
+        prefix = raw_line[: inst_pos.start()] if inst_pos else raw_line
+        if re.search(r"\b(?:scoped|local)\b", prefix):
+            continue
+        # Also allow `scoped` / `local` placed inside an immediately preceding `@[...]` line
+        ln_start = m.start()
+        prev_end = ln_start - 1
+        if prev_end > 0:
+            prev_ln_start = code_s.rfind("\n", 0, prev_end) + 1
+            prev_ln = code_s[prev_ln_start:prev_end].strip()
+            if prev_ln in ("scoped", "local") or (prev_ln.startswith("@[") and re.search(r"\b(?:scoped|local)\b", prev_ln)):
+                continue
+        ln = code_s.count("\n", 0, m.start()) + 1
+        hits.append((ln, raw_line.strip()[:80]))
+    return hits
+
+
+def check_git_diff_scoped_ratchet(repo: Path, base_ref: str, violations: dict[str, list[str]]) -> None:
+    """Reject newly added unscoped `@[simp]`, `attribute [simp]`, `instance`, or `private instance` lines."""
+    res = subprocess.run(
+        [
+            "git",
+            "-C",
+            str(repo),
+            "diff",
+            "--no-ext-diff",
+            "--no-color",
+            "--src-prefix=a/",
+            "--dst-prefix=b/",
+            "--unified=0",
+            "--diff-filter=AM",
+            base_ref,
+            "--",
+            "PhysProof.lean",
+            "PhysProof",
+        ],
+        capture_output=True,
+        text=True,
+    )
+    if res.returncode != 0:
+        violations["forward_scoped_git_diff"].append(f"git diff {base_ref!r} failed: {res.stderr.strip()[:200]}")
+        return
+    added_lines: dict[str, set[int]] = defaultdict(set)
+    cur_file = ""
+    for line in res.stdout.splitlines():
+        if line.startswith("+++ b/"):
+            cand = line[6:].strip()
+            cur_file = cand if cand.endswith(".lean") else ""
+        elif cur_file and line.startswith("@@ "):
+            mh = DIFF_HUNK_RE.match(line)
+            if mh:
+                start = int(mh.group(1))
+                count = int(mh.group(2)) if mh.group(2) is not None else 1
+                for ln in range(start, start + count):
+                    added_lines[cur_file].add(ln)
+    for rel, lines_set in sorted(added_lines.items()):
+        p = repo / rel
+        if not p.is_file() or not lines_set:
+            continue
+        src = p.read_text(encoding="utf-8", errors="replace")
+        _, code_only = lex_lean(src)
+        for ln, kind, raw in find_unscoped_simp_hits(code_only):
+            if ln in lines_set:
+                violations["forward_unscoped_simp"].append(
+                    f"{rel}:{ln}: newly added unscoped `simp` ({kind}: `{raw}`) — use `scoped` or `local`"
+                )
+        for ln, raw in find_unscoped_instance_hits(code_only):
+            if ln in lines_set:
+                violations["forward_unscoped_instance"].append(
+                    f"{rel}:{ln}: newly added unscoped `instance` (`{raw}`) — use `scoped` or `local` (note: `private instance` is global in Lean 4)"
+                )
 
 
 def load_protected_apache_files(repo: Path) -> set[str]:
@@ -1202,6 +1321,11 @@ def main() -> int:
         help="Read NUL-delimited repo-relative changed paths from stdin and check IMMUTABLE_PATHS quarantine",
     )
     parser.add_argument(
+        "--git-diff",
+        dest="git_diff",
+        help="Forward-only scoped ratchet: reject newly added unscoped `@[simp]`, `attribute [simp]`, `instance`, or `private instance` lines vs <base>",
+    )
+    parser.add_argument(
         "--self-test",
         action="store_true",
         help="Run built-in positive/negative lexer escape-hatch self-tests before scanning",
@@ -1234,10 +1358,44 @@ def main() -> int:
     lean_files.extend(sorted((repo / "PhysProof").rglob("*.lean")))
 
     violations: dict[str, list[str]] = defaultdict(list)
+    unscoped_at_simp_all = 0
+    unscoped_at_simp_non_tp = 0
+    unscoped_attr_simp_all = 0
+    unscoped_attr_simp_non_tp = 0
     for p in lean_files:
         rel = p.relative_to(repo).as_posix()
         src = p.read_text(encoding="utf-8", errors="replace")
         check_file(rel, src, protected_apache, violations)
+        _, code_only = lex_lean(src)
+        for _ln, kind, _raw in find_unscoped_simp_hits(code_only):
+            if kind == "at":
+                unscoped_at_simp_all += 1
+                if not rel.startswith("PhysProof/ThirdParty/"):
+                    unscoped_at_simp_non_tp += 1
+            else:
+                unscoped_attr_simp_all += 1
+                if not rel.startswith("PhysProof/ThirdParty/"):
+                    unscoped_attr_simp_non_tp += 1
+
+    if unscoped_at_simp_all > UNSCOPED_AT_SIMP_ALL_CEILING:
+        violations["unscoped_simp_ceiling"].append(
+            f"unscoped `@[simp]` count {unscoped_at_simp_all} exceeds pinned ceiling {UNSCOPED_AT_SIMP_ALL_CEILING} (all)"
+        )
+    if unscoped_at_simp_non_tp > UNSCOPED_AT_SIMP_NON_TP_CEILING:
+        violations["unscoped_simp_ceiling"].append(
+            f"unscoped `@[simp]` count {unscoped_at_simp_non_tp} exceeds pinned ceiling {UNSCOPED_AT_SIMP_NON_TP_CEILING} (non-ThirdParty)"
+        )
+    if unscoped_attr_simp_all > UNSCOPED_ATTR_SIMP_ALL_CEILING:
+        violations["unscoped_simp_ceiling"].append(
+            f"unscoped `attribute [simp]` count {unscoped_attr_simp_all} exceeds pinned ceiling {UNSCOPED_ATTR_SIMP_ALL_CEILING} (all)"
+        )
+    if unscoped_attr_simp_non_tp > UNSCOPED_ATTR_SIMP_NON_TP_CEILING:
+        violations["unscoped_simp_ceiling"].append(
+            f"unscoped `attribute [simp]` count {unscoped_attr_simp_non_tp} exceeds pinned ceiling {UNSCOPED_ATTR_SIMP_NON_TP_CEILING} (non-ThirdParty)"
+        )
+
+    if args.git_diff:
+        check_git_diff_scoped_ratchet(repo, args.git_diff, violations)
 
     check_all_lean_barrel(repo, violations)
     check_lakefiles(repo, violations)
@@ -1274,6 +1432,10 @@ def main() -> int:
             "files_scanned": len(lean_files),
             "vendor_files_scanned": vendor_files_scanned,
             "protected_apache_count": len(protected_apache),
+            "unscoped_at_simp_all": unscoped_at_simp_all,
+            "unscoped_at_simp_non_tp": unscoped_at_simp_non_tp,
+            "unscoped_attr_simp_all": unscoped_attr_simp_all,
+            "unscoped_attr_simp_non_tp": unscoped_attr_simp_non_tp,
             "total_violations": total,
             "counts": counts,
             "violations": {k: v for k, v in sorted(violations.items())},

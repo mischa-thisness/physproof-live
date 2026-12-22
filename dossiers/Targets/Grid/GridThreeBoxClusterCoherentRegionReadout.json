@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridThreeBoxClusterCoherentRegionReadout",
   "fingerprints": {
-    "decl_sig_sha256": "bd57f33be4cd29b8a7c7fada5a736a9474ac0c60cc5265fc925f170fa55ace1d",
+    "decl_sig_sha256": "b62bc977f449ec7e5de9be8a9da52f99615f3b53dbdba9b7af99c295ee508735",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Constructs an explicit two-outcome TauCeti POVM on any eligible subset A of the 3 by 3.",
-    "formal_envelope": "Defines threeBoxClusterCoherentRegionReadout on RegionConfiguration 2 A via priority-routed Hermitian effects (1/2) * (1 +/.",
+    "formal_envelope": "Builds a two-outcome POVM on eligible region A via diagonal bitPhase or sparse HK Bell-phase effects.",
     "proof_engine": "Rank-1 Bell-projector PSD decompositions and diagonal bit-phase matrices via simp, rw."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel constructive POVM synthesis and exact discriminability characterization across all subsets of the finite."
+    "audit_notes": "Pure-kernel POVM synthesis and discriminability characterization on the finite 3x3 grid."
   },
   "literature": {
     "bib_keys": [
@@ -31,7 +31,7 @@
     "lineage": {
       "origin": {
         "bib_key": "Pastawski2015",
-        "ref": "Sec. 2 (logical operator decoding on arbitrary erasing ",
+        "ref": "Sec. 2 (logical operator decoding on arbitrary erasing)",
         "role": "Motivates adaptive decoder selection depending on which logical support survives erasure"
       },
       "direct_formalized_source": {
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces abstract stabilizer-cleaning existence arguments (Pastawski et al.",
+    "hypothesis_delta": "Replaces stabilizer-cleaning existence arguments with an explicit regional two-outcome POVM.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Proves Matrix.PosSemidef for rank-1 Bell.",
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "To decode the coherent cluster bit ((|0000> + |0011>)/sqrt(2) versus (|1100> - |1111>)/sqrt(2) on active sites.",
-    "paper_vs_kernel_trap": "On paper, the HK fallback measurement is written as the two-qubit Bell projector (|00> +/- |11>)(<00| +/.",
+    "physical_picture": "To distinguish the coherent plus and minus states, threeBoxClusterCoherentRegionReadout reads F, else G, else the Bell phase on HK.",
+    "paper_vs_kernel_trap": "Paper Bell projectors omit the explicit remainder matrix needed to certify 1 + Q and 1 - Q are positive semidefinite.",
     "key_equation_ascii": "E_+ = (I + Z_F)/2 | (I + Z_G)/2 | (|Phi+><Phi+|_HK + R_A/2); E_+ + E_- = I",
     "glossary_anchors": [
       "assert-pure-kernel",

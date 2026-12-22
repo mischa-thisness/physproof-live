@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.ObjectivityBound",
   "fingerprints": {
-    "decl_sig_sha256": "145382e9ddc5903a47b616926d27636ebc22e074e242e88c70f1475b956096a8",
+    "decl_sig_sha256": "d4a4ef2c746f680f4ed0df57386d504b26bcc5b1d171e227784fd6792c045941",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "3d7ae9b338f6e59ccec1a94fde238e89142c63e187658222160206dca6fa6b0c"
   },
@@ -33,7 +33,7 @@
     "lineage": {
       "origin": {
         "bib_key": "Bekenstein1981",
-        "ref": "Phys. Rev. D 23, 287 (",
+        "ref": "Phys. Rev. D 23, 287",
         "role": "Establishes universal regional entropy upper bound."
       },
       "direct_formalized_source": {
@@ -103,8 +103,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Classical objectivity costs physical entropy capacity: each independent environment fragment Formalized and typechecked directly inside.",
-    "paper_vs_kernel_trap": "Fragment entropies in `QDarwinismSetup` are abstract real functions rather than partial-trace Formalized and typechecked directly inside.",
+    "physical_picture": "A bounded energy-radius region caps total system entropy via Bekenstein's bound, limiting how many redundant copies the environment can store.",
+    "paper_vs_kernel_trap": "objectivity_geometrically_bounded assumes explicit capacity and Bekenstein hypotheses rather than deriving area-law scaling from microscopic dynamics.",
     "key_equation_ascii": "redundancy setup delta * ((1 - delta) * S_S) <= 2",
     "glossary_anchors": [
       "quantum-darwinism"
@@ -113,7 +113,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Araki-Lieb triangle inequality",
-      "formal_binder": "(hAL : ∀ F : Finset (Fin N), setup.system_ent",
+      "formal_binder": "(hAL : ∀ F : Finset (Fin N), setup.system_ent)",
       "what_breaks_if_dropped": "Without Araki-Lieb lower-bounding joint system-fragment.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -129,12 +129,12 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless entropy in nats; physical",
+    "si_dimensions": "1 (dimensionless entropy in nats; physical)",
     "codata_or_pdg_anchor": "CODATA 2022 exact h = 6.62607015e-34 J*s, c",
     "characteristic_lab_scale": "Multi-photon 780 nm polarization branching",
     "breakdown_scale": "Planck scale l_P ~ 1.616e-35 m where",
     "falsification_protocol": {
-      "observable_inequality": "R_delta * (1 - delta) * S_S <= 2 * (2 * pi * R",
+      "observable_inequality": "R_delta * (1 - delta) * S_S <= 2 * (2 * pi * R)",
       "apparatus_class": "Multi-qubit photonic interferometric quantum",
       "refuting_outcome": "Tomographically certified environment",
       "executable_check_ref": "PhysProof.qd_w26_second_fragment_discord_and_unbalanced_excess_matches_derived"

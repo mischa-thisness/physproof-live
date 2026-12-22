@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.NeuralControl.DuffingCert.Shard13",
   "fingerprints": {
-    "decl_sig_sha256": "427cc35dc9d578b8bca5c608402089519332b3cb63901f309b8cc264b4fb07c4",
+    "decl_sig_sha256": "bfea0b142574f76b53b123b6c18aa12b82307f5e53fbd66cea4075fbedc44abb",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Dyadic x and v bisections partition sub-box 13 into fourteen fixed-point cells that all pass.",
-    "paper_vs_kernel_trap": "Proves only Boolean tree acceptance on integer box shardBox13; real soundness and full domain union live outside.",
+    "paper_vs_kernel_trap": "Accepts the Q4.11 certificate for shardBox13 alone; global domain completeness relies on combining all shards.",
     "key_equation_ascii": "checkCertTree duffingSpec shardBox13 shardTree13 = true",
     "glossary_anchors": [
       "lyapunov-crown",

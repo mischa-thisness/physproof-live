@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Cognition.AwarenessBridge",
   "fingerprints": {
-    "decl_sig_sha256": "b11c4db556fa80178494b623154befded5b77697fe59e6277666bf69ff004839",
+    "decl_sig_sha256": "f74426225b8488340557e5cdccab39b2ad95fe7d6c4de9e7ea268a3d4bcf0ea8",
     "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
     "empirical_links_sha256": "3248c26b63cc2892cd2d85428e5f92dc172ef53f73e49e957e75aff051fdc34c"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Encodes a hardcoded four-condition lookup census of Common Model.",
-    "formal_envelope": "Hardcoded finite enumerations (AwarenessCondition.",
+    "formal_envelope": "Finite enumerations over AwarenessCondition and CognitiveCurrency paired with compact metric net covers and three open convergence gaps.",
     "proof_engine": "Decidable finite case evaluation, Heine-Borel finite."
   },
   "epistemic_audit": {
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "No physical dynamics are formalized: the module pairs a static literature-count table Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Two traps matter: first, smm_convergence_unexhibited, boxological_alignment_not_verification Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Contrasts a four-condition literature arrival table where conditionArrivals vanishes on a2Thermodynamic against compact-set epsilon-net precision bits.",
+    "paper_vs_kernel_trap": "Three convergence claims in commonModelPermanentGaps remain open sorry stubs, and ReflexiveSystem separates self-reference from self-modeling using toy examples.",
     "key_equation_ascii": "conditionArrivals(a2Thermodynamic) = 0; S subset",
     "glossary_anchors": [
       "permanent-sorry-registry"

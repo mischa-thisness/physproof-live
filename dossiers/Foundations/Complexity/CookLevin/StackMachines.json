@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.StackMachines",
   "fingerprints": {
-    "decl_sig_sha256": "133835126918f0c33929aad486811892966d3e135161f596f3413ab1f860f341",
+    "decl_sig_sha256": "b00501f1dc15465b9e72426d9c22baffffcf091dd3f4985d60d24b56f437f5ed",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -18,7 +18,7 @@
   },
   "summary": {
     "plain_thesis": "Pure computational TM2 machine formalization without physical dynamics implementing linear-time stack transfer, dual-target stack forking.",
-    "formal_envelope": "Proves exact TM2 configuration traces and StateTransition.EvalsToInTime bounds for MachineTransfer.transferAtInTime in |base src| +.",
+    "formal_envelope": "Proves TM2 traces and EvalsToInTime bounds for transferAtInTime in (base src).length + 1 steps.",
     "proof_engine": "Tracks functional tape updates across inductive step traces using funext and by_cases."
   },
   "epistemic_audit": {
@@ -92,7 +92,7 @@
     {
       "hypothesis_label": "Distinct source and destination stack indices",
       "formal_binder": "(distinct : src ≠ dst)",
-      "what_breaks_if_dropped": "When src = dst, loopAt pops the head of src and immediately pushes.",
+      "what_breaks_if_dropped": "When src = dst, loopAt pops the head of src and pushes back onto src, failing termination and breaking transferAt_steps.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -109,7 +109,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
-    "headline_decl": "PhysProof.CookLevin.Machines.MachineCopy.copyInTime",
+    "headline_decl": "PhysProof.CookLevin.Machines.MachineTransfer.update_tapesAt_src_inline_MachineTransfer",
     "informal_claim": "Given pairwise distinct stacks source, destination, and scratch with base scratch = [].",
     "key_tactic_idioms": [
       "simp",

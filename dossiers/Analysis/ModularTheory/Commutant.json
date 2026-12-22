@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ModularTheory.Commutant",
   "fingerprints": {
-    "decl_sig_sha256": "cef2df9f1bc1716de373353ff9d681a736a3df2f1a0c5fda3d78e08c713ac29d",
+    "decl_sig_sha256": "7436876784d573b21b9c3639fbeb7b2b1ccacf6bd017651e040acd5b37123154",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -18,7 +18,7 @@
   },
   "summary": {
     "plain_thesis": "Constructs dual StandardModularData on the commutant von Neumann algebra by reflecting the real spectral calculus.",
-    "formal_envelope": "Maps any StandardModularData over a complete complex Hilbert space to dual StandardModularData on its.",
+    "formal_envelope": "Maps any StandardModularData on a complex Hilbert space to dual `commutantData` on its commutant algebra.",
     "proof_engine": "Identifies the closed commutant Tomita graph via spectral reflection of half-resolvents."
   },
   "epistemic_audit": {
@@ -117,7 +117,7 @@
       "ext",
       "simp"
     ],
-    "anti_goodhart_lesson": "Defining commutant modular unitaries ad hoc without deriving reverse_halfGraph from spectralReflection would.",
+    "anti_goodhart_lesson": "Defining commutant unitaries ad hoc without deriving `reverse_halfGraph` from `spectralReflection` would sever dual Tomita faithfulness.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

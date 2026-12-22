@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.NeuralControl.DuffingCert.Shard04",
   "fingerprints": {
-    "decl_sig_sha256": "c3c5e9c8a91e10875f04e2569607248ab291a6e5da2a13fa12541cf2d9432cf8",
+    "decl_sig_sha256": "e54ea7bc23eb55e13c6d7779487f3e10043f5bcc8b49070ca16b9c9487a6b0a4",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "On outer phase-space tile 04, recursive dyadic subdivision isolates crossing controller ReLUs so each.",
+    "physical_picture": "On outer tile shardBox04, dyadic splits discharge 16 decrease leaves and exclude 3 outside-sublevel leaves.",
     "paper_vs_kernel_trap": "Although framed around nonlinear Duffing stabilization, this module executes only a finite Boolean decide check.",
     "key_equation_ascii": "checkCertTree duffingSpec shardBox04 shardTree04 = true",
     "glossary_anchors": [

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.BellTheorem",
   "fingerprints": {
-    "decl_sig_sha256": "1f8677fe043e29693ca0c1258bca8bbfb2fd3ed47b72c2c76355fac720b3d572",
+    "decl_sig_sha256": "1f98ba333162fb4fb20f065884022fa18bfb75e5f491928548083fabd64998a8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "8de8099011a24ef72cdff3ab811e63532756a117bbfb9fa576f6c428b6d92b9e"
   },
@@ -56,7 +56,7 @@
   "empirical": {
     "tier": "E4",
     "modality": "direct_experiment",
-    "observable": "Dimensionless CHSH correlation S = |E(a0,b0) +.",
+    "observable": "CHSH correlation sum tested against the local-realist ceiling of 2.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.PageWoottersTimeEmergenceTest",
@@ -85,8 +85,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Local hidden-variable strategies assigning pre-existing [-1, 1]-bounded outcomes at distant Formalized and typechecked directly inside.",
-    "paper_vs_kernel_trap": "Paper CHSH proofs often skip measure integrability and LHV non-vacuity; here Formalized and typechecked directly inside.",
+    "physical_picture": "Local hidden variables assign bounded responses in [-1, 1], capping CHSH below 2.",
+    "paper_vs_kernel_trap": "Texts skip measurability and non-emptiness; product_integrable proves integrability.",
     "key_equation_ascii": "|E(0,0) + E(0,1) + E(1,0) - E(1,1)| <= 2 < 2 * sq",
     "glossary_anchors": [
       "hensen-bell"
@@ -111,12 +111,12 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless normalized two-party",
+    "si_dimensions": "1 (dimensionless normalized two-party)",
     "codata_or_pdg_anchor": "CODATA 2022 exact speed of light in vacuum c",
-    "characteristic_lab_scale": "Spacelike baseline L = 1.28 km (Hensen 2015",
-    "breakdown_scale": "Timelike light-travel overlap Delta_x <= c *",
+    "characteristic_lab_scale": "Spacelike baseline L = 1.28 km (Hensen 2015)",
+    "breakdown_scale": "Timelike light-travel overlap Delta_x <= c.",
     "falsification_protocol": {
-      "observable_inequality": "|S_LHV| <= 2 < S_QM_singlet = 2 * sqrt(2) =",
+      "observable_inequality": "|S_LHV| <= 2 < S_QM_singlet = 2 * sqrt(2).",
       "apparatus_class": "Loophole-free event-ready spin-entanglement",
       "refuting_outcome": "High-fidelity spacelike-separated singlet",
       "executable_check_ref": "PhysProof.pw_time_malus_visibility_matches_derived"

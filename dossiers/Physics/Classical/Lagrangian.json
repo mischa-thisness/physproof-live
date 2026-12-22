@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Classical.Lagrangian",
   "fingerprints": {
-    "decl_sig_sha256": "2f84a7f04faee2da8928eb0df3beb337cb2e53122903f6b0973dc73a7f83d24b",
+    "decl_sig_sha256": "3d47229b553dca3587090b17453e392eb0ec7f175b71a71036ce6b03ece7bc54",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Models 1D conservative point-particle trajectories by integrating an autonomous Lagrangian L(q(t), qdot(t)) over time intervals [a.",
+    "physical_picture": "Models 1D conservative point-particle trajectories by integrating an autonomous Lagrangian over closed time intervals from a to b.",
     "paper_vs_kernel_trap": "Textbooks differentiate under the action integral and localize on a single fixed interval [a, b] for multi-DOF.",
     "key_equation_ascii": "d/dt (dL/dqdot) - dL/dq = 0  <->  delta S[q] = 0 for all a < b",
     "glossary_anchors": [
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Vanishing endpoint variations",
       "formal_binder": "(hηa : η a = 0) (hηb : η b = 0)",
-      "what_breaks_if_dropped": "Without hηa : η a = 0 and hηb : η b =.",
+      "what_breaks_if_dropped": "Without hηa: η a = 0 and hηb: η b.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.first_variation_by_parts",
       "witness_module": "PhysProof.Physics.Classical.Lagrangian"

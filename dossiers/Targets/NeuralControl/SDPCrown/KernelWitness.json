@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.NeuralControl.SDPCrown.KernelWitness",
   "fingerprints": {
-    "decl_sig_sha256": "d3ed03292506cec74f6eb63b29da8c014ed4df1c649264ee82fc5ff04b472c22",
+    "decl_sig_sha256": "5c8614b22c77e75e122cf01bdee12c1908cbdfbf6f993fec03f22e5ee8454368",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel witness soundness bridge (E0, assert_pure_kernel on all 3 public theorems, 4."
+    "audit_notes": "Pure-kernel witness soundness bridge (E0, assert_pure_kernel on all 3 public theorems, 4)."
   },
   "literature": {
     "bib_keys": [
@@ -46,7 +46,7 @@
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib4 provides Finset.sum and real.",
       "physlib_physlean": "No SDP-CROWN dual witness checkers.",
-      "coq_rocq": "Coq SDP checkers (such as.",
+      "coq_rocq": "Coq SDP checkers (such as).",
       "isabelle_afp": "Isabelle AFP SDP/SOS tools check.",
       "other_lean": "Completes the zero-Mathlib-checker + Mathlib-real-soundness."
     }
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "An untrusted numerical SDP solver searches in floating point for linear lower-bound slopes Formalized and typechecked directly inside the Lean.",
+    "physical_picture": "Translates accepted integer SDP-CROWN dual bounds into real l2-ball inequalities via checkRatBallWitness_sound.",
     "paper_vs_kernel_trap": "Closed-form optimization over lambda > 0 in SDP-CROWN introduces square roots that cannot be evaluated.",
     "key_equation_ascii": "checkRatBallWitness(w) = true  ==>  forall ||x - xhat||_2 <= rho, g . x + marginNum/m",
     "glossary_anchors": [
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Boolean acceptance of scale positivity, lambda positivi",
       "formal_binder": "(hok : checkRatBallWitness w = true)",
-      "what_breaks_if_dropped": "Dropping hok : checkRatBallWitness w = true loses both the integer.",
+      "what_breaks_if_dropped": "Dropping hok : checkRatBallWitness w = true loses positivity of scale, lamNum, lamDen, marginDen and the dual bound.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -117,5 +117,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend RatBallWitness and checkRatBallWitness_sound to the ellipsoid-inter-box formulation (Theorem C.1."
+  "open_next_step": "Extend RatBallWitness and checkRatBallWitness_sound to the ellipsoid-inter-box formulation (Theorem C.1)."
 }

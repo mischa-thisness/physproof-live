@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.SpectralTheory.BorelPVM4FunctionalCalculus",
   "fingerprints": {
-    "decl_sig_sha256": "f194bc7132c873d6bdae71a4477c9b749a1a5c1eaa6da632e223d59f990032cc",
+    "decl_sig_sha256": "6392124ec6079ce9b45a6ba0cea48ca407f34046c309b9c1b63bbd5c492e2ea2",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Constructs a bounded Borel functional calculus for joint four-variable projection-valued measures on complex Hilbert.",
-    "formal_envelope": "Maps measurable uniformly bounded complex symbols on four-dimensional real space to continuous.",
+    "formal_envelope": "Maps uniformly bounded measurable complex symbols on four-dimensional real space to bounded operators.",
     "proof_engine": "Transports scalar Borel PVM integration via a measurable standard-Borel encode."
   },
   "epistemic_audit": {
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Motivated by quantum observables with four commuting spectral coordinates, this purely mathematical layer integrates.",
+    "physical_picture": "For observables with four commuting spectral coordinates, this layer integrates bounded measurable symbols through a standard-Borel code.",
     "paper_vs_kernel_trap": "Textbooks build multivariable Stieltjes product measures directly, whereas Lean pushes BorelPVM4 to R via embeddingReal.",
     "key_equation_ascii": "<u, boundedOp(E, f) v> = integral_{R^4} f(q) d<u, E(q) v>,  ||boundedOp(E, f)|| <= C",
     "glossary_anchors": [

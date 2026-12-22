@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonStrongCouplingDecayGeneral",
   "fingerprints": {
-    "decl_sig_sha256": "fd5f5cbc9c5ba970e4d1de6753e7dd8063f53342bf38cd89b15daa2a3efe0de3",
+    "decl_sig_sha256": "74097ace91df8e7a1d29152a7ba3d8afcfe98433428e7123de80fd39f6ef4520",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Higher spacetime dimensions increase plaquette branching degreeBound d per plaquette, shrinking the subcritical beta window where.",
+    "physical_picture": "Higher dimension raises degreeBound d, narrowing the beta window where decayRateGen stays positive.",
     "paper_vs_kernel_trap": "Lean real division by zero returns zero, so vanishing degreeBound d for d < 2 collapses.",
-    "key_equation_ascii": "|cov(F, G)| <= C_d(beta, K) * exp(-decayRateGen(d, beta) * m)   for 0 < beta < 1 / (4",
+    "key_equation_ascii": "|cov(F, G)| <= C_d(beta, K) * exp(-decayRateGen(d, beta) * m)   for 0 < beta < 1 / (4)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "gate0-anti-goodhart",
@@ -113,9 +113,9 @@
       "linarith",
       "positivity"
     ],
-    "anti_goodhart_lesson": "In Lean, real division by zero returns 0 rather than failing; without.",
+    "anti_goodhart_lesson": "Division by zero returns zero in Lean, so small_coupling_of_lt_threshold needs 2 <= d.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Lift the intrinsic ENNReal supremal decay-rate observable of WilsonStrongCouplingDecayRate from d =."
+  "open_next_step": "Lift the intrinsic ENNReal supremal decay-rate observable of WilsonStrongCouplingDecayRate from d."
 }

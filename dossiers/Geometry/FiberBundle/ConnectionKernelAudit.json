@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Inspects transitive Lean kernel axiom closures of three already-elaborated schematic lemmas rather.",
+    "hypothesis_delta": "Inspects transitive Lean axiom closures of three elaborated schematic lemmas rather than proving new geometric theorems.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses Lean 4 environment axiom.",
@@ -103,17 +103,7 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": null,
-  "ai_rlvr": {
-    "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "None",
-    "informal_claim": "Compile-time assert_pure_kernel checks confirm three ConnectionForm horizontal-lift lemmas depend only on standard.",
-    "key_tactic_idioms": [
-      "exact",
-      "simp"
-    ],
-    "anti_goodhart_lesson": "Axiom-purity gates catch transitive custom-axiom leaks at compile time, preventing.",
-    "difficulty_tier": "grad_research"
-  },
+  "ai_rlvr": null,
   "explorer_hooks": null,
   "open_next_step": "Extend pure-kernel compile-time certificates to smooth manifold connection lifts once."
 }

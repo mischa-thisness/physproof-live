@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.BranchingStateFidelity",
   "fingerprints": {
-    "decl_sig_sha256": "ab7262fe3446686d1cf3d0fe8c09119b7db2fd66aa9ebb179a5240a903cc69d6",
+    "decl_sig_sha256": "7adcc6ef107bdce1635a1348a9c2b5b6803f9de58a64b9abcb4e5ee7324cb7bb",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "73802bdcd64e58d2e005777caa8a515c34e1300518dd822ddd917e06a6f9703d"
   },
@@ -49,7 +49,7 @@
       "physlib_physlean": "Absent in PhysLean",
       "coq_rocq": "No nonorthogonal branching Schmidt ceiling",
       "isabelle_afp": "No nonorthogonal branching separable bound.",
-      "other_lean": "Extends GHZFidelityWitness from r =."
+      "other_lean": "Extends GHZFidelityWitness from r."
     }
   },
   "empirical": {
@@ -116,9 +116,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Two nonorthogonal environment branches with real overlap r diagonalize into symmetric Formalized and typechecked directly inside the Lean.",
-    "paper_vs_kernel_trap": "Textbook derivations divide by the antisymmetric norm factor unguardedly, whereas Lean Formalized and typechecked directly inside the Lean 4.",
-    "key_equation_ascii": "||coefficients(r, 0)||^2 = (1 + r)/2; F(branchTar",
+    "physical_picture": "Two nonorthogonal environment branches with real overlap r diagonalize into an orthonormal schmidtPair yielding a sharp product-fidelity ceiling.",
+    "paper_vs_kernel_trap": "Papers divide by antisymmetric normalization factors casually, whereas sqrt_denominator_ne_zero explicitly enforces r < 1 before constructing schmidtPair.",
+    "key_equation_ascii": "||coefficients(r, 0)||^2 = (1 + r)/2; F(branchTar)",
     "glossary_anchors": [
       "quantum-darwinism"
     ]
@@ -142,12 +142,12 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless state fidelity and branch",
-    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h =",
+    "si_dimensions": "1 (dimensionless state fidelity and branch)",
+    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h.",
     "characteristic_lab_scale": "Photonic polarization branching setting",
-    "breakdown_scale": "Overlap r near 1 where entanglement gap (1",
+    "breakdown_scale": "Overlap r near 1 where entanglement gap (1)",
     "falsification_protocol": {
-      "observable_inequality": "F_meas(rho_sep, branchTarget) > (1 + r) / 2 +",
+      "observable_inequality": "F_meas(rho_sep, branchTarget) > (1 + r) / 2.",
       "apparatus_class": "Certified separable product-mixture",
       "refuting_outcome": "Separable bipartite preparation exceeding",
       "executable_check_ref": "PhysProof.Validation.QDBranchingBBridge.qd_br_w18_minor_schmidt_ceiling_sum_and_angle5_bounds_matches_derived"

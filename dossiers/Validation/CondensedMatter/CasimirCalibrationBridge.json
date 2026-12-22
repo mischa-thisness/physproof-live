@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.CondensedMatter.CasimirCalibrationBridge",
   "fingerprints": {
-    "decl_sig_sha256": "513d1d6f874a95c6545a659966476fe84f07ea21b08c673c38bdc4ed4aeedca6",
+    "decl_sig_sha256": "8a1d54caaf0830b9d17ef13a0fb246ad614fed604f64ef4fb58c931ba76175ce",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "The actual nonzero harmonic trajectory forces the.",
+    "plain_thesis": "Derives calibrated force-gradient intervals from nonzero harmonic trajectory dynamics.",
     "formal_envelope": "Checks 30 kernel declarations in CasimirCalibrationBridge.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, omega)."
   },

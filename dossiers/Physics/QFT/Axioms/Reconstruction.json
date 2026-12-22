@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Axioms.Reconstruction",
   "fingerprints": {
-    "decl_sig_sha256": "2fac6e71309f8eab7f63b65f8bf55a0e3309964fe3e4271dfba77e813e0baf97",
+    "decl_sig_sha256": "9f990e7c2299f39f1b64f6bebb28f50c0d12bf0f6c3828a935b8e4ba2a338cc5",
     "axiom_closure_sha256": "a393defee22ef52e407a8e659694c057997c11c38d3891400f3dafe44ae7ae28",
     "empirical_links_sha256": "f29cea29c00d217a1862fe4d96db009b59f0ea155abf2014c0cfb6a870628bac"
   },
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Wick rotation converts oscillatory Minkowski time evolution exp(-i H t) into damped Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Osterwalder-Schrader (1973, 1975) reconstructs a unique Wightman QFT from all n-point Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Wick rotation turns oscillatory time evolution into damped semigroups on OS_HilbertSpace, bounding correlations via OS_cauchy_schwarz and contraction iteration.",
+    "paper_vs_kernel_trap": "Osterwalder-Schrader reconstructs a theory from all n-point distributions, while this module still relies on reconstruction axioms and contains sorry.",
     "key_equation_ascii": "<f, T(tau) f>_OS <= ||f||_OS * ||T(2*tau) f||_OS",
     "glossary_anchors": [
       "aqft-wightman"
@@ -104,12 +104,12 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.OS_reconstruction_unconditional",
-    "informal_claim": "Given any OSTheory input (which the proof ignores).",
+    "informal_claim": "Given any OSTheory input, OS_massGap_existential_is_hypothesis_free exhibits an existential witness without tying the reconstructed field theory to that input.",
     "key_tactic_idioms": [
       "dyadic 2^k Cauchy-",
       "support-preserving"
     ],
-    "anti_goodhart_lesson": "An existential target exists qft : WightmanTheory ...",
+    "anti_goodhart_lesson": "An existential conclusion claiming some WightmanTheory exists can ignore its OSTheory hypothesis; OSReconstructionTwoPointTie binds reconstructed correlators to the input.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

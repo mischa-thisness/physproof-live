@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.InformationTheory.QuantumEntropy.SandwichedRenyi",
   "fingerprints": {
-    "decl_sig_sha256": "2051ee06f50d1e620a3b7d24f830cc5daaf7e5ce413b0a6004a88df6ea9f8db3",
+    "decl_sig_sha256": "c6cdbf21895a17cf4f4324e212aeb8ac979e2e2dd8dfa079b4d09c0cdaffaf75",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -80,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Conjugating a state symmetrically by negative powers of a reference state restores positivity Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Symmetric conjugation by negative powers of a positive-definite reference state restores positivity before applying Schatten norms.",
     "paper_vs_kernel_trap": "Papers differentiate matrix holomorphic functions implicitly, whereas Lean proves entrywise strip differentiability with positive eigenvalues.",
     "key_equation_ascii": "A^(i*t) in U(n),  A^(z1 + z2) = A^z1 * A^z2  (A > 0)",
     "glossary_anchors": [

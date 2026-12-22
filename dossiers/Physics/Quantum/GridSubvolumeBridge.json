@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GridSubvolumeBridge",
   "fingerprints": {
-    "decl_sig_sha256": "a8a0dcbd7ec00e8b2dd07ec4dd381efd7602ae7ddeace397b5307dfeec89b7bd",
+    "decl_sig_sha256": "cea2cbc73fbed33d6e0c42bf8d8a6bd174d7115545dece15e8ae5cc1f8c3cd15",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Transports the vendored openai/math 2D gapped square-box subvolume entanglement bound S(Omega_box) <= C *.",
+    "plain_thesis": "Transports the vendored 2D gapped square-box subvolume law bound into GridQuantumState.",
     "formal_envelope": "Pure-kernel definitional equivalence bridge across all grid sizes L, qudit dimensions q.",
     "proof_engine": "Constructs lattice-edge bijection edgeEquiv and proves Hamiltonian, gappedness, and Hermitian-eigenvalue."
   },
@@ -41,9 +41,9 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Forwards the unconditional 2D gapped square-box subvolume bound S <= C *.",
+    "hypothesis_delta": "Forwards the unconditional 2D gapped square-box bound S ≤ C n^(1+e) with 0 < e < 1.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Uses Mathlib4 Hermitian matrix eigenvalues.",
       "physlib_physlean": "Not covered in PhysLean/HepLean.",
       "coq_rocq": "No 1D or 2D gapped.",
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Unique/frustration-bounded gapped ground states (spectral gap >= Delta > 0).",
       "where_idealization_breaks": [
-        "Power-law long-range interactions (1/r^alpha with small alpha, e.g."
+        "Power-law long-range interactions (1/r^alpha with small alpha, e.g)."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Strictly positive uniform spectral gap Delta > 0",
       "formal_binder": "(hΔ : 0 < Δ)",
-      "what_breaks_if_dropped": "Gapless 2D frustrated or metallic/critical lattice Hamiltonians (Delta = 0) can.",
+      "what_breaks_if_dropped": "Gapless 2D lattice Hamiltonians (Δ = 0) can violate uniform subvolume entropy bounds.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.GridQuantumState.uniform_subvolume_square",
       "witness_module": "PhysProof.Physics.Quantum.GridSubvolumeBridge"
@@ -106,7 +106,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.GridQuantumState.uniform_subvolume_square",
-    "informal_claim": "For any qudit dimension q >= 2, interaction norm bound J >.",
+    "informal_claim": "For q ≥ 2, J > 0, and Δ > 0, uniform_subvolume_square bounds box entropy by C n^(1+e).",
     "key_tactic_idioms": [
       "lattice edge bijection e",
       "Hermitian eigenvalue con",

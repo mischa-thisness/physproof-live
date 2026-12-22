@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.MandelstamTammConstant",
   "fingerprints": {
-    "decl_sig_sha256": "4a17fcc015de5fb55786c6325d493f2792b2546dfb9c3ef4ed47080dcf5ca784",
+    "decl_sig_sha256": "d35b3d5dbbf46431a178a3da2075e6dc56994f6330e894399acde3d5cce022cf",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "5ac09cfd54f421d0be6252cf11600bb17f86ae3e350cf7714b9131db93b7c06f"
   },
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Defines the real constants pi/2 and 2/pi, proving tight rational.",
     "formal_envelope": "Pure real-number definitions and closed interval memberships.",
-    "proof_engine": "Combines Mathlib decimal bounds on pi with linear."
+    "proof_engine": "Combines Mathlib bounds on pi with linear arithmetic."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Omits Hilbert-space evolution entirely, isolating only.",
+    "hypothesis_delta": "Omits Hilbert-space dynamics, isolating only real interval bounds on π/2 and 2/π.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses Mathlib pi bounds; QSL.",
@@ -136,9 +136,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Quantum speed limits involve dimensionless factors pi/2 and 2/pi, which this module Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Informal calculations substitute decimal approximations directly, whereas the Lean kernel Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
-    "key_equation_ascii": "mtSaturationCoefficient in [1.5707, 1.5709]; (pi/",
+    "physical_picture": "Quantum speed limits feature reciprocal dimensionless constants mtSaturationCoefficient (π/2) and lloydCeilingCoefficient (2/π).",
+    "paper_vs_kernel_trap": "Informal proofs plug in decimals, whereas mtSaturationCoefficient_mem_band and lloydCeilingCoefficient_mem_band verify exact rational enclosures.",
+    "key_equation_ascii": "mtSaturationCoefficient in [1.5707, 1.5709]; (pi)",
     "glossary_anchors": [
       "empirical-omnibus"
     ]
@@ -147,7 +147,7 @@
     {
       "hypothesis_label": "Exact pi/2 reciprocal scaling",
       "formal_binder": "mtSaturationCoefficient = Real.pi / 2",
-      "what_breaks_if_dropped": "Replacing pi/2 with an uncalibrated constant falsifies.",
+      "what_breaks_if_dropped": "Uncalibrated constants break mt_lloyd_product_eq_one.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -165,7 +165,7 @@
     "si_dimensions": "1 (dimensionless tau * Delta_E / hbar)",
     "codata_or_pdg_anchor": "CODATA 2022 hbar = 1.054571817e-34 J s",
     "characteristic_lab_scale": "tau ~ 10 ns at 25 MHz Rabi splitting",
-    "breakdown_scale": "Bath dephasing rate comparable to Delta_E /",
+    "breakdown_scale": "Bath dephasing rate comparable to Delta_E.",
     "falsification_protocol": {
       "observable_inequality": "tau_orth * Delta_E / hbar >= 15707 / 10000",
       "apparatus_class": "Rabi-driven qubit state-tomography setup",

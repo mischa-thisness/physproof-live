@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.NeuralControl.KernelReplay.CertTree",
   "fingerprints": {
-    "decl_sig_sha256": "84254a6326cabfce7b364f867f564e6eac6b5edf667ae9141b03bd4d8ff05e91",
+    "decl_sig_sha256": "f59231f36b99a987b14dff2ac00d3e99d24eb1322b9ba32729f89116c3c94910",
     "axiom_closure_sha256": "81657e02572e4cc2b5ba3b117b03dd405fea9e270a1dee0c62fd634d81ff744c",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Defines zero-Mathlib executable Boolean checkers for 2D binary-space-partition Lyapunov trees (LyapCertSpec, CertTree.",
+    "plain_thesis": "Defines zero-Mathlib executable checkers for 2D binary-space-partition Lyapunov trees.",
     "formal_envelope": "Defines LyapCertSpec, CertTree, leaf checkers, and path lookup helpers.",
     "proof_engine": "Constructive zero-axiom structural recursion and integer order equivalences."
   },
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Models discrete-time neural Lyapunov verification as recursive axis-aligned rectangle splitting in 2D Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Staying strictly zero-Mathlib for standalone kernel replay means CertTree.lean proves only the syntactic Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Models 2D Lyapunov verification as recursive axis-aligned rectangle splitting via CertTree and checkCertTree.",
+    "paper_vs_kernel_trap": "Staying zero-Mathlib means CertTree proves syntactic split equivalences here and defers real soundness to RealBridge.",
     "key_equation_ascii": "checkCertTree spec b (splitX m l r) <-> b.x.lo <= m <= b.x.hi /\\ check l /\\ check r",
     "glossary_anchors": [
       "lyapunov-crown",
@@ -105,7 +105,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.NeuralControl.KernelReplay.LyapCertSpec",
+    "headline_decl": "PhysProof.NeuralControl.KernelReplay.checkCertTree_splitX_iff",
     "informal_claim": "Structure LyapCertSpec packages discrete Duffing ZOH parameters, a dyadic MLP.",
     "key_tactic_idioms": [
       "decide",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.AlphaFourWayBridge",
   "fingerprints": {
-    "decl_sig_sha256": "1b04709306ba26af848046f29154a67e6fdd5fb0fb1bf33591a0889a86ce1446",
+    "decl_sig_sha256": "80e6b8e95dcffcf0ed7abdef178c8f9fb31473a9254a05ddd001cc9d623fc584",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "d88c0f50acdec1d1c7e96a2ade9beeec10c38fba502e6a5e6c57f5c9ae2aa2ff"
   },

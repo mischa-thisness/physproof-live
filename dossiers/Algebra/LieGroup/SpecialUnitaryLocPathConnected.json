@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.SpecialUnitaryLocPathConnected",
   "fingerprints": {
-    "decl_sig_sha256": "46a6c9678e0909ce4f985d86d915014da584af171724aebbabec3597488b0cb8",
+    "decl_sig_sha256": "3fea482516f483cb943c002307d311b68b832ade265051325d0bba23ef7b8147",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Discharges LocallyPathConnectedSpace (SU n) inductively from two open punctured-sphere first-column charts without.",
+    "hypothesis_delta": "Proves LocallyPathConnectedSpace on SU(n) inductively from punctured-sphere charts without invoking manifold atlases.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Defines LocallyPathConnectedSpace and Matrix.specialUnitaryGroup but.",
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Openness of covering chart U in the ambient topology",
       "formal_binder": "(hU : IsOpen U)",
-      "what_breaks_if_dropped": "Without IsOpen U, subtype inclusion is not an open map, so.",
+      "what_breaks_if_dropped": "Without IsOpen U, subtype inclusion is not an open map, so local path-connected bases fail to stay open.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

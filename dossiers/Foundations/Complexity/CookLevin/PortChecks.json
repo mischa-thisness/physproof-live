@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.PortChecks",
   "fingerprints": {
-    "decl_sig_sha256": "fd550f8d7c4d539ff55447a863be9a95f8013ca62fe81d8de80be6e4d21205f5",
+    "decl_sig_sha256": "b2aee1726b2db1f09e11ab3aefa142694d0e584542770fe7b4431c096fb90113",
     "axiom_closure_sha256": "81657e02572e4cc2b5ba3b117b03dd405fea9e270a1dee0c62fd634d81ff744c",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "Models a minimal single-constraint, two-port Boolean XOR check whose two ports query distinct variables.",
     "paper_vs_kernel_trap": "Epistemic scope note: despite the module header summarizing local tableau satisfiability equivalence with machine acceptance.",
-    "key_equation_ascii": "xorCSP : LocalCSP Bool (Fin 2) Unit (Fin 2)  /\\  xorCSP.Satisfiable  (exists a : Fin ",
+    "key_equation_ascii": "xorCSP : LocalCSP Bool (Fin 2) Unit (Fin 2)  /\\  xorCSP.Satisfiable  (exists a : Fin)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "gate0-anti-goodhart",
@@ -103,18 +103,7 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": null,
-  "ai_rlvr": {
-    "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.CookLevin.xorCSP",
-    "informal_claim": "Defines xorCSP : LocalCSP Bool (Fin 2) Unit (Fin 2).",
-    "key_tactic_idioms": [
-      "refine",
-      "decide",
-      "intro"
-    ],
-    "anti_goodhart_lesson": "A complex LocalCSP framework could accidentally carry contradictory field invariants.",
-    "difficulty_tier": "grad_research"
-  },
+  "ai_rlvr": null,
   "explorer_hooks": null,
   "open_next_step": "Promote unnamed tableau-acceptance example checks in PortChecks into named exported."
 }

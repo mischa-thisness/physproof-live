@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridLayerGround",
   "fingerprints": {
-    "decl_sig_sha256": "b25b44e211357d849e0a5dd5871183a02ee82dd55450fe06bde15e8e05bffcea",
+    "decl_sig_sha256": "e8ca0b60f1d1f20820841517780a2def01ff2512e0a51112daf7139ca3ae5948",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Constructs explicit nearest-neighbor gapped 2D grid Hamiltonians whose unique ground states are prepared.",
-    "formal_envelope": "Defines layerDressedOnsite and layerDressedInteraction by conjugating productHamiltonian c with layerUnitary layer, proving.",
+    "formal_envelope": "Conjugates productHamiltonian by layerUnitary to obtain gapped nearest-neighbor grid terms.",
     "proof_engine": "Disjoint-support conjugation invariance and unitary spectral preservation via simp, rw."
   },
   "epistemic_audit": {
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "Conjugating a sum of single-site projectors by pairwise-disjoint two-site edge unitaries leaves untouched vertices.",
     "paper_vs_kernel_trap": "Physicists call U H_0 U^dagger local by light-cone inspection, whereas Lean must explicitly partition vertices.",
-    "key_equation_ascii": "H_dressed = U (sum_v P_v) U^dagger = sum_{v notin S} P_v + sum_{e in layer} U_e (P_{e",
+    "key_equation_ascii": "Hamiltonian (layerDressedOnsite layer c) (layerDressedInteraction layer c) = conjugateHamiltonian (layerUnitary layer) (productHamiltonian c)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "pp-pillars"

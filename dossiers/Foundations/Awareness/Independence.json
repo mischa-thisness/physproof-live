@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Awareness.Independence",
   "fingerprints": {
-    "decl_sig_sha256": "3303657e95b2eb747e87e668eafbc053c7266976333a5f04b45c3577ab4af29a",
+    "decl_sig_sha256": "b5faefc7e0f5f09215f6022456ba772b17571c5760be3b106b7e570d9c5eee29",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Evaluates four-way logical irredundancy at fixed tolerance 0.03 on minimal.",
+    "hypothesis_delta": "Evaluates four-way logical irredundancy at fixed tolerance 0.03 on minimal concrete countermodel witnesses failA1System through failA4System.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "absent",
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Shows none of the four Core conditions is logically redundant: a record Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Logical independence here uses minimal syntactic Unit-state countermodels rather than physical devices: failA2System Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "key_equation_ascii": "(exists S, A2 /\\ A3 /\\ A4 /\\ ~A1) /\\ (exists S, A1 /\\ A3 /\\ A4 /\\ ~A2) /\\ (exists S, ",
+    "physical_picture": "Demonstrates none of conditions A1 through A4 is redundant by exhibiting failA1System through failA4System, each breaking only one condition.",
+    "paper_vs_kernel_trap": "Mutual independence in awareness_conditions_independent relies on minimal Unit-state syntactic countermodels such as failA2System rather than physical laboratory apparatus.",
+    "key_equation_ascii": "(exists S, A2 /\\ A3 /\\ A4 /\\ ~A1) /\\ (exists S, A1 /\\ A3 /\\ A4 /\\ ~A2) /\\ (exists S)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "gate0-anti-goodhart",
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Condition A2 ThermodynamicGrounding requirement",
       "formal_binder": "(ThermodynamicGrounding S conjunct in IsAware)",
-      "what_breaks_if_dropped": "Dropping ThermodynamicGrounding (0 < S.P.temperature) admits failA2System, which satisfies.",
+      "what_breaks_if_dropped": "Dropping ThermodynamicGrounding (0 < S.P.temperature) admits failA2System, which satisfies AlphabetizationClosure, HonestlyClassifies, and EmpiricallyAnchored S 0.03 while failing A2.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Awareness.A2_independent",
       "witness_module": "PhysProof.Foundations.Awareness.Independence"

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.PositiveAdjointMatrixLieAlgebra",
   "fingerprints": {
-    "decl_sig_sha256": "dd9ae5c4412c8f0f1dc493602af588d8665f638fe89fe4ff875b9589210a7a92",
+    "decl_sig_sha256": "f4319edbe6619fc478ea29a3c276fe4b058cb3fce321f5e6237fc59d2c2e3a0a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Proves real matrix Lie subalgebras closed under a positive-Gram adjoint have Killing.",
     "formal_envelope": "Constructs the Q-weighted trace inner product, proves J-twisted Killing sum-of-squares.",
-    "proof_engine": "Vectorizes trace pairings via Kronecker products of positive."
+    "proof_engine": "Vectorizes trace pairings via Kronecker products of positive Gram matrices and their inverses."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -42,7 +42,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Bypasses complex Jordan-Chevalley decomposition by expressing killingForm(J.",
+    "hypothesis_delta": "Bypasses complex Jordan-Chevalley theory via the real sum-of-squares identity killing_adjoint_sum.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Connects concrete Q-weighted Hilbert-Schmidt matrix.",
@@ -76,8 +76,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Weighting matrix traces by a positive Gram operator turns real matrix subalgebras Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Textbooks prove Cartan semisimplicity over algebraically closed fields, whereas Lean works directly Formalized and typechecked directly inside the Lean 4 kernel.",
+    "physical_picture": "Weighting matrix traces by positive Gram matrix Q induces tracePair, making adjoint-stable subalgebras semisimple modulo center.",
+    "paper_vs_kernel_trap": "Standard texts prove Cartan semisimplicity over algebraically closed fields, whereas Lean works over reals with adjoint Q.",
     "key_equation_ascii": "killingForm(J A, A) = sum_i ||[A, b_i]||^2 => killingCompl(V) = center(V)",
     "glossary_anchors": [
       "assert-pure-kernel",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ItFromBit.GapCorrectness",
   "fingerprints": {
-    "decl_sig_sha256": "0f25e41cdd3ea7f6de8978601adde6c110459cea003fba4557def94ba70fd068",
+    "decl_sig_sha256": "75308b3a080ef842cee99cdd99ca8465996fbeecdfa57057c7c5aa99ac6dffad",
     "axiom_closure_sha256": "2a860a176b49cbfebd3831b4f2b826e1507c8bb718094de566619828a21af1fe",
     "empirical_links_sha256": "f29cea29c00d217a1862fe4d96db009b59f0ea155abf2014c0cfb6a870628bac"
   },
@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves within an explicit toy-model scope (finite natural-number.",
-    "formal_envelope": "Toy-model verification (scope=toy_model) proving.",
+    "plain_thesis": "Proves unary and bitmap Brainfuck detectors compute hasGap on finite natural-number lists.",
+    "formal_envelope": "Operational verification over FiniteSpectrum for gapDetectorUnaryAST and gapDetectorBitmapAST.",
     "proof_engine": "Combines foldl min/max list lemmas with symbolic."
   },
   "epistemic_audit": {
@@ -31,7 +31,7 @@
     "lineage": {
       "origin": {
         "bib_key": "Ringer2019",
-        "ref": "Sec. 3-4 (Mechanized f",
+        "ref": "Sec. 3-4 (Mechanized f)",
         "role": "Verification paradigm connecting low-level loop."
       },
       "direct_formalized_source": {
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Establishes linear fuel sufficiency ((encodeUnary.",
+    "hypothesis_delta": "Establishes linear fuel sufficiency for gapDetectorUnary_correct and fixed 40000 fuel for bounded bytes.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Uses basic List.foldl Nat.min/Nat.max properties.",
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Given a finite list of natural numbers encoded either as a unary-length Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Never confuse FiniteSpectrum here with a quantum Hilbert-space spectrum (scope=toy_model) Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Encodes a finite list as unary runs or a 32-byte bitmap so Brainfuck scans for a zero-to-positive gap.",
+    "paper_vs_kernel_trap": "FiniteSpectrum is merely List Nat, so gapDetectorBitmap_correct requires elements below 256 rather than quantum eigenvalues.",
     "key_equation_ascii": "fuel >= 25 * |encodeUnary(spec)| + 1200 => bfRunO",
     "glossary_anchors": [
       "headline-scope-ledger"
@@ -104,7 +104,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.gapDetectorUnary_correct",
-    "informal_claim": "For every finite list of natural numbers spec and any.",
+    "informal_claim": "For any FiniteSpectrum and sufficient fuel, unary and bitmap detectors emit hasGap as one byte.",
     "key_tactic_idioms": [
       "Symbolic tape-fram",
       "Inductive List.fol"

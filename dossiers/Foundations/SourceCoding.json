@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationTheory.SourceCoding",
   "fingerprints": {
-    "decl_sig_sha256": "1539fe2f64b79951b5fda71ae62ba09d2c319eb00966014e04833c9ae6f30be2",
+    "decl_sig_sha256": "47d8494f7b1ff736881a1035389145c9f50e149b591567089d98847c3f200da9",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "300c3b501892696bacbf2ffeb36d4efa348b5fda1e41742adc0d0c4593ec2cf4"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel via assert_pure_kernel (0."
+    "audit_notes": "Pure-kernel via assert_pure_kernel (0)."
   },
   "literature": {
     "bib_keys": [
@@ -49,7 +49,7 @@
       "physlib_physlean": "No Shannon source-coding or Kraft.",
       "coq_rocq": "Infotheo formalizes Shannon source coding.",
       "isabelle_afp": "AFP Source_Coding_Theorem formalizes asymptotic block.",
-      "other_lean": "Directly feeds SourceCodingItsCryptoBridge (OTP and."
+      "other_lean": "Directly feeds SourceCodingItsCryptoBridge (OTP and)."
     }
   },
   "empirical": {
@@ -82,7 +82,7 @@
     "corpus_validation_links": [],
     "benchmarks": [
       {
-        "experiment": "ANS/rANS stream-coding redundancy band E[L] - H(p) in bits/symbol (Dud",
+        "experiment": "ANS/rANS stream-coding redundancy E[L] - H(p) in bits/symbol (Duda 2013).",
         "bib_key": "Duda2013",
         "citation_key": "doi:10.48550/arxiv.1311.2540",
         "year": 2013,
@@ -116,8 +116,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Assigning integer codeword lengths ceil(-log_2 p_i) to finite source symbols Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Textbooks ignore zero-probability symbols and identify prefix-free binary Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Assigning integer codeword lengths from ceiling negative log probabilities achieves kraftAdmissible expected length within one bit of entropy.",
+    "paper_vs_kernel_trap": "Textbooks ignore zero-probability symbols, whereas shannonCode_kraft_admissible requires strict positivity on every finite source weight explicitly.",
     "key_equation_ascii": "sum_i 2^(-ell_i) <= 1 => H_2(p)",
     "glossary_anchors": []
   },
@@ -140,7 +140,7 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless information",
+    "si_dimensions": "1 (dimensionless information)",
     "codata_or_pdg_anchor": "IEC 80000-13 bit/shannon",
     "characteristic_lab_scale": "0 bits/symbol redundancy",
     "breakdown_scale": "Single-shot non-dyadic",
@@ -162,5 +162,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Construct the explicit."
+  "open_next_step": "Construct explicit prefix-free binary code trees realizing shannonCode lengths."
 }

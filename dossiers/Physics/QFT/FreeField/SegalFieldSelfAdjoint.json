@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.SegalFieldSelfAdjoint",
   "fingerprints": {
-    "decl_sig_sha256": "502ac74db73cda9efa7791c127749e7bb5670fdad79bc9417d054ebbb6051ca5",
+    "decl_sig_sha256": "c5e63196c477bed1ee323df0ba8bdf573a4ecb27967043f4bd3aae01a71f635d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A smeared bosonic field creates and annihilates single quanta, so states with bounded particle number have.",
+    "physical_picture": "Smeared Segal fields shift particle number by one, giving finite-particle states analytic orbits.",
     "paper_vs_kernel_trap": "Informal physics treats the smeared free field as self-adjoint immediately, whereas the kernel proves unboundedness and closes.",
     "key_equation_ascii": "||Phi(f)^n Psi|| <= (2*(||f||+1))^n * ascFact(N+1, n) * ||Psi|| => Phi(f) ess. self-a",
     "glossary_anchors": [
@@ -107,7 +107,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "segalOperator_essentially_selfAdjoint",
-    "informal_claim": "For every one-particle Hilbert vector, the symmetric bosonic Segal field operator on the dense.",
+    "informal_claim": "For every one-particle vector, the symmetric bosonic Segal operator on finiteParticle is essentially self-adjoint.",
     "key_tactic_idioms": [
       "have",
       "rw",

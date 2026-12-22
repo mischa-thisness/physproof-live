@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.AwarenessTest",
   "fingerprints": {
-    "decl_sig_sha256": "42443ed90fcc39dbf2b5bb1db0e9459a5c70bcb6569cd21fed0dd030ae2821e3",
+    "decl_sig_sha256": "538725b9c6b7b38274aa0757cff64bddbd8225bf66fc10e4a0746e5dd8d3ef66",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "8c788f0cd19b508f364c79bbe012d82e3d5f74802690bf18ccd58109dcab116f"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Self-Measurements — Computable self-measurements of the.",
+    "plain_thesis": "Computable self-measurements of the AWARENESS witness checking conditions A1-A4.",
     "formal_envelope": "Checks 52 kernel declarations in AwarenessTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, simp)."
   },

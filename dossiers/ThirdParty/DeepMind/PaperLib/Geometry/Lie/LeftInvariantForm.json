@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lie.LeftInvariantForm",
   "fingerprints": {
-    "decl_sig_sha256": "9dc48a9897da2e8ff1fe57b362b50fcbddfa56b016ca444feeb9e42411eff756",
+    "decl_sig_sha256": "3d177bd98c91b8a0072e11f2e017f66d0bbd048a1a93fd1726a880c3330286c4",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -31,7 +31,7 @@
       "TauCeti.not_isHamiltonianSymplecticLieGroup_torusSymplecticForm",
       "TauCeti.not_isSymplecticLieGroup_zero_torus"
     ],
-    "audit_notes": "Vendored Apache-2.0 PaperLib module formalizing left-invariant forms and symplectic Lie groups."
+    "audit_notes": "Pure-math Apache-2.0 PaperLib port; zero sorrys, zero custom axioms."
   },
   "literature": {
     "bib_keys": [
@@ -115,7 +115,7 @@
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
     "headline_decl": "TauCeti.IsSymplecticLieGroup.isHamiltonianSymplecticLieGroup_of_simplyConnectedSpace",
-    "informal_claim": "Every simply connected Hausdorff smooth real symplectic Lie group admits a global.",
+    "informal_claim": "Every simply connected Hausdorff smooth real symplectic Lie group admits a unique momentum cocycle.",
     "key_tactic_idioms": [
       "rw",
       "have",

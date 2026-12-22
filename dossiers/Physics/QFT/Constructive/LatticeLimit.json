@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.LatticeLimit",
   "fingerprints": {
-    "decl_sig_sha256": "864a214f075e896c80669c8a77715564dd4a418b3f3ae10e92cb0d6f097015f7",
+    "decl_sig_sha256": "b2de6ff4830101279fa22ce50e7d7cc02212985aa360da5ad40e233672ad4ced",
     "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Not sorry-free: latticeGapSurvivesContinuumLimit uses pure linear arithmetic, whereas latticeGapSurvivesContinuumLimit_unconditional depends on sorryAx."
+    "audit_notes": "Contains sorryAx: latticeGapSurvivesContinuumLimit uses linear arithmetic, whereas latticeGapSurvivesContinuumLimit_unconditional remains unproved."
   },
   "literature": {
     "bib_keys": [

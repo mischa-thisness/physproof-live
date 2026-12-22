@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Awareness.Thermo",
   "fingerprints": {
-    "decl_sig_sha256": "2bb5445b794af58fbe96c591695cb2cc9d8af3d90b395869e8d2c1e8cac44ea3",
+    "decl_sig_sha256": "3f4d6bf84a2a2d92f4044d5c761f769309694ccf2475ede7ffcb4af8c8f14233",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "a907fbe17654ad6f34c8e67474012499f47e584e1b08e854c7184eee146de143"
   },
@@ -33,7 +33,7 @@
     "lineage": {
       "origin": {
         "bib_key": "Bekenstein1981",
-        "ref": "Phys. Rev. D 23, 287 (",
+        "ref": "Phys. Rev. D 23, 287",
         "role": "Establishes universal mass-radius entropy capacity."
       },
       "direct_formalized_source": {
@@ -85,8 +85,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Motivates rich A2 thermodynamic grounding via Landauer's k_B * T * ln Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Thermo.lean does not derive Landauer's principle from statistical mechanics or couple erasure Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Captures Landauer energy dissipation per erasure and Bekenstein storage ceilings as rational inequalities inside ThermoAccounting records.",
+    "paper_vs_kernel_trap": "LandauerAccounted checks a conservative rational upper bracket ln2_ub for log 2 rather than deriving Landauer's principle from statistical mechanics.",
     "key_equation_ascii": "kB_J_per_K * T * ln(2) <= energyPerErasure_J",
     "glossary_anchors": [
       "landauer-principle"
@@ -96,7 +96,7 @@
     {
       "hypothesis_label": "Landauer upper-bracket energy floor",
       "formal_binder": "(h : LandauerAccounted T)",
-      "what_breaks_if_dropped": "Without the rational kB_J_per_K * T.temperature_K *.",
+      "what_breaks_if_dropped": "Without the rational kB_J_per_K * T.temperature_K.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Awareness.subLandauer_fails",
       "witness_module": "PhysProof.Foundations.Awareness.Thermo"
@@ -112,11 +112,11 @@
   },
   "metrology_si": {
     "si_dimensions": "k_B: J K^-1 (kg m^2 s^-2 K^-1); erasure",
-    "codata_or_pdg_anchor": "CODATA 2022 exact defining constant k_B =",
+    "codata_or_pdg_anchor": "CODATA 2022 exact defining constant k_B.",
     "characteristic_lab_scale": "k_B T ln 2 approx 2.82e-21 J/bit at 295 K",
     "breakdown_scale": "Adiabatic floor underestimates heat when",
     "falsification_protocol": {
-      "observable_inequality": "Mean cyclic 1-bit erasure heat Q_erase >=",
+      "observable_inequality": "Mean cyclic 1-bit erasure heat Q_erase.",
       "apparatus_class": "Colloidal optical feedback trap",
       "refuting_outcome": "Repeatable cyclic 1-bit erasure",
       "executable_check_ref": "PhysProof.solar_w5_surpass_power_and_cold_sink_matches_derived"
@@ -125,7 +125,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Awareness.LandauerAccounted.real_bound",
-    "informal_claim": "For any ThermoAccounting record T satisfying.",
+    "informal_claim": "Every ThermoAccounting record satisfying LandauerAccounted obeys the real Landauer lower bound kB_J_per_K * T * log 2 <= energyPerErasure_J.",
     "key_tactic_idioms": [
       "norm_num",
       "have"

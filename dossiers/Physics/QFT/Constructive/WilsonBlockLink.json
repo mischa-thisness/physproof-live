@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonBlockLink",
   "fingerprints": {
-    "decl_sig_sha256": "a47274ae76ea44ace552d5ca7000471ef596828830ebd52ed5d255e67edbae35",
+    "decl_sig_sha256": "718136c28a62ede286518d114bd002e9c46132fe9a15365e30467891194b3b18",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -91,7 +91,7 @@
     {
       "hypothesis_label": "Two-link ordered holonomy product",
       "formal_binder": "(fineLink : Edge d m ⊕ Edge d m → Edge d (2 * m))",
-      "what_breaks_if_dropped": "Keeping only the first fine half-link breaks 2x2 rectangle holonomy matching.",
+      "what_breaks_if_dropped": "Keeping only the first fine half-link fails 2x2 rectangle holonomy equality, refuted by firstHalf_fails_plaquette_pin.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.WilsonBlockLink.firstHalf_fails_plaquette_pin",
       "witness_module": "PhysProof.Physics.QFT.Constructive.WilsonBlockLink"

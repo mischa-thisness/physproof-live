@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.RawData.LandauerRawTrajectoryCert",
   "fingerprints": {
-    "decl_sig_sha256": "f8b24b81562954f4422dd7fa5f688d636e9d223a09984d12f1ccf5dafd2e2bbd",
+    "decl_sig_sha256": "5266e2fa9b347f5230fc43adbf138d33cb2fa00f39b2a2f92aaa2bf617fc37a4",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Certifies pure-CIC_0 rational ln(2) bracketing (693147/10^6 < ln 2 <.",
+    "plain_thesis": "Certifies rational ln(2) bounds between ln2Lo1e6 and ln2Hi1e6 against erasure work.",
     "formal_envelope": "Operates strictly in ZeroAxiomKit pure Init arithmetic.",
     "proof_engine": "Uses 8-term odd-harmonic ln(2) series rational."
   },
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Erasing one bit of memory in an optical-tweezer double-well dissipates at least.",
-    "paper_vs_kernel_trap": "Standard Real.log 2 pulls in classical analysis axioms; an 8-term rational series Formalized.",
+    "physical_picture": "Checks berut2012Asymptotic and jun2014Asymptotic optical-tweezer bit-erasure means against the rational ln2Lo1e6 floor.",
+    "paper_vs_kernel_trap": "Computing ln(2) via eight-term ln2SeriesNum8 avoids importing real-analysis axioms for Real.log 2.",
     "key_equation_ascii": "693147 / 10^6 < ln(2) < 693148 / 10^6 <= wMean1e6",
     "glossary_anchors": [
       "assert-pure-kernel"
@@ -86,7 +86,7 @@
     {
       "hypothesis_label": "Thermodynamic Landauer floor on asymptotic mean",
       "formal_binder": "(h : checkLandauerTrajectory t = true)",
-      "what_breaks_if_dropped": "A sub-Landauer asymptotic mean wMean1e6 = 520000 +/.",
+      "what_breaks_if_dropped": "A sub-Landauer asymptotic mean wMean1e6 = 520000 +/- error violates the bound.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -114,7 +114,7 @@
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "landauerEmpiricalTierCode",
+    "headline_decl": "PhysProof.Validation.RawData.LandauerRawTrajectoryCert.negControl_subLandauer_finiteTime_rejected",
     "informal_claim": "Certifies pure-CIC_0 rational ln(2) bracketing.",
     "key_tactic_idioms": [
       "cases",
@@ -124,5 +124,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend LandauerRawTrajectoryCert bridges toward."
+  "open_next_step": "Link LandauerRawTrajectoryCert bounds to real-valued LandauerLadderTest limits."
 }

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiCountConcentration",
   "fingerprints": {
-    "decl_sig_sha256": "ed1922038d6c3eebd38252bc4517f1c24fe3fc41f2c3f0b25de62da48d6dfcec",
+    "decl_sig_sha256": "ad8b64afd8e8f5e48814fecd2e70f53ff8440968df5640bb0e6fafe9dd140dbe",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Establishes exact variance and Chebyshev concentration bounds for event counts and empirical density errors.",
     "formal_envelope": "Proves L2 membership, variance equal to density times four-volume, Chebyshev density-error bounds, and convergence.",
-    "proof_engine": "Pushes second moments through the earned regional Poisson distribution law and applies."
+    "proof_engine": "Pushes second moments through the regional Poisson law and applies Chebyshev's inequality."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In a sprinkled Minkowski region, count variance equals expected count so empirical event density concentrates around.",
+    "physical_picture": "Regional Poisson count variance equals expected count, so densityError concentrates around zero as volume grows.",
     "paper_vs_kernel_trap": "Textbooks quote Poisson variance and divide freely, whereas the kernel proves L2 integrability and enforces positive volume.",
     "key_equation_ascii": "P(|N(A)/vol(A) - rho| >= eps) <= rho / (eps^2 * vol(A))",
     "glossary_anchors": [

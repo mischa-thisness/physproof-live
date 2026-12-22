@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.UnboundedOperator.Friedrichs",
   "fingerprints": {
-    "decl_sig_sha256": "08ce1741fb6e6c3ae56b600e0c949c0be5c92e4df57ccca6e0ad7bcb18da7c82",
+    "decl_sig_sha256": "fef5d44c585370ebca207ec15326c06118884a3d09f6846f3bc95bdc5bca4b02",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -19,7 +19,7 @@
   "summary": {
     "plain_thesis": "Pure mathematical operator theory constructing the Friedrichs self-adjoint extension and characterizing essential self-adjointness.",
     "formal_envelope": "Covers densely defined symmetric LinearPMap operators bounded below on complete RCLike Hilbert.",
-    "proof_engine": "Completes the shifted energy inner-product space inside H and restricts."
+    "proof_engine": "Completes the shifted energy inner-product form domain inside H and restricts the adjoint operator."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -117,7 +117,7 @@
       "exact",
       "ext"
     ],
-    "anti_goodhart_lesson": "Prevents faking form-completion subsets by requiring a proven injective embedding.",
+    "anti_goodhart_lesson": "Requiring an explicit injective `energyEmbed` prevents faking the completed form domain inside the ambient Hilbert space.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

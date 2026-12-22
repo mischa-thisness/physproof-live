@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ConstructorTheory.Task",
   "fingerprints": {
-    "decl_sig_sha256": "d64ef293712107da515fcfd86a9e83375a04cbfdfc2d6761bf222274e3d8c558",
+    "decl_sig_sha256": "be56b2ee4ab08e754f446c90c387ff27658550165821e18be1b9632874e4faec",
     "axiom_closure_sha256": "417bf07dc0004673482378d383142fb849d1daaf4eb053a1969eef066c03ffac",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Defines an elementary set-pair Task S scaffold for constructor-theoretic input/output attributes, using an opaque.",
     "formal_envelope": "Set-pair Task S representation over an arbitrary type S with endpoint-only Task.compose.",
-    "proof_engine": "Proves composition associativity, endpoint identity laws, and negation duality between."
+    "proof_engine": "Proves composition associativity, endpoint identities, and negation duality for Task.IsPossible."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -109,7 +109,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "possible_iff_not_impossible",
-    "informal_claim": "For every set-based Task over a substrate type S, task.IsPossible holds if.",
+    "informal_claim": "For any set-based Task over S, task.IsPossible holds if and only if task.IsImpossible is false.",
     "key_tactic_idioms": [
       "simp"
     ],

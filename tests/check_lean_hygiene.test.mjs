@@ -113,3 +113,125 @@ print("HYGIENE_RATCHET_OK")
   const out = execFileSync('python', ['-c', py], { encoding: 'utf8' });
   assert.match(out, /HYGIENE_RATCHET_OK/);
 });
+
+test('check_lean_hygiene forward-only scoped simp/instance ceilings & --git-diff guard', () => {
+  const py = `
+import subprocess, sys, tempfile
+from collections import defaultdict
+from pathlib import Path
+sys.path.insert(0, r'${path.join(ROOT, 'scripts')}')
+import check_lean_hygiene as h
+
+# 1. Exact pinned ceilings matching G4 / #34
+assert h.UNSCOPED_AT_SIMP_ALL_CEILING == 4203
+assert h.UNSCOPED_AT_SIMP_NON_TP_CEILING == 1380
+assert h.UNSCOPED_ATTR_SIMP_ALL_CEILING == 2
+assert h.UNSCOPED_ATTR_SIMP_NON_TP_CEILING == 0
+
+# 2. Lexer-aware unscoped simp classification
+clean_simp = '''
+/-! Clean — Scoped/local/erased simp allowed. -/
+-- @[simp] in line comment
+/- @[simp] in block comment -/
+def s := "@[simp] attribute [simp]"
+scoped @[simp] theorem t1 : True := trivial
+local @[simp] theorem t2 : True := trivial
+@[scoped simp] theorem t3 : True := trivial
+@[local simp] theorem t4 : True := trivial
+attribute [scoped simp] t1
+attribute [local simp] t2
+scoped attribute [simp] t1
+local attribute [simp] t2
+attribute [-simp] t1
+'''
+_, cc = h.lex_lean(clean_simp)
+assert h.find_unscoped_simp_hits(cc) == [], f"False positive on scoped/commented simp: {h.find_unscoped_simp_hits(cc)}"
+
+bad_simp = '''
+@[simp] theorem b1 : True := trivial
+@[simp, norm_cast] theorem b2 : True := trivial
+@[to_additive (attr := simp)] theorem b3 : True := trivial
+attribute [simp] b1
+attribute [simp, ext] b2
+'''
+_, bc = h.lex_lean(bad_simp)
+simp_hits = h.find_unscoped_simp_hits(bc)
+assert len(simp_hits) == 5, f"Expected 5 unscoped simp hits, got {simp_hits}"
+assert [k for _, k, _ in simp_hits] == ['at', 'at', 'at', 'attr', 'attr']
+
+# 3. Lexer-aware unscoped instance (incl. private instance) classification
+clean_inst = '''
+-- instance Foo : Bar := sorry
+def s := "private instance X : Y := sorry"
+scoped instance s1 : True := trivial
+local instance s2 : True := trivial
+@[scoped instance] instance s3 : True := trivial
+'''
+_, ci = h.lex_lean(clean_inst)
+assert h.find_unscoped_instance_hits(ci) == [], f"False positive on scoped/commented instance: {h.find_unscoped_instance_hits(ci)}"
+
+bad_inst = '''
+instance i1 : True := trivial
+noncomputable instance i2 : True := trivial
+private instance i3 : True := trivial
+noncomputable private instance i4 : True := trivial
+'''
+_, bi = h.lex_lean(bad_inst)
+inst_hits = h.find_unscoped_instance_hits(bi)
+assert len(inst_hits) == 4, f"Expected 4 unscoped instance hits, got {inst_hits}"
+
+# 4. --git-diff rejects newly added unscoped @[simp] / attribute [simp] / instance / private instance
+#    while ignoring legacy unchanged lines and allowing scoped/local/comments
+with tempfile.TemporaryDirectory() as td:
+    r = Path(td)
+    subprocess.run(["git", "init", "-q"], cwd=r, check=True)
+    subprocess.run(["git", "config", "user.email", "test@example.invalid"], cwd=r, check=True)
+    subprocess.run(["git", "config", "user.name", "Test"], cwd=r, check=True)
+    pp = r / "PhysProof"
+    pp.mkdir()
+    f = pp / "Demo.lean"
+    f.write_text(
+        "/-! Demo — Legacy baseline. -/\\n"
+        "@[simp] theorem legacy_s : True := trivial\\n"
+        "instance legacy_i : True := trivial\\n",
+        encoding="utf-8",
+    )
+    subprocess.run(["git", "add", "."], cwd=r, check=True)
+    subprocess.run(["git", "commit", "-q", "-m", "base"], cwd=r, check=True)
+
+    # Clean edit: scoped simp, local instance, attribute [-simp], comment
+    f.write_text(
+        "/-! Demo — Legacy baseline. -/\\n"
+        "@[simp] theorem legacy_s : True := trivial\\n"
+        "instance legacy_i : True := trivial\\n"
+        "-- @[simp] private instance ignored\\n"
+        "scoped @[simp] theorem new_ok_s : True := trivial\\n"
+        "local instance new_ok_i : True := trivial\\n"
+        "attribute [-simp] legacy_s\\n",
+        encoding="utf-8",
+    )
+    v_ok = defaultdict(list)
+    h.check_git_diff_scoped_ratchet(r, "HEAD", v_ok)
+    assert not v_ok, f"Expected clean --git-diff on scoped/local additions, got {dict(v_ok)}"
+
+    # Bad edit: newly added unscoped @[simp], attribute [simp], instance, private instance
+    f.write_text(
+        "/-! Demo — Legacy baseline. -/\\n"
+        "@[simp] theorem legacy_s : True := trivial\\n"
+        "instance legacy_i : True := trivial\\n"
+        "@[simp] theorem bad_new_s : True := trivial\\n"
+        "attribute [simp] bad_new_s\\n"
+        "private instance bad_new_pi : True := trivial\\n"
+        "noncomputable instance bad_new_i : True := trivial\\n",
+        encoding="utf-8",
+    )
+    v_bad = defaultdict(list)
+    h.check_git_diff_scoped_ratchet(r, "HEAD", v_bad)
+    assert len(v_bad.get("forward_unscoped_simp", [])) == 2, f"Expected 2 forward_unscoped_simp, got {dict(v_bad)}"
+    assert len(v_bad.get("forward_unscoped_instance", [])) == 2, f"Expected 2 forward_unscoped_instance, got {dict(v_bad)}"
+
+print("SCOPED_RATCHET_OK")
+`;
+  const out = execFileSync('python', ['-c', py], { encoding: 'utf8' });
+  assert.match(out, /SCOPED_RATCHET_OK/);
+});

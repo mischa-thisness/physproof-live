@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Combinatorics.SimpleGraph.ConnectedSubsets",
   "fingerprints": {
-    "decl_sig_sha256": "0daddaa8d34f09e7d2d9cdfa271bdc1fd833c7c379069c6f07d83173739b91b7",
+    "decl_sig_sha256": "a4c888e1cdbce72dff8aa1af09bc67768aa68ed4aa80123980b42053fbffe644",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -17,7 +17,7 @@
     }
   },
   "summary": {
-    "plain_thesis": "Pure graph-combinatorics module bounding the number of rooted connected induced vertex subsets in finite.",
+    "plain_thesis": "Graph-combinatorics module bounding rooted connected induced vertex subsets in bounded-degree graphs.",
     "formal_envelope": "Establishes combinatorial binomial and strict exponential upper bounds on rooted connected induced.",
     "proof_engine": "Constructs an injective breadth-first-search child-subset encoder and decoder reducing connected."
   },
@@ -80,8 +80,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Motivates downstream spin-lattice cluster expansions and locality bounds by controlling exponential growth of connected.",
-    "paper_vs_kernel_trap": "One-line lattice-animal heuristics hide an explicit injective breadth-first encoding into fixed child slots and fail.",
+    "physical_picture": "Controls exponential growth of connected vertex clusters to support spin-lattice cluster expansions and locality bounds.",
+    "paper_vs_kernel_trap": "Lattice-animal heuristics skip the explicit injective breadth-first child encoding used to prove card_filter_connected_induce_lt_exp_mul_pow.",
     "key_equation_ascii": "#{W ni u : |W| = w, G[W] connected} <= C(d*w, w-1) < (exp(1) * d)^w",
     "glossary_anchors": [
       "mathlib4",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.HKClustering.FrameToy",
   "fingerprints": {
-    "decl_sig_sha256": "74f4de6ce8711c114c4793d8e054cf7e99c0e7f093b3b60a2e7d8886661cf64c",
+    "decl_sig_sha256": "d272f263cf178acf30e55eeeb8e5961f335cb6059cb4da67dc443b976c0bc8ef",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -45,10 +45,10 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Constructs an explicit non-homomorphic Poincare map on 2x2 matrices separating.",
+    "hypothesis_delta": "Builds non-homomorphic Poincare map toyHK separating lab and directional commutation clustering.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Instantiates CStarMatrix (Fin 2) (Fin.",
+      "mathlib4": "Instantiates CStarMatrix (Fin 2) (Fin).",
       "physlib_physlean": "No AQFT axiom-independence countermodels in.",
       "coq_rocq": "none",
       "isabelle_afp": "none",
@@ -79,9 +79,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A synthetic two-level matrix algebra evolves phases under lab clock shifts Formalized and typechecked directly inside the Lean.",
-    "paper_vs_kernel_trap": "If an HKTheory record bundles a Poincare action without enforcing HasGroupLaw, lab-frame commutation Formalized and typechecked directly inside.",
-    "key_equation_ascii": "HasCommutationClustering(toyHK, Delta) & ~DirectionalClustering(toyHK) & ~GroupLaw(to",
+    "physical_picture": "Two-level matrix algebra toyHK shifts phases under timeElement while leaving boostDir static.",
+    "paper_vs_kernel_trap": "Omitting HasGroupLaw lets toyHK satisfy lab clustering while failing directional clustering.",
+    "key_equation_ascii": "HasCommutationClustering(toyHK, Delta) & ~DirectionalClustering(toyHK) & ~GroupLaw(to)",
     "glossary_anchors": [
       "gate0-anti-goodhart",
       "blind-lean-audit"

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.Matrix.DeterminantDerivative",
   "fingerprints": {
-    "decl_sig_sha256": "46841b3dd83bc53bde67b6c7524de5664af3876afd5c90801b0d851e06823997",
+    "decl_sig_sha256": "16dcf1909d7cdbe1afcf0577369cccb9be4e3abc1c28a041074b9536baac4be9",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Geometrically, under linear matrix evolution g'(t) = X g(t), the instantaneous determinant Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Textbook proofs divide by det(g) using matrix inverses, whereas Lean differentiates the Leibniz Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Under a linear matrix flow with derivative X times g, `hasDerivAt_det_of_mulLeft` scales the volume factor determinant by the trace of X.",
+    "paper_vs_kernel_trap": "Textbook Jacobi proofs divide by the determinant via matrix inverses, whereas `hasDerivAt_det` differentiates the Leibniz expansion `det_eq_sum_perm_row` directly without invertibility.",
     "key_equation_ascii": "g'(t) = X * g(t) -> d/dt det(g(t)) = tr(X) * det(g(t))",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -86,7 +86,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Entrywise differentiability along left-multiplication O",
-      "formal_binder": "(hg : ∀ i j, HasDerivAt (fun τ => g τ i j) ((X * g t) i",
+      "formal_binder": "(hg : ∀ i j, HasDerivAt (fun τ => g τ i j) ((X * g t) i))",
       "what_breaks_if_dropped": "Without entrywise derivatives matching left-multiplied X, determinant differentiability fails.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -112,7 +112,7 @@
       "have",
       "simp"
     ],
-    "anti_goodhart_lesson": "Proving the identity without an invertibility hypothesis blocks.",
+    "anti_goodhart_lesson": "Proving `hasDerivAt_det_of_mulLeft` without an invertibility hypothesis blocks degenerate singular-matrix loopholes along differential curves.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

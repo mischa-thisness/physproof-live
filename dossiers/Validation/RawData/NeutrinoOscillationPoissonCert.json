@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.RawData.NeutrinoOscillationPoissonCert",
   "fingerprints": {
-    "decl_sig_sha256": "c74b6efa073b24b2bb4fd81ceb67a58bc38969d0c98c0afbe2791c680c344acd",
+    "decl_sig_sha256": "5dea7042caa506fd1e3f5fd1265418a297aa39e9a208e397867ae77c8996c8bb",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Refutes zero neutrino mixing and zero mass-splitting in pure CIC_0 across KamLAND.",
-    "formal_envelope": "Proves two-flavor zero-parameter unit survival, > 5.6-sigma KamLAND and >.",
+    "plain_thesis": "Refutes zero neutrino mixing in KamLAND, Daya Bay, and T2K.",
+    "formal_envelope": "Proves unit survival and three-experiment bounds.",
     "proof_engine": "Uses degree-20 Taylor lower bounds on exp(lambda), geometric-series."
   },
   "epistemic_audit": {
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "If neutrinos had zero mixing or zero mass splitting, survival probability would.",
-    "paper_vs_kernel_trap": "Evaluating e^(-lambda) and infinite Poisson sums normally needs real analysis; truncating e^lambda below.",
-    "key_equation_ascii": "lam^n * (n + 1) * K! * alphaDen < alphaNum * n! * (n + 1 - lam) * expTaylorNum(lam, K",
+    "physical_picture": "Tests KamLAND, Daya Bay, and T2K event counts against zero-mixing survivalProb1e8 unit survival.",
+    "paper_vs_kernel_trap": "Replaces real exponential Poisson sums with degree-20 expTaylorNum integer Taylor lower bounds.",
+    "key_equation_ascii": "lam^n * (n + 1) * K! * alphaDen < alphaNum * n! * (n + 1 - lam) * expTaylorNum(lam, K)",
     "glossary_anchors": [
       "assert-pure-kernel"
     ]
@@ -86,7 +86,7 @@
     {
       "hypothesis_label": "Observed event deficit / excess relative to no-oscillat",
       "formal_binder": "(h : checkDisappearanceDeficitSigma b k = true)",
-      "what_breaks_if_dropped": "Replacing observed counts with no-oscillation expectations (2179 KamLAND, ratio.",
+      "what_breaks_if_dropped": "Replacing observed counts with no-oscillation expectations (2179 KamLAND, ratio).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -114,14 +114,14 @@
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "neutrinoEmpiricalTierCode",
-    "informal_claim": "Refutes zero neutrino mixing and zero mass-splitting in pure CIC_0.",
+    "headline_decl": "PhysProof.Validation.RawData.NeutrinoOscillationPoissonCert.neutrino_oscillation_poisson_e4_certificate",
+    "informal_claim": "Zero mixing implies unit survival, refuted by data.",
     "key_tactic_idioms": [
       "cases",
       "exact",
       "rw"
     ],
-    "anti_goodhart_lesson": "State every physical domain hypothesis explicitly; never weaken.",
+    "anti_goodhart_lesson": "Keep oscillation model assumptions explicit.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

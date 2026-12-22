@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.UnitaryBundleLift",
   "fingerprints": {
-    "decl_sig_sha256": "3a745f0c37e6161f050de916f95e82571c3411ba21ed93a24d9c4428498f315e",
+    "decl_sig_sha256": "b8efb8efba0b94bf1119b7e9d7fb53caed25d654cd989156ce60bd8f2c00e723",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -24,7 +24,7 @@
       "PhysProof.UnitaryBundleLift.constI_not_restsAtEnds",
       "PhysProof.UnitaryBundleLift.quatI_not_commute_quatJ"
     ],
-    "audit_notes": "Kernel-pure via AssertPureKernel with zero sorrys or custom axioms; proves."
+    "audit_notes": "Kernel-pure via AssertPureKernel with zero sorrys or custom axioms; proves unitary ODE lifts and restTransportSubgroup closure."
   },
   "literature": {
     "bib_keys": [
@@ -44,7 +44,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Generalizes finite-dimensional unitary Lie groups to unitary elements of complete.",
+    "hypothesis_delta": "Generalizes finite-dimensional unitary Lie groups to unitary elements of complete normed real star-algebras.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Extends Mathlib Topology.FiberBundle and PicardLindelof.",
@@ -78,8 +78,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "As a state traverses overlapping coordinate charts, bounded skew-adjoint generators rotate fibers Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
-    "paper_vs_kernel_trap": "Textbooks lift smooth manifold forms via Lie group right-translation, whereas the kernel solves Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "physical_picture": "As a path traverses overlapping charts, bounded skew-adjoint generators rotate fibers unitarily while preserving restTransportSubgroup closure.",
+    "paper_vs_kernel_trap": "Textbooks lift smooth manifold forms by Lie right-translation, whereas this module splices bounded-generator ODE solutions across charts.",
     "key_equation_ascii": "g'(t) = -A_i(t) g(t), A_i(t)* = -A_i(t), g(lo) in U(A) ==> exists global lift tilde_g",
     "glossary_anchors": [
       "assert-pure-kernel",

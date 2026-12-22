@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactSimplicity",
   "fingerprints": {
-    "decl_sig_sha256": "d7fea30b3f3f0dfd6c193a96431341a21cc5621f0fc63ea3beee6139a52aa37f",
+    "decl_sig_sha256": "fbb208f1d7e8cd7be7576dae1646e8aa7fe3cb848a4f713159c372db1c431da6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves that the constructed compact real E8 Lie algebra is simple by classifying all.",
+    "plain_thesis": "Proves compact real E8 is simple by classifying ideals via projections.",
     "formal_envelope": "Establishes complex adjoint scalar rigidity, Killing complement ideal projections, real ideal dichotomy.",
     "proof_engine": "Splits complex adjoint endomorphisms into real and imaginary centroid parts."
   },
@@ -78,7 +78,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Simplicity ensures the compact real E8 algebra admits no nontrivial proper ideals, so any.",
+    "physical_picture": "Compact real E8 admits no proper nonzero invariant subspace, yielding ideal_dichotomy.",
     "paper_vs_kernel_trap": "Paper proofs invoke complex E8 simplicity, whereas the kernel transports real Killing projections across complexification.",
     "key_equation_ascii": "IsCompl(I, I.killingCompl) -> (I = bot \\/ I = top)",
     "glossary_anchors": [
@@ -116,7 +116,7 @@
       "rw",
       "intro"
     ],
-    "anti_goodhart_lesson": "Verifies split_root_nonzero and cartan_generator_ideal_control so scalar eigenvalue extraction z^2 =.",
+    "anti_goodhart_lesson": "Verify cartan_generator_ideal_control and nonzero roots so scalar extraction cannot degenerate.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

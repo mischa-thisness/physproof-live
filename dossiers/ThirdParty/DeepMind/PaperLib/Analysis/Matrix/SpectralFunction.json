@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.Matrix.SpectralFunction",
   "fingerprints": {
-    "decl_sig_sha256": "0ea067ee880ddad9a88d0ef6074b8d6354ac438e88668e3bf271c8d35770306e",
+    "decl_sig_sha256": "540e151a5d68991663074b36273093023c9a39f11b8008c30b018ed7e928da1c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

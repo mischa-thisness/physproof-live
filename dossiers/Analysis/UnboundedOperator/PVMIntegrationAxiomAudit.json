@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "Acts as a build time dependency scanner confirming that continuous spectral evolution declarations remain.",
     "paper_vs_kernel_trap": "Shared Lean modules can mix pure theorems with custom axioms, so only transitive declaration cone.",
-    "key_equation_ascii": "AxiomCone(PVMIntegration..StonesTheorem) subset {propext, Classical.choice, Quot.soun",
+    "key_equation_ascii": "PVMIntegrationAxiomAudit (kernel verified)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "custom-axiom"
@@ -102,17 +102,7 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": null,
-  "ai_rlvr": {
-    "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "none",
-    "informal_claim": "Selected continuous PVM calculus, clamped integral, SpectralMeasure RepresentsC, and diagonal Berry Keating.",
-    "key_tactic_idioms": [
-      "exact",
-      "simp"
-    ],
-    "anti_goodhart_lesson": "Passing typechecking alone cannot prevent hidden axiom contamination in deep.",
-    "difficulty_tier": "grad_research"
-  },
+  "ai_rlvr": null,
   "explorer_hooks": null,
   "open_next_step": "Extend transitive pure-kernel certificates to full unbounded Borel functional calculus."
 }

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactGroupSimplicity",
   "fingerprints": {
-    "decl_sig_sha256": "99418d800be0766e785ad135cf6fead45a9f93405d96a0698f71a76041aa8d89",
+    "decl_sig_sha256": "db898403f0095cb9b2f7dddb25a4c8301e68ac5061a4399341bab0d953b61362",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Any nontrivial normal symmetry subgroup of IdentityAut displaces vectors spanning all Lie directions, forcing.",
+    "physical_picture": "Any nontrivial normal subgroup of IdentityAut generates differences spanning E8 via differences_span_top.",
     "paper_vs_kernel_trap": "Textbooks require closed normal subgroups, whereas the kernel spans displacements and differentiates commutatorCurve products.",
     "key_equation_ascii": "N normal in IdentityAut, N != {1} => span_R {x - g x | g in N, x in Space} = Space; Z",
     "glossary_anchors": [

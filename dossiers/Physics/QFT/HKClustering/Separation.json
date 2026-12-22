@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.HKClustering.Separation",
   "fingerprints": {
-    "decl_sig_sha256": "f51ab180aaf8322f12b30b00028c13a2a346129420f0ca269409cd6a3dab2321",
+    "decl_sig_sha256": "f79304209178034ced3ce4dc145e5126c591eb14058d89c9b5968f609375d999",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,9 +77,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Trivial scalar subregions inside a fluctuating two-point global algebra satisfy local decay Formalized.",
-    "paper_vs_kernel_trap": "Region-indexed truncated decay and global collar-commutator clustering appear interchangeable informally, yet neither implies Formalized.",
-    "key_equation_ascii": "~(forall hk, hk.hasMassGap(D) -> HasCommClust(hk, D)) /\\ ~(forall hk, HasCommClust(hk",
+    "physical_picture": "Scalar subalgebras inside a two-point global space make scalar_truncated_zero hold without clustering.",
+    "paper_vs_kernel_trap": "Local truncated decay and collar commutation appear interchangeable, yet clustering_hasMassGap_independent separates them.",
+    "key_equation_ascii": "~(forall hk, hk.hasMassGap(D) -> HasCommClust(hk, D)) /\\ ~(forall hk, HasCommClust(hk))",
     "glossary_anchors": [
       "aqft-wightman",
       "gate0-anti-goodhart",
@@ -108,7 +108,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Commutation.clustering_hasMassGap_independent",
-    "informal_claim": "For every positive rate Delta, general HKTheory records exist satisfying.",
+    "informal_claim": "For positive Delta, HKTheory models exist separating hasMassGap from HasCommutationClustering.",
     "key_tactic_idioms": [
       "have",
       "rw",

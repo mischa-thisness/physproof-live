@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.EmergenceChain",
   "fingerprints": {
-    "decl_sig_sha256": "e5d594cd97bf4902be0d52af8ff47220e0ed26d53e2e69e51389170151a2a583",
+    "decl_sig_sha256": "26c91230de91ff87dd439a28a3923898702dd6c8431cd7d161bfcc1a29a8cd15",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Bundles a Quantum Darwinism setup with Jacobson horizon data into a composition-grade record yielding.",
-    "formal_envelope": "Uncoupled product record inhabited by a flat zero-tensor vacuum probe; does not.",
+    "plain_thesis": "Bundles a Quantum Darwinism setup with Jacobson horizon data into a composition record yielding both objectivity and Einstein equations.",
+    "formal_envelope": "Uncoupled product record ClassicalityToGravityChain inhabited by flatChainProbe; it does not derive gravity from decoherence.",
     "proof_engine": "Record projection into ObjectivityBound and JacobsonDerivation plus bilinear ring checks."
   },
   "epistemic_audit": {
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Clausius null-horizon thermodynamic constraint in Jacob",
       "formal_binder": "(c : ClassicalityToGravityChain N)",
-      "what_breaks_if_dropped": "Without the Clausius constraint hClausius, Ricci minus scaled stress-energy need not.",
+      "what_breaks_if_dropped": "Without the Clausius constraint hClausius, chain_yields_einstein cannot invoke jacobson_einstein_from_thermodynamics to equate Ricci with scaled stress-energy plus f times eta.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

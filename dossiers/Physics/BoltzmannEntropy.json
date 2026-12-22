@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Cosmology.CyclicUniverse.BoltzmannEntropy",
   "fingerprints": {
-    "decl_sig_sha256": "dc570bd5d31af8bc5e70d174d6aff87dfd15d3a917d3fb059f3bb4eb4bd51b73",
+    "decl_sig_sha256": "f50d6ce89f2a545a1f516f0e0f3c2e36e492197bc2ed60cc647c36ca3c02441f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "75e88a42f5ff5bb2e9b5d0932171c0f7ca57fcbbb50e19edeb927f153cb1ada1"
   },
@@ -30,12 +30,12 @@
     "lineage": {
       "origin": {
         "bib_key": "LiebRuskai1973",
-        "ref": "Sec. 1–2 (Quantum-mech",
+        "ref": "Sec. 1–2 (Quantum-mech)",
         "role": "Foundational mathematical analysis of finite-dimensional."
       },
       "direct_formalized_source": {
         "bib_key": "LiebRuskai1973",
-        "ref": "Sec. III (Quantum Boltzmann entropy S_QB over macrostat",
+        "ref": "Sec. III (Quantum Boltzmann entropy S_QB over macrostat)",
         "role": "Direct source for Coarsegraining, macrostate probabilities p_a(t), and periodic S_QB(t)"
       },
       "modern_refinements": []
@@ -127,7 +127,7 @@
       "Hermitian matrix q",
       "Idempotent project"
     ],
-    "anti_goodhart_lesson": "Hermitian operators summing to the identity need not.",
+    "anti_goodhart_lesson": "Hermitian operators summing to the identity need not be positive semidefinite, so Coarsegraining requires explicit non-negativity.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

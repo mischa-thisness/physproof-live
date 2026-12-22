@@ -1,7 +1,7 @@
 {
   "module": "EllipticPdes.Existence.Garding",
   "fingerprints": {
-    "decl_sig_sha256": "7bb4eadbf885e0a204c806de615f7cd9d5b1f265e6b9420fbd5ade067787faa8",
+    "decl_sig_sha256": "15880071f94d6a77fba75405b36a156e4ef70cdadce16ef4016a1442d2db4757",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -17,7 +17,7 @@
     }
   },
   "summary": {
-    "plain_thesis": "We add to the principal part B_A of GeneralForm.lean a.",
+    "plain_thesis": "Proves Gårding's inequality and weak solution existence for FullEllipticOp.",
     "formal_envelope": "Checks 12 kernel declarations in Garding.",
     "proof_engine": "Verified via Lean 4 kernel (have, rw)."
   },

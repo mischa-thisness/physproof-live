@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.FiniteMachineTrace",
   "fingerprints": {
-    "decl_sig_sha256": "1fd9646f1519b9273687435ee665207ac0b6fad181fa11367af5cfbb7f965daa",
+    "decl_sig_sha256": "c819b9cf7b7fededc9ab8e5a5705d3453728a62b3739ae76fe55a5e139e92dbd",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -46,7 +46,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces direct manipulation of iterated monadic bind (flip bind f)^[n] (some a) = some.",
+    "hypothesis_delta": "Replaces direct iterated monadic bind equations with the inductive step-indexed Trace relation.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Bridges inductive step traces cleanly.",
@@ -81,7 +81,7 @@
   },
   "pedagogy": {
     "physical_picture": "A discrete deterministic state trajectory advances tick by tick through partial Option-valued transitions, halting whenever.",
-    "paper_vs_kernel_trap": "Pure discrete operational metatheory without physical dynamics: in Lean, inverting (flip bind f)^[n + 1] (some.",
+    "paper_vs_kernel_trap": "Inverting (flip bind f)^[n + 1] (some a) = some b is awkward directly, so of_iterate bridges to inductive Trace.",
     "key_equation_ascii": "Trace f n a b -> Trace f m b c -> Trace f (n + m) a c;  a <= b -> p.eval a <= p.eval ",
     "glossary_anchors": [
       "computability-bb-ck",
@@ -92,7 +92,7 @@
     {
       "hypothesis_label": "Forward single-step simulation homomorphism",
       "formal_binder": "(he : ∀ a b, f a=some b → g (e a)=some (e b))",
-      "what_breaks_if_dropped": "Without the step-wise simulation hypothesis (he : ∀ a b, f a =.",
+      "what_breaks_if_dropped": "Without the step-wise simulation hypothesis.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

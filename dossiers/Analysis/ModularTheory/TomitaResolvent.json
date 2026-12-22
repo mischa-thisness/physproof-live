@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ModularTheory.TomitaResolvent",
   "fingerprints": {
-    "decl_sig_sha256": "050154c12331977d4d7e985a02aa6bb65849d5b6483b2eaad48814aaf73a37cc",
+    "decl_sig_sha256": "30dd6a63cbf9f3da8ccbcdda9c9453af42a987b8b7ce3b08390c2032953e93df",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -46,7 +46,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Assumes a pre-supplied RealSpectralCalculus homomorphism and StandardModularData Tomita graph relation instead.",
+    "hypothesis_delta": "Assumes a supplied `RealSpectralCalculus` and Tomita graph relation instead of constructing them from an unbounded operator.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Absent; Mathlib4 lacks Tomita-Takesaki modular.",
@@ -81,7 +81,7 @@
   },
   "pedagogy": {
     "physical_picture": "Damping unbounded exponential spectral growth with a bounded resolvent multiplier converts dense operator-graph membership.",
-    "paper_vs_kernel_trap": "Paper proofs manipulate unbounded exponentials on dense cores, whereas Lean characterizes halfGraph globally through bounded.",
+    "paper_vs_kernel_trap": "Papers manipulate unbounded exponentials on cores; Lean defines halfGraph via bounded resolvents.",
     "key_equation_ascii": "(x, y) in D.halfGraph <-> D.calculus ((exp(u/2) + 1)^(-1)) (x + y) = x",
     "glossary_anchors": [
       "aqft-wightman",
@@ -93,7 +93,7 @@
     {
       "hypothesis_label": "Uniform norm bound on cutoff sequence",
       "formal_binder": "(hf : ∀ n, ‖f n‖ ≤ C)",
-      "what_breaks_if_dropped": "Without uniform bound C on f n, eventual equality on dense.",
+      "what_breaks_if_dropped": "Without hf bounding f n by C, compact-support agreement fails to yield convergence.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -110,7 +110,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
-    "headline_decl": "halfResolvent",
+    "headline_decl": "PhysProof.ModularTheory.BoundedRecovery.realMultiplier_centeredHalfResolvent",
     "informal_claim": "Defines the self-adjoint bounded continuous half-exponential resolvent multiplier of supremum norm.",
     "key_tactic_idioms": [
       "rw",
@@ -118,7 +118,7 @@
       "exact",
       "positivity"
     ],
-    "anti_goodhart_lesson": "Prove graph single-valuedness and full adjoint iff characterization so.",
+    "anti_goodhart_lesson": "Proving `halfGraph_unique` and `halfGraph_adjoint_iff` closes the loop between single-valuedness and self-adjointness.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

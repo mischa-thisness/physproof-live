@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.RectangleHaarPoint",
   "fingerprints": {
-    "decl_sig_sha256": "a92323da2f27589c624841f9b69dd5ac7e1a582f80fa9671d44580124037a734",
+    "decl_sig_sha256": "cb10147d2082d808eab4a1ab726af252dd4ddc8c01079191749e86b6c59a25b0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves SU(2) Wilson loops hitting some finite-lattice edge an odd number of times vanish at zero coupling.",
+    "plain_thesis": "Proves SU(2) Wilson loops with an odd-multiplicity edge have vanishing loopExpectation at beta = 0.",
     "formal_envelope": "Applies to SU(2) product-Haar configurations at beta = 0 over finite edge sets and non-wrapping periodic.",
     "proof_engine": "Multiplies one edge by central element -I in SU(2), flipping holonomy sign under Haar."
   },
@@ -81,7 +81,7 @@
   "pedagogy": {
     "physical_picture": "At infinite temperature beta = 0, independent Haar link fluctuations cancel any SU(2) loop flipped by central element.",
     "paper_vs_kernel_trap": "On a periodic L-torus, a wrapped J = L rectangle hits its base edge twice, invalidating naive single-hit assumptions.",
-    "key_equation_ascii": "Hol(centerFlip(e0)*U, l) = (-I)^(hits l e0) * Hol(U, l)  ==>  Odd(hits l e0) -> E_{P,",
+    "key_equation_ascii": "loopExpectation (N := 2) (E := E) P 0 l = 0",
     "glossary_anchors": [
       "assert-pure-kernel",
       "gate0-anti-goodhart"
@@ -109,14 +109,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "loopExpectation_haar_zero",
-    "informal_claim": "In finite-lattice SU(2) theory at zero coupling, any walk with odd multiplicity on some edge has.",
+    "informal_claim": "At beta = 0, any SU(2) walk hitting some edge an odd number of times has zero expectation.",
     "key_tactic_idioms": [
       "rw",
       "simp",
       "have",
       "exact"
     ],
-    "anti_goodhart_lesson": "Assuming wilsonW vanishes at beta = 0 for all I, J >= 1 without.",
+    "anti_goodhart_lesson": "Assuming every loop vanishes at beta = 0 ignores parity; loopExpectation_haar_zero needs odd hits.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

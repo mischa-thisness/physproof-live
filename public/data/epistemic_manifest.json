@@ -28,7 +28,7 @@
     {
       "name": "physproof-live:public/kernel.wasm",
       "digest": {
-        "sha256": "a1b3a185dcd8ef80a56659e2abb4d18f0dc3f643510f5d823d7fa15a20b79b31"
+        "sha256": "a127108cf0668045e3647020a04c3c74344e90df80ffef68ebce6fb340203036"
       }
     },
     {
@@ -40,7 +40,7 @@
     {
       "name": "physproof-live:public/data/meta.json",
       "digest": {
-        "sha256": "250b779ba90353150c7381a5ae86312e3cb32a088377d0418261524c36d48773"
+        "sha256": "7dc13ed02f485b5ce6d1ad23326366788a00a77ed00cfd48ceccd0fc24cef4e3"
       }
     }
   ],
@@ -55,7 +55,7 @@
         "physproof_sha": "4dd87951e3d32fce5566cc151350c379cf61c620",
         "system_sha": "",
         "forge_sha": "",
-        "live_sha": "a5b2c0292bd15ba0359658956ee5e254f593ea6e"
+        "live_sha": "d0aeb074971662bcaa282a1bb931c2c47472223f"
       },
       "resolvedDependencies": [
         {
@@ -85,7 +85,7 @@
         {
           "uri": "pkg:physproof/physproof-live:public/kernel.wasm",
           "digest": {
-            "sha256": "a1b3a185dcd8ef80a56659e2abb4d18f0dc3f643510f5d823d7fa15a20b79b31"
+            "sha256": "a127108cf0668045e3647020a04c3c74344e90df80ffef68ebce6fb340203036"
           }
         },
         {
@@ -97,7 +97,7 @@
         {
           "uri": "pkg:physproof/physproof-live:public/data/meta.json",
           "digest": {
-            "sha256": "250b779ba90353150c7381a5ae86312e3cb32a088377d0418261524c36d48773"
+            "sha256": "7dc13ed02f485b5ce6d1ad23326366788a00a77ed00cfd48ceccd0fc24cef4e3"
           }
         }
       ]

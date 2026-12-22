@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ProofEconomy.Frontier",
   "fingerprints": {
-    "decl_sig_sha256": "576cc092a98b72cb56e6aaaf3a7875a37ae78dab2a2383e961ca091daab155db",
+    "decl_sig_sha256": "e3a2a7726b76219977e006eb937c157b5ea354e1d54071a3d14023e85552c65b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure kernel (perm_sorry=False, 0 custom axioms). Pure witness-length combinatorics without computational complexity or physical."
+    "audit_notes": "Pure kernel (0 sorrys, 0 custom axioms); pure witness-length combinatorics without complexity assumptions."
   },
   "literature": {
     "bib_keys": [
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Uses propositional [Finite α] (not constructive [Fintype α]) for the pigeonhole direction provableWithin_finite, proves.",
+    "hypothesis_delta": "Uses propositional Finite alpha in provableWithin_finite to deduce unbounded difficulty iff the provable set is infinite.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses Mathlib Set.Finite and Set.Infinite.",
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "Combinatorial phase-space analogy: proof strings of length at most k over a finite alphabet occupy.",
     "paper_vs_kernel_trap": "The codebase uses propositional [Finite α] rather than [Fintype α] (and needs no alphabet finiteness for unbounded_imp_infinite).",
-    "key_equation_ascii": "(forall k, exists s, Provable s & not ProvableWithin k s) <-> Infinite {s | Provable ",
+    "key_equation_ascii": "(∀ k, ∃ s, Provable concl s ∧ ¬ ProvableWithin concl k s) ↔ {s | Provable concl s}.Infinite",
     "glossary_anchors": [
       "assert-pure-kernel",
       "computability-bb-ck",
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Finite proof-symbol alphabet",
       "formal_binder": "[Fintype α]",
-      "what_breaks_if_dropped": "The actual Lean binder is [Finite α] rather than [Fintype α]; if [Finite.",
+      "what_breaks_if_dropped": "The actual Lean binder is [Finite α] rather than [Fintype α]; if [Finite].",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

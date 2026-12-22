@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.Adjoint",
   "fingerprints": {
-    "decl_sig_sha256": "d63568f9e922ed8a7325bb1fc54269174510a0d4f7081234d1a1c8dec3ca350b",
+    "decl_sig_sha256": "24e808c1b2fe6ee925c81d1d6f0acf77b779ec7e6ad126c559d15f39396ad120",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Formalizes unbounded Hilbert-space adjoints, graph closedness, symmetric versus self-adjoint criteria, bidual extension.",
-    "formal_envelope": "Covers densely defined linear operators and total symmetric linear maps on complete.",
+    "formal_envelope": "Covers densely defined linear operators and total symmetric maps on complete Hilbert spaces.",
     "proof_engine": "Combines Riesz representation on dense domains, graph closure arguments."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "In-house CC0-1.0 kernel module with zero sorrys and zero custom axioms, using."
+    "audit_notes": "In-house CC0-1.0 kernel module with zero sorrys and zero custom axioms, proving Hellinger-Toeplitz."
   },
   "literature": {
     "bib_keys": [
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Unbounded quantum observables cannot act everywhere by Hellinger-Toeplitz and require exact domain equality Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Unbounded observables cannot act everywhere by `hellinger_toeplitz` and require exact domain equality `T = T*`.",
     "paper_vs_kernel_trap": "Textbooks write T* for any densely defined T, whereas Lean requires T.IsClosable to prove T.adjointDomain.",
     "key_equation_ascii": "<y, T x> = <T* y, x>  for all x in dom(T), y in dom(T*);  IsSelfAdjoint T <-> T = T*",
     "glossary_anchors": [

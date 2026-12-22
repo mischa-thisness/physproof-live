@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.UnboundedOperator.WeylSpectrum",
   "fingerprints": {
-    "decl_sig_sha256": "7f92c01ca5850224fdd5d25eee0ad9eb4d2cc08eaa12f2c46531802d7da665eb",
+    "decl_sig_sha256": "6ed62333cb99be325fd4327f01bd1bc54aa3bb76c992ab8cf3240834ed683f7f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -87,7 +87,7 @@
   },
   "pedagogy": {
     "physical_picture": "Quantum bound states motivate normalizable eigenvectors while scattering states motivate orthonormal Weyl sequences, though.",
-    "paper_vs_kernel_trap": "Paper proofs apply operators directly to Hilbert vectors, whereas Lean types Weyl sequences inside.",
+    "paper_vs_kernel_trap": "Paper proofs apply operators to raw vectors, whereas Lean types Weyl sequences inside the operator domain subtype.",
     "key_equation_ascii": "z in weylSpectrum(T) <-> exists orthonormal u_n in dom(T), ||T(u_n) - z u_n|| -> 0",
     "glossary_anchors": [
       "mathlib4",
@@ -124,7 +124,7 @@
       "exact",
       "simp"
     ],
-    "anti_goodhart_lesson": "Forces approximate eigenvectors inside the explicit LinearPMap domain subtype, preventing.",
+    "anti_goodhart_lesson": "Restricting approximate eigenvectors to the explicit operator domain subtype prevents testing formal expressions outside valid domains.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.CalculusIdentification",
   "fingerprints": {
-    "decl_sig_sha256": "48a8efd039919886b82f9bc10f8912ba23a4c9538008b4c8715410676e3b691d",
+    "decl_sig_sha256": "264039c1d68dc9cca29eb8b67df31b2f20324d7b7eba45cef343fdd89a6d1d3c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure mathematical spectral bridge proving that pvmBorelOp and polarised offDiagOp constructions coincide for bounded.",
+    "plain_thesis": "Proves that pvmBorelOp and polarized offDiagOp agree for bounded measurable symbols on an all-sets PVM.",
     "formal_envelope": "Proves pvmBorelOp_eq_offDiagOp on all-sets PVMs and derives offDiagOp_mul, continuous-symbol agreement offDiagOp_eq_integralBoundedContinuous.",
-    "proof_engine": "Matches sesquilinear matrix elements against polarised spectral measures and applies."
+    "proof_engine": "Matches sesquilinear matrix elements against polarized spectral measures and invokes uniqueness."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Bounded functions of a self-adjoint observable yield the same Hilbert-space operator whether built Formalized and typechecked directly inside the Lean 4 kernel without.",
+    "physical_picture": "Bounded functions of an observable yield equal Hilbert-space operators under `pvmBorelOp` and `offDiagOp`.",
     "paper_vs_kernel_trap": "Textbooks silently identify calculi with equal matrix elements, whereas Lean equates proof-indexed pvmBorelOp and offDiagOp.",
     "key_equation_ascii": "pvmBorelOp E f = offDiagOp E f  and  (pvmBorelOp E f)* = offDiagOp E (conj f)",
     "glossary_anchors": [

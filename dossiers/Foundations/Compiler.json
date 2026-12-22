@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ItFromBit.Compiler",
   "fingerprints": {
-    "decl_sig_sha256": "048a176d9a9a4e500255eb0db56d1505deb68029c9c77dd4c9c543b07c46bb8d",
+    "decl_sig_sha256": "642d7235e9c27406ff0c82e4c00dbcfc78a6dfa467aacf0fbe7d8cae131ccbe5",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Implements a total, zero-axiom code generator translating Minsky-style RegisterMachine programs into nested seven-constructor Brainfuck.",
-    "formal_envelope": "Imports RegisterMachine and defines Brainfuck AST combinators (bfRight, bfLeft, bfClear, bfSet, bfDec.",
+    "formal_envelope": "Defines Brainfuck AST combinators (bfRight, bfLeft, bfClear, bfSet, bfDec) translating RegisterMachine.",
     "proof_engine": "Constructs pure total List.replicate and nested BFInstruction.loop combinators, discharging concrete."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Zero sorrys and zero custom axioms (no standalone assert_pure_kernel declarations because."
+    "audit_notes": "Zero sorrys and zero custom axioms; standalone assert_pure_kernel declarations are omitted here because the module builds pure total Brainfuck AST list generators."
   },
   "literature": {
     "bib_keys": [
@@ -31,7 +31,7 @@
     "lineage": {
       "origin": {
         "bib_key": "NielsenChuang2010",
-        "ref": "Ch. 3.1 (Equivalence and compilation between register m",
+        "ref": "Ch. 3.1 (Equivalence and compilation between register m)",
         "role": "Foundational computation reduction from counter/register instructions to local tape primitives"
       },
       "direct_formalized_source": {
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "To make a headless byte tape emulate named CPU registers and conditional jumps Formalized and typechecked directly inside the Lean.",
+    "physical_picture": "Translates named register-machine instructions and conditional jumps into relative head shifts and nested loops on a byte tape.",
     "paper_vs_kernel_trap": "Compiler.lean defines compile and checks four concrete decide +kernel examples on trivialRM and incThenHalt.",
-    "key_equation_ascii": "compile(rm) = [increment, loop(compileLoopBody(rm))];  bfCopyR(dst, tmp) = bfSplitR(d",
+    "key_equation_ascii": "compile(rm) = [increment, loop(compileLoopBody(rm))];  bfCopyR(dst, tmp) = bfSplitR(d)",
     "glossary_anchors": [
       "constructivity",
       "decide",
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Zeroed temporary scratch cell invariant before bfCopyR",
       "formal_binder": "(s.tape (s.pointer + tmp) = 0)",
-      "what_breaks_if_dropped": "Compiler.lean contains zero theorems and no (s.tape (s.pointer + tmp) =.",
+      "what_breaks_if_dropped": "Compiler.lean contains zero theorems and no tape-state correctness lemma.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -103,17 +103,7 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": null,
-  "ai_rlvr": {
-    "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.compile",
-    "informal_claim": "Total code-generation function compile : RegisterMachine -> List BFInstruction translating a finite.",
-    "key_tactic_idioms": [
-      "Combinator composition o",
-      "Kernel-reducible decide "
-    ],
-    "anti_goodhart_lesson": "A compiler module that typechecks and passes two toy decide.",
-    "difficulty_tier": "grad_research"
-  },
+  "ai_rlvr": null,
   "explorer_hooks": null,
   "open_next_step": "Add multi-byte radix-256 register-cell code generation to lift the 8-bit."
 }

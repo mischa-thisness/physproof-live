@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Cosmology.CyclicUniverse.DeSitterConstraints",
   "fingerprints": {
-    "decl_sig_sha256": "cc40d107ab84b32acd490c2440489c1a64b3362d30203a6a3974036354832161",
+    "decl_sig_sha256": "b5a0f479228904c42e2117d4d92b8963bbe5bf3a298e2b93b4764fc96703fb73",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1bbbccd2651f468d8b157b7ca7fbc59ceb50ab3770a6684ddb418a3c9d8e8458"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Defines algebraic Gibbons-Hawking de Sitter scalar formulas.",
-    "formal_envelope": "Covers a two-scalar record DeSitterPatch (H, G : R.",
+    "formal_envelope": "Two-scalar record DeSitterPatch with positive H and G.",
     "proof_engine": "Algebraic field simplification, real exponential."
   },
   "epistemic_audit": {
@@ -136,9 +136,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Models the semiclassical 4D de Sitter static-patch scaling relations algebraically in natural Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "DeSitterPatch stores only two positive real scalars H > 0 and G > Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "key_equation_ascii": "S_dS = A / (4*G) = pi / (G*H^2) = 3*pi / (G*Lambd",
+    "physical_picture": "Models 4D de Sitter horizon entropy and temperature scaling algebraically in natural units.",
+    "paper_vs_kernel_trap": "DeSitterPatch stores only positive scalars H and G without deriving a state-to-spacetime map.",
+    "key_equation_ascii": "S_dS = A / (4*G) = pi / (G*H^2) = 3*pi / (G*Lambd)",
     "glossary_anchors": [
       "e-tiers"
     ]
@@ -167,21 +167,21 @@
     "characteristic_lab_scale": "Hubble horizon R_H = c / H ~ 1.3e26 m, T_dS",
     "breakdown_scale": "Planck length l_P = sqrt(hbar G / c^3) ~",
     "falsification_protocol": {
-      "observable_inequality": "log10(S_obs / k_B) <= log10(3 * pi * c^5 /",
+      "observable_inequality": "log10(S_obs / k_B) <= log10(3 * pi * c^5)",
       "apparatus_class": "CMB and BAO precision cosmology surveys",
-      "refuting_outcome": "Causal-patch entropy census exceeding S_dS /",
+      "refuting_outcome": "Causal-patch entropy census exceeding S_dS.",
       "executable_check_ref": "PhysProof.cyclic_s1011_lambda_temp_matches_derived"
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "DeSitterPatch",
+    "headline_decl": "PhysProof.CyclicUniverse.dimension_determined_by_Lambda",
     "informal_claim": "DeSitterPatch packages positive real scalars H > 0 and G.",
     "key_tactic_idioms": [
       "have",
       "rw"
     ],
-    "anti_goodhart_lesson": "Blocks division-by-zero silent collapse in real.",
+    "anti_goodhart_lesson": "Blocks division-by-zero silent collapse in real algebra via explicit positivity hypotheses on H, G, and Lambda.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

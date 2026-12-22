@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.ConstructiveProofChain",
   "fingerprints": {
-    "decl_sig_sha256": "5e8d2e18f960cb677f4d6b8c6f04b1855a357574660461dc4cccf4a484a4e949",
+    "decl_sig_sha256": "2fcbd7cf68d49abb63cc5fe487ee7c4aa381dc8d386ddcfd19739304ba8a88d0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Constructive gauge theory progresses from finite lattice actions through cluster expansions, continuum limits Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "A ten-step ProofStep DAG tracks lattice actions, cluster expansions, and continuum-limit dependencies toward a mass gap.",
     "paper_vs_kernel_trap": "Proving chain_acyclic on ProofStep records certifies only strictly smaller integer dependency indices, not logical implication.",
     "key_equation_ascii": "|Chain| = 10 = 2 (proved) + 5 (partial) + 3 (sorryD);  forall s, deps(s) < 10",
     "glossary_anchors": [
@@ -105,12 +105,12 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "deps_in_range",
-    "informal_claim": "Every ProofStep in the ten-element constructiveProofChain list references only dependency indices strictly.",
+    "informal_claim": "Every ProofStep in constructiveProofChain lists only dependency indices strictly less than the list length.",
     "key_tactic_idioms": [
       "decide",
       "simp"
     ],
-    "anti_goodhart_lesson": "Declaration names can drift after roadmap edits (three_steps_proved actually proves.",
+    "anti_goodhart_lesson": "Declaration names can drift after edits; three_steps_proved actually proves provedStepCount = 2.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.QuantumGravity.ImmirziBarberoTest",
   "fingerprints": {
-    "decl_sig_sha256": "55f1e0f5d96d08910a8fd4c9ed62b254512775ecc466a1987bfd8b7d7dd4ce3f",
+    "decl_sig_sha256": "525b93fa35e84ed7dcea422012ba6c250399c07cdfa61b999d7d32f05bb90981",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "a480e670f9087ee1993f084a9df6827bab80207317b80ae7854af61785af9ec5"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "LQG Derivation-Method Disagreement — Two published values for.",
+    "plain_thesis": "Compares disjoint Dreyer 2003 and Meissner 2004 Immirzi-Barbero gamma bands.",
     "formal_envelope": "Checks 35 kernel declarations in ImmirziBarberoTest.",
     "proof_engine": "Verified via Lean 4 kernel (have, linarith)."
   },

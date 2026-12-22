@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMOrthogonalization",
   "fingerprints": {
-    "decl_sig_sha256": "343504a4d018a9fa38df50e1dcd1b22d49514f4ae320b546dbbd55f12c7b62a2",
+    "decl_sig_sha256": "c2b3cae4b2fdce71dc16f8ce823973372455b35b0d522005d292fa0328b8df62",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -43,7 +43,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces asymptotic gentle-measurement approximations with exact finite-dimensional square-root trace-distance bounds and explicit.",
+    "hypothesis_delta": "Replaces asymptotic gentle-measurement approximations with exact finite-dimensional square-root trace-distance bounds and explicit orthogonalized records orthogonalRecord.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses Matrix and Fintype; POVM.",
@@ -77,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A single state-independent isometric dilation routes POVM measurement outcomes into perpendicular pointer registers Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "State-independent isometric dilation maps POVM outcomes into orthogonal pointer registers, giving pointerRecord_orthogonal with gentle-measurement disturbance control.",
     "paper_vs_kernel_trap": "Textbook proofs divide by positive branch probabilities, whereas the kernel handles zero-probability branches separately.",
     "key_equation_ascii": "sum_i p_i * TrDistance(povmEmbedded Gamma rho_i, orthogonalRecord Gamma rho i) <= sqr",
     "glossary_anchors": [
@@ -114,7 +114,7 @@
       "simp",
       "exact"
     ],
-    "anti_goodhart_lesson": "Do not assume strictly positive measurement priors or orthogonalize inside.",
+    "anti_goodhart_lesson": "Do not assume strictly positive measurement priors or orthogonalize inside a state-dependent basis; use one state-independent povmDilation.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

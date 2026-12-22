@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Classical.NavierStokesTuringBridge",
   "fingerprints": {
-    "decl_sig_sha256": "7e72048a621690d9b7558b80abf3c84f4934db9b4e81d99c8bbade6a0636801b",
+    "decl_sig_sha256": "38684ea740e5161a31b8b1565df4215f5451d56acb3e6f1f680e6f96d5824bbd",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Thin pure-kernel bridge (E0, scope=clauses, AssertPureKernel) aliasing OAI.BalancedTransport.balanced_three_stack_realization (TauCeti / openai-math, not DeepMind."
+    "audit_notes": "Thin pure-kernel bridge (E0, scope=clauses, AssertPureKernel) aliasing OAI.BalancedTransport.balanced_three_stack_realization (TauCeti / openai-math, not DeepMind)."
   },
   "literature": {
     "bib_keys": [
@@ -43,7 +43,7 @@
     },
     "hypothesis_delta": "Manufactures compactly supported forcing f = f0 + nu*f1 from inertialCoefficient U.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Mathlib4 formalizes Turing machines and vector calculus.",
       "physlib_physlean": "No continuum fluid mechanics or hydrodynamic computability results.",
       "coq_rocq": "Coq formalizes Turing machines and ODE fragments without.",
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Effective computability of velocity and forcing familie",
       "formal_binder": "EffectiveFamily U ∧ EffectiveFamily f₀ ∧ EffectiveFamil",
-      "what_breaks_if_dropped": "EffectiveFamily U, EffectiveFamily f0, and EffectiveFamily f1 are existential witness conjuncts rather.",
+      "what_breaks_if_dropped": "EffectiveFamily U, EffectiveFamily f0, and EffectiveFamily f1 are existential witness conjuncts rather than input binders; omitting them removes computability.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -107,10 +107,7 @@
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Physics.Classical.NavierStokesTuring.forced_navier_stokes_turing_universal",
     "informal_claim": "There exist effective smooth compactly supported velocity and affine-viscosity forcing families solving forced.",
-    "key_tactic_idioms": [
-      "exact",
-      "simp"
-    ],
+    "key_tactic_idioms": [],
     "anti_goodhart_lesson": "A Turing-universality PDE proof would be vacuous if noncomputable oracles.",
     "difficulty_tier": "grad_research"
   },

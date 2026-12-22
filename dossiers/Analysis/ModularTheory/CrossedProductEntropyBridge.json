@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ModularTheory.CrossedProductEntropyBridge",
   "fingerprints": {
-    "decl_sig_sha256": "239c54c8a00d11f17ec3172cf77330cd052cd8788706c4215710ecc6e26e98f5",
+    "decl_sig_sha256": "22c1a37a421665ed2ef593f6008e4cc86dda15a61d8035c1c7bcf06c7d05c722",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves the Witten-Chandrasekaran-Longo-Penington-Witten (CLPW) tracial generalized entropy deficit identity `S_gen(σ_β) - S_gen(ρ).",
-    "formal_envelope": "Applies to finite-dimensional density operators `ρ : MState d` (`[Fintype.",
+    "plain_thesis": "Proves the CLPW generalized entropy deficit between Gibbs and finite-dimensional states.",
+    "formal_envelope": "Finite-dimensional density matrices, Hermitian Hamiltonians, real inverse temperature.",
     "proof_engine": "Combines `QuantumLandauerErasure.gibbs_log_flux`, `SpectrumBroadcastQuantumCriterion.relative_inner_nonneg` / `relative_inner_eq_zero_iff`, trace normalization `ρ.tr."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Clean-room CC0-1.0 finite-dimensional tracial generalized-entropy bridge (5 assert_pure_kernel theorems, 0."
+    "audit_notes": "Clean-room CC0-1.0 finite-dimensional tracial generalized-entropy bridge (5 assert_pure_kernel theorems, 0)."
   },
   "literature": {
     "bib_keys": [
@@ -31,17 +31,17 @@
     "lineage": {
       "origin": {
         "bib_key": "BratteliRobinson1987",
-        "ref": "Operator Algebras and Quantum Statistical Mechanics 2 (",
+        "ref": "Operator Algebras and Quantum Statistical Mechanics 2",
         "role": "Gibbs/KMS state uniquely minimizes free energy F(rho) = beta <H>_rho - S_vN(rho)"
       },
       "direct_formalized_source": {
         "bib_key": "ReebWolf2014",
         "ref": "New J. Phys. 16, 103011 & Witten / CLPW JHEP 02 (2023) ",
-        "role": "Exact relative-entropy deficit S_gen(sigma_beta) - S_gen(rho) = Tr(rho (log rho - log."
+        "role": "Exact relative-entropy deficit S_gen(sigma_beta) - S_gen(rho) = Tr(rho (log rho - log))."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Proves the exact relative-entropy deficit, Gibbs uniqueness, and additive `H.",
+    "hypothesis_delta": "Proves relative-entropy deficit, Gibbs uniqueness, and additive shift invariance.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Builds on Mathlib4 Hermitian matrix.",
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Generalized entropy `S_gen(ρ) = S_vN(ρ) - β ⟨H⟩_ρ` trades bulk state disorder.",
-    "paper_vs_kernel_trap": "Because S_gen differences shift `H` by `c • 1`, `crossed_product_trace_shift_invariance` uses `ρ.tr =.",
-    "key_equation_ascii": "S_gen(sigma_beta) - S_gen(rho) = <rho, log rho - log sigma_beta> >= 0   (== 0 <-> rho",
+    "physical_picture": "`generalizedEntropy` trades entropy against expected energy with unique Gibbs maximum.",
+    "paper_vs_kernel_trap": "Constant Hamiltonian shifts cancel in `crossed_product_trace_shift_invariance` via unit trace.",
+    "key_equation_ascii": "S_gen(sigma_beta) - S_gen(rho) = <rho, log rho - log sigma_beta> >= 0   (== 0 <-> rho)",
     "glossary_anchors": [
       "assert-pure-kernel"
     ]
@@ -85,8 +85,8 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Thermal Gibbs alignment rho = gibbsState beta H vs maxi",
-      "formal_binder": "(generalizedEntropy β H ρ = generalizedEntropy β H σ ↔ ",
-      "what_breaks_if_dropped": "Replacing `gibbsState 1 qubitHamiltonian` with `MState.uniform` (which maximizes bare.",
+      "formal_binder": "(generalizedEntropy β H ρ = generalizedEntropy β H σ ↔)",
+      "what_breaks_if_dropped": "Replacing `gibbsState 1 qubitHamiltonian` with `MState.uniform` (which maximizes bare).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -103,8 +103,8 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "generalizedEntropy",
-    "informal_claim": "Proves the Witten-Chandrasekaran-Longo-Penington-Witten (CLPW) tracial generalized entropy deficit identity `S_gen(σ_β).",
+    "headline_decl": "PhysProof.Analysis.ModularTheory.CrossedProductEntropyBridge.non_modular_uniform_qubit_strict_generalized_entropy_drop",
+    "informal_claim": "Shows Gibbs states maximize generalized entropy over finite-dimensional density matrices.",
     "key_tactic_idioms": [
       "have",
       "rw",

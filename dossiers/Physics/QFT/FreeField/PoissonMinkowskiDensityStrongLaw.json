@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDensityStrongLaw",
   "fingerprints": {
-    "decl_sig_sha256": "806df4cb65be4392e5b206daa739d968b9b27a502c09bee68fdc3165a094e5f7",
+    "decl_sig_sha256": "b39d6dd8e130b5debab10eb6e528d08c7f870415d531bc68083fd88830ddacb7",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -76,8 +76,8 @@
   },
   "pedagogy": {
     "physical_picture": "Concentric four-dimensional Minkowski cubes grow in spacetime volume as the fourth power of radius.",
-    "paper_vs_kernel_trap": "Convergence in probability for each large region does not automatically imply pathwise convergence Formalized.",
-    "key_equation_ascii": "P-a.e. omega: lim_{n->inf} distinctCount(growingCube n, omega) / vol(growingCube n) =",
+    "paper_vs_kernel_trap": "Probability convergence misses pathwise limits; CubeDensityCertificate requires summable fourth-power cube tails.",
+    "key_equation_ascii": "Summable (fun n => (samplingLaw ρ).real {ω | ε ≤ |densityError ρ (growingCube n) ω|})",
     "glossary_anchors": [
       "causal-set-pregeometry",
       "mathlib4",

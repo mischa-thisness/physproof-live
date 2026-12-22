@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.DobrushinSokal.PoissonConvolution",
   "fingerprints": {
-    "decl_sig_sha256": "2430223cb4497d67ec23f66d32809da2270ba9e2d468b1f2a6b81693d03b5286",
+    "decl_sig_sha256": "1b2f81a2a235a1fde592624b93bd8621285b5399381cb97f3e22f8eb9e70c813",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -26,7 +26,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "All algebraic multinomial identities and infinite-series superposition theorems are proved in pure."
+    "audit_notes": "Multinomial identities and Poisson shift superposition theorems are proved with zero sorrys."
   },
   "literature": {
     "bib_keys": [

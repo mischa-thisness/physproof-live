@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.Measure.Cylindrical",
   "fingerprints": {
-    "decl_sig_sha256": "5affc24f868b29997728cdfb38404e67c3c44bc5941afbaa98fbadc2c3c5aeac",
+    "decl_sig_sha256": "1a51bc39830dc28e27c6353be0b95607393d7aba31eb325e9d7bbebfdfea5f06",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Quantum field fluctuations are too rough to stay inside smooth test-function spaces Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Textbooks conflate topological-dual measures with ambient product laws, whereas Lean separates WeakDual measures Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Quantum field samples are too singular to live in test-function spaces, so `minlos_extension_axiom` realizes cylindrical laws on the continuous dual.",
+    "paper_vs_kernel_trap": "Textbooks blur weak-dual laws with ambient product measures, whereas `map_coeFn_eq_productExtension_of_extends` connects WeakDual extensions explicitly to `productExtension`.",
     "key_equation_ascii": "Continuous(mu.charFn) + IsHilbertNuclear(E) ==> exists nu on WeakDual R E, ofMeasure ",
     "glossary_anchors": [
       "aqft-wightman",
@@ -106,14 +106,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.minlos_extension_axiom",
-    "informal_claim": "Every cylindrical measure with continuous characteristic function on a separable.",
+    "informal_claim": "Every cylindrical measure with continuous characteristic function on a separable Hilbert-nuclear space extends to a Radon law on the weak dual.",
     "key_tactic_idioms": [
       "obtain",
       "rw",
       "funext",
       "exact"
     ],
-    "anti_goodhart_lesson": "Verify declaration kinds in the kernel rather.",
+    "anti_goodhart_lesson": "Inspect declaration kinds in `Cylindrical` directly rather than assuming `minlos_extension_axiom` is an unproved kernel axiom.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

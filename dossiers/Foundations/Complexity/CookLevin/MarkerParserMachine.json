@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.MarkerParserMachine",
   "fingerprints": {
-    "decl_sig_sha256": "c7addf271bb7e55708cd1efc5bc065fbbc008415432fda11a77919e452e3de26",
+    "decl_sig_sha256": "81d2487690bbfb5fbae0b263d7cb37693d2c6681c31d683be4b43ecf17b60dc1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "Because LIFO stacks expose their left end first, the parser reverses input stack 0 onto stack.",
     "paper_vs_kernel_trap": "Two-way tape heads scan right-to-left effortlessly on paper, whereas Mathlib TM2 provides only LIFO stacks and Machine.finalCfg.",
-    "key_equation_ascii": "Trace code (O(|bits|)) (machine.initialCfg bits) (machine.finalCfg (outputBits (Marke",
+    "key_equation_ascii": "Trace code (O(|bits|)) (machine.initialCfg bits) (machine.finalCfg (outputBits (Marke)))",
     "glossary_anchors": [
       "mathlib4",
       "lean4",
@@ -106,7 +106,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.CookLevin.Machines.MarkerParserMachine.allTrace",
-    "informal_claim": "For every Boolean input list bits, MarkerParserMachine halts from machine.initialCfg bits at machine.finalCfg (outputBits.",
+    "informal_claim": "For every bitstring bits, MarkerParserMachine halts at machine.finalCfg containing outputBits of unpack bits.",
     "key_tactic_idioms": [
       "funext",
       "simp",

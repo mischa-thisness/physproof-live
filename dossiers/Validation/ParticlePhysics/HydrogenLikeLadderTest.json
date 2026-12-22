@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.HydrogenLikeLadderTest",
   "fingerprints": {
-    "decl_sig_sha256": "c741900c9133668a22c4545e8387f6c84eca9337e2ea3b41acb3cbbbf55ab47e",
+    "decl_sig_sha256": "1591e65a42b3a29f32c6ca99a8950b7302fbc4e7d5b2abf910a8797fd5e9122e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "5ef38a50c13d96d0467134de92e935056ef149e22a7239606e712c40a9a1a345"
   },

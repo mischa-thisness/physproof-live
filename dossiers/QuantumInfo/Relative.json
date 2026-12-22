@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.QuantumInfo.Relative",
   "fingerprints": {
-    "decl_sig_sha256": "1472f53a4dba4f3c2945154fade4a4f2e4e5d7f8cf2b5e4641695f60ae70694d",
+    "decl_sig_sha256": "b392c6a37259bec58af55d040f3b6f175810588016331cb8c8358be0f2aac58c",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes Lieb's concavity theorem via parallel-sum resolvent integrals and proves joint convexity of finite-dimensional.",
+    "plain_thesis": "Proves Lieb concavity via parallel-sum resolvent integrals and relative-entropy joint convexity.",
     "formal_envelope": "Positive-definite and positive-semidefinite complex matrices and convex mixtures of finite-dimensional MState states.",
     "proof_engine": "Left-right multiplication superoperators, matrix parallel sums, Bochner integral representations."
   },
@@ -42,7 +42,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Bridges singular PosSemidef density matrices to invertible PosDef superoperators via A +.",
+    "hypothesis_delta": "Regularizes PSD matrices to invertible PosDef operators via A + ε • 1 for ε > 0.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib4 lacks Lieb's matrix concavity.",
@@ -117,5 +117,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend finite-dimensional Umegaki relative entropy to Petz-Renyi alpha-divergences and modular."
+  "open_next_step": "Extend finite-dimensional Umegaki relative entropy to Petz-Renyi alpha-divergences."
 }

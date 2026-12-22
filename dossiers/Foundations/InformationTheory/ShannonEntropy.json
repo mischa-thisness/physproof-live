@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationTheory.ShannonEntropy",
   "fingerprints": {
-    "decl_sig_sha256": "b1d3bf3615564de00d96d4094620bb65d73c021237bafc3a6cad7c488970d344",
+    "decl_sig_sha256": "d5be69ba1960ada6d5f389cea1b3e7085423643a2a4bca4bb4e07fc72e6cf15b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "4b28d16188b03490f843224c62a7020802e9de3a064a254263e6000ed2849a4a"
   },
@@ -42,7 +42,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Bundles sum_one inside FinDist over [Fintype α] so.",
+    "hypothesis_delta": "Bundles normalization inside FinDist over Fintype alpha.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "InformationTheory.Hamming",
@@ -137,8 +137,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Pure mathematical foundation measuring the expected logarithmic surprisal of a finite discrete Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Textbooks define 0 log 0 = 0 by continuous limits and tacitly assume Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "Measures expected surprisal H on FinDist, bounded between 0 for dirac and log card for uniformDist.",
+    "paper_vs_kernel_trap": "Papers set 0 log 0 = 0 by limits; H uses Mathlib Real.log 0 = 0 with card_pos from sum_one.",
     "key_equation_ascii": "0 <= H(d) = -sum_i p_i * log(p_i) <= log(|alpha|)",
     "glossary_anchors": [
       "landauer-principle"
@@ -163,7 +163,7 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless nat; J K^-1 under k_B",
+    "si_dimensions": "1 (dimensionless nat; J K^-1 under k_B)",
     "codata_or_pdg_anchor": "CODATA 2022 exact k_B = 1.380649e-23 J K^-1",
     "characteristic_lab_scale": "k_B T ln 2 = 2.87e-21 J per bit erased at T",
     "breakdown_scale": "Sub-nanosecond non-equilibrium switching tau",
@@ -177,14 +177,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.InformationTheory.uniform_maximizes_entropy",
-    "informal_claim": "For every nonempty finite type α ([Fintype α] [Nonempty.",
+    "informal_claim": "For nonempty finite alpha, uniformDist maximizes H at log |alpha|.",
     "key_tactic_idioms": [
       "rw",
       "have"
     ],
-    "anti_goodhart_lesson": "Derive FinDist.card_pos from sum_one = 1 rather.",
+    "anti_goodhart_lesson": "Derive FinDist.card_pos from normalization instead of assuming Nonempty.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove Khinchin uniqueness axioms characterizing."
+  "open_next_step": "Prove Khinchin uniqueness axioms characterizing H up to a positive scale factor on FinDist."
 }

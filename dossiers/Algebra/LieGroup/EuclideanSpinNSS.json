@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.EuclideanSpinNSS",
   "fingerprints": {
-    "decl_sig_sha256": "28238d1ff903f4305c727282a4c3aa55218317fd08837a3aa1f4b471e81bb3e8",
+    "decl_sig_sha256": "3241cbd49be4f11596953d5b6914bb270b38c55a7fa7d68170d0fa498da2bed5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves Euclidean Spin(n) has no small subgroups (NSS) for every dimension n as pure.",
+    "plain_thesis": "Proves Euclidean Spin(n) has no small subgroups (NSS) for every dimension n.",
     "formal_envelope": "Constructs an identity neighborhood U in Spin(n) excluding -1 whose power-bounded elements.",
     "proof_engine": "Pushes Banach-algebra NSS on continuous linear endomorphisms back."
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel topological-group formalization with zero sorrys and zero custom axioms, verified against."
+    "audit_notes": "Pure-kernel topological-group formalization with zero sorrys and zero custom axioms, verified against explicit kernel controls."
   },
   "literature": {
     "bib_keys": [
@@ -41,11 +41,11 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Intersects the pulled-back Banach-algebra neighborhood of vectorActionCLM with {g | g !=.",
+    "hypothesis_delta": "Pulls back a Banach-algebra neighborhood along vectorActionCLM, excluding -1 in spin_exists_power_neighborhood.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Lacks the No-Small-Subgroups theorem for.",
-      "physlib_physlean": "Does not formalize Hilbert-fifth /.",
+      "physlib_physlean": "Does not formalize Hilbert-fifth.",
       "coq_rocq": "No NSS formalization for Spin(n).",
       "isabelle_afp": "Lacks NSS theorem for Clifford.",
       "other_lean": "Supplies the Hilbert-fifth Lie-group certificate."
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Unlike profinite groups with arbitrarily small subgroups, a sufficiently small neighborhood around identity Formalized and typechecked directly inside the Lean 4 kernel without.",
+    "physical_picture": "vectorActionCLM bounds repeated powers near identity, enforcing spin_noSmallSubgroups.",
     "paper_vs_kernel_trap": "Faithful matrix groups inherit NSS directly from operator-norm balls, whereas Spin(n) maps -1 to 1.",
-    "key_equation_ascii": "exists U in nhds(1_Spin(n)), -1 notin U & (forall H <= Spin(n), H subseteq U => H = {",
+    "key_equation_ascii": "∃ U ∈ nhds (1 : Spin n), ∀ H : Subgroup (Spin n), (H : Set (Spin n)) ⊆ U → H = ⊥",
     "glossary_anchors": [
       "mathlib4",
       "lean4"
@@ -105,7 +105,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.EuclideanSpin.spin_noSmallSubgroups",
-    "informal_claim": "For every natural dimension n, Euclidean Spin(n) admits an identity neighborhood containing.",
+    "informal_claim": "Euclidean Spin(n) has an identity neighborhood containing no nontrivial subgroup.",
     "key_tactic_idioms": [
       "intro",
       "have",
@@ -116,5 +116,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Derive explicit quantitative operator-norm radius bounds (||T - I|| <."
+  "open_next_step": "Derive explicit quantitative operator-norm radius bounds."
 }

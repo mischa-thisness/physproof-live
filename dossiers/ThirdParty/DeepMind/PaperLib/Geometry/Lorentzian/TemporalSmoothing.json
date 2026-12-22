@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lorentzian.TemporalSmoothing",
   "fingerprints": {
-    "decl_sig_sha256": "cd94e06c8c3b93b28f7a88af723fe32e4732caba2c0fd36fa5b0165b2c5c1b75",
+    "decl_sig_sha256": "42997d599383606150a7b61967f6e903eab799c946fb8347545106052591fa01",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -26,7 +26,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel Apache-2.0 temporal smoothing proof with zero custom axioms or sorrys, instantiated."
+    "audit_notes": "Pure-math Apache-2.0 PaperLib port; zero sorrys, zero custom axioms."
   },
   "literature": {
     "bib_keys": [
@@ -110,7 +110,7 @@
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
     "headline_decl": "Lorentzian.exists_isSmoothCauchyTemporalFunction_of_isGloballyHyperbolic",
-    "informal_claim": "Every finite-dimensional Hausdorff second-countable preconnected boundaryless globally hyperbolic Lorentzian manifold admits.",
+    "informal_claim": "Every finite-dimensional Hausdorff second-countable preconnected boundaryless globally hyperbolic Lorentzian manifold admits a smooth Cauchy temporal function.",
     "key_tactic_idioms": [
       "have",
       "exact",

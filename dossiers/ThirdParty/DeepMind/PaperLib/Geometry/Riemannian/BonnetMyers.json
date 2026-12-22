@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Riemannian.BonnetMyers",
   "fingerprints": {
-    "decl_sig_sha256": "f27b79975f5c91f2bac18b39796c07804a1e7e4ec7b14306ee4e6fb70df95d0e",
+    "decl_sig_sha256": "149326cb9273f059d7d011f471b80720891c75c6ecc5bf2426e04cc45768b8c8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -80,8 +80,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Uniformly positive Ricci curvature forces average inward focusing across orthogonal variations, preventing Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Textbooks assume parallel orthogonal frames along geodesics, whereas Lean must promote geodesicParallelSection Formalized and typechecked directly inside the Lean 4 kernel.",
+    "physical_picture": "Uniformly positive Ricci curvature focuses orthogonal geodesic variations inward, bounding diameter and keeping fundamental groups finite.",
+    "paper_vs_kernel_trap": "Textbooks assume parallel orthonormal frames along geodesics, whereas Lean constructs them via geodesicParallelSection and sums curvatureTensor.",
     "key_equation_ascii": "Ric(v,v) >= (n-1) k ||v||^2 (k > 0, n >= 2) => diam(M) <= pi/sqrt(k), |pi_1(M)| < inf",
     "glossary_anchors": [
       "mathlib4",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.Semigroup",
   "fingerprints": {
-    "decl_sig_sha256": "b6395b0e62da74844f0fcb9b7a6c184ce19f604daba2f0cd97a92db96d106fd3",
+    "decl_sig_sha256": "20f2e0c6bd616a427948ff97d8e3894fd53bec0878d636d39a090c353f888db9",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -60,7 +60,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Autonomous linear Markovian or conservative evolution equations du/dt =.",
+      "validity_envelope": "Autonomous linear Markovian or conservative evolution equations du/dt.",
       "where_idealization_breaks": [
         "Non-Markovian open quantum systems with memory kernels violate T(s+t)."
       ],

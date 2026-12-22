@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.AntiunitaryBorelConjugation",
   "fingerprints": {
-    "decl_sig_sha256": "e6bf1969b36e0ca5d95db05ab16df4ba2d580b85c69d9c34a289f6383cf13cc6",
+    "decl_sig_sha256": "7fcf233e6749ffc390b189e6cd02dcdce8b2523f0f4e6fc3350d2ed8626ae4ad",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Lifts antiunitary involution conjugation to Borel spectral measures and links time-reversed unitary groups.",
-    "formal_envelope": "Defines Commutes and conjBorelPVM, proves representsBW_conjBorelPVM, fixes Borel spectral projections on nontrivial.",
+    "formal_envelope": "Defines Commutes and conjBorelPVM, proves representsBW_conjBorelPVM, and fixes Borel projections.",
     "proof_engine": "Complex-conjugated off-diagonal Borel integration, bounded-transform uniqueness, and Stone generator differentiation."
   },
   "epistemic_audit": {
@@ -87,7 +87,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Time-reversed unitary conjugation",
-      "formal_binder": "(hconj : ∀ (t : ℝ) (v : H), Θ.toFun ((G.U t).toClm v) =",
+      "formal_binder": "(hconj : ∀ (t : ℝ) (v : H), Θ.toFun ((G.U t).toClm v))",
       "what_breaks_if_dropped": "Without negating the time parameter t, antilinear conjugation of the imaginary.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,

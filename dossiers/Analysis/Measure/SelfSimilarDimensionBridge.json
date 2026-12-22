@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.Measure.SelfSimilarDimensionBridge",
   "fingerprints": {
-    "decl_sig_sha256": "8338aabdd2f78d535702146bd8985a63ad7adeee803b11880ddadbc004e24b7e",
+    "decl_sig_sha256": "f387ec65c316157783ed5e5190c61b99ba67fce3025e6b529fde37c516c8bf43",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure-kernel bridge (scope=whole, E0, no physical dynamics) re-exporting from OpenAIMath2026 OAI.EntropyRateDimension.entropy_rate_dimension: lowerHausdorffDimension mu =.",
+    "plain_thesis": "Pure-kernel bridge re-exporting `entropy_rate_dimension` to equate lower Hausdorff dimension with the capped entropy-rate-to-Lyapunov ratio.",
     "formal_envelope": "Quantifies over finite nonempty index types iota, upstream systems S : OAI.EntropyRateDimension.System.",
     "proof_engine": "Re-exports the upstream OAI.EntropyRateDimension equality via exact and simp."
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel CC0-1.0 1-line term-mode bridge (scope=whole, perm_sorry=False, E0 1D fractal measure theory."
+    "audit_notes": "Pure-kernel CC0-1.0 1-line term-mode bridge (scope=whole, perm_sorry=False, E0 1D fractal measure theory)."
   },
   "literature": {
     "bib_keys": [
@@ -43,7 +43,7 @@
     },
     "hypothesis_delta": "Packages all IFS contraction, weight, and separation/entropy structure inside upstream OAI.EntropyRateDimension.System iota.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Mathlib4 defines Hausdorff measure and.",
       "physlib_physlean": "Not covered in PhysLean/HepLean.",
       "coq_rocq": "No Hausdorff dimension or self-similar.",
@@ -59,7 +59,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Pure mathematical geometric measure theory on R (E0, no direct.",
+      "validity_envelope": "Pure mathematical geometric measure theory on R (E0, no direct).",
       "where_idealization_breaks": [
         "Finite pixel or experimental cutoffs where asymptotic fine-scale Hausdorff."
       ],
@@ -107,10 +107,7 @@
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Analysis.Measure.SelfSimilarDimension.entropy_rate_dimension",
     "informal_claim": "For any finite nonempty index type iota, system S : OAI.EntropyRateDimension.System iota.",
-    "key_tactic_idioms": [
-      "exact",
-      "simp"
-    ],
+    "key_tactic_idioms": [],
     "anti_goodhart_lesson": "Casting real-valued dimension ratios min(1, h / chi) into ENNReal.ofReal.",
     "difficulty_tier": "grad_research"
   },

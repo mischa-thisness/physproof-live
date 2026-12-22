@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.RawData.BellBridge",
   "fingerprints": {
-    "decl_sig_sha256": "b831d60867c2762a1bd2f7afbfa81b6a20caec2aad208e49cc0017b78dc6f8c6",
+    "decl_sig_sha256": "b64c19ad1961906db611e150f9b72ad4ae6c89b25a35286a52830e254c86851e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Bridges MicroKernel integer and dyadic Hensen 2015 Bell statistics.",
-    "formal_envelope": "Pure-kernel Mathlib Q and R bridge (scope=whole, E4.",
+    "formal_envelope": "Q and R bridge from MicroKernel to LocalHiddenVariableModel.",
     "proof_engine": "Embeds Boolean LHV vertices via lhvVertexToModel."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel E4 raw-data bridge (scope=whole, 0 custom."
+    "audit_notes": "Pure-kernel E4 raw-data bridge (scope=whole, 0 custom)."
   },
   "literature": {
     "bib_keys": [
@@ -75,17 +75,17 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In the 245-trial event-ready Hensen 2015 CHSH Bell test summary (196 wins.",
-    "paper_vs_kernel_trap": "Experimental Bell analyses often rely on i.i.d. Gaussian sigma estimates or unverified Formalized.",
-    "key_equation_ascii": "|lhvVertexChshExpr(v)| <= 2 => lhvWinCount(v) <=",
+    "physical_picture": "Bridges the 245-trial Hensen 2015 CHSH summary directly into hensen2015_e4_bell_violation_bridge bounds.",
+    "paper_vs_kernel_trap": "Uses dyadicToReal and binomTailNum_eq_finset_sum instead of relying on Gaussian sigma approximations.",
+    "key_equation_ascii": "",
     "glossary_anchors": [
       "hensen-bell"
     ]
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Local-realist 3/4 single-trial win ceiling (no",
-      "formal_binder": "lhvWinCount v ≤ 3 (derived via BellTheorem.ch",
+      "hypothesis_label": "Local-realist 3/4 single-trial win ceiling (no)",
+      "formal_binder": "lhvWinCount v ≤ 3 (derived via BellTheorem.ch)",
       "what_breaks_if_dropped": "In lhvVertex_winCount_le_three_via_chsh_pointwise.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Validation.RawData.BellBridge.lhvVertex_winCount_le_three_via_chsh_pointwise",
@@ -101,7 +101,7 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless discrete trial counts k, n",
+    "si_dimensions": "1 (dimensionless discrete trial counts k, n)",
     "codata_or_pdg_anchor": "CODATA 2022 exact speed of light in vacuum c",
     "characteristic_lab_scale": "n = 245 heralded diamond NV-center",
     "breakdown_scale": "RNG setting-bias excess tau >= 0.05",
@@ -115,7 +115,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Validation.RawData.BellBridge.hensen2015_e4_bell_violation_bridge",
-    "informal_claim": "For every MeasureTheory LocalHiddenVariableModel, its.",
+    "informal_claim": "Any LocalHiddenVariableModel stays below hensenFig4aCHSHReal.",
     "key_tactic_idioms": [
       "lhvVertexToModel e",
       "conservatively rou"

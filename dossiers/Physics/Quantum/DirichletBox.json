@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.DirichletBox",
   "fingerprints": {
-    "decl_sig_sha256": "464a2db66b816e961dca6833936d55efaf71f3c11eb851f634e73a87a78d126c",
+    "decl_sig_sha256": "f48b00d743974547efa39269a49aedbd1ab3b1b271d762229d226de7638281c0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -14,14 +14,14 @@
   "summary": {
     "plain_thesis": "Derives wavenumber quantization and the pi over L frequency floor from the one-dimensional harmonic ODE.",
     "formal_envelope": "Covers globally C2 real harmonic ODE solutions on R vanishing at 0 and positive.",
-    "proof_engine": "Applies zero-derivative constancy to classify ODE solutions against sine modes and constructs."
+    "proof_engine": "Uses zero-derivative constancy to classify ODE solutions as sine modes and builds sinMode."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel ODE derivation certified by AssertPureKernel with zero custom axioms or sorrys and explicit."
+    "audit_notes": "AssertPureKernel ODE proof with zero sorrys, zero custom axioms, and explicit sinMode witnesses."
   },
   "literature": {
     "bib_keys": [
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Pinning a standing wave to zero at walls separated by L forbids arbitrarily long wavelengths.",
+    "physical_picture": "Pinning a DirichletEigenmode standing wave to zero at box walls separated by L enforces the wavenumber floor pi/L.",
     "paper_vs_kernel_trap": "Many formalizations bake quantized wavenumbers n*pi/L directly into a discrete mode-sum definition, rendering the frequency floor tautological.",
     "key_equation_ascii": "f''(x) = -k^2 * f(x), f(0) = f(L) = 0, f != 0 on [0,L]  ==>  pi / L <= |k|",
     "glossary_anchors": [
@@ -112,7 +112,7 @@
       "exact",
       "intro"
     ],
-    "anti_goodhart_lesson": "Derives quantization k*L = n*pi from the continuum differential equation and exhibits.",
+    "anti_goodhart_lesson": "Derives k*L = n*pi from the ODE and exhibits sinMode witnesses.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

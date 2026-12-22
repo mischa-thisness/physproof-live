@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.EuclideanSpin",
   "fingerprints": {
-    "decl_sig_sha256": "fb31575838c2f1cbf9fa6fb68e6e89e7ce8b10119376b80c69b0ce3e048a0cf6",
+    "decl_sig_sha256": "013ebb45d42070b0aede139747b07e0134979ce329ee0651eb1edebc33315fb9",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Specializes Mathlib CliffordAlgebra.spinGroup to n-dimensional Euclidean space, proving dimension 2^n, Hausdorff topological-group structure.",
     "formal_envelope": "Proves Clifford finrank 2^n, T2 topological-ring and Spin(n) topological-group instances, unit-pair Spin.",
-    "proof_engine": "Uses subset-indexed Clifford basis coordinates with module topology and verifies."
+    "proof_engine": "Uses subset-indexed Clifford basis coordinates with module topology and verifies continuity of star and pair membership."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Equips Mathlib's purely algebraic CliffordAlgebra and spinGroup over Euclidean sum-of-squares with explicit.",
+    "hypothesis_delta": "Equips Mathlib's purely algebraic CliffordAlgebra and spinGroup over Euclidean sum-of-squares with explicit Hausdorff module topology.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Specializes Mathlib algebraic spinGroup to.",
@@ -127,5 +127,5 @@
       }
     ]
   },
-  "open_next_step": "Upgrade Spin(n) from a T2 topological group to a compact."
+  "open_next_step": "Upgrade Spin(n) from a T2 topological group to a compact topological group."
 }

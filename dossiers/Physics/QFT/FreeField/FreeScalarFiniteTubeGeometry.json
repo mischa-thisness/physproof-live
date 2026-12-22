@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarFiniteTubeGeometry",
   "fingerprints": {
-    "decl_sig_sha256": "a30a4430f0a9216ef8d76596e810d60b5ff240be730e93faa3d0272a54c997e5",
+    "decl_sig_sha256": "60d4cffc64ba513dddf95cf00d405d4853db824ab0d8e5424fb0cd1afb007fd5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.FreeScalarFiniteTubeGeometry.center_not_mem_tube"
     ],
-    "audit_notes": "Pure kernel four-dimensional Minkowski coordinate geometry with zero sorrys, zero custom axioms, and no."
+    "audit_notes": "Pure-kernel 4D Minkowski geometry with zero sorrys and zero custom axioms."
   },
   "literature": {
     "bib_keys": [
@@ -77,9 +77,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Shifting and lengthening a Minkowski timelike tube increases spacelike separation from box while keeping separatedBox inside.",
-    "paper_vs_kernel_trap": "Unlike Euclidean hulls, receding tubes exclude separatedCenter once T reaches 9 yet still enclose separatedBox inside their.",
-    "key_equation_ascii": "T >= 8 ==> ((a - q)^2 > T on box x tube(T)) and separatedBox subset Diamond(pastEndpo",
+    "physical_picture": "Shifting a Minkowski tube boosts separation from box while keeping separatedBox inside its diamond.",
+    "paper_vs_kernel_trap": "Receding tubes exclude separatedCenter once T reaches 9, yet separatedBox_in_diamond still places separatedBox inside their causal diamonds.",
+    "key_equation_ascii": "T >= 8 ==> ((a - q)^2 > T on box x tube(T)) and separatedBox subset Diamond(pastEndpo)",
     "glossary_anchors": [
       "causal-firewall",
       "linarith"

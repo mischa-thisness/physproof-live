@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.Measure.BrenierStabilityBridge",
   "fingerprints": {
-    "decl_sig_sha256": "02e09a523e2bf309eae578ae7f05c32f3660f4784ac1dddd3b09c658f16357f9",
+    "decl_sig_sha256": "32047e5ad37098c9b5a5d6241432bcde920a6aea9f0e9fe3b7428a83c8071255",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Pure-kernel bridge (scope=clauses, E0, no physical dynamics) re-exporting from OpenAIMath2026 sharp 1/3 Wasserstein-2 Holder L2 stability and exponent-optimality.",
-    "formal_envelope": "Covers d >= 2 on OAI.Problem358.E d for quadratic optimal maps from OAI.Problem358.uniformMeasure K (compact convex.",
+    "formal_envelope": "Covers dimension at least two for quadratic optimal maps from a uniform compact convex source to compactly supported targets.",
     "proof_engine": "Discharges both clauses from upstream OAI.Problem358 via exact and simp and gates standard three-axiom."
   },
   "epistemic_audit": {
@@ -46,7 +46,7 @@
     },
     "hypothesis_delta": "Specializes Delalande-Merigot (2023) Theorem 1.1 from general bounded-density source measures to OAI.Problem358.uniformMeasure K on compact convex.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Mathlib4 provides Borel probability measures and convexity but not Delalande-Merigot quantitative Brenier stability.",
       "physlib_physlean": "Not covered in PhysLean/HepLean.",
       "coq_rocq": "No quantitative Brenier map 1/3-Holder Wasserstein-2 stability formalization in Coq/Rocq libraries.",
@@ -78,7 +78,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Under quadratic transport cost from a uniform source distribution on a compact convex domain in dimension d >=.",
+    "physical_picture": "Under quadratic transport cost from a uniform law on compact convex K in dimension at least two, `brenier_one_third_stability` bounds L2 map drift.",
     "paper_vs_kernel_trap": "Delalande-Merigot Theorem 1.1 allows general positive bounded source densities on K, whereas this clauses-scoped term-mode bridge fixes the source.",
     "key_equation_ascii": "||T_mu - T_nu||_{L2(P)} <= C * W_2(mu, nu)^(1/3)  (sharp for d >= 2)",
     "glossary_anchors": [
@@ -115,10 +115,7 @@
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Analysis.Measure.BrenierStability.brenier_one_third_stability",
     "informal_claim": "For d >= 2, compact convex K with nonempty interior, and compact nonempty Y in OAI.Problem358.E.",
-    "key_tactic_idioms": [
-      "exact",
-      "simp"
-    ],
+    "key_tactic_idioms": [],
     "anti_goodhart_lesson": "Pairing an upper-bound inequality with an explicit optimality lower-bound witness (brenier_one_third_sharp) prevents trivialized constants.",
     "difficulty_tier": "grad_research"
   },

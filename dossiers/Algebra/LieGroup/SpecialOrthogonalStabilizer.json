@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.SpecialOrthogonalStabilizer",
   "fingerprints": {
-    "decl_sig_sha256": "9360a1f4b14192199e1f772e2d66be8d625677adbba19436d32cf3815fdd0eb3",
+    "decl_sig_sha256": "9cb7fc408bdcefbbdd6d6b2f5df813b9f5463d3b1ab6b00336a8e196426d4c66",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Orthogonal complement dimension at least three",
       "formal_binder": "(hdim : 3 ≤ finrank ℝ Uᗮ)",
-      "what_breaks_if_dropped": "When orthogonal complement dimension drops to two, planar rotations commute because.",
+      "what_breaks_if_dropped": "When orthogonal complement dimension drops to two, planar rotations commute because SO(2) is abelian.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -113,7 +113,7 @@
       "simp",
       "apply"
     ],
-    "anti_goodhart_lesson": "A prover cannot discharge centralizer rigidity by coordinate-only matrices without.",
+    "anti_goodhart_lesson": "Transport centralizer rigidity through adaptedBasis rather than restricting the theorem to coordinate block matrices.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

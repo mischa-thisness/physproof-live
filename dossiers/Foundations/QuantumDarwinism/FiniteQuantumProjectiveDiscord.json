@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumProjectiveDiscord",
   "fingerprints": {
-    "decl_sig_sha256": "fa55aa691e36f7ebd0bf0963b85e524a3951920f6f54b6f1882ca65704e36eb2",
+    "decl_sig_sha256": "c31aa0a195223af6c72e86186e3f8a56661fbb0bc3966bc668b37a484d928494",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Optimized projective quantum discord on finite bipartite states attains its exact minimum over all.",
+    "plain_thesis": "Optimized projective quantum discord on finite bipartite states attains its exact minimum over all orthonormal measurement bases.",
     "formal_envelope": "Defines basis-rotated projective measurement information and proves nonnegativity, mutual-information upper bounds, unitary.",
     "proof_engine": "Combines norm compactness of the finite unitary group with continuity."
   },
@@ -105,14 +105,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "projectiveInformation_born",
-    "informal_claim": "Basis-rotated projective measurement information equals the unmeasured marginal von Neumann entropy minus.",
+    "informal_claim": "Basis-rotated projective measurement information equals the unmeasured marginal von Neumann entropy minus the prior-weighted conditional entropy over pointer outcomes.",
     "key_tactic_idioms": [
       "simp",
       "have",
       "rw",
       "exact"
     ],
-    "anti_goodhart_lesson": "Do not replace the infimum over Matrix.unitaryGroup with a fixed.",
+    "anti_goodhart_lesson": "Do not replace the infimum over Matrix.unitaryGroup with a fixed computational basis; compactness of the finite unitary group proves attainment.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

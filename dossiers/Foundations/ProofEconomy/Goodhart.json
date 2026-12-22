@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ProofEconomy.Goodhart",
   "fingerprints": {
-    "decl_sig_sha256": "69a5da9f197a3fad5b033fe9ae9d376df5e0f8a99225ceec3c8f264981bf0196",
+    "decl_sig_sha256": "1d7f694bec6efe49488c6a38756653176123cf535e96f6dd1d3811ae0c5653df",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -109,16 +109,16 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "no_faithful_proxy_of_no_common_optimum",
-    "informal_claim": "If an indexed family of target objectives G i : S ->.",
+    "informal_claim": "If an indexed family of goals G i : S → Real shares no common maximizer on A, then no FaithfulProxy p exists over that domain.",
     "key_tactic_idioms": [
       "have",
       "rw",
       "simp",
       "norm_num"
     ],
-    "anti_goodhart_lesson": "Proves why optimizing raw declaration counts or build proxies without.",
+    "anti_goodhart_lesson": "Optimizing raw declaration counts or build proxies without verifying AlignedOn breaks joint goal maximization on extendedRegime.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Formalize distributional Goodhart regress under sub-Gaussian measurement noise on finite."
+  "open_next_step": "Formalize distributional Goodhart regress under sub-Gaussian noise on finite sets."
 }

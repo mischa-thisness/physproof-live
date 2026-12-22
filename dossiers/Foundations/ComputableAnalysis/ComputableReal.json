@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ComputableAnalysis.ComputableReal",
   "fingerprints": {
-    "decl_sig_sha256": "a40753f1d5324669ac954600701877d164827ffa6f7af705b59eb2f3c4a33b43",
+    "decl_sig_sha256": "816db49ff4e2353f13e6b9cf053323d89526056fe5950c56cc4ce9c9e81240bc",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Packages rational Cauchy sequences approx : Nat -> Rat with uniform harmonic convergence modulus 1 /.",
+    "plain_thesis": "Packages rational Cauchy sequences with uniform harmonic error bound 1/(n+1) and embeds them into Mathlib reals.",
     "formal_envelope": "Defines Add, Neg, Sub, Mul, Zero, and One operations on ComputableReal, uniform sequence boundedness.",
     "proof_engine": "Constructive index rescaling paired with Mathlib Cauchy quotient lifting and linear arithmetic."
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Omits Partrec or Turing-machine computability witnesses on approx : Nat -> Rat and avoids.",
+    "hypothesis_delta": "Omits Partrec or Turing computability witnesses on approx, enforcing only the quantitative Cauchy rate rather than effective enumerability.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Refines Mathlib Real.mk Cauchy sequences.",
@@ -86,8 +86,8 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Uniform harmonic Cauchy convergence modulus",
-      "formal_binder": "cauchy_rate : ∀ m n, |approx m - approx n| ≤ 1 / (min m",
-      "what_breaks_if_dropped": "Dropping the quantitative uniform modulus cauchy_rate prevents proving the explicit 1 / (n.",
+      "formal_binder": "cauchy_rate : ∀ m n, |approx m - approx n| ≤ 1 / (min m)",
+      "what_breaks_if_dropped": "Dropping the quantitative uniform modulus cauchy_rate prevents proving the explicit 1 / (n).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

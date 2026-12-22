@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.SpecialOrthogonalNormal",
   "fingerprints": {
-    "decl_sig_sha256": "d9720fafd536ff9d59e645ba6f06b214ac5fb58e3fdf0fb7e826e51f4178e05b",
+    "decl_sig_sha256": "471786e7e8ad1b4ccab471abebd02801bf97e9518f23636cb66cc995cfc7d7a5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Structural motivation only: having no nontrivial connected normal subgroups above dimension four prevents SO(n).",
-    "paper_vs_kernel_trap": "Lie-algebra root proofs miss discrete even-dimensional central subgroups, and line reflections leave SO(n) in even.",
+    "paper_vs_kernel_trap": "Lie-algebra proofs skip discrete central subgroups, and det_lineReflection_of_odd needs odd dimension to stay inside SO(n).",
     "key_equation_ascii": "(forall x, f x in R*x) -> f = a*I; lineCommutator f v = refl(R * f v) * refl(R * v)",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -111,7 +111,7 @@
       "rank-2 subspace reflecti",
       "3-plane orthogonal compl"
     ],
-    "anti_goodhart_lesson": "Explicitly tracking odd-dimension reflection determinants and the SO(4) exception prevents.",
+    "anti_goodhart_lesson": "Track odd-dimension reflection determinants and n >= 5 hypotheses explicitly to avoid missing the SO(4) exception.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

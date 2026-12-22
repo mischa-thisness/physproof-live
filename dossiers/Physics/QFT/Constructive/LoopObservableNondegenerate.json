@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.LoopObservableNondegenerate",
   "fingerprints": {
-    "decl_sig_sha256": "2c080520c8dd17c19b06aded56bdbdba58cb3264e3928e207eb8318dddea557a",
+    "decl_sig_sha256": "04f712a07c8a1775e778511cdd8f453a551829f93e93986290d118694a61e977",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Holds for arbitrary oriented edge lists including open, backtracking, or self-intersecting paths over any.",
+    "hypothesis_delta": "Holds for arbitrary oriented edge lists—including open, backtracking, or self-intersecting walks—over any finite edge type with positive N.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Combines Measure.IsOpenPosMeasure with continuous Bochner.",
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "Near the identity gauge configuration continuity keeps the normalized loop trace positive on an open neighborhood.",
     "paper_vs_kernel_trap": "Character orthogonality branches on backtracking and self-intersecting loops, whereas the kernel avoids Peter-Weyl decomposition via continuity.",
-    "key_equation_ascii": "loopObservable(l, 1) = 1  ==>  integral loopObservable(l, U)^2 * exp(beta * loopObser",
+    "key_equation_ascii": "loopObservable(l, 1) = 1  ==>  integral loopObservable(l, U)^2 * exp(beta * loopObser)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "mathlib4"

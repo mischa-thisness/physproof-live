@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.HaPPYPerfectTensor.NoFourValent",
   "fingerprints": {
-    "decl_sig_sha256": "69cc2d3645fc13351dce796dc0071e09d31070cef1bbfbd6eb071868a54549d5",
+    "decl_sig_sha256": "46faf99c542a360342997149e2daf48d46755cda27b95016e122fadfaf27740f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -18,7 +18,7 @@
   },
   "summary": {
     "plain_thesis": "Proves via two-qubit bridge-state repartition swaps (Proof II) that every four-valent SU(2)-invariant perfect tensor.",
-    "formal_envelope": "Covers the two-dimensional stdSpinHalf four-qubit bridge basis (fourBridge0 singlet d = 0.",
+    "formal_envelope": "Covers the two-element qubit bridge basis `fourBridge0` and `fourBridge1`.",
     "proof_engine": "Exhaustive SpinPath case analysis, master-equation phase extraction, and contradictory cosine."
   },
   "epistemic_audit": {
@@ -47,7 +47,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "First reduces mixed-spin four-valent tensors with at least one qubit leg (d.",
+    "hypothesis_delta": "Reduces mixed-spin tensors with a qubit leg to `fourBridge0` and `fourBridge1`.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Specializes dependent SpinPath Fintype sums.",
@@ -81,8 +81,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Two spin-1/2 qubits couple only into a spin-0 singlet or a spin-1 triplet Formalized and typechecked directly inside the Lean 4 kernel without.",
-    "paper_vs_kernel_trap": "Paper Proof II informally restricts intermediate spin to j = 0, 1 and implicitly excludes.",
+    "physical_picture": "Two qubits fuse into `fourBridge0` or `fourBridge1`, whose swap phases clash.",
+    "paper_vs_kernel_trap": "Proof II assumes j = 0, 1; Lean proves isEmpty_spinPath_one for all doubled spins d ≠ 0, 2.",
     "key_equation_ascii": "cos(phi_0 - phi_1) = -1 (swap 1<->2) /\\ cos(phi_0 - phi_1) = +1 (swap 1<->3) -> I = 0",
     "glossary_anchors": [
       "holographic-entropy",
@@ -119,7 +119,7 @@
       "simp",
       "ring"
     ],
-    "anti_goodhart_lesson": "Proves I = 0 rather than not (IsPerfectTensor I), matching.",
+    "anti_goodhart_lesson": "Proving vanishing directly matches the paper's zero-tensor conclusion rather than negating perfection.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

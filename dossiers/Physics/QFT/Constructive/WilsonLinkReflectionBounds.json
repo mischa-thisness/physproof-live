@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonLinkReflectionBounds",
   "fingerprints": {
-    "decl_sig_sha256": "818fec805cf6b7aeba9cac87cbc72f68fe48f2a47248e439397887284a3e29da",
+    "decl_sig_sha256": "32f164da1395c428edc2579931453dcdde57e935a4acd194cfab8dda0dd18033",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Site reflection doubles loop widths to even extents, while midpoint link reflection interpolates odd extent three from adjacent.",
+    "physical_picture": "Site reflection doubles even extents, while midpoint link reflection interpolates odd extent three from adjacent bounds.",
     "paper_vs_kernel_trap": "Informal arguments divide w2 squared by w1 directly, whereas the kernel handles vanishing w1 separately and requires positive beta.",
     "key_equation_ascii": "0 < W(1, 1)^(I * J) <= W(I, J)   for 1 <= I, J <= 4, beta > 0, N = 2",
     "glossary_anchors": [
@@ -105,7 +105,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "cubic_lower_of_reflection",
-    "informal_claim": "For nonnegative real numbers w1 and w3, inequalities w1^2 <= w2 and w2^2 <= w1 *.",
+    "informal_claim": "For nonnegative w1 and w3, combining even doubling w1^2 <= w2 with link-reflection Cauchy-Schwarz w2^2 <= w1 * w3 implies w1^3 <= w3.",
     "key_tactic_idioms": [
       "omega",
       "exact",

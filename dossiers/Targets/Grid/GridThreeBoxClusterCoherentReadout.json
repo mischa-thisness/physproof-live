@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridThreeBoxClusterCoherentReadout",
   "fingerprints": {
-    "decl_sig_sha256": "f5a12345c41e115a2830b3405fa0971f2e8c03cf0e723741da294d3311491552",
+    "decl_sig_sha256": "e7cfc6bba576367cfd0752c4660a16ecaeeb1e0ff0800d2650f9a6ee3524761e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel single-site TauCeti POVM Born-readout proof on the 3x3 qubit grid (0."
+    "audit_notes": "Pure-kernel single-site TauCeti POVM Born-readout proof on the 3x3 qubit grid (0)."
   },
   "literature": {
     "bib_keys": [
@@ -31,7 +31,7 @@
     "lineage": {
       "origin": {
         "bib_key": "Pastawski2015",
-        "ref": "Sec. 2 (basis-dependent local vs non-local logical oper",
+        "ref": "Sec. 2 (basis-dependent local vs non-local logical oper)",
         "role": "Explains why rotated logical basis states become 1-site distinguishable while dual basis."
       },
       "direct_formalized_source": {
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Taking the +-45-degree coherent superpositions of threeBoxClusterState and threeBoxClusterPartner locks site F=(1,2) into deterministic.",
-    "paper_vs_kernel_trap": "Writing P(0) = <psi|Pi_0|psi> on paper skips constructing a certified reduced mixed-state POVM Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "key_equation_ascii": "P(0 | rho_F(+)) = 1, P(0 | rho_F(-)) = 0; P(0 | rho_F(cluster)) = P(0 | rho_F(partner",
+    "physical_picture": "Superposing threeBoxClusterState and threeBoxClusterPartner locks site F=(1,2) into orthogonal basis states.",
+    "paper_vs_kernel_trap": "Writing P(0) = <psi|Pi_0|psi> skips building the positive-semidefinite POVM threeBoxClusterCoherentReadout on site F.",
+    "key_equation_ascii": "P(0 | rho_F(+)) = 1, P(0 | rho_F(-)) = 0; P(0 | rho_F(cluster)) = P(0 | rho_F(partner))",
     "glossary_anchors": [
       "assert-pure-kernel",
       "quantum-darwinism"
@@ -116,5 +116,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend single-site F readout to general eligible subsets A containing."
+  "open_next_step": "Extend single-site F readout to eligible subsets A containing F, G, or HK."
 }

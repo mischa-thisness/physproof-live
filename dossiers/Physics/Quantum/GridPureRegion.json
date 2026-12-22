@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GridPureRegion",
   "fingerprints": {
-    "decl_sig_sha256": "50eb98fc8eff03b4b0748828f08d24fbc1f63670df899d41eebd4073b951be81",
+    "decl_sig_sha256": "250a0a7666f6f37e56ec941cb9580b49cd10e84eb1951360b64e9ee18c6d2871",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Proves that any pure reduced region E of a normalized grid state decouples multiplicatively.",
     "formal_envelope": "From pure reducedMState on E, proves relabeled marginal factorization across A intersect.",
-    "proof_engine": "Splits the lattice into four Boolean Venn subregions and applies."
+    "proof_engine": "Splits the lattice into four Venn subregions and applies pure_eq_prod_of_traceRight_pure."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A subsystem in a pure quantum state shares zero entanglement or classical correlation Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "A pure marginal on region E decouples every cut A into product states across A ∩ E and A \\ E.",
     "paper_vs_kernel_trap": "Paper proofs equate subsystem marginals directly, whereas Lean requires explicit cutRegionEquiv relabeling and four-region configuration.",
-    "key_equation_ascii": "rho_E = |psi><psi| -> rho_A ~= rho_{A cap E} (x) rho_{A \\ E} /\\ S_vN(A) = S_vN(A cap ",
+    "key_equation_ascii": "rho_E = |psi><psi| -> rho_A ~= rho_{A cap E} (x) rho_{A \\ E} /\\ S_vN(A) = S_vN(A cap)",
     "glossary_anchors": [
       "quantum-darwinism",
       "mathlib4"
@@ -112,9 +112,9 @@
       "rw",
       "apply"
     ],
-    "anti_goodhart_lesson": "Prove four-region Venn partial-trace factorization through explicit Finset equivalences rather.",
+    "anti_goodhart_lesson": "Prove four-region Venn partial-trace factorization via explicit Finset equivalences instead of index-free assertions.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Generalize exact pure-region decoupling to nearly pure regions S_vN(E) <=."
+  "open_next_step": "Generalize exact pure-region decoupling to nearly pure regions S_vN(E)."
 }

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonBlockOperator",
   "fingerprints": {
-    "decl_sig_sha256": "4fbe6c0640872956771dace77d5bf901389e9745e65b72b0edcb72484a292aaa",
+    "decl_sig_sha256": "57b3a7e41b55164a7e47edea24df9a831de8ef97ae507c5e042cf76809adac1c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Realizes Wilson block averaging on Lp 2 of wilsonGibbs as a unit-norm self-adjoint positive star-projection aligned.",
     "formal_envelope": "Covers continuous linear operator blockOperator on Lp 2 of finite-link wilsonGibbs measures, with SU(2).",
-    "proof_engine": "Wraps Mathlib L2 conditional expectation, characterizing range as outsideSubspace, kernel as its."
+    "proof_engine": "Wraps Mathlib L2 conditional expectation, identifying range as outsideSubspace and kernel as its orthogonal complement."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -89,7 +89,7 @@
     {
       "hypothesis_label": "Uniform bound for toLp lifting",
       "formal_binder": "(hbound : ∀ U, |F U| ≤ M)",
-      "what_breaks_if_dropped": "Although blockOperator acts on all Lp 2 states without hbound, dropping this uniform.",
+      "what_breaks_if_dropped": "Without hbound, blockOperator works on Lp 2, yet blockOperator_toLp cannot lift F via memLp_two_of_bound.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

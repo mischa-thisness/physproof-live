@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.QuantumGravity.LoopQuantumCosmologyBounceTest",
   "fingerprints": {
-    "decl_sig_sha256": "c366a46d1d3a74cefe5ce4ecb33b1bad8abd6437e9b4c7b49105604f6113049c",
+    "decl_sig_sha256": "b0fdbdb5be189d52afc7293a1c72c05a43e00f9c94aff94a5973b9889d48668b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "df0749f61b43fa8a270b255c6298a53f26133e88c3ee9e1c7e96ec7379e70cfd"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Bounce Critical Density & Area Gap — Three LQC benchmarks: the.",
+    "plain_thesis": "Checks three LQC bounce benchmarks, including the 0.41 critical density ratio.",
     "formal_envelope": "Checks 40 kernel declarations in LoopQuantumCosmologyBounceTest.",
     "proof_engine": "Verified via Lean 4 kernel (rw, norm_num)."
   },

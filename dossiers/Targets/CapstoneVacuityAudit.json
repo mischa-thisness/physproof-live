@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Applies elaboration time AST shape inspection and bounded cheap tactic probes rather.",
+    "hypothesis_delta": "Uses compile-time AST shape checks and cheap tactic probes instead of runtime semantic testing.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Complements Mathlib env_linters (synTaut, unusedArguments).",
@@ -103,17 +103,7 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": null,
-  "ai_rlvr": {
-    "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "None",
-    "informal_claim": "Verifies at compile time that five imported capstone declarations across Awareness, DigitalPhysicsBootstrap.",
-    "key_tactic_idioms": [
-      "exact",
-      "simp"
-    ],
-    "anti_goodhart_lesson": "Automated RL theorem provers optimize for compilation success; build-gated non-vacuity.",
-    "difficulty_tier": "grad_research"
-  },
+  "ai_rlvr": null,
   "explorer_hooks": null,
   "open_next_step": "Pair syntactic vacuity probes with automated premise-deletion mutation checks."
 }

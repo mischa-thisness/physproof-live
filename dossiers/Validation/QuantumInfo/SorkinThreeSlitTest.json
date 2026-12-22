@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.QuantumInfo.SorkinThreeSlitTest",
   "fingerprints": {
-    "decl_sig_sha256": "7f0cbbdeca10753b5eac7f47341888865f0df9242ccc2bac5307f034d262e683",
+    "decl_sig_sha256": "bace0b6c55d8febb0ce132c3d2abaf5cc20a6e4e75ce7e3e2f1464ca6f992983",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "ea0e629ddb88f987ff61a81ae4180f631ce99e35edf98c15944de71166214226"
   },

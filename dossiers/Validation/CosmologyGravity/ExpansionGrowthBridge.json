@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.CosmologyGravity.ExpansionGrowthBridge",
   "fingerprints": {
-    "decl_sig_sha256": "5d7642b06cdfa09edeb8da77edc960a5f42915a85b37be2976f3b1adbf83a486",
+    "decl_sig_sha256": "de5d084ebfc96a8cfa9c738cc010b5ed23f0dae259859e7253bd26f41c52f3d8",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "c973a98ad0c2c88524322fc29db020921bfbc579091b2eaed573d549c9061001"
   },
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Non-tautological FLRW Etherington reciprocity, BAO (H0, r_d).",
     "formal_envelope": "Checks 87 kernel declarations in ExpansionGrowthBridge.",
-    "proof_engine": "Verified via Lean 4 kernel (norm_num, have)."
+    "proof_engine": "Kernel proofs via norm_num, rw, linarith."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",

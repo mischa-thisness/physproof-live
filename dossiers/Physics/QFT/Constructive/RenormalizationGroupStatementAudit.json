@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.RenormalizationGroupStatementAudit",
   "fingerprints": {
-    "decl_sig_sha256": "05acf60f090960f64abeeab3f5786d26cb2646effb470a4698f0da395321bd04",
+    "decl_sig_sha256": "d7dfbfae121c65883e5c97ca1a1a32e41139a3bb6629e04287dfe4873ec83d84",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Proves two anti-Goodhart witnesses showing unconstrained RGStep conclusions in uv_stability and rate-bounded.",
-    "formal_envelope": "Constructs geometric halvingSteps rejecting CouplingRecursion and synthetic oneLoopSteps satisfying both.",
+    "formal_envelope": "Constructs halvingSteps refuting CouplingRecursion and synthetic oneLoopSteps satisfying both rate and recursion clauses.",
     "proof_engine": "Explicit witness construction, exponential-vs-linear growth contradiction, and pure-kernel."
   },
   "epistemic_audit": {
@@ -77,9 +77,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Existential renormalization-group theorems that leave block-spin effective couplings unlinked to lattice functional Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Exposes that even adding linear inverse-square rate bounds and CouplingRecursion still permits synthetic Formalized and typechecked directly inside the Lean 4.",
-    "key_equation_ascii": "(g / 2^k)^(-2) = 4^k / g^2 > g^(-2) + k*M (kills CouplingRecursion),  ((g^(-2) + k*b)",
+    "physical_picture": "Existential RG statements that omit links to lattice functional integrals allow synthetic coupling sequences like halvingSteps to mimic ultraviolet stability.",
+    "paper_vs_kernel_trap": "Even adding linear inverse-square growth bounds fails to rule out synthetic witnesses, as rate_bounded_conclusion_still_gameable demonstrates via oneLoopSteps.",
+    "key_equation_ascii": "(g / 2^k)^(-2) = 4^k / g^2 > g^(-2) + k*M (kills CouplingRecursion),  ((g^(-2) + k*b))",
     "glossary_anchors": [
       "blind-lean-audit",
       "gate0-anti-goodhart",

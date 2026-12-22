@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.Hermitian.ComplexJacobiCount",
   "fingerprints": {
-    "decl_sig_sha256": "d2b522c6844e974e2f2ade0dfe13f6cba71a9d6591e4411e192a60ab7d0457ff",
+    "decl_sig_sha256": "ed78042eda36ce6cbb5588cae8fddd3e278614bd16006889cf1d4f8ecb2dcb81",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves adjacent sign changes of nonvanishing shifted leading minors count complex Hermitian eigenvalues strictly.",
-    "formal_envelope": "Covers finite square complex Hermitian matrices at real spectral shifts where every.",
+    "plain_thesis": "Proves adjacent sign changes in `prefixChanges` of nonvanishing shifted leading minors count complex Hermitian eigenvalues below any real threshold.",
+    "formal_envelope": "Covers finite square complex Hermitian matrices at real spectral shifts where every shifted leading principal `minor` is nonzero.",
     "proof_engine": "Inductive parity tracking of shifted minor determinants combined with Cauchy."
   },
   "epistemic_audit": {
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Viewing a finite Hermitian matrix as a discrete Hamiltonian, nonvanishing shifted leading determinants algebraically.",
-    "paper_vs_kernel_trap": "Informal accounts omit intermediate minor guards, whereas strict adjacent-product negativity in Lean miscounts whenever any.",
+    "paper_vs_kernel_trap": "Informal Sturm sequences skip intermediate zero minors, whereas `count_eq_card_eigenvalues_lt` requires nonvanishing shifted leading minors `minor` as shown by `imaginaryCoupling`.",
     "key_equation_ascii": "prefixChanges(det(A_k - t I)) = card {i | lambda_i(A) < t}",
     "glossary_anchors": [
       "assert-pure-kernel",

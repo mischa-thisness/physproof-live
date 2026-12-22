@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.IdentityChannelCapacity",
   "fingerprints": {
-    "decl_sig_sha256": "debf3ca600aa311cd1f222eedccaa27c38490d9aec357d91015d6c8127507a01",
+    "decl_sig_sha256": "f576d79084ad35b61138d28bc15b1ab1da0423b5edc29020a5ad0439db5aa29e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e196922257c51a505269385e66b39e8ad221c91210ec601fdd3a62699041faf7"
   },
@@ -42,8 +42,8 @@
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PhysProof Physics.Quantum.IdentityChannelCapacity (2026",
-        "role": "Direct PSD trace converse M <= 2 * 2^n at error <=."
+        "ref": "PhysProof Physics.Quantum.IdentityChannelCapacity (2026)",
+        "role": "Direct PSD trace converse M <= 2 * 2^n at error."
       },
       "modern_refinements": []
     },
@@ -126,7 +126,7 @@
       }
     ],
     "regime_and_breakdown": {
-      "validity_envelope": "Unassisted two-level quantum carriers (dimension 2^n.",
+      "validity_envelope": "Unassisted two-level quantum carriers (dimension 2^n).",
       "where_idealization_breaks": [
         "Pre-shared entanglement enables superdense."
       ],
@@ -142,9 +142,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Although each qubit carries continuous complex amplitudes, POVM measurements on n unassisted Formalized and typechecked directly inside.",
-    "paper_vs_kernel_trap": "Textbooks derive identity capacity from Holevo entropy bounds, whereas the Lean kernel bounds Formalized and typechecked directly inside.",
-    "key_equation_ascii": "sum_a Tr(D_a E_a) <= 2^n; log2(M)/n <= 1 + 1/n (a",
+    "physical_picture": "Continuous qubit amplitudes still limit POVM decoding of n qubits to classical capacity_eq_one of one bit per qubit.",
+    "paper_vs_kernel_trap": "Textbooks cite Holevo entropy bounds, whereas code_success_dim_bound bounds POVM decoding directly via trace-product dimension counts.",
+    "key_equation_ascii": "sum_a Tr(D_a E_a) <= 2^n; log2(M)/n <= 1 + 1/n (a)",
     "glossary_anchors": [
       "empirical-omnibus"
     ]
@@ -153,7 +153,7 @@
     {
       "hypothesis_label": "Bounded average decoding error threshold",
       "formal_binder": "(he : averageError C ≤ 1/2)",
-      "what_breaks_if_dropped": "Allowing averageError C arbitrarily close to 1 permits.",
+      "what_breaks_if_dropped": "Letting averageError C approach 1 permits unbounded message counts without reliable decoding.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -169,13 +169,13 @@
   },
   "metrology_si": {
     "si_dimensions": "1 (dimensionless bits per qubit channel use)",
-    "codata_or_pdg_anchor": "CODATA 2022 Boltzmann constant k_B =",
+    "codata_or_pdg_anchor": "CODATA 2022 Boltzmann constant k_B.",
     "characteristic_lab_scale": "Micius 1200 km 850 nm satellite-to-ground",
     "breakdown_scale": "Channel loss >40 dB where dark counts push",
     "falsification_protocol": {
       "observable_inequality": "R_classical <= 1 + 1/n bits/qubit",
       "apparatus_class": "Unassisted single-photon polarization-qubit",
-      "refuting_outcome": "Reliable unassisted transmission of R > 1 +",
+      "refuting_outcome": "Reliable unassisted transmission of R > 1.",
       "executable_check_ref": "PhysProof.idcap_w31_qkd_holevo_bands_matches_derived"
     }
   },

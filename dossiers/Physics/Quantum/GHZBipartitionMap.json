@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GHZBipartitionMap",
   "fingerprints": {
-    "decl_sig_sha256": "06489fc701d039f12893b3e17a9d99f41131ee4869c32a1f4c6e599eb0b5ca6b",
+    "decl_sig_sha256": "73d4f567a4f917611ad3d79cd8a8f4d0752f86135f1bbd005f940c6ad9ceb099",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "18fd004531649a072efd9880f66a024d7b2940dedf84f93164a0f088b609b6d7"
   },
@@ -33,7 +33,7 @@
     "lineage": {
       "origin": {
         "bib_key": "Zurek2009",
-        "ref": "Nat. Phys. 5, 181 (200",
+        "ref": "Nat. Phys. 5, 181 (200)",
         "role": "Analyzes GHZ-like pointer-environment branching states."
       },
       "direct_formalized_source": {
@@ -85,9 +85,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Splitting an n-qubit GHZ state across any two nonempty qubit subsets yields Formalized and typechecked directly.",
-    "paper_vs_kernel_trap": "Textbooks permute qubit tensor factors across distinct cuts implicitly, whereas Lean Formalized and typechecked directly inside.",
-    "key_equation_ascii": "cutIsometry_S(GHZ_n) = (|0..0>_S (x) |0..0>_{S^c}",
+    "physical_picture": "Applying cutIsometry splits an n-qubit GHZ state into two orthogonal product branches.",
+    "paper_vs_kernel_trap": "Papers permute tensor factors informally; assignmentSplit builds explicit bijections.",
+    "key_equation_ascii": "cutIsometry_S(GHZ_n) = (|0..0>_S (x) |0..0>_{S^c})",
     "glossary_anchors": [
       "quantum-darwinism"
     ]
@@ -111,8 +111,8 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless state fidelity; 6-fold",
-    "codata_or_pdg_anchor": "CODATA 2022 h = 6.62607015e-34 J s and c =",
+    "si_dimensions": "1 (dimensionless state fidelity; 6-fold)",
+    "codata_or_pdg_anchor": "CODATA 2022 h = 6.62607015e-34 J s and c.",
     "characteristic_lab_scale": "6-photon branching benchmark",
     "breakdown_scale": "Collective phase noise gamma * n >= ln(2)",
     "falsification_protocol": {

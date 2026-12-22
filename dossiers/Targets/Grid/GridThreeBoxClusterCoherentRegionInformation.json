@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridThreeBoxClusterCoherentRegionInformation",
   "fingerprints": {
-    "decl_sig_sha256": "4057032a3dcad5bc67494c55c3e18256662565b8f2ba6396f1501a93b5487bd5",
+    "decl_sig_sha256": "098513391ee274cbc2d776e10d285c776608d20093db8df48b6f77a0259efc12",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves an exact all-or-nothing regional measured-information dichotomy (either Real.log 2 via an explicit 2-outcome.",
+    "plain_thesis": "Proves measured information is log 2 on eligible subsets and zero on every other region.",
     "formal_envelope": "Defines threeBoxClusterCoherentRegionEnsemble A on Fin 2 from the reduced MStates of threeBoxClusterCoherentPlus.",
     "proof_engine": "Combines explicit POVM readout from CoherentRegionReadout with equal-marginal zero-capacity bounds."
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel 3x3 grid regional POVM measuredInformation dichotomy (0 sorrys, 0 custom axioms."
+    "audit_notes": "Pure-kernel 3x3 grid regional POVM measuredInformation dichotomy (0 sorrys, 0 custom axioms)."
   },
   "literature": {
     "bib_keys": [
@@ -31,7 +31,7 @@
     "lineage": {
       "origin": {
         "bib_key": "Wheeler1990",
-        "ref": "Sec. 1 (quantum measurement extracting classical bit in",
+        "ref": "Sec. 1 (quantum measurement extracting classical bit in)",
         "role": "Frames classical Shannon mutual information extracted via quantum measurements on binary ensembles"
       },
       "direct_formalized_source": {
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Whereas Wheeler1990 offers only a conceptual framing of bit extraction from quantum.",
+    "hypothesis_delta": "Replaces Wheeler1990 conceptual framing with explicit regional POVM capacity bounds.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Connects Mathlib Fintype outcome sums.",
@@ -86,8 +86,8 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Ineligibility for zero information",
-      "formal_binder": "(hA : ¬ ((1, 2) ∈ A ∨ (1, 1) ∈ A ∨ ((0, 1) ∈ A ∧ (0, 0)",
-      "what_breaks_if_dropped": "Once the negation (hA : not ((1, 2).",
+      "formal_binder": "(hA : ¬ ((1, 2) ∈ A ∨ (1, 1) ∈ A ∨ ((0, 1) ∈ A ∧ (0, 0))))",
+      "what_breaks_if_dropped": "Once the negation (hA : not ((1, 2))).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

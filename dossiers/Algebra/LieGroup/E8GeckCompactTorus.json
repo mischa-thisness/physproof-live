@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactTorus",
   "fingerprints": {
-    "decl_sig_sha256": "f9d706ebd1b4b80252a87c74c356b8b312e8352786b4a3d7c5761787c06ec0bc",
+    "decl_sig_sha256": "309d73d29f264a25f3451d935d9164fab13c5047b6098efd887a4cf9388b5955",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Constructs the compact rank 8 torus action on compact E8 and proves its closed.",
+    "plain_thesis": "Constructs the compact rank-8 torus action on compact E8 and proves its closed embedding via torus_closedEmbedding.",
     "formal_envelope": "Proves simple plane endomorphism rigidity, unimodular Cartan period lattice equivalence, half turn.",
     "proof_engine": "Lifts compact Lie endomorphisms to complexified split Chevalley generators."
   },
@@ -88,7 +88,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Invariance of symmetric simple-root plane generators",
-      "formal_binder": "(hY : ∀ i, f (compactSymmetricGenerator i) = compactSym",
+      "formal_binder": "(hY : ∀ i, f (compactSymmetricGenerator i) = compactSym)",
       "what_breaks_if_dropped": "Dropping hY leaves complexified symmetric combinations unconstrained, permitting the Chevalley involution.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,

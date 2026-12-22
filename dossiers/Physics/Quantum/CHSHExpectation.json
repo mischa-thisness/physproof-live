@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.CHSHExpectation",
   "fingerprints": {
-    "decl_sig_sha256": "c135f47e5cb41cd6540d40fd49a366751c4598e64bb61f9e7e602c8e4d02451a",
+    "decl_sig_sha256": "ca005b7c679fb96363f1bb6470edc9b79d3ebce5cd2a6b76701c609fd6b0a6a0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Models Alice and Bob locality via matrix commutation on shared finite-dimensional spaces rather.",
+    "hypothesis_delta": "Models Alice and Bob locality via matrix commutation on shared finite-dimensional spaces instead of a tensor-product factorization.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Matrix L2 opNorm and EuclideanSpace.",

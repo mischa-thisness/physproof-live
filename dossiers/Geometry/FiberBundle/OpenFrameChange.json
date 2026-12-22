@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.OpenFrameChange",
   "fingerprints": {
-    "decl_sig_sha256": "7110fba6cb3ad698015b215b831e1677f25e67a3013df03181ca1994a9bb27f4",
+    "decl_sig_sha256": "af09c67baa72bd586faddf8ca4ea8d2f4a99411754813a38a0c2034cb8c9d9ba",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Pure mathematical formalization of local unitary gauge frame transitions and parallel-transport intertwining on overlapping.",
-    "formal_envelope": "Defines OpenFrameChange on overlapping open subsets of the real plane and proves.",
+    "formal_envelope": "Defines OpenFrameChange on overlapping planar open sets and proves overlap-restricted horizontal and transport intertwining.",
     "proof_engine": "Combines local Frechet differentiation on open intersections with uniqueness."
   },
   "epistemic_audit": {
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Restricts planar frame smoothness, unitarity, and connection gauge compatibility strictly.",
+    "hypothesis_delta": "Restricts planar frame smoothness, unitarity, and connection compatibility to open domain intersections.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses Mathlib HasFDerivAt on open.",

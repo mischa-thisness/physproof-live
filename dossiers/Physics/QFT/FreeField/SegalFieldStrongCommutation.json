@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.SegalFieldStrongCommutation",
   "fingerprints": {
-    "decl_sig_sha256": "c369861db2ab7c7c00b6c94b53ab9e49215e20140be88a1346b4f25bbd72a047",
+    "decl_sig_sha256": "8e20503c524504cbbec07dff6453e0ad75015464e810aa0bf435bd596b0b8404",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Pure mathematical Fock-space module proving global strong commutation of bosonic Weyl unitary groups whenever.",
-    "formal_envelope": "Applies to all real group parameters on completed bosonic Fock space without.",
+    "formal_envelope": "Applies to all real group parameters on completed bosonic Fock space without cutoff restrictions.",
     "proof_engine": "Swaps absolutely convergent double Taylor series for local matrix elements."
   },
   "epistemic_audit": {

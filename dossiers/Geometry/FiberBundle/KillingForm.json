@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.KillingForm",
   "fingerprints": {
-    "decl_sig_sha256": "383af4b0bdec9b476afc92a403a43569fbe9501a1c1bc4ce870b9a3deec673fa",
+    "decl_sig_sha256": "0b3626d329e455816020e8f4d0ad53df7d589b3478f0b543024b7726be643e26",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -76,8 +76,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In su(3) color gauge algebra, the Killing trace sets generator metric normalization and confirms orthogonality between.",
-    "paper_vs_kernel_trap": "Orthonormal physics conventions give equal -3 Cartan norms, whereas rational gellMann rescaling avoids square roots and yields.",
+    "physical_picture": "In su(3) color algebra, killingForm sets Cartan metric normalization and verifies orthogonality between T3 and e7.",
+    "paper_vs_kernel_trap": "Orthonormal physics conventions give equal -3 Cartan norms, whereas rational gellMann rescaling gives killingForm_e7_e7 equal to -9.",
     "key_equation_ascii": "K(X,Y) = tr(ad_X o ad_Y); K(T3,T3)=-3, K(e7,e7)=-9, K(T3,e7)=0",
     "glossary_anchors": [
       "lean4",

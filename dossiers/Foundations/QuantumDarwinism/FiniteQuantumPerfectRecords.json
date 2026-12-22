@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPerfectRecords",
   "fingerprints": {
-    "decl_sig_sha256": "26d2eb27fd193a8d384e34d9576a6f7e4bfd0847218fe323285510829311e900",
+    "decl_sig_sha256": "8d89ef1c238af5c7c93d6604a10b68da4d2c9e1e3ae7856789e6bed22a0cf115",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Observers can read a classical label from a quantum fragment without error only when.",
+    "physical_picture": "Observers recover a classical label from a quantum fragment without error exactly when distinct active records have orthogonal supports.",
     "paper_vs_kernel_trap": "Papers demand orthogonality across all labels, whereas the kernel restricts orthogonality to nonzero-prior labels.",
     "key_equation_ascii": "(exists Lambda, Lambda.measure rho 0 = 1 /\\ Lambda.measure sigma 1 = 1) <-> rho.m * s",
     "glossary_anchors": [
@@ -107,14 +107,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "binaryPerfect_iff_mul_zero",
-    "informal_claim": "Two finite-dimensional mixed quantum states admit zero-error binary POVM discrimination if.",
+    "informal_claim": "Two finite-dimensional mixed quantum states admit zero-error binary POVM discrimination iff their matrix product rho.m * sigma.m vanishes.",
     "key_tactic_idioms": [
       "rw",
       "have",
       "exact",
       "intro"
     ],
-    "anti_goodhart_lesson": "Never demand pairwise orthogonality on zero-prior inactive labels, which would.",
+    "anti_goodhart_lesson": "Never demand pairwise orthogonality on zero-prior inactive labels, which inactive_nonorthogonal_control refutes as unnecessarily strong.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

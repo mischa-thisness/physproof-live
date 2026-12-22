@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Combinatorics.PlaneColoring.Assembly",
   "fingerprints": {
-    "decl_sig_sha256": "d5f56d1daef75cb621818d5a3126466a3b0fc80481e15d9de9bf06399b2c3cac",
+    "decl_sig_sha256": "784c8574a6addb075df0a8ab552d5c904fdbe2f5bbef25d89b10db92ef6bd363",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -81,7 +81,7 @@
   },
   "pedagogy": {
     "physical_picture": "Geometrically, covering space with disks narrower than unit diameter prevents unit steps inside one disk.",
-    "paper_vs_kernel_trap": "Paper tiling proofs partition half-open polygon boundaries manually, whereas Lean assigns overlapping closed-ball centers cleanly via classical.",
+    "paper_vs_kernel_trap": "Paper tiling proofs partition half-open polygon boundaries manually, whereas Lean assigns overlapping closed-ball centers via classical choice.",
     "key_equation_ascii": "2*r < 1 and dist(c_i, c_j) > 1 + 2*r => dist(x, y) != 1",
     "glossary_anchors": [
       "classical-choice",

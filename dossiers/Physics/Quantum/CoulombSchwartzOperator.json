@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.CoulombSchwartzOperator",
   "fingerprints": {
-    "decl_sig_sha256": "8eb2a47063dd2a27a586cc3d7895e4e0abe34e5713a99dc3774b9e6c5d872e41",
+    "decl_sig_sha256": "d7cb161807fc98a0d17b165735af2eaeed2b0958f9f3a4d3fc34c05e9cbe5364",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Before closing a singular Hamiltonian on rough wavefunctions, one anchors its differential action Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Before extending the Coulomb Hamiltonian to rough domains, coulombSchwartzOperator fixes its action on smooth Schwartz functions in L2.",
     "paper_vs_kernel_trap": "Informal treatments conflate a smooth wavefunction with its L2 equivalence class, silently applying pointwise derivatives.",
-    "key_equation_ascii": "RealizesCoulomb Z T <-> T.IsExtensionOf(coulombSchwartzOperator Z),  H_2(phi)(e_0) !=",
+    "key_equation_ascii": "RealizesCoulomb Z T ↔ T.IsExtensionOf (coulombSchwartzOperator Z)",
     "glossary_anchors": [
       "mathlib4",
       "gate0-anti-goodhart"

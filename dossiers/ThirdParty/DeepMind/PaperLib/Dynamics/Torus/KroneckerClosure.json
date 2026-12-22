@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Dynamics.Torus.KroneckerClosure",
   "fingerprints": {
-    "decl_sig_sha256": "ee60f443e2855694be5d272ba7973fec4505b618e61cd5fac82d642538c4d758",
+    "decl_sig_sha256": "06fbfa6f1657a2f2ed5ab9a9585adb78d480e6894007aa7fb926b5ecad792830",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -32,7 +32,7 @@
       "UnitAddTorus.not_isNonResonantModZ_zero",
       "ZLattice.not_isLatticePeriodic_zmultiples_one_id"
     ],
-    "audit_notes": "Vendored Apache-2.0 PaperLib module using Mathlib and TauCeti on finite-dimensional."
+    "audit_notes": "Vendored Apache-2.0 PaperLib module using Mathlib and TauCeti on finite-dimensional real tori."
   },
   "literature": {
     "bib_keys": [
@@ -86,8 +86,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Lifting a torus translation with one irrational coordinate to Euclidean space accumulates Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Informal proofs implicitly change torus coordinates by unimodular matrices, whereas Lean uses Smith Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "Lifting a torus translation with an irrational coordinate produces a `modZOrbitSet` whose closure contains a primitive integer line.",
+    "paper_vs_kernel_trap": "Informal proofs apply unimodular torus coordinate changes casually, whereas `exists_snf_nonresonant_reduction` uses Smith normal form explicitly.",
     "key_equation_ascii": "exists primitive line in closure(Z*theta + Z^d) <-> not (forall i, theta_i in Q)",
     "glossary_anchors": [
       "mathlib4",
@@ -99,7 +99,7 @@
     {
       "hypothesis_label": "At least one irrational coordinate",
       "formal_binder": "(¬ ∀ i, ∃ q : ℚ, θ i = q)",
-      "what_breaks_if_dropped": "When every coordinate is rational, a common denominator keeps.",
+      "what_breaks_if_dropped": "When every coordinate is rational, a common denominator keeps the orbit finite inside the torus.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "Dynamics.not_exists_line_subset_closure_modZOrbitSet_of_forall_rat",
       "witness_module": "PhysProof.ThirdParty.DeepMind.PaperLib.Dynamics.Torus.KroneckerClosure"

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ComplexAnalysis.ForwardConeLaplaceUniqueness",
   "fingerprints": {
-    "decl_sig_sha256": "898f10d167546b116cbb76d38988096ea0c6010b8b341eecccb1310de6032de4",
+    "decl_sig_sha256": "255787cdd65d94f5157f27a07ecc4d20d84e88234d2bc9c22222c327494b1b92",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -79,9 +79,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Matching imaginary-time Laplace transforms across all positive imaginary times and spatial shifts Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Informal Wick rotation proofs omit dual cone support, whereas in Lean nonintegrable past-cone Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "key_equation_ascii": "(forall x_spatial, tau > 0, L_mu(x_spatial + i*tau*e_0) = L_nu(x_spatial + i*tau*e_0)",
+    "physical_picture": "Matching imaginary-time Laplace transforms along the closed forward cone uniquely determines finite momentum measures via coneLaplace.",
+    "paper_vs_kernel_trap": "Informal Wick rotation proofs omit dual-cone support, whereas not_integrable_phase_neg_heavyTail witnesses failure off the cone.",
+    "key_equation_ascii": "(forall x_spatial, tau > 0, L_mu(x_spatial + i*tau*e_0) = L_nu(x_spatial + i*tau*e_0))",
     "glossary_anchors": [
       "aqft-wightman",
       "assert-pure-kernel"

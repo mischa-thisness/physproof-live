@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Classical.CoulombTransportBridge",
   "fingerprints": {
-    "decl_sig_sha256": "aaf1656264c2fa1733e2139a4f164d0406f8843496dcccf5fe3e1323f0a847db",
+    "decl_sig_sha256": "7a51a47541faafae9226b195ef5206867e4c5c2c349224ea54a88aabe9c07ac4",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure-kernel bridge re-exporting upstream OAI.Problem356 existence of a 3D density satisfying HasFullCoulombConclusion (no optimal Monge.",
+    "plain_thesis": "Pure-kernel bridge re-exporting OAI.Problem356 existence of a 3D density satisfying HasFullCoulombConclusion with no optimal Monge map.",
     "formal_envelope": "Single existential term alias over OAI.Problem356.E3 -> R bundling all density regularity, Monge.",
     "proof_engine": "Imports the vendored upstream construction directly and enforces three-axiom kernel purity."
   },
@@ -43,9 +43,9 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Captures 3D repulsive Coulomb multi-marginal failure of Monge-map attainment while proving equality between.",
+    "hypothesis_delta": "Captures 3D repulsive Coulomb multi-marginal failure of Monge-map attainment while proving equality between Monge and Kantorovich infima.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Mathlib4 has Borel measure foundations but lacks multi-marginal.",
       "physlib_physlean": "No strictly-correlated-electron or Coulomb optimal transport formalizations.",
       "coq_rocq": "No multi-marginal Coulomb Monge-vs-Kantorovich counterexamples formalized in Coq/Rocq.",
@@ -77,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In strictly correlated 3D Coulomb systems, minimizing mutual repulsion for certain single-particle charge densities requires.",
+    "physical_picture": "In 3D Coulomb optimal transport, minimizing mutual repulsion for certain charge densities requires correlated Kantorovich plans instead of Monge maps.",
     "paper_vs_kernel_trap": "The local theorem exposes only the opaque bundled predicate OAI.Problem356.HasFullCoulombConclusion on E3 -> R; verifying L1.",
     "key_equation_ascii": "exists rho on R^3: inf_Monge E_Coulomb(rho) = inf_Kantorovich E_Coulomb(rho) & no Mon",
     "glossary_anchors": [
@@ -109,10 +109,7 @@
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Physics.Classical.CoulombTransport.coulomb_counterexample_and_equal_infima",
     "informal_claim": "There exists a 3D scalar density rho : E3 -> R satisfying OAI.Problem356.HasFullCoulombConclusion.",
-    "key_tactic_idioms": [
-      "exact",
-      "simp"
-    ],
+    "key_tactic_idioms": [],
     "anti_goodhart_lesson": "Bundling a multi-clause theorem into a single HasFullCoulombConclusion predicate hides hypothesis.",
     "difficulty_tier": "grad_research"
   },

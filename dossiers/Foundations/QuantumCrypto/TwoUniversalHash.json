@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumCrypto.TwoUniversalHash",
   "fingerprints": {
-    "decl_sig_sha256": "8977dfb8721e7aaaf216484c04c5c9b0a1dc8496db10acf84281b461c21db41b",
+    "decl_sig_sha256": "56e882de4d831ab88b7094dbc8ca0a09bee306bf9e98bf3eeefc0084cad0c76f",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Formalizes two-universal and strongly two-universal hash families and proves that affine Wegman-Carter authentication over any prime field—and concretely.",
-    "formal_envelope": "Applies to finite types [Fintype K] [Fintype Y] [DecidableEq Y] and prime moduli p with [NeZero.",
+    "formal_envelope": "Applies to finite types with [Fintype K] [Fintype Y] [DecidableEq Y] and prime moduli p with [NeZero p] and Fact p.Prime.",
     "proof_engine": "Solves the two-point linear system modulo prime p uniquely via multiplicative inverses of m1."
   },
   "epistemic_audit": {
@@ -44,7 +44,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Models single-field-element affine evaluation over prime Fin p (concretely P61 = 2^61 - 1) rather.",
+    "hypothesis_delta": "Models single-field affine evaluation over Fin p (concretely P61 = 2^61 - 1) rather than polynomial multi-block Wegman-Carter hashing.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Leverages Mathlib4 prime-field ZMod/Fin arithmetic and Finset cardinality lemmas.",
@@ -79,7 +79,7 @@
   },
   "pedagogy": {
     "physical_picture": "An affine line y = a*m + b over a prime field passes through any two distinct message-tag.",
-    "paper_vs_kernel_trap": "Cryptographic summaries often conflate collision-bounding IsTwoUniversal (sufficient for privacy amplification) with pairwise-independent IsStronglyTwoUniversal (required for 1 / |Y| tag-substitution.",
+    "paper_vs_kernel_trap": "Summaries often conflate collision-bounding IsTwoUniversal with pairwise-independent IsStronglyTwoUniversal, yet only the latter proves wcMac61_forgery_prob_eq.",
     "key_equation_ascii": "m1 != m2 => Pr_k[wcMacHash(p, k, m2) = t2 | wcMacHash(p, k, m1) = t1] = 1 / p",
     "glossary_anchors": [
       "mac61",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.RawData.StorzSuperconductingBellCert",
   "fingerprints": {
-    "decl_sig_sha256": "86da44e3c8f25760d0624d2b892ea29e3287a2ecfc1c86a14717dd6d4b027eec",
+    "decl_sig_sha256": "18aced548e6af316429e6eedd0a2731582ccba2e88154f8e20f1f403d07e5612",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Certifies in pure CIC_0 the Storz et al.",
-    "formal_envelope": "Proves the exhaustive deterministic LHV bound |S| <= 2, rational.",
+    "plain_thesis": "Certifies the Storz 2023 CHSH violation.",
+    "formal_envelope": "Proves |S| <= 2 via chsh_deterministic_lhv_bound.",
     "proof_engine": "Uses 16-case Bool exhaustion (`chsh_deterministic_lhv_bound`), reflective Bool-to-Int/Nat soundness."
   },
   "epistemic_audit": {
@@ -37,11 +37,11 @@
       "direct_formalized_source": {
         "bib_key": "Storz2023",
         "ref": "Nature 617, 265-270 (arXiv:2303.00051)",
-        "role": "30m cryogenic superconducting transmon loophole-free Bell test (N = 2^20, S =."
+        "role": "30m cryogenic superconducting transmon loophole-free Bell test."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Certifies deterministic LHV exhaustion, published summary S = 2.0747(33).",
+    "hypothesis_delta": "Checks LHV exhaustion and S = 2.0747(33).",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Zero Mathlib4 imports; verified purely.",
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Two superconducting qubits separated by a 30-meter cryogenic link achieve S = Formalized.",
-    "paper_vs_kernel_trap": "Checking S < 2*sqrt(2) without real square roots squares both sides in integer Formalized.",
+    "physical_picture": "Two superconducting qubits separated by 30 meters yield S = 2.0747 across 1,048,576 trials.",
+    "paper_vs_kernel_trap": "Proves tsirelson_rational_bracket by squaring scaled integers instead of evaluating real square roots.",
     "key_equation_ascii": "20000 < sMean1e4 = 20747  and  sMean1e4^2 < 800000000  and  3 * 1048576 < 4 * 796223",
     "glossary_anchors": [
       "assert-pure-kernel"
@@ -114,15 +114,15 @@
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "storzEmpiricalTierCode",
-    "informal_claim": "Certifies in pure CIC_0 the Storz et al.",
+    "headline_decl": "PhysProof.Validation.RawData.StorzSuperconductingBellCert.negControl_lhv_and_tsirelson_mutants_rejected",
+    "informal_claim": "Proves Storz 2023 exceeds the LHV bound.",
     "key_tactic_idioms": [
       "cases",
       "rw",
       "have",
       "exact"
     ],
-    "anti_goodhart_lesson": "State every physical domain hypothesis explicitly; never weaken.",
+    "anti_goodhart_lesson": "Avoid real square roots in Init checks.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

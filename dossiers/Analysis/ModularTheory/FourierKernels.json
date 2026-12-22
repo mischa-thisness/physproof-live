@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ModularTheory.FourierKernels",
   "fingerprints": {
-    "decl_sig_sha256": "dced75e87de5aef790c5fa228578b28812d7aaab847757a650e3c5fd390bba28",
+    "decl_sig_sha256": "5d7d705418f94e280fe23404c7ce1776dad21593f672de6ed66548f639b2e7ff",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -17,7 +17,7 @@
     }
   },
   "summary": {
-    "plain_thesis": "Proves positivity, monotonicity, cutoff-independent kernelMass bounds for commutant kernelAverage maps, and norm convergence.",
+    "plain_thesis": "Proves positivity, monotonicity, and uniform `kernelMass` bounds for commutant `kernelAverage` maps.",
     "formal_envelope": "Holds uniformly across cutoff n and frequency t on StandardModularData commutants.",
     "proof_engine": "Combines translation-shifted Bochner integrals, Gaussian cutoff monotonicity, and C*-subalgebra positivity."
   },
@@ -47,7 +47,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Introduces Gaussian cutoffs indexed by n, proving uniform four-part positive norm bounds.",
+    "hypothesis_delta": "Adds Gaussian cutoffs indexed by n with cutoff-independent positive norm bounds.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Uses Mathlib4 Bochner integration and.",
@@ -81,7 +81,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Removing Gaussian damping from modular Fourier integrals requires commutant operator norm bounds controlled Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Removing Gaussian cutoffs in `kernelAverage_mono` requires operator norm bounds controlled uniformly by `kernelMass`.",
     "paper_vs_kernel_trap": "Paper proofs integrate operator kernels directly, whereas Lean decomposes commutant elements via exists_sum_four_nonneg and squeezes.",
     "key_equation_ascii": "||kernelMultiplier n t|| <= kernelMass; ||S.kernelAverage n t b|| <= kernelMass * ||b",
     "glossary_anchors": [
@@ -110,15 +110,15 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
-    "headline_decl": "kernelMass",
-    "informal_claim": "Defines kernelMass as the real Bochner integral of kernelScalar over the real.",
+    "headline_decl": "PhysProof.ModularTheory.BoundedRecovery.kernelMass_pos",
+    "informal_claim": "Defines kernelMass as the real Bochner integral of kernelScalar over the real line.",
     "key_tactic_idioms": [
       "rw",
       "apply",
       "exact",
       "have"
     ],
-    "anti_goodhart_lesson": "Allowing norm_kernelMultiplier_le to depend on Gaussian cutoff index n would.",
+    "anti_goodhart_lesson": "Letting `norm_kernelMultiplier_le` depend on cutoff index n would destroy uniform bounds as Gaussian damping disappears.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

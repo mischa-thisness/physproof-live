@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.InformationTheory.QuantumEntropy.ScottBound",
   "fingerprints": {
-    "decl_sig_sha256": "49b7e60bec5dcc68aa6411a38e58109a26598c808a71fa9c46b5978eb27ad421",
+    "decl_sig_sha256": "4d9f0eccab71e0297803c3ccf75e8498e3df2f2ff5e6eee4d5d137034446b663",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -26,7 +26,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Vendored Apache-2.0 DeepMind PaperLib module proved completely from standard Lean foundations with zero sorrys."
+    "audit_notes": "Pure-math Apache-2.0 PaperLib port; zero sorrys, zero custom axioms."
   },
   "literature": {
     "bib_keys": [
@@ -80,8 +80,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "An absolutely maximally entangled pure state exhibits maximally mixed reduced density matrices across every subsystem containing.",
-    "paper_vs_kernel_trap": "Papers use Pauli expansions or index diagrams, whereas Lean builds commuting self-adjoint site trace projectors on finite.",
+    "physical_picture": "An absolutely maximally entangled pure state yields maximally mixed reductions on every subsystem of at most half the parties.",
+    "paper_vs_kernel_trap": "Papers use Pauli expansions or tensor diagrams, whereas Lean builds commuting site trace projectors on finite product spaces.",
     "key_equation_ascii": "rainsShadow(S, rho) >= 0  ==>  scottBound_even(n, d)",
     "glossary_anchors": [
       "holographic-entropy",

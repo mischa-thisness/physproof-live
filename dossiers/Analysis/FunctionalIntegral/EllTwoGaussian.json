@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.FunctionalIntegral.EllTwoGaussian",
   "fingerprints": {
-    "decl_sig_sha256": "dca4b817e962358163f520352d13849a2cba02af6999afc53eaeb46ce66d4d9a",
+    "decl_sig_sha256": "727d1e07d8458a4900fdc5cc2ea84992ed4d84926e84894ba9ab12840f31513a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -79,7 +79,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Independent Gaussian mode amplitudes assemble into a normalizable l2 vector almost surely if Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Independent Gaussian coordinate modes under `productGaussian` assemble into a normalizable `Ell2` vector almost surely precisely when the variances are summable.",
     "paper_vs_kernel_trap": "Formal Hilbert Gaussians omit trace-class checks, while totalizing toEll2 by zero collapses divergent pushforwards.",
     "key_equation_ascii": "productGaussian(v)(l^2) = 1 <=> sum_{n=0}^inf v_n < inf",
     "glossary_anchors": [
@@ -108,7 +108,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "Ell2",
+    "headline_decl": "PhysProof.EllTwoGaussian.ell2Gaussian_map_add_covariance_absolutelyContinuous",
     "informal_claim": "Constructs centered and shifted diagonal Gaussian probability measures on real l2.",
     "key_tactic_idioms": [
       "have",

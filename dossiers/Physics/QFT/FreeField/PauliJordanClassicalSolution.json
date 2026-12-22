@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.PauliJordanClassicalSolution",
   "fingerprints": {
-    "decl_sig_sha256": "6322b86257e0dc8b0c1d2f1e792a1150aff2dfc6da8b504f756aa35c4cfe7adf",
+    "decl_sig_sha256": "8f41252f640844bdc68f9de26a877f0200231f8a05869cd6e212002f77ed82c6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Convolving the singular spatial Pauli-Jordan commutator kernel with a smooth test profile produces Formalized and typechecked directly inside the Lean 4 kernel without.",
-    "paper_vs_kernel_trap": "Informal treatments differentiate distributions directly inside energy integrals, where squaring a distribution is ill-defined.",
+    "physical_picture": "Reflected translation turns the Pauli-Jordan kernel into classicalSolution, a smooth Klein-Gordon wave.",
+    "paper_vs_kernel_trap": "Classical energy integrals require smooth classicalSolution fields; differentiating distributions inside squares fails here.",
     "key_equation_ascii": "d_t^2 u(t,x) - Laplacian_x u(t,x) + (2 * pi * m)^2 * u(t,x) = 0",
     "glossary_anchors": [
       "aqft-wightman",

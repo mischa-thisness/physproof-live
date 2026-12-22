@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.Measure.RapidDecreaseDual",
   "fingerprints": {
-    "decl_sig_sha256": "e9ecfd1104b45b4338aada5741e2920d5101e4435e4aa39d4a5311615047a756",
+    "decl_sig_sha256": "fbf7ec5d071f06e92f6fb367c10f33a1ecd5821c20d74d3071524f100fa910c8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Identifies WeakDual RapidDecrease linearly with polynomially tempered sequences via slowlyIncreasingEquiv and proves.",
-    "formal_envelope": "Covers continuous real linear functionals on RapidDecrease, proving unique unitSeq.",
+    "plain_thesis": "Identifies WeakDual RapidDecrease with tempered sequences and proves `ext_coord` uniqueness.",
+    "formal_envelope": "Continuous real linear functionals on RapidDecrease with unique unit-sequence expansions.",
     "proof_engine": "Uses weighted l2 Cauchy-Schwarz tail bounds, seminorm continuity."
   },
   "epistemic_audit": {
@@ -78,8 +78,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Rapidly decaying mode amplitudes pair convergently against polynomially growing generalized coordinates, including Formalized and typechecked directly.",
-    "paper_vs_kernel_trap": "Texts identify dual elements with coordinate sequences informally, whereas Lean proves seminorm series Formalized and typechecked directly.",
+    "physical_picture": "Rapidly decaying modes pair convergently with polynomially bounded coordinates under `hasSum_coord`.",
+    "paper_vs_kernel_trap": "Texts identify duals with sequences, whereas `eq_tsum_coord` and `exists_polyBound_of_weakDual` prove convergence.",
     "key_equation_ascii": "omega(f) = sum_n f_n * omega(e_n), with |omega(e_n)| <= C * (n + 1)^k",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -109,14 +109,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.RapidDecreaseDual.exists_polyBound_of_weakDual",
-    "informal_claim": "Every continuous real linear functional on RapidDecrease satisfies a polynomial.",
+    "informal_claim": "Every continuous real linear functional on RapidDecrease satisfies a polynomial growth bound on unit basis vectors.",
     "key_tactic_idioms": [
       "rw",
       "have",
       "exact",
       "simp"
     ],
-    "anti_goodhart_lesson": "Paired with the in-file discontinuous algebraic counterexample, any.",
+    "anti_goodhart_lesson": "Counterexample `exists_linearMap_coord_expansion_fails` blocks dropping continuity from expansions.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

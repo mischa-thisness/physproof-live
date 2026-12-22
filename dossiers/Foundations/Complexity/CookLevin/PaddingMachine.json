@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.PaddingMachine",
   "fingerprints": {
-    "decl_sig_sha256": "8319e2d4d13329e1c1cfd5e82395548ed0082d70ac180c9df92fa9580caa738c",
+    "decl_sig_sha256": "8e3dcd8631018950c2a8982976a202d0584e8dcc2acdbb48240c78652a97dcd3",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Constructs a linear-time 5-stack Boolean FinTM2 realizing CertificatePadding.pad from a unary bound and Boolean certificate.",
-    "formal_envelope": "Proves inputBits_injective for inputBits (bound, w) = natBits bound ++ w, establishes an exact.",
+    "formal_envelope": "Proves inputBits_injective and packages machine into TM2ComputableInPolyTime for CertificatePadding.pad.",
     "proof_engine": "Five-phase inductive TM2 trace proofs establishing computableInPolyTime and FiniteAlphabet."
   },
   "epistemic_audit": {
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Phase 0 loads the unary bound onto stack 3; Phase 1 scans certificate bits onto scratch.",
-    "paper_vs_kernel_trap": "Because each certificate bit contributes two bits to natBits certificate.length ++ certificate (one unary true bit.",
+    "paper_vs_kernel_trap": "Each payload bit adds two bits to the padded envelope (one unary header bit plus one data bit), forcing zeroCons to emit two false bits.",
     "key_equation_ascii": "TM2ComputableInPolyTime inputBits id (fun p => CertificatePadding.pad p.1 p.2)  /\\  F",
     "glossary_anchors": [
       "mathlib4",

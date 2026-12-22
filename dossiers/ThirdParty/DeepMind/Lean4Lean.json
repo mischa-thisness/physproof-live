@@ -108,17 +108,7 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": null,
-  "ai_rlvr": {
-    "license_signal": "Apache-2.0:attribution-required",
-    "headline_decl": "none",
-    "informal_claim": "Zero-declaration barrel module that transitively re-exports all four ported Lean4Lean submodules: Syntax.",
-    "key_tactic_idioms": [
-      "exact",
-      "simp"
-    ],
-    "anti_goodhart_lesson": "A zero-declaration barrel file provides import closure only; epistemic credit.",
-    "difficulty_tier": "grad_research"
-  },
+  "ai_rlvr": null,
   "explorer_hooks": null,
   "open_next_step": "Link the declarative VEnv typing umbrella to an executable algorithmic."
 }

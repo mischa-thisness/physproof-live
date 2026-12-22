@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ComplexAnalysis.Hadamard.Summability",
   "fingerprints": {
-    "decl_sig_sha256": "4a0f61c4d7a99361f812d13bde414bc60e4925c8ed3c35a20cdc366d34085db9",
+    "decl_sig_sha256": "3bdca1b708c2463ca34ed416325cac007f829b564c9b69c8af84704ea660a3a6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -17,7 +17,7 @@
     }
   },
   "summary": {
-    "plain_thesis": "Proves summability of inverse norm powers over multiplicity-indexed nonzero zeros for entire functions not.",
+    "plain_thesis": "Proves summability of inverse norm powers over multiplicity-indexed nonzero zeros for nontrivial entire functions of finite order.",
     "formal_envelope": "Covers complex differentiable functions with a nonvanishing point and global order-rho bound.",
     "proof_engine": "Partitions divisor zero indices into dyadic norm shells, bounding shell."
   },
@@ -92,7 +92,7 @@
     {
       "hypothesis_label": "Existential non-vanishing witness",
       "formal_binder": "(hnot : ∃ z : ℂ, f z ≠ 0)",
-      "what_breaks_if_dropped": "Dropping hnot blocks ruling out top analytic order at zero, preventing.",
+      "what_breaks_if_dropped": "Dropping hnot blocks ruling out top analytic order at zero, preventing dyadic shell counting from bounding zero multiplicity.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

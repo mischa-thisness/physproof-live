@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Pure formal-verification hygiene script with no direct physical model: it acts strictly Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Compile-time axiom certificate verifying that spectralGapMatrix_continuous_for_n_le_4, continuous_gapExtendedScalar_for_n_le_4, and continuous_gapExtended_for_n_le_4 use only standard kernel axioms.",
     "paper_vs_kernel_trap": "This module proves zero new mathematical or neural-approximation theorems; it only checks the transitive axiom.",
     "key_equation_ascii": "axioms(neural_gap_n_le_4) subset {propext, Classical.choice, Quot.sound}",
     "glossary_anchors": [
@@ -102,17 +102,7 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": null,
-  "ai_rlvr": {
-    "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "None",
-    "informal_claim": "The three n <= 4 spectral-gap continuity theorems spectralGapMatrix_continuous_for_n_le_4, continuous_gapExtendedScalar_for_n_le_4, and continuous_gapExtended_for_n_le_4.",
-    "key_tactic_idioms": [
-      "exact",
-      "simp"
-    ],
-    "anti_goodhart_lesson": "Separate compile-time axiom footprint gates into dedicated audit modules so.",
-    "difficulty_tier": "grad_research"
-  },
+  "ai_rlvr": null,
   "explorer_hooks": {
     "wasm_proof_keys": [],
     "lab_cockpit": null,

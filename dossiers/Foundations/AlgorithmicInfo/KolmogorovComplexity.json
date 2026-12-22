@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity",
   "fingerprints": {
-    "decl_sig_sha256": "322f729704b8b45cd02d456e978e262bf4ca6a24f5a319f1cd480920fb71e439",
+    "decl_sig_sha256": "b88b38eb76a99f8070f8f6d1b6da3f7dd657c23e3ac9eaf5580e56dc81040359",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.K_not_computable"
     ],
-    "audit_notes": "Verified via AssertNoSorry with zero sorrys and zero custom axioms (uses Classical."
+    "audit_notes": "Verified via AssertNoSorry with zero sorrys and zero custom axioms (uses Classical)."
   },
   "literature": {
     "bib_keys": [
@@ -79,7 +79,7 @@
   },
   "pedagogy": {
     "physical_picture": "Algorithmic compression gauges structural regularity: a concrete 95-op Brainfuck program decides finite spectral gaps.",
-    "paper_vs_kernel_trap": "Three kernel traps apply: K_not_computable only refutes a single interpreter-independent formula f(x.length) rather than proving.",
+    "paper_vs_kernel_trap": "The theorem `K_not_computable` only refutes an interpreter-independent length formula, not full recursion-theoretic uncomputability.",
     "key_equation_ascii": "CanSimulate U1 U2 c12 /\\ CanSimulate U2 U1 c21 -> |K_U1(x) - K_U2(x)| <= max c12 c21",
     "glossary_anchors": [
       "computability-bb-ck",

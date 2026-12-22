@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.GUTTest",
   "fingerprints": {
-    "decl_sig_sha256": "8b29a5547edbce843dcdec8cb1ee43d9e0b6fa6c79e147973f188b4cb2c38596",
+    "decl_sig_sha256": "271265b2b2ffe20c9e90673442d662e9e4bca3f3639cbfd4f7c007a16bb3ccb3",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "aae319b0d777cbb3ac27037b717b7b1b384441319033e6f8cba55770174cdde7"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Validates GUT candidates against proton decay limits and the.",
+    "plain_thesis": "Tests GUT candidates against proton-decay limits and the weak mixing angle.",
     "formal_envelope": "Checks 39 kernel declarations in GUTTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, intro)."
   },

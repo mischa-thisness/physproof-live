@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.Measure.MinlosProjection",
   "fingerprints": {
-    "decl_sig_sha256": "a46a9d61c1c620386fe8d11ce8aadb914926a37b4a2ce1b01e8d69446a5f70e2",
+    "decl_sig_sha256": "1c2cd1a7baf0ed152729d3fe572071ead4f491558682f0bbcb68ed55eb42c6a5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -18,8 +18,8 @@
   },
   "summary": {
     "plain_thesis": "Constructs a cylinder-measurable projection from path space onto the continuous dual preserving continuous characteristic.",
-    "formal_envelope": "Covers separable nonempty real Hilbert-nuclear spaces and path-space probability measures matching.",
-    "proof_engine": "Extends rational-linear seminorm-bounded paths uniformly from dense points while preserving."
+    "formal_envelope": "Covers separable nonempty real Hilbert-nuclear spaces and path-space probability measures supported on `goodPaths`.",
+    "proof_engine": "Extends rational-linear seminorm-bounded paths uniformly from dense points while preserving cylinder laws."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -80,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In probability motivation, rough sample paths on test functions concentrate almost surely on linear.",
+    "physical_picture": "In probability motivation, rough sample paths concentrate almost surely on continuous linear functionals over test functions.",
     "paper_vs_kernel_trap": "Textbooks treat the continuous dual as a path subset, whereas Lean embeds WeakDual separately.",
     "key_equation_ascii": "charFunctional (mu.map measurableProjection) f = charFunctional mu (eval f)",
     "glossary_anchors": [

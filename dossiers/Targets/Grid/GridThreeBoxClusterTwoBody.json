@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridThreeBoxClusterTwoBody",
   "fingerprints": {
-    "decl_sig_sha256": "618004b2ef7958e1f59685f92eab3dda531f8edb73db67551b7ad04234c6187f",
+    "decl_sig_sha256": "62cc31870af8eeba7fd8a2f3efc790d00604a0c39c3309a9412c9c32eb26e344",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves on the 9-qubit 3x3 grid that no finite sum of operators supported on at most.",
+    "plain_thesis": "Proves no finite sum of at-most-two-site operators forms a gapped parent for the 3x3 cluster state.",
     "formal_envelope": "For any index type iota, s : Finset iota, and operators T i supported.",
     "proof_engine": "Linearity of two-site expectation equality paired with gapped parent-Hamiltonian contradiction."
   },

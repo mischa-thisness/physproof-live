@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.MultipartiteGramEntropy",
   "fingerprints": {
-    "decl_sig_sha256": "61c68e31d51b9c147ec984f05741edc0b763e82941758b5b3c419111f5e31fbb",
+    "decl_sig_sha256": "5a771d666a0f3f88b6e2415ccd03bb320dffb4d98be8536d8610949d433e2123",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,9 +77,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Entrywise multiplication by a unit-diagonal positive-semidefinite Gram matrix acts as a dephasing Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Papers casually apply Schur-Hadamard masks to density matrices without checking complete positivity Formalized and typechecked directly inside the Lean 4 kernel.",
-    "key_equation_ascii": "C >= 0 & diag(C) = 1 -> D(C o rho || C o sigma) <= D(rho || sigma) & S(rho) <= S(C o ",
+    "physical_picture": "Entrywise multiplication by a unit-diagonal PSD Gram matrix implements a dephasing hadamardChannel that never lowers von Neumann entropy.",
+    "paper_vs_kernel_trap": "Papers apply Schur-Hadamard masks casually, whereas hadamardChannel verifies complete positivity and trace preservation explicitly.",
+    "key_equation_ascii": "C >= 0 & diag(C) = 1 -> D(C o rho || C o sigma) <= D(rho || sigma) & S(rho) <= S(C o)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "mathlib4"
@@ -89,7 +89,7 @@
     {
       "hypothesis_label": "Bipartite non-separability",
       "formal_binder": "(h : ¬ (MState.pure ψ).IsSeparable)",
-      "what_breaks_if_dropped": "Without non-separability, pure product states such as primeBoxKet have.",
+      "what_breaks_if_dropped": "Without non-separability, pure product states like primeBoxKet have zero quantum mutual information.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "primeBoxKet_separable_and_zero_mutualInfo",
       "witness_module": "PhysProof.Physics.Quantum.MultipartiteGramEntropy"

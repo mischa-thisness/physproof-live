@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.QuantumEncoding",
   "fingerprints": {
-    "decl_sig_sha256": "001baf096072ad6ed5168323bb3699d53e3f27bb862a67885b38343478ae83d7",
+    "decl_sig_sha256": "e497bffdca444caa9f70730307db1e62bf12e73638e8481f1fd29fb889df2f0e",
     "axiom_closure_sha256": "df8c3ee969e85abbaf2577cde74711dda2f67339f8f6753331869bfefbb252b9",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -18,7 +18,7 @@
   },
   "summary": {
     "plain_thesis": "Pure mathematical coding-theory module without physical dynamics or quantum state objects providing composable self-delimiting prefix-free binary.",
-    "formal_envelope": "Defines BitString = List Bool and Codec alpha with arbitrary-tail recovery read (encode x.",
+    "formal_envelope": "Defines BitString and prefix-free Codec with tail recovery for naturals, integers, pairs, sums, and lists.",
     "proof_engine": "Structural induction on bitstrings and algebraic data types via simp."
   },
   "epistemic_audit": {
@@ -26,7 +26,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure mathematical prefix-free binary coding module adapted from OpenAI math BinaryEncoding.lean (Apache-2.0), importing only."
+    "audit_notes": "Apache-2.0 prefix-free coding module importing only Mathlib Nat.Size, List.Basic, and Tactic."
   },
   "literature": {
     "bib_keys": [
@@ -110,7 +110,7 @@
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
     "headline_decl": "PhysProof.Complexity.Quantum.BinaryEncoding.Codec.encode_injective",
-    "informal_claim": "Every binary Codec whose reader satisfies arbitrary-tail recovery read (encode x ++ tail) =.",
+    "informal_claim": "Any Codec recovering (x, tail) from encode x ++ tail makes encode injective.",
     "key_tactic_idioms": [
       "simp",
       "induction",

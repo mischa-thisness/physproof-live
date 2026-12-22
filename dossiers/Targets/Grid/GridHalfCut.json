@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridHalfCut",
   "fingerprints": {
-    "decl_sig_sha256": "6830d16ed76ca8363adc223476ec162685b969deddac1cea47b2217de2f91c29",
+    "decl_sig_sha256": "fbc728d858c0f02cc9920d7828946b5b5620465a03a41ddc2ce9a62929912b5c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Defines the balanced top-half cut of an open 2n by 2n square grid and proves exact saturation of the 2D.",
-    "formal_envelope": "On the open 2n x 2n grid, proves card(halfGrid n) = card((halfGrid n)^c) = 2 * n^2, proves.",
+    "formal_envelope": "On the 2n x 2n grid, halfGrid n has size 2 n^2, boundary 2 n, and exact quadratic isoperimetry.",
     "proof_engine": "Explicit Fin equivalences and coordinate arithmetic via rw, have, omega, and simp."
   },
   "epistemic_audit": {
@@ -108,7 +108,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "isoperimetry_equality_halfGrid",
-    "informal_claim": "For every integer n > 0, twice the smaller side volume min(|halfGrid n|, |(halfGrid n)^c|) on the open.",
+    "informal_claim": "For n > 0, twice min(|halfGrid n|, |(halfGrid n)^c|) equals the squared boundary.",
     "key_tactic_idioms": [
       "rw",
       "have",

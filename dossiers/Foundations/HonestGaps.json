@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Metatheory.HonestGaps",
   "fingerprints": {
-    "decl_sig_sha256": "f965f1dfe58a1c2ebcfaea24499948d009e23e93c28b4c2de99823c3e4dbb6b3",
+    "decl_sig_sha256": "c2f8f991eea334d885ec7edb1b956f6124d6134f7d6674aef8d54e75c6af5d27",
     "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
     "empirical_links_sha256": "3248c26b63cc2892cd2d85428e5f92dc172ef53f73e49e957e75aff051fdc34c"
   },
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Draws an explicit firewall around a mechanized physics library, showing where empirical residuals and discrete.",
-    "paper_vs_kernel_trap": "All three gap theorems carry intentional sorry bodies (zero proved theorems in-file beyond acknowledgedGaps.length = 3.",
+    "physical_picture": "Marks three open boundaries, is_implies_ought_gap, predicate_extension_gap, and vagueness_ontological_gap, around EmpiricalBenchmark and PhysicalAwareSystem.",
+    "paper_vs_kernel_trap": "All three gap theorems in HonestGaps carry intentional sorry bodies; only acknowledgedGaps length is evaluated.",
     "key_equation_ascii": "(exists b, ~determinate(b)) -> exists m1 m2, AgreeOn(determinate, m1, m2, pred) /\\ m1",
     "glossary_anchors": [
       "permanent-sorry-registry",
@@ -87,7 +87,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Existence of an indeterminate boundary string",
-      "formal_binder": "∃ b : List A.sym, ¬ determinate b (in predicate_extensi",
+      "formal_binder": "∃ b : List A.sym, ¬ determinate b (in predicate_extensi)",
       "what_breaks_if_dropped": "If determinate holds for all x, agreement with pred everywhere forces model1.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -111,7 +111,7 @@
       "exact",
       "simp"
     ],
-    "anti_goodhart_lesson": "Explicitly codifying non-claims (is-ought underdetermination, indeterminate boundary bifurcation, and sharp-real measurement.",
+    "anti_goodhart_lesson": "Recording explicit non-claims prevents overstating what a formalization library proves about empirical or normative gaps.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

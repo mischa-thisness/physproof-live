@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.SegalFieldBounds",
   "fingerprints": {
-    "decl_sig_sha256": "a95536ba439385837fd5d59936449a4066ae5d756d31dd147974e0d2925effb1",
+    "decl_sig_sha256": "d1601be866729e28c1c4e400a38129ddbba68948ff5acf3c1c4e8e7ef41ade87",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Establishes sharp square-root sector norm bounds and finite particle-cutoff estimates for bosonic.",
+    "plain_thesis": "Establishes sharp square-root sector norm bounds and finite particle-cutoff estimates for bosonic Segal fields.",
     "formal_envelope": "Proves that Fock vectors vanishing from particle sector N upward.",
     "proof_engine": "Derives creation-annihilation Pythagorean norm identities on symmetric n-particle."
   },
@@ -78,8 +78,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Creating a boson in an n-particle sector produces Bose amplitude enhancement proportional Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Informal QFT manipulates unbounded ladder operators algebraically, whereas Lean lifts norm identities Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Creating a boson in sector n scales amplitude by square root of n plus one in creationH_norm_le.",
+    "paper_vs_kernel_trap": "Informal ladder algebra skips domains; segalField_norm_le_cutoff tracks explicit finite particle cutoffs N.",
     "key_equation_ascii": "(forall n >= N, Psi_n = 0) -> ||segalField f Psi|| <= 2 * sqrt(N) * ||f|| * ||Psi||",
     "glossary_anchors": [
       "aqft-wightman",

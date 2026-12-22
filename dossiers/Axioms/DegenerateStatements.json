@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Axioms.DegenerateStatements",
   "fingerprints": {
-    "decl_sig_sha256": "98d158b2c80c558107a19a95b0ea76038336b7e491f81b0a17d92c594e0eca1b",
+    "decl_sig_sha256": "e5cc8f24641f96d26dd0315589f01977ad39243b51b815b06a114aff2e6df373",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

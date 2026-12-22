@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationThermodynamics.ThermoTriangle",
   "fingerprints": {
-    "decl_sig_sha256": "b69507d9fa3325f24da29753ffa1794e761038172302f4636f0c05709bcf3dac",
+    "decl_sig_sha256": "1e1dde1f73fd6535b5bf2adb5018cf7731f7cd4a08676461be0c70ce222618bd",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -74,8 +74,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Four classic experiments probe the same quantum-thermodynamic coin from complementary faces Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Triangle and Tetrahedron here are structural records bundling imported rational Measurement Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Triangle and Tetrahedron group four benchmark measurements for Landauer erasure, Szilard work, Mandelstam-Tamm, and Page-Wootters.",
+    "paper_vs_kernel_trap": "canonicalTriangle and canonicalTetrahedron store imported rational Measurement records rather than proving new dynamical bounds.",
     "key_equation_ascii": "|Jun_norm - 1| <= sigma_Jun;  Moreva_vis < PW_cei",
     "glossary_anchors": [
       "landauer-principle"
@@ -108,7 +108,7 @@
       "Record projection ",
       "Exact rational ord"
     ],
-    "anti_goodhart_lesson": "A record bundling four benchmark constants proves.",
+    "anti_goodhart_lesson": "Bundling four rational benchmarks in Triangle confirms record equality, not a new physical derivation.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

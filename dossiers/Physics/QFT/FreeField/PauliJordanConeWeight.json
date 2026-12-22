@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.PauliJordanConeWeight",
   "fingerprints": {
-    "decl_sig_sha256": "bc91e7226cd04770a77f4db2c41f251df359ea31d860c1cfb96b54fef50faa41",
+    "decl_sig_sha256": "75e48413c683403876f28367a02039d5f39813bae48516d8c0b57402b2942bbb",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Constructs a smooth compactly supported shrinking causal-cone spacetime weight and proves cone-localized Klein-Gordon energy.",
     "formal_envelope": "Pure-kernel C-infinity cutoff functions parameterized by apex (T, x_0) and margin epsilon.",
-    "proof_engine": "Multiplies smooth transition cutoffs in time and cone radius, bounding."
+    "proof_engine": "Multiplies smooth transition cutoffs in time and cone radius to bound the weight speed by 1."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Instead of slicing a sharp backward light cone with singular corners, a smooth shrinking.",
-    "paper_vs_kernel_trap": "PDE textbooks apply Gauss divergence on sharp cones, whereas formalizing smooth integration by parts avoids.",
+    "paper_vs_kernel_trap": "Sharp-cone divergence proofs miss boundary regularity; coneWeight uses smoothTransition cutoffs for valid integration by parts.",
     "key_equation_ascii": "d/dt integral_{R^3} coneWeight(T, eps, x0; t, x) * e(t, x) dx <= 0  on [0, T]",
     "glossary_anchors": [
       "aqft-wightman",
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "strictly positive radial cone margin",
       "formal_binder": "(hε : 0 < ε)",
-      "what_breaks_if_dropped": "Dropping positive margin epsilon makes coneArgument vanish at the apex, forcing.",
+      "what_breaks_if_dropped": "Dropping positive margin ε makes the cone argument vanish at the apex, forcing the cutoff weight to degenerate.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

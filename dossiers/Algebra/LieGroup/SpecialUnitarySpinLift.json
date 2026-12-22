@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.SpecialUnitarySpinLift",
   "fingerprints": {
-    "decl_sig_sha256": "a6d3941b6901f1c9ad1fce8fdbe8a560a11b51ec300681a6a1691405e3613189",
+    "decl_sig_sha256": "6b08738a9f5cbb3a6bcb6b41188119e9390763e9d8cdff232997d716d887504f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -78,7 +78,7 @@
   },
   "pedagogy": {
     "physical_picture": "Although non-simply-connected U(5) cannot lift into Spin(10), simply connected SU(5) lifts uniquely without encountering the central.",
-    "paper_vs_kernel_trap": "Physics papers write SU(5) inside SO(10) on spinors, whereas the kernel must explicitly lift into the double.",
+    "paper_vs_kernel_trap": "Papers write SU(5) in SO(10) on spinors; Lean lifts explicitly into Spin(10).",
     "key_equation_ascii": "spinLift_n : SU(n) >-> Spin(2n),  toSO(2n) o spinLift_n = realification_n",
     "glossary_anchors": [
       "lean4",
@@ -118,5 +118,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Restrict the 16-dimensional chiral semispinor representation of Spin(10) along the n =."
+  "open_next_step": "Restrict the 16-dimensional chiral semispinor representation of Spin(10) along the n."
 }

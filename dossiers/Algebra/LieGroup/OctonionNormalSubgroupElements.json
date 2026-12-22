@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.OctonionNormalSubgroupElements",
   "fingerprints": {
-    "decl_sig_sha256": "7d0d2108b23246500b0f1c3fc85df4e4ebb382aed0bc1906058056daaf7a8a36",
+    "decl_sig_sha256": "a20f6cf24b4e5b481c82f330897be7a0950fcc505ca559dabacf011d1a4a2939",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -78,7 +78,7 @@
   "pedagogy": {
     "physical_picture": "Real octonion automorphisms form the compact exceptional group G2, where embedded quaternion subalgebras organize.",
     "paper_vs_kernel_trap": "Textbook G2 simplicity proofs linearize to the Lie algebra, whereas the kernel excludes local order-three.",
-    "key_equation_ascii": "N != bot, ConnectedSpace N, N.Normal => exists g in N, g^3 != 1 /\\ g(I) = I /\\ (g(x).",
+    "key_equation_ascii": "N != bot, ConnectedSpace N, N.Normal => exists g in N, g^3 != 1 /\\ g(I) = I /\\ (g(x))",
     "glossary_anchors": [
       "lean4",
       "mathlib4"

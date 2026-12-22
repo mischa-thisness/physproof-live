@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.UnaryCompare",
   "fingerprints": {
-    "decl_sig_sha256": "8c1a0b248ae32d4d2459106492290548b436774711731cd87f1ac52d80ba69b3",
+    "decl_sig_sha256": "c37d6b0e47ea7875d6104e5a981e6334bcb24531b7db0e9e80e2bad43b56c384",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Pure discrete 3-stack TM2 comparator formalization without physical dynamics proving (min a b + 1)-step traces for unary.",
-    "formal_envelope": "Parametrizes a single-label 3-stack TM2 programFor over a mismatch predicate accept : Bool -> Bool ->.",
+    "formal_envelope": "Parametrizes a single-label three-stack TM2 programFor over a mismatch predicate accept : Bool -> Bool -> Bool.",
     "proof_engine": "Inducts simultaneously on unary tallies using cases, simp, and decide."
   },
   "epistemic_audit": {
@@ -76,7 +76,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Pure discrete 3-stack TM2 cancellation without physical dynamics: stacks 0 and 1 pop bits in lockstep while both.",
+    "physical_picture": "Stacks 0 and 1 pop unary true markers in lockstep until either stack reveals its terminating false bit.",
     "paper_vs_kernel_trap": "Pure discrete TM2 comparison without physical dynamics, with two kernel-level caveats: early halting at min a b + 1.",
     "key_equation_ascii": "steps(compare(a, b)) = min(a, b) + 1;  out = decide(a = b) or decide(a <= b)",
     "glossary_anchors": [
@@ -106,7 +106,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.CookLevin.Machines.UnaryCompare.compareTrace",
-    "informal_claim": "On a 3-stack TM2 with natBits a ++ leftSuffix on stack 0 and natBits b ++.",
+    "informal_claim": "With natBits a ++ leftSuffix on stack 0 and natBits b ++ rightSuffix on stack 1, scanTrace halts in min a b + 1 steps.",
     "key_tactic_idioms": [
       "decide",
       "have",

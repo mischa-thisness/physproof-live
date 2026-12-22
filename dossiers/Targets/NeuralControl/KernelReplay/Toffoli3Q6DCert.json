@@ -1,0 +1,113 @@
+{
+  "module": "PhysProof.Targets.NeuralControl.KernelReplay.Toffoli3Q6DCert",
+  "fingerprints": {
+    "decl_sig_sha256": "8313595ed95eaee8be74176116c6a3b255f04ec0340c72393979fd62dc549d02",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Pure CIC_0 Aff6 contraction replay and negative controls.",
+    "formal_envelope": "Formalizes 470 declarations (161 theorems) in Toffoli3Q6DCert.",
+    "proof_engine": "Pure-kernel CIC0 certificate replay verified without axioms."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Deterministic AST-verified certificate audit (470 decls, 161 theorems, grade=none)."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "Toffoli3Q6DCert",
+        "role": "Primary repository formalization"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Targets.NeuralControl.KernelReplay.Toffoli3Q6DCert",
+        "role": "Direct Lean 4 kernel module"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Zero external Mathlib/TauCeti imports; pure Lean 4 kernel proof.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "None (standalone PhysProof module).",
+      "physlib_physlean": "None.",
+      "coq_rocq": "None.",
+      "isabelle_afp": "None.",
+      "other_lean": "PhysProof repository."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Exact Lean 4 kernel theorem scope.",
+      "where_idealization_breaks": [
+        "Does not extend beyond the explicit kernel-checked hypotheses."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Replays six-dimensional affine contraction certificates in fixed-point Q4.11 arithmetic for a three-qubit Toffoli stabilizer neural control polytope with negative controls.",
+    "paper_vs_kernel_trap": "Unverified float32 CROWN bounds can miss corner violations, whereas exact kernel replay checks every rational polytope inequality without native_decide.",
+    "key_equation_ascii": "||Aff_6(x)|| <= rho < 1 on Q4.11 polytope P",
+    "glossary_anchors": []
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonempty bisecting polytope box",
+      "formal_binder": "(t.pureBisectNoInside = true)",
+      "what_breaks_if_dropped": "Without the pure-bisect no-inside guard, a leaf box can escape ball containment.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.38,
+    "information_weight": 0.32,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.NeuralControl.KernelReplay.Toffoli3Q6DCert.checkTreeGeometry6_of_pureBisectNoInside",
+    "informal_claim": "6D 3-Qubit Toffoli Stabilizer Q4.11 Polytope CROWN Cert: Pure CIC_0 Aff6 contraction replay and negative controls.",
+    "key_tactic_idioms": [
+      "pure-kernel replay"
+    ],
+    "anti_goodhart_lesson": "Verify full theorem checkTreeGeometry6_of_pureBisectNoInside directly inside the Lean 4 kernel without native_decide.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Extend verification coverage with companion runtime benchmarks."
+}

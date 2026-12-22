@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.BranchingStateCuts",
   "fingerprints": {
-    "decl_sig_sha256": "931d5406261ee1da9407fe65ce2c665baf06e112fa8dc5cda8ea780a6b815497",
+    "decl_sig_sha256": "c67610bc76d2988cfb98aea16491185b1412fed6cccae0469ebee31815558c8c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "f9e8b81a8008a470b6af7edaee826a4c684756d2260f8bfe415e84cd6ef83aa5"
   },
@@ -137,9 +137,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Superposing the all-zero state with site-rotated qubits containing one orthogonal pointer site Formalized Formalized and typechecked.",
-    "paper_vs_kernel_trap": "Paper proofs permute qubit indices informally, whereas Lean transports amplitudes Formalized and typechecked directly inside.",
-    "key_equation_ascii": "<zeroVector, rotatedProduct(theta)> = prod_i cos(",
+    "physical_picture": "Superposing an all-zero state with rotated product states containing one orthogonal pointer site bounds fidelity across every cut.",
+    "paper_vs_kernel_trap": "Informal proofs reorder qubit factors freely, whereas cut_branchingVector and cut_productVector track explicit index factorizations.",
+    "key_equation_ascii": "<zeroVector, rotatedProduct(theta)> = prod_i cos",
     "glossary_anchors": [
       "quantum-darwinism"
     ]
@@ -163,12 +163,12 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless state overlap fidelity",
-    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h =",
+    "si_dimensions": "1 (dimensionless state overlap fidelity)",
+    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h.",
     "characteristic_lab_scale": "Multi-photon polarization branching circuits",
     "breakdown_scale": "System dephasing exceeding biseparable gap",
     "falsification_protocol": {
-      "observable_inequality": "F_meas(rho_prep, psi_branch) <=",
+      "observable_inequality": "F_meas(rho_prep, psi_branch).",
       "apparatus_class": "Multi-photon controlled-rotation branching",
       "refuting_outcome": "State failing to exceed the all-cut ceiling",
       "executable_check_ref": "PhysProof.Validation.QDBiseparableBridge.qd_bis_w34_het_b_gaps_matches_derived"

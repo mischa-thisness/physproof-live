@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.UnboundedOperator.RealMultiplication",
   "fingerprints": {
-    "decl_sig_sha256": "50807865ca7a258634cc92603764e9233aea53e4966162373a2bf98a908c4f2f",
+    "decl_sig_sha256": "2f126cfc7d161f386a79f8fc65629ec98f02cb290ecc9fd88307e2263ccabc2a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -80,8 +80,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Motivates quantum spectral representations where self-adjoint observables act as real wavefunction multipliers Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Paper proofs treat L2 elements as pointwise functions, whereas Lean requires measurable cutoff Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "Spectral representations turn self-adjoint observables into real wavefunction multipliers whose `essentialRange` governs the spectrum.",
+    "paper_vs_kernel_trap": "Informal proofs evaluate L2 classes pointwise, whereas Lean builds dense domains with bounded `cutoffLp` truncations.",
     "key_equation_ascii": "sigma(M_f) = essRange(f), and U P(B) U^* preserves cyclic, atomic, and AC subspaces",
     "glossary_anchors": [
       "mathlib4",

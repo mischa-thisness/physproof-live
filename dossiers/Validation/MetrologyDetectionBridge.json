@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.MetrologyDetectionBridge",
   "fingerprints": {
-    "decl_sig_sha256": "bdcfa40f2061814126402105eb3bcbb71a572e83c4136fdc94e30f911c53d346",
+    "decl_sig_sha256": "7f09a383b13496c4d4f5e2a9f32a74d6b41401c244be63fb9b762ab55c5fe9ca",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonBlockConditionalExpectation",
   "fingerprints": {
-    "decl_sig_sha256": "4ddfded7b4e28b737efb0b5bd4b9ba9443a181c2576935cbc2216c1177434d19",
+    "decl_sig_sha256": "0ebdb333228594f6238f616a034ea626d5496a8981e40ed3017bcc9ffb5060b9",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Freezing gauge links outside block B and thermally resampling interior links averages bounded observables over conditional.",
+    "physical_picture": "Freezing links outside block B and resampling interior links averages observables over conditional Gibbs measure.",
     "paper_vs_kernel_trap": "Mathlib condExp requires a sub-sigma-algebra on the ambient ConfigSpace, which comap along self-map outsideProjection supplies via outsideSigma_le.",
-    "key_equation_ascii": "heatBath P B beta F =_[ae wilsonGibbs P beta] (wilsonGibbs P beta)[F | outsideSigma B",
+    "key_equation_ascii": "heatBath P B beta F =_[ae wilsonGibbs P beta] (wilsonGibbs P beta)[F | outsideSigma B]",
     "glossary_anchors": [
       "mathlib4",
       "lean4"
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Uniform observable bound",
       "formal_binder": "(hbound : ∀ U, |F U| ≤ M)",
-      "what_breaks_if_dropped": "Dropping the uniform bound |F U| <= M breaks MemLp.of_bound integrability and blocks.",
+      "what_breaks_if_dropped": "Dropping |F U| <= M breaks MemLp.of_bound integrability needed for heatBath_ae_eq_condExp.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -112,7 +112,7 @@
       "simp",
       "rw"
     ],
-    "anti_goodhart_lesson": "Define complement sub-sigma-algebras via a self-map (outsideProjection) on the ambient type so.",
+    "anti_goodhart_lesson": "Define outsideSigma via pullback along outsideProjection on the ambient space so Mathlib's conditional expectation matches heatBath_ae_eq_condExp without type mismatches.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ConstructorTheory.ProcessTheoryBridge",
   "fingerprints": {
-    "decl_sig_sha256": "0038f7807ad55061aba11b4b14c13cacf5a92b74d61edcda45bac6e55ff77210",
+    "decl_sig_sha256": "691d07597a2dc8006db9c23ea7d84a8f35bc7ba3c2ab8b717a87bc1726539173",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,9 +77,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Reversibly resetting an unknown bit cannot succeed using any finite closed catalyst Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Despite the module name ProcessTheoryBridge, this file does not import or bridge Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "key_equation_ascii": "not (IsPossibleTask finiteReversibleChoice bitRes",
+    "physical_picture": "A finite reversible catalyst cannot erase an unknown bit, whereas an unbounded reversible substrate accomplishes bit reset inside the symmetric-monoidal model.",
+    "paper_vs_kernel_trap": "Despite its bridge name, this file re-exports ThirdParty.DeepMind predicates IsPossibleTask and bit-reset theorems without importing PhysProof's local Task module.",
+    "key_equation_ascii": "not (IsPossibleTask finiteReversibleChoice bitRes)",
     "glossary_anchors": [
       "assert-pure-kernel"
     ]
@@ -87,8 +87,8 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Finiteness of reversible catalyst substrates",
-      "formal_binder": "finiteReversibleChoice : ChoiceOfSubstrates (",
-      "what_breaks_if_dropped": "Replacing finiteReversibleChoice (on boolFiniteSubstrate.",
+      "formal_binder": "finiteReversibleChoice : ChoiceOfSubstrates",
+      "what_breaks_if_dropped": "Replacing finiteReversibleChoice (on boolFiniteSubstrate).",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.ConstructorTheory.ProcessTheory.isPossibleTask_unboundedReversible_bitReset",
       "witness_module": "PhysProof.Foundations.ConstructorTheory.ProcessTheoryBridge"
@@ -115,5 +115,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Migrate InformationMedium and."
+  "open_next_step": "Migrate InformationMedium and Task predicates to connect directly with Papers.arxiv_2401_05364.IsPossibleTask."
 }

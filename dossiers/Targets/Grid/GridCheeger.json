@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridCheeger",
   "fingerprints": {
-    "decl_sig_sha256": "2e1eb42433e111280800ae17d1bf558e52daa8dae88eb113713b32f5f6efcf17",
+    "decl_sig_sha256": "bf133b607ddc37143ffcdb0e687bf094163f9ef4fa69f8314a6d732319dc9e55",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves the sharp finite open-grid Cheeger inequality min(|A|, |A^c|) <= floor(L/2) * boundary A and establishes floor(L/2) *.",
-    "formal_envelope": "Proves min(|A|, |A^c|) <= Nat.floor(L/2) * boundary A for all L, deduces S_A(Omega) <= (floor(L/2) *.",
+    "plain_thesis": "Proves the sharp open-grid Cheeger bound and exact (L/2) log q threshold for all-state entropy.",
+    "formal_envelope": "Bounds min(|A|, |A^c|) by (L/2) * boundary A and characterizes the sharp linear entropy constant.",
     "proof_engine": "Row-fiber projections feeding GridCheegerProfile for the upper bound and GridStripSharpness for exact saturation."
   },
   "epistemic_audit": {
@@ -32,7 +32,7 @@
     "lineage": {
       "origin": {
         "bib_key": "LiebRuskai1973",
-        "ref": "Sec. II (max-rank subsystem entropy and mutual informat",
+        "ref": "Sec. II (max-rank subsystem entropy and mutual informat)",
         "role": "Connects subsystem cardinality min(|A|, |A^c|) to maximal von Neumann entropy and mutual."
       },
       "direct_formalized_source": {
@@ -60,7 +60,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "All normalized pure states on open L by L qudit grids with L >=.",
+      "validity_envelope": "All normalized pure states on open L by L qudit grids with L.",
       "where_idealization_breaks": [
         "At q = 1, log 1 = 0 collapses the threshold to C."
       ],
@@ -76,7 +76,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Projecting region A onto rows shows that partially filled rows each contain at least one horizontal cut bond.",
+    "physical_picture": "Projecting region A onto grid rows in GridCheeger shows partially filled rows carry at least one cut bond, giving all_state_entropy_boundary_iff.",
     "paper_vs_kernel_trap": "Continuum Cheeger sketches write real L / 2, which fails sharpness on odd L x L grids where balanced.",
     "key_equation_ascii": "(forall Omega A, S_A(Omega) <= C * |dA|) <-> floor(L/2) * log q <= C",
     "glossary_anchors": [
@@ -106,7 +106,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "all_state_entropy_boundary_iff",
-    "informal_claim": "For L >= 2, q > 0, and real C, the bound S_A(Omega) <= C *.",
+    "informal_claim": "For L >= 2 and q > 0, S_A <= C * boundary A holds for all states iff C >= (L/2) log q.",
     "key_tactic_idioms": [
       "have",
       "simp",

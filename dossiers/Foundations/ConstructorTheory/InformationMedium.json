@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ConstructorTheory.InformationMedium",
   "fingerprints": {
-    "decl_sig_sha256": "fccbd4d328f69ac124cf6a1309834056a279c8e171a605194882d5acf7a027d4",
+    "decl_sig_sha256": "dce109921e72f9556b5a0ca07c625029752a9abbf43e6135c5cfabe95ecfe5af",
     "axiom_closure_sha256": "417bf07dc0004673482378d383142fb849d1daaf4eb053a1969eef066c03ffac",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Defines a set-based InformationMedium scaffold where classicalMedium and copyability rely on the custom ConstructorRetainsAbility.placeholder.",
-    "formal_envelope": "Set-based InformationMedium over arbitrary types S (with unused Fintype and DecidableEq binders.",
+    "formal_envelope": "Defines InformationMedium over arbitrary types S with finite-decidable classicalMedium instances.",
     "proof_engine": "Builds diagonal copy maps on finite types, refutes linear isometric."
   },
   "epistemic_audit": {
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces Deutsch-Marletto substrate-catalyst copy tasks with an unconstrained existential Task (S x.",
+    "hypothesis_delta": "Replaces Deutsch-Marletto substrate-catalyst copying with an existential Task (S x S) witness over Set.univ.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Provides InnerProductSpace C and Fintype.",
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Models classical registers as nonempty state subsets mapped by diagonal projection p -> (p.1.",
-    "paper_vs_kernel_trap": "Standard quantum no-cloning forbids unitary cloning on tensor products H tensor H via multiplicative inner.",
+    "physical_picture": "Models classical registers as nonempty subsets allowing diagonal copying p -> (p.1, p.1) while contrasting with linear quantum no-cloning.",
+    "paper_vs_kernel_trap": "Quantum no-cloning forbids unitary cloning, so information_medium_classical_copyable restricts copyTask to classicalMedium.",
     "key_equation_ascii": "A in (classicalMedium S).attributes -> exists copyTask : Task (S x S), copyTask.IsPos",
     "glossary_anchors": [
       "constructor-theory",
@@ -106,14 +106,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "information_medium_classical_copyable",
-    "informal_claim": "For every nonempty subset attribute A in classicalMedium S (with unused Fintype.",
+    "informal_claim": "Every nonempty attribute A in classicalMedium S admits a possible copy task on S x S.",
     "key_tactic_idioms": [
       "exact",
       "obtain",
       "refine",
       "intro"
     ],
-    "anti_goodhart_lesson": "Audit state-space product types and #print axioms cone dependencies so.",
+    "anti_goodhart_lesson": "Audit the trivial Set.univ witnesses in classicalMedium so structural stubs are not mistaken for nontrivial physics.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

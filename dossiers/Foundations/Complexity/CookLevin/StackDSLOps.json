@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.StackDSLOps",
   "fingerprints": {
-    "decl_sig_sha256": "1abc2b4c2158ed77cbc91dd7be5a5d1d9b40a48a74536aa0ac1773cbb31bbfe8",
+    "decl_sig_sha256": "4506ca377895567c7bb12881208624b6b7cc2daff044a4a8185ab3bcbd468acf",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -118,7 +118,7 @@
       "by_cases",
       "omega"
     ],
-    "anti_goodhart_lesson": "Full Store equality forces proofs to account for the Boolean control flag and every.",
+    "anti_goodhart_lesson": "Full Store equality forces proofs to track the Boolean control flag and every unmodified stack tape.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

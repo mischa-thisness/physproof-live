@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.VudNeutronSuperallowedRatio",
   "fingerprints": {
-    "decl_sig_sha256": "13c04e30f42129ef815092100ab76114bea8ec1b793f8b6451a1f294d2747743",
+    "decl_sig_sha256": "6d27f5630e5bbffd1a7fecf1abfb346129e9007d064bb969332496bf1947a6e6",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "7c3f28c860c0a818a1a30ab468cb874bc7345b44e8267a285de5026d7ddbbc70"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Exact cancellation of the inner gamma-W box Delta_R^V, G_F and.",
+    "plain_thesis": "Cancels inner gamma-W box, G_F, and m_e in neutron-to-superallowed V_ud ratios.",
     "formal_envelope": "Checks 26 kernel declarations in VudNeutronSuperallowedRatio.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, rw)."
   },

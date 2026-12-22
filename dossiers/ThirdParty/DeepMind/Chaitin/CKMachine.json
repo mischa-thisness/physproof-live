@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.Chaitin.CKMachine",
   "fingerprints": {
-    "decl_sig_sha256": "30bff5ef7071f55b8377a95e62a83ee8577ceb01e1d5a236b1dfc2a156ef7525",
+    "decl_sig_sha256": "74db32337829d6c30ec15d79a2a43f32b7eee8a2595eeb2b99b7a3dcc9ff2b1a",
     "axiom_closure_sha256": "df8c3ee969e85abbaf2577cde74711dda2f67339f8f6753331869bfefbb252b9",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -81,7 +81,7 @@
   },
   "pedagogy": {
     "physical_picture": "Flattens nested combinator call trees into an explicit control register and continuation stack stepped.",
-    "paper_vs_kernel_trap": "A universal primitive recursive evaluator cannot be primitive recursive, so ckStepComb is iterated using.",
+    "paper_vs_kernel_trap": "No primitive recursive universal evaluator can be total on its own, so ckStepComb is iterated inside PRA using explicit fuel majorants.",
     "key_equation_ascii": "ckInitTerm cf x --[ckStepComb^fuel]--> ckHaltTerm v",
     "glossary_anchors": [
       "computability-bb-ck",
@@ -110,7 +110,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
-    "headline_decl": "dCKComplete",
+    "headline_decl": "PhysProof.ThirdParty.DeepMind.Chaitin.eval_numeral_subst3",
     "informal_claim": "Proves in Deriv that iterating ckStepComb for fuelComb f x steps.",
     "key_tactic_idioms": [
       "have",

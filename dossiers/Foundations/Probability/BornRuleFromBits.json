@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Probability.BornRuleFromBits",
   "fingerprints": {
-    "decl_sig_sha256": "dc13b5e9ad86093ffbeed3b8ac9abf3ea625b929130cda11f3a203240cac9719",
+    "decl_sig_sha256": "4b31bc38bc7b4feca1ba4c3e0d885fd5da8a97d7d39737c3c5a3618569594e92",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "a7ab1900db4896abb5f2ea9fd54e03c7fec46a56a57e5aa4255bbe651e720454"
   },
@@ -14,14 +14,14 @@
   "summary": {
     "plain_thesis": "Defines Hilbert-space norm-squared transition weight.",
     "formal_envelope": "Complex complete inner-product space definition.",
-    "proof_engine": "Sesquilinear norm algebra proves."
+    "proof_engine": "Sesquilinear inner-product norm algebra proves nonnegativity, self-normalization, and orthogonality vanishing."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Zero sorrys and zero custom axioms (assert_no_sorry."
+    "audit_notes": "Zero sorrys and zero custom axioms (assert_no_sorry)."
   },
   "literature": {
     "bib_keys": [
@@ -67,7 +67,7 @@
     "corpus_validation_links": [],
     "benchmarks": [
       {
-        "experiment": "Sorkin third-order interference parameter (five-path, classical regime",
+        "experiment": "Sorkin third-order interference parameter (five-path classical regime).",
         "bib_key": "CODATA2022",
         "citation_key": "doi:10.1088/1367-2630/aa5d98",
         "year": 2017,
@@ -101,8 +101,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Because quantum transition weights are quadratic in complex inner-product amplitudes Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Despite the module title BornRuleFromBits, born_rule_from_algorithmic_probability does not Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Quadratic inner-product transition weights in bornProbability automatically kill third-order three-slit interference in sorkin_third_order_vanishes.",
+    "paper_vs_kernel_trap": "Despite its name, born_rule_from_algorithmic_probability takes h_born as an explicit premise and only derives a Solomonoff dominance upper bound.",
     "key_equation_ascii": "P(A+B+C) - P(A+B) - P(A+C) - P(B+C) + P(A) + P(B)",
     "glossary_anchors": [
       "blind-lean-audit"
@@ -111,8 +111,8 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Assumed computable Born-probability measure",
-      "formal_binder": "(h_born : ∀ i, μ.prob (encode i) = Complex.no",
-      "what_breaks_if_dropped": "Without h_born : forall i, mu.prob (encode i) =.",
+      "formal_binder": "(h_born : ∀ i, μ.prob (encode i) = Complex.no)",
+      "what_breaks_if_dropped": "Without h_born: forall i, mu.prob (encode i).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -150,5 +150,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove Zurek envariance (equal-amplitude."
+  "open_next_step": "Prove Zurek envariance (equal-amplitude)."
 }

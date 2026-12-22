@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ModularTheory.CanonicalCalculus",
   "fingerprints": {
-    "decl_sig_sha256": "f7d2fd774bf57ea72c593856a6b74f6f7ed7906458bbe13e9d095f667a3e285f",
+    "decl_sig_sha256": "1af6fbccd35c347e0226d7cf4473010c002b8e676cbd68b0b039dc049421c674",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -80,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Logit rescaling maps the open unit-interval spectrum of A onto real modular frequencies Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Logit rescaling in `logCalculus` maps the open unit-interval spectrum of the modular contraction onto real modular frequencies.",
     "paper_vs_kernel_trap": "Monographs invoke unbounded Borel spectral measures immediately, whereas Lean damps logit pullbacks by r(1-r).",
     "key_equation_ascii": "weightedPullback(f)(r) = r * (1 - r) * f(log(r / (1 - r)))",
     "glossary_anchors": [

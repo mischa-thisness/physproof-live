@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridAreaLaw",
   "fingerprints": {
-    "decl_sig_sha256": "86a293e3b1f2a100d7c81e7ac0c63a9415dda3f40d203f8acf46c0b855901517",
+    "decl_sig_sha256": "972aa348dd9fc3234adad8ca1ce14543b85d1a7b5798b2f8b4542b5838395ae0",
     "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Defines the finite open L by L square-lattice graph, cut-perimeter functional, and the open UniformAreaLaw target.",
-    "formal_envelope": "Defines SimpleGraph grid on Vertex L with decidable adjacency, defines boundary via HolographicEntropyCone.cut, proves.",
+    "formal_envelope": "Defines SimpleGraph grid, boundary via cut, corner_boundary, and open UniformAreaLaw.",
     "proof_engine": "Decidable lattice-coordinate adjacency and finite-sum evaluation via simp, omega, and norm_num."
   },
   "epistemic_audit": {
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Defines open-grid cut perimeter and states UniformAreaLaw with C depending only on (q, J.",
+    "hypothesis_delta": "States open-grid UniformAreaLaw with C depending on q, J, and gap delta.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Instantiates Mathlib SimpleGraph on Fin.",
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Open finite grid subset domain",
       "formal_binder": "(A : Finset (Vertex L))",
-      "what_breaks_if_dropped": "corner_boundary has no A binder and hardcodes L = 2 on ({(0, 0)}.",
+      "what_breaks_if_dropped": "corner_boundary has no A binder and hardcodes L = 2 on ({(0, 0)}).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,7 +106,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "corner_boundary",
-    "informal_claim": "The corner singleton {(0, 0)} of an open 2 by 2 square lattice (Vertex.",
+    "informal_claim": "The corner {(0, 0)} of a 2 by 2 open grid has cut boundary 2.",
     "key_tactic_idioms": [
       "intro",
       "simp",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarLorentzFrameClustering",
   "fingerprints": {
-    "decl_sig_sha256": "ad2a6509167810bbb6a8a2f3d4af313b87bd101bb45b56098e7957cb4ff870e4",
+    "decl_sig_sha256": "33269db1bab844cdab5c3fc6c5a948ff6e7f67e8179fc5f99d64f139784168a4",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -24,7 +24,7 @@
       "PhysProof.FreeScalarLorentzFrameClustering.no_common_frame_time_collar",
       "PhysProof.FreeScalarLorentzFrameClustering.no_common_unit_time_collar"
     ],
-    "audit_notes": "Pure-kernel CC0-1.0 theorem (0 sorrys, E0, scope=none) on the concrete."
+    "audit_notes": "Pure-kernel CC0-1.0 theorem (0 sorrys, E0, scope=none) for comoving boxes."
   },
   "literature": {
     "bib_keys": [
@@ -78,8 +78,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Boosting two comoving detectors together preserves their rest-frame separation L and exponential Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Informal arguments boost arbitrary spacelike pairs into one equal-time slice, which fails Formalized and typechecked directly inside the Lean 4 kernel.",
+    "physical_picture": "Boosting two comoving boxes together preserves rest-frame separation L and exponential frameCovariance_le_exp clustering.",
+    "paper_vs_kernel_trap": "Boosting arbitrary spacelike pairs into one equal-time slice fails, as no_common_frame_time_collar demonstrates explicitly.",
     "key_equation_ascii": "|Cov_vac(U(g) A U(g)*, U(g) B U(g)*)| <= ||A|| * ||B|| * exp(-2*pi*m*(L - 4))",
     "glossary_anchors": [
       "aqft-wightman",
@@ -91,7 +91,7 @@
     {
       "hypothesis_label": "Frame-comoving timelike collar direction instead of a f",
       "formal_binder": "(g : PoincareCover)",
-      "what_breaks_if_dropped": "Replacing comoving box geometry with arbitrary spacelike sets destroys.",
+      "what_breaks_if_dropped": "Arbitrary spacelike sets lack a common frame-time collar, witnessed by no_common_frame_time_collar.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.FreeScalarLorentzFrameClustering.no_common_frame_time_collar",
       "witness_module": "PhysProof.Physics.QFT.FreeField.FreeScalarLorentzFrameClustering"
@@ -109,7 +109,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "frameCovariance_le_exp",
-    "informal_claim": "Under simultaneous Poincare action g on box observables, frameCovariance satisfies.",
+    "informal_claim": "Under simultaneous Poincare action g on box observables, frameCovariance decays exponentially at rate 2 * pi * m * (L - 4).",
     "key_tactic_idioms": [
       "rw with unitary covarian",
       "norm_num on Minkowski me",

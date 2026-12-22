@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lie.CompactLieAlgebra",
   "fingerprints": {
-    "decl_sig_sha256": "8ca52b6397e34b49451b209e3ccb16e2f36459a86a071783e2a9d59f8c3dae80",
+    "decl_sig_sha256": "db1e01be93bf4beb71c1a49bd6d3fca209d600eee9644bccf20259873ebc4293",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -18,7 +18,7 @@
   },
   "summary": {
     "plain_thesis": "Pure Lie theory module proving that finite-dimensional real Lie algebras are compact.",
-    "formal_envelope": "Proves compact Lie groups yield compact Lie algebras, realizes every.",
+    "formal_envelope": "Proves compact Lie groups have compact Lie algebras and realizes every compact real Lie algebra globally.",
     "proof_engine": "Recharts manifolds via InteriorRechart, integrates centerless derived subalgebras."
   },
   "epistemic_audit": {
@@ -80,8 +80,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Compact symmetry groups preserve a positive-definite invariant inner product on infinitesimal generators Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Textbooks assume Euclidean charts without boundary, whereas Mathlib Lie groups use general ModelWithCorners Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "Compact symmetry groups admit positive-definite adjoint-invariant inner products realized globally by `exists_compact_lieGroup_of_isCompact`.",
+    "paper_vs_kernel_trap": "Textbooks assume boundaryless Euclidean charts, whereas `InteriorRechart` handles general model spaces with corners explicitly.",
     "key_equation_ascii": "IsCompactLieAlgebra(g) <-> exists compact connected LieGroup G, Lie(G) ~= g ~= z(g) x",
     "glossary_anchors": [
       "mathlib4",
@@ -93,7 +93,7 @@
     {
       "hypothesis_label": "Compactness / finite connected components",
       "formal_binder": "[CompactSpace G]",
-      "what_breaks_if_dropped": "Without compactness, the infinite-component dyadic affine Lie group has.",
+      "what_breaks_if_dropped": "Without compactness, the infinite-component dyadic affine Lie group admits no definite Ad-invariant inner product.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "LieGroup.exists_infinite_components_not_exists_definite_Ad_invariant",
       "witness_module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lie.CompactLieAlgebra"

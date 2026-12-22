@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ComplexAnalysis.Residues.ResidueCalcOnRectangles",
   "fingerprints": {
-    "decl_sig_sha256": "51b34efd015065368a9bf844507e330b2e2e55f17533825ffff49b6d538b987e",
+    "decl_sig_sha256": "ef9e949590fc1920551db6e88109068d7f3050ee21b07b73e4b86e06d3f43f88",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -18,7 +18,7 @@
   },
   "summary": {
     "plain_thesis": "Pure complex-analysis module (no physical dynamics) formalizing horizontal, vertical, U-contour, and rectangular contour integrals, Riemann's.",
-    "formal_envelope": "Covers Banach-valued horizontal, vertical, U-shaped, and rectangular contour integrals (including removable-singularity extension, Cauchy.",
+    "formal_envelope": "Covers Banach-valued horizontal, vertical, U-shaped, and rectangular contour integrals with removable singularities and residue sums.",
     "proof_engine": "Decomposes contours into interval integrals, excises small squares around isolated simple."
   },
   "epistemic_audit": {
@@ -44,7 +44,7 @@
       },
       "direct_formalized_source": {
         "bib_key": "PrimeNumberTheoremAnd",
-        "ref": "ResidueCalcOnRectangles.lean (Kontorovich-Tao PrimeNumb",
+        "ref": "ResidueCalcOnRectangles.lean (Kontorovich-Tao PrimeNumb)",
         "role": "Direct Apache-2.0 Lean 4 source for HIntegral, VIntegral, UpperUIntegral, LowerUIntegral, and simple-pole."
       },
       "modern_refinements": []
@@ -85,7 +85,7 @@
   "pedagogy": {
     "physical_picture": "Shifting a vertical Perron or Mellin contour across a strip in the complex plane trades.",
     "paper_vs_kernel_trap": "Paper residue proofs deform smooth curves implicitly and ignore point values at removable singularities; Lean 4.",
-    "key_equation_ascii": "VerticalIntegral f sigma' - VerticalIntegral f sigma - RectangleIntegral f (sigma - I",
+    "key_equation_ascii": "VerticalIntegral f sigma' - VerticalIntegral f sigma - RectangleIntegral f (sigma - I)",
     "glossary_anchors": [
       "mathlib4",
       "lean4",

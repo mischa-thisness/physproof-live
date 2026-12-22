@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridSwapBoundary",
   "fingerprints": {
-    "decl_sig_sha256": "ec1321e5ee6e6965776d88d70efb9439fb9900f5c2f91fe116ca37612ae01f91",
+    "decl_sig_sha256": "f91cf071e4b2500ad5e97362cb2ad28b6a51d106985f62679cb531a29c5ac7e4",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -89,7 +89,7 @@
     {
       "hypothesis_label": "Pre-entangled intra-half input",
       "formal_binder": "(swapBoundaryInput : State 4 2)",
-      "what_breaks_if_dropped": "Replacing swapBoundaryInput with an unentangled computational-basis state productGround (fun _ => 0) makes.",
+      "what_breaks_if_dropped": "Replacing swapBoundaryInput with productGround (fun _ => 0) yields zero cut entropy after SWAPs.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -114,7 +114,7 @@
       "rw",
       "norm_num"
     ],
-    "anti_goodhart_lesson": "Concrete finite-grid sharpness witnesses verify that general upper-bound constants have not been.",
+    "anti_goodhart_lesson": "Concrete finite-grid sharpness witnesses check that general entropy upper-bound constants are not loose.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerAlgebra",
   "fingerprints": {
-    "decl_sig_sha256": "bae2d090203bf2a6687605c260c9040ec2092fb8fbeb713edc716a7d4cea8120",
+    "decl_sig_sha256": "1381c0b8884456f06f0f9e1a43761a3dca0a55c32ff745accc9c8effa8d1b788",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -35,7 +35,7 @@
     "lineage": {
       "origin": {
         "bib_key": "NielsenChuang2010",
-        "ref": "Ch. 2.1 (Simultaneous diagonalization of commuting Herm",
+        "ref": "Ch. 2.1 (Simultaneous diagonalization of commuting Herm)",
         "role": "Spectral theorem foundation for joint unitary diagonalization of hermitianParts."
       },
       "direct_formalized_source": {
@@ -45,7 +45,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces unitary basis optimization with pairwise matrix commutation over finite.",
+    "hypothesis_delta": "Replaces unitary basis optimization with pairwise matrix commutation over finite tripartite density matrices.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses StarAlgAut and Hermitian matrix.",
@@ -79,9 +79,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Instead of searching over all system unitary bases, one checks whether environment-conditioned Formalized Formalized.",
-    "paper_vs_kernel_trap": "Off-diagonal environment blocks are not Hermitian, so Lean decomposes star-closed localSystemBlock families Formalized and typechecked.",
-    "key_equation_ascii": "commonPointerLoss(rho) = 0 <-> forall j k : BlockIndex, Commute (localSystemBlock rho",
+    "physical_picture": "A shared zero-loss pointer basis exists iff all localSystemBlock operators commute pairwise.",
+    "paper_vs_kernel_trap": "Off-diagonal blocks are non-Hermitian, so hermitianParts splits each localSystemBlock before diagonalizing.",
+    "key_equation_ascii": "commonPointerLoss(rho) = 0 <-> forall j k : BlockIndex, Commute (localSystemBlock rho)",
     "glossary_anchors": [
       "quantum-darwinism",
       "mathlib4"
@@ -109,7 +109,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "common_loss_zero_iff_blocks_commute",
-    "informal_claim": "Proves that commonPointerLoss vanishes across three finite environment fragments if.",
+    "informal_claim": "commonPointerLoss vanishes on three fragments iff all localSystemBlock matrices commute.",
     "key_tactic_idioms": [
       "rw",
       "exact",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.ChargeAndUnitarityTest",
   "fingerprints": {
-    "decl_sig_sha256": "7c4896e3e69aafda047c0ce71f199fcc7f6132453762b1ab72a852aca9a3bec3",
+    "decl_sig_sha256": "e8a735681c3b36702ccdc5036fdb53d88d6a1e059ba7b3fe2075db153f423627",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "7379080cbaa57bc317d5daf847f8774aebfe2fa545c688bfbf19245835d19177"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Four Standard-Model predictions whose theory side is an exact.",
+    "plain_thesis": "Four exact Standard-Model charge and unitarity tests vs data.",
     "formal_envelope": "Checks 63 kernel declarations in ChargeAndUnitarityTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, simp)."
   },

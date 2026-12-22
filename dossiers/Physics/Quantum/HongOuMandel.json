@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.HongOuMandel",
   "fingerprints": {
-    "decl_sig_sha256": "aec00db94244307f2899b3cd526bcad89760a8df443c6db8fac4dc98de749584",
+    "decl_sig_sha256": "5de77724ee12b2f9dd37bea2306607cdf48ab6bdf3778043149ed07656e58f68",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "ca938c13849cc1fdf0dad8bbdabe5b2970ec8f164f1a47ad6bc31922af0c9abb"
   },
@@ -93,7 +93,7 @@
       }
     ],
     "regime_and_breakdown": {
-      "validity_envelope": "Lossless two-port linear beam splitter (t^2 + r^2.",
+      "validity_envelope": "Lossless two-port linear beam splitter (t^2 + r^2).",
       "where_idealization_breaks": [
         "Multi-pair SPDC emissions at high pump power."
       ],
@@ -109,8 +109,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "When two indistinguishable photons enter opposite ports of a balanced beam splitter Formalized and typechecked directly.",
-    "paper_vs_kernel_trap": "Optics papers use bosonic creation operator commutators, whereas the Lean kernel evolves Formalized and typechecked directly inside.",
+    "physical_picture": "Indistinguishable photons entering a balanced beamSplitter bunch together, giving zero boson_coincidence output probability.",
+    "paper_vs_kernel_trap": "Optics notes invoke bosonic creation commutators, whereas evolve tracks explicit symmetric Mode × Mode amplitude vectors.",
     "key_equation_ascii": "P_coinc(t, r; bosonic) = (t^2 - r^2)^2 = 0 at t^2",
     "glossary_anchors": [
       "hong-ou-mandel"
@@ -135,7 +135,7 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless coincidence probability",
+    "si_dimensions": "1 (dimensionless coincidence probability)",
     "codata_or_pdg_anchor": "CODATA 2022 speed of light c = 299792458 m/s",
     "characteristic_lab_scale": "700-810 nm SPDC twin photons over ~10-100 um",
     "breakdown_scale": "Path delays exceeding ~30-100 um photon",
@@ -158,5 +158,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Lift discrete mode amplitudes to continuous."
+  "open_next_step": "Lift discrete mode amplitudes to continuous spectral wavepackets."
 }

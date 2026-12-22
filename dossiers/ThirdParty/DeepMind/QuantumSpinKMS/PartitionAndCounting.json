@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.QuantumSpinKMS.PartitionAndCounting",
   "fingerprints": {
-    "decl_sig_sha256": "d6adf284de96bb6d0dd2b4edc11a26dc5b2b6856cbe20fdc647008df559d66fa",
+    "decl_sig_sha256": "7c3b820ad481da7e19de885b3f3f849e589eb77b45c784f5215414649cab2a2d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -26,7 +26,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Axiom-clean Apache-2.0 DeepMind formalization of Adhikari, Henheik, Lemm, and Wessel (2025, Lemmas."
+    "audit_notes": "Axiom-clean Apache-2.0 DeepMind formalization of Adhikari, Henheik, Lemm, and Wessel (2025, Lemmas)."
   },
   "literature": {
     "bib_keys": [
@@ -82,7 +82,7 @@
   },
   "pedagogy": {
     "physical_picture": "When every local interaction is energy-lowering, deleting interactions around a region raises total energy.",
-    "paper_vs_kernel_trap": "Paper proofs treat partition functions as positive reals, whereas Lean defines complex matrix traces requiring.",
+    "paper_vs_kernel_trap": "Papers treat partition functions as positive reals, whereas Lean uses complex matrix traces and proves positivity before ordering.",
     "key_equation_ascii": "|(Z(Lambda \\ S) * Z0(S)) / Z(Lambda)| <= 1; rConnCountConst(D, R) = e * (4*R + 1)^D",
     "glossary_anchors": [
       "lean4",

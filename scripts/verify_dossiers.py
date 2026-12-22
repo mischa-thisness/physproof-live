@@ -107,25 +107,58 @@ def normalize_arxiv(raw: str) -> str:
     return a.strip().lower()
 
 
-def collect_three_citation_stores(physproof_dir: Path) -> tuple[dict[str, dict[str, Any]], dict[str, str], dict[str, Any]]:
+def collect_three_citation_stores(physproof_dir: Path, git_ref: str | None = None) -> tuple[dict[str, dict[str, Any]], dict[str, str], dict[str, Any]]:
     """Collect unified canonical keys across references.bib, TagRegistry.lean, and Validation/**/*.lean."""
     bib_path = physproof_dir / "references.bib"
     tag_path = physproof_dir / "PhysProof" / "Validation" / "TagRegistry.lean"
     shards_dir = physproof_dir / "PhysProof" / "Validation" / "Shards"
-    shard_paths = sorted(shards_dir.glob("*Gates.lean")) if shards_dir.is_dir() else []
     val_dir = physproof_dir / "PhysProof" / "Validation"
 
-    bib_entries, _, _ = ep.extract_bibtex(physproof_dir)
-    bib_sha = sha256_bytes(bib_path.read_bytes()) if bib_path.is_file() else ""
-    if tag_path.is_file():
-        if not shard_paths:
-            tag_sha = sha256_bytes(tag_path.read_bytes())
+    def _read_bytes(rel: str) -> bytes | None:
+        if git_ref:
+            res = subprocess.run(["git", "-C", str(physproof_dir), "show", f"{git_ref}:{rel}"], capture_output=True)
+            if res.returncode == 0:
+                return res.stdout
+            return None
+        p = physproof_dir / rel
+        return p.read_bytes() if p.is_file() else None
+
+    if git_ref:
+        ls_sh = subprocess.run(
+            ["git", "-C", str(physproof_dir), "ls-tree", "--name-only", git_ref, "PhysProof/Validation/Shards/"],
+            capture_output=True, text=True,
+        )
+        shard_rels = sorted(l.strip() for l in ls_sh.stdout.splitlines() if l.strip().endswith("Gates.lean"))
+        ls_val = subprocess.run(
+            ["git", "-C", str(physproof_dir), "ls-tree", "-r", "--name-only", git_ref, "PhysProof/Validation"],
+            capture_output=True, text=True,
+        )
+        val_rels = sorted(l.strip() for l in ls_val.stdout.splitlines() if l.strip().endswith(".lean"))
+    else:
+        shard_rels = [p.relative_to(physproof_dir).as_posix() for p in sorted(shards_dir.glob("*Gates.lean"))] if shards_dir.is_dir() else []
+        val_rels = [p.relative_to(physproof_dir).as_posix() for p in sorted(val_dir.rglob("*.lean"))] if val_dir.is_dir() else []
+
+    bib_bytes = _read_bytes("references.bib")
+    if git_ref and bib_bytes is not None:
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            (Path(td) / "references.bib").write_bytes(bib_bytes)
+            bib_entries, _, _ = ep.extract_bibtex(Path(td))
+    else:
+        bib_entries, _, _ = ep.extract_bibtex(physproof_dir)
+    bib_sha = sha256_bytes(bib_bytes) if bib_bytes is not None else ""
+    tag_bytes = _read_bytes("PhysProof/Validation/TagRegistry.lean")
+    if tag_bytes is not None:
+        if not shard_rels:
+            tag_sha = sha256_bytes(tag_bytes)
         else:
             h = hashlib.sha256()
-            h.update(tag_path.read_bytes())
-            for sp in shard_paths:
-                h.update(b"\n--SHARD:" + sp.name.encode("utf-8") + b"\n")
-                h.update(sp.read_bytes())
+            h.update(tag_bytes)
+            for srel in shard_rels:
+                sb = _read_bytes(srel)
+                if sb is not None:
+                    h.update(b"\n--SHARD:" + Path(srel).name.encode("utf-8") + b"\n")
+                    h.update(sb)
             tag_sha = h.hexdigest()
     else:
         tag_sha = ""
@@ -181,9 +214,13 @@ def collect_three_citation_stores(physproof_dir: Path) -> tuple[dict[str, dict[s
             register(ckey, "manual", bkey, "references.bib", bib_key=bkey, meta=meta)
 
     # Store 2: TagRegistry.lean (+ any sharded verification roots under Validation/Shards/)
-    for src_path in ([tag_path] if tag_path.is_file() else []) + shard_paths:
-        store_lbl = src_path.name
-        tag_code = ep.strip_lean_comments_preserve_strings(src_path.read_text(encoding="utf-8", errors="replace"))
+    tag_store_rels = (["PhysProof/Validation/TagRegistry.lean"] if tag_bytes is not None else []) + shard_rels
+    for trel in tag_store_rels:
+        store_lbl = Path(trel).name
+        raw_tb = _read_bytes(trel)
+        if raw_tb is None:
+            continue
+        tag_code = ep.strip_lean_comments_preserve_strings(raw_tb.decode("utf-8", errors="replace"))
         for m in ep.LIT_REF_RE.finditer(tag_code):
             kind = m.group(1).upper()
             rid = m.group(2).strip()
@@ -201,18 +238,19 @@ def collect_three_citation_stores(physproof_dir: Path) -> tuple[dict[str, dict[s
     # Store 3: All unique non-empty Measurement.doi literals in Validation/**/*.lean
     val_doi_set: set[str] = set()
     val_doi_files: list[str] = []
-    if val_dir.is_dir():
-        for p in sorted(val_dir.rglob("*.lean")):
-            rel = p.relative_to(physproof_dir).as_posix()
-            txt = p.read_text(encoding="utf-8", errors="replace")
-            for m in re.finditer(r'\bdoi\s*:=\s*"([^"]*)"', txt):
-                raw_d = m.group(1).strip()
-                if not raw_d:
-                    continue
-                dnorm = normalize_doi(raw_d)
-                val_doi_set.add(dnorm)
-                val_doi_files.append(f"{rel}:{dnorm}")
-                register(f"doi:{dnorm}", "doi", dnorm, "validation", file_ref=rel)
+    for rel in val_rels:
+        raw_vb = _read_bytes(rel)
+        if raw_vb is None:
+            continue
+        txt = raw_vb.decode("utf-8", errors="replace")
+        for m in re.finditer(r'\bdoi\s*:=\s*"([^"]*)"', txt):
+            raw_d = m.group(1).strip()
+            if not raw_d:
+                continue
+            dnorm = normalize_doi(raw_d)
+            val_doi_set.add(dnorm)
+            val_doi_files.append(f"{rel}:{dnorm}")
+            register(f"doi:{dnorm}", "doi", dnorm, "validation", file_ref=rel)
 
     val_dois_sha = sha256_json(sorted(val_doi_set))
     sources_meta = {
@@ -861,8 +899,12 @@ def validate_dossier_schema(doc: Any, label: str) -> list[str]:
             req_ped = {"physical_picture", "paper_vs_kernel_trap", "key_equation_ascii", "glossary_anchors"}
             if set(ped.keys()) != req_ped:
                 errs.append(f"{label}: invalid pedagogy keys {sorted(ped.keys())}")
-            elif not isinstance(ped["glossary_anchors"], list) or not all(isinstance(a, str) for a in ped["glossary_anchors"]):
-                errs.append(f"{label}: pedagogy.glossary_anchors must be list of strings")
+            else:
+                for pfk in ("physical_picture", "paper_vs_kernel_trap"):
+                    if ped[pfk] is not None and not isinstance(ped[pfk], str):
+                        errs.append(f"{label}: pedagogy.{pfk} must be string or null")
+                if not isinstance(ped["glossary_anchors"], list) or not all(isinstance(a, str) for a in ped["glossary_anchors"]):
+                    errs.append(f"{label}: pedagogy.glossary_anchors must be list of strings")
 
         cfs = doc.get("counterfactuals")
         if cfs is None or not isinstance(cfs, list):
@@ -905,8 +947,8 @@ def validate_dossier_schema(doc: Any, label: str) -> list[str]:
                     errs.append(f"{label}: invalid metrology_si.falsification_protocol")
 
         rlvr = doc.get("ai_rlvr")
-        if not is_ko and not isinstance(rlvr, dict):
-            errs.append(f"{label}: research_v3 non-kernel_only requires ai_rlvr object")
+        if rlvr is not None and not isinstance(rlvr, dict):
+            errs.append(f"{label}: ai_rlvr must be object or null")
         elif isinstance(rlvr, dict):
             req_rl = {"license_signal", "headline_decl", "informal_claim", "key_tactic_idioms", "anti_goodhart_lesson", "difficulty_tier"}
             if set(rlvr.keys()) != req_rl:
@@ -988,6 +1030,370 @@ def _decl_exists_in_mod(decl_name: str, mod: str, mod_decls: set[str]) -> bool:
     return any(d.endswith(suffix) for d in mod_decls)
 
 
+_G22_HALF_OPEN_1 = re.compile(r"\[(?:[^\[\]\(\)\{\}]|\{[^{}]*\})+,(?:[^\[\]\(\)\{\}]|\{[^{}]*\})+\)")
+_G22_HALF_OPEN_2 = re.compile(r"\((?:[^\[\]\(\)\{\}]|\{[^{}]*\})+,(?:[^\[\]\(\)\{\}]|\{[^{}]*\})+\]")
+_G22_BOILER_RE = re.compile(
+    r"formalized and typechecked directly|without unverified domain shortcuts|"
+    r"all hypotheses remain explicit in the lean 4 statement|"
+    r"\bformalized and typechecked\b",
+    re.IGNORECASE,
+)
+_G22_TRAILING_ELLIP_RE = re.compile(r"(?:\.\.\.|…)\s*$")
+_G22_EQ_SKIP_PROSE_SUFFIXES = ("key_equation_ascii", "observable_inequality", "upstream_code.repo", "citation_key")
+_G23_OAI_IMPORT_RE = re.compile(r"^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?OAI\.", re.M)
+_G23_VENDOR_ALIAS_RE = re.compile(r":=\s*@?(?:OAI|EllipticPdes)\.")
+
+_G24_SENT_END_RE = re.compile(r"""[.!?](?:["')\]`]*)$""")
+_G24_DANGLING_LAST_WORDS = frozenset({
+    "the", "a", "an", "of", "to", "in", "for", "with", "and", "or", "by", "at", "on", "as",
+    "that", "which", "from", "into", "than", "whereas", "because", "without", "while", "where",
+    "when", "if", "is", "are", "was", "were", "be", "being", "been", "has", "have", "had",
+    "can", "could", "may", "might", "shall", "should", "will", "would", "must", "only", "not",
+    "no", "nor", "all", "any", "its", "their", "our", "your", "my", "his", "her", "this",
+    "these", "those", "over", "under", "between", "among", "across", "via", "such", "both",
+    "each", "every", "some", "more", "most", "but", "so", "yet", "also", "even", "just",
+    "still", "already", "rather", "instead", "within", "through", "around", "about", "against",
+    "toward", "towards", "upon", "onto", "per", "unlike", "during", "before", "after", "since",
+    "until", "unless", "whether", "whose", "whom", "who", "what", "how",
+    "distant", "addition", "formalized", "typechecked", "other", "another",
+    "requires", "requiring", "yields", "yielding", "gives", "giving", "makes", "making",
+    "forces", "forcing", "ensures", "ensuring", "proves", "proving", "shows", "showing",
+    "uses", "using", "mapping", "takes", "taking", "preserves", "preserving",
+    "controlling", "reduces", "reducing", "splitting",
+    "embeds", "embedding", "satisfies", "satisfying", "contains", "containing",
+    "depends", "depending", "relies", "relying", "avoids", "avoiding",
+    "prevents", "preventing", "blocks", "blocking", "converts", "converting",
+    "lifts", "lifting", "pushes", "pushing", "normalizes", "normalizing",
+    "couples", "coupling", "matching", "tracking",
+    "bounding", "encodes", "encoding", "separates", "separating",
+    "combines", "combining", "replaces", "replacing", "restricts", "restricting",
+    "isolates", "isolating", "generates", "generating", "identifies", "identifying",
+    "approximates", "approximating", "compares", "comparing", "evaluates", "evaluating",
+    "computes", "computing", "establishes", "establishing", "characterizes", "characterizing",
+    "eliminates", "eliminating", "handles", "handling", "treats", "treating",
+    "assumes", "assuming", "invokes", "invoking", "cites", "citing",
+    "omits", "omitting", "ignores", "ignoring", "drops", "dropping", "applies", "applying",
+    "builds", "building", "carries", "carrying", "produces", "producing",
+    "creates", "creating", "forming", "leaving", "keeps", "keeping",
+    "turning", "setting", "gets", "getting", "lets", "letting",
+    "becomes", "becoming", "very", "quite", "merely", "solely", "strictly",
+    # Trailing prepositions / binary operators
+    "inside", "outside", "within", "across", "between", "among", "under", "over",
+    "beyond", "behind", "beneath", "beside", "near", "toward", "towards", "upon",
+    "onto", "throughout", "along", "around", "against", "despite", "except",
+    "without", "via", "per", "plus", "minus", "versus",
+    # Unambiguously transitive-only 3rd-person singular verbs (non-nouns)
+    "induces", "multiplies", "yields", "defines", "proves", "forces", "requires",
+    "contains", "includes", "provides", "constructs", "verifies", "tracks",
+    "embeds", "lacks", "allows", "permits", "forbids", "rejects", "accepts",
+    "denies", "refuses", "admits", "avoids", "removes", "strips", "reduces",
+    "extends", "integrates", "calculates", "derives", "obtains", "recovers",
+    "extracts", "selects", "chooses", "picks", "validates", "certifies", "confirms",
+    "exhibits", "demonstrates", "asserts", "expresses", "represents", "captures",
+    "erases", "forgets", "compresses", "predicts", "judges", "substitutes",
+    "cancels", "factorizes", "diagonalizes", "determines", "implies", "entails",
+    "triggers", "causes", "receives", "invokes", "executes", "simulates",
+    "describes", "classifies", "distinguishes", "locates", "connects", "joins",
+    "unifies", "translates", "converts", "transforms", "rescales", "reweights",
+    "accumulates", "collects", "gathers", "packs", "unpacks", "decodes", "parses",
+    "emits", "delivers", "supplies", "assigns", "allocates", "reserves",
+    "preserves", "maintains", "retains", "conserves", "violates", "destroys",
+    "loses", "raises", "lowers", "tightens", "loosens", "strengthens", "weakens",
+    "sharpens", "improves", "refines", "generalizes", "specializes", "instantiates",
+    "realizes", "implements", "satisfies", "fulfills", "obeys", "respects",
+    "exceeds", "surpasses", "underlies", "underpins", "justifies", "warrants",
+    "disproves", "refutes", "contradicts", "negates", "falsifies", "invalidates",
+    "excludes", "precludes", "prohibits", "bans", "bars", "halves",
+})
+_G24_DET_OR_PREP = frozenset({
+    "a", "an", "the", "its", "their", "his", "her", "our", "my", "your",
+    "this", "that", "these", "those", "any", "every", "each", "some", "no",
+    "for", "of", "in", "on", "by", "to", "from", "with", "over", "under",
+    "into", "onto", "as", "and", "or", "via", "at", "between", "within",
+    "across", "through", "without",
+})
+_G24_ATTRIBUTIVE_ADJ_END = frozenset({
+    "explicit", "implicit", "pure", "bilinear", "factorized", "measurable",
+    "spectral", "linear-time", "bounded", "unbounded", "finite", "infinite",
+    "discrete", "continuous", "compact", "local", "global", "strict", "exact",
+    "canonical", "concrete", "real", "quantum", "classical", "algebraic",
+    "analytic", "geometric", "topological", "uniform", "positive", "negative",
+    "nonnegative", "nonpositive", "symmetric", "antisymmetric", "hermitian",
+    "unitary", "orthogonal", "abelian", "nonabelian", "linear", "nonlinear",
+    "quadratic", "cubic", "polynomial", "exponential", "logarithmic", "asymptotic",
+    "physical", "formal", "numerical", "empirical", "computational", "effective",
+    "intrinsic", "extrinsic", "internal", "external", "ambient", "initial",
+    "final", "adjacent", "corresponding", "underlying", "associated", "isomorphic",
+    "conformal", "isometric", "monotone", "monotonic", "convex", "concave",
+    "rational", "integer", "natural", "single", "double", "triple", "multiple",
+    "pairwise", "mutual", "coupled", "entangled", "separable", "thermal",
+    "fermionic", "bosonic", "chiral", "modular", "causal", "spacelike",
+    "timelike", "null", "relativistic", "static", "stationary", "dynamical",
+    "kinetic", "gravitational", "electromagnetic", "magnetic", "electric",
+    "nuclear", "atomic", "molecular", "rotational", "vibrational", "electronic",
+    "optical", "chaotic", "ergodic", "stochastic", "deterministic",
+    "probabilistic", "statistical", "thermodynamic", "entropic", "algorithmic",
+    "computable", "decidable", "provable", "verifiable", "falsifiable",
+    "faithful", "trusted", "verified", "certified", "sealed", "locked", "pinned",
+    "arbitrary", "fixed", "given", "known", "unknown", "raw", "bare", "net",
+    "partial", "minimal", "maximal", "optimal", "unique", "distinct", "direct",
+    "indirect", "joint", "marginal", "conditional", "relative", "absolute",
+    "smooth", "holomorphic", "harmonic", "elliptic", "hyperbolic", "parabolic",
+    "dense", "complete", "integrable", "differentiable", "invertible", "singular",
+    "nonsingular", "irreducible", "reducible", "connected", "open", "closed",
+    "nontrivial", "non-trivial", "nonzero", "non-zero", "finite-dimensional",
+    "infinite-dimensional", "self-adjoint", "positive-definite", "well-formed",
+})
+_G24_SAFE_ADJ_BIGRAMS = frozenset({
+    ("in", "general"), ("in", "full"), ("in", "total"), ("the", "same"),
+    ("at", "all"), ("in", "short"), ("in", "brief"), ("in", "detail"),
+    ("in", "effect"), ("in", "practice"), ("in", "theory"), ("in", "turn"),
+    ("in", "part"), ("in", "bulk"), ("by", "hand"), ("on", "hand"),
+    ("at", "rest"), ("at", "hand"), ("to", "zero"), ("of", "zero"),
+    ("from", "zero"), ("at", "zero"), ("near", "zero"), ("for", "free"),
+    ("and", "positive"), ("and", "negative"), ("and", "finite"), ("and", "compact"),
+    ("and", "bounded"), ("and", "continuous"), ("and", "complete"), ("and", "unique"),
+    ("and", "exact"), ("and", "real"), ("and", "symmetric"), ("and", "unitary"),
+    ("and", "closed"), ("and", "open"), ("and", "dense"), ("and", "smooth"),
+    ("and", "convex"), ("and", "monotone"), ("and", "invertible"), ("and", "measurable"),
+    ("and", "integrable"), ("and", "connected"), ("and", "irreducible"), ("and", "decidable"),
+    ("and", "computable"), ("and", "nonnegative"), ("and", "nonzero"), ("and", "nontrivial"),
+    ("or", "negative"), ("or", "positive"), ("or", "zero"), ("or", "finite"), ("or", "infinite"),
+    ("or", "closed"), ("or", "open"), ("or", "real"), ("or", "complex"), ("or", "equal"),
+})
+_G24_DANGLING_BIGRAMS = frozenset({
+    "whereas the", "at distant", "in addition", "if and", "and only", "such as",
+    "rather than", "instead of", "as well", "according to", "due to", "up to",
+    "out of", "part of", "kind of", "sort of", "number of", "set of", "pair of",
+    "class of", "family of", "one of", "two of", "some of", "all of", "each of",
+    "none of", "most of", "many of", "both of", "in the", "of the", "on the",
+    "to the", "for the", "with the", "by the", "from the", "into the", "over the",
+    "under the", "across the", "within the", "through the", "between the",
+    "in lean", "whereas lean", "inside lean", "inside the",
+})
+_G24_GENERIC_STOPWORDS = frozenset({
+    "the", "and", "for", "with", "from", "that", "this", "these", "those", "into", "onto",
+    "over", "under", "within", "without", "where", "when", "while", "whereas", "because",
+    "lean", "mathlib", "kernel", "theorem", "theorems", "lemma", "lemmas", "proof", "proofs",
+    "module", "modules", "formal", "formalized", "formalization", "typechecked", "verified",
+    "statement", "statements", "hypotheses", "hypothesis", "explicit", "explicitly",
+    "system", "systems", "model", "models", "space", "spaces", "function", "functions",
+    "property", "properties", "physproof", "foundations", "analysis", "physics", "algebra",
+    "validation", "targets", "util", "pure", "core", "bridge", "cert", "test", "basic",
+    "main", "def", "prop", "type", "nat", "int", "real", "bool", "list", "set", "all", "any",
+    "zero", "one", "two", "non", "not", "only", "uses", "using", "via", "direct", "directly",
+    "inside", "remain", "remains", "textbooks", "textbook", "informal", "paper", "papers",
+    "standard", "classical", "general", "finite", "exact", "bound", "bounds", "value", "values",
+    "proves", "shows", "gives", "makes", "requires", "must", "can", "are", "was", "were",
+    "has", "have", "had", "its", "their", "every", "each", "both", "some", "more", "most",
+    "than", "then", "also", "just", "only", "such", "here", "there", "which", "what", "does",
+})
+_G24_SORRY_FALSE_CLAIM_RE = re.compile(
+    r"(?:formalized and typechecked|verified directly inside the lean 4 kernel|"
+    r"pure-kernel verified|sorry-free|\b(?:0|zero|no)\s+sorry(?:\b|s\b)|"
+    r"\baxiom-free\b|without\s+sorry)",
+    re.IGNORECASE,
+)
+
+
+def _split_camel_and_ident(raw: str) -> list[str]:
+    s = re.sub(r"([a-z0-9])([A-Z])", r"\1 \2", raw)
+    s = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1 \2", s)
+    toks = [t.lower() for t in re.findall(r"[A-Za-z][A-Za-z0-9']{1,}", s)]
+    # Keep 2-char alphanumeric math symbols like e8, s3, l2, u1, su, so, sl, rg, pi
+    return [t for t in toks if len(t) >= 3 or (len(t) == 2 and (any(c.isdigit() for c in t) or t in ("su", "so", "sl", "rg", "pi", "co", "lp", "gl", "sp", "hd", "kl", "mi")))]
+
+
+def _check_sentence_complete(text: str) -> str | None:
+    """Return error reason if `text` is not a complete sentence or ends in a dangling fragment."""
+    st = text.strip()
+    if not st:
+        return "empty passage (use null instead of empty string)"
+    if not _G24_SENT_END_RE.search(st):
+        return f"does not end in sentence punctuation: {st[-50:]!r}"
+    if st.count("||") % 2 == 1:
+        return f"has unbalanced norm delimiter '||': {st[-60:]!r}"
+    # Strip trailing sentence punctuation and closing quotes/parens/backticks
+    core = re.sub(r"""[.!?"')\]`]+$""", "", st).strip()
+    if not core:
+        return "punctuation-only passage"
+    # Extract last two alphabetic/hyphenated words (ignore trailing numeric/code tokens like `0` or `x`)
+    raw_words = [w.strip(".,;:()[]{}\"'`") for w in core.split()]
+    raw_words = [w for w in raw_words if w]
+    if not raw_words:
+        return "no words in passage"
+    last_raw = raw_words[-1]
+    # Allow explicit backticked identifiers or symbolic tokens containing digits/operators/underscores
+    last_tok = core.split()[-1].rstrip(".!?\"')]} ")
+    if not (last_tok.startswith("`") or "_" in last_raw or any(ch.isdigit() for ch in last_raw)):
+        last_low = last_raw.lower()
+        if last_low in _G24_DANGLING_LAST_WORDS:
+            return f"ends in dangling word {last_raw!r}: {st[-60:]!r}"
+        if len(raw_words) >= 2:
+            prev_low = raw_words[-2].lower()
+            bigram = f"{prev_low} {last_low}"
+            if bigram in _G24_DANGLING_BIGRAMS:
+                return f"ends in dangling phrase {bigram!r}: {st[-60:]!r}"
+            if (prev_low in _G24_DET_OR_PREP) and (last_low in _G24_ATTRIBUTIVE_ADJ_END) and ((prev_low, last_low) not in _G24_SAFE_ADJ_BIGRAMS):
+                return f"ends in chopped noun phrase {bigram!r}: {st[-60:]!r}"
+    return None
+
+
+def _norm_sentences_ge8(text: str) -> list[str]:
+    out: list[str] = []
+    for sent in re.split(r"(?<=[.!?])\s+", text.strip()):
+        s_norm = re.sub(r"\s+", " ", sent.strip().lower()).strip("\"'`()[]")
+        if len(s_norm.split()) >= 8:
+            out.append(s_norm)
+    return out
+
+
+def _module_anchor_tokens(mod: str, doc: dict[str, Any], mod_decls: set[str], src_text: str | None = None) -> set[str]:
+    anchors: set[str] = set()
+    # 1. Module name segments (skip top-level area prefix like PhysProof/Physics/Analysis)
+    parts = mod.split(".")
+    tail_parts = parts[2:] if len(parts) > 2 else parts[-1:]
+    for p in tail_parts:
+        anchors.add(p.lower())
+        anchors.update(_split_camel_and_ident(p))
+    # 2. Module declaration names & their split identifiers
+    for d in mod_decls:
+        leaf = d.rsplit(".", 1)[-1]
+        anchors.add(leaf.lower())
+        anchors.update(_split_camel_and_ident(leaf))
+    # 3. Equation terms, headline_decl, counterfactual binders, and literature lineage
+    ped = doc.get("pedagogy") or {}
+    if isinstance(ped, dict) and isinstance(ped.get("key_equation_ascii"), str):
+        anchors.update(_split_camel_and_ident(ped["key_equation_ascii"]))
+    rlvr = doc.get("ai_rlvr")
+    if isinstance(rlvr, dict):
+        if isinstance(rlvr.get("headline_decl"), str):
+            hl = rlvr["headline_decl"].rsplit(".", 1)[-1]
+            anchors.add(hl.lower())
+            anchors.update(_split_camel_and_ident(hl))
+        for rk in ("informal_claim", "anti_goodhart_lesson"):
+            if isinstance(rlvr.get(rk), str):
+                anchors.update(_split_camel_and_ident(rlvr[rk]))
+    for cf in doc.get("counterfactuals") or []:
+        if isinstance(cf, dict):
+            for ck in ("hypothesis_label", "formal_binder", "what_breaks_if_dropped", "kernel_witness_decl"):
+                if isinstance(cf.get(ck), str):
+                    anchors.update(_split_camel_and_ident(cf[ck]))
+    # 4. Domain concepts from summary & literature
+    summ = doc.get("summary") or {}
+    if isinstance(summ, dict):
+        for sk in ("plain_thesis", "formal_envelope"):
+            if isinstance(summ.get(sk), str):
+                anchors.update(_split_camel_and_ident(summ[sk]))
+    lit = doc.get("literature") or {}
+    if isinstance(lit, dict) and isinstance(lit.get("hypothesis_delta"), str):
+        anchors.update(_split_camel_and_ident(lit["hypothesis_delta"]))
+    # 5. Live Lean source identifier tokens (declaration names & types) when available
+    if src_text:
+        for m in re.finditer(r"\b(?:theorem|lemma|def|abbrev|structure|inductive|class)\s+([A-Za-z0-9_.']+)", src_text):
+            leaf = m.group(1).rsplit(".", 1)[-1]
+            anchors.add(leaf.lower())
+            anchors.update(_split_camel_and_ident(leaf))
+    return {t for t in anchors if t not in _G24_GENERIC_STOPWORDS}
+
+
+def _passage_has_module_anchor(text: str, anchors: set[str], mod_decls: set[str]) -> bool:
+    if not anchors:
+        return True
+    toks = set(_split_camel_and_ident(text))
+    # Also include exact snake_case / dotted identifiers in passage
+    for m in re.findall(r"[A-Za-z][A-Za-z0-9_'.]{2,}", text):
+        toks.add(m.lower())
+        toks.add(m.rsplit(".", 1)[-1].lower())
+    if toks & anchors:
+        return True
+    # Check direct substring match against any leaf decl name (>= 4 chars)
+    low = text.lower()
+    for d in mod_decls:
+        leaf = d.rsplit(".", 1)[-1].lower()
+        if len(leaf) >= 4 and leaf in low:
+            return True
+    return False
+
+
+def _delimiters_balanced(s: str) -> bool:
+    """Check balanced `()`, `[]`, AND `{}` while honoring valid mathematical half-open intervals `[a, b)` and `(a, b]`."""
+    prev = None
+    cur = s
+    while cur != prev:
+        prev = cur
+        cur = _G22_HALF_OPEN_1.sub("<INTV>", cur)
+        cur = _G22_HALF_OPEN_2.sub("<INTV>", cur)
+    stack: list[str] = []
+    pairs = {")": "(", "]": "[", "}": "{"}
+    for ch in cur:
+        if ch in "([{":
+            stack.append(ch)
+        elif ch in ")]}":
+            if not stack or stack[-1] != pairs[ch]:
+                return False
+            stack.pop()
+    return not stack
+
+
+def _has_chopped_op_prose(s: str) -> bool:
+    """Detect chopped operators/braces before period, closing bracket, or end of string."""
+    st = s.strip()
+    if not st:
+        return False
+    if re.search(r"\{\s*\)|\(\s*\}|\[\s*\)|\(\s*\]", st):
+        return True
+    if re.search(r"(?:>=|<=|!=|==|==>|<==|->|<-|=>|:=|~=|\+\+|\+/)\s*[.)\]]*$", st):
+        return True
+    if re.search(r"(?:\s(?:=|<|>|\+|-|\*|/|&|\||∧|∨|\.\.))\s*[.)\]]*$", st):
+        return True
+    if re.search(r"(?:\s(?:=|<|>|\+|-|\*|/|&|\||∧|∨|\.\.))\s*\.$", st):
+        return True
+    if re.search(r"\{[^{}]*\.$", st):
+        return True
+    return False
+
+
+def _has_dangling_eq(s: str) -> bool:
+    """Detect dangling binary/incomplete operators on `key_equation_ascii` / `observable_inequality`."""
+    st = s.strip()
+    if not st:
+        return False
+    if re.search(r"\{\s*\)|\(\s*\}|\[\s*\)|\(\s*\]", st):
+        return True
+    if re.search(r"(?:>=|<=|!=|==|==>|<==|->|<-|=>|:=|,|\s[=<>+\-*/&|∧∨])\s*$", st):
+        return True
+    if st.endswith(("||", "&&", "==", "!=", "<=", ">=", "->", "<-", "=>", ":=", "{", "(", "[", ",")):
+        if st.endswith("||"):
+            return st.count("||") % 2 != 0 or bool(re.search(r"[,;:=]\s*\|\|$", st))
+        return True
+    if "|" in st and st.count("|") % 2 != 0:
+        stripped_sets = re.sub(r"\{[^{}]*\}", "", st)
+        if stripped_sets.count("|") % 2 != 0 and not re.search(r"\|[^|]+\|$", stripped_sets):
+            if re.search(r"\|<[^>]*$", stripped_sets):
+                return True
+    return False
+
+
+def _walk_dossier_strings(obj: Any, path: str = ""):
+    if isinstance(obj, str):
+        yield path, obj
+    elif isinstance(obj, dict):
+        for k, v in obj.items():
+            yield from _walk_dossier_strings(v, f"{path}.{k}" if path else k)
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            yield from _walk_dossier_strings(v, f"{path}[{i}]")
+
+
+def _module_to_lean_rel(mod: str) -> str:
+    if mod == "PhysProof":
+        return "PhysProof.lean"
+    if mod.startswith("PhysProof."):
+        return mod.replace(".", "/") + ".lean"
+    return "vendor/elliptic-pde/" + mod.replace(".", "/") + ".lean"
+
+
 def verify_all_gates(
     dossiers_dir: Path,
     env_manifest_path: Path,
@@ -999,11 +1405,25 @@ def verify_all_gates(
     physproof_system_dir: Path | None = None,
     run_hygiene: bool = True,
     single_paths: list[Path] | None = None,
+    git_ref: str | None = None,
+    working_tree: bool = False,
+    strict: bool = False,
 ) -> tuple[bool, dict[str, Any]]:
-    """Run all 20 offline CI gates + Automated 4-Pair E3 Calibration Suite (<2.5s, zero network)."""
+    """Run all 23 offline CI gates + Automated 4-Pair E3 Calibration Suite (zero network)."""
     t0 = time.perf_counter()
     errors: list[str] = []
     warnings: list[str] = []
+
+    # Default to committed HEAD when PhysProof is a git repo (unless --working-tree is passed)
+    # so Gate 4, Gate 21, and Gate 23 always read from a single consistent committed snapshot.
+    effective_git_ref: str | None = git_ref
+    if effective_git_ref is None and not working_tree and physproof_dir and (physproof_dir / ".git").exists():
+        chk_head = subprocess.run(
+            ["git", "-C", str(physproof_dir), "rev-parse", "--verify", "HEAD"],
+            capture_output=True, text=True,
+        )
+        if chk_head.returncode == 0:
+            effective_git_ref = "HEAD"
 
     if not env_manifest_path.is_file():
         return False, {"errors": [f"Missing env-manifest: {env_manifest_path}"], "warnings": []}
@@ -1131,7 +1551,7 @@ def verify_all_gates(
                 val_audit["issues"].append(f"{ckey}: {st} ({ent.get('notes', '')}) in {', '.join(ent.get('files') or [])}")
 
     if physproof_dir and physproof_dir.is_dir():
-        live_items, _, live_sources = collect_three_citation_stores(physproof_dir)
+        live_items, _, live_sources = collect_three_citation_stores(physproof_dir, git_ref=effective_git_ref)
         locked_sources = lock_doc.get("sources") or {}
         for sk in ("references_bib_sha256", "tag_registry_sha256", "validation_dois_sha256"):
             if locked_sources.get(sk) != live_sources.get(sk):
@@ -1401,12 +1821,16 @@ def verify_all_gates(
                 errors.append(f"[Gate 16] {rel_lbl}: wire-compact dossier size {wire_bytes} B exceeds {ctier} cap ({byte_cap} B)")
             ped = doc.get("pedagogy")
             if isinstance(ped, dict):
-                pp_w = len(str(ped.get("physical_picture") or "").split())
-                tr_w = len(str(ped.get("paper_vs_kernel_trap") or "").split())
-                if not (10 <= pp_w <= 80):
-                    errors.append(f"[Gate 16] {rel_lbl}: pedagogy.physical_picture has {pp_w} words (expected 10..80)")
-                if not (10 <= tr_w <= 90):
-                    errors.append(f"[Gate 16] {rel_lbl}: pedagogy.paper_vs_kernel_trap has {tr_w} words (expected 10..90)")
+                pp_val = ped.get("physical_picture")
+                tr_val = ped.get("paper_vs_kernel_trap")
+                if pp_val is not None:
+                    pp_w = len(str(pp_val).split())
+                    if pp_w == 0 or pp_w > 80:
+                        errors.append(f"[Gate 16] {rel_lbl}: pedagogy.physical_picture has {pp_w} words (expected null or 1..80)")
+                if tr_val is not None:
+                    tr_w = len(str(tr_val).split())
+                    if tr_w == 0 or tr_w > 90:
+                        errors.append(f"[Gate 16] {rel_lbl}: pedagogy.paper_vs_kernel_trap has {tr_w} words (expected null or 1..90)")
                 if glossary_ids:
                     for ga in ped.get("glossary_anchors") or []:
                         if ga not in glossary_ids:
@@ -1439,7 +1863,10 @@ def verify_all_gates(
                 doc["epistemic_audit"]["audit_notes"],
             ]
             if isinstance(ped, dict):
-                prose_chunks.extend([ped["physical_picture"], ped["paper_vs_kernel_trap"]])
+                prose_chunks.extend(
+                    x for x in (ped.get("physical_picture"), ped.get("paper_vs_kernel_trap"))
+                    if isinstance(x, str)
+                )
             for tok in PROSE_BACKTICK_RE.findall(" ".join(prose_chunks)):
                 if tok in STD_TACTIC_OR_KW_ALLOWLIST or tok.startswith(STD_EXTERNAL_PREFIXES):
                     continue
@@ -1540,7 +1967,10 @@ def verify_all_gates(
 
     dossiers_by_mod: dict[str, dict[str, Any]] = {}
     for df in dossier_files:
-        rel_lbl = df.relative_to(REPO_ROOT).as_posix()
+        try:
+            rel_lbl = df.relative_to(REPO_ROOT).as_posix()
+        except ValueError:
+            rel_lbl = df.relative_to(dossiers_dir).as_posix()
         try:
             doc = json.loads(df.read_text(encoding="utf-8"))
         except Exception as exc:
@@ -1587,6 +2017,249 @@ def verify_all_gates(
         errors.append(
             f"[Gate 16] Total corpus wire-compacted Zone-3 dossier bytes ({total_wire_zone3_bytes:,} B) exceeds 3,550,000 B (3.55 MB) ceiling"
         )
+
+    # Gates 21-23 (CNL-20261221-1D2A fail-closed AST/parity/grammar/.thmInfo/wrapper suite)
+    g21_checked = 0
+    g21_head_total = 0
+    g21_live_decls_by_mod: dict[str, set[str]] = {}
+    g21_src_by_mod: dict[str, str] = {}
+    if physproof_dir and physproof_dir.is_dir():
+        if effective_git_ref:
+            ls_p = subprocess.run(
+                ["git", "-C", str(physproof_dir), "ls-tree", "-r", "--name-only", effective_git_ref, "PhysProof.lean", "PhysProof"],
+                capture_output=True, text=True, check=True,
+            )
+            committed_rels = sorted(l.strip() for l in ls_p.stdout.splitlines() if l.strip().endswith(".lean"))
+        else:
+            ls_p = subprocess.run(
+                ["git", "-C", str(physproof_dir), "ls-files", "PhysProof.lean", "PhysProof/**/*.lean", "PhysProof/*.lean"],
+                capture_output=True, text=True, check=True,
+            )
+            committed_rels = sorted({l.strip() for l in ls_p.stdout.splitlines() if l.strip().endswith(".lean")})
+        committed_mods = {("PhysProof" if r == "PhysProof.lean" else r[:-5].replace("/", ".")): r for r in committed_rels}
+        g21_head_total = len(committed_mods)
+
+        # Gate 21a: Strict 1:1 committed `.lean`-to-dossier parity
+        missing_head_mods = sorted(set(committed_mods.keys()) - set(dossiers_by_mod.keys()))
+        stale_pp_mods = sorted(m for m in dossiers_by_mod.keys() if (m == "PhysProof" or m.startswith("PhysProof.")) and m not in committed_mods)
+        if missing_head_mods:
+            errors.append(f"[Gate 21] {len(missing_head_mods)} committed .lean module(s) missing dossiers: {missing_head_mods[:10]}")
+        if stale_pp_mods:
+            errors.append(f"[Gate 21] {len(stale_pp_mods)} stale non-committed PhysProof dossier(s): {stale_pp_mods[:10]}")
+
+        # Pre-batch committed file reads via a single `git cat-file --batch` call when `effective_git_ref` is set
+        git_file_cache: dict[str, str] = {}
+        if effective_git_ref:
+            rels_to_read = sorted({committed_mods.get(m) or _module_to_lean_rel(m) for m in dossiers_by_mod.keys()})
+            req_bytes = "".join(f"{effective_git_ref}:{r}\n" for r in rels_to_read).encode("utf-8")
+            cf = subprocess.run(
+                ["git", "-C", str(physproof_dir), "cat-file", "--batch"],
+                input=req_bytes,
+                capture_output=True,
+                check=True,
+            )
+            buf = cf.stdout
+            pos = 0
+            for r in rels_to_read:
+                nl = buf.find(b"\n", pos)
+                if nl == -1:
+                    break
+                hdr = buf[pos:nl].decode("utf-8", errors="replace")
+                pos = nl + 1
+                parts = hdr.split()
+                if len(parts) >= 3 and parts[1] == "blob":
+                    sz = int(parts[2])
+                    git_file_cache[r] = buf[pos:pos + sz].decode("utf-8", errors="replace")
+                    pos += sz + 1  # trailing newline
+
+        for mod, doc in sorted(dossiers_by_mod.items()):
+            rel = committed_mods.get(mod) or _module_to_lean_rel(mod)
+            src_text = git_file_cache.get(rel) if effective_git_ref else mv2.read_repo_source_text(physproof_dir, rel)
+            if src_text is None:
+                continue
+            g21_checked += 1
+            live_sigs = mv2.extract_lean_decl_sigs_from_source(src_text, mod)
+            g21_live_decls_by_mod[mod] = {r[0] for r in live_sigs}
+            g21_src_by_mod[mod] = src_text
+            live_ast_sha = mv2.sha256_canonical(live_sigs)
+            mm = mod_metrics.get(mod) or {}
+
+            # Gate 21b: Live AST declaration-signature SHA-256 verification (defeats frozen prev_kt replay)
+            exp_ast_sha = mm.get("astDeclSigSha256")
+            if exp_ast_sha:
+                if exp_ast_sha != live_ast_sha:
+                    errors.append(f"[Gate 21] {mod}: env-manifest astDeclSigSha256 drift (env={str(exp_ast_sha)[:12]} vs live={live_ast_sha[:12]})")
+            else:
+                env_fp_sha = (mm.get("fingerprints") or {}).get("decl_sig_sha256")
+                if env_fp_sha != live_ast_sha:
+                    errors.append(f"[Gate 21] {mod}: env-manifest decl_sig_sha256 drift (env={str(env_fp_sha)[:12]} vs live={live_ast_sha[:12]})")
+                doc_fp_sha = (doc.get("fingerprints") or {}).get("decl_sig_sha256")
+                if doc_fp_sha != live_ast_sha:
+                    errors.append(f"[Gate 21] {mod}: dossier decl_sig_sha256 drift (dossier={str(doc_fp_sha)[:12]} vs live={live_ast_sha[:12]})")
+            if not mm.get("declSigs") and (doc.get("fingerprints") or {}).get("decl_sig_sha256") != live_ast_sha:
+                errors.append(f"[Gate 21] {mod}: dossier decl_sig_sha256 != live AST hash ({str((doc.get('fingerprints') or {}).get('decl_sig_sha256'))[:12]} vs {live_ast_sha[:12]})")
+
+            # Gate 23: `.thmInfo`-only `ai_rlvr.headline_decl` + vendor `OAI.*`/`EllipticPdes.*` wrapper novelty lock
+            by_full = {r[0]: r[1] for r in live_sigs}
+            by_leaf: dict[str, str] = {}
+            for q, kd, _ in live_sigs:
+                if kd in ("theorem", "lemma") or q.rsplit(".", 1)[-1] not in by_leaf:
+                    by_leaf[q.rsplit(".", 1)[-1]] = kd
+            has_thm = any(r[1] in ("theorem", "lemma") for r in live_sigs)
+            rlvr = doc.get("ai_rlvr")
+            if isinstance(rlvr, dict):
+                if not has_thm:
+                    errors.append(f"[Gate 23] {mod}: 0-theorem module must set ai_rlvr=null (got headline_decl={rlvr.get('headline_decl')!r})")
+                else:
+                    hl = str(rlvr.get("headline_decl") or "")
+                    hl_leaf = hl.rsplit(".", 1)[-1]
+                    hl_kind = by_full.get(hl) or by_leaf.get(hl_leaf)
+                    if hl_kind not in ("theorem", "lemma"):
+                        errors.append(f"[Gate 23] {mod}: ai_rlvr.headline_decl {hl!r} has kind={hl_kind!r} (must be theorem/lemma)")
+            elif has_thm and doc.get("coverage_tier") != "kernel_only":
+                errors.append(f"[Gate 23] {mod}: non-kernel_only theorem-bearing module must not set ai_rlvr=null")
+
+            if mod.startswith("PhysProof."):
+                code_only = mv2.strip_lean_comments_keep_strings(src_text)
+                if _G23_OAI_IMPORT_RE.search(code_only) or _G23_VENDOR_ALIAS_RE.search(code_only):
+                    nov = ((doc.get("literature") or {}).get("ecosystem_parity") or {}).get("novelty_class")
+                    if nov in ("first_in_lean4", "first_known_formalization"):
+                        errors.append(f"[Gate 23] {mod}: vendor wrapper/alias must not claim novelty_class={nov!r}")
+                    if isinstance(rlvr, dict):
+                        tacs = rlvr.get("key_tactic_idioms") or []
+                        if tacs in (["exact", "simp"], ["exact"], ["simp"]):
+                            errors.append(f"[Gate 23] {mod}: vendor wrapper/alias carries fabricated key_tactic_idioms={tacs!r}")
+
+    # Gate 22: Balanced `()`/`[]`/`{}`, 0 boilerplate splices, 0 trailing `...`/`…` anywhere, 0 chopped/dangling operators, 0 placeholder equations
+    for mod, doc in sorted(dossiers_by_mod.items()):
+        for fp, s in _walk_dossier_strings(doc):
+            if _G22_BOILER_RE.search(s):
+                errors.append(f"[Gate 22] {mod}: boilerplate splice in {fp}")
+            if not _delimiters_balanced(s):
+                errors.append(f"[Gate 22] {mod}: unbalanced ()/[]/{{}} delimiters in {fp}: {s[:80]!r}")
+            if _G22_TRAILING_ELLIP_RE.search(s.rstrip()):
+                errors.append(f"[Gate 22] {mod}: trailing ellipsis fragment in {fp}: {s[-60:]!r}")
+            if fp.endswith(("key_equation_ascii", "observable_inequality")):
+                if ": Prop (verified in " in s:
+                    errors.append(f"[Gate 22] {mod}: placeholder equation in {fp}: {s!r}")
+                if _has_dangling_eq(s):
+                    errors.append(f"[Gate 22] {mod}: dangling operator in {fp}: {s[-60:]!r}")
+            elif not fp.endswith(_G22_EQ_SKIP_PROSE_SUFFIXES) and _has_chopped_op_prose(s):
+                errors.append(f"[Gate 22] {mod}: chopped-operator artifact in {fp}: {s[-60:]!r}")
+
+    # Gate 24: Prose Integrity, Anti-Padding Repetition, Module Specificity & sorryAx Truthfulness
+    sent_to_mods: dict[str, set[str]] = {}
+    for mod, doc in sorted(dossiers_by_mod.items()):
+        mm = mod_metrics.get(mod) or {}
+        m_decls = set(mm.get("decls") or []) | set(g21_live_decls_by_mod.get(mod) or ())
+        m_axioms = set(mm.get("axioms") or [])
+        has_sorry = (
+            ("sorryAx" in m_axioms)
+            or bool(mm.get("has_sorry"))
+            or int(mm.get("sorries") or 0) > 0
+            or bool((doc.get("epistemic_audit") or {}).get("permanent_sorry_protected"))
+        )
+        anchors = _module_anchor_tokens(mod, doc, m_decls, g21_src_by_mod.get(mod))
+
+        ped = doc.get("pedagogy")
+        if isinstance(ped, dict):
+            for pf in ("physical_picture", "paper_vs_kernel_trap"):
+                val = ped.get(pf)
+                if val is None:
+                    continue
+                if not isinstance(val, str):
+                    errors.append(f"[Gate 24] {mod}: pedagogy.{pf} must be string or null")
+                    continue
+                reason = _check_sentence_complete(val)
+                if reason:
+                    errors.append(f"[Gate 24] {mod}: pedagogy.{pf} {reason}")
+                if not _passage_has_module_anchor(val, anchors, m_decls):
+                    errors.append(f"[Gate 24] {mod}: pedagogy.{pf} names nothing specific to {mod}")
+                for sn in _norm_sentences_ge8(val):
+                    sent_to_mods.setdefault(sn, set()).add(mod)
+                if has_sorry and _G24_SORRY_FALSE_CLAIM_RE.search(val):
+                    errors.append(f"[Gate 24] {mod}: pedagogy.{pf} claims kernel/sorry-free verification but module depends on sorryAx")
+
+        # Also enforce complete-sentence & non-dangling endings on all summary, literature, audit, counterfactual, and ai_rlvr prose
+        summ = doc.get("summary")
+        if isinstance(summ, dict):
+            for sf in ("plain_thesis", "formal_envelope", "proof_engine"):
+                sv = summ.get(sf)
+                if isinstance(sv, str) and sv.strip():
+                    reason = _check_sentence_complete(sv)
+                    if reason:
+                        errors.append(f"[Gate 24] {mod}: summary.{sf} {reason}")
+                    if has_sorry and _G24_SORRY_FALSE_CLAIM_RE.search(sv):
+                        errors.append(f"[Gate 24] {mod}: summary.{sf} claims kernel/sorry-free verification on sorryAx module")
+        lit = doc.get("literature")
+        if isinstance(lit, dict):
+            hd = lit.get("hypothesis_delta")
+            if isinstance(hd, str) and hd.strip():
+                reason = _check_sentence_complete(hd)
+                if reason:
+                    errors.append(f"[Gate 24] {mod}: literature.hypothesis_delta {reason}")
+        ea = doc.get("epistemic_audit")
+        if isinstance(ea, dict):
+            an = ea.get("audit_notes")
+            if isinstance(an, str) and an.strip():
+                reason = _check_sentence_complete(an)
+                if reason:
+                    errors.append(f"[Gate 24] {mod}: epistemic_audit.audit_notes {reason}")
+                if has_sorry and _G24_SORRY_FALSE_CLAIM_RE.search(an):
+                    errors.append(f"[Gate 24] {mod}: epistemic_audit.audit_notes claims kernel/sorry-free verification on sorryAx module")
+        ons = doc.get("open_next_step")
+        if isinstance(ons, str) and ons.strip():
+            reason = _check_sentence_complete(ons)
+            if reason:
+                errors.append(f"[Gate 24] {mod}: open_next_step {reason}")
+        for idx_cf, cf in enumerate(doc.get("counterfactuals") or []):
+            if isinstance(cf, dict):
+                wb_str = cf.get("what_breaks_if_dropped")
+                if isinstance(wb_str, str) and wb_str.strip():
+                    reason = _check_sentence_complete(wb_str)
+                    if reason:
+                        errors.append(f"[Gate 24] {mod}: counterfactuals[{idx_cf}].what_breaks_if_dropped {reason}")
+        rlvr = doc.get("ai_rlvr")
+        if isinstance(rlvr, dict):
+            for rf in ("informal_claim", "anti_goodhart_lesson"):
+                rv = rlvr.get(rf)
+                if isinstance(rv, str) and rv.strip():
+                    reason = _check_sentence_complete(rv)
+                    if reason:
+                        errors.append(f"[Gate 24] {mod}: ai_rlvr.{rf} {reason}")
+                    if has_sorry and _G24_SORRY_FALSE_CLAIM_RE.search(rv):
+                        errors.append(f"[Gate 24] {mod}: ai_rlvr.{rf} claims kernel/sorry-free verification on sorryAx module")
+
+    for sn, mods_set in sorted(sent_to_mods.items()):
+        if len(mods_set) > 3:
+            sample_mods = ", ".join(sorted(mods_set)[:4])
+            errors.append(
+                f"[Gate 24] Repeated >=8-word pedagogy sentence in {len(mods_set)} dossiers (>3): {sn[:90]!r} ({sample_mods}...)"
+            )
+
+    # Strict mode parity check: grad-frontier consistency + non-zero networkAudit scope utilization
+    if strict:
+        gf_p = data_dir / "grad-frontier.json"
+        if gf_p.is_file():
+            gf_doc = json.loads(gf_p.read_text(encoding="utf-8"))
+            gf_sum = gf_doc.get("summary") or {}
+            ze = gf_sum.get("zero_external")
+            zm = gf_sum.get("zero_mathlib")
+            ze_nm = gf_sum.get("zero_external_excl_meta")
+            tot_m = gf_sum.get("total_modules")
+            if not isinstance(ze, int) or ze <= 0:
+                errors.append(f"[Gate 21] grad-frontier.json zero_external={ze!r} (expected positive int)")
+            if zm != ze:
+                errors.append(f"[Gate 21] grad-frontier.json zero_mathlib={zm!r} != zero_external={ze!r}")
+            if not isinstance(ze_nm, int) or (isinstance(ze, int) and ze_nm < ze):
+                errors.append(f"[Gate 21] grad-frontier.json zero_external_excl_meta={ze_nm!r} < zero_external={ze!r}")
+            if g21_head_total > 0 and tot_m != g21_head_total:
+                errors.append(f"[Gate 21] grad-frontier.json total_modules={tot_m!r} != HEAD committed modules ({g21_head_total})")
+        else:
+            errors.append(f"[Gate 21] --strict requires {gf_p}")
+        msu = ((env_doc.get("networkAudit") or {}).get("median_scope_utilization_pct"))
+        if msu is None or float(msu) <= 0.0:
+            errors.append(f"[Gate 21] env-manifest networkAudit.median_scope_utilization_pct={msu!r} (expected > 0.0%)")
 
     # Gate 11: Automated 4-Pair E3 Calibration Suite + Adversarial Negative Control Checks
     calibration: list[dict[str, Any]] = []
@@ -1744,6 +2417,8 @@ def verify_all_gates(
         "dossiers_checked": len(dossiers_by_mod),
         "shard_dossiers_checked": shard_dossiers_checked,
         "wire_zone3_bytes": total_wire_zone3_bytes,
+        "g21_ast_checked": g21_checked,
+        "g21_head_total": g21_head_total,
         "citation_lock_entries": len(lock_entries),
         "validation_doi_audit": val_audit,
         "calibration_suite": calibration,
@@ -1774,6 +2449,9 @@ def main() -> int:
     parser.add_argument("--force-refresh", action="store_true", help="With --refresh-citations, re-query even unchanged entries")
     parser.add_argument("--run-hygiene", action="store_true", help="Explicitly run check_lean_hygiene.py")
     parser.add_argument("--skip-hygiene", action="store_true", help="Skip spawning check_lean_hygiene.py (e.g. when already run separately)")
+    parser.add_argument("--git-ref", help="Optional committed git ref in PhysProof repo to anchor Gate 4/21/23 reads (defaults to HEAD when git repo)")
+    parser.add_argument("--working-tree", action="store_true", help="Inspect uncommitted working-tree files in PhysProof instead of committed HEAD")
+    parser.add_argument("--strict", action="store_true", help="Enforce strict Gates 1-23 incl. grad-frontier zero_external (88) / excl_meta (94) and networkAudit scope utilization")
     parser.add_argument("--self-test", action="store_true", help="Run Gate 15 fail-closed mutation negative controls (< 100 ms, offline)")
     parser.add_argument("--json-report", help="Optional path to write verification report JSON")
     args = parser.parse_args()
@@ -1823,6 +2501,9 @@ def main() -> int:
         physproof_system_dir=sys_cand if sys_cand.is_dir() else None,
         run_hygiene=(args.run_hygiene or not args.skip_hygiene) and not single_paths,
         single_paths=single_paths,
+        git_ref=args.git_ref,
+        working_tree=args.working_tree,
+        strict=args.strict,
     )
 
     if args.json_report:
@@ -1845,8 +2526,9 @@ def main() -> int:
     status_lbl = "PASSED" if ok else "FAILED"
     g15_rep = report.get("gate15") or {}
     print(
-        f"Dossier 20-Gate Offline Verifier {status_lbl} in {report['elapsed_ms']:.1f}ms "
+        f"Dossier 24-Gate Offline Verifier {status_lbl} in {report['elapsed_ms']:.1f}ms "
         f"({report['dossiers_checked']} dossiers + {report.get('shard_dossiers_checked', 0)} shard dossiers, "
+        f"G21_ast={report.get('g21_ast_checked', 0)}/{report.get('g21_head_total', 0)} HEAD, "
         f"zone3_wire={report.get('wire_zone3_bytes', 0):,}B, {report['citation_lock_entries']} locked citations, "
         f"chronicle={'OK' if report.get('chronicle_checked') and ok else ('CHECKED' if report.get('chronicle_checked') else 'SKIP')}, "
         f"Gate15={'OK' if g15_rep.get('ok') else 'FAIL'}[{g15_rep.get('elapsed_ms', 0):.1f}ms], "

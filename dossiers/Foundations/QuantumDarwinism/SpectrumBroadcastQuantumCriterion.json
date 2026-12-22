@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastQuantumCriterion",
   "fingerprints": {
-    "decl_sig_sha256": "e08ee7a4e085b507545a30f23f51c378cf5d5de7ceae90495751f5629fa917a0",
+    "decl_sig_sha256": "1fb2197ffd0f7612516ba1cd4b9eec3df1e1a3d5a9f5fab4d53ea3bbf58b0183",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,8 +13,8 @@
   },
   "summary": {
     "plain_thesis": "Characterizes finite-dimensional fixed-pointer Spectrum Broadcast Structure via exact local pointer readout and vanishing quantum.",
-    "formal_envelope": "Proves inner_cfc_spectral, Umegaki entropy faithfulness, tripartite total-correlation factorization, and quantum_sbs_iff_perfect_readout on finite-dimensional.",
-    "proof_engine": "Reduces functional calculus trace inner products across eigenbases to discrete."
+    "formal_envelope": "Proves inner_cfc_spectral, Umegaki faithfulness, tripartite factorization, and quantum_sbs_iff_perfect_readout on finite states.",
+    "proof_engine": "Reduces functional-calculus trace inner products to discrete eigenbasis sums."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",

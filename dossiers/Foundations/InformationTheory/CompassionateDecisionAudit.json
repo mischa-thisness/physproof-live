@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationTheory.CompassionateDecisionAudit",
   "fingerprints": {
-    "decl_sig_sha256": "409bbcbbfd8192891bb006e8c33c2805dc41ba6030142499b0c0d0ec7b2c2ed6",
+    "decl_sig_sha256": "10b0bba386b5d701dcf8f45857a955b71c523cba2e3d9395910168c5b4881f18",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Defines an elaboration-time CommandElabM constant-dependency walker and 31-root target manifest auditing CompassionateDecision, Bayes, and CuriosityRewards against Lean.collectAxioms, proving.",
+    "plain_thesis": "Defines a CommandElabM dependency walker and 31-root target list auditing axioms against Lean.collectAxioms.",
     "formal_envelope": "Elaboration-time partial def walk over Environment.checked, 31-name manifest targets, and a run_cmd axiom-hygiene check.",
     "proof_engine": "Compile-time environment inspection and simple term evaluation via exact and simp."
   },
@@ -42,7 +42,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Executes an elaboration-time partial def traversal over compiled ConstantInfo metadata in CommandElabM rather than proving.",
+    "hypothesis_delta": "Runs an elaboration-time partial traversal over compiled ConstantInfo entries rather than stating object-level theorems.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Lean.Util.FoldConsts",
@@ -104,17 +104,7 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": null,
-  "ai_rlvr": {
-    "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.CompassionateDecisionAudit.targets",
-    "informal_claim": "Enumerates the 31 declaration names across CompassionateDecision, InformationTheory.Bayes, and InformationTheory.CuriosityRewards audited as roots by the uncached.",
-    "key_tactic_idioms": [
-      "exact",
-      "simp"
-    ],
-    "anti_goodhart_lesson": "Verify that audit target manifests cover every exported claim rather than trusting green build.",
-    "difficulty_tier": "grad_research"
-  },
+  "ai_rlvr": null,
   "explorer_hooks": null,
   "open_next_step": "Cross-check walk output against external nanoda_lib kernel export closures."
 }

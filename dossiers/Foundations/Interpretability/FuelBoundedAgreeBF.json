@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Interpretability.FuelBoundedAgreeBF",
   "fingerprints": {
-    "decl_sig_sha256": "ba2999ee9ee43f354b782815ad8d26e1ece9b29e59da4125310681de5ffd3f8e",
+    "decl_sig_sha256": "e059bbc26dd9c22dcade644d00e967a2cee8f4d5b0821de42e286b72100bfee8",
     "axiom_closure_sha256": "2a860a176b49cbfebd3831b4f2b826e1507c8bb718094de566619828a21af1fe",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel decidable relations and fuel-induction lemmas over the in-house Brainfuck interpreter (bfRun."
+    "audit_notes": "Pure-kernel decidable relations and fuel-induction lemmas over the in-house Brainfuck interpreter (bfRun)."
   },
   "literature": {
     "bib_keys": [
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Instantiates step-indexed observational equivalence directly on concrete Brainfuck byte-list execution (Option (List.",
+    "hypothesis_delta": "Instantiates step-indexed observational equivalence directly on concrete Brainfuck byte-list execution via bfRunOnInput.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses Finset and Option infrastructure.",
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Comparing two black-box programs on a finite test suite S within a finite step.",
-    "paper_vs_kernel_trap": "Finite-suite testing papers often treat test agreement as evidence of functional equivalence, whereas BFFuelBoundedAgree compares.",
+    "paper_vs_kernel_trap": "Informal test-suite comparisons treat passing checks as equivalence, whereas BFFuelBoundedAgree only constrains inputs inside Finset S and budget fuel.",
     "key_equation_ascii": "bfRunOnInput p inp k = some out /\\ k <= k' -> bfRunOnInput p inp k' = some out",
     "glossary_anchors": [
       "decide",
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Halting on finite test suite",
       "formal_binder": "(hhalt : ∀ inp ∈ S, (bfRunOnInput p inp fuel).isSome)",
-      "what_breaks_if_dropped": "Without hhalt (requiring bfRunOnInput p inp fuel to be some out.",
+      "what_breaks_if_dropped": "Without hhalt (requiring bfRunOnInput p inp fuel to be some out).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -128,5 +128,5 @@
       }
     ]
   },
-  "open_next_step": "Prove symbolic loop-invariant bounds lifting finite-suite gap-oracle conformance to arbitrary."
+  "open_next_step": "Prove symbolic loop-invariant bounds lifting finite-suite BFFuelBoundedAgree conformance to arbitrary unbounded input streams."
 }

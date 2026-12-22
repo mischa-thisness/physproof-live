@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationOnL2",
   "fingerprints": {
-    "decl_sig_sha256": "3d82d74d4cc12d4ff73ebdd11fc6a9d8c26314ad834e17efca9e545a462da63d",
+    "decl_sig_sha256": "9a34d5c8903e9c36855e0b0e25b3de978b1aebd68ff014d3ebb0772e80676844",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In spectral representations, unbounded quantum observables multiply wavefunctions pointwise, restricting valid states Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Unbounded observables multiply L2 wavefunctions pointwise on the dense maximal domain `unbdMulDomain`.",
     "paper_vs_kernel_trap": "Textbooks multiply L2 functions pointwise, whereas Mathlib Lp quotients require MemLp.toLp lifting and almost-everywhere congruence.",
     "key_equation_ascii": "D(M_phi) = {f in L^2(mu) : phi * f in L^2(mu)}, Dense(D(M_phi))",
     "glossary_anchors": [
@@ -105,7 +105,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "unbdMulDomain_dense",
-    "informal_claim": "For any measurable complex function on an arbitrary measure space, its maximal.",
+    "informal_claim": "For any measurable complex symbol on a measure space, unbdMulDomain is dense in L2.",
     "key_tactic_idioms": [
       "rw",
       "simp",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GridEntropySubadditivity",
   "fingerprints": {
-    "decl_sig_sha256": "5e58b54b05ff3c7a681ed75435a847f2cd833e0004162120264bc51f7df22d10",
+    "decl_sig_sha256": "5a267ba43cc915ba4b0fe4859fee0ab78aab7d9fda9587371270867dc06797bd",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves von Neumann entropy subadditivity for disjoint regions of a normalized pure state on a finite.",
-    "formal_envelope": "For normalized grid state Omega and disjoint finite regions A and B, proves S(A.",
-    "proof_engine": "Transports bipartite MState subadditivity across disjoint configuration-space splitting."
+    "plain_thesis": "Proves von Neumann entropy subadditivity for disjoint regions of a pure finite-grid state.",
+    "formal_envelope": "For a normalized grid state and disjoint finite regions A and B, proves vonNeumannEntropy_union_le_add directly via reduced-state factorization.",
+    "proof_engine": "Applies Sᵥₙ_subadditivity after relabeling via regionPartitionEquiv."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Observing two disjoint lattice regions A and B together never yields more von Neumann entropy.",
-    "paper_vs_kernel_trap": "Informal arguments identify H_(A union B) with H_A tensor H_B silently Formalized and typechecked directly inside.",
+    "paper_vs_kernel_trap": "Informal proofs identify the union Hilbert space with a tensor product silently, whereas the Lean proof transports across explicit region splittings.",
     "key_equation_ascii": "Disjoint A B ==> S_Omega(A union B) <= S_Omega(A) + S_Omega(B)",
     "glossary_anchors": [
       "isdefeq",

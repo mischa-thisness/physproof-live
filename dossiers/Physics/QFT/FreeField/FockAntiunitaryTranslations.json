@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FockAntiunitaryTranslations",
   "fingerprints": {
-    "decl_sig_sha256": "7f17a5b207a636d032688774fec9291665d67b45917e456fa6d4f1f9c8b97751",
+    "decl_sig_sha256": "8e46a0dd2a51eda1296ca49a2ed934d724941c20dec2b56f4a28dfe5692277eb",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Constructs second-quantized spacetime translation isometries on positive-mass scalar Fock space and proves.",
+    "plain_thesis": "Constructs second-quantized spacetime translation isometries on positive-mass scalar Fock space and proves antiunitary translation reversal.",
     "formal_envelope": "Covers general antiunitary intertwining of second-quantized linear isometries and four-dimensional spacetime translation.",
     "proof_engine": "Multiplies mass-shell wavefunctions by measurable relativistic plane-wave phases, conjugates phases."
   },
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Spacetime translations multiply mass-shell momentum wavepackets by plane-wave phase factors, so antiunitary conjugation reverses.",
-    "paper_vs_kernel_trap": "Paper proofs conjugate exponentials pointwise, whereas the kernel builds measurable Lp phase multipliers and extends.",
+    "paper_vs_kernel_trap": "Papers conjugate exponentials pointwise, while Lean builds measurable Lp phase multipliers and lifts to Fock space.",
     "key_equation_ascii": "Theta (T(a) x) = T(-a) (Theta x)",
     "glossary_anchors": [
       "cpt-theorem",

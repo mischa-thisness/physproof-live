@@ -1,7 +1,7 @@
 {
   "module": "EllipticPdes.Sobolev.WeakDeriv",
   "fingerprints": {
-    "decl_sig_sha256": "80de2095b1c80f1778043992d0e970ee51389f12f4d03b04d2c6fb93d267472b",
+    "decl_sig_sha256": "68c976789c2a79f56c8f17c57a28fb010ac8a394f331866062ac8c99a901e7ce",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -17,7 +17,7 @@
     }
   },
   "summary": {
-    "plain_thesis": "A function u : E → F has weak derivative g along v on an.",
+    "plain_thesis": "Defines weak directional and Fréchet derivatives via distribution tests.",
     "formal_envelope": "Checks 37 kernel declarations in WeakDeriv.",
     "proof_engine": "Verified via Lean 4 kernel (have, simp)."
   },

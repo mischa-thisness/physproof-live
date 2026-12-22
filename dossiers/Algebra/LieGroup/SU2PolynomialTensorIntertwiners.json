@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialTensorIntertwiners",
   "fingerprints": {
-    "decl_sig_sha256": "09dc10af7eef2945ad24a3297500d23515aab72c268b126d4b5934a0c67a6e9c",
+    "decl_sig_sha256": "fa14e982c96c54e71669048a941b6c81f0eef29b1b3b5188cd649269afbc4e6b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Pure-kernel algebra module constructing injective SU2-equivariant polynomial tensor intertwiners from invariant determinants.",
-    "formal_envelope": "Defines biHomogeneous and tensorCoordinates, proves delta_invariant and polarization_natural, and establishes.",
+    "formal_envelope": "Defines biHomogeneous and tensorCoordinates, proves delta_invariant, polarization_natural, and equivariance of intertwiners.",
     "proof_engine": "Finsupp monomial coefficient extraction, bilinear tensor universal properties."
   },
   "epistemic_audit": {
@@ -76,8 +76,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Algebraic spin-coupling kinematics represents composite spin sectors inside two independent spinor polynomial Formalized and typechecked directly inside.",
-    "paper_vs_kernel_trap": "Pure representation algebra: textbooks equate tensor products with bihomogeneous polynomials, whereas Lean requires Formalized and typechecked directly inside.",
+    "physical_picture": "Couples two spinor polynomial sectors in independent variable blocks with the invariant determinant factor delta.",
+    "paper_vs_kernel_trap": "Papers identify tensor products with bihomogeneous polynomials directly, whereas Lean builds tensorCoordinates explicitly.",
     "key_equation_ascii": "tensorCoordinates n m (v (x) w) = pair (encode n v) (encode m w); biSubstitute U delt",
     "glossary_anchors": [
       "mathlib4",
@@ -88,7 +88,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Separate block homogeneity on factors",
-      "formal_binder": "(hp : p ∈ biHomogeneous n m) (hq : q ∈ biHomogeneous a ",
+      "formal_binder": "(hp : p ∈ biHomogeneous n m) (hq : q ∈ biHomogeneous a)",
       "what_breaks_if_dropped": "Without separate inner and outer block homogeneity, mixed-bidegree terms.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,

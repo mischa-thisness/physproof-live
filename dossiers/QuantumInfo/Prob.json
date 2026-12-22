@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.QuantumInfo.Prob",
   "fingerprints": {
-    "decl_sig_sha256": "a0be93a5b35bc6e00a69b4b2dbd8bffd68508303ba9f5b2a22c62b7061eb8058",
+    "decl_sig_sha256": "1c9397ccda965d753851c132bec3cce30b20ff1ceac2cd75cf843827a08e63cb",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "566b37464e225663942c00a6373191d408cad0d90cb8c9afc8e5d0e772e42a62"
   },
@@ -136,9 +136,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Discrete measurement outcomes form a normalized probability simplex whose Shannon entropy Formalized and typechecked directly inside the Lean.",
-    "paper_vs_kernel_trap": "Information-theory papers usually write Shannon entropy in base-two bits over countable Formalized and typechecked directly inside the Lean 4.",
-    "key_equation_ascii": "H_s(p) = -sum_x p(x) ln p(x), 0 <= H_s(p) <= ln(|",
+    "physical_picture": "Normalized finite outcome weights live in Prob, with uncertainty quantified by Shannon entropy Hₛ.",
+    "paper_vs_kernel_trap": "Information theory uses base-two bits on countable sets, whereas Hₛ uses natural logarithms on finite subtypes.",
+    "key_equation_ascii": "H_s(p) = -sum_x p(x) ln p(x), 0 <= H_s(p) <= ln",
     "glossary_anchors": [
       "e-tiers"
     ]
@@ -162,9 +162,9 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless probability in [0, 1]",
-    "codata_or_pdg_anchor": "CODATA 2022 exact Boltzmann constant k_B =",
-    "characteristic_lab_scale": "Repeated single-photon witness trials (N =",
+    "si_dimensions": "1 (dimensionless probability in [0, 1])",
+    "codata_or_pdg_anchor": "CODATA 2022 exact Boltzmann constant k_B.",
+    "characteristic_lab_scale": "Repeated single-photon witness trials.",
     "breakdown_scale": "Sub-k_B T ln 2 coherent or non-equilibrium",
     "falsification_protocol": {
       "observable_inequality": "0 <= H_s(p_hat) <= ln(|Omega|) and multi-copy",
@@ -176,7 +176,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "Hₛ_le_log_card",
-    "informal_claim": "The natural-logarithm Shannon entropy Hₛ of any.",
+    "informal_claim": "Natural-log Shannon entropy Hₛ of any finite probability distribution lies between 0 and log of support size.",
     "key_tactic_idioms": [
       "simp",
       "rw"

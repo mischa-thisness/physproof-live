@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.PauliJordanInitialData",
   "fingerprints": {
-    "decl_sig_sha256": "d988e557fa5b25ccad463e0f0d507cbfb60f10f954cab7a55c03fc4e65a3d816",
+    "decl_sig_sha256": "7a8a4028462b68c9b953e269f0e0e32768c8ec6d9bf72f8e00831c77e204d67f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "At zero elapsed time, spatial scalar field measurements are spacelike separated and commute Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "At zero time, unit-modulus timePhase factors make timeKernel vanish for every real SpatialSchwartz test.",
     "paper_vs_kernel_trap": "Textbooks differentiate under the oscillatory integral symbolically, whereas Lean requires dominated parametric differentiation after canceling.",
     "key_equation_ascii": "K_m(0)(h) = 0,   (d/dt K_m(t)(h))|_{t=0} = 2 * pi * h(0)",
     "glossary_anchors": [
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "real-valued spatial Schwartz test domain",
       "formal_binder": "(h : SpatialSchwartz)",
-      "what_breaks_if_dropped": "Allowing complex test functions breaks conjugate reflection symmetry of spatialInverseFourier, giving.",
+      "what_breaks_if_dropped": "Complex test functions break conjugate reflection symmetry of spatialInverseFourier, invalidating the real imaginary-part identity.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

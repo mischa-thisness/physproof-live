@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.Distribution.OperatorValuedDistribution",
   "fingerprints": {
-    "decl_sig_sha256": "211d138490fe003eefa235e1769fa9d98c1550a2c6ab972711c451a4b1e6d70e",
+    "decl_sig_sha256": "15922659733e1c97320073908f04c21d63dba9f7f13098acbafc3c028f0d4b2f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Defines real-Schwartz-smeared unbounded operators on a common dense invariant Hilbert subdomain and constructs their.",
+    "plain_thesis": "Defines real-Schwartz-smeared unbounded operators on a dense invariant Hilbert subdomain and constructs their involutive `adjoint` and `IsHermitian` predicate.",
     "formal_envelope": "Real Schwartz test functions mapped linearly to endomorphisms of a dense invariant.",
     "proof_engine": "Dense-domain inner-product uniqueness turns existential adjoint witnesses into linear involutive."
   },
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Smearing singular field operators against smooth Schwartz profiles yields well-defined unbounded transformations preserving Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Kernel formalization must upgrade existential Classical-choice adjoint witnesses into complex-linear maps and tempered distributions using.",
+    "physical_picture": "Smearing a quantum field against smooth Schwartz profiles yields unbounded operators on a dense invariant common domain supporting `applyFields` and `wightmanFunction`.",
+    "paper_vs_kernel_trap": "Physics texts assume field adjoints are linear automatically, whereas Lean upgrades `adjointFieldMap_vec` via `adjointFieldMap_vec_spec` into the complex-linear map `adjointFieldMap`.",
     "key_equation_ascii": "W(f_1, ..., f_k) = <Omega, phi(f_1) ... phi(f_k) Omega>",
     "glossary_anchors": [
       "aqft-wightman",
@@ -105,7 +105,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "OperatorValuedDistribution",
+    "headline_decl": "PhysProof.OperatorValuedDistribution.adjointFieldMap_vec_spec",
     "informal_claim": "Packages real-Schwartz-smeared operators on a dense invariant Hilbert subdomain with explicit adjoint.",
     "key_tactic_idioms": [
       "have",

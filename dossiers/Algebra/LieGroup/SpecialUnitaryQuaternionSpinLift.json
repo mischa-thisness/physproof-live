@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.SpecialUnitaryQuaternionSpinLift",
   "fingerprints": {
-    "decl_sig_sha256": "7fec24f05ba5f4046ac2f6e9fd2077b355639b5b9f0bf4ba537e1f27a5c69100",
+    "decl_sig_sha256": "c3ce88732dc9c19cd28fa648244eea042d8aeaf9928ec4983f3b516657840926",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Establishes the topological and multiplicative group isomorphism between native SU(2) x SU(2) and the Clifford-algebra spin.",
-    "formal_envelope": "Proves unique pointed covering lifts over SO(4), homomorphism preservation, diagonal circle sign-fiber matching.",
+    "formal_envelope": "Proves unique pointed lifts over SO(4), homomorphism preservation, and diagonalCircle matching against spinCircle.",
     "proof_engine": "Lifts the surjective quaternion SO(4) action from simply connected SU(2) x SU(2)."
   },
   "epistemic_audit": {
@@ -77,7 +77,7 @@
   },
   "pedagogy": {
     "physical_picture": "Four-dimensional Euclidean spin group Spin(4) splits into chiral left and right SU(2) factors whose shared negative.",
-    "paper_vs_kernel_trap": "Papers often define Spin(4) as SU(2) x SU(2) directly, bypassing the covering-lift and central sign-identification proof against.",
+    "paper_vs_kernel_trap": "Papers define Spin(4) as SU(2) x SU(2) directly, skipping covering-lift uniqueness and spinCircle sign checks.",
     "key_equation_ascii": "SU(2) x SU(2) ~=[*, homeo] Spin(4),  toSO4(spinLift p) = quatAction(p)",
     "glossary_anchors": [
       "lean4",
@@ -106,7 +106,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.SpecialUnitaryQuaternionSpinLift.existsUnique_pointedLift",
-    "informal_claim": "The continuous quaternion action from native SU(2) x SU(2) into SO(4) admits a unique.",
+    "informal_claim": "The continuous quaternion action from native SU(2) x SU(2) into SO(4) admits a unique pointed continuous lift to Spin(4).",
     "key_tactic_idioms": [
       "simp",
       "rw",

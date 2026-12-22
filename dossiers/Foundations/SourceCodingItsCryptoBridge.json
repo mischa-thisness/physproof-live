@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationTheory.SourceCodingItsCryptoBridge",
   "fingerprints": {
-    "decl_sig_sha256": "ee44671487dd0125e114e208bc4b6fd4939b51ae91b2d0dba6658575078d5d29",
+    "decl_sig_sha256": "8487d08c42a13468f755775f753c60b5ff5daee6f7973d4a98cc041e9c963c7e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "7e58043e3fdc0ff962828b8a2a0524e0c8e594e089389ec5ffd71c4bc8beb80c"
   },
@@ -31,7 +31,7 @@
     "lineage": {
       "origin": {
         "bib_key": "NielsenChuang2010",
-        "ref": "Ch. 11 and Ch. 12.6 (S",
+        "ref": "Ch. 11 and Ch. 12.6 (S)",
         "role": "Foundational link between Shannon source."
       },
       "direct_formalized_source": {
@@ -83,8 +83,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "When a plaintext bitvector is XORed with a truly uniform n-bit key Formalized and typechecked directly.",
-    "paper_vs_kernel_trap": "Paper proofs state H(K) >= H(M) informally, whereas the kernel proves H pM Formalized and typechecked directly.",
+    "physical_picture": "XORing plaintext with a uniform n-bit key yields independent ciphertext with zero mutual information.",
+    "paper_vs_kernel_trap": "Unlike informal key-entropy bounds, otp_key_min_expected_length requires uniform BitVec probabilities.",
     "key_equation_ascii": "I(M; otpEncrypt(M, Unif_n)) = 0;  kraftA",
     "glossary_anchors": [
       "mac61"
@@ -93,8 +93,8 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Uniform key distribution premise",
-      "formal_binder": "(hUnif : forall k : BitVec n, p.prob",
-      "what_breaks_if_dropped": "For n >= 2, dropping hUnif allows p =.",
+      "formal_binder": "(hUnif : forall k : BitVec n, p.prob)",
+      "what_breaks_if_dropped": "For n >= 2, dropping hUnif allows p.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

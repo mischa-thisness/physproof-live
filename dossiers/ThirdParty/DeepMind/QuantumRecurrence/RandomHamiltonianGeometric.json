@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.QuantumRecurrence.RandomHamiltonianGeometric",
   "fingerprints": {
-    "decl_sig_sha256": "5cd3457c985682147cde2c5f8e877bb11e9614e9c83cebfaedd6fa5a620be8ef",
+    "decl_sig_sha256": "74a47ccb0a3b68ba7a234972b476aaa30acff86ac5fadbe9fdfae97d2081a632",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -80,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "For an evolved uniform superposition to return within trace distance eps of its initial.",
+    "physical_picture": "For an evolved uniform superposition to return within trace distance eps of its initial state, all relative phases must realign.",
     "paper_vs_kernel_trap": "Global U(1) phase freedom prevents bounding individual phases lam_k * t modulo 2*pi; the proof.",
     "key_equation_ascii": "vol(Ball(0, s * sqrt(d))) <= (s * sqrt(2*pi*e))^d; P(dist(psi(0), psi(t)) < eps) <= C",
     "glossary_anchors": [

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Algebra.Lie.Unitary",
   "fingerprints": {
-    "decl_sig_sha256": "43794b810a72c8196499b0894eddec2b10bac690429c42056af49e8d3acbff71",
+    "decl_sig_sha256": "e5a99a3a0b79dd5560d42a02d5844edbe5c2e4bb67d82b1d568862edcc27c07d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -17,9 +17,9 @@
     }
   },
   "summary": {
-    "plain_thesis": "Defines real Lie subalgebras u(N) and su(N), proving trace form reductive splittings, imaginary eigenvalues, and nonabelian.",
+    "plain_thesis": "Defines real Lie subalgebras u(N) and su(N), proving reductive splittings, imaginary spectra, and nonabelian structure.",
     "formal_envelope": "Complex matrices over arbitrary Fintype N with DecidableEq as real Lie subalgebras, adding Nonempty.",
-    "proof_engine": "Conjugate-transpose trace identities, explicit diagonal/off-diagonal generator commutators, and subalgebra center-plus-derived splittings."
+    "proof_engine": "Conjugate-transpose trace identities, generator commutators, and center-plus-derived splittings."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -31,7 +31,7 @@
       "LieAlgebra.Unitary.one_notMem_u",
       "LieAlgebra.Unitary.one_notMem_u_fin_two"
     ],
-    "audit_notes": "Vendored Apache-2.0 DeepMind PaperLib pure-math module (scope none, E0); zero sorrys or custom axioms."
+    "audit_notes": "Pure-math Apache-2.0 PaperLib port; zero sorrys, zero custom axioms."
   },
   "literature": {
     "bib_keys": [
@@ -86,7 +86,7 @@
   },
   "pedagogy": {
     "physical_picture": "Skew-Hermitian matrices carry purely imaginary eigenvalues and split under the trace form into central identity multiples.",
-    "paper_vs_kernel_trap": "Multiplying skew-Hermitian matrices by Complex.I yields Hermitian matrices, forcing Lean to type u(N) and su(N) as real.",
+    "paper_vs_kernel_trap": "Multiplying skew-Hermitian matrices by Complex.I makes them Hermitian, so Lean types u(N) and su(N) over ℝ.",
     "key_equation_ascii": "u(N) = {A : A^H = -A}; su(N) = {A in u(N) : tr(A) = 0}; [u(N), u(N)] <= su(N)",
     "glossary_anchors": [
       "lean4",
@@ -115,7 +115,7 @@
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
     "headline_decl": "LieAlgebra.Unitary.I_smul_one_mem_u_and_notMem_su_fin_two",
-    "informal_claim": "For Fin 2 complex matrices, Complex.I times the identity lies in u(2) and its.",
+    "informal_claim": "For two-by-two complex matrices, `I_smul_one_mem_u_and_notMem_su_fin_two` places the imaginary unit matrix in the unitary algebra outside the traceless subalgebra.",
     "key_tactic_idioms": [
       "simp",
       "rw",

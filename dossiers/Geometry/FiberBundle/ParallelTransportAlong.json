@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.ParallelTransportAlong",
   "fingerprints": {
-    "decl_sig_sha256": "5337d01506ae166d2aa747984cecc3d7bd8acb86fc6fa534f03f9380ed209875",
+    "decl_sig_sha256": "f720a1d5bdab459da20659fd97c3002ba3e4debbb11ea5d413824f5c774bc307",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Pure mathematical formalization of subdivision-indexed parallel transport on locally trivial topological principal bundles.",
-    "formal_envelope": "Wraps piecewise horizontal-lift existence and uniqueness for bounded chartwise linear operators, proving.",
+    "formal_envelope": "Wraps piecewise horizontal-lift existence and uniqueness for bounded chartwise linear operators via parallelTransportAlong.",
     "proof_engine": "Inductively splices chartwise Banach ODE lifts across subdivision knots."
   },
   "epistemic_audit": {
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A continuous curve crossing local trivialization patches advances its fiber point piecewise Formalized and typechecked directly.",
+    "physical_picture": "A continuous curve crossing local trivialization patches advances its fiber coordinate piecewise along each subdivision window.",
     "paper_vs_kernel_trap": "Informal expositions hide chart subdivisions, whereas Lean indexes parallelTransportAlong explicitly by subdivision knots, chart indices.",
     "key_equation_ascii": "sigma(0) = p0, d/ds coord_i(sigma(s)) = -A_i(s)(coord_i(sigma(s))) on [t_n, t_{n+1}] ",
     "glossary_anchors": [

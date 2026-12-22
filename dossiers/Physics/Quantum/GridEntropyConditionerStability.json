@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GridEntropyConditionerStability",
   "fingerprints": {
-    "decl_sig_sha256": "3a6b113a285721c7b248b6593345c426af57f3b11738c8c7a72e8030693ac0dc",
+    "decl_sig_sha256": "bdd45ea8d6084347cc7f77b3c5125400abe616dc32127ea957042d999be38027",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Conditioning quantum correlations between lattice regions A and B on environment C shifts boundedly.",
-    "paper_vs_kernel_trap": "Informal proofs telescope site insertions without tracking overlap cancellation between C and C' Formalized.",
+    "paper_vs_kernel_trap": "Informal proofs telescope insertions into cmiExpr without tracking overlap cancellation between conditioning sets C and C' explicitly.",
     "key_equation_ascii": "|I(A:B|C) - I(A:B|C')| <= 2 * |C symmDiff C'| * log(q)",
     "glossary_anchors": [
       "holographic-entropy",

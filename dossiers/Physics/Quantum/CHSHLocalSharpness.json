@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.CHSHLocalSharpness",
   "fingerprints": {
-    "decl_sig_sha256": "b286eae8faa2bab7db7ff20be0ae579601bd85f7689e1a9d23c2db6e89ca1f15",
+    "decl_sig_sha256": "3640148ef15c39be6be9cfc2d2b48963a5593d03f98ea466afcaaea991bb0b7f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -78,8 +78,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Deterministic +/-1 local strategies only score +2 or -2 on the CHSH Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Universal CHSH bounds over LocalHiddenVariableModel would be vacuous if the structure were uninhabited Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "Deterministic local strategies assigning plus or minus one outcomes attain the extreme values 2 and -2 for chshValue.",
+    "paper_vs_kernel_trap": "Universal bounds over LocalHiddenVariableModel could hold vacuously without the explicit witness chsh_deterministic_attains_two proving tightness.",
     "key_equation_ascii": "range(chshValue) = [-2, 2]; sSup(range(chshValue)) = 2 < 2*sqrt(2)",
     "glossary_anchors": [
       "hensen-bell",
@@ -89,7 +89,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Unit-magnitude local response bounds",
-      "formal_binder": "(ha0 : a0 ^ 2 = 1) (ha1 : a1 ^ 2 = 1) (hb0 : b0 ^ 2 = 1",
+      "formal_binder": "(ha0 : a0 ^ 2 = 1) (ha1 : a1 ^ 2 = 1) (hb0 : b0 ^ 2 = 1)",
       "what_breaks_if_dropped": "Dropping unit-magnitude local response bounds allows the CHSH combination.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Quantum.CHSHLocalSharpness.chsh_pointwise_exceeds_two_without_bound",
@@ -108,7 +108,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Quantum.CHSHLocalSharpness.chsh_lhv_sharp",
-    "informal_claim": "A real constant c bounds absolute CHSH correlations over all.",
+    "informal_claim": "A real constant c bounds absolute CHSH expectations across all local hidden-variable models if and only if c >= 2.",
     "key_tactic_idioms": [
       "norm_num",
       "rw",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GridEdgeCircuit",
   "fingerprints": {
-    "decl_sig_sha256": "63029566072df11e37d0808acbcdd19b527f6390d2f2ae87fc7103d962319fd1",
+    "decl_sig_sha256": "71f8d8fd032793fbdbe843d83b38841db1ca0e42a4baed39b6a4e119d4e1d0b6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Starting from an unentangled product state, only nearest-neighbor gates straddling region A and its.",
+    "physical_picture": "Only EdgeGate layers crossing the cut of region A entangle a product state.",
     "paper_vs_kernel_trap": "Deriving EdgeGate.entropyCost from general LocalGate.entropyCost yields 2 log q per crossing gate via four-way endpoint.",
     "key_equation_ascii": "S(runEdgeCircuit gs |c>, A) <= 2 * log(q) * edgeCrossingCount(gs, A)",
     "glossary_anchors": [
@@ -106,13 +106,13 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "entropy_edge_circuit_product_le",
-    "informal_claim": "Running any finite list of edge gates on a product state yields.",
+    "informal_claim": "Edge gates on a product state bound region entropy by 2*log(q)*edgeCrossingCount.",
     "key_tactic_idioms": [
       "decidable cut-crossing c",
       "two-element intersection",
       "list map cost summation "
     ],
-    "anti_goodhart_lesson": "Derive EdgeGate.entropyCost from the general support-overlap cost of EdgeGate.toLocalGate rather.",
+    "anti_goodhart_lesson": "Derive EdgeGate.entropyCost from EdgeGate.toLocalGate instead of postulating penalties.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

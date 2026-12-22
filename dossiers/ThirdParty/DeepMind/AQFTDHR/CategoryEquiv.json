@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.AQFTDHR.CategoryEquiv",
   "fingerprints": {
-    "decl_sig_sha256": "afda70231b966b177b4f4c509d16e5f81204f208aea34cdee5ed8f2fdec9c05d",
+    "decl_sig_sha256": "8659344ab34bd3b18873f10f1a3d36d7febfff4e3f543e49e91d088f61a3d0a8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -80,9 +80,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A localized superselection charge leaves observables in causally disjoint regions unchanged Formalized and typechecked directly inside the Lean 4 kernel.",
-    "paper_vs_kernel_trap": "Paper proofs define global quasi-local algebra endomorphisms, whereas CovariantNetMorphism bundles K-indexed local StarAlgHom Formalized and typechecked directly inside the Lean 4.",
-    "key_equation_ascii": "U(o, o') * rho_o(x) * U(o, o')^* = rho_{o'}(x); t(o) = U_gamma(a, o) * t(a) * U_rho(a",
+    "physical_picture": "Models localized superselection charges as CovariantNetMorphism maps linked by unitary MorphismIntertwiner maps.",
+    "paper_vs_kernel_trap": "Papers use global endomorphisms; CovariantNetMorphism bundles local maps and transporters obeying conj_transporter_map.",
+    "key_equation_ascii": "U(o, o') * rho_o(x) * U(o, o')^* = rho_{o'}(x); t(o) = U_gamma(a, o) * t(a) * U_rho(a)",
     "glossary_anchors": [
       "aqft-wightman",
       "lean4",

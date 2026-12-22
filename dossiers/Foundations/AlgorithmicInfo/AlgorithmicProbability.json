@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability",
   "fingerprints": {
-    "decl_sig_sha256": "218a8872a6b71ea57005d7290c94fb23ce50da5c0744b3c86a071a3b64fcdaf1",
+    "decl_sig_sha256": "8d704eb41b74d79684798667863d406fdef6c95ea8c27df623becd4ee6e495a8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Defines Kraft dyadic summability bounds, an abstract byte-list interpreter prior sum, and an algebraic.",
-    "formal_envelope": "Pure-kernel definitions over Set Nat program weights (bridged to finite binary Mathlib.",
+    "plain_thesis": "Defines Kraft dyadic summability bounds, an abstract byte-list interpreter prior sum, and an algebraic dominance theorem.",
+    "formal_envelope": "Pure-kernel definitions over `Set Nat` program weights, `PrefixFreeSet`, and abstract `PrefixFreeInterpreter`.",
     "proof_engine": "Geometric series tsum bounds witness unary Kraft summability and extract."
   },
   "epistemic_audit": {
@@ -88,7 +88,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Kraft summability bound",
-      "formal_binder": "(h : (∑' (p : programs), (1 / 2 : ℝ) ^ (length p.val)) ",
+      "formal_binder": "(h : (∑' (p : programs), (1 / 2 : ℝ) ^ (length p.val)))",
       "what_breaks_if_dropped": "In KraftInequalityHolds.of_summable_le_one, h is definitionally equal to the target KraftInequalityHolds programs.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,

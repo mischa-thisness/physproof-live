@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Classical.Symplectic.KernelClosures",
   "fingerprints": {
-    "decl_sig_sha256": "f5cff180ca28b7536edd0245eb000948d465292e4d23f146f49b760fa7033147",
+    "decl_sig_sha256": "79e3725a42d4c47085a0e4b3ba7d27c6647c76fa6891d068f3dd0fa9a7a1a363",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves zero-axiom, zero-Mathlib 2x2 integer symplectic-matrix identities (linear drift/kick, symplectic Euler, Stormer-Verlet, and 3-stage.",
+    "plain_thesis": "Proves zero-Mathlib 2x2 integer symplectic-matrix identities for drift, kick, symplectic Euler, Stormer-Verlet, and Cayley midpoint steps.",
     "formal_envelope": "Constructive zero-axiom CIC_0 integer (Int), Vec2, and Mat2 polynomial identities and kernel-decided.",
     "proof_engine": "Elementary CIC_0 integer ring associativity and distributivity chains via rw."
   },
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Contrasts 1-DOF linear symplectic splittings and integer harmonic-oscillator shadow-energy conservation against explicit-Euler energy inflation.",
-    "paper_vs_kernel_trap": "Without Mathlib, Lean has no real numbers, rational division, Frechet derivatives, or ring tactic: every.",
+    "paper_vs_kernel_trap": "Without Mathlib, Lean lacks reals, division, and ring tactics, so every Mat2 determinant identity is proved by explicit Int rewriting.",
     "key_equation_ascii": "det(A * B) = det(A) * det(B) over Int;  E_{n+1}^{Euler} = (1 + h^2 w^2) E_n",
     "glossary_anchors": [
       "cic0",

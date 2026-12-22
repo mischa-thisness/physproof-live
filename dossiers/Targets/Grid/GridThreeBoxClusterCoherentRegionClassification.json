@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridThreeBoxClusterCoherentRegionClassification",
   "fingerprints": {
-    "decl_sig_sha256": "8447627b8b59bc4d97dd892151a9342130d0e4a395aef92483b87ed23bc7ce96",
+    "decl_sig_sha256": "4c0f3014be32b4ef10ca0db1c102d29bef652a27145169043def3b94fb9000d6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel exhaustive 512-region reduced-density distinguishability classification on the 3x3 qubit grid (0 sorrys, 0."
+    "audit_notes": "Pure-kernel exhaustive 512-region reduced-density distinguishability classification on the 3x3 qubit grid (0 sorrys, 0)."
   },
   "literature": {
     "bib_keys": [
@@ -31,7 +31,7 @@
     "lineage": {
       "origin": {
         "bib_key": "LiebRuskai1973",
-        "ref": "Sec. II (consistent subsystem marginals under partial t",
+        "ref": "Sec. II (consistent subsystem marginals under partial t)",
         "role": "Provides partial-trace consistency S <= A implying equal sub-marginals from equal super-marginals"
       },
       "direct_formalized_source": {
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Subregion containment for marginal consistency",
       "formal_binder": "(hSA : S ⊆ A)",
-      "what_breaks_if_dropped": "In reducedDensity_eq_of_subset, if (hSA : S subseteq A) is dropped so S extends.",
+      "what_breaks_if_dropped": "Dropping hSA lets S extend outside A, breaking partial-trace monotonicity.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

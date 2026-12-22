@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessStructure",
   "fingerprints": {
-    "decl_sig_sha256": "dc57e6ab8d6e1fc39aa06ac80b1fa075c8689960739f4d93322768b52e0c662e",
+    "decl_sig_sha256": "b02d67cf2522265a01320f188e597f85507661fdd4a1f7d08cab40e26d2bbcd8",
     "axiom_closure_sha256": "2a860a176b49cbfebd3831b4f2b826e1507c8bb718094de566619828a21af1fe",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,15 +13,15 @@
   },
   "summary": {
     "plain_thesis": "Proves the 31-byte tail scan-loop invariant and state-canonicalization theorem for the 32-byte bitmap Brainfuck gap detector.",
-    "formal_envelope": "Symbolic Brainfuck execution synthesis over 32-byte UInt8 lists (byte0 :: tail with tail.length =.",
-    "proof_engine": "Inducts over tail length via scanBody_stateEq and input-buffer extensionality, collapsing any nonzero."
+    "formal_envelope": "Symbolic Brainfuck verification over 32-byte lists with byte0 and a 31-byte tail.",
+    "proof_engine": "Inducts over tail length via scanBody_stateEq, latching nonzero cell10Update flags across 31 steps."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Zero sorrys, zero custom axioms, and zero native_decide in this module (uses assert_no_sorry."
+    "audit_notes": "Zero sorrys, zero custom axioms, and zero native_decide in this module (uses assert_no_sorry)."
   },
   "literature": {
     "bib_keys": [
@@ -59,7 +59,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Exact pure-kernel theorem across all 2^256 32-byte UInt8 inputs (byte0 :: tail.",
+      "validity_envelope": "Exact pure-kernel theorem across all 2^256 32-byte UInt8 inputs (byte0 :: tail).",
       "where_idealization_breaks": [
         "Single-byte UInt8 loop counter restricts bitmap spectrum width to 256 discrete."
       ],
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "Rather than brute-forcing 2^248 distinct 31-byte tail configurations, tape cell 10 acts as a monotone 1-bit.",
     "paper_vs_kernel_trap": "Direct kernel reduction on symbolic 32-byte inputs explodes, and proving full BFState equality after each loop body.",
-    "key_equation_ascii": "tail.length = 31 -> bfRunOnInput gapDetectorBitmapAST (byte0 :: tail) 40000 = some (b",
+    "key_equation_ascii": "tail.length = 31 -> bfRunOnInput gapDetectorBitmapAST (byte0 :: tail) 40000 = some (b)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "heartbeats",
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Exact 31-byte tail length",
       "formal_binder": "(htlen : tail.length = 31)",
-      "what_breaks_if_dropped": "Because bitmapPhases14 hardcodes loop counter cell 13 to 31, a shorter tail (tail.length.",
+      "what_breaks_if_dropped": "Because bitmapPhases14 hardcodes loop counter cell 13 to 31, a shorter tail (tail.length).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -113,7 +113,7 @@
       "simp",
       "omega"
     ],
-    "anti_goodhart_lesson": "Escape elaborator heartbeat cliffs via state-canonicalization invariants and parallel shard splits rather.",
+    "anti_goodhart_lesson": "Avoid elaborator heartbeat cliffs using state-canonicalization invariants like ScanLoopInvariant and modular shards.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

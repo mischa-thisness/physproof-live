@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.NeuralControl.SDPCrown.EllipsoidTheory",
   "fingerprints": {
-    "decl_sig_sha256": "6875d95384bbdf34c371bce9c50c4dbc62c4fab78a6066faef5df6442c0050f0",
+    "decl_sig_sha256": "8b08448103d5042627dc715670b270b530c9e53db886f798944438890edbb337",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.NeuralControl.SDPCrown.sdpCrown_ext_counterexample_without_crossing_box"
     ],
-    "audit_notes": "Clean-room pure-kernel proof of single-layer SDP-CROWN (arXiv:2506.06665, E0, scope=whole, AssertPureKernel."
+    "audit_notes": "Clean-room pure-kernel proof of single-layer SDP-CROWN (arXiv:2506.06665, E0, scope=whole, AssertPureKernel)."
   },
   "literature": {
     "bib_keys": [
@@ -88,9 +88,9 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Origin-crossing condition 0 in [xtilde_i - rhoTilde_i, ",
+      "hypothesis_label": "Origin-crossing condition 0 in [xtilde_i - rhoTilde_i]",
       "formal_binder": "(hcross : ∀ i, |xtilde i| ≤ rhoTilde i)",
-      "what_breaks_if_dropped": "When [xtilde i - rhoTilde i, xtilde i +.",
+      "what_breaks_if_dropped": "Outside the certified ellipsoid interval around xtilde i, bounds fail.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.NeuralControl.SDPCrown.sdpCrown_ext_counterexample_without_crossing_box",
       "witness_module": "PhysProof.Targets.NeuralControl.SDPCrown.EllipsoidTheory"

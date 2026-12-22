@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.Chaitin.Coding",
   "fingerprints": {
-    "decl_sig_sha256": "ef642e545584478f36ace437c2fec5e6ba45584006942abac4f7ffb504e44f7f",
+    "decl_sig_sha256": "eff18abef362d6f58e43b1f0c3d2db6cce9a98ffaa4eb3ea49898e580cbdcb79",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -17,8 +17,8 @@
     }
   },
   "summary": {
-    "plain_thesis": "Constructs object-level PRA AST code terms for combinators, terms, and formulas alongside internal numeral coding.",
-    "formal_envelope": "Covers 120 pure-kernel declarations defining tagTerm AST constructors, substitution and variable-bound simp lemmas, plus.",
+    "plain_thesis": "Builds object-level PRA AST code terms and internal numeral coding matching codeFun, codeTerm, and codeFormula.",
+    "formal_envelope": "Defines tagTerm syntax constructors, substitution lemmas, and bijective coding projections across 120 declarations.",
     "proof_engine": "Chains tagTerm head-tail projections, truncated-subtraction order bounds, and DerivCtx conditional branching."
   },
   "epistemic_audit": {
@@ -46,7 +46,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Uses Cantor-paired tagTerm constructors with PRA strict size bounds dSuccLeTagTerm so bounded iterComb loops.",
+    "hypothesis_delta": "Uses Cantor-paired tagTerm constructors with strict size bounds so bounded loops terminate.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Mathlib.Data.Nat.Pairing and Encodable provide meta-level.",
@@ -80,8 +80,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Acts as a self-hosting syntax serializer representing every combinator, term, and formula node as an inspectable.",
-    "paper_vs_kernel_trap": "Textbooks treat Goedel quoting as transparent, whereas the kernel requires explicit substitution hygiene lemmas and PRA numeral.",
+    "physical_picture": "Serializes combinators, terms, and formulas as coded PRA numerals via tagTerm constructors.",
+    "paper_vs_kernel_trap": "Textbooks treat Goedel quoting as transparent; Lean proves explicit substitution and numeral-coding identities.",
     "key_equation_ascii": "Deriv (eq (tagTerm tag (numeral body)) (numeral (tagCode tag body)))",
     "glossary_anchors": [
       "computability-bb-ck",
@@ -110,15 +110,15 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
-    "headline_decl": "dIfEqTrue",
-    "informal_claim": "Given an internal PRA derivation equating terms x and y, the conditional combinator ifZeroComb.",
+    "headline_decl": "PhysProof.ThirdParty.DeepMind.Chaitin.evalTerm_codeTermZeroTerm",
+    "informal_claim": "Equates internal tagged AST terms with coded meta-level combinator, term, and formula numerals.",
     "key_tactic_idioms": [
       "simp",
       "have",
       "exact",
       "refine"
     ],
-    "anti_goodhart_lesson": "Object-level quoting terms must provably match meta-level codeFun and codeFormula numerals rather.",
+    "anti_goodhart_lesson": "Object-level quoting terms must provably match meta-level codeFun and codeFormula numerals instead of assuming transparency.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

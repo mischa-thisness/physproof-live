@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonCovarianceComparison",
   "fingerprints": {
-    "decl_sig_sha256": "6bba9bb85da960803cef9cce0497027e7e1bd934c5345fdb563dbff9b72b1a1d",
+    "decl_sig_sha256": "7f933a519ccb02a26ead49204dd9d3bda43120cbdd795aeee358281ab141a05c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel two-copy cluster-swap covariance bound with zero sorrys, zero custom axioms, plus."
+    "audit_notes": "Pure-kernel two-copy cluster-swap bound with zero sorrys, zero custom axioms, and explicit non-vacuity checks."
   },
   "literature": {
     "bib_keys": [
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces perturbative polymer log-Z series with nonperturbative unionJoint cluster swaps at nonnegative.",
+    "hypothesis_delta": "Replaces perturbative polymer log-Z series with nonperturbative unionJoint cluster swaps at nonnegative beta.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Has MeasurePreserving integration, not random-cluster.",

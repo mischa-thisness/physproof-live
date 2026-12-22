@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessStructureNative",
   "fingerprints": {
-    "decl_sig_sha256": "40c11854b51b8d6122d5a55997772b80f6b9832933ce5955fe1d5b8f1a319533",
+    "decl_sig_sha256": "c1ee4e6caf9390c141da8be1f2c4201693e268174f4c5fbb2390c6f4336eaaa8",
     "axiom_closure_sha256": "e0a36410ad57f635d75b9cfbcd090c0e79f82530ebec25d41bf2cd8116f39b29",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Zero sorrys (enforced by assert_no_sorry), zero custom axioms, and zero native_decide; uses."
+    "audit_notes": "Zero sorrys (assert_no_sorry), zero custom axioms, and zero native_decide; finite checks use decide +kernel."
   },
   "literature": {
     "bib_keys": [
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Once the initial input instruction consumes byte0, input-free Brainfuck phases evolve tape, pointer Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "After the first input opcode reads byte0, input-free phases evolve tape and pointer independently of trailing bytes.",
     "paper_vs_kernel_trap": "Despite Native in the module name, no theorem uses native_decide: 256x31 checks rewrite List.all_eq_true.",
     "key_equation_ascii": "k < 31 -> bfRunOnInput gapDetectorBitmapAST (byte0 :: singleNonzeroTail k) 22000 = so",
     "glossary_anchors": [

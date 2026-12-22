@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.EuclideanSpinCovering",
   "fingerprints": {
-    "decl_sig_sha256": "f225c7eaed97e99d39a7978319dea42e1a4c463d8c1b06211a5ac5d23e50747e",
+    "decl_sig_sha256": "393908b74c6fb56c6c27d9f44be4cd48a772e32b7d603e457e717ff01a408def",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Proves Spin(n) -> SO(n) is a quotient covering map, two-sheeted for positive dimensions and one-sheeted.",
-    "formal_envelope": "Establishes IsQuotientCoveringMap and IsCoveringMap for toSpecialOrthogonal n, with Fin 2 fibers for 0 <.",
+    "formal_envelope": "Proves toSpecialOrthogonal_isQuotientCoveringMap and toSpecialOrthogonal_isCoveringMap with two-element fibers in positive dimensions.",
     "proof_engine": "Applies compact-to-Hausdorff closed quotient theory with a finite two-element normal subgroup kernel."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel covering-space formalization with zero sorrys and zero custom axioms, including degenerate n =."
+    "audit_notes": "Pure-kernel covering-space formalization with zero sorrys and zero custom axioms, including degenerate n."
   },
   "literature": {
     "bib_keys": [
@@ -59,9 +59,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Exact topological covering-space structure for all natural dimensions n (2-sheeted for n.",
+      "validity_envelope": "Exact topological covering-space structure for all natural dimensions n (2-sheeted for n).",
       "where_idealization_breaks": [
-        "Static compact Euclidean rotation covers rather than 4D Lorentzian SL(2,C) ->."
+        "Static compact Euclidean rotation covers rather than 4D Lorentzian SL(2,C)."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -105,7 +105,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.EuclideanSpin.toSpecialOrthogonal_two_sheeted",
-    "informal_claim": "For every positive dimension n > 0, the homomorphism toSpecialOrthogonal n evenly covers every.",
+    "informal_claim": "For every positive dimension n, the group map toSpecialOrthogonal n forms a two-sheeted covering map over SO(n).",
     "key_tactic_idioms": [
       "have",
       "rw",

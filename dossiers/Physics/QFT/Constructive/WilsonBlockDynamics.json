@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonBlockDynamics",
   "fingerprints": {
-    "decl_sig_sha256": "a25949b03b59a027dd661c9e0354c4f8fdada54800e9b56e9e79892ee9ff52bc",
+    "decl_sig_sha256": "ee68adc7912840d880b37144009a3195cee3ad7c8fa05062a61b2066eeeec8f6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A random-scan heat-bath step chooses a finite link block by weight and averages observables over its.",
+    "physical_picture": "Random-scan heat bath chooses a link block by weight w and averages via the contraction mixture.",
     "paper_vs_kernel_trap": "Single-block L2 updates are idempotent projections, whereas convex mixtures lose idempotence so single-step norm loss differs.",
     "key_equation_ascii": "energy P B beta w f = sum_i w_i * ||f - blockOperator P (B_i) beta f||^2 >= 0",
     "glossary_anchors": [
@@ -114,7 +114,7 @@
       "apply",
       "intro"
     ],
-    "anti_goodhart_lesson": "Include explicit non-idempotence witnesses (lazyRefresh_not_idempotent) so convex mixtures of projections are not.",
+    "anti_goodhart_lesson": "lazyRefresh_not_idempotent shows convex mixtures of projections are not idempotent.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

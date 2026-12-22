@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.SpectralTheory.StrongKadisonKastlerBridge",
   "fingerprints": {
-    "decl_sig_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "decl_sig_sha256": "3dd0508a1efbca56796553b71390461a45b7cdb7f757887661a025a46b417353",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -14,14 +14,14 @@
   "summary": {
     "plain_thesis": "Pure-kernel operator-algebra wrapper (scope=whole, E0, no physical dynamics) re-exporting as a 1-line.",
     "formal_envelope": "Exposes the closed zero-argument universe-polymorphic proposition OAI.KadisonKastler.UniversalStrongStability.{u} via direct term.",
-    "proof_engine": "Forwards the upstream OAI.KadisonKastler proof via exact."
+    "proof_engine": "Forwards OAI.KadisonKastler.universal_strong_stability directly as a term proof."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel CC0-1.0 wrapper (1 theorem, scope=whole, perm_sorry=False, E0 von Neumann."
+    "audit_notes": "Pure-kernel CC0-1.0 wrapper (1 theorem, scope=whole, perm_sorry=False, E0 von Neumann)."
   },
   "literature": {
     "bib_keys": [
@@ -41,9 +41,9 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Exposes zero explicit Hilbert-space or algebra binders in PhysProof (Mathlib.",
+    "hypothesis_delta": "Exposes zero explicit algebra binders, aliasing upstream universe-polymorphic `OAI.KadisonKastler.UniversalStrongStability.{u}` directly.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Mathlib4 defines VonNeumannAlgebra via double.",
       "physlib_physlean": "Not covered in PhysLean/HepLean.",
       "coq_rocq": "No Kadison-Kastler perturbation theory or.",
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "When two unital von Neumann subalgebras acting on the same complex Hilbert Formalized and typechecked directly.",
-    "paper_vs_kernel_trap": "Because unconditional strong Kadison-Kastler stability for non-amenable von Neumann algebras is a famous Formalized and typechecked directly.",
-    "key_equation_ascii": "d_H(ball(M), ball(N)) < eps ==> exists U unitary in B(H), U M U* = N /\\ ||U - I|| <= ",
+    "physical_picture": "Nearby unital von Neumann subalgebras on a Hilbert space enjoy uniform unitary near-conjugacy stability.",
+    "paper_vs_kernel_trap": "The bridge wrapper `universal_strong_kadison_kastler_stability` delegates every von Neumann hypothesis to upstream `OAI.KadisonKastler`.",
+    "key_equation_ascii": "OAI.KadisonKastler.UniversalStrongStability.{u}",
     "glossary_anchors": [
       "assert-pure-kernel",
       "blind-lean-audit",
@@ -87,7 +87,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Von Neumann double-commutant closure versus general C*-",
-      "formal_binder": "VonNeumannAlgebra H (weak-operator / double-commutant c",
+      "formal_binder": "VonNeumannAlgebra H (weak-operator / double-commutant c)",
       "what_breaks_if_dropped": "No VonNeumannAlgebra H binder appears in this wrapper file.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -107,10 +107,7 @@
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Analysis.SpectralTheory.StrongKadisonKastler.universal_strong_kadison_kastler_stability",
     "informal_claim": "Re-exports and verifies kernel purity of OAI.KadisonKastler.UniversalStrongStability.{u}, the bundled universe-polymorphic.",
-    "key_tactic_idioms": [
-      "exact",
-      "simp"
-    ],
+    "key_tactic_idioms": [],
     "anti_goodhart_lesson": "Exposing a bundled universe-polymorphic predicate OAI.KadisonKastler.UniversalStrongStability.{u}.",
     "difficulty_tier": "grad_research"
   },

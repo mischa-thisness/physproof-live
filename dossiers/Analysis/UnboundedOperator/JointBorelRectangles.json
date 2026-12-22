@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.JointBorelRectangles",
   "fingerprints": {
-    "decl_sig_sha256": "d74b62e2e33f11795a49e877c4d04ccac5baa0f93ca97bc9a66b3b996ac7f023",
+    "decl_sig_sha256": "8f0392b4cfa9579e4d275a6b75e9132767fac1fb4d17b389d6143fc377d6715b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -105,7 +105,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "rectangleOp",
+    "headline_decl": "PhysProof.JointBorelRectangles.norm_rectangleOp_apply_le_coordinate",
     "informal_claim": "Pairwise commuting BorelPVM families induce order-independent orthogonal projections and coordinate-wise countably additive.",
     "key_tactic_idioms": [
       "rw",

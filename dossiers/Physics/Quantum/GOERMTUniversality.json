@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GOERMTUniversality",
   "fingerprints": {
-    "decl_sig_sha256": "59dd783bb3042fbd6150855bff561e92e54d52848568a54a9d1947d894210891",
+    "decl_sig_sha256": "b44274ab1b9ddce3bfb2520daf25646aaea132bbe8961315400e860b10cc0268",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "dd125ea362f984d0677b75d3fba1086d6236816f3060a9f427f1c2205fb362ad"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Proves 2x2 real-symmetric SO(2) gap invariance and derives the GOE Wigner surmise.",
-    "formal_envelope": "Native pure-kernel formalization on 2x2 real symmetric matrices Matrix (Fin.",
+    "formal_envelope": "Formalizes 2x2 real symmetric matrices Matrix (Fin 2) (Fin 2) ℝ and Wigner surmise.",
     "proof_engine": "Expresses 2x2 symmetric eigenvalue gap goeGap."
   },
   "epistemic_audit": {
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Because two real symmetric levels can only become degenerate when both diagonal Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Physics texts conflate Wigner's 2x2 surmise with large-N bulk universality and implicitly marginalize Formalized and typechecked directly inside the Lean 4.",
-    "key_equation_ascii": "goeGap(a,b,c) = sqrt((a - c)^2 + 4*b^2) => p_GOE(s) = (pi / 2) * s * exp(-pi * s^2 / ",
+    "physical_picture": "Degenerate levels require zero diagonal gap and coupling, causing linear goeGap repulsion.",
+    "paper_vs_kernel_trap": "Texts conflate the 2x2 surmise with bulk universality; this file stays strictly 2x2.",
+    "key_equation_ascii": "goeGap(a,b,c) = sqrt((a - c)^2 + 4*b^2) => p_GOE(s) = (pi / 2) * s * exp(-pi * s^2)",
     "glossary_anchors": [
       "rh-quantum-chaos",
       "headline-scope-ledger",
@@ -86,7 +86,7 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Nonzero off-diagonal symmetric matrix coupling (codimen",
+      "hypothesis_label": "Nonzero off-diagonal symmetric matrix coupling (codimen)",
       "formal_binder": "off-diagonal coupling b ≠ 0 in goeGap_pos_of_offdiag_ne",
       "what_breaks_if_dropped": "When b = 0, goeGap a 0 c collapses.",
       "witness_kind": "kernel_theorem",

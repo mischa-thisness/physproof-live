@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.HOMMeasurementBridge",
   "fingerprints": {
-    "decl_sig_sha256": "5932d0511a49dda624d1cac8afe1516163004d1185b504ac3f1e27a77b84381b",
+    "decl_sig_sha256": "290b935b4d1f1e2738c1e9d27040f12dd71bceedab536db89e72ad0bf8e235f2",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Requires proof-carrying ket normalization, explicit unitary-group proofs on splitter parameters, and partial.",
+    "hypothesis_delta": "Requires normalized kets, unitary splitter proofs, and traceLeft polarization reductions.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Provides unitary matrices, not CPTP.",
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Translates two-photon beam-splitter amplitudes into operational mixed states, CPTP quantum channels, and coincidence-click POVMs.",
-    "paper_vs_kernel_trap": "Optics derivations freely equate ket amplitudes with detector traces, whereas the kernel requires unitary-to-CPTP lifting.",
+    "paper_vs_kernel_trap": "Optics derivations equate ket norms with click rates, whereas coincidence_after_channel lifts amplitudes through unitary splitterChannel CPTP maps.",
     "key_equation_ascii": "coincidenceMeasurement.measure (splitterChannel t r h (density (bosonInput s) _)) tru",
     "glossary_anchors": [
       "hong-ou-mandel",

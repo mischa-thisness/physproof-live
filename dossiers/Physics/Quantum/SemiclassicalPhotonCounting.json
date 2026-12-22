@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.SemiclassicalPhotonCounting",
   "fingerprints": {
-    "decl_sig_sha256": "1a9703405efcb7830ce5f55e72cc7050970565daeb977261b926b87a6830db5b",
+    "decl_sig_sha256": "a43d34540f6fdf726b077b0f0198ea91293c34c988a081982e534fe379d11437",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "bd272dd10fd612afabc8081118a52f436e1a82dd063446a6e15ccacfdcbef47d"
   },
@@ -139,8 +139,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A steady classical laser exhibits Poissonian shot noise with g2 = 1 Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Textbooks differentiate generating functions formally, whereas Lean proves HasSum Formalized and typechecked directly inside the Lean 4 kernel without unverified domain.",
+    "physical_picture": "Classical intensity fluctuations yield super-Poissonian photon counts with one_le_factorialG2 above the steady-laser shot-noise floor.",
+    "paper_vs_kernel_trap": "Textbooks differentiate generating functions formally, whereas poissonWeight_first_hasSum and countWeight_hasSum justify termwise moments.",
     "key_equation_ascii": "Var(N) = <I> + Var(I) ==> g2(0) = <N(N-1)> / <N>^",
     "glossary_anchors": [
       "assert-pure-kernel"
@@ -165,12 +165,12 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless normalized factorial count",
+    "si_dimensions": "1 (dimensionless normalized factorial count)",
     "codata_or_pdg_anchor": "Exact semiclassical Cauchy-Schwarz floor",
     "characteristic_lab_scale": "4 K InGaAs micropillar quantum-dot emission",
     "breakdown_scale": "High-flux binary click saturation",
     "falsification_protocol": {
-      "observable_inequality": "factorialG2(m) = 1 + rateVariance(m) /",
+      "observable_inequality": "factorialG2(m) = 1 + rateVariance(m).",
       "apparatus_class": "Low-flux or number-resolving Hanbury",
       "refuting_outcome": "Measured g^(2)(0) = 7/2500 << 1 refutes all",
       "executable_check_ref": "PhysProof.antibunch_src_w28_six_photon_fock_step_and_two_step_fock_law_matches_derived"

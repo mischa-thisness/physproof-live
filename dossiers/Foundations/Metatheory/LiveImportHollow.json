@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Metatheory.LiveImportHollow",
   "fingerprints": {
-    "decl_sig_sha256": "cebf7d76618d92992da64b5b9f95a21a2b653d82e9e29e1611526fa0b143752c",
+    "decl_sig_sha256": "255a5d48f526e7965ad5c10f60d7ec363c5985d4c7c7c686d4cf838a4563246e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Certifies nontrivial first Cech cohomology (H1Nontrivial) on a hardcoded 11-node, 13-edge finite DAG modeling a hollow-triangle.",
-    "formal_envelope": "Defines the 11-constructor enum LiveV, 13-edge relation impB/imp, and precomputed reachable table downList; proves.",
+    "formal_envelope": "Defines the 11-vertex LiveV enum, 13-edge relation imp, and reachable table downList.",
     "proof_engine": "Verifies irreflexivity, transitive down-set closure, and MemDown equivalence by finite decidable case."
   },
   "epistemic_audit": {
@@ -26,7 +26,7 @@
       "PhysProof.Metatheory.LiveImportHollow.liveHollow_triple_empty",
       "PhysProof.Metatheory.LiveImportHollow.no_common_ABC"
     ],
-    "audit_notes": "Pure finite kernel proof verified by decide and finite case analysis (perm_sorry=False, zero custom."
+    "audit_notes": "Pure finite kernel proof verified by decide and finite case analysis (perm_sorry=False, zero custom)."
   },
   "literature": {
     "bib_keys": [
@@ -93,7 +93,7 @@
     {
       "hypothesis_label": "Transitive edge closure in downList_closed",
       "formal_binder": "(hab : imp a b)",
-      "what_breaks_if_dropped": "In downList_closed (∀ m a b : LiveV, a ∈ downList m →.",
+      "what_breaks_if_dropped": "In downList_closed (∀ m a b : LiveV, a ∈ downList m →).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -118,7 +118,7 @@
       "rcases",
       "exact"
     ],
-    "anti_goodhart_lesson": "Verify transitive closure of explicit down-set lists against inductive reachability rather.",
+    "anti_goodhart_lesson": "Prove explicit downList tables equivalent to inductive MemDown reachability instead of trusting manual enumeration.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

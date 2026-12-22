@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.Measure.FKCRTBridge",
   "fingerprints": {
-    "decl_sig_sha256": "74202d4253a55d404f8622bfcd0c5f0d54e125ece2900556d0002d53ceaa46c4",
+    "decl_sig_sha256": "12a13f913a8c188c5ca7715e41ae1e57f1bdc1c8dea3064209920279f681f30d",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Pure-kernel bridge module re-exporting the clause-packaged theorem that finite Fortuin-Kasteleyn weighted random planar maps converge.",
     "formal_envelope": "Re-exports OAI.FKCRT.finite_fk_maps_converge_to_brownian_crt : OAI.FKCRT.MainStatement as a zero-binder term-mode alias and certifies zero sorrys.",
-    "proof_engine": "Delegates directly to the upstream vendored OAI.FKCRT proof term via exact."
+    "proof_engine": "Delegates directly to the upstream vendored OAI.FKCRT proof term via a zero-binder term-mode alias."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
@@ -43,7 +43,7 @@
     },
     "hypothesis_delta": "Takes zero local binders in FKCRTBridge.lean; directly re-exports the clause-packaged upstream proposition OAI.FKCRT.MainStatement.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Builds on Mathlib4 measure theory, metric spaces.",
       "physlib_physlean": "Absent from PhysLean/HepLean, which focuses on perturbation theory.",
       "coq_rocq": "No formalization of Fortuin-Kasteleyn random planar map CRT.",
@@ -87,7 +87,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Critical Fortuin-Kasteleyn weighting and n^(-1/4) dista",
-      "formal_binder": "OAI.FKCRT.MainStatement (critical FK cluster weight q i",
+      "formal_binder": "OAI.FKCRT.MainStatement (critical FK cluster weight q i)",
       "what_breaks_if_dropped": "finite_fk_maps_converge_to_brownian_crt has zero local binders in FKCRTBridge.lean; all critical FK cluster-weight.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -107,10 +107,7 @@
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Analysis.Measure.FKCRT.finite_fk_maps_converge_to_brownian_crt",
     "informal_claim": "Re-exports and pure-kernel certifies the clause-packaged upstream proposition OAI.FKCRT.MainStatement packaging Gromov-Hausdorff-Prokhorov scaling clauses.",
-    "key_tactic_idioms": [
-      "exact",
-      "simp"
-    ],
+    "key_tactic_idioms": [],
     "anti_goodhart_lesson": "A wrapper theorem over an opaque upstream proposition could trivially pass.",
     "difficulty_tier": "grad_research"
   },

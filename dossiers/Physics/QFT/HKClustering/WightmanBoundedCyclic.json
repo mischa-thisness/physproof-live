@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.HKClustering.WightmanBoundedCyclic",
   "fingerprints": {
-    "decl_sig_sha256": "270db199b039060d6cd7c46a23ad928bf4cdd87198f7e0913907e8482b588d76",
+    "decl_sig_sha256": "f3c537a218ac5d672c84d42e211d0b135feecf6f68ed155860aefdb8fa598a83",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -79,8 +79,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Genuine local quantum fields generate a dense span of Hilbert-space states using Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Global vacuum cyclicity only inspects globalAlgebra, allowing degenerate nets to assign trivial scalars Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "Local operators on bounded regions generate dense Fock vectors in freeRealization_isBoundedCyclic.",
+    "paper_vs_kernel_trap": "Global cyclicity misses trivial local regions, which IsBoundedCyclic catches via onePoint_not_boundedCyclic.",
     "key_equation_ascii": "closure(bigcup_{IsBounded O} regionAlgebra(O) * Omega) = BoseFockSpace(m)",
     "glossary_anchors": [
       "aqft-wightman",

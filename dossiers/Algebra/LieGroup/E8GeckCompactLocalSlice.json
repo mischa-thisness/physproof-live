@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactLocalSlice",
   "fingerprints": {
-    "decl_sig_sha256": "53816749042f66d64082903299109c1111ab7d50f80084f96f32eab4335943f3",
+    "decl_sig_sha256": "5d3b8c25bd614f60967d674ae1f400e3ee757ef46e8b75572a75538a738af3bb",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Infinitesimal operators preserving the compact E8 Lie bracket must lie in tangent derivations because.",
+    "physical_picture": "Infinitesimal bracket-preserving operators lie in tangent derivations because defect vanishes to first order.",
     "paper_vs_kernel_trap": "Textbooks invoke Cartan closed-subgroup theorems implicitly, whereas Lean requires proving transverse complement vanishing via antilipschitz.",
     "key_equation_ascii": "(1 + T)[x, y] = [(1 + T)x, (1 + T)y] => defect(T)(x, y) = [T x, T y], ker(defect) = D",
     "glossary_anchors": [
@@ -88,8 +88,8 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Bracket preservation of 1 + T",
-      "formal_binder": "(hT : ∀ x y, (1 + T : Operator) ⁅x, y⁆ = ⁅(1 + T : Oper",
-      "what_breaks_if_dropped": "Without bracket preservation for the perturbed identity operator, linear defect no.",
+      "formal_binder": "(hT : ∀ x y, (1 + T : Operator) ⁅x, y⁆ = ⁅(1 + T : Oper))",
+      "what_breaks_if_dropped": "Without bracket preservation for the perturbed identity operator, linear defect no longer equals the quadratic bracket term.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

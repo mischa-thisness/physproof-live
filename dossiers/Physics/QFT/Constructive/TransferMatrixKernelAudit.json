@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Build-time audit module with zero local declarations verifying eight imported transferMatrix_squareRoot lemmas use only.",
+    "plain_thesis": "Build-time audit module with zero local declarations verifying eight imported transferMatrix_squareRoot lemmas use only standard axioms.",
     "formal_envelope": "Imports TransferMatrix and AssertPureKernel, executing eight assert_pure_kernel checks restricting transitive axioms.",
-    "proof_engine": "Compile-time AssertPureKernel environment reflection verifying transitive axiom closure equals {propext."
+    "proof_engine": "Compile-time AssertPureKernel environment checks restricting transitive axioms to propext, Classical.choice, and Quot.sound."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -87,8 +87,8 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Standard-axiom-only transitive dependency cone",
-      "formal_binder": "[AssertPureKernel transitive axiom check on TransferMat",
-      "what_breaks_if_dropped": "If any of the eight audited TransferMatrix lemmas transitively depends.",
+      "formal_binder": "[AssertPureKernel transitive axiom check on TransferMat]",
+      "what_breaks_if_dropped": "If any of the eight audited TransferMatrix lemmas transitively depends on a nonstandard axiom, compilation fails.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -103,17 +103,7 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": null,
-  "ai_rlvr": {
-    "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "None",
-    "informal_claim": "The eight listed transferMatrix_squareRoot lemmas in TransferMatrix depend exclusively on propext, Classical.choice.",
-    "key_tactic_idioms": [
-      "exact",
-      "simp"
-    ],
-    "anti_goodhart_lesson": "Prevents silent axiom smuggling through transitive imports: an RL prover.",
-    "difficulty_tier": "grad_research"
-  },
+  "ai_rlvr": null,
   "explorer_hooks": null,
   "open_next_step": "Extend pure-kernel build certificates from TransferMatrix path-beta lemmas."
 }

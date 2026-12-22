@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded",
   "fingerprints": {
-    "decl_sig_sha256": "307c30ba0ac33fe1b1a71da408d2ce08214f1fd3de734aad9a8ff17a10c250f2",
+    "decl_sig_sha256": "1252ab355aa812a73f2fdf940bb7c9dc3b6ca566aeb809b44ebe8b9620fcc755",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -42,12 +42,12 @@
       },
       "direct_formalized_source": {
         "bib_key": "Schmudgen2012",
-        "ref": "Ch. 4.3 & Ch. 5 (Unbounded Borel Functional Calculus & ",
+        "ref": "Ch. 4.3 & Ch. 5.",
         "role": "Primary mathematical blueprint for constructing int f dE via amplitude truncations."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Proves exact domain-and-action equality T = unbOperatorB E idℂ idℂ_measurable for every.",
+    "hypothesis_delta": "Proves exact domain-and-action equality `T = unbOperatorB E idℂ idℂ_measurable` for every self-adjoint `T`.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib4 provides bounded C*-algebraic continuous.",
@@ -67,7 +67,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Pure mathematical unbounded operator calculus on arbitrary complete complex Hilbert.",
       "where_idealization_breaks": [
-        "Distributional symbols (such as Dirac delta functions delta(E ."
+        "Distributional symbols (such as Dirac delta functions delta(E))."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -81,8 +81,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Applying an unbounded measurable symbol f to a spectral decomposition E clips f Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Textbooks assert D(f(T)) linearity in one line and write weak inner-product integrals with arbitrary test.",
+    "physical_picture": "Applying an unbounded measurable symbol `f` to `BorelPVM` clips amplitudes and takes Cauchy limits via `unbOpB`.",
+    "paper_vs_kernel_trap": "Textbooks assert Borel domain linearity casually, whereas spectral_theoremB_operator constructs D(int f dE) with explicit L2 bounds.",
     "key_equation_ascii": "D(int f dE) = {x in H | int_R |f(t)|^2 d<x, E(t)x> < inf} ;  T = int_R t dE_T(t)",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -94,7 +94,7 @@
     {
       "hypothesis_label": "L2 square-integrability of symbol f against scalar spec",
       "formal_binder": "(hx : x ∈ unbDomainB E f)",
-      "what_breaks_if_dropped": "Without hx : x in unbDomainB E f (L2 integrability.",
+      "what_breaks_if_dropped": "Without hx : x in unbDomainB E f (L2 integrability).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -123,5 +123,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend unbOpB to prove the full Borel spectral mapping."
+  "open_next_step": "Extend unbOpB to prove the full Borel spectral mapping theorem."
 }

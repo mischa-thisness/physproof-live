@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Metatheory.TegmarkIPAM",
   "fingerprints": {
-    "decl_sig_sha256": "957a896c02f3f38c283a963d8c390bfbaaea21ccfcf823a06290c4588a550dcd",
+    "decl_sig_sha256": "096ea7d8a93aa3441feccfeea8fec8dca066679f6fe2beac37f23e0348b68f89",
     "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
     "empirical_links_sha256": "3248c26b63cc2892cd2d85428e5f92dc172ef53f73e49e957e75aff051fdc34c"
   },
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.Metatheory.TegmarkIPAM.self_export_must_be_architected"
     ],
-    "audit_notes": "Carries 3 permanent-by-design frontier sorry declarations listed in tegmarkPermanentGaps (perm_sorry=True."
+    "audit_notes": "Carries 3 permanent-by-design frontier sorry declarations listed in tegmarkPermanentGaps (perm_sorry=True)."
   },
   "literature": {
     "bib_keys": [
@@ -77,8 +77,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Mathematical proxies isolate idealized mechanisms behind interpretability claims: cyclic residues embed faithfully Formalized and typechecked directly.",
-    "paper_vs_kernel_trap": "Two caveats govern this module: first, classifyTegmarkClaim and all 25 verdict theorems Formalized and typechecked directly inside.",
+    "physical_picture": "Audits 25 TegmarkClaim tags via proxy theorems such as clock_is_a_character; three open gaps retain sorry.",
+    "paper_vs_kernel_trap": "classifyTegmarkClaim assigns verdict tags directly, while three named gap theorems remain sorry.",
     "key_equation_ascii": "classifyTegmarkClaim : TegmarkClaim -> TegmarkVerdict",
     "glossary_anchors": [
       "permanent-sorry-registry",
@@ -107,7 +107,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "TegmarkClaim",
+    "headline_decl": "PhysProof.Metatheory.TegmarkIPAM.tegmark_claims_audit",
     "informal_claim": "Confirms by definitional reflexivity (rfl) that classifyTegmarkClaim maps the enum.",
     "key_tactic_idioms": [
       "decide",

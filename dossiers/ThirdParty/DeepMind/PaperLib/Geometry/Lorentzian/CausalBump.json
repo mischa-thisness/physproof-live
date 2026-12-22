@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lorentzian.CausalBump",
   "fingerprints": {
-    "decl_sig_sha256": "3d87a296dbc76ca36c40bd55fcb29335b96f0ec49f8a1059ad45669cfde9079e",
+    "decl_sig_sha256": "c89ecedb5759172e45e6e96fca977538e70276fd1b352ae5513c0ec4a74e345f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -18,7 +18,7 @@
   },
   "summary": {
     "plain_thesis": "Constructs compactly supported Lorentzian causal bumps with strictly positive future causal derivatives wherever positive.",
-    "formal_envelope": "Proves gradient and domination lemmas on general smooth Lorentzian manifolds, and local.",
+    "formal_envelope": "Gradient and domination lemmas on smooth Lorentzian manifolds plus local future-causal bump functions.",
     "proof_engine": "Flat-space exponential-reciprocal cone gluing, Fréchet derivative positivity bounds, and compact-set."
   },
   "epistemic_audit": {

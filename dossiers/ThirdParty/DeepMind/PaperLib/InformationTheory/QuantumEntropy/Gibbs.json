@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.InformationTheory.QuantumEntropy.Gibbs",
   "fingerprints": {
-    "decl_sig_sha256": "d326b7a20b8e3e205122e412f0bac10d4a3700c82e7246b6e4020aac3b1f02e2",
+    "decl_sig_sha256": "002eaba767e5a18c0ee44564cd6e49865c6aeb2dfd1e0f98474694d15a81dd8a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -80,8 +80,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "At positive temperature, the canonical Gibbs density matrix uniquely minimizes expected energy Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Textbooks assume nonempty spaces and real traces implicitly, whereas Lean requires Nonempty witnesses Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "At unit inverse temperature, gibbsDensity uniquely minimizes expected energy minus von Neumann entropy over all density matrices.",
+    "paper_vs_kernel_trap": "Textbooks treat index sets as nonempty and traces as real, whereas Lean requires Nonempty witnesses and explicit RCLike.re calls.",
     "key_equation_ascii": "F(H) = -log Re Tr(exp(-H)) <= Re Tr(rho * H) - S(rho), eq iff rho = rho_Gibbs(H)",
     "glossary_anchors": [
       "landauer-principle",

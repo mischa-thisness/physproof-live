@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.HKClustering.WightmanRealization",
   "fingerprints": {
-    "decl_sig_sha256": "f3c604dd71bc0fe6e3475387de5cf097ad5cc852b2e94334b831deaa175b3fb2",
+    "decl_sig_sha256": "f5c29287461044efbc92afd0ade21677bc8ccc9395e236763279382b75a8bba1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -79,8 +79,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "An abstract net of regional laboratory observables inherits exponential correlation decay once Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Informal AQFT papers silently identify abstract C-star net elements with concrete Hilbert-space operators Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "Representing a local algebra on a Wightman Hilbert space transfers exponential clustering bounds.",
+    "paper_vs_kernel_trap": "Abstract nets lack Hilbert operators, so WightmanRealization binds hk and qft explicitly.",
     "key_equation_ascii": "|omega(a*b) - omega(a)*omega(b)| <= exp(-Delta * r) * stateLegs(a, b)^(1/4)",
     "glossary_anchors": [
       "aqft-wightman",
@@ -90,8 +90,8 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Time-collar commutativity of net observables",
-      "formal_binder": "(hc : ∀ t : ℝ, |t| < r → Commute (hk.poincareAction (ti",
-      "what_breaks_if_dropped": "Without commutation across the open time collar |t| <.",
+      "formal_binder": "(hc : ∀ t : ℝ, |t| < r → Commute (hk.poincareAction (ti)))",
+      "what_breaks_if_dropped": "Without commutation across the open time collar |t|.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

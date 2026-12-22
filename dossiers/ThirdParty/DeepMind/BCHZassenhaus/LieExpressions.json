@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.BCHZassenhaus.LieExpressions",
   "fingerprints": {
-    "decl_sig_sha256": "e1c1b6b9782885af381b85d9f6fcce378d289864a300be8e12f21b48a40ed10a",
+    "decl_sig_sha256": "c7b4f0308049c1424b0c6d2bb8a641025ed69205294b4a46dd651b9d45ad59d4",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -26,7 +26,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Vendored Apache-2.0 DeepMind module with zero sorry and zero custom axioms, proving."
+    "audit_notes": "Apache-2.0 DeepMind port with zero sorrys, proving closure of iterated adjoint commutators."
   },
   "literature": {
     "bib_keys": [
@@ -93,7 +93,7 @@
     {
       "hypothesis_label": "Skew-adjointness of first commutator argument",
       "formal_binder": "(hx : x ∈ skewAdjoint 𝒜)",
-      "what_breaks_if_dropped": "Commuting a self-adjoint element with a skew-adjoint element produces a self-adjoint.",
+      "what_breaks_if_dropped": "Commuting a self-adjoint element with a skew-adjoint element produces a self-adjoint result instead of skew-adjoint.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -118,7 +118,7 @@
       "induction",
       "have"
     ],
-    "anti_goodhart_lesson": "Proving skew-adjoint preservation on ring commutators x*y - y*x prevents.",
+    "anti_goodhart_lesson": "Proving skew-adjoint closure on ring commutators x*y - y*x prevents silent loss of anti-Hermiticity when composing nested adPow expressions.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridLayerEntropy",
   "fingerprints": {
-    "decl_sig_sha256": "8f8aadd7ae9e02d4546fe387009231c2780a6b1261d86fca766e52a13d5510c5",
+    "decl_sig_sha256": "12c928ad60dc97927408f947fb0291bafecca70fd8eca05715ddfc8820fc891f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves a sharp factor-one linear area law S(A) <= (log q) * boundary(A) for any single.",
+    "plain_thesis": "Proves S(A) <= (log q) * boundary(A) for any single disjoint layer on a product state.",
     "formal_envelope": "For layerProductState layer c = runEdgeLayers [layer] (productGround c) on an L x L.",
     "proof_engine": "Pure two-site marginal isolation, subadditivity across disjoint dimers, and layer-dressed Hamiltonian conjugation."
   },
@@ -31,7 +31,7 @@
     "lineage": {
       "origin": {
         "bib_key": "LiebRuskai1973",
-        "ref": "Sec. II (subadditivity and pure-bipartite marginal rank",
+        "ref": "Sec. II (subadditivity and pure-bipartite marginal rank)",
         "role": "Bounds a single site's marginal entropy inside a pure two-qudit state."
       },
       "direct_formalized_source": {
@@ -86,7 +86,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Disjoint single-layer gate supports",
-      "formal_binder": "(hd : (g :: gs).Pairwise (fun g k => Disjoint (EdgeSite",
+      "formal_binder": "(hd : (g :: gs).Pairwise (fun g k => Disjoint (EdgeSite)))",
       "what_breaks_if_dropped": "Without pairwise-disjoint edge supports in EdgeLayer (or without starting from a product state).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -112,7 +112,7 @@
       "rw",
       "exact"
     ],
-    "anti_goodhart_lesson": "Distinguishing fresh product inputs (1 log q) from pre-entangled inputs (2 log.",
+    "anti_goodhart_lesson": "Separates product-input layers (1 log q per edge) from pre-entangled inputs (2 log q per edge).",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

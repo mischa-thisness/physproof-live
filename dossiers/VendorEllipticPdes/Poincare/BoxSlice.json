@@ -1,7 +1,7 @@
 {
   "module": "EllipticPdes.Poincare.BoxSlice",
   "fingerprints": {
-    "decl_sig_sha256": "69af8459f3350f6087e98aed25bcdb5e2c844e4f0c8970159fe69789303008b5",
+    "decl_sig_sha256": "19e379103d8634b099fb3826544b58d0a108d04d4981746a1b49a8f7686a2133",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -17,7 +17,7 @@
     }
   },
   "summary": {
-    "plain_thesis": "Poincare/Geometry.lean reduces coercivity of the bilinear.",
+    "plain_thesis": "Proves slice and H01 Poincaré bounds on coordinate boxes.",
     "formal_envelope": "Checks 8 kernel declarations in BoxSlice.",
     "proof_engine": "Verified via Lean 4 kernel (have, rw)."
   },

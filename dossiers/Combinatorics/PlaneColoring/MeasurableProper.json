@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Combinatorics.PlaneColoring.MeasurableProper",
   "fingerprints": {
-    "decl_sig_sha256": "ee2429570e65937601c82f3e97e92f307a5d4c019cbf990e566b75c40190fad4",
+    "decl_sig_sha256": "2a3b1bd0697a258918a040913806fed91144300f6ca0a875825a3face9a9add9",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -19,7 +19,7 @@
   "summary": {
     "plain_thesis": "Proves that any Lebesgue almost-everywhere measurable pointwise proper unit-distance coloring of the Euclidean plane.",
     "formal_envelope": "Establishes probability instances for normalizedAngleMeasure and circleMeasure, unit-norm almost-everywhere lemmas, and weakMeasurableColoring_of_aemeasurable_proper.",
-    "proof_engine": "Pushes uniform interval measure onto the unit circle and shows."
+    "proof_engine": "Pushes normalized angle measure onto the unit circle and shows unit pairs occur almost everywhere."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",

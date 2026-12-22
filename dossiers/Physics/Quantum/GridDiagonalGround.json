@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GridDiagonalGround",
   "fingerprints": {
-    "decl_sig_sha256": "0c5bbf86af786e8acdc28ab49589df640a4db0b395692d334655ff5317284656",
+    "decl_sig_sha256": "28ce28fa71983f17e7c9f946fa08e82f79bc206fdf41fc93d2b19185254dc6d9",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Covers arbitrary finite-grid configuration-diagonal matrices regardless of interaction locality, requiring.",
+    "hypothesis_delta": "Applies to arbitrary finite-grid configuration-diagonal matrices without locality restrictions, requiring only a unique normalized ground vector.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Provides Matrix.diagonal without quantum partial.",
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Operators diagonal in the lattice configuration basis lack off-diagonal quantum fluctuations, forcing Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Informal proofs quotient out global complex phases implicitly, whereas State L q vectors Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "Diagonal lattice operators lack off-diagonal hopping, forcing any unique normalized ground state to be a single product vector up to phase.",
+    "paper_vs_kernel_trap": "Physics texts ignore global phases tacitly, whereas diagonal_uniqueGround_eq_phase_productGround extracts the unit complex phase explicitly.",
     "key_equation_ascii": "UniqueGround(diag(d), Omega, E0)  ==>  Omega = exp(i*theta)|c>  and  S(Omega, A) = 0",
     "glossary_anchors": [
       "lean4",

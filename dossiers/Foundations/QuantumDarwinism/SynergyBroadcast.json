@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.SynergyBroadcast",
   "fingerprints": {
-    "decl_sig_sha256": "e25c8bf69dc181c49fb48b5a19fcb3f060962c705bc62053d15715d287f2b3bc",
+    "decl_sig_sha256": "126b446657ebe665a8ebe97e00670d728532b46c86c2b64e7c0aed4e53c07071",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -61,7 +61,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Exact for discrete N-fragment axiomatic entropy profiles with N >=.",
+      "validity_envelope": "Exact for discrete N-fragment axiomatic entropy profiles with N.",
       "where_idealization_breaks": [
         "At N = 0 the empty environment violates Araki-Lieb."
       ],
@@ -107,7 +107,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "synergy_not_pure",
-    "informal_claim": "For every positive fragment count N, no pure global system-environment state can.",
+    "informal_claim": "For every positive fragment count N, no pure global state realizes synergyBroadcastSetup with zero proper-subset mutual information.",
     "key_tactic_idioms": [
       "have",
       "rw",
@@ -118,5 +118,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Instantiate the abstract N-fragment synergy entropy profile with an explicit."
+  "open_next_step": "Instantiate the abstract N-fragment synergy entropy profile with an explicit multipartite classical or quantum state realizing zero proper-subset mutual information."
 }

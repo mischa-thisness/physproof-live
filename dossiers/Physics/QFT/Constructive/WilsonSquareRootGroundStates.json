@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonSquareRootGroundStates",
   "fingerprints": {
-    "decl_sig_sha256": "08e722f884c9b6a004d6d15b0d5a7a4bf10552988ff2c0a3833a9ac40af2e47c",
+    "decl_sig_sha256": "a6555449768a1d5e1eb7a18b4040642da2deea5b9448089f20817cdda0ac0810",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -45,7 +45,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Pairs explicit operator positivity against Mathlib CFC.sqrt zero-collapse and proves.",
+    "hypothesis_delta": "Pairs operator positivity against CFC.sqrt zero-collapse for gap transfer.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Supplies CFC.sqrt on C*-algebras without.",
@@ -79,9 +79,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Reflection positivity certifies a positive two-step transfer operator whose operator square root Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Mathlib defines CFC.sqrt to return zero whenever operator positivity fails, so omitting 0 Formalized and typechecked directly inside the Lean 4.",
-    "key_equation_ascii": "T >= 0, ||T w|| <= delta ||w|| (w perp v0)  ==>  ||(CFC.sqrt T) w|| <= sqrt(delta) ||",
+    "physical_picture": "A positive two-step Wilson transfer operator keeps a unique positive ground state under CFC.sqrt.",
+    "paper_vs_kernel_trap": "Omitting operator positivity makes CFC.sqrt return zero, invalidating gap bounds in not_sqrt_gap_delta.",
+    "key_equation_ascii": "sqrtTransferL2 (μ := μ) β S hS = 0 ∧ ‖sqrtTransferL2 (μ := μ) β S hS‖ ≠ √‖transferL2 μ β S hS‖ ∧ ∀ δ : ℝ, ¬ √δ < ‖sqrtTransferL2 (μ := μ) β S hS‖",
     "glossary_anchors": [
       "assert-pure-kernel",
       "gate0-anti-goodhart",
@@ -110,14 +110,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "sqrt_groundState_of_groundState",
-    "informal_claim": "If positive T has simple norm-attaining eigenvector v and orthogonal.",
+    "informal_claim": "If positive T has simple top eigenvector v and gap delta < ||T||, CFC.sqrt T keeps the ray and gap.",
     "key_tactic_idioms": [
       "have",
       "rw",
       "norm_num",
       "exact"
     ],
-    "anti_goodhart_lesson": "Mathlib's CFC.sqrt silently returns 0 whenever 0 <=.",
+    "anti_goodhart_lesson": "CFC.sqrt collapses to zero whenever operator positivity fails.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

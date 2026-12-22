@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Awareness.RichClassifier",
   "fingerprints": {
-    "decl_sig_sha256": "a4a683b28f5b95e9bbb49928c3cc87f3b936a9bffdf888a78222283dfbf25648",
+    "decl_sig_sha256": "bb2dccce452a540538af05a4500f6d62124352eb5b7f69c7b84d19d1e90a83e1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -131,5 +131,5 @@
       }
     ]
   },
-  "open_next_step": "Reflect a miniature CIC typechecker in Lean so A3Rich classifies."
+  "open_next_step": "Reflect a miniature CIC typechecker in Lean so A3Rich classifies proof terms structurally rather than Brainfuck programs via bfClassify."
 }

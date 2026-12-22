@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.SegalFieldLocalAlgebras",
   "fingerprints": {
-    "decl_sig_sha256": "ce1888bd70b9d06eac138967c45a0dfc0c276a7466d292f02ccdcab9854d7fd9",
+    "decl_sig_sha256": "2de1e34d6a9b4943ae2a81b38bd15df41a804a7cf023a3f18bc44777752bde8c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Exponentiating smeared scalar fields into bounded unitaries turns unbounded field operators Formalized and typechecked directly inside the Lean 4 kernel.",
-    "paper_vs_kernel_trap": "Trivial scalar algebras automatically satisfy isotony and locality, so the kernel proves off-diagonal Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "Stone exponentiation turns smeared fields into bounded unitaries generating norm-closed local star-algebras.",
+    "paper_vs_kernel_trap": "Scalar algebras satisfy locality trivially, so univ_has_nonscalar certifies non-trivial local operators.",
     "key_equation_ascii": "(forall f in K, g in L, Im <f, g> = 0) -> A in segalLocalAlgebra K -> B in segalLocal",
     "glossary_anchors": [
       "aqft-wightman",
@@ -86,9 +86,9 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Vanishing symplectic inner product (spacelike separatio",
+      "hypothesis_label": "Vanishing symplectic inner product (spacelike separatio)",
       "formal_binder": "(hKL : ∀ f ∈ K, ∀ g ∈ L, (@inner ℂ h _ f g).im = 0)",
-      "what_breaks_if_dropped": "When the imaginary inner product is nonzero across timelike.",
+      "what_breaks_if_dropped": "When the imaginary inner product is nonzero across timelike regions, Segal unitaries fail to commute.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

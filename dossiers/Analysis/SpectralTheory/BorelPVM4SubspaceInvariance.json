@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.SpectralTheory.BorelPVM4SubspaceInvariance",
   "fingerprints": {
-    "decl_sig_sha256": "765d2e58672397d45081098688db9015ac4ba588c2d21d38f81b966c614b174d",
+    "decl_sig_sha256": "eb7018814ce0baca7ee62de47a7653844bbd74b31730565fdd4a47cb2a2301f1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Motivated by quantum superselection sectors, a closed subspace preserved separately by four commuting spectral.",
-    "paper_vs_kernel_trap": "Papers invoke Dynkin pi-lambda arguments implicitly, whereas Lean builds stableMeasurableSpace via disjointed unions and compares.",
+    "paper_vs_kernel_trap": "Papers invoke pi-lambda arguments implicitly, whereas `stableMeasurableSpace` proves sigma-algebra closure directly using `stable_iUnion_disjoint`.",
     "key_equation_ascii": "(forall i in Fin 4, E_i(B) K <= K) and IsClosed(K) ==> forall Borel S <= R^4, E(S) K ",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -117,5 +117,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Link marginal subspace invariance to isometric sector compression for relativistic."
+  "open_next_step": "Link marginal subspace invariance to isometric sector compression for joint Borel PVMs."
 }

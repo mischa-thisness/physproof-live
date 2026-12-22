@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.SpectralTheory.FreeEntropySeparationBridge",
   "fingerprints": {
-    "decl_sig_sha256": "0bfc72cc7fddac77e6bc236c82e2fc68994fea7dd33727c1cca7856743891075",
+    "decl_sig_sha256": "4ee36d10e1a0fcd084cde433b648b9bf9008cd2b4cdee3e482d527e2405c0288",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel CC0-1.0 wrapper (1 theorem, scope=whole, perm_sorry=False, E0 free probability, no physical."
+    "audit_notes": "Pure-kernel CC0-1.0 wrapper (1 theorem, scope=whole, perm_sorry=False, E0 free probability)."
   },
   "literature": {
     "bib_keys": [
@@ -43,7 +43,7 @@
     },
     "hypothesis_delta": "Stated at fixed universe H : Type over Mathlib VonNeumannAlgebra H, pairing.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Mathlib4 defines VonNeumannAlgebra H on.",
       "physlib_physlean": "Not covered in PhysLean/HepLean.",
       "coq_rocq": "No free probability or Voiculescu.",
@@ -107,10 +107,7 @@
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Analysis.SpectralTheory.FreeEntropySeparation.voiculescu_free_entropy_separation",
     "informal_claim": "There exist a complex Hilbert space H : Type, a von Neumann.",
-    "key_tactic_idioms": [
-      "exact",
-      "simp"
-    ],
+    "key_tactic_idioms": [],
     "anti_goodhart_lesson": "Formulating separation as a concrete existential witness over Mathlib VonNeumannAlgebra.",
     "difficulty_tier": "grad_research"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Classical.DiscreteMechanics.DiscreteNoether",
   "fingerprints": {
-    "decl_sig_sha256": "ce6037e3905ac2b18a48b11d93e4a7034d829ab233ee2daf84889b57335e553f",
+    "decl_sig_sha256": "08078a864bd1d8c4601de8c47a0eaf58716cd59d25c5e018ac3203b82687fe32",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Proves the multi-DOF Discrete Noether Theorem in pure-kernel Fréchet mechanics, establishing exact N-step momentum conservation for general symmetries.",
-    "formal_envelope": "Arbitrary real InnerProductSpace Q for general discrete Lagrangians, specialized to trapezoidal Lagrangians (h != 0, Differentiable.",
+    "formal_envelope": "Arbitrary real InnerProductSpace Q for general discrete Lagrangians, specialized to trapezoidal Lagrangians with nonzero step h.",
     "proof_engine": "Differentiates one-parameter symmetry invariance at s = 0, equates plus and minus discrete Noether."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "In-house pure-kernel variational mechanics (E0, scope=whole, AssertPureKernel on all 11 theorems, 20 local declarations, zero custom."
+    "audit_notes": "In-house pure-kernel variational mechanics (E0, scope=whole, AssertPureKernel on all 11 theorems, 20 local declarations, zero custom)."
   },
   "literature": {
     "bib_keys": [
@@ -77,9 +77,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "When a continuous symmetry leaves every single-step discrete Lagrangian invariant, interior slot derivatives cancel pairwise via the discrete.",
+    "physical_picture": "When a continuous symmetry leaves every discrete Lagrangian step invariant, interior derivatives cancel pairwise via discrete_noether_telescoping.",
     "paper_vs_kernel_trap": "Paper proofs apply partial-derivative chain rules implicitly to Ld(q0, q1), whereas Lean requires joint uncurried Fréchet differentiability DifferentiableAt R.",
-    "key_equation_ascii": "D1 Ld(q_k,q_{k+1})(xi(q_k)) + D2 Ld(q_k,q_{k+1})(xi(q_{k+1})) = 0 & DEL  ==>  J_d(q_N",
+    "key_equation_ascii": "D1 Ld(q_k,q_{k+1})(xi(q_k)) + D2 Ld(q_k,q_{k+1})(xi(q_{k+1})) = 0 & DEL  ==>  J_d(q_N)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "mathlib4",
@@ -90,7 +90,7 @@
     {
       "hypothesis_label": "Discrete Euler-Lagrange stationarity along the trajecto",
       "formal_binder": "(hDEL : IsDiscreteEulerLagrange Ld N q)",
-      "what_breaks_if_dropped": "Without hDEL yielding D2 Ld (q m) (q (m + 1)) + D1 Ld (q.",
+      "what_breaks_if_dropped": "Without hDEL yielding D2 Ld (q m) (q (m + 1)) + D1 Ld (q).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

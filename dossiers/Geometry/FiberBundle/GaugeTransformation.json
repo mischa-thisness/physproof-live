@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.GaugeTransformation",
   "fingerprints": {
-    "decl_sig_sha256": "0cf595f71e09d01f251dd054556de7c07592a0034c6896196f16b73ee259c08f",
+    "decl_sig_sha256": "526ce583c7b909a4902dcff5caf55ab9885fb21e9fb3b00a65e0cf421f870960",
     "axiom_closure_sha256": "2332a1d1ff6d775f2d8be2a215a3ea426a7c98ac37aa8d4ea057c425803f8a15",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -38,7 +38,7 @@
       },
       "direct_formalized_source": {
         "bib_key": "DeepMindFormalPapers2026",
-        "ref": "GaugePiThree.{AdjointBundleForms,ConnectionAffineWitnes",
+        "ref": "GaugePiThree.{AdjointBundleForms,ConnectionAffineWitnes}",
         "role": "Lean 4 principal-bundle adjoint form and gauge action foundations"
       },
       "modern_refinements": []
@@ -78,7 +78,7 @@
   },
   "pedagogy": {
     "physical_picture": "Vertical bundle automorphisms shift each fiber equivariantly, grouping connection forms into gauge.",
-    "paper_vs_kernel_trap": "Informal proofs assume continuous equivariant vertical maps have continuous inverses, which fails Formalized.",
+    "paper_vs_kernel_trap": "Equivariant vertical maps need not invert continuously; cexBundle refutes it without HasContinuousDivision.",
     "key_equation_ascii": "(f.gaugeElement p) * p = f(p),  f_inv(p) = (f.gaugeElement p)^(-1) * p",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -90,7 +90,7 @@
     {
       "hypothesis_label": "Continuous torsor division on PrincipalBundle",
       "formal_binder": "PB.division_continuous : Continuous PB.division",
-      "what_breaks_if_dropped": "Without division_continuous, a continuous equivariant bundle map can have.",
+      "what_breaks_if_dropped": "Without division_continuous, a gauge map's inverse can be discontinuous.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.GaugeInvRefutation.cexBundle_not_hasContinuousDivision",
       "witness_module": "PhysProof.Geometry.FiberBundle.GaugeTransformation"

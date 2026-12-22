@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.TubeDensity.Refutation",
   "fingerprints": {
-    "decl_sig_sha256": "7518b9979369229007779f85490c5e4f93c7856a6f6aa0e07208607ae85a1a56",
+    "decl_sig_sha256": "65f4d34afcda12ee8817b991808b82dddfc7849b15b6a87d74390e8037ffd89c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Unconditionally refutes the naive region-algebra hasMassGap predicate on FreeScalarVacuumAlgebraNet for every positive scalar mass.",
-    "formal_envelope": "Discharges WitnessTubeDensity and SymplecticTubeUniqueness for all 0 < m and universally negates.",
+    "formal_envelope": "Discharges WitnessTubeDensity and SymplecticTubeUniqueness for all 0 < m, refuting HKTheory.hasMassGap unconditionally.",
     "proof_engine": "Composes the proven one-particle tube-density witnesses from Density directly."
   },
   "epistemic_audit": {
@@ -45,7 +45,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Proves universal negation of hasMassGap across every positive mass m and every.",
+    "hypothesis_delta": "Proves free_scalar_not_hasMassGap unconditionally for every positive mass m and every candidate gap.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "No QFT Fock nets or.",
@@ -80,8 +80,8 @@
   },
   "pedagogy": {
     "physical_picture": "Because finite spacetime tubes generate dense one-particle Klein-Gordon states, bounded Weyl observables approximate separated.",
-    "paper_vs_kernel_trap": "Do not misread free_scalar_not_hasMassGap as proving Klein-Gordon gaplessness or interacting Yang-Mills physics; it refutes.",
-    "key_equation_ascii": "forall (m > 0) (Delta : R), not ((FreeScalarVacuumAlgebraNet.theory m hm).hasMassGap ",
+    "paper_vs_kernel_trap": "Do not misread free_scalar_not_hasMassGap as Klein-Gordon gaplessness; it refutes the flawed HKTheory.hasMassGap predicate.",
+    "key_equation_ascii": "forall (m > 0) (Delta : R), not ((FreeScalarVacuumAlgebraNet.theory m hm).hasMassGap)",
     "glossary_anchors": [
       "aqft-wightman",
       "gate0-anti-goodhart",

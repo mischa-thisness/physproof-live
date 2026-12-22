@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiDistinctCount",
   "fingerprints": {
-    "decl_sig_sha256": "2bab779b33d09ce3937d3e60f2e699a1c48e8353aaadec05cd56b640649049c4",
+    "decl_sig_sha256": "9ef18ca279dea4cf289acabea3740b852ec8e152be0222133867003a1da0f6e4",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A physical causal set consists of distinct spacetime events rather than a multiset Formalized and typechecked directly inside the Lean 4 kernel without.",
-    "paper_vs_kernel_trap": "Informal treatments blur the random counting measure with set cardinality on every subset Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "physical_picture": "A causal set tracks distinct retainedLocations events rather than repeated points inside sampleMeasure.",
+    "paper_vs_kernel_trap": "Distinct cardinality agrees with sampleMeasure only on bounded regions under GoodSample noncollision.",
     "key_equation_ascii": "GoodSample(omega) & Bounded(A) => distinctCount(A, omega) = sampleMeasure(omega, A)",
     "glossary_anchors": [
       "causal-set-pregeometry",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.TransducerCopy",
   "fingerprints": {
-    "decl_sig_sha256": "52a6bcbdee7cb9505c2c099f5f79b5038f0f7946923d85434b6f0dcea9fe07b2",
+    "decl_sig_sha256": "89a40c8cdd2134f1837e00f89caaea2dd39187bcaf09273ded225a0d60ac831f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -18,7 +18,7 @@
   },
   "summary": {
     "plain_thesis": "Pure discrete multi-stack TM2 formalization without physical dynamics proving non-destructive Boolean Mealy copy-transduction.",
-    "formal_envelope": "Defines MachineSubstitution.pushWord, MachineTransducer.output, scanLoop, and emitter, proving transduceCopyTrace and transduceCopyInTime: for pairwise.",
+    "formal_envelope": "Proves transduceCopyTrace and transduceCopyInTime for pairwise distinct source, scratch, and destination.",
     "proof_engine": "Inducts over input bit lists with inline Function.update rewriting."
   },
   "epistemic_audit": {
@@ -26,7 +26,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure kernel-verified discrete TM2 transducer trace proof (assert_pure_kernel transduceCopyInTime, zero sorrys, zero."
+    "audit_notes": "Pure kernel-verified discrete TM2 transducer trace proof (assert_pure_kernel transduceCopyInTime, zero sorrys, zero)."
   },
   "literature": {
     "bib_keys": [
@@ -109,7 +109,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
-    "headline_decl": "PhysProof.CookLevin.Machines.MachineTransducerCopy.transduceCopyInTime",
+    "headline_decl": "PhysProof.CookLevin.Machines.MachineTransducerCopy.update_scratch_inline_MachineTransducerCopy",
     "informal_claim": "For any Boolean Mealy transition and variable-length emission functions over state type.",
     "key_tactic_idioms": [
       "simp",

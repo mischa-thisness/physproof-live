@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.CondensedMatter.TorsionalCalibration",
   "fingerprints": {
-    "decl_sig_sha256": "7a97a538375660c47cfeff4cb21e1f6c2145b96546efa821177049e36cc1c8f2",
+    "decl_sig_sha256": "e19efaf7aa555b0ab58b5c3b8d32a131a834fe22ad6efc75e2647eaa8814c592",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "fb2e03b4f05844d7cb1906568a94bee348e7d615e04090f504e6cb82468e6960"
   },
@@ -83,9 +83,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Inferring a surface force gradient divides spring-minus-inertial stiffness shifts by squared Formalized Formalized.",
-    "paper_vs_kernel_trap": "Linearized lab error budgets omit quadratic delta^2 terms and positive denominator floors Formalized Formalized.",
-    "key_equation_ascii": "|gradient(a) - gradient(c)| <= errorBound(c, e, c",
+    "physical_picture": "Inferring a surface force gradient divides spring-minus-inertial stiffness shifts by the squared lever arm.",
+    "paper_vs_kernel_trap": "Linearized error budgets drop quadratic delta^2 terms, whereas square_error and lever_floor enforce exact nonlinear bounds and positive denominators.",
+    "key_equation_ascii": "|gradient(a) - gradient(c)| <= errorBound(c, e, c)",
     "glossary_anchors": [
       "assert-pure-kernel"
     ]
@@ -109,12 +109,12 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "N m^-1 (force gradient, kg s^-2); m (lever",
+    "si_dimensions": "N m^-1 (force gradient, kg s^-2); m (lever)",
     "codata_or_pdg_anchor": "CODATA 2022 hbar*c = 3.16152677e-26 J m",
     "characteristic_lab_scale": "MEMS torsional balance with lever b ~ 100",
     "breakdown_scale": "Effective lever arm b <= e.lever where",
     "falsification_protocol": {
-      "observable_inequality": "|gradient(actual) - gradient(nominal)| <=",
+      "observable_inequality": "|gradient(actual) - gradient(nominal)|.",
       "apparatus_class": "High-vacuum MEMS torsional oscillator",
       "refuting_outcome": "Electrostatic and Casimir gradient residuals",
       "executable_check_ref": "PhysProof.CasimirCalibrationBridge.cas_cal_s991_error_bound_scaling_and_qft_consistency_matches_derived"
@@ -123,7 +123,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.TorsionalCalibration.calibration_error_certified",
-    "informal_claim": "When actual readouts lie Within tolerance and e.lever <.",
+    "informal_claim": "When actual readouts lie Within tolerance and e.lever < c.lever, calibration_error_certified bounds gradient error explicitly.",
     "key_tactic_idioms": [
       "omega",
       "have"

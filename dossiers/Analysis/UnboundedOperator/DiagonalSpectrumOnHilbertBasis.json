@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.DiagonalSpectrumOnHilbertBasis",
   "fingerprints": {
-    "decl_sig_sha256": "890c399c017982eeaa52c7865fffbeca40ba415ec4f7419fb8a819a5d776132f",
+    "decl_sig_sha256": "79801854a331680eea08ae5c8a7f11400403887b96bef06c28a2820250955e23",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -43,7 +43,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Requires a Nonempty index type for positive infimal distance bounds and carries an explicit.",
+    "hypothesis_delta": "Requires a Nonempty index type for infimal distance bounds and an explicit norm bound M.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Builds directly on Mathlib4 spectrum.",
@@ -113,7 +113,7 @@
       "apply",
       "ext"
     ],
-    "anti_goodhart_lesson": "Enforces bidirectional set equality between spectrum and range closure rather than proving.",
+    "anti_goodhart_lesson": "Proves exact bidirectional equality between `mulLp_spectrum` and the closure of the multiplier range.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

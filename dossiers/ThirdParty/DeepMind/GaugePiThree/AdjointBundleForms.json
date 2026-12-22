@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.GaugePiThree.AdjointBundleForms",
   "fingerprints": {
-    "decl_sig_sha256": "f7f2401705923666533537a8d5ced862ae1c41154b8a91fb4b5fd38ef341dc68",
+    "decl_sig_sha256": "37534366b1198f62ff1fcca3abd66a959e32c5c8466d6e089d825881896f51f6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -80,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Gauge-covariant fields such as connection differences correspond bijectively to horizontal right-equivariant differential forms Formalized and typechecked.",
+    "physical_picture": "Base adjoint-valued forms correspond bijectively to horizontal equivariant total-space forms via adjointLieFormEquivHorizontalAdForm.",
     "paper_vs_kernel_trap": "Geometry texts silently identify upstairs equivariant forms with base sections, whereas Lean constructs explicit trivialization.",
     "key_equation_ascii": "AdjointLieForm(P, k) ~=L[R] HorizontalAdForm(P, k); Conn(P) ~= Omega^1(B; ad P)",
     "glossary_anchors": [
@@ -93,7 +93,7 @@
     {
       "hypothesis_label": "Horizontality of equivariant bundle k-form",
       "formal_binder": "(hhor : IsHorizontalForm η)",
-      "what_breaks_if_dropped": "Without horizontality, vertical tangent differences are not annihilated, so pullbacks along.",
+      "what_breaks_if_dropped": "Without horizontality, vertical tangent differences are not annihilated, breaking section-independent descent.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -122,5 +122,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Formalize the exterior covariant derivative Bianchi identity d_A F_A =."
+  "open_next_step": "Formalize the exterior covariant derivative Bianchi identity d_A F_A."
 }

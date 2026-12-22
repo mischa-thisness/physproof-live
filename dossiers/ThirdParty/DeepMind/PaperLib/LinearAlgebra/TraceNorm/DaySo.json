@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.LinearAlgebra.TraceNorm.DaySo",
   "fingerprints": {
-    "decl_sig_sha256": "3183b5dd620077c826bae5ba5f0cbb5618fe17c4b68fa0f4f316d917577f15a8",
+    "decl_sig_sha256": "6dd2363665e3c0777bdb0cc8b6721bb75811883ab5c77e952b4228338db24fd5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -80,8 +80,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In finite-dimensional operator analysis, nuclear-norm triangle equality saturates exactly when one shared Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Textbooks identify matrices with operators directly, whereas Lean routes through Matrix.toEuclideanLin and reindexes Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "The nuclear norm triangle inequality saturates exactly when two matrices share a common unitary factor times positive semidefinite parts.",
+    "paper_vs_kernel_trap": "Textbooks conflate matrices with Euclidean operators, whereas nuclearNorm routes through Matrix.toEuclideanLin and polar decompositions.",
     "key_equation_ascii": "nuclearNorm(A+B) = nuclearNorm A + nuclearNorm B <-> exists unitary U, PSD P Q, A = U",
     "glossary_anchors": [
       "lean4",
@@ -93,7 +93,7 @@
     {
       "hypothesis_label": "Positive-semidefiniteness in zero-diagonal row and colu",
       "formal_binder": "(hA : A.PosSemidef)",
-      "what_breaks_if_dropped": "Without A.PosSemidef, indefinite Hermitian matrices like Pauli X have.",
+      "what_breaks_if_dropped": "Without A.PosSemidef, indefinite Hermitian matrices like Pauli X have zero diagonal entries yet remain nonzero.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -111,7 +111,7 @@
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
     "headline_decl": "Matrix.nuclearNorm_add_eq_iff_exists_unitary_posSemidef",
-    "informal_claim": "Two square RCLike matrices satisfy nuclear-norm additivity if and only.",
+    "informal_claim": "Two square RCLike matrices satisfy nuclear-norm additivity if and only if they share a unitary polar factor.",
     "key_tactic_idioms": [
       "rw",
       "have",

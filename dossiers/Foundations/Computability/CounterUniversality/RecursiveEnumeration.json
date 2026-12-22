@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Computability.CounterUniversality.RecursiveEnumeration",
   "fingerprints": {
-    "decl_sig_sha256": "2093c4cab3c22e9b05b2b145e8a3ac6eb37b7e4cbe579e1d64c601b0bd9a08b4",
+    "decl_sig_sha256": "e48c709fbf1b61b10d8d1e1dbaa1eb03c2a94e3aaac736d4bd6a3f7267d11fc8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -17,7 +17,7 @@
     }
   },
   "summary": {
-    "plain_thesis": "Finitizes TM2 macro control states and proves every recursively enumerable predicate on natural-number n-tuples has.",
+    "plain_thesis": "Finitizes TM2 macro control states so every recursively enumerable n-tuple predicate has a finite counter machine.",
     "formal_envelope": "Classical noncomputable Fintype control subtype FiniteState via BLabel surjection, compiling REPred predicates on Fin.",
     "proof_engine": "Closure invariants on TM2.SupportsStmt and retraction equivalence using simp, rw, and exact."
   },
@@ -26,7 +26,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Apache-2.0 upstream-ported computability theorem with zero sorrys; purely mathematical recursion-theory reduction with no physical."
+    "audit_notes": "Apache-2.0 computability reduction with zero sorrys and no physical dynamics."
   },
   "literature": {
     "bib_keys": [
@@ -46,7 +46,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Proves FiniteState finite via surjection from inductive BLabel over Finset (Stmt Lambda), then derives.",
+    "hypothesis_delta": "Surjects inductive BLabel over Finset (Stmt Lambda) onto Good A to finitize control states.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Computability.TMToPartrec",
@@ -110,7 +110,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
-    "headline_decl": "PhysProof.CounterUniversality.TM2Macro.Good",
+    "headline_decl": "PhysProof.CounterUniversality.TM2Macro.forget_good",
     "informal_claim": "Holds on macro labels whose embedded TM2 statement lies in a given Finset.",
     "key_tactic_idioms": [
       "exact",

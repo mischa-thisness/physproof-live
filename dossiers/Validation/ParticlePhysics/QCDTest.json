@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.QCDTest",
   "fingerprints": {
-    "decl_sig_sha256": "3df2ac4063753071af03039767dcb11b132368867b06b8d3725842104c093e28",
+    "decl_sig_sha256": "a730cf131765ed40adeec8efbfaddb4591740f8b804faf18b58787a23a11e285",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "762af47bfb21bf75cacfe9210028aee8b45e84cc9f96ff6abaed7bd5c8355179"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Validates the strong coupling constant and proton mass against.",
+    "plain_thesis": "Validates the strong coupling constant and proton mass against theory.",
     "formal_envelope": "Checks 44 kernel declarations in QCDTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, simp)."
   },

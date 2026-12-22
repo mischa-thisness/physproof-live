@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.OperatorSpace.Choi",
   "fingerprints": {
-    "decl_sig_sha256": "e1dbc1863aea2f8f93c08d6229c7606ae0b639357537abfbc147fc75b0c617d1",
+    "decl_sig_sha256": "ba7fb9c1d04c2fa975e9ef13b8934a78c748127c7c111f6b58e07d5df7ec467b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -80,8 +80,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Evaluating a linear map entrywise on the unnormalized universal Choi matrix algebraically Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "The kernel formalizes unnormalized Choi matrices and general completely positive maps without trace Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "Evaluating a matrix map entrywise on matrix units builds `choiMatrix`, whose positivity certifies physical Kraus operator decompositions.",
+    "paper_vs_kernel_trap": "Unnormalized `choiMatrix` maps drop the trace-preserving constraint, characterizing general completely positive maps via `choiMatrix_nonneg_iff_exists_kraus`.",
     "key_equation_ascii": "C(Phi) = sum_{i,j} E_{i,j} (x) Phi(E_{i,j}) >= 0 <-> Phi(X) = sum_k K_k X K_k*",
     "glossary_anchors": [
       "lean4",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.NumberTheory.LSeries.LerchZeta",
   "fingerprints": {
-    "decl_sig_sha256": "0c64ccd27554f3a7dc1330fe63869ee59be696a7e766a5b8536dd1c012726d4e",
+    "decl_sig_sha256": "041da5b615853db2f7b1b0f7bacf5617043e7c953020342e5f903776f4fe2af4",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -110,7 +110,7 @@
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
     "headline_decl": "hasSum_hurwitzZeta_Ioc_of_one_lt_re",
-    "informal_claim": "For beta in (0, 1] and s.re > 1, summing 1 / (n +.",
+    "informal_claim": "For beta in (0, 1] and Re(s) > 1, the series 1 / (n + beta)^s sums to the Hurwitz zeta function.",
     "key_tactic_idioms": [
       "have",
       "rw",

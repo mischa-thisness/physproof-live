@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiInfiniteTotal",
   "fingerprints": {
-    "decl_sig_sha256": "da38751b6aa84ac86627336fb7fa6115d0cb8f1eda6fa1c0e554aff097c15a93",
+    "decl_sig_sha256": "e90f44828af21bd8a25ded3b9bcd895ed00b3d3bbcb20957f7f09c421674d0ab",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves that at every positive sprinkling density, the Minkowski Poisson process almost surely yields.",
+    "plain_thesis": "Proves that every positive sprinkling density almost surely yields infinitely many retained Minkowski events.",
     "formal_envelope": "Constructs pairwise-disjoint time-translated unit four-cubes with independent identically distributed Poisson counts.",
     "proof_engine": "Applies independent-event divergence across infinitely many constant-probability unit-cube trials."
   },
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Strictly positive sprinkling rate",
       "formal_binder": "(hρ : 0 < ρ)",
-      "what_breaks_if_dropped": "At zero density each trial cube has zero single-event probability, so.",
+      "what_breaks_if_dropped": "At zero density each trialCube has zero single-event probability, so Borel-Cantelli cannot yield infinitely many events.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -113,7 +113,7 @@
       "exact",
       "rw"
     ],
-    "anti_goodhart_lesson": "Certifying infinite total carrier cardinality alongside finite causal intervals blocks.",
+    "anti_goodhart_lesson": "Proving infinite total cardinality beside locally finite intervals blocks degenerate finite causal-set models.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

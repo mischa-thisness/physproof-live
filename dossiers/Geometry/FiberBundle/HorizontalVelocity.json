@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.HorizontalVelocity",
   "fingerprints": {
-    "decl_sig_sha256": "4fa1f6a2c460fae503c93a9fb00287b8d3a6d0f14470039e9093dcf987fe32f5",
+    "decl_sig_sha256": "4996f38b8effeedc46db72088319af996c5b1d02856b789e0d2e75997e0a298b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Parallel transport along a continuous base path evolves local fiber coordinates on overlapping chart windows so.",
+    "physical_picture": "Parallel transport along a continuous base curve evolves local fiber coordinates piecewise across overlapping chart windows.",
     "paper_vs_kernel_trap": "Topological bundles lack global tangent spaces, so horizontality uses chart-window HasDerivWithinAt and proves uniqueness relative.",
     "key_equation_ascii": "d/dt g(t) = -A_i(t)(g(t)) on [lo, hi]",
     "glossary_anchors": [
@@ -105,7 +105,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "horizontalLift_deriv_existence",
-    "informal_claim": "Every continuous [0, 1] base path in a Multiplicative E bundle admits a finite.",
+    "informal_claim": "HorizontalLiftDerivExistenceProperty encodes piecewise chart-window lifts for Multiplicative E bundles.",
     "key_tactic_idioms": [
       "have",
       "exact",

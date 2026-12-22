@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Cognition.HolographicMemory",
   "fingerprints": {
-    "decl_sig_sha256": "431ddb5b1e35f7566fbcd080ea8a1b27159123d0d596e39cbb42d92b36258de5",
+    "decl_sig_sha256": "a8b5e0d892b0df9e3afb0dee3541c0222ed5def1db692191140fe5447467825e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "5a4a8acf9d1f03e34c738f9575c3096bdead55d80a94f331195483d43d2b1c79"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves that circular convolution on ZMod n -> R is commutative and associative (hence.",
+    "plain_thesis": "Proves circular convolution on ZMod n -> R is commutative and associative, conflating role-filler order, and derives the orthonormal fan law.",
     "formal_envelope": "Two unlinked pure-kernel developments: (1) finite circular convolution ring axioms and role-symmetry.",
     "proof_engine": "Finite modular sum reindexing, commutativity/associativity calc chains, and orthonormal Pythagorean."
   },
@@ -89,7 +89,7 @@
     {
       "hypothesis_label": "Exact orthonormality of cue vectors",
       "formal_binder": "(hq : Orthonormal ℝ q)",
-      "what_breaks_if_dropped": "Without Orthonormal R q, non-zero off-diagonal inner products inner R (q.",
+      "what_breaks_if_dropped": "Without Orthonormal R q, non-zero off-diagonal inner products inner R (q).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.FramingMachine",
   "fingerprints": {
-    "decl_sig_sha256": "ba010dc46f387595881d61ec93f0b29da5c1bf78e0ce808fb71c327442ef36c4",
+    "decl_sig_sha256": "3a548faf3998262cd543ea041d6673015c8ab151149c9f557afa31fdcdadb72d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Maps any Complexity.InNP language with a poly-time concatenation verifier on x ++ w to an exact-length.",
-    "formal_envelope": "Constructs single-stack stripHeaderMachine halting in at most bits.length + 1 steps (TM2ComputableInPolyTime id id.",
+    "formal_envelope": "Constructs single-stack stripHeaderMachine halting in at most bits.length + 1 steps and lifts it to stripHeaderComputable.",
     "proof_engine": "Inductive single-stack TM2 trace proof composed with PolyTimeClosure preprocessing and FiniteAlphabetBridge."
   },
   "epistemic_audit": {
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Exact complexity-theoretic equivalence over all binary decision languages in Complexity.InNP with no.",
       "where_idealization_breaks": [
-        "Header stripping operates on idealized linked stack cells in |bits| +."
+        "Header stripping operates on idealized linked stack cells in |bits|."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "On a single Boolean stack, stripHeaderMachine peeks and pops leading true bits until it pops.",
     "paper_vs_kernel_trap": "Textbooks identify paired V(x, w) and concatenated V(x ++ w) verifiers informally, whereas the kernel distinguishes id-encoded.",
-    "key_equation_ascii": "stripHeader (pairBits (x, w)) = x ++ w  /\\  (Complexity.InNP L ==> exists V : NPVerif",
+    "key_equation_ascii": "stripHeader (pairBits (x, w)) = x ++ w  /\\  (Complexity.InNP L ==> exists V : NPVerif)",
     "glossary_anchors": [
       "mathlib4",
       "gate0-anti-goodhart",

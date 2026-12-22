@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridSwapSharpness",
   "fingerprints": {
-    "decl_sig_sha256": "63e732a7d6ba81091d51bcd883fb04fae322885da6d1ba38c6dec38e7d288dab",
+    "decl_sig_sha256": "526fd4a95a78b243ad4795b0c1b8fae1c7cc0fd1294a774195b847bdadeb9f2d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -34,7 +34,7 @@
     "lineage": {
       "origin": {
         "bib_key": "LiebRuskai1973",
-        "ref": "Sec. II (ancilla-assisted bipartite entanglement exchan",
+        "ref": "Sec. II (ancilla-assisted bipartite entanglement exchan)",
         "role": "Establishes the 2 log d maximal entanglement gain of a two-qudit unitary."
       },
       "direct_formalized_source": {
@@ -89,8 +89,8 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Single SWAP versus double SWAP",
-      "formal_binder": "(swapLocalConfiguration : Equiv.Perm (RegionConfigurati",
-      "what_breaks_if_dropped": "Replacing swapLocalConfiguration by its square id (or replacing swapGate with the identity unitary 1.",
+      "formal_binder": "(swapLocalConfiguration : Equiv.Perm (RegionConfigurati))",
+      "what_breaks_if_dropped": "Replacing swapLocalConfiguration by its square id (or replacing swapGate with the identity unitary 1).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -108,7 +108,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "swap_selectedCrossing_sharp",
-    "informal_claim": "On a 2 by 2 qubit grid initialized with two vertical intra-column Bell pairs (zero cut.",
+    "informal_claim": "One top-edge SWAP on two intra-column Bell pairs creates 2 log 2 entanglement across swapCut.",
     "key_tactic_idioms": [
       "have",
       "simp",

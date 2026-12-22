@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.UniversalCloningBound",
   "fingerprints": {
-    "decl_sig_sha256": "dd8c8cf633676538d8d821e73586dc8327864dc5e3a2d3a4b90229b4c84c9b70",
+    "decl_sig_sha256": "a698e9173465e310f28a0c9d1a41d16ede9f0d49f1d59e7e29f0708fd83c0246",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "71c7319ffb6a286682b44172bf10db5e99b0d3775a4b04059577ef4b379b80b5"
   },
@@ -136,16 +136,16 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Broadcasting an unknown qubit along all three Bloch axes forces quantum noise Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Analytic proofs integrate continuously over the SU(2) Haar measure and invoke covariant Formalized and typechecked directly inside the Lean 4 kernel.",
-    "key_equation_ascii": "sixStateFidelity(C) = Re(Tr(scoreOperator * choi(",
+    "physical_picture": "Cloning an unknown qubit equally across all Bloch axes hits the optimal 5/6 fidelity via bhChannel_fidelity.",
+    "paper_vs_kernel_trap": "Analytic proofs integrate over SU(2) Haar measure, whereas choi_pairing certifies optimality via a finite sum-of-squares scoreOperator.",
+    "key_equation_ascii": "sixStateFidelity(C) = Re(Tr(scoreOperator * choi))",
     "glossary_anchors": [
       "assert-pure-kernel"
     ]
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Trace-preserving CPTP constraint (choi traceLeft",
+      "hypothesis_label": "Trace-preserving CPTP constraint (choi traceLeft)",
       "formal_binder": "(C : Channel)",
       "what_breaks_if_dropped": "Relaxing C from a trace-preserving CPTPMap breaks.",
       "witness_kind": "structural_boundary",
@@ -162,8 +162,8 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless state overlap fidelity Tr(P",
-    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h =",
+    "si_dimensions": "1 (dimensionless state overlap fidelity Tr(P))",
+    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h.",
     "characteristic_lab_scale": "780 nm stimulated parametric down-conversion",
     "breakdown_scale": "Post-selected detector efficiency",
     "falsification_protocol": {
@@ -181,7 +181,7 @@
       "norm_num",
       "rw"
     ],
-    "anti_goodhart_lesson": "Evaluating cloning fidelity only on computational.",
+    "anti_goodhart_lesson": "Evaluating cloning fidelity only on computational basis states misses Pauli superposition loss.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

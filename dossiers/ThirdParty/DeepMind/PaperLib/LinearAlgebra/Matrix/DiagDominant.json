@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.LinearAlgebra.Matrix.DiagDominant",
   "fingerprints": {
-    "decl_sig_sha256": "77fc6d863e6ab22fb48403713edfe1c25c8a23e6d7474fe8778e4ddbeb26c199",
+    "decl_sig_sha256": "17530af4b1be702aaca8b5c8189a2420ec1c3c2b84eb66d93c6f265e4486c46f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -110,7 +110,7 @@
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
     "headline_decl": "Matrix.IsStrictlyRowDiagDominant.isUnit_schurComplement₁₁",
-    "informal_claim": "If a finite two-by-two block matrix over a normed field is strictly.",
+    "informal_claim": "If a finite two-by-two block matrix over a normed field is strictly row diagonally dominant, its Schur complement is invertible.",
     "key_tactic_idioms": [
       "have",
       "simp",

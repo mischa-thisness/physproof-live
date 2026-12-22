@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.MargolusLevitinBound",
   "fingerprints": {
-    "decl_sig_sha256": "cc281321bde9fdc5f667d084d28b7fa6a832c649198b3b23236268d9609b52ea",
+    "decl_sig_sha256": "4eddd3ee52fa458a6de8028b23c21aa37afccb6539592fb38bfe4ff9d9b27a2b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -78,7 +78,7 @@
   },
   "pedagogy": {
     "physical_picture": "Unitary quantum evolution rotates spectral energy phases linearly in time, so reaching zero survival.",
-    "paper_vs_kernel_trap": "Physics papers sum over discrete energy eigenstates, whereas Lean integrates a pointwise cosine bound against.",
+    "paper_vs_kernel_trap": "Physics papers sum over discrete energy eigenstates, whereas `margolus_levitin_spectral_action_bound` integrates the scalar bound `margolus_levitin_cos_lower_bound` against a probability measure.",
     "key_equation_ascii": "1 - (2/pi) * (x + sin x) <= cos x  (x >= 0)  ==>  pi * hbar / 2 <= tau * E",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -90,7 +90,7 @@
     {
       "hypothesis_label": "Nonnegative phase argument",
       "formal_binder": "(hx : 0 ≤ x)",
-      "what_breaks_if_dropped": "At negative phase minus pi, margolus_levitin_scalar_negative_control refutes the pointwise inequality because.",
+      "what_breaks_if_dropped": "At negative phase minus pi, margolus_levitin_scalar_negative_control refutes the pointwise inequality because the linear sine term has the wrong sign.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Analysis.margolus_levitin_scalar_negative_control",
       "witness_module": "PhysProof.Analysis.MargolusLevitinBound"
@@ -130,5 +130,5 @@
       }
     ]
   },
-  "open_next_step": "Bridge spectral probability measures to projection-valued spectral measures of self-adjoint."
+  "open_next_step": "Bridge spectral probability measures to projection-valued spectral measures of self-adjoint Hamiltonians."
 }

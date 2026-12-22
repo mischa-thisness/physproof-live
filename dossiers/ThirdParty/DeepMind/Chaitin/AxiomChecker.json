@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.Chaitin.AxiomChecker",
   "fingerprints": {
-    "decl_sig_sha256": "76cecc035ba83857902cb9a6dbf2a6e8ee30518a11522301714fe3f60cb3ee84",
+    "decl_sig_sha256": "2dd8e4fe2da09ab61aed54a5ba15e0829f8c2c0a99d90dff0efc4516229eb867",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -17,7 +17,7 @@
     }
   },
   "summary": {
-    "plain_thesis": "Defines the primitive recursive axiom generator axComb for all 28 Basic Recursive Arithmetic schemas and proves.",
+    "plain_thesis": "Defines the primitive recursive axiom generator axComb for all 28 Basic Recursive Arithmetic schemas and proves axComb_sound.",
     "formal_envelope": "Encompasses 63 kernel declarations partitioning 28 axiom schemas across four switch7 combinators with Deriv.",
     "proof_engine": "Combines multi-way switch7 numeral dispatch derivations with case analysis via simp, decide."
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Topology.TwoChartSimplyConnected",
   "fingerprints": {
-    "decl_sig_sha256": "1c1339e9deee9150ae81a24229e6a4301a4c2e5184fd85a19d9cddde428cfa53",
+    "decl_sig_sha256": "378b31c0c90f99b03d4abd6677387be26293fae683aaac0f0501e805b5bb6c0c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -80,9 +80,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Pure mathematical topology devoid of physical laws or observables, establishing geometric gluing Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Paper bundle proofs implicitly restrict local trivializations to chart overlaps, whereas Lean requires Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "key_equation_ascii": "SimplyConnected U /\\ SimplyConnected V /\\ IsPathConnected (U inter V) /\\ U union V = ",
+    "physical_picture": "Pure algebraic topology showing two simply connected open charts with path-connected overlap glue into a simply connected space.",
+    "paper_vs_kernel_trap": "Bundle arguments restrict trivializations to overlaps silently, whereas of_preimage_products requires explicit homeomorphism and projection coherence.",
+    "key_equation_ascii": "SimplyConnectedSpace X",
     "glossary_anchors": [
       "assert-pure-kernel",
       "mathlib4",
@@ -93,7 +93,7 @@
     {
       "hypothesis_label": "Path-connectedness of chart overlap",
       "formal_binder": "(hUV : IsPathConnected (U ∩ V))",
-      "what_breaks_if_dropped": "Disconnected overlap between two simply connected open charts allows.",
+      "what_breaks_if_dropped": "Disconnected overlap between two simply connected open charts admits non-contractible loops crossing both charts.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

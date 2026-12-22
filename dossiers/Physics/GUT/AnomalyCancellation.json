@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.GUT.AnomalyCancellation",
   "fingerprints": {
-    "decl_sig_sha256": "02e885d85c0805de74c5013975747f2e4d8ef8a5b0f92a193b9feec42a8eacc8",
+    "decl_sig_sha256": "eddc3f147f7355d1d44a3f7de420f2faa1969f73905eb3a6db40edc3e22e2ec0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "061dfed7f5fe10efa0a251dd53f4c8f42c5b024d5b9e068827617949e3661fba"
   },
@@ -13,8 +13,8 @@
   },
   "summary": {
     "plain_thesis": "Proves pure-kernel algebraic cubic gauge anomaly trace cancellation for su(5) (5-bar plus 10).",
-    "formal_envelope": "Derives su(N) antisymmetric cubic traces via wedge-projector conjugation, proves su(5) 5-bar plus.",
-    "proof_engine": "Conjugates antisymmetric matrix derivations by isometric wedge projectors and evaluates."
+    "formal_envelope": "Derives su(N) antisymmetric cubic traces via wedge projectors; proves su(5) 5-bar+10 cancellation.",
+    "proof_engine": "Conjugates antisymmetric derivations by wedge projectors and evaluates cubic traces."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Chiral fermions circulating in three-gluon quantum triangle loops threaten to break gauge invariance unless.",
+    "physical_picture": "Chiral fermions stay anomaly-free when cubic traces cancel across su(5) reps in anomaly_cancels_su5.",
     "paper_vs_kernel_trap": "QFT anomalies arise from 4D chiral fermion loop integrals; the kernel proves finite-dimensional matrix trace.",
     "key_equation_ascii": "A(5_bar) + A(10) = -1 + (5 - 4) = 0; Tr(suAntisymRep(5, X)^3) + Tr((-X^T)^3) = 0 for ",
     "glossary_anchors": [
@@ -106,12 +106,12 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.anomaly_cancels_su5",
-    "informal_claim": "In su(5), the 5-dimensional antifundamental and 10-dimensional antisymmetric representations have nonzero individual.",
+    "informal_claim": "In su(5), antifundamental and antisymmetric representations have nonzero opposite cubic anomaly traces.",
     "key_tactic_idioms": [
       "partial-isometry intertw",
       "cyclic matrix-trace conj"
     ],
-    "anti_goodhart_lesson": "Hardcoding scalar anomaly weights A_fund = 1 and A_antisym =.",
+    "anti_goodhart_lesson": "cubicTrace_suAntisymRep proves the trace formula rather than hardcoding anomaly weights.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

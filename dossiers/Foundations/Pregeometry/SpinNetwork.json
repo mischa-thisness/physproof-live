@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.SpinNetwork",
   "fingerprints": {
-    "decl_sig_sha256": "07e0879230875fdce287b79c93494dfae6ebfb9d2b5738c4afe238e97a7ad144",
+    "decl_sig_sha256": "4dea4ecb2f1a608b9392ff46c4635135e95bd27bc427210dd73ccd19eb64280b",
     "axiom_closure_sha256": "487667bc9044939883afbce21099ec238296b9339498eff3c072ed12bc455abb",
     "empirical_links_sha256": "2c14a59ece84069045330f86f985fedeb0f1fd371826a17e7ee8fdf7ae13a06d"
   },
@@ -31,7 +31,7 @@
     "lineage": {
       "origin": {
         "bib_key": "ReedSimon1975",
-        "ref": "Ch. X (Self-adjointnes",
+        "ref": "Ch. X (Self-adjointnes)",
         "role": "Operator-theoretic background for discrete geometric spectra."
       },
       "direct_formalized_source": {
@@ -83,9 +83,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Loop Quantum Gravity models quantum spatial geometry via graphs with SU(2)-spin-labeled edges, where Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Loop Quantum Gravity represents quantized spatial geometry by SpinNetwork graphs whose SU(2)-labeled edges contribute discrete Casimir summands to areaEigenvalue.",
     "paper_vs_kernel_trap": "Full LQG derives self-adjoint area and volume operators on L^2 of SU(2) graph holonomies.",
-    "key_equation_ascii": "A(gamma_lP2, {j_e}) = 8*pi*gamma_lP2 * sum_e sqrt(j_e*(j_e +",
+    "key_equation_ascii": "A(gamma_lP2, {j_e}) = 8*pi*gamma_lP2 * sum_e sqrt(j_e*(j_e))",
     "glossary_anchors": []
   },
   "counterfactuals": [
@@ -108,7 +108,7 @@
   },
   "metrology_si": {
     "si_dimensions": "m^2 for physical area A = γ l_P^2 · 8π ∑ √(j(j+1))",
-    "codata_or_pdg_anchor": "CODATA 2022 Planck length l_P = √(ℏG/c^3) =",
+    "codata_or_pdg_anchor": "CODATA 2022 Planck length l_P = √(ℏG/c^3).",
     "characteristic_lab_scale": "ΔA_min = 4π√3 γ l_P^2 ≈ 5.17 l_P^2 ≈ 1.35e-69 m^2",
     "breakdown_scale": "Macroscopic curvature radii R >> l_P (~1.6e-35 m) where",
     "falsification_protocol": {
@@ -121,7 +121,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Pregeometry.areaSpectrum_discrete",
-    "informal_claim": "For any positive Planck-Immirzi area scale gamma_lP2 > 0 and any.",
+    "informal_claim": "For any positive Planck-Immirzi scale gamma_lP2 and nonempty nonzero spin list, areaEigenvalue is bounded below by area_gap gamma_lP2.",
     "key_tactic_idioms": [
       "List induction ove"
     ],

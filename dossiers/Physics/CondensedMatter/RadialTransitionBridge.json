@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.CondensedMatter.RadialTransitionBridge",
   "fingerprints": {
-    "decl_sig_sha256": "9ff89d8e19f1536d180ebff05fc24a2ea2087966580ed0926159b36811caaa41",
+    "decl_sig_sha256": "05b81472b12bad650e09777c7dce429c350d88a6461235c7fb1a9ca8d424d0b9",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -45,7 +45,7 @@
     },
     "hypothesis_delta": "Zero hypothesis delta relative to upstream OAI.RadialTransition.main: re-exports the exact closed existential witness covering packing density.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Uses Mathlib4 continuity and real analysis; continuum statistical-mechanics ensembles reside outside Mathlib4.",
       "physlib_physlean": "Not covered in PhysLean/HepLean.",
       "coq_rocq": "No formalization of continuum pair-potential phase transitions or Ruelle thermodynamic free-energy limits.",
@@ -79,7 +79,7 @@
   "pedagogy": {
     "physical_picture": "Proving a genuine first-order phase transition in a continuum particle system with a smooth, isotropic, purely pair-wise potential.",
     "paper_vs_kernel_trap": "This theorem is an existential mathematical construction wrapped from OAI.RadialTransition: it proves that some admissible continuous radial pair potential.",
-    "key_equation_ascii": "exists p > 0, phi continuous bounded stable radial, beta_c : D^- f(beta_c) != D^+ f(b",
+    "key_equation_ascii": "exists p > 0, phi continuous bounded stable radial, beta_c : D^- f(beta_c) != D^+ f(b)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
@@ -114,10 +114,7 @@
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Physics.CondensedMatter.RadialTransition.radial_pair_potential_phase_transition",
     "informal_claim": "There exist a positive packing density p, a bounded continuous radial pair potential with positive Ruelle.",
-    "key_tactic_idioms": [
-      "exact",
-      "simp"
-    ],
+    "key_tactic_idioms": [],
     "anti_goodhart_lesson": "Constructing a discontinuous hard-core step potential or a thermodynamically unstable collapse potential makes free-energy.",
     "difficulty_tier": "grad_research"
   },

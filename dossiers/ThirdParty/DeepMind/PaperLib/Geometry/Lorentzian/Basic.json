@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lorentzian.Basic",
   "fingerprints": {
-    "decl_sig_sha256": "04be0067791178b54937a87765d96f78e3489a2d6a5206ceb25bb244b8aa2590",
+    "decl_sig_sha256": "ac218c114cac5e17f149f88c6b9e888530f16d29e325b0b2702696b9b16e5412",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -111,7 +111,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
-    "headline_decl": "TauCeti.Manifold.IsCauchySurface",
+    "headline_decl": "TauCeti.Manifold.diffeomorph_of_isCauchySurface_of_splitting",
     "informal_claim": "Defines a Cauchy surface as a subset intersected at a unique parameter.",
     "key_tactic_idioms": [
       "have",

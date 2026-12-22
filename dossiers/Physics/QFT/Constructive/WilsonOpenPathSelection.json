@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonOpenPathSelection",
   "fingerprints": {
-    "decl_sig_sha256": "14a4e62caeaa9c4e496bf455df927225c230288151fc18cb6aab3b539df08a61",
+    "decl_sig_sha256": "d9cab82a872494ae184ecf1817f583f26c43d2239a3842e3451fa1f5b60f66a0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Proves that every SU(2) open lattice walk has zero expectation and strictly positive variance.",
-    "formal_envelope": "Holds for SU(2) links on d-dimensional periodic tori of nonzero side at any real.",
+    "formal_envelope": "Holds for SU(2) links on d-dimensional periodic tori with nonzero L and any real beta.",
     "proof_engine": "Applies a localized minus-identity site gauge transformation at one endpoint using gauge."
   },
   "epistemic_audit": {
@@ -44,7 +44,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Applies a single-site minus-identity SU(2) center gauge transformation at one walk endpoint rather.",
+    "hypothesis_delta": "Applies a single-site minus-identity SU(2) center transformation siteCenterGauge at one endpoint rather than relying on full continuum gauge fixing.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses Mathlib measure-preserving equivalences; no.",
@@ -90,7 +90,7 @@
     {
       "hypothesis_label": "Distinct walk endpoints",
       "formal_binder": "(hab : a ≠ b)",
-      "what_breaks_if_dropped": "When start and end sites coincide, endpoint gauge signs cancel and a closed.",
+      "what_breaks_if_dropped": "When a = b, endpoint gauge signs cancel; closed_backtrack_mean_one gives expectation 1.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.WilsonOpenPathSelection.closed_backtrack_mean_one",
       "witness_module": "PhysProof.Physics.QFT.Constructive.WilsonOpenPathSelection"

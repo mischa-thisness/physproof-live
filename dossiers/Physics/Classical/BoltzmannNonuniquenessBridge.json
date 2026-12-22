@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Classical.BoltzmannNonuniquenessBridge",
   "fingerprints": {
-    "decl_sig_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "decl_sig_sha256": "be3112503d727dea16038287b4d6b607af7a5115c613719d736cb5d6dd6b3a44",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -43,7 +43,7 @@
     },
     "hypothesis_delta": "Establishes nonuniqueness inside admissible global renormalized solutions despite bounded initial velocity support.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Mathlib4 has measure and L1 spaces but no.",
       "physlib_physlean": "PhysLean focuses on classical kinematics, gauge structures.",
       "coq_rocq": "No formalization of periodic hard-sphere Boltzmann nonuniqueness exists.",
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "In the continuum Boltzmann-Grad limit, multi-scale collisions in a periodic hard-sphere gas branch one compactly.",
     "paper_vs_kernel_trap": "This module is a zero-lemma term alias for OAI.BoltzmannNonuniqueness.nonuniqueness; PDE fidelity depends entirely on upstream Density.",
-    "key_equation_ascii": "exists f0 (bounded-v), exists F != G: AdmissibleGlobal(f0, F) & AdmissibleGlobal(f0, ",
+    "key_equation_ascii": "exists f0 (bounded-v), exists F != G: AdmissibleGlobal(f0, F) & AdmissibleGlobal(f0)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Global admissibility and early L1 continuity of evoluti",
       "formal_binder": "OAI.BoltzmannNonuniqueness.AdmissibleGlobal f₀ F",
-      "what_breaks_if_dropped": "AdmissibleGlobal and StrongEarly are existential witness conjuncts rather than input binders; omitting.",
+      "what_breaks_if_dropped": "AdmissibleGlobal and StrongEarly are existential witness conjuncts rather than input binders; omitting them strips the regularity guarantees on F and G.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -107,10 +107,7 @@
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Physics.Classical.BoltzmannNonuniqueness.periodic_hard_sphere_boltzmann_nonuniqueness",
     "informal_claim": "There exist a bounded-velocity initial density f0, horizon T, and two admissible global.",
-    "key_tactic_idioms": [
-      "exact",
-      "simp"
-    ],
+    "key_tactic_idioms": [],
     "anti_goodhart_lesson": "Existential PDE nonuniqueness claims are vulnerable to weak admissibility predicates.",
     "difficulty_tier": "grad_research"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.TransferMatrix",
   "fingerprints": {
-    "decl_sig_sha256": "c6d68e8b36d9f1b1ba90c0f82cffa25cfd6e27db9a43fcd4b24cbfe3eec97672",
+    "decl_sig_sha256": "ed136e8c12f62917a7134e05c95fdb121a28ae93d1f26ffda53cf64faae8b29b",
     "axiom_closure_sha256": "464f995401cd96bd1e650efe76bdd2eedc44d89cabaef346cb9c360b4fc0b4ec",
     "empirical_links_sha256": "f29cea29c00d217a1862fe4d96db009b59f0ea155abf2014c0cfb6a870628bac"
   },
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Slicing a Euclidean spacetime lattice into spatial layers represents one imaginary-time step Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Pointwise Boltzmann positivity exp(-beta S(U, V)) > 0 does not imply Hilbert-space operator Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Slicing a Euclidean lattice into spatial configurations expresses each imaginary-time step as integration against a symmetric positive transferMatrix kernel.",
+    "paper_vs_kernel_trap": "Pointwise positivity of the Boltzmann kernel does not yield an L2 square-root operator; that factorization relies on transferMatrix_spectral_square_root_exists.",
     "key_equation_ascii": "K(U, V) = exp(-beta * S_temp(U, V)) > 0; T = A^*",
     "glossary_anchors": [
       "custom-axiom"
@@ -85,7 +85,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Time-reversal symmetry of the inter-slice",
-      "formal_binder": "(hsymm : ∀ U V, temporalAction U V = temporal",
+      "formal_binder": "(hsymm : ∀ U V, temporalAction U V = temporal)",
       "what_breaks_if_dropped": "Without hsymm, an asymmetric temporal action.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,

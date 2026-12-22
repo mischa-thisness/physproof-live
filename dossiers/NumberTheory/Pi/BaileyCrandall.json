@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.NumberTheory.Pi.BaileyCrandall",
   "fingerprints": {
-    "decl_sig_sha256": "3d483a223dbd8dfd7d31731753dd45b55d82480f7c4151c9395104c305197e4a",
+    "decl_sig_sha256": "285343deaab32a88f686daa144fb11d7d72dabb4a7800f74d809c77f6fb7e020",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure number-theory module (no physical dynamics) proving the 1995 Bailey-Borwein-Plouffe base-16 series identity for pi and unconditionally reducing.",
+    "plain_thesis": "Pure number-theory module proving the Bailey-Borwein-Plouffe base-16 series identity for pi and reducing base-16 normality to orbit equidistribution.",
     "formal_envelope": "Proves exact BBP series convergence to Real.pi and shows equidistribution mod 1 of baileyCrandallOrbit implies base-16.",
     "proof_engine": "Evaluates integral_bbpIntegrand via explicit antiderivative differentiation, bounds geometric BBP tails, transfers Weyl sums."
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "CC0-1.0 pure-kernel number-theory module (tags PP-0164, PP-0165; scope=whole; zero sorrys; zero custom axioms; no physical dynamics."
+    "audit_notes": "CC0-1.0 pure-kernel number-theory module (tags PP-0164, PP-0165; scope=whole; zero sorrys; zero custom axioms; no physical dynamics)."
   },
   "literature": {
     "bib_keys": [
@@ -37,7 +37,7 @@
       },
       "direct_formalized_source": {
         "bib_key": "BaileyCrandall2002",
-        "ref": "Secs. 2–4, BBP Formula for Pi and Orbit Iteration x_{n+",
+        "ref": "Secs. 2–4, BBP Formula for Pi and Orbit Iteration x_.",
         "role": "Direct source for the Bailey-Crandall recurrence, quartic rational perturbation r_n, and reduction."
       },
       "modern_refinements": []
@@ -77,7 +77,7 @@
   },
   "pedagogy": {
     "physical_picture": "Multiplying pi by 16^n in the BBP series isolates a kicked mod-1 recurrence plus a quadratically decaying 8/(15*(n+2)^2).",
-    "paper_vs_kernel_trap": "Popular expositions sometimes conflate the BBP digit-extraction formula with a proof of pi's normality, and paper proofs equate {16^n.",
+    "paper_vs_kernel_trap": "Popular expositions conflate the BBP digit formula with normality of pi, whereas baileyCrandallOrbit differs from fractional powers of pi by a decaying tail.",
     "key_equation_ascii": "pi = sum_{k>=0} 16^(-k) * (4/(8k+1) - 2/(8k+4) - 1/(8k+5) - 1/(8k+6)); Equidist(x_n) ",
     "glossary_anchors": [
       "pi-normality",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.CategoryTheory.CechSetCohomology",
   "fingerprints": {
-    "decl_sig_sha256": "333f1c618553f1d95761f08b757d8460f13986b8d6d42c603b6b93d0a892fb92",
+    "decl_sig_sha256": "79cf11593a2a2197671427441ffccf3c348356b9e3f7f20ea287381808a134da",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -84,9 +84,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Local data on dependency cones glue whenever pairwise overlaps agree, while group-valued 1-cocycles Formalized and typechecked.",
-    "paper_vs_kernel_trap": "Uses reflexive-transitive down-sets (ReflTransGen imp) and non-abelian Group cochains; totalizing c : V ->.",
-    "key_equation_ascii": "IsCompatible(imp, M, fam) => exists c, GluesTo(imp, M, fam, c); H1Nontrivial(triangle",
+    "physical_picture": "Local data on dependency cones glue under pairwise agreement, while group-valued cocycles witness obstructions.",
+    "paper_vs_kernel_trap": "Covers use reflexive-transitive down-sets `MemDown`, and global maps totalize functions over all vertices.",
+    "key_equation_ascii": "IsCompatible(imp, M, fam) => exists c, GluesTo(imp, M, fam, c); H1Nontrivial(triangle)",
     "glossary_anchors": [
       "import-graph",
       "mathlib4"

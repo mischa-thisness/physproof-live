@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonPlaquettePaths",
   "fingerprints": {
-    "decl_sig_sha256": "cc57becb3cf9d13f217dbc136aa19c9c3f889da7be935dc1e529625228626613",
+    "decl_sig_sha256": "1d33f5b74292fde94fa3511fef96d74800b89b962f0a3ac14dd8aa6945f53c10",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -43,7 +43,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Majorizes self-avoiding paths by all D^n walks instead of non-backtracking walks, yielding the explicit.",
+    "hypothesis_delta": "Majorizes simple paths by D^n walks rather than non-backtracking walks, yielding an explicit geometric tail.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Builds on Mathlib SimpleGraph.Walk.IsPath and.",
@@ -118,5 +118,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Sharpen the D^n walk majorant to non-backtracking bound D*(D - 1)^(n ."
+  "open_next_step": "Sharpen the D^n walk majorant to non-backtracking bound D*(D - 1)^(n)."
 }

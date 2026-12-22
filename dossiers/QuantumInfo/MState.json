@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.QuantumInfo.MState",
   "fingerprints": {
-    "decl_sig_sha256": "67d1394782488e881c1741559066a8ef789ce30869448c62e6af9b5ebbc9d462",
+    "decl_sig_sha256": "4db7bbf3228f867e3a4320dd715d589ecbf842d0022ed09c50f2859b2254673c",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "c0393bf72a81eacd40cb6984366f45c59137d29158cc304fb529080c9a44393d"
   },
@@ -136,9 +136,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Density matrices unify coherent quantum superpositions and classical statistical mixtures Formalized and typechecked directly inside the Lean 4 kernel without.",
-    "paper_vs_kernel_trap": "Informal derivations treat empty, infinite, or reassociated tensor index sets implicitly Formalized and typechecked directly inside the Lean 4 kernel without.",
-    "key_equation_ascii": "rho = rho^H >= 0, Tr(rho) = 1; pure(psi)_{i,j} =",
+    "physical_picture": "Unit-trace PSD Hermitian matrices in MState unify pure superpositions and classical mixtures with eigenvalue_nonneg.",
+    "paper_vs_kernel_trap": "Informal quantum-info notes suppress tensor reassociations, whereas MState tracks index finiteness explicitly in eigenvalues_eq_of_charpoly_eq.",
+    "key_equation_ascii": "A.H.eigenvalues = B.H.eigenvalues",
     "glossary_anchors": [
       "e-tiers"
     ]
@@ -162,9 +162,9 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless state fidelity, purity",
-    "codata_or_pdg_anchor": "CODATA 2022 magnetic flux quantum Phi_0 =",
-    "characteristic_lab_scale": "Single-photon polarization tomography (~800",
+    "si_dimensions": "1 (dimensionless state fidelity, purity)",
+    "codata_or_pdg_anchor": "CODATA 2022 magnetic flux quantum Phi_0.",
+    "characteristic_lab_scale": "Single-photon polarization tomography (~800)",
     "breakdown_scale": "Infinite-dimensional bosonic modes",
     "falsification_protocol": {
       "observable_inequality": "|F_B_meas - 0.703| <= 2 * 0.004",
@@ -175,7 +175,7 @@
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "MState",
+    "headline_decl": "MState.eigenvalues_eq_of_charpoly_eq",
     "informal_claim": "Finite-dimensional density matrices are closed.",
     "key_tactic_idioms": [
       "have",

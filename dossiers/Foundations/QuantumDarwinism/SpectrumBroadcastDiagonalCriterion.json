@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastDiagonalCriterion",
   "fingerprints": {
-    "decl_sig_sha256": "14af69910e25b8ff7e1e12889e3b231094f6ff70e5fd2c79371e5db90dd16880",
+    "decl_sig_sha256": "e9568a4c4822fc439c40c20d7fe03dfe50de4f9d78753acad0abce89ad10a67d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "49b166dd7847717a2584d65670fa1036e00bce1fd6e65b7b02fed27e80553713"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Characterizes exact three-fragment fixed-pointer Spectrum Broadcast.",
-    "formal_envelope": "Proves diagonal_totalCorrelation_eq_zero_iff and.",
+    "formal_envelope": "Proves diagonal_sbs_iff and conditionalCorrelation_zero_iff on finite cq states.",
     "proof_engine": "Support-guarded Gibbs inequality, cross-entropy."
   },
   "epistemic_audit": {
@@ -85,8 +85,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "For pointer-diagonal states, three environment fragments hold independent objective copies Formalized.",
-    "paper_vs_kernel_trap": "Textbook proofs treat vanishing KL divergence as unconditional equality of distributions Formalized.",
+    "physical_picture": "Zero conditionalCorrelation forces three diagonal fragments into independent SBS records.",
+    "paper_vs_kernel_trap": "KL vanishing requires explicit zero-support hypotheses in kl_zero_iff_support.",
     "key_equation_ascii": "FixedPointerSBS3(p, q) <-> ActiveOrthogonalRecord",
     "glossary_anchors": [
       "quantum-darwinism"
@@ -111,12 +111,12 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless relative-entropy coherence",
-    "codata_or_pdg_anchor": "CODATA 2022 exact Planck constant h =",
+    "si_dimensions": "1 (dimensionless relative-entropy coherence)",
+    "codata_or_pdg_anchor": "CODATA 2022 exact Planck constant h.",
     "characteristic_lab_scale": "Near-infrared ~780-808 nm SPDC multi-photon",
     "breakdown_scale": "Weak system-environment coupling theta <<",
     "falsification_protocol": {
-      "observable_inequality": "|C_exp(rho_S) - 0| <= 2 * sigma_exp (sigma_exp",
+      "observable_inequality": "|C_exp(rho_S) - 0| <= 2 * sigma_exp (sigma_exp)",
       "apparatus_class": "Multi-photon linear-optical star-network",
       "refuting_outcome": "Measured pointer-basis coherence C_exp(rho_S)",
       "executable_check_ref": "PhysProof.sbs_dephasingGap_mem_qdPhotonicPointerCoherenceA"

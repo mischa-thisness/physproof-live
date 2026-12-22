@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.QuaternionBundleGeometry",
   "fingerprints": {
-    "decl_sig_sha256": "230aff8b7d39e80d6eb2ce6f84c7fe3e45e81b0213b02bc0c478e1aa50d9f982",
+    "decl_sig_sha256": "9ec0c598837793d9f96e4f5c78c4423ce237a7d0c68bb63203902b7c21147bec",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

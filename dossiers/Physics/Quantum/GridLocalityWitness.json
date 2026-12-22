@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GridLocalityWitness",
   "fingerprints": {
-    "decl_sig_sha256": "df8b9832dad5edabe8416a1b86c50fc83b16ec0cdc22a6c31aba03a62bcfb3ac",
+    "decl_sig_sha256": "7ec025bc73413b2f0dba58b322e1a3e86ca2cb0b0081f70657def97d2c96c4e8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Proves nearest-neighbor grid Hamiltonians vanish between configurations differing at two nonadjacent sites, refuting grid locality.",
-    "formal_envelope": "Proves off-support matrix entries vanish and shows the 2-by-2 oppositeCornerBell parent projector admits no.",
+    "formal_envelope": "Proves off-support matrix entries vanish and the oppositeCornerBell parent projector admits no nearest-neighbor grid realization.",
     "proof_engine": "Combines edge-adjacency case analysis on a 2-by-2 qubit grid with explicit matrix-entry."
   },
   "epistemic_audit": {

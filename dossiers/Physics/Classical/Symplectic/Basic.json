@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Classical.Symplectic.Basic",
   "fingerprints": {
-    "decl_sig_sha256": "010e0b77cdc52fde26663101594e3e89e5dccce0e4881e6ae6dab9b00bc0c0ac",
+    "decl_sig_sha256": "ab5ae80b3acecfa9c6d5304c8957c464c03c1e322fbe02b4d9ca3cb6dc7d3094",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Models separable Hamiltonian splitting steps as alternating position drifts (q + h Tgrad(p), p).",
+    "physical_picture": "Models phase-space evolution through maps whose Frechet derivatives preserve canonicalSymplecticForm and its skew-symmetric matrix canonicalJ.",
     "paper_vs_kernel_trap": "In 1D phase space any differentiable kick (q, p - h F(q)) is automatically area-preserving.",
     "key_equation_ascii": "omega(L u, L v) = omega(u, v);  J^T = -J,  J^2 = -I",
     "glossary_anchors": [
@@ -112,7 +112,7 @@
       "have",
       "simp"
     ],
-    "anti_goodhart_lesson": "Test symplectic integrator proofs on multi-DOF inner-product spaces Q so.",
+    "anti_goodhart_lesson": "Test symplectic integrator proofs on multi-DOF inner-product spaces Q so skew-symmetry cannot collapse to 1D identities.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Classical.YangMillsClassical",
   "fingerprints": {
-    "decl_sig_sha256": "997cbbe0b9a35fc61964317f40c7cf655e307297b88515ad6b5e5be463b332fe",
+    "decl_sig_sha256": "8fc2b15ba3a572c45ead4587160fc926216576832fe31b4656b90c5028b93bf0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Extends abelian electromagnetic four-potentials on flat 4D spacetime to Lie-algebra-valued potentials A_mu(x) whose field strength F_{mu.",
+    "physical_picture": "Extends abelian electromagnetic four-potentials on flat 4D spacetime to Lie-algebra-valued potentials whose fieldStrength includes commutator terms.",
     "paper_vs_kernel_trap": "Over-constraining an abstract representation structure silently collapses non-abelian gauge symmetry: because AdjointRep.bracket_equivariant universally quantifies over every binary.",
     "key_equation_ascii": "F_{mu nu} = d_mu A_nu - d_nu A_mu + [A_mu, A_nu];  D_mu F_{nu rho} + cyc = 0",
     "glossary_anchors": [
@@ -87,8 +87,8 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Skew-symmetric Lie bracket",
-      "formal_binder": "(bracket_skew : ∀ a b : gAlg, bracket a b = -bracket b ",
-      "what_breaks_if_dropped": "Without bracket_skew (forall a b : gAlg, bracket a b = -bracket b.",
+      "formal_binder": "(bracket_skew : ∀ a b : gAlg, bracket a b = -bracket b)",
+      "what_breaks_if_dropped": "Without bracket_skew (forall a b : gAlg, bracket a b = -bracket b).",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.fieldStrength_antisymm",
       "witness_module": "PhysProof.Physics.Classical.YangMillsClassical"

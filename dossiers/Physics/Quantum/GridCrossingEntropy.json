@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GridCrossingEntropy",
   "fingerprints": {
-    "decl_sig_sha256": "31994abd6b0f833cc2725cc77273957df53921dd07344e9f06d206b913782765",
+    "decl_sig_sha256": "117d77a74fe240e5c16efd431a15417d3ad482cdb57fda04629c12b68e8d47b3",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A unitary gate on G leaves disjoint reduced states unchanged, so entropy Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "A local unitary on G leaves disjoint reduced states unchanged, bounding entropy gain across cut A by twice the smaller overlap.",
     "paper_vs_kernel_trap": "Informal arguments factor lattice spaces over arbitrary subsets silently, whereas the kernel transports matrices.",
     "key_equation_ascii": "|S(U_G Omega, A) - S(Omega, A)| <= 2 * min(|A cap G|, |A^c cap G|) * log(q)",
     "glossary_anchors": [

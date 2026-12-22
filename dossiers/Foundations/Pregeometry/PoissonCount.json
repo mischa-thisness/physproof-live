@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.PoissonCount",
   "fingerprints": {
-    "decl_sig_sha256": "8f4cd40576e871ccf588cc99e37bfa6ccf03453199a19335028056faa1ddfd9c",
+    "decl_sig_sha256": "1a28290fa0f8109cac0c050d6a352509fe8323db961e1f8ca6f84ed70ac2492c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In uniform sprinkling at fixed nonnegative density, the total event count associated Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "This module formalizes only the scalar natural-number marginal regionCountLaw density volume := poissonMeasure (density *.",
+    "physical_picture": "Under uniform sprinkling at fixed nonnegative density, the event count in a region of finite volume follows regionCountLaw with equal mean and variance.",
+    "paper_vs_kernel_trap": "This module constructs only the scalar marginal regionCountLaw density volume := poissonMeasure (density * volume) without modeling spatial event coordinates.",
     "key_equation_ascii": "E[N] = Var(N) = density * volume  for N ~ regionCountLaw(density, volume)",
     "glossary_anchors": [
       "causal-set-pregeometry",
@@ -87,7 +87,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Poisson pushforward count distribution",
-      "formal_binder": "(hlaw : Measure.map count μ = regionCountLaw density vo",
+      "formal_binder": "(hlaw : Measure.map count μ = regionCountLaw density vo)",
       "what_breaks_if_dropped": "Without hlaw : Measure.map count mu = regionCountLaw density volume.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Pregeometry.PoissonCount.regionCountLaw_ne_dirac",
@@ -106,7 +106,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Pregeometry.PoissonCount.count_variance",
-    "informal_claim": "Factorial index-shift weighted_mass_succ on poissonMeasure proves E[N] = Var(N) = density *.",
+    "informal_claim": "Factorial index-shifting in weighted_mass_succ on poissonMeasure proves both expected_count and count_variance equal density times volume.",
     "key_tactic_idioms": [
       "have",
       "rw",

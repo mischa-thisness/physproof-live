@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.NumberTheory.Pi.BorelNormality",
   "fingerprints": {
-    "decl_sig_sha256": "b15c5d56e121f021e460ae84101bd6f43127e93d44977454d43787c2f88864e3",
+    "decl_sig_sha256": "cf25338dee88c46caf9fc756841c28279a16f8a7cff34bda035168bd1c53252c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure analytic number-theory module (no physical dynamics) proving Wall's theorem equating base-b Borel normality to equidistribution of {b^n.",
+    "plain_thesis": "Pure analytic number-theory module proving Wall's equivalence between base-b Borel normality and mod-one equidistribution of powers of b times alpha.",
     "formal_envelope": "Covers bases b >= 2, length-k words, fixed-interval O(K^(-1/2)) trapezoidal Erdos-Turan bounds, and (C*N)^(-1/(2*M-1)) {n*alpha} discrepancy.",
     "proof_engine": "Approximates discontinuous interval indicators by continuous trapezoidal functions with explicit Fourier decay, applies Weyl's."
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "CC0-1.0 pure-kernel analytic number-theory module (tags PP-0162, PP-0163; scope=whole; zero sorrys; zero custom axioms; no physical."
+    "audit_notes": "CC0-1.0 pure-kernel number theory (PP-0162, PP-0163; 0 sorrys; 0 custom axioms; no physics)."
   },
   "literature": {
     "bib_keys": [
@@ -38,7 +38,7 @@
       },
       "direct_formalized_source": {
         "bib_key": "BaileyCrandall2002",
-        "ref": "Sec. 2, Base-b Normality and Equidistribution of {b^n a",
+        "ref": "Sec. 2, Base-b Normality and Equidistribution of {b^n a}",
         "role": "Formulates base-b block normality via mod-1 equidistribution and exponential-sum bounds."
       },
       "modern_refinements": []
@@ -136,5 +136,5 @@
       }
     ]
   },
-  "open_next_step": "Prove base-independence preservation IsBorelNormal (b^r) alpha <-> IsBorelNormal b alpha (Maxfield-Schmidt multiplicative dependence direction."
+  "open_next_step": "Prove base-independence preservation IsBorelNormal (b^r) alpha <-> IsBorelNormal b alpha (Maxfield-Schmidt multiplicative dependence direction)."
 }

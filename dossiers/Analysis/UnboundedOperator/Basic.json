@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.Basic",
   "fingerprints": {
-    "decl_sig_sha256": "c1a34f5ca44b4a80af464c28f257acc50d0d5a80e588540de77a94302124a8bf",
+    "decl_sig_sha256": "cec6081179a91abb2220796a675f34100493d0a5277070a1cd165d2caee429d0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Embeds domain density directly inside the UnboundedOperator structure without assuming continuity or closedness, unlike.",
+    "hypothesis_delta": "Bundles domain density inside `UnboundedOperator` without assuming continuity or closedness up front.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Has LinearMap and ContinuousLinearMap; lacks.",
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Motivates quantum observables like momentum that map only a dense smooth subspace into the Hilbert space.",
-    "paper_vs_kernel_trap": "Textbooks apply T to arbitrary vectors with informal caveats, whereas Lean types toFun on subtype T.domain requiring.",
+    "paper_vs_kernel_trap": "Textbooks apply operators globally with caveats, whereas Lean types toFun on the subtype T.domain.",
     "key_equation_ascii": "graph(T) = { (x, T x) | x in domain(T) }, S = T <-> graph(S) = graph(T)",
     "glossary_anchors": [
       "lean4",
@@ -104,7 +104,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "UnboundedOperator",
+    "headline_decl": "PhysProof.UnboundedOperator.IsClosed.isClosable",
     "informal_claim": "Bundles a dense complex submodule of a complete complex inner product space together.",
     "key_tactic_idioms": [
       "have",
@@ -112,7 +112,7 @@
       "exact",
       "obtain"
     ],
-    "anti_goodhart_lesson": "Zero-extending an unbounded map outside its domain to avoid subtype witnesses destroys.",
+    "anti_goodhart_lesson": "Zero-extending an unbounded map outside its domain to skip subtypes breaks linearity and closure.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

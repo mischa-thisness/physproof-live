@@ -103,17 +103,7 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": null,
-  "ai_rlvr": {
-    "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "None",
-    "informal_claim": "Zero-declaration import-aggregation barrel that re-exports TapeBounds, ScanBody, Phases14, and Phase6 and verifies.",
-    "key_tactic_idioms": [
-      "exact",
-      "simp"
-    ],
-    "anti_goodhart_lesson": "Exclude zero-declaration import barrels from theorem-count and RLVR benchmark pools.",
-    "difficulty_tier": "grad_research"
-  },
+  "ai_rlvr": null,
   "explorer_hooks": null,
   "open_next_step": "Keep barrel zero-declaration and automatically tag 0-decl re-export modules."
 }

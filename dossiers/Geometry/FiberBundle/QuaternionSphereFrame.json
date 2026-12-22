@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.QuaternionSphereFrame",
   "fingerprints": {
-    "decl_sig_sha256": "5de07e61b7d5bfa2690c8c4c3bd9ec7c11afcef0a47c95f47b88a2fb6d3ead80",
+    "decl_sig_sha256": "d2e282cf15ab570c33189cf2af2effa0273dea87c7a465548de3e0fb728fa566",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Four pure-kernel theorems connect intrinsic dFrameFiber on R^2 x S^3 to ambient."
+    "audit_notes": "Pure-kernel theorems link intrinsic dFrameFiber on R^2 x S^3 to ambient quaternion Leibniz derivatives."
   },
   "literature": {
     "bib_keys": [
@@ -77,7 +77,7 @@
   },
   "pedagogy": {
     "physical_picture": "Switching to a spatially varying planar SU(2) frame shifts fiber velocities by a derivative.",
-    "paper_vs_kernel_trap": "Paper calculations expand d(u*g) ambiently, whereas Lean bridges chart-modeled totalModel tangents into ambient quaternions using.",
+    "paper_vs_kernel_trap": "Paper calculations expand d(u*g) ambiently, whereas dInclude_dFrameFiber maps chart-modeled totalModel tangents into ambient quaternions.",
     "key_equation_ascii": "dInclude(u(x)*g)(dFrameFiber(u,x,g)(v,w)) = fderiv(u,x)(v)*g + u(x)*dInclude(g)(w)",
     "glossary_anchors": [
       "mathlib4",
@@ -106,13 +106,13 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.UnitaryBundleLift.QuaternionSphere.connectionForm_frame",
-    "informal_claim": "Evaluating the gauged connection form u.gauge P at frame-shifted point frameFiber along.",
+    "informal_claim": "Evaluating u.gauge P at frameFiber along dFrameFiber equals the un-gauged form.",
     "key_tactic_idioms": [
       "have",
       "rw",
       "simp"
     ],
-    "anti_goodhart_lesson": "Include a spatially varying witness like rotating_frame_derivative = quatI so.",
+    "anti_goodhart_lesson": "Include the spatially varying rotating_frame_derivative witness so left frame changes cannot collapse to constant maps.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

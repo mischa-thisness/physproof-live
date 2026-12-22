@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.NeutronGravityPhase",
   "fingerprints": {
-    "decl_sig_sha256": "097352b1a48848286bcd82528be69d7c797b507f7c4214b89d5d375aa15864b1",
+    "decl_sig_sha256": "29f102713f81398812085e9e223867ba7f1640b295298c7a9a68302150d01547",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "057c58cfc0e9b08988da8c9faee13498adc0b4d11bbc939a3ecf0faf9a1d7bcb"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Separates inertial mass mi from gravitational.",
+    "hypothesis_delta": "Separates inertial mass mi from gravitational mass mg in rectangularPhase_from_energy.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Real field algebra used; matter-wave.",
@@ -136,9 +136,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Splitting a neutron beam across two heights slows the upper arm against Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Textbooks linearize momentum differences and ignore crystal-bending offsets Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "key_equation_ascii": "Delta_phi = (2*pi * mi * mg * g * A * la",
+    "physical_picture": "A two-height neutron interferometer slows its upper arm in gravity, accumulating rectangularPhase from path-momentum difference.",
+    "paper_vs_kernel_trap": "Textbooks linearize momentum differences and neglect bending, whereas speedCorrection_bounds and unbounded_offset_nonidentifiable track finite-speed terms.",
+    "key_equation_ascii": "Delta_phi = (2*pi * mi * mg * g * A * la)",
     "glossary_anchors": [
       "assert-pure-kernel"
     ]
@@ -162,12 +162,12 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "rad (phase) and 1 (mass ratio mg /",
+    "si_dimensions": "rad (phase) and 1 (mass ratio mg)",
     "codata_or_pdg_anchor": "CODATA 2022 h = 6.62607015e-34 J s",
     "characteristic_lab_scale": "Thermal neutrons lambda ~ 0.2 nm",
     "breakdown_scale": "Gravitational climb mg*g*H",
     "falsification_protocol": {
-      "observable_inequality": "1 <= speedCorrection(v, u) <= 1 +",
+      "observable_inequality": "1 <= speedCorrection(v, u) <= 1.",
       "apparatus_class": "Tilt-scanned monolithic",
       "refuting_outcome": "Deformation-calibrated COW phase",
       "executable_check_ref": "PhysProof.cow_ep_sensitivity_scenario_inhabited"

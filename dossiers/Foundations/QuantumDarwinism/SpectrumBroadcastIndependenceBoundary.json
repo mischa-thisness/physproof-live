@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastIndependenceBoundary",
   "fingerprints": {
-    "decl_sig_sha256": "3af438de6d356f00ed33a45f2e06572c362575ce1f3fa82081b92fa180993465",
+    "decl_sig_sha256": "bd25dedf9114e064766c424cc4529b3451af6f8361c570043cbb106f34403fab",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Constructs a finite diagonal state where perfect single-fragment qubit records and pairwise.",
+    "plain_thesis": "Constructs a finite diagonal state with perfect single-fragment records and pairwise conditional independence.",
     "formal_envelope": "Proves all_single_mutualInfo, conditional_pair_products, joint_traceDistance_pos, and conditional_total_correlation_pos on an explicit diagonal.",
     "proof_engine": "Explicit finite probability pushforwards, diagonal matrix marginals."
   },
@@ -78,9 +78,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Three qutrit environment fragments each perfectly record a central qubit while hiding Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Redundant single-fragment mutual information plateaus and pairwise conditional independence still fail to force Formalized and typechecked directly inside the Lean 4.",
-    "key_equation_ascii": "I(S : E_k) = H(S),  p(e_j, e_k | s) = p(e_j | s) p(e_k | s),  yet  C_cond(E_1, E_2, E",
+    "physical_picture": "Three qutrit environment fragments each record a central qubit perfectly yet conceal higher-order parity correlations in conditionalState.",
+    "paper_vs_kernel_trap": "Single-fragment plateaus and pairwise independence do not imply SBS: conditional_total_correlation_pos is positive.",
+    "key_equation_ascii": "I(S : E_k) = H(S),  p(e_j, e_k | s) = p(e_j | s) p(e_k | s),  yet  C_cond(E_1, E_2, E)",
     "glossary_anchors": [
       "quantum-darwinism",
       "assert-pure-kernel"

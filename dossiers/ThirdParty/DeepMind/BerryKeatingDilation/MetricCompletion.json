@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.BerryKeatingDilation.MetricCompletion",
   "fingerprints": {
-    "decl_sig_sha256": "cb9d8b0d87cf96e28dbc7c6a414d4c408f6a37dbb29d993569496a94e2cd3afb",
+    "decl_sig_sha256": "2f557c372ad309a1caad45e0602e0f3593914010657f54480a625b64b255d6a7",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -91,7 +91,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Almost-everywhere unit periodicity on the positive half",
-      "formal_binder": "(hper : ∀ᵐ x ∂halfLineMeasure, (g : ℝ → ℂ) (x + 1) = (g",
+      "formal_binder": "(hper : ∀ᵐ x ∂halfLineMeasure, (g : ℝ → ℂ) (x + 1) = (g))",
       "what_breaks_if_dropped": "Dropping hper allows nonzero L2 functions supported on unit intervals.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,

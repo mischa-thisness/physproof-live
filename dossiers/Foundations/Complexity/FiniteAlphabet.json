@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.FiniteAlphabet",
   "fingerprints": {
-    "decl_sig_sha256": "e970d311ed96d6c12cf4d858eb0b41515c2d2ebc192fa03ce05310a7b15e11f7",
+    "decl_sig_sha256": "4fb995e56e8ab6e47035c7a76891ced205c1751b304999531ad45e68cdbad847",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure computational TM2 metatheory without physical dynamics proving that every bundled FinTM2 reaches only.",
-    "formal_envelope": "Proves exists_finite_reachable_alphabet for any FinTM2, constructs the subtype-restricted FinTM2 restrictMachine under [Finite.",
+    "plain_thesis": "Proves every bundled FinTM2 reaches only finitely many stack symbols from its finite control and state.",
+    "formal_envelope": "Proves exists_finite_reachable_alphabet and restricts any FinTM2 to its finite reachable-symbol subtype.",
     "proof_engine": "Inducts over TM2.Stmt written sets and step iterations via simp."
   },
   "epistemic_audit": {
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Even if a machine's declared scratch-stack type allows arbitrary natural numbers, a finite control.",
-    "paper_vs_kernel_trap": "Pure discrete automaton metatheory without physical dynamics: whereas textbook multi-tape Turing machines assume a single.",
+    "paper_vs_kernel_trap": "Textbooks fix finite tape alphabets upfront, whereas FinTM2 allows infinite stacks needing restrictStmt.",
     "key_equation_ascii": "(TM2.step (restrictStmt A M) c).map eraseCfg = TM2.step M (eraseCfg c)",
     "glossary_anchors": [
       "computability-bb-ck",
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Finiteness of TM2 internal state register",
       "formal_binder": "[Finite σ]",
-      "what_breaks_if_dropped": "If the internal state type σ were infinite instead of satisfying.",
+      "what_breaks_if_dropped": "If the internal state type σ were infinite instead of satisfying [Finite σ], written_finite could fail and written q could be infinite.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,7 +106,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.TM2FiniteAlphabet.exists_finite_reachable_alphabet",
-    "informal_claim": "Every bundled Mathlib FinTM2 reaches only finitely many stack symbols across all.",
+    "informal_claim": "Every bundled Mathlib FinTM2 reaches only finitely many stack symbols across all valid execution traces.",
     "key_tactic_idioms": [
       "exact",
       "simp",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationThermodynamics.PhysicalDescriptionLength",
   "fingerprints": {
-    "decl_sig_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "decl_sig_sha256": "c2ac8810cc1765408a6b53f6ed65ab67d0cfbbfc8dbf83abc71835930e27c8ee",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Proves the three-channel physical dissipation floor (Landauer overwrite, W_2 layer clock transport, register retention AM-GM).",
-    "formal_envelope": "Couples LandauerErasure, SpaceBoundedCellProbeThermo, WassersteinLandauerBridge, and EReal C_twoPart_TR over (R_t + 2)-layer, (|V| + R_s.",
+    "formal_envelope": "Couples Landauer, cell-probe, and W2 bounds over (R_t + 2) layers.",
     "proof_engine": "Cauchy-Schwarz over nonuniform layer durations, AM-GM lower bound, coercivity box truncation."
   },
   "epistemic_audit": {
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Running a deeper or wider looped encoder faster lowers register-retention leakage but spikes Wasserstein-2 clock transport.",
-    "paper_vs_kernel_trap": "Claiming every recurrent layer automatically pays k_B T ln 2 heat is false for Bennett-reversible bijections; only.",
+    "paper_vs_kernel_trap": "Reversible bijections pay zero heat in bennett_reversible_channelA_zero; only irreversible bit erasure triggers Landauer cost.",
     "key_equation_ascii": "E_dyn(R_t, R_s, tau) >= 2*(R_t+2)*w_min*sqrt((|V|+R_s+3)*P_hold/mu)",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -113,7 +113,7 @@
       "field_simp",
       "linarith"
     ],
-    "anti_goodhart_lesson": "Never assert unconditional k_B T ln 2 heat per computational step without.",
+    "anti_goodhart_lesson": "Never claim k_B T ln 2 heat per step without erasure.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.NeuralControl.DuffingCert.Shard03",
   "fingerprints": {
-    "decl_sig_sha256": "35c5a7efb1eefd586f5f6fcfbbec76b2737a125a9590fccd1ae91159e7b75449",
+    "decl_sig_sha256": "e3b9855bbc913f94b0cd732291e67ddb7df5f8d9cce6f2748e70126bc9e3c8c8",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Position-split midpoint inclusion inside box 03 bounds",
       "formal_binder": "shardTree03 : CertTree",
-      "what_breaks_if_dropped": "shard03_ok has no theorem binders; placing any splitX midpoint in concrete.",
+      "what_breaks_if_dropped": "shard03_ok has no binders; moving any splitX midpoint outside shardBox03 breaks checkCertTree.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -110,7 +110,7 @@
     "key_tactic_idioms": [
       "decide"
     ],
-    "anti_goodhart_lesson": "Replay certificate trees with pure-kernel decide rather than native_decide so.",
+    "anti_goodhart_lesson": "Replays shardTree03 using kernel decide rather than native_decide so no compiler trust enters the proof.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

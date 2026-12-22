@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.BuzekHillery",
   "fingerprints": {
-    "decl_sig_sha256": "c2face077df6dba185fe6d4a4a2300d5e982fedc5d402049aa9e71daeb44fc3a",
+    "decl_sig_sha256": "62cadde95f11c3245a8106ef6e3f7a2bf671f7c9c20a38a732c42773ab576a73",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "6b76cdf74f5bae54c1e04bd3f56a4b2f0d125a4292f86874c9e134212f474c2a"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Constructs the three-qubit Buzek-Hillery universal cloner and proves.",
+    "plain_thesis": "Builds the three-qubit Buzek-Hillery cloner attaining copy fidelity 5/6.",
     "formal_envelope": "Normalized complex qubit amplitude pairs mapped.",
     "proof_engine": "Explicit Fin 2 sum expansion, starRingEnd polynomial."
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Verified with zero sorry and zero custom axioms, proving."
+    "audit_notes": "Verified with zero sorry and zero custom axioms, proving fidelity 5/6 on normalized qubit inputs."
   },
   "literature": {
     "bib_keys": [
@@ -83,8 +83,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Perfect cloning violates linearity, yet entangling an input qubit symmetrically with blank Formalized Formalized.",
-    "paper_vs_kernel_trap": "Papers often bundle 5/6 achievability with optimality, whereas this module proves constructive Formalized and typechecked.",
+    "physical_picture": "Entangling an input qubit with a blank copy and ancilla in bhOutput reaches fidelity 5/6.",
+    "paper_vs_kernel_trap": "Papers conflate achievability and optimality; cloneA_fidelity proves only 5/6.",
     "key_equation_ascii": "cloneA(alpha, beta) = (2/3)*|psi><psi| + (1/6)*I;",
     "glossary_anchors": [
       "empirical-omnibus"
@@ -109,8 +109,8 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless single-qubit fidelity",
-    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h =",
+    "si_dimensions": "1 (dimensionless single-qubit fidelity)",
+    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h.",
     "characteristic_lab_scale": "Stimulated SPDC or superconducting",
     "breakdown_scale": "Three-qubit circuit depolarizing error >2%",
     "falsification_protocol": {

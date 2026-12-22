@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.BCHZassenhaus.UnitaryEstimates",
   "fingerprints": {
-    "decl_sig_sha256": "f601285a28ae2464bb528a50c7e512e32f0f68af2002290ab1c537ab2c765d23",
+    "decl_sig_sha256": "0fed449973f92e4d2a171e8d911a214d435e7c2f84701bf6db5d57fbbf67dfbb",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -18,7 +18,7 @@
   },
   "summary": {
     "plain_thesis": "Normed C*-algebra calculus for unitary initial-value problems, Duhamel evolution difference bounds, operator-exponential derivatives.",
-    "formal_envelope": "Proved for bounded elements and skew-adjoint curves in complete real-normed C*-algebras, without.",
+    "formal_envelope": "Proved for bounded elements and skew-adjoint curves in complete real-normed C*-algebras without assuming finite dimensionality.",
     "proof_engine": "Bochner interval integration, Frechet derivative chain rules, and unitary norm."
   },
   "epistemic_audit": {
@@ -26,7 +26,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Vendored Apache-2.0 DeepMind module with zero sorry and zero custom axioms, proving."
+    "audit_notes": "Apache-2.0 DeepMind port with zero sorrys, proving unitary IVP and Taylor adjoint estimates."
   },
   "literature": {
     "bib_keys": [
@@ -80,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Unitary evolution preserves operator norms, so integrating the instantaneous generator difference directly bounds Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Norm-preserving unitary evolution expAd lets Bochner integrals of generator differences bound truncation errors directly through norm_taylorAdRemainder_le.",
     "paper_vs_kernel_trap": "Informal Duhamel arguments differentiate operator exponentials freely, whereas the kernel requires Banach completeness, continuity.",
     "key_equation_ascii": "exp(s*X)*Y*exp(-s*X) = sum_{k<n} (s^k/k!) ad_X^k(Y) + s^n * R_n(s,X,Y)",
     "glossary_anchors": [
@@ -93,7 +93,7 @@
     {
       "hypothesis_label": "Skew-adjointness in unitary conjugation isometry",
       "formal_binder": "(hx : x ∈ skewAdjoint 𝒜)",
-      "what_breaks_if_dropped": "Without skew-adjointness of x, the exponential exp x ceases to be.",
+      "what_breaks_if_dropped": "Without skew-adjointness of x, exp x need not stay inside unitary 𝒜.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

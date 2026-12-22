@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.HKClustering.FredenhagenOperator",
   "fingerprints": {
-    "decl_sig_sha256": "a0a986e473cf8f9c3871810f985cc5804ca6c8306b79f67d5f4310cc58b70d08",
+    "decl_sig_sha256": "5f3ea454aeed253d997943b98beff26033f9d0d5c73ac018f4015f323bcbd85d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Whether energy dynamics is expressed via an unbounded self-adjoint generator or spectral projections Formalized and typechecked directly inside the Lean 4 kernel without.",
+    "physical_picture": "Unbounded generator spectra and Borel projections match precisely in gappedVacuum_iff and fredenhagen_1985_verbatim.",
     "paper_vs_kernel_trap": "Textbook proofs freely switch between H*Omega = 0 and rank-one spectral projections at zero energy.",
     "key_equation_ascii": "GappedVacuum(E, m, Omega) <-> m > 0 /\\ spec(T) subset {0} U [m, inf) /\\ ker(T) = span",
     "glossary_anchors": [

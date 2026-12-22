@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridThreeBoxClusterRegionClassification",
   "fingerprints": {
-    "decl_sig_sha256": "7d3430982b602b6f412b74b9d74311e2e18e4c2fb9b6064f6d240985b7021fd6",
+    "decl_sig_sha256": "dc370aa0246cb233231397a79a63a17f905b896f3811391280dce225489bb2c7",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel CC0-1.0 9-qubit 3x3 finite-grid proof (perm_sorry=False, 0 custom axioms, verified via assert_pure_kernel."
+    "audit_notes": "Pure-kernel CC0-1.0 9-qubit 3x3 finite-grid proof (perm_sorry=False, 0 custom axioms, verified via assert_pure_kernel)."
   },
   "literature": {
     "bib_keys": [
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Even seven of the nine grid qubits reveal zero difference between the cluster state and its.",
-    "paper_vs_kernel_trap": "Subsystem-size heuristics fail because 7 sites stay blind while 3 sites distinguish; in Lean, partial-trace equality.",
-    "key_equation_ascii": "reducedDensity(cluster, A) != reducedDensity(partner, A) <=> F in A and G in A and (H",
+    "physical_picture": "Up to seven qubits stay blind to the cluster-partner flip until F, G, and either H or K are all held.",
+    "paper_vs_kernel_trap": "Size heuristics mislead because seven_reducedDensity_eq keeps 7 sites blind while triple_distinguishes separates on 3.",
+    "key_equation_ascii": "reducedDensity(cluster, A) != reducedDensity(partner, A) <=> F in A and G in A and (H)",
     "glossary_anchors": [
       "lean4",
       "decide"

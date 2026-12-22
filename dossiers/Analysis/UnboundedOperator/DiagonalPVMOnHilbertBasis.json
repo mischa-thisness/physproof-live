@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.DiagonalPVMOnHilbertBasis",
   "fingerprints": {
-    "decl_sig_sha256": "9ef22d05f09006cc8cca4c2854d6c54c860421abacf2cedd66d80289273d8240",
+    "decl_sig_sha256": "edfa69c663048d0488b8c062809d1857f9cb6c5912ae48556453e81d617c2eb3",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel PVM construction over any Nonempty HilbertBasis for unbounded real families, assuming."
+    "audit_notes": "Pure-kernel PVM over any Nonempty HilbertBasis for real families, assuming no countability."
   },
   "literature": {
     "bib_keys": [
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "Testing whether a diagonalized observable lies inside subset S projects state vectors onto basis.",
     "paper_vs_kernel_trap": "Disjoint projection sums fail uniform operator-norm convergence, so diagProj_iUnion_disjoint proves vectorwise strong convergence using l2.",
-    "key_equation_ascii": "(b.repr (diagPVM b lam S x))_i = 1_{lam_i in S} * (b.repr x)_i,   sum_{k=0..inf} E(f_",
+    "key_equation_ascii": "(b.repr (diagPVM b lam S x))_i = 1_{lam_i in S} * (b.repr x)_i,   sum_{k=0..inf} E(f_)",
     "glossary_anchors": [
       "mathlib4",
       "noncomputable"
@@ -104,7 +104,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.UnboundedOperator.diagPVM",
+    "headline_decl": "PhysProof.UnboundedOperator.diagPVM_singleton_repr",
     "informal_claim": "Mapping each real subset S to diagonal indicator multiplication on a Nonempty.",
     "key_tactic_idioms": [
       "rw",

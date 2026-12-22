@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.PrincipalBundle",
   "fingerprints": {
-    "decl_sig_sha256": "0adaf2dbfece8c633aef0d3cdcf18e2a59b3dd759e9c0affb6b2f14e141ded87",
+    "decl_sig_sha256": "647551df692f3181fcc3e9dc4008fef19a3e022aab909c58b1d5e41d47ed1988",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Uses HasContinuousDivision without local trivializations, unbundled set-theoretic LocalSection records, and an open.",
+    "hypothesis_delta": "Uses HasContinuousDivision without local trivializations, unbundled set-theoretic LocalSection records, and an open orbit-map axiom.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Has FiberBundle and VectorBundle, without.",
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "A principal bundle attaches an origin-free gauge-group torsor over each base point, relating overlapping.",
-    "paper_vs_kernel_trap": "Continuous trivialization inverses require continuous fiber division; assuming total-space open orbit maps instead forces every.",
+    "paper_vs_kernel_trap": "Continuous trivialization inverses require HasContinuousDivision; assuming open orbit maps alone would leave continuousOn_division unproved.",
     "key_equation_ascii": "g_UV(x) * g_VW(x) = g_UW(x)  for x in U cap V cap W",
     "glossary_anchors": [
       "classical-choice",
@@ -86,7 +86,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Open group-orbit maps",
-      "formal_binder": "(orbit_isOpenMap : ∀ p : P, IsOpenMap (fun g : G => g •",
+      "formal_binder": "(orbit_isOpenMap : ∀ p : P, IsOpenMap (fun g : G => g •))",
       "what_breaks_if_dropped": "Without orbit_isOpenMap, the proof cannot deduce IsOpenMap psi from fiber unions.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -105,7 +105,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.global_section_iff_trivial",
-    "informal_claim": "Under total-space open orbit maps, a topological principal G-bundle admits a continuous.",
+    "informal_claim": "Under total-space open orbit maps, a topological principal G-bundle admits a continuous torsor division map on fiber pairs.",
     "key_tactic_idioms": [
       "have",
       "rw",

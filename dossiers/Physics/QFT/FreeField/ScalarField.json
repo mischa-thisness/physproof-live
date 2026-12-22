@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.ScalarField",
   "fingerprints": {
-    "decl_sig_sha256": "3d892262906d5cb996f48e93de160e43297a01a22485f81edd298593adc339a0",
+    "decl_sig_sha256": "ebc2f19ab8ab177053dfc2d512fefc741414ab38c47d1f2bd597f7742275e4d8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -63,7 +63,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Free relativistic spin-0 bosons of positive mass m.",
       "where_idealization_breaks": [
-        "Omits non-linear self-interactions (e.g."
+        "Omits non-linear self-interactions (e.g)."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,9 +77,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Free Klein-Gordon quanta propagate independently on the positive-mass hyperboloid; outside the lightcone Formalized Formalized and typechecked.",
-    "paper_vs_kernel_trap": "This zero-axiom WightmanTheory inhabitant models a non-interacting 4D free scalar field; because totalized Formalized.",
-    "key_equation_ascii": "[Phi(f), Phi(g)] Psi = 2i Im(<f_shell, g_shell>) Psi = 0 for spacelike supp(f), supp(",
+    "physical_picture": "Free Klein-Gordon quanta live on the positive mass shell and commute at spacelike separation.",
+    "paper_vs_kernel_trap": "This freeScalarField inhabitant is non-interacting; totalized field maps still require explicit domain checks.",
+    "key_equation_ascii": "[Phi(f), Phi(g)] Psi = 2i Im(<f_shell, g_shell>) Psi = 0 for spacelike supp(f), supp",
     "glossary_anchors": [
       "aqft-wightman",
       "assert-pure-kernel",
@@ -117,5 +117,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Construct bounded unitary Weyl operators W(f) = exp(i."
+  "open_next_step": "Construct bounded unitary Weyl operators W(f) = exp(i)."
 }

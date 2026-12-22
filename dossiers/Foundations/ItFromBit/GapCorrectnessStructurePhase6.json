@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessStructurePhase6",
   "fingerprints": {
-    "decl_sig_sha256": "ea2d68ca672331f5a1ecfd1b0036661ce29dccfff6f9eea6cd860598ae2efc65",
+    "decl_sig_sha256": "805e60a042b3357a3a799817f645390958a83b5c2e4b9a9acfd2b5f1a8aaea22",
     "axiom_closure_sha256": "3372d01ecf2aa14319ba199af2d326a62a1644d1940ace4ff2229f5415c594e8",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -78,7 +78,7 @@
   "pedagogy": {
     "physical_picture": "With the nonzero-tail latch fixed at c10 = 1 and scan counter at 0, bitmapPhase6 executes nested clearing.",
     "paper_vs_kernel_trap": "Requires explicit binary hypotheses c8, c9 in {0, 1} (with c10 fixed to 1), shrinking phase6_on_scanResult_check from 65536 UInt8.",
-    "key_equation_ascii": "c8 in {0,1} /\\ c9 in {0,1} -> (bfRun bitmapPhase6 (mkBitmapScanState c8 c9 1 0 []) 10",
+    "key_equation_ascii": "c8 in {0,1} /\\ c9 in {0,1} -> (bfRun bitmapPhase6 (mkBitmapScanState c8 c9 1 0 []) 10)",
     "glossary_anchors": [
       "decide",
       "assert-pure-kernel",
@@ -89,7 +89,7 @@
     {
       "hypothesis_label": "Binary normalization of latch cell c8",
       "formal_binder": "(hc8 : c8 = 0 ∨ c8 = 1)",
-      "what_breaks_if_dropped": "Without hc8, case-splitting onto the 4-state phase6_on_scanResult_check fails, and large UInt8 values (e.g., c8 =.",
+      "what_breaks_if_dropped": "Without hc8, case-splitting onto the 4-state phase6_on_scanResult_check fails, and large UInt8 values.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

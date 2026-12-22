@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.NeuralControl.DuffingCert.Shard07",
   "fingerprints": {
-    "decl_sig_sha256": "f3e0c1ca31609030c32bae0f2686ff56400a84decaebc4ef84e35692c31e9034",
+    "decl_sig_sha256": "dc9b7791680cdadbdf6edf12429b450c9f5e570d3e5281c07e856655595c5def",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Recursive x and v bisections refine sub-box 07 near the target boundary until every leaf passes.",
-    "paper_vs_kernel_trap": "Proves only Boolean tree acceptance on integer box shardBox07; real soundness and full domain union live outside.",
+    "paper_vs_kernel_trap": "Decides Boolean replay on shardBox07 alone; continuum soundness and union tiling live in RealBridge and root aggregation.",
     "key_equation_ascii": "checkCertTree duffingSpec shardBox07 shardTree07 = true",
     "glossary_anchors": [
       "lyapunov-crown",

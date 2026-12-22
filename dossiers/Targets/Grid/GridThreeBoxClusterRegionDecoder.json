@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridThreeBoxClusterRegionDecoder",
   "fingerprints": {
-    "decl_sig_sha256": "004d454dd7e2aafb37f620a1fde568e5d6848ff72e0ff034a118aca3c06bc7ce",
+    "decl_sig_sha256": "9427146327e97d09d862349ec577be17849bb6b93b71b784fcfeb6495092e3b6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Constructs an explicit regional CPTP decoder and characterizes which subsets of the 9-qubit 3x3 grid recover.",
-    "formal_envelope": "Proves that a state-independent CPTPMap on RegionConfiguration 2 A recovers MState.pure psi for all.",
+    "formal_envelope": "Proves a state-independent CPTPMap on RegionConfiguration 2 A recovers all logical kets iff A is eligible.",
     "proof_engine": "Coordinate swap equivalences, CPTP restriction composition, and pure-region impossibility bounds."
   },
   "epistemic_audit": {
@@ -76,8 +76,8 @@
   },
   "pedagogy": {
     "physical_picture": "Swapping sites (0, 1) and (0, 0) leaves every encoded logical ket invariant, allowing any retained.",
-    "paper_vs_kernel_trap": "Paper symmetry arguments relabel qubit indices informally, whereas Lean must construct explicit subtype-indexed configuration equivalences (regionPartitionEquiv.",
-    "key_equation_ascii": "Exists(D_A : CPTPMap, forall psi, D_A(rho_A(psi)) = pure(psi)) <=> F,G in A and (H in",
+    "paper_vs_kernel_trap": "Symmetry swaps need explicit Vertex 3 permutations like swapHK and subtype maps swapConfigs rather than index handwaving.",
+    "key_equation_ascii": "Exists(D_A : CPTPMap, forall psi, D_A(rho_A(psi)) = pure(psi)) <=> F,G in A and (H in)",
     "glossary_anchors": [
       "lean4",
       "constructivity"
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Inclusion of minimal three-site core S inside retained ",
       "formal_binder": "(hSA : S ⊆ A)",
-      "what_breaks_if_dropped": "Without S subseteq A, regionPartitionEquiv cannot split A into S union (A \\.",
+      "what_breaks_if_dropped": "Without S subseteq A, regionPartitionEquiv cannot split A into S union (A \\).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.SecondOrderExpansion",
   "fingerprints": {
-    "decl_sig_sha256": "8a4caaa9e6c0892a0a0d6cba6c7e2ff66c451cf3018ddcc106d493556905fa74",
+    "decl_sig_sha256": "e34b9e147460b62d89461e8d738a6391ad7f474b58dd65ba57899cd8c3622583",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "Multiplying four near-identity edge factors models discrete plaquette holonomy algebraically, separating six pairwise Lie commutators.",
     "paper_vs_kernel_trap": "Paper derivations invoke formal exponential BCH series, whereas Lean proves an exact doubled ring identity via noncomm_ring.",
-    "key_equation_ascii": "(1+X0)(1+X1)(1+X2)(1+X3) = 1 + sum Xi + (1/2)((sum Xi)^2 - sum Xi^2 + sum_{i<j} [Xi,X",
+    "key_equation_ascii": "(1+X0)(1+X1)(1+X2)(1+X3) = 1 + sum Xi + (1/2)((sum Xi)^2 - sum Xi^2 + sum_{i<j} [Xi,X])",
     "glossary_anchors": [
       "assert-pure-kernel",
       "mathlib4"
@@ -104,7 +104,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "secondOrderRemainder",
+    "headline_decl": "PhysProof.UnitaryBundleLift.SecondOrder.norm_secondOrderRemainder_le",
     "informal_claim": "Defines secondOrderRemainder as the exact sum of the four cubic products and one quartic.",
     "key_tactic_idioms": [
       "have",
@@ -112,7 +112,7 @@
       "gcongr",
       "exact"
     ],
-    "anti_goodhart_lesson": "Quaternion commutator witnesses block proving the identity only over commutative rings where.",
+    "anti_goodhart_lesson": "Quaternion commutator witnesses block proving mul4_second_order_exact only over commutative rings where all brackets vanish.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactComplexification",
   "fingerprints": {
-    "decl_sig_sha256": "d9078f42da22f74fe32712add9f6a90d47d705a0145c4288927df2e1f826527b",
+    "decl_sig_sha256": "623a97109141e1e9933b078ed17815508f8c7297322f1fe0f99361a3bdace852",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Builds explicit mutual tensor base-change maps between separate real types Compact and Algebra rather.",
+    "hypothesis_delta": "Builds inverse tensor maps forward and backward between Compact and Algebra.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Supports base-change of Lie algebras.",
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Algebraically underpins real-form base change by scaling dagger-symmetric generators by I so squared imaginary factors match.",
-    "paper_vs_kernel_trap": "Paper proofs write k plus i p inside one ambient space, whereas Lean lifts dagger projections.",
+    "paper_vs_kernel_trap": "Papers merge k and i p; Lean maps CompactComplex to SplitComplex via projections.",
     "key_equation_ascii": "forward(z (x) element(k, p)) = z (x) k + (i * z) (x) p; C (x)_R Compact ~= C (x)_R Sp",
     "glossary_anchors": [
       "assert-pure-kernel",

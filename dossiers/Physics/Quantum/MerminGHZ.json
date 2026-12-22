@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.MerminGHZ",
   "fingerprints": {
-    "decl_sig_sha256": "166513482d4a3fcc2dd7441c44e4ebdc6bac37fe090591bd8ca7d840b96bcd64",
+    "decl_sig_sha256": "3dde6ffcd85ed1a6349987fec4eae08532e4859c558e9f2e2e15e596658254a5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "38395fa8d19ab73cf847440f68401099f611b1177a54d3ef2d80e14414216a91"
   },
@@ -54,7 +54,7 @@
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Three-photon Mermin parameter M (quantum ceiling.",
+    "observable": "Three-photon Mermin parameter M with quantum value 4.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.MerminCorpusTest",
@@ -136,8 +136,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Three entangled qubits in a GHZ state exhibit deterministic parity correlations Formalized and typechecked directly inside the Lean 4 kernel.",
-    "paper_vs_kernel_trap": "Informal derivations treat tensor products associatively and suppress scalar phases Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "physical_picture": "A three-qubit GHZ state satisfies joint Pauli parity operators XYY, YXY, YYX, and XXX with eigenvalue 4 on merminOp.",
+    "paper_vs_kernel_trap": "Papers drop tensor-product associators and sign phases, whereas mermin_all_versus_nothing tracks explicit Op3 Kronecker products.",
     "key_equation_ascii": "XYY * YXY * YYX = -XXX; ||XYY + YXY + YYX - XXX||",
     "glossary_anchors": [
       "hensen-bell"
@@ -146,7 +146,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Odd-Pauli-Y sign inversion",
-      "formal_binder": "mermin_all_versus_nothing : XYY * YXY * YYX =",
+      "formal_binder": "mermin_all_versus_nothing: XYY * YXY * YYX",
       "what_breaks_if_dropped": "Without the minus sign from Y*X*Y = -X, classical.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,

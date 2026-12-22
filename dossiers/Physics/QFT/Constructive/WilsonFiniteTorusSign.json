@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonFiniteTorusSign",
   "fingerprints": {
-    "decl_sig_sha256": "cc1a1d3d7cba4e1376a31b7e32987ed7fbda54eccf68ef599e9fbb6417293e58",
+    "decl_sig_sha256": "cdb8c186f76586ab06df06d37db055bc2217ccbae71a42636ef49c68b89397f4",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel proofs use zero custom axioms or sorrys and remain strictly finite-torus with explicit."
+    "audit_notes": "Pure-kernel proofs with zero custom axioms or sorrys, strictly finite-torus with side_one_repeated_links."
   },
   "literature": {
     "bib_keys": [
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Finite periodic Euclidean SU(2) Wilson lattice gauge model with d >= 2.",
       "where_idealization_breaks": [
-        "No continuum limit a -> 0 or infinite-volume limit L ->."
+        "No continuum limit a -> 0 or infinite-volume limit L."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "On finite periodic tori of dimension and side at least two, positive inverse coupling aligns individual.",
-    "paper_vs_kernel_trap": "Textbooks assume four distinct plaquette links, whereas periodic wraparound at side one repeats opposite edges and blocks.",
+    "paper_vs_kernel_trap": "Textbooks assume four distinct plaquette links, whereas side_one_repeated_links shows side length one repeats opposite edges on a periodic torus.",
     "key_equation_ascii": "plaqExpectation(N=2, torusPlaquettes d L, beta, p) > 0 for beta > 0 (d >= 2, L >= 2)",
     "glossary_anchors": [
       "assert-pure-kernel",

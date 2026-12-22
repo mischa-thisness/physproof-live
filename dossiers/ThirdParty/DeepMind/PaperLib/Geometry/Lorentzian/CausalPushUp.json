@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lorentzian.CausalPushUp",
   "fingerprints": {
-    "decl_sig_sha256": "ed7aaa4fb9ce51e920055b53c6af7d4f157cc5ed0173c30b1616f7c84fdeca68",
+    "decl_sig_sha256": "445e5144397766167851ebb908ffd2fca25901792f4e870e06c5bc221fcdbcfb",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -82,7 +82,7 @@
   "pedagogy": {
     "physical_picture": "Joining a timelike segment with a causal locally Lipschitz trajectory permits a slightly deformed.",
     "paper_vs_kernel_trap": "Textbooks deform smooth curves in geodesic normal neighborhoods, whereas Lean integrates almost-everywhere Lipschitz derivatives.",
-    "key_equation_ascii": "ChronoLt(p,x) & LipCausalLe(x,y) => ChronoLt(p,y); compact diamonds => LipCausalLe <-",
+    "key_equation_ascii": "IsLipGloballyHyperbolic n g τ",
     "glossary_anchors": [
       "lean4",
       "causal-set-pregeometry"
@@ -117,7 +117,7 @@
       "exact",
       "linarith"
     ],
-    "anti_goodhart_lesson": "Proving bidirectional equivalence between smooth and Lipschitz causal relations prevents.",
+    "anti_goodhart_lesson": "Proving `lipCausalLe_iff_causalLe_of_compact_segments` prevents diverging smooth and Lipschitz causal relations under compactness.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

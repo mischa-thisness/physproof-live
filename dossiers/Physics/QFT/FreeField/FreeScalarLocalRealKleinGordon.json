@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarLocalRealKleinGordon",
   "fingerprints": {
-    "decl_sig_sha256": "792d67930b9f92dca493c2c5ba19edc5861d16218c6dc4f3ad6bacd5df4d49ff",
+    "decl_sig_sha256": "ce84f6180320e0cef079dd277c3b3a4d4a95a74e5a7699d957d8af7a01f82187",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "Real scalar smearings supported in spacetime regions generate real-linear one-particle Hilbert subspaces representing localized.",
     "paper_vs_kernel_trap": "AQFT texts mix complex and real Hilbert orthogonality and assume compact-test density, whereas Lean installs.",
-    "key_equation_ascii": "closure(localReal V) <= closure(localReal U) <-> forall v, (v _|_ C_c(U) -> v _|_ C_c",
+    "key_equation_ascii": "closure(localReal V) <= closure(localReal U) <-> forall v, (v _|_ C_c(U) -> v _|_ C_c)",
     "glossary_anchors": [
       "aqft-wightman",
       "mathlib4"

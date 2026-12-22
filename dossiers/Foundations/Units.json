@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Units",
   "fingerprints": {
-    "decl_sig_sha256": "4ec89cc97368a474d2e9474d835b2417713c028d36f427a1c6f7a006557837dc",
+    "decl_sig_sha256": "ccfd7a36e84b976ba1c1b78b503ff5051d7d68c3e7c44734735c4fedd83a0535",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "4e024bd77abef2abf3e27557148af56659687884dc2aac25fe809c451388198f"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Defines the seven-exponent SI Dimension additive abelian group.",
-    "formal_envelope": "Seven integer SI base exponents (length, mass, time.",
+    "formal_envelope": "Seven integer SI base exponents forming an AddCommGroup.",
     "proof_engine": "Componentwise integer group extensionality and ring."
   },
   "epistemic_audit": {
@@ -42,7 +42,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Restricts dimensional exponents to integers Z rather.",
+    "hypothesis_delta": "Restricts dimensional exponents to integers instead of rational powers.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Algebra.Group.Pi",
@@ -137,9 +137,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Encodes the seven SI base dimensions — length, mass, time, electric current Formalized and typechecked directly inside.",
-    "paper_vs_kernel_trap": "Type-level dimensional homogeneity rejects adding quantities with distinct Dimension indices Formalized and typechecked directly inside the Lean 4 kernel.",
-    "key_equation_ascii": "Dimension ~ Z^7;  dim(q1 * q2) = dim(q1) + dim(q2",
+    "physical_picture": "Encodes seven SI base dimensions as an integer additive group for static checks.",
+    "paper_vs_kernel_trap": "Indexing Quantity by Dimension rejects mismatched addition statically without coercions.",
+    "key_equation_ascii": "Dimension ~ Z^7;  dim(q1 * q2) = dim(q1) + dim(q2)",
     "glossary_anchors": [
       "empirical-omnibus"
     ]
@@ -147,7 +147,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "All seven SI exponents match",
-      "formal_binder": "(h1 : a.length = b.length) ... (h7 : a.lumino",
+      "formal_binder": "(h1 : a.length = b.length) ... (h7 : a.lumino)",
       "what_breaks_if_dropped": "Omitting any of the seven integer exponent equality.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Dimension.ext",
@@ -163,10 +163,10 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "m^L kg^M s^T A^I K^Theta mol^N cd^J (Z^7",
+    "si_dimensions": "m^L kg^M s^T A^I K^Theta mol^N cd^J (Z^7)",
     "codata_or_pdg_anchor": "CODATA 2022 7-base-unit SI system; PDG",
     "characteristic_lab_scale": "Electroweak Z-pole scale M_Z = 91.1876 GeV",
-    "breakdown_scale": "Anomalous RG critical exponents (e.g. O(2)",
+    "breakdown_scale": "Anomalous RG critical exponents (e.g. O(2))",
     "falsification_protocol": {
       "observable_inequality": "|sin^2 theta_W(M_Z)_meas - 23121/100000| <= 2",
       "apparatus_class": "Collider Z-pole asymmetry precision",

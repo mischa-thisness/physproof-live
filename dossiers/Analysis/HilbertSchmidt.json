@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.HilbertSchmidt",
   "fingerprints": {
-    "decl_sig_sha256": "d45e12ae64b906bdee2b8c3413949d60bfa04efdee2574d944df6667bf5c10f5",
+    "decl_sig_sha256": "4ce3f9ca4e024291f9a4b15b5b7b97061e9c88ce1b822705a94e19a4c79e2a00",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "IsHilbertSchmidt existentially quantifies summability over one HilbertBasis, hilbertSchmidtNormSq restricts.",
+    "hypothesis_delta": "`IsHilbertSchmidt` quantifies summability over one Hilbert basis, while `hilbertSchmidtNormSq` restricts basis-independence lemmas to finite `Fintype` orthonormal bases.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Has IsCompactOperator, extended here with.",
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Provides pure operator-theoretic infrastructure motivating mixed-state quantum density matrices and compact integral Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Inspect binders carefully: hilbertSchmidtNormSq requires Fintype, positiveSelfAdjoint_sqrtExists ignores _hcompact via CFC.sqrt, and continuousKernel_hilbertSchmidtNorm_finite Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Square-summable matrix elements in `IsHilbertSchmidt` force operator compactness via `hilbertSchmidt_isCompact`, underpinning mixed-state density operators and integral kernels.",
+    "paper_vs_kernel_trap": "Inspect binders carefully: `hilbertSchmidtNormSq` requires a finite basis and `positiveSelfAdjoint_sqrtExists` ignores its compactness binder when invoking continuous functional calculus.",
     "key_equation_ascii": "IsHilbertSchmidt(T) => IsCompactOperator(T); T=T^* >= 0 => exists A=A^*, A^2 = T",
     "glossary_anchors": [
       "mathlib4",

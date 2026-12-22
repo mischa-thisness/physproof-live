@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.PageWoottersFiniteHamiltonian",
   "fingerprints": {
-    "decl_sig_sha256": "872bb6b7018e304fc770a8217a97812eecb9f86ac18c96dbe41b83a7414f655d",
+    "decl_sig_sha256": "771a1c4455181c6c20b0b7b99d6692ea24893b1ee56f9568bceff1ef5bfd934b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -78,8 +78,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A closed bipartite universe obeying the Wheeler-DeWitt zero-energy constraint never changes globally Formalized Formalized and typechecked directly inside.",
-    "paper_vs_kernel_trap": "Continuum papers assume improper time eigenstates, whereas this kernel formalization uses finite complex Formalized.",
+    "physical_picture": "A bipartite state obeying the zero-energy constraint stays stationary globally while conditioned system states evolve under HS.",
+    "paper_vs_kernel_trap": "Continuum derivations use improper time eigenstates, whereas clock_intertwine acts on finite complex matrices via NormedSpace.exp.",
     "key_equation_ascii": "HC * Psi + Psi * HS^T = 0 -> conditioned(Psi, exp(-i*t*HC) c0) = exp(-i*t*HS) conditi",
     "glossary_anchors": [
       "lean4",

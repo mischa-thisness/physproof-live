@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.QuaternionSphereSmooth",
   "fingerprints": {
-    "decl_sig_sha256": "1e3fd2ff78d742fd44437535b6d8dc5b7b16b5568b783df02e56973a6b9d40c0",
+    "decl_sig_sha256": "1e48d64ac0313c7e2bb43902a5756f7f1b80cdadba942a20ef7ce61c4d772023",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Proves C-infinity manifold smoothness of the planar quaternion connection one-form on the full tangent.",
-    "formal_envelope": "Defines product inclusion totalInclude into R^2 x H, computes totalInclude_derivative, and proves.",
+    "formal_envelope": "Defines product inclusion totalInclude into R2 times H, computes totalInclude_derivative, and proves totalConnectionForm_smooth.",
     "proof_engine": "Pulls smooth ambient bilinear connection maps back along ContMDiff.tangentMap."
   },
   "epistemic_audit": {
@@ -111,9 +111,9 @@
       "rw",
       "exact"
     ],
-    "anti_goodhart_lesson": "Prove ContMDiff regularity on the actual TangentBundle manifold model rather.",
+    "anti_goodhart_lesson": "Prove ContMDiff regularity on the intrinsic tangent bundle manifold model rather than ambient product coordinates.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Differentiate totalConnectionForm P smoothly on TangentBundle to define the intrinsic."
+  "open_next_step": "Differentiate totalConnectionForm P smoothly on TangentBundle to define its intrinsic curvature two-form."
 }

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerPoissonConsistency",
   "fingerprints": {
-    "decl_sig_sha256": "3f93c28b4dccb8057432f96559f51a85b1d247a3dfff9b031f411b63c315bf44",
+    "decl_sig_sha256": "0ff3b56d472e2727329fa825bc634043c3f5e5bf649f7848bb32e0264e8f078f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Asymptotic high-intensity or high-density Poisson sprinklings on flat 2D Minkowski causal diamonds.",
       "where_idealization_breaks": [
-        "At small Poisson intensity r, empty-diamond realizations force deviation probability >=."
+        "At small Poisson intensity r, empty-diamond realizations force deviation probability."
       ],
       "missing_omnibus_upgrade": null
     }

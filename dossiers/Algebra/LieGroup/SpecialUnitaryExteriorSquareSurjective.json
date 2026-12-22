@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareSurjective",
   "fingerprints": {
-    "decl_sig_sha256": "54e89240261447e813525d1a79daf444e475e795262137ed1c1f258f8ddffcfa",
+    "decl_sig_sha256": "8d43ac4a9689431cb06c3ce28fe9dce64dcbe736d43f2a6c59c258c85e65f07d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -51,7 +51,7 @@
       "physlib_physlean": "Uses su(4) ~= so(6) algebraically.",
       "coq_rocq": "No constructive global group and.",
       "isabelle_afp": "No formal proof of SU(4).",
-      "other_lean": "Completes PhysProof's constructive A_3 ~=."
+      "other_lean": "Completes PhysProof's constructive A_3 ~= D_3 isomorphism."
     }
   },
   "empirical": {

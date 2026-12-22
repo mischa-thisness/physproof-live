@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ModularTheory.FourierLocalization",
   "fingerprints": {
-    "decl_sig_sha256": "3be2cac7e99e95e36e6eea6995124c58d1ab09755f6fb567bde809e82673a058",
+    "decl_sig_sha256": "6b1f920399fb8da2c6f7469bb6c9cf7e45360dbe4f2debc470b06ab6e25cfd21",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -81,8 +81,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Integrating a bounded operator along its modular automorphism orbit against a smooth Schwartz kernel isolates.",
-    "paper_vs_kernel_trap": "Sharp frequency indicators have non-integrable Fourier tails, so Lean lifts ContDiffBump into SchwartzMap to secure an integrable.",
+    "physical_picture": "Integrating an operator along its modular orbit against a Schwartz kernel in `fourierFilter` isolates desired frequency bands.",
+    "paper_vs_kernel_trap": "Sharp frequency cutoffs lack integrable tails, so Lean lifts ContDiffBump into SchwartzMap for L1 control.",
     "key_equation_ascii": "||S.fourierFilter k hk a|| <= (integral_t ||k t||) * ||a||; S.fourierFilter k hk a S.",
     "glossary_anchors": [
       "mathlib4",

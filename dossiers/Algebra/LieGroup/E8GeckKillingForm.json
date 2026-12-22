@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.E8GeckKillingForm",
   "fingerprints": {
-    "decl_sig_sha256": "3d82915390de74e87046b9bfb27bcd632ada2383e2a7306f44ca138a21bb3e37",
+    "decl_sig_sha256": "6363b387aa2394267eaff9fcea97cff9f81c172f536efc84cdeb4e3fe6ceef22",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,7 +77,7 @@
   },
   "pedagogy": {
     "physical_picture": "On the split real E8 algebra, raw Killing squares are positive on symmetric generators.",
-    "paper_vs_kernel_trap": "Negative-definite Killing conventions fail on split real E8, holding only on compact skewAlgebra or after.",
+    "paper_vs_kernel_trap": "Negative Killing signs fail on split E8, holding only on skew parts or killing_dagger_nonneg.",
     "key_equation_ascii": "K(dagger(x), x) >= 0 /\\ (K(dagger(x), x) = 0 <-> x = 0)",
     "glossary_anchors": [
       "lean4",
@@ -89,7 +89,7 @@
     {
       "hypothesis_label": "Cartan dagger twist in the first Killing argument",
       "formal_binder": "dagger x",
-      "what_breaks_if_dropped": "Dropping dagger from killing_dagger_nonneg makes the raw split Killing form strictly.",
+      "what_breaks_if_dropped": "Dropping dagger from killing_dagger_nonneg makes the raw split Killing form indefinite, admitting strictly negative values.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.E8GeckKillingForm.untwisted_negative_control",
       "witness_module": "PhysProof.Algebra.LieGroup.E8GeckKillingForm"
@@ -129,5 +129,5 @@
       }
     ]
   },
-  "open_next_step": "Compute the exact split-E8 Killing signature dimensions (120 compact skew."
+  "open_next_step": "Compute the exact split-E8 Killing signature dimensions (120 compact skew)."
 }

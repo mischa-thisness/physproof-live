@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonTransferL2Strict",
   "fingerprints": {
-    "decl_sig_sha256": "32aa8f2d9014a0d1300a7b35f63aa44b3f4dda2b47e3e6dc283d8704f99754f8",
+    "decl_sig_sha256": "ad9fa060dea30b94772132979883774629b94b582ae2e4dc938315021f9d0539",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves sub-unit transfer norm, strict kernel contraction, and nonzero fluctuation transfer for SU(N) on the finite.",
+    "plain_thesis": "Proves sub-unit transfer norm, strict kernel contraction, and nonzero fluctuationTransfer for SU(N) on 4^4.",
     "formal_envelope": "Holds on the fixed 4x4^3 torus for axis nu in Fin 4, rank N.",
     "proof_engine": "Constructs unimodular diagonal sign-flip witnesses in SU(N), mutates seam-crossing plaquette holonomies."
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Verified by assert_pure_kernel and assert_no_sorry alongside degenerate boundary counterexamples, proving qualitative 4x4^3 contraction without."
+    "audit_notes": "Verified with boundary counterexamples, proving qualitative 4x4^3 contraction without quantitative gap rates."
   },
   "literature": {
     "bib_keys": [
@@ -59,7 +59,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Non-Abelian SU(N) with N >= 2 and strictly positive coupling beta >.",
+      "validity_envelope": "Non-Abelian SU(N) with N >= 2 and strictly positive coupling beta.",
       "where_idealization_breaks": [
         "At beta = 0 (infinite coupling), the kernel is identically 1."
       ],
@@ -117,5 +117,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Derive quantitative lower bounds on ||fluctuationTransfer|| as a function of beta >."
+  "open_next_step": "Derive quantitative lower bounds on ||fluctuationTransfer|| as a function of beta."
 }

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.Einselection",
   "fingerprints": {
-    "decl_sig_sha256": "e44bd73656309ee87a5e22eee7e3953d76840d68f26a4a425a85bc3f356b10dc",
+    "decl_sig_sha256": "dd7b3671ec3c9e8a5e1042e58ae63129d60cb4ff7ba246e82a45baea4aaef0ec",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,9 +77,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Environment monitoring entangles superpositions with orthogonal bath states, erasing phase interference Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Informal decoherence arguments drop off-diagonal terms heuristically, whereas the kernel proves Filter.Tendsto convergence Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "key_equation_ascii": "i != j => alpha_i * conj(alpha_j) * <E_i(t)|E_j(t)> -> 0; rho_S(|s_i>)^2 = rho_S(|s_i",
+    "physical_picture": "Environment monitoring entangles pointer superpositions with orthogonal bath states, suppressing phase interference between distinct system outcomes.",
+    "paper_vs_kernel_trap": "Informal accounts drop off-diagonal terms heuristically, whereas einselection proves explicit Filter.Tendsto convergence to zero from HasDecoherence.",
+    "key_equation_ascii": "i != j => alpha_i * conj(alpha_j) * <E_i(t)|E_j(t)> -> 0; rho_S(|s_i>)^2 = rho_S(|s_i)",
     "glossary_anchors": [
       "quantum-darwinism",
       "assert-pure-kernel",
@@ -108,7 +108,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "einselection",
-    "informal_claim": "Under pure decoherence with asymptotically orthogonal conditional bath states, every.",
+    "informal_claim": "Under pure decoherence with asymptotically orthogonal conditional bath states, every off-diagonal coherence term tends to zero along Filter.Tendsto.",
     "key_tactic_idioms": [
       "have",
       "rw",
@@ -130,5 +130,5 @@
       }
     ]
   },
-  "open_next_step": "Prove uniqueness of the predictability-sieve pointer basis when."
+  "open_next_step": "Prove uniqueness of the predictability-sieve pointer basis when pointer states generate orthogonal environment evolutions."
 }

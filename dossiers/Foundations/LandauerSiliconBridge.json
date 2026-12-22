@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationThermodynamics.LandauerSiliconBridge",
   "fingerprints": {
-    "decl_sig_sha256": "2fe107023257bc94ea1b0650bf635a693d18c261ba2388991f3147eb6736246e",
+    "decl_sig_sha256": "093ce1fa4c054648e6d8b4046f60e6a8be35b8834dd3ad5f77a65d9e5cc9aee5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "2e93898d32f25159b23ddf105f4f0eb92e82f537c4a2e9e4626cbcac6a3c1a15"
   },
@@ -84,8 +84,8 @@
   },
   "pedagogy": {
     "physical_picture": "When a 64-bit hardware register zeroizes a k-bit secret, 2^k possible prior.",
-    "paper_vs_kernel_trap": "Counting hardware 0-to-1 and 1-to-0 bit toggles conflates reversible bit flips Formalized.",
-    "key_equation_ascii": "bitErasures(secret, 0#64) = popcount64(s",
+    "paper_vs_kernel_trap": "bitToggles mixes flips with bitErasures; register_erasure_floor_le_toggle_envelope splits them.",
+    "key_equation_ascii": "bitErasures(secret, 0#64) = popcount64(s)",
     "glossary_anchors": [
       "landauer-principle"
     ]
@@ -93,8 +93,8 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Idle-lane identity guard in factored",
-      "formal_binder": "(hIdle : forall i : Fin 64, i notin ",
-      "what_breaks_if_dropped": "Without hIdle, untouched bit lanes could.",
+      "formal_binder": "(hIdle : forall i : Fin 64, i notin)",
+      "what_breaks_if_dropped": "Without hIdle, untouched lanes add bathHeat terms.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -128,7 +128,7 @@
       "Bit-level popcount",
       "Subspace bijection"
     ],
-    "anti_goodhart_lesson": "A per-lane product model alone could be.",
+    "anti_goodhart_lesson": "Product models alone can miss correlated bit erasure cost.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

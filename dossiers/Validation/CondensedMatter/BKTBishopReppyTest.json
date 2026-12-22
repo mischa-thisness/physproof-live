@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.CondensedMatter.BKTBishopReppyTest",
   "fingerprints": {
-    "decl_sig_sha256": "b4740ad92c2a9b16c56d842142fa4dfd663e5739e4eee6e8f33462cba9d074d8",
+    "decl_sig_sha256": "8285b46552e9085ce2465f8326f21561d62c8f5f37ac347ab9761d8cd3303c96",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "b5d4f5a46e8322a2efddc72bee240d912207754bdefdaf254169aa5bec2760cd"
   },

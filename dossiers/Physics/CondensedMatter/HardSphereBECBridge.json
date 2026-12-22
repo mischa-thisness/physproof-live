@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.CondensedMatter.HardSphereBECBridge",
   "fingerprints": {
-    "decl_sig_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "decl_sig_sha256": "2ccaf22cc58cf4a5e31f48e32151790c7d771d97873fba79ad2bdeac4e4f3503",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Re-exports the pure-kernel 3D periodic-torus thermodynamic-limit theorem from vendored OAI.HardSphere showing macroscopic zero-momentum condensation for all existing pure.",
-    "formal_envelope": "Covers zero-temperature dilute 3D periodic-torus sequences (N_k, L_k -> infinity with N_k / L_k^3 -> rho.",
+    "formal_envelope": "Covers dilute 3D periodic-torus sequences with N_k / L_k^3 tending to rho and rho*a^3 below eps0.",
     "proof_engine": "Direct pure-kernel projection of the vendored OAI.HardSphere condensation theorem verified via AssertPureKernel to depend."
   },
   "epistemic_audit": {
@@ -45,7 +45,7 @@
     },
     "hypothesis_delta": "Verbatim pure-kernel re-export of OAI.HardSphere.condensation_all_ground_states for T = 0 periodic-torus thermodynamic limits in 0 < rho.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Uses Mathlib4 Filter.Tendsto and real analysis foundations via upstream OAI.HardSphere; no many-body BEC in Mathlib4.",
       "physlib_physlean": "Not covered in PhysLean/HepLean.",
       "coq_rocq": "No interacting many-body Bose-Einstein condensation theorems in Rocq/Coq.",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.LatticeGapRung4Objects",
   "fingerprints": {
-    "decl_sig_sha256": "033df6cee0bb1c12c652031b14be37c58809453c6bb0040319974058dc4cd1a1",
+    "decl_sig_sha256": "1b99075015dfd80027a97f8fa406a1246efdcd5c9793fa93487116796b76eea3",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -25,7 +25,7 @@
       "PhysProof.LatticeGapRung4Objects.not_rung4Shape_zero",
       "PhysProof.LatticeGapRung4Objects.not_subsingleton_gaugeGroup_two"
     ],
-    "audit_notes": "Pure kernel without sorry or custom axioms; LatticeGapRung4 is proved only."
+    "audit_notes": "Pure kernel without sorry or custom axioms; LatticeGapRung4 is proved unconditionally only for N <= 1."
   },
   "literature": {
     "bib_keys": [
@@ -80,7 +80,7 @@
   },
   "pedagogy": {
     "physical_picture": "Maintaining a positive physical mass gap r(beta(a))/a as lattice spacing vanishes requires dimensionless cluster.",
-    "paper_vs_kernel_trap": "Existentially quantifying beta(a) or decay rates unpinned lets constant strong coupling beta=1/160 satisfy Rung4Shape without.",
+    "paper_vs_kernel_trap": "Leaving beta(a) unpinned lets a constant strong coupling satisfy Rung4Shape; this module pins it explicitly to wilsonBetaOneLoop and bounds clusterRateAt.",
     "key_equation_ascii": "m_phys(a) = clusterRateAt(N, wilsonBetaOneLoop(N, a)) / a >= c > 0",
     "glossary_anchors": [
       "assert-pure-kernel",

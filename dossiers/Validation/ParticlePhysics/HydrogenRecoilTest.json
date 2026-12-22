@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.HydrogenRecoilTest",
   "fingerprints": {
-    "decl_sig_sha256": "49d8e66705a360253e8019e8638e9d80c706162a4493939ac2e585643f564171",
+    "decl_sig_sha256": "8ed46781593bf2314018c920b54e2c0464406990cbb2476e3930b5b2af5ddf76",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareSpinLift",
   "fingerprints": {
-    "decl_sig_sha256": "3b71f79c18e5d505eb8607770a786a04a0b43df59f969567a86e44694d34d545",
+    "decl_sig_sha256": "d028c2dacb21dd29d814ee4124f64b4471e01987ed63dc974d44cd25197f3903",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -76,9 +76,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Because SU(4) is simply connected, its two-to-one exterior-square projection onto SO(6) unfolds uniquely Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Textbooks lift su(4) infinitesimally, whereas Lean requires SimplyConnectedSpace and LocallyPathConnectedSpace instances plus explicit spinCircle tracking.",
-    "key_equation_ascii": "exists! F : SU(4) ->* Spin(6) continuous, pi_6 o F = exteriorSquareAction, ker(F) = {",
+    "physical_picture": "Simple connectedness of SU(4) lifts its two-to-one exterior-square action on SO(6) uniquely into Spin(6) via exteriorSpinLift.",
+    "paper_vs_kernel_trap": "Texts lift su(4) infinitesimally, whereas Lean supplies SimplyConnectedSpace instances and tracks spinCircle explicitly.",
+    "key_equation_ascii": "∃! F : C(SU4, Spin 6), F 1 = 1 ∧ toSpecialOrthogonal 6 ∘ F = exteriorSquareAction",
     "glossary_anchors": [
       "quot-sound",
       "mathlib4"
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Continuity of the lifted homomorphism f",
       "formal_binder": "(hf : Continuous f)",
-      "what_breaks_if_dropped": "Without continuity hf on f in exteriorSpinLift_unique, covering-map uniqueness fails because.",
+      "what_breaks_if_dropped": "Without continuity hf on f in exteriorSpinLift_unique, covering-map uniqueness fails because discontinuous lifts can twist signs.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

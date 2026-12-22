@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.GUT.CouplingUnification",
   "fingerprints": {
-    "decl_sig_sha256": "981ab474bf0d56d7016198fecd65f9d4a5b4f942fd464ec207c8ea5bff8cfce7",
+    "decl_sig_sha256": "1e618a62da4655e7e6a832b029f2eab3893056a2443079eaea83720800b8b6dd",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "dd5e6b24674fc8e6078b7770af52a4ca3db26bda5b5fe068c2cb3f86bf640375"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Formalizes one-loop coupling running, proving the 3/8 GUT Weinberg.",
-    "formal_envelope": "Covers rational beta signs, real inverse coupling.",
+    "formal_envelope": "Covers rational beta signs, real inverse coupling running, and exact non-unification.",
     "proof_engine": "Uses exact rational-real arithmetic via simp."
   },
   "epistemic_audit": {
@@ -69,7 +69,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "One-loop logarithmic MS-bar running between M_Z =.",
+      "validity_envelope": "One-loop logarithmic MS-bar running between M_Z.",
       "where_idealization_breaks": [
         "Two-loop and GUT/SUSY threshold corrections."
       ],
@@ -85,9 +85,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Quantum vacuum polarization shifts the three inverse gauge couplings linearly with logarithmic Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
-    "paper_vs_kernel_trap": "Popular accounts claim exact one-loop MSSM unification, whereas the kernel disproves exact Formalized and typechecked directly inside the Lean 4 kernel without unverified domain.",
-    "key_equation_ascii": "alpha_i^-1(mu) = alpha_i^-1(mu_0) + (b_i / (2*pi)",
+    "physical_picture": "Vacuum polarization shifts inverse couplings linearly in runningCouplingInverse, giving 3/8 at unification.",
+    "paper_vs_kernel_trap": "mssm_couplings_do_not_unify_exactly refutes exact one-loop unification while mssm_crossing_scales_agree bounds the gap.",
+    "key_equation_ascii": "alpha_i^-1(mu) = alpha_i^-1(mu_0) + (b_i / (2*pi))",
     "glossary_anchors": [
       "e-tiers"
     ]
@@ -96,7 +96,7 @@
     {
       "hypothesis_label": "Positivity of unified inverse coupling",
       "formal_binder": "(hα : α_inv > 0)",
-      "what_breaks_if_dropped": "When alpha_inv vanishes, Lean real division evaluates.",
+      "what_breaks_if_dropped": "When alpha_inv vanishes, Lean real division evaluates 0 / 0 = 0 instead of the GUT ratio 3/8.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -111,14 +111,14 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless inverse couplings and sin^2",
-    "codata_or_pdg_anchor": "PDG EW Z-pole: alpha_1^-1(M_Z) = 59.00 +",
-    "characteristic_lab_scale": "M_Z = 91.1876 GeV (~1.461e-8 J, LEP/LHC",
+    "si_dimensions": "1 (dimensionless inverse couplings and sin^2)",
+    "codata_or_pdg_anchor": "PDG EW Z-pole: alpha_1^-1(M_Z) = 59.00.",
+    "characteristic_lab_scale": "M_Z = 91.1876 GeV (~1.461e-8 J, LEP/LHC)",
     "breakdown_scale": "Lambda_QCD ~ 0.2 GeV (IR confinement)",
     "falsification_protocol": {
-      "observable_inequality": "0.231 <= weinbergAngle_running(59.0, 29.57) <=",
+      "observable_inequality": "0.231 <= weinbergAngle_running(59.0, 29.57).",
       "apparatus_class": "e+e- Z-pole collider (LEP/SLD/FCC-ee)",
-      "refuting_outcome": "Z-pole MS-bar sin^2(theta_W) outside [0.2310",
+      "refuting_outcome": "Z-pole MS-bar sin^2(theta_W) outside [0.2310]",
       "executable_check_ref": "PhysProof.xval_s989_sm_gauge_couplings_and_cdf_tension_matches_derived"
     }
   },

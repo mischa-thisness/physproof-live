@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.CasimirModeSum",
   "fingerprints": {
-    "decl_sig_sha256": "3c7ec8bedba41fb9ab9966fee09cac5cd1e0ff61b57891b8729f6cf30b255e45",
+    "decl_sig_sha256": "201beb188b50e3042ee4a91f1406f3985e8aaccc5d11cc55e0a22663dc58862a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces physical UV cutoff subtraction of divergent 3D photon sums with direct.",
+    "hypothesis_delta": "Replaces UV cutoff subtraction of divergent 3D photon sums with direct riemannZeta(-3) evaluation.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Supplies riemannZeta and bernoulli; lacks.",
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Confining vacuum waves between conducting plates at separation d quantizes longitudinal standing-wave wavenumbers Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Confining vacuum waves between plates separated by d quantizes Dirichlet standing-wave wavenumbers spaced by pi/d.",
     "paper_vs_kernel_trap": "Textbooks heuristically equate the divergent cube sum to 1/120, whereas Lean separates finite Nicomachus sums.",
     "key_equation_ascii": "E/A = -(pi^2 * hbar * c) / (720 * d^3), P = -d(E/A)/dd",
     "glossary_anchors": [
@@ -105,7 +105,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Physics.Quantum.CasimirModeSum.casimirEnergyPerAreaFromZeta_eq",
-    "informal_claim": "Substituting Re(riemannZeta(-3)) = 1/120 into casimirTransversePrefactor yields the zeta-regularized areal energy -(pi^2.",
+    "informal_claim": "Substituting riemannZeta(-3).re = 1/120 into casimirTransversePrefactor yields the zeta-regularized areal energy -(pi^2 * hbar * c) / (720 * d^3).",
     "key_tactic_idioms": [
       "rw",
       "ring",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.NumberTheory.Pi.SahaSinhaSeries",
   "fingerprints": {
-    "decl_sig_sha256": "3602a2b7b9b7b51d9246cacb07da140f5574d5213fc830e84e6493358b1a3fb9",
+    "decl_sig_sha256": "905cc1202c3cee47fa5a8470dac0fe70edf602582c6ed862b39d0c857563eac1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "CC0-1.0 pure-kernel real-analysis module enforced by assert_pure_kernel (tag PP-0166; scope=whole; zero sorrys; zero custom axioms; E0."
+    "audit_notes": "CC0-1.0 pure-kernel real-analysis module enforced by assert_pure_kernel (tag PP-0166; scope=whole; zero sorrys; zero custom axioms; E0)."
   },
   "literature": {
     "bib_keys": [
@@ -37,7 +37,7 @@
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PP-0166 in PhysProof.NumberTheory.Pi.SahaSinhaSeries (f",
+        "ref": "PP-0166 in PhysProof.NumberTheory.Pi.SahaSinhaSeries (f)",
         "role": "Proves sahaSinha_tsum_eq_pi for all real lambda > 0 and termwise convergence."
       },
       "modern_refinements": []
@@ -62,7 +62,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Pure real-analytic infinite-series identity valid for every real parameter lambda > 0, with rational.",
       "where_idealization_breaks": [
-        "Nonpositive integers lambda in {0, -1, -2, ...} hit denominator singularities n +."
+        "Nonpositive integers lambda in {0, -1, -2,...} hit denominator singularities n."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -78,7 +78,7 @@
   "pedagogy": {
     "physical_picture": "Originally motivated in physics by crossing-symmetric four-point scattering dispersion relations with regulator lambda, the Saha-Sinha series is proved.",
     "paper_vs_kernel_trap": "Physics derivations extract the Saha-Sinha series from contour dispersion integrals and exchange lambda -> infinity with infinite summation heuristically.",
-    "key_equation_ascii": "sum_{n>=0} (1/n!) * (1/(n + lam) - 4/(2n + 1)) * ((2n + 1)^2 / (4*(n + lam)) - n)_{n-",
+    "key_equation_ascii": "4 + ∑' n : ℕ, origTerm lam (n + 1) = Real.pi",
     "glossary_anchors": [
       "assert-pure-kernel",
       "mathlib4",
@@ -89,7 +89,7 @@
     {
       "hypothesis_label": "Strictly positive regulator parameter lambda > 0",
       "formal_binder": "(hlam : 0 < lam)",
-      "what_breaks_if_dropped": "When lambda = -k is a nonpositive integer, the n = k denominator n +.",
+      "what_breaks_if_dropped": "When lambda = -k is a nonpositive integer, the n = k denominator n.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -118,7 +118,7 @@
       "ascPochhammer rising-fac",
       "Wallis product asymptoti"
     ],
-    "anti_goodhart_lesson": "For 0 < lambda <= 1/2, shifted partial-fraction nodes can collide with integer.",
+    "anti_goodhart_lesson": "For 0 < lambda <= 1/2, shifted partial-fraction nodes can collide with integer poles, which nodeVal_injective excludes only for lambda > 1/2.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonTemporalVacuum",
   "fingerprints": {
-    "decl_sig_sha256": "2c9bad461c62d6e5afb53285ff2c95e7bc1e6a8e1e80a52b7ea71ab976d9dcaa",
+    "decl_sig_sha256": "2b220dcd67d224bc1d0a68eb5b59e2cf5ce41610b77b3e6d0138b10ae1ad0a99",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves the unique positive temporal-transfer ground state on finite periodic SU(N) slices is invariant under all.",
+    "plain_thesis": "Proves the unique positive temporal-transfer ground state on finite periodic SU(N) slices is invariant under all spatial gauge transformations.",
     "formal_envelope": "Bridges real L2 slice spaces at arbitrary beta with complex L2 gauge-invariant subspaces.",
     "proof_engine": "Combines gauge commutation and positivity preservation with real-to-complex Jentzsch top-eigenspace simplicity."
   },
@@ -48,7 +48,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Transfers real Jentzsch simplicity and spectral gap to complex gauge-invariant L2 subspaces and characterizes.",
+    "hypothesis_delta": "Transfers real Jentzsch simplicity to complex gaugeInvariantSubspace and characterizes when the unique ground state equals the constant vector.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Bridges real and complex L2.",

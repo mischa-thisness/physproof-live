@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.BoundedMachine",
   "fingerprints": {
-    "decl_sig_sha256": "5abf4cc092dd046bb2019f816af28f8c21069defac622156f3e7149ea0bfe176",
+    "decl_sig_sha256": "27cae69a8f3a7094bc7bdf7589eaf87687d41b006720148e0463455cca7cc017",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -17,7 +17,7 @@
     }
   },
   "summary": {
-    "plain_thesis": "Restricts arbitrarily indexed StackDSL programs to their finite Finset of touched stacks and lowers.",
+    "plain_thesis": "Restricts arbitrarily indexed StackDSL programs to their finite Finset of touched stacks and lowers them to Mathlib FinTM2 computations via supportedComputation.",
     "formal_envelope": "Defines Prim.support, Code.support, and subtype restrictions Prim.restrict and Code.restrict, proves Exec.restrict simulation.",
     "proof_engine": "Structural induction on stack programs and big-step derivations combined."
   },
@@ -46,7 +46,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Projects unbounded Nat scratch-stack indices down to the finite subtype {k //.",
+    "hypothesis_delta": "Projects unbounded natural-number stack indices onto the finite subtype of stacks contained in the Finset scope.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Targets Mathlib Turing.TM2ComputableInPolyTime; static Finset.",
@@ -82,7 +82,7 @@
   "pedagogy": {
     "physical_picture": "A compiler allocates numbered scratch stacks freely during code generation, then scans the finished.",
     "paper_vs_kernel_trap": "Paper proofs assume finitely many work tapes implicitly, whereas Output.compile allocates fresh scratch indices.",
-    "key_equation_ascii": "c.Exec s n t /\\ c.support <= scope ==> (c.restrict scope).Exec (s.restrict scope) n (",
+    "key_equation_ascii": "c.Exec s n t /\\ c.support <= scope ==> (c.restrict scope).Exec (s.restrict scope) n",
     "glossary_anchors": [
       "mathlib4",
       "omega",
@@ -118,7 +118,7 @@
       "exact",
       "omega"
     ],
-    "anti_goodhart_lesson": "Compiling into an infinite-stack machine violates standard Turing finiteness; proving.",
+    "anti_goodhart_lesson": "Compiling to infinitely many stacks breaks Turing finiteness; supportedComputation explicitly restricts execution to c.support union {input, output}.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FockSecondQuantization",
   "fingerprints": {
-    "decl_sig_sha256": "79854b61f76eb1aa749ce680506fe619861dea47d6c6680be1d61fc61d768d67",
+    "decl_sig_sha256": "d3915981e7bbd8d6b1288f65aaab8ca40f69337b5f304544866211a3964d5b1d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Constructs the functorial bosonic second-quantization operator lifting any one-particle complex linear isometry.",
     "formal_envelope": "Applies to arbitrary complete complex inner-product spaces, non-surjective linear isometries, completed n-particle.",
-    "proof_engine": "Preserves inner products on finitely supported pure-tensor sums, extends."
+    "proof_engine": "Preserves inner products on finitely supported pure tensors, then extends continuously by density."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",

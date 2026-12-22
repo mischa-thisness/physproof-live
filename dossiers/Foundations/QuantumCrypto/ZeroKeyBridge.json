@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumCrypto.ZeroKeyBridge",
   "fingerprints": {
-    "decl_sig_sha256": "efc6372cbc17f313234e3d6322f026385974be2b263921d0b8b8cd3c69e92cda",
+    "decl_sig_sha256": "6e5a241e22aab333b808de21b174cafbbff6a0c17c48149d33a49f31e4cdc233",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -43,7 +43,7 @@
     },
     "hypothesis_delta": "Matches upstream OAI.ZeroKey.Explicit.MainClaim.{u} verbatim and unpacks all five explicit clauses on rhoFin: Density.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Uses Mathlib4 linear algebra foundations via upstream OAI.ZeroKey.",
       "physlib_physlean": "Not covered in PhysLean/HepLean.",
       "coq_rocq": "Rocq FVQKD formalizes positive QKD key rates.",
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Not every entangled state yields private key: certain bound-entangled bipartite states remain genuinely non-separable yet.",
+    "physical_picture": "Bound-entangled bipartite states like rhoFin remain genuinely non-separable yet yield identically zero distillableSecretKey under local operations and classical communication.",
     "paper_vs_kernel_trap": "Early QKD literature conjectured all entangled states yield secret key; because this module is a thin.",
     "key_equation_ascii": "Density(rhoFin) /\\ ~Separable(rhoFin) /\\ distillableSecretKey(rhoFin) = 0",
     "glossary_anchors": [
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Genuine bipartite entanglement (non-separability)",
       "formal_binder": "¬ OAI.ZeroKey.Separable OAI.ZeroKey.Explicit.rhoFin",
-      "what_breaks_if_dropped": "Non-separability is a proved conclusion conjunct rather than an input hypothesis: omitting.",
+      "what_breaks_if_dropped": "Non-separability is a proved conjunct in explicit_zero_key_clauses rather than a hypothesis; dropping it weakens the exported entanglement certificate.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Foundations.QuantumCrypto.ZeroKey.explicit_zero_key_clauses",
       "witness_module": "PhysProof.Foundations.QuantumCrypto.ZeroKeyBridge"
@@ -111,7 +111,7 @@
       "exact universe-polymorph",
       "conjunction clause unpac"
     ],
-    "anti_goodhart_lesson": "A buggy formalization of distillableSecretKey as an infimum instead.",
+    "anti_goodhart_lesson": "Do not replace the supremum definition of distillableSecretKey with a degenerate infimum that could vanish trivially on separable states.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

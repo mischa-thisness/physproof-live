@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.ContinuousMultiplicationOnL2",
   "fingerprints": {
-    "decl_sig_sha256": "7183209ec7f435a8046d128bf3e8e7e8af9ce8946674352d557ddb923f345a98",
+    "decl_sig_sha256": "d0348da8285d2336799c24a79730595d10a42dff6ac55097cafaa3c973a51059",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure functional-analysis development of bounded L2 multiplication operators, proving essential-range spectrum equality on finite.",
-    "formal_envelope": "Covers measurable almost-everywhere bounded complex multipliers on L2, requiring IsFiniteMeasure for exact.",
+    "plain_thesis": "Builds bounded L2 multiplication operators and proves essential-range spectrum equality on finite measures.",
+    "formal_envelope": "Covers a.e.-bounded measurable complex multipliers on L2 with IsFiniteMeasure for exact spectra.",
     "proof_engine": "Inverts shifted symbols outside the essential range almost everywhere."
   },
   "epistemic_audit": {
@@ -43,7 +43,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Assumes IsFiniteMeasure for reverse spectral inclusion and norm attainment, plus an explicit.",
+    "hypothesis_delta": "Assumes IsFiniteMeasure for reverse spectral inclusion and norm attainment, plus an explicit bound M.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Has Lp spaces and Banach.",
@@ -79,7 +79,7 @@
   "pedagogy": {
     "physical_picture": "Models spectral-representation bounded observables as profile multipliers whose null level sets forbid normalizable L2.",
     "paper_vs_kernel_trap": "Textbooks use raw epsilon-preimage indicator functions as approximate eigenvectors, whereas Lean indicatorConstLp demands finite preimage.",
-    "key_equation_ascii": "spectrum C (mulL2 phi) = essRange phi mu = {z | forall eps > 0, mu {x | |phi x - z| <",
+    "key_equation_ascii": "spectrum ℂ (mulL2 hφ hM hM0) = essRange φ μ",
     "glossary_anchors": [
       "mathlib4",
       "lean4"

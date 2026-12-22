@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.NeutronLifetimeMasterFormula",
   "fingerprints": {
-    "decl_sig_sha256": "751bb4d5f087a1f34302ee1c6064080605ffc5ecf4b16d25c989e402bd202395",
+    "decl_sig_sha256": "42d8871af9f7327fe34d5255ab8f7c54993a1d9bf6ff056b7fa390c6a0d9116d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "558aae8ffd96045dc81fe5c98167ac8627fd25be6009ad37e5c6d1a591a9dc6e"
   },
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "ParticleZooTest.neutron_lifetime records the PDG 2024.",
     "formal_envelope": "Checks 61 kernel declarations in NeutronLifetimeMasterFormula.",
-    "proof_engine": "Verified via Lean 4 kernel (norm_num, have)."
+    "proof_engine": "Kernel proofs via norm_num, linarith, simp."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",

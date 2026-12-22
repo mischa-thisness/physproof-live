@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.QuaternionSphereCurve",
   "fingerprints": {
-    "decl_sig_sha256": "6f27c5eb145bf787adfc24fb5f7fb486fb4addce4f9ebf323fa7749d06692b57",
+    "decl_sig_sha256": "d0cafa66bf48a98001a511c66eada3a699f10188ffa512bb19c2b81f2344d054",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Parallel-transporting an SU(2) fiber state along a finite planar path tracks intrinsic Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
-    "paper_vs_kernel_trap": "Informal calculus differentiates closed-interval S^3 curves directly, whereas Lean requires antipodal stereographic charts Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "physical_picture": "Parallel-transporting an SU(2) fiber along a planar path tracks intrinsic sphere tangent vectors through totalCurve_horizontal.",
+    "paper_vs_kernel_trap": "Informal calculus differentiates closed-interval S3 curves directly, whereas dInclude_mfderivWithin lifts one-sided endpoint derivatives across sphere charts.",
     "key_equation_ascii": "totalConnectionForm(P)(totalCurve(t), mfderivWithin(totalCurve,[a,b],t)(1)) = 0",
     "glossary_anchors": [
       "mathlib4",
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Strict interval non-degeneracy",
       "formal_binder": "(hab : a < b)",
-      "what_breaks_if_dropped": "Without a < b, singleton Icc 0 0 loses.",
+      "what_breaks_if_dropped": "Without a < b, singleton Icc 0 0 loses UniqueDiffOn, as singleton_velocity_not_identified witnesses.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.UnitaryBundleLift.QuaternionSphere.singleton_velocity_not_identified",
       "witness_module": "PhysProof.Geometry.FiberBundle.QuaternionSphereCurve"
@@ -111,7 +111,7 @@
       "exact",
       "simp"
     ],
-    "anti_goodhart_lesson": "Define IsHorizontal via intrinsic mfderivWithin and totalConnectionForm rather.",
+    "anti_goodhart_lesson": "Define IsHorizontal via intrinsic mfderivWithin and totalConnectionForm rather than ambient Euclidean derivatives.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

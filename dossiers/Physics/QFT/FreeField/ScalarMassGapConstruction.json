@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.ScalarMassGapConstruction",
   "fingerprints": {
-    "decl_sig_sha256": "39e59eec7dc4a80b794901dc6a7c3fb89f1012cfdc077f9db0178ba27b1ace31",
+    "decl_sig_sha256": "00b13a263d4e4cb0daba5bfbee2b2f92567f88eb49890d12ee7faad83bb21e02",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "In a free massive relativistic scalar field, no state has total energy strictly between zero vacuum.",
-    "paper_vs_kernel_trap": "Fourier two-pi conventions scale spectral thresholds to two pi m, so the kernel explicitly lowers the certified.",
+    "paper_vs_kernel_trap": "Fourier 2π conventions place the spectral threshold at 2πm, so constructedEnergy_hasGap_mass explicitly lowers the certified gap to m.",
     "key_equation_ascii": "0 < m -> (freeScalarField m hm).hasMassGap m",
     "glossary_anchors": [
       "aqft-wightman",

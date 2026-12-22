@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.Chaitin.Arithmetic",
   "fingerprints": {
-    "decl_sig_sha256": "06c2c8462d2f42e3ba318d40ef1f359ba72e200a1462a683f43b73fd25aed14f",
+    "decl_sig_sha256": "0790036457ed34a1f2443640018563ff7c7256ef7859601a6208854e9bd23462",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -82,7 +82,7 @@
   "pedagogy": {
     "physical_picture": "Pure mathematical metatheory with no physical dynamics, building verified arithmetic, iteration, and list-lookup combinators.",
     "paper_vs_kernel_trap": "Paper proofs freely invoke arithmetic identities, whereas the kernel requires explicit object-level Deriv induction trees.",
-    "key_equation_ascii": "evalFun addComb (cantorPair a b) = a + b  &  Deriv (eq (app addComb (pair x y)) (app ",
+    "key_equation_ascii": "evalFun addComb (cantorPair a b) = a + b  &  Deriv (eq (app addComb (pair x y)) (app))",
     "glossary_anchors": [
       "computability-bb-ck",
       "curry-howard",
@@ -93,7 +93,7 @@
     {
       "hypothesis_label": "Non-zero guard in predecessor inversion",
       "formal_binder": "(.neg (.eq t .zero))",
-      "what_breaks_if_dropped": "Without the non-zero guard in dZeroOrSuccPred, setting t to zero yields.",
+      "what_breaks_if_dropped": "Without the nonzero guard in dZeroOrSuccPred, t = 0 equates 0 with succ (predComb 0).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -110,7 +110,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
-    "headline_decl": "dAddComm",
+    "headline_decl": "PhysProof.ThirdParty.DeepMind.Chaitin.evalFun_memComb_eq_zero_iff",
     "informal_claim": "Constructs an internal Guard PRA Hilbert derivation dAddComm proving commutativity of addComb.",
     "key_tactic_idioms": [
       "have",

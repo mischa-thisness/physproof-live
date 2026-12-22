@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.AttemptedMeasurementTrials",
   "fingerprints": {
-    "decl_sig_sha256": "d91c6cb80e1050d03f0c765bf33b81bab221b2b74761c00db0fa4ce91318fcc4",
+    "decl_sig_sha256": "870856f073d790f767ae17202a87e9779fd15cb8f28b3c728f97de8bd05fc221",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "0588fd5d5bfcc61092d5dc6be1150355f81498b2cc369937f42999aca8ce1a4a"
   },
@@ -130,8 +130,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Real detectors miss clicks, so retaining no-click, true, and false outcomes yields Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Experimental papers postselect on clicks upfront, whereas retained_factorization Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Because real detectors miss clicks, tracking true, false, and none outcomes across n trials determines exact retained count weights.",
+    "paper_vs_kernel_trap": "Experimental summaries often postselect on clicks first, whereas attempts and countWeight preserve every no-click outcome inside Sample.",
     "key_equation_ascii": "countWeight(a, b, n, k) = C(n, k) * a^k",
     "glossary_anchors": [
       "quantum-darwinism"
@@ -156,12 +156,12 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless binomial event",
-    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h =",
+    "si_dimensions": "1 (dimensionless binomial event)",
+    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h.",
     "characteristic_lab_scale": "Multi-photon polarization",
-    "breakdown_scale": "Avalanche photodiode dead-time (~50",
+    "breakdown_scale": "Avalanche photodiode dead-time (~50)",
     "falsification_protocol": {
-      "observable_inequality": "|M_clean(n, k)_meas - C(n,k) *",
+      "observable_inequality": "|M_clean(n, k)_meas - C(n,k).",
       "apparatus_class": "Heralded multi-photon polarization",
       "refuting_outcome": "Unpostselected retained-count",
       "executable_check_ref": "PhysProof.Validation.QDAttemptedTrialsBridge.qd_att_w30_fair_threshold_count_sum_and_unfair_half_gain_matches_derived"
@@ -175,7 +175,7 @@
       "rw",
       "simp"
     ],
-    "anti_goodhart_lesson": "Retains losses via Option Bool rather.",
+    "anti_goodhart_lesson": "Keeping detector losses as Option Bool prevents silent postselection bias when computing empirical click frequencies.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

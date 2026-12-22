@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.SpectralTheory.SpectralUniqueness",
   "fingerprints": {
-    "decl_sig_sha256": "9764658ed731c63cc549f76359fa295873763de5f54b1b24353fcbf21c792e0c",
+    "decl_sig_sha256": "5cff97a5131690c6f8ec4f7be427266515c461b7542a2124accb8260a3ddd209",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,8 +77,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Mathematically, matching only squared-operator norms leaves global spectral sign reflection undetected Formalized and typechecked.",
-    "paper_vs_kernel_trap": "Specifying unbounded spectral representation solely by second-moment norms admits negated Dirac pushforwards, requiring Formalized.",
+    "physical_picture": "Matching only squared-operator norms leaves global spectral sign reflection undetected between `dirac 1` and `dirac (-1)`.",
+    "paper_vs_kernel_trap": "Second-moment specs admit negated Dirac pushforwards, so `RepresentsBW` enforces signed inner-product agreement.",
     "key_equation_ascii": "int (t - (x + i y))^{-1} dmu_1(t) = int (t - (x + i y))^{-1} dmu_2(t) (y != 0) ==> mu",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -115,7 +115,7 @@
       "exact",
       "simp"
     ],
-    "anti_goodhart_lesson": "Exposes and refutes a subtle specification bug where.",
+    "anti_goodhart_lesson": "Exposes and refutes non-uniqueness under norm-only `RepresentsB` via `representsB_not_unique`.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

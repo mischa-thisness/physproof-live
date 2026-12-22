@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarCPTWitness",
   "fingerprints": {
-    "decl_sig_sha256": "01d7a9c5b92e076a7b9dedcf232c0de2c15f5abadc5a302920a2c462ff8e122d",
+    "decl_sig_sha256": "60feb2db202d7caf9dbc66d0a273d208e76c45aff3d08d93e6504a481f4e1e84",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Wraps FockAntiunitary mass-shell conjugation on scalarFPDomain with Schwartz test reflection rather.",
+    "hypothesis_delta": "Instantiates CPTOperator directly via FockAntiunitary conjugation on scalarFPDomain with Schwartz reflection rather than assuming axioms.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Supports antilinear maps; lacks symmetric.",
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Finite-particle common domain membership",
       "formal_binder": "(hx : x ∈ scalarFPDomain m hm)",
-      "what_breaks_if_dropped": "Dropping membership hypothesis hx in scalarFPDomain blocks field_reflection because massShell_segalFieldFn requires.",
+      "what_breaks_if_dropped": "Dropping hx in scalarFPDomain blocks field_reflection since massShell_segalFieldFn requires finite-particle inputs.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -105,7 +105,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.FreeScalarCPT.exists_operational_witness",
-    "informal_claim": "Every positive-mass scalar Fock space admits a concrete antiunitary CPT involution preserving.",
+    "informal_claim": "Every positive-mass scalar Fock space admits an antiunitary CPT involution operator preserving scalarFPDomain and reversing Poincare translations.",
     "key_tactic_idioms": [
       "norm_num",
       "obtain",

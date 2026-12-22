@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Util.PhysTagAttribute",
   "fingerprints": {
-    "decl_sig_sha256": "f0141dabc8bf4bffd7b36a501229c44660ce6f6d4cc8226b05c2f9415f275d49",
+    "decl_sig_sha256": "c7ccff1fd78b3f7cc5228dd6bd116d54b47efd9b53b56d9f6d0d46a92b36c606",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -19,7 +19,7 @@
   "summary": {
     "plain_thesis": "This module defines three persistent environment extensions.",
     "formal_envelope": "Checks 159 kernel declarations in PhysTagAttribute.",
-    "proof_engine": "Verified via Lean 4 kernel (have)."
+    "proof_engine": "MetaM extensions, attributes, and guards."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",

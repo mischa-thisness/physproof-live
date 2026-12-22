@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.LinearAlgebra.Matrix.Kronecker",
   "fingerprints": {
-    "decl_sig_sha256": "e9f70d7a6641c5922ab8de4aceda49d8f34347d5434db1246344ce70907e09cb",
+    "decl_sig_sha256": "1e97cdfa747d5ca5976785319c38e88f99d333ed52679bfe553ea95b477f80f7",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -84,8 +84,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Column vectorization flattens matrices into coordinate vectors, turning two-sided matrix multiplication Formalized and typechecked directly inside the Lean 4 kernel without unverified domain.",
-    "paper_vs_kernel_trap": "Papers deduce Sylvester solvability from disjoint complex eigenvalues, whereas Lean explicitly inverts sylvesterMap Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "physical_picture": "Column vectorization via vecLinearEquiv flattens matrices into vectors, turning two-sided multiplication into Kronecker matrix products.",
+    "paper_vs_kernel_trap": "Papers invoke disjoint complex eigenvalues for Sylvester equations, whereas Lean inverts sylvesterMap using Bézout coprimality of characteristic polynomials.",
     "key_equation_ascii": "IsCoprime(charpoly A, charpoly B)  ==>  exists! X, A*X - X*B = C",
     "glossary_anchors": [
       "mathlib4",
@@ -121,7 +121,7 @@
       "have",
       "grind"
     ],
-    "anti_goodhart_lesson": "Prove Sylvester solvability via Bezout charpoly coprimality rather.",
+    "anti_goodhart_lesson": "Prove Sylvester solvability from Bézout charpoly coprimality instead of assuming algebraically closed eigenvalue splittings.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

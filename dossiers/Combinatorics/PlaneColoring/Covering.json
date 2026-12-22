@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Combinatorics.PlaneColoring.Covering",
   "fingerprints": {
-    "decl_sig_sha256": "ec37aabace1888e765603eb8461a6f5c1bfcbb9d91bd46a808301ca967ee0a7e",
+    "decl_sig_sha256": "0d35b3d5a7fd1f3b354bbdcc30fa20cf0c54601ce7e200b5d8dc4d8481c1b959",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -26,7 +26,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Apache-2.0 upstream port from OpenAI math with zero sorrys, zero custom axioms, and pure."
+    "audit_notes": "Apache-2.0 upstream port from OpenAI math with zero sorrys, zero custom axioms, and pure real arithmetic."
   },
   "literature": {
     "bib_keys": [
@@ -92,7 +92,7 @@
     {
       "hypothesis_label": "Voronoi bisector wedge bound",
       "formal_binder": "(hxy : s * y <= 1 - x)",
-      "what_breaks_if_dropped": "Dropping s * y <= 1 - x fails at (1/2, s/2), where.",
+      "what_breaks_if_dropped": "Dropping s * y <= 1 - x fails at (1/2, s/2), where distance squared reaches 1 instead of 1/3.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -110,7 +110,7 @@
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
     "headline_decl": "triangular_lattice_cover",
-    "informal_claim": "Every real coordinate pair (x, y) lies within squared Euclidean distance one-third of some.",
+    "informal_claim": "Every real coordinate pair lies within squared Euclidean distance one-third of a triangular lattice point.",
     "key_tactic_idioms": [
       "have",
       "linarith",
@@ -132,5 +132,5 @@
       }
     ]
   },
-  "open_next_step": "Prove optimality of the 1/sqrt(3) covering radius among unit-covolume planar lattices (Kershner."
+  "open_next_step": "Prove optimality of the 1/sqrt(3) covering radius among unit-covolume planar lattices (Kershner)."
 }

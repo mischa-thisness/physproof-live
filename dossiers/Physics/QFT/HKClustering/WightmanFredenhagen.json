@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.HKClustering.WightmanFredenhagen",
   "fingerprints": {
-    "decl_sig_sha256": "f09ab139545ef4ae767b271aa1e5bb65a5eaef8c924b58013235aacd3e8838d3",
+    "decl_sig_sha256": "1761475eb9ab8c2b7b04ca109536b987be00489b65958c360d07ba653b457bb6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A strict energy gap above a nondegenerate zero-energy vacuum forces connected correlations Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
-    "paper_vs_kernel_trap": "Textbooks conflate full Poincare vacuum uniqueness with rank-one zero energy, whereas Fredenhagen clustering Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
-    "key_equation_ascii": "E_{P_0}((0, Delta)) = 0 /\\ dim E_{P_0}({0}) = 1 => |Cov_Omega(A, B)| <= exp(-Delta * ",
+    "physical_picture": "A spectral gap above a rank-one zero-energy subspace drives exponential clustering in wightman_fredenhagen.",
+    "paper_vs_kernel_trap": "Poincare vacuum uniqueness differs from ZeroEnergyNondegenerate, which time_eq_expOp requires explicitly.",
+    "key_equation_ascii": "E_{P_0}((0, Delta)) = 0 /\\ dim E_{P_0}({0}) = 1 => |Cov_Omega(A, B)| <= exp(-Delta)",
     "glossary_anchors": [
       "aqft-wightman",
       "lean4"

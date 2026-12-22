@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.GUT.ElectroweakHiggs",
   "fingerprints": {
-    "decl_sig_sha256": "882f14914b0318035448c61af4346dcd6d02055e08d564e36a1254640358208f",
+    "decl_sig_sha256": "1a291485147a31f842a18d3a1b64059c4ac8cb1764af5f262fa4441090681ec5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

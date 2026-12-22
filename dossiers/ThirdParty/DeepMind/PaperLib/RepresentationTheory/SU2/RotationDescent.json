@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.RepresentationTheory.SU2.RotationDescent",
   "fingerprints": {
-    "decl_sig_sha256": "a45aaf5210c79455bee5cae228cb238c25ff17bbaa4f35ff342a8884f22f86e6",
+    "decl_sig_sha256": "98320f65f8c09b377273a3e5b2f5aee4b4efb1c16766f24300a438806fb28506",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -18,7 +18,7 @@
   },
   "summary": {
     "plain_thesis": "Pure mathematical formalization of the SU(2) to SO(3) covering kernel, symmetric power parity trichotomy, and irreducible.",
-    "formal_envelope": "Proves toSO3 kernel equals center SU2, establishes the symPower kernel parity trichotomy, and classifies.",
+    "formal_envelope": "Proves toSO3 has kernel equal to center SU2, classifies symPower kernels by parity, and descends even weights to SO(3).",
     "proof_engine": "Evaluates symmetric powers at central spinNegOne and factors even-degree representations."
   },
   "epistemic_audit": {
@@ -46,7 +46,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Proves the exact symPower kernel trichotomy: top at zero degree, center SU2 for positive.",
+    "hypothesis_delta": "Proves the symPower kernel trichotomy: top at degree zero, center SU2 for positive even d, and trivial for odd d.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Has unitary and orthogonal matrix.",
@@ -81,7 +81,7 @@
   },
   "pedagogy": {
     "physical_picture": "A full spatial rotation lifts to central spinNegOne in SU(2), acting trivially on even symmetric powers.",
-    "paper_vs_kernel_trap": "Textbooks call spinor representations double-valued on SO(3), whereas Lean homomorphisms require single-valued quotient descent restricted to even.",
+    "paper_vs_kernel_trap": "Textbooks call spinor maps double-valued on SO(3), whereas Lean requires single-valued quotient descent for even symmetric powers.",
     "key_equation_ascii": "ker(toSO3) = Z(SU2) = {I, -I},  symPower(d)(-I) = (-1)^d * Id",
     "glossary_anchors": [
       "mathlib4",
@@ -92,7 +92,7 @@
     {
       "hypothesis_label": "Positive symmetric-power degree",
       "formal_binder": "(hd : 0 < d)",
-      "what_breaks_if_dropped": "At degree zero, ker_symPower_zero proves the kernel equals top, violating containment inside.",
+      "what_breaks_if_dropped": "At degree zero, ker_symPower_zero proves the kernel equals top, exceeding center SU2.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -117,9 +117,9 @@
       "exact",
       "simp"
     ],
-    "anti_goodhart_lesson": "Claiming ker(symPower d) <= center(SU2) unconditionally fails at d = 0 where.",
+    "anti_goodhart_lesson": "Claiming ker(symPower d) lies in center(SU2) unconditionally fails at d = 0, where ker_symPower_zero equals top.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Formalize projective representations H^2(SO(3), U(1)) = Z2 to unify odd-d spinor lifts."
+  "open_next_step": "Formalize projective representations of SO(3) to classify odd-degree spinor lifts uniformly."
 }

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.PlaquetteModel",
   "fingerprints": {
-    "decl_sig_sha256": "b4843c18160705ee0612e97b64e9b0c4226669c7aa2cefaf0cdb5fba668f6421",
+    "decl_sig_sha256": "e9f85232f0f0d9d826cafb8aa7beba76fd66ecf45342c3aacc359b6c67ccb2d4",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Traversing four sides of a small planar square nearly cancels opposite edge integrals Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Traversing the four sides of a small planar square nearly cancels opposite edge integrals up to plaquetteErr.",
     "paper_vs_kernel_trap": "Informal loop expansions drop third-order cross-products across four multiplied edges, whereas Lean tracks every nested.",
     "key_equation_ascii": "||gl(e)* gt(e)* gr(e) gb(e) - Model2(e)|| <= plaquetteErr(N, b, e)",
     "glossary_anchors": [

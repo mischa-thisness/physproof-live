@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Classical.Symplectic.BallPackingBridge",
   "fingerprints": {
-    "decl_sig_sha256": "211d2cad1c4f005cbdd59f91e8ea907963b56d872892677aa5e25ec91f7b5245",
+    "decl_sig_sha256": "14643bfdd5c62d42fbce9e1e060a2749dbb7a7ae764d8b802871af21ec2b5ade",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Thin pure-kernel bridge (E0, scope=whole, AssertPureKernel) forwarding explicit binders (3 <= n, 1 <= k, 0 < R, 0."
+    "audit_notes": "Thin pure-kernel bridge (E0, scope=whole, AssertPureKernel) forwarding explicit binders (3 <= n, 1 <= k, 0 < R, 0)."
   },
   "literature": {
     "bib_keys": [
@@ -44,7 +44,7 @@
     },
     "hypothesis_delta": "Requires complex dimension n >= 3 (real phase-space dimension 2n >= 6), where higher-dimensional symplectic flexibility makes strict total-volume.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Mathlib4 has alternating bilinear forms and manifolds but no Gromov non-squeezing or symplectic ball-packing theorems.",
       "physlib_physlean": "No symplectic capacity or ball-packing obstructions in PhysLean.",
       "coq_rocq": "No formalizations of Gromov width or higher-dimensional symplectic ball packings in Coq/Rocq.",
@@ -77,8 +77,8 @@
   },
   "pedagogy": {
     "physical_picture": "Symplectic embeddings preserve both 2n-dimensional Liouville volume and 2D symplectic cross-sections; in six or more real dimensions, any finite family.",
-    "paper_vs_kernel_trap": "Binder n denotes complex dimension (so hn : 3 <= n means real dimension 2n >= 6, not R^3), and HasPacking plus.",
-    "key_equation_ascii": "n >= 3: HasPacking(n, k, R, r)  <==>  sum_i r_i^(2n) < R^(2n) & forall i!=j, r_i^2 + ",
+    "paper_vs_kernel_trap": "Binder n denotes complex dimension (so hn : 3 <= n means real dimension 2n >= 6, not R^3), and HasPacking plus PackingInequalities stay opaque upstream.",
+    "key_equation_ascii": "OAI.HigherDimensionalBallPacking.HasPacking n k R r ↔ OAI.HigherDimensionalBallPacking.PackingInequalities n k R r",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
@@ -87,9 +87,9 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Higher complex dimension threshold n >= 3 (real dimensi",
+      "hypothesis_label": "Higher complex dimension threshold n >= 3 (real dimensi)",
       "formal_binder": "(hn : 3 ≤ n)",
-      "what_breaks_if_dropped": "At n = 2 (symplectic R^4), volume and pairwise two-ball capacity bounds remain necessary, but sufficiency (PackingInequalities ->.",
+      "what_breaks_if_dropped": "At n = 2 (symplectic R^4), volume and pairwise two-ball capacity bounds remain necessary, but sufficiency.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -113,10 +113,7 @@
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Symplectic.BallPacking.higher_dim_symplectic_ball_packing",
     "informal_claim": "For n >= 3, k >= 1, R > 0, and positive radii r_1, ..., r_k, k disjoint closed.",
-    "key_tactic_idioms": [
-      "exact",
-      "simp"
-    ],
+    "key_tactic_idioms": [],
     "anti_goodhart_lesson": "Defining HasPacking as synonymous with PackingInequalities would render the biconditional tautological; upstream definition audits must verify HasPacking.",
     "difficulty_tier": "grad_research"
   },

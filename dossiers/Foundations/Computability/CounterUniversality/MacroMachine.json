@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Computability.CounterUniversality.MacroMachine",
   "fingerprints": {
-    "decl_sig_sha256": "3f6f5de2ffa08d5f5cc9042dbbc04e742324a2f03482dd31debb4410f2f6feed",
+    "decl_sig_sha256": "80002af54f4bfe104eb6a623b032a727bfa2b1a6d2ed7ae9037c3182a85056a4",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -18,7 +18,7 @@
   },
   "summary": {
     "plain_thesis": "Compiles base-5 multiply-add and radix-2/5 division macro machines into primitive counter machines and equates partial-evaluation termination.",
-    "formal_envelope": "Compiler from Macro.Instr to Counter.Machine over Reg J = J ⊕ Bool (one scratch.",
+    "formal_envelope": "Compiles Macro.Instr to Counter.Machine over Reg J = J sum Bool with one scratch counter.",
     "proof_engine": "Simulation invariants across multi-step grow, copy, quotient, and restore phases using simp."
   },
   "epistemic_audit": {

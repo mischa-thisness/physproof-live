@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.PageWoottersClockPOVM",
   "fingerprints": {
-    "decl_sig_sha256": "16f2970f1ff795ee01c3afeffaba552d9854118954f42e836df706d575e53ba6",
+    "decl_sig_sha256": "49e4e6596fe1578328eae5a33166cae45f9730687eb842cf5a0ab8dc97745819",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "15224960e0d11f9a8fbc3d35c4e1d9c6ca5750edf87ab6e515ac5433706acf9b"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Generalizes sharp pure-ket conditioning to finite.",
+    "hypothesis_delta": "Generalizes sharp ket conditioning to finite convex Response clock POVMs.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Hermitian matrices used; relational clock.",
@@ -122,8 +122,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In relational quantum time, conditioning a stationary singlet on rotated clock POVM Formalized and typechecked directly inside.",
-    "paper_vs_kernel_trap": "Informal Page-Wootters treatments use bare partial inner products without proving POVM Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "Conditioning a stationary singlet on rotated clockPOVM outcomes yields relational evolution through jointPOVM statistics.",
+    "paper_vs_kernel_trap": "Informal accounts take bare partial inner products, whereas clockPOVM and jointPOVM prove effect_nonneg and effect_complete.",
     "key_equation_ascii": "sum_{b,j} jointEffect(R,theta,(b,j)) = I_4; <rank",
     "glossary_anchors": [
       "hong-ou-mandel"
@@ -148,12 +148,12 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless conditioned coincidence",
+    "si_dimensions": "1 (dimensionless conditioned coincidence)",
     "codata_or_pdg_anchor": "Moreva 2014 external polarization visibility",
     "characteristic_lab_scale": "810 nm SPDC polarization singlet traversing",
     "breakdown_scale": "Depolarizing mixture weight p -> 1 collapses",
     "falsification_protocol": {
-      "observable_inequality": "|joint_contrast(R, noisyState)| <=",
+      "observable_inequality": "|joint_contrast(R, noisyState)|.",
       "apparatus_class": "Two-photon polarization Bell-state",
       "refuting_outcome": "Unsharp or depolarized two-qubit clock POVM",
       "executable_check_ref": "PhysProof.PageWoottersClockPOVMBridge.pw_povm_w22_symmetric_twelfth_turn_contrast_and_moreva_visibility_matches_derived"

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.GUT.YukawaFermionMasses",
   "fingerprints": {
-    "decl_sig_sha256": "1a4b12fbd2e86539a011ee8f889df43f2bcb4dbe224c8fb1256b71152549494b",
+    "decl_sig_sha256": "a44686036dc83313fd4631763f94d5284e31f83f66797a5004caad1aa51288d3",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel tree-level complex two-vector Yukawa invariance and rational fermion mass-hierarchy inequalities, omitting."
+    "audit_notes": "Pure-kernel Yukawa invariance and rational mass inequalities, omitting Grassmann spinors and loops."
   },
   "literature": {
     "bib_keys": [
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "One complex Higgs doublet generates down-type fermion masses directly and up-type masses through its.",
+    "physical_picture": "One complex Higgs doublet generates down-type masses directly through downYukawaTerm and up-type masses using its conjugate doublet chargeConjDoublet.",
     "paper_vs_kernel_trap": "Textbooks contract anticommuting chiral Dirac spinor fields, whereas the kernel models fermion doublets and singlets.",
     "key_equation_ascii": "Phi_c = (Phi_1*, -Phi_0*), Y(Phi_c) = -Y(Phi), m_f = y_f * v / sqrt(2)",
     "glossary_anchors": [

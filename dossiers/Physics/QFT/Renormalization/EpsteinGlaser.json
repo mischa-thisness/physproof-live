@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
   "fingerprints": {
-    "decl_sig_sha256": "d7543eff6258d8e0f25c4ae7ec33a803704399ee038a6fde2d37865b5995e01a",
+    "decl_sig_sha256": "3a6dd98def3e255a60f815a576a0fee665d62304248281f366a572a36cce0e7d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Epstein-Glaser renormalization extends singular causal propagators across coincidence diagonals, though this module encodes only.",
+    "physical_picture": "Epstein-Glaser extends causal propagators across coincidences, though this stub uses identity extensions and zero products.",
     "paper_vs_kernel_trap": "Paper Epstein-Glaser extends singular functionals defined only on origin-vanishing test functions, whereas typing T.",
     "key_equation_ascii": "causallyPrecedes(x, y) => T_2(f_1 x f_2) = T_1(f_1) * T_1(f_2)",
     "glossary_anchors": [
@@ -111,7 +111,7 @@
       "intro",
       "norm_num"
     ],
-    "anti_goodhart_lesson": "Typing the input distribution on full Schwartz space instead.",
+    "anti_goodhart_lesson": "Typing distribution extensions on full Schwartz space lets the identity witness satisfy the theorem trivially.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

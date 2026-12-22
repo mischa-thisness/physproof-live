@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ProofEconomy.Renewal",
   "fingerprints": {
-    "decl_sig_sha256": "89c01ce0cdd9a5d34c408d7030996873998c2c2b8870b79cc7eda19b23498213",
+    "decl_sig_sha256": "8b95b31ca1a4b111bceac3c06e822579e853944d70825eff9ba86fa1f0403781",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -24,7 +24,7 @@
       "PhysProof.ProofEconomy.not_summable_at_lower_edge",
       "PhysProof.ProofEconomy.not_summable_at_upper_edge"
     ],
-    "audit_notes": "Pure-kernel CC0-1.0 real recurrence and infinite-series model verified via assert_no_sorry and assert_pure_kernel across all."
+    "audit_notes": "CC0-1.0 real recurrence model verified by assert_no_sorry and assert_pure_kernel across all 48 theorems."
   },
   "literature": {
     "bib_keys": [
@@ -78,8 +78,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Resource-stock analogy (no physical system formalized): solving open problems acts like harvesting a stock where each.",
-    "paper_vs_kernel_trap": "Two kernel traps separate informal slide algebra from Lean proofs: first, the geometric sum P₀ / (1.",
+    "physical_picture": "Resource-stock analogy: harvesting fraction s with renewal rate r governs lifetime yield P0 / (1 - r).",
+    "paper_vs_kernel_trap": "Geometric sum harvest_hasSum holds only when 0 < s * (1 - r) < 2, excluding boundary drain_without_hasSum.",
     "key_equation_ascii": "P(t+1) = P(t) - (1 - r)*h(t);  sum_{t>=0} harvest(t) = P0 / (1 - r)",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -107,7 +107,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "renewalRatio",
+    "headline_decl": "PhysProof.ProofEconomy.attempt_lifetime_yield_strictAnti_speed",
     "informal_claim": "Defines renewalRatio s r = 1 - s * (1 - r), the per-step.",
     "key_tactic_idioms": [
       "norm_num",

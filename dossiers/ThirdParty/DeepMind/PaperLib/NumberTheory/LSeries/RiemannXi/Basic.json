@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.NumberTheory.LSeries.RiemannXi.Basic",
   "fingerprints": {
-    "decl_sig_sha256": "c38a00369727341642ca19b8ba126c683a335f6287df9792324b5fbb5f21b290",
+    "decl_sig_sha256": "5b74ae9a2a58051c678ff3ec59ffa207d2e97acd6f53bd9c911673b6768845f3",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -80,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Multiplying completed zeta by half s times s minus one cancels both simple poles, yielding.",
+    "physical_picture": "Multiplying completed zeta by s(s-1)/2 cancels both simple poles, yielding entire symmetric riemannXi.",
     "paper_vs_kernel_trap": "Lean defines riemannXi as half of TauCeti zetaEntireCompletion, and rewriting via Mathlib completedRiemannZeta requires explicit guards excluding.",
     "key_equation_ascii": "Xi(tau) = xi(1/2 + i*tau),  xi(1 - s) = xi(s)",
     "glossary_anchors": [

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.UnboundedOperator.Multiplication",
   "fingerprints": {
-    "decl_sig_sha256": "bb2ff9a32dd3fc5bd06391c1314a495a8eb9302690ebd1b69be4a9296c0bdd66",
+    "decl_sig_sha256": "f7d28394b522f6fab9b3ff9ebfd93646a54ddaf120ab4d17a773a2294906cca8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -83,7 +83,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Models quantum position and spectral observables multiplying square-integrable wavefunctions by unbounded real functions Formalized.",
+    "physical_picture": "Quantum position and spectral observables multiply square-integrable wavefunctions pointwise by unbounded real multipliers via `l2MultOp`.",
     "paper_vs_kernel_trap": "Textbooks treat L2 elements pointwise, whereas Lean lifts products through MemLp.toLp using AEMeasurable.mk representatives.",
     "key_equation_ascii": "(T_phi)^* = T_{conj(phi)}, and IsSelfAdjoint(T_phi) <-> Im(phi) = 0 a.e.",
     "glossary_anchors": [

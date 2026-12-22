@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.ThreeQutritErasureCode",
   "fingerprints": {
-    "decl_sig_sha256": "e69d6001d2ba6ebbae0f4248bbd4d728e6f4790c86e9539632168e61082f64f2",
+    "decl_sig_sha256": "293ce253bd1193c2ab28538a154c558720e673fb97a6816d61cacf6dbe58034f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Formalizes the [[3,1,2]]_3 three-qutrit quantum erasure code from the sqrt 3-rescaled four-qutrit perfect tensor.",
-    "formal_envelope": "Pure-kernel ZMod 3 density-matrix proofs establish encoder isometry (encoder.conjTranspose * encoder =.",
+    "formal_envelope": "Pure-kernel ZMod 3 matrix proofs establish encoder_isometry (encoder.conjTranspose * encoder = 1) and exact two-share recovery.",
     "proof_engine": "ZMod 3 coordinate bijections, complex matrix multiplication, and ring."
   },
   "epistemic_audit": {
@@ -78,9 +78,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Encoding one bulk logical qutrit into three boundary qutrits hides all quantum information Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Encoding one logical qutrit into three boundary qutrits via encoder conceals all bulk data from any single erased share.",
     "paper_vs_kernel_trap": "Flattening the unit-normalized four-qutrit state permutationKet abCD across a 1-to-3 leg split does not directly.",
-    "key_equation_ascii": "encoder(x_0, a + x_0, a + 2*x_0; a) = 1 / sqrt(3),  decoded_k(encode(rho)) = rho x (I",
+    "key_equation_ascii": "encoder(x_0, a + x_0, a + 2*x_0; a) = 1 / sqrt(3),  decoded_k(encode(rho)) = rho x (I)",
     "glossary_anchors": [
       "holographic-entropy",
       "assert-pure-kernel"

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.AntiunitaryFunctionalCalculus",
   "fingerprints": {
-    "decl_sig_sha256": "8f9e3ec7338f21b1319f481fd3355e31969688d5e3c2ba198a6b463a3962de91",
+    "decl_sig_sha256": "f296ff9ed1f4457e1c11f52b4852c6f7450c56564cf6d466a5336052e274c2a9",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves that antiunitary conjugation of the bounded continuous PVM functional calculus conjugates both.",
+    "plain_thesis": "Proves antiunitary conjugation of bounded continuous PVM integrals conjugates both symbol and measure.",
     "formal_envelope": "Establishes PVM and symbol congruence, stepApprox_conj, conjCLM_integralBoundedContinuous, fixed-measure conjugation, and pointwise antiunitary.",
-    "proof_engine": "Dyadic step-function conjugation passed through uniform operator-norm Cauchy limits."
+    "proof_engine": "Approximates continuous symbols by step functions and commutes conjugation."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -113,9 +113,9 @@
       "simp",
       "exact"
     ],
-    "anti_goodhart_lesson": "Rewriting across integrals carrying dependent boundedness and continuity proofs requires.",
+    "anti_goodhart_lesson": "Rewriting integrals with dependent boundedness proofs requires explicit congruence lemmas like `integralBoundedContinuous_congr_fun`.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Lift antiunitary functional-calculus conjugation from bounded continuous symbols to bounded."
+  "open_next_step": "Lift antiunitary conjugation from bounded continuous to Borel symbols."
 }

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.BenincasaDowkerAction",
   "fingerprints": {
-    "decl_sig_sha256": "1bcc2c332d04dc999edfa6249ac12ba15cc4bd76feb1359b7a000980a0b0aa62",
+    "decl_sig_sha256": "b9b2f6326d0939f5ba989709404272cec281e19824df7caf0ea477eccc306831",
     "axiom_closure_sha256": "a744bea1a3436b1fc93027940a77b80afbf4e1502dbf2096cb249d3d72cc4bf4",
     "empirical_links_sha256": "2316ed7ae7828a0117962fbed390a8b042ee78153809e03e84c609d1a179a5e1"
   },

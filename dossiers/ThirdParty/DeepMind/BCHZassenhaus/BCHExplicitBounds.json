@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.BCHZassenhaus.BCHExplicitBounds",
   "fingerprints": {
-    "decl_sig_sha256": "37ac5473eb0f1211dfacc8cc23227c9a94138c1baf3c9d34816eeffcabb1a04f",
+    "decl_sig_sha256": "22336d4119b5b1f44119cc3f280c8bea3507940601627051af559336d5c02630",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -19,14 +19,14 @@
   "summary": {
     "plain_thesis": "Proves explicit norm error bounds for order two and order three Baker-Campbell-Hausdorff truncations.",
     "formal_envelope": "Covers bounded skew-adjoint generators in complete real normed C*-algebras for nonnegative step.",
-    "proof_engine": "Explicit Lie-bracket polynomial decomposition of BCH residuals combined with unitary."
+    "proof_engine": "Lie-bracket polynomial expansion of BCH residuals paired with unitary Duhamel remainder bounds."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Vendored Apache-2.0 DeepMind formalization with zero sorry and zero custom axioms, proving."
+    "audit_notes": "Apache-2.0 DeepMind port with zero sorrys, proving second- and third-order BCH norm bounds."
   },
   "literature": {
     "bib_keys": [
@@ -80,9 +80,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Splitting short-time unitary evolution into separate generator exponentials incurs a cubic commutator error Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Bounds the operator-norm error between factorized unitary evolution exp(tA)*exp(tB) and second- or third-order BCH truncations via bchTwoB1 and bchThreeB1.",
     "paper_vs_kernel_trap": "Informal physics treatments write asymptotic big-O remainders, whereas the Lean kernel requires bounded skew-adjoint C*-algebra.",
-    "key_equation_ascii": "||exp(t*A)*exp(t*B) - exp(Z_2(t))|| <= (t^3/6)||[A,[A,B]]|| + (t^3/12)||[A,[A,B]]+[B,",
+    "key_equation_ascii": "||exp(t*A)*exp(t*B) - exp(Z_2(t))|| <= (t^3/6)||[A,[A,B]]|| + (t^3/12)||[A,[A,B]]+[B]",
     "glossary_anchors": [
       "lean4",
       "decide",

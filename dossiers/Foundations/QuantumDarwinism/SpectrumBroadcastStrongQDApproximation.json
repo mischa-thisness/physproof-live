@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastStrongQDApproximation",
   "fingerprints": {
-    "decl_sig_sha256": "eac37a6beaefbe0d77d5a7527b8d03405099cf2dc5cac3694fd9643a2d301dbd",
+    "decl_sig_sha256": "5f5893bae7b202d09a90fa51a0b6274571f70f5228949ff79949e5d35be42274",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Proves finite-dimensional exact zero-defect equivalence.",
-    "formal_envelope": "Finite-dimensional mixed states MState (iota x (a x b x.",
+    "formal_envelope": "Finite-dimensional tripartite density matrices with unitary pointer rotations, proving localHolevoDeficit_eq and localHolevoDeficit_zero_iff.",
     "proof_engine": "Combines SSA weak monotonicity for weakQDDeficit."
   },
   "epistemic_audit": {
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.QuantumDarwinism.SpectrumBroadcastStrongQDApproximation.twoPairState_not_blocks_commute"
     ],
-    "audit_notes": "Pure-kernel synthesis (scope=none, 0 custom axioms, 0."
+    "audit_notes": "Pure-kernel synthesis (scope=none, 0 custom axioms, 0)."
   },
   "literature": {
     "bib_keys": [
@@ -77,8 +77,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Classical objectivity across three finite environment fragments emerges as three nonnegative Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Le and Olaya-Castro prove exact N-fragment zero-defect equivalence; the kernel restricts Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Classical objectivity across three fragments splits into weakQDDeficit, local loss, and conditional correlation bounded via pgmLocalDilation.",
+    "paper_vs_kernel_trap": "Zero-defect Darwinism papers handle arbitrary fragment counts, while Lean restricts to three fragments and defines localHolevoDeficit explicitly.",
     "key_equation_ascii": "exists V1,V2,V3 isometries, SBS3(sigma): TrDistan",
     "glossary_anchors": [
       "quantum-darwinism"
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Admissible pointer-basis alignment",
       "formal_binder": "(hU : AdmissiblePointer ρ U)",
-      "what_breaks_if_dropped": "Dropping conditionalTotalCorrelation rho = 0 admits.",
+      "what_breaks_if_dropped": "Dropping conditionalTotalCorrelation ρ = 0 allows tripartite residual correlations and blocks strongQD_zero_defects_iff from producing FixedPointerSBS3.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.QuantumDarwinism.SpectrumBroadcastStrongQDApproximation.admissible_pointerPrior_entropy",
       "witness_module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastStrongQDApproximation"
@@ -106,7 +106,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.QuantumDarwinism.SpectrumBroadcastStrongQDApproximation.strongQD_isometricSBS_approximation",
-    "informal_claim": "For every finite-dimensional state rho on iota x (a x.",
+    "informal_claim": "For every finite joint state on a system and three fragments, vanishing localHolevoDeficit characterizes exact local information saturation.",
     "key_tactic_idioms": [
       "SSA weak-monotonic",
       "admissible unitary"
@@ -115,5 +115,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Generalize the tripartite fragment product (a x b."
+  "open_next_step": "Generalize the tripartite fragment product (a x b)."
 }

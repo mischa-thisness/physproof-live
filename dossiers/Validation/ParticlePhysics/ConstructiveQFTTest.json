@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.ConstructiveQFTTest",
   "fingerprints": {
-    "decl_sig_sha256": "53e3d1d7878c8c1e7ee1f526bf292edef8e1cdcd8597f7ee7b85586a4c4f5758",
+    "decl_sig_sha256": "dbc4eb802b2b7f4d623d96b60af5b91f8fccd794f3112e2e8d3ecff27d967eb6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Compile-time validation of constructive QFT pipeline against.",
+    "plain_thesis": "Validates constructive QFT beta, curvature, and mass-gap pipeline values.",
     "formal_envelope": "Checks 29 kernel declarations in ConstructiveQFTTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, ring)."
   },

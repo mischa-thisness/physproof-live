@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.HKClustering.WightmanNondegeneracy",
   "fingerprints": {
-    "decl_sig_sha256": "e0cb2591802d3cc8e28c26c9e38894ee70e0eabe818df59ff071d6468a0a03c8",
+    "decl_sig_sha256": "5e1d39a9616e03a25bb24ba19a9b159b2d1e32a67dcf4e5c979b13965bf67a7b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -105,7 +105,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.WightmanTie.translationFixed_iff_zero_energy",
-    "informal_claim": "A Wightman vector is invariant under all spacetime translations if and only.",
+    "informal_claim": "A Wightman vector stays fixed under every spacetime translation iff zero-energy projection fixes it.",
     "key_tactic_idioms": [
       "marginal PVM projection ",
       "cone apex vanishing coor",

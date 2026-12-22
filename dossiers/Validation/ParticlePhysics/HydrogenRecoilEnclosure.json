@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.HydrogenRecoilEnclosure",
   "fingerprints": {
-    "decl_sig_sha256": "c79391bddc662b50d0c072791468a583f9771b49b47022f3f0b61256476977d7",
+    "decl_sig_sha256": "a8f1cb5e7b2ce063dda5983d61ec8d15eb37d80b70d94b9deaa09b5a3ce2f76d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "0ac6364380a2a808ad8f2bfb63adfe685b53aaad2747390864b5b5b34d9dfc9d"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.E8RootOrbitCertificate",
   "fingerprints": {
-    "decl_sig_sha256": "4144ef97a042c9910863deef5b188a2c4558fcc36ff300bba5b83aa7096e3329",
+    "decl_sig_sha256": "d6b4cc1eda5310aea2db3c6078d50b594b7a0e86adc3209a87d640e841fa9fd1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -89,7 +89,7 @@
     {
       "hypothesis_label": "Non-root guard on spanning-tree reflection step",
       "formal_binder": "k ≠ 0",
-      "what_breaks_if_dropped": "At k = 0, parent 0 = 0 fails (parent 0).val < 0 in parent_lt and node_step would.",
+      "what_breaks_if_dropped": "At k = 0, parent 0 = 0 violates (parent 0).val < 0 in parent_lt and breaks the acyclic step relation in node_step.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -104,7 +104,7 @@
     "cross_pillar_bridges": [
       {
         "target_module": "PhysProof.Algebra.LieGroup.E8FiniteRoots",
-        "mechanism": "Imports doubled-integer simple roots and Cartan reflections from E8FiniteRoots to certify orbit cardinality >=."
+        "mechanism": "Imports E8FiniteRoots simple roots and reflections to certify 240 distinct nodes via node_injective."
       }
     ]
   },

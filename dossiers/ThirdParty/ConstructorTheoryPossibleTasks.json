@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.ConstructorTheory.PossibleTasks",
   "fingerprints": {
-    "decl_sig_sha256": "766f3c46cf3734c9579786c1809109cb516ca742a1e7097bb8f05deadc472647",
+    "decl_sig_sha256": "f784f8b76fcdcb972ad26d502928c5df3c03ec8432cdf47641772c7538ee1a51",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -17,8 +17,8 @@
     }
   },
   "summary": {
-    "plain_thesis": "Formalizes process states, choices of substrates, task-inducing processes, and possible tasks inside.",
-    "formal_envelope": "Apache-2.0 Google DeepMind formal-papers port over Mathlib Category, MonoidalCategory, BraidedCategory.",
+    "plain_thesis": "Formalizes process states, substrates, and possible tasks in symmetric monoidal categories.",
+    "formal_envelope": "DeepMind port over Mathlib Category, MonoidalCategory, and BraidedCategory.",
     "proof_engine": "Rewrites categorical composition with monoidal unitors, associators."
   },
   "epistemic_audit": {
@@ -36,12 +36,12 @@
     "lineage": {
       "origin": {
         "bib_key": "Wheeler1990",
-        "ref": "Information, Physics, Quantum (Counterfactual informati",
+        "ref": "Information, Physics, Quantum (Counterfactual informati)",
         "role": "Foundational lineage reframing physical law around allowed vs impossible state transformations"
       },
       "direct_formalized_source": {
         "bib_key": "DeepMindFormalPapers2026",
-        "ref": "Papers.arxiv_2401_05364 (PossibleTasks.lean — Construct",
+        "ref": "Papers.arxiv_2401_05364 (PossibleTasks.lean — Construct)",
         "role": "Direct Apache-2.0 Lean 4 formalization of ProcessState, ChoiceOfSubstrates, and IsPossibleTask"
       },
       "modern_refinements": []
@@ -80,8 +80,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Motivated by Constructor Theory in categorical process-theory form, physical laws are abstracted Formalized and typechecked directly inside.",
-    "paper_vs_kernel_trap": "In string diagrams on paper, monoidal unitors and associators are suppressed so (H Formalized and typechecked directly inside.",
+    "physical_picture": "Models allowed physical transformations as symmetric monoidal morphisms recorded by ChoiceOfSubstrates and IsPossibleTask.",
+    "paper_vs_kernel_trap": "String diagrams omit unitors; Lean threads left and right unitors inside tensorState and Substrate proofs.",
     "key_equation_ascii": "applyProcess (f >> g) rho = applyProcess g (applyProcess f rho);  tensorState rho sig",
     "glossary_anchors": [
       "constructor-theory",
@@ -110,14 +110,14 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
-    "headline_decl": "Papers.arxiv_2401_05364.IsPossibleTask",
+    "headline_decl": "Papers.arxiv_2401_05364.isPossibleTask_iff_statewise",
     "informal_claim": "Given a ChoiceOfSubstrates S in a symmetric monoidal category C.",
     "key_tactic_idioms": [
       "Monoidal category cohere",
       "Subtype equivalence tran",
       "Relational isomorphism l"
     ],
-    "anti_goodhart_lesson": "Do not assume strict monoidal associativity (A tensor.",
+    "anti_goodhart_lesson": "Never assume strict monoidal associativity; thread Mathlib unitors explicitly in tensorState and IsPossibleTask.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

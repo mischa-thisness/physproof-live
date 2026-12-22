@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.ScalarJointSpectralGap",
   "fingerprints": {
-    "decl_sig_sha256": "98c387fb4bb1892a88a88a9c544c7160991693c0296a05f1d69f2bde0b5069c5",
+    "decl_sig_sha256": "bfd589beb5b585df1e75d4717d2150e009601fc5f091d7b8d11adb91f864af6c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,8 +13,8 @@
   },
   "summary": {
     "plain_thesis": "Proves that the constructed free-scalar energy spectral measure exhibits a genuine non-vacuous spectral gap.",
-    "formal_envelope": "Proves positive-particle sectors lie entirely at or above threshold while the nonzero.",
-    "proof_engine": "Combines n-particle mass-shell lower bounds with one-particle pure-tensor isometric embedding."
+    "formal_envelope": "Places positive-particle sectors at or above 2πm while verifying a nonzero one-particle excitation.",
+    "proof_engine": "Combines n-particle mass-shell lower bounds with isometric one-particle pure-tensor embeddings."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Every massive boson carries energy at least its rest mass threshold, leaving an empty.",
-    "paper_vs_kernel_trap": "Defining a mass gap merely by vanishing spectral weight on the open gap interval allows.",
+    "paper_vs_kernel_trap": "Requiring only vanishing weight on the open interval (0, 2πm) admits the trivial vacuum-only measure, missing the excited sector.",
     "key_equation_ascii": "0 < m -> f != 0 -> ((pvm m).marginalPVMB 0).HasGap (2 * pi * m)",
     "glossary_anchors": [
       "aqft-wightman",

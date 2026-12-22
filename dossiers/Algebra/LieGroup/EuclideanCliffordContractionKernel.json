@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.EuclideanCliffordContractionKernel",
   "fingerprints": {
-    "decl_sig_sha256": "f91c02dbd40d0432d7eea144d8ef57ad2b3b7d7b0503387350509a1abdcf1bc0",
+    "decl_sig_sha256": "0ba8d70a89371acae221f508c270694c72151bb9cca15d1cd8850a39e51340ab",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves for all n that joint Euclidean Clifford coordinate contractions vanish only on real.",
+    "plain_thesis": "Proves for all n that joint Euclidean Clifford coordinate contractions vanish only on real scalars.",
     "formal_envelope": "Proves exterior Euler degree eigenvalues, exterior contraction intertwining, graded commutator formulas, joint.",
     "proof_engine": "Transports contractions through equivExterior and kills nonzero-degree basis blades."
   },
@@ -77,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Pure Clifford-algebra foundation for spin double covers showing any even multivector commuting with every.",
+    "physical_picture": "Axis-commuting even multivectors vanish under coordinateContract, forcing scalars via even_axis_centralizer_scalar.",
     "paper_vs_kernel_trap": "Coordinate contractions correspond to graded commutators using involute, so restricting to the even subalgebra.",
     "key_equation_ascii": "a in Cl^0(n) /\\ (forall i, a * e_i = e_i * a) ==> a in R * 1",
     "glossary_anchors": [

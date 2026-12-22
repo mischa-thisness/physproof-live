@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.CondensedMatter.ThermalPartitionNoise",
   "fingerprints": {
-    "decl_sig_sha256": "1f1e42b49efeab5d6321e17c573224d89b647dbcedec4f8310b716b236759bea",
+    "decl_sig_sha256": "99fec02ab71fa957dcaa367979e2a79d3e6582723ba779295c38edbf2bb976d1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "b9aaede88a990337f278089724c603008900c001073eb6e854fa853da7530e78"
   },
@@ -49,7 +49,7 @@
       "physlib_physlean": "Not in PhysLean; addresses Landauer-Buttiker.",
       "coq_rocq": "No Pauli-blocked bidirectional thermal partition.",
       "isabelle_afp": "No equivalent mesoscopic thermal shot-noise.",
-      "other_lean": "Powers ThermalPartitionBridge against nu =."
+      "other_lean": "Powers ThermalPartitionBridge against nu."
     }
   },
   "empirical": {
@@ -84,9 +84,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "When both reservoirs have partial occupancy, gated bidirectional jumps produce thermal Formalized Formalized.",
-    "paper_vs_kernel_trap": "Applying a zero-temperature shot-noise Fano estimator to bidirectional warm-reservoir noise Formalized and typechecked directly.",
-    "key_equation_ascii": "mean = T*(f_L - f_R); Var = T*(f_L*(1-f_L) + f_R*",
+    "physical_picture": "Independent Boolean occupations and transmission gates yield bidirectional microstate transfers with both thermal and partition noise.",
+    "paper_vs_kernel_trap": "Applying a zero-temperature shot-noise estimator fails for warm reservoirs because variance_transfer adds nonzero thermal occupation fluctuations.",
+    "key_equation_ascii": "mean = T*(f_L - f_R); Var = T*(f_L*(1-f_L) + f_R)",
     "glossary_anchors": [
       "assert-pure-kernel"
     ]
@@ -95,7 +95,7 @@
     {
       "hypothesis_label": "Distinct channel indices in product factorization",
       "formal_binder": "(hij : i ≠ j)",
-      "what_breaks_if_dropped": "When i = j, product_mean_pair fails because.",
+      "what_breaks_if_dropped": "When i = j, product_mean_pair fails because f (omega i) and g (omega i) share the same random coordinate.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -110,8 +110,8 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "A (mean transfer current); C^2 (window",
-    "codata_or_pdg_anchor": "CODATA 2022 e = 1.602176634e-19 C, k_B =",
+    "si_dimensions": "A (mean transfer current); C^2 (window)",
+    "codata_or_pdg_anchor": "CODATA 2022 e = 1.602176634e-19 C, k_B.",
     "characteristic_lab_scale": "Cryogenic QPC at T ~ 15-80 mK, V_sd ~ 5-50",
     "breakdown_scale": "Thermal equilibrium f_L = f_R where net DC",
     "falsification_protocol": {
@@ -133,5 +133,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Integrate Channel.variance_transfer over."
+  "open_next_step": "Integrate Channel.variance_transfer over energy-dependent transmission spectra to derive continuum Landauer-Buttiker noise."
 }

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
   "fingerprints": {
-    "decl_sig_sha256": "3d571c768e0010fc2f10b3e864afd832c6f8bd238d40c160253b7d7a7704d8ca",
+    "decl_sig_sha256": "6177db9fe13fbdd30ea9937ecc7eb3a54c00bc379e60d7c9abb725c61192c798",
     "axiom_closure_sha256": "b459d2453733cbb8999d5f25cdd264b6b76c03398e84827276a78d28bea22eed",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -42,7 +42,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Assumes one exponential step constant independent of test functions instead.",
+    "hypothesis_delta": "Uses one exponential step constant independent of test functions.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Provides Cauchy completeness of R.",
@@ -76,9 +76,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In gapped lattice models, enlarging box size L exponentially suppresses boundary effects Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Early existential theorems trivially return L=1 without limits, test-uniform C forces linear functionals Formalized and typechecked directly inside the Lean 4.",
-    "key_equation_ascii": "|S_L(f) - S_{L+1}(f)| <= C * exp(-m*L) (m > 0)  ==>  |S_L(f) - S_inf(f)| <= (C / (1 -",
+    "physical_picture": "Enlarging box size L suppresses boundary terms via geometric_cauchy_bound until Schwinger limits stabilize.",
+    "paper_vs_kernel_trap": "Existential statements return L = 1 trivially, whereas infinite-volume limits invoke schwinger_cauchy and limit axioms.",
+    "key_equation_ascii": "|S_L(f) - S_{L+1}(f)| <= C * exp(-m*L) (m > 0)  ==>  |S_L(f) - S_inf(f)| <= (C / (1))",
     "glossary_anchors": [
       "assert-pure-kernel",
       "aqft-wightman",
@@ -114,7 +114,7 @@
       "exact",
       "obtain"
     ],
-    "anti_goodhart_lesson": "Contrasts existential thermodynamic_limit_preserves_gap (trivially witnessable at L =.",
+    "anti_goodhart_lesson": "thermodynamic_limit_preserves_gap extracts one L = 1 witness; schwinger_limit proves Cauchy convergence.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

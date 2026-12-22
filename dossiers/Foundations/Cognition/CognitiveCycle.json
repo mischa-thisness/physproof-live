@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Cognition.CognitiveCycle",
   "fingerprints": {
-    "decl_sig_sha256": "2413443428a114f93a14f2398ef691302b3364918e06afc8f6b85816c59b2351",
+    "decl_sig_sha256": "47ae13b741361cbcb8a1020b7fe5a3337f114b5c1c342871e7777aabf9747e98",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "5a4a8acf9d1f03e34c738f9575c3096bdead55d80a94f331195483d43d2b1c79"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Zero sorrys and zero custom axioms across all checked declarations (verified."
+    "audit_notes": "Zero sorrys and zero custom axioms across all checked declarations (verified)."
   },
   "literature": {
     "bib_keys": [
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Twelve discrete timescale anchors span eleven orders of magnitude (10^-4 s organelle events Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Encodes Newell's twelve discrete timescale levels from organelle (-4) to months (7) and anchors cognitiveCyclePeriod at 1/20 s (20 Hz).",
     "paper_vs_kernel_trap": "The kernel simulates no cognitive cycle dynamics or empirical reaction-time distributions: timing relations and literature.",
     "key_equation_ascii": "cognitiveCyclePeriod = 1/20 s; cognitiveCycleRate = 20 Hz; 12 levels (-4..7)",
     "glossary_anchors": [

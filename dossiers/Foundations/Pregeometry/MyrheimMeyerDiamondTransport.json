@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerDiamondTransport",
   "fingerprints": {
-    "decl_sig_sha256": "d1907e0c20b83eeebf192c9bd3e85eb65f8917cb1d167a628b1c8619a22003d5",
+    "decl_sig_sha256": "ee728fe88a5801797c6004a36a90b629579a9b83fcfef0a72d0feb80056e16f1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Uses 1+1D null-coordinate product factorization (u = t + x, v = t .",
+    "hypothesis_delta": "Uses flat 1+1D null-coordinate product factorization (u = t + x, v = t - x) to pull uniform measures back from the unit square.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses LinearEquiv and Measure.map; no.",
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "In flat 1+1D Minkowski space, independent positive affine rescalings of the two null coordinates map.",
-    "paper_vs_kernel_trap": "Cartesian product factorization of causal diamonds in null coordinates holds only in flat 1+1D Minkowski space (where.",
+    "paper_vs_kernel_trap": "Cartesian product factorization of causal diamonds in null coordinates holds in flat 1+1D Minkowski space, where widthU and widthV stay strictly positive.",
     "key_equation_ascii": "Precedes(place(p), place(q)) <-> p.1 <= q.1 and p.2 <= q.2,  E[causalFraction] = 1/2",
     "glossary_anchors": [
       "causal-set-pregeometry",
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Chronologically separated diamond endpoints",
       "formal_binder": "(D : Diamond)",
-      "what_breaks_if_dropped": "Dropping D.timelike : Chronological past future loses widthU > 0 or widthV >.",
+      "what_breaks_if_dropped": "Dropping D.timelike: Chronological past future loses widthU > 0 or widthV.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

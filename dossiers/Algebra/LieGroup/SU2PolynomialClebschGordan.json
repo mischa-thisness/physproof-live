@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialClebschGordan",
   "fingerprints": {
-    "decl_sig_sha256": "121e807ef1d3e61b0518abd0b9c250c68b8fb7d9240e8e17a918abbce0990a5b",
+    "decl_sig_sha256": "a164b45c422c0311b6bcac19a343e0bc40ec1a32680fe1156634144bcb9d0217",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -40,7 +40,7 @@
       },
       "direct_formalized_source": {
         "bib_key": "Hall2015",
-        "ref": "Ch. 4.2 & App. C, homogeneous polynomial irreps of SU(2",
+        "ref": "Ch. 4.2 & App. C, homogeneous polynomial irreps of SU(2)",
         "role": "Defines the bivariate polynomial model Vec(n) and contraction-depth spectrum n + m."
       },
       "modern_refinements": []
@@ -109,7 +109,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.SU2PolynomialClebschGordan.equivariantEquiv",
+    "headline_decl": "PhysProof.SU2PolynomialClebschGordan.equivariantEquiv_apply",
     "informal_claim": "The tensor product of two complex SU(2) homogeneous polynomial representations is equivariantly.",
     "key_tactic_idioms": [
       "rw",
@@ -117,7 +117,7 @@
       "have",
       "intro"
     ],
-    "anti_goodhart_lesson": "Upgrade submodule injections to a full C[SU2]-module equivalence via linear.",
+    "anti_goodhart_lesson": "Upgrade submodule injections to a full C[SU2]-module equivalence via linear independence.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

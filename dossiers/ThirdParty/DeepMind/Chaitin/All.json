@@ -108,16 +108,7 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": null,
-  "ai_rlvr": {
-    "license_signal": "Apache-2.0:attribution-required",
-    "headline_decl": "none",
-    "informal_claim": "Aggregates all eighteen ported Guard PRA, Hilbert verifier, parser, CK machine, universal evaluation, Chaitin.",
-    "key_tactic_idioms": [
-      "module-reexport"
-    ],
-    "anti_goodhart_lesson": "Verify actual import coverage rather than assuming an All barrel file includes.",
-    "difficulty_tier": "grad_research"
-  },
+  "ai_rlvr": null,
   "explorer_hooks": null,
   "open_next_step": "Add a full-closure barrel module extending Chaitin.All through Internalize, CKMachine, UniversalEval."
 }

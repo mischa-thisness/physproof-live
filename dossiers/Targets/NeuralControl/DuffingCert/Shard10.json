@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.NeuralControl.DuffingCert.Shard10",
   "fingerprints": {
-    "decl_sig_sha256": "ff23c1228e50e5a57c81a060b5fae2ab8da79f282e46ff5e46ea08476451e9bd",
+    "decl_sig_sha256": "1851075fe04e38aba0df5a5de535dd09874dddc53db730753ce263daa0f10713",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Recursive x and v splits partition sub-box 10 into cells certified either outside the sublevel set.",
-    "paper_vs_kernel_trap": "Proves only Boolean tree acceptance on integer box shardBox10; real soundness and full domain union live outside.",
+    "paper_vs_kernel_trap": "Records kernel acceptance of shardTree10 over shardBox10; real dynamics enter solely via RealBridge.",
     "key_equation_ascii": "checkCertTree duffingSpec shardBox10 shardTree10 = true",
     "glossary_anchors": [
       "lyapunov-crown",
@@ -114,5 +114,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Upgrade crossing-ReLU relaxations in region 10 from symmetric chord bounds to certified."
+  "open_next_step": "Tighten crossing-ReLU relaxations in shardTree10 from chord bounds to certified alpha-CROWN slopes."
 }

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.HaPPYPerfectTensor.NoSixValent",
   "fingerprints": {
-    "decl_sig_sha256": "bfc61f27109be0c2ad8695d9baf89f87775d02feb1c15c3f943a36c7a06340b2",
+    "decl_sig_sha256": "9adb179f93bf78cdc415ad959d0b3a820a4dc6aac5610f7d3eaa628b3b3e5c64",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -94,7 +94,7 @@
     {
       "hypothesis_label": "Global SU(2) rotational invariance on six-qubit perfect",
       "formal_binder": "(hI : IsInvariantPerfectTensor π I)",
-      "what_breaks_if_dropped": "Without global SU(2) rotational invariance (retaining only IsPerfectTensor I on six.",
+      "what_breaks_if_dropped": "Without global SU(2) rotational invariance (retaining only IsPerfectTensor I on six).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

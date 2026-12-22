@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.CStarCategory.Ideal",
   "fingerprints": {
-    "decl_sig_sha256": "efcff1c64b582a38530ef8953da529b1160d0b0cbf797aba3891de1f673f3b66",
+    "decl_sig_sha256": "75e571d739baf4f5014707ba4fad879fbf32c9818105b4bde88312a6e9acb454",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -18,7 +18,7 @@
   },
   "summary": {
     "plain_thesis": "Formalizes pure mathematical C* subcategories, closed two sided C* ideals, essential ideals, induced relative.",
-    "formal_envelope": "Covers general complex C* categories for ideals and relative topologies, while requiring.",
+    "formal_envelope": "Covers complex operator categories, ideals, and `relativeTopology` using functional calculus.",
     "proof_engine": "Uses endomorphism continuous functional calculus and polar naturality to normalize."
   },
   "epistemic_audit": {
@@ -46,7 +46,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Defines relativeTopology via induced topological pullbacks along left and right composition against.",
+    "hypothesis_delta": "Defines `relativeTopology` as the infimum of pullbacks along ideal-morphism compositions.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Extends Mathlib4 ring ideals and.",
@@ -80,8 +80,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Purely mathematical operator categorical ideal theory motivating compact operator embeddings, witnessed concretely here Formalized.",
-    "paper_vs_kernel_trap": "Papers normalize invertible natural isomorphisms into unitaries immediately, whereas Lean proves polar naturality across distinct.",
+    "physical_picture": "Closed `CStarIdeal` lattices mirror compact-operator ideals via endomorphism functional calculus.",
+    "paper_vs_kernel_trap": "Papers normalize invertible natural isomorphisms to unitaries implicitly, whereas Lean proves polar naturality across distinct C*-categories.",
     "key_equation_ascii": "Nonempty (CStarEquivalence A B) <-> Nonempty (A.UnitaryEquivalence B)",
     "glossary_anchors": [
       "mathlib4",
@@ -117,7 +117,7 @@
       "rw",
       "ext"
     ],
-    "anti_goodhart_lesson": "Proves polar decomposition naturality across distinct object hom-spaces rather.",
+    "anti_goodhart_lesson": "Proving `polar_naturality` across distinct hom-spaces rules out single-object reductions.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

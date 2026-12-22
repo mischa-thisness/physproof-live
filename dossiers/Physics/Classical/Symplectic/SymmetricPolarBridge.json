@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Classical.Symplectic.SymmetricPolarBridge",
   "fingerprints": {
-    "decl_sig_sha256": "3336b1137ce77af07c83f22b6100638f35212650e78686870729a2c68dcfe604",
+    "decl_sig_sha256": "675939f9916e52a29473818590745af068b548b1fdd8e9dcfa31952ac3c806ab",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Thin pure-kernel bridge re-exporting the vendored openai-math (OAI.SymmetricPolar) theorem that any centrally symmetric convex body K in dimension.",
-    "formal_envelope": "1-line re-export over upstream OAI.SymmetricPolar types (Position n, IsSymmetricConvexBody K, polarProduct K, gromovWidth, capacityBall n c.",
+    "formal_envelope": "One-line re-export over OAI.SymmetricPolar types giving gromovWidth = 4 and symplectic capacityBall embeddings for symmetric convex bodies.",
     "proof_engine": "Delegates geometric capacity and embedding proofs to the vendored formal-papers library and certifies three-axiom."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Thin 1-declaration pure-kernel wrapper (E0, AssertNoSorry, AssertPureKernel) directly aliasing OAI.SymmetricPolar.symmetric_polar_main from vendored openai-math (OAI.Geometry.PolarProducts.Main, not DeepMind."
+    "audit_notes": "Thin 1-declaration pure-kernel wrapper (E0, AssertNoSorry, AssertPureKernel) directly aliasing OAI.SymmetricPolar.symmetric_polar_main from vendored openai-math (OAI.Geometry.PolarProducts.Main, not DeepMind)."
   },
   "literature": {
     "bib_keys": [
@@ -44,7 +44,7 @@
     },
     "hypothesis_delta": "Directly forwards n >= 2 and OAI.SymmetricPolar.IsSymmetricConvexBody K to vendored OAI.SymmetricPolar.symmetric_polar_main; all convexity, polar-body, and symplectic-embedding.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Mathlib4 formalizes Convex, Balanced, and polar sets in topological vector spaces, but lacks Gromov width.",
       "physlib_physlean": "No convex-geometry symplectic capacity theorems in PhysLean.",
       "coq_rocq": "No formalization of Gromov width or polar convex-body symplectic embeddings in Coq/Rocq.",
@@ -78,7 +78,7 @@
   "pedagogy": {
     "physical_picture": "In pure cotangent phase-space geometry on R^n x R^n (n >= 2), pairing an origin-symmetric convex configuration body.",
     "paper_vs_kernel_trap": "Proving Gromov symplectic width c_G(K x K^o) = 4 must not be conflated with the open Mahler volume conjecture.",
-    "key_equation_ascii": "K = -K convex body in R^n (n >= 2)  ==>  c_G(K x K^o) = 4 & forall 0 < c < 4, B^(2n)(",
+    "key_equation_ascii": "K = -K convex body in R^n (n >= 2)  ==>  c_G(K x K^o) = 4 & forall 0 < c < 4, B^(2n)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
@@ -89,7 +89,7 @@
     {
       "hypothesis_label": "Central symmetry (K = -K) and convex-body regularity of",
       "formal_binder": "(hK : IsSymmetricConvexBody K)",
-      "what_breaks_if_dropped": "Without IsSymmetricConvexBody K (which bundles convexity, compact non-empty interior, and central symmetry K = -K.",
+      "what_breaks_if_dropped": "Without IsSymmetricConvexBody K (which bundles convexity, compact non-empty interior, and central symmetry K = -K).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -113,10 +113,7 @@
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Symplectic.SymmetricPolar.symmetric_polar_gromov_width",
     "informal_claim": "For every dimension n >= 2 and set K : Set (Position n) satisfying OAI.SymmetricPolar.IsSymmetricConvexBody K.",
-    "key_tactic_idioms": [
-      "exact",
-      "simp"
-    ],
+    "key_tactic_idioms": [],
     "anti_goodhart_lesson": "Defining gromovWidth as a constant function returning 4 on polar products would trivialize.",
     "difficulty_tier": "grad_research"
   },

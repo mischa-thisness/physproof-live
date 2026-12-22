@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationThermodynamics.CanonicalFeedback",
   "fingerprints": {
-    "decl_sig_sha256": "90f97652377b7a4220a0a9f37b037a2f7fc304f720d95e056972d7f3f157d5bf",
+    "decl_sig_sha256": "e4cb2d71d5bdbde9754d6453790f7785962109f06804cdedd0c6516a063d5990",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "bdfe1ffdaa3b44823bf50c3b4501efa5230a7b35f237484975fd89bd6c247f2d"
   },
@@ -140,9 +140,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Models discrete Maxwell-demon feedback on a finite canonical ensemble: noisy Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Omitting microstate bijectivity permits many-to-one phase-space compression Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "key_equation_ascii": "Delta F - <W> <= I(M; X) / beta  (for be",
+    "physical_picture": "Discrete Maxwell-demon feedback measures a canonical Gibbs state and applies an outcome-indexed microstate permutation f, trading mutual information for extracted work.",
+    "paper_vs_kernel_trap": "Omitting bijectivity on f allows illegal many-to-one resets like illegal_reset_counterexample that break the normalized Gibbs reference joint and fake free work.",
+    "key_equation_ascii": "Delta F - <W> <= I(M; X) / beta  (for be)",
     "glossary_anchors": [
       "landauer-principle"
     ]
@@ -167,8 +167,8 @@
   },
   "metrology_si": {
     "si_dimensions": "J for work W and free energy F; J^-1",
-    "codata_or_pdg_anchor": "CODATA 2022 exact k_B =",
-    "characteristic_lab_scale": "W_ext ~ 0.28 k_B T (~1.16e-21 J",
+    "codata_or_pdg_anchor": "CODATA 2022 exact k_B.",
+    "characteristic_lab_scale": "W_ext ~ 0.28 k_B T (~1.16e-21 J)",
     "breakdown_scale": "Control step faster than bath",
     "falsification_protocol": {
       "observable_inequality": "Delta F - <W> <= (k_B * T) * I(M; X)",

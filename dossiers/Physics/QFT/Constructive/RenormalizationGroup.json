@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.RenormalizationGroup",
   "fingerprints": {
-    "decl_sig_sha256": "288abd40f2e94ae3d70e738c281f0c6fd951ec70a875672aa8957cfa281fe6f0",
+    "decl_sig_sha256": "5a7ca22ccac2bcf2be209c86f288da34d72e40266b6397c2d133c2e88a22d6f9",
     "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
     "empirical_links_sha256": "6cc87d62284b82e32c5a479320920815e43b7bf864c734fc2e8e90b1bf7d25e6"
   },
@@ -136,8 +136,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Models ultraviolet asymptotic freedom algebraically via discrete reciprocal-square coupling Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
-    "paper_vs_kernel_trap": "Theorem uv_stability remains an unproved sorry with unused opaque Balaban hypotheses Formalized and typechecked directly inside the Lean 4 kernel without.",
+    "physical_picture": "Models asymptotic freedom discretely through CouplingRecursion, tracking how reciprocal-square effective coupling grows with RG step count k.",
+    "paper_vs_kernel_trap": "The theorem uv_stability remains an unproved sorry with unused BalabanStructuralPackage hypotheses, distinct from the proved CouplingRecursion decay bounds.",
     "key_equation_ascii": "b0(SU(N)) > 0,  g_{k+1}^(-2) >= g_k^(-2) + b0 - C",
     "glossary_anchors": [
       "e-tiers"
@@ -146,7 +146,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Ultraviolet small-coupling threshold against",
-      "formal_binder": "(hsmall : rec.C_sf * γ₀ ^ 2 + rec.C_lf * Real",
+      "formal_binder": "(hsmall : rec.C_sf * γ₀ ^ 2 + rec.C_lf * Real)",
       "what_breaks_if_dropped": "Without initial remainder smallness hsmall, negative.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -162,14 +162,14 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless coupling alpha_s",
+    "si_dimensions": "1 (dimensionless coupling alpha_s)",
     "codata_or_pdg_anchor": "PDG 2024 (Phys. Rev. D 110, 030001)",
-    "characteristic_lab_scale": "Q = 1.777 GeV (tau decay) through Q =",
-    "breakdown_scale": "Q ~ Lambda_QCD approx 0.25 GeV (~1 fm",
+    "characteristic_lab_scale": "Q = 1.777 GeV (tau decay) through Q.",
+    "breakdown_scale": "Q ~ Lambda_QCD approx 0.25 GeV (~1 fm)",
     "falsification_protocol": {
       "observable_inequality": "alpha_s(1 TeV) < alpha_s(M_Z) < alpha_s(m_tau)",
       "apparatus_class": "e+e- Z-pole jet/event-shape spectrometers",
-      "refuting_outcome": "Measuring d(alpha_s)/d(ln Q) >= 0 (failure",
+      "refuting_outcome": "Measuring d(alpha_s)/d(ln Q) >= 0 (failure)",
       "executable_check_ref": "PhysProof.xval_s989_sm_gauge_couplings_and_cdf_tension_matches_derived"
     }
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.NeuralControl.KernelReplay.Dyadic",
   "fingerprints": {
-    "decl_sig_sha256": "0f8e1103776b61ea6c44ef5d539603c7efa4d7cb4e101777c478ceb785962bcd",
+    "decl_sig_sha256": "5404f9bc8241708a8230ac72592f71594e8cdd291123926342dd411db71ed69e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Defines zero-Mathlib integer intervals (QBox1, QBox2) and 2D fixed-point affine forms (Aff2 at scale.",
-    "formal_envelope": "Defines executable Int operations on QBox1, QBox2, and Aff2 (qScale = 2^20.",
+    "plain_thesis": "Defines zero-Mathlib integer intervals QBox1 and QBox2 plus 2D fixed-point affine forms Aff2 at scale 2^20.",
+    "formal_envelope": "Provides executable Int interval and Aff2 arithmetic at qScale 1048576 and weight step qWeightStep 512.",
     "proof_engine": "Pure-kernel integer linear arithmetic via omega, decide, and structural rewrites."
   },
   "epistemic_audit": {
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Pure zero-Mathlib integer interval and 2-variable affine-form arithmetic scaffolding (with axes labeled x Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Numerical CROWN papers use floating-point tensors or prove real-valued linear relaxation bounds, whereas Dyadic.lean only.",
+    "physical_picture": "Tracks quantized position and velocity perturbations using outward-rounded integer intervals QBox1, QBox2, and linear-plus-error affine forms Aff2.",
+    "paper_vs_kernel_trap": "Numerical CROWN papers assume floating-point or real relaxations, whereas Dyadic relies on floored and ceiled integer division edivFloor and edivCeil for rounding slack.",
     "key_equation_ascii": "affLower rx rv a <= a.c0 + a.cx*dx + a.cv*dv <= affUpper rx rv a",
     "glossary_anchors": [
       "dyadic-lb-int",
@@ -105,7 +105,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.NeuralControl.KernelReplay.affReLU",
+    "headline_decl": "PhysProof.NeuralControl.KernelReplay.edivFloor_lt_add_one",
     "informal_claim": "Executable definition affReLU propagates a 2-variable integer affine form Aff2 at scale.",
     "key_tactic_idioms": [
       "omega",

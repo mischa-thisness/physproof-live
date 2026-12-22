@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Axioms.SchwartzOSTheory",
   "fingerprints": {
-    "decl_sig_sha256": "8bb8f9ce1c4d9e9247aefe284e937a56728f347dac82e7dc540750df2f915da9",
+    "decl_sig_sha256": "6c8699e17ff7f341607907f7b6913fd0489bace3474981756675c997e9963965",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -78,8 +78,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Smearing Euclidean two-point correlations against smooth rapidly decaying 4D test packets keeps Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Typing Schwinger functionals on arbitrary real functions forces translation-invariant linear theories to collapse Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "Smearing two-point correlations on SchwartzSpace4 keeps schwartzIntegral translation-invariant and nontrivial.",
+    "paper_vs_kernel_trap": "Unlike total functions, SchwartzEuclideanTwoPoint enforces seminorm continuity via seminorm_bound_right.",
     "key_equation_ascii": "schwartzIntegral(translate a f) = schwartzIntegral(f); schwartzIntegral(unitBump) = 1",
     "glossary_anchors": [
       "aqft-wightman",
@@ -116,7 +116,7 @@
       "have",
       "exact"
     ],
-    "anti_goodhart_lesson": "Proving an explicit non-subsingleton witness on SchwartzSpace4 prevents.",
+    "anti_goodhart_lesson": "integralProductSchwartzTwoPoint_ne_zero proves SchwartzEuclideanTwoPoint is not a subsingleton.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

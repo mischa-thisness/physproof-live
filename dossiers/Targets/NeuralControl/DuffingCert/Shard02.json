@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.NeuralControl.DuffingCert.Shard02",
   "fingerprints": {
-    "decl_sig_sha256": "cf20f0074f17905a404e3d408bea2b4bee9f130d6a43e1747e6dbbbb6913e261",
+    "decl_sig_sha256": "bca185a3b7babbac38fd21adc60336c04d314b7fadd380bf2d23b2c55d47c0dd",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Subdividing interior sub-box 02 into 22 dyadic rectangles bounds every active ReLU tightly enough for each.",
+    "physical_picture": "Subdividing shardBox02 into 22 decrease leaves bounds every active ReLU tightly enough to verify Lyapunov decrease.",
     "paper_vs_kernel_trap": "Proving checkCertTree duffingSpec shardBox02 shardTree02 = true certifies Boolean tree acceptance on sub-box 02 only; global coverage.",
     "key_equation_ascii": "checkCertTree duffingSpec shardBox02 shardTree02 = true",
     "glossary_anchors": [

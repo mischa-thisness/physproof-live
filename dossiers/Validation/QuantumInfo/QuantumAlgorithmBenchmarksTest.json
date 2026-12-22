@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.QuantumInfo.QuantumAlgorithmBenchmarksTest",
   "fingerprints": {
-    "decl_sig_sha256": "ff98f4be3fb5802308c4f092ebcab596a9a1bbcc2aa160e7d009d5123077b1e6",
+    "decl_sig_sha256": "29fad300d47df70d8b1cd24023c0f8581b187dc9ad049a08f954e3fb515559ca",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "5f02195151b831366ad6b11ec9e14230223ae9af0952ad5a5feced8353dde2c7"
   },

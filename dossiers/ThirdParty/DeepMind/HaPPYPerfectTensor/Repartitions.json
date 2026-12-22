@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.HaPPYPerfectTensor.Repartitions",
   "fingerprints": {
-    "decl_sig_sha256": "7dc184752e27dea45f194affaf70ac8bd84be48163768eed49b372f3dd65597d",
+    "decl_sig_sha256": "384ca4dfb4e36a0474aa86c573f51953ef91d78d09c9138dcc4d28b743f3f834",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -18,7 +18,7 @@
   },
   "summary": {
     "plain_thesis": "Formalizes downward leg-repartition isometry inheritance, middle-cut characterizations of perfect tensors, permutation and self-adjoint involution.",
-    "formal_envelope": "Proves downward subset isometry inheritance, middle-cut perfect-tensor equivalences (even 2m and odd.",
+    "formal_envelope": "Proves downward subset isometry inheritance and middle-cut perfect-tensor equivalences for both even and odd valences.",
     "proof_engine": "Dependent Finset erase equivalences, partial-trace Gram identities, and self-adjoint involutions."
   },
   "epistemic_audit": {
@@ -83,7 +83,7 @@
   "pedagogy": {
     "physical_picture": "Moving legs from input cut A to output cut A^c (B subseteq A) traces.",
     "paper_vs_kernel_trap": "Informal Appendix C proofs move a tensor leg a0 in A across a bipartition cut.",
-    "key_equation_ascii": "B subseteq A /\\ T_A^dagger T_A = l * id -> T_B^dagger T_B = l' * id; IsPerfectTensor(",
+    "key_equation_ascii": "B subseteq A /\\ T_A^dagger T_A = l * id -> T_B^dagger T_B = l' * id; IsPerfectTensor",
     "glossary_anchors": [
       "holographic-entropy",
       "isdefeq",
@@ -112,7 +112,7 @@
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
     "headline_decl": "isPerfectTensor_iff_card_eq_of_even",
-    "informal_claim": "An even-valence 2m-party tensor over arbitrary finite local dimensions Fin (d i.",
+    "informal_claim": "An even-valence multipartite tensor over arbitrary finite local dimensions is perfect iff every balanced half-cut is a scaled isometry.",
     "key_tactic_idioms": [
       "have",
       "simp",

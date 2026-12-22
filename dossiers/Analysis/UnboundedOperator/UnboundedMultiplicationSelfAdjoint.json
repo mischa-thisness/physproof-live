@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationSelfAdjoint",
   "fingerprints": {
-    "decl_sig_sha256": "fbedcea9480eb56de467e860a8e51afe9e62831d43b114984de6a9b34df7c362",
+    "decl_sig_sha256": "b22aa141ad17068e4cb20f31afbae64c298248145c3a9daf204260a109e80fe5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Avoids sigma-finiteness and Radon-Nikodym duality by testing adjoint functional continuity directly against.",
+    "hypothesis_delta": "Avoids sigma-finiteness by testing adjoint continuity directly against monotone sublevel indicators in `memLp_smul_of_mem_adjoint_domain`.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Defines LinearPMap.adjoint, but lacks unbounded.",
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Symmetry merely ensures real expectation values, whereas closing the converse adjoint domain inclusion provides.",
+    "physical_picture": "Symmetry gives real expectation values; closing the converse adjoint domain proves self-adjointness.",
     "paper_vs_kernel_trap": "Physics texts equate real multipliers with self-adjointness immediately, whereas Lean requires bounding sublevel-truncated adjoint witnesses.",
     "key_equation_ascii": "(M_phi)* = M_{conj(phi)}, phi = conj(phi) a.e. => (M_phi)* = M_phi",
     "glossary_anchors": [

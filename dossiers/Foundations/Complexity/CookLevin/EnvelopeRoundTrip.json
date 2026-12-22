@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.EnvelopeRoundTrip",
   "fingerprints": {
-    "decl_sig_sha256": "2882728803d7b6571974cec0783e9c2c8547073b820225ce3f0c332200fe5595",
+    "decl_sig_sha256": "56b99f90cfeb8109e061b34d533c12d7ae3382fb1672ffc8b97f034a7afc501e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "Given an encoded pair (bound, certificate), PaddingMachine writes the unary-framed envelope onto the shared.",
     "paper_vs_kernel_trap": "Data-level decode_pad inversion does not by itself verify that two separate TM2 machines agree.",
-    "key_equation_ascii": "TM2ComputableInPolyTime PaddingMachine.inputBits FrameDecoderMachine.outputBits (fun ",
+    "key_equation_ascii": "TM2ComputableInPolyTime PaddingMachine.inputBits FrameDecoderMachine.outputBits (fun)",
     "glossary_anchors": [
       "gate0-anti-goodhart",
       "mathlib4",
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Explicit unary bound paired with certificate bitstring",
       "formal_binder": "(p : ℕ × List Bool)",
-      "what_breaks_if_dropped": "Without the Nat bound component in (p : Nat x List.",
+      "what_breaks_if_dropped": "Without the Nat bound component in (p : Nat x List).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

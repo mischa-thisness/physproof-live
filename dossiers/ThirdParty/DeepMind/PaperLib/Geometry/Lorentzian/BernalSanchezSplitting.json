@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lorentzian.BernalSanchezSplitting",
   "fingerprints": {
-    "decl_sig_sha256": "0493d79003ca1705aaf517e728463ba2b8426a00b1895d4d4cccda9f2389fb53",
+    "decl_sig_sha256": "7e5509c36fe9fed5f9aa74481be677e7bd9696851e7489441a0fbf539b567eb5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -48,7 +48,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Covers all spatial dimensions including n = 0, where one-dimensional smooth splitting.",
+    "hypothesis_delta": "Includes zero spatial dimension via `hasSmoothSpacetimeSplitting_zero_of_isCausalSpacetime`, assuming only causality on one-dimensional manifolds.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Landmark Lorentzian differential-topology theorem absent.",

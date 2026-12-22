@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Awareness.Core",
   "fingerprints": {
-    "decl_sig_sha256": "d8f4861b73fccdda1a6c480ad9a687d40f2b3cce5eacf7bf42c954811a3794e4",
+    "decl_sig_sha256": "d240f3e0c33c7f58290acbb9e3c68eef62e892b8138224c7060642010543495e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "80780f52670aa1a475ea538f0ff65db90c4dec08caf045662c36750635e6eb86"
   },
@@ -102,8 +102,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Packages a verification substrate as a composite record carrying a state space Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Core proves no physical theorems and intentionally uses minimal schematic predicates Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Packages a substrate into `PhysicalAwareSystem` combining `PhysicalSystem`, `Alphabetizer`, classifier, and empirical benchmark.",
+    "paper_vs_kernel_trap": "This definitional module proves no dynamics, encoding A1-A4 schematically via `IsAware` and companion predicates.",
     "key_equation_ascii": "IsAware S eps := A1_Closure S /\\ A2_Landauer S /\\",
     "glossary_anchors": [
       "landauer-principle"
@@ -113,7 +113,7 @@
     {
       "hypothesis_label": "Non-negative empirical error tolerance epsilon",
       "formal_binder": "(ε : ℝ)",
-      "what_breaks_if_dropped": "Core imposes neither 0 <= eps on (eps .",
+      "what_breaks_if_dropped": "Core imposes neither 0 <= eps on (eps).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -139,17 +139,7 @@
       "executable_check_ref": "PhysProof.alphabet_relativity_aware_thermal_temperature_within_room_lab_band"
     }
   },
-  "ai_rlvr": {
-    "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.Awareness.PhysicalAwareSystem.IsAware",
-    "informal_claim": "Defines PhysicalAwareSystem.IsAware S eps.",
-    "key_tactic_idioms": [
-      "exact",
-      "simp"
-    ],
-    "anti_goodhart_lesson": "A constant classifier labeling everything genuine.",
-    "difficulty_tier": "grad_research"
-  },
+  "ai_rlvr": null,
   "explorer_hooks": {
     "wasm_proof_keys": [],
     "lab_cockpit": null,

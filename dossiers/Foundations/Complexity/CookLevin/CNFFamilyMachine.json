@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.CNFFamilyMachine",
   "fingerprints": {
-    "decl_sig_sha256": "3a3fe46373de906950213fac29e6a57be1c984229924bd56ffe0d8d6048ade39",
+    "decl_sig_sha256": "40bb9f9dfeec54562b4707de1a248ed73db9e5bc9d31660bafd7483b689a9bcc",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Decouples declarative CNF formula specification from low-level TM2 tape manipulation by requiring.",
+    "hypothesis_delta": "Decouples CNF formula specification from low-level tape motion by bundling BoundedExpr definability witnesses inside Family.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Outputs Mathlib Turing.TM2ComputableInPolyTime; declarative CNF.",
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Supply four polynomial-bounded expressions specifying how many clauses to emit, each clause's width Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Four polynomial-bounded expressions specify clause counts, clause widths, variable indices, and polarities for a timed CNF bitstream printer.",
     "paper_vs_kernel_trap": "Paper reductions conclude a CNF family is polynomial-time constructible merely by bounding formula size.",
     "key_equation_ascii": "F : Family ==> TM2ComputableInPolyTime id CNFSerialization.encode F.formula /\\ decode",
     "glossary_anchors": [

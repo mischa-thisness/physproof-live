@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.HKClustering.FredenhagenBounded",
   "fingerprints": {
-    "decl_sig_sha256": "3a65dbb48b677301c38b1062a9f52402e7b87ea67a9785f194271b1f35b96dbf",
+    "decl_sig_sha256": "44dffb5823db557f7c259639da1ddd8a65b4f52e25ffa3307d08e660a2a16f1f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Any complex Hilbert-space Borel PVM with GappedVacuum E.",
       "where_idealization_breaks": [
-        "Unbounded relativistic QFT Hamiltonians have spectrum [m."
+        "Unbounded relativistic QFT Hamiltonians have spectrum [m]."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "With finite energy ceiling M, complex-time correlations become entire on C, extending Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Instantiating Fredenhagen clustering on finite matrices or bounded Hamiltonians silently forces zero covariance Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "A finite spectral ceiling M makes bandCont entire, extending collar vanishing everywhere.",
+    "paper_vs_kernel_trap": "Bounded Hamiltonians satisfy Fredenhagen hypotheses only when covariance vanishes identically.",
     "key_equation_ascii": "E((M, inf)) = 0 & CommutesOnCollar(tau > 0) => covariance_Omega(A, B) = 0",
     "glossary_anchors": [
       "gate0-anti-goodhart",
@@ -86,8 +86,8 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Upper spectral cutoff E((M, infinity)) = 0",
-      "formal_binder": "(hbdd : E.proj (Ioi M) measurableSet_Ioi = OrthogonalPr",
-      "what_breaks_if_dropped": "Without the upper cutoff M, continuations are analytic only.",
+      "formal_binder": "(hbdd : E.proj (Ioi M) measurableSet_Ioi = OrthogonalPr)",
+      "what_breaks_if_dropped": "Without the upper spectral cutoff M, bandCont continuations are analytic only on a half-plane rather than all of C.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.FredenhagenBounded.bounded_generator_forces_zero",
       "witness_module": "PhysProof.Physics.QFT.HKClustering.FredenhagenBounded"

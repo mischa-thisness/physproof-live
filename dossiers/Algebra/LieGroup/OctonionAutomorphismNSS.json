@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.OctonionAutomorphismNSS",
   "fingerprints": {
-    "decl_sig_sha256": "82a6fa68ae32aee6abb0f742164f4b1e85d16ebe55133bde7bdf0e73adba9da6",
+    "decl_sig_sha256": "59ddd4e7b9c8dabf25e20735e41ff4bfe9587cf4f25e4e26bf3077663add94c1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Proves the no-small-subgroups property via local exponential injectivity in real Banach algebras and deduces.",
     "formal_envelope": "Establishes exists_power_neighborhood in any complete real NormedAlgebra, derives noSmallSubgroups_of_faithful_hom for continuous injective.",
-    "proof_engine": "Banach-algebra local logarithm/power-growth argument near 1 transported along the faithful."
+    "proof_engine": "Transports a Banach-algebra local exponential power-growth neighborhood near 1 along a faithful continuous homomorphism."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Generalizes matrix no-small-subgroups arguments to arbitrary complete real normed algebras and any.",
+    "hypothesis_delta": "Generalizes matrix no-small-subgroups proofs to arbitrary complete real normed algebras via exists_power_neighborhood.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Has NormedAlgebra and NormedSpace.exp without.",
@@ -105,7 +105,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.RealBanachAlgebra.exists_power_neighborhood",
-    "informal_claim": "Every complete normed algebra over the reals has an identity neighborhood containing.",
+    "informal_claim": "Every complete real normed algebra admits an identity neighborhood containing no nontrivial multiplicative subgroup.",
     "key_tactic_idioms": [
       "have",
       "rw",

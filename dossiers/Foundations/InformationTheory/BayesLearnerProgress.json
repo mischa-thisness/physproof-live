@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationTheory.BayesLearnerProgress",
   "fingerprints": {
-    "decl_sig_sha256": "88954e7858116737feee4f7d1f592fc443f8be19e97ef30221d337a1906eb203",
+    "decl_sig_sha256": "d927514d35e0ddc59d6d841e792cc2aa134e3a6cbf66b4a4f85dc73faa903edd",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Assumes Fintype alpha, Theta i.i.d. likelihoods with 0 < seqEvidence at all steps, plus.",
+    "hypothesis_delta": "Assumes finite i.i.d. likelihoods with 0 < seqEvidence and explicit positivity binders.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "InformationTheory.KullbackLeibler",
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Full-support likelihood",
       "formal_binder": "(hk : ∀ a, 0 < (k θ).prob a)",
-      "what_breaks_if_dropped": "Without hk : forall a, 0 < (k theta).prob a, k theta can.",
+      "what_breaks_if_dropped": "Without hk : forall a, 0 < (k theta).prob a, lik_pos fails on zero-probability outcomes.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

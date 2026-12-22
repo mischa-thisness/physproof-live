@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Metatheory.StatementFidelity",
   "fingerprints": {
-    "decl_sig_sha256": "2155751db0b4e98b7aea3803ea3790751864fe54f2f97408de07933b4949b23a",
+    "decl_sig_sha256": "4c04add16bb618101f958295ea6c5765c15f2236f96eefaa76dc44a14a37563a",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -25,7 +25,7 @@
       "PhysProof.Metatheory.StatementFidelity.parametric_witness_blocks_regime_contradiction",
       "PhysProof.Metatheory.StatementFidelity.witness_blocks_contradictory_specs"
     ],
-    "audit_notes": "Pure kernel metatheory (perm_sorry=False, zero custom axioms; all 20 theorems."
+    "audit_notes": "Pure kernel metatheory (perm_sorry=False, zero custom axioms; all 20 theorems)."
   },
   "literature": {
     "bib_keys": [
@@ -79,9 +79,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Pure E0 formal-methods metatheory with no physical dynamics: acts as an epistemic Formalized and typechecked directly inside.",
-    "paper_vs_kernel_trap": "Although leanVerified_strictly_below_proved assigns leanVerified epistemic rank 4 below proved (rank 5), maxAdmissibleGrade maps Formalized and typechecked directly inside.",
-    "key_equation_ascii": "~HasWitness(P) -> PredicativeSpec(P, Q) /\\ PredicativeSpec(P, ~Q);  HasWitness(P) -> ",
+    "physical_picture": "Orders six SAIRClaimTag epistemic tiers against HeadlineScope grades and blocks vacuous contradictory specifications via HasWitness.",
+    "paper_vs_kernel_trap": "leanVerified ranks strictly below proved in epistemicRank yet maps to a bounded HeadlineScope grade in maxAdmissibleGrade.",
+    "key_equation_ascii": "¬ (PredicativeSpec α P Q ∧ PredicativeSpec α P (fun x => ¬ Q x))",
     "glossary_anchors": [
       "headline-scope-ledger",
       "gate0-anti-goodhart",

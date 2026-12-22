@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Classical.Symplectic.Integrators",
   "fingerprints": {
-    "decl_sig_sha256": "153fed8b310bc127027d1c073b6dfca31e8b9e411fde09531a6f97fa232749bb",
+    "decl_sig_sha256": "302ada57d6c7273148c71133a7e9f5f0773b028fb7708f19c75536dd76a83417",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "216fb3e814dadc7a672481d7ecc1b8eb571a60801d182d023d0b4cc4eb3d9684"
   },
@@ -43,7 +43,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Generalizes shear symplecticity to any real InnerProductSpace Q via HasSymmetricJacobian (and CompleteSpace Q for C^2 Riesz.",
+    "hypothesis_delta": "Generalizes shear symplecticity to any real InnerProductSpace Q via HasSymmetricJacobian, adding CompleteSpace Q for C^2 Riesz gradients.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib4 provides Fréchet derivatives, Schwarz symmetry, and real rpow, but no symplectic integrators, Yoshida compositions.",
@@ -79,7 +79,7 @@
   "pedagogy": {
     "physical_picture": "Splitting a separable Hamiltonian into momentum kicks and position drifts makes each update an exact symplectic shear; composing.",
     "paper_vs_kernel_trap": "Proving yoshida_order3 requires two_sub_cbrt_two_ne_zero and cbrt_two_cube with field_simp and nlinarith, ContDiff^2 Riesz-gradient theorems require CompleteSpace Q, and scope=clauses reflects.",
-    "key_equation_ascii": "dPhi^T J dPhi = J  for EulerA/B, Stormer-Verlet, Yoshida4 (2*w1+w0=1, 2*w1^3+w0^3=0),",
+    "key_equation_ascii": "IsSymplecticMap (stormerVerlet h (rieszGrad T) (rieszGrad V))",
     "glossary_anchors": [
       "assert-pure-kernel",
       "headline-scope-ledger",
@@ -89,8 +89,8 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Symmetric Fréchet Jacobians of kinetic and potential fo",
-      "formal_binder": "(hT : HasSymmetricJacobian Tgrad) (hV : HasSymmetricJac",
-      "what_breaks_if_dropped": "Dropping HasSymmetricJacobian on Tgrad or Vgrad (or dropping ContDiff R 2 / CompleteSpace Q.",
+      "formal_binder": "(hT : HasSymmetricJacobian Tgrad) (hV : HasSymmetricJac)",
+      "what_breaks_if_dropped": "Dropping HasSymmetricJacobian on Tgrad or Vgrad (or dropping ContDiff R 2 / CompleteSpace Q).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactAutomorphism",
   "fingerprints": {
-    "decl_sig_sha256": "256d360b9128a7fee7faeb076d187d650870477a19d56c476db514a021859755",
+    "decl_sig_sha256": "d83eb323f8eab904946b94e20537102c7651521b81915e651244940da2598ba0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Equips the 248-dimensional compact Geck E8 algebra with its negative-Killing inner product and proves its automorphism.",
-    "formal_envelope": "Proves dimension 248, negative-Killing inner-product isometry, compactness and no-small-subgroups for Aut, plus a nontrivial.",
+    "formal_envelope": "Proves dimension 248, negative-Killing inner-product isometry, compactness and no-small-subgroups for Aut, plus the nontrivial involution flipAut.",
     "proof_engine": "Embeds bracket-preserving continuous linear units into orthogonal operators on a finite-dimensional Hilbert."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel topological Lie-algebra automorphism construction with zero custom axioms and zero sorrys; also exhibits."
+    "audit_notes": "Pure-kernel topological Lie-algebra automorphism construction with zero custom axioms and zero sorrys; flipAut_ne_one exhibits a nontrivial involution."
   },
   "literature": {
     "bib_keys": [
@@ -114,7 +114,7 @@
       "have",
       "apply"
     ],
-    "anti_goodhart_lesson": "Verify non-triviality of an automorphism subgroup via an explicit non-identity element such.",
+    "anti_goodhart_lesson": "Witness nontriviality with an explicit non-identity element in automorphismSubgroup.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

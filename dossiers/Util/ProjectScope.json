@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Util.ProjectScope",
   "fingerprints": {
-    "decl_sig_sha256": "a4cf338ce30f94f6563334066b2ff31adddbbe15547dbc35d64e5e1e772498c0",
+    "decl_sig_sha256": "b49402100f9ab8fc6af56704a3ce4208a2b96abf3ff3575e3d6bde16cf50ef2e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.Matrix.LiebConcavity",
   "fingerprints": {
-    "decl_sig_sha256": "03140003baf44df1d5777d885e599a5f5f04f7cb907adeb29b85198d9d04ca27",
+    "decl_sig_sha256": "4e628e8a26ecbe506751fe2ec700e503265bc78363f9b1b49a4305baeead56cc",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -80,9 +80,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In finite-dimensional quantum information, mixing positive-definite states cannot increase Umegaki relative entropy Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Textbooks manipulate improper resolvent integrals formally, whereas Lean defines matrix logarithms via continuous Formalized and typechecked directly inside the Lean 4.",
-    "key_equation_ascii": "ConcaveOn R {A | A.PosDef} (fun A => Re Tr(exp(H + log A))) /\\ ConvexOn R PosDef^2 S(",
+    "physical_picture": "In finite-dimensional quantum information, mixing positive-definite states cannot increase relative entropy, witnessed by `convexOn_re_relativeEntropy_posDef`.",
+    "paper_vs_kernel_trap": "Textbooks manipulate formal resolvent integrals, whereas `concaveOn_re_trace_exp_add_cfc_log` builds matrix logarithms with continuous functional calculus.",
+    "key_equation_ascii": "ConcaveOn R {A | A.PosDef} (fun A => Re Tr(exp(H + log A))) /\\ ConvexOn R PosDef^2 S",
     "glossary_anchors": [
       "mathlib4",
       "holographic-entropy"
@@ -110,7 +110,7 @@
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
     "headline_decl": "Matrix.concaveOn_re_trace_exp_add_cfc_log",
-    "informal_claim": "For fixed finite-dimensional Hermitian H over RCLike, Re Tr(exp(H +.",
+    "informal_claim": "For any fixed Hermitian matrix, the real trace of the exponential of its sum with a positive-definite logarithm is concave.",
     "key_tactic_idioms": [
       "rw",
       "have",

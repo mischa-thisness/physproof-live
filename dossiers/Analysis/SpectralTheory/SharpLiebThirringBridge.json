@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.SpectralTheory.SharpLiebThirringBridge",
   "fingerprints": {
-    "decl_sig_sha256": "a88c6c43209620df10b3564f8fa9483ea06770b7a9f2e5647a387cf85601c569",
+    "decl_sig_sha256": "172573f61363b8c329dc37aa3e249ea87f08bb2648f4e27ea90fa5ca74006c17",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel CC0-1.0 wrapper (1 theorem, scope=clauses, perm_sorry=False, E0 1D spectral."
+    "audit_notes": "Pure-kernel CC0-1.0 wrapper (1 theorem, scope=clauses, perm_sorry=False, E0 1D spectral)."
   },
   "literature": {
     "bib_keys": [
@@ -31,7 +31,7 @@
     "lineage": {
       "origin": {
         "bib_key": "ReedSimon1975",
-        "ref": "Vol. II & Vol. IV Ch. XIII (Bound States of Schrodinger",
+        "ref": "Vol. II & Vol. IV Ch. XIII (Bound States of Schrodinger)",
         "role": "Foundational spectral theory of 1D Schrodinger operators and semiclassical phase-space bounds."
       },
       "direct_formalized_source": {
@@ -43,7 +43,7 @@
     },
     "hypothesis_delta": "Exposes zero explicit binders in PhysProof, bundling all 1D Schrodinger.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Mathlib4 contains Lp spaces and.",
       "physlib_physlean": "Not covered in PhysLean/HepLean.",
       "coq_rocq": "No Lieb-Thirring spectral moment inequalities.",
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A one-dimensional attractive potential traps negative-energy bound states whose power-summed Riesz moments Formalized and typechecked directly inside.",
-    "paper_vs_kernel_trap": "Because the sharp 1D Lieb-Thirring constant on (1/2, 3/2) is a celebrated spectral Formalized and typechecked directly inside.",
+    "physical_picture": "Attractive 1D potentials bind negative-energy states bounded by the sharp Lieb-Thirring constant over `(1/2, 3/2)`.",
+    "paper_vs_kernel_trap": "The bridge theorem `sharp_lieb_thirring` exposes zero explicit binders, wrapping upstream `OAI.SharpLiebThirring.MainClaim` directly.",
     "key_equation_ascii": "sum_j |E_j(-d^2/dx^2 + V)|^gamma <= L_{gamma,1}^sharp * int_R V_-(x)^(gamma + 1/2) dx",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Intermediate Riesz moment exponent strictly between 1/2",
       "formal_binder": "γ ∈ Set.Ioo (1 / 2 : ℝ) (3 / 2 : ℝ)",
-      "what_breaks_if_dropped": "No gamma binder appears in this wrapper file (it.",
+      "what_breaks_if_dropped": "No gamma binder appears in this wrapper file (it).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -107,10 +107,7 @@
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Analysis.SpectralTheory.SharpLiebThirring.sharp_lieb_thirring",
     "informal_claim": "Re-exports and verifies kernel purity of OAI.SharpLiebThirring.MainClaim, the bundled upstream.",
-    "key_tactic_idioms": [
-      "exact",
-      "simp"
-    ],
+    "key_tactic_idioms": [],
     "anti_goodhart_lesson": "Because sharp_lieb_thirring exposes the bundled proposition OAI.SharpLiebThirring.MainClaim.",
     "difficulty_tier": "grad_research"
   },

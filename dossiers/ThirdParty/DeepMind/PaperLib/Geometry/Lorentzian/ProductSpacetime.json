@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lorentzian.ProductSpacetime",
   "fingerprints": {
-    "decl_sig_sha256": "1dd19a900b25af4e069d60c98b0217f081bd77c45f7372f1417fb6b9de1efa98",
+    "decl_sig_sha256": "3a78d4f40dc850c93bfe6a389c61313b14f9960dd917bd706d35c86462dbfbbc",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -26,7 +26,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel Apache-2.0 TauCeti/PaperLib differential-geometric formalization (0 sorrys, 0 custom axioms."
+    "audit_notes": "Pure-kernel Apache-2.0 TauCeti/PaperLib differential-geometric formalization (0 sorrys, 0 custom axioms)."
   },
   "literature": {
     "bib_keys": [
@@ -36,12 +36,12 @@
     "lineage": {
       "origin": {
         "bib_key": "Haag1996",
-        "ref": "Ch. I (Globally hyperbolic product spacetimes and Cauch",
+        "ref": "Ch. I (Globally hyperbolic product spacetimes and Cauch)",
         "role": "Mathematical-physics motivation for globally hyperbolic M x R arena spacetimes"
       },
       "direct_formalized_source": {
         "bib_key": "DeepMindFormalPapers2026",
-        "ref": "PaperLib.Geometry.Lorentzian.ProductSpacetime (Nomizu-O",
+        "ref": "PaperLib.Geometry.Lorentzian.ProductSpacetime (Nomizu-O)",
         "role": "Direct Apache-2.0 Lean 4 source for exists_complete_contMDiffRiemannianMetric, lorentzProdMetric, and diffeomorphism causal pullback."
       },
       "modern_refinements": []
@@ -80,8 +80,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Crossing a complete spatial Riemannian manifold with a negative-signature time axis produces Formalized Formalized and typechecked.",
-    "paper_vs_kernel_trap": "An arbitrary partition-of-unity Riemannian metric on a noncompact manifold M need not be Formalized.",
+    "physical_picture": "Crossing a complete Riemannian slice with timelike reals yields globally hyperbolic `lorentzProdMetric` spacetimes.",
+    "paper_vs_kernel_trap": "Partition-of-unity metrics may be incomplete; `exists_complete_contMDiffRiemannianMetric` applies conformal rescaling.",
     "key_equation_ascii": "g_prod((u, a), (v, b)) = g_M(u, v) - a*b;   (x, s) <=_causal (y, t) <=> d_{g_M}(x, y)",
     "glossary_anchors": [
       "aqft-wightman",

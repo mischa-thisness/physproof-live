@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ModularTheory.GaussianAverages",
   "fingerprints": {
-    "decl_sig_sha256": "3c864ecb91651cc17b4b3a57f33bf877ae326e4ba20aed318852ab2c9b13cccd",
+    "decl_sig_sha256": "5b02a10066194d918d1688e23e500a39bd267c4242c6c399d9228891656afa59",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -83,7 +83,7 @@
   "pedagogy": {
     "physical_picture": "Smearing strongly continuous modular resolvent kernels against an even Gaussian Fourier packet produces bounded.",
     "paper_vs_kernel_trap": "Because modularKernel is only strongly continuous, operator norm Bochner integration fails, requiring vectorwise strongIntegral construction.",
-    "key_equation_ascii": "(S.kernelAverage n t b) S.xi = S.D.calculus (kernelMultiplier n t) (S.J ((star b) S.x",
+    "key_equation_ascii": "(S.kernelAverage n t b) S.xi = S.D.calculus (kernelMultiplier n t) (S.J ((star b) S.x))",
     "glossary_anchors": [
       "mathlib4",
       "aqft-wightman"
@@ -93,7 +93,7 @@
     {
       "hypothesis_label": "Commutant membership of b in kernelAverageOp_mem",
       "formal_binder": "(b : S.M.commutant.toStarSubalgebra)",
-      "what_breaks_if_dropped": "Without commutant membership of b, modularKernel is undefined and lacks.",
+      "what_breaks_if_dropped": "Without commutant membership of b, modularKernel is undefined and lacks strong operator integrability.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

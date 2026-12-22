@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Util.SorryCarriers",
   "fingerprints": {
-    "decl_sig_sha256": "e7d295b80558257ff089706a6c7624322bcce64d4a6e09a67bb8e35af2c0f6c5",
+    "decl_sig_sha256": "54d9f856a087e2f14fdda6a8e57d9e43c283b492556b2b5a3338053d15b7aed1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.QuantumSpinKMS.FiniteRangeDynamics",
   "fingerprints": {
-    "decl_sig_sha256": "2188912c6f73049c5e4e6219335bc49f63297cd57fb2f5d1c0bae202c9f1de4a",
+    "decl_sig_sha256": "edadd0836ad6de1377df48ac395837090e6e656d17de534a5e75d029b8c4942d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

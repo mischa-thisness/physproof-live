@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.HarmonicOscillator",
   "fingerprints": {
-    "decl_sig_sha256": "75e1b9e957d0e5cf0761eecc8811a7abf5977ffa3f250986600f229690d01798",
+    "decl_sig_sha256": "36934a4ba1b7909a03374996913fa4955fb9f3fff4a0f71f1175939a68b68d47",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "7a28def159e8b1d7a23710eb35ec9500d96930c737b168f4cb46f3b7baa1d9da"
   },
@@ -84,7 +84,7 @@
   },
   "pedagogy": {
     "physical_picture": "Factoring the oscillator Hamiltonian into raising and lowering operators generates discrete.",
-    "paper_vs_kernel_trap": "Textbooks manipulate unbounded ladder commutators algebraically without smoothness guards Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Textbooks manipulate unbounded ladder commutators formally, whereas ccr requires ContDiff ℝ 2 ψ and xp_commutator requires differentiability.",
     "key_equation_ascii": "[a, a+] psi = psi (C^2 psi); a phi_0 = 0; H_omega",
     "glossary_anchors": [
       "lean4"

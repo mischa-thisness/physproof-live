@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ComputableAnalysis.FiniteDimSpectral",
   "fingerprints": {
-    "decl_sig_sha256": "2b03bf39a85877a9e8933989f63ca3de8a468dbc55f9435682d5c7ff7eeb07fd",
+    "decl_sig_sha256": "a9cc8d30024af04eae4a825149fca3ff5393257f96f9819a273c349e286f9333",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Constructs computable rational Gershgorin-bracket dyadic bisection for rational symmetric matrices, proves convergence to real eigenvalues.",
     "formal_envelope": "Finite-dimensional rational symmetric matrices (RatHermitian n), computable rational Gershgorin bisection sequences, certified Sturm.",
-    "proof_engine": "Combines dyadic rational interval halving with Courant-Fischer interlacing invariants and explicit."
+    "proof_engine": "Combines dyadic rational interval halving with Courant-Fischer interlacing invariants and explicit Gershgorin enclosure radii."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -28,7 +28,7 @@
       "PhysProof.no_eigenvalue_labelling_matches_countEigsBelow",
       "PhysProof.sturmCounterexample_not_unreducedTridiagonal"
     ],
-    "audit_notes": "Pure-kernel spectral theory (E0, AssertPureKernel, AssertNoSorry). RatHermitian.computableEigenvalues computes Cauchy approximations over Q without."
+    "audit_notes": "Pure-kernel spectral theory (E0, AssertPureKernel, AssertNoSorry). RatHermitian.computableEigenvalues computes Cauchy approximations over Q without classical choice in the algorithm."
   },
   "literature": {
     "bib_keys": [
@@ -83,7 +83,7 @@
   },
   "pedagogy": {
     "physical_picture": "Gershgorin disks enclose every eigenvalue of a finite rational symmetric matrix inside an explicit rational.",
-    "paper_vs_kernel_trap": "Assuming shifted leading principal minors never vanish for any threshold sounds harmless on paper, yet.",
+    "paper_vs_kernel_trap": "Assuming shifted leading principal minors never vanish looks harmless informally, yet bisectLimit_is_eigenvalue_hypothesis_yields_false catches the unguarded bisection bug.",
     "key_equation_ascii": "width(bisectInterval(A, i, lo, hi, s)) = (hi - lo) / 2^s;  forall_t_minors_nonzero(A)",
     "glossary_anchors": [
       "classical-choice",
@@ -113,14 +113,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.bisectLimit_is_eigenvalue_hypothesis_yields_false",
-    "informal_claim": "Requiring every rational-shifted leading principal minor of a nonempty rational matrix to be.",
+    "informal_claim": "Demanding nonzero rational-shifted leading principal minors at every shift t is contradictory and proves False.",
     "key_tactic_idioms": [
       "rw",
       "have",
       "simp",
       "omega"
     ],
-    "anti_goodhart_lesson": "An automated prover can effortlessly prove any spectral convergence claim if.",
+    "anti_goodhart_lesson": "Automated provers can vacuously discharge spectral claims if an unguarded nonzero-minor premise excludes eigenvalue shifts.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

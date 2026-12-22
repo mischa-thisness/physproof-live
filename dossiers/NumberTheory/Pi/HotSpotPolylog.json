@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.NumberTheory.Pi.HotSpotPolylog",
   "fingerprints": {
-    "decl_sig_sha256": "0793ba6edb06e34dd6c21dea8e234272619bf988fdd79c0001d4e7a475517aed",
+    "decl_sig_sha256": "9176f41ecc6d868d5263b531a20f7abae58b593787e92a51281c6b699272ea44",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "061dfed7f5fe10efa0a251dd53f4c8f42c5b024d5b9e068827617949e3661fba"
   },
@@ -25,7 +25,7 @@
       "PhysProof.NumberTheory.Pi.baileyCrandallOrbit_sub_eventually_periodic_not_tendsto_finite_set",
       "PhysProof.NumberTheory.Pi.baileyCrandallOrbit_sub_pow_rat_not_tendsto_finite_set"
     ],
-    "audit_notes": "CC0-1.0 pure-kernel number-theory module (tags PP-0175 through PP-0181; scope=whole; zero sorrys; zero custom."
+    "audit_notes": "CC0-1.0 pure-kernel number-theory module (tags PP-0175 through PP-0181; scope=whole; zero sorrys; zero custom)."
   },
   "literature": {
     "bib_keys": [
@@ -82,7 +82,7 @@
   "pedagogy": {
     "physical_picture": "The Hot-Spot Lemma shows uniform digit normality for b >= 2 follows once no interval.",
     "paper_vs_kernel_trap": "Ergodic proofs invoke invariant-measure decomposition, while BBP papers leave log 2 and pi^2 normality open.",
-    "key_equation_ascii": "IsBorelNormal b alpha <-> exists C >= 0, forall k w, limsup_{N} wordCount(w, N)/N <= ",
+    "key_equation_ascii": "IsBorelNormal b α ↔ ∃ C : ℝ, 0 < C ∧ HasBoundedCylinderDensity b α C",
     "glossary_anchors": [
       "pi-normality",
       "mathlib4",

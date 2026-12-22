@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.MassGapFromOS",
   "fingerprints": {
-    "decl_sig_sha256": "35962221d897895a1f60b74820efee893aaa9fb9ceff9a294b17004ec1290cd9",
+    "decl_sig_sha256": "6c3b9918b9ff4c3bf30aae053723d11ddf26507577793b2e940782f36310950d",
     "axiom_closure_sha256": "b93a5931cf110acd821e598a12abae4808cffbae3ff0687d3930faffbc88ebbe",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -14,14 +14,14 @@
   "summary": {
     "plain_thesis": "Defines a toy Euclidean Osterwalder-Schrader scaffold with vanishing higher-point Schwinger functions, tautological.",
     "formal_envelope": "Defines YMConfigSpace, Euclidean action, zero measure, vanishing higher Schwinger functions.",
-    "proof_engine": "Discharges Euclidean covariance, reflection positivity, clustering, and exponential."
+    "proof_engine": "Discharges covariance, reflection positivity, clustering, and exponential decay on the toy theory."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Not pure kernel despite zero sorrys because unconditional reconstruction invokes."
+    "audit_notes": "Not pure kernel despite zero sorrys because unconditional reconstruction invokes an axiom."
   },
   "literature": {
     "bib_keys": [
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Euclidean field theory models mass gaps through exponentially decaying imaginary-time correlators, though Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Constructive QFT requires nontrivial reflection-positive correlators, whereas ymSchwingerFunction vanishes for positive arity, discharging Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "Toy ymOSTheory models Euclidean mass-gap decay syntactically with zero higher-point Schwinger functions.",
+    "paper_vs_kernel_trap": "Constructive QFT needs nontrivial correlators, yet ymSchwingerFunction_pos sets every positive-arity correlator to zero.",
     "key_equation_ascii": "S_0(f) = f(0); S_n(f) = 0 (n >= 1) => |S_2(x, y)| = 0 <= C * exp(-Delta * ||x - y||)",
     "glossary_anchors": [
       "aqft-wightman",
@@ -113,7 +113,7 @@
       "intro",
       "rw"
     ],
-    "anti_goodhart_lesson": "An upper-bound mass-gap predicate |S_2(x,y)| <= C exp(-Delta.",
+    "anti_goodhart_lesson": "Upper-bound decay |S_2(x, y)| <= C exp(-Delta ||x - y||) holds vacuously when S_2 vanishes.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

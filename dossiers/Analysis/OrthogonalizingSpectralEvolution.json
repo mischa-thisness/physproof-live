@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.OrthogonalizingSpectralEvolution",
   "fingerprints": {
-    "decl_sig_sha256": "377d39caf774669943778234eb874c52801dce221c4a99ea7ad8e0567931b9f4",
+    "decl_sig_sha256": "dd4a405d2280236b2d2049d9b21f43a9ff57c3e429423bcb60ff95c7ea5302e1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "908ced787a382ed6e954ce7485bcaec4b2a8a43c94f90491651ab0b3f9267f5a"
   },
@@ -86,8 +86,8 @@
   },
   "pedagogy": {
     "physical_picture": "In a state-induced spectral energy measure mu, the initial wavefunction is constant.",
-    "paper_vs_kernel_trap": "Dynamics act directly on L2(mu) equivalence classes for given spectral measures rather.",
-    "key_equation_ascii": "amplitude(mu, hbar, tau) = integral exp(-i * eps",
+    "paper_vs_kernel_trap": "Dynamics in `evolution` act directly on L2 equivalence classes for a given spectral measure rather than eigenbases.",
+    "key_equation_ascii": "amplitude(mu, hbar, tau) = integral exp(-i * eps)",
     "glossary_anchors": [
       "custom-axiom"
     ]
@@ -96,7 +96,7 @@
     {
       "hypothesis_label": "Nonzero elapsed evolution time",
       "formal_binder": "(τ : ℝ)",
-      "what_breaks_if_dropped": "At tau = 0 every phase equals one, so.",
+      "what_breaks_if_dropped": "At tau = 0 every phase equals one, so the integral equals 1 and cannot vanish.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.OrthogonalizingSpectralEvolution.not_witness_zero_time",
       "witness_module": "PhysProof.Analysis.OrthogonalizingSpectralEvolution"

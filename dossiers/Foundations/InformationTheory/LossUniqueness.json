@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationTheory.LossUniqueness",
   "fingerprints": {
-    "decl_sig_sha256": "d2ebc588361e8d792570d011a48a45af23ee6a828ba466abd2085c7fef3955a0",
+    "decl_sig_sha256": "933704819263f9195dfd11cd0f198bf1e27d3e2d7d5a6fde92f356d13571d877",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Proves that any differentiable function F on (0, 1) satisfying two-coordinate local optimality under three-outcome slack.",
-    "formal_envelope": "Pointwise differentiable functions F : R -> R on Ioo 0 1 (forall x.",
+    "formal_envelope": "Characterizes differentiable losses on Ioo 0 1 satisfying ChordMinAtTruth.",
     "proof_engine": "Stationarity balance x * F' x = const integrated on (0, 1)."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "CC0-1.0 pure-kernel real-calculus scoring-rule uniqueness module (assert_no_sorry on all 6 theorems and assert_pure_kernel."
+    "audit_notes": "CC0-1.0 pure-kernel real-calculus scoring-rule uniqueness module (assert_no_sorry on all 6 theorems and assert_pure_kernel)."
   },
   "literature": {
     "bib_keys": [
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Assumes explicit pointwise differentiability (forall x in Ioo 0 1, HasDerivAt F (F' x).",
+    "hypothesis_delta": "Assumes pointwise HasDerivAt on Ioo 0 1 instead of deriving smoothness.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Analysis.Calculus.Deriv",
@@ -59,7 +59,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Strictly local differentiable scoring rules over interior probabilities (0, 1) with >=.",
+      "validity_envelope": "Strictly local differentiable scoring rules over interior probabilities (0, 1) with.",
       "where_idealization_breaks": [
         "Binary two-outcome spaces where Brier quadratic loss is also strictly proper"
       ],
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Pure calculus of proper local scoring rules: requiring expected penalty x * F(x + eps) +.",
-    "paper_vs_kernel_trap": "Informal derivations deduce x * F'(x) = y * F'(y) from a two-probability perturbation and immediately treat.",
+    "physical_picture": "Minimizing x*F(x+eps)+y*F(y-eps) at zero perturbation forces F affine in log x.",
+    "paper_vs_kernel_trap": "Papers jump from ChordMinAtTruth to log x; loss_forced_to_log proves derivative constancy via HasDerivAt.",
     "key_equation_ascii": "x * F'(x) = y * F'(y) => F(x) = -a * log(x) + d (a > 0)",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Strict antitone monotonicity",
       "formal_binder": "(hanti : StrictAntiOn F (Ioo (0:ℝ) 1))",
-      "what_breaks_if_dropped": "Dropping (hanti : StrictAntiOn F (Ioo (0 : R) 1)) from loss_forced_to_neg_log permits.",
+      "what_breaks_if_dropped": "Dropping hanti (StrictAntiOn on Ioo 0 1) from loss_forced_to_neg_log allows constant or increasing solutions F(x) = c log x + d with c >= 0.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.InformationTheory.loss_forced_to_log",
       "witness_module": "PhysProof.Foundations.InformationTheory.LossUniqueness"

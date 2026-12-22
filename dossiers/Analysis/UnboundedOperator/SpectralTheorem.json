@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
   "fingerprints": {
-    "decl_sig_sha256": "d40d4322cf3a64c17a57b83789cf7f8dfc725a517c69833fdf3c603998588ada",
+    "decl_sig_sha256": "996cddebaf3d33828ce1f57bc782bfdda5bd19abf46230b8726ed92013799ec3",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Pure-kernel Borel spectral representation theorem T = integral lambda dE(lambda) for unbounded self-adjoint operators.",
-    "formal_envelope": "Arbitrary unbounded self-adjoint operators T on complete complex inner-product spaces H, without.",
+    "formal_envelope": "Unbounded self-adjoint operators `T` on complete complex Hilbert spaces without separability assumptions.",
     "proof_engine": "Bounded-transform homeomorphism R <-> (-1, 1), PVM preimage pushforward, Bochner."
   },
   "epistemic_audit": {
@@ -63,7 +63,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "All densely defined self-adjoint linear operators (observables and Hamiltonians).",
       "where_idealization_breaks": [
-        "Merely symmetric operators with unequal deficiency indices (such."
+        "Merely symmetric operators with unequal deficiency indices (such)."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,9 +77,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Decomposes any unbounded self-adjoint quantum observable with mixed discrete and continuous spectrum into orthogonal.",
+    "physical_picture": "Decomposes unbounded self-adjoint observables with mixed discrete and continuous spectra into orthogonal projections.",
     "paper_vs_kernel_trap": "Pushing a PVM through invBoundedTransformFun maps R into (-1, 1), collapsing naive unit-band second-moment domain.",
-    "key_equation_ascii": "T x = integral_R lambda dE(lambda) x,  E = pushforwardPVM(E_B, invBoundedTransformFun",
+    "key_equation_ascii": "T x = integral_R lambda dE(lambda) x,  E = pushforwardPVM(E_B, invBoundedTransformFun)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "classical-choice"
@@ -87,7 +87,7 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Self-adjointness of the unbounded operator T (rather th",
+      "hypothesis_label": "Self-adjointness of the unbounded operator T (rather th)",
       "formal_binder": "(hsa : T.IsSelfAdjoint)",
       "what_breaks_if_dropped": "Without self-adjointness hsa, closed symmetric operators can have non-real spectrum.",
       "witness_kind": "structural_boundary",
@@ -106,7 +106,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PVMRepresentsBorel",
+    "headline_decl": "PhysProof.pvmRepresentsBorel_self",
     "informal_claim": "Defines PVMRepresentsBorel via domain equality and weak inner-product agreement with pvmUnbOperator idC.",
     "key_tactic_idioms": [
       "have",

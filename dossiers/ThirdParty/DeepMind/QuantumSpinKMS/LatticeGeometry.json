@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.QuantumSpinKMS.LatticeGeometry",
   "fingerprints": {
-    "decl_sig_sha256": "6c1760b9e95e621dde48cd418402955bc2f3016925b2f28b3345a101c7dee0af",
+    "decl_sig_sha256": "99ea5d8416925883313d11b1f9224f9fc6e7c49f9c24f58314c3f7f4fbd4126f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -83,7 +83,7 @@
   "pedagogy": {
     "physical_picture": "Intersecting radius-R balls induce 2R-step chains and buffered interiors, providing pure discrete cluster geometry.",
     "paper_vs_kernel_trap": "Informal proofs treat empty set distance as infinite, whereas Lean totalizes natural sInf on empty.",
-    "key_equation_ascii": "l1Dist(x, y) = sum_{i < D} |x_i - y_i|; setDist(X, Y) = inf {l1Dist(x, y) : x in X, y",
+    "key_equation_ascii": "∃ x ∈ X, ∃ y ∈ Y, l1Dist x y = setDist X Y",
     "glossary_anchors": [
       "lean4",
       "mathlib4"
@@ -111,7 +111,7 @@
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
     "headline_decl": "exists_mem_l1Dist_eq_setDist",
-    "informal_claim": "Any two nonempty subsets of the D-dimensional integer lattice attain their mutual.",
+    "informal_claim": "Any two nonempty subsets of the D-dimensional integer lattice attain their mutual Manhattan distance.",
     "key_tactic_idioms": [
       "simp",
       "exact",

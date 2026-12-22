@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.SpectralTheory.CrouzeixHilbertBridge",
   "fingerprints": {
-    "decl_sig_sha256": "2bc5fab37c3b942bd621e38bf1ef2b38b71b10275b1736fd84946957aa8da05e",
+    "decl_sig_sha256": "1c52cf15375586a145b5b94e9d77c3642236be1c6db133b7ec2ba4c4a6ec97a8",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel CC0-1.0 spectral wrapper (1 theorem, scope=whole, perm_sorry=False, E0 bounded operator theory."
+    "audit_notes": "Pure-kernel CC0-1.0 spectral wrapper (1 theorem, scope=whole, perm_sorry=False, E0 bounded operator theory)."
   },
   "literature": {
     "bib_keys": [
@@ -41,9 +41,9 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Universe-polymorphic over complete complex inner product spaces H : Type u without.",
+    "hypothesis_delta": "Quantifies over universe-polymorphic Hilbert spaces `H : Type u`, splitting `Nontrivial H` from `Subsingleton H` explicitly.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Mathlib4 provides continuous functional calculus.",
       "physlib_physlean": "Not covered in PhysLean/HepLean.",
       "coq_rocq": "No numerical range or Crouzeix.",
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Nontriviality of H for nonempty unit sphere and numeric",
       "formal_binder": "Nontrivial H",
-      "what_breaks_if_dropped": "Nontrivial H is an implication guard inside the first conjunct rather.",
+      "what_breaks_if_dropped": "Nontrivial H guards the first conjunct while Subsingleton H selects the zero-space branch.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -107,10 +107,7 @@
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Analysis.SpectralTheory.CrouzeixHilbert.crouzeix_hilbert",
     "informal_claim": "For every universe-polymorphic complete complex inner product space H and operator.",
-    "key_tactic_idioms": [
-      "exact",
-      "simp"
-    ],
+    "key_tactic_idioms": [],
     "anti_goodhart_lesson": "Splitting Nontrivial H from Subsingleton H prevents hidden vacuity.",
     "difficulty_tier": "grad_research"
   },

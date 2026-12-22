@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.PureMarginal",
   "fingerprints": {
-    "decl_sig_sha256": "ede9eb6bd7bd8e4dffe81846e78fef4fcbb8b0d494ac1f8129dbcc7b83f4a8c4",
+    "decl_sig_sha256": "ae1fa2f207ff8b35b18b4c73b002c1812b1b3982f70ed17cf05ec5ae2a79d0ab",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure kernel proof verified by AssertPureKernel with zero custom axioms or sorrys over finite."
+    "audit_notes": "Pure-kernel proof verified by AssertPureKernel with zero custom axioms or sorrys."
   },
   "literature": {
     "bib_keys": [
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Finite-dimensional bipartite and four-party Hilbert spaces represented by MState density operators.",
       "where_idealization_breaks": [
-        "Mixed global states with a pure marginal (requiring a generalized mixed-state."
+        "Mixed global states with a pure marginal (requiring a generalized mixed-state)."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -105,14 +105,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "pure_eq_prod_of_traceLeft_pure",
-    "informal_claim": "If the left partial trace of a pure bipartite state is pure, the joint.",
+    "informal_claim": "If the left partial trace of a pure bipartite state is pure, the joint state factors.",
     "key_tactic_idioms": [
       "rw",
       "have",
       "apply",
       "exact"
     ],
-    "anti_goodhart_lesson": "Stating factorization at the MState density-operator level avoids classical-choice witnesses for arbitrary.",
+    "anti_goodhart_lesson": "Density-operator factorization avoids classical-choice witnesses over arbitrary bases.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.WordSelectors",
   "fingerprints": {
-    "decl_sig_sha256": "e913d682a9044d9fbfebf1d7f48e8c3816101d1c7138811621db4a43b728fef9",
+    "decl_sig_sha256": "5916dcb05cb1be9c999aba1c6b12cccccc477baed658cd74cdc7e61249340840",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Pure computational TM2 utility formalization without physical dynamics providing clean polynomial-time PolyProgram machines for tag reading.",
-    "formal_envelope": "Constructs and pure-kernel verifies seven clean Boolean-stack PolyProgram witnesses: tail (time 1), erase (time.",
+    "formal_envelope": "Builds seven Boolean-stack PolyProgram witnesses including linear-time erase, head, and constant-time tail.",
     "proof_engine": "Verifies 1-step and linear-drain TM2 traces using cases and simp."
   },
   "epistemic_audit": {
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Separates 1-step prefix-stripping projections (tail, pairValue, wordValue with time = 1, where the remaining.",
+    "hypothesis_delta": "Separates one-step prefix projections (tail, pairValue, wordValue) from linear-time full-stack draining machines.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Provides clean-halt List.headD, List.tail, and.",
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "Discrete single-stack demultiplexer subroutines strip leading validity tags off framed words or pairs and explicitly drain.",
     "paper_vs_kernel_trap": "Pure discrete data-projection formalization without physical dynamics: whereas textbook Turing pseudocode reads a leading bit and halts.",
-    "key_equation_ascii": "headTrace(b :: rest) -> [b] in |rest| + 2 steps;  eraseTrace(bits) -> [] in |bits| + ",
+    "key_equation_ascii": "Trace eraseMachine.step (bits.length + 1) (eraseMachine.initialCfg bits) (eraseMachine.finalCfg [])",
     "glossary_anchors": [
       "computability-bb-ck",
       "landauer-principle"
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Tag-prefixed MarkerParserMachine output encoding",
       "formal_binder": "(p : Option (List Bool × List Bool))",
-      "what_breaks_if_dropped": "If raw untagged pairBits (u, v) were fed directly to pairValueMachine instead.",
+      "what_breaks_if_dropped": "Feeding untagged pairBits directly to pairValueMachine misaligns the framing prefix.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -104,8 +104,8 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.CookLevin.Machines.WordSelectors.pairValue",
-    "informal_claim": "Extracting the underlying framed Boolean pair (or defaulting to the empty pair ([], []).",
+    "headline_decl": "PhysProof.CookLevin.Machines.WordSelectors.pairValueTrace",
+    "informal_claim": "pairValue extracts the decoded framed pair or defaults to empty lists ([], []) on invalid tags.",
     "key_tactic_idioms": [
       "congr",
       "apply",

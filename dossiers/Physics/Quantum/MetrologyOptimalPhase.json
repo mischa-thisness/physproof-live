@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.MetrologyOptimalPhase",
   "fingerprints": {
-    "decl_sig_sha256": "0677b54c488944fc82be75832188be5a68103a0016dcb04a333fbc299eeaa7ea",
+    "decl_sig_sha256": "ef19fca7146df3ee9310e2c17117bf02c8680d8bbc376f38c9fce72322161c6b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "ad53f1e59329c6897d5b44d0ebe0295db9619feb6ef23ed265ab72c95374c5eb"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces formal derivative root-finding with an exact.",
+    "hypothesis_delta": "Replaces derivative root-finding with a square_certificate identity.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses Real.arcsin and IsGreatest; fringe.",
@@ -67,7 +67,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Single-parameter binary sinusoidal fringe with 0 <.",
+      "validity_envelope": "Single-parameter binary sinusoidal fringe with 0.",
       "where_idealization_breaks": [
         "Unit visibility V = 1 exhibits."
       ],
@@ -83,8 +83,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Unit detection efficiency places optimal phase sensitivity at mid-fringe quadrature Formalized and typechecked directly.",
-    "paper_vs_kernel_trap": "Calculus-based papers set derivatives to zero and cancel 0/0 at unit-visibility dark ports Formalized.",
+    "physical_picture": "Loss and imperfect visibility shift optimal phase bias away from mid-fringe quadrature to optimalSine.",
+    "paper_vs_kernel_trap": "Calculus proofs cancel 0/0 at unit-visibility dark ports, whereas exact_dark_totalized_information treats the singular point explicitly.",
     "key_equation_ascii": "eta < 1 & 0 < V < 1 -> optimalSine(eta,V) < 0; ma",
     "glossary_anchors": [
       "gate0-anti-goodhart"
@@ -110,11 +110,11 @@
   },
   "metrology_si": {
     "si_dimensions": "rad (optimalPhase) and rad^-2",
-    "codata_or_pdg_anchor": "Nagata 2007 four-photon NOON visibility V =",
+    "codata_or_pdg_anchor": "Nagata 2007 four-photon NOON visibility V.",
     "characteristic_lab_scale": "N = 4 optical NOON Mach-Zehnder fringe scan",
     "breakdown_scale": "Dark-count floor exceeding (1 - V) dark-port",
     "falsification_protocol": {
-      "observable_inequality": "informationPerPhoton(N, eta, V, phi) <=",
+      "observable_inequality": "informationPerPhoton(N, eta, V, phi).",
       "apparatus_class": "Phase-scanned N-photon Mach-Zehnder",
       "refuting_outcome": "Calibrated binary sinusoidal fringe exceeding",
       "executable_check_ref": "PhysProof.MetrologyOptimalPhaseBridge.metrology_optimal_stored_interval_matches_derived"

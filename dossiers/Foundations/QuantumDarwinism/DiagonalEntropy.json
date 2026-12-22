@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.DiagonalEntropy",
   "fingerprints": {
-    "decl_sig_sha256": "db9ed13e79ceb8fde7c4be8b52a2d1375475fc58006c241808347727eda725fb",
+    "decl_sig_sha256": "137439fc1a35dbcafab15562d11951528db15d633bbb6ff2582c67631fd8b9e4",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Embeds finite probability distributions as diagonal density operators, proving von Neumann entropy equals Shannon.",
-    "formal_envelope": "Finite complex EuclideanSpace of dimension n and nondegenerate binary priors with positive.",
+    "formal_envelope": "Finite complex EuclideanSpace of dimension n and nondegenerate binary priors with strictly positive probabilities.",
     "proof_engine": "Characteristic polynomial root-multiset matching on negMulLog sums and arithmetic."
   },
   "epistemic_audit": {
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Proves diagonal entropy equality for arbitrary finite dimension n, while casBroadcastSetupH restricts.",
+    "hypothesis_delta": "Proves vonNeumannEntropy_diagonal for arbitrary finite dimension n, while casBroadcastSetupH restricts to binary distributions on Fin 2.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses Mathlib Matrix.diagonal, LinearMap.charpoly, and.",
@@ -106,14 +106,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "vonNeumannEntropy_diagonal",
-    "informal_claim": "The von Neumann entropy of the diagonal density operator constructed from any.",
+    "informal_claim": "The von Neumann entropy of diagonalDensityOperator p equals the classical Shannon entropy H p for every finite distribution p.",
     "key_tactic_idioms": [
       "rw",
       "have",
       "simp",
       "exact"
     ],
-    "anti_goodhart_lesson": "Deriving mixedQubit entropy via characteristic polynomial roots confirms the spectral.",
+    "anti_goodhart_lesson": "Deriving mixedQubit entropy via mixedQubit_eq_diagonal and vonNeumannEntropy_diagonal confirms agreement with the Shannon entropy H_uniformTwo.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

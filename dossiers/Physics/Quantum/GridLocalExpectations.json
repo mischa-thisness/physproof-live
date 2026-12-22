@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GridLocalExpectations",
   "fingerprints": {
-    "decl_sig_sha256": "1f3e70e2e65fa9fa71b2fd6d84486490ac5e5db4275af48ebeeeec3ac0ef6d8b",
+    "decl_sig_sha256": "542ef59b0cae4c5caa54b9a7e0ed3e7b194bb3e5ba494fe3687d4f4fc10025d7",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves the global inner-product expectation of any local grid operator equals its matrix trace against.",
+    "plain_thesis": "Proves the inner-product expectation of any lifted local grid operator equals the matrix trace of the operator times reducedDensity.",
     "formal_envelope": "For every grid vector Omega and matrix a on A, <Omega, liftLocal(A, a) Omega>.",
     "proof_engine": "Splits configuration sums across A and applies left coefficient-matrix action."
   },
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Evaluating an operator supported strictly inside lattice region A cannot distinguish the global grid state.",
-    "paper_vs_kernel_trap": "Mathlib complex inner products are conjugate-linear in the first argument, ordering reshaped coefficient matrices as Tr(C(Psi) *.",
+    "paper_vs_kernel_trap": "Mathlib complex inner products conjugate the first argument, forcing the reshaped trace inside inner_eq_trace_coefficientMatrix to keep exact conjugate order.",
     "key_equation_ascii": "<Omega, liftLocal(A, a) Omega>_C = Tr(a * reducedDensity(Omega, A))",
     "glossary_anchors": [
       "mathlib4",
@@ -112,7 +112,7 @@
       "simp",
       "norm_num"
     ],
-    "anti_goodhart_lesson": "Prove the expectation identity for arbitrary complex matrices and unnormalized kets without.",
+    "anti_goodhart_lesson": "Proving the expectation identity for arbitrary complex matrices and unnormalized kets avoids restricting to Hermitian unit-norm special cases.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

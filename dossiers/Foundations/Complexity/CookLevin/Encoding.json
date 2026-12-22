@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.Encoding",
   "fingerprints": {
-    "decl_sig_sha256": "e9ba7c5326ef4a64e7a1b12cdd39ccd2becd5a831ccf4e5e87a0fdf4cb5fef48",
+    "decl_sig_sha256": "c93a4cd24ee9953f7f5a66375db78885e7a8c9cede11860c425d385269c3abc4",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "Concatenating two bitstrings preserves their split point either explicitly via a leading unary natBits.",
     "paper_vs_kernel_trap": "Textbooks interchange paired inputs (x, u) and raw concatenation x ++ u; over List Bool.",
-    "key_equation_ascii": "unpairBits (pairBits p) = some p  /\\  (|u| = p(|x|) /\\ |v| = p(|y|) /\\ x ++ u = y ++ ",
+    "key_equation_ascii": "unpairBits (pairBits p) = some p  /\\  (|u| = p(|x|) /\\ |v| = p(|y|) /\\ x ++ u = y)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "lean4",

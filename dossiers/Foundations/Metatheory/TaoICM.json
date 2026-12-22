@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Metatheory.TaoICM",
   "fingerprints": {
-    "decl_sig_sha256": "5222cd1320554fe6f2b122fbc7513fd3006af0c94413dc53ed0c1d08ca39d8f3",
+    "decl_sig_sha256": "de930f8aae69ed52ed52fa7b171d233a98900a4fcc3dc4b7becd7542b0d2feeb",
     "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
     "empirical_links_sha256": "3248c26b63cc2892cd2d85428e5f92dc172ef53f73e49e957e75aff051fdc34c"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": true,
     "permanent_e3_ceiling": true,
     "adversarial_guards": [],
-    "audit_notes": "Protected permanent-sorry module (perm_sorry=True, zero."
+    "audit_notes": "Protected permanent-sorry module (perm_sorry=True, zero)."
   },
   "literature": {
     "bib_keys": [
@@ -74,8 +74,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Pure E0 mathematical proof-economy toy model with no physical dynamics: represents research Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "CapabilitySpec is a seven-coordinate product preorder on Real^7 (horizonYears, costUSD Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Models proof backlog growth when arrival exceeds service alongside a seven-coordinate CapabilitySpec preorder; three claims retain sorry.",
+    "paper_vs_kernel_trap": "TaoICM models CapabilitySpec as a partial order over seven real coordinates without empirical calibration, and three gap theorems remain sorry.",
     "key_equation_ascii": "service < arrival -> forall B, exists k, B < back",
     "glossary_anchors": [
       "gate0-anti-goodhart"
@@ -85,7 +85,7 @@
     {
       "hypothesis_label": "Strict bottleneck overload",
       "formal_binder": "(h : service < arrival)",
-      "what_breaks_if_dropped": "When service < arrival is dropped so arrival <=.",
+      "what_breaks_if_dropped": "When service < arrival is dropped so arrival.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -108,7 +108,7 @@
       "refine",
       "intro"
     ],
-    "anti_goodhart_lesson": "Optimizing raw theorem-generation throughput without.",
+    "anti_goodhart_lesson": "Optimizing theorem throughput without checking service capacity drives unbounded review backlog in indigestion_unconditional.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

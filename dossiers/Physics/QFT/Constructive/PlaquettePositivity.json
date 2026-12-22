@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.PlaquettePositivity",
   "fingerprints": {
-    "decl_sig_sha256": "0f0971fe90ec082485ed3ba6a88515ce9d65904e972bef4ea1e10e3e0d438ada",
+    "decl_sig_sha256": "35e90639e9b0cf10db90abc0856b8f9f607cfc36158713dc642e166e315129a7",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Proves strict positivity of the single-plaquette SU(2) Wilson-Gibbs expectation at positive coupling beta when one plaquette.",
     "formal_envelope": "Proves general-N singleton integrand identities and establishes plaqExpectation_pos for rank two, singleton action.",
-    "proof_engine": "Rewrites the Gibbs integrand as x * exp(beta * x) and applies."
+    "proof_engine": "Rewrites the Gibbs integrand as x * exp(beta * x) and applies haarMoment_pos_of_zero."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Strictly positive inverse gauge coupling",
       "formal_binder": "(hβ : 0 < β)",
-      "what_breaks_if_dropped": "At beta equal zero the Gibbs measure reduces to product Haar measure where.",
+      "what_breaks_if_dropped": "At beta = 0 the Gibbs measure reduces to product Haar measure, where plaqExpectation vanishes.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

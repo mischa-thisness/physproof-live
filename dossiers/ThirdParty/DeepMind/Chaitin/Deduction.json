@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.Chaitin.Deduction",
   "fingerprints": {
-    "decl_sig_sha256": "fea82f11bffae0c431f49d70e5300727ae07c952bda1ef01b0efeab07104fd5f",
+    "decl_sig_sha256": "5b5586dc19b46e0c8094b5360157bddf58c224dba5c0b065391cecfb9f3f5473",
     "axiom_closure_sha256": "df8c3ee969e85abbaf2577cde74711dda2f67339f8f6753331869bfefbb252b9",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -110,7 +110,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
-    "headline_decl": "DerivCtx",
+    "headline_decl": "PhysProof.ThirdParty.DeepMind.Chaitin.term_subst4_comm_fresh",
     "informal_claim": "Type-valued context-indexed Hilbert derivation judgment over arithmetic formulas supporting hypothesis weakening, constructive.",
     "key_tactic_idioms": [
       "simp",

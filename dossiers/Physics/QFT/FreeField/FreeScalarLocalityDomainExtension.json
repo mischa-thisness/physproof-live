@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarLocalityDomainExtension",
   "fingerprints": {
-    "decl_sig_sha256": "03773d4647bff2b7872e0aff3e950cd56b877613e41951456cecb50e66f0f0c4",
+    "decl_sig_sha256": "62a1a3a3a6527ee049ba83475621e996bebb4478dd6f796f99c2decf77d00482",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Glues free massive scalar local vacuum correlations holomorphically across future tubes, past tubes, and shifted spacelike.",
-    "formal_envelope": "Applies to free scalar mass m > 0 and bounded regionAlgebra operators on bounded.",
+    "formal_envelope": "Applies to positive-mass free scalars and bounded regionAlgebra operators on bounded regions.",
     "proof_engine": "Indexes shifted ambient Patch balls across interior translations and verifies pairwise overlap."
   },
   "epistemic_audit": {
@@ -24,7 +24,7 @@
       "PhysProof.FreeScalarLocalityDomainExtension.future_not_past",
       "PhysProof.FreeScalarLocalityDomainExtension.proper_domain_control"
     ],
-    "audit_notes": "Kernel-pure CC0-1.0 proof with zero sorrys and zero axioms; achieves constructive tube-plus-spacelike-interior holomorphic gluing."
+    "audit_notes": "Pure-kernel CC0-1.0 continuation (0 sorrys, 0 axioms)."
   },
   "literature": {
     "bib_keys": [
@@ -119,5 +119,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Use analytic identity theorems across continuationDomain to establish non-vanishing and connected-component uniqueness."
+  "open_next_step": "Prove uniqueness across shifted ambient Patch balls."
 }

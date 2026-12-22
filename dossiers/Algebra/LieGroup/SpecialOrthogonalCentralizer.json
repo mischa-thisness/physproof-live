@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.SpecialOrthogonalCentralizer",
   "fingerprints": {
-    "decl_sig_sha256": "fffff27be202bbc196d58779ee42d33c7af3978589d881d7fed56265d67cd6a6",
+    "decl_sig_sha256": "532bff6957f34d402dda2679b4c078e77c02cba79ee7672f139d96354b31aee1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,8 +77,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In pure linear algebra without physical dynamics, commuting with all proper rotations Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
-    "paper_vs_kernel_trap": "Complexified Schur lemma fails over R at dimension two, whereas off_diagonal_eq_zero_of_commute uses Formalized and typechecked directly inside the Lean 4 kernel without unverified domain.",
+    "physical_picture": "Commuting with every proper rotation in three or more dimensions forces a real matrix to scale uniformly.",
+    "paper_vs_kernel_trap": "Complex Schur fails over R at n = 2 per two_dimensional_counterexample, so Lean uses half-turn Givens sign flips.",
     "key_equation_ascii": "n >= 3 -> (forall B in SO(n), A * B = B * A) -> exists mu in R, A = mu * I",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -108,12 +108,12 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "eq_scalar_of_commute",
-    "informal_claim": "Above dimension two, every real square matrix commuting with all.",
+    "informal_claim": "For n at least 3, every real matrix commuting with all elements of SO(n) is a scalar multiple of identity.",
     "key_tactic_idioms": [
       "commutation with half-tu",
       "omega Fin-index trichoto"
     ],
-    "anti_goodhart_lesson": "Proving two_dimensional_counterexample inside the same file verifies.",
+    "anti_goodhart_lesson": "Proving two_dimensional_counterexample inside the same file verifies that the dimension bound n >= 3 is sharp.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

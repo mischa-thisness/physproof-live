@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ContinuousKernelTrace",
   "fingerprints": {
-    "decl_sig_sha256": "4c7e33544c6bdbbd83e392a82f0e21b9aad167df45d8741f1df786560ab343b0",
+    "decl_sig_sha256": "ca35e2ea46d432eb3e70f4abc7886978c63687d7ad9014d458032cabec59f0f2",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -78,7 +78,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Motivates multistep periodic Euclidean partition functions by expressing traces of two or more transfer.",
+    "physical_picture": "Computes the Hilbert-basis trace of composed transfer operators kernelOperator via iterated kernel integrals in hasSum_trace_kernelOperator_comp.",
     "paper_vs_kernel_trap": "Papers integrate single kernel diagonals directly, whereas Lean polarizes four Hilbert Schmidt norm sums.",
     "key_equation_ascii": "Tr(T_K * T_L) = int_X (int_X K(x,y) L(y,x) dmu(y)) dmu(x)",
     "glossary_anchors": [
@@ -89,7 +89,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Composition of at least two continuous-kernel factors",
-      "formal_binder": "hasSum_trace_kernelOperator_comp (two-kernel product K,",
+      "formal_binder": "hasSum_trace_kernelOperator_comp (two-kernel product K)",
       "what_breaks_if_dropped": "Without at least two factors, a single nonpositive continuous kernel.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -115,7 +115,7 @@
       "simp",
       "exact"
     ],
-    "anti_goodhart_lesson": "Derive inner-product trace convergence by polarizing squared-norm HasSum theorems rather.",
+    "anti_goodhart_lesson": "Derive inner-product trace convergence by polarizing squared-norm HasSum identities rather than swapping sums and integrals directly.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.CloningOptimality",
   "fingerprints": {
-    "decl_sig_sha256": "b0ddae4eadff5189ad746f0c0dafbc30a815d558f70693bf61dde2f3c0440762",
+    "decl_sig_sha256": "229b8808991fac1c2f8477fb76788c16e0f581c0dbfa1cba56b830794d551c73",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "ae2e08ebf5ecfcc54125315a45c2515b88a9e48bc3f81d40e130efa449789895"
   },
@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "This module constructs two-qubit symmetric and antisymmetric.",
-    "formal_envelope": "The formalization covers complex matrix algebra on Fin 2 x.",
+    "plain_thesis": "Constructs two-qubit swapOp, symProj, and antiProj projectors.",
+    "formal_envelope": "Covers complex matrices on Fin 2 × Fin 2.",
     "proof_engine": "Explicit Fin 2 matrix extensionality, simp reduction."
   },
   "epistemic_audit": {
@@ -55,7 +55,7 @@
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Two-qubit symmetric-subspace support Tr(P_sym *.",
+    "observable": "Trace of the symmetric-subspace projector symProj times the two-clone density matrix cloneAB equals one.",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.Unified",
@@ -116,8 +116,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Two qubits decompose into a three-dimensional symmetric triplet subspace and a one-dimensional Formalized and typechecked directly inside.",
-    "paper_vs_kernel_trap": "Despite being named CloningOptimality, this file proves only symmetric-subspace projector Formalized and typechecked directly inside the Lean 4 kernel.",
+    "physical_picture": "Two qubits split into the three-dimensional symProj triplet and one-dimensional antiProj singlet, with cloneAB supported on the triplet.",
+    "paper_vs_kernel_trap": "Despite its module name, this file establishes only the symmetric-subspace algebra for cloneAB rather than the global optimality bound.",
     "key_equation_ascii": "P_sym = (I + SWAP)/2, Tr(P_sym) = 3, P_sym * clon",
     "glossary_anchors": [
       "empirical-omnibus"
@@ -127,7 +127,7 @@
     {
       "hypothesis_label": "Qubit local Hilbert dimension Fin 2",
       "formal_binder": "(i j m : Fin 2)",
-      "what_breaks_if_dropped": "Generalizing register indices from Fin 2 to arbitrary.",
+      "what_breaks_if_dropped": "Larger dimensions require generalizing swapOp beyond Fin 2.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -142,7 +142,7 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless Hilbert projector trace",
+    "si_dimensions": "1 (dimensionless Hilbert projector trace)",
     "codata_or_pdg_anchor": "Omnibus Buzek-Hillery F = 5/6 ceiling",
     "characteristic_lab_scale": "Stimulated SPDC two-photon polarization",
     "breakdown_scale": "Non-trace-preserving post-selection or",

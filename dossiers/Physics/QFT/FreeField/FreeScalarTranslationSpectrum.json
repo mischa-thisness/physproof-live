@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarTranslationSpectrum",
   "fingerprints": {
-    "decl_sig_sha256": "5a37f20038b53dca5ec8b47a2bf8296abdc58fa7d8ca554f86a2e5f1c47ce935",
+    "decl_sig_sha256": "5bbaae4b4ea4c1e38d8344c475a6a20a287619f7de0396105a10edc260cfc6a3",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Set disjoint from forward light cone",
       "formal_binder": "(hcone : S ⊆ forwardLightConeᶜ)",
-      "what_breaks_if_dropped": "When measurable set S intersects the forward light cone, such.",
+      "what_breaks_if_dropped": "When measurable S meets the forward light cone, momentumPVM.proj S need not vanish; full_projection_ne_zero rules out zero PVMs.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.FreeScalarTranslationSpectrum.full_projection_ne_zero",
       "witness_module": "PhysProof.Physics.QFT.FreeField.FreeScalarTranslationSpectrum"
@@ -105,7 +105,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "forwardCone_support",
-    "informal_claim": "The free-scalar joint four-momentum PVM assigns the zero orthogonal projection to every.",
+    "informal_claim": "The joint four-momentum PVM momentumPVM assigns the zero orthogonal projection to every measurable subset disjoint from the forward lightcone.",
     "key_tactic_idioms": [
       "have",
       "rw",

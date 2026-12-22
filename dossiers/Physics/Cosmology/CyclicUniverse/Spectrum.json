@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Cosmology.CyclicUniverse.Spectrum",
   "fingerprints": {
-    "decl_sig_sha256": "d8ac93112189d9ff9b7bdf7c5778e65b2a04990c64e870916c9809c6937f44d9",
+    "decl_sig_sha256": "70bdca0e13bb3f7c2eefd34628a076dfda7d51d000315eb8312bc19c7c363af8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In an isolated finite-dimensional energy eigenbasis, time-independent Schrodinger evolution rotates each mode amplitude alpha_k by exp(-i.",
-    "paper_vs_kernel_trap": "Papers implicitly assume unit state normalization sum |alpha_k|^2 = 1 and nonzero base frequency omega; in Lean.",
+    "physical_picture": "In a finite energy eigenbasis, time-independent Schrödinger evolution rotates each mode amplitude by its eigenphase exp(-i*E_k*t).",
+    "paper_vs_kernel_trap": "Papers assume unit state normalization and nonzero base frequency omega; norm_psi holds without normalizing alpha.",
     "key_equation_ascii": "psi(alpha, E, t)_k = alpha_k * exp(-i * E_k * t); ||psi(alpha, E, t)_k|| = ||alpha_k|",
     "glossary_anchors": [
       "lean4",
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Positivity of fundamental angular frequency omega",
       "formal_binder": "(hω : 0 < ω)",
-      "what_breaks_if_dropped": "For omega <= 0, Lean evaluates period omega = 2 * pi /.",
+      "what_breaks_if_dropped": "For omega <= 0, Lean evaluates period omega = 2 * pi.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -105,7 +105,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "norm_psi",
-    "informal_claim": "Diagonal eigenbasis evolution preserves componentwise amplitude norms ||psi alpha E t k|| = ||alpha.",
+    "informal_claim": "Diagonal eigenbasis evolution preserves componentwise amplitude norms ||psi alpha E t k|| = ||alpha k|| for all times t.",
     "key_tactic_idioms": [
       "simp",
       "rw",

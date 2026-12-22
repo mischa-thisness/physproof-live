@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.RawData.LvkKerrAreaCert",
   "fingerprints": {
-    "decl_sig_sha256": "102241c3207cb79efbaef9684e10df19ad5392ec40ae7d595ed949ca2128c672",
+    "decl_sig_sha256": "bdf414ad4a762f999cf3420d89e5583b4e65e5947cb870dc2f58fe362012905e",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -63,7 +63,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "High-SNR stellar-mass binary black-hole coalescences.",
       "where_idealization_breaks": [
-        "Near-peak merger regime (t - t_peak ~."
+        "Near-peak merger regime (t - t_peak ~)."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -77,9 +77,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Tests algebraic consistency with Hawking's black-hole area inequality on pre-reduced binary Formalized and typechecked directly inside the Lean 4 kernel.",
-    "paper_vs_kernel_trap": "Strain whitening, matched filtering, ringdown MCMC posterior estimation, and Malmquist Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
-    "key_equation_ascii": "A(M, chi) = 8 * pi * (G*M/c^2)^2 * (1 + sqrt(1 -",
+    "physical_picture": "Checks Hawking Kerr-area bounds in QNat arithmetic across stable ringdown sweeps and disjoint windows.",
+    "paper_vs_kernel_trap": "Strain whitening and MCMC posteriors stay off-kernel, keeping c2PeTierCode at E3.5 with zero bundled raw data.",
+    "key_equation_ascii": "A(M, chi) = 8 * pi * (G*M/c^2)^2 * (1 + sqrt(1))",
     "glossary_anchors": [
       "kerr-area"
     ]
@@ -87,7 +87,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Quarantine of circular full-IMR",
-      "formal_binder": "c2FullImrBilbyQuarantined = true (quarantine ",
+      "formal_binder": "c2FullImrBilbyQuarantined = true (quarantine)",
       "what_breaks_if_dropped": "c2FullImrBilbyQuarantined is only a static Bool := true.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -103,12 +103,12 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless gravitational-wave strain h",
+    "si_dimensions": "1 (dimensionless gravitational-wave strain h)",
     "codata_or_pdg_anchor": "CODATA 2022 G = 6.67430(15)e-11 m^3 kg^-1",
     "characteristic_lab_scale": "4 km Fabry-Perot interferometer arms",
     "breakdown_scale": "Nonlinear merger-peak transients at Delta t",
     "falsification_protocol": {
-      "observable_inequality": "A_f(M_f, chi_f) >= A_1(M_1, chi_1) + A_2(M_2",
+      "observable_inequality": "A_f(M_f, chi_f) >= A_1(M_1, chi_1) + A_2(M_2)",
       "apparatus_class": "Dual 4 km laser-interferometer",
       "refuting_outcome": "A statistically significant horizon-area",
       "executable_check_ref": null
@@ -116,7 +116,7 @@
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.Validation.RawData.LvkKerrAreaCert.c2StrainTierCode",
+    "headline_decl": "PhysProof.Validation.RawData.LvkKerrAreaCert.schwarzschild_proxy_passes_while_spinning_kerr_fails_exact",
     "informal_claim": "Declares c2StrainTierCode = 4 and c2PeTierCode = 5.",
     "key_tactic_idioms": [
       "cases",

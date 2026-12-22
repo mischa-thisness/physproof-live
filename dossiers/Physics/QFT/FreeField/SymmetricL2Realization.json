@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.SymmetricL2Realization",
   "fingerprints": {
-    "decl_sig_sha256": "bb605321abc2b1eec8fe3d35547bf4389181aa3e57bc43404670606c7b1f4057",
+    "decl_sig_sha256": "beef805b4b972b18033fdec9f049a793d52c7a2efac7600a13e00be14a50f169",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure measure-theoretic module realizing abstract n-boson Fock sectors isometrically as symmetric square-integrable wavefunctions.",
-    "formal_envelope": "Preserves the full Gram-permanent inner product and intertwines second-quantized one-particle phase evolution.",
-    "proof_engine": "Normalizes permutation sums by inverse root factorials on finitely supported."
+    "plain_thesis": "Realizes abstract n-boson Fock sectors isometrically as symmetric L2 wavefunctions.",
+    "formal_envelope": "Preserves Gram-permanent inner products and intertwines one-particle phase evolution.",
+    "proof_engine": "Normalizes permutation sums by inverse root factorials on simple tensors."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel measure-theoretic Hilbert-space realization at tiers E0 and B0, verified via AssertPureKernel."
+    "audit_notes": "Pure-kernel L2 realization (E0, B0, 0 sorrys)."
   },
   "literature": {
     "bib_keys": [
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Works over any sigma-finite base measure and reconciles the unnormalized Gram-permanent Fock.",
+    "hypothesis_delta": "Works over any sigma-finite measure with Gram-permanent normalization.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses Mathlib Measure.pi and Lp.",
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "Indistinguishable bosons occupy a permutation-symmetric multiparticle wavefunction whose total phase frequency equals the sum.",
     "paper_vs_kernel_trap": "Paper Fock-space arguments often conflate projections with permanent norms, whereas the kernel explicitly scales permutation.",
-    "key_equation_ascii": "<SymProd(v), SymProd(w)>_{L2(mu^n)} = sum_{sigma in S_n} prod_{i=1..n} <v_i, w_{sigma",
+    "key_equation_ascii": "phaseL2 (totalFrequency n ω) (measurable_totalFrequency n ω hω) t f ∈ Set.range (realization μ n)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "mathlib4"
@@ -104,17 +104,17 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "realizationLinearIsometry",
-    "informal_claim": "The abstract n-boson Fock sector embeds complex-linearly and isometrically onto a closed.",
+    "headline_decl": "PhysProof.SymmetricL2Realization.realization_secondQuantizationSector_phase",
+    "informal_claim": "The n-boson Fock sector embeds isometrically onto a closed symmetric subspace of ProductL2.",
     "key_tactic_idioms": [
       "have",
       "rw",
       "exact",
       "simp"
     ],
-    "anti_goodhart_lesson": "Match exact normalization conventions across Hilbert-space isometries: scale permutation sums.",
+    "anti_goodhart_lesson": "Scale permutation sums by 1/sqrt(n!) to match permanent norms.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Pull back joint four-momentum Borel spectral measures along realizationLinearIsometry."
+  "open_next_step": "Pull back momentum Borel PVMs along realization."
 }

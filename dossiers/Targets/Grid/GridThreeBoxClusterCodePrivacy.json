@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridThreeBoxClusterCodePrivacy",
   "fingerprints": {
-    "decl_sig_sha256": "3b5053e6e94c45218357f2e550f684fce325b123e880e7c702d581064c3cbf53",
+    "decl_sig_sha256": "f0f0f811a1ddfd60dc25c059913f90f67a7d33c18f2d4ee007e05d950c8ccf62",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel 3x3 grid 2D coherent-subspace reduced-density invariance characterization (0 sorrys, 0 custom."
+    "audit_notes": "Pure-kernel 3x3 grid 2D coherent-subspace reduced-density invariance characterization (0 sorrys, 0 custom)."
   },
   "literature": {
     "bib_keys": [
@@ -31,7 +31,7 @@
     "lineage": {
       "origin": {
         "bib_key": "Pastawski2015",
-        "ref": "Sec. 2-3 (quantum error correction and erasure privacy ",
+        "ref": "Sec. 2-3 (quantum error correction and erasure privacy)",
         "role": "Links vanishing logical operator support on subregions to reduced-density invariance."
       },
       "direct_formalized_source": {
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Exclusion of site F = (1, 2)",
       "formal_binder": "(hF : (1, 2) ∉ A)",
-      "what_breaks_if_dropped": "If (hF : (1, 2) notin A) is dropped so (1.",
+      "what_breaks_if_dropped": "If (hF : (1, 2) notin A) is dropped so (1).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -116,5 +116,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Construct explicit unitary recovery channels on complementary decoding regions when."
+  "open_next_step": "Construct unitary recovery channels on complementary decoding regions when F is excluded."
 }

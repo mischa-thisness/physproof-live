@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.NumberTheory.ExplicitPrimeAbundancy.ZetaBlaschke",
   "fingerprints": {
-    "decl_sig_sha256": "965d4e72564ce2fe083a38c01146134689410be511c15504d6e31509c3beef19",
+    "decl_sig_sha256": "67990e3fa4fd7d5bac672e1b79c3c6aa25d5c51664e19587b108ff3f6affd1a6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -17,7 +17,7 @@
     }
   },
   "summary": {
-    "plain_thesis": "Pure complex analytic module proving critical-strip zero confinement and finite-disk Blaschke logarithmic-derivative bounds.",
+    "plain_thesis": "Proves finite-disk Blaschke log-derivative bounds on the completed Riemann zeta function.",
     "formal_envelope": "Proves zetaEntireCompletion(1/2) is nonzero, confines zeros to 0 < Re(rho) < 1.",
     "proof_engine": "Shifted entire xi symmetry paired with MeromorphicOn.divisor disk factoring."
   },
@@ -26,7 +26,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Vendored Apache-2.0 DeepMind PaperLib module ported with TauCeti imports, verified free."
+    "audit_notes": "Pure-math Apache-2.0 PaperLib port; zero sorrys, zero custom axioms."
   },
   "literature": {
     "bib_keys": [
@@ -46,13 +46,13 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Avoids infinite Hadamard products by choosing a zero-free circle above R0 >=.",
+    "hypothesis_delta": "Avoids infinite Hadamard products by choosing a zero-free circle above any radius R₀ at least four.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Extends Mathlib riemannZeta and MeromorphicOn.divisor.",
       "physlib_physlean": "Not formalized in PhysLean.",
       "coq_rocq": "Not formalized in Coquelicot or.",
-      "isabelle_afp": "AFP PNT covers Re(s) >=.",
+      "isabelle_afp": "AFP PNT covers Re(s).",
       "other_lean": "Combines TauCeti zetaEntireCompletion with PaperLib."
     }
   },
@@ -122,5 +122,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Combine finite-disk Blaschke log-derivative bounds with Jensen's formula for explicit."
+  "open_next_step": "Combine Blaschke log-derivative bounds with Jensen's formula for explicit zero counts."
 }

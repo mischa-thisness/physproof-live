@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.CubicRateRefuted",
   "fingerprints": {
-    "decl_sig_sha256": "dfc08507dce03b66b189b0109f53a7a80f84f0941e92f3e7dbb8b09d8c105c2b",
+    "decl_sig_sha256": "3a034834f223ae9af18e116126a79f78b6014e43e9002eab4de354f4cbdc0da6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,8 +77,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Pairing constant horizontal potential quatI with square-root vertical shear gives zero origin Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Informal plaquette expansions assume C2 potentials, whereas PlanarConnectionC1 axiomatizes only cross-partials, admitting Formalized and typechecked directly inside the Lean 4 kernel.",
+    "physical_picture": "Pairing a constant horizontal potential with square-root vertical shear yields zero origin curvature but an anomalous fractional holonomy remainder.",
+    "paper_vs_kernel_trap": "Plaquette expansions assume C2 regularity, whereas sqrtShear satisfies cross-partial C1 hypotheses while breaking uniform cubic rates.",
     "key_equation_ascii": "F(0,0) = 0,  || Hol(eps, eps) - 1 || >= c * eps^(5/2) >> K * eps^3  (as eps -> 0+)",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -107,7 +107,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.UnitaryBundleLift.Identification.cubic_rate_refuted",
-    "informal_claim": "The quaternionic PlanarConnectionC1 witness sqrtShear has zero origin curvature yet.",
+    "informal_claim": "The quaternionic witness sqrtShear has zero origin curvature yet refutes any uniform cubic small-square holonomy remainder bound.",
     "key_tactic_idioms": [
       "have",
       "rw",

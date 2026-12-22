@@ -102,17 +102,7 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": null,
-  "ai_rlvr": {
-    "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "None",
-    "informal_claim": "This compatibility harness declares zero local theorems, verifying only that upstream sectorwise ladder maps.",
-    "key_tactic_idioms": [
-      "exact",
-      "simp"
-    ],
-    "anti_goodhart_lesson": "Explicitly auditing declaration counts exposes empty refactor shims so corpus metrics never.",
-    "difficulty_tier": "grad_research"
-  },
+  "ai_rlvr": null,
   "explorer_hooks": null,
   "open_next_step": "Prune or inline remaining downstream imports of this compatibility harness into FockSpace."
 }

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.CrossChartLift",
   "fingerprints": {
-    "decl_sig_sha256": "389b318652b8b232f8f2282145a56ceb78bb6411cb55c218ab64a75bfbc43fb8",
+    "decl_sig_sha256": "d14c56b719ea7532389207abf943a5acc791bd04b6958aeb1751c74846d061c3",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Crossing between overlapping gauge charts requires right-multiplying the fiber coordinate Formalized and typechecked directly inside the Lean 4 kernel without.",
-    "paper_vs_kernel_trap": "Informal proofs glue adjacent intervals by inspection, whereas Classical.epsilon assembly over degenerate subdivisions Formalized and typechecked directly inside the Lean 4.",
-    "key_equation_ascii": "chartPoint(e_1, c, x) = chartPoint(e_2, c * g_12(x), x)  ==>  F_k(t_{k+1}) = F_{k+1}(",
+    "physical_picture": "Crossing overlapping gauge charts right-multiplies each fiber coordinate by the transition element so adjacent lift pieces meet at seams.",
+    "paper_vs_kernel_trap": "Informal proofs glue adjacent intervals by inspection, whereas exists_assembled patches chartPoint coordinates across overlapping windows via transition transport.",
+    "key_equation_ascii": "chartPoint(e_1, c, x) = chartPoint(e_2, c * g_12(x), x)  ==>  F_k(t_{k+1}) = F_{k+1}",
     "glossary_anchors": [
       "lean4",
       "gate0-anti-goodhart"
@@ -86,7 +86,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Seam cocycle transition multiplication",
-      "formal_binder": "(htrans : ∀ n, c (n + 1) (t (n + 1)) = c n (t (n + 1)) ",
+      "formal_binder": "(htrans : ∀ n, c (n + 1) (t (n + 1)) = c n (t (n + 1)))",
       "what_breaks_if_dropped": "Without right-multiplying by the overlap transition element, identical group.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.CrossChartWitness.chartPoint_twoPatch_ne",
@@ -112,7 +112,7 @@
       "exact",
       "intro"
     ],
-    "anti_goodhart_lesson": "Include twisted two-patch witnesses with nontrivial transitions so.",
+    "anti_goodhart_lesson": "Include twisted two-patch witnesses with nontrivial transitions so seam patching cannot collapse to trivial identity charts.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.CondensedMatter.BKTUniversalJump",
   "fingerprints": {
-    "decl_sig_sha256": "6422805f4139e6165fe5632ddc15492b5420cbf7a89ee61e90a568ca106f6670",
+    "decl_sig_sha256": "5c5ea59d0cd79b2b58ca8ba304b8ccf01335c8ec801b6bc4825b7328978848d1",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "c2d611328522fc22b6e9b4736a71c7bbb0657582cbf5d25e03d3cc8e17b41449"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel analytical and SI-bridged formalization (PP-0225, scope=clauses, E3."
+    "audit_notes": "Pure-kernel analytical and SI-bridged formalization (PP-0225, scope=clauses, E3)."
   },
   "literature": {
     "bib_keys": [
@@ -83,9 +83,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In two-dimensional superfluids, thermal fluctuations prevent true long-range order, yet bound vortex-antivortex pairs.",
-    "paper_vs_kernel_trap": "Formalizes analytical invariants and explicit superfluid/separatrix solutions of the continuous Kosterlitz-Thouless RG Formalized Formalized.",
-    "key_equation_ascii": "x'(l) = -y^2, y'(l) = -x*y ==> x^2 - y^2 = const, K_c = 2/pi, rho_s(T_KT^-",
+    "physical_picture": "Two-dimensional superfluids follow Kosterlitz-Thouless RG hyperbolas whose separatrix ends at the universal critical stiffness ktCriticalStiffness = 2/pi.",
+    "paper_vs_kernel_trap": "This module proves analytical hyperbola invariants and ktSeparatrix solutions for the continuous RG ODE rather than deriving vortex fugacity from a lattice.",
+    "key_equation_ascii": "x'(l) = -y^2, y'(l) = -x*y ==> x^2 - y^2 = const, K_c = 2/pi, rho_s(T_KT^)",
     "glossary_anchors": [
       "e-tiers"
     ]
@@ -110,11 +110,11 @@
   },
   "metrology_si": {
     "si_dimensions": "kg m^-2 K^-1",
-    "codata_or_pdg_anchor": "CODATA 2022 / 2019 SI exact h = 6.62607015e-34 J s, k_B =",
+    "codata_or_pdg_anchor": "CODATA 2022 / 2019 SI exact h = 6.62607015e-34 J s, k_B.",
     "characteristic_lab_scale": "rho_s(T_KT^-)/T_KT = 3.50e-8 kg m^-2 K^-1 in adsorbed He-4 films near",
     "breakdown_scale": "Film thickness below ~2 atomic layers (substrate pinning), thick films",
     "falsification_protocol": {
-      "observable_inequality": "|rho_s(T_KT^-) / T_KT - (2 / pi) * k_B * m_He4^2 / hbar^2| <= 2 *",
+      "observable_inequality": "|rho_s(T_KT^-) / T_KT - (2 / pi) * k_B * m_He4^2 / hbar^2| <= 2.",
       "apparatus_class": "High-Q torsional oscillator measuring period shift and dissipation of",
       "refuting_outcome": "Zero-frequency extrapolated superfluid jump matching half (1/pi)",
       "executable_check_ref": "PhysProof.bkt_wrong_stiffness_half_refuted"
@@ -141,5 +141,5 @@
     "os_rom": null,
     "featured_decls": []
   },
-  "open_next_step": "Formalize the Villain approximation and 2D Coulomb-gas duality mapping."
+  "open_next_step": "Formalize the Villain approximation and 2D Coulomb-gas duality mapping discrete vortices to the KT RG flow."
 }

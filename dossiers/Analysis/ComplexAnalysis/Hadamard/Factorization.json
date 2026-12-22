@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ComplexAnalysis.Hadamard.Factorization",
   "fingerprints": {
-    "decl_sig_sha256": "6e1ea22d70e3e982a5165471af60b61083356d92d67cb9f71a53b2d1d5eecd8f",
+    "decl_sig_sha256": "626180502929ccd47994b55225d75574efc26975a633b05c17b903dd4d4b8dfe",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -18,7 +18,7 @@
   },
   "summary": {
     "plain_thesis": "Pure complex-analysis module constructing hadamardDenom and factoring nontrivial entire functions with summable reciprocal roots.",
-    "formal_envelope": "Defines hadamardDenom, equates its meromorphic divisor on C with f, and proves.",
+    "formal_envelope": "Defines hadamardDenom, equates its divisor on C with f, and proves the quotient extends to a nonzero entire function.",
     "proof_engine": "Equates meromorphic divisors of f and hadamardDenom so their ratio."
   },
   "epistemic_audit": {
@@ -64,7 +64,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Nontrivial entire complex functions whose nonzero roots satisfy (m +.",
+      "validity_envelope": "Nontrivial entire complex functions whose nonzero roots satisfy.",
       "where_idealization_breaks": [
         "Meromorphic functions with poles require separate denominator canonical products."
       ],
@@ -80,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Dividing out origin multiplicity and the canonical nonzero-root product cancels every zero to exact.",
+    "physical_picture": "Dividing out origin multiplicity and the canonical nonzero-root product cancels every zero to exact order, leaving a zero-free entire quotient.",
     "paper_vs_kernel_trap": "Pointwise Lean division yields zero at shared roots, requiring toMeromorphicNFOn normal-form regularization and analytic continuation.",
     "key_equation_ascii": "divisor(f / hadamardDenom(m, f)) = 0 -> exists entire H != 0, f = hadamardDenom(m, f)",
     "glossary_anchors": [

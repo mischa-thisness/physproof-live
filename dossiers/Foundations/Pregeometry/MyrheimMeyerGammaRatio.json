@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerGammaRatio",
   "fingerprints": {
-    "decl_sig_sha256": "2c10f9f7d1c3c9a932c64a26dc9d85ccda221956a588ec4d8b1e2c49ef54ca6d",
+    "decl_sig_sha256": "a44fff91ed7823eb8d6fae550718327b476466a1371ead3c2a81451d4b51b294",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Proves strict anti-monotonicity, derivative and 1/(2*d) decay bounds, and bijectivity onto (0, 1/4] of the Myrheim-Meyer.",
-    "formal_envelope": "Pure-kernel real analysis of the explicit Gamma formula proves deriv(ratio)(d) <= -ratio(d)/d, ratio(2) =.",
+    "formal_envelope": "Pure-kernel analysis of the explicit Gamma formula proves logSlope(d) <= -1/d for d >= 2, ratio 2 = 1/4, and strict antitonicity.",
     "proof_engine": "Log-Gamma derivative recurrences, mean-value bounds, and intermediate-value bijectivity."
   },
   "epistemic_audit": {
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Defines ratio(d) directly by its closed-form Gamma expression rather than d-dimensional cone integration (bridged.",
+    "hypothesis_delta": "Defines ratio(d) directly via its closed-form Gamma expression rather than evaluating d-dimensional causal-cone integrals directly.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Builds on Mathlib4 Real.Gamma and.",
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In higher spacetime dimensions, transverse spatial volume grows relative to causal double-cones, reflected analytically.",
+    "physical_picture": "Growing transverse spatial volume lowers the causal-ordering fraction in higher dimensions, captured analytically by the strictly decreasing ratio(d) Gamma curve.",
     "paper_vs_kernel_trap": "This file uses directed N-squared normalization giving 1/4 in 2D and 1/20 in 4D, half the undirected.",
-    "key_equation_ascii": "ratio(d) = Gamma(d+1) * Gamma(d/2) / (4 * Gamma(3*d/2)),  ratio(2) = 1/4,  ratio(4) =",
+    "key_equation_ascii": "StrictAntiOn ratio (Ici 2)",
     "glossary_anchors": [
       "causal-set-pregeometry",
       "mathlib4"
@@ -112,7 +112,7 @@
       "exact",
       "rw"
     ],
-    "anti_goodhart_lesson": "Track normalization factors explicitly: ratio_four_ne_one_sixtieth guards against confusing directed N^2 normalization (1/20.",
+    "anti_goodhart_lesson": "Track normalization factors explicitly: ratio_four_ne_one_sixtieth guards against confusing directed N^2 scaling (1/20) with unordered-pair normalization.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

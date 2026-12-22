@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.BekensteinBound",
   "fingerprints": {
-    "decl_sig_sha256": "7dc6b3bf263ac1cd00df3a9e929cda4123a62d0ba3c8a5d992b1e60f24ca081f",
+    "decl_sig_sha256": "2758c1a6574944867489d082d0193c66d937f65f15b529dbf915ebfd64e0f735",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "9a7a12702833f3a0fa5a9c7f79a419717a606b683d19194e8864d066e2cb1ef1"
   },
@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Defines the natural-unit scalar formulas bekensteinBound(R, E) =.",
-    "formal_envelope": "Proves positivity and monotonicity of 2*pi*R*E for R, E >.",
+    "plain_thesis": "Defines natural-unit Bekenstein ceiling and state-count formulas for finite spectra.",
+    "formal_envelope": "Proves positivity, monotonicity, and Landauer compatibility of bekensteinBound.",
     "proof_engine": "Pure real-exponential and logarithmic inequalities."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel definitions and real-inequality proofs (0."
+    "audit_notes": "Pure-kernel definitions and real-inequality proofs (0)."
   },
   "literature": {
     "bib_keys": [
@@ -32,17 +32,17 @@
     "lineage": {
       "origin": {
         "bib_key": "Wheeler1990",
-        "ref": "Sec. 1–2 (Bekenstein i",
+        "ref": "Sec. 1–2 (Bekenstein i)",
         "role": "Foundational It-from-Bit framing of Bekenstein's upper."
       },
       "direct_formalized_source": {
         "bib_key": "Wheeler1990",
-        "ref": "Sec. 2 (Finite-dimensional quantum Landauer erasure ene",
+        "ref": "Sec. 2 (Finite-dimensional quantum Landauer erasure ene)",
         "role": "Finite-system Landauer erasure bound paired directly with regional Bekenstein capacity in landauer_bekenstein_dual"
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Sets hbar = c = k_B = 1, defines bekensteinBound(R.",
+    "hypothesis_delta": "Uses natural units with scalar bekensteinBound instead of modular entropy.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses Mathlib Real.exp and Real.log.",
@@ -84,9 +84,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Encodes the natural-unit algebraic scaling S_max = 2*pi*R*E and N_max = exp(2*pi*R*E) Formalized and typechecked directly inside.",
-    "paper_vs_kernel_trap": "Casini derives Bekenstein bounds in QFT from modular relative entropy; here bekensteinBound Formalized and typechecked directly inside the Lean.",
-    "key_equation_ascii": "S <= S_Bek(R, E) = 2*pi*R*E,   N_max = exp(2*pi*R",
+    "physical_picture": "The scalar ceiling bekensteinBound scales as 2*pi*R*E, bounding log state count.",
+    "paper_vs_kernel_trap": "QFT proofs use modular entropy; bekenstein_bounds_finiteSpectrum takes the bound directly.",
+    "key_equation_ascii": "S <= S_Bek(R, E) = 2*pi*R*E,   N_max = exp(2*pi*R)",
     "glossary_anchors": [
       "holographic-entropy"
     ]
@@ -95,7 +95,7 @@
     {
       "hypothesis_label": "Strictly positive regional radius and enclosed",
       "formal_binder": "(hR : 0 < R) and (hE : 0 < E)",
-      "what_breaks_if_dropped": "Dropping 0 < R or 0 < E allows.",
+      "what_breaks_if_dropped": "Dropping 0 < R or 0 < E allows nonpositive bekensteinBound values and trivializes positivity.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -111,11 +111,11 @@
   },
   "metrology_si": {
     "si_dimensions": "J K^-1 for thermodynamic entropy S = k_B ·",
-    "codata_or_pdg_anchor": "CODATA 2022 ℏ = 1.054571817e-34 J s, c =",
+    "codata_or_pdg_anchor": "CODATA 2022 ℏ = 1.054571817e-34 J s, c.",
     "characteristic_lab_scale": "Room-temperature Landauer bit erasure k_B T",
     "breakdown_scale": "Strong-gravity non-spherical collapse where",
     "falsification_protocol": {
-      "observable_inequality": "ln(N_states) <= 2π R E / (ℏ c) and Q_erase >=",
+      "observable_inequality": "ln(N_states) <= 2π R E / (ℏ c) and Q_erase.",
       "apparatus_class": "Quantum-thermodynamic bit-erasure calorimetry",
       "refuting_outcome": "Reliable storage and readout of more",
       "executable_check_ref": "PhysProof.sgrA_entropy_saturates"

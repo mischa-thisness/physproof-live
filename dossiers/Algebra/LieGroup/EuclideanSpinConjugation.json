@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.EuclideanSpinConjugation",
   "fingerprints": {
-    "decl_sig_sha256": "dde500098a65aba533b7f0b1b7833fe778ccbe31d7d011e8376d17b9b16602c7",
+    "decl_sig_sha256": "721800f1e5dba1602ab85226c0e47a24332561dab6ee946a153b04170fd06897",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Constructs the continuous quadratic-form-preserving vector action of Euclidean Spin(n) on R^n via Clifford star-conjugation as pure.",
+    "plain_thesis": "Constructs the continuous quadratic-form-preserving vector action of Euclidean Spin(n) on R^n via Clifford star-conjugation.",
     "formal_envelope": "Retracts Clifford star-conjugation onto Fin n -> R, proving quadratic invariance, joint continuity, reflection-pair.",
     "proof_engine": "Evaluates unit-vector conjugation via polar reflection formulas and retracts range(iota) along vectorProjection."
   },
@@ -78,7 +78,7 @@
   },
   "pedagogy": {
     "physical_picture": "Sandwiching an embedded vector between a Spin(n) element and its Clifford star rotates Euclidean space.",
-    "paper_vs_kernel_trap": "Papers identify R^n as a literal subset of Clifford(n), whereas Lean embeds vectors via iota and requires.",
+    "paper_vs_kernel_trap": "Papers treat R^n as a subset of Clifford(n), whereas Lean embeds vectors via iota and proves cliffordConjugation_iota_mem explicitly.",
     "key_equation_ascii": "iota(vectorAction n g v) = g * iota(v) * star(g), Q(vectorAction n g v) = Q(v)",
     "glossary_anchors": [
       "mathlib4",
@@ -107,7 +107,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.EuclideanSpin.vectorAction_preserves_quadratic",
-    "informal_claim": "For every natural dimension n, the retracted Clifford star-conjugation action of Euclidean Spin(n) preserves.",
+    "informal_claim": "For every dimension n, Clifford star-conjugation by Spin(n) preserves embedded Euclidean vectors and their quadratic form.",
     "key_tactic_idioms": [
       "rw",
       "apply",
@@ -118,5 +118,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Differentiate vectorAction at the identity to recover the Lie-algebra isomorphism spin(n) ->."
+  "open_next_step": "Differentiate vectorAction at the identity to recover the Lie-algebra isomorphism spin(n)."
 }

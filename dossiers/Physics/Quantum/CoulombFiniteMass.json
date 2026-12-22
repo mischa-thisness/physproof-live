@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.CoulombFiniteMass",
   "fingerprints": {
-    "decl_sig_sha256": "76de9f89def646285271d43223b0f1feb5435f26fc9137243fbbdc9072a34609",
+    "decl_sig_sha256": "8b75ca9e37c504ef662e9272ee655b85f6076260d72a29ffa56763b8bd3e2187",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "9a8cc65cea565b1037d4f8291f7887e2b6e3d3dfc47af3cdbd6a0c191af9aaec"
   },
@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "This module formalizes CODATA 2022 Equation 30 finite-mass hydrogen.",
-    "formal_envelope": "The proofs cover exact real algebraic identities.",
+    "plain_thesis": "Formalizes CODATA 2022 Eq. 30 recoil energy terms.",
+    "formal_envelope": "Covers exact real algebraic identities.",
     "proof_engine": "Symbolic field simplification, ring identities."
   },
   "epistemic_audit": {
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "This file defines CODATA 2022 Equation 30 as an explicit.",
+    "hypothesis_delta": "Defines CODATA 2022 Eq. 30 as explicit displayedEnergy formulas.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Provides real field_simp and ring.",
@@ -83,8 +83,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A finite-mass proton recoils around the atomic center of mass, shifting relativistic Formalized and typechecked directly.",
-    "paper_vs_kernel_trap": "Leading reduced-mass scaling cancels in frequency ratios, whereas quadratic recoil shifts Formalized and typechecked directly inside.",
+    "physical_picture": "Finite proton recoil introduces reducedMass scaling and quadratic relativistic shifts into the displayed hydrogen transition energies.",
+    "paper_vs_kernel_trap": "Leading reduced-mass factors cancel in transitionRatio, whereas quadratic recoil terms leave residual shifts captured by ratio_shift_identity.",
     "key_equation_ascii": "(Delta_ang(6P_1/2) + 2*Delta_ang(6P_3/2))/3 = 0;",
     "glossary_anchors": [
       "empirical-omnibus"
@@ -93,7 +93,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Nonzero recoiled 1S-2S denominator",
-      "formal_binder": "(hd : b1 + y * b1 ^ 2 - (b2 + y * b2 ^ 2) ≠ 0",
+      "formal_binder": "(hd : b1 + y * b1 ^ 2 - (b2 + y * b2 ^ 2) ≠ 0)",
       "what_breaks_if_dropped": "When b1 + y*b1^2 equals b2 + y*b2^2.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -109,12 +109,12 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless frequency ratio, mass ratio",
-    "codata_or_pdg_anchor": "CODATA 2022 Eq. 30, m_p/m_e =",
+    "si_dimensions": "1 (dimensionless frequency ratio, mass ratio)",
+    "codata_or_pdg_anchor": "CODATA 2022 Eq. 30, m_p/m_e.",
     "characteristic_lab_scale": "Leading reduced-mass scaling ~5.45e-4 plus",
     "breakdown_scale": "MHz-to-kHz radiative QED and nuclear-size",
     "falsification_protocol": {
-      "observable_inequality": "|nu_2S6P / nu_1S2S - transitionRatio(alpha^2",
+      "observable_inequality": "|nu_2S6P / nu_1S2S - transitionRatio(alpha^2)",
       "apparatus_class": "Phase-coherent frequency-comb 1S-2S two-photon",
       "refuting_outcome": "Observed 2S-6P centroid to 1S-2S ratio",
       "executable_check_ref": "PhysProof.hrecoil_w9_central_calibrated_prediction_and_exclusion_matches_derived"

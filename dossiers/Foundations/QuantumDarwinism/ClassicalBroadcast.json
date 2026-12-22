@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.ClassicalBroadcast",
   "fingerprints": {
-    "decl_sig_sha256": "04958bac61db730c7cf8a51d056476a507b6d9fdd48bf622d9455f7c2abafce0",
+    "decl_sig_sha256": "3bb7f1226212e225ac93ec7bad173a6c00cb9364ae2cc7144532c471546dcf6d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "0d7a52ef5c98e79cd9702c9909d9b59dd33237e8a587c5bf179d9a2933cfe7fb"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Instantiates an N-fragment classical broadcast setup where every nonempty fragment saturates system entropy, yielding.",
+    "plain_thesis": "Instantiates an N-fragment classical broadcast setup where every nonempty fragment saturates system entropy, yielding redundancy equal to N.",
     "formal_envelope": "Arbitrary natural N (N >= 1 for redundancy); mixed classical model, explicitly.",
     "proof_engine": "Empty versus nonempty Finset case splits and linear arithmetic."
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Verified in the pure kernel via AssertPureKernel with zero sorrys, explicitly proving."
+    "audit_notes": "Runs assert_no_sorry on 9 theorems (incl. casBroadcast_I_empty) and assert_pure_kernel on 5."
   },
   "literature": {
     "bib_keys": [
@@ -84,8 +84,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A classical broadcast source copies a maximally mixed qubit across N receivers, giving every.",
-    "paper_vs_kernel_trap": "Because global joint entropy equals mixedQubit entropy rather than zero, casBroadcast_not_pure refutes PureGlobalState using strictly.",
+    "physical_picture": "A classical broadcast source copies a maximally mixed qubit to N receivers, giving every nonempty fragment full system entropy.",
+    "paper_vs_kernel_trap": "Because global joint entropy equals mixedQubit entropy rather than zero, casBroadcast_not_pure refutes PureGlobalState via IsEmpty.",
     "key_equation_ascii": "F != empty => I(S : F) = H_S, f_delta = 1/N, R_delta = N",
     "glossary_anchors": [
       "quantum-darwinism",
@@ -97,7 +97,7 @@
     {
       "hypothesis_label": "Nonempty environment fragment condition",
       "formal_binder": "(hFe : F ≠ ∅)",
-      "what_breaks_if_dropped": "For the empty fragment, casBroadcast_I_empty proves fragment mutual information vanishes rather.",
+      "what_breaks_if_dropped": "For the empty fragment, casBroadcast_I_empty proves fragment mutual information vanishes instead of matching system entropy.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.QuantumDarwinism.casBroadcast_I_empty",
       "witness_module": "PhysProof.Foundations.QuantumDarwinism.ClassicalBroadcast"

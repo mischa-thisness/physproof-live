@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.CNFSerialization",
   "fingerprints": {
-    "decl_sig_sha256": "ec61a4c5f0413400f0fe875fefaba9a3e2bb3ac69b884c94135247ce957f9bae",
+    "decl_sig_sha256": "835106f25f862d634b458532031c1743b8297be4b7fe97dd913e64e5beec111e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -87,8 +87,8 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Prefix-free item parser leaving suffix intact",
-      "formal_binder": "(h : ∀ a rest, read (encode a ++ rest) = some (a, rest)",
-      "what_breaks_if_dropped": "Without prefix-free element recovery (h : forall a rest, read (encode a ++.",
+      "formal_binder": "(h : ∀ a rest, read (encode a ++ rest) = some (a, rest))",
+      "what_breaks_if_dropped": "Without element recovery (h : forall a rest, read (encode a ++ rest) = some (a, rest)), decoding fails.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

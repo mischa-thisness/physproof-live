@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.CoulombForm.Ionization.IntegratedStability",
   "fingerprints": {
-    "decl_sig_sha256": "5ac54326d1e30449b83332adb7963ec808d69d7013ffc2e8335824e2b10ed688",
+    "decl_sig_sha256": "7f216e856be2c6ced74e497fc8a0d441d76922a4eff870fb1ef862a18da11a35",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -18,7 +18,7 @@
   },
   "summary": {
     "plain_thesis": "Proves the uniform lower bound -2*Z^2*M on the N-electron atomic Coulomb quadratic form independent of particle.",
-    "formal_envelope": "Holds for admissible N-electron form vectors with nonnegative real nuclear charge Z and any.",
+    "formal_envelope": "Holds for admissible N-electron form vectors with nonnegative nuclear charge Z and any natural M satisfying 2 * Z ≤ M.",
     "proof_engine": "Combines almost-everywhere collision nullity, pointwise electrostatic screening, and projected single-particle Hardy kinetic."
   },
   "epistemic_audit": {
@@ -80,8 +80,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Adding arbitrarily many electrons around one nucleus of charge Z cannot drive energy unboundedly negative because.",
-    "paper_vs_kernel_trap": "Pointwise screening requires injective particle positions, so Lean must prove collision hyperplanes have zero Haar measure before.",
+    "physical_picture": "Nuclear attraction cannot drive formEnergy arbitrarily negative because electron repulsion and Hardy kinetic energy bound it uniformly below -2*Z^2*M.",
+    "paper_vs_kernel_trap": "Pointwise screening needs injective particle coordinates, so configuration_ae_nonsingular proves collision hyperplanes have zero Haar measure first.",
     "key_equation_ascii": "-2 * Z^2 * M <= formEnergy Z psi  (for 2 * Z <= M)",
     "glossary_anchors": [
       "lean4",
@@ -93,7 +93,7 @@
     {
       "hypothesis_label": "Screening shell cutoff above twice nuclear charge",
       "formal_binder": "(hM : 2 * Z ≤ M)",
-      "what_breaks_if_dropped": "If M < 2*Z, pairwise electron repulsion no longer dominates nuclear attraction beyond.",
+      "what_breaks_if_dropped": "If M < 2*Z, pairwise electron repulsion no longer dominates nuclear attraction beyond the screening cutoff shell.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

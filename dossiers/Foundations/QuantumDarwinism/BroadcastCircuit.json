@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.BroadcastCircuit",
   "fingerprints": {
-    "decl_sig_sha256": "348c7a73b02a82078369323df008d9e304459eb6fee159eafc87a2d3af62a615",
+    "decl_sig_sha256": "16f20b64b32fdf1653784178da3964f5977ee9ee4f1f41ea22521bc4c77c6c24",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -128,5 +128,5 @@
       }
     ]
   },
-  "open_next_step": "Generalize explicit tensor-product GHZ state construction from two environment qubits to arbitrary."
+  "open_next_step": "Generalize explicit tensor-product ghzVec state construction from two environment qubits to an arbitrary finite environment register."
 }

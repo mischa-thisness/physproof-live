@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.PoissonSpatialNoncollision",
   "fingerprints": {
-    "decl_sig_sha256": "1012b5ed62401ab119f4eabfe94ff9c8623cdffcd144c92d0ab1a991ccaf26d9",
+    "decl_sig_sha256": "830e186ddfbbea28078b2769298a3224c32c3f65a691ca1b342f6964bf20d884",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "When points are drawn independently from an atom-free continuous probability distribution (such as normalized.",
+    "physical_picture": "Drawing points independently from an atom-free probability law (NullSingletonClass mu) guarantees almost-surely distinct coordinates and simple counting measures.",
     "paper_vs_kernel_trap": "Paper proofs apply Fubini to mu({x}) = 0 implicitly, whereas Lean's Measure.ae_prod_iff_ae_ae requires [MeasurableEq X].",
-    "key_equation_ascii": "mu({x}) = 0 for all x  ==>  P(forall i != j, x_i != x_j) = 1 and P(forall x, nu({x}) ",
+    "key_equation_ascii": "mu({x}) = 0 for all x  ==>  P(forall i != j, x_i != x_j) = 1 and P(forall x, nu({x}))",
     "glossary_anchors": [
       "causal-set-pregeometry",
       "mathlib4"
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Atom-free placement probability measure",
       "formal_binder": "[NullSingletonClass μ]",
-      "what_breaks_if_dropped": "If [NullSingletonClass mu] is dropped and mu {x0} = p >.",
+      "what_breaks_if_dropped": "If [NullSingletonClass mu] is dropped and mu {x0} = p.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

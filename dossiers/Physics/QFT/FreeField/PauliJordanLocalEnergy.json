@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.PauliJordanLocalEnergy",
   "fingerprints": {
-    "decl_sig_sha256": "1f0d98d81882b6363b3e778fe5651249ef047d886e33cba4046d2a54f502d562",
+    "decl_sig_sha256": "94930848a8db1933fcbfbe2ea7af44d5e93aa5599bc44d3e47475ba554aa8d6d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "At every spacetime point, the classical Klein-Gordon wave stores nonnegative energy from kinetic motion.",
     "paper_vs_kernel_trap": "Informal proofs commute mixed time-space partials silently, whereas Lean explicitly proves Fréchet Hessian symmetry.",
-    "key_equation_ascii": "e = ((d_t u)^2 + |grad_x u|^2 + (2*pi*m*u)^2)/2 >= 0,  d_t e - div_x(d_t u * grad_x u",
+    "key_equation_ascii": "e = ((d_t u)^2 + |grad_x u|^2 + (2*pi*m*u)^2)/2 >= 0,  d_t e - div_x(d_t u * grad_x u)",
     "glossary_anchors": [
       "aqft-wightman",
       "mathlib4",
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "strictly positive mass restoring term",
       "formal_binder": "(hm : 0 < m)",
-      "what_breaks_if_dropped": "Dropping strictly positive mass breaks the massive classicalSolution input and removes.",
+      "what_breaks_if_dropped": "Dropping strictly positive mass invalidates the massive classicalSolution energy density and its conservation law.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

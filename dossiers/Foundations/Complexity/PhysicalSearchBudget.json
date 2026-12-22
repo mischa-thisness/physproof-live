@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.PhysicalSearchBudget",
   "fingerprints": {
-    "decl_sig_sha256": "cfcee97554a12ac4892e29dc4ba134abab5fe66a70e8dfc5cb716cc8869a91fb",
+    "decl_sig_sha256": "aa5b4e713dc7eb70d3f33b08467e06ef7e69b3aa8722384d9a682e39684e80d1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Pure rational arithmetic threshold module without internal physical dynamics, comparing 2^n and 2^(n/2) search counts against.",
-    "formal_envelope": "Defines universeOps_lloyd2002 := 10^120, universeAge_s := 4351 * 10^14, and laptopLifetimeOps := liter_laptop.ops_per_second_ceiling *.",
+    "plain_thesis": "Compares rational 2^n and 2^(n/2) search counts against Lloyd universe and laptop operation budgets.",
+    "formal_envelope": "Defines universeOps_lloyd2002, universeAge_s, and laptopLifetimeOps from liter_laptop ceiling as exact rationals.",
     "proof_engine": "Exact rational power inequalities discharged by norm_num and calc."
   },
   "epistemic_audit": {
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Even if a 1-liter ultimate laptop ran for 4.351 * 10^17 seconds (2.36 * 10^68 operations).",
-    "paper_vs_kernel_trap": "This module does not derive Margolus-Levitin quantum dynamics or cosmological evolution; universeOps_lloyd2002 := 10^120 and universeAge_s :=.",
+    "paper_vs_kernel_trap": "This file assumes fixed constants universeOps_lloyd2002 and universeAge_s rather than deriving Margolus-Levitin quantum dynamics or cosmological evolution.",
     "key_equation_ascii": "2^398 < 10^120 < 2^399;  n >= 399 -> universeOps_lloyd2002 < 2^n;  n >= 798 -> 10^120",
     "glossary_anchors": [
       "pp-pillars",
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Cosmological bit-length threshold n >= 399",
       "formal_binder": "(hn : 399 ≤ n)",
-      "what_breaks_if_dropped": "For n <= 398, monotonicity from two_pow_crossover_universe.1 (2^398 < 10^120) gives 2^n <=.",
+      "what_breaks_if_dropped": "For n <= 398, monotonicity from two_pow_crossover_universe.1 (2^398 < 10^120) gives 2^n.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,7 +106,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Complexity.brute_force_exceeds_universe",
-    "informal_claim": "For every natural number bit length n >= 399, the rational power 2^n strictly.",
+    "informal_claim": "For every natural bit length n >= 399, brute-force count 2^n strictly exceeds universeOps_lloyd2002.",
     "key_tactic_idioms": [
       "norm_num",
       "rw",

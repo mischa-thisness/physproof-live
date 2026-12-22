@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridQuditCircuitDepth",
   "fingerprints": {
-    "decl_sig_sha256": "9dfa9e6608bd5ee160fe67ee9945d84a478cef03b2e949ebdf1756b1d380e4c5",
+    "decl_sig_sha256": "4ac20407d366f516d1d5b90783a03cfaaf1fc657f537d40dbd7bb5043927750a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel qudit circuit-depth and crossing-count lower bounds on State (2 * n) q (0 sorrys, 0."
+    "audit_notes": "Pure-kernel qudit circuit-depth and crossing-count lower bounds on State (2 * n) q (0 sorrys, 0)."
   },
   "literature": {
     "bib_keys": [
@@ -32,7 +32,7 @@
     "lineage": {
       "origin": {
         "bib_key": "LiebRuskai1973",
-        "ref": "Sec. II (subadditivity bounding entanglement generation",
+        "ref": "Sec. II (subadditivity bounding entanglement generation)",
         "role": "Caps bipartite entropy increase per nearest-neighbor two-qudit unitary at 2 log q"
       },
       "direct_formalized_source": {

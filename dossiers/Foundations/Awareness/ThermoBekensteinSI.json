@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Awareness.ThermoBekensteinSI",
   "fingerprints": {
-    "decl_sig_sha256": "af1e338cc995abbf959ce0bc120ea62b98a9020fbce03185c8db7b25f15ee363",
+    "decl_sig_sha256": "5e7ccdc21f1a8bb02d80998def2ed0a8b04b15c04ac42656854fb34721cb2949",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Lifts Thermo.lean's rational Bekenstein prefactor lower bracket (2.5e43 bit / (kg * m)) to the exact.",
+    "plain_thesis": "Lifts Thermo.lean's rational Bekenstein prefactor lower bracket (2.5e43 bit / (kg * m)) to the exact real coefficient 4 * pi^2 * c_SI / (h_SI * log 2).",
     "formal_envelope": "Pure-kernel real algebraic identities and two-sided numerical bracketing over exact CODATA 2022 rational constants.",
     "proof_engine": "Real field rewriting combined with norm_num and linarith bounds on pi."
   },
@@ -25,7 +25,7 @@
       "PhysProof.Awareness.real_bound_false_without_sign_hypotheses",
       "PhysProof.Awareness.superBekenstein_fails_real"
     ],
-    "audit_notes": "Imports the defined real constant reducedPlanckJouleSeconds (= h_SI / (2 * Real.pi), unfolded."
+    "audit_notes": "Imports the defined real constant reducedPlanckJouleSeconds (= h_SI / (2 * Real.pi), unfolded)."
   },
   "literature": {
     "bib_keys": [
@@ -46,7 +46,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces Thermo.lean's unanchored rational constant 2.5e43 with an exact algebraic identity to 2 *.",
+    "hypothesis_delta": "Links the rational bracket bekensteinCoef_lb_bits_per_kg_m to the exact SI expression 4 * pi^2 * c_SI / (h_SI * log 2).",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Supplies pi and log 2.",
@@ -81,7 +81,7 @@
   },
   "pedagogy": {
     "physical_picture": "Connects the rational bit-capacity cap in ThermoAccounting to Bekenstein's SI formula 2 * pi * R.",
-    "paper_vs_kernel_trap": "Two kernel subtleties apply: first, because storedBits sits on the left of an upper bound, soundness requires.",
+    "paper_vs_kernel_trap": "Because storedBits sits below the coefficient times mass and radius, real_lift_iff shows positivity of M * R is necessary for soundness.",
     "key_equation_ascii": "storedBits <= 2.5e43 * M * R <= 2*pi*R*(M*c^2)/(hbar*c*ln 2)",
     "glossary_anchors": [
       "holographic-entropy",
@@ -93,7 +93,7 @@
     {
       "hypothesis_label": "Nonnegative mass-radius product",
       "formal_binder": "(0 ≤ M * R)",
-      "what_breaks_if_dropped": "If M * R < 0 (dropping positivity in WithinBekenstein or nonnegativity.",
+      "what_breaks_if_dropped": "If M * R < 0 (dropping positivity in WithinBekenstein or nonnegativity).",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Awareness.real_bound_false_without_sign_hypotheses",
       "witness_module": "PhysProof.Foundations.Awareness.ThermoBekensteinSI"
@@ -111,7 +111,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Awareness.WithinBekenstein.real_bound",
-    "informal_claim": "Every ThermoAccounting record T satisfying rational WithinBekenstein obeys the exact SI real inequality (T.storedBits.",
+    "informal_claim": "Every ThermoAccounting record satisfying WithinBekenstein obeys the real SI bound with c_SI, reducedPlanckJouleSeconds, and Real.log 2.",
     "key_tactic_idioms": [
       "have",
       "norm_num",

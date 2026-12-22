@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationTheory.CuriosityRewards",
   "fingerprints": {
-    "decl_sig_sha256": "aafff084f3760d32af6fbda196ca5a9f27fde8462357909688fddc8f065bc03c",
+    "decl_sig_sha256": "66218b53554bb5ebdef9e7820c55e3f402719b84138c31d1735072c536873454",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.InformationTheory.CuriosityRewards.split_fails_without_ac"
     ],
-    "audit_notes": "CC0-1.0 pure-kernel finite Bayesian information-theory module (assert_no_sorry and assert_pure_kernel."
+    "audit_notes": "CC0-1.0 pure-kernel finite Bayesian information-theory module (assert_no_sorry and assert_pure_kernel)."
   },
   "literature": {
     "bib_keys": [
@@ -77,8 +77,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In discrete Bayesian query selection, raw observation surprisal rewards unlearnable white-noise coins Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Informal RL curiosity heuristics often treat realized single-trajectory posterior KL shifts as additive Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "In Bayesian exploration, raw surprisal chases unlearnable white noise, whereas condInfoGain isolates expected posterior reduction about the latent model.",
+    "paper_vs_kernel_trap": "RL heuristics treat realized trajectory KL shifts as additive, whereas infoGain_path_not_additive constructs a finite counterexample violating path additivity.",
     "key_equation_ascii": "I(Theta; X1) - I(X1; X2) = E_{x2}[condInfoGain(x2)]",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -90,7 +90,7 @@
     {
       "hypothesis_label": "Expectation over observation branches",
       "formal_binder": "totalGain : (List X → Θ → FinDist X) → ℕ → List X → Fin",
-      "what_breaks_if_dropped": "Note: totalGain is a recursive tree-expectation definition rather.",
+      "what_breaks_if_dropped": "Recursive totalGain averages KL shifts over branches; omitting it drops path-sum bounds.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.InformationTheory.CuriosityRewards.infoGain_path_not_additive",
       "witness_module": "PhysProof.Foundations.InformationTheory.CuriosityRewards"

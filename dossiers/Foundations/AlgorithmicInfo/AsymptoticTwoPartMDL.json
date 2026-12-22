@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.AlgorithmicInfo.AsymptoticTwoPartMDL",
   "fingerprints": {
-    "decl_sig_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "decl_sig_sha256": "36eeee4f47e0d4b16c05617549e726adcf1402371c1f28bbe66ce49fb2ced481",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Connects finite-resource model compression to universal algorithmic complexity via self-delimiting programs whose resource-bounded MDL.",
-    "paper_vs_kernel_trap": "Requiring uniform halting over an infinite input domain makes the resource-bounded set Z_{T,R} empty; restricting.",
+    "paper_vs_kernel_trap": "Uniform halting over infinite domains empties resource-bounded sets, so `HaltsOnSet` restricts inputs to a `Finset`.",
     "key_equation_ascii": "K(Y|X) <=+ C_bayes(Y|X) <=+ L_var*(Y|X) <=+ C_twoPart(Y|X)",
     "glossary_anchors": [
       "assert-pure-kernel",

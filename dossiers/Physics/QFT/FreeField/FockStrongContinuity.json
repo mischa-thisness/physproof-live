@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FockStrongContinuity",
   "fingerprints": {
-    "decl_sig_sha256": "fa88cc0d0fa439d8c412f7f20e4ac2d3184418950350b913f33aa91c4f812330",
+    "decl_sig_sha256": "3540bcfbdaf7acc01d36bde1015769fd82d416c9a7ae17caa77a92814380ab3c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Because symmetry implementers preserve Fock distances, continuous motion of dense single-particle test wavepackets forces.",
+    "physical_picture": "Because Fock symmetry implementers preserve distances, continuous orbits on a dense-span label set force continuous_orbit_of_covariance everywhere.",
     "paper_vs_kernel_trap": "The kernel derives global Fock isometry from Segal covariance, lifts continuity across multilinear pure tensors.",
     "key_equation_ascii": "cts(a |-> T_a f) on dense-span S  ==>  cts(a |-> U_a x) on Fock(h)",
     "glossary_anchors": [
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Density of verified orbit subset",
       "formal_binder": "(hD : Dense D)",
-      "what_breaks_if_dropped": "Without density of D, the signJump isometry family has a continuous.",
+      "what_breaks_if_dropped": "Without density of D, signJump stays continuous on D yet jumps at x = 1.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.FockStrongContinuity.density_needed_control",
       "witness_module": "PhysProof.Physics.QFT.FreeField.FockStrongContinuity"

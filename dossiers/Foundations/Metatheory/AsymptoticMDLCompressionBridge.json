@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Metatheory.AsymptoticMDLCompressionBridge",
   "fingerprints": {
-    "decl_sig_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "decl_sig_sha256": "4f246ef2895bf9cae5a124d4329b0795bd32df7ff4f5453385eaf3ca8d71c763",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
@@ -14,14 +14,14 @@
   "summary": {
     "plain_thesis": "Proves the formal dichotomy separating idealized asymptotic MDL compiler existence from the uncomputability.",
     "formal_envelope": "Read-only bridge importing CompressionIntelligence without touching its 3 PermanentSorryRegistry sorrys, coupled.",
-    "proof_engine": "Direct synthesis of compiler optimality witnesses with no_computable_finder_up_to_additive_bits via exact."
+    "proof_engine": "Synthesizes witnesses from no_computable_finder_up_to_additive_bits by exact tuple construction."
   },
   "epistemic_audit": {
     "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Clean-room CC0-1.0 PP-0244 bridge (clauses grade; 4 decls, 0 sorry, 0 custom."
+    "audit_notes": "Clean-room CC0-1.0 PP-0244 bridge (4 decls, pure kernel, zero sorry)."
   },
   "literature": {
     "bib_keys": [
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Separates existential global-minimum asymptotic optimality (PP-0243) from algorithmic findability (KolmogorovUncomputable) while leaving.",
+    "hypothesis_delta": "Separates idealized asymptotic MDL compiler existence from uncomputable prefix-optimal finders without modifying upstream sorrys.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Computability.Halting",
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Clarifies why a neural architecture can represent Kolmogorov-optimal predictors in principle while no computable.",
+    "physical_picture": "Explains why models represent optimal predictors yet no computable finder matches Kolmogorov complexity.",
     "paper_vs_kernel_trap": "Conflating existence of an optimal prompt z* with computability of finding z* via SGD hides.",
     "key_equation_ascii": "(Exists compiler achieving K_TR) /\\ (Not Exists computable c-optimal K finder)",
     "glossary_anchors": [
@@ -106,7 +106,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Metatheory.AsymptoticMDLCompressionBridge.asymptotic_mdl_compression_dichotomy",
-    "informal_claim": "Idealized resource-bounded variational MDL encoders attain asymptotic Kolmogorov two-part bounds, yet no.",
+    "informal_claim": "Idealized MDL encoders attain asymptotic two-part bounds, yet no computable finder matches Kolmogorov complexity up to a constant.",
     "key_tactic_idioms": [
       "obtain",
       "exact",

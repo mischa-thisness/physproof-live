@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Complete alphabetical import manifest of all PhysProof Lean.",
-    "formal_envelope": "Checks 0 kernel declarations in All.",
+    "formal_envelope": "Aggregates imports for every PhysProof module; defines no declarations.",
     "proof_engine": "Verified via Lean 4 kernel (exact, simp)."
   },
   "epistemic_audit": {

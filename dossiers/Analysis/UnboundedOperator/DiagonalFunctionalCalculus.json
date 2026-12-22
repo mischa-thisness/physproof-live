@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.DiagonalFunctionalCalculus",
   "fingerprints": {
-    "decl_sig_sha256": "af9c7807b9828114e0e1b70f1941af5f59bf748c036574a35c4700c04e465c1e",
+    "decl_sig_sha256": "0f232a6621c391234e998fe98970d1a8a8eb0ce9d4456d94ae9dc762426bcf6f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Proves that integrating any bounded continuous complex symbol against a Hilbert-basis diagonal PVM equals.",
     "formal_envelope": "Covers complete complex Hilbert spaces with a nonempty HilbertBasis, real sequence lam.",
-    "proof_engine": "Expresses dyadic step approximations via floor-quantized l2 multipliers and applies."
+    "proof_engine": "Expresses dyadic step approximations via floor-quantized l2 multipliers and takes limits."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -116,5 +116,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend diagonal PVM evaluation from bounded continuous symbols to bounded."
+  "open_next_step": "Extend diagonal PVM evaluation from bounded continuous symbols to Borel functions."
 }

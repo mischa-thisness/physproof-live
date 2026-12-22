@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationThermodynamics.SpaceBoundedCellProbeThermo",
   "fingerprints": {
-    "decl_sig_sha256": "c02f9294596ec7d1cd6afcd5e0aa4d0267eeee68c809d16eb4576f1304e72535",
+    "decl_sig_sha256": "4a0122d34f0738b3935b01362931e09564a5a322a35ff86a5e2e26294f481af4",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "9b6709770e8678a85bb3b22d23355fbeb4435a769ff1875b05da7933f5432345"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Clause-scoped pure-kernel synthesis coupling zero-axiom cell-probe.",
-    "formal_envelope": "Pure-kernel 12-clause synthesis (assert_pure_kernel.",
+    "formal_envelope": "Pure-kernel telescoping identities over BitMem and WordMem64.",
     "proof_engine": "Telescopes Hamming-weight and bit-erasure identities."
   },
   "epistemic_audit": {
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.InformationThermodynamics.SpaceBoundedCellProbeThermo.rv64_headroom_sharp_witness"
     ],
-    "audit_notes": "Pure-kernel (assert_pure_kernel: 0 sorrys."
+    "audit_notes": "Pure-kernel (assert_pure_kernel: 0 sorrys)."
   },
   "literature": {
     "bib_keys": [
@@ -85,9 +85,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A finite T-step history register lets bennettTapeBijection evolve reversibly with zero bath Formalized.",
-    "paper_vs_kernel_trap": "Single 0-to-1 writes have zero bitErasures and global in-place permutations (wordSwapEquiv) Formalized and typechecked directly.",
-    "key_equation_ascii": "Toggles(m0..mT) + Weight(m0) = 2 * Erasures(m0..m",
+    "physical_picture": "A finite history register lets bennettTapeBijection run reversibly with zero bath heat in SpaceBoundedCellProbeThermo.",
+    "paper_vs_kernel_trap": "Flipping zero to one incurs zero bitEraseNat, and system bijections pay zero heat in bathHeat_system_bijection.",
+    "key_equation_ascii": "Toggles(m0..mT) + Weight(m0) = 2 * Erasures(m0..m)",
     "glossary_anchors": [
       "landauer-principle"
     ]

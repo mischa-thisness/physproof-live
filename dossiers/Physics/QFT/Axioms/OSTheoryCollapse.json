@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Axioms.OSTheoryCollapse",
   "fingerprints": {
-    "decl_sig_sha256": "e730fa4fa8901aafa9de2362edc887716a8fa042e37a138f7e1bc32cd248ef34",
+    "decl_sig_sha256": "2297fca89b0c0b9109d6b143cffab065f92a892ba7de64726ca4017550e80641",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves that typing Osterwalder Schrader Schwinger functionals over unrestricted total functions collapses.",
+    "plain_thesis": "Proves typing OSTheory Schwinger functionals over total functions collapses them to triviality.",
     "formal_envelope": "Builds an integer shift antiderivative forcing linear translation invariant total.",
     "proof_engine": "Discrete integer telescoping differences combined with linearity."
   },
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Without decay bounds at infinity, every profile decomposes into a unit shift Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
-    "paper_vs_kernel_trap": "Replacing Schwartz distributions with linear functionals on total functions silently forces positive arity Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "physical_picture": "Without decay bounds at infinity, discrete antiderivative antiDeriv turns every profile into a unit shift difference, forcing Schwinger values to vanish.",
+    "paper_vs_kernel_trap": "Replacing Schwartz distributions with linear functionals on total functions collapses positive-arity correlators to zero in OSTheory_schwinger_eq_zero.",
     "key_equation_ascii": "antiDeriv G m - antiDeriv G (m - 1) = G m ==> os.schwingerFn n g = 0 (n > 0)",
     "glossary_anchors": [
       "aqft-wightman",
@@ -87,8 +87,8 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Linearity across unrestricted total real functions",
-      "formal_binder": "(hlin : ∀ (a b : ℝ) (f g : X → ℝ), S (a • f + b • g) = ",
-      "what_breaks_if_dropped": "Restricting linearity to rapidly decaying Schwartz functions excludes.",
+      "formal_binder": "(hlin : ∀ (a b : ℝ) (f g : X → ℝ), S (a • f + b • g))",
+      "what_breaks_if_dropped": "Restricting linearity to rapidly decaying Schwartz functions excludes the unnormalized shift antiderivative antiDeriv.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -105,7 +105,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "antiDeriv",
+    "headline_decl": "PhysProof.OSTheoryCollapse.antiDeriv_step",
     "informal_claim": "Defines an integer indexed discrete antiderivative via finite forward.",
     "key_tactic_idioms": [
       "have",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.SpectralTheory.FactorGenerationBridge",
   "fingerprints": {
-    "decl_sig_sha256": "b0842a5c1078ef914f1f6009c14ee6d89d898c54f9a94f3624a2207269906b10",
+    "decl_sig_sha256": "819f146455a5c22063aa3e0b066209612ea4335ab70ed6850a5d177f83b4f759",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -14,14 +14,14 @@
   "summary": {
     "plain_thesis": "Pure-kernel operator-algebra wrapper (scope=whole, E0, no physical dynamics) re-exporting as a 1-line term alias.",
     "formal_envelope": "Quantifies over any complete complex inner product space H : Type u.",
-    "proof_engine": "Delegates the proof directly to upstream OAI.Generator via exact."
+    "proof_engine": "Delegates directly to OAI.Generator.single_generation_of_II1_separable_predual by term application."
   },
   "epistemic_audit": {
     "headline_scope_grade": "whole",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel CC0-1.0 wrapper (1 theorem, scope=whole, perm_sorry=False, E0 von Neumann algebra theory."
+    "audit_notes": "Pure-kernel CC0-1.0 wrapper (1 theorem, scope=whole, perm_sorry=False, E0 von Neumann algebra theory)."
   },
   "literature": {
     "bib_keys": [
@@ -43,7 +43,7 @@
     },
     "hypothesis_delta": "Formulated over Mathlib StarSubalgebra C (H ->L[C] H) on universe-polymorphic complete complex.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Mathlib4 defines VonNeumannAlgebra and StarSubalgebra.",
       "physlib_physlean": "Not covered in PhysLean/HepLean.",
       "coq_rocq": "No Type II1 von Neumann.",
@@ -107,10 +107,7 @@
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Analysis.SpectralTheory.FactorGeneration.single_generation_of_II1_separable_predual",
     "informal_claim": "Every star-subalgebra S of H ->L[C] H on a complete complex inner.",
-    "key_tactic_idioms": [
-      "exact",
-      "simp"
-    ],
+    "key_tactic_idioms": [],
     "anti_goodhart_lesson": "Because the general single-generator problem for separable Type II1 factors.",
     "difficulty_tier": "grad_research"
   },

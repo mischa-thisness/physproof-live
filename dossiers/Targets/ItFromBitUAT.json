@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.ItFromBitUAT",
   "fingerprints": {
-    "decl_sig_sha256": "e3ae98ac59a60e33557d057f9640150a0127c775142533180d588b7919905f70",
+    "decl_sig_sha256": "fdcb1ee141649386bd054f1adabbf5b6024515b7451d680619a239097639f52d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "Any continuous scalar curve on a closed bounded interval [a, b] can be uniformly.",
     "paper_vs_kernel_trap": "Despite Wheeler digital-physics naming (DigitalEncoding and every_continuous_observable_is_digital), the structure stores uncountable real matrices over R.",
-    "key_equation_ascii": "forall eps > 0, exists e : DigitalEncoding, forall x in [a,b], |e.decode x - f x| <= ",
+    "key_equation_ascii": "∃ e : DigitalEncoding, ∀ x ∈ Set.Icc a b, |e.decode x - f x| ≤ ε",
     "glossary_anchors": [
       "assert-pure-kernel",
       "lean4"

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.CosmologyGravity.PrecisionGRTest",
   "fingerprints": {
-    "decl_sig_sha256": "ba1672b9a26875ed93f9ec153cf76661008176c4d3e8e4e8f9117182ab9fb78e",
+    "decl_sig_sha256": "692c4b7c83cfd0c3ab5f12435e12d5546c0ca0f81ddefe0cbc1d4780503d3181",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "abc1592c4722cccab24a0fb7badc1c949cf6f5561c94b056e90a8973fbfb0258"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Solar-system PPN parameters, binary-pulsar orbital decay, and.",
+    "plain_thesis": "Tests solar-system PPN parameters, binary-pulsar decay, and gravitational-wave speed.",
     "formal_envelope": "Checks 58 kernel declarations in PrecisionGRTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, rw)."
   },

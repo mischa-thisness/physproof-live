@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.EuclideanSpinSimple",
   "fingerprints": {
-    "decl_sig_sha256": "855fe4cc396baa366a662d4f869ca1d049f61dc8c5fb8d1eae14974618726f54",
+    "decl_sig_sha256": "49f9c0341d8f96a0b5068e53f9a6ac0fcae2d574cc5d834639f87193504d52f3",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves Spin(n) has no proper nontrivial connected closed normal subgroups for dimensions n >=.",
+    "plain_thesis": "Proves Spin(n) has no proper nontrivial connected closed normal subgroups for n >= 3 with n != 4.",
     "formal_envelope": "Proves continuous_toSpecialOrthogonal, spin_connected_closed_normal_eq_bot_or_top for 3 <= n and n != 4, spin10_compactSimple.",
     "proof_engine": "Projects N into SO(n), applies SO(n) normal simplicity, and rules."
   },
@@ -44,13 +44,13 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Encodes compact Lie simplicity topologically through CompactSpace, ConnectedSpace, T2Space, and NoSmallSubgroups rather.",
+    "hypothesis_delta": "Encodes compact Lie simplicity topologically via CompactSpace, ConnectedSpace, T2Space, and no small subgroups rather than Lie ideals.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Has abstract LieAlgebra.IsSimple; lacks global.",
       "physlib_physlean": "Discusses so(10) algebra; lacks global.",
       "coq_rocq": "Finite simple groups in MathComp.",
-      "isabelle_afp": "Lacks global Spin(n) (n >=.",
+      "isabelle_afp": "Lacks global Spin(n).",
       "other_lean": "Crowns the concrete Clifford Spin(10)."
     }
   },
@@ -62,7 +62,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Holds for all dimensions n >= 3 with n !=.",
+      "validity_envelope": "Holds for all dimensions n >= 3 with n.",
       "where_idealization_breaks": [
         "Certifies mathematical group simplicity without formalizing RG beta-functions, coupling."
       ],
@@ -108,7 +108,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.EuclideanSpin.spin10_compactSimple",
-    "informal_claim": "Concrete Euclidean Clifford spin group Spin(10) satisfies all seven topological and algebraic.",
+    "informal_claim": "Concrete Euclidean Clifford spin group Spin(10) satisfies all seven topological and algebraic fields of CompactSimpleLieGroup.",
     "key_tactic_idioms": [
       "have",
       "exact",

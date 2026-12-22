@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.GlueballTest",
   "fingerprints": {
-    "decl_sig_sha256": "036b78b3f97d06a74ae91e5e6ee385f81dc1d1b16be19db2b15fd0c867126399",
+    "decl_sig_sha256": "2cb25cc995ca0e1f75ada8cc01c80c787d409b5f9b38d6fa8189421e0cf12cbf",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "fe62fae196dba54df59e5636c9beb6bb091ddc1ce44926dd340deed0f0f95511"
   },

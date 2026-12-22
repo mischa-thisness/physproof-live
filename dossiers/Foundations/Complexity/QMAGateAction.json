@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.QMAGateAction",
   "fingerprints": {
-    "decl_sig_sha256": "058f0bf9be381b961d2ce56a79be11893be59f4124e8c44c97a4491de577ea9c",
+    "decl_sig_sha256": "01ad27113d6f8766627c650b16dc4672cf687af919097430c9c810110e0a2910",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -26,7 +26,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Original PhysProof Apache-2.0 integration module (not an upstream file in openai/math, building."
+    "audit_notes": "Original PhysProof Apache-2.0 integration module (not an upstream file in openai/math), building exact single-qubit and CNOT basis-vector actions over SourceSpinBasis."
   },
   "literature": {
     "bib_keys": [
@@ -81,7 +81,7 @@
   },
   "pedagogy": {
     "physical_picture": "Applying a lifted single-qubit Hadamard or phase-T gate inside a (work + 1)-qubit register.",
-    "paper_vs_kernel_trap": "Pure finite-dimensional matrix-vector algebra without physical dynamics; qmaBasisVector is a plain function SourceSpinBasis n ->.",
+    "paper_vs_kernel_trap": "Because qmaBasisVector is a plain function into complex numbers without ket normalization types, hadamard_basis and phaseT_basis track scaling factors explicitly.",
     "key_equation_ascii": "H_i |t> = bellScale * (|t[i:=0]> + (-1)^(t_i) |t[i:=1]>);  CNOT_{c,t} |s> = |qmaContr",
     "glossary_anchors": [
       "computability-bb-ck",
@@ -92,7 +92,7 @@
     {
       "hypothesis_label": "In-range target wire index Fin (work + 1)",
       "formal_binder": "(i : Fin (work + 1))",
-      "what_breaks_if_dropped": "Note wire i = work is in-range for Fin (work +.",
+      "what_breaks_if_dropped": "Note wire i = work is in-range for Fin.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

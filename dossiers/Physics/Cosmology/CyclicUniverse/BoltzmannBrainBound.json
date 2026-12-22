@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Cosmology.CyclicUniverse.BoltzmannBrainBound",
   "fingerprints": {
-    "decl_sig_sha256": "5c77810e77226d37f384fcd591e1c8434c18bb68bc2de5452b772b77d1be4d0b",
+    "decl_sig_sha256": "05a7364985a15059a584e60257b2caf9e77b42b51e46b1f68571040d1c2a31cf",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "c3eb1f866fab5047045333bea4149a75fb31ca667b96286ce22981d1e1d76ccb"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": true,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel formalization (0 sorrys, 0 custom axioms."
+    "audit_notes": "Pure-kernel formalization (0 sorrys, 0 custom axioms)."
   },
   "literature": {
     "bib_keys": [
@@ -30,12 +30,12 @@
     "lineage": {
       "origin": {
         "bib_key": "Wheeler1990",
-        "ref": "Sec. 2 (Finite-state q",
+        "ref": "Sec. 2 (Finite-state q)",
         "role": "Conceptual backdrop linking finite cosmological state."
       },
       "direct_formalized_source": {
         "bib_key": "Wheeler1990",
-        "ref": "Sec. IV (Boltzmann-Brain-avoidance cycle-period window ",
+        "ref": "Sec. IV (Boltzmann-Brain-avoidance cycle-period window)",
         "role": "Direct source for the [10^10, exp(10^66)] cycle-period window and joint wavefunction/entropy periodicity."
       },
       "modern_refinements": []
@@ -74,8 +74,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A periodic quantum universe avoids Boltzmann-Brain domination when its recurrence period Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Scoped as toy_model in HeadlineScopeLedger: the kernel proves finite-dimensional recurrence Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "A periodic quantum universe avoids Boltzmann-Brain domination when its recurrence period stays inside the bb_window_nonempty bound.",
+    "paper_vs_kernel_trap": "Scoped as toy_model: the theorems prove finite-dimensional recurrence bounds without modeling cosmological expansion or nucleation rates.",
     "key_equation_ascii": "10^10 <= T_cycle = 2*pi/omega <= exp(10^66),   S_",
     "glossary_anchors": [
       "headline-scope-ledger"

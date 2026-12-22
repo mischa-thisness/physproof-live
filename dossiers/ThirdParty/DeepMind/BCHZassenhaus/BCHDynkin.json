@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.BCHZassenhaus.BCHDynkin",
   "fingerprints": {
-    "decl_sig_sha256": "225be37981226fc801a578560076c3b067830a681ea63952a43e64543924192a",
+    "decl_sig_sha256": "9a52c17265ac4957b104688db7718ad4440e4867bf9d96d509bc51a80c916f36",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

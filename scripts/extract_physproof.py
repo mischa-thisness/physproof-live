@@ -1843,69 +1843,134 @@ def extract_vendor_bin(
     }
 
 
-def extract_grad_frontier(repo: Path, out_dir: Path, head_sha: str) -> dict[str, Any]:
-    """Compute exact direct + transitive Mathlib & TauCeti graduation distance for every PhysProof module.
+def extract_grad_frontier(repo: Path, out_dir: Path, head_sha: str, git_ref: str | None = None) -> dict[str, Any]:
+    """Compute exact direct + transitive external (Mathlib, TauCeti, OAI, EllipticPdes) graduation distance for every PhysProof module.
 
     Writes compact integer-pooled lazy JSON (`grad-frontier.json`, +0 B cold boot).
     """
     pp_dir = repo / "PhysProof"
-    imp_re = re.compile(r"^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([A-Za-z0-9_.]+)", re.M)
-    files: list[tuple[Path, str]] = []
-    if (repo / "PhysProof.lean").is_file():
-        files.append((repo / "PhysProof.lean", "PhysProof"))
-    if pp_dir.is_dir():
-        for p in sorted(pp_dir.rglob("*.lean")):
-            if ".lake" in p.parts:
-                continue
-            mod = "PhysProof." + p.relative_to(pp_dir).as_posix()[:-5].replace("/", ".")
-            files.append((p, mod))
+    imp_re = re.compile(r"^\s*((?:(?:public|private|meta)\s+)*)import\s+(?:all\s+)?([A-Za-z0-9_.]+)", re.M)
+    files: list[tuple[str, str]] = []
+    if git_ref:
+        ls_res = subprocess.run(
+            ["git", "-C", str(repo), "ls-tree", "-r", "--name-only", git_ref, "PhysProof.lean", "PhysProof"],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        for rel in sorted(l.strip() for l in ls_res.stdout.splitlines() if l.strip().endswith(".lean")):
+            mod = "PhysProof" if rel == "PhysProof.lean" else rel[:-5].replace("/", ".")
+            files.append((rel, mod))
+    else:
+        if (repo / "PhysProof.lean").is_file():
+            files.append(("PhysProof.lean", "PhysProof"))
+        if pp_dir.is_dir():
+            for p in sorted(pp_dir.rglob("*.lean")):
+                if ".lake" in p.parts:
+                    continue
+                rel = p.relative_to(repo).as_posix()
+                mod = "PhysProof." + p.relative_to(pp_dir).as_posix()[:-5].replace("/", ".")
+                files.append((rel, mod))
 
     known_mods = {m for _, m in files}
     pp_deps: dict[str, list[str]] = {}
+    pp_deps_nometa: dict[str, list[str]] = {}
     dir_ml: dict[str, set[str]] = {}
     dir_tc: dict[str, set[str]] = {}
+    dir_other: dict[str, set[str]] = {}
+    dir_ml_nm: dict[str, set[str]] = {}
+    dir_tc_nm: dict[str, set[str]] = {}
+    dir_other_nm: dict[str, set[str]] = {}
 
-    for p, mod in files:
-        code = strip_lean_comments_and_strings(p.read_text(encoding="utf-8", errors="replace"))
-        imps = imp_re.findall(code)
+    for rel, mod in files:
+        if git_ref:
+            show_res = subprocess.run(["git", "-C", str(repo), "show", f"{git_ref}:{rel}"], capture_output=True, text=True, check=True)
+            src_txt = show_res.stdout
+        else:
+            src_txt = (repo / rel).read_text(encoding="utf-8", errors="replace")
+        code = strip_lean_comments_and_strings(src_txt)
         pdeps: list[str] = []
+        pdeps_nm: list[str] = []
         mls: set[str] = set()
         tcs: set[str] = set()
-        for im in imps:
+        others: set[str] = set()
+        mls_nm: set[str] = set()
+        tcs_nm: set[str] = set()
+        others_nm: set[str] = set()
+        for mods_str, im in imp_re.findall(code):
+            is_meta_imp = "meta" in mods_str.split()
             if im in known_mods:
                 pdeps.append(im)
+                if not is_meta_imp:
+                    pdeps_nm.append(im)
             elif im.startswith("Mathlib.") or im == "Mathlib":
                 mls.add(im)
+                if not is_meta_imp:
+                    mls_nm.add(im)
             elif im.startswith("TauCeti.") or im == "TauCeti":
                 tcs.add(im)
+                if not is_meta_imp:
+                    tcs_nm.add(im)
+            elif im.startswith("OAI.") or im == "OAI" or im.startswith("EllipticPdes.") or im == "EllipticPdes":
+                others.add(im)
+                if not is_meta_imp:
+                    others_nm.add(im)
         pp_deps[mod] = pdeps
+        pp_deps_nometa[mod] = pdeps_nm
         dir_ml[mod] = mls
         dir_tc[mod] = tcs
+        dir_other[mod] = others
+        dir_ml_nm[mod] = mls_nm
+        dir_tc_nm[mod] = tcs_nm
+        dir_other_nm[mod] = others_nm
 
-    # Exact DAG transitive union of external Mathlib & TauCeti imports (cycle-safe memoized DFS)
+    # Exact DAG transitive union of external Mathlib, TauCeti, OAI & EllipticPdes imports (cycle-safe memoized DFS)
     trans_ml: dict[str, set[str]] = {}
     trans_tc: dict[str, set[str]] = {}
+    trans_other: dict[str, set[str]] = {}
     visiting: set[str] = set()
 
-    def solve(m: str) -> tuple[set[str], set[str]]:
+    def solve(m: str) -> tuple[set[str], set[str], set[str]]:
         if m in trans_ml:
-            return trans_ml[m], trans_tc[m]
+            return trans_ml[m], trans_tc[m], trans_other[m]
         if m in visiting:
-            return set(dir_ml.get(m, ())), set(dir_tc.get(m, ()))
+            return set(dir_ml.get(m, ())), set(dir_tc.get(m, ())), set(dir_other.get(m, ()))
         visiting.add(m)
         ml = set(dir_ml.get(m, ()))
         tc = set(dir_tc.get(m, ()))
+        oth = set(dir_other.get(m, ()))
         for dep in pp_deps.get(m, ()):
-            dml, dtc = solve(dep)
+            dml, dtc, doth = solve(dep)
             ml.update(dml)
             tc.update(dtc)
+            oth.update(doth)
         visiting.remove(m)
         trans_ml[m] = ml
         trans_tc[m] = tc
-        return ml, tc
+        trans_other[m] = oth
+        return ml, tc, oth
+
+    trans_nm: dict[str, set[str]] = {}
+    visiting_nm: set[str] = set()
+
+    def solve_nm(m: str) -> set[str]:
+        if m in trans_nm:
+            return trans_nm[m]
+        if m in visiting_nm:
+            return set(dir_ml_nm.get(m, ())) | set(dir_tc_nm.get(m, ())) | set(dir_other_nm.get(m, ()))
+        visiting_nm.add(m)
+        tot_s = set(dir_ml_nm.get(m, ())) | set(dir_tc_nm.get(m, ())) | set(dir_other_nm.get(m, ()))
+        for dep in pp_deps_nometa.get(m, ()):
+            tot_s.update(solve_nm(dep))
+        visiting_nm.remove(m)
+        trans_nm[m] = tot_s
+        return tot_s
 
     for _, mod in files:
         solve(mod)
+        solve_nm(mod)
+
+    zero_excl_meta_cnt = sum(1 for _, mod in files if len(trans_nm[mod]) == 0)
 
     ext_index: dict[str, int] = {}
     ext_pool: list[str] = []
@@ -1922,15 +1987,19 @@ def extract_grad_frontier(repo: Path, out_dir: Path, head_sha: str) -> dict[str,
     zero_cnt = near_cnt = light_cnt = deep_cnt = 0
     all_ml: set[str] = set()
     all_tc: set[str] = set()
+    all_other: set[str] = set()
 
     for _, mod in files:
         dml = dir_ml[mod]
         dtc = dir_tc[mod]
+        doth = dir_other[mod]
         tml = trans_ml[mod]
         ttc = trans_tc[mod]
+        toth = trans_other[mod]
         all_ml.update(tml)
         all_tc.update(ttc)
-        tot = len(tml) + len(ttc)
+        all_other.update(toth)
+        tot = len(tml) + len(ttc) + len(toth)
         if tot == 0:
             zero_cnt += 1
         elif tot <= 5:
@@ -1939,9 +2008,9 @@ def extract_grad_frontier(repo: Path, out_dir: Path, head_sha: str) -> dict[str,
             light_cnt += 1
         else:
             deep_cnt += 1
-        # Prioritize direct external blockers first, then transitive blockers (up to 10 total)
-        direct_list = sorted(dml) + sorted(dtc)
-        rem_trans = sorted(tml - dml) + sorted(ttc - dtc)
+        # Prioritize direct external blockers first (incl. OAI / EllipticPdes), then transitive blockers (up to 10 total)
+        direct_list = sorted(dml) + sorted(dtc) + sorted(doth)
+        rem_trans = sorted(tml - dml) + sorted(ttc - dtc) + sorted(toth - doth)
         blockers = (direct_list + rem_trans)[:10]
         mod_table[mod] = [len(dml), len(dtc), len(tml), len(ttc), [intern(b) for b in blockers]]
 
@@ -1951,11 +2020,14 @@ def extract_grad_frontier(repo: Path, out_dir: Path, head_sha: str) -> dict[str,
         "summary": {
             "total_modules": len(files),
             "zero_mathlib": zero_cnt,
+            "zero_external": zero_cnt,
+            "zero_external_excl_meta": zero_excl_meta_cnt,
             "near_zero_le5": near_cnt,
             "light_6_20": light_cnt,
             "deep_gt20": deep_cnt,
             "unique_mathlib_imported": len(all_ml),
             "unique_tauceti_imported": len(all_tc),
+            "unique_external_other_imported": len(all_other),
         },
         "ext_pool": ext_pool,
         "modules": mod_table,

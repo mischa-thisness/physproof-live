@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonLinkAction",
   "fingerprints": {
-    "decl_sig_sha256": "1f3e6569812dd9ebc29bc409ce1ee162b026a6acdeecab9fef9f447f328dcc9c",
+    "decl_sig_sha256": "2c934bce8eb60bf88ae6b4ed7033ee628eea04273e9c74f2cb69fb6f1b93ec74",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -107,14 +107,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.WilsonLinkAction.wilsonAction_split",
-    "informal_claim": "On the four-dimensional side-four torus, the SU(N) Wilson action equals crossingAction plus.",
+    "informal_claim": "On the 4^4 torus, SU(N) Wilson action equals crossingAction plus both reflected positiveAction terms.",
     "key_tactic_idioms": [
       "simp",
       "by_cases",
       "have",
       "rw"
     ],
-    "anti_goodhart_lesson": "Omitting the antipodal cut plane on a periodic torus drops.",
+    "anti_goodhart_lesson": "Omitting the antipodal cut plane on a periodic ZMod 4 torus breaks plaquette_partition and silently drops crossing plaquettes from wilsonAction_split.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

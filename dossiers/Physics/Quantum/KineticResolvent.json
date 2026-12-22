@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.KineticResolvent",
   "fingerprints": {
-    "decl_sig_sha256": "2a9099964022b83f1bd739e2fd44bfe45a023f59613b3b22879c9ef32fddf204",
+    "decl_sig_sha256": "f2ae50160d7040d4b82c8ab8d37891ee1c4ed0153d13f0b6f6fc6f9a5d46eb40",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Momentum-space free kinetic symbol 2 pi^2 ||p||^2 >= 0 evaluated.",
       "where_idealization_breaks": [
-        "Evaluating (z + M)^-1 at negative shifts z <=."
+        "Evaluating (z + M)^-1 at negative shifts z."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Smooth rapid-decay Schwartz regularity of input f",
       "formal_binder": "(f : SchwartzMap Space ℂ)",
-      "what_breaks_if_dropped": "For a rough L2 vector outside SchwartzMap, multiplying by kineticInverseSymbol preserves.",
+      "what_breaks_if_dropped": "For rough L2 vectors outside SchwartzMap, kineticInverseSymbol stays bounded in L2 but leaves Schwartz space.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

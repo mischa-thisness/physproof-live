@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationTheory.VariationalGibbsMDL",
   "fingerprints": {
-    "decl_sig_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "decl_sig_sha256": "76741b3b487a006d99efaca1eaaa088864762a71959f372e317d16b942b1e04c",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Exact inverse temperature beta = Real.log 2 matching ba",
       "formal_binder": "beta = Real.log 2",
-      "what_breaks_if_dropped": "Any beta != ln 2 tempers the likelihood-prior product to (alpha.",
+      "what_breaks_if_dropped": "Any beta != ln 2 tempers the likelihood-prior product, breaking exact posterior equality.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

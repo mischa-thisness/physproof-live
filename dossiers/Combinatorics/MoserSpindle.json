@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Combinatorics.MoserSpindle",
   "fingerprints": {
-    "decl_sig_sha256": "4fe692025e7a3d29a1396505efe36dec1e58a01cdc5a498947f41f0bc14a3d2b",
+    "decl_sig_sha256": "84052d42608d3c5afc23e55713e236609bd108cb80432f1f089abe4105636546",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -108,7 +108,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "moser_spindle_chromatic_number_eq_four",
-    "informal_claim": "The seven-vertex eleven-edge Moser spindle admits no proper three-coloring on Fin 7 yet admits.",
+    "informal_claim": "The seven-vertex eleven-edge Moser spindle admits no proper three-coloring on Fin 7 yet admits a four-coloring.",
     "key_tactic_idioms": [
       "have",
       "simp",

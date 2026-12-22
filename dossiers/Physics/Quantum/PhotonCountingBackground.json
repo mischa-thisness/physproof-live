@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.PhotonCountingBackground",
   "fingerprints": {
-    "decl_sig_sha256": "8639fb15dd68b8320966a1646dc338f5dee014467f60f18778da8afd828f2757",
+    "decl_sig_sha256": "1375917ca28e2aaacff90bab9e044c3be018a7ce79e73c3199ee48b6c8b31f09",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "daf493168e63fca6300622ce635bd51aed120fe2ace0df55b9426a73c0c35105"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Derives exact zero-delay photon-correlation dilution laws when.",
+    "plain_thesis": "Derives zero-delay g2 dilution laws under independent Poisson background.",
     "formal_envelope": "Proves infinite-series mean and factorial second-moment.",
     "proof_engine": "Nonnegative double-series HasSum product theorems."
   },
@@ -85,9 +85,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Independent Poisson background counts dilute single-photon antibunching toward unit g2 Formalized Formalized.",
-    "paper_vs_kernel_trap": "Papers manipulate expectation ratios algebraically, whereas the kernel proves nonnegative Formalized and typechecked.",
-    "key_equation_ascii": "g2_obs = (G2_s + 2 * mu_s * mu_b + G2_b) / (mu_s",
+    "physical_picture": "Background counts dilute antibunching in observedG2 toward unit value.",
+    "paper_vs_kernel_trap": "Unlike formal ratios, jointWeight_hasSum proves double-series convergence first.",
+    "key_equation_ascii": "g2_obs = (G2_s + 2 * mu_s * mu_b + G2_b) / (mu_s)",
     "glossary_anchors": [
       "empirical-omnibus"
     ]
@@ -111,12 +111,12 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless normalized factorial",
+    "si_dimensions": "1 (dimensionless normalized factorial)",
     "codata_or_pdg_anchor": "Classical background floor > 0; Omnibus",
     "characteristic_lab_scale": "4 K InGaAs micropillar quantum-dot",
     "breakdown_scale": "Pump-correlated fluorescence or count rates",
     "falsification_protocol": {
-      "observable_inequality": "observedG2(s, b) >= (2 * mean_s * mean_b +",
+      "observable_inequality": "observedG2(s, b) >= (2 * mean_s * mean_b)",
       "apparatus_class": "Cryogenic Hanbury Brown-Twiss coincidence",
       "refuting_outcome": "Observed g^(2)(0) below the calibrated",
       "executable_check_ref": "PhysProof.somaschi2016_excludes_independent_poisson_background"

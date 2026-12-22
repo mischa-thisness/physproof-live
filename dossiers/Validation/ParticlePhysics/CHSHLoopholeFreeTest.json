@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.CHSHLoopholeFreeTest",
   "fingerprints": {
-    "decl_sig_sha256": "218c28a8eeda1054b259ece25ab63301fe772315e0a3f0785ff4fc97b505c6ad",
+    "decl_sig_sha256": "17ac0b9c1cccb8dc4cf289963f1ee3d0d79eb6d3101e4cbf0ef65fde292b3f0e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "f9197d396cc55556c7df13b1684619b895554e3b5c83237337e34fe7eec2f99d"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Four loophole-free CHSH experiments (Hensen/Shalm/Giustina.",
+    "plain_thesis": "Encodes four loophole-free CHSH tests (Hensen, Shalm, Giustina, Storz) above two.",
     "formal_envelope": "Checks 53 kernel declarations in CHSHLoopholeFreeTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, simp)."
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.MemoryPrecisionBridge",
   "fingerprints": {
-    "decl_sig_sha256": "62678e97bef33edb1d291e5beab3704d87d9895a310e12c258d1adbf6a78c7e1",
+    "decl_sig_sha256": "a155894fbbaf10261d908ad7dfd48122c3c14aeab922849b629092011344eff6",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
@@ -31,19 +31,19 @@
     "lineage": {
       "origin": {
         "bib_key": "Mathlib4",
-        "ref": "MeasureTheory.Measure.ProbabilityMeasure (IsProbability",
+        "ref": "MeasureTheory.Measure.ProbabilityMeasure (IsProbability)",
         "role": "Measure-theoretic randomization space Omega and probability measure rho over streaming learning policies"
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
-        "ref": "OAI.MemoryPrecision.Kernel (streaming Gaussian memory-p",
+        "ref": "OAI.MemoryPrecision.Kernel (streaming Gaussian memory-p)",
         "role": "Upstream TauCeti proof of cube and sphere sample lower bounds for M-bounded."
       },
       "modern_refinements": []
     },
     "hypothesis_delta": "Projects two existential clauses from OAI.MemoryPrecision.main for 0 < eps.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Uses Mathlib MeasureTheory.IsProbabilityMeasure; bounded-memory streaming.",
       "physlib_physlean": "No statistical learning or memory-sample.",
       "coq_rocq": "EasyCrypt formalizes bounded-query cryptographic games.",
@@ -59,7 +59,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "High-dimensional streaming Gaussian estimation (d >= d0 >=.",
+      "validity_envelope": "High-dimensional streaming Gaussian estimation.",
       "where_idealization_breaks": [
         "Once working memory exceeds O(d^2 log(1/eps)), sufficient."
       ],
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A streaming learner observing high-dimensional Gaussian rows under a quadratic memory budget Formalized Formalized.",
-    "paper_vs_kernel_trap": "This module is a clause-scoped thin wrapper over OAI.MemoryPrecision.Kernel: the theorem quantifies existentially Formalized.",
+    "physical_picture": "A bounded-memory learner observing Gaussian rows faces shrinking success under CubePrior and UniformSphere.",
+    "paper_vs_kernel_trap": "Projects clauses from OAI.MemoryPrecision.main, leaving constants existential inside Policy.ModelAdmissible.",
     "key_equation_ascii": "d >= d0 >= 16, M <= d^2, 0 < eps <= 1/10 => streaming high-precision sample / success",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -106,7 +106,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Foundations.Complexity.MemoryPrecision.memory_precision_cube_sample_lower_bound",
-    "informal_claim": "Within OAI.MemoryPrecision, admissible randomized streaming policies with accuracy 0 <.",
+    "informal_claim": "Streaming policies with M <= d^2 and eps <= 1/10 fail exponentially and need c*d*log(1/eps) samples.",
     "key_tactic_idioms": [
       "Upstream TauCeti existen",
       "Universe-polymorphic Mea",

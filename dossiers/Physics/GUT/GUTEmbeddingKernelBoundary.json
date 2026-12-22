@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.GUT.GUTEmbeddingKernelBoundary",
   "fingerprints": {
-    "decl_sig_sha256": "1712991354a58c1f5c07fa68639f680acf8ec1d326334a1f35d44b3b24a4955e",
+    "decl_sig_sha256": "da733d48c21e01e29cd5a596ac20f9953e10ad5465c76d29137d7ebcbf5589f5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Constructs a cube-root-of-unity Standard Model element proving the unflipped Pati-Salam and SU(5) embeddings have.",
+    "plain_thesis": "Constructs a cube-root-of-unity Standard Model element showing the unflipped Pati-Salam and SU(5) embeddings have incompatible kernels.",
     "formal_envelope": "Exhibits kernelMismatch in ker(inclSM_PS) minus ker(inclSM), ruling out any injective group completion.",
     "proof_engine": "Evaluates 3x3 and 5x5 block-unitary matrices at primitive third roots."
   },
@@ -77,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Global gauge quotients depend on exact hypercharge conventions: mismatched color-phase exponents kill a nontrivial.",
+    "physical_picture": "Global gauge quotients depend on exact hypercharge conventions: mismatched color-phase exponents map kernelMismatch nontrivially in SU(5).",
     "paper_vs_kernel_trap": "Lie-algebraic GUT expositions often ignore discrete center quotients and hypercharge conventions, whereas group-level homomorphisms fail.",
     "key_equation_ascii": "x = (w*I3, I2, w), w^3 = 1, w != 1 => inclSM_PS(x) = 1 != inclSM(x)",
     "glossary_anchors": [

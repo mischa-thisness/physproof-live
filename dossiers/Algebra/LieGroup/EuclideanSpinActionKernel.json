@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.EuclideanSpinActionKernel",
   "fingerprints": {
-    "decl_sig_sha256": "50392c3bcdeb1aeefca695248d40d0029f902d4aaf8edf2f932f726f1062180d",
+    "decl_sig_sha256": "a3bdb4e1324accca0824d43c315c86ff3c751e63659624e73bb7fe74be7c908e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Characterizes the Euclidean Spin vector-action kernel via scalar signs and constructs the surjective homomorphism from Spin(n).",
-    "formal_envelope": "Proves vectorAction n g equals 1 iff g.val equals 1 or -1, and shows.",
+    "formal_envelope": "Proves mem_vectorAction_kernel_iff classifies kernel as ±1 and constructs surjective toSpecialOrthogonal.",
     "proof_engine": "Combines the even Clifford centralizer theorem with Spin unitarity and Cartan-Dieudonne reflection."
   },
   "epistemic_audit": {
@@ -43,14 +43,14 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Requires a Fin n axis witness for minusOne i in positive dimensions, separating.",
+    "hypothesis_delta": "Uses a Fin n axis witness to separate kernel signs via positive_dimensional_kernel_distinct.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Defines CliffordAlgebra.spinGroup; lacks Spin(n) ->.",
+      "mathlib4": "Defines CliffordAlgebra.spinGroup; lacks Spin(n).",
       "physlib_physlean": "Focuses on 4D SL(2,C); lacks.",
-      "coq_rocq": "No general-n Clifford Spin(n) ->.",
+      "coq_rocq": "No general-n Clifford Spin(n).",
       "isabelle_afp": "Lacks general-n Spin(n) -> SO(n).",
-      "other_lean": "First complete general-n Spin(n) ->."
+      "other_lean": "First complete general-n Spin(n)."
     }
   },
   "empirical": {
@@ -114,7 +114,7 @@
       "intro",
       "ext"
     ],
-    "anti_goodhart_lesson": "Earns determinant-1 orthogonality and surjectivity from Clifford geometry with n=0,1,2 controls rather.",
+    "anti_goodhart_lesson": "Prove SO(n) orthogonality and surjectivity from Clifford geometry with low-dimensional controls.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

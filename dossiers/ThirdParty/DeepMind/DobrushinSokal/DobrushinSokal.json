@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.DobrushinSokal.DobrushinSokal",
   "fingerprints": {
-    "decl_sig_sha256": "6c1aa6ff4ddae7ae4f2612bee81cd724fd4f8c3ebb8ccaca34e9946aac35652e",
+    "decl_sig_sha256": "05ff74ff1930e0a02a46cfa06d9be89d0ea3db8c08708f6915aab7d0e14df5a9",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -66,7 +66,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "High-temperature or low-fugacity gas phase satisfying the pointwise multi-body Dobrushin-Sokal.",
       "where_idealization_breaks": [
-        "Critical points and first-order phase transitions violating r(x) <."
+        "Critical points and first-order phase transitions violating r(x)."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -81,7 +81,7 @@
   },
   "pedagogy": {
     "physical_picture": "When each site fugacity times its multi-body interaction product stays below sub-unity weight r.",
-    "paper_vs_kernel_trap": "Paper proofs enumerate countable lattice sites, whereas Lean uses WellOrderingRel hypergraph injections and strong induction.",
+    "paper_vs_kernel_trap": "Paper proofs enumerate countable lattice sites directly, whereas dobrushin_sokal uses WellOrderingRel on hypergraph index sets and finset-size induction.",
     "key_equation_ascii": "|z(x)| * prod_{e ni x} D_V(alpha, x, e) <= r(x) < 1  =>  |z_eff(Lambda, x)| <= r(x)",
     "glossary_anchors": [
       "mathlib4",

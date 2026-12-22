@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.QuantumInfo.SorkinEnsembleBridge",
   "fingerprints": {
-    "decl_sig_sha256": "51d2ace89875043e58cf01bbccbdcf9e135aa33d031ec8606fbbc954c252d537",
+    "decl_sig_sha256": "e8a0ed9b84eb1e48ad0eeee9aeed1a4a25dd93b580edb62bd7dcae53f93877fa",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Connects a ratio-of-averages null and deterministic.",
+    "plain_thesis": "Links ensemble ratio-of-means bounds to stored Sorkin intervals.",
     "formal_envelope": "Checks 19 kernel declarations in SorkinEnsembleBridge.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, rw)."
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.LinearAlgebra.FreeAlgebra.FormalSeries",
   "fingerprints": {
-    "decl_sig_sha256": "90805f596911c576a08e8156c1ba7f8aad79350b89dee1903d417337d7da030e",
+    "decl_sig_sha256": "3ebc1928888b8e2a9e84bff8c4edf29729d3e481a8132e277aae92a70d141af7",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -18,7 +18,7 @@
   },
   "summary": {
     "plain_thesis": "Pure noncommutative algebra module embedding FreeAlgebra into TauCeti WordSeries with degree truncations, formal exp-log.",
-    "formal_envelope": "Embeddings hold over CommSemiring R, FreeAlgebra truncations add Finite X, and formal.",
+    "formal_envelope": "Embeddings hold over CommSemiring R, truncations assume Finite X, and formal exponentials require a commutative ℚ-algebra.",
     "proof_engine": "Universal FreeAlgebra lifts, finite-support subalgebra equivalences, homogeneous degree projections."
   },
   "epistemic_audit": {
@@ -81,7 +81,7 @@
   },
   "pedagogy": {
     "physical_picture": "Finite noncommutative polynomials close under multiplication, whereas formal exponentials and logarithms require completing FreeAlgebra.",
-    "paper_vs_kernel_trap": "Paper derivations apply exp directly to FreeAlgebra elements, whereas Lean embeds into WordSeries and requires.",
+    "paper_vs_kernel_trap": "Derivations apply exp directly to FreeAlgebra elements, whereas Lean embeds into WordSeries via toWordSeries with zero constant term.",
     "key_equation_ascii": "range(toWordSeries R X) = {f : WordSeries X R | Finite(support(coeff f))}",
     "glossary_anchors": [
       "mathlib4",

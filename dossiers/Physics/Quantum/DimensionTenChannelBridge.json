@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.DimensionTenChannelBridge",
   "fingerprints": {
-    "decl_sig_sha256": "622d64b49e6d21e26dbdcf7fbbb29f81ff8d135b43edd3e799afe4e87242c2f7",
+    "decl_sig_sha256": "7d6677394583cd3c2a96a8490d1bc9a4b65c93d19d674cc06bf0cdb3bbe80b6e",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Re-exports the pure-kernel refutation of the general PPT-squared conjecture from vendored OAI.DimensionTen.",
-    "formal_envelope": "Existential pure-kernel theorem on OAI.ChannelCompletion.Map (Fin 21) (Fin 21) establishing.",
+    "formal_envelope": "Existential theorem on OAI.ChannelCompletion.Map (Fin 21) (Fin 21) for a PPT channel.",
     "proof_engine": "Direct pure-kernel projection of the vendored OAI.ChannelCompletion Fin."
   },
   "epistemic_audit": {
@@ -43,7 +43,7 @@
     },
     "hypothesis_delta": "Establishes the unconditional existence of a trace-preserving PPT channel Theta.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Uses Mathlib4 finite-matrix linear algebra.",
       "physlib_physlean": "Not covered in PhysLean/HepLean.",
       "coq_rocq": "No PPT-squared conjecture counterexamples or.",
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Passing half of a high-dimensional entangled state twice in succession Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Christandl's PPT-squared conjecture holds in low dimensions (d = 2, 3) Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "Squaring one dimension-21 PPT channel still fails to break entanglement.",
+    "paper_vs_kernel_trap": "exists_ppt_channel_non_eb_square must witness a non-EB square in dimension 21.",
     "key_equation_ascii": "exists Theta : Map(Fin 21, Fin 21), PPT(Theta) /\\ TracePreserving(Theta) /\\ ~Entangle",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -86,7 +86,7 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "High matrix dimension d = 21 (beyond low-dimensional PP",
+      "hypothesis_label": "High matrix dimension d = 21 (beyond low-dimensional PP)",
       "formal_binder": "Fin 21 Hilbert-space dimension (vs Fin 2 or Fin 3)",
       "what_breaks_if_dropped": "In low dimensions this counterexample cannot exist: for qubits.",
       "witness_kind": "structural_boundary",
@@ -111,7 +111,7 @@
       "exact upstream counterex",
       "assert_pure_kernel axiom"
     ],
-    "anti_goodhart_lesson": "Omitting TracePreserving or complete positivity inside PPT would.",
+    "anti_goodhart_lesson": "Dropping TracePreserving or complete positivity admits trivial counterexamples.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

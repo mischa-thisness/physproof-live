@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.NeuralControl.DuffingCert.Theorem",
   "fingerprints": {
-    "decl_sig_sha256": "6a4979e5dd0b869d494b052737f44d5c5bbcb48dcb2852bcbd6acdb9fe73f810",
+    "decl_sig_sha256": "6bb25a495556659744eecfd79cabbf36364a090ab88ac734f7eadbe38f51ac4c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves Track 5B real-number discrete ZOH practical stability: states in duffingSpec.domain with lyapFn <=.",
+    "plain_thesis": "Proves real-number ZOH practical stability inside duffingSpec.domain and sublevelC with trapping at 16384.",
     "formal_envelope": "All z0 in R x R satisfying MemBox2 duffingSpec.domain z0.1 z0.2.",
     "proof_engine": "Combines the pure-kernel 592-leaf certificate duffing_cert_tree_ok and inner trapping-ball check."
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Track 5B capstone theorem (E0, scope=whole, AssertPureKernel, 1 local declaration, zero custom."
+    "audit_notes": "Track 5B capstone theorem (E0, scope=whole, AssertPureKernel, 1 local declaration, zero custom)."
   },
   "literature": {
     "bib_keys": [
@@ -36,19 +36,19 @@
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PhysProof.Targets.NeuralControl.DuffingCert.Theorem (PP",
+        "ref": "PhysProof.Targets.NeuralControl.DuffingCert.Theorem (PP)",
         "role": "Headline Track 5B theorem connecting Q4.11 592-leaf CROWN replay to R x."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Lifts the 592-leaf Q4.11 CROWN certificate to continuum R x R, proving.",
+    "hypothesis_delta": "Lifts the 592-leaf Q4.11 certificate to continuum R x R with all-time trapping.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib4 has real analysis and.",
       "physlib_physlean": "No closed-loop neural feedback stability.",
       "coq_rocq": "Coq control verifications cover linear/polynomial.",
       "isabelle_afp": "Isabelle AFP Differential_Dynamic_Logic verifies hybrid.",
-      "other_lean": "Achieves end-to-end pure-kernel (zero native_decide."
+      "other_lean": "Achieves end-to-end pure-kernel (zero native_decide)."
     }
   },
   "empirical": {
@@ -76,8 +76,8 @@
   },
   "pedagogy": {
     "physical_picture": "Every real state in the certified Lyapunov ellipse inside duffingSpec.domain stays in the sublevel.",
-    "paper_vs_kernel_trap": "Covers all continuum z0 in duffingSpec.domain with lyapFn z0 <= toReal sublevelC rather Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "key_equation_ascii": "z0 in Domain & V(z0) <= C  ==>  forall j in N, z_j in Domain & V(z_j) <= C & (outside",
+    "paper_vs_kernel_trap": "Proving duffing_neural_zoh_practical_stability over all real z0 prevents discrete grid gaps between checked boxes.",
+    "key_equation_ascii": "z0 in Domain & V(z0) <= C  ==>  forall j in N, z_j in Domain & V(z_j) <= C & (outside)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "lyapunov-crown",
@@ -87,7 +87,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Initial state containment within certified quadratic Ly",
-      "formal_binder": "(hsub : lyapFn duffingSpec z0 ≤ toReal duffingSpec.subl",
+      "formal_binder": "(hsub : lyapFn duffingSpec z0 ≤ toReal duffingSpec.subl)",
       "what_breaks_if_dropped": "States in duffingSpec.domain with lyapFn z0 > toReal duffingSpec.sublevelC near box.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -111,7 +111,7 @@
       "exact",
       "simp"
     ],
-    "anti_goodhart_lesson": "Proving stability only on rational grid points or only.",
+    "anti_goodhart_lesson": "Checks continuum states in R x R instead of only finite rational grid samples.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.MuonGMinus2Test",
   "fingerprints": {
-    "decl_sig_sha256": "4db5551a3ea0cb97929571adc96f5f5118c007c3f2002faa297d6e8f7044e1c1",
+    "decl_sig_sha256": "0db618fabc575b1a4d0104ef65df03d817eca5a66f99b5d0c13902e5fad25dc8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "37947eed455469c26c7f3ef40ffbcab46fa0bb36b88009b262ed7af557ad7ab3"
   },
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "WP25 SM vs final FNAL (~0.60σ); WP20 quarantined in.",
+    "plain_thesis": "Compares WP25 SM against final FNAL muon g-2 while quarantining WP20.",
     "formal_envelope": "Checks 47 kernel declarations in MuonGMinus2Test.",
-    "proof_engine": "Verified via Lean 4 kernel (simp, have)."
+    "proof_engine": "Kernel proofs via simp, rw, norm_num."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",

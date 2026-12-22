@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.VerifierAssembly",
   "fingerprints": {
-    "decl_sig_sha256": "2b803b79bb6a933fd87be6aeeb93908b071dd1a6d057b0acf3b2707bfebb8890",
+    "decl_sig_sha256": "636ab956172ccf9f4a2e9693aaeb89ca5de6323d3f5e144d2a6f79356cb8cea5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Pure computational complexity formalization without physical dynamics compiling any Complexity.InNP verifier into an exact-length.",
-    "formal_envelope": "Constructs lengthProgram and computation (TM2ComputableInPolyTime pairBits (fun b => [b]) (checkedVerifier p.",
+    "formal_envelope": "Constructs lengthProgram and computation verifying checkedVerifier p V on unary-framed pairBits inputs.",
     "proof_engine": "Composes PolyProgram machines and FiniteAlphabetBridge via simp and exact."
   },
   "epistemic_audit": {
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Bridges exact-length concatenated witnesses (w.length = p.eval x.length on V (x ++.",
+    "hypothesis_delta": "Bridges exact-length concatenated witnesses on x ++ w to bounded-length pairBits inputs via checkLength.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Bridges general Mathlib FinTM2 NP.",
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Given a pairBits-encoded (x, w) tape frame, sequential context-preserving TM2 closures first evaluate p(|x|).",
-    "paper_vs_kernel_trap": "Pure discrete NP-verifier compilation without physical dynamics: Complexity.InNP quantifies over exact-length witnesses (w.length = p.eval.",
+    "paper_vs_kernel_trap": "Complexity.InNP enforces exact witness length w.length = p.eval x.length, so checkedVerifier explicitly rejects mismatched lengths.",
     "key_equation_ascii": "checkedVerifier p V (x, w) = (|w| == p(|x|)) && V(pair(x, w))",
     "glossary_anchors": [
       "computability-bb-ck",
@@ -106,7 +106,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.CookLevin.VerifierAssembly.original_inNP_to_framed",
-    "informal_claim": "Every decision problem L satisfying Complexity.InNP L also satisfies CookLevin.InNP (fun x.",
+    "informal_claim": "Every decision problem L in Complexity.InNP also satisfies CookLevin.InNP for the true-accepting predicate.",
     "key_tactic_idioms": [
       "simp",
       "exact",
@@ -117,5 +117,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Quantify exact polynomial degree overhead introduced by checkLength conjunction during."
+  "open_next_step": "Bound polynomial degree overhead from checkLength in original_inNP_to_framed."
 }

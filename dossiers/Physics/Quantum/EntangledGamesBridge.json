@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.EntangledGamesBridge",
   "fingerprints": {
-    "decl_sig_sha256": "4173a102b6464ec7464c65238c53c6e3fb7b80f7e8d40d41e4bb989c9c4d2341",
+    "decl_sig_sha256": "26e27519cdc7ffb9111a3f85361ea3c80a94b264d3d521feaf8d8c4d337cba3b",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -41,9 +41,9 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Full general two-player game threshold parallel-repetition theorem (not restricted.",
+    "hypothesis_delta": "Covers general finite two-player games with value < 1, not only XOR or free games.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Uses Mathlib4 Fintype, supremum, and.",
       "physlib_physlean": "Not covered in PhysLean/HepLean.",
       "coq_rocq": "No entangled nonlocal-game parallel repetition.",
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Imperfect single-round entangled value (< 1)",
       "formal_binder": "entangledValue G < 1",
-      "what_breaks_if_dropped": "In the Lean signature, entangledValue G < 1 ensures.",
+      "what_breaks_if_dropped": "entangledValue G < 1 keeps the interval (0, 1 - entangledValue G) nonempty.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.EntangledGames.threshold_parallel_repetition",
       "witness_module": "PhysProof.Physics.Quantum.EntangledGamesBridge"
@@ -106,7 +106,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.EntangledGames.threshold_parallel_repetition",
-    "informal_claim": "There exists kappa_0 > 0 such that for every finite.",
+    "informal_claim": "Proves exponential thresholdValue decay for games with entangledValue < 1.",
     "key_tactic_idioms": [
       "bidirectional Strategy i",
       "Born-rule and supremum e",

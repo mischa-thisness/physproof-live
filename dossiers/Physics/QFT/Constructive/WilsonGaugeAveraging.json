@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonGaugeAveraging",
   "fingerprints": {
-    "decl_sig_sha256": "830a4228d830b50ccafa66afbba46fd8787fdb2fc642772a9042f1eac666fbb8",
+    "decl_sig_sha256": "15ed8ce39ee1f244fa868cbbfb51e2c5d890c78d70c17ac1032c0c4afe6030a1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Averaging lattice observables over independent SU(N) site rotations annihilates open SU(2) paths while preserving.",
+    "physical_picture": "Averaging lattice observables over independent SU(N) site rotations via gaugeAverage annihilates open SU(2) paths while fixing closed gauge-invariant loops.",
     "paper_vs_kernel_trap": "Informal Elitzur proofs freely swap Gibbs and gauge integrals, whereas Lean requires proving joint product.",
     "key_equation_ascii": "integral (gaugeAverage F) d(wilsonGibbs P beta) = integral F d(wilsonGibbs P beta)",
     "glossary_anchors": [
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Continuity of the link observable",
       "formal_binder": "(hF : Continuous F)",
-      "what_breaks_if_dropped": "Without continuity of F, compact Borel joint integrability is unavailable, blocking.",
+      "what_breaks_if_dropped": "Without continuity of F, compact Borel joint integrability in integrable_joint fails, blocking Fubini swaps.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -105,7 +105,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.WilsonGaugeAveraging.integral_gaugeAverage",
-    "informal_claim": "On any finite periodic SU(N) torus, a continuous real observable and its.",
+    "informal_claim": "On any finite periodic SU(N) torus, a continuous real observable and its site-Haar gaugeAverage share identical Wilson-Gibbs expectation.",
     "key_tactic_idioms": [
       "exact",
       "apply",

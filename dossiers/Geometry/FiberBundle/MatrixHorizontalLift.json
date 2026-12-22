@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.MatrixHorizontalLift",
   "fingerprints": {
-    "decl_sig_sha256": "9400c8e32432111901d05b59a02c8e3a4907e9d99bb57dec37eabf6a5d69e2b9",
+    "decl_sig_sha256": "f06cb14fb800dd14bc44c30ba56b08e391f49f2f2220d2949101c91287c24758",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Driving a moving algebraic frame by a skew-Hermitian generator performs infinitesimal isometric rotations Formalized.",
+    "physical_picture": "Driving a moving matrix frame by a skew-Hermitian generator traces infinitesimal unitary rotations preserving inner products.",
     "paper_vs_kernel_trap": "Unlike finite-dimensional paper proofs, normed star-algebra right-unitarity requires a separate conjugation-ODE uniqueness proof, while matrix.",
     "key_equation_ascii": "g'(t) = -A(t)*g(t), A*=-A, tr(A)=0 => g(t) in SU(m)",
     "glossary_anchors": [

@@ -1,0 +1,128 @@
+{
+  "module": "PhysProof.Analysis.CStarAlgebra.ExtendedTraceIdealTransport",
+  "fingerprints": {
+    "decl_sig_sha256": "4df47b399843d2b25a8bdb19ab883d5bb954ea52211e3ab1c2c01764de8017a0",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "An additive bijection between extended trace cones of two non-unital C*-algebras induces an order isomorphism between their closed two-sided *-ideals.",
+    "formal_envelope": "Proves `traceConeEquiv_induces_closedIdeal_orderIso` in a unified universe `u` via hereditary ideal closure and indicator-trace idempotence.",
+    "proof_engine": "Lean 4 continuous functional calculus (`cfcₙ`) and Mathlib non-unital C*-algebra order theory."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "whole",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Pure-kernel proof over `{propext, Classical.choice, Quot.sound}`; scoped instances prevent global diamond collisions."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "PP-0249",
+        "role": "Clean-room operator-algebraic characterization of closed two-sided ideals from extended trace cones."
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Analysis.CStarAlgebra.ExtendedTraceIdealTransport",
+        "role": "Bijection between idempotent lower semicontinuous extended traces and closed two-sided *-ideals."
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Works directly on general non-unital C*-algebras with `StarOrderedRing` and `LowerSemicontinuous` extended traces without assuming separability or unitality.",
+    "ecosystem_parity": {
+      "mathlib4": "None: Mathlib lacks extended lower-semicontinuous trace cones and ideal-lattice reconstruction.",
+      "coq_rocq": "None.",
+      "isabelle_afp": "None.",
+      "physlib_physlean": "None.",
+      "other_lean": "None.",
+      "novelty_class": "first_known_formalization"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Pure operator-algebraic structure on arbitrary non-unital C*-algebras.",
+      "where_idealization_breaks": [
+        "Does not extend to Cuntz-semigroup or full Elliott classification beyond the closed two-sided ideal poset."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "open_next_step": "Connect closed two-sided ideal transport to von Neumann factor decomposition and modular trace classification.",
+  "pedagogy": {
+    "physical_picture": "Every closed two-sided *-ideal of a non-unital C*-algebra corresponds uniquely to an idempotent extended trace taking values in {0, ∞}, so any additive trace-cone equivalence preserves the entire ideal lattice.",
+    "paper_vs_kernel_trap": "Informal proofs treat `ClosedTwoSidedIdeal` hereditarily and apply `cfcₙ` cutoffs implicitly, whereas Lean requires proving `closedIdeal_hereditary` via `epsCut_le` and scoping `CoeFun`/`SetLike`/`PartialOrder` instances to avoid global typeclass diamonds.",
+    "key_equation_ascii": "Equiv (ExtendedTrace A) (ExtendedTrace B) -> ClosedTwoSidedIdeal A ≃o ClosedTwoSidedIdeal B",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "headline-scope-ledger"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Lower semicontinuity of extended traces",
+      "formal_binder": "ExtendedTrace.lowerSemicontinuous",
+      "what_breaks_if_dropped": "Without lower semicontinuity, the finite-value domain of an idempotent trace need not be topologically closed as a *-ideal.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.45,
+    "computation_weight": 0.15,
+    "information_weight": 0.4,
+    "unification_role": "pillar_spine",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "traceConeEquiv_induces_closedIdeal_orderIso",
+    "informal_claim": "An additive equivalence of extended lower-semicontinuous trace cones between non-unital C*-algebras induces an order isomorphism of closed two-sided *-ideals.",
+    "key_tactic_idioms": [
+      "cfcₙ_mono",
+      "SetLike.ext",
+      "LowerSemicontinuous.add",
+      "calc"
+    ],
+    "anti_goodhart_lesson": "Unify universe parameters `{A B : Type u}` and scope `CoeFun`/`SetLike`/`PartialOrder` instances to avoid bumped `max u v` universes and global instance diamonds.",
+    "difficulty_tier": "frontier_research"
+  },
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": null,
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      "traceConeEquiv_induces_closedIdeal_orderIso",
+      "idempotent_eq_indicatorTrace"
+    ]
+  }
+}

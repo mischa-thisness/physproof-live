@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridBoxSupportObstruction",
   "fingerprints": {
-    "decl_sig_sha256": "654a4f26efaca8f2c303596d639d84cd5b800bb4fdeb58c80d4183d9240146ec",
+    "decl_sig_sha256": "a7d9df65df9d5402ed2b34ebd396bd840eda7087f23d15ff521e562d194ab0be",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel elementary Finset product and projection combinatorics over Fin L x Fin L (0 sorrys, 0."
+    "audit_notes": "Pure-kernel elementary Finset product and projection combinatorics over Fin L x Fin L (0 sorrys, 0)."
   },
   "literature": {
     "bib_keys": [
@@ -32,7 +32,7 @@
     "lineage": {
       "origin": {
         "bib_key": "Mathlib4",
-        "ref": "Mathlib.Data.Finset.Prod (Cartesian product and biUnion",
+        "ref": "Mathlib.Data.Finset.Prod (Cartesian product and biUnion)",
         "role": "Provides Finset product, complement, and biUnion foundations on Fin L x Fin."
       },
       "direct_formalized_source": {
@@ -106,7 +106,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "complement_box_eq_univ_of_disjoint_everyLine",
-    "informal_claim": "If F and G are disjoint subsets of Fin L x Fin L, G contains.",
+    "informal_claim": "If disjoint G hits every line and F's complement sits in box R x S, then R and S are full.",
     "key_tactic_idioms": [
       "intro",
       "apply",

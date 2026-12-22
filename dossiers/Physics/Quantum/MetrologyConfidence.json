@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.MetrologyConfidence",
   "fingerprints": {
-    "decl_sig_sha256": "01afe39460adc0799665491b5045a7598a295d216898d348971fc2bdd14f76e1",
+    "decl_sig_sha256": "dacc99cadb81470652701a6a65b6b9aa792e0ee2e0c280fcaa124fc8fb7a1518",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces asymptotic Fisher-Cramer-Rao Gaussian approximations with exact finite-n Chebyshev coverage under bounded.",
+    "hypothesis_delta": "Uses finite-n Chebyshev coverage under bounded calibration bias.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "General variance exists; finite recursive.",
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Real interferometers yield finitely many detector clicks from an imperfectly calibrated fringe curve Formalized and typechecked.",
+    "physical_picture": "Finite noisy detector clicks map to a Chebyshev confidenceSet whose calibrated_coverage holds despite bounded fringe bias.",
     "paper_vs_kernel_trap": "Experimental papers assume asymptotic Gaussian errors and injective calibration, whereas the kernel widens intervals.",
     "key_equation_ascii": "|p - q(truth)| <= delta -> P(truth in confidenceSet) >= 1 - 1/(4*n*eps^2)",
     "glossary_anchors": [
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Bounded calibration discrepancy",
       "formal_binder": "(hcal : |p - q truth| ≤ delta)",
-      "what_breaks_if_dropped": "Uncompensated discrepancy between true click rate p and model q(truth) can.",
+      "what_breaks_if_dropped": "Uncompensated bias between p and q(truth) can break coverage.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.MetrologyConfidence.wrong_calibration_control",
       "witness_module": "PhysProof.Physics.Quantum.MetrologyConfidence"

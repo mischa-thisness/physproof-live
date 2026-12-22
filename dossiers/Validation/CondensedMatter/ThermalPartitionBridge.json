@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.CondensedMatter.ThermalPartitionBridge",
   "fingerprints": {
-    "decl_sig_sha256": "307c49005c5554507a7a015ac1ecc665694662b621f873feeeea2e6f6ed9df6f",
+    "decl_sig_sha256": "e6d058a9011f46ba9d547554a9c97e7edf376132c90f556667c5f319148bcac6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "The existing charge records, theorem types, and.",
+    "plain_thesis": "Checks thermal partition-noise limits on stored fractional-charge comparisons.",
     "formal_envelope": "Checks 28 kernel declarations in ThermalPartitionBridge.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, rw)."
   },

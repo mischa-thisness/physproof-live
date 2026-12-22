@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactTangent",
   "fingerprints": {
-    "decl_sig_sha256": "24b19fdf12783a1870e3926da6ae18181ec4f8681b1357cb822d35cfe7993887",
+    "decl_sig_sha256": "dbd8fbe94890a2dc9c914ff6e31b078feb3245af6c74af82d6164e1f2af8e225",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -42,7 +42,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Computes Mathlib GroupLieAlgebra vector field brackets via exponential chart pullbacks rather.",
+    "hypothesis_delta": "Computes Mathlib vector field brackets via chartField pullbacks, not BCH series.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Defines left-invariant vector-field Lie brackets.",
@@ -88,7 +88,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Extended identity-chart target membership of coordinate",
-      "formal_binder": "(hX : X ∈ (extChartAt 𝓘(ℝ, Model) (1 : Carrier)).target",
+      "formal_binder": "(hX : X ∈ (extChartAt 𝓘(ℝ, Model) (1 : Carrier)).target)",
       "what_breaks_if_dropped": "Without hX in the extended chart target, the inverse chart derivative.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -114,7 +114,7 @@
       "exact",
       "simp"
     ],
-    "anti_goodhart_lesson": "Uses Mathlib's intrinsic VectorField.lieBracket of left-invariant vector fields rather.",
+    "anti_goodhart_lesson": "Compute Mathlib's left-invariant vector field bracket directly in canonical_bracket_coordinates.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

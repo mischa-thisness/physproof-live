@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarGaussianTimeLocalization",
   "fingerprints": {
-    "decl_sig_sha256": "1eb72cccb0806ed9530538f0115bf6e621ba31c4b8b57f4483b32d178b071c24",
+    "decl_sig_sha256": "b440dfc498ee8149cd982de3c909acabb16529d56b2e03c836edab2c4884d3fb",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "Averaging a free massive scalar one-particle mode over a Gaussian time window damps high on-shell energies.",
     "paper_vs_kernel_trap": "Formal proofs swap time and momentum integrals freely, whereas Lean requires joint product-measure integrability and almost-everywhere Lp.",
-    "key_equation_ascii": "gaussianFourier m hm eps heps v f z = coefficientFourier m hm (dampedVector m hm eps ",
+    "key_equation_ascii": "gaussianFourier m hm eps heps v f z = coefficientFourier m hm (dampedVector m hm eps)",
     "glossary_anchors": [
       "aqft-wightman",
       "mathlib4"
@@ -105,7 +105,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "gaussianFourier_eq_damped",
-    "informal_claim": "Convolving a free massive one-particle Fourier coefficient with a Gaussian time kernel equals evaluating.",
+    "informal_claim": "Convolving a free massive one-particle Fourier coefficient with a Gaussian time kernel equals evaluating it on dampedVector.",
     "key_tactic_idioms": [
       "have",
       "rw",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.NumberTheory.Pi.PiExponentBridge",
   "fingerprints": {
-    "decl_sig_sha256": "a2e1e448e6ba2a27865b4c06e65d47dd05f2ddef6a6c8c76b0a0f89866bb8f42",
+    "decl_sig_sha256": "a722c187e1288a353550f626b4e523529621c9d59bce1a92ad2b3d7e6080db04",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "4168aa2df2056e49b51ea2b30380c74bee34f2e1de9693d6a2f8562f29db5938"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Pure number-theory bridge (no physical dynamics) re-exporting mu(pi) = 2 and Flint-Hills summability from vendored openai/math Result 017.",
-    "formal_envelope": "Re-exports mu(pi) = 2 and Flint-Hills summability from vendored OAI.PiExponent, and proves HasEffectiveIrrationalityBound Real.pi (2 +.",
+    "formal_envelope": "Re-exports mu(pi) = 2 and Flint-Hills summability from OAI.PiExponent, and proves HasEffectiveIrrationalityBound for pi at exponent 2 + epsilon.",
     "proof_engine": "Converts eventual q^(-nu) lower bounds into effective global constants C > 0, sums dyadic."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "CC0-1.0 pure-kernel bridge module (assert_pure_kernel and assert_no_sorry on all 15 theorems; PP-0170..PP-0172; scope=whole; zero sorrys; zero."
+    "audit_notes": "CC0-1.0 pure-kernel bridge module (assert_pure_kernel and assert_no_sorry on all 15 theorems; PP-0170..PP-0172; scope=whole; zero sorrys; zero)."
   },
   "literature": {
     "bib_keys": [
@@ -33,7 +33,7 @@
     "lineage": {
       "origin": {
         "bib_key": "Alekseyev2011",
-        "ref": "On convergence of the Flint Hills series (arXiv:1104.51",
+        "ref": "On convergence of the Flint Hills series (arXiv:1104.51)",
         "role": "Reduces convergence of sum 1 / (n^3 * sin(n)^2) to proving mu(pi)."
       },
       "direct_formalized_source": {
@@ -45,7 +45,7 @@
     },
     "hypothesis_delta": "Re-exports Alekseyev's Flint-Hills convergence already proved in vendored OAI.PiExponent, discharges conditional HasEffectiveIrrationalityBound premises in BorelNormality.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Upstream Mathlib4 contains Irrational Real.pi but neither mu(pi) = 2 nor Flint-Hills convergence.",
       "physlib_physlean": "No overlap; pure diophantine approximation and analytic series convergence.",
       "coq_rocq": "No formalization of mu(pi) = 2 or Flint-Hills series convergence exists.",
@@ -77,9 +77,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "How closely rational fractions p/q can approximate pi controls small-divisor resonances in sin(n) and rotational orbits {n *.",
+    "physical_picture": "Rational approximations p/q to pi govern small-divisor resonances in sin(n) and rotational orbits of n times pi modulo one.",
     "paper_vs_kernel_trap": "Asymptotic mu(pi) = 2 holds only for q >= Q(eps) (patched for 1 <= q < Q via OAI.PiExponent.uniform_pi_distance_of_eventual_lower_bound).",
-    "key_equation_ascii": "mu(pi) = 2; Summable (fun n => 1 / ((n + 1)^3 * sin(n + 1)^2)); D_N({n * pi}) = O(N^(",
+    "key_equation_ascii": "mu(pi) = 2; Summable (fun n => 1 / ((n + 1)^3 * sin(n + 1)^2)); D_N({n * pi}) = O(N^)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "pi-normality",
@@ -88,9 +88,9 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Strictly positive exponent slack epsilon > 0 above mu(p",
+      "hypothesis_label": "Strictly positive exponent slack epsilon > 0 above mu(p)",
       "formal_binder": "(hε : 0 < ε)",
-      "what_breaks_if_dropped": "At eps = 0, both OAI.PiExponent.pi_eventual_lower_bound and HasEffectiveIrrationalityBound fail their strict 2 < 2 +.",
+      "what_breaks_if_dropped": "At eps = 0, both OAI.PiExponent.pi_eventual_lower_bound and HasEffectiveIrrationalityBound fail their strict 2 < 2.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -134,5 +134,5 @@
       }
     ]
   },
-  "open_next_step": "Extract an explicit computable threshold Q(1) for exponent nu = 3 so pi_totalBaseDigit_unconditional can."
+  "open_next_step": "Extract an explicit computable threshold Q(1) for exponent nu = 3 so pi_totalBaseDigit_unconditional yields an explicit constant C0."
 }

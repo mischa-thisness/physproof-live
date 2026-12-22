@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.NumberTheory.Equidistribution.Multivariate",
   "fingerprints": {
-    "decl_sig_sha256": "a95ec5bcafff2f132f3f70f39453098d143c0a3dfe4daaba80ea4e260a465423",
+    "decl_sig_sha256": "8045b9dc156b728f4c179eabbee9240c28e2d44a5e8ac131bc2675d23e29d2cd",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -17,7 +17,7 @@
     }
   },
   "summary": {
-    "plain_thesis": "Pure harmonic analysis module establishing the multivariate Weyl equidistribution criterion and characterizing.",
+    "plain_thesis": "Pure harmonic analysis module proving the multivariate Weyl equidistribution criterion and torus polynomial density.",
     "formal_envelope": "This module equates torus Cesaro integration with vanishing nonzero mFourier.",
     "proof_engine": "Stone-Weierstrass span density of mFourier modes reduced."
   },
@@ -48,7 +48,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Torus theorems quantify over arbitrary Fintype index types d using.",
+    "hypothesis_delta": "Torus theorems quantify over arbitrary Fintype index types d rather than restricting solely to Fin d.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Extends Mathlib mFourier and Haar.",
@@ -82,9 +82,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Geometrically, discrete points fill a multidimensional torus uniformly precisely when every nonzero Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Textbooks equate unit tori with half-open cubes and shift sum indices, whereas Lean Formalized and typechecked directly inside the Lean 4.",
-    "key_equation_ascii": "(forall F in C((R/Z)^d, C), (1/N) sum_{m<N} F(x_m) -> integral F) <-> (forall k != 0,",
+    "physical_picture": "Discrete points fill UnitAddTorus uniformly precisely when every nonzero mFourier harmonic averages asymptotically to zero.",
+    "paper_vs_kernel_trap": "Textbooks identify tori with half-open cubes, whereas Lean maps coordinates through torusMk and mFourier_torusMk_eq_stdExp.",
+    "key_equation_ascii": "(forall F in C((R/Z)^d, C), (1/N) sum_{m<N} F(x_m) -> integral F) <-> (forall k != 0)",
     "glossary_anchors": [
       "lean4",
       "mathlib4",
@@ -94,7 +94,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Integer-lattice nonresonance of polynomial tuple",
-      "formal_binder": "(hP : ∀ k : d → ℤ, k ≠ 0 → ∃ l : ℕ, 1 ≤ l ∧ Irrational ",
+      "formal_binder": "(hP : ∀ k : d → ℤ, k ≠ 0 → ∃ l : ℕ, 1 ≤ l ∧ Irrational)",
       "what_breaks_if_dropped": "If some nonzero integer vector k eliminates all irrational.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "UnitAddTorus.not_denseRange_torusMk_sqrt_two_diag",

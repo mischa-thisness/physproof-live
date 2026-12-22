@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.CSPWriter",
   "fingerprints": {
-    "decl_sig_sha256": "82065293f640b8a7f92c9f458f752716d8f3bc880146ae3928c0ece470e0c8b7",
+    "decl_sig_sha256": "456525c0c25cb4135d6f0c2043acc0f55c5e878c3356df3280579a9ee82964e8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "For each local constraint event, the writer scans all 2^k bit patterns, first summing.",
-    "paper_vs_kernel_trap": "Prefix-free CNFSerialization.encode headers require knowing the total clause count before streaming any clause bits, forcing.",
+    "paper_vs_kernel_trap": "Prefix-free CSPWriter headers demand the total clause count before emitting clause bits, so event_count_def computes filtered counts before satisfiable_iff.",
     "key_equation_ascii": "(F.formula x).Satisfiable <-> (F.verifier x).constraints.Satisfiable  /\\  TM2Computab",
     "glossary_anchors": [
       "mathlib4",
@@ -128,5 +128,5 @@
       }
     ]
   },
-  "open_next_step": "Instantiate CSPWriter.Family directly on booleanized NPTableau constraints to complete."
+  "open_next_step": "Instantiate CSPWriter.Family directly on booleanized NPTableau constraints to complete the polynomial-time Cook-Levin formula printer."
 }

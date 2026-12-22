@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.MarkerEnvelope",
   "fingerprints": {
-    "decl_sig_sha256": "5bdc2d6fd5412f6f491b5ce595a97d1caf6710eb5ab8cbfe03231ab9ce862f2f",
+    "decl_sig_sha256": "1f9492d0e29815e4c5ae239fb997b36e0ff5877b7307fdf0dad5a28edd8dff56",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Defines a right-readable bit-stuffed certificate envelope that recovers the exact input-witness boundary from an unframed binary.",
-    "formal_envelope": "Defines escape (mapping each bit b to [false, b]), pack (question ++ [true, true].",
+    "formal_envelope": "Defines bit-stuffing escape (each bit b to [false, b]) and pack appending [true, true] before escaped envelope bytes.",
     "proof_engine": "Right-to-left structural induction on reversed bitlists combined with linear length arithmetic."
   },
   "epistemic_audit": {
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "When an unframed binary verifier receives x ++ w with no third delimiter symbol and no.",
-    "paper_vs_kernel_trap": "Standard unframed binary NP encodings concatenate witness w directly after raw input x, where x itself may.",
-    "key_equation_ascii": "unpack (pack x env) = some (x, env)  /\\  (|w| = witnessPolynomial(p)(|x|) /\\ unpack(x",
+    "physical_picture": "An unframed verifier scanning x ++ w from the right recognizes the unique [true, true] delimiter because escaped payload bits pair with false.",
+    "paper_vs_kernel_trap": "Raw concatenation x ++ w blurs the input-witness boundary whenever x contains arbitrary bits; escape guarantees right-to-left uniqueness.",
+    "key_equation_ascii": "unpack (pack x env) = some (x, env)  /\\  (|w| = witnessPolynomial(p)(|x|) /\\ unpack(x))",
     "glossary_anchors": [
       "lean4",
       "omega",

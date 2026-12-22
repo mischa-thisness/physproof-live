@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.SpectralTheory.BoundedTransformLift",
   "fingerprints": {
-    "decl_sig_sha256": "c38215ea228563d23ba7902e11dbb8dc3cc6f6ec41cebe217147b3e3e82a34ac",
+    "decl_sig_sha256": "a9f88f2d654c2d3f43604966d52dfe9560affcfc77f8f9e1b16ea0e639a75dd9",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Lifts the bounded-transform Borel spectral measure to an unbounded self-adjoint operator on any nontrivial.",
+    "plain_thesis": "Lifts the bounded-transform Borel spectral measure to an unbounded self-adjoint operator on a nontrivial Hilbert space.",
     "formal_envelope": "Proves Borel spectral representation on nontrivial complex Hilbert spaces, characterizing unbounded self-adjoint.",
     "proof_engine": "Pulls back Riesz-Markov projections along x / sqrt(1 + x^2)."
   },
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Mapping an unbounded real spectrum bijectively into (-1, 1) reduces unbounded self-adjoint spectral decompositions.",
-    "paper_vs_kernel_trap": "Totalizing fwdBoundedTransformFun over R creates junk preimages outside (-1, 1), requiring explicit proofs that spectral.",
+    "paper_vs_kernel_trap": "Totalizing fwdBoundedTransformFun on R adds preimages outside (-1, 1), requiring proofs that those projections vanish.",
     "key_equation_ascii": "B = T(1 + T^2)^{-1/2},  E_T(S) = E_B(fwd^{-1}(S) cap (-1, 1)),  x in dom(T) <==> int ",
     "glossary_anchors": [
       "mathlib4",
@@ -113,7 +113,7 @@
       "exact",
       "refine"
     ],
-    "anti_goodhart_lesson": "Explicitly proving zero projection mass on |t| >= 1 blocks.",
+    "anti_goodhart_lesson": "Proving zero spectral mass on |t| >= 1 blocks junk preimages.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

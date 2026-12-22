@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.AlgorithmicInfo.BusyBeaverHardwareBridge",
   "fingerprints": {
-    "decl_sig_sha256": "59efd1c24a8227d2d7343ed37a3478e4f4030c939f78da66c86c2b8ac575ae6d",
+    "decl_sig_sha256": "12311a0b04c9838eadd932eea3a15ce260db7b4d7443777f0b3fc227544d2a71",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Couples Busy Beaver halting-fuel dominance to B-bit-projected Stage3Isa user-mode and four-phase SocCore RTL execution, proving.",
+    "plain_thesis": "Couples Busy Beaver halting horizons to bit-vector user-mode orbits and four-phase SocCore RTL execution.",
     "formal_envelope": "Whole-scope pure-kernel proof (assert_pure_kernel) of BitVec B reachability < 2^B, U-mode 4-phase SocCore.",
     "proof_engine": "Transports Fintype.card (BitVec B) = 2^B pigeonhole orbit revisits across Equiv."
   },
@@ -33,12 +33,12 @@
     "lineage": {
       "origin": {
         "bib_key": "NielsenChuang2010",
-        "ref": "Ch. 3.1 (Finite-state automata periodicity vs universal",
+        "ref": "Ch. 3.1 (Finite-state automata periodicity vs universal)",
         "role": "Theoretical distinction between bounded-memory periodic state spaces and unbounded halting functions"
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "Foundations.AlgorithmicInfo.BusyBeaverHardwareBridge (P",
+        "ref": "Foundations.AlgorithmicInfo.BusyBeaverHardwareBridge (P)",
         "role": "Bridges PhysProof BusyBeaver theory directly to Stage3Isa U-mode orbits and SocCore four-phase."
       },
       "modern_refinements": []

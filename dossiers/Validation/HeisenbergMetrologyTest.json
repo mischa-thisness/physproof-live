@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.HeisenbergMetrologyTest",
   "fingerprints": {
-    "decl_sig_sha256": "f5a029473ea9840ec3d46ab09e1f0cf1d191bec614d8a3390eab0bb778c00ac4",
+    "decl_sig_sha256": "19813a68ea9cd6b064d5a7ab50eea4deef3d24a86f2f0b4a4b7d139c04e879f2",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "318d157002b1baf2c1afc7b73ea5986dfd030da8a8abf4df52da5202dae361ed"
   },
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "NOON-State Phase Estimation — Four quantum-metrology.",
     "formal_envelope": "Checks 53 kernel declarations in HeisenbergMetrologyTest.",
-    "proof_engine": "Verified via Lean 4 kernel (norm_num, have)."
+    "proof_engine": "Kernel proofs via norm_num, simp, rw."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",

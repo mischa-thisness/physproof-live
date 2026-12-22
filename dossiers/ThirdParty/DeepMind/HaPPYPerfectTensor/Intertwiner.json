@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.HaPPYPerfectTensor.Intertwiner",
   "fingerprints": {
-    "decl_sig_sha256": "40b6962609567e1d7328bfe915dd6890b87b27a354bb17fd5e80791afb7f5ac8",
+    "decl_sig_sha256": "f4f423af8f5018e027a8ee731fff49c78d7e108db57e7e26ffd6ee32b4521c48",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -81,7 +81,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Contracting input spin legs with a sitewise unitary SU(2)-invariant bilinear form converts a raw.",
+    "physical_picture": "Contracting input legs with a unitary SU(2)-invariant form turns a tensor bipartition into an equivariant intertwiner.",
     "paper_vs_kernel_trap": "In pen-and-paper proofs, tensor bipartitions of an SU(2)-invariant state are treated directly as equivariant maps.",
     "key_equation_ascii": "intertwinerOfTensor(A, U, I) = bipartitionOp(A, I) comp (bigotimes_{i in A} U_i); IsI",
     "glossary_anchors": [

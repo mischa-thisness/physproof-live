@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.MapSecondMachine",
   "fingerprints": {
-    "decl_sig_sha256": "10e6b7aa3f120efa212c1f521211aa4fa677fadf95d0b4386f09d4e94d0e88cf",
+    "decl_sig_sha256": "ada41bbf0634f13985991789f5949aa89e0a3dcc89fe58be1b5b26c842e9e05c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -76,8 +76,8 @@
   },
   "pedagogy": {
     "physical_picture": "Given a unary-framed pair pairBits (question, word) on one LIFO input stack, an eight-label wrapper counts.",
-    "paper_vs_kernel_trap": "On paper a subroutine leaves neighboring tuple components untouched on separate regions of tape, whereas in Mathlib.",
-    "key_equation_ascii": "P : PolyProgram ea eb f  ==>  polyProgram P : PolyProgram (pairEncoding ec ea) (pairE",
+    "paper_vs_kernel_trap": "Paper proofs leave untouched tuple components on idle tape regions, whereas MapSecondMachine shelters them explicitly on Fin 3 extra stacks.",
+    "key_equation_ascii": "P : PolyProgram ea eb f  ==>  polyProgram P : PolyProgram (pairEncoding ec ea) (pairE)",
     "glossary_anchors": [
       "mathlib4",
       "constructivity",

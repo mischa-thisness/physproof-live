@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Mathlib.HilbertTensorProduct",
   "fingerprints": {
-    "decl_sig_sha256": "04560e50586eceeafcf0330c6213cd0ca73c1975bc99388733bde6f328a221b0",
+    "decl_sig_sha256": "a65826673c86650c52d2d274887ffdf8749f279b6952893f57df8793bce2c366",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Thin Mathlib completion wrapper aliasing UniformSpace.Completion under symmetric and exterior sector names while forwarding.",
     "formal_envelope": "Defines HilbertSymmetricPower and HilbertExteriorPower as unconstrained UniformSpace.Completion aliases and forwards UniformSpace, CompleteSpace.",
-    "proof_engine": "Typeclass forwarding across Mathlib uniform-space completion infrastructure via exact."
+    "proof_engine": "Typeclass forwarding across Mathlib uniform-space completion infrastructure via exact inferInstance projections on HilbertSymmetricPower and HilbertExteriorPower."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Intended downstream for Fock-space sectors, this file itself provides only abstract metric completion turning.",
+    "physical_picture": "Intended downstream for Fock-space sectors, this wrapper aliases UniformSpace.Completion under symmetric and exterior sector names.",
     "paper_vs_kernel_trap": "Defining new Lean type names over UniformSpace.Completion hides inherited typeclasses, requiring explicit inferInstance transport.",
     "key_equation_ascii": "HilbertSymmetricPower S := UniformSpace.Completion S",
     "glossary_anchors": [
@@ -103,17 +103,7 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": null,
-  "ai_rlvr": {
-    "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "HilbertSymmetricPower",
-    "informal_claim": "For any complex pre-Hilbert space over a SeminormedAddCommGroup, the UniformSpace.Completion alias HilbertSymmetricPower.",
-    "key_tactic_idioms": [
-      "exact",
-      "simp"
-    ],
-    "anti_goodhart_lesson": "Do not conflate algebraic tensor powers with complete Hilbert spaces.",
-    "difficulty_tier": "grad_research"
-  },
+  "ai_rlvr": null,
   "explorer_hooks": null,
   "open_next_step": "Provide dense isometric embedding maps and universal continuous-linear extension lemmas."
 }

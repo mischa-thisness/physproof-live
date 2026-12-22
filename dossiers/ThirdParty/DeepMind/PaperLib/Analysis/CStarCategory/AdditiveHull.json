@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.CStarCategory.AdditiveHull",
   "fingerprints": {
-    "decl_sig_sha256": "51e0e84b191113c8eefe0afba545561b73432510b923ec6a1048365bcab601f7",
+    "decl_sig_sha256": "39ec2271a19135bf5b25d6fddc5db40a3d184f9031085cdeb49a60c129d24b78",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -17,7 +17,7 @@
     }
   },
   "summary": {
-    "plain_thesis": "Constructs the intrinsic matrix additive hull C*-category over finite object lists and proves its.",
+    "plain_thesis": "Constructs the intrinsic matrix additive hull over finite object lists and proves its direct-sum star-category structure.",
     "formal_envelope": "Covers universe-polymorphic possibly non-unital C*-categories over finite object lists, while direct-sum decompositions.",
     "proof_engine": "Equips typed morphism matrices with block composition, conjugate-star involution, intrinsic."
   },
@@ -80,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Provides pure C*-categorical block-matrix machinery motivating finite orthogonal direct sums of superselection sectors Formalized and typechecked directly inside the Lean 4 kernel without.",
+    "physical_picture": "Block-matrix morphisms in `AdditiveHullHom` encode finite orthogonal direct sums purely inside an abstract operator category.",
     "paper_vs_kernel_trap": "Textbooks invoke Hilbert representations for matrix norms, whereas Lean builds the C*-norm intrinsically from column.",
     "key_equation_ascii": "(comp A g f).entry k i = sum_j A.comp (g.entry k j) (f.entry j i) /\\ (starHom A f).en",
     "glossary_anchors": [
@@ -117,7 +117,7 @@
       "have",
       "exact"
     ],
-    "anti_goodhart_lesson": "Constructs the block-matrix C*-norm intrinsically from base hom-norms rather.",
+    "anti_goodhart_lesson": "Constructing the block-matrix norm intrinsically from base hom-norms prevents smuggling an external Hilbert-space representation.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.OutputDefinability",
   "fingerprints": {
-    "decl_sig_sha256": "f9cd00a2490e278279da3f990577401591a1de80bf9a2d58041267c9cce09d1e",
+    "decl_sig_sha256": "f53cc8f92f445b0b5c73212952061787397bd6520620c40d767f2fe39464e17b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -26,7 +26,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Apache-2.0 upstream port from OpenAI math (RankGraph/OutputDef.lean, lines 28-153, commit adc7f124; note."
+    "audit_notes": "Apache-2.0 upstream port from OpenAI math (RankGraph/OutputDef.lean, lines 28-153, commit adc7f124; note)."
   },
   "literature": {
     "bib_keys": [
@@ -82,7 +82,7 @@
   "pedagogy": {
     "physical_picture": "Compiles high-level finite pattern dispatch into linear bit-stream concatenation: because Output has binary conditionals.",
     "paper_vs_kernel_trap": "Informal reductions treat loop indices as named variables, whereas Output r indexes registers positionally.",
-    "key_equation_ascii": "Def b /\\ OutDef e ==> OutDef (fun x a => (List.range (b x a)).flatMap (fun i => e x (",
+    "key_equation_ascii": "Def b /\\ OutDef e ==> OutDef (fun x a => (List.range (b x a)).flatMap (fun i => e x))",
     "glossary_anchors": [
       "expr-dag",
       "constructivity",
@@ -93,7 +93,7 @@
     {
       "hypothesis_label": "BoundedExpr definability of finite-type selector i over",
       "formal_binder": "(hi : FDef i)",
-      "what_breaks_if_dropped": "Here FDef i requires BoundedExpr predicate definability PDef (fun x.",
+      "what_breaks_if_dropped": "Here FDef i requires BoundedExpr predicate definability PDef (fun x).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -111,7 +111,7 @@
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
     "headline_decl": "PhysProof.CookLevin.BoundedExpr.OutDef.finiteBind",
-    "informal_claim": "For any Fintype I, any FDef-definable selector i : List Bool ->.",
+    "informal_claim": "For any Fintype index type I and FDef selector i, finiteBind selects and emits the corresponding OutDef bitstring.",
     "key_tactic_idioms": [
       "simp",
       "obtain",

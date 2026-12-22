@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.CoulombDiracQuantization",
   "fingerprints": {
-    "decl_sig_sha256": "6c661411a60cfacb4cc741e8a28ca44c37ba375e806a70dfd0063f4e5babb4ab",
+    "decl_sig_sha256": "8eb30a3d237f134a4a709bce01b2729635a1b24ea041534102b875db9b4d32e7",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "d40ce806b5d7864af95f7d9b81eea6d5ea07bc3c1a3c667562dca600a317485c"
   },
@@ -123,7 +123,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Stationary infinite-mass point-nucleus Dirac.",
       "where_idealization_breaks": [
-        "2S_1/2 - 2P_1/2 Lamb shift (~1.058 GHz."
+        "2S_1/2 - 2P_1/2 Lamb shift (~1.058 GHz)."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -137,9 +137,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "For a relativistic electron in a Coulomb field, terminating radial polynomial wavefunctions Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Theorem energy_neg_k proves energy depends only on kappa squared, so pure Dirac theory Formalized and typechecked directly inside the Lean 4.",
-    "key_equation_ascii": "E(a,N,k) = (N + sqrt(k^2 - a^2)) / sqrt((N + sqrt",
+    "physical_picture": "Terminating radial polynomial solutions of a relativistic electron in a Coulomb field lock the bound-state energy to discrete quantum numbers.",
+    "paper_vs_kernel_trap": "Because energy_neg_k shows energy depends only on kappa squared, polynomial quantization alone cannot separate opposite-parity spin-orbit partners.",
+    "key_equation_ascii": "E(a,N,k) = (N + sqrt(k^2 - a^2)) / sqrt((N + sqrt))",
     "glossary_anchors": [
       "empirical-omnibus"
     ]
@@ -163,12 +163,12 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (rest-mass-normalized energy E / m_e c^2",
+    "si_dimensions": "1 (rest-mass-normalized energy E / m_e c^2)",
     "codata_or_pdg_anchor": "CODATA 2022 alpha^-1 = 137.035999177(21); H",
     "characteristic_lab_scale": "Hydrogen gross transitions (~0.73-2.47 PHz)",
     "breakdown_scale": "~1 GHz Lamb shift (lifts j-degeneracy)",
     "falsification_protocol": {
-      "observable_inequality": "energy a N (-k) = energy a N k and E(a,N,k) =",
+      "observable_inequality": "energy a N (-k) = energy a N k and E(a,N,k).",
       "apparatus_class": "Frequency-comb UV/optical hydrogen laser",
       "refuting_outcome": "Sub-kHz 1S-2S and 2S-6P measurements refuting",
       "executable_check_ref": "PhysProof.hydrogen_dirac_first_transition_fittable"
@@ -186,5 +186,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove that square-integrability of formal."
+  "open_next_step": "Prove L2 decay forces Dirac series termination."
 }

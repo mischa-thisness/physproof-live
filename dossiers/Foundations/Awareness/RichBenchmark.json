@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Awareness.RichBenchmark",
   "fingerprints": {
-    "decl_sig_sha256": "a460a780e523d6a755eb0120ca50a666a1c6876e7e2aa6dd95604bacd5626347",
+    "decl_sig_sha256": "49df7c305fbf2d8cb7b4a771ec5f641793b7d15fccfd22d021b1a6cb76166e5b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Maps [predictedLo, predictedHi] to midpoint predicted and half-width errorBound =.",
+    "hypothesis_delta": "Maps each closed interval [predictedLo, predictedHi] to its midpoint and half-width errorBound via toPoint.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "uses Mathlib Set.Icc and abs.",
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "When a measurement's full uncertainty bar sits inside a predicted interval [predictedLo Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "toPoint sets errorBound solely to the theoretical half-width (predictedHi - predictedLo) / 2 Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Whenever a measurement uncertainty bar lies inside [predictedLo, predictedHi], the midpoint lies within one half-width of the measured value.",
+    "paper_vs_kernel_trap": "toPoint discards experimental uncertainty width once consistentWith holds, storing only the theoretical half-width (predictedHi - predictedLo) / 2 as errorBound.",
     "key_equation_ascii": "EmpiricallyAnchoredInterval B -> forall e in B.pointProjection, |e.predicted - e.meas",
     "glossary_anchors": [
       "assert-pure-kernel",

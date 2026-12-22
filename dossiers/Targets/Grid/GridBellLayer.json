@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridBellLayer",
   "fingerprints": {
-    "decl_sig_sha256": "4c76f58f06b82d6e2eec364a29fa48f496fe38987b8f2302823a6a37f00c1536",
+    "decl_sig_sha256": "9cb4fb45d663f2521f4c6c1b0a7ecacee444ab8a9fb3c9a89333ce1d9f19a294",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Constructs a single-depth layer of canonical Bell dimers across pairwise vertex-disjoint grid edges and proves its.",
+    "plain_thesis": "Builds a depth-1 layer of disjoint Bell dimers and proves its local ground-state and entropy laws.",
     "formal_envelope": "Defines bellEdgeLayer and bellLayerState on L by L qubit grids, proves disjoint local gates.",
     "proof_engine": "Inductive disjoint-support partial-trace invariance and unitary conjugation from GridLayerGround."
   },
@@ -31,7 +31,7 @@
     "lineage": {
       "origin": {
         "bib_key": "LiebRuskai1973",
-        "ref": "Sec. II (partial trace and subsystem von Neumann entrop",
+        "ref": "Sec. II (partial trace and subsystem von Neumann entrop)",
         "role": "Foundation for subsystem reduced density matrices and single-endpoint log 2 Bell entropy"
       },
       "direct_formalized_source": {
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Laying non-overlapping two-qubit Bell dominoes across an L by L qubit grid locks each covered edge.",
-    "paper_vs_kernel_trap": "Tensor diagrams treat parallel disjoint gates as order-free and invisible to outside partial traces, whereas runEdgeLayers executes.",
+    "paper_vs_kernel_trap": "Tensor diagrams treat disjoint gates as order-free, whereas runEdgeLayers executes a list sequentially.",
     "key_equation_ascii": "rho_{e}(bellLayerState es) = |Phi+_e><Phi+_e|; S({v}) = log 2",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -86,7 +86,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Pairwise edge-endpoint disjointness",
-      "formal_binder": "(hd : es.Pairwise (fun e f => Disjoint (EdgeSites e) (E",
+      "formal_binder": "(hd : es.Pairwise (fun e f => Disjoint (EdgeSites e) (E)))",
       "what_breaks_if_dropped": "Without pairwise vertex disjointness hd, EdgeLayer L 2 cannot be constructed, sequential Bell.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -105,14 +105,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "bellLayerState_endpoint_entropies",
-    "informal_claim": "For every edge e in a pairwise vertex-disjoint list es of grid edges, each.",
+    "informal_claim": "Every edge in disjoint list es yields a Bell reduced state and log 2 entropy.",
     "key_tactic_idioms": [
       "simp",
       "rw",
       "exact",
       "have"
     ],
-    "anti_goodhart_lesson": "Verifies subsystem entropies directly on the executed global state vector rather.",
+    "anti_goodhart_lesson": "Checks endpoint entropies directly on bellLayerState, not an abstract model.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

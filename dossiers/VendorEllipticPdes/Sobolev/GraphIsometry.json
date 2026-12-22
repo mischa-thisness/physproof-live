@@ -1,7 +1,7 @@
 {
   "module": "EllipticPdes.Sobolev.GraphIsometry",
   "fingerprints": {
-    "decl_sig_sha256": "fce611756de7ec237b5d9858d6992552f18645321aa3c428ac2bad57495adecc",
+    "decl_sig_sha256": "c5e96c9a1561a68cf7b620c97d468ba187714f7d6319e16212de0e6cce188e41",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -17,7 +17,7 @@
     }
   },
   "summary": {
-    "plain_thesis": "A linear isometry equivalence e : E ≃ₗᵢ[ℝ] E' of.",
+    "plain_thesis": "Transports H1Graph and H01 across linear isometries of Euclidean space.",
     "formal_envelope": "Checks 19 kernel declarations in GraphIsometry.",
     "proof_engine": "Verified via Lean 4 kernel (simp, rw)."
   },

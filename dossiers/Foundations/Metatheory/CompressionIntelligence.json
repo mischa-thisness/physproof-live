@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Metatheory.CompressionIntelligence",
   "fingerprints": {
-    "decl_sig_sha256": "f69159c91eef77184243839872ac74be1424891aa0a97f0c0074216ffa73e85a",
+    "decl_sig_sha256": "7f774ef99578bea4b444873250dd58a6440a4d1ad1e6a15b0f5a51864b25df1e",
     "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
     "empirical_links_sha256": "3248c26b63cc2892cd2d85428e5f92dc172ef53f73e49e957e75aff051fdc34c"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Compiles seventeen claims from a two-part.",
-    "formal_envelope": "Two finite enum lookup tables (classifyEntropyClaim over 8.",
+    "formal_envelope": "Two finite lookup tables classifyEntropyClaim and classifyCrossEntropyClaim audited by decide.",
     "proof_engine": "Decidable enum filtering via decide paired."
   },
   "epistemic_audit": {
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Pure E0 discrete information-theory and metatheoretic ledger with zero physical or neural Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "The audit theorems compression_claims_audit, part2_claims_audit, and series_claims_audit only Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Pairs discrete cross-entropy claims with finite EntropyClaim and CrossEntropyClaim audit tables; three frontier theorems retain sorry.",
+    "paper_vs_kernel_trap": "compression_claims_audit and part2_claims_audit count hardcoded enum labels, while three named gap theorems remain sorry.",
     "key_equation_ascii": "H(p) <= H(p, q) = H(p) + D_KL(p || q); |provenInH",
     "glossary_anchors": [
       "permanent-sorry-registry"
@@ -86,7 +86,7 @@
     {
       "hypothesis_label": "Non-singleton distribution space",
       "formal_binder": "(∃ r₀ : FinDist α, r₀ ≠ p)",
-      "what_breaks_if_dropped": "The hypothesis (exists r0 : FinDist alpha, r0 !=.",
+      "what_breaks_if_dropped": "The hypothesis.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.SpecialOrthogonalReflections",
   "fingerprints": {
-    "decl_sig_sha256": "43a7e469e56f167845adcdb9562489691e23a45129307055a072d6da31f53b4c",
+    "decl_sig_sha256": "309323e79a67f789a6bc607ebecc74517fee8c0d1bbdd2f0e995079da0547b45",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,8 +77,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In finite-dimensional Euclidean geometry, every orientation-preserving orthogonal matrix decomposes into an even Formalized Formalized.",
-    "paper_vs_kernel_trap": "Textbooks identify orthogonal matrices with Euclidean isometries, whereas Lean bridges Matrix and LinearIsometryEquiv Formalized.",
+    "physical_picture": "Every proper orthogonal matrix factors into an even number of hyperplane reflections via exists_even_reflection_factorization.",
+    "paper_vs_kernel_trap": "Texts conflate matrices with Euclidean isometries, whereas Lean transports explicitly between matrixHom and isometryHom.",
     "key_equation_ascii": "det(matrixHom e) = det(e); A in SO(n) -> exists vs, Even vs.length and A = prod_v ref",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -111,7 +111,7 @@
     "informal_claim": "Every matrix in SpecialOrthogonalGroup n factors as a product.",
     "key_tactic_idioms": [
       "Matrix.toEuclideanLin tr",
-      "parity tracking of det ="
+      "parity tracking of det."
     ],
     "anti_goodhart_lesson": "Bridging concrete Fin n matrices to Mathlib EuclideanSpace.",
     "difficulty_tier": "grad_research"

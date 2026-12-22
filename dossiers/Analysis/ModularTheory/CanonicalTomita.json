@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ModularTheory.CanonicalTomita",
   "fingerprints": {
-    "decl_sig_sha256": "1e4449368bedf55889eaed0a1be5447d6fdd150ced2d9b4cf7f46e4acb3a9322",
+    "decl_sig_sha256": "5bd9304603ada97348afe04e100c46f65bc07f59c34d596338e4b8f2474c85f7",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -17,7 +17,7 @@
     }
   },
   "summary": {
-    "plain_thesis": "Identifies the closed Tomita graph with the J-twisted spectral half-graph via bounded square-root calculus to build.",
+    "plain_thesis": "Identifies the closed Tomita graph with the J-twisted spectral half-graph via bounded roots.",
     "formal_envelope": "Applies unit-interval continuous functional calculus and logit pullbacks to construct StandardModularData on complete complex.",
     "proof_engine": "Cancels strictly positive root sums on the unit interval to bridge bounded."
   },
@@ -46,7 +46,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Characterizes the closed Tomita graph via bounded unit-interval operators rootA and coRootA instead.",
+    "hypothesis_delta": "Characterizes the closed Tomita graph via bounded operators `rootA` and `coRootA` instead of unbounded closures.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Builds on Mathlib4 UnitInterval continuous.",
@@ -81,7 +81,7 @@
   },
   "pedagogy": {
     "physical_picture": "Bounded spectral coordinates compress an unbounded modular operator onto the unit interval where strictly positive root.",
-    "paper_vs_kernel_trap": "Because intervalLogit degenerates at zero and one, Lean splits boundary endpoints via intervalWeight while inverting rootA plus.",
+    "paper_vs_kernel_trap": "Because intervalLogit blows up at endpoints, Lean splits them via intervalWeight while inverting rootA and coRootA.",
     "key_equation_ascii": "halfResolvent (intervalLogit r) = sqrt(r) / (sqrt(r) + sqrt(1 - r))",
     "glossary_anchors": [
       "mathlib4",
@@ -109,7 +109,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
-    "headline_decl": "intervalRoot",
+    "headline_decl": "PhysProof.ModularTheory.BoundedRecovery.intervalRootSum_mul_halfRes",
     "informal_claim": "Defines the continuous complex-valued function on the compact unit interval sending each coordinate r.",
     "key_tactic_idioms": [
       "rw",

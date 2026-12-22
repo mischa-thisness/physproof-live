@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.QuantumGravity.MyrheimMeyerHighDimTest",
   "fingerprints": {
-    "decl_sig_sha256": "4df946ca9bcb5aae8b7ff94fa313147e95cfe212dfc53e8de5f73b64c868c11e",
+    "decl_sig_sha256": "c811a16d192089da08a4356922711eb99e49f2b0abcea8f647c0d5d4f4a275dc",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "daaa528cd24315b7dae47d9a7e46cbe06f2ea736242acc4872e1e154853699c1"
   },

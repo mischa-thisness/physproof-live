@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.FiniteQuantumPOVMDecoding",
   "fingerprints": {
-    "decl_sig_sha256": "70c48abc11063c7d114d7dbb82256e4424828c7fa4dae3137e1352796f3b6bad",
+    "decl_sig_sha256": "8a72a68d6eb54d6899b02f71887138f078ceee73b6fa0cede3b89b5aa3634fcf",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -43,7 +43,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Proves the linear decoding error bound against measured Shannon information deficit without.",
+    "hypothesis_delta": "Proves the linear decoding error bound against measured Shannon information deficit without requiring projective measurements.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses Mathlib Finset optimization and.",
@@ -90,7 +90,7 @@
     {
       "hypothesis_label": "Zero marginal outcome probability in Born joint vanishi",
       "formal_binder": "(hx : (Λ.measure (ensembleMean p ρ) x : ℝ) = 0)",
-      "what_breaks_if_dropped": "When the marginal outcome probability is positive, marginal summation forces.",
+      "what_breaks_if_dropped": "When the marginal outcome probability is positive, marginal summation forces at least one joint Born weight bornJoint p ρ Λ (i, x) to remain nonzero.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -115,7 +115,7 @@
       "exact",
       "simp"
     ],
-    "anti_goodhart_lesson": "Pairing mapDecoder_error_le_deficit with halfZX and Helstrom control theorems verifies both.",
+    "anti_goodhart_lesson": "Pairing mapDecoder_error_le_deficit with halfZX_decoding_control verifies both the entropy-deficit bound and exact tie-breaking behavior.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {
@@ -130,5 +130,5 @@
       }
     ]
   },
-  "open_next_step": "Tighten the linear entropy-deficit inequality 1 - max r <=."
+  "open_next_step": "Tighten the linear entropy-deficit inequality 1 - max r."
 }

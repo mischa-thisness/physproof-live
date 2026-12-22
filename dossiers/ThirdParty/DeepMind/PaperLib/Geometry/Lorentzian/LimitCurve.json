@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lorentzian.LimitCurve",
   "fingerprints": {
-    "decl_sig_sha256": "2f9ee071b8e620fcec1a119de33f5828b80d51f84cfb0e045dcae9e5182da0b5",
+    "decl_sig_sha256": "657396bfe925f151e8bf114b271bfeeabce7900c33871e8a3e1b8d3b38bfce00",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -26,7 +26,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel Apache-2.0 analytic curve-compactness formalization with a 2D Minkowski timelike-to-null limit witness."
+    "audit_notes": "Pure-math Apache-2.0 PaperLib port; zero sorrys, zero custom axioms."
   },
   "literature": {
     "bib_keys": [
@@ -46,7 +46,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces C1 derivative convergence with integrated chart-cone seminorm bounds and a uniform.",
+    "hypothesis_delta": "Replaces C1 derivative limits with integrated chart-cone seminorm bounds and uniform convergence.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Applies Mathlib Arzela-Ascoli and Bochner.",
@@ -80,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Even when timelike worldlines oscillate without velocity convergence or approach light speed, their uniform.",
+    "physical_picture": "Even when worldlines oscillate without velocity convergence, Arzela-Ascoli extracts a uniformly convergent causal limit curve.",
     "paper_vs_kernel_trap": "Uniformly convergent Lipschitz curves lack velocity limits, so Lean integrates chart-cone bounds with positive Riemannian.",
     "key_equation_ascii": "beta_n -> gamma uniformly & LipCausal(beta_n) => LipCausal(gamma)",
     "glossary_anchors": [
@@ -117,7 +117,7 @@
       "exact",
       "obtain"
     ],
-    "anti_goodhart_lesson": "Working with locally Lipschitz curves rather than smooth curves avoids.",
+    "anti_goodhart_lesson": "Locally Lipschitz curves in `isLipFutureCausalCurveOn_of_tendstoUniformlyOn_Icc` avoid assuming limit smoothness.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.BoundedVerificationAsymmetry",
   "fingerprints": {
-    "decl_sig_sha256": "0912b1199582bb92560f89ebb13199099d3d15f87c8d20169cbb978d05c60204",
+    "decl_sig_sha256": "54427de4f1b74c1951f3bb4616d69dd49e60e3d680ffe476f5135a7520a7035a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Checking one k-bit combination is immediate, and brute-forcing all 2^k settings is finite Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Enumerating all k-bit witnesses spans a finite cube of size 2^k, contrasting sharply with undecidable unbounded halting search.",
     "paper_vs_kernel_trap": "Prose equates length-k lists with k-bit tuples and invokes asymptotic 2^n >> n^d informally.",
     "key_equation_ascii": "card (Vector Bool k) = 2^k  /\\  (exists u, u.length = k /\\ V(x ++ u) = true) <-> exis",
     "glossary_anchors": [

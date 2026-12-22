@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CellProbeCleanRoom0",
   "fingerprints": {
-    "decl_sig_sha256": "36fa98d8fe1d66e0d47028c956c9bd68fac30816cbe2f90df3a836b912acb6f0",
+    "decl_sig_sha256": "6036046f2de38d9b14938e5707680ba6fd42937d0fdb04b02ac0735d91965ffb",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "a889d7a2ed8b8f00b8051d91aa1b3fc20fdf33b243daaf758678f5470db0811a"
   },

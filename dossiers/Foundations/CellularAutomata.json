@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.CellularAutomata",
   "fingerprints": {
-    "decl_sig_sha256": "82e167be93d99a6f9cdc55f9a28ed36cb2855397fa79cefa720ac2dd0a1cc55c",
+    "decl_sig_sha256": "6d5db77cc822ab326ac5028a6cddb9d9820c3e39f529ed58e31c434da8f1d128",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Defines radius-1 1D deterministic cellular automata over configurations Z -> S and proves.",
+    "plain_thesis": "Defines radius-1 one-dimensional deterministic cellular automata over configurations Z -> S and proves reversible evolutions are injective.",
     "formal_envelope": "Elementary function-iteration scaffolding over 1D lattice configurations Z -> S with unused.",
     "proof_engine": "Structural induction on step count n lifts one-step reversibility."
   },
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Single-step reversibility",
       "formal_binder": "(hrev : ca.IsReversible)",
-      "what_breaks_if_dropped": "Dropping hrev : ca.IsReversible (Function.Injective ca.globalRule) permits dissipative constant rules such.",
+      "what_breaks_if_dropped": "Dropping hrev : ca.IsReversible (Function.Injective ca.globalRule) permits dissipative constant rules that collapse distinct configurations onto one output state.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

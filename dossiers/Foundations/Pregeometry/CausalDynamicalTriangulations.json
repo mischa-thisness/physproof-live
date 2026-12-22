@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.CausalDynamicalTriangulations",
   "fingerprints": {
-    "decl_sig_sha256": "be1c4f3a1fb76f38bda47141a0c8955939a655909718af485958540317da34bb",
+    "decl_sig_sha256": "97f2e9a60a627016c1fd03a5664d12168b60d9d124f924cc2856f7076ecdd697",
     "axiom_closure_sha256": "6847565f4219a6da5a278075fa6683064dc7e121b922ff880a26c6e798d6fa97",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Causal dynamical triangulations model Lorentzian pregeometry via simplicial complexes with discrete time slices whose adjacent vertices.",
-    "paper_vs_kernel_trap": "cdtPhaseStructure and cdtSpectralDimensionReduction are placeholder axioms over opaque propositions, and cdtReggeLimit merely factors (kappad + Delta) *.",
+    "paper_vs_kernel_trap": "cdtPhaseStructure and cdtSpectralDimensionReduction are placeholder axioms over opaque props, and cdtReggeLimit only regroups (kappad + Delta) * numSimplices.",
     "key_equation_ascii": "S_CDT(F) = -kappa0 * N_0(F) + (kappad + Delta) * N_d(F)",
     "glossary_anchors": [
       "custom-axiom",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.DobrushinSokal.HypergraphPartition",
   "fingerprints": {
-    "decl_sig_sha256": "565241156823355634b5b9bbbd66cc841a5c5d3ca08abef73f5f312bede2241a",
+    "decl_sig_sha256": "cfad050b07df26f67dadc25c6c939ae761eb246503d5db46b56aea83b0e6e9bf",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -17,7 +17,7 @@
     }
   },
   "summary": {
-    "plain_thesis": "Proves hypergraph connected-component partition factorizations, finite-tuple combinatorial identities, and boolean-interval partition schemes for conditional.",
+    "plain_thesis": "Proves hypergraph connected-component factorizations, tuple identities, and partition schemes for spanning hypergraphs.",
     "formal_envelope": "Holds for Fintype vertex sets U and V, CommSemiring or CommMonoid weights.",
     "proof_engine": "Factors hyperedge products across connected partition blocks and constructs canonical."
   },
@@ -80,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Grouping multi-body interaction hyperedges into connected particle clusters factors Boltzmann expansions across blocks Formalized and typechecked directly inside the Lean 4 kernel without.",
+    "physical_picture": "Grouping multi-body interaction hyperedges into connected components hypergraphPartition factors finite-tuple Boltzmann weights across disjoint blocks of UnivPartition.",
     "paper_vs_kernel_trap": "Paper proofs treat block restriction as plain subset inclusion, whereas Lean requires explicit pullSubtypeEdge.",
     "key_equation_ascii": "exp(-V(x_V)) = sum_{P in Part(V)} prod_{B in P} phi_cluster(x_B)",
     "glossary_anchors": [

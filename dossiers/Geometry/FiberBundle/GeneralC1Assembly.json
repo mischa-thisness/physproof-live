@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.GeneralC1Assembly",
   "fingerprints": {
-    "decl_sig_sha256": "b967556481a3d20508912965062f7e7465776c205617a49cf6f6a4a212f15aac",
+    "decl_sig_sha256": "9c71b8bc9be9522d3dfe42cf623972a16cb6a30237a2682ca8c44b13facf69cb",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Proves small-square holonomy around the origin equals identity minus area-scaled curvature up to little-o.",
-    "formal_envelope": "Proves prodErr2_le_cubic, exists_plaquetteErr_bound, and generalC1_identification for bounded C1 planar connections in complete.",
+    "formal_envelope": "Proves prodErr2_le_cubic, exists_plaquetteErr_bound, and generalC1_identification for bounded C1 planar connections.",
     "proof_engine": "Monotone polynomial error majorization, normed Lie-bracket inequalities, and positivity tactics."
   },
   "epistemic_audit": {
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Assumes bounded planar C1 components in a complete normed real star-algebra without.",
+    "hypothesis_delta": "Assumes bounded planar C1 components in a complete normed real star-algebra without higher C2 regularity.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Provides Fréchet derivatives and normed.",
@@ -59,7 +59,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Infinitesimal planar square loops in C1 normed-algebra connections on [0.",
+      "validity_envelope": "Infinitesimal planar square loops in C1 normed-algebra connections on [0].",
       "where_idealization_breaks": [
         "Distributional stochastic gauge fields below C0 regularity requiring renormalization."
       ],
@@ -115,5 +115,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend planar C1 plaquette identification to pulled-back 2D surfaces inside."
+  "open_next_step": "Extend planar C1 plaquette identification to pulled-back 2D surfaces in manifolds."
 }

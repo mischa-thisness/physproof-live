@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridThreeBoxGHZControls",
   "fingerprints": {
-    "decl_sig_sha256": "06c635cff57a3df31c63975897492c5cf6e5121c7664d4ee1ece3cd06289d766",
+    "decl_sig_sha256": "b0b70a0a43d40d0bd5472b49ba7ede78518b2cd29547ff69d00b9867fb03bd55",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel CC0-1.0 Lean 4 proof on the finite 3x3 9-qubit grid (perm_sorry=False, zero custom."
+    "audit_notes": "Pure-kernel CC0-1.0 Lean 4 proof on the finite 3x3 9-qubit grid (perm_sorry=False, zero custom)."
   },
   "literature": {
     "bib_keys": [
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Provides a kernel-verified 9-qubit spatial control state achieving strictly positive tripartite information I_3 =.",
+    "hypothesis_delta": "Exhibits a 9-qubit spatial control state achieving strictly positive tripartite information log 2.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses Real.log and Matrix isometries.",
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Exact von Neumann regional entropies and positive tripartite information I_3 = log.",
       "where_idealization_breaks": [
-        "Single-site erasure/dephasing collapsing GHZ to a separable classical mixture (still redundant."
+        "Single-site erasure/dephasing collapsing GHZ to a separable classical mixture (still redundant)."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Non-empty intersection of region A with active GHZ vert",
       "formal_binder": "(hA : (A ∩ threeBoxGHZActive).Nonempty)",
-      "what_breaks_if_dropped": "When A misses all four active GHZ sites (or contains all four so.",
+      "what_breaks_if_dropped": "Missing or containing all four GHZ sites yields a trivial pure marginal.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -105,12 +105,12 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "threeBoxGHZ_tripartiteInformation_pos",
-    "informal_claim": "The normalized four-active-qubit GHZ state on the 3x3 qubit grid with active sites {(1.",
+    "informal_claim": "On threeBoxGHZState supported on four active sites, tripartite information equals +log 2.",
     "key_tactic_idioms": [
       "rw ghz_coefficient facto",
       "norm_num and simp reduci"
     ],
-    "anti_goodhart_lesson": "Evaluate true von Neumann entropies on the 512-dimensional 9-qubit grid via isometric.",
+    "anti_goodhart_lesson": "Compute von Neumann entropies on 9 qubits via isometric reduction.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

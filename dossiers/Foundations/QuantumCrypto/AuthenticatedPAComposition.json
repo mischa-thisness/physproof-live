@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumCrypto.AuthenticatedPAComposition",
   "fingerprints": {
-    "decl_sig_sha256": "e912a08754dba22b60ad29164a1c336a686eea2624da49716df0b001f66af2fc",
+    "decl_sig_sha256": "8a1ec425537407cd034bdd3a760a747f345fa233e0057a2d3aaabb158951c22f",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "In classical QKD post-processing, Alice and Bob compress raw key bits with a seeded hash.",
     "paper_vs_kernel_trap": "Full QKD proofs bound smooth min-entropy against entangled quantum side information and interactive channels.",
-    "key_equation_ascii": "TrDistance(ofClassical(wcMac61AuthPAState), uniform) <= (1/2)*sqrt(|Y|*collisionProb(",
+    "key_equation_ascii": "TrDistance(ofClassical(wcMac61AuthPAState), uniform) <= (1/2)*sqrt(|Y|*collisionProb)",
     "glossary_anchors": [
       "mac61",
       "assert-pure-kernel",
@@ -87,8 +87,8 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Fresh one-time authentication key",
-      "formal_binder": "one-time MAC key (violated in auth_key_reuse_breaks_com",
-      "what_breaks_if_dropped": "If pForge reaches 1 (as when an adversary substitutes pointDist ky0.",
+      "formal_binder": "one-time MAC key (violated in auth_key_reuse_breaks_com)",
+      "what_breaks_if_dropped": "If pForge reaches 1 (as when an adversary substitutes pointDist ky0).",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Foundations.QuantumCrypto.auth_key_reuse_breaks_composable_secrecy",
       "witness_module": "PhysProof.Foundations.QuantumCrypto.AuthenticatedPAComposition"

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.AQFTDHR.TensorBraiding",
   "fingerprints": {
-    "decl_sig_sha256": "c1c96fbedcfb85c986f027e568eaa007a3c852a6ae9a6895118885114af87f5f",
+    "decl_sig_sha256": "84948bb8f1e7fdfaeda0ee2a3cc97e0ab75d6c0d9f07ada40fc4f3d091fea944",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -84,7 +84,7 @@
   },
   "pedagogy": {
     "physical_picture": "Composing two localized sector charges transports the second cocycle via the first localized endomorphism.",
-    "paper_vs_kernel_trap": "Paper proofs compose sector endomorphisms strictly, whereas Lean twists simplex operators via rhoAt and requires.",
+    "paper_vs_kernel_trap": "Papers compose endomorphisms strictly; Lean twists simplex maps by rhoAt and verifies crossOp covariance.",
     "key_equation_ascii": "(X.tensor Y).op g b = X.op g b * X.rhoAt b.d1 b.supp (Y.op g b)",
     "glossary_anchors": [
       "aqft-wightman",
@@ -112,7 +112,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
-    "headline_decl": "CovariantCocycle.tensor",
+    "headline_decl": "Papers.arxiv_2306_08449.evalRhoAt_tensor_eq_of_inSet_perp",
     "informal_claim": "Defines CovariantCocycle.tensor on an ObservableNet by multiplying X.op with the localized endomorphism.",
     "key_tactic_idioms": [
       "rw",
@@ -120,7 +120,7 @@
       "have",
       "exact"
     ],
-    "anti_goodhart_lesson": "Proving the horizontal interchange law (t2.comp t1).tensor (s2.comp s1) =.",
+    "anti_goodhart_lesson": "Proving tensor_comp requires verifying that twisted rhoAt actions commute on disjoint supports.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

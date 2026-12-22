@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.ActivatedPlaquette",
   "fingerprints": {
-    "decl_sig_sha256": "485c0ff2ca3296fd73a60820dbc23fbfa160b3f28667417d9daf060a352f5255",
+    "decl_sig_sha256": "688c38f00c0299fb7ebbfc6a0a95e54715769ed9c875102c8c7fc12ef1d26c1c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,7 +77,7 @@
   },
   "pedagogy": {
     "physical_picture": "Strong-coupling expansions factor each scalar Boltzmann weight into baseline exp(-2 * beta) times one plus a nonnegative plaquette activity.",
-    "paper_vs_kernel_trap": "Papers get 0 <= s <= 2 from unitary traces, whereas Lean separates s <= 2 from 0 <= s hypotheses.",
+    "paper_vs_kernel_trap": "Physics derivations assume 0 <= s <= 2 from unitary traces, whereas activity_nonneg uses only s <= 2 and activationProbability_le_uniform requires 0 <= s.",
     "key_equation_ascii": "exp(-beta * s) = exp(-2 * beta) * (1 + activity(beta, s))",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Action upper bound s <= 2",
       "formal_binder": "(hs : s ≤ 2)",
-      "what_breaks_if_dropped": "When s > 2 and beta > 0, exp(beta * (2 - s)) < 1, making activity and activationProbability strictly.",
+      "what_breaks_if_dropped": "For s > 2 and beta > 0, exp(beta*(2-s)) < 1 makes activity and activationProbability negative.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

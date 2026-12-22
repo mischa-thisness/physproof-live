@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.DensityOperator",
   "fingerprints": {
-    "decl_sig_sha256": "a408fb16068f11adb34faacb481525ff205d96c7e37b9fae102233536bf2eb2e",
+    "decl_sig_sha256": "057a1d29d25341ee026cff563f88779434051bc6eca85ada8b4f4c1b97689a86",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Formalizes finite-dimensional complex inner-product-space density operators, partial traces, von Neumann entropy, bipartite subadditivity, and tripartite strong subadditivity.",
-    "formal_envelope": "Covers finite-dimensional complex spaces [NormedAddCommGroup H] [InnerProductSpace C H] [FiniteDimensional C H], bipartite states DensityOperator (H_A.",
+    "formal_envelope": "Covers finite-dimensional complex inner-product spaces, bipartite DensityOperator states, partialTraceLeft, partialTraceRight, and strongSubadditivity_MState.",
     "proof_engine": "Transports positive trace-one self-adjoint operators to concrete MState matrices via stdOrthonormalBasis and discharges SSA."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel finite-dimensional operator foundation (0 custom axioms, 0 sorrys); HilbertSpaceQM is imported unused, and TripartiteEntropy requires."
+    "audit_notes": "Pure-kernel operator foundation (0 axioms, 0 sorrys); TripartiteEntropy stores ρ_ABC, ρ_AB, ρ_BC, and ρ_B with explicit trace compatibility."
   },
   "literature": {
     "bib_keys": [
@@ -78,7 +78,7 @@
   },
   "pedagogy": {
     "physical_picture": "Tracing out unobserved subsystem degrees of freedom maps a global density operator on a finite-dimensional tensor-product space.",
-    "paper_vs_kernel_trap": "Infinite-dimensional quantum theory requires trace-class operators, whereas FiniteDimensional C H is mandatory here for stdOrthonormalBasis partial traces (the HilbertSpaceQM.",
+    "paper_vs_kernel_trap": "Infinite-dimensional quantum theory requires trace-class operators, whereas FiniteDimensional Complex H is required here to construct stdOrthonormalBasis partial traces.",
     "key_equation_ascii": "S_vN(rho_ABC) + S_vN(rho_B) <= S_vN(rho_AB) + S_vN(rho_BC)",
     "glossary_anchors": [
       "quantum-darwinism",

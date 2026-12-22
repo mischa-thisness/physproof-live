@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.BerryKeatingDilation.MissingEigenstates",
   "fingerprints": {
-    "decl_sig_sha256": "d358f3f854989b0e9138e8f826a800df64699a34691b15c46146f6df75a3bc84",
+    "decl_sig_sha256": "f7345c9b0b04bbb2d110c0e7f5b717b10581e5bca3a9ece70762c3fbfe6838c2",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

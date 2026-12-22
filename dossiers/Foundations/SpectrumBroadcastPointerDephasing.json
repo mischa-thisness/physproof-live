@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastPointerDephasing",
   "fingerprints": {
-    "decl_sig_sha256": "b555554c45ca7b35d4ce8fedc35ce7f429555f3f31a0091c5182d5f92fdd6f79",
+    "decl_sig_sha256": "4ffa9b479f1e303ad56d3893de6ac422be990064e708090f5914d0650a73b27a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "d68ff5a652e839a98e5f6fc60dd8c833ff34228b30b60dcf9dde47df9ed590b6"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel (scope=none, 0 custom axioms, 0 sorrys, 51."
+    "audit_notes": "Pure-kernel (scope=none, 0 custom axioms, 0 sorrys, 51)."
   },
   "literature": {
     "bib_keys": [
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Fixes the computational pointer basis on finite.",
+    "hypothesis_delta": "Fixes the pointer basis on finite MState (ι × d) spaces.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Builds on Mathlib4 Hermitian matrices.",
@@ -84,7 +84,7 @@
   },
   "pedagogy": {
     "physical_picture": "Unread projective measurement in the pointer basis acts as a Luders CPTP.",
-    "paper_vs_kernel_trap": "Paper proofs divide diagonal blocks by pointer probabilities assuming p_i > 0 Formalized.",
+    "paper_vs_kernel_trap": "Papers assume positive pointer weights; principalBlock_zero handles zero-mass pointers.",
     "key_equation_ascii": "dephasingGap(rho) = S_vN(pointerDephase(rho)) - S",
     "glossary_anchors": []
   },
@@ -107,8 +107,8 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless von Neumann",
-    "codata_or_pdg_anchor": "CODATA 2022 exact Boltzmann constant k_B =",
+    "si_dimensions": "1 (dimensionless von Neumann)",
+    "codata_or_pdg_anchor": "CODATA 2022 exact Boltzmann constant k_B.",
     "characteristic_lab_scale": "Optical single-photon polarization-path",
     "breakdown_scale": "Weak-coupling pre-decoherence regime",
     "falsification_protocol": {
@@ -121,7 +121,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.QuantumDarwinism.SpectrumBroadcastPointerDephasing.arbitrary_state_sbs_iff",
-    "informal_claim": "A finite-dimensional state rho on iota x (a x b.",
+    "informal_claim": "Finite states admit projective pointerDephase and zero-safe pointerConditional states.",
     "key_tactic_idioms": [
       "star-projection bl"
     ],

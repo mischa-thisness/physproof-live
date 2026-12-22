@@ -25,9 +25,58 @@ if (wasmOptBin) {
   console.log(`Using wasm-opt: ${wasmOptBin}`);
 }
 
+function newestSourceMtimeMs(dirPath) {
+  let newest = 0;
+  const stack = [dirPath];
+  while (stack.length > 0) {
+    const cur = stack.pop();
+    let entries;
+    try {
+      entries = fs.readdirSync(cur, { withFileTypes: true });
+    } catch (_) {
+      continue;
+    }
+    for (const ent of entries) {
+      if (ent.name === 'target' || ent.name === '.git') continue;
+      const full = path.join(cur, ent.name);
+      if (ent.isDirectory()) {
+        stack.push(full);
+      } else if (ent.isFile()) {
+        try {
+          const mt = fs.statSync(full).mtimeMs;
+          if (mt > newest) newest = mt;
+        } catch (_) {}
+      }
+    }
+  }
+  return newest;
+}
+
+function hasValidWasmMagic(filePath) {
+  try {
+    const fd = fs.openSync(filePath, 'r');
+    const buf = Buffer.alloc(4);
+    const n = fs.readSync(fd, buf, 0, 4, 0);
+    fs.closeSync(fd);
+    return n === 4 && buf[0] === 0x00 && buf[1] === 0x61 && buf[2] === 0x73 && buf[3] === 0x6d;
+  } catch (_) {
+    return false;
+  }
+}
+
 function buildCrate({ dir, artifact, outPath, rustflags, wasmOptLevel = '-O3' }) {
   const manifest = path.join(root, 'crates', dir, 'Cargo.toml');
   if (!fs.existsSync(manifest)) return;
+  const outDst = path.join(root, outPath);
+  if (!wasmOptBin && !process.env.FORCE_WASM_BUILD && fs.existsSync(outDst) && hasValidWasmMagic(outDst)) {
+    const dstMtime = fs.statSync(outDst).mtimeMs;
+    const srcMtime = newestSourceMtimeMs(path.join(root, 'crates', dir));
+    if (dstMtime >= srcMtime) {
+      const sz = fs.statSync(outDst).size;
+      console.log(`Kept ${outPath}: ${sz} B raw (wasm-opt unavailable; crate unchanged)`);
+      return;
+    }
+  }
   const outSrc = path.join(
     root,
     'crates',
@@ -46,7 +95,6 @@ function buildCrate({ dir, artifact, outPath, rustflags, wasmOptLevel = '-O3' })
   if (res.status !== 0) {
     process.exit(res.status ?? 1);
   }
-  const outDst = path.join(root, outPath);
   fs.mkdirSync(path.dirname(outDst), { recursive: true });
   fs.copyFileSync(outSrc, outDst);
 

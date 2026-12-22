@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.TubeDensity.Density",
   "fingerprints": {
-    "decl_sig_sha256": "757d30db295aceec77f26ea334e04a35efa74bdabfb7b195c3af7d4f9b347679",
+    "decl_sig_sha256": "b08c49c9a7c5356a6ed9dd1e86e9cc4a238873b811cf04e7eef4f0dbde5b83ac",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,8 +77,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Vanishing of a massive Klein-Gordon functional inside a finite time-extended spatial tube propagates throughout.",
-    "paper_vs_kernel_trap": "Standard Reeh-Schlieder proofs rely on multi-variable complex tube holomorphy and distributional boundary values Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Vanishing of a massive Klein-Gordon functional on a finite time-extended tube propagates across all of E3 via transmutation.",
+    "paper_vs_kernel_trap": "Textbook Reeh-Schlieder uses complex tube holomorphy; oneParticleTubeDensity relies on real Gaussian transmutation.",
     "key_equation_ascii": "m > 0 => OneParticleTubeDensity(m) (cl(localReal(tube)) = OneParticleSpace(m))",
     "glossary_anchors": [
       "aqft-wightman",

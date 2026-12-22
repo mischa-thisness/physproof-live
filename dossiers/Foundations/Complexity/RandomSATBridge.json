@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.RandomSATBridge",
   "fingerprints": {
-    "decl_sig_sha256": "4e9fbe75f1d1e7bd40e9d88433ff9cd84aa041ca70da51eb7129c663e5b67ed9",
+    "decl_sig_sha256": "244c65bef0293aea6b9152e96486a9d41f7adc51c4aa88bc286a6efb6a731fae",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "fe0487882245af551abff974b887224b68195fb09aea0f829d43989334694ece"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Clause-scoped pure-kernel bridge over upstream TauCeti proving.",
+    "plain_thesis": "Bridge over TauCeti establishing sharp k-SAT thresholds and variance scaling.",
     "formal_envelope": "Pure-kernel wrapper (assert_pure_kernel, scope=clauses).",
     "proof_engine": "Projects upstream TauCeti threshold-existence."
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Verified pure-kernel via assert_pure_kernel (zero."
+    "audit_notes": "Verified pure-kernel via assert_pure_kernel (zero)."
   },
   "literature": {
     "bib_keys": [
@@ -43,7 +43,7 @@
     },
     "hypothesis_delta": "Packages uniform fixed-clause k >= 3 threshold.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Uses Mathlib Filter.Tendsto and ProbabilityTheory.variance.",
       "physlib_physlean": "No spin-glass or random-CSP phase-transition.",
       "coq_rocq": "Coq formalizes verified SAT checkers.",
@@ -83,8 +83,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "As random k-clause constraints accumulate linearly with variable count n, the solution Formalized and typechecked directly inside.",
-    "paper_vs_kernel_trap": "Statistical-physics papers invoke replica-symmetry-breaking cavity heuristics to predict sharp Formalized and typechecked directly inside the Lean 4 kernel without.",
+    "physical_picture": "For random k-clause formulas with k >= 3, satisfiability drops sharply past limitingCenter k with variance growing linearly in variable count n.",
+    "paper_vs_kernel_trap": "Physics papers rely on heuristic cavity arguments, whereas fixed_clause_limiting_threshold and sat_threshold_variance_scaling forward rigorous upstream proofs.",
     "key_equation_ascii": "k >= 3, c > limitingCenter(k) => lim_{n -> inf} p",
     "glossary_anchors": [
       "assert-pure-kernel"

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.BorelPVMInvariantSubspace",
   "fingerprints": {
-    "decl_sig_sha256": "31e0a2b41fa598834d3958f1457cb16478aab2f4e15dc7e3ccaac458215a4830",
+    "decl_sig_sha256": "886f0b7b16ae9aee4aa3bf3626bd22a5804ae6d689de2c520fb57da137feb5fe",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Requires subspace invariance for all real times rather than nonnegative times so.",
+    "hypothesis_delta": "Assumes invariance for all real times so negative times supply adjoint invariance.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Has Submodule.starProjection; lacks Borel PVM.",
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A closed state sector preserved under both forward and backward unitary time evolution Formalized and typechecked directly inside the Lean 4 kernel without.",
+    "physical_picture": "A closed subspace preserved by forward and backward `expOp` evolution commutes with every spectral projection.",
     "paper_vs_kernel_trap": "Because orthogonal projections are not unitary, the kernel lifts starProjection to unitary projectionReflection and routes.",
     "key_equation_ascii": "(forall t in R, expOp(t)(L) subset L) & IsClosed(L) -> forall Borel S, E(S)(L) subset",
     "glossary_anchors": [
@@ -113,7 +113,7 @@
       "rw",
       "intro"
     ],
-    "anti_goodhart_lesson": "Included Controls.axis_proper and Controls.axis_evolution_nonidentity prevent vacuous proofs holding only.",
+    "anti_goodhart_lesson": "Controls `axis_proper` and `axis_evolution_nonidentity` exclude trivial full-space or static witnesses.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

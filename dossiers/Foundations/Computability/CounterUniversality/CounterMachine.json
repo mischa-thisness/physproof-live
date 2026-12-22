@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Computability.CounterUniversality.CounterMachine",
   "fingerprints": {
-    "decl_sig_sha256": "49d90bc6a9044c61b122c85aed11e28432b13e5351d339d6e99eae09e13a89b8",
+    "decl_sig_sha256": "d2dfb457d3ce6d99b0de5f8eca92cf82ffebdc05e19dd8287ad2b7b5482f4776",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -46,7 +46,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Arbitrary state type Q and DecidableEq register index type J (Type 0) with exact.",
+    "hypothesis_delta": "Uses arbitrary state type Q and DecidableEq register index type J (Type 0) with exact natural-number registers.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Computability.TM2",
@@ -93,7 +93,7 @@
     {
       "hypothesis_label": "First-arrival halting witnesses",
       "formal_binder": "(hT : HaltsAt M d T) (hU : HaltsAt M d U)",
-      "what_breaks_if_dropped": "Dropping hT in haltsAt_unique leaves T unconstrained in T = U; dropping.",
+      "what_breaks_if_dropped": "Dropping hT in haltsAt_unique leaves T unconstrained against U; dropping hU loses the halt time at U.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.CounterUniversality.Counter.haltsAt_unique",
       "witness_module": "PhysProof.Foundations.Computability.CounterUniversality.CounterMachine"

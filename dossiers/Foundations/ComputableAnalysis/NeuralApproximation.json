@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ComputableAnalysis.NeuralApproximation",
   "fingerprints": {
-    "decl_sig_sha256": "d2fe5b10328bede93ecdecd2c4f15f7a17cf106763c1c023a7b884a797f14045",
+    "decl_sig_sha256": "b437934a9e7626e23b6a136529357f5abd8f689b1359cd9d55ac8426d53ffc28",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,9 +77,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Products of cosine plane-wave ridges split via trigonometric product-to-sum identities into sums of plane waves generating a dense.",
+    "physical_picture": "Products of cosine plane-wave ridges split via trigonometric product-to-sum identities into sums of plane waves generating a dense subalgebra on compact domains.",
     "paper_vs_kernel_trap": "Wrapper universal_approximation_certified takes a pre-built CertifiedNeuralApprox witness alongside unused _hf and _hK binders; conversely, universal_approximation_certified_unconditional retains underscored _hf.",
-    "key_equation_ascii": "forall x in K, ||reluMLP(W1, b1, W2, b2, x) - f(x)|| <= eps  (K compact, f continuous",
+    "key_equation_ascii": "forall x in K, ||reluMLP(W1, b1, W2, b2, x) - f(x)|| <= eps  (K compact, f continuous)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "mathlib-linter",
@@ -113,7 +113,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.ShallowRelu.approx_of_continuous",
-    "informal_claim": "Every continuous real-valued function on a compact subset K of Fin n -> R can be.",
+    "informal_claim": "Every continuous function on a compact subset of Fin n -> R can be uniformly approximated by a shallow ReLU MLP.",
     "key_tactic_idioms": [
       "have",
       "rw",

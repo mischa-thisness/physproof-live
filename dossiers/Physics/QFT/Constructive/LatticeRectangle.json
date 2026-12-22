@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.LatticeRectangle",
   "fingerprints": {
-    "decl_sig_sha256": "b5e028e27be1189b72523f0a58d7e45a19837b68b6272a075fc200615189a898",
+    "decl_sig_sha256": "28721e39dde371be35c168a79e065c20b2e9a6d252e54f906fb10b7aafcded10",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A rectangular Wilson loop parallel-transports a gauge frame outward along two lattice axes Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "A rectangular Wilson loop parallel-transports a gauge frame around four oriented lattice legs, measuring closed holonomy via loopHolonomy.",
     "paper_vs_kernel_trap": "Flipping edge-orientation booleans alone does not reverse a walk in Lean because IsWalk checks sequential.",
     "key_equation_ascii": "W_rect(x, mu, nu, I, J)[U] = prod_{(e, dir) in rectangleLoop} U_e^(+/-1)",
     "glossary_anchors": [
@@ -114,7 +114,7 @@
       "cases",
       "exact"
     ],
-    "anti_goodhart_lesson": "Test geometric loop definitions against both a positive specialization (1x1.",
+    "anti_goodhart_lesson": "Validating rectangleLoop with both a positive specialization isWalk_rectangle_two_one and not_isWalk_unreversedRectangle prevents silently reversed edge-orientation bugs.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

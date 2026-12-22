@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialUnitaryClebschGordan",
   "fingerprints": {
-    "decl_sig_sha256": "6af1087bdfe2656aa273f5f38d908203c60ab27978e5514157f17e46dd697e45",
+    "decl_sig_sha256": "bee64fdefb34dc5b5668c716807adcf682390297eb8cf5f5c35c9430ea1413de",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -76,8 +76,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Coupling two finite-dimensional SU(2) spin representations decomposes their tensor-product space into mutually Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
-    "paper_vs_kernel_trap": "Raw polynomial injections fail isometry per raw_triplet_not_isometric, requiring Schur crossGram intertwiners and explicit Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "physical_picture": "Coupling two SU(2) spin representations decomposes their tensor product into mutually orthogonal channels via cgMatrix.",
+    "paper_vs_kernel_trap": "Raw polynomial injections fail isometry per raw_triplet_not_isometric, requiring Schur cross-Gram orthogonality in cgMatrix.",
     "key_equation_ascii": "componentMatrix n m r * normalizedMatrix d U = productMatrix n m U * componentMatrix ",
     "glossary_anchors": [
       "mathlib4",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ModularTheory.CanonicalPolar",
   "fingerprints": {
-    "decl_sig_sha256": "8b229bf219040684bba9289a4fad93cade8e2d3491f4ecd91a56e62e866638ff",
+    "decl_sig_sha256": "120e3ee5978c099667e5442a374eaa704fc917e432700917c7144e959feb6bf2",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -17,8 +17,8 @@
     }
   },
   "summary": {
-    "plain_thesis": "Restricts complex bounded operators to real scalars and constructs positive modulus Q and antiunitary modular conjugation.",
-    "formal_envelope": "Covers real-scalar continuous functional calculus on complete complex Hilbert spaces and canonical polar recovery.",
+    "plain_thesis": "Restricts complex operators to real scalars, building positive modulus `Q` and antiunitary conjugation `J`.",
+    "formal_envelope": "Covers real-scalar continuous functional calculus on Hilbert spaces for canonical polar recovery.",
     "proof_engine": "Propagates real commutativity through continuous functional calculus square roots and injective self-adjoint."
   },
   "epistemic_audit": {
@@ -46,7 +46,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Avoids unbounded polar decomposition by extending B across the dense range of bounded square.",
+    "hypothesis_delta": "Avoids unbounded polar decomposition by extending `Banti` across the dense range of `Q`.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Uses Mathlib4 CFC and CLM.",
@@ -80,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Modular conjugation J emerges as the unique antiunitary isometry matching the antilinear graph block B against.",
+    "physical_picture": "Modular conjugation `J` matches antilinear block `Banti` against positive square-root modulus `Q`.",
     "paper_vs_kernel_trap": "Mathlib continuous functional calculus assumes complex-linear commutants, requiring explicit realRestriction induction to commute square root Q.",
     "key_equation_ascii": "S.K = S.A * (1 - S.A); realRestriction S.K = S.B * S.B",
     "glossary_anchors": [
@@ -109,7 +109,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
-    "headline_decl": "realRestriction",
+    "headline_decl": "PhysProof.ModularTheory.BoundedRecovery.realRestriction_cfcHom_commute",
     "informal_claim": "Scalar restriction embeds complex continuous linear operators on H into real continuous linear operators.",
     "key_tactic_idioms": [
       "rw",

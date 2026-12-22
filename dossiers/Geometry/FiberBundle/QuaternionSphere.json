@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.QuaternionSphere",
   "fingerprints": {
-    "decl_sig_sha256": "5053e67753bf88577a5c56972a20d418c8fd1888957b4b0178ee8a8d97d49f52",
+    "decl_sig_sha256": "00cd629b1af289efff7d1e29a44fac9b782e538226bf4710c366651e10984a19",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Unit quaternions form the three-sphere S^3, providing the concrete nonabelian Lie-group manifold modeling internal.",
-    "paper_vs_kernel_trap": "Textbooks treat T_g S^3 as a literal R^4 subspace, whereas Mathlib embeds chart tangents.",
+    "paper_vs_kernel_trap": "Textbooks treat sphere tangents as ambient R4 subspaces, whereas tangent_range maps QuaternionSphere chart tangents through dInclude.",
     "key_equation_ascii": "omega(x, g)(0, w) = xi  with  dInclude(g)(w) = g * xi, star(xi) = -xi",
     "glossary_anchors": [
       "mathlib4",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.SwapMachine",
   "fingerprints": {
-    "decl_sig_sha256": "08523a86c85e93ddcb5a37a02a6d11b0f41228b083382a7ece76258660c8e260",
+    "decl_sig_sha256": "7afd24b1065f8e4fb6b9a2329727545afac254334c2ca97bb8ffd7a209c06e6f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -76,7 +76,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Pure discrete stack-machine mechanics (no physical dynamics): to swap two concatenated bitstrings when only the first has.",
+    "physical_picture": "Swaps two concatenated words when only the first carries a unary length header by tallying the second during scanning.",
     "paper_vs_kernel_trap": "In label 3 (scanStep), branching must test Option.isSome on the popped symbol rather than Bool value getD false: testing.",
     "key_equation_ascii": "swap(natBits |x| ++ x ++ y) = natBits |y| ++ y ++ x",
     "glossary_anchors": [
@@ -105,7 +105,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.CookLevin.Machines.SwapMachine.polyProgram",
+    "headline_decl": "PhysProof.CookLevin.Machines.SwapMachine.reverseHeader",
     "informal_claim": "There exists an explicit 5-stack, 8-label Boolean TM2 PolyProgram that transforms pairBits (x, y) into pairBits.",
     "key_tactic_idioms": [
       "funext",

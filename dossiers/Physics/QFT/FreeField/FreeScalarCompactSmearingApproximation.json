@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarCompactSmearingApproximation",
   "fingerprints": {
-    "decl_sig_sha256": "3a8d09a6d3bb8e77fd94ec5d6fbdd9ff73f91b098b2436646ba258e058046d28",
+    "decl_sig_sha256": "dc741ac67c38a070d2bdee60a6af26ab300594fdc01812a5664c5f8b57e38874",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Proves finite products of massive free scalar Segal unitaries in any region admit strong-star.",
     "formal_envelope": "For positive mass on 4D Schwartz tests, proves mass-shell restriction continuity.",
-    "proof_engine": "Chains support-preserving Schwartz cutoff limits with strong continuity of unitary."
+    "proof_engine": "Chains support-preserving Schwartz cutoff limits with strong continuity of unitary generators."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Products of field unitaries smeared across an unbounded region act arbitrarily close on every.",
-    "paper_vs_kernel_trap": "Papers swap Schwartz and compact tests freely, whereas Lean requires Schwartz mass-shell continuity and uniform.",
+    "physical_picture": "Finite products of field unitaries smeared over unbounded regions are strongly approximated by boundedRegion cutoff words.",
+    "paper_vs_kernel_trap": "Papers swap Schwartz and compact tests freely; Lean proves Schwartz mass-shell continuity and cutoff limits.",
     "key_equation_ascii": "supp(f) subset O ==> generator(cutoff_n f, t) in Alg(boundedRegion(O, n)) and ->_SOT ",
     "glossary_anchors": [
       "aqft-wightman",
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Schwartz smearing support inside region O",
       "formal_binder": "(hf : Function.support f ⊆ O)",
-      "what_breaks_if_dropped": "Without test support inside region O, cutoff smearings spill outside.",
+      "what_breaks_if_dropped": "Without support inside O, cutoff smearings spill outside boundedRegion O n.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

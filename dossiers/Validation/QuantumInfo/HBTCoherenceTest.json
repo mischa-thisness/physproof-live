@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.QuantumInfo.HBTCoherenceTest",
   "fingerprints": {
-    "decl_sig_sha256": "83029bcbb79b7dd87a9d21c79296c6fc4812d23b1aa382fb956c8bdfe3502317",
+    "decl_sig_sha256": "9c1f531d32a08614259b43c5fec54098037472f89fee4382a6820ef1a936500a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "ebd9fbc6cca69cf905184d3b9e8d736f8b729dcf567efb3e04b52d59cf1ab38c"
   },
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "g²(0) Photon Statistics Benchmarks — Three Hanbury Brown-Twiss.",
     "formal_envelope": "Checks 48 kernel declarations in HBTCoherenceTest.",
-    "proof_engine": "Verified via Lean 4 kernel (rw, have)."
+    "proof_engine": "Kernel proofs via rw, simp, norm_num."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",

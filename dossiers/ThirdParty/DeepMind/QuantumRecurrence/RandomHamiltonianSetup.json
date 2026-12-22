@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.QuantumRecurrence.RandomHamiltonianSetup",
   "fingerprints": {
-    "decl_sig_sha256": "60a532508d186aa124093d89888ab7b70f76fbc17272612dc5dce68f2c86436d",
+    "decl_sig_sha256": "531d204b62b18d5da3251f3f2eb72b3209008147b220375255c18afbc9f80500",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -26,7 +26,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Apache-2.0 Google DeepMind formal-papers-2026 port (adapting Kotowski-Oszmaniec arXiv:2601.10409v3, CC."
+    "audit_notes": "Apache-2.0 Google DeepMind formal-papers-2026 port (adapting Kotowski-Oszmaniec arXiv:2601.10409v3, CC)."
   },
   "literature": {
     "bib_keys": [
@@ -80,8 +80,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Short-time quantum dephasing and Hamiltonian moment concentration depend not on raw Hilbert-space Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Abstracting random-spectrum claims over an arbitrary probability space (Omega, P) requires pairing joint Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "Short-time dephasing and Hamiltonian moment concentration are governed by effectiveDimension rather than raw Hilbert-space dimension.",
+    "paper_vs_kernel_trap": "Using an arbitrary probability space requires explicit IsUniformEigenvalues measurability and independence, witnessed concretely by uniformCubeMeasure.",
     "key_equation_ascii": "lam_k ~ i.i.d. Uniform([-1, 1]); d_eff(psi) = 1 / sum_k |psi_k|^4; P(goodMomentEvent)",
     "glossary_anchors": [
       "blind-lean-audit",
@@ -91,9 +91,9 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Joint mutual independence of random eigenvalues (iIndep",
+      "hypothesis_label": "Joint mutual independence of random eigenvalues (iIndep)",
       "formal_binder": "(h : IsUniformEigenvalues P lam)",
-      "what_breaks_if_dropped": "If joint mutual independence (ProbabilityTheory.iIndepFun in h : IsUniformEigenvalues.",
+      "what_breaks_if_dropped": "If joint mutual independence (ProbabilityTheory.iIndepFun in h : IsUniformEigenvalues).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

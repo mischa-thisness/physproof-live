@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.CondensedMatter.BCSGapRatio",
   "fingerprints": {
-    "decl_sig_sha256": "fa2ca54c93204c8c84063a8f319ea811afc47ad96e1e195ae61616b5a6f271f0",
+    "decl_sig_sha256": "2bd00b84fad64d765b64aab2c071c97c0d1d227403cf6f166f9244e67309179e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "0334e48dd5ea668a71a1733d4b97ea094b742e75a58399beaab9232f170a16fd"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Certifies a pure-kernel rational interval enclosure [3.52, 3.54].",
-    "formal_envelope": "Pure real-analytic bound on 2 * Real.pi *.",
+    "formal_envelope": "Pure real-analytic rational interval enclosure for bcsGapRatio defined as 2*pi*exp(-gamma_E).",
     "proof_engine": "Bounds harmonic sums H_255 and H_256, Taylor-bounds."
   },
   "epistemic_audit": {
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.exp_eulerMascheroni_upper_sharp"
     ],
-    "audit_notes": "Verified assert_pure_kernel rational arithmetic bounding."
+    "audit_notes": "Verified assert_pure_kernel rational arithmetic bounding bcsGapRatio via bcs_eulerMascheroni_mem_interval and bcs_exp_eulerMascheroni_mem_interval."
   },
   "literature": {
     "bib_keys": [
@@ -86,9 +86,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Represents the universal weak-coupling BCS gap-to-Tc ratio constant, while formalizing only Formalized Formalized.",
-    "paper_vs_kernel_trap": "Textbooks evaluate 3.528 numerically, whereas Lean requires bounding noncomputable Formalized and typechecked directly inside.",
-    "key_equation_ascii": "bcsGapRatio = 2 * pi * exp(-gamma_E) in [3.52, 3.",
+    "physical_picture": "Bounds the universal weak-coupling BCS gap-to-Tc constant bcsGapRatio between 3.52 and 3.54 via exact rational inequalities.",
+    "paper_vs_kernel_trap": "Textbooks quote 3.528 numerically, whereas bcsGapRatio_mem_precise_band rigorously brackets harmonic sums and Taylor bounds for Euler's constant.",
+    "key_equation_ascii": "bcsGapRatio = 2 * pi * exp(-gamma_E) in [3.52, 3]",
     "glossary_anchors": [
       "empirical-omnibus"
     ]
@@ -96,7 +96,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Harmonic truncation depth N = 255 and 256",
-      "formal_binder": "(bcs_harmonic_255_lower / bcs_harmonic_256_up",
+      "formal_binder": "(bcs_harmonic_255_lower / bcs_harmonic_256_up)",
       "what_breaks_if_dropped": "Replacing harmonic bounds at indices 255 and 256.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -115,7 +115,7 @@
     "si_dimensions": "1 (dimensionless energy ratio J / J)",
     "codata_or_pdg_anchor": "CODATA 2022 exact SI Boltzmann constant k_B",
     "characteristic_lab_scale": "2*Delta_0 ~ 0.36 to 3.05 meV and T_c ~ 1.18",
-    "breakdown_scale": "Strong electron-phonon coupling lambda_ep >",
+    "breakdown_scale": "Strong electron-phonon coupling lambda_ep.",
     "falsification_protocol": {
       "observable_inequality": "|2 * Delta_0 / (k_B * T_c) - 3.53| <= 0.05",
       "apparatus_class": "Cryogenic SIN/SIS Giaever quasiparticle",

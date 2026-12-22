@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Holography.AreaTheorem",
   "fingerprints": {
-    "decl_sig_sha256": "5f8ca58b5c01620049db4f7787640dae6baed2560eed62f7cd07430c95603612",
+    "decl_sig_sha256": "3001aa7793220f37c2f35e8c92a38fd929daf6feeb1af5036c3ad39e487b1854",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Defines the algebraic Kerr horizon-area spin factor, proves spin-reduction and rational remnant bounds.",
-    "formal_envelope": "Pure-kernel algebra proves kerrHorizonArea M chi < schwarzschildHorizonArea M for M !=.",
+    "formal_envelope": "Proves kerrHorizonArea M chi < schwarzschildHorizonArea M for nonzero M and chi via square-root algebra.",
     "proof_engine": "Algebraic square-root identities combined with norm_num and linarith rational bounds."
   },
   "epistemic_audit": {
@@ -43,7 +43,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces differential-geometric Raychaudhuri null congruences with closed-form algebraic Kerr factors (relying.",
+    "hypothesis_delta": "Replaces Raychaudhuri null congruences with closed-form algebraic Kerr area factors and GW150914 mass bounds.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses Real.sqrt algebra; no black.",
@@ -107,7 +107,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Holography.kerrHorizonArea_lt_schwarzschild",
-    "informal_claim": "For any nonzero real chi, kerrHorizonAreaFactor chi < 1 (via Real.sqrt algebra.",
+    "informal_claim": "For every nonzero real spin chi, kerrHorizonAreaFactor chi is strictly less than 1.",
     "key_tactic_idioms": [
       "have",
       "norm_num",

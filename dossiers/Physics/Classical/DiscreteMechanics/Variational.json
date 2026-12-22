@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Classical.DiscreteMechanics.Variational",
   "fingerprints": {
-    "decl_sig_sha256": "ebc9cefa72da47d62b36fffeb0f12454a2d0f4fe2834e64af95051244707eeba",
+    "decl_sig_sha256": "3d44062b72b344f0cbfc4ceb8a96dbc8358dae00225ca725b0f85e188faab870",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -87,8 +87,8 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Joint differentiability at consecutive nodes",
-      "formal_binder": "(hLd : ∀ k < N + 1, DifferentiableAt ℝ (Function.uncurr",
-      "what_breaks_if_dropped": "Without joint Frechet differentiability hLd : forall k < N +.",
+      "formal_binder": "(hLd : ∀ k < N + 1, DifferentiableAt ℝ (Function.uncurr))",
+      "what_breaks_if_dropped": "Without joint Frechet differentiability hLd: forall k < N.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,7 +106,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.DiscreteMechanics.discreteAction_stationary_iff_DEL",
-    "informal_claim": "Assuming Function.uncurry Ld is Frechet differentiable at each consecutive pair (q k.",
+    "informal_claim": "Assuming Function.uncurry Ld is Frechet differentiable at consecutive pairs, discrete action stationarity equals the DEL momentum-matching condition.",
     "key_tactic_idioms": [
       "have",
       "rw",

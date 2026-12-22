@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.ExprDefinability",
   "fingerprints": {
-    "decl_sig_sha256": "9f934b76bf6b9d04a8c2aa64f624994264af43c765389d2918eb39819fabd2d4",
+    "decl_sig_sha256": "fa2eac4e2c6db47e06ee5b8d10acb5f63553b14736ea0b3698052c9c84681fb1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -19,7 +19,7 @@
   "summary": {
     "plain_thesis": "Establishes denotational substitution semantics and a compositional closure library of BoundedExpr-definable natural-number functions (Def).",
     "formal_envelope": "Defines Expr.rename, Expr.subst, Def, FDef, and PDef, proves eval_rename and eval_subst.",
-    "proof_engine": "Variable renaming and simultaneous expression substitution lemmas composed with bounded."
+    "proof_engine": "Variable renaming and simultaneous expression substitution lemmas (eval_rename and eval_subst) composed with bounded arithmetic constructors for Def."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -80,9 +80,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "From a minimal arithmetic syntax of literals, bit-reads, addition, multiplication, truncated subtraction, zero-tests Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Builds boolean, comparison, and bounded-sum combinators from literals, input bit reads, addition, multiplication, truncated subtraction, and zero tests.",
     "paper_vs_kernel_trap": "Paper Cook-Levin reductions freely invoke integer division, modulo, conditionals, and finite transition-table lookups inside index.",
-    "key_equation_ascii": "(e.subst rho).eval x a = e.eval x (fun i => (rho i).eval x a)  /\\  (Def f /\\ (forall ",
+    "key_equation_ascii": "(e.subst rho).eval x a = e.eval x (fun i => (rho i).eval x a)  /\\  (Def f /\\ (forall))",
     "glossary_anchors": [
       "expr-dag",
       "constructivity",

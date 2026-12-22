@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.FiniteEnsembleWitness",
   "fingerprints": {
-    "decl_sig_sha256": "e58dc182863fd19ca3dab17449be5702e7960620091a3f328fce303c6d2591d2",
+    "decl_sig_sha256": "7dd49e9d7d8dc7a5ac3b1a5774a9d902bcb741ed83c755e9d5c6f9a607509e24",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "3cdffd9e4fc194cb08cfe787ba13cdfb48032b95d95d9e5ec4ba69d4284c02c9"
   },
@@ -32,7 +32,7 @@
     "lineage": {
       "origin": {
         "bib_key": "Zurek2009",
-        "ref": "Nat. Phys. 5, 181 (200",
+        "ref": "Nat. Phys. 5, 181 (200)",
         "role": "Motivates pointer-environment branching states certified."
       },
       "direct_formalized_source": {
@@ -137,8 +137,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Projecting a mixed multi-qubit state onto a target branching ket defines Formalized and typechecked directly inside.",
-    "paper_vs_kernel_trap": "Papers identify kets, rank-one projectors, and POVM effects informally, whereas Lean separates Formalized and typechecked directly inside.",
+    "physical_picture": "Projecting a mixed multi-qubit density operator onto a branching target ket defines a linear acceptance probability for biseparable ensembles.",
+    "paper_vs_kernel_trap": "Informal arguments equate kets, projectors, and POVM effects, whereas targetPOVM and rankOne_trace separate their matrix representations explicitly.",
     "key_equation_ascii": "acceptance(v, sum_j p_j * rho_j) = sum_j p_j * Tr",
     "glossary_anchors": [
       "quantum-darwinism"
@@ -163,12 +163,12 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless acceptance probability",
-    "codata_or_pdg_anchor": "CODATA 2022 h = 6.62607015e-34 J s and c =",
+    "si_dimensions": "1 (dimensionless acceptance probability)",
+    "codata_or_pdg_anchor": "CODATA 2022 h = 6.62607015e-34 J s and c.",
     "characteristic_lab_scale": "6-photon branching interferometer",
     "breakdown_scale": "SPDC pair rate > 0.05 per pulse or dark",
     "falsification_protocol": {
-      "observable_inequality": "acceptance(v, rho_bisep) <= 1/2 (equivalently",
+      "observable_inequality": "acceptance(v, rho_bisep) <= 1/2 (equivalently)",
       "apparatus_class": "6-photon SPDC polarization branching",
       "refuting_outcome": "Certified biseparable mixture achieving",
       "executable_check_ref": "PhysProof.Validation.QDRepeatedWitnessBridge.qd_rep_w34_bound_ideal_matches_derived"

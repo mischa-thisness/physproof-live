@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.SpinfoamModel",
   "fingerprints": {
-    "decl_sig_sha256": "bc8ba78bd33e50705eafeed6d53d4762cb79e69f3e2a86b91cde3313385d4003",
+    "decl_sig_sha256": "739bb5a947efaf18719790068937dd21ccad7340469fcffe2c18f792f2cd01c9",
     "axiom_closure_sha256": "776fe72c9ef2f4512d907dafb98bce2fc2702e82f27fd930fa8abfd816478009",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Defines finite combinatorial TwoComplex and face-labeled Spinfoam record scaffolds, proves PUnit inhabitation and unit-cardinality.",
-    "formal_envelope": "Pure-kernel term proofs verify Nonempty TwoComplex (twoComplex_nonempty) and trivialTwoComplex_card (1 vertex, 1.",
+    "formal_envelope": "Pure-kernel term proofs verify Nonempty TwoComplex (twoComplex_nonempty) and trivialTwoComplex_card with 1 vertex, 1 edge, and 1 face.",
     "proof_engine": "Finite cardinality evaluation via exact and simp."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Contains 7 custom placeholder axioms over parameterless opaque propositions (SpinfoamBoundaryHolds.placeholder, BarrettCraneAmplitudeHolds.placeholder, EPRLAmplitudeHolds.placeholder."
+    "audit_notes": "Contains 7 custom placeholder axioms over parameterless opaque propositions (SpinfoamBoundaryHolds.placeholder, BarrettCraneAmplitudeHolds.placeholder, EPRLAmplitudeHolds.placeholder)."
   },
   "literature": {
     "bib_keys": [
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Defines combinatorial finite TwoComplex and face-spin-labeled Spinfoam records (omitting edge intertwiner data.",
+    "hypothesis_delta": "Defines combinatorial finite TwoComplex and face-spin-labeled Spinfoam records, omitting edge intertwiner data and dynamical amplitude sums.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Finite Fintype cardinality only; no.",
@@ -104,7 +104,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.Pregeometry.TwoComplex",
+    "headline_decl": "PhysProof.Pregeometry.trivialTwoComplex_card",
     "informal_claim": "A TwoComplex record packages finite vertex, edge, and face types equipped.",
     "key_tactic_idioms": [
       "exact",

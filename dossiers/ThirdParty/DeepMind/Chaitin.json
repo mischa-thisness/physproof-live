@@ -18,7 +18,7 @@
   },
   "summary": {
     "plain_thesis": "Top-level umbrella module re-exporting the entire eighteen-module ported DeepMind formalization of Guard PRA, Chaitin incompleteness.",
-    "formal_envelope": "Pure import-only Lean 4 umbrella file containing zero local declarations and transitively exporting all.",
+    "formal_envelope": "Pure import-only Lean 4 umbrella file containing zero local declarations and re-exporting all eighteen ported Chaitin modules.",
     "proof_engine": "No local proof terms; delegates all syntax, deduction, coding, and proof-verifier theorems."
   },
   "epistemic_audit": {
@@ -108,16 +108,7 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": null,
-  "ai_rlvr": {
-    "license_signal": "Apache-2.0:attribution-required",
-    "headline_decl": "none",
-    "informal_claim": "Transitively re-exports all eighteen verified Guard PRA, proof verifier, CK machine, universal evaluator, Chaitin.",
-    "key_tactic_idioms": [
-      "module-reexport"
-    ],
-    "anti_goodhart_lesson": "Do not credit zero-declaration aggregator files with proving headline metatheorems located.",
-    "difficulty_tier": "grad_research"
-  },
+  "ai_rlvr": null,
   "explorer_hooks": null,
   "open_next_step": "Extend the root export cone to include Chaitin.Chaitin and UniversalEval alongside Chaitin.All."
 }

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.CosmologyGravity.ClassicalAndPTATest",
   "fingerprints": {
-    "decl_sig_sha256": "8272cd4f279c4120ca93bb88c5fd69cdf288bbc8a56eb63b5cc47e7f89756249",
+    "decl_sig_sha256": "542f62d4b0a3b8d799147bb06f3a123dc24675ef00bb547a92e356d717b3c8c5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "a8938288d2c581c38228898fb3710cf0810d41731ed9de7f287985db23875c8b"
   },

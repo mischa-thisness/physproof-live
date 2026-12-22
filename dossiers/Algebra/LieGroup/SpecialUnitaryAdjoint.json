@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.SpecialUnitaryAdjoint",
   "fingerprints": {
-    "decl_sig_sha256": "eece779b0b7c3b6bf3d6c32d53b7a8c7c6ce791b80d65d30ef7a10178e2a9082",
+    "decl_sig_sha256": "aa003768157bc037fbb5739e9f06d319c9e8b7121fedb35fd2852df396c3740b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -110,7 +110,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "Ad_mul",
-    "informal_claim": "Applying the SU(n) adjoint action of a group product g times h equals applying.",
+    "informal_claim": "By Ad_mul, the adjoint action of a product g * h in SU(n) equals applying Ad h followed by Ad g.",
     "key_tactic_idioms": [
       "rw",
       "simp",

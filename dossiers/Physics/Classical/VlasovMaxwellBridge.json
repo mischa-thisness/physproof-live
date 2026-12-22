@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Classical.VlasovMaxwellBridge",
   "fingerprints": {
-    "decl_sig_sha256": "1ec35791e4c22b12c523e29c692b288dfa75331a62942d317796d371f184c179",
+    "decl_sig_sha256": "8f58068428c9ab1de7350bad6f889db52122e4921b91f81cf6a5a1721a14e8e7",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Thin pure-kernel bridge re-exporting vendored openai-math (OAI.RVM.global_classical_solution) global classical existence, finite-horizon smoothness, and nonnegative-time forward.",
-    "formal_envelope": "1-line re-export scoped to clauses (scope=clauses) over unprojected upstream OAI.RVM predicates (Datum, Admissible.",
+    "formal_envelope": "One-line re-export over unprojected OAI.RVM predicates Datum, Admissible, Solution, Classical, and SmoothOnFiniteHorizons.",
     "proof_engine": "Forwards admissible data directly into the vendored OAI.RVM proof term."
   },
   "epistemic_audit": {
@@ -41,9 +41,9 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Directly forwards (d : OAI.RVM.Datum) and (hd : OAI.RVM.Admissible d) to OAI.RVM.global_classical_solution without.",
+    "hypothesis_delta": "Directly forwards admissible initial data to OAI.RVM.global_classical_solution without strengthening or rewriting its hypotheses.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Mathlib4 provides Lorentz/inner-product algebra and Sobolev building blocks.",
       "physlib_physlean": "PhysLean formalizes classical Maxwell tensor kinematics and Lorentz.",
       "coq_rocq": "No relativistic Vlasov-Maxwell kinetic-electrodynamic PDE formalizations in Coq/Rocq.",
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Models a collisionless relativistic plasma in which charged particles stream under self-consistent electromagnetic fields, yielding.",
+    "physical_picture": "Models collisionless relativistic plasma streaming under self-consistent electromagnetic fields with unique global classical solutions.",
     "paper_vs_kernel_trap": "Unrestricted 3D large-data relativistic Vlasov-Maxwell global regularity remains open in PDE theory unless extra regime hypotheses.",
     "key_equation_ascii": "dt f + v(p) . dx f + (E + v(p) x B) . dp f = 0 & Maxwell(E, B; f)  ==>  exists! globa",
     "glossary_anchors": [
@@ -86,9 +86,9 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Admissibility constraints (compatibility, regularity, a",
+      "hypothesis_label": "Admissibility constraints (compatibility, regularity, a)",
       "formal_binder": "(hd : OAI.RVM.Admissible d)",
-      "what_breaks_if_dropped": "Dropping (hd : OAI.RVM.Admissible d) removes both Maxwell constraint compatibility (such.",
+      "what_breaks_if_dropped": "Dropping (hd : OAI.RVM.Admissible d) removes the admissibility hypotheses required by OAI.RVM.global_classical_solution.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -107,10 +107,7 @@
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Physics.Classical.VlasovMaxwell.global_classical_relativistic_vlasov_maxwell",
     "informal_claim": "For every upstream datum d : OAI.RVM.Datum satisfying the opaque admissibility predicate OAI.RVM.Admissible.",
-    "key_tactic_idioms": [
-      "exact",
-      "simp"
-    ],
+    "key_tactic_idioms": [],
     "anti_goodhart_lesson": "Packaging initial-datum restrictions inside an opaque Admissible predicate can silently restrict.",
     "difficulty_tier": "grad_research"
   },
@@ -126,5 +123,5 @@
       }
     ]
   },
-  "open_next_step": "Audit and expose explicit Mathlib-typed projections for OAI.RVM.Admissible (spatial dimension, Gauss."
+  "open_next_step": "Audit and expose explicit Mathlib-typed projections for OAI.RVM.Admissible (spatial dimension, Gauss)."
 }

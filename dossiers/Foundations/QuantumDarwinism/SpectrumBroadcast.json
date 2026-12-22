@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcast",
   "fingerprints": {
-    "decl_sig_sha256": "33f4a053d562840c64f738e885e1454b7036387c6843c0e07453436c8a103e30",
+    "decl_sig_sha256": "7f16f678211818bc147ac8005e851842d800074cf4cd97bc9d4dbb6d165e63ba",
     "axiom_closure_sha256": "8bdd7e36b64c573d5fa7ed56d6dbf506fd22252368d9b32eb547ca4d39267750",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Defines finite-dimensional SpectrumBroadcastStructure, outcome probabilities, placeholder entropy-capped discord and StrongQuantumDarwinism records, plus.",
+    "plain_thesis": "Defines finite-dimensional SpectrumBroadcastStructure, outcome probabilities, placeholder entropy-capped discord and StrongQuantumDarwinism records, plus orthogonality and Born-weight projections.",
     "formal_envelope": "Proves outcome probability and placeholder discord nonnegativity, projects orthogonality.",
-    "proof_engine": "Direct inner-product positivity and structural projections via exact."
+    "proof_engine": "Direct inner-product positivity and structural projections via exact field extraction in sbs_characterization and sbs_born_probabilities."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -76,8 +76,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A central quantum system becomes objectively classical when multiple environment fragments store Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Le and Olaya-Castro derive approximate SBS from low discord, whereas this module stubs Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "A quantum system becomes objectively classical when disjoint environment fragments encode orthogonal conditional states for every pointer outcome.",
+    "paper_vs_kernel_trap": "Le and Olaya-Castro derive approximate SBS from low discord, whereas quantumDiscord here uses a simplified entropy-minus-supremum placeholder.",
     "key_equation_ascii": "rho_{S F} = sum_i p_i |i><i| (x) prod_{k in F} rho^{(k)}_i,  rho^{(k)}_i rho^{(k)}_j ",
     "glossary_anchors": [
       "quantum-darwinism",
@@ -87,7 +87,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Finite-dimensional Hilbert space instances on system an",
-      "formal_binder": "[FiniteDimensional ℂ H_S] [∀ k, FiniteDimensional ℂ (H_",
+      "formal_binder": "[FiniteDimensional ℂ H_S] [∀ k, FiniteDimensional ℂ (H_)]",
       "what_breaks_if_dropped": "Dropping FiniteDimensional breaks DensityOperator instances, linear-map trace orthogonality.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -105,7 +105,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "SpectrumBroadcastStructure",
+    "headline_decl": "PhysProof.QuantumDarwinism.sbs_born_probabilities",
     "informal_claim": "Packages orthonormal system pointer states, positive normalized probability weights.",
     "key_tactic_idioms": [
       "exact",

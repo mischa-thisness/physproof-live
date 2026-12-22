@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.CondensedMatter.CrystalLattice",
   "fingerprints": {
-    "decl_sig_sha256": "63a27e117306b077287b3a559694dc86d5b941c12553c73533fd6256269f13ad",
+    "decl_sig_sha256": "41e1fb75adf38ad7e33d2ed32be8589b058190eb1c7069b5885b134d87b64004",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Constructs d-dimensional Bravais lattices and proves reciprocal basis orthogonality while defining first Brillouin zones.",
-    "formal_envelope": "Covers EuclideanSpace Real (Fin d) Bravais bases and reciprocal duality for arbitrary.",
+    "formal_envelope": "Covers EuclideanSpace Real (Fin d) Bravais bases and reciprocal duality for arbitrary finite dimension d.",
     "proof_engine": "Inverts BravaisLattice.basisMatrix and scales by 2*pi to prove reciprocalBasis_dual inner-product."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Only bravaisLattice_nonempty carries assert_pure_kernel, whereas reciprocalBasis_dual uses classical nonsingular matrix inversion without."
+    "audit_notes": "Only bravaisLattice_nonempty carries assert_pure_kernel, whereas reciprocalBasis_dual carries only assert_no_sorry."
   },
   "literature": {
     "bib_keys": [

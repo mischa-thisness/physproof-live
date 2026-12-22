@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.BracketExtraction",
   "fingerprints": {
-    "decl_sig_sha256": "8b123a22a7c15c96d595ddcd8f81dd063a94abd86131e16d58a65f5504733da9",
+    "decl_sig_sha256": "c4015908f061503b363bb1dba836d3afaf8a13c56bc87f0c160d9ffbc123b519",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,7 +77,7 @@
   },
   "pedagogy": {
     "physical_picture": "Isolates the non-Abelian [A2, A1] plaquette curvature term generated when transverse gauge-potential edge integrals.",
-    "paper_vs_kernel_trap": "Textbooks expand path-ordered exponentials formally, whereas the kernel splits [X, Y] - [X0, Y0] algebraically.",
+    "paper_vs_kernel_trap": "Textbooks expand path-ordered exponentials formally, whereas bracket_extraction bounds the commutator difference via corner_modulus and edge_concentrates.",
     "key_equation_ascii": "|| [int_0^T A2(S,t) dt, int_0^S A1(s,0) ds] - S*T*[A2(0,0), A1(0,0)] || <= eps*S*T",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -113,7 +113,7 @@
       "exact",
       "obtain"
     ],
-    "anti_goodhart_lesson": "Require explicit two-parameter epsilon-delta box bounds on Bochner integrals rather.",
+    "anti_goodhart_lesson": "Require explicit two-parameter epsilon-delta box bounds on Bochner integrals rather than informal path-ordered asymptotics.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

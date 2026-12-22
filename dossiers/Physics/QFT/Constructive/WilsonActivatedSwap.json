@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonActivatedSwap",
   "fingerprints": {
-    "decl_sig_sha256": "595ad8edf2650e926bc67b4329119af59fb3067401155a04258e699de0a5f094",
+    "decl_sig_sha256": "7c69da93845aa104a913d788b9a0aafecd5d0c4735f1a6ccdf50fbd840727f47",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Exchanging gauge links between two lattice copies inside an edge block preserves union weights whenever no.",
+    "physical_picture": "Swapping links on block B preserves union weights via measurePreserving_swapUnionBlock_closed under BlockClosed.",
     "paper_vs_kernel_trap": "Inactive plaquettes decouple completely, whereas active four-edge plaquettes straddling B mix both replicas inside plaqHolonomy and break.",
     "key_equation_ascii": "swapBlock B (swapBlock B (U, V)) = (U, V), measure-preserving on blockClosedEvent P B",
     "glossary_anchors": [

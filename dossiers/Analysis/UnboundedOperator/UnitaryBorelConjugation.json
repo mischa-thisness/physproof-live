@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.UnitaryBorelConjugation",
   "fingerprints": {
-    "decl_sig_sha256": "249ef899a8dc948886dd623edb83fccda497fa1000be65ec9809d605eca61113",
+    "decl_sig_sha256": "8d7284502a078f51c4c08b93ad2302fec20e01fd29362cbddc121282b0e230cc",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "When a unitary symmetry commutes with time evolution, every Borel energy-window subspace Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Physics texts write operator commutators algebraically, whereas unbounded generators require bidirectional domain invariance Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "Unitary symmetries satisfying `Commutes` preserve every Borel energy-window subspace projection inside `conjBorelPVM`.",
+    "paper_vs_kernel_trap": "Unbounded commutation in `Commutes` requires explicit bidirectional domain invariance rather than raw operator products.",
     "key_equation_ascii": "V T = T V (on D(T)) => V E_T(S) V^{-1} = E_T(S) for all Borel S",
     "glossary_anchors": [
       "lean4",
@@ -113,9 +113,9 @@
       "have",
       "rw"
     ],
-    "anti_goodhart_lesson": "Include concrete non-commuting and non-involutive two-dimensional controls so.",
+    "anti_goodhart_lesson": "Two-dimensional non-commuting controls like `conjugation_need_not_fix_projection` prevent vacuous commutation proofs.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend pairwise unitary-group spectral projection commutation to joint."
+  "open_next_step": "Extend pairwise unitary-group spectral projection commutation to joint multi-parameter measures."
 }

@@ -788,12 +788,14 @@ def build_chronicle_and_history(
     latest_ms_metrics = src["milestones"][0]["metrics"]
     latest_ms_key = dedupe_key(seeded[-1])
     head_key = (head_sha[:12], (sys_sha_eff or "")[:12])
+    latest_ms_date = str(seeded[-1].get("date_utc") or "")
+    live_pt_date = max(head_date_utc, latest_ms_date, now_utc) if live_metrics != latest_ms_metrics else head_date_utc
     if head_key != latest_ms_key and (existing_history_path is not None or live_metrics != latest_ms_metrics):
         upsert_point(
             {
                 "id": f"ci-{head_sha[:8]}",
                 "label": head_sha[:7],
-                "date_utc": head_date_utc,
+                "date_utc": live_pt_date,
                 "physproof_sha": head_sha,
                 "system_sha": sys_sha_eff,
                 "source": "sync-corpus",
@@ -801,6 +803,8 @@ def build_chronicle_and_history(
             },
             prefer_new=True,
         )
+    elif head_key == latest_ms_key and live_metrics != latest_ms_metrics:
+        merged_by_key[latest_ms_key] = {**merged_by_key[latest_ms_key], "metrics": live_metrics}
 
     points = [merged_by_key[k] for k in ordered_keys]
     points.sort(key=lambda r: (str(r.get("date_utc") or ""), str(r.get("id") or "")))

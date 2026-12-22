@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.GaugePiThree.Space3Orientation",
   "fingerprints": {
-    "decl_sig_sha256": "b21a6cadd853c8b1705d129e21ddbb8029555097b4b727b23695b71fbde3be0e",
+    "decl_sig_sha256": "6c5e9032ec09fbe8fb2315828c2235fefd1c79c3e449e5e2fd40e54c85ef06f0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -18,7 +18,7 @@
   },
   "summary": {
     "plain_thesis": "Defines the canonical right-handed real vector-space orientation on three-dimensional Euclidean space used to orient.",
-    "formal_envelope": "Applies strictly to the three-dimensional real Euclidean vector space EuclideanSpace R (Fin.",
+    "formal_envelope": "Applies strictly to three-dimensional real Euclidean space equipped with its canonical coordinate basis.",
     "proof_engine": "Unfolds directly from the canonical Fin 3 coordinate basis orientation."
   },
   "epistemic_audit": {
@@ -36,12 +36,12 @@
     "lineage": {
       "origin": {
         "bib_key": "Nakahara2003",
-        "ref": "Ch. 7 (Orientations and Integration of Differential For",
+        "ref": "Ch. 7 (Orientations and Integration of Differential For)",
         "role": "Role of consistent manifold and induced boundary orientations in Stokes theorem."
       },
       "direct_formalized_source": {
         "bib_key": "DeepMindFormalPapers2026",
-        "ref": "GaugePiThree.Space3Orientation (arXiv:2502.16151, Sec. ",
+        "ref": "GaugePiThree.Space3Orientation (arXiv:2502.16151, Sec).",
         "role": "Shared Euclidean R^3 orientation carrier for Yang-Mills bulk and boundary integrals."
       },
       "modern_refinements": []
@@ -92,7 +92,7 @@
     {
       "hypothesis_label": "Three-dimensional spatial index cardinality",
       "formal_binder": "(Fin 3)",
-      "what_breaks_if_dropped": "Replacing Fin 3 fails kernel typechecking immediately because Space3 and its.",
+      "what_breaks_if_dropped": "Replacing Fin 3 breaks typechecking against Space3 = EuclideanSpace ℝ (Fin 3) and stdSpace3Orientation.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -115,7 +115,7 @@
       "exact",
       "simp"
     ],
-    "anti_goodhart_lesson": "Deriving stdSpace3Orientation directly from Mathlib standard basisFun orientation rather.",
+    "anti_goodhart_lesson": "Defining `stdSpace3Orientation` directly from the canonical basis orientation avoids arbitrary hand-picked sign conventions.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

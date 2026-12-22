@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.ClassicalTeleportationBound",
   "fingerprints": {
-    "decl_sig_sha256": "7165b333b3521214a6bacd80973bc20a43acffdc408dd7b689bd835839f845fa",
+    "decl_sig_sha256": "35b0164f9cd9e4ebf7a87572ba045bbdb13dcb148840c9aaaae2f0cb2b615d48",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "d3e2f228ef297bfbb36b1b188e599f80fb58c004f04725a4fe90a12f103c4f83"
   },
@@ -85,9 +85,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Without entanglement, measuring an unknown qubit and classically preparing Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Papers derive the 2/3 classical threshold via Haar integrals, whereas Lean proves.",
-    "key_equation_ascii": "F_6(C) = (1/6) * sum_i (Tr(E_i) + Tr(E_i",
+    "physical_picture": "Without entanglement, measuring an unknown qubit and re-preparing a classical state caps average six-state fidelity at 2/3.",
+    "paper_vs_kernel_trap": "Textbooks evaluate Haar integrals over the Bloch sphere, whereas classical_teleportation_optimal proves the 2/3 ceiling via finite Pauli-frame averaging.",
+    "key_equation_ascii": "F_6(C) = (1/6) * sum_i (Tr(E_i) + Tr(E_i))",
     "glossary_anchors": [
       "empirical-omnibus"
     ]
@@ -95,7 +95,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Universal pure-input quantification",
-      "formal_binder": "(hF : ∀ P : QMatrix, IsPureInput P →",
+      "formal_binder": "(hF : ∀ P : QMatrix, IsPureInput P →)",
       "what_breaks_if_dropped": "Restricting evaluation to a single known pure.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Quantum.ClassicalTeleportation.individual_input_can_exceed_ceiling",
@@ -111,10 +111,10 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless quantum state",
+    "si_dimensions": "1 (dimensionless quantum state)",
     "codata_or_pdg_anchor": "Omnibus Micius 2017 satellite",
     "characteristic_lab_scale": "Single-photon polarization qubits",
-    "breakdown_scale": "Quantum entanglement threshold F =",
+    "breakdown_scale": "Quantum entanglement threshold F.",
     "falsification_protocol": {
       "observable_inequality": "sixStateFidelity C <= 2/3",
       "apparatus_class": "Six-state Pauli polarization source",
@@ -134,5 +134,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove equivalence between finite."
+  "open_next_step": "Prove equivalence between finite Channel realizations and general entanglement-breaking CPTPMap channels."
 }

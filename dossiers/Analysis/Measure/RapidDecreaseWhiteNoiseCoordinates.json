@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.Measure.RapidDecreaseWhiteNoiseCoordinates",
   "fingerprints": {
-    "decl_sig_sha256": "8ad59bc96923dfdd17acdd8237352a3803d9ad59687d59cb47fbf345bfe160b3",
+    "decl_sig_sha256": "0c19a492bb4f833a56e24df71d0dd163b56e660d195bbf897a6d4ae7143cb763",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,8 +77,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Evaluating discrete white noise on unit modes yields independent unit normals Formalized and typechecked directly inside the Lean 4 kernel.",
-    "paper_vs_kernel_trap": "Total coercion toEll2 maps non-l2 sequences to zero, so pushing undamped white noise Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "Evaluating white noise on unit modes gives independent standard normals under `whiteNoise_coords_map_eq_infinitePi`.",
+    "paper_vs_kernel_trap": "Total coercions map non-l2 sequences to zero, so `whiteNoise_coords_ae_not_memℓp` records almost-sure l2 divergence directly.",
     "key_equation_ascii": "nu.map coords = infinitePi (gaussianReal 0 1), and ae omega, not Mem_l2(coords omega)",
     "glossary_anchors": [
       "assert-pure-kernel",

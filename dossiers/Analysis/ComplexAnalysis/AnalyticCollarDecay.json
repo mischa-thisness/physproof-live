@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ComplexAnalysis.AnalyticCollarDecay",
   "fingerprints": {
-    "decl_sig_sha256": "b1ddc75db93e593b2a38621b411dc8b5d02a666151baa13db673dcd332fb9b01",
+    "decl_sig_sha256": "9bf872d01564e98b1b1cb73779fbe4c39e588cfb803f34324f6fff822633fbe7",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Pure complex-analysis theorem proving that neighborhood analyticity across a real-axis collar upgrades off-axis exponential decay.",
-    "formal_envelope": "For functions analytic on collarDomain of radius r with rate-mu imaginary exponential bounds, proves.",
+    "formal_envelope": "For functions analytic on collarDomain r with imaginary-axis decay at rate mu, proves ‖F 0‖ ≤ C * exp(-mu * r).",
     "proof_engine": "Pulls the collar to a vertical strip via complex sine and bounds."
   },
   "epistemic_audit": {

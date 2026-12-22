@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.CNFExpansion",
   "fingerprints": {
-    "decl_sig_sha256": "d165900fc7d990a96750270371fe2c8cda8efe70b13eff89f26b124ad59c0b5b",
+    "decl_sig_sha256": "2f0aeab71ce612f0e5ca375d295e6c62d50244adf852df00691c97e2b0c77cbc",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Compiles fixed-width local Boolean constraint systems into equisatisfiable CNF formulas as pure propositional combinatorics without physical dynamics.",
-    "formal_envelope": "Compiles LocalCSP Bool I (Fin m) (Fin k) via truth-table blocking clauses into Formula I, proving.",
+    "formal_envelope": "Compiles LocalCSP over Fin m events of width Fin k into a CNF Formula of blockingClause lists.",
     "proof_engine": "Inductive bit-pattern enumeration over Fin k paired with De Morgan clause negation equivalences."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure mathematical propositional logic formalization with zero physical dynamics, zero sorrys, and zero custom axioms; includes."
+    "audit_notes": "Pure mathematical propositional logic formalization with zero physical dynamics, zero sorrys, and zero custom axioms; includes blockingClause_length and satisfiable_iff."
   },
   "literature": {
     "bib_keys": [
@@ -107,14 +107,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.CookLevin.CNFExpansion.holds_iff",
-    "informal_claim": "Define a polarized CNF literal Literal I as a variable-polarity pair I x Bool (forming.",
+    "informal_claim": "Each Literal pairs a variable index with a Bool polarity so blockingClause forbids one rejected k-bit assignment pattern.",
     "key_tactic_idioms": [
       "simp",
       "have",
       "exact",
       "rw"
     ],
-    "anti_goodhart_lesson": "Assuming queried variables in a clause are pairwise distinct breaks boundary tableau checks where.",
+    "anti_goodhart_lesson": "Assuming variables inside a clause are distinct fails on boundary events where query repeats an address; blockingClause handles repeats directly.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

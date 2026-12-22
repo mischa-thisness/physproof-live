@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Awareness.PhysProof",
   "fingerprints": {
-    "decl_sig_sha256": "7c5491d8b6e76df812a952739f586302d2af6eba0039c45856cf5058e3a286a1",
+    "decl_sig_sha256": "19c119db531b790a0601b964054ac4c342a45f6b7d172068a58cee80ed0d46c0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "238da9847eada237198d17de34d708dc71b2942599d11b486b796798a6fae383"
   },
@@ -87,8 +87,8 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Non-negative empirical tolerance margin",
-      "formal_binder": "0.03 : ℝ (tolerance ε in PhysicalAwareSystem.IsAware ph",
-      "what_breaks_if_dropped": "Replacing literal 0.03 with ε < 0 violates |predicted - measured| <=.",
+      "formal_binder": "0.03 : ℝ (tolerance ε in PhysicalAwareSystem.IsAware ph)",
+      "what_breaks_if_dropped": "Replacing literal 0.03 with ε < 0 violates |predicted - measured|.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,7 +106,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Awareness.physproof_isAware",
-    "informal_claim": "The declared-grade toy-model witness physproofSystem satisfies all four operational AWARENESS conditions at empirical.",
+    "informal_claim": "The declared-grade toy-model witness physproofSystem satisfies all four operational AWARENESS conditions on siliconSubstrate, leanCharAlphabet, and pdgCodataBenchmarkMinimal.",
     "key_tactic_idioms": [
       "intro",
       "norm_num",

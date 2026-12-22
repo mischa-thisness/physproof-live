@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.GrandUnification",
   "fingerprints": {
-    "decl_sig_sha256": "22fe236fe8da10a913e4250304625c85a653e140ee433dedb027fbf01872aaea",
+    "decl_sig_sha256": "828e58f87ebfeb707d6faa7865126268def6c75db5a7068032f0641b4f06e2b7",
     "axiom_closure_sha256": "9c49ec01ba1a0a4dcd748d0954b433494409c70bb5e4b4d62ce97f259740dd87",
     "empirical_links_sha256": "a8abf40035fd579a30858174d947e879e86129eeb69e344a236c81503d63c687"
   },
@@ -44,8 +44,8 @@
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Bridges PhysProof's SpecialUnitaryGroup to Mathlib4.",
-      "physlib_physlean": "HepLean also formalizes SM ->.",
-      "coq_rocq": "No SM -> SU(5) /.",
+      "physlib_physlean": "HepLean also formalizes SM.",
+      "coq_rocq": "No SM -> SU(5).",
       "isabelle_afp": "No Grand Unified Theory Lie-group.",
       "other_lean": "Unites concrete Baez-Huerta SU(5)/Pati-Salam/Spin(10) embeddings."
     }
@@ -74,9 +74,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Grand unified theories embed the Standard Model gauge quotient SU(3) x SU(2) Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Contrary to the unconditional theorem names, this module does NOT use free-scalar witnesses Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "key_equation_ascii": "SM / Z_6 -> SU(5) -> Spin(10) & SM -> PS -> Spin(",
+    "physical_picture": "Transfers CompactSimpleLieGroup structure onto Mathlib SU(n) via suHomeomorph to connect GUT embeddings.",
+    "paper_vs_kernel_trap": "Despite unconditional names, grand_unified_bootstrap_unconditional invokes constructive_yang_mills_existence_axiom and placeholder axioms.",
+    "key_equation_ascii": "SM / Z_6 -> SU(5) -> Spin(10) & SM -> PS -> Spin",
     "glossary_anchors": [
       "headline-scope-ledger"
     ]

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ModularTheory.StoneBridge",
   "fingerprints": {
-    "decl_sig_sha256": "1aa6e77bcbdb358d3f550be776637fc35a6e1f653ed080c6b4ced960cacfedb0",
+    "decl_sig_sha256": "c6f0425bc4750b5e2db7dc2786bc4feb818278aabf5f64ad582ef4c17463e94a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Connects the algebra-preserving modular unitary flow of a cyclic separating vector Formalized and typechecked directly inside the Lean 4 kernel without unverified domain.",
-    "paper_vs_kernel_trap": "Physics papers write modular unitary flow as an immediate exponential, whereas Lean discharges Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "physical_picture": "Links algebra-preserving modular flow in `modularFlow_preserves_algebra` to a self-adjoint `modularGenerator` via Stone's theorem.",
+    "paper_vs_kernel_trap": "Papers exponentiate the modular operator informally, whereas `modularGenerator_selfAdjoint` discharges Stone's theorem explicitly.",
     "key_equation_ascii": "(modularGenerator S).IsSelfAdjoint /\\ (U(t) * a * U(-t) in S.M)",
     "glossary_anchors": [
       "assert-pure-kernel",

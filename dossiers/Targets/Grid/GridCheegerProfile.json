@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridCheegerProfile",
   "fingerprints": {
-    "decl_sig_sha256": "bcd7ef4a94f217ac1deb237188bc609b7fdec22ac3e4ca4362b558592332a1e9",
+    "decl_sig_sha256": "ead35df27fc74f405debc57add22518f76b18cb04abed58f84742a6333566742",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves the pure natural-number 1D histogram inequality min(sum a_i, L^2 - sum a_i) <= floor(L/2) * (profileMixedCount L a +.",
+    "plain_thesis": "Proves min(sum a_i, L^2 - sum a_i) <= (L/2) * (profileMixedCount L a + M - m) for row profiles.",
     "formal_envelope": "Defines profileMixedCount L a as the count of indices with 0 < a_i < L and proves profile_cheeger.",
     "proof_engine": "Complement symmetry L - a_i, extremal case splits on full/empty rows, and omega integer arithmetic."
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure natural-number arithmetic over Fin L -> Nat importing only Mathlib finite-sum tactics and AssertPureKernel (0 sorrys, 0."
+    "audit_notes": "Pure natural-number arithmetic over Fin L -> Nat importing only Mathlib finite-sum tactics and AssertPureKernel (0 sorrys, 0)."
   },
   "literature": {
     "bib_keys": [
@@ -32,7 +32,7 @@
     "lineage": {
       "origin": {
         "bib_key": "Mathlib4",
-        "ref": "Mathlib.Algebra.BigOperators.Group.Finset (finite sums ",
+        "ref": "Mathlib.Algebra.BigOperators.Group.Finset (finite sums)",
         "role": "Supplies Finset sum algebra over Fin L for natural-number row profiles"
       },
       "direct_formalized_source": {
@@ -76,7 +76,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Viewing L numbers 0 <= a_i <= L as bar lengths, either m = 0 and M < L so.",
+    "physical_picture": "Viewing L row counts a_i in [0, L] as histogram bars, profile_cheeger bounds the smaller total by (L/2) times mixed bars plus span.",
     "paper_vs_kernel_trap": "Natural subtraction in Lean truncates at zero, so proving complement symmetry sum(L - a_i) = L^2 - sum a_i via Finset.sum_tsub_distrib.",
     "key_equation_ascii": "min(sum a_i, L^2 - sum a_i) <= floor(L/2) * (mixedCount(a) + M - m)",
     "glossary_anchors": [

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.Spectral.LebesgueDecomposition.Decomposition",
   "fingerprints": {
-    "decl_sig_sha256": "2a32da6f81f141013c25025149a18013a8256b339f40012e490b9c6058f94cfc",
+    "decl_sig_sha256": "e9d61c61d1bbd01ca9412c35f0f0d9c6de165683095253b91042355244e316d7",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -17,9 +17,9 @@
     }
   },
   "summary": {
-    "plain_thesis": "Pure mathematical spectral theory proving two-way and three-way orthogonal Hilbert-space Lebesgue decompositions for real.",
-    "formal_envelope": "Decomposes any complex Hilbert space with a real projection-valued measure into orthogonal.",
-    "proof_engine": "Combines countable positive singletons with scalar Radon-Nikodym-Lebesgue measure splitting."
+    "plain_thesis": "Proves two-way and three-way orthogonal Hilbert-space Lebesgue decompositions for real PVMs.",
+    "formal_envelope": "Complex Hilbert spaces carrying real projection-valued measures split into orthogonal closed subspaces.",
+    "proof_engine": "Countable positive-measure singletons paired with scalar Radon-Nikodym-Lebesgue measure decomposition."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -80,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Geometrically, every Hilbert-space vector decomposes uniquely into mutually orthogonal absolutely continuous, singular-continuous, and atomic.",
+    "physical_picture": "Every Hilbert-space vector splits into orthogonal absolutely continuous, singular-continuous, and atomic subspaces.",
     "paper_vs_kernel_trap": "This module proves static measure-theoretic decompositions for given real projection-valued measures without constructing operator measures.",
     "key_equation_ascii": "I = P_ac + P_sc + P_pp, mu_psi = mu_{P_ac psi} + mu_{P_sc psi} + mu_{P_pp psi}",
     "glossary_anchors": [
@@ -92,7 +92,7 @@
     {
       "hypothesis_label": "Countability of singleton-null set in measure-vanishing",
       "formal_binder": "(hs : s.Countable)",
-      "what_breaks_if_dropped": "Without countability, uncountable sets whose singletons all have measure zero, such.",
+      "what_breaks_if_dropped": "Without countability, uncountable sets of null singletons can carry positive singular-continuous measure.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

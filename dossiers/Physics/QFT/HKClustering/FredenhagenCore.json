@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.HKClustering.FredenhagenCore",
   "fingerprints": {
-    "decl_sig_sha256": "7b7a06e1c3bd948703992470b27403b0fa2133f5b4f6239b10a7a20a164a47f9",
+    "decl_sig_sha256": "cc86376f770a6d2a30b5c6fef4d9e9cdd4fcd1ceb44511f8ef691d54a7f60fcf",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -60,9 +60,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "All complex functions holomorphic on C \\\\ ((-inf.",
+      "validity_envelope": "All complex functions holomorphic on C \\\\ ((-inf)).",
       "where_idealization_breaks": [
-        "Branch-point singularities or non-analytic jumps inside (-r."
+        "Branch-point singularities or non-analytic jumps inside (-r)."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -76,8 +76,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A rotated tangent conformal map unfolds the open real analytic window (-r Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Literature invokes conformal or elliptic maximum principles in two lines without checking boundary Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "Conformal map tanMap unfolds the real analytic window onto a vertical strip inside the plane.",
+    "paper_vs_kernel_trap": "Two-line conformal appeals omit boundary bounds; norm_strip_le_upper proves strip estimates directly.",
     "key_equation_ascii": "|F(0)| <= exp(-mu * r) * sqrt(C_plus * C_minus) on C \\\\ ((-inf, -r] U [r, inf))",
     "glossary_anchors": [
       "aqft-wightman",
@@ -113,9 +113,9 @@
       "exact",
       "simp"
     ],
-    "anti_goodhart_lesson": "Proving collar_decay_geom_attained alongside the upper bound certifies.",
+    "anti_goodhart_lesson": "Proving collar_decay_geom_attained alongside the upper bound confirms sharpness of the exponential decay factor.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Generalize collar_decay_geom to inhomogeneous additive error strips."
+  "open_next_step": "Generalize collar_decay_geom to handle inhomogeneous additive boundary-error terms."
 }

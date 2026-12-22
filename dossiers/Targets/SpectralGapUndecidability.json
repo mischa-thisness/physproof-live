@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.SpectralGapUndecidability",
   "fingerprints": {
-    "decl_sig_sha256": "150ac2e0ef2ae7ec5feedd7ef17160ae0069df8f8984d229ee2c8a514d352368",
+    "decl_sig_sha256": "07acc9b986b7f81169ff5be5e0ec63af9dfae5b385fcbc7c8ffa49ef197f145c",
     "axiom_closure_sha256": "00782a8776acf5ff434ccc5b2f944e93c497b74e14c682d3cb4456a556e6f4b5",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -83,9 +83,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "At any fixed finite lattice size L, deciding whether a 2D spin Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "While finite-volume gap positivity (computable_finiteVolumeHasGap) and the Turing-degree Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "key_equation_ascii": "Computable encode /\\ (forall c, Halts c <-> ~hasS",
+    "physical_picture": "Models 2D periodic spin Hamiltonians via LatticeHamiltonianDesc whose finite-volume gaps are computable yet thermodynamic-limit gappedness is undecidable under halting encodings.",
+    "paper_vs_kernel_trap": "Unlike Cubitt-Perez-Garcia-Wolf's full constructive encoding, spectral_gap_undecidable delegates the halting-to-Hamiltonian reduction to axioms cubitt_perez_wolf_encoding, cubitt_perez_wolf_encoding_computable, and cubitt_perez_wolf_encoding_halting.",
+    "key_equation_ascii": "Computable encode /\\ (forall c, Halts c <-> ~hasS)",
     "glossary_anchors": [
       "computability-bb-ck"
     ]
@@ -93,7 +93,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Halting-to-gaplessness reduction equivalence",
-      "formal_binder": "(h_halting : ∀ c, (Nat.Partrec.Code.eval c 0)",
+      "formal_binder": "(h_halting : ∀ c, (Nat.Partrec.Code.eval c 0))",
       "what_breaks_if_dropped": "Without the halting-equivalence binder h_halting.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,

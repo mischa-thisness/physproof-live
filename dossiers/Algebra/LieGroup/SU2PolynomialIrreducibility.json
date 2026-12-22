@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.SU2PolynomialIrreducibility",
   "fingerprints": {
-    "decl_sig_sha256": "f44ba4a57fa219d0c91d3079926da6ac56a82db947abfaf46e655867141f00c3",
+    "decl_sig_sha256": "0d1742e00035086ea5d0362612c48649218ab97ebfd7c2fec1285e98be4a7e96",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -79,7 +79,7 @@
   "pedagogy": {
     "physical_picture": "Models how group rotations mix all weight coordinates of a degree-n spinor polynomial multiplet.",
     "paper_vs_kernel_trap": "Textbooks differentiate SU(2) curves into ladder operators, whereas Lean projects coordinates via Lagrange polynomials.",
-    "key_equation_ascii": "Invariant n W -> (W = bot \\/ W = top), via P_k(circleOperator n) v = Pi.single k (v k",
+    "key_equation_ascii": "Invariant n W -> (W = bot \\/ W = top), via P_k(circleOperator n) v = Pi.single k (v k)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "mathlib4",

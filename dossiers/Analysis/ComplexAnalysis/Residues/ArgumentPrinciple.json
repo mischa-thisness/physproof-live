@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ComplexAnalysis.Residues.ArgumentPrinciple",
   "fingerprints": {
-    "decl_sig_sha256": "668b4f7ec11c934f26e8d50265e31a34325aa5e212eda609be7e6c3c0bbc1fa5",
+    "decl_sig_sha256": "a2c6ac93471ba619a7c9447da52f2569dd4c6421aa8b6a564de1224b13186707",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -83,7 +83,7 @@
   "pedagogy": {
     "physical_picture": "Integrating f'/f around a zero-free and pole-free rectangular contour converts each interior zero or pole.",
     "paper_vs_kernel_trap": "For total functions C -> C, pointwise f p != 0 on the border cannot exclude.",
-    "key_equation_ascii": "RectangleIntegral' (logDeriv f) z w = finsum_{p in Rectangle z w} (meromorphicOrderAt",
+    "key_equation_ascii": "RectangleIntegral' (logDeriv f) z w = finsum_{p in Rectangle z w} (meromorphicOrderAt)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "mathlib4",
@@ -93,7 +93,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Zero-free and pole-free rectangle boundary",
-      "formal_binder": "(hborder : ∀ p ∈ RectangleBorder z w, meromorphicOrderA",
+      "formal_binder": "(hborder : ∀ p ∈ RectangleBorder z w, meromorphicOrderA)",
       "what_breaks_if_dropped": "Dropping hborder admits the corner zero f(s) = s at 0.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.ComplexAnalysis.RectangleResidues.not_argumentPrinciple_without_border_hypothesis",
@@ -118,7 +118,7 @@
       "compactness-preconnected",
       "explicit corner countere"
     ],
-    "anti_goodhart_lesson": "Proving an explicit negation theorem (not_argumentPrinciple_without_border_hypothesis) alongside the positive theorem verifies.",
+    "anti_goodhart_lesson": "Proving an explicit negation theorem (not_argumentPrinciple_without_border_hypothesis) alongside the positive theorem guards against dropping the pole-free border condition.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.PhysicalConstantsSI",
   "fingerprints": {
-    "decl_sig_sha256": "b956c674af9dd5a5338cab9bfdcbf29d1890e27f88418073e58ad47b03721b7b",
+    "decl_sig_sha256": "332ebfdfcdbecc0ab37b190c7df339fc37d85e37289677ba1cfaccf02cf6782d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -42,7 +42,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Encodes the seven post-2019 exact defining rationals and their exact products/ratios (R, F, K_J.",
+    "hypothesis_delta": "Encodes the seven post-2019 exact SI defining rationals and derived products (R, F, K_J, R_K).",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses Mathlib4 exact rational arithmetic.",
@@ -77,7 +77,7 @@
   },
   "pedagogy": {
     "physical_picture": "Fixing Planck's constant h and the elementary charge e as exact decimal fractions turns the Josephson.",
-    "paper_vs_kernel_trap": "Representing 6.62607015e-34 as an IEEE-754 float introduces binary rounding error; writing `662607015 / 10 ^ 42 .",
+    "paper_vs_kernel_trap": "Writing h_J_s as exact rational 662607015 / 10^42 avoids binary IEEE-754 rounding errors.",
     "key_equation_ascii": "K_J * R_K * e = (2*e/h) * (h/e^2) * e = 2  and  R = k_B * N_A = 831446261815324 / 10^",
     "glossary_anchors": [
       "assert-pure-kernel"
@@ -104,8 +104,8 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "c_m_per_s",
-    "informal_claim": "Formalizes the seven exact 2019-redefined SI defining rational constants (c, h, e, k_B, N_A.",
+    "headline_decl": "PhysProof.PhysConstSI.josephson_von_klitzing_exact_quantum_triangle",
+    "informal_claim": "Defines the seven exact 2019 SI defining rationals and verifies exact quantum metrology ratios.",
     "key_tactic_idioms": [
       "norm_num"
     ],

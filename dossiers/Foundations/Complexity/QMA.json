@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.QMA",
   "fingerprints": {
-    "decl_sig_sha256": "656134c9031e58ad8483bb4dccd8d5ae110ebfda91f883b618890c7713795ac3",
+    "decl_sig_sha256": "14d5b4c43d298c206d04c5534a33b078a4a34d3ac0d47c27ccb82020c1f155f3",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -17,7 +17,7 @@
     }
   },
   "summary": {
-    "plain_thesis": "Pure mathematical quantum circuit complexity module without physical Hamiltonian dynamics, defining TM2-uniform {H, T.",
+    "plain_thesis": "Defines TM2-uniform H, T, CNOT quantum verifier circuits, prefix-free binary codecs, and promise-QMA acceptance without Hamiltonian dynamics.",
     "formal_envelope": "Defines SourceSpinBasis, sourceTensor, QMAGate (hadamard, phaseT, controlledNot), prefix-free qmaCircuitCodec, QMACircuit.WellFormed on work.",
     "proof_engine": "Verifies codec roundtrips and gate identities via cases and norm_num."
   },
@@ -80,9 +80,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Merlin provides a unit-norm witness-qubit quantum state psi; Arthur pads the remaining work +.",
+    "physical_picture": "Merlin supplies a unit-norm witness state on witness qubits while Arthur pads the remaining ancilla wires to zero and measures the last wire.",
     "paper_vs_kernel_trap": "Pure finite-dimensional matrix complexity without continuous-time or open-system dynamics; a QMACircuit with parameter work actually.",
-    "key_equation_ascii": "yes: exists ||psi||=1, Acc(x, psi) >= c;  no: forall ||psi||=1, Acc(x, psi) <= s  (c ",
+    "key_equation_ascii": "yes: exists ||psi||=1, Acc(x, psi) >= c;  no: forall ||psi||=1, Acc(x, psi) <= s  (c)",
     "glossary_anchors": [
       "computability-bb-ck",
       "assert-pure-kernel",
@@ -110,7 +110,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
-    "headline_decl": "PhysProof.Complexity.Quantum.InQMA",
+    "headline_decl": "PhysProof.Complexity.Quantum.inQMA_three_atLeastTwo",
     "informal_claim": "A BitString promise problem P belongs to InQMA when a polynomial-time TM2-uniform.",
     "key_tactic_idioms": [
       "cases",

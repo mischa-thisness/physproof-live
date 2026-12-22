@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.Chaitin.UniversalEval",
   "fingerprints": {
-    "decl_sig_sha256": "e9ff1951716a294ed8c2215d7c202413267c506fe2d132e1d53a0dfeace541af",
+    "decl_sig_sha256": "bf6ad9c6991e05fd57f5d16679447a7ef480096676a3a5c15300439c4a77ae34",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -46,7 +46,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Internalizes partial evaluation and Kolmogorov lower bounds inside total system T using.",
+    "hypothesis_delta": "Internalizes partial evaluation and Kolmogorov lower bounds kolmGtFormula inside total system T using fuel-bounded search fuelMuComb.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Nat.Partrec.Code.evaln provides meta-level fuel evaluation.",
@@ -81,7 +81,7 @@
   },
   "pedagogy": {
     "physical_picture": "Pure computability construction where an outer step-indexed state machine repeatedly restarts inner fuel-bounded CK.",
-    "paper_vs_kernel_trap": "Pure computability without physics: evalUComb shifts halted outputs by one to separate zero timeouts, keeping.",
+    "paper_vs_kernel_trap": "To stay total without partial functions, evalUComb shifts halted outputs by one so zero uniquely signals timeout rather than output zero.",
     "key_equation_ascii": "readU(runCK(cf, fuel)) = y + 1  ==>  evalU(q, fuel') = y + 1  (for fuel' >= firstHit)",
     "glossary_anchors": [
       "computability-bb-ck",
@@ -109,7 +109,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
-    "headline_decl": "PhysProof.ThirdParty.DeepMind.Chaitin.dEvalUFirstHitComplete",
+    "headline_decl": "PhysProof.ThirdParty.DeepMind.Chaitin.codeFormWithSubst_kolmGtFormula",
     "informal_claim": "Inside system T, once a parsed program first halts with nonzero CK.",
     "key_tactic_idioms": [
       "have",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.Chaitin.SubstMachine",
   "fingerprints": {
-    "decl_sig_sha256": "7cb9fdb816c8b149ff4ee102755bfc6cfc32a06f683132972e526a18d6828579",
+    "decl_sig_sha256": "0c56ac8677e7434e1fe55eb40d744401792b687b1d7cfd26776a0e16f4112637",
     "axiom_closure_sha256": "df8c3ee969e85abbaf2577cde74711dda2f67339f8f6753331869bfefbb252b9",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -107,19 +107,7 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": null,
-  "ai_rlvr": {
-    "license_signal": "Apache-2.0:attribution-required",
-    "headline_decl": "PhysProof.ThirdParty.DeepMind.Chaitin.dSubstRunFrame",
-    "informal_claim": "Any halting multi-step run of substStepComb from an initial command preserves arbitrary.",
-    "key_tactic_idioms": [
-      "have",
-      "decide",
-      "exact",
-      "refine"
-    ],
-    "anti_goodhart_lesson": "Proving single-step transitions without stack-frame invariance fails on nested ASTs.",
-    "difficulty_tier": "grad_research"
-  },
+  "ai_rlvr": null,
   "explorer_hooks": null,
   "open_next_step": "Wrap the two-stack step combinator in bounded first-hit search."
 }

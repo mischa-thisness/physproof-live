@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.ExprCompiler",
   "fingerprints": {
-    "decl_sig_sha256": "55d33c2d1b9a02121bc81aece0de5e9034c5d5238bc4b565c57b999f9eefa437",
+    "decl_sig_sha256": "bc926841d65fdf609dd086677e89c32602a77bd9464b2cd1fc3bd092f967c05b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -17,8 +17,8 @@
     }
   },
   "summary": {
-    "plain_thesis": "Verifies exact functional correctness and step-cost fidelity of the BoundedExpr.Expr compiler targeting StackDSL without.",
-    "formal_envelope": "Defines BoundedExpr.Layout and Layout.Ready register-frame invariants on Store Nat Bool and proves.",
+    "plain_thesis": "Verifies functional correctness and exact step-cost fidelity when compiling BoundedExpr terms into StackDSL programs.",
+    "formal_envelope": "Defines Layout and Ready register-frame invariants on Store Nat Bool, proving structural correctness for every Expr constructor.",
     "proof_engine": "Structural induction over expression constructors preserving fresh-stack non-interference invariants."
   },
   "epistemic_audit": {
@@ -46,7 +46,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Makes register non-aliasing (Layout) and empty scratch high-water marks (Layout.Ready) explicit so.",
+    "hypothesis_delta": "Makes register non-aliasing in Layout and empty scratch high-water marks in Ready explicit so subexpression compiles never clobber.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "No verified expression-to-stack-machine compiler exists.",
@@ -80,9 +80,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A register-machine frame layout separates read-only input and unary argument stacks from a distinct.",
+    "physical_picture": "A register-machine Layout frame separates read-only input and unary argument stacks from a distinct scratch block and output slot, so compiled expression calls preserve caller state.",
     "paper_vs_kernel_trap": "Paper descriptions of stack compilation treat temporary scratch registers informally, whereas BoundedExpr.Expr.Correct demands exact whole-store.",
-    "key_equation_ascii": "L.Ready s x a ==> (e.compile L.input L.args L.output L.fresh).Exec s (e.cost x a) (s.",
+    "key_equation_ascii": "L.Ready s x a ==> (e.compile L.input L.args L.output L.fresh).Exec s (e.cost x a) (s)",
     "glossary_anchors": [
       "expr-dag",
       "omega",

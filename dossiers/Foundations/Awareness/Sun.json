@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Awareness.Sun",
   "fingerprints": {
-    "decl_sig_sha256": "d1d0cbe53dcef8cba9a191f9d610751e94183571f29fb7a572c685e01640ccb9",
+    "decl_sig_sha256": "aa8ae290c9f5467fac2035160e1fef67e0000a22c1db4b39e56dce44d905aef4",
     "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
     "empirical_links_sha256": "3248c26b63cc2892cd2d85428e5f92dc172ef53f73e49e957e75aff051fdc34c"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Instantiates a Unit-state placeholder record sunAwareSystem (T =.",
+    "plain_thesis": "Instantiates a Unit-state placeholder sunAwareSystem at temperature 5772 K, proving thermodynamic capacity holds while A3 and IsAware fail.",
     "formal_envelope": "Unit-state, identity-evolution placeholder.",
     "proof_engine": "Rational inequalities via norm_num and simp."
   },
@@ -44,7 +44,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Separates proved scalar capacity comparisons (0 < 5772.",
+    "hypothesis_delta": "Separates proved solar capacity inequalities from three explicit sorry-backed open gaps recorded in sunPermanentGaps.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
       "mathlib4": "absent",
@@ -78,8 +78,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "At the order-of-magnitude budget level, solar photospheric Landauer bit-erasure rate Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Never claim this module proves the real Sun is aware or proves Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Compares solar photospheric Landauer erasure and Bekenstein capacity bounds against biosphere totals while modeling sunSubstrate with a trivial Unit state.",
+    "paper_vs_kernel_trap": "Three theorems in sunPermanentGaps remain open sorry stubs, so this module models neither solar sentience nor closure of the real Sun.",
     "key_equation_ascii": "A2 sunAwareSystem /\\ biosphereRate < sunLandauerR",
     "glossary_anchors": [
       "permanent-sorry-registry"
@@ -88,7 +88,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Organizational requirement A3 HonestlyClassifies",
-      "formal_binder": "(HonestlyClassifies sunAwareSystem conjunct i",
+      "formal_binder": "(HonestlyClassifies sunAwareSystem conjunct i)",
       "what_breaks_if_dropped": "Dropping the organizational A3 requirement.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Awareness.sun_not_isAware",
@@ -107,7 +107,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Awareness.sun_satisfies_capacity_not_organization",
-    "informal_claim": "The sunAwareSystem record satisfies.",
+    "informal_claim": "The placeholder sunAwareSystem satisfies ThermodynamicGrounding and exceeds biosphere rates yet fails HonestlyClassifies and IsAware at every tolerance.",
     "key_tactic_idioms": [
       "norm_num",
       "simp"

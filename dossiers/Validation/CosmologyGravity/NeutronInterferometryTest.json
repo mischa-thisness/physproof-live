@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.CosmologyGravity.NeutronInterferometryTest",
   "fingerprints": {
-    "decl_sig_sha256": "841820023381ed4d0c24300d83282d4fc6681e28722b227c93101890aa162edc",
+    "decl_sig_sha256": "ed461c0877cd447164c72438169a2e884cf34dfadb0b061a65cea598b340993b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "2a8f421fd276dc197184447120f833233f0402762d9cff387a908d6e6f3b6603"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Gravitational Quantum Phase (COW) — The.",
+    "plain_thesis": "Tests the COW gravitationally induced quantum phase shift in neutron interferometry.",
     "formal_envelope": "Checks 38 kernel declarations in NeutronInterferometryTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, rw)."
   },

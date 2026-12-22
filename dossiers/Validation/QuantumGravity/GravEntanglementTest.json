@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.QuantumGravity.GravEntanglementTest",
   "fingerprints": {
-    "decl_sig_sha256": "ae929bd9f3534d74191512f668d081d325ce8a1fcd7d02878eb6ef2f6b99fe52",
+    "decl_sig_sha256": "daaa11dfe1e8367b9342992d7b0ab2d60dcad17bc61561308d8b0a5a63ee6cda",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "613ca7ea1819fae7f2df846e14e6759601cda08d7facf60b82f0121b6598f801"
   },

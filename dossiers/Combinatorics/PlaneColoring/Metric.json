@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Combinatorics.PlaneColoring.Metric",
   "fingerprints": {
-    "decl_sig_sha256": "6becc61a69d3951d7462dea6b1f168cfa9177a56421f573c6c051e8b1a763829",
+    "decl_sig_sha256": "76d4f437dbddc23f5fb79e1b6590c9e91726964eba483c07d89886204cf5ae17",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -42,11 +42,11 @@
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
         "ref": "PlaneColoring.Metric",
-        "role": "Rationalized 4/5 lattice scaling and 7/15 radius bounds on EuclideanSpace R (Fin."
+        "role": "Rationalized 4/5 lattice scaling and 7/15 radius bounds on EuclideanSpace R (Fin)."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces existentially chosen irrational scale factors with explicit rational lattice scale 4/5 and rational.",
+    "hypothesis_delta": "Replaces existentially chosen irrational scale factors with explicit rational lattice scale 4/5 and covering bound 7/15.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Uses Mathlib4 EuclideanSpace Fin 2.",
@@ -66,7 +66,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Exact Euclidean L2 metric on Plane = EuclideanSpace R (Fin 2); zero.",
       "where_idealization_breaks": [
-        "Scale factor s must stay strictly inside (sqrt(3)/2, 1/sqrt(7/4)."
+        "Scale factor s must stay strictly inside (sqrt(3)/2, 1/sqrt(7/4))."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -80,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In Euclidean geometry, scaling honeycomb spacing by four-fifths shrinks covering balls to radius 7/15 while keeping.",
+    "physical_picture": "Scaling `triangularLattice` by four-fifths shrinks covering balls to radius 7/15 while preserving separation above 2.",
     "paper_vs_kernel_trap": "Textbook proofs compare irrational square roots directly, whereas rescaling by 4/5 converts both 112/25 above 4.",
     "key_equation_ascii": "r = 7/15 < 1/2 and (16/25)*7 = 112/25 > 4 => dist > 2 > 1 + 2*r",
     "glossary_anchors": [
@@ -132,5 +132,5 @@
       }
     ]
   },
-  "open_next_step": "Formalize the full open interval of valid lattice scales s in (sqrt(3)/(sqrt(21)-2)?."
+  "open_next_step": "Formalize the full open interval of valid lattice scales s in (sqrt(3)/(sqrt(21)-2)?)."
 }

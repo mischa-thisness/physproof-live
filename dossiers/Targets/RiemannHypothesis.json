@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.RiemannHypothesis",
   "fingerprints": {
-    "decl_sig_sha256": "a1f11717df444e5bd6b2ad4e58893511dd4651e94b7e6f62a89491f13af74cbe",
+    "decl_sig_sha256": "78438b3e7ac49ecbf232e5017b85642c71a80a69381e6b063bbfffe4f3b068f8",
     "axiom_closure_sha256": "dc85d08945cb1ed7f3cc45219eeb026cb847752f523b652beba241e015547e77",
     "empirical_links_sha256": "d3688b4fa7cf8f226d7d394b08ad0349bc4e03b879eb77c86c54f9c1a6982892"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": true,
     "adversarial_guards": [],
-    "audit_notes": "HONESTY NOTICE: scope=toy_model (PP-0018, PP-0019; CC0-1.0; zero sorrys; 3 custom axioms: riemann_hypothesis_axiom, MontgomeryPairCorrelationHolds.placeholder."
+    "audit_notes": "HONESTY NOTICE: scope=toy_model (PP-0018, PP-0019; CC0-1.0; zero sorrys; 3 custom axioms: riemann_hypothesis_axiom, MontgomeryPairCorrelationHolds.placeholder)."
   },
   "literature": {
     "bib_keys": [
@@ -59,7 +59,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Toy-model mathematical operator-theoretic equivalence on abstract complex Hilbert spaces and l^2(N.",
+      "validity_envelope": "Toy-model mathematical operator-theoretic equivalence on abstract complex Hilbert spaces and l^2(N).",
       "where_idealization_breaks": [
         "The synthetic l^2 diagonal operator diagonalBerryKeatingOperator hardcodes real spectral entries."
       ],
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "Berry-Keating envisions nontrivial Riemann zeta ordinates as real eigenvalues of a self-adjoint xp Hamiltonian.",
     "paper_vs_kernel_trap": "Heuristic xp papers assume eigenvalues -i(z - 1/2) force Re(z) = 1/2 via self-adjointness; here BerryKeatingOperator.",
-    "key_equation_ascii": "BerryKeatingOperatorExistenceProperty <-> RiemannHypothesis (scope=toy_model; uncondi",
+    "key_equation_ascii": "BerryKeatingOperatorExistenceProperty <-> RiemannHypothesis (scope=toy_model; uncondi)",
     "glossary_anchors": [
       "rh-quantum-chaos",
       "custom-axiom",
@@ -106,10 +106,10 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.RiemannHypothesis.berryKeatingConjecture",
-    "informal_claim": "Given a Hilbert space H and a BerryKeatingOperator H (whose point spectrum contains.",
+    "informal_claim": "Given a Hilbert space H and BerryKeatingOperator H mapping imaginary parts of nontrivial zeta zeros into point spectrum, BerryKeatingOperatorExistenceProperty states critical-line alignment.",
     "key_tactic_idioms": [
       "self-adjoint real eigenv",
-      "logical equivalence <-> ",
+      "logical equivalence",
       "clamp-grade diagonal PVM"
     ],
     "anti_goodhart_lesson": "A formal target file for an open Millennium Problem can easily.",

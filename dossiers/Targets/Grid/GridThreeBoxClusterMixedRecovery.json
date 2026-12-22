@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridThreeBoxClusterMixedRecovery",
   "fingerprints": {
-    "decl_sig_sha256": "330c745fb3f7999709bf12d87236942565fd634494a058021dd372ac5160ac28",
+    "decl_sig_sha256": "b1f5a9b0136766c2b6c18759094189243b320275a2d1151fe71dca93c27518f1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel CC0-1.0 9-qubit 3x3 finite-grid proof (perm_sorry=False, 0 custom axioms, E0 static CPTP channel."
+    "audit_notes": "Pure-kernel CC0-1.0 9-qubit 3x3 finite-grid proof (perm_sorry=False, 0 custom axioms, E0 static CPTP channel)."
   },
   "literature": {
     "bib_keys": [
@@ -86,7 +86,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Pure-state recovery over all normalized qubit superposi",
-      "formal_binder": "(hT : ∀ ψ : Ket (Fin 2), T (MState.pure ψ) = MState.pur",
+      "formal_binder": "(hT : ∀ ψ : Ket (Fin 2), T (MState.pure ψ) = MState.pur)",
       "what_breaks_if_dropped": "Weakening hT from all pure kets Ket (Fin 2) to only basis kets.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -114,5 +114,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Generalize FGH channel and reference recovery to an iff theorem across all."
+  "open_next_step": "Generalize FGH channel and reference recovery to an iff theorem over all regions."
 }

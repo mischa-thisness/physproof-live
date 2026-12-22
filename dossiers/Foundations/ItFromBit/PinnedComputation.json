@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ItFromBit.PinnedComputation",
   "fingerprints": {
-    "decl_sig_sha256": "3001b0b86d0d2bacee5d343b6d1b72c8c31604c733da371cb0910a47f2c7e058",
+    "decl_sig_sha256": "2590d5047dd39f4d2d39e30d8d292f71a2087509e7a4db9b0be1c15de8b8b0be",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Locks the uniform quantifier order (exists one prog, forall input.",
+    "hypothesis_delta": "Locks the uniform quantifier order: one fixed program serves every encoded input.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses Mathlib Countable infrastructure via.",
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Measurement analogy for pure computability: PinnedOn requires a single fixed Brainfuck program Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Swapping quantifier order to forall-a-exists-prog trivializes computability, and even under PinnedOn (exists-prog-forall-a), allowing Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "key_equation_ascii": "PinnedOn encodeUnary hasGapByte /\\ (exists w : FiniteSpectrum -> UInt8, not (PinnedOn",
+    "physical_picture": "Requires a single fixed Brainfuck program in PinnedOn to emit verdict byte v for each encoded input.",
+    "paper_vs_kernel_trap": "A smuggling encoder (pinned_with_smuggling_encoder) prepends the answer byte, letting a trivial echo program satisfy PinnedOn.",
+    "key_equation_ascii": "PinnedOn encodeUnary hasGapByte /\\ (exists w : FiniteSpectrum -> UInt8, not (PinnedOn))",
     "glossary_anchors": [
       "gate0-anti-goodhart",
       "computability-bb-ck",

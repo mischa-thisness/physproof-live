@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Classical.Symplectic.NegativeControls",
   "fingerprints": {
-    "decl_sig_sha256": "f2fd91bdae6fcaaa6aeb4eeb3fb699de33589c33797f7de53cb520311e1d1924",
+    "decl_sig_sha256": "de3902a3fe89bf04b3a72ad0e07a5e9e9c34e6cd3dfdaaa029b9237f7f27492f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -79,9 +79,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Explicit Euler spirals outward exponentially on 1-DOF harmonic-oscillator orbits, fourth-order Runge-Kutta spirals inward via sixth-order numerical damping when.",
-    "paper_vs_kernel_trap": "Positive integrator theorems alone cannot catch a vacuously permissive IsSymplecticMap predicate; proving explicit kernel negations not IsSymplecticMap for explicit.",
-    "key_equation_ascii": "E(Euler^k z) = (1 + (h*w)^2)^k E(z) -> inf;  E(RK4 z) = (1 - (h*w)^6/72 + (h*w)^8/576",
+    "physical_picture": "Explicit Euler spirals outward exponentially on 1-DOF harmonic oscillators, while rk4HO spirals inward under sixth-order numerical damping.",
+    "paper_vs_kernel_trap": "Positive integrator theorems alone cannot catch a vacuous IsSymplecticMap predicate; proving negations for explicitEulerHO and rk4HO rules that out.",
+    "key_equation_ascii": "E(Euler^k z) = (1 + (h*w)^2)^k E(z) -> inf;  E(RK4 z) = (1 - (h*w)^6/72 + (h*w)^8/576)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "gate0-anti-goodhart",
@@ -92,7 +92,7 @@
     {
       "hypothesis_label": "Non-zero frequency, non-zero step size, and positive in",
       "formal_binder": "(hω : ω ≠ 0) (hh : h ≠ 0) (hE : 0 < hoEnergy ω z)",
-      "what_breaks_if_dropped": "If (h * omega)^2 = 0, rk4HO reduces to the symplectic identity (for h =.",
+      "what_breaks_if_dropped": "If (h * omega)^2 = 0, rk4HO reduces to the symplectic identity.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

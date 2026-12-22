@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Axioms.OSHalfSpaceBridge",
   "fingerprints": {
-    "decl_sig_sha256": "85063ef9b3b86adddc5d27f5fbfdeabf011e6b83208b6766262080fd6ba4fc9f",
+    "decl_sig_sha256": "eaebffcd18ce5e31ea9bad2deb5c8b1e3922a776863a0e62d03265597dc6f2f7",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,8 +77,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Euclidean time reflection flips the zeroth coordinate across the zero time hyperplane Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Separate Lean modules defining positive Euclidean time create distinct set constants requiring explicit Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "Euclidean time reflection euclideanTimeReflection_apply_zero flips the zeroth coordinate across zero, mapping between negative and positive half-spaces.",
+    "paper_vs_kernel_trap": "Two modules define identical open half-spaces separately, so Lean requires the explicit equality positiveTimeHalfSpace_eq_positiveHalfSpace to bridge them.",
     "key_equation_ascii": "ReflPos.positiveTimeHalfSpace = positiveHalfSpace = {x in R^4 | 0 < x_0}",
     "glossary_anchors": [
       "aqft-wightman",

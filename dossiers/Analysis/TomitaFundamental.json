@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ModularTheory.TomitaFundamental",
   "fingerprints": {
-    "decl_sig_sha256": "b75bdc0c8ce7c9c480208be5e81386a44b604d6b7f349a3ed9d483cffa8e9e3e",
+    "decl_sig_sha256": "a751225b95300188dd9d5eaf51d915781dd8ab227a77b861d6c517736fb7fd9b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -26,7 +26,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Apache-2.0 upstream port adapted from openai/math (adc7f1241b42e322a6451854ab7e4b4c146bf78a, lean/OAI/Analysis/ModularRecovery/TomitaFundamental.lean; 21 declarations, scope=none internal."
+    "audit_notes": "Apache-2.0 upstream port adapted from openai/math (adc7f1241b42e322a6451854ab7e4b4c146bf78a, lean/OAI/Analysis/ModularRecovery/TomitaFundamental.lean; 21 declarations, scope=none internal)."
   },
   "literature": {
     "bib_keys": [
@@ -82,7 +82,7 @@
   "pedagogy": {
     "physical_picture": "Because the Tomita star-involution on a separating state vector is generally unbounded, C*-algebraic polar.",
     "paper_vs_kernel_trap": "Paper proofs pass silently through weak-operator compactness of bounded operator balls, whereas this Lean proof.",
-    "key_equation_ascii": "E_{lam,b}(x, y) - E_{lam,b}(z, q) = lam * ||x - z||^2 + ||y - q||^2 ;  polarCutoff(a,",
+    "key_equation_ascii": "E_{lam,b}(x, y) - E_{lam,b}(z, q) = lam * ||x - z||^2 + ||y - q||^2 ;  polarCutoff(a)",
     "glossary_anchors": [
       "aqft-wightman",
       "mathlib4",
@@ -93,7 +93,7 @@
     {
       "hypothesis_label": "Commutant membership of probe operator b",
       "formal_binder": "(hb : b ∈ M.commutant)",
-      "what_breaks_if_dropped": "Without hb : b in M.commutant (or S.M.commutant), star (cutoffLeft.",
+      "what_breaks_if_dropped": "Without hb : b in M.commutant (or S.M.commutant), star (cutoffLeft).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -118,7 +118,7 @@
       "rw",
       "simp"
     ],
-    "anti_goodhart_lesson": "Proving polarCutoff_mem and cutoffLeft_mem inside M via double-commutant invariance rather.",
+    "anti_goodhart_lesson": "Proving `polarCutoff_mem` and `cutoffLeft_mem` inside the von Neumann algebra prevents leaving the algebra during truncation.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

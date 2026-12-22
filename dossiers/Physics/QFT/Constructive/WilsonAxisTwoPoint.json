@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonAxisTwoPoint",
   "fingerprints": {
-    "decl_sig_sha256": "d121add26ee34ebf3686c3f6460b5a77a9870a3da1772a492dd197b18cb2d3b4",
+    "decl_sig_sha256": "4a8b1748c923667f97e85845ff3fe2c8f297319f30c23118723abc18abdc9251",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -59,7 +59,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "4D periodic torus Site 4 L in deep strong coupling 0 <.",
+      "validity_envelope": "4D periodic torus Site 4 L in deep strong coupling 0.",
       "where_idealization_breaks": [
         "Continuum 4D Yang-Mills requires weak coupling beta -> infinity"
       ],
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "In strong coupling, correlations between axis-displaced plaquette loops decay exponentially with lattice distance up.",
-    "paper_vs_kernel_trap": "Periodic ZMod L coordinates wrap around above L/2, and unit-plaquette edge supports subtract four lattice steps before.",
+    "paper_vs_kernel_trap": "Periodic ZMod L coordinates wrap past L/2, and siteDistSup_axisSupports_ge subtracts plaquette extent before applying strong-coupling exponential decay bounds.",
     "key_equation_ascii": "|Cov(W_(x,pi), W_(x+n*e_mu,pi))| <= C * r(beta)^k for 2*k+4 <= n, 2*n <= L, 0 < beta ",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "4D strong-coupling ceiling",
       "formal_binder": "(hβsmall : β < 1 / 80)",
-      "what_breaks_if_dropped": "Once beta >= 1/80, twenty times activationBound(2*beta) can reach one, making the geometric.",
+      "what_breaks_if_dropped": "Once beta >= 1/80, twenty times activationBound(2*beta) can reach one, making the geometric denominator nonpositive.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

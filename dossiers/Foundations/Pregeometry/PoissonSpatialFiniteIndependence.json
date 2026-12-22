@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.PoissonSpatialFiniteIndependence",
   "fingerprints": {
-    "decl_sig_sha256": "ce3268f42aa6546fd455085a90136114fba8469bfffbcf8b342209bcb82e2fcc",
+    "decl_sig_sha256": "9a2f7fe3e55056151e4beaf387b1f0030e824a1792c5cb6f708f508a4d9fb574",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Arbitrary finite index types Fintype/Finite indexing pairwise-disjoint measurable subsets.",
       "where_idealization_breaks": [
-        "Overlapping regions exhibit positive covariance proportional to r *."
+        "Overlapping regions exhibit positive covariance proportional to r."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "In a finite-intensity spatial Poisson sample, averaging over the Poisson total count cancels fixed-size.",
-    "paper_vs_kernel_trap": "Pairwise independence does not imply mutual iIndepFun; the kernel evaluates charFunDual on StrongDual R (iota.",
+    "paper_vs_kernel_trap": "Pairwise independence does not imply mutual iIndepFun; charFunDual_countIn_family evaluates charFunDual on StrongDual Real (iota → Real) directly.",
     "key_equation_ascii": "Law(i -> countIn(A_i)) = Pi_i Poisson(r * mu(A_i))  for pairwise disjoint A_i",
     "glossary_anchors": [
       "causal-set-pregeometry",
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Pairwise disjointness across index family",
       "formal_binder": "(hdisj : Pairwise (fun i j => Disjoint (A i) (A j)))",
-      "what_breaks_if_dropped": "If two regions A i and A j overlap with positive.",
+      "what_breaks_if_dropped": "If two regions A i and A j overlap with positive measure, their counts share points and countIn_iIndepFun_of_pairwise_disjoint fails.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

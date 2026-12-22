@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.Connection",
   "fingerprints": {
-    "decl_sig_sha256": "b3d5092d3cedc7f3bebdba62e0d7fa579e2c7e9123ea8f6ad9a51743183f833c",
+    "decl_sig_sha256": "caf9cbe1056a4c5df7f3c26eb347cae8b152f01a1d81d37de25d2dd858b11ef8",
     "axiom_closure_sha256": "a21e03f6c52f97e30acaded237cacfeec31245f6bddc2dc10f37302933d99c43",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -106,7 +106,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.ConnectionForm.horizontalLift_is_horizontal",
-    "informal_claim": "Subtracting a connection form's coordinate output from copied base sequence coordinates yields.",
+    "informal_claim": "Subtracting a connection form's coordinate output from base tangent coordinates yields a horizontal vector complementary to verticalSpace.",
     "key_tactic_idioms": [
       "norm_num",
       "apply",

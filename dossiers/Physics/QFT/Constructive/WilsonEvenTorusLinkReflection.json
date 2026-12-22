@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonEvenTorusLinkReflection",
   "fingerprints": {
-    "decl_sig_sha256": "672ea1aa3071fbb74a36c4de39dbd082377ad828c724b16f57ce5dfca5d09e38",
+    "decl_sig_sha256": "db648308bcb9fe61a472a75b1866989e3253c731edeeaacf415972f85898263e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves Osterwalder-Seiler link reflection positivity and matrix Cauchy-Schwarz inequalities on periodic SU(N) d-tori of general even.",
+    "plain_thesis": "Proves Osterwalder-Seiler link reflection positivity and matrix Cauchy-Schwarz inequalities on periodic SU(N) d-tori of even side length.",
     "formal_envelope": "Covers periodic even-side 2m d-tori, antipodal Haar link doubling, scalar reflection positivity, matrix pairing.",
     "proof_engine": "Splits torus links across two antipodal link cuts, applies crossing-link Haar doubling."
   },
@@ -63,7 +63,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Single-plaquette SU(N) Wilson measures on periodic d-tori of even side L =.",
+      "validity_envelope": "Single-plaquette SU(N) Wilson measures on periodic d-tori of even side L.",
       "where_idealization_breaks": [
         "Odd-side periodic tori lacking two symmetric link-bisecting cut planes"
       ],
@@ -116,7 +116,7 @@
       "rw",
       "simp"
     ],
-    "anti_goodhart_lesson": "Proves positivity directly against the full unmodified periodic wilsonGibbs law rather.",
+    "anti_goodhart_lesson": "Prove actual_scalar_positive_even directly against the full periodic wilsonGibbs measure rather than a truncated open-boundary surrogate.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

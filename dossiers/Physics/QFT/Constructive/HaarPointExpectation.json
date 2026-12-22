@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.HaarPointExpectation",
   "fingerprints": {
-    "decl_sig_sha256": "7b55ee9c11d6594fc0593e1a0c799350af94fff9bbd4711ac3800d898c941bfb",
+    "decl_sig_sha256": "87574a6a7eddd55f0ac9400dea07e54bd9c915308d37cd0782740d68fdb87e60",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Proves purely in the kernel via Z2 center symmetry that on any finite edge set.",
     "formal_envelope": "Proves gibbsMeasure mu S 0 = mu for any probability measure mu, specializes wilsonGibbs.",
-    "proof_engine": "Applies compact-group Haar left-translation invariance to equate the plaquette integral with its."
+    "proof_engine": "Applies compact-group Haar left-translation invariance to equate the plaquette integral with its center-flipped negation."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -43,7 +43,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Formalizes exact finite-lattice [Fintype E] [DecidableEq E] SU(2) Haar product integration at beta =.",
+    "hypothesis_delta": "Formalizes exact finite-lattice SU(2) product-Haar integration at vanishing coupling beta = 0 using central flip symmetry.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Builds directly on Mathlib4 compact-group.",
@@ -63,7 +63,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Exact compact-group Haar measure identity at infinite gauge coupling (beta = 0).",
       "where_idealization_breaks": [
-        "Applies strictly at beta = 0 (infinite bare coupling g^2 ->."
+        "Applies strictly at beta = 0."
       ],
       "missing_omnibus_upgrade": null
     }

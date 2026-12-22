@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationTheory.CrossEntropyKL",
   "fingerprints": {
-    "decl_sig_sha256": "5ff383092a2942b9b94b25f0f7b07ed80c19d68e7476c46ab1c3d2b1b0292db0",
+    "decl_sig_sha256": "0fbba984b3a74ff36b1ddfbcd409941bffe35d6f8ec0db2113aa8694a09fe70f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Defines natural-log discrete cross-entropy and KL divergence over finite distributions FinDist alpha, proving Gibbs non-negativity, zero-iff-equal.",
-    "formal_envelope": "Finite real sums over FinDist alpha for Fintype alpha using natural logarithm Real.log, assuming.",
+    "formal_envelope": "Proves natural-log cross-entropy and KL divergence bounds over FinDist assuming positive target support.",
     "proof_engine": "Elementwise logarithm bounds from Real.log_le_sub_one_of_pos summed across Fintype via rw, ring."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "CC0-1.0 AssertPureKernel finite discrete divergence wrapper over Mathlib Real.log_le_sub_one_of_pos (Mathlib4 already provides measure-theoretic KL."
+    "audit_notes": "CC0-1.0 AssertPureKernel finite discrete divergence wrapper over Mathlib Real.log_le_sub_one_of_pos (Mathlib4 already provides measure-theoretic KL)."
   },
   "literature": {
     "bib_keys": [
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Strictly positive reference support",
       "formal_binder": "(hq : ∀ i, 0 < q.prob i)",
-      "what_breaks_if_dropped": "Because x / 0 = 0 and Real.log 0 = 0 in Lean.",
+      "what_breaks_if_dropped": "Because x / 0 = 0 and Real.log 0 = 0 in Lean, dropping hq : forall i, 0 < q.prob i lets zero-mass entries hide infinite divergence and falsify Gibbs inequality.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

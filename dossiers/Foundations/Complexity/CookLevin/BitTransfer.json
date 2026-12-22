@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.BitTransfer",
   "fingerprints": {
-    "decl_sig_sha256": "45b4cbe1ff3c8ee1e49dfd89f1ab119a5d4dfd4779691d5a649621fa58173161",
+    "decl_sig_sha256": "dcc70804113b2f96cee8f7ac8644c58293853c1f9c5fe9a7c37f2843fb4c30fd",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes a destructive LIFO multi-stack TM2 bit-transfer loop across Boolean-equivalent alphabets as pure computation without physical.",
+    "plain_thesis": "Formalizes a destructive LIFO multi-stack TM2 bit-transfer loop across Boolean-equivalent alphabets as pure computation without physical state or energy modeling.",
     "formal_envelope": "Proves exact (xs.length + 1)-step TM2 traces (trace and fromTapes) that empty stack src.",
     "proof_engine": "Structural induction on source lists using Function.update rewriting and case splits."
   },
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "Two distinct LIFO bit stacks share a one-bit scratch register: each cycle pops the top symbol.",
     "paper_vs_kernel_trap": "Textbooks informally write move stack A to B, hiding that a single pop-push pass empties src, reverses.",
-    "key_equation_ascii": "src != dst ==> Trace (TM2.step code) (xs.length + 1) (tapesAt src dst base xs ys) (ta",
+    "key_equation_ascii": "src != dst ==> Trace (TM2.step code) (xs.length + 1) (tapesAt src dst base xs ys) (ta)",
     "glossary_anchors": [
       "mathlib4",
       "lean4",

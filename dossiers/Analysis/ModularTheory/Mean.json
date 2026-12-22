@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ModularTheory.Mean",
   "fingerprints": {
-    "decl_sig_sha256": "91d2f879f5adb4b48fac68362280d1507876b1f75400652f818fe59911894abb",
+    "decl_sig_sha256": "b9327d91df96927bac56c070d15ffd1b3fe35bfdda5b3a14da81674e43797081",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -46,7 +46,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Parameterizes invariant means by an explicit natural Ultrafilter dominating atTop and extracts.",
+    "hypothesis_delta": "Parameterizes invariant means by an explicit natural Ultrafilter dominating atTop to extract Banach limits.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Builds on Mathlib Ultrafilter and.",
@@ -111,13 +111,13 @@
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
     "headline_decl": "exists_finite_moment_average",
-    "informal_claim": "Under ScalarCentralizer, any algebra element admits convex finite modular averages bounding both.",
+    "informal_claim": "Under scalar centralizer, `exists_finite_moment_average` supplies convex modular averages controlling both second moments and orbit defects.",
     "key_tactic_idioms": [
       "Ultrafilter compact-inte",
       "convex weight normalizat",
       "omega index bounds"
     ],
-    "anti_goodhart_lesson": "Dropping the non-principal ultrafilter bound hω <= atTop lets.",
+    "anti_goodhart_lesson": "Dropping the nonprincipal ultrafilter bound in `fixedMean_translate` breaks translation invariance of the asymptotic mean.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.E8SimpleRootGeometry",
   "fingerprints": {
-    "decl_sig_sha256": "d7dd30ea3b6d67ed5f775cf85c249fc226a073c194b0f34d528143a54348da56",
+    "decl_sig_sha256": "185ffc347350f73f8dc04a61de05d5303e543e53da9ede911e084219b2116806",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

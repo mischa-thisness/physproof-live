@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonLinkHaar",
   "fingerprints": {
-    "decl_sig_sha256": "7ca75cc06345a056ea8844aa46c7dbaf57f094a1c9f665dc6b952310e0b0ac88",
+    "decl_sig_sha256": "13f0c8d52ab64f6b32d29153ad0ad4daa9cc0cc75d65ed283a7c676f6f6acc67",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Glues two independent half-space SU(N) link configurations on d-dimensional side-four tori while preserving product-Haar and Wilson.",
     "formal_envelope": "Proved for all natural numbers N and dimensions d on finite side-four periodic SU(N).",
-    "proof_engine": "Builds explicit bijections between boundary sites and crossing edges combined with compact."
+    "proof_engine": "Builds BoundarySite to CrossingEdge bijections with compact SU(N) Haar gluing factorization."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -80,7 +80,7 @@
   "pedagogy": {
     "physical_picture": "Each link crossing a reflection mirror splits into two independent Haar half-links whose inverse product reconstructs.",
     "paper_vs_kernel_trap": "Textbooks informally replace cut links by half-link products, whereas the non-injective kernel glue map requires explicit measure-preserving.",
-    "key_equation_ascii": "CrossingEdge(nu) equiv BoundarySite(nu); glue(nu) : HalfConfig(N, nu) x HalfConfig(N,",
+    "key_equation_ascii": "CrossingEdge(nu) equiv BoundarySite(nu); glue(nu) : HalfConfig(N, nu) x HalfConfig(N)",
     "glossary_anchors": [
       "mathlib4",
       "pp-pillars"
@@ -107,7 +107,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.WilsonLinkHaar.crossingEdgeEquiv",
+    "headline_decl": "PhysProof.WilsonLinkHaar.measurePreserving_glue_wilsonGibbs",
     "informal_claim": "Normal edges crossing reflection cuts on a d-dimensional side-four torus correspond bijectively to boundary.",
     "key_tactic_idioms": [
       "exact",
@@ -119,5 +119,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend doubled half-link Haar measure factorization from side-four lattices to general even."
+  "open_next_step": "Extend doubled half-link Haar factorization from side-four to general even side lengths."
 }

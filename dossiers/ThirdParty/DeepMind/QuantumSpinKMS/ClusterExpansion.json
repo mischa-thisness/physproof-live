@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.QuantumSpinKMS.ClusterExpansion",
   "fingerprints": {
-    "decl_sig_sha256": "577c0b8cc6d8ff627d46a299e96e0a612624f9dbe1f36abc9b4bd9afe7fcfb60",
+    "decl_sig_sha256": "79393acbf0b8fb4b6b2a58257764c48c80f6fe1f17c4fa34ab38e6da7c6b497f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -88,7 +88,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Separated interaction clusters occupy disjoint lattice closures, allowing finite-volume thermal traces to factorize Formalized.",
+    "physical_picture": "Disjoint interaction clusters let finite-volume thermal traces factorize across superclusters.",
     "paper_vs_kernel_trap": "Paper notation omits ambient volumes on configuration weights, whereas Lean requires dependent casts across equal.",
     "key_equation_ascii": "configWeight(Lambda_1, I) = configWeight(Lambda_2, I) for I subset int_R(Lambda_1) in",
     "glossary_anchors": [
@@ -125,7 +125,7 @@
       "exact",
       "obtain"
     ],
-    "anti_goodhart_lesson": "Forces explicit proof-irrelevant transport across dependent finset-inclusion witnesses rather.",
+    "anti_goodhart_lesson": "Transport proof-irrelevantly across dependent finset-inclusion witnesses rather than equating ambient volumes.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Axioms.SchwartzPositiveControls",
   "fingerprints": {
-    "decl_sig_sha256": "abc6a5e33d2a9cabe5049a2328abce46a64ceeaa85612d1bc2cc521ee1ab25e0",
+    "decl_sig_sha256": "5150e647bcde1e2200723d9d46c1a4a36561ba2038c52b18cf3e40082a5ccd80",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -81,7 +81,7 @@
   "pedagogy": {
     "physical_picture": "Shifting a compact bump into positive Euclidean time creates a nonzero quotient state distinguishing.",
     "paper_vs_kernel_trap": "Globally factorized forms pass reflection positivity yet Schwartz seminorm growth forces identity time translation.",
-    "key_equation_ascii": "rank_R(OSPreHilbert(reflectedProductForm(integral n))) = 1; osTimeTranslate(timeKerne",
+    "key_equation_ascii": "rank_R(OSPreHilbert(reflectedProductForm(integral n))) = 1; osTimeTranslate(timeKerne)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "gate0-anti-goodhart",

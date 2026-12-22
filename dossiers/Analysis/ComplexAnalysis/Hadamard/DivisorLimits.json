@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ComplexAnalysis.Hadamard.DivisorLimits",
   "fingerprints": {
-    "decl_sig_sha256": "057643247b021204aa450f68c1ffb8b17e582f35b8065f2edebf8bfeaeb3da11",
+    "decl_sig_sha256": "091f18a41c140976f67e4bfcc77b82ad740e21db6658e49e0bedaf71b4ad3fef",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -17,8 +17,8 @@
     }
   },
   "summary": {
-    "plain_thesis": "Pure complex-analysis module (no physical dynamics) proving genus-m canonical product quotient analyticity, zero-multiplicity matching.",
-    "formal_envelope": "Covers genus-m canonical products under (m + 1)-power reciprocal-zero summability, vanishing-order matching.",
+    "plain_thesis": "Proves genus-m canonical product quotient analyticity and exact zero-multiplicity agreement with f.",
+    "formal_envelope": "Covers genus-m canonical products under (m + 1)-power reciprocal-zero summability, matching vanishing orders via removable singularities.",
     "proof_engine": "Uses punctured-neighborhood filter limits, Function.update removable-singularity analyticity, finite-versus-canonical product factorization."
   },
   "epistemic_audit": {
@@ -82,7 +82,7 @@
   "pedagogy": {
     "physical_picture": "Factoring an entire function over infinitely many nonzero roots divides out local (z - z0)^k.",
     "paper_vs_kernel_trap": "Informal complex analysis cancels (z - z0)^k algebraically inside an infinite product; in Lean 4, division.",
-    "key_equation_ascii": "analyticOrderNatAt (divisorCanonicalProduct m f univ) z0 = analyticOrderNatAt f z0 (f",
+    "key_equation_ascii": "analyticOrderNatAt (divisorCanonicalProduct m f univ) z0 = analyticOrderNatAt f z0 (f)",
     "glossary_anchors": [
       "mathlib4",
       "lean4",
@@ -92,7 +92,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Genus-(m + 1) reciprocal-zero summability",
-      "formal_binder": "(h_sum : Summable (fun p : divisorZeroIndex₀ f (Set.uni",
+      "formal_binder": "(h_sum : Summable (fun p : divisorZeroIndex₀ f (Set.uni)))",
       "what_breaks_if_dropped": "divisorZeroIndex0 excludes the origin, so at z0 = 0 the canonical product.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -111,7 +111,7 @@
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
     "headline_decl": "PhysProof.ComplexAnalysis.HadamardSupport.Complex.Hadamard.analyticOrderNatAt_divisorCanonicalProduct_eq_analyticOrderNatAt",
-    "informal_claim": "For entire f on C and any nonzero point z0, if the (m.",
+    "informal_claim": "For entire f with (m + 1)-power summable reciprocal zeros, the genus-m canonical product matches the analytic vanishing order of f everywhere.",
     "key_tactic_idioms": [
       "punctured filter limUnde",
       "simp with analyticOrderA",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.Curvature",
   "fingerprints": {
-    "decl_sig_sha256": "1de16600cd1b0fee8e9a2bbb7ee5706d5bde7ed09d302ffe70b77b256b1dabd3",
+    "decl_sig_sha256": "4fca04a02a3d68493c9441111dba0d1ebd44f6d5cac057047829adf8e3d0a498",
     "axiom_closure_sha256": "d438f9b7708516b9b1dc3d92f3e1fe4980d37654016bc04c5ec7e46023fb95e3",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Proves pure-kernel Mathlib LieAlgebra instances for su(2) and su(3) structure constants alongside.",
-    "formal_envelope": "GaugeLieAlgebra verifies ValidSC, epsilon, and Gell-Mann su(3) matrices in pure.",
+    "formal_envelope": "GaugeLieAlgebra verifies ValidSC, epsilon, and Gell-Mann su(3) matrices as pure LieAlgebra instances.",
     "proof_engine": "Polynomial ring normalization for Jacobi identities plus algebraic."
   },
   "epistemic_audit": {
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Proves exact su(2) and su(3) matrix Lie identities, while replacing.",
+    "hypothesis_delta": "Proves exact su(2) and su(3) Lie algebra instances while replacing differential bundle curvature with zero-valued placeholders.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Provides LieRing and LieAlgebra typeclasses.",
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Non-Abelian gauge field strength acquires algebraic self-interaction through finite-dimensional Lie brackets encoded Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "GaugeLieAlgebra genuinely proves Mathlib LieRing and LieAlgebra instances for ValidSC, whereas CurvatureForm, bianchi_identity_bundle Formalized and typechecked directly inside the Lean 4.",
-    "key_equation_ascii": "F = dA + A /\\ A,  [X, [Y, Z]] + [Y, [Z, X]] + [Z, [X, Y]] = 0  (su(2): f_ijk = eps_ij",
+    "physical_picture": "Non-Abelian field strength acquires self-interaction from finite-dimensional Lie brackets encoded via structure constants in ValidSC.",
+    "paper_vs_kernel_trap": "GaugeLieAlgebra proves real LieRing instances for ValidSC, whereas bianchi_identity_bundle reduces trivially to zero via placeholder forms.",
+    "key_equation_ascii": "F = dA + A /\\ A,  [X, [Y, Z]] + [Y, [Z, X]] + [Z, [X, Y]] = 0  (su(2): f_ijk = eps_ij)",
     "glossary_anchors": [
       "custom-axiom",
       "mathlib-linter",

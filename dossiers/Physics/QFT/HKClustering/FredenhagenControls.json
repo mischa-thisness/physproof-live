@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.HKClustering.FredenhagenControls",
   "fingerprints": {
-    "decl_sig_sha256": "2988fac7636ad1c44426af0ecdbcd402e5e7267911acd06887bcb6c8aecba6d7",
+    "decl_sig_sha256": "1958da89b5971a0ffe1ec1d3136eeaeb5b76402739a439ed181403a20c694bd1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Constructs two-level quantum control models proving collar commutativity and vacuum nondegeneracy.",
-    "formal_envelope": "Finite two-dimensional complex Hilbert-space counterexample and control suite with discrete.",
+    "formal_envelope": "Finite two-dimensional Hilbert-space counterexample and control suite with a discrete two-level Hamiltonian.",
     "proof_engine": "Evaluates explicit two-point Dirac spectral measures, self-adjoint state-flip."
   },
   "epistemic_audit": {
@@ -78,8 +78,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A two-level qubit state-flip operator carries unit connected vacuum covariance, violating exponential Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Abstract theorems can hide redundant or vacuous premises, so these qubit witnesses certify Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "Qubit operator flip yields unit vacuum covariance, breaking exponential decay without commutation.",
+    "paper_vs_kernel_trap": "Finite models witness load-bearing hypotheses via commutation_load_bearing and nondegeneracy_load_bearing.",
     "key_equation_ascii": "GappedVacuum(pvm, 1, vac) & ~CommutesOnCollar(flip) & (cov = 1 > exp(-tau))",
     "glossary_anchors": [
       "gate0-anti-goodhart",

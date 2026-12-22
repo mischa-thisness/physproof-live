@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.QuantumSpinKMS.ClusterOperators",
   "fingerprints": {
-    "decl_sig_sha256": "2faa66e803e9b886d5b50c928423e1d62b80802cc62973fb64cff907830b06df",
+    "decl_sig_sha256": "40a86d88f82e527a3c3953482b3d81e133ee63d0ea482d4712365bc2cae434a9",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -18,7 +18,7 @@
   },
   "summary": {
     "plain_thesis": "Develops finite-volume bare and observable-tilted cluster operators, decoupled H0 and disjoint-region factorizations.",
-    "formal_envelope": "Defines noncomputable T_op, T_tilde_op, Z0_tilde, Z_tilde, and gibbsExp_tilde over finite.",
+    "formal_envelope": "Defines noncomputable T_op, T_tilde_op, Z0_tilde, Z_tilde, and gibbsExp_tilde over finite spin regions.",
     "proof_engine": "Combines NormedSpace.exp commuting-matrix algebra, TauCeti.QuantumSpin star-algebra inclusions, disjoint."
   },
   "epistemic_audit": {
@@ -26,7 +26,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Apache-2.0 vendored DeepMind formal-papers module (Papers.arxiv_2508_15907, 46 local declarations, 0."
+    "audit_notes": "Apache-2.0 vendored DeepMind formal-papers module (Papers.arxiv_2508_15907, 46 local declarations, 0)."
   },
   "literature": {
     "bib_keys": [
@@ -41,12 +41,12 @@
       },
       "direct_formalized_source": {
         "bib_key": "DeepMindFormalPapers2026",
-        "ref": "Papers.arxiv_2508_15907 (QuantumSpinKMS.ClusterOperator",
+        "ref": "Papers.arxiv_2508_15907 (QuantumSpinKMS.ClusterOperator)",
         "role": "Direct Lean 4 formalization of cluster operators T_I1^I2 and tilde-T_I1^I2, H0 factorization."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Formalizes noncomputable finite-volume matrix operators on LocalAlg I_2 q rather.",
+    "hypothesis_delta": "Defines finite-volume operators on region-indexed LocalAlg, not an infinite ambient algebra.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Uses Mathlib4 NormedSpace.exp and Matrix.",
@@ -80,9 +80,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "To control an interacting quantum spin Gibbs state at arbitrary inverse temperature Formalized Formalized and typechecked.",
-    "paper_vs_kernel_trap": "Unlike informal ambient-algebra notation, T_op and T_tilde_op live in region-indexed LocalAlg I_2 q Formalized.",
-    "key_equation_ascii": "Disjoint Gamma_1 Gamma_2 ==> T(I_1 u I_2, Gamma_1 u Gamma_2) = T(I_1, Gamma_1) * T(I_",
+    "physical_picture": "Cluster operators T_op and T_tilde_op split Gibbs exponentials into commuting local factors.",
+    "paper_vs_kernel_trap": "T_op and T_tilde_op carry explicit LocalAlg region indices and require disjointness to factorize.",
+    "key_equation_ascii": "Disjoint Gamma_1 Gamma_2 ==> T(I_1 u I_2, Gamma_1 u Gamma_2) = T(I_1, Gamma_1) * T(I_)",
     "glossary_anchors": [
       "mathlib4",
       "import-graph",
@@ -92,7 +92,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Spatial disjointness of enclosing R-ball regions Gamma_",
-      "formal_binder": "(h : Commute A B) in matrix_exp_add_of_commute / (hΓ : ",
+      "formal_binder": "(h : Commute A B) in matrix_exp_add_of_commute / (hΓ)",
       "what_breaks_if_dropped": "Without Disjoint Gamma_1 Gamma_2, three steps break: disjoint_of_balls_subset_disjoint fails.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,

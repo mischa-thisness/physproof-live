@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.WMassRadiativeWindow",
   "fingerprints": {
-    "decl_sig_sha256": "ab471455afe673059e23da563cc6491bef9591a2ad076169520a89d342b32a89",
+    "decl_sig_sha256": "437b5f797449f4be7573e16c1ad74e93b43fc0bce15474aff515f19a1c915d96",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9c3d2e126e01fe3977d8102b37fff6a9a684c77971813e6410497e1b9043556"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "WBosonTest checks the CMS 2024 W mass 80.3602 GeV against.",
+    "plain_thesis": "Maps the CMS 2024 W-mass band onto a window on Sirlin's Delta r.",
     "formal_envelope": "Checks 90 kernel declarations in WMassRadiativeWindow.",
     "proof_engine": "Verified via Lean 4 kernel (have, norm_num)."
   },

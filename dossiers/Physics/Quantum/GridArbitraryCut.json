@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GridArbitraryCut",
   "fingerprints": {
-    "decl_sig_sha256": "42c3861070c9c6de0f2035d86146eeb53c490bae8cb51b1f90f5f5c1cfb76904",
+    "decl_sig_sha256": "b1cf828fba2b0f3f3bd6306678c3e8cf38cf8297ab241e406a8924535f1468c5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves every finite qudit grid cut admits a normalized pure state attaining the min(|A|, |A^c|) *.",
+    "plain_thesis": "Proves every cut A of a finite qudit grid admits a normalized pure state attaining entropy min(|A|, |A^c|) * log(q).",
     "formal_envelope": "Covers arbitrary vertex subsets A on finite grids of local dimension q > 0.",
     "proof_engine": "Combines GridMaximalCut on the smaller side with pure-state complement entropy symmetry."
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Extends equal-cardinality cut saturation (GridMaximalCut) to unbalanced arbitrary vertex subsets A using sub-cut embedding.",
+    "hypothesis_delta": "Extends equal-cardinality cut saturation from GridMaximalCut to arbitrary unbalanced vertex subsets A by embedding a balanced sub-cut.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "No lattice reduced density matrices.",
@@ -59,7 +59,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Arbitrary spatial bipartitions of a finite qudit lattice Hilbert space (q >=.",
+      "validity_envelope": "Arbitrary spatial bipartitions of a finite qudit lattice Hilbert space.",
       "where_idealization_breaks": [
         "Gapped short-range Hamiltonians confine low-energy ground states to area-law entanglement far."
       ],
@@ -106,7 +106,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.GridQuantumState.exists_state_entropy_eq_min_volume",
-    "informal_claim": "Proves for q > 0 and subset A that some normalized pure state has.",
+    "informal_claim": "For any local dimension q > 0 and grid subset A, some normalized pure state attains von Neumann entropy min(|A|, |A^c|) * log(q).",
     "key_tactic_idioms": [
       "have",
       "rw",
@@ -117,5 +117,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Contrast kinematic volume-law attainment with an explicit boundary area-law upper bound O(|boundary."
+  "open_next_step": "Contrast kinematic volume-law attainment with an explicit boundary area-law upper bound O(|boundary)."
 }

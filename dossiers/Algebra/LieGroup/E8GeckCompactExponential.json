@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.E8GeckCompactExponential",
   "fingerprints": {
-    "decl_sig_sha256": "c20f5add98b717e6e3bf3fd1b8954dbd3403bee421217862470860712dffca28",
+    "decl_sig_sha256": "71432758a93c349a84f9b4283922bae3f49436e75f54abf7f37834fff1d90d5c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Proves global real-time bracket preservation via vanishing pullback derivative is_const_of_deriv_eq_zero instead.",
+    "hypothesis_delta": "Proves global bracket preservation via zero derivative, not power series.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Has NormedSpace.exp in Banach algebras.",
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "Integrating an infinitesimal Lie derivation along real time generates a continuous norm-preserving symmetry flow.",
     "paper_vs_kernel_trap": "Textbooks multiply double power series, whereas the kernel restricts scalars to Q for NormedSpace.exp.",
-    "key_equation_ascii": "d/ds (exp(-s D) [exp(s D) x, exp(s D) y]) = 0 => exp(t D) [x, y] = [exp(t D) x, exp(t",
+    "key_equation_ascii": "d/ds (exp(-s D) [exp(s D) x, exp(s D) y]) = 0 => exp(t D) [x, y] = [exp(t D) x, exp(t)]",
     "glossary_anchors": [
       "assert-pure-kernel",
       "noncomputable",
@@ -113,7 +113,7 @@
       "apply",
       "exact"
     ],
-    "anti_goodhart_lesson": "Prove global ODE derivative vanishing for the conjugated bracket rather.",
+    "anti_goodhart_lesson": "Prove pullback derivative vanishing so expAut preserves brackets globally.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

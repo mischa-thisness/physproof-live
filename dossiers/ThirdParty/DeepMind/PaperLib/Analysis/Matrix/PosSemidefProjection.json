@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.Matrix.PosSemidefProjection",
   "fingerprints": {
-    "decl_sig_sha256": "69ff9f16f960f9b8b19753a90a0d6e77d37325277e1f2f45c5a80a2a455471fd",
+    "decl_sig_sha256": "fa9de3a8d3b273fbd2191cbceaa4243501af61cb0f0067368b536076cd521d2d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -80,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Clipping negative eigenvalues of a Hermitian matrix to zero orthogonally projects it Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "physical_picture": "Clipping negative eigenvalues via `posSemidefPart` orthogonally projects any Hermitian matrix onto the nearest positive-semidefinite operator.",
     "paper_vs_kernel_trap": "Projection depends on an explicit IsHermitian proof term, while scoped Frobenius versus L2 operator norms.",
     "key_equation_ascii": "A = A_+ - A_-, A_+ A_- = 0, ||A - A_+||_F <= ||A - B||_F (B >= 0)",
     "glossary_anchors": [
@@ -117,7 +117,7 @@
       "exact",
       "simp"
     ],
-    "anti_goodhart_lesson": "Requires proving Frobenius variational optimality against every PSD competitor rather.",
+    "anti_goodhart_lesson": "Proving `frobenius_norm_sub_posSemidefPart_le` against every positive-semidefinite competitor enforces true variational optimality.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.CondensedMatter.PartitionNoise",
   "fingerprints": {
-    "decl_sig_sha256": "51a27140fafd212d75665e16670eb133218be3868fe965e887332ff7d489ff72",
+    "decl_sig_sha256": "a9c6758d8b162d2bc689732e8a6b20dd9b8651809ce6d2e93a7157951ee19a89",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "34ba49e7cacb83d914fea91f531cf8442714a4cb6cfcd40a3cb8775f9e62e218"
   },
@@ -102,9 +102,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Discrete charge carriers partitioning probabilistically across a mesoscopic Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Because Lean defines division by zero as zero, inferredCharge silently returns zero Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "key_equation_ascii": "mean(Q) = N*q*p; Var(Q) = N*q^2*p*(1 - p",
+    "physical_picture": "Models discrete charge carriers partitioning probabilistically across a mesoscopic channel via finite Boolean Trials ensembles.",
+    "paper_vs_kernel_trap": "Because Lean defines division by zero as zero, inferred_charge_eq needs explicit nonzero current guards against silent zero output.",
+    "key_equation_ascii": "mean(Q) = N*q*p; Var(Q) = N*q^2*p*(1 - p)",
     "glossary_anchors": [
       "assert-pure-kernel"
     ]
@@ -128,10 +128,10 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "C (carrier charge, A s); A (window",
+    "si_dimensions": "C (carrier charge, A s); A (window)",
     "codata_or_pdg_anchor": "CODATA 2022 e = 1.602176634e-19 C",
     "characteristic_lab_scale": "2DEG QPC at T ~ 20 mK, B ~ 13 T, I",
-    "breakdown_scale": "k_B T >= e* V (thermal noise",
+    "breakdown_scale": "k_B T >= e* V (thermal noise)",
     "falsification_protocol": {
       "observable_inequality": "|Var(Q) / (mean(Q) * (1 - p)) - e/3|",
       "apparatus_class": "Cryogenic 2DEG quantum point contact",

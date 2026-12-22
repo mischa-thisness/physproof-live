@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ComplexAnalysis.Residues.Rectangle",
   "fingerprints": {
-    "decl_sig_sha256": "c209df8e56f888686df1cd992c7fd058d345699d249c7ac8a8f2b3e11177d8c1",
+    "decl_sig_sha256": "3d5f8bcdbc1bd62c2a1c373c09f6a2470966eb3b10c65031b49c1c8b2ed0ea56",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -70,7 +70,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Pure mathematical geometry valid for all complex corner pairs z.",
       "where_idealization_breaks": [
-        "Degenerate rectangles with z.re = w.re or z.im =."
+        "Degenerate rectangles with z.re = w.re or z.im."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -86,7 +86,7 @@
   "pedagogy": {
     "physical_picture": "Closed axis-parallel rectangles and small centered squares provide nested planar regions for excising interior.",
     "paper_vs_kernel_trap": "Diagrams assume ordered corners, whereas Lean unordered uIcc rectangles allow flipped or degenerate sides.",
-    "key_equation_ascii": "Rectangle(z, w) = [[z.re, w.re]] x_C [[z.im, w.im]] = convexHull_R {z, (z.re,w.im), (",
+    "key_equation_ascii": "(𝓝 p).HasBasis (0 < ·) (Square p ·)",
     "glossary_anchors": [
       "mathlib4",
       "lean4"
@@ -96,7 +96,7 @@
     {
       "hypothesis_label": "Real convexity of ambient planar set",
       "formal_binder": "(U_convex : Convex ℝ U)",
-      "what_breaks_if_dropped": "Without real convexity of U, a punctured region or annulus can.",
+      "what_breaks_if_dropped": "Without real convexity of U, a punctured region or annulus can contain a rectangle border without containing the filled rectangle.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -120,7 +120,7 @@
       "uIcc and uIoo unordered ",
       "simp and refine set-memb"
     ],
-    "anti_goodhart_lesson": "Defining rectangles via unordered intervals prevents silent corner-orientation bugs during.",
+    "anti_goodhart_lesson": "Defining rectangles with unordered intervals avoids silent corner-orientation bugs during subdivision and containment proofs.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

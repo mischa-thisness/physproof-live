@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.PhotonNumberBridge",
   "fingerprints": {
-    "decl_sig_sha256": "b7114d965ec9704cddf88fa685858216b72b8ce918edbd89b1026416b730d47d",
+    "decl_sig_sha256": "96f05494a7f06dce63f0c35614e3714a67ddf634d34b371ad9f8f39529e7a277",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
   },
@@ -41,9 +41,9 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Proves the full unconditional n-mode bosonic Entropy-Photon-Number Inequality (not merely.",
+    "hypothesis_delta": "Full n-mode bosonic EPNI, sharper than the scalar exponential EPI.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Uses Mathlib4 real analysis and.",
       "physlib_physlean": "Not covered in PhysLean/HepLean.",
       "coq_rocq": "No infinite-dimensional bosonic Entropy-Photon-Number Inequality.",
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Mixing two independent n-mode bosonic beams across a lossless transmittance-eta beam splitter Formalized Formalized.",
-    "paper_vs_kernel_trap": "Bosonic EPNI is strictly sharper than the exp(S/n) Quantum Entropy Power Inequality Formalized and typechecked.",
-    "key_equation_ascii": "eta in [0,1] /\\ FiniteEnergy(rhoA, rhoB) => eta * gInv(S(rhoA)/n) + (1 - eta) * gInv(",
+    "physical_picture": "Mixing n-mode bosonic beams at transmittance η obeys entropy_photon_number_inequality.",
+    "paper_vs_kernel_trap": "Proving epni_entropy_closed needs explicit FiniteEnergy hypotheses.",
+    "key_equation_ascii": "eta in [0,1] /\\ FiniteEnergy(rhoA, rhoB) => eta * gInv(S(rhoA)/n) + (1 - eta) * gInv",
     "glossary_anchors": [
       "hong-ou-mandel",
       "assert-pure-kernel",
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Finite mean photon-number energy constraint",
       "formal_binder": "(hA : FiniteEnergy ρA) (hB : FiniteEnergy ρB)",
-      "what_breaks_if_dropped": "Without FiniteEnergy hypotheses (hρ, hσ in epni_entropy_closed; hA, hB.",
+      "what_breaks_if_dropped": "Without FiniteEnergy hypotheses (hρ, hσ in epni_entropy_closed; hA, hB).",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Quantum.PhotonNumber.epni_entropy_closed",
       "witness_module": "PhysProof.Physics.Quantum.PhotonNumberBridge"
@@ -106,7 +106,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Quantum.PhotonNumber.entropy_photon_number_inequality",
-    "informal_claim": "For n >= 1 bosonic modes, transmittance eta in [0.",
+    "informal_claim": "For n ≥ 1 modes and η ∈ [0,1], finite-energy states obey bosonic EPNI.",
     "key_tactic_idioms": [
       "exact upstream EPNI forw",
       "monotone bosonic thermal"

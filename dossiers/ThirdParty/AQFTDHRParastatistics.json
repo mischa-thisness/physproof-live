@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.AQFTDHR.Parastatistics",
   "fingerprints": {
-    "decl_sig_sha256": "24d4d31cfc03846fb91d6940cf27d0b23e2a68d54a56f86f976ab31bb398fc3e",
+    "decl_sig_sha256": "7d0797388f7a7648dba6d34a8f2a1eb6c76869afc107c2d60e9f939124328a8e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -26,7 +26,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Vendored Apache-2.0 pure-kernel formalization from google-deepmind/formal-papers-2023 (adapting Ciolli, Ruzzi."
+    "audit_notes": "Vendored Apache-2.0 pure-kernel formalization from google-deepmind/formal-papers-2023 (adapting Ciolli, Ruzzi)."
   },
   "literature": {
     "bib_keys": [
@@ -80,8 +80,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Physically corresponding to 3+1D (and higher) relativistic nets where contractible double spacelike Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Paper proofs invoke the Coxeter presentation of S_n implicitly and treat tensor powers Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "In 3+1D AQFT, finite-statistics sectors carry permutation braiding via signedProjector and statPhase over statDim.",
+    "paper_vs_kernel_trap": "Papers assume the Coxeter presentation of permutations; Lean decomposes Fin permutations via shiftPerm and cycleRange.",
     "key_equation_ascii": "Phi_X(epsilon_X) = (kappa_X / d_X) * 1 with kappa_X in {+1, -1} and d_X in N_{>0}",
     "glossary_anchors": [
       "aqft-wightman",
@@ -93,7 +93,7 @@
     {
       "hypothesis_label": "Finite-statistics guard excluding infinite-statistics s",
       "formal_binder": "(hX : X.HasFiniteStatistics)",
-      "what_breaks_if_dropped": "Without HasFiniteStatistics (passed as hX_fin or hfin.",
+      "what_breaks_if_dropped": "Without HasFiniteStatistics (passed as hX_fin or hfin).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

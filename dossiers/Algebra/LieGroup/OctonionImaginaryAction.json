@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.OctonionImaginaryAction",
   "fingerprints": {
-    "decl_sig_sha256": "cfc0c503f46371e23c8a10d56aecf405696c612ad9ef4a53321b30c4f582210c",
+    "decl_sig_sha256": "c7e9c3b35359a37ed739c7dae99e0864672155c6f642377f1c695253bd1fab27",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Embeds octonion automorphisms into seven-dimensional special orthogonal transformations, proving every automorphism fixes a unit.",
-    "formal_envelope": "Constructs isometric imaginaryAction on seven-dimensional EuclideanSpace, proves imaginaryMatrix_det_eq_one and imaginaryMatrix_det_sub_one_eq_zero, and derives.",
+    "formal_envelope": "Defines isometric imaginaryAction on 7D EuclideanSpace, proves imaginaryMatrix_det_eq_one and imaginaryMatrix_det_sub_one_eq_zero, deriving a fixed axis.",
     "proof_engine": "Determinant continuity on connected Aut(O) paired with odd-dimension 7x7 orthogonal."
   },
   "epistemic_audit": {
@@ -112,9 +112,9 @@
       "have",
       "ext"
     ],
-    "anti_goodhart_lesson": "Extracting a nonzero kernel vector from det(A - I) =.",
+    "anti_goodhart_lesson": "Extract a nonzero vector from det(A - I) = 0 in exists_fixed_imaginary_coordinates before normalizing it.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Formalize invariance of the associative 3-form phi(u,v,w) = Re(u *."
+  "open_next_step": "Formalize invariance of the associative 3-form phi(u,v,w) = Re."
 }

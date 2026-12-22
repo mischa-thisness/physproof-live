@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.NormedBaseTransport",
   "fingerprints": {
-    "decl_sig_sha256": "0417745207dc01fb14cc9b83d877fe66df6997091d12bf5fc3424b7a547c003e",
+    "decl_sig_sha256": "4deaa83e6a243cfda84e7f372cfc7bde8fb768b7cbd0fa7481b5215391cc7e59",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -79,7 +79,7 @@
   },
   "pedagogy": {
     "physical_picture": "Traversing a C1 curve inside an open normed-space domain continuously rotates an algebra state.",
-    "paper_vs_kernel_trap": "Paper proofs write formal path-ordered exponentials, whereas Lean bounds pulled-back generators via compact-interval containment before.",
+    "paper_vs_kernel_trap": "Papers write formal path-ordered exponentials, whereas along_bounded extracts norm bounds from interval compactness before invoking Picard-Lindelof.",
     "key_equation_ascii": "dg/dt = -P.form(gamma(t))(gamma'(t)) * g(t), g(a) = z in unitary(A) => g(t) in unitar",
     "glossary_anchors": [
       "lean4",

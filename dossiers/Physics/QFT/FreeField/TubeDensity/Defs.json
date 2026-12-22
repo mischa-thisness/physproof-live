@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.TubeDensity.Defs",
   "fingerprints": {
-    "decl_sig_sha256": "8686f0a544fa5fb63899ef40ca3fc0da90976762827c133d9a6dad35a7e22520",
+    "decl_sig_sha256": "c464ed611bfa5988f859b7288154515d33338e5edf6034d9263569086cbf8b67",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Purely definitional leaf module declaring three-dimensional Euclidean space E3 and the GaussianTransmutation predicate used.",
-    "formal_envelope": "Contains two pure definitions with zero theorems, zero custom axioms, and no.",
+    "formal_envelope": "Contains two pure definitions, E3 and GaussianTransmutation, with zero theorems or custom axioms.",
     "proof_engine": "Packages type abbreviations and integral-identity signatures for downstream parallel analysis."
   },
   "epistemic_audit": {
@@ -44,7 +44,7 @@
     "hypothesis_delta": "Isolates the real-variable Gaussian wave-to-heat transmutation predicate so downstream decay, Lerch.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Aliases Mathlib EuclideanSpace R (Fin.",
+      "mathlib4": "Aliases Mathlib EuclideanSpace R (Fin).",
       "physlib_physlean": "absent",
       "coq_rocq": "absent",
       "isabelle_afp": "absent",
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Relativistic wave propagation inside a narrow time-extended spatial tube can be analyzed via Gaussian.",
-    "paper_vs_kernel_trap": "This file contains zero proofs or dynamics: it only states the Gaussian transmutation predicate, preventing.",
+    "paper_vs_kernel_trap": "This leaf file proves zero dynamics; it only states GaussianTransmutation for downstream modules.",
     "key_equation_ascii": "E3 := EuclideanSpace R (Fin 3); GaussianTransmutation(kappa, u : R -> E3 -> R) : Prop",
     "glossary_anchors": [
       "aqft-wightman",
@@ -102,17 +102,7 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": null,
-  "ai_rlvr": {
-    "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "GaussianTransmutation",
-    "informal_claim": "Defines three-dimensional spatial Euclidean space E3 and the GaussianTransmutation predicate equating spatial.",
-    "key_tactic_idioms": [
-      "exact",
-      "simp"
-    ],
-    "anti_goodhart_lesson": "Keep shared analytical interface predicates clean and theorem-free in leaf.",
-    "difficulty_tier": "grad_research"
-  },
+  "ai_rlvr": null,
   "explorer_hooks": null,
-  "open_next_step": "Generalize E3 and GaussianTransmutation to arbitrary spatial dimension d >=."
+  "open_next_step": "Generalize E3 and GaussianTransmutation to arbitrary spatial dimension d."
 }

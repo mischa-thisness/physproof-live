@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.MassShellSpectrum",
   "fingerprints": {
-    "decl_sig_sha256": "347312d91e635a844499e5b9d99792261d0275a4f0c9bb31616ed471146cfaf6",
+    "decl_sig_sha256": "bcf6b829141d0e61a331ccd1aaf148ab1ca476c8d091a3fe6aa5c537f460cbcc",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Establishes pure kinematic forward-light-cone support and additive invariant-mass lower bounds for n-particle momentum sums.",
-    "formal_envelope": "Pure-kernel theorems over real mass m and finite n-tuples of 3-momenta, including measure sigma-finiteness.",
-    "proof_engine": "Embeds 3-momenta into 4D Euclidean space via an augmented mass coordinate, applying."
+    "plain_thesis": "Establishes forward-light-cone support and invariant-mass lower bounds for n-particle sums.",
+    "formal_envelope": "Pure-kernel theorems for real mass m and finite momentum tuples.",
+    "proof_engine": "Embeds 3-momenta into 4D Euclidean space via an augmented mass coordinate and applies Cauchy-Schwarz."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.MassShellSpectrum.totalMomentum_energy_not_mem_Ioo"
     ],
-    "audit_notes": "Pure-kernel kinematic mass-shell module (CC0-1.0, zero custom axioms, zero sorry)."
+    "audit_notes": "Pure-kernel CC0-1.0 module (0 sorrys, 0 axioms)."
   },
   "literature": {
     "bib_keys": [
@@ -43,7 +43,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Separates unconditional real-mass Euclidean norm bounds from rest-momentum identities requiring nonnegative mass and strict.",
+    "hypothesis_delta": "Separates unconditional real-mass norm bounds from rest-momentum identities needing 0 ≤ m.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Provides EuclideanSpace norms and SigmaFinite.",
@@ -77,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Summing the four-momenta of n on-shell relativistic particles always yields a total four-momentum inside the closed.",
+    "physical_picture": "Summing n on-shell four-momenta yields a total momentum in the closed forward light cone with rest energy at least 2πnm.",
     "paper_vs_kernel_trap": "Textbooks boost to a rest frame that degenerates for massless states, whereas the kernel applies the 4D.",
     "key_equation_ascii": "-(q_0^2 - |q|^2) >= (2 * pi * n * m)^2",
     "glossary_anchors": [
@@ -115,9 +115,9 @@
       "have",
       "nlinarith"
     ],
-    "anti_goodhart_lesson": "Do not restrict n >= 1 or m > 0 when.",
+    "anti_goodhart_lesson": "Leave m and n unrestricted so massless_nonempty_rest_zero stays testable beside the massive gap.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend additive mass-shell threshold bounds to unequal-mass multi-species Fock sectors (sum m_a)^2."
+  "open_next_step": "Extend mass-shell thresholds to unequal-mass multi-species Fock sectors."
 }

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.PageWoottersConditioning",
   "fingerprints": {
-    "decl_sig_sha256": "bda3db176c6cede054641c3c23f58c974fe879566b4e9ea73b87b01f11a7fe58",
+    "decl_sig_sha256": "8b78d6c74581c8f507709691c812f925f61ea59ed490ec01440a6a1e698ba954",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "cdf9b4e73a95b391990cde45d555f6e3838e55119b5eef442da0bb38a08e0b1c"
   },
@@ -31,12 +31,12 @@
     "lineage": {
       "origin": {
         "bib_key": "Wheeler1990",
-        "ref": "Sec. 3 (Timeless Wheel",
+        "ref": "Sec. 3 (Timeless Wheel)",
         "role": "Conceptual quantum-gravity problem of time."
       },
       "direct_formalized_source": {
         "bib_key": "Wheeler1990",
-        "ref": "Sec. II & Fig. 1 (Two-photon polarization singlet Page-",
+        "ref": "Sec. II & Fig. 1 (Two-photon polarization singlet Page)",
         "role": "Direct theoretical and experimental blueprint for C^2 x C^2 singlet conditioning, conditional."
       },
       "modern_refinements": []
@@ -136,9 +136,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Although the two-photon singlet is globally stationary under joint polarization Formalized and typechecked directly inside the Lean 4 kernel without.",
-    "paper_vs_kernel_trap": "Continuous Page-Wootters models invoke improper L^2(R) clock eigenstates Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "key_equation_ascii": "(H_C x I - I x H_S)|Psi> = 0,   |<clock(",
+    "physical_picture": "A globally stationary two-qubit singlet exhibits relative polarization evolution once projected onto rotated clockKet states.",
+    "paper_vs_kernel_trap": "Continuum accounts use improper L2 time kets, whereas this model uses normalized finite State matrices.",
+    "key_equation_ascii": "(H_C x I - I x H_S)|Psi> = 0,   |<clock",
     "glossary_anchors": []
   },
   "counterfactuals": [
@@ -161,7 +161,7 @@
   },
   "metrology_si": {
     "si_dimensions": "Dimensionless conditional",
-    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h =",
+    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h.",
     "characteristic_lab_scale": "808 nm polarization-entangled SPDC",
     "breakdown_scale": "Multi-pair SPDC pump regimes",
     "falsification_protocol": {

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.PauliExclusionTest",
   "fingerprints": {
-    "decl_sig_sha256": "54d984fa0583877edc33c450481859b478318e10f1ef9a6ad373ccf0d1707286",
+    "decl_sig_sha256": "5833463b93dfb67175a6f189c20bac984b17469e4ffc122adb9991bf2f1dd8f9",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "5300b47db01bd5b93a625d3d2862fbe1e90141f448b7db34cad78ef0aad162e6"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "VIP-2 LNGS open-system X-ray bound coupled to.",
+    "plain_thesis": "Couples the VIP-2 LNGS X-ray bound to FermiFockSpace Pauli exclusion.",
     "formal_envelope": "Checks 7 kernel declarations in PauliExclusionTest.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, simp)."
   },

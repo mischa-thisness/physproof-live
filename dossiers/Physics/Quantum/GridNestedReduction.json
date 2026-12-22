@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GridNestedReduction",
   "fingerprints": {
-    "decl_sig_sha256": "4fb6532a7c1ad855f94367e7bc78ac107e3242d4076c39dfc15a025e5961b0c6",
+    "decl_sig_sha256": "a70c2946cc0bb870b2f6de517b8fc157238086c808b50d12b5dd278b56bccec0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Commutes nested partial traces on finite qudit grids and bounds region-A entropy differences when.",
+    "plain_thesis": "Commutes nested partial traces on qudit grids and bounds region-A entropy gaps when remainder marginals agree.",
     "formal_envelope": "Proves nestedReducedMState_traceLeft for subregion S of A and bounds region-A entropy change.",
     "proof_engine": "Constructs nested configuration equivalences commuting partial traces and applies bipartite."
   },
@@ -86,8 +86,8 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Identical reduced density matrices on A minus S",
-      "formal_binder": "(h : reducedMState Ω hΩ (A \\ S) = reducedMState Ψ hΨ (A",
-      "what_breaks_if_dropped": "Without matching marginals on A minus S, region-A entropy differences can.",
+      "formal_binder": "(h : reducedMState Ω hΩ (A \\ S) = reducedMState Ψ hΨ (A))",
+      "what_breaks_if_dropped": "Without matching marginals on A \\ S, region-A entropy differences can exceed 2 |S| log q.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.CondensedMatter.JosephsonRelation",
   "fingerprints": {
-    "decl_sig_sha256": "16fd67b2aae213113b50a4a4cc1130b7ab116a63c2edde6dbb83fcfa67cdac98",
+    "decl_sig_sha256": "bf3ad75ad8127bfe710a9ba471e87dd789ea0ba1952490170a7e1426e9b512af",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "5236cfa42ba467a4b32bc6ae3d29ccf4cefe53c4e1bbe68b77e82d3e515f56e3"
   },
@@ -84,7 +84,7 @@
   },
   "pedagogy": {
     "physical_picture": "A macroscopic superconducting Cooper-pair condensate carries charge 2e and a single-valued complex wavefunction.",
-    "paper_vs_kernel_trap": "condensate_singlevalued_iff wraps scalar Complex.exp_eq_one_iff without loop holonomy or q = 2e derivation (2*e Formalized.",
+    "paper_vs_kernel_trap": "condensate_singlevalued_iff wraps scalar complex-exponential periodicity without modeling superconducting loop holonomy or deriving the charge 2e.",
     "key_equation_ascii": "exp(i*(q/hbar)*Phi) = 1 <==> exists n : Z, Phi = n*(2*pi*hbar/q);  Phi_0 = h/(2e),  K",
     "glossary_anchors": [
       "e-tiers"
@@ -114,9 +114,9 @@
     "characteristic_lab_scale": "Phi_0 = 2.067833848 fWb (Deaver-Fairbank: 2.07 +/- 0.03 fWb), K_J = 48",
     "breakdown_scale": "Superconducting ring wall thickness below London penetration depth lam",
     "falsification_protocol": {
-      "observable_inequality": "|Phi_trapped - n * (h / (2 * e))| <= 2 * sigma_flux (0.06 fWb) and |V_step(",
-      "apparatus_class": "Microwave-driven superconducting Josephson junction array (quantum vol",
-      "refuting_outcome": "Flux quanta or Shapiro steps quantized in single-electron units h/e (~4.14",
+      "observable_inequality": "|Phi_trapped - n * (h / (2 * e))| <= 2 * sigma_flux (0.06 fWb) and |V_step",
+      "apparatus_class": "Microwave-driven superconducting Josephson junction array (quantum vol)",
+      "refuting_outcome": "Flux quanta or Shapiro steps quantized in single-electron units h/e (~4.14)",
       "executable_check_ref": "PhysProof.cmbench_w28_graphene_channel_conductance_and_metrology_reciprocity_matches_derived"
     }
   },
@@ -128,9 +128,9 @@
       "rw",
       "have"
     ],
-    "anti_goodhart_lesson": "Hardcoding Phi_0 = h/(2e) as a bare definition would.",
+    "anti_goodhart_lesson": "Hardcoding Phi_0 = h/(2e) bypasses deriving flux quantization from exponential periodicity.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend the affine constant-voltage josephsonPhase model to the nonlinear."
+  "open_next_step": "Extend the affine constant-voltage josephsonPhase model to nonlinear AC dynamics."
 }

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonBlockKernel",
   "fingerprints": {
-    "decl_sig_sha256": "292c26a742aaa7530f2db224fa45909d96474312cbe8d887e132c18f8bb7cced",
+    "decl_sig_sha256": "1f9def02d9207176047914fbe68922d1dffd9f9f984b06aa211f8b5b3f864faf",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Constructs the finite-volume Wilson block heat-bath transition as a Mathlib Markov kernel and proves.",
+    "plain_thesis": "Constructs the finite-volume Wilson block heat-bath transition as a Mathlib Markov kernel and proves reversibility and invariance.",
     "formal_envelope": "Measure-theoretic Markov kernels on ConfigSpace N E over finite lattice edge sets.",
     "proof_engine": "Jointly measurable normalized Radon-Nikodym fiber densities and indicator-flow detailed balance."
   },
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A local heat-bath kernel freezes exterior lattice links while resampling interior block matrices Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Each local transition blockKernel freezes exterior lattice links while drawing interior block variables from the normalized Gibbs fiber density.",
     "paper_vs_kernel_trap": "Pointwise transition laws per configuration are insufficient for Mathlib kernels, which require uncurried joint measurability.",
     "key_equation_ascii": "Kernel.IsReversible (blockKernel P B beta) (wilsonGibbs P beta) -> Kernel.Invariant",
     "glossary_anchors": [
@@ -112,7 +112,7 @@
       "simp",
       "intro"
     ],
-    "anti_goodhart_lesson": "Construct the jointly measurable Mathlib Kernel and prove sparse_weighted_not_Haar so.",
+    "anti_goodhart_lesson": "Construct the jointly measurable Mathlib kernel blockKernel and prove sparse_weighted_not_Haar to distinguish weighted Gibbs resampling from flat Haar.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.EuclideanSpinCompact",
   "fingerprints": {
-    "decl_sig_sha256": "583269099d1640313e78806a00c8f43cc6f6aafc4c245ae020ab618ee44f3311",
+    "decl_sig_sha256": "854b31c47707720ea70e3306e0522c97aa1d3ad591499d3ec268731749fc8d8b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Compactness of Euclidean Spin(n) provides the topological foundation needed for normalized Haar integration Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Bounded even unit-vector words cover Spin(n), giving compactness via spinCompactSpace.",
     "paper_vs_kernel_trap": "Textbooks deduce Spin(n) compactness from proper covering maps over SO(n), whereas the kernel lifts reflections.",
     "key_equation_ascii": "Spin(n) = U_{k <= n+2, k even} unitVectorWord((S^{n-1})^k) => CompactSpace(Spin(n))",
     "glossary_anchors": [

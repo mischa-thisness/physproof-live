@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Gravity.KerrCauchyHorizon",
   "fingerprints": {
-    "decl_sig_sha256": "20dbeaa8073595fa068e1876a4684bf31e86a9cf656975b86ed098c9a87600f0",
+    "decl_sig_sha256": "5bdd65cd06d8f5f718c11a5aebca7f126fcceef763a85f7735e64f2f937b9f6d",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes closed-form algebraic and 1D asymptotic blueshift clauses of sub-extremal Kerr Cauchy-horizon.",
-    "formal_envelope": "Proves kerrDelta roots and 0 < rMinus < M <.",
+    "plain_thesis": "Formalizes algebraic and asymptotic blueshift clauses of Kerr Cauchy-horizon instability.",
+    "formal_envelope": "Proves kerrDelta roots, horizon ordering, and surface-gravity blueshift dominance.",
     "proof_engine": "Pure-kernel real radical algebra and exponential-over-polynomial growth bounds."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel formalization verified by AssertPureKernel (0 sorrys, 0 custom axioms."
+    "audit_notes": "Pure-kernel formalization verified by AssertPureKernel (0 sorrys, 0 custom axioms)."
   },
   "literature": {
     "bib_keys": [
@@ -31,12 +31,12 @@
     "lineage": {
       "origin": {
         "bib_key": "Witten2022CrossedProduct",
-        "ref": "Sec. 2–3 (Stationary black-hole horizon area and surfac",
+        "ref": "Sec. 2–3 (Stationary black-hole horizon area and surfac)",
         "role": "Horizon surface-gravity and area thermodynamics underlying Kerr outer and inner horizon invariants"
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PhysProof.Physics.Gravity.KerrCauchyHorizon (PP-0227 SC",
+        "ref": "PhysProof.Physics.Gravity.KerrCauchyHorizon (PP-0227 SC)",
         "role": "Direct pure-kernel formalization of Kerr horizon roots, surface-gravity dominance kappa_- > kappa_+."
       },
       "modern_refinements": []
@@ -59,7 +59,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Asymptotically flat vacuum sub-extremal Kerr black holes (0.",
+      "validity_envelope": "Asymptotically flat vacuum sub-extremal Kerr black holes (0).",
       "where_idealization_breaks": [
         "In positive cosmological-constant Kerr-de Sitter spacetimes, exterior."
       ],
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Infalling radiation crossing a spinning Kerr black hole decays polynomially outside Formalized and typechecked.",
-    "paper_vs_kernel_trap": "Scoped as clauses: full Strong Cosmic Censorship requires hyperbolic Teukolsky wave decay Formalized and typechecked.",
-    "key_equation_ascii": "0 < r_- < r_+,   kappa_- > kappa_+ > 0,   kappa_+ * A_+ = kappa_- * A_-,   exp(kappa_",
+    "physical_picture": "Exponential blueshift scaled by kappaMinus amplifies perturbations approaching the inner horizon rMinus.",
+    "paper_vs_kernel_trap": "Full Strong Cosmic Censorship needs wave decay; here Lean isolates kerr_horizon_ordering and cauchy_blueshift_beats_price_tail.",
+    "key_equation_ascii": "0 < r_- < r_+,   kappa_- > kappa_+ > 0,   kappa_+ * A_+ = kappa_- * A_-,   exp(kappa_)",
     "glossary_anchors": [
       "kerr-area",
       "headline-scope-ledger",
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Strict sub-extremal Kerr spin bound",
       "formal_binder": "(hsub : |a| < M)",
-      "what_breaks_if_dropped": "At extremal spin |a| = M (with M >.",
+      "what_breaks_if_dropped": "At extremal spin |a| = M.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Physics.Gravity.KerrCauchyHorizon.extremal_kerr_cauchy_collapse",
       "witness_module": "PhysProof.Physics.Gravity.KerrCauchyHorizon"

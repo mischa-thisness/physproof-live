@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.CoulombForm.FormDomain.TrialSmoothTest",
   "fingerprints": {
-    "decl_sig_sha256": "7664e563bdfa3c5a24eb4f41e3a02af04d970a9988e2542accee7ab120f15233",
+    "decl_sig_sha256": "397e962a8bce3f1995744553abc00b87d98d78bb9441824ddbfb6151b039a2e2",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -80,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Places N electrons inside disjoint unit-radius spatial pockets spaced four units apart so nuclear and pairwise.",
+    "physical_picture": "Places N electrons inside disjoint unit-radius spatial pockets spaced four units apart so nuclear and pairwise collision singularities stay outside the support.",
     "paper_vs_kernel_trap": "Informal proofs assume antisymmetric test states exist, whereas Lean requires proving antisymmetrization stays nonzero because Real.sInf defaults.",
     "key_equation_ascii": "antisymmetrize g (x o sigma) = sign(sigma) * antisymmetrize g x",
     "glossary_anchors": [
@@ -111,7 +111,7 @@
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
     "headline_decl": "smoothForm_admissible",
-    "informal_claim": "Smooth compactly supported antisymmetric normalized N-electron functions supported uniformly away from nuclear and pairwise.",
+    "informal_claim": "Smooth compactly supported antisymmetric normalized N-electron functions supported uniformly away from nuclear and pairwise collisions populate the Coulomb form domain.",
     "key_tactic_idioms": [
       "have",
       "rw",

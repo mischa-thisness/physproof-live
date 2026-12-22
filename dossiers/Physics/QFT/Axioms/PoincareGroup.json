@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Axioms.PoincareGroup",
   "fingerprints": {
-    "decl_sig_sha256": "b2ab8b9bab57159104bac306d4fce86319c2cff6fad723ac3345a55cd49fd0e4",
+    "decl_sig_sha256": "7e33f269a41bd8d764e5ab94a904650e746db594bb8c6a2f5766d7b8817ec618",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Formalizes real Minkowski space, restricted Lorentz and Poincare groups, the SL(2,C) cover map.",
     "formal_envelope": "Proves discrete matrix Group instances, algebraic PoincareCover representations, and Jost path continuity.",
-    "proof_engine": "Explicit four-by-four and two-by-two matrix algebra, determinant identities, and polynomial."
+    "proof_engine": "Explicit 4x4 and 2x2 matrix algebra, determinant identities, and continuous Jost paths."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "Relativistic quantum symmetry combines spacetime translations with proper orthochronous Lorentz transformations lifted to SL(2,C).",
     "paper_vs_kernel_trap": "Proving orthochronous product closure in Lean requires inverting the metric relation for row-zero norms.",
-    "key_equation_ascii": "(Lambda^T * eta * Lambda = eta, det Lambda = 1, Lambda_00 > 0) => (Lambda_1 * Lambda_",
+    "key_equation_ascii": "(Lambda^T * eta * Lambda = eta, det Lambda = 1, Lambda_00 > 0) => (Lambda_1 * Lambda_)",
     "glossary_anchors": [
       "aqft-wightman",
       "mathlib4",
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Unit determinant condition for proper Lorentz transform",
       "formal_binder": "(hd : Λ.det = 1)",
-      "what_breaks_if_dropped": "Dropping unit determinant admits improper spatial parity reflections and removes.",
+      "what_breaks_if_dropped": "Dropping unit determinant admits improper spatial parity reflections and removes restricted Lorentz closure.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

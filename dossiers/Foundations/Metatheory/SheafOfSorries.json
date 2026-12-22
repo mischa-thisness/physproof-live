@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Metatheory.SheafOfSorries",
   "fingerprints": {
-    "decl_sig_sha256": "bf467620261c07605f00e136d597ff8ec3b47fc7e20e2e54539cb6543eabb074",
+    "decl_sig_sha256": "6631b68a2f512569741f5f8772f302acdf9d1aed032e09c21ec6ecc02ec7d5ec",
     "axiom_closure_sha256": "e31a4ce1fcaa637883ad14f4da2402ef3020a77763c9cc683d3908458f1f22f0",
     "empirical_links_sha256": "3248c26b63cc2892cd2d85428e5f92dc172ef53f73e49e957e75aff051fdc34c"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces a genuine sheaf correspondence over real.",
+    "hypothesis_delta": "Replaces a genuine sheaf correspondence over real cohomology with axiomatized correspondence_falsifier placeholders and open sorry stubs.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Equiv.Perm group structure; no non-abelian.",
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Models a multi-file proof repository as a finite String import graph paired Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "H1_cech_blocked_unconditional uses triangleDAG whereas H2_cech_cornucopia_unconditional uses Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Models a proof repository as a finite ModuleDAG whose import overlaps host H1CechBlocked and H2CechCornucopia obstructions.",
+    "paper_vs_kernel_trap": "Two correspondence_falsifier theorems are declared as axioms and the file also contains sorry stubs.",
     "key_equation_ascii": "MemDown(G.imports, m, v) <-> ImportLE(G, v, m);",
     "glossary_anchors": [
       "import-graph"
@@ -85,7 +85,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Nonempty specified-proof witness",
-      "formal_binder": "(h_specified_nonempty : ∃ m : Module, ∃ thm :",
+      "formal_binder": "(h_specified_nonempty : ∃ m : Module, ∃ thm)",
       "what_breaks_if_dropped": "In correspondence_falsifier_specified_to_H1.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -104,7 +104,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "H1_cech_blocked_unconditional",
-    "informal_claim": "There exist a finite ModuleDAG (specifically.",
+    "informal_claim": "Witnesses nontrivial first and second Cech cohomology on finite triangleDAG and tetrahedronDAG import graphs.",
     "key_tactic_idioms": [
       "refine",
       "simp"

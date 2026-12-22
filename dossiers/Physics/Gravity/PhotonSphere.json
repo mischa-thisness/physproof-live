@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Gravity.PhotonSphere",
   "fingerprints": {
-    "decl_sig_sha256": "2e66e0ba666613056bc278dd4de3907a6b8dd13d5610187d5deaa2fc575f8fe4",
+    "decl_sig_sha256": "06d49f2599425fafb112b06c491b3dda8759cafee90a84a4ae7e7d3578fbb0c4",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e924f8096e7ea5a1e9fa05af1653fc3fdac081ba16451fdadac303e48594dc45"
   },
@@ -32,7 +32,7 @@
     "lineage": {
       "origin": {
         "bib_key": "Witten2022CrossedProduct",
-        "ref": "Sec. 2 (Static Schwarz",
+        "ref": "Sec. 2 (Static Schwarz)",
         "role": "Schwarzschild lapse geometry generating the 1D."
       },
       "direct_formalized_source": {
@@ -102,8 +102,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In the 1D Schwarzschild null effective potential, centrifugal barrier repulsion Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Textbooks often check only vanishing first derivative at r = 3*M; in addition Formalized and typechecked directly inside.",
+    "physical_picture": "In schwarzschildNullPotential, balancing the barrier against -2M/r peaks at photonSphereRadius.",
+    "paper_vs_kernel_trap": "Notes only vanish schwarzschildNullPotentialDeriv at 3M; Lean also proves global maximality via schwarzschildNullPotential_peak_sub_eq.",
     "key_equation_ascii": "V_eff(r) = (1 - 2*M/r)/r^2 <= V_eff(3*M)",
     "glossary_anchors": [
       "assert-pure-kernel"
@@ -113,7 +113,7 @@
     {
       "hypothesis_label": "Strict displacement from",
       "formal_binder": "(hne : r ≠ photonSphereRadius M)",
-      "what_breaks_if_dropped": "At r = 3*M, the squared factor (r .",
+      "what_breaks_if_dropped": "At r = 3*M, the squared factor (r).",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Physics.Gravity.PhotonSphere.schwarzschildNullPotential_at_photonSphere",
       "witness_module": "PhysProof.Physics.Gravity.PhotonSphere"

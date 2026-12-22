@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.PauliCHSH",
   "fingerprints": {
-    "decl_sig_sha256": "11ad7c9ef64c42646c515845ad40fc18b1403fe670dd5452bcad2283bef821b4",
+    "decl_sig_sha256": "7d2dd678cab9b88ad3d0794d785c59165df005335ae0296c4aec74c546b493bc",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e03fb8855508a8e68026c46939260f9eb9b25ee95cf14d7ddc6f5fb86dbaa2aa"
   },
@@ -136,8 +136,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Two observers measure orthogonal sigmaZ and sigmaX spins on a two-qubit pair Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Textbooks write A0*B0 as shorthand tensor products, whereas the kernel embeds identity factors Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Two observers measure orthogonal Pauli operators A0, A1 and B0, B1 on a bipartite two-qubit Op2 space.",
+    "paper_vs_kernel_trap": "Notes abbreviate tensor factors as A0*B0, whereas A0_B0_commute embeds explicit identity Kronecker factors.",
     "key_equation_ascii": "C_CHSH^2 = 4 * I - [A0, A1] * [B0, B1]",
     "glossary_anchors": [
       "hensen-bell"
@@ -162,14 +162,14 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless bipartite CHSH sum of four",
+    "si_dimensions": "1 (dimensionless bipartite CHSH sum of four)",
     "codata_or_pdg_anchor": "Exact Tsirelson ceiling 2*sqrt(2) ≈",
     "characteristic_lab_scale": "400 m fiber-linked Rb-87 atoms (Zhang 2022)",
     "breakdown_scale": "Decoherence or photon loss reducing Werner",
     "falsification_protocol": {
       "observable_inequality": "2 < S_CHSH <= 2 * sqrt(2)",
       "apparatus_class": "Heralded two-node Bell-CHSH interferometer",
-      "refuting_outcome": "No-signaling dichotomous correlator S_CHSH >",
+      "refuting_outcome": "No-signaling dichotomous correlator S_CHSH.",
       "executable_check_ref": "PhysProof.chsh_corpus_su2_commutators_and_matter_nodes_matches_derived"
     }
   },
@@ -181,7 +181,7 @@
       "rw",
       "have"
     ],
-    "anti_goodhart_lesson": "Instantiating abstract operator bounds with concrete.",
+    "anti_goodhart_lesson": "Instantiating abstract operator bounds with concrete Pauli matrices rules out vacuous hypotheses.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

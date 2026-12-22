@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.HKClustering.Relations",
   "fingerprints": {
-    "decl_sig_sha256": "8f02ef611a6693e13f19ccbbf22501c3fc860c40d5b799d7e1f08d78ba31e498",
+    "decl_sig_sha256": "1325c11787b2c9654798ef4ccf120a887334b2b085f6614d954a871cf814ef0d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -111,7 +111,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Commutation.directional_iff",
-    "informal_claim": "The massive free scalar net satisfies HasDirectionalCommutationClustering at rate Delta precisely when.",
+    "informal_claim": "Free massive scalar theory satisfies HasDirectionalCommutationClustering at Delta iff zero lies below Delta below two pi m.",
     "key_tactic_idioms": [
       "have",
       "rw",

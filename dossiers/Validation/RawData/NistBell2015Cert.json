@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.RawData.NistBell2015Cert",
   "fingerprints": {
-    "decl_sig_sha256": "bb5832cea926c08b360a44378dff52b6b8c55ec4d9f47ed20021f1cdc819d499",
+    "decl_sig_sha256": "b497051f962a77422e0f4567df2f38de0be0293a5a3382541ae1ddb701425f5e",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -46,7 +46,7 @@
     "hypothesis_delta": "Scales MicroKernel dyadic Ville verification to four.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
-      "mathlib4": "Runs entirely on Init +.",
+      "mathlib4": "Runs entirely on Init.",
       "physlib_physlean": "No quantum-optics SNSPD click-table or.",
       "coq_rocq": "No 16-outcome Eberhard/PEF photonic Bell.",
       "isabelle_afp": "AFP formalizes abstract Bell/CHSH inequalities.",
@@ -61,7 +61,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "High-efficiency (>75% system detection efficiency.",
+      "validity_envelope": "High-efficiency (>75% system detection efficiency).",
       "where_idealization_breaks": [
         "Optical loss pushing total system efficiency."
       ],
@@ -77,17 +77,17 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Audits local realism across 849.9 million telecom photon-pair time slots detected Formalized.",
-    "paper_vs_kernel_trap": "Multi-gigabyte raw photonic time-tag files are parsed, hashed, and aggregated off-kernel Formalized Formalized.",
-    "key_equation_ascii": "Bell16Factors.leBet(tau=1/2000) /\\ W_LB <= prod_{",
+    "physical_picture": "Audits four NIST 2015 photonic Bell holdout count tables via DyadicLBInt biased-setting wealth bounds.",
+    "paper_vs_kernel_trap": "Raw time-tag streams are aggregated off-kernel, while nist0254Counts and siblings certify integer wealth bounds.",
+    "key_equation_ascii": "pDen * pow2Den d.exp ≤ pNum * d.mant * pow2Num d.exp",
     "glossary_anchors": [
       "dyadic-lb-int"
     ]
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "QRNG setting-bias admissibility margin tau =",
-      "formal_binder": "nistTauNum / nistTauDen = 1 / 2000 (biased-se",
+      "hypothesis_label": "QRNG setting-bias admissibility margin tau.",
+      "formal_binder": "nistTauNum / nistTauDen = 1 / 2000 (biased-se)",
       "what_breaks_if_dropped": "The setting-bias parameters nistTauNum = 1.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Validation.RawData.NistBell2015Cert.negControl_bell16_biased_overBet_rejected",
@@ -103,12 +103,12 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless 16-cell photon click",
-    "codata_or_pdg_anchor": "CODATA 2022 exact speed of light c =",
-    "characteristic_lab_scale": "~185 m Boulder laboratory baseline (~617 ns",
-    "breakdown_scale": "System photon-detection efficiency eta <",
+    "si_dimensions": "1 (dimensionless 16-cell photon click)",
+    "codata_or_pdg_anchor": "CODATA 2022 exact speed of light c.",
+    "characteristic_lab_scale": "~185 m Boulder laboratory baseline (~617 ns)",
+    "breakdown_scale": "System photon-detection efficiency eta.",
     "falsification_protocol": {
-      "observable_inequality": "W_LB(holdout) >= W_0 >> 1 (giving p_LHV <= 1 /",
+      "observable_inequality": "W_LB(holdout) >= W_0 >> 1 (giving p_LHV <= 1)",
       "apparatus_class": "Down-conversion telecom entangled-photon",
       "refuting_outcome": "Out-of-sample holdout dyadic wealth W_LB >>",
       "executable_check_ref": null

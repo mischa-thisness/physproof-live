@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.Model",
   "fingerprints": {
-    "decl_sig_sha256": "0e8a0691f94bed9f65a2e0496aebde93c5a589dffb95b1a1563ca53b74e2d971",
+    "decl_sig_sha256": "3c33b1005193699bc597a2b1967c794ae5428cdd68b201eeadd3d80c7097bca2",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -18,7 +18,7 @@
   },
   "summary": {
     "plain_thesis": "Defines the Apache-2.0 source NP verifier specification over Mathlib FinTM2, including unary-prefixed pairBits framing.",
-    "formal_envelope": "Defines natBits (n copies of true followed by false), pairBits (natBits |p.1|.",
+    "formal_envelope": "Defines natBits as n true bits followed by false, pairBits unary framing, FiniteAlphabet, and FinTM2-based NPVerifier.",
     "proof_engine": "Direct structural definitions over Mathlib FinTM2, Polynomial Nat, and List."
   },
   "epistemic_audit": {
@@ -82,7 +82,7 @@
   "pedagogy": {
     "physical_picture": "An NP verifier is modeled as a finite-alphabet multi-stack TM2 machine reading a unary-framed.",
     "paper_vs_kernel_trap": "In Mathlib, Turing.FinTM2 requires Fintype only on stack indices, labels, and control states while allowing.",
-    "key_equation_ascii": "pairBits (x, w) = natBits x.length ++ x ++ w  /\\  (V.Accepts x <-> exists w, |w| <= V",
+    "key_equation_ascii": "pairBits (x, w) = natBits x.length ++ x ++ w  /\\  (V.Accepts x <-> exists w, |w| <= V)",
     "glossary_anchors": [
       "mathlib4",
       "lean4",
@@ -108,17 +108,7 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": null,
-  "ai_rlvr": {
-    "license_signal": "Apache-2.0:attribution-required",
-    "headline_decl": "PhysProof.CookLevin.NPVerifier.Accepts",
-    "informal_claim": "An NPVerifier V accepts an input bitstring input when there exists.",
-    "key_tactic_idioms": [
-      "exact",
-      "simp"
-    ],
-    "anti_goodhart_lesson": "Omitting the polynomial witness-length bound inside NPVerifier.Accepts collapses NP.",
-    "difficulty_tier": "grad_research"
-  },
+  "ai_rlvr": null,
   "explorer_hooks": {
     "wasm_proof_keys": [],
     "lab_cockpit": null,

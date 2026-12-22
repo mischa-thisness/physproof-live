@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.ParticlePhysics.AlphaFromElectronGMinus2",
   "fingerprints": {
-    "decl_sig_sha256": "b76930637b5dff3ad9722c55b5eb0eeeae71c4a76b532ccf89b634d13ee7c5df",
+    "decl_sig_sha256": "1d465a2de4e32138ba59fdd2c7b607e15c9422659485cc300cacd7fbfc422851",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "43055ce655b5649746de8b31fc18d2d6b1037f4f05299d94337b119f390a23d8"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Solves the truncated QED series a_e = c₀ + x/2 + c₂x² + c₃x³ +.",
+    "plain_thesis": "Inverts the truncated five-loop QED electron g-2 series for alpha.",
     "formal_envelope": "Checks 53 kernel declarations in AlphaFromElectronGMinus2.",
     "proof_engine": "Verified via Lean 4 kernel (norm_num, linarith)."
   },

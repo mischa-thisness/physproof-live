@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.OctonionAutomorphismConnected",
   "fingerprints": {
-    "decl_sig_sha256": "1172de11cb5fa3ce600748a4079eb64fb71f33b1559217964ecd0f3d7906f01f",
+    "decl_sig_sha256": "a6822e762ddc546f88c08359235eeb0fa756dee36b28836d84739982be31917e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Unit norm of target quaternion direction",
       "formal_binder": "(hu : Quaternion.normSq u = 1)",
-      "what_breaks_if_dropped": "Without unit normSq on u in exists_unitQuaternion_mul_norm, unit-quaternion left multiplication preserves.",
+      "what_breaks_if_dropped": "Without unit normSq on u in exists_unitQuaternion_mul_norm, unit-quaternion left multiplication no longer matches the target norm.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -105,14 +105,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Octonion.aut_connected",
-    "informal_claim": "The topological group Aut of continuous real-linear algebra automorphisms of the real.",
+    "informal_claim": "The topological group Aut of continuous real-linear algebra automorphisms of the real octonions is path-connected.",
     "key_tactic_idioms": [
       "simp",
       "have",
       "rw",
       "ext"
     ],
-    "anti_goodhart_lesson": "Each auxiliary map such as quaternionExchangeEquiv must pass an explicit.",
+    "anti_goodhart_lesson": "Each auxiliary map such as quaternionExchangeEquiv must pass an explicit multiplicativity proof.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiPoincareLaw",
   "fingerprints": {
-    "decl_sig_sha256": "87668c986e3bd2dcc7ac063d330f724e80e3804aa48cc7d200ed54b0b7b7bad9",
+    "decl_sig_sha256": "ddbb497699019295d3c2da710994e034e90a58ded8f867a730271848cb44b49b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Shifting the spacetime origin and boosting to any moving laboratory frame leaves a uniform.",
+    "physical_picture": "Translating or boosting spacetime leaves the uniform Poisson countingMeasureLaw invariant across every moving frame.",
     "paper_vs_kernel_trap": "Textbooks mix forward point actions on spacetime events with inverse pullback actions on Schwartz test.",
     "key_equation_ascii": "map (nu -> nu.map (poincarePoint g)) (countingMeasureLaw rho) = countingMeasureLaw rh",
     "glossary_anchors": [
@@ -115,5 +115,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Couple Poincare-invariant Poisson sprinklings to faithful causal-set embeddings and discrete."
+  "open_next_step": "Couple Poincare-invariant Poisson sprinklings to faithful causal-set embeddings and discrete volume estimators."
 }

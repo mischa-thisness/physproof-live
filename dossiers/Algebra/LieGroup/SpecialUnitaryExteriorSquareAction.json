@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.SpecialUnitaryExteriorSquareAction",
   "fingerprints": {
-    "decl_sig_sha256": "fff9e7783a0e4f4a5b2cb9fe954efd756988f0c82f019e4f0f66244151e7f59b",
+    "decl_sig_sha256": "75c9b1f49a92819b78a3585c16dca2f8c52c62ac5adde6938b3c2e0857b97420",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "Antisymmetric pairs of four complex coordinates admit an antilinear Hodge involution whose fixed six.",
     "paper_vs_kernel_trap": "Pure mathematical representation theory where textbooks identify complex bivectors with real six space implicitly.",
-    "key_equation_ascii": "Lambda^2(U) * J = J * conj(Lambda^2(U)) for U in SU(4) ==> exteriorSquareAction : SU(",
+    "key_equation_ascii": "Lambda^2(U) * J = J * conj(Lambda^2(U)) for U in SU(4) ==> exteriorSquareAction : SU",
     "glossary_anchors": [
       "lean4",
       "mathlib4"

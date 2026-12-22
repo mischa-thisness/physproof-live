@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.QuantumInfo.POVM",
   "fingerprints": {
-    "decl_sig_sha256": "4f7922fc059399b204ba81ecc889d18443f58ab01b389424498b41b65d184d5c",
+    "decl_sig_sha256": "04b748733065ab48b3eb1f3e4e779bcf754ec30361c391219dcd8fec50be5181",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "68ab4b75cdc993f5d12169b81d1a0bdf7516b65c4632c43e76b9fd347cefc45d"
   },
@@ -55,7 +55,7 @@
   "empirical": {
     "tier": "E3",
     "modality": "direct_experiment",
-    "observable": "Born-rule detector probabilities p(i) =.",
+    "observable": "Born-rule outcome probabilities Tr(Λᵢ ρ).",
     "e3_kernel_witnesses": [
       {
         "validation_module": "PhysProof.Validation.QuantumInfo.AharonovBohmLocalDetectionBridge",
@@ -137,8 +137,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Generalized quantum detectors resolve non-orthogonal states by contracting a density matrix Formalized and typechecked.",
-    "paper_vs_kernel_trap": "Textbooks often conflate a POVM with a unique Luders post-measurement quantum state update Formalized.",
+    "physical_picture": "A POVM assigns outcome probabilities to any density state via positive operator effects Λᵢ summing to identity.",
+    "paper_vs_kernel_trap": "Texts conflate POVM statistics with a unique Lüders state update, whereas measure returns only outcome probabilities.",
     "key_equation_ascii": "p(i) = Tr(Lambda_i * rho), Lambda_i >= 0, sum_i L",
     "glossary_anchors": [
       "e-tiers"
@@ -163,7 +163,7 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless outcome probability",
+    "si_dimensions": "1 (dimensionless outcome probability)",
     "codata_or_pdg_anchor": "CODATA 2022 h/e = 4.135667696e-15 Wb",
     "characteristic_lab_scale": "Single-photon avalanche photodiode",
     "breakdown_scale": "High-flux multiphoton detector saturation",

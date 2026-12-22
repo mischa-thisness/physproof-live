@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationThermodynamics.UltimateLaptop",
   "fingerprints": {
-    "decl_sig_sha256": "34181afe74d89e3070e4a03472deeb5b94e26f89947e3e103914203fc5811cd1",
+    "decl_sig_sha256": "4ed3a650cd11eba146ec20a631ba6fab0feb82ec8df108a04af6db52d014a3d8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "852da64a550328e1a4476ea9c6b567c0edf0bffbc37031a1c3d6d7cf368aa18b"
   },
@@ -14,14 +14,14 @@
   "summary": {
     "plain_thesis": "Encodes Seth Lloyd's 2000 1-kilogram ultimate laptop and compressed.",
     "formal_envelope": "Defines rational record structure UltimateLaptop over Q.",
-    "proof_engine": "Evaluates exact rational equalities and strict."
+    "proof_engine": "Evaluates exact rational equalities and strict ceilings for liter_laptop and black_hole_computer via rfl and norm_num."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Zero sorrys, zero custom axioms (rational arithmetic."
+    "audit_notes": "Zero sorrys, zero custom axioms (rational arithmetic)."
   },
   "literature": {
     "bib_keys": [
@@ -31,7 +31,7 @@
     "lineage": {
       "origin": {
         "bib_key": "Bekenstein1981",
-        "ref": "Phys. Rev. D 23, 287 (",
+        "ref": "Phys. Rev. D 23, 287",
         "role": "Foundational entropy/bit-capacity bound distinguishing."
       },
       "direct_formalized_source": {
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Compressing one kilogram of matter from a one-liter box into a black Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Do not mistake liter_and_black_hole_share_ops_ceiling for an analytical derivation Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Compares liter_laptop and black_hole_computer bit capacities and operation-rate ceilings for one kilogram of matter.",
+    "paper_vs_kernel_trap": "liter_and_black_hole_share_ops_ceiling equates two rational literals entered in UltimateLaptop instead of deriving gravitational limits.",
     "key_equation_ascii": "ops_ceiling(1kg, 1L) = ops_ceiling(1kg, BH) = 5.4",
     "glossary_anchors": [
       "holographic-entropy"
@@ -109,7 +109,7 @@
       "Structure field un",
       "Large-exponent rat"
     ],
-    "anti_goodhart_lesson": "Proving two record fields equal when both.",
+    "anti_goodhart_lesson": "Proving two hardcoded record fields equal verifies literal consistency, not an analytical physical bound.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

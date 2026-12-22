@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Metatheory.PvsNPCompiled",
   "fingerprints": {
-    "decl_sig_sha256": "7d51cb650ccbcdfadedf4860a95d71b227781c42495c4adff9c52c8b5087a790",
+    "decl_sig_sha256": "c5bab7f78bcf1ab879cb9b1c17c0dc6146fa3fc727d64b8b67b2c6bd19f696e4",
     "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
     "empirical_links_sha256": "3248c26b63cc2892cd2d85428e5f92dc172ef53f73e49e957e75aff051fdc34c"
   },
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Maps the exponential 2^n certificate haystack against polynomial verification and the ~10^120 Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "classifyPvsNPClaim is a pure enum table (.closureProperties is .outOfScope despite Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Sorts 24 PvsNPClaim tags alongside P subseteq NP and brute-force 2^n bounds; three open theorems remain sorry.",
+    "paper_vs_kernel_trap": "pvsnp_claims_audit counts hardcoded classifyPvsNPClaim tags while p_ne_np_open and two companion theorems stay sorry.",
     "key_equation_ascii": "InP(L) -> InNP(L) /\\ satProb(n, m) <= 2^n * (7/8)",
     "glossary_anchors": [
       "computability-bb-ck"
@@ -85,7 +85,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Non-empty boolean variable alphabet in random",
-      "formal_binder": "hn : 0 < n (variable count positivity in firs",
+      "formal_binder": "hn : 0 < n (variable count positivity in firs)",
       "what_breaks_if_dropped": "For n <= 398, 2^n <= 2^398 < 10^120.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -103,7 +103,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.Metatheory.PvsNPCompiled.PvsNPClaim",
+    "headline_decl": "PhysProof.Metatheory.PvsNPCompiled.pvsnp_claims_audit",
     "informal_claim": "Classifies 24 P-vs-NP claims across 7 epistemic buckets.",
     "key_tactic_idioms": [
       "decide",

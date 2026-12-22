@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.GUT.PatiSalamSpin10Construction",
   "fingerprints": {
-    "decl_sig_sha256": "132670716f0f6a4ca63e9755e7972f18e09bee6a38cca6aa8c17591e1e7e8b67",
+    "decl_sig_sha256": "ff1dade99ff2a1ac3e2458365fc954ac9031d3ffccdd1b873a3a40690f55daf8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -14,14 +14,14 @@
   "summary": {
     "plain_thesis": "Constructs the continuous homomorphism from PatiSalamGroup into Clifford Spin(10), proving its kernel is signSubgroup.",
     "formal_envelope": "Composes exteriorSpinLift and quaternionSpinLift through blockSpin 6 4, proving productSpin10.ker equals signSubgroup.",
-    "proof_engine": "Identifies central -1 Clifford elements across 6+4 orthogonal blocks."
+    "proof_engine": "Identifies central -1 Clifford scalars across 6+4 orthogonal summands."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel Clifford and topological group proof; constructs the faithful continuous embedding."
+    "audit_notes": "Pure-kernel Clifford proof; constructs the faithful closed embedding quotientSpin10."
   },
   "literature": {
     "bib_keys": [

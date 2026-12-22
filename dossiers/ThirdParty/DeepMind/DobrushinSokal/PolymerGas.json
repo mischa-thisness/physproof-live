@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.DobrushinSokal.PolymerGas",
   "fingerprints": {
-    "decl_sig_sha256": "262a35b3844127c6d69c074ae4e502b864f8c06b3d5f8c536de22f713b353949",
+    "decl_sig_sha256": "4543e6028a8c43274a7f4f50d61bad2bde5865eb63a87b42da6bd8d318a2eeb6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -26,7 +26,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "All finite-volume polymer identities and analytic Gruber-Kunz bounds are proved in pure."
+    "audit_notes": "Finite-volume polymer identities and Gruber-Kunz bounds are proved with zero sorrys."
   },
   "literature": {
     "bib_keys": [
@@ -82,7 +82,7 @@
   "pedagogy": {
     "physical_picture": "Extended nonempty subsets act as hard-core polymers whose pairwise-disjoint configurations admit an absolutely convergent.",
     "paper_vs_kernel_trap": "Instead of taking branch-cut complex logarithms of partition functions, Lean proves polymerPartitionFun equals Complex.exp.",
-    "key_equation_ascii": "Z_poly(F, w) = sum_{p in DisjPolys(F)} prod_{P in p} w(P) = exp(sum_n w^n / n! * phi(",
+    "key_equation_ascii": "Z_poly(F, w) = sum_{p in DisjPolys(F)} prod_{P in p} w(P) = exp(sum_n w^n / n! * phi)",
     "glossary_anchors": [
       "mathlib4",
       "assert-pure-kernel"

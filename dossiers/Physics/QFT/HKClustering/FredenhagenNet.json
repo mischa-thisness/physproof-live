@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.HKClustering.FredenhagenNet",
   "fingerprints": {
-    "decl_sig_sha256": "ba8750e93bfe4e68709adca9416d924ffa4bb4c0a93bf5711cfc348d28703cbb",
+    "decl_sig_sha256": "467a1c9295c0fb6ca0848e368feef3e55c6de4ba62b97da096369b82579766d2",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -44,7 +44,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Supplies the explicit Hilbert-space Borel-PVM gapped representation absent from bare.",
+    "hypothesis_delta": "Supplies the explicit Hilbert-space Borel-PVM GappedRepresentation absent from bare HKTheory.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "StarAlgHom and ContinuousLinearMap base only.",
@@ -78,8 +78,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Time-translation invariance of an algebraic state does not encode positive energy Formalized and typechecked directly inside the Lean.",
-    "paper_vs_kernel_trap": "Encoding the Haag-Kastler spectral condition merely as state time-invariance admits classical two-point counterexamples Formalized and typechecked directly inside.",
+    "physical_picture": "Time invariance of twoHK state avg does not enforce positive Hamiltonian energy.",
+    "paper_vs_kernel_trap": "Without Hilbert-space GappedRepresentation, classical twoHK admits no spectral gap witness.",
     "key_equation_ascii": "GappedRepresentation(hk, H) => |hk.vacuum(a*b) - hk.vacuum(a)*hk.vacuum(b)| <= C * ex",
     "glossary_anchors": [
       "aqft-wightman",
@@ -109,7 +109,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.FredenhagenNet.GappedRepresentation.covariance_le",
-    "informal_claim": "Any Haag-Kastler net equipped with a time-covariant Hilbert-space GappedRepresentation obeys.",
+    "informal_claim": "Any Haag-Kastler net equipped with a time-covariant Hilbert-space GappedRepresentation satisfies covariance_le.",
     "key_tactic_idioms": [
       "have",
       "rw",

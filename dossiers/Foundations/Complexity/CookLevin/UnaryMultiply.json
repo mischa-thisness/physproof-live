@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.UnaryMultiply",
   "fingerprints": {
-    "decl_sig_sha256": "9f5ff2aed89782f2633d18a92e7265354d82eb31cafc8da9c03cad11ac057b40",
+    "decl_sig_sha256": "1eb719e6da78269ce107cf5c8bf75923bd4f0b00c292c4184ae3335b316649f9",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -66,7 +66,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Exact quadratic-step unary multiplication on 5-stack finite-control Boolean Turing machines.",
       "where_idealization_breaks": [
-        "O(a*b) unary tally time is exponentially slower than O(log a *."
+        "O(a*b) unary tally time is exponentially slower than O."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -109,7 +109,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
-    "headline_decl": "PhysProof.CookLevin.Machines.MachineUnaryMultiply.Label",
+    "headline_decl": "PhysProof.CookLevin.Machines.MachineUnaryMultiply.output_encodeWord_inline_MachineUnaryMultiply",
     "informal_claim": "A 9-label 5-stack TM2 control automaton (indexed by Label) non-destructively multiplies delimited unary naturals.",
     "key_tactic_idioms": [
       "have",

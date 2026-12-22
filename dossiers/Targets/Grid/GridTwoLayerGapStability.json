@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridTwoLayerGapStability",
   "fingerprints": {
-    "decl_sig_sha256": "aae698e9f467f3098440c85bf1bf850647df15b475c337b9dce24876d1ed9658",
+    "decl_sig_sha256": "c5ea09d3efd61d15d0e374e567cb092513a1495b1867b9de87bdb06efb79d7ad",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces qualitative exact-degeneracy impossibility with an explicit constant-tracked (16 onsite vertices + 24 nearest-neighbor.",
+    "hypothesis_delta": "Replaces qualitative degeneracy impossibility with an explicit 16-vertex, 24-edge norm bound 40 J.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses Fintype.card and Hilbert-space norms.",
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Summing 16 onsite terms and 24 nearest-neighbor bonds caps the 4x4 Hamiltonian operator norm at 40.",
-    "paper_vs_kernel_trap": "Asymptotic perturbation sketches hide lattice coordination factors in big-O notation, whereas the kernel explicitly counts Fintype.card (Edge.",
+    "paper_vs_kernel_trap": "Asymptotic proofs hide lattice coordination factors, whereas IsGridHamiltonian.opNorm_le_forty_mul counts card_edge_four = 24 explicitly.",
     "key_equation_ascii": "|Edge 4| = 24, opNorm(H_4x4) <= 40 J, Gap(Psi) >= Delta > 0 => ||Psi - twoLayerOutput",
     "glossary_anchors": [
       "lean4",
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Strictly positive full-system spectral gap Delta > 0",
       "formal_binder": "(hΔ : 0 < Δ)",
-      "what_breaks_if_dropped": "When Delta = 0 (such as the zero grid Hamiltonian H = 0.",
+      "what_breaks_if_dropped": "When Delta = 0 (such as the zero grid Hamiltonian H = 0).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

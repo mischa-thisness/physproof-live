@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonGaugeProjectionAverage",
   "fingerprints": {
-    "decl_sig_sha256": "ba167e2eb759148fd91870b5b997ac692b5d0cf8e50af791c7d233888d533a55",
+    "decl_sig_sha256": "2d6e24945f99b2c16df4bc0dc0f2887a449c831fee3dc9ab771c49cea6a020a6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -77,8 +77,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In transfer-matrix lattice gauge theory, averaging spatial wavefunctions over local SU(N) site Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
-    "paper_vs_kernel_trap": "Textbooks identify pointwise wavefunction averaging with L2 projection directly, whereas Lean requires strong Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "physical_picture": "Averaging spatial SU(N) slice wavefunctions over local site rotations via orbitAverage realizes the orthogonal gaugeProjection onto gauge-invariant states.",
+    "paper_vs_kernel_trap": "Papers equate pointwise averaging with L2 projection directly, whereas Lean proves strong continuity for integrable_gaugeOp_apply before forming Bochner integrals.",
     "key_equation_ascii": "gaugeProjection f = integral (gaugeOp g f) d(configMeasure) = toLp(orbitAverage F)",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -114,7 +114,7 @@
       "have",
       "refine"
     ],
-    "anti_goodhart_lesson": "Identifying Hilbert subspace projection with pointwise averaging only.",
+    "anti_goodhart_lesson": "Identifying L2 gaugeProjection with pointwise orbitAverage fails without verifying strong continuity and Bochner integrability of gaugeOp orbits.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Cognition.SuperTuring",
   "fingerprints": {
-    "decl_sig_sha256": "2fdd75856618de0d502cdb8e0405ba7cdd3ea537e66e6e4f939dfdb17beb5508",
+    "decl_sig_sha256": "1e670931350c3ea5681f80efc918981bffb6d675373062b514d054cf08df950e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Encodes a hardcoded six-cell weight-by-activation lookup table for analog recurrent network labels and proves.",
-    "formal_envelope": "Pure-kernel six-case enum lookup tables over WeightClass, ActivationClass, and ComputingPower (with no.",
+    "plain_thesis": "Encodes a six-cell weight-by-activation table for analog recurrent networks and proves finite prefixes cannot certify aperiodicity.",
+    "formal_envelope": "Finite enum tables over WeightClass, ActivationClass, and ComputingPower plus real-sequence periodicExtension lemmas.",
     "proof_engine": "Finite list filtering via decide and modular index arithmetic mod."
   },
   "epistemic_audit": {
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Discrete-time real-valued observation prefixes of finite length N + 1.",
       "where_idealization_breaks": [
-        "Finite-time resource complexity (e.g."
+        "Finite-time resource complexity (e.g)."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Finite observation horizon k <= N",
       "formal_binder": "(hk : k ≤ N)",
-      "what_breaks_if_dropped": "Without the finite-horizon bound k <= N in periodicExtension_agrees, evaluating.",
+      "what_breaks_if_dropped": "Without the finite-horizon bound k <= N in periodicExtension_agrees, evaluating s (k % (N + 1)) wraps modulo N + 1 and disagrees with arbitrary non-periodic sequences beyond index N.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -106,14 +106,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Cognition.no_finite_observation_separates",
-    "informal_claim": "For every real-valued sequence s : Nat -> R and every finite.",
+    "informal_claim": "For every real-valued sequence s : Nat -> R and every finite horizon N, the periodic sequence periodicExtension s N agrees with s at every k <= N.",
     "key_tactic_idioms": [
       "decide",
       "have",
       "exact",
       "rw"
     ],
-    "anti_goodhart_lesson": "Distinguishing lookup-table classification (computingPower) from constructive sequence witnesses (periodicExtension) prevents.",
+    "anti_goodhart_lesson": "Separating hardcoded computingPower labels from constructive periodicExtension witnesses stops finite tests from claiming global aperiodicity.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

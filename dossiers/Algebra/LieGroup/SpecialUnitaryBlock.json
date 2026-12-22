@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.SpecialUnitaryBlock",
   "fingerprints": {
-    "decl_sig_sha256": "69eb182211d745d0498921faa0f84a8375237a11bd5821eecd4e7b16bbede83c",
+    "decl_sig_sha256": "958aa61a9e0f0e8723d9847a268ca6fc56dc7d58280216058f6bdd9676065233",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Pure mathematical matrix group module identifying SU(n) topologically and multiplicatively with the first-column stabilizer subgroup.",
-    "formal_envelope": "Constructs the injective block-diagonal homomorphism into SU(n+1) and proves a multiplicative homeomorphism onto its.",
+    "formal_envelope": "Constructs injective block embedding embed into SU(n+1) and homeomorphic multiplicative equivalence equivStabilizer.",
     "proof_engine": "Splits Fin(n+1) indices by zero-vs-successor cases with unitary row-column orthogonality."
   },
   "epistemic_audit": {
@@ -47,7 +47,7 @@
       "mathlib4": "Defines specialUnitaryGroup but lacks the.",
       "physlib_physlean": "Contains specific SM embeddings rather.",
       "coq_rocq": "No topological stabilizer isomorphism for.",
-      "isabelle_afp": "Lacks general-n continuous SU(n) ->.",
+      "isabelle_afp": "Lacks general-n continuous SU(n).",
       "other_lean": "Powers inductive connectedness and simple-connectedness."
     }
   },
@@ -112,7 +112,7 @@
       "ext",
       "refine"
     ],
-    "anti_goodhart_lesson": "Pairing injectivity with a surjective continuous inverse onto the first-column stabilizer prevents.",
+    "anti_goodhart_lesson": "Pair injectivity with continuous inverse extract in equivStabilizer so the stabilizer identification is topological.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

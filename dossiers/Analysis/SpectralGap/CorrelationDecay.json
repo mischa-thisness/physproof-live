@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.SpectralGap.CorrelationDecay",
   "fingerprints": {
-    "decl_sig_sha256": "844fdb0ea58832aa9ef334e2e3af8792b14ea5454bebbd1f5195491e5eee076e",
+    "decl_sig_sha256": "644888165eab2b20a65374573a4d390505c6307802588510a50088facf34a8e3",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves Hilbert space connected correlation factorization, norm bounds, PVM mass gap monotonicity, and conditional.",
+    "plain_thesis": "Proves connected correlation factorization, norm bounds, PVM mass gap monotonicity, and excited-subspace decay.",
     "formal_envelope": "Covers bounded operators on complex Hilbert spaces; SpatialSeparation only asserts positive distance.",
     "proof_engine": "Projects observables orthogonally onto the vacuum-complement subspace and applies Cauchy-Schwarz."
   },
@@ -43,7 +43,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Formalizes Hilbert-space excited-subspace factorization and conditional decay or Log-Sobolev interfaces rather.",
+    "hypothesis_delta": "Covers `connectedCorrelation_excited_subspace` and conditional decay interfaces, not Lieb-Robinson bounds.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Has ContinuousLinearMap and inner products.",
@@ -77,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Subtracting vacuum expectation values removes the ground-state projection so connected two-point correlations propagate strictly.",
+    "physical_picture": "Subtracting vacuum expectations removes the ground-state projection so `connectedCorrelation` propagates purely through excited states.",
     "paper_vs_kernel_trap": "Despite citing Hastings-Koma, SpatialSeparation ignores operator supports to check only positive distance d, and ExcitedDecayBound.",
     "key_equation_ascii": "<Omega, B A Omega> - <Omega,B Omega><Omega,A Omega> = <Omega, B (I - |Omega><Omega|) ",
     "glossary_anchors": [

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.EuclideanSpin10LieAction",
   "fingerprints": {
-    "decl_sig_sha256": "9e7615314d3b388e7d05db0ab00cc12386b1c4e1325986a1eaf262ef0ced1a77",
+    "decl_sig_sha256": "3147a5aeb21c07c4ecc638799a0a0ce59fe6cad8be5fd36d2d72f4afaf417c11",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -105,13 +105,13 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.EuclideanSpin10LieAction.diracAction_gamma",
-    "informal_claim": "For every real skew-symmetric matrix A in so(10), the commutator [diracAction.",
+    "informal_claim": "chiralMatrixAction intertwines the so(10) Lie bracket with the matrix commutator.",
     "key_tactic_idioms": [
       "vector-commutator bootst",
       "skew-diagonal cancellati",
       "group-to-Lie derivative "
     ],
-    "anti_goodhart_lesson": "A wrong prefactor c != 1/4 breaks Lie-bracket closure [c*M(A).",
+    "anti_goodhart_lesson": "Verify the exact quarter prefactor so chiralMatrixAction_lie preserves brackets.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

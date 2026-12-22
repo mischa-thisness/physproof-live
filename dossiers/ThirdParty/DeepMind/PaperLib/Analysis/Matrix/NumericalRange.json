@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.Matrix.NumericalRange",
   "fingerprints": {
-    "decl_sig_sha256": "2dceaaa2283b30405a0a119992c6d6146796a0cf52222becbbf8007825b84f08",
+    "decl_sig_sha256": "92d51141c35a041ef2017648f7a87936c62f1b3076b9eafdd21e9ee17540072d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -46,7 +46,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Generalizes complex textbook proofs to RCLike scalars and arbitrary Fintype indices, requiring.",
+    "hypothesis_delta": "Generalizes scalar entries to `RCLike` over arbitrary finite index types, specializing Toeplitz-Hausdorff convexity to complex matrices.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Mathlib4 has Hermitian matrices and.",
@@ -92,7 +92,7 @@
     {
       "hypothesis_label": "Hermitian symmetry for numerical-radius norm equality",
       "formal_binder": "(hA : A.IsHermitian)",
-      "what_breaks_if_dropped": "Without Hermitian symmetry over real scalars, a nonzero skew-symmetric matrix has.",
+      "what_breaks_if_dropped": "Without Hermitian symmetry over ℝ, the nonzero 2×2 skew-symmetric matrix has numerical range {0}.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "Matrix.exists_ne_zero_real_matrix_numericalRange_eq_singleton_zero",
       "witness_module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.Matrix.NumericalRange"

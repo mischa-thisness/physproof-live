@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.StackDSL",
   "fingerprints": {
-    "decl_sig_sha256": "01fcea8d2b6731845cd8a0beca97f3b5e098e63c246eea8637699368f342ca23",
+    "decl_sig_sha256": "a36ff13b0cd4b370947bf8e462da02555d57d8fbe12ddc41243a82371f568090",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -17,7 +17,7 @@
     }
   },
   "summary": {
-    "plain_thesis": "Compiles an imperative multi-stack boolean DSL directly into Mathlib multi-stack Turing machines (TM2 /.",
+    "plain_thesis": "Compiles multi-stack Boolean DSL programs into Mathlib TM2 with exact step counts.",
     "formal_envelope": "Defines Store, Prim (push, pop, peek, load), Code (atom, seq, branch, scan).",
     "proof_engine": "Inducts over big-step Exec derivations to prove Exec.trace, commuting Function.iterate."
   },
@@ -36,17 +36,17 @@
     "lineage": {
       "origin": {
         "bib_key": "NielsenChuang2010",
-        "ref": "Ch. 3.2.2 (Turing machine simulations and Cook-Levin NP",
+        "ref": "Ch. 3.2.2 (Turing machine simulations and Cook-Levin NP)",
         "role": "Conceptual backdrop for structured multi-tape Turing simulations in NP-completeness proofs"
       },
       "direct_formalized_source": {
         "bib_key": "OpenAIMath2026",
-        "ref": "CookLevin.StackDSL (Apache-2.0 Lean 4 Cook-Levin stack ",
+        "ref": "CookLevin.StackDSL (Apache-2.0 Lean 4 Cook-Levin stack)",
         "role": "Direct Lean 4 formalization of Store, Prim, Code, compile, and Exec.trace"
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Factors multi-stack Turing transition tables through a dependent Label sum-type compiler so.",
+    "hypothesis_delta": "Factors multi-stack transition tables through a dependent Label sum type so Exec.trace composes cleanly.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Targets Mathlib Turing.TM2 directly, supplying.",
@@ -80,9 +80,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Writing multi-stack Turing transition tables by hand is like wiring raw relays; StackDSL provides.",
+    "physical_picture": "StackDSL replaces raw multi-stack TM2 transition tables with composable imperative programs.",
     "paper_vs_kernel_trap": "Textbook Cook-Levin proofs sketch multi-tape subroutines in prose, ignoring control-state relabeling and exact step counts.",
-    "key_equation_ascii": "Exec c s n t => advance(program)^[n] (some (cfg (some (label c.entry)) s)) = some (cf",
+    "key_equation_ascii": "Exec c s n t => advance(program)^[n] (some (cfg (some (label c.entry)) s)) = some (cf)",
     "glossary_anchors": [
       "mathlib4",
       "lean4"
@@ -91,8 +91,8 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Program-table linking invariant in Exec.trace",
-      "formal_binder": "(atLabel : forall i, program (label i) = c.compile labe",
-      "what_breaks_if_dropped": "Without atLabel, the parameter program : L -> TM2.Stmt ...",
+      "formal_binder": "(atLabel : forall i, program (label i) = c.compile labe)",
+      "what_breaks_if_dropped": "Without atLabel, the parameter program : L -> TM2.Stmt loses its explicit entry-label linkage.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -120,5 +120,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Add automated polynomial step-bound combinators over Code ASTs to streamline."
+  "open_next_step": "Add polynomial step-bound combinators over Code ASTs."
 }

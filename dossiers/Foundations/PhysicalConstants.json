@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.PhysicalConstants",
   "fingerprints": {
-    "decl_sig_sha256": "f73e97145d5f70c3c379059e5e29dd2f93d42a123f25ffce89a75e20f77f021a",
+    "decl_sig_sha256": "83adf7d4d901f50891b16b3caa19e3a4cef9ddffb1eaff63ff4fa4fd041b3981",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Defines dimension-tagged unit-valued Quantity placeholders (all with real value 1) for hbar, c, G, e_charge, and kB, proves.",
+    "plain_thesis": "Defines chart-free PhysQty constants and UnitChart basis matrices across SI, Natural, and Planck scales.",
     "formal_envelope": "Five Quantity.ofReal definitions initialized to scalar 1 : R indexed by 7-tuple Dimension vectors from Foundations.Units.",
     "proof_engine": "Numerical positivity verification over rational/decimal literal definitions via norm_num."
   },
@@ -42,7 +42,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Assigns unit placeholder value 1 : R to every constant inside Quantity d (distinguishing constants solely.",
+    "hypothesis_delta": "Encodes CODATA/SI rational values in PhysQty while proving alpha_not_collapsed_to_one stays unit-chart invariant.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "none",
@@ -111,7 +111,7 @@
     "key_tactic_idioms": [
       "norm_num"
     ],
-    "anti_goodhart_lesson": "Separate exact SI defining constants (c, hbar, e, k_B) from empirically measured G when.",
+    "anti_goodhart_lesson": "Keep dimensionless alphaFineStructure distinct from chart-dependent unit choices when testing Natural or Planck scaling.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

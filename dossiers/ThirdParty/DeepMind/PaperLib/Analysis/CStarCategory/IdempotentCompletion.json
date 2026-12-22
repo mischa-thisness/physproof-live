@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Analysis.CStarCategory.IdempotentCompletion",
   "fingerprints": {
-    "decl_sig_sha256": "604cb0b088c0bd6252c90f655f7e09a38e6a1896c1ad5073354ae0396d5c903b",
+    "decl_sig_sha256": "69ef81edfcf27ce4e4c0a1a3d5912ed58cd474a0f91d5e2b0760708a55214116",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -17,9 +17,9 @@
     }
   },
   "summary": {
-    "plain_thesis": "Formalizes orthogonal star-projection splitting, Karoubi completeness, and the universal idempotent completion of pure-mathematical C*-categories.",
-    "formal_envelope": "Constructs unital idempotent completions for arbitrary C*-categories via projection-absorbed morphisms, while projection.",
-    "proof_engine": "Identifies corner hom-spaces as closed normed subspaces, proving isometric splitting."
+    "plain_thesis": "Formalizes star-projection splitting, Karoubi completeness, and idempotent completion of C*-categories.",
+    "formal_envelope": "Unital idempotent completions of arbitrary C*-categories via projection-absorbed morphisms.",
+    "proof_engine": "Identifies corner hom-spaces as closed subspaces and splits star-projections isometrically."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -49,7 +49,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Restricts Karoubi objects to self-adjoint star-projections rather than general idempotents, and requires.",
+    "hypothesis_delta": "Restricts `IdempotentObj` to self-adjoint star-projections rather than general idempotents.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Enriches algebraic Mathlib.CategoryTheory.Idempotents.Karoubi style envelopes.",
@@ -83,7 +83,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "As an operator-algebraic analogy on pure mathematics, self-adjoint projections isolate orthogonal subspaces together Formalized.",
+    "physical_picture": "Self-adjoint projections split orthogonal subobjects with morphisms in `cornerStarSubalgebra`.",
     "paper_vs_kernel_trap": "Informal proofs assume corner hom-spaces inherit positivity, whereas Lean requires continuous functional calculus square roots.",
     "key_equation_ascii": "SplitsProjection p <-> exists y v, IsIsometry v /\\ comp v (starHom v) = p",
     "glossary_anchors": [
@@ -120,7 +120,7 @@
       "have",
       "grind"
     ],
-    "anti_goodhart_lesson": "Demands isometric splitting v* o v = id rather.",
+    "anti_goodhart_lesson": "Requiring isometric splitting in `exists_orthogonal_splitting` prevents substituting formal quotients.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

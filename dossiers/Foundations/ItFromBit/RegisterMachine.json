@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ItFromBit.RegisterMachine",
   "fingerprints": {
-    "decl_sig_sha256": "134eb75a06839d7b5728fd12de61b3fb6e13bc37a109a782ebbf10a3c82e2f46",
+    "decl_sig_sha256": "685ab211d3b4db8841f91d108231a106b48f92284d69446b537fd6a9643d2bc0",
     "axiom_closure_sha256": "81657e02572e4cc2b5ba3b117b03dd405fea9e270a1dee0c62fd634d81ff744c",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -78,7 +78,7 @@
   "pedagogy": {
     "physical_picture": "Computational model: a register machine represents discrete state evolution over finitely many natural-number counters.",
     "paper_vs_kernel_trap": "Classic Minsky universality assumes unbounded Nat counters, whereas single-cell UInt8 Brainfuck cells wrap modulo 256.",
-    "key_equation_ascii": "rmTraceSmall rm s (fuel + 1) -> rmStep rm s = some s' -> (forall i, s.regs i < 256) /",
+    "key_equation_ascii": "rmTraceSmall rm s' fuel",
     "glossary_anchors": [
       "computability-bb-ck",
       "headline-scope-ledger",

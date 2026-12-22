@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Classical.YangMillsMatrixGaugeCovariance",
   "fingerprints": {
-    "decl_sig_sha256": "8e71bcbf10f13faf2607c842caea2a0f29919c3becabd935f97e3704a61da19c",
+    "decl_sig_sha256": "cb84a16f1e7ce6ed50bd4d4f6ea2a178773051f7657399eec93d9fd4253ddfb2",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves non-abelian unitary and U(n) matrix gauge covariance F[A^g] = g F[A] g* and D[A^g](g omega.",
+    "plain_thesis": "Proves non-abelian unitary and U(n) matrix gauge covariance for fieldStrength and covariantDerivative under smooth gauge maps.",
     "formal_envelope": "Associative ring conjugation identities under h * g = 1 lifted to C^infinity unitary.",
     "proof_engine": "Non-commutative ring cancellation, unitary star Fréchet derivatives, and SU(2) matrix evaluation."
   },
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.YangMillsMatrixGauge.twoId_not_mem_unitaryGroup"
     ],
-    "audit_notes": "CC0-1.0 AssertPureKernel non-abelian gauge-covariance module with zero sorrys and zero custom axioms across all."
+    "audit_notes": "CC0-1.0 AssertPureKernel non-abelian gauge-covariance module with zero sorrys and zero custom axioms across all checked theorems."
   },
   "literature": {
     "bib_keys": [
@@ -43,7 +43,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Factors pure associative-ring cancellation (fieldStrength_conj_core and covariant_conj_core under hhg : h * g =.",
+    "hypothesis_delta": "Factors associative-ring cancellation into fieldStrength_conj_core and covariant_conj_core using only hhg : h * g = 1.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "LinearAlgebra.Matrix.UnitaryGroup",
@@ -77,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Demonstrates the core cancellation of non-abelian gauge theory: although A'_mu = g A_mu g* - (d_mu.",
+    "physical_picture": "Demonstrates how derivative inhomogeneities cancel in unitaryGaugeTransform so fieldStrength conjugates cleanly by g.",
     "paper_vs_kernel_trap": "Lean's ring tactic requires CommSemiring and fails on non-commutative rings and matrices; the kernel proof right-associates expanded.",
     "key_equation_ascii": "A'_mu = g A_mu g* - (d_mu g) g*  =>  F'_{mu nu} = g F_{mu nu} g*",
     "glossary_anchors": [

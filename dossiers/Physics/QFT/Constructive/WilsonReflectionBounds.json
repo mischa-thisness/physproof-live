@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonReflectionBounds",
   "fingerprints": {
-    "decl_sig_sha256": "5c1d530acd35a4d471f3d5fd581fbd235cfae91b093d4e638450e5a01c7d00d0",
+    "decl_sig_sha256": "5e81f44a9cb2781d6f8d207c6e6309017c6a31e0cc1b36d165edaf2e8fb1ef30",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Derives site reflection doubling on the side four torus and proves SU(2) dyadic rectangle.",
-    "formal_envelope": "Restricted to the side four 4D torus with half heights at most.",
+    "formal_envelope": "Restricted to the side-four 4D torus with half-heights at most two, reaching dyadic extents zero, one, two, and four.",
     "proof_engine": "Combines scalar site-reflection positivity, matrix-entry Cauchy-Schwarz, axis-swap symmetry, and dyadic."
   },
   "epistemic_audit": {

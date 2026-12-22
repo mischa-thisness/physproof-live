@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Cognition.AppraisalSurprisal",
   "fingerprints": {
-    "decl_sig_sha256": "3c089c2b323c099d7320db690ff8451a175047cceb2ede6ac7107bf8c1a9c2b6",
+    "decl_sig_sha256": "07519fa9b9c83c6ee039c58150215e8745c18a0f8efc64e34315cd49883bf018",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -42,7 +42,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Models cognitive expectedness and belief-shift discussions strictly as two standalone discrete-distribution constructs.",
+    "hypothesis_delta": "Models cognitive expectedness and belief-shift measures strictly as two separate discrete-distribution constructs: entropy-valued expected appraisal and the Bhattacharyya coefficient.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Provides Real.log and BigOperators; FinDist.",
@@ -77,7 +77,7 @@
   },
   "pedagogy": {
     "physical_picture": "On a finite outcome space, positive outcome probabilities map antitonicly to logarithmic point surprisal.",
-    "paper_vs_kernel_trap": "Cognitive appraisal literature invokes agent goals, causal attribution, belief updating, and affective valence Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "paper_vs_kernel_trap": "Cognitive appraisal adds goals and affect, whereas expected_appraisal_eq_entropy proves only the algebraic identity between expected infoContent and Shannon entropy.",
     "key_equation_ascii": "sum_i p(i) * infoContent(p, i) = H(p); 0 <= hellingerSq(p, q) <= 1",
     "glossary_anchors": [
       "mathlib4",

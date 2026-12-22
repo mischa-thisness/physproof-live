@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.QuantumRecurrence.RandomHamiltonianLowerBound",
   "fingerprints": {
-    "decl_sig_sha256": "cc54e24123a38787964a8b8923a9dcde2d8cdc59700ae2d23f7611f0d5fb0559",
+    "decl_sig_sha256": "7c8cb0e096905e7bbf8aacba083b2039ca059002b0d66c4d93df845e05a329d1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -80,9 +80,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "While Dirichlet's theorem guarantees quantum recurrence within O((1/epsilon)^d) time, generic random eigenvalues in [-1.",
+    "physical_picture": "Though Dirichlet guarantees recurrence within O((1/epsilon)^d) time, random spectra in [-1, 1] typically delay return exponentially in effective dimension.",
     "paper_vs_kernel_trap": "Because recTime is defined via sInf, proving T0 < recTime in prob_recTime_gt_of_tail requires first certifying.",
-    "key_equation_ascii": "H = U * diag(lam) * U^*; P(t_rec(psi_0, eps) > (c / eps)^{d_eff}) >= 1 - p_fail(d_eff",
+    "key_equation_ascii": "H = U * diag(lam) * U^*; P(t_rec(psi_0, eps) > (c / eps)^{d_eff}) >= 1 - p_fail(d_eff)",
     "glossary_anchors": [
       "blind-lean-audit",
       "lean4",
@@ -93,7 +93,7 @@
     {
       "hypothesis_label": "Small recurrence tolerance ceiling epsilon < 1/300",
       "formal_binder": "(hε_hi : ε < 1 / 300)",
-      "what_breaks_if_dropped": "In prob_recTime_gt_of_tail and thm_lower_bound_random_prl (tightened to epsilon < 1/600.",
+      "what_breaks_if_dropped": "In prob_recTime_gt_of_tail and thm_lower_bound_random_prl (tightened to epsilon < 1/600).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -111,7 +111,7 @@
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
     "headline_decl": "thm_lower_bound_random_eta_spectral",
-    "informal_claim": "For d >= 2, i.i.d. Uniform([-1, 1]) eigenvalues lam under P, any.",
+    "informal_claim": "For d >= 2 and i.i.d. Uniform([-1, 1]) eigenvalues lam under P, recurrence times exceed exponential bounds with high probability.",
     "key_tactic_idioms": [
       "have",
       "rw",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.ContinuumLimit",
   "fingerprints": {
-    "decl_sig_sha256": "0dd8523cbf5bec9f1e48b287d0cb58768258873f3efced693b0b416fe6addbaf",
+    "decl_sig_sha256": "0d3b961d1c9e0224d140b53e07f94ee2d80627382a565b7e4d39ad1c57549d6f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "f29cea29c00d217a1862fe4d96db009b59f0ea155abf2014c0cfb6a870628bac"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Defines a toy-model scalar scaffold for 1-loop running-coupling.",
-    "formal_envelope": "Defines scalar records RGFlow, oneLoopRGFlow (inhabiting.",
+    "formal_envelope": "Defines scalar records RGFlow, oneLoopRGFlow, SchwingerFamily, and ContinuumMassGap positivity.",
     "proof_engine": "Uses elementary real positivity, logarithm."
   },
   "epistemic_audit": {
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Motivates continuum-limit scaling in asymptotically free gauge theories—where shrinking Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Despite the Millennium-style theorem name yang_mills_continuum_limit_unconditional Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "This scalar scaffold illustrates asymptotic freedom via oneLoopRGFlow, where effective gauge coupling shrinks logarithmically as lattice spacing approaches zero.",
+    "paper_vs_kernel_trap": "Despite its ambitious name, yang_mills_continuum_limit_unconditional only asks for a positive real satisfying ContinuumMassGap, ignoring the gauge group argument.",
     "key_equation_ascii": "g_1loop(a) = 1 / sqrt(2 * beta_0 * ln(1/a)) for 0",
     "glossary_anchors": [
       "headline-scope-ledger"
@@ -86,7 +86,7 @@
     {
       "hypothesis_label": "Positive one-loop beta-function coefficient",
       "formal_binder": "(hβ₀ : 0 < β₀)",
-      "what_breaks_if_dropped": "When beta_0 <= 0 on 0 < a <.",
+      "what_breaks_if_dropped": "When beta_0 <= 0 on 0 < a < 1, 2*beta_0*log(a^(-1)) <= 0 breaks the positive denominator in oneLoopRGFlow.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -104,7 +104,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Constructive.yang_mills_continuum_limit_unconditional",
-    "informal_claim": "For any unused compact topological group _G, exhibits.",
+    "informal_claim": "For any unused compact topological group _G, yang_mills_continuum_limit_unconditional exhibits Delta' = 1 proving ContinuumMassGap 1.",
     "key_tactic_idioms": [
       "piecewise positivi",
       "nhdsWithin right-h"

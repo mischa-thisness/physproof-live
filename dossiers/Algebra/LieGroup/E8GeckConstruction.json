@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.E8GeckConstruction",
   "fingerprints": {
-    "decl_sig_sha256": "07ef6f8024a1a2e03505cfe6d44a3d6c66008711c4a705ab35076573e19ce9ae",
+    "decl_sig_sha256": "aa25497114136f427c182459b34fa07b46f6fe02333a4360cec537145bcc487a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel E8 instantiation of Mathlib RootPairing.GeckConstruction discharging complementary Cartan nondegeneracy and proving."
+    "audit_notes": "Pure-kernel E8 instantiation of Mathlib RootPairing.GeckConstruction discharging complementary Cartan nondegeneracy and proving irreducibility and faithfulness."
   },
   "literature": {
     "bib_keys": [
@@ -59,7 +59,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Exact finite-dimensional real matrix algebra theorem over R^248 (8 Cartan.",
+      "validity_envelope": "Exact finite-dimensional real matrix algebra theorem over R^248 (8 Cartan).",
       "where_idealization_breaks": [
         "Pure split-real algebraic realization without chiral complex fermion branching."
       ],
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Instead of tabulating 240 E8 root commutator signs manually, Geck generators act as concrete.",
+    "physical_picture": "Instead of tabulating 240 E8 root commutator signs manually, Geck generators act as concrete matrices over the 248-dimensional defining space.",
     "paper_vs_kernel_trap": "Mathlib GeckConstruction avoids abstract quotient collapse only after discharging complementary Cartan matrix nondegeneracy, proved here.",
     "key_equation_ascii": "diag(treeSign) * A_E8 * diag(treeSign) = 4*I - A_E8, dim_R(DefiningSpace) = 248",
     "glossary_anchors": [
@@ -113,7 +113,7 @@
       "simp",
       "have"
     ],
-    "anti_goodhart_lesson": "Proves defining_dimension = 248, cartan_dimension = 8, and actual_cartan_matrix =.",
+    "anti_goodhart_lesson": "Certify actual_cartan_matrix, cartan_dimension eight, and actual_complementary_cartan_det equal to one.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

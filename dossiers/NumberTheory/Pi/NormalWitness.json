@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.NumberTheory.Pi.NormalWitness",
   "fingerprints": {
-    "decl_sig_sha256": "e0179043d1fe5468ecfee4768b00cb3e8086808fc0e8d7427c2595d66a0555c4",
+    "decl_sig_sha256": "7fcb79573dcca5d93c3c55a36dbf4819efa4daa270c47cfc0a5db33eb5fe5b6f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "061dfed7f5fe10efa0a251dd53f4c8f42c5b024d5b9e068827617949e3661fba"
   },
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.NumberTheory.Pi.prime_not_dvd_factorial"
     ],
-    "audit_notes": "CC0-1.0 pure-kernel number-theory and computability module (assert_no_sorry and assert_pure_kernel on all 11 public theorems; PP-0173, PP-0174."
+    "audit_notes": "CC0-1.0 pure-kernel number-theory and computability module (assert_no_sorry and assert_pure_kernel on all 11 public theorems; PP-0173, PP-0174)."
   },
   "literature": {
     "bib_keys": [
@@ -45,7 +45,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Matches BaileyCrandall2002 full coprime generality (b, c >= 2 with Nat.Coprime b c, dropping Stoneham1973 odd-prime.",
+    "hypothesis_delta": "Matches full coprime generality for integers b, c >= 2 with Nat.Coprime b c, dropping odd-prime restrictions on Stoneham constants.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib4 lacks constructive Borel-normal real witnesses and Stoneham constant exponential-sum bounds.",
@@ -81,7 +81,7 @@
   "pedagogy": {
     "physical_picture": "Mathematical intuition (pure number theory, no physical dynamics): spacing rational terms at b^(-c^k) locks base-b digit windows.",
     "paper_vs_kernel_trap": "Paper Weyl-sum proofs invoke Lifting-the-Exponent uniformly across primes dividing c, glossing over the dyadic p = 2 exception.",
-    "key_equation_ascii": "stoneham(b, c) = sum_{k>=1} 1 / (c^k * b^(c^k)); Coprime b c => IsBorelNormal b (ston",
+    "key_equation_ascii": "stoneham(b, c) = sum_{k>=1} 1 / (c^k * b^(c^k)); Coprime b c => IsBorelNormal b (ston)",
     "glossary_anchors": [
       "pi-normality",
       "computability-bb-ck",
@@ -92,7 +92,7 @@
     {
       "hypothesis_label": "Coprimality of radix b and denominator parameter c",
       "formal_binder": "(hbc : Nat.Coprime b c)",
-      "what_breaks_if_dropped": "Without Nat.Coprime b c, Borel normality is false in general (for b = c =.",
+      "what_breaks_if_dropped": "Without Nat.Coprime b c, Borel normality is false in general.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -139,5 +139,5 @@
       }
     ]
   },
-  "open_next_step": "Formalize Korobov-Bailey-Crandall pseudorandom normal number generators driven by the base-2 Stoneham orbit with explicit."
+  "open_next_step": "Formalize Korobov-Bailey-Crandall pseudorandom normal generators driven by the base-2 Stoneham orbit with explicit discrepancy bounds."
 }

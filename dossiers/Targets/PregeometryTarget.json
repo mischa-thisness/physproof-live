@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.PregeometryTarget",
   "fingerprints": {
-    "decl_sig_sha256": "d3425ce8cf45cc119bb55a5e2894ec784e37c361f2ce1d0c2432a2f25604ba0f",
+    "decl_sig_sha256": "72e698dc151d310b3e924d6b7d1173edbe56ee4062eacdbbc7592aac5221ddc1",
     "axiom_closure_sha256": "7ba00ed8252c853f0663f1cffa09e5f746f4cac53a4d5f88c93f3eed3871f1d9",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "0 sorry, 6 custom placeholder axioms (PregeometryThesisHolds.placeholder, BitsToGeometryHolds.placeholder, GeometryToGravityHolds.placeholder, GravityToMatterHolds.placeholder."
+    "audit_notes": "0 sorry, 6 custom placeholder axioms (PregeometryThesisHolds.placeholder, BitsToGeometryHolds.placeholder, GeometryToGravityHolds.placeholder, GravityToMatterHolds.placeholder)."
   },
   "literature": {
     "bib_keys": [
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Wheeler's it-from-bit program proposes a three-stage emergence from discrete information to spacetime Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Three distinct traps coexist here: first, the six headline theorems (pregeometry_thesis, bits_to_geometry, geometry_to_gravity Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "Frames Wheeler's it-from-bit chain from causal bits to matter using placeholder and toy theorems.",
+    "paper_vs_kernel_trap": "Headlines invoke .placeholder axioms, while bits_to_geometry_unconditional uses zero-volume manifolds and zero bilinear forms.",
     "key_equation_ascii": "Bits -> Geometry (CausalSet / TensorNetwork) -> Gravity (BD / Regge / CDT) -> Matter ",
     "glossary_anchors": [
       "causal-set-pregeometry",
@@ -87,7 +87,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Custom placeholder axiom for overarching pregeometry th",
-      "formal_binder": "(PregeometryThesisHolds.placeholder : PregeometryThesis",
+      "formal_binder": "(PregeometryThesisHolds.placeholder : PregeometryThesis)",
       "what_breaks_if_dropped": "Removing the six custom .placeholder axioms makes pregeometry_thesis, bits_to_geometry.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,

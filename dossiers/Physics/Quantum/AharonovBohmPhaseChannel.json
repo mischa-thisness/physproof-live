@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.AharonovBohmPhaseChannel",
   "fingerprints": {
-    "decl_sig_sha256": "304eb4bd7098cd2caddfe673a84335655d5c055302aaa725bd14daa89688a581",
+    "decl_sig_sha256": "28eb4f619238a93bbc72456f6cd6a82c7ebe33137ddc264c84554b9aa4c7c16f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "143e046978c87298faef0e3248571d49b57a5901a1d87ee98a95cab5de0f4f40"
   },
@@ -83,8 +83,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Averaging a two-path state over random phase kicks yields the exact reduced Formalized and typechecked directly.",
-    "paper_vs_kernel_trap": "Papers equate phase averaging and decoherence verbally, whereas the kernel proves traceRight Formalized and typechecked directly inside.",
+    "physical_picture": "Averaging a two-path state over a random phase law reproduces the exact reduced state of its environment dilation.",
+    "paper_vs_kernel_trap": "Rather than treating decoherence verbally, this module proves a concrete partial trace of recordChannel equals phaseChannel.",
     "key_equation_ascii": "(recordChannel R rho).traceRight = phaseChannel R",
     "glossary_anchors": [
       "hong-ou-mandel"
@@ -109,8 +109,8 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless complex coherence magnitude",
-    "codata_or_pdg_anchor": "CODATA 2022 flux quantum Phi_0 = h/(2e) =",
+    "si_dimensions": "1 (dimensionless complex coherence magnitude)",
+    "codata_or_pdg_anchor": "CODATA 2022 flux quantum Phi_0 = h/(2e).",
     "characteristic_lab_scale": "Two-path electron or photonic interferometer",
     "breakdown_scale": "Arm-asymmetric absorption exceeding",
     "falsification_protocol": {

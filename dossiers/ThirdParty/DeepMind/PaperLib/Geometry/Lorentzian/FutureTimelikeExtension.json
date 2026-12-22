@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Geometry.Lorentzian.FutureTimelikeExtension",
   "fingerprints": {
-    "decl_sig_sha256": "d6aadcc43c2b853146661670712b98339bc9a0e9bff466572230c76b28b26ff9",
+    "decl_sig_sha256": "11305d4e835f84f2929ff1b3e5364cef991a707041d8e0a5c7ad8219fe86dc9b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -82,8 +82,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Rescaling a time-orientation vector field to unit auxiliary Riemannian speed prevents finite-parameter Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
-    "paper_vs_kernel_trap": "Textbooks extend timelike curves indefinitely without normalization, overlooking that unnormalized vector fields can Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "physical_picture": "Rescaling the time-orientation vector field into `unitTimeField` yields constant auxiliary speed and global proper-time extension.",
+    "paper_vs_kernel_trap": "Textbooks extend timelike integral curves without rescaling, missing finite-parameter blowup avoided by `unitTimeField` normalization.",
     "key_equation_ascii": "U(x) = tau(x) / ||tau(x)||_{g_R}; gamma'(t) = U(gamma(t)) => ||gamma'(t)||_{g_R} = 1",
     "glossary_anchors": [
       "lean4",
@@ -94,7 +94,7 @@
     {
       "hypothesis_label": "Boundarylessness of spacetime manifold",
       "formal_binder": "[I.Boundaryless]",
-      "what_breaks_if_dropped": "On manifolds with boundary, maximal future-timelike integral curves can.",
+      "what_breaks_if_dropped": "On manifolds with boundary, maximal future-timelike integral curves can terminate prematurely at the boundary.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -112,7 +112,7 @@
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
     "headline_decl": "TauCeti.Manifold.exists_unitSpeed_futureTimelike_curve_of_complete",
-    "informal_claim": "Given a time-oriented metric and complete auxiliary Riemannian metric, every.",
+    "informal_claim": "Given a time-oriented Lorentzian metric and complete auxiliary Riemannian metric, `exists_unitSpeed_futureTimelike_curve_of_complete` produces global unit-speed future curves.",
     "key_tactic_idioms": [
       "have",
       "exact",

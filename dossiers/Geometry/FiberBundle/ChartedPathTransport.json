@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Geometry.FiberBundle.ChartedPathTransport",
   "fingerprints": {
-    "decl_sig_sha256": "1b87974e4ea3f3c9b1ddd4707a8f12eda1f9f39d93002382d3fd91e1da15c96d",
+    "decl_sig_sha256": "9ff94d6bdbd2ef9e1ceb9e09cfd21716f1e8fba28feb9cef6c9f35e1f04b47ab",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves chart-independent, subdivision-independent bijective parallel transport along covered planar paths across point-varying fibers trivialized by unitary.",
+    "plain_thesis": "Proves chart- and subdivision-independent bijective transport along covered planar paths across unitary-trivialized fibers.",
     "formal_envelope": "Holds for continuous interval paths in R x R covered by open planar connections.",
     "proof_engine": "Common-refinement itinerary induction reducing multi-chart paths to overlap gauge covariance."
   },
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Parallel transport carries a state along a planar curve so overlapping gauge charts agree via unitary.",
-    "paper_vs_kernel_trap": "Paper proofs compose patch matrices informally, whereas Lean requires explicit F x equivalences with unitary.",
+    "physical_picture": "Parallel transport carries states along planar curves where overlapping charts agree via unitary transitions.",
+    "paper_vs_kernel_trap": "Papers compose patch matrices informally, whereas Lean uses explicit F x ≃ unitary 𝔸 maps.",
     "key_equation_ascii": "forall itineraries p q : Itinerary(gamma, c, d),  p.eval(z) = q.eval(z)",
     "glossary_anchors": [
       "lean4",
@@ -105,7 +105,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.UnitaryBundleLift.PlanarTransportAtlas.transport_independent",
-    "informal_claim": "Any two chart itineraries covering the same subinterval of a planar path map each.",
+    "informal_claim": "Any two chart itineraries covering the same subinterval of a planar path induce identical bijective parallel transport maps.",
     "key_tactic_idioms": [
       "exact",
       "have",

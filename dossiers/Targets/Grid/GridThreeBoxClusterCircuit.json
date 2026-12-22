@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridThreeBoxClusterCircuit",
   "fingerprints": {
-    "decl_sig_sha256": "2c16e337e4aec9dd8943f9c6671dcba9515948b5c3ce3f6812f84289f5bdd1c4",
+    "decl_sig_sha256": "5d42c665dd9120e1994a15e6f14159959be786a7fe5a7ebd54733f0f62af9182",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Compiles an explicit depth-2, 3-gate nearest-neighbor circuit on the 3x3 qubit grid that prepares threeBoxClusterState.",
-    "formal_envelope": "Defines threeBoxClusterCircuit as two nearest-neighbor EdgeLayer 3 2 layers (disjoint Bell gates on G-F.",
+    "formal_envelope": "Defines threeBoxClusterCircuit as initialBellLayer followed by a controlled-Z gate on hgEdge.",
     "proof_engine": "Symbolic Bell-condition amplitude induction and diagonal CZ phase multiplication via simp, rw."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel 3x3 qubit-grid depth-2 circuit synthesis proof (0 sorrys, 0 custom axioms; assert_pure_kernel verified."
+    "audit_notes": "Pure-kernel 3x3 qubit-grid depth-2 circuit synthesis proof (0 sorrys, 0 custom axioms; assert_pure_kernel verified)."
   },
   "literature": {
     "bib_keys": [
@@ -31,7 +31,7 @@
     "lineage": {
       "origin": {
         "bib_key": "Hastings2007",
-        "ref": "Sec. I (constant-depth local circuit preparation of sho",
+        "ref": "Sec. I (constant-depth local circuit preparation of sho)",
         "role": "Situates cluster chains as depth-2 locally preparable states satisfying strict area laws"
       },
       "direct_formalized_source": {

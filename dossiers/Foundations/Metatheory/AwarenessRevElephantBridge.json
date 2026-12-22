@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge",
   "fingerprints": {
-    "decl_sig_sha256": "baa9c4a254322a51eec6fa6d172e86a4924302429fb17b06a8453f79bbc4a40a",
+    "decl_sig_sha256": "52f9e8c1b073e4b152332f74c62fb23a044d9fc471d4a9688bdc065c6f95c880",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Defines a seven-tag RevElephantGap inductive taxonomy (partitioned into four closedGaps and three.",
+    "plain_thesis": "Defines a seven-tag RevElephantGap taxonomy partitioned into four closedGaps and three admittedGaps.",
     "formal_envelope": "Internal definitional taxonomy and predicate unfoldings over PhysicalAwareSystem.",
     "proof_engine": "Structure field projection, existential witness extraction, and decidable."
   },
@@ -36,7 +36,7 @@
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "The In-Verse Elephant, Compiled, Section 4 (AwarenessRe",
+        "ref": "The In-Verse Elephant, Compiled, Section 4 (AwarenessRe)",
         "role": "Partitioning seven RevElephant obstructions into four operational A1-A4 bridges and three admitted."
       },
       "modern_refinements": []
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Instead of proving that formal syntax generates physical reality or subjective experience Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Prose references to closing four RevElephant obstructions can sound like substantive philosophical Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Organizes seven philosophical obstruction labels around PhysicalAwareSystem conditions A1 through A4 rather than modeling subjective dynamics.",
+    "paper_vs_kernel_trap": "Naming four constructors closedGaps reflects definitional unfolding of IsAware conditions, not a physical derivation of qualia.",
     "key_equation_ascii": "IsAware(S, eps) <-> A1(S) /\\ A2(S) /\\ A3(S) /\\ A4(S, eps); |closedGaps| = 4, |admitte",
     "glossary_anchors": [
       "assert-pure-kernel",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.DigitalPhysicsBootstrap",
   "fingerprints": {
-    "decl_sig_sha256": "c25cde3f73f16c4b9ab418412dbcf204e65d0bc79ea83e85c1c63cee12732b01",
+    "decl_sig_sha256": "69bd4cf89dd8726a1e33460261517bc9870f331ebe1527ca8c896cb02f9036af",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "f29cea29c00d217a1862fe4d96db009b59f0ea155abf2014c0cfb6a870628bac"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Toy-model meta-synthesis bundling constant-program Brainfuck.",
-    "formal_envelope": "Pure-kernel toy-model target (scope=toy_model) proving.",
+    "formal_envelope": "Pure-kernel toy-model target proving Brainfuck simulation and Landauer bit-erasure identities.",
     "proof_engine": "Constructs padded Brainfuck witness programs."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": true,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel axiom closure (three standard Lean axioms."
+    "audit_notes": "Pure-kernel axiom closure (three standard Lean axioms)."
   },
   "literature": {
     "bib_keys": [
@@ -74,9 +74,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Serves strictly as a conceptual index across PhysProof pillars rather Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Poetic names like universe_is_typechecker, all_reductions_are_physical Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "key_equation_ascii": "landauerBound(1, T) / (T * ln 2) = 1 (T > 0);  (e",
+    "physical_picture": "Bundles toy KernelComputation steps, Landauer erasure bounds, and Brainfuck simulation into digital_physics_bootstrap.",
+    "paper_vs_kernel_trap": "Poetic names like universe_is_typechecker mask that digital_physics_bootstrap takes explicit conditional assumptions.",
+    "key_equation_ascii": "landauerBound(1, T) / (T * ln 2) = 1 (T > 0);  (e)",
     "glossary_anchors": [
       "headline-scope-ledger"
     ]
@@ -103,12 +103,12 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.kernel_simulable_by_bf",
-    "informal_claim": "For any pre-resolved binary KernelDecision and any.",
+    "informal_claim": "For any binary KernelDecision and fuel budget, kernel_simulable_by_bf encodes the decision as a padded Brainfuck run.",
     "key_tactic_idioms": [
       "Case split on two-",
       "Finite enum exhaus"
     ],
-    "anti_goodhart_lesson": "Quantifier order forall decision, exists prog allows.",
+    "anti_goodhart_lesson": "Quantifier order forall decision, exists prog allows constant programs ignoring the computation trace.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

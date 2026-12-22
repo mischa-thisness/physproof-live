@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.GaugePiThree.MomentumMap",
   "fingerprints": {
-    "decl_sig_sha256": "aa4d2fd23c0eeee15ed930c0e8e2b2b6721e3f747a72920a16427dd0e76e2c76",
+    "decl_sig_sha256": "7a1b0e21b06990b9bc25a7dab47acf8ce4c359398d7619fda5c623a045c16512",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "direct_formalized_source": {
         "bib_key": "DeepMindFormalPapers2026",
-        "ref": "GaugePiThree.MomentumMap (arXiv:2502.16151, Sec. 2.2 & ",
+        "ref": "GaugePiThree.MomentumMap.",
         "role": "Formalizes IsPaperMomentMap, U(1) witness, Ad-invariant pairings, and covariant Stokes identity."
       },
       "modern_refinements": []
@@ -80,9 +80,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Symplectic momentum maps translate continuous symmetries into conserved phase-space generators, like oscillator Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Formalizing infinite-dimensional Fréchet manifolds of smooth gauge fields lacks Banach chart instances, requiring Formalized and typechecked directly inside the Lean 4.",
-    "key_equation_ascii": "mu_{U(1)}(z)(1) = -||z||^2 / 2;  int_B <E, D_A xi> = -int_B <D_A E, xi> + int_dB <E, ",
+    "physical_picture": "Momentum maps pair continuous symmetries with phase-space generators, witnessed by `circle_complex_momentMap_nontrivial` on complex rotations.",
+    "paper_vs_kernel_trap": "Infinite-dimensional gauge manifolds lack Banach charts, so `IsPaperMomentMap` targets finite-dimensional smooth manifolds directly.",
+    "key_equation_ascii": "∃ (z : ℂ) (ξ : GroupLieAlgebra (𝓡 1) Circle), TauCeti.SymplecticForm.linearActionMomentMap (𝓡 1) Circle TauCeti.stdComplexSymplecticForm z ξ ≠ 0",
     "glossary_anchors": [
       "blind-lean-audit",
       "lean4"
@@ -92,7 +92,7 @@
     {
       "hypothesis_label": "Adjoint invariance of Lie-fiber bilinear pairing",
       "formal_binder": "IsAdInvariantPairing IG G κ",
-      "what_breaks_if_dropped": "Without Ad-invariance, associative Lie-bracket invariance of kappa fails, preventing.",
+      "what_breaks_if_dropped": "Without IsAdInvariantPairing, κ fails G-conjugation invariance on AdjointLieFiber IG G.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -117,7 +117,7 @@
       "have",
       "ext"
     ],
-    "anti_goodhart_lesson": "Proving circle_complex_momentMap_nontrivial guarantees the paper moment-map definition admits.",
+    "anti_goodhart_lesson": "Proving circle_complex_momentMap_nontrivial confirms linearActionMomentMap admits nonzero values on Circle.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

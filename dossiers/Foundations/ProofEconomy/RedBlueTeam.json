@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ProofEconomy.RedBlueTeam",
   "fingerprints": {
-    "decl_sig_sha256": "74814549af838a4cd8ef9af0e90954aee093581901d47f539ca5de9cc8e3d585",
+    "decl_sig_sha256": "4d417e1708fc34f875ef102fb06ef30eb61f16936a99c909b054c2df85350b5d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -43,7 +43,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Models vulnerabilities and detections as static deterministic indexed set unions (blueVuln.",
+    "hypothesis_delta": "Models defects and detections as static indexed set unions (blueVuln, redFound) instead of stochastic audits.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses Mathlib Set and Order.",
@@ -77,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Conceptual workflow analogy (no physical dynamics): blue-team contributors act as weakest-link defect sources Formalized and typechecked directly inside the Lean 4 kernel without.",
+    "physical_picture": "Workflow analogy: blue-team vulnerabilities union into blueVuln while red-team finds subtract out in residual.",
     "paper_vs_kernel_trap": "In the unbudgeted set model, expanding the red team is unconditionally antitone on residual flaws.",
     "key_equation_ascii": "residual(B, R) = (U_{i in B} vuln(i)) \\ (U_{j in R} finds(j))",
     "glossary_anchors": [
@@ -107,7 +107,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "blueVuln",
+    "headline_decl": "PhysProof.ProofEconomy.mem_blueVuln_iff",
     "informal_claim": "Defines blueVuln vuln B as the indexed union of vulnerability sets vuln.",
     "key_tactic_idioms": [
       "exact",

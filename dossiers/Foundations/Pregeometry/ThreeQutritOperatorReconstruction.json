@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.ThreeQutritOperatorReconstruction",
   "fingerprints": {
-    "decl_sig_sha256": "b7c1ff578d3dc0371f9ad157223cdac214f12b6c41003c57b0ae91df352f754d",
+    "decl_sig_sha256": "144b76ed8ec099c082d763bc4f5732327978e65d300cfb45f0fb27bc33e5b8a1",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Constructs three two-qutrit boundary star-algebra representations of 3x3 bulk qutrit operators on the 27-dimensional.",
-    "formal_envelope": "Pure-kernel 27x27 matrix theorems prove code-subspace intertwining (reconstruct k A * encoder.",
+    "formal_envelope": "Pure-kernel 27×27 matrix theorems prove code-subspace intertwining (reconstruct_encoder: reconstruct k A * encoder = encoder * A) and adjoint stability.",
     "proof_engine": "Reversible joint decoders, conjugate-transpose matrix identities, and norm_num."
   },
   "epistemic_audit": {
@@ -78,8 +78,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In holographic quantum error correction, a nontrivial bulk logical observable such as logicalZ admits.",
-    "paper_vs_kernel_trap": "Physics expositions often equate reconstructed operators across overlapping wedges on the code subspace Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "In holographic quantum error correction, a bulk logical observable like logicalZ admits three distinct two-qutrit boundary representations via reconstruct k.",
+    "paper_vs_kernel_trap": "Informal accounts treat wedge reconstructions as equal globally, whereas reconstruct k A agrees across overlapping pairs only after intertwining with encoder.",
     "key_equation_ascii": "reconstruct_k(A) * V = V * A  (k in {0,1,2}),  V^H * liftSingle_k(B) * V = (Tr(B)/3) ",
     "glossary_anchors": [
       "holographic-entropy",
@@ -90,7 +90,7 @@
     {
       "hypothesis_label": "Hermiticity of bulk logical observable A",
       "formal_binder": "(hA : A.IsHermitian)",
-      "what_breaks_if_dropped": "In reconstruct_hermitian, dropping (hA : A.IsHermitian) invalidates (reconstruct k A).IsHermitian: because.",
+      "what_breaks_if_dropped": "In reconstruct_hermitian, dropping hA : A.IsHermitian invalidates (reconstruct k A).IsHermitian because reconstruct_adjoint maps A to its conjugate transpose.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -108,14 +108,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.ThreeQutritOperatorReconstruction.reconstruct_encoder",
-    "informal_claim": "For every two-qutrit boundary pair index k : Fin 3 and every.",
+    "informal_claim": "For every two-qutrit boundary pair index k in Fin 3 and operator A, reconstruct k A * encoder equals encoder * A on the code subspace.",
     "key_tactic_idioms": [
       "simp",
       "have",
       "rw",
       "norm_num"
     ],
-    "anti_goodhart_lesson": "Verify both on-code equivalence (reconstruct_encoder) and off-code distinctness (off_code_diagonal_control) plus.",
+    "anti_goodhart_lesson": "Verify both on-code equivalence (reconstruct_encoder) and off-code distinctness (off_code_diagonal_control) so distinct boundary representatives cannot collapse.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

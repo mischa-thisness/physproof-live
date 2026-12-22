@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarTubeApproximationCost",
   "fingerprints": {
-    "decl_sig_sha256": "9b18f995886171d5694ddab3dee11f6478f9df1c504a725e58eaf58d729aa9f5",
+    "decl_sig_sha256": "f417ac87eb1f9728917f304995028efdfe9adee0f2a7b2e9e550aa19630d66ec",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Proves finite-tube vacuum approximation of nonzero separated covariances is incompatible with BoundedCovarianceEstimate.",
     "formal_envelope": "Applies to bounded box and receding finite-tube local operator algebras.",
-    "proof_engine": "Combines forward-vacuum covariance continuity with filter contradiction against."
+    "proof_engine": "Combines forward-vacuum covariance continuity with filter contradiction against BoundedCovarianceEstimate."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -79,8 +79,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Local operators can approximate distant vacuum excitations, but matching nonzero separated correlations Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Cyclic vacuum density does not yield low-cost remote state preparation because exponential clustering Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "Local tube operators can approximate distant vacuum states, yet matching nonzero separated covariance requires exponentially growing operator norms.",
+    "paper_vs_kernel_trap": "Cyclic vacuum density does not give cheap remote state preparation because no_bounded_estimate_of_norm_budget rules out small norm budgets.",
     "key_equation_ascii": "||(Dn - D)Omega|| -> 0 and Cov(A,D) != 0 => not (||Dn|| * exp(-Delta * sep_n) -> 0)",
     "glossary_anchors": [
       "aqft-wightman",
@@ -115,7 +115,7 @@
       "simp",
       "intro"
     ],
-    "anti_goodhart_lesson": "Exhibits actual_pair_budget_incompatibility_control on concrete separated observables so.",
+    "anti_goodhart_lesson": "Exhibiting actual_pair_budget_incompatibility_control prevents assuming vacuum cyclicity yields sub-exponentially growing local approximants.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.ReverseVerifier",
   "fingerprints": {
-    "decl_sig_sha256": "b6dd730393b0d5be9ff5ba8ae34c65910238f73a3a50970f69bb317f2cb6cb8e",
+    "decl_sig_sha256": "6bea9f961356905d43cb01c0d6b0a0d6fd21d6f5c341920ec7e4176e4b564abd",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Pure computational complexity formalization without physical dynamics proving equivalence between standard TM2-based Complexity.InNP and framed CookLevin.InNP.",
-    "formal_envelope": "Constructs a polynomial-time TM2 verifier unpacking 11-delimited escaped envelopes of exact length 2 *.",
+    "formal_envelope": "Builds a poly-time verifier unpacking escaped envelopes of exact length 2 * p.eval x.length + 1 via verify_iff.",
     "proof_engine": "Composes polynomial-time framed programs with bidirectional certificate decoding via simp and refine."
   },
   "epistemic_audit": {
@@ -86,7 +86,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Polynomial-time computability of framed verifier",
-      "formal_binder": "(hV : TM2ComputableInPolyTime pairBits (fun b : Bool =>",
+      "formal_binder": "(hV : explicit hypothesis)",
       "what_breaks_if_dropped": "Without hV : TM2ComputableInPolyTime pairBits (fun b : Bool => [b]) V, envelopeProgram.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -105,7 +105,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.CookLevin.ReverseVerifier.inNP_iff_framed",
-    "informal_claim": "A Boolean decision problem L belongs to standard TM2-based Complexity.InNP if and only if.",
+    "informal_claim": "A decision problem L lies in Complexity.InNP if and only if its Boolean predicate lies in CookLevin.InNP.",
     "key_tactic_idioms": [
       "simp",
       "congr",

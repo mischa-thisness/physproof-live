@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridThreeBoxClusterGapObstruction",
   "fingerprints": {
-    "decl_sig_sha256": "07ae0d2c688d08a46657aa32410704cbc80f32c9d723153816accc116a9042ba",
+    "decl_sig_sha256": "d57dc859815c4bd0b83872c6a060a7a31e7c317a4203841f57b2520474d68039",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves the 9-qubit 3x3 three-box cluster state cannot be the unique ground state or have.",
+    "plain_thesis": "Proves the 3x3 cluster state cannot be the unique gapped ground state of a 2-local Hamiltonian.",
     "formal_envelope": "Constructs a unit orthogonal partner matching all <=2-site operator expectations on the 9-qubit 3x3.",
     "proof_engine": "Off-diagonal basis cross-term cancellation combined with variational ground-state uniqueness contradiction."
   },
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.GridAreaLaw.threeBoxCluster_not_uniqueGround"
     ],
-    "audit_notes": "Pure-kernel CC0-1.0 9-qubit 3x3 finite-grid proof (perm_sorry=False, 0 custom axioms, E0 finite variational matrix."
+    "audit_notes": "Pure-kernel CC0-1.0 9-qubit 3x3 finite-grid proof (perm_sorry=False, 0 custom axioms, E0 finite variational matrix)."
   },
   "literature": {
     "bib_keys": [

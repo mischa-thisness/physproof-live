@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.Distribution.SchwartzCutoffApproximation",
   "fingerprints": {
-    "decl_sig_sha256": "49462d65e2445873261957e7a19b1910f2ce8e1a171dc6d06dd1e2b84fe7e51d",
+    "decl_sig_sha256": "2b1cf0f24c2f9f1b010ec82c7e720c87fa3d78d98aeabd98fc55618d85bfbf54",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Stretching a smooth flat-top bump outward leaves interior values unchanged while rapid tail decay absorbs every.",
+    "physical_picture": "Stretching the flat-top radial `bump` by inverse radius in `dilation` preserves interior values while Schwartz tail decay drives `cutoff` errors to zero.",
     "paper_vs_kernel_trap": "Proving seminorm decay requires vanishing neighborhood derivatives inside the cutoff ball and trading one extra polynomial weight.",
     "key_equation_ascii": "cutoff_n(f)(x) = bump(x / R_n) * f(x) -> f in S(E)",
     "glossary_anchors": [
@@ -104,7 +104,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "bump",
+    "headline_decl": "PhysProof.SchwartzCutoffApproximation.errorMultiplier_derivative_bound",
     "informal_claim": "Defines the unit-plateau inner-product smooth bump whose inverse-radius dilations yield compactly supported cutoffs converging.",
     "key_tactic_idioms": [
       "rw",

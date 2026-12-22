@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarRemoteBoxApproximationObstruction",
   "fingerprints": {
-    "decl_sig_sha256": "fbc60e4853f0922a9403a7f95a86ae0b4b006a365b5701510ef0843caf9fc81c",
+    "decl_sig_sha256": "b467e672fb7684efa1602d49865fb41b3795d5c8677c5f438fc7d3f4ae9be34e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves that nonzero vacuum covariance with a local-box probe forces an eventual.",
+    "plain_thesis": "Lower-bounds finite-budget approximation of nonzero separated covariances by remote boxes.",
     "formal_envelope": "Holds for positive mass m, fixed box probes A, targets.",
-    "proof_engine": "Combines exponential spatial box clustering, Cauchy-Schwarz covariance-error splitting."
+    "proof_engine": "Combines box clustering with Cauchy-Schwarz splitting of covariance errors."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel CC0-1.0 module with zero sorrys or custom axioms, including."
+    "audit_notes": "Pure-kernel CC0-1.0 obstruction (0 sorrys, 0 axioms)."
   },
   "literature": {
     "bib_keys": [
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Nonzero vacuum covariance between local probe A and tar",
       "formal_binder": "(hne : vacuumCovariance m hm A D ≠ 0)",
-      "what_breaks_if_dropped": "Dropping nonzero vacuum covariance lets target D be.",
+      "what_breaks_if_dropped": "If vacuum covariance vanishes, D can be 1 with zero error (identity_target_control).",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.FreeScalarRemoteBoxApproximationObstruction.identity_target_control",
       "witness_module": "PhysProof.Physics.QFT.FreeField.FreeScalarRemoteBoxApproximationObstruction"
@@ -116,5 +116,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Combine eventually_remote_box_error_floor with FreeScalarLorentzFrameClustering to establish boost-invariant norm-complexity."
+  "open_next_step": "Extend remote-box error floors to unbounded operator families."
 }

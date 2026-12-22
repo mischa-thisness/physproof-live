@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastInformationLoss",
   "fingerprints": {
-    "decl_sig_sha256": "0e8038a07cb3b5191849588ba744fef346cead6095819864b9d78c2a23f2a54d",
+    "decl_sig_sha256": "26a69ef46703ebb05342cc455a262998714768fd4d50329f16cb75ec5559fa2b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Measuring a quantum pointer copies its basis label into a pure ancilla register Formalized and typechecked directly inside the Lean.",
+    "physical_picture": "Projective pointer measurement acts like copying the basis label into an ancilla via copyEquiv, exposing lost global correlations in copiedState.",
     "paper_vs_kernel_trap": "Papers invoke general CPTP data processing for mutual information without constructing the Stinespring ancilla.",
     "key_equation_ascii": "infoLoss(rho) = I(S:E)_rho - I(S:E)_{Dephase(rho)} = dephasingGap(rho) - pointerMargi",
     "glossary_anchors": [

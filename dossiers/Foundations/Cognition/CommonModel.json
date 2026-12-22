@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Cognition.CommonModel",
   "fingerprints": {
-    "decl_sig_sha256": "23c0bd07ae8a0456f20662d04ad41af330388c336f788e5df94d67f87662947d",
+    "decl_sig_sha256": "1d7255abf0d06b0882c335791672cb71d24e7d2102ef4c9adcfd703cb4f3dd6e",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -46,7 +46,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Collapses continuous cognitive-architecture dynamics and statistical fMRI effective-connectivity model selection into static.",
+    "hypothesis_delta": "Collapses continuous cognitive-architecture dynamics and statistical fMRI effective-connectivity model selection into static finite directed-link graphs over five CMCModule nodes.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Uses core Lean List and.",
@@ -80,8 +80,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In a five-module box-and-arrow graph, working memory acts as a topological hub exactly when.",
-    "paper_vs_kernel_trap": "Cognitive-architecture and neuroimaging papers evaluate information flow, gating dynamics, and statistical effective connectivity Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "In a five-module CMCModule graph, workingMemory satisfies IsHub exactly when every link in A.links touches workingMemory.",
+    "paper_vs_kernel_trap": "Empirical neuroimaging analyzes effective connectivity and gating dynamics, whereas isHub_iff_relaysThrough inspects only static edge membership in A.links.",
     "key_equation_ascii": "A.IsHub(c) <-> A.RelaysThrough(c) (forall a != c, b != c -> (a,b) notin A.links)",
     "glossary_anchors": [
       "decide",
@@ -117,7 +117,7 @@
       "intro",
       "simp"
     ],
-    "anti_goodhart_lesson": "Separating structural data links A.links from gating tuples Modulation prevents.",
+    "anti_goodhart_lesson": "Separating directed data links from Modulation gating tuples keeps hub theorems blind to modulatory control arrows.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

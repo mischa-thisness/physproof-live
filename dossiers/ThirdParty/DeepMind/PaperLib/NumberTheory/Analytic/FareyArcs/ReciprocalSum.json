@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.NumberTheory.Analytic.FareyArcs.ReciprocalSum",
   "fingerprints": {
-    "decl_sig_sha256": "777a96fcabad6722d73ce552f00e95331f5b288edb3a066ecd89d3b815b91fa7",
+    "decl_sig_sha256": "0c426ac0e85cf1316c00feebe099409a3e836c4e646280757d579aa112626ad7",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -64,7 +64,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Explicit finite-sum inequalities for all q >= 1, M >=.",
+      "validity_envelope": "Explicit finite-sum inequalities for all q >= 1, M.",
       "where_idealization_breaks": [
         "Without gcd(a, q) = 1 or quadratic proximity |alpha."
       ],
@@ -82,7 +82,7 @@
   "pedagogy": {
     "physical_picture": "Near a reduced fraction a/q, consecutive multiples m*alpha distribute across distinct width 1/(2*q) fractional.",
     "paper_vs_kernel_trap": "Textbooks absorb edge cases into asymptotic notation, whereas Lean separately handles q=1 and explicitly caps.",
-    "key_equation_ascii": "|alpha - a/q| <= 1/q^2 /\\ gcd(a,q)=1 -> sum_{m=1..M} expSumCap Y (m*alpha) <= (3*M/q ",
+    "key_equation_ascii": "|alpha - a/q| <= 1/q^2 /\\ gcd(a,q)=1 -> sum_{m=1..M} expSumCap Y (m*alpha) <= (3*M/q)",
     "glossary_anchors": [
       "lean4",
       "mathlib4",
@@ -93,7 +93,7 @@
     {
       "hypothesis_label": "Coprimality of rational numerator and denominator",
       "formal_binder": "(hcop : IsCoprime a (q : ℤ))",
-      "what_breaks_if_dropped": "Without coprimality, a common divisor d>1 makes (q/d)*(a/q) an integer within.",
+      "what_breaks_if_dropped": "Without coprimality, a common divisor d>1 makes (q/d)*(a/q) an exact integer, collapsing the bucket separation.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null

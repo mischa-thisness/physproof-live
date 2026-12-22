@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.ConstructorTheory.PossibleTaskCategories",
   "fingerprints": {
-    "decl_sig_sha256": "4038c1b9f60bf3cb6041f887ea0be70c0498f9cd68b2bf7c978878e5a691a99e",
+    "decl_sig_sha256": "86ca77cbe59e89589979259f11fc9a999927b490d1f388ff5e51fbce9c127c53",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -83,7 +83,7 @@
   "pedagogy": {
     "physical_picture": "Because catalyst-realizable tasks compose in series via composite catalysts, compose in parallel via independent.",
     "paper_vs_kernel_trap": "Paper proofs identify composite substrate state spaces St(H tensor K) with St(H) x St(K).",
-    "key_equation_ascii": "(f >> g).task = f.task >> g.task /\\ (f tensor_m g).task = iso.inv >> (f.task tensor_m",
+    "key_equation_ascii": "(f >> g).task = f.task >> g.task /\\ (f tensor_m g).task = iso.inv >> (f.task tensor_m)",
     "glossary_anchors": [
       "constructor-theory",
       "mathlib4",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.AmplitudeDampingBridge",
   "fingerprints": {
-    "decl_sig_sha256": "27882d496de85751b9b6b382dfe43f69dbbe5c0fcca491d1d64108c0b7b0fc9c",
+    "decl_sig_sha256": "eb54886c9946da5e6affaba05fa31ad42790db3fa598f811c75f8f2b87bfc357",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "3bb5cde9a6d2a409c47e99a71588f45e88eb81959f0c8953fa37395847f7c6a8"
   },
@@ -43,7 +43,7 @@
     },
     "hypothesis_delta": "Covers the entire two-parameter thermal damping square (gamma, nu).",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Uses Mathlib4 convex analysis and.",
       "physlib_physlean": "Not covered in PhysLean/HepLean.",
       "coq_rocq": "No single-letter classical capacity proof.",
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A qubit relaxing toward a thermal bath via emission and absorption achieves Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Unlike zero-temperature amplitude damping (nu = 0 or nu = 1), thermal Generalized Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "A qubit exchanging energy with a thermal bath achieves an additive classical capacity given by its single-letter Holevo quantity.",
+    "paper_vs_kernel_trap": "Unlike zero-temperature damping, thermal parameters gamma and nu in [0, 1] require explicit interval bounds inside holevo_additive.",
     "key_equation_ascii": "forall gamma, nu in [0,1], n >= 1: holevo(gamma, nu, n) = n * holevo(gamma, nu, 1) /\\",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -87,7 +87,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Physical CPTP parameter square gamma, nu in [0, 1]",
-      "formal_binder": "(hγ : γ ∈ Set.Icc (0 : ℝ) 1) (hν : ν ∈ Set.Icc (0 : ℝ) ",
+      "formal_binder": "(hγ : γ ∈ Set.Icc (0 : ℝ) 1) (hν : ν ∈ Set.Icc (0 : ℝ))",
       "what_breaks_if_dropped": "Outside [0, 1]^2, the GAD channel parameters leave.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Quantum.AmplitudeDamping.holevo_additive",

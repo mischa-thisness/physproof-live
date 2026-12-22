@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.LandauerLadderTest",
   "fingerprints": {
-    "decl_sig_sha256": "9d63ee41919f519bdeeb2662be2881024e2e3b5bb740f289fdd35b52a6d08972",
+    "decl_sig_sha256": "0cb38a3aa77676cad7ddf7584d2d2743a6308c9c04eba0000794369b97abe082",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "94774284ac0bbd06f821b0fcc59c3bc166897e6cb043c3274cd6796137179f40"
   },
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Three Landauer-erasure data that the repo did not carry, each.",
+    "plain_thesis": "Places three Landauer-erasure measurements against the library thermal floor.",
     "formal_envelope": "Checks 43 kernel declarations in LandauerLadderTest.",
-    "proof_engine": "Verified via Lean 4 kernel (norm_num, have)."
+    "proof_engine": "Kernel proofs via norm_num, rw."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.DyadicFiltration",
   "fingerprints": {
-    "decl_sig_sha256": "b71fc52e90d4ae7daf9d212ecfba581a7866c428a5457561fabe938f5fede154",
+    "decl_sig_sha256": "2d62db9668c16afe8b7608bf0cba68a4ac6c2f800058b3c226781ea9b007550c",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Assumes a global pointwise bound on g over a finite Borel measure mu, replacing.",
+    "hypothesis_delta": "Assumes a global pointwise bound on `g` over a finite Borel measure, avoiding unbounded L2 truncation.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Specializes Mathlib4 Levy upward martingale.",
@@ -77,7 +77,7 @@
   "pedagogy": {
     "physical_picture": "Pure measure-theoretic coarse-graining of the real line into nested binary cells provides scalar scaffolding for finite-resolution.",
     "paper_vs_kernel_trap": "Pulling back the discrete integer sigma-algebra along scaled floors simplifies Borel generation, while Dirac atoms force zero-guarded.",
-    "key_equation_ascii": "iSup_n dyadicSigma(n) = Borel(R)  and  lim_{n->infty} int (E_mu[g | F_n] - g)^2 dmu =",
+    "key_equation_ascii": "Tendsto (fun n => ∫ t, (μ[g | dyadicFiltration n] t - g t) ^ 2 ∂μ) atTop (𝓝 0)",
     "glossary_anchors": [
       "assert-pure-kernel",
       "mathlib4",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.CondensedMatter.LaughlinFQHEBridge",
   "fingerprints": {
-    "decl_sig_sha256": "f42cb5a568b0d2649fe48bdf963e861e8809dd39877a3a4fe3babb945e2e81b8",
+    "decl_sig_sha256": "0f98540758cff61b4f0424612153758e74729f111dcb34d04f93db86768f627d",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },

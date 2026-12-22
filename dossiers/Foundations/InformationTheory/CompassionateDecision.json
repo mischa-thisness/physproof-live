@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationTheory.CompassionateDecision",
   "fingerprints": {
-    "decl_sig_sha256": "e286fdb1bc12ee9db45a6a278d12d1d155e17af9c5931f842f24d563eff9be11",
+    "decl_sig_sha256": "538b090b8c4a3b012fd5f7ead3f9b56708f73fb5205044962b142ad9ce31c803",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Proves finite decision-theoretic relations linking mutual information, belief revision, value of information, total-variation risk.",
-    "formal_envelope": "Exact Fintype inequalities over FinDist joint distributions, deterministic policies E ->.",
+    "formal_envelope": "Proves Fintype inequalities over FinDist joints, policies E -> A, and total-variation risk bounds.",
     "proof_engine": "Fintype risk minimization, KL positivity, pigeonhole cardinality bounds, and total-variation."
   },
   "epistemic_audit": {
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Models a discrete decision-maker observing finite cues to choose actions under a loss function.",
-    "paper_vs_kernel_trap": "Informal arguments conflate certainty or positive mutual information with decision value (refuted here by certain_belief_with_zero_information.",
+    "paper_vs_kernel_trap": "Informal arguments equate certainty or mutual information with decision value, refuted directly by certain_belief_with_zero_information and positive_information_zero_decision_value.",
     "key_equation_ascii": "0 <= minRisk(priorRisk) - minRisk(policyRisk)",
     "glossary_anchors": [
       "assert-pure-kernel",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Topology.LocallyCompactGroupLie.Basic",
   "fingerprints": {
-    "decl_sig_sha256": "41950ee26b40f4fc064e460e32cbfb3a779195c848c828a2f0c6f4e88e26bea3",
+    "decl_sig_sha256": "3fdea7732277d0d4ced87d84f521cfe0a14a37aa02625058eca2fd43549c6ddb",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -32,7 +32,7 @@
       "TopologicalGroup.not_isFiniteDimRealLieGroup_cantorGroup",
       "TopologicalGroup.not_isLocallyProfinite_circle"
     ],
-    "audit_notes": "Pure-kernel Apache-2.0 PaperLib module with zero sorry, zero custom axioms, and concrete."
+    "audit_notes": "Pure-kernel Apache-2.0 PaperLib module with zero sorrys, zero custom axioms, and concrete Cantor-group witnesses."
   },
   "literature": {
     "bib_keys": [
@@ -86,7 +86,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Geometrically, repeatedly squaring any nontrivial Lie group element near the identity amplifies its local.",
+    "physical_picture": "Repeatedly squaring any nontrivial Lie group element near the identity pushes it outside a small neighborhood.",
     "paper_vs_kernel_trap": "Textbooks state that G modulo N is a Lie group informally, whereas Lean requires existentially.",
     "key_equation_ascii": "HasNoSmallSubgroups G <-> exists U in nhds 1, forall H : Subgroup G, (H : Set G) <= U",
     "glossary_anchors": [
@@ -115,15 +115,15 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
-    "headline_decl": "HasNoSmallSubgroups",
-    "informal_claim": "A topological group has no small subgroups when some identity neighborhood contains.",
+    "headline_decl": "TopologicalGroup.hasNoSmallSubgroups_of_discreteTopology",
+    "informal_claim": "A topological group has no small subgroups when some identity neighborhood contains no nontrivial subgroup.",
     "key_tactic_idioms": [
       "have",
       "exact",
       "simp",
       "rw"
     ],
-    "anti_goodhart_lesson": "Restricting the NSS quantifier to open or closed subgroups weakens.",
+    "anti_goodhart_lesson": "Restricting the NSS quantifier to open or closed subgroups weakens the no-small-subgroups condition.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

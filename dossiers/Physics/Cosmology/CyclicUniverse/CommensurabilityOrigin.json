@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Cosmology.CyclicUniverse.CommensurabilityOrigin",
   "fingerprints": {
-    "decl_sig_sha256": "7a93a0c66d2dee4312cc96335ca2287cacc101d7d425998cc73ada59b7f7fd1a",
+    "decl_sig_sha256": "8fc9e0fd752ebb8876b635a7b21a9e5e2810243a70e6014e2b4ec347799dfc85",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "8661718ac2f92f13a95d0b11363efbd389cdcc02ddc4b1b7e1fb3aeeedd2c195"
   },
@@ -83,9 +83,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Any finite list of real energy levels E : Fin D ->.",
+    "physical_picture": "Any finite list of real energy levels admits arbitrarily close commensurable approximations via rational rounding.",
     "paper_vs_kernel_trap": "Topological density in R^D does not imply measure-theoretic genericity: commensurable_dense.",
-    "key_equation_ascii": "Commensurable E omega <-> (0 < omega /\\ IsHOSubse",
+    "key_equation_ascii": "Commensurable E omega <-> (0 < omega /\\ IsHOSubse)",
     "glossary_anchors": [
       "lean4"
     ]
@@ -94,7 +94,7 @@
     {
       "hypothesis_label": "Strict positivity of grid tolerance epsilon",
       "formal_binder": "(hε : 0 < ε)",
-      "what_breaks_if_dropped": "If 0 < eps is dropped to eps <=.",
+      "what_breaks_if_dropped": "If 0 < eps is dropped to eps.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -123,7 +123,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "commensurable_dense",
-    "informal_claim": "For every finite real tuple E : Fin D ->.",
+    "informal_claim": "For every finite real tuple E and epsilon > 0, a commensurable tuple approximates E within epsilon pointwise.",
     "key_tactic_idioms": [
       "have",
       "rw"

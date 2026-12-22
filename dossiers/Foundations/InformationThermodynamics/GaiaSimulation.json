@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationThermodynamics.GaiaSimulation",
   "fingerprints": {
-    "decl_sig_sha256": "e4716cccee0ee2465145c1a1d9b1975e207f17b9e906cf97c1fea15fd627e648",
+    "decl_sig_sha256": "247cf66e5d18946f416ffeab5b604ac889c18a67347351993151fd8361154689",
     "axiom_closure_sha256": "552c4173b9151d89327ad2d43e7dd1de3e5dcca87f0ffa48b6c71047a90315e6",
     "empirical_links_sha256": "da5026e5a7dd9126b07f7cd73af832be62aa1657c9efd994b26e963f98bd8042"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Models classical MD and polynomial DFT costs as linear.",
+    "hypothesis_delta": "Models classicalMD and abInitioDFT simulation costs over rational atom counts rather than many-body quantum Hamiltonians; two witness theorems remain open.",
     "ecosystem_parity": {
       "novelty_class": "scaffolding_or_toy",
       "mathlib4": "Data.Rat.Order",
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Benchmarks back-of-the-envelope rational operation, mass, and light-crossing budgets Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Grand planetary-computation narratives can obscure model fidelity; the kernel checks only Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Compares order-of-magnitude rational operation budgets for classicalMD and abInitioDFT planetary simulations against solar Landauer and rest-energy ceilings.",
+    "paper_vs_kernel_trap": "Beyond hardcoded rational constants, quantum_exact_cost_open and a1_selfmodel_regress_unpriced_open remain explicit open sorry placeholders in this file.",
     "key_equation_ascii": "SimCostModel.cost m atoms = atoms * opsPerAtomSte",
     "glossary_anchors": [
       "permanent-sorry-registry"

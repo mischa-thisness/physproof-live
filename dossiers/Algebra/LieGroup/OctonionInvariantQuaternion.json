@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.OctonionInvariantQuaternion",
   "fingerprints": {
-    "decl_sig_sha256": "f79526628417d595687b9bb487135ce9d2f36e5587ba50655e8a2d0dc0af0805",
+    "decl_sig_sha256": "4a585a28e8b9a730cb485dfbe5c44b86d9cbf7c221f3bdd2edfe01852ebdd82a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Identifies the six-dimensional octonion complement of one and axisI with complex three-space, proving every.",
+    "plain_thesis": "Identifies the six-dimensional complement of one and axisI with complex three-space under automorphisms fixing axisI.",
     "formal_envelope": "Constructs complex-linear fixIComplexAction on ComplexCoordinates, extracts exists_fixI_unit_eigenvector, establishes quaternion_preservation_iff, and proves exists_conjugate_preserves_quaternion.",
     "proof_engine": "Left-alternativity validation of C-scalar action paired with complex linear-endomorphism eigenvector."
   },
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Fixing one imaginary octonion turns the six orthogonal directions into complex three-space, whose complex.",
-    "paper_vs_kernel_trap": "Lean transports complex scalars through ComplexCoordinates instead of nonassociative Space, requiring sign negation Formalized.",
+    "paper_vs_kernel_trap": "Lean transports complex scalars via ComplexCoordinates instead of nonassociative Space, checking compatibility with complexEmbed_fixIAction.",
     "key_equation_ascii": "g(axisI) = axisI ==> g|_{C^3} in End_C(C^3) ==> exists h in Aut(O), (h g h^-1)(H) = H",
     "glossary_anchors": [
       "mathlib4",
@@ -116,5 +116,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Prove explicitly that the stabilizer subgroup {g : Aut |."
+  "open_next_step": "Prove explicitly that the stabilizer subgroup."
 }

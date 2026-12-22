@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.UnboundedOperator.DiagonalOperatorSpectrum",
   "fingerprints": {
-    "decl_sig_sha256": "628a32ebb1e83b3a39c9d1527773fd5b1e5de3e2447af8f8590b6630a5193e89",
+    "decl_sig_sha256": "7bb90c1a700ee2b8a0efbff1b98eb9d5dcf9f07b1b0a3456722691db9346fdbb",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Restricts textbook multiplication-operator spectral theory to countable complex l2 sequences with real.",
+    "hypothesis_delta": "Restricts multiplication-operator spectral theory to countable complex l2 sequences with real multipliers.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib spectrum applies to normed-ring.",
@@ -76,8 +76,8 @@
   },
   "pedagogy": {
     "physical_picture": "Basis modes supply discrete eigenstates on l2, while accumulation points of mode energies enter.",
-    "paper_vs_kernel_trap": "Informal treatments conflate eigenvalues with spectrum, whereas diagResolvent requires positive Metric.infDist away from the closed.",
-    "key_equation_ascii": "closure(diagOp lam) = diagOpMax lam,   sigma_p = range(lam),   sigma(diagOpMax lam) =",
+    "paper_vs_kernel_trap": "Papers conflate eigenvalues with spectrum; diagResolvent needs positive Metric.infDist from the closed range.",
+    "key_equation_ascii": "UnboundedOperator.closure (diagOp lam) = diagOpMax lam",
     "glossary_anchors": [
       "mathlib4",
       "lean4"

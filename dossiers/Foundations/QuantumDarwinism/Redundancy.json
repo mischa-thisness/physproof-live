@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.Redundancy",
   "fingerprints": {
-    "decl_sig_sha256": "51892ac11655587707f8f497756a49179e6d30871d0ae123fd7a6f7ee45db8c5",
+    "decl_sig_sha256": "c30deff50a6f4508117a06ab0afa93b8293a2e06496aeffa1bea6becaa9c9fe8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "0890f04b51b15d32bef79e0642848d8a56006d98cd67164a6129f6fe653fedd6"
   },
@@ -101,9 +101,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Small environment fractions independently reach nearly the full classical plateau entropy Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "QDarwinismSetup stores fragment entropies as abstract real-valued functions rather Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "key_equation_ascii": "I(S : F) + I(S : F^c) = 2 * S_S  ;  R_delta = 1 /",
+    "physical_picture": "Small environment fractions independently reach nearly the full system entropy plateau, producing large classical redundancy across N fragments.",
+    "paper_vs_kernel_trap": "QDarwinismSetup stores S_fragment and S_system_fragment as abstract real functions constrained by subadditivity rather than computing partial traces.",
+    "key_equation_ascii": "fragmentMutualInfo setup F + fragmentMutualInfo setup Fᶜ = 2 * setup.system_entropy",
     "glossary_anchors": [
       "quantum-darwinism"
     ]
@@ -127,12 +127,12 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless mutual information in nats",
-    "codata_or_pdg_anchor": "CODATA 2022 exact Boltzmann constant k_B =",
-    "characteristic_lab_scale": "Multi-photon CNOT branching simulator (N =",
+    "si_dimensions": "1 (dimensionless mutual information in nats)",
+    "codata_or_pdg_anchor": "CODATA 2022 exact Boltzmann constant k_B.",
+    "characteristic_lab_scale": "Multi-photon CNOT branching simulator.",
     "breakdown_scale": "Non-Markovian scrambling baths where",
     "falsification_protocol": {
-      "observable_inequality": "I(S : F) + I(S : F^c) = 2 * H_S (within 2",
+      "observable_inequality": "I(S : F) + I(S : F^c) = 2 * H_S (within 2)",
       "apparatus_class": "Multi-photon interferometric quantum Darwinism",
       "refuting_outcome": "Verified pure global state violating",
       "executable_check_ref": "PhysProof.qd_w26_second_fragment_discord_and_unbalanced_excess_matches_derived"
@@ -141,12 +141,12 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "complementary_redundancy",
-    "informal_claim": "For any pure global system-environment state, the mutual.",
+    "informal_claim": "Under PureGlobalState, fragmentMutualInfo of F and its complement sum to twice system_entropy.",
     "key_tactic_idioms": [
       "have",
       "rw"
     ],
-    "anti_goodhart_lesson": "Do not hide plateau assumptions inside.",
+    "anti_goodhart_lesson": "Do not hide plateau assumptions inside QDarwinismSetup; state them explicitly.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

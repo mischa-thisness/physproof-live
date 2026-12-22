@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ModularTheory.SpectralCalculus",
   "fingerprints": {
-    "decl_sig_sha256": "4c4621252966c5f5797346d89ad50d002008bcfe865316d64e74bf9efe352004",
+    "decl_sig_sha256": "2bdd68aeed09e4786b7b246b8429cb09aee9b68f7d2c6ea0f2eef4b720b70cac",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -80,8 +80,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Synthesizes strongly continuous unitary group evolution and bounded half-exponential multipliers from oscillatory Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Textbook proofs integrate against discontinuous spectral projections, whereas Lean proves strong unitary continuity Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "Synthesizes strongly continuous unitary groups and half-exponential bounds inside `RealSpectralCalculus` from bounded phase characters.",
+    "paper_vs_kernel_trap": "Papers integrate against discontinuous projections, whereas `calculusCLM` proves strong unitary continuity via bounded continuous characters.",
     "key_equation_ascii": "||D.calculus f|| <= ||f||,  D.unitary (t + r) = D.unitary t * D.unitary r",
     "glossary_anchors": [
       "mathlib4",
@@ -93,7 +93,7 @@
     {
       "hypothesis_label": "Bounded continuous spectral multiplier input",
       "formal_binder": "(f : BoundedContinuousFunction ℝ ℂ)",
-      "what_breaks_if_dropped": "Unbounded multipliers like raw exp(u/2) lie outside BoundedContinuousFunction, requiring.",
+      "what_breaks_if_dropped": "Unbounded multipliers like raw exp(u/2) lie outside BoundedContinuousFunction, requiring half-plane truncation.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -117,7 +117,7 @@
       "compact-support strong c",
       "spectral-support ideal v"
     ],
-    "anti_goodhart_lesson": "Assuming norm continuity t -> D.unitary t instead.",
+    "anti_goodhart_lesson": "Assuming norm continuity instead of strong continuity in `continuous_unitary_apply` fails for unbounded spectral generators.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

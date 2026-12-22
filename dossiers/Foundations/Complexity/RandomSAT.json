@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.RandomSAT",
   "fingerprints": {
-    "decl_sig_sha256": "9cdeced4fdd5b1507b7249e556697f33796677edbdf8adab0b2554a48d7b84df",
+    "decl_sig_sha256": "82de684f53576d535f97e1cd3c920af08bad6d05ef782fdbe896d8228104e395",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "85b4f4e716713179e0fe2e7d945fb666bc6c6fd83a7028aa20202e2c595a100a"
   },
@@ -109,8 +109,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "For any fixed Boolean assignment sigma over n variables, exactly n^3 Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "This module proves only the elementary Markov union-bound first-moment upper bound without Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "For each Boolean assignment sigma on n variables, exactly n^3 of the (2n)^3 ordered 3-SAT clauses are falsified, leaving fraction 7/8 satisfied.",
+    "paper_vs_kernel_trap": "This module proves only the elementary Markov union bound satProb_le with replacement rather than sharp threshold existence or cavity-method predictions.",
     "key_equation_ascii": "satProb(n, m) <= 2^n * (7/8)^m;  alpha > ln(2)/ln",
     "glossary_anchors": [
       "computability-bb-ck"

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.SpecialUnitaryTwoPlane",
   "fingerprints": {
-    "decl_sig_sha256": "3b802ccf5bb456693a9bc7de3acfe83ebecfbef9886f14254f21f7c0e87512e6",
+    "decl_sig_sha256": "13afc8c73757cc33394e5379dfe6063094cbdfcf7d15a83140680ff0c7c96ae2",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -79,7 +79,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Two-level SU(2) transformations coherently mix two chosen basis coordinates while acting as the identity on all.",
+    "physical_picture": "An embedded SU(2) block mixes two chosen basis coordinates while fixing every complementary coordinate.",
     "paper_vs_kernel_trap": "Paper proofs fix the first two indices without loss of generality, whereas Lean explicitly reindexes Fin n.",
     "key_equation_ascii": "embed_e : SU(2) >-> SU(n),  (embed_e A)_{e(i), e(j)} = A_{i,j},  det(embed_e A) = det",
     "glossary_anchors": [
@@ -108,7 +108,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.SpecialUnitaryTwoPlane.embed",
+    "headline_decl": "PhysProof.SpecialUnitaryTwoPlane.exists_unitary_conjugating_embed",
     "informal_claim": "Every injective choice of two coordinates in Fin n induces a group homomorphism.",
     "key_tactic_idioms": [
       "simp",
@@ -116,7 +116,7 @@
       "rw",
       "ext"
     ],
-    "anti_goodhart_lesson": "Enforces Fin 2 ↪ Fin n as a structural binder and proves.",
+    "anti_goodhart_lesson": "Enforce Fin 2 ↪ Fin n in embed and prove unitary conjugacy between coordinate pairs via exists_unitary_conjugating_embed.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

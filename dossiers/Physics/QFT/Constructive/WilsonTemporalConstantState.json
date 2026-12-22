@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Constructive.WilsonTemporalConstantState",
   "fingerprints": {
-    "decl_sig_sha256": "dd4b1a1fcad0ea840ce3a52f8bf633056e6b5ddfc6eeb51d88cfcfb892e27763",
+    "decl_sig_sha256": "042aaed2bb5216a7a777f3edf804004e120bc0d3afcea0dcfbd9d6328df6958b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Factorizes the finite-torus temporal Wilson kernel and characterizes when the constant L2 state is an eigenvector.",
-    "formal_envelope": "Covers finite periodic SU(N) tori under Haar measure, proving constant-state eigenstate equivalence for positive.",
+    "formal_envelope": "Covers finite periodic SU(N) Haar slices, characterizing constant-state eigenstate status for beta > 0.",
     "proof_engine": "Uses right-invariance of single-link SU(N) Haar measure to factorize the slice integral."
   },
   "epistemic_audit": {
@@ -80,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Euclidean time evolution combines slice-independent electric link transitions with spatial plaquette weights that deform the uniform.",
+    "physical_picture": "Euclidean time steps pair electric link transitions with spatial plaquette weights that deform the uniform Haar state.",
     "paper_vs_kernel_trap": "Zero coupling or subsingleton gauge ranks zero and one collapse spatial weight variation, keeping unitState an eigenvector.",
     "key_equation_ascii": "K_beta(U,V) = W_half(U) * K_kin(U,V) * W_half(V), int K_kin dV = m_kin(beta)",
     "glossary_anchors": [

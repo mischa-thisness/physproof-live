@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Gravity.SchwarzschildPPN",
   "fingerprints": {
-    "decl_sig_sha256": "e74d758f512dcc81278cf0105445acfc537d2bbb9901dc0c66d6bf70d49d64ab",
+    "decl_sig_sha256": "99ec14fd03722aeb6c8260f71bddb0e643f340119ed62e96ad9eb833cfc0a8ef",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "63fb3056f24ad508c6f8a27290de6151421fc0807d7e15e80e37e0c36d969527"
   },
@@ -26,7 +26,7 @@
       "PhysProof.Physics.Gravity.SchwarzschildPPN.first_law_fails_at_zero_mass",
       "PhysProof.Physics.Gravity.SchwarzschildPPN.isotropic_spatial_conformal_fails_at_isotropic_horizon"
     ],
-    "audit_notes": "100% pure kernel (assert_pure_kernel verified on all 52."
+    "audit_notes": "100% pure kernel (assert_pure_kernel verified on all 52)."
   },
   "literature": {
     "bib_keys": [
@@ -36,7 +36,7 @@
     "lineage": {
       "origin": {
         "bib_key": "KobayashiNomizu1963",
-        "ref": "Vol. I (Riemannian/pse",
+        "ref": "Vol. I (Riemannian/pse)",
         "role": "Coordinate pullback and conformal spatial metric."
       },
       "direct_formalized_source": {
@@ -125,7 +125,7 @@
       }
     ],
     "regime_and_breakdown": {
-      "validity_envelope": "Static spherically symmetric vacuum exterior rho >.",
+      "validity_envelope": "Static spherically symmetric vacuum exterior rho.",
       "where_idealization_breaks": [
         "At the isotropic horizon rho = M/2."
       ],
@@ -141,9 +141,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Re-expressing the exterior Schwarzschild radial coordinate r > 2M in isotropic radius Formalized Formalized and typechecked directly inside.",
-    "paper_vs_kernel_trap": "Two kernel subtleties matter: (1) instead of informal Taylor truncations, the kernel proves Formalized.",
-    "key_equation_ascii": "r(rho) = rho * (1 + M/(2*rho))^2,  N(rho)^2 = 1 -",
+    "physical_picture": "Exterior Schwarzschild radius rewritten via isotropicRadius reveals inversion symmetry across M/2.",
+    "paper_vs_kernel_trap": "Rather than loose Taylor truncations, this module fixes PPN coefficients via coeff_eq_of_isLittleO.",
+    "key_equation_ascii": "surfaceGravity M / (8 * Real.pi) * deriv horizonArea M = 1",
     "glossary_anchors": [
       "empirical-omnibus"
     ]
@@ -167,12 +167,12 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless PPN parameters gamma",
+    "si_dimensions": "1 (dimensionless PPN parameters gamma)",
     "codata_or_pdg_anchor": "CODATA 2022 G = 6.67430(15)e-11 m^3 kg^-1",
     "characteristic_lab_scale": "Solar limb grazing Cassini link",
-    "breakdown_scale": "Isotropic horizon rho = G*M/(2*c^2) (~1.48",
+    "breakdown_scale": "Isotropic horizon rho = G*M/(2*c^2) (~1.48)",
     "falsification_protocol": {
-      "observable_inequality": "|gamma - 1| <= 4.6e-5 and |beta - 1| <=",
+      "observable_inequality": "|gamma - 1| <= 4.6e-5 and |beta - 1|.",
       "apparatus_class": "Dual-frequency X/Ka-band spacecraft Shapiro",
       "refuting_outcome": "Statistically significant solar-system",
       "executable_check_ref": "PhysProof.PPNSchwarzschildCassiniTie.schwarzschild_beta_mem_llr"

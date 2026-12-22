@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.PoissonMinkowskiEmbeddingBoundary",
   "fingerprints": {
-    "decl_sig_sha256": "3b71035b4635aac853237491b85bce4620d9e748dc92632d2c47f0cd7ff91ef2",
+    "decl_sig_sha256": "0b85c429b95bd9d09ef3d153027d70d985546e632cdb76248629a7ddccbcfe87",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves that nonempty causal sets admit no exact discrete-image volume embedding.",
+    "plain_thesis": "Proves nonempty causal sets admit no exact discrete-image volume-faithful embedding into atomless spacetime.",
     "formal_envelope": "Separates inhabited order-faithful embeddings from uninhabited exact volume-faithful embeddings.",
-    "proof_engine": "Evaluates the reflexive causal interval of a single."
+    "proof_engine": "Evaluates the reflexive causal interval of a singleton, forcing zero volume on atomless manifolds."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -77,8 +77,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In continuum Minkowski spacetime every isolated event has zero four-volume, whereas continuum Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Measuring manifold volume on the finite embedded interval image instead of the continuum Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "Every singleton in legacyMinkowski has zero measure, ruling out exact discrete-image volume embeddings.",
+    "paper_vs_kernel_trap": "Interval volume in VolumeFaithfulEmbedding evaluates the finite image, so zero singleton volume makes it empty.",
     "key_equation_ascii": "(forall y, vol({y}) = 0) & Nonempty(C) => IsEmpty(VolumeFaithfulEmbedding C M)",
     "glossary_anchors": [
       "causal-set-pregeometry",

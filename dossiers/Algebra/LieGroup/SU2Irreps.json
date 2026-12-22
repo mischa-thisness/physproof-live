@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.SU2Irreps",
   "fingerprints": {
-    "decl_sig_sha256": "7181d459a79566b3a21caad66fa113e14a8c53271c00294283954e5d970ee1d0",
+    "decl_sig_sha256": "5745e8050386e462d8dc70de552f484face950400914813ba9cf66b5ab827ae7",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "ace17d35d0494b5bf7e6a433b37855eccddd0fc216bf932989db8fa755a3bc8f"
   },
@@ -34,7 +34,7 @@
     "lineage": {
       "origin": {
         "bib_key": "Humphreys1972",
-        "ref": "Sec. 7 & Sec. 22, sl(2",
+        "ref": "Sec. 7 & Sec. 22, sl(2)",
         "role": "Foundational algebraic highest-weight and Casimir."
       },
       "direct_formalized_source": {
@@ -139,9 +139,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Provides the algebraic representation scaffolding for quantum spin multiplets, encoding Formalized and typechecked directly inside.",
-    "paper_vs_kernel_trap": "Textbooks index spins by half-integers j, whereas Lean uses natural twice-spins n=2j Formalized and typechecked directly inside.",
-    "key_equation_ascii": "V_{j1} (x) V_{j2} ~= (+) _{j = |j1 - j2|..j1 + j2",
+    "physical_picture": "Models spin multiplets algebraically via casimirEigenvalue and twice-weight indices.",
+    "paper_vs_kernel_trap": "Texts index spins by half-integers j; Lean uses twice-spins in SpinLabel.",
+    "key_equation_ascii": "casimirEigenvalue (j1 + j2) = casimirEigenvalue j1 + casimirEigenvalue j2 + (j1 : ℝ) * (j2 : ℝ) / 2",
     "glossary_anchors": [
       "assert-pure-kernel"
     ]
@@ -165,7 +165,7 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless Casimir eigenvalue j(j+1)",
+    "si_dimensions": "1 (dimensionless Casimir eigenvalue j(j+1))",
     "codata_or_pdg_anchor": "CODATA 2022 hbar = 1.054571817e-34 J s",
     "characteristic_lab_scale": "Atomic Zeeman/Stern-Gerlach splittings",
     "breakdown_scale": "Paschen-Back high-field regime (B > 10 T)",
@@ -178,13 +178,13 @@
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.SU2Irreps.casimirEigenvalue",
+    "headline_decl": "PhysProof.SU2Irreps.casimirEigenvalue_add",
     "informal_claim": "For natural twice-spin label j representing physical.",
     "key_tactic_idioms": [
       "rw",
       "have"
     ],
-    "anti_goodhart_lesson": "Do not prove Clebsch-Gordan decomposition merely.",
+    "anti_goodhart_lesson": "Prove clebschGordanDecomp equivariantly, not by dimension counts.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

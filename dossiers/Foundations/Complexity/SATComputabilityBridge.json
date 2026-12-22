@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.SATComputabilityBridge",
   "fingerprints": {
-    "decl_sig_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "decl_sig_sha256": "2ff0a2182f0839efb278b1dd77454052c9ee79c45f7c13e8d75896beded0e250",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Clause-scoped single-theorem pure-kernel bridge re-exporting upstream TauCeti Turing computability of the positive.",
+    "plain_thesis": "Pure-kernel bridge re-exporting TauCeti Turing computability of the random 3-SAT threshold.",
     "formal_envelope": "Pure-kernel wrapper (assert_pure_kernel, scope=clauses) certifying OAI.FixedClauseThreshold.Computability.MainStatement under three standard Lean.",
     "proof_engine": "Directly forwards the upstream TauCeti MainStatement certificate."
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Verified pure-kernel via assert_pure_kernel (propext, Classical.choice, Quot.sound; zero sorrys, zero."
+    "audit_notes": "Verified pure-kernel via assert_pure_kernel (zero sorrys)."
   },
   "literature": {
     "bib_keys": [
@@ -43,7 +43,7 @@
     },
     "hypothesis_delta": "Specializes fixed-clause random k-SAT threshold theory to k = 3.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "upstream_port",
       "mathlib4": "Targets Mathlib Nat.Partrec.Code as the.",
       "physlib_physlean": "No computable phase-transition or random-CSP.",
       "coq_rocq": "CoRN formalizes computable real analysis.",
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Unlike spectral-gap or halting thresholds that encode uncomputable Busy Beaver jumps Formalized and typechecked directly inside.",
-    "paper_vs_kernel_trap": "In Lean with Classical.choice, every real number exists nonconstructively, so merely defining Formalized and typechecked directly inside.",
-    "key_equation_ascii": "exists c : Nat.Partrec.Code, forall r : Nat, |q_approx(eval c r) - alpha_3SAT| <= 2^(",
+    "physical_picture": "Unlike halting thresholds, three_sat_threshold_computable approximates the 3-SAT phase transition to 2^(-r) via a Turing program.",
+    "paper_vs_kernel_trap": "Classical.choice yields nonconstructive reals, so MainStatement demands an explicit Nat.Partrec.Code witness.",
+    "key_equation_ascii": "exists c : Nat.Partrec.Code, forall r : Nat, |q_approx(eval c r) - alpha_3SAT| <= 2^",
     "glossary_anchors": [
       "computability-bb-ck",
       "assert-pure-kernel",
@@ -87,8 +87,8 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Effective convergence rate enabling 2^(-r) halting stop",
-      "formal_binder": "(effective finite-size convergence modulus inside MainS",
-      "what_breaks_if_dropped": "A Cauchy or monotone limit of computable rationals without.",
+      "formal_binder": "(effective finite-size convergence modulus inside MainS)",
+      "what_breaks_if_dropped": "Without a computable 2^(-r) rate, a Cauchy limit is not Turing-computable.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -115,5 +115,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Add an unpacked PhysProof corollary exposing the explicit."
+  "open_next_step": "Expose an unpacked corollary giving the rational approximation map."
 }

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.CertificatePadding",
   "fingerprints": {
-    "decl_sig_sha256": "48ad94370ca00d5148d095a8b4632e76db16fe6b89c9fe23aacd59549d536331",
+    "decl_sig_sha256": "218694c45dd12658bae77d29f1008516660f557f532c5e99c20238cd7784c2c7",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Exact combinatorial bijection for all Boolean lists whose length does not exceed.",
       "where_idealization_breaks": [
-        "Unary length header doubles envelope width to 2 * bound +."
+        "Unary length header doubles envelope width to 2 * bound."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Pack a certificate w of length at most B into an exact 2 * B +.",
+    "physical_picture": "Packs any certificate of length at most bound into a fixed-width unary-framed envelope of exact length 2 * bound + 1.",
     "paper_vs_kernel_trap": "Naive zero-padding corrupts trailing false payload bits, and proving the converse decoded_length_le on arbitrary 2 * bound.",
-    "key_equation_ascii": "(exists w, w.length <= B /\\ P w) <-> exists bits, bits.length = 2*B + 1 /\\ exists w, ",
+    "key_equation_ascii": "(∃ certificate, certificate.length ≤ bound ∧ accepts certificate) ↔ ∃ bits, bits.length = 2 * bound + 1 ∧ ∃ certificate, decode bits = some certificate ∧ accepts certificate",
     "glossary_anchors": [
       "lean4",
       "constructivity",

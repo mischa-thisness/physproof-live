@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Awareness.AlphabetRelativity",
   "fingerprints": {
-    "decl_sig_sha256": "84602f5830faa219455bbe8d7e623c8dea7fdd291b7e56a4d5244272839e7d2d",
+    "decl_sig_sha256": "d12eb28eb879ed47429a559a283e622331bbd6147b586a96d51d11c7dcca9d92",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "2fa4f6dfa38d0c9902bc283dd323ed635a37c6968bbba0f326c0acddf2d31f73"
   },
@@ -86,8 +86,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Two systems can share the same Bool state space, alphabet, injective state Formalized and typechecked directly inside the Lean 4 kernel.",
-    "paper_vs_kernel_trap": "Informal arguments treat injective state encoding as sufficient for A1 closure, whereas execAlph Formalized and typechecked directly inside the Lean 4 kernel.",
+    "physical_picture": "Systems `execAlph` and `inertAlph` share state encoding and target yet diverge in `Closure`.",
+    "paper_vs_kernel_trap": "Injective encoding alone fails A1 closure; `execAlph` requires code-sensitive interpretation unlike `inertAlph`.",
     "key_equation_ascii": "(forall a, rho (sigma a) = a) -> (Closure (pushforward g sigma rho) <-> Closure g)",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -98,7 +98,7 @@
     {
       "hypothesis_label": "Left-inverse symbol retraction hypothesis",
       "formal_binder": "(hρσ : ∀ a, ρ (σ a) = a)",
-      "what_breaks_if_dropped": "Without the left-inverse hypothesis forall a, rho (sigma.",
+      "what_breaks_if_dropped": "Without the left-inverse hypothesis forall a, rho (sigma).",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Awareness.AlphabetRelativity.inertAlph_not_closure",
       "witness_module": "PhysProof.Foundations.Awareness.AlphabetRelativity"

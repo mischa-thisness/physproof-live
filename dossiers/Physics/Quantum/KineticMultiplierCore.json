@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.KineticMultiplierCore",
   "fingerprints": {
-    "decl_sig_sha256": "0085ac3575afeb911f67099961a07a6d45bc81e3e90d28d02c3615af67a4b3f9",
+    "decl_sig_sha256": "81ef7bbd66d85531ce4a01131d417f47739efb302a16e1c04ad6edc787485bb4",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves that embedded Schwartz test functions form an operator core whose graph closure equals.",
-    "formal_envelope": "Defines kineticMultiplier on CoulombHilbert, parametrizes its full graph via kineticGraphParam, and proves.",
+    "plain_thesis": "Proves Schwartz functions form a core for kineticMultiplier.",
+    "formal_envelope": "Parametrizes the graph via kineticGraphParam on CoulombHilbert.",
     "proof_engine": "Maps dense L2 Schwartz embeddings through continuous linear graph parametrization."
   },
   "epistemic_audit": {
@@ -75,7 +75,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Approximating any domain state simultaneously in L2 norm and kinetic output norm reduces Formalized and typechecked directly inside the Lean 4 kernel without.",
+    "physical_picture": "Embedded Schwartz functions are graph-dense in kineticMultiplier, so kineticTestGraph_closure matches the full operator graph.",
     "paper_vs_kernel_trap": "Textbooks assert Schwartz core density immediately, whereas Lean requires an explicit continuous resolvent graph parametrization.",
     "key_equation_ascii": "range(g |-> (B g, g - B g)) = graph(M); graph(M) subseteq closure(kineticTestGraph)",
     "glossary_anchors": [
@@ -105,14 +105,14 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.HydrogenForm.kineticTestGraph_dense_in_graph",
-    "informal_claim": "The graph of the maximal unbounded momentum-space kinetic multiplier lies inside.",
+    "informal_claim": "The graph of kineticMultiplier lies inside closure kineticTestGraph.",
     "key_tactic_idioms": [
       "rw",
       "exact",
       "ext",
       "apply"
     ],
-    "anti_goodhart_lesson": "Defining kineticMultiplier over its true maximal L2 multiplier domain rather.",
+    "anti_goodhart_lesson": "Define kineticMultiplier on its maximal L2 domain instead of restricting away the graph-closure obligation.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

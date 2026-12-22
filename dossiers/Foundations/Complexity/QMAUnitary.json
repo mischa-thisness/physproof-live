@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.QMAUnitary",
   "fingerprints": {
-    "decl_sig_sha256": "bebac92aff4010bd2edd20cf10dfc3e6609d9e170c606c5e0d0a7ee6b9e7fa20",
+    "decl_sig_sha256": "ea0c3ba6a20c59f9122e12d9798c348776888376f6adeb3f5326959f8ac31375",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -28,7 +28,7 @@
     "adversarial_guards": [
       "PhysProof.Complexity.Quantum.same_wire_cnot_not_injective"
     ],
-    "audit_notes": "Pure mathematical finite-dimensional unitarity and probability-bound formalization (two sourceTensor algebraic."
+    "audit_notes": "Pure mathematical finite-dimensional unitarity and probability-bound formalization (two sourceTensor algebraic)."
   },
   "literature": {
     "bib_keys": [
@@ -82,8 +82,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Multiplying a zero-padded unit-norm witness vector by a well-formed sequence of Hadamard Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "This module formalizes discrete finite-dimensional matrix unitarity without open-system decoherence or continuous-time Hamiltonians Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Applying a well-formed sequence of H, T, and CNOT matrices to a zero-padded witness preserves total squared amplitude across all basis states.",
+    "paper_vs_kernel_trap": "Textbook proofs treat CNOT as automatically reversible, whereas controlledNot_matrix_unitary requires hct proving control differs from target.",
     "key_equation_ascii": "c.WellFormed -> qmaCircuitMatrix c in unitaryGroup;  ||psi|| = 1 -> qmaAcceptance c h",
     "glossary_anchors": [
       "computability-bb-ck",
@@ -95,7 +95,7 @@
     {
       "hypothesis_label": "Distinct control and target wires on CNOT gate",
       "formal_binder": "(hct : control ≠ target)",
-      "what_breaks_if_dropped": "When control = target (for example work = 0.",
+      "what_breaks_if_dropped": "When control = target (for example work = 0).",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Complexity.Quantum.same_wire_cnot_not_injective",
       "witness_module": "PhysProof.Foundations.Complexity.QMAUnitary"

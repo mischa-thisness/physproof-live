@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.HilbertSpaceQM",
   "fingerprints": {
-    "decl_sig_sha256": "92078d390b315c06070ae4a167dc238cc176ce124a767513be7d74a054193373",
+    "decl_sig_sha256": "0952572b93139d4f4a793e5c11a8e9674a8ece93dd9ef25ef762b7493fab1d71",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "6bfb97926dd4cc26f42b7e65ee715be23655dba322aa28fb5fa4d259a792d022"
   },
@@ -84,7 +84,7 @@
   },
   "pedagogy": {
     "physical_picture": "Unit vectors in a complex Hilbert space represent pure states, while self-adjointness.",
-    "paper_vs_kernel_trap": "Textbooks write commutators interchangeably for unbounded position, momentum, and spin.",
+    "paper_vs_kernel_trap": "Textbooks treat unbounded commutators informally, whereas HilbertSpaceQM proves Observable.spectrum_real strictly on bounded Hilbert operators.",
     "key_equation_ascii": "Var(A, psi) = ||A psi - <A>_psi psi||^2; d<A>/dt",
     "glossary_anchors": [
       "mathlib4"

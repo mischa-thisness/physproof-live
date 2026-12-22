@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.LocalEntropyChange",
   "fingerprints": {
-    "decl_sig_sha256": "3d32384b0af449de6a07d904f1207166552509bc93a87689ba905599e25bf487",
+    "decl_sig_sha256": "e1b7c04bab2dad6714be6f290cf3f387bc513357b867fb9097b97aba7702ca7f",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Requires Fintype and DecidableEq instances on both factors so partial traces and the logarithmic.",
+    "hypothesis_delta": "Requires Fintype and DecidableEq instances for finite partial traces and the log |A| bound.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Builds on finite-dimensional density-matrix partial.",

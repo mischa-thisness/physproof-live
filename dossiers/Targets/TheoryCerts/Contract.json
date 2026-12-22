@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.TheoryCerts.Contract",
   "fingerprints": {
-    "decl_sig_sha256": "4e05bb3394afc1524a406ca68fe937e71d52bb90884fdcd76492e6758ca1b21e",
+    "decl_sig_sha256": "994b3cc02a1c4079f3edfa42ded59831e2333c16b2d6c4768d1a213308b0347c",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "A candidate chiral gauge extension is screened by requiring all triangle-diagram gauge Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Rather than formalizing 4D chiral path integrals, Lie-algebra representation theory Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Screens candidate chiral gauge extensions against triangle anomaly sums, positivity cones, muon g-2 residuals, and PDG neutrino counts using scaled integers.",
+    "paper_vs_kernel_trap": "Instead of deriving 4D QFT path integrals or loop amplitudes, checkContract evaluates integer sums like cubicHyperchargeSum and gravAnomalySum inside pure Boolean logic.",
     "key_equation_ascii": "checkContract spec = true -> checkAnomalies /\\ ch",
     "glossary_anchors": [
       "cic0"

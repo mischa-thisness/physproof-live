@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.TableauAcceptance",
   "fingerprints": {
-    "decl_sig_sha256": "20da8bd5278cd9da17a2d699f6a634755cdfe7e81f7b1c96dc7b43e61da71ddd",
+    "decl_sig_sha256": "41802be43f605e605c1af5b540256054257b7eebcb3cbff90003a28a6595ead9",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -82,7 +82,7 @@
   },
   "pedagogy": {
     "physical_picture": "Pure discrete constraint evaluation (no physical dynamics): every local consistency check in the computation history—initial input framing, single-step.",
-    "paper_vs_kernel_trap": "Because Nat subtraction truncates at zero, the middle guard e - (S + 1) < H * (S +.",
+    "paper_vs_kernel_trap": "Because Nat subtraction truncates at zero, rawAccepts guards e < S + 1 before checking e - (S + 1) < H * (S + 1).",
     "key_equation_ascii": "rawAccepts V p x e.val = (canonicalVerifier V x).accepts e p",
     "glossary_anchors": [
       "computability-bb-ck",
@@ -93,7 +93,7 @@
     {
       "hypothesis_label": "In-bounds event index within canonical tableau horizon",
       "formal_binder": "(e : Fin (canonicalVerifier V x).events)",
-      "what_breaks_if_dropped": "Without the Fin (canonicalVerifier V x).events bound (i.e.",
+      "what_breaks_if_dropped": "Without the Fin (canonicalVerifier V x).events bound (i.e).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -111,7 +111,7 @@
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
     "headline_decl": "PhysProof.CookLevin.NPTableau.rawAccepts_correct",
-    "informal_claim": "For every NP verifier V, input bitstring x, in-bounds event index e in Fin (canonicalVerifier V.",
+    "informal_claim": "For every verifier V, input x, and in-bounds event index e, rawAccepts matches canonicalVerifier acceptance on decodedPattern.",
     "key_tactic_idioms": [
       "have",
       "apply",

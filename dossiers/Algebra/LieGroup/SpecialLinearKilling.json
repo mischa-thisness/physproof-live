@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.SpecialLinearKilling",
   "fingerprints": {
-    "decl_sig_sha256": "0ca02d80f8faa4bc8e1ff306994a98b3d5d260bb813f07a7e7ac695f990a8aa1",
+    "decl_sig_sha256": "66f59c96f1e9a0399537fc8d739e13a6f4e228623e058788c190c811f374c696",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -81,9 +81,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Although no physical fields or dynamics appear here, nondegenerate Killing traces on sl(n) Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Although no physical fields appear here, killingForm_sl_apply computes exact trace bilinear pairings on traceless matrices.",
     "paper_vs_kernel_trap": "Textbooks assume characteristic zero, whereas killingForm_sl_apply requires PID ideal restriction and nondegeneracy fails above dimension.",
-    "key_equation_ascii": "B_gl(X,Y) = 2n tr(XY) - 2 tr(X) tr(Y); B_sl(X,Y) = 2n tr(XY); IsKilling K (sl n K) <-",
+    "key_equation_ascii": "killingForm R (sl n R) X Y = 2 * (Fintype.card n : R) * ((X : Matrix n n R) * (Y : Matrix n n R)).trace",
     "glossary_anchors": [
       "assert-pure-kernel",
       "mathlib4",

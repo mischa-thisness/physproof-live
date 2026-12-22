@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Cognition.A2Constraint",
   "fingerprints": {
-    "decl_sig_sha256": "267cd0fd6768f33bf04452a11b66ab5edf66eea29c9333eaf7847ff34709c1aa",
+    "decl_sig_sha256": "93ed2497674694bf2273ce600d79a116d924bd5d3bbfd308aace01e2882f3af7",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Replaces CogArch-ADL grammar parsing with a minimal two-field Lean Prop record (guard.",
+    "hypothesis_delta": "Abstracts CogArch-ADL rules into a two-field Prop record ADLConstraint containing guard and assert_ predicates over State.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Supplies PseudoMetricSpace compactness and nlinarith.",
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Under an assumed Landauer dissipation floor per bit erased at exact CODATA Boltzmann constant.",
-    "paper_vs_kernel_trap": "Two traps matter: first, ADLConstraint State is merely a pair of predicates (guard, assert_ .",
+    "paper_vs_kernel_trap": "ADLConstraint carries no parser or runtime syntax; a2Landauer_entailed_by_physics takes the Landauer inequality itself as an explicit hypothesis hlandauer.",
     "key_equation_ascii": "eraseRate <= power_W / (kB * temp_K * l) < 6.8e21 ops/s at 20 W, 310 K",
     "glossary_anchors": [
       "landauer-principle",
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Strict positivity of temperature and log-2 bracket",
       "formal_binder": "(hT : 0 < T) (hl : 0 < l)",
-      "what_breaks_if_dropped": "If T = 0 or l = 0, the denominator (1380649.",
+      "what_breaks_if_dropped": "If T = 0 or l = 0, the denominator (1380649).",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -112,7 +112,7 @@
       "have",
       "nlinarith"
     ],
-    "anti_goodhart_lesson": "Guarding state power and temperature bounds explicitly inside ADLConstraint.guard prevents.",
+    "anti_goodhart_lesson": "Pinning power_W and temp_K explicitly inside a2LandauerConstraint.guard prevents deriving a spurious ceiling on unanchored agent states.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

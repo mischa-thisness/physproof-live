@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.AharonovBohmInterference",
   "fingerprints": {
-    "decl_sig_sha256": "b8b343067aa7f3680ed322e615bbb4a95ed9ac1e3be6269200137ca4f434edf2",
+    "decl_sig_sha256": "d63e7e2bf9083365f2044ce5bc8c5a3a08cd8c280d94bfb218c48d3b08c5e30a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "3ff9befb2fada82c155e05722149511123bf8cd3e4b0dece77f1d70e304dcdd5"
   },
@@ -123,8 +123,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Recombining two coherent branches yields gauge-invariant cosine fringes from their action Formalized and typechecked directly inside.",
-    "paper_vs_kernel_trap": "Textbooks invoke continuum Stokes integration, whereas the kernel telescopes discrete vertex Formalized and typechecked directly inside.",
+    "physical_picture": "Recombining two coherent branches produces gauge-invariant cosine fringes from the difference between their path phases.",
+    "paper_vs_kernel_trap": "Instead of continuum Stokes integrals, gauge_action cancels vertex gauge shifts algebraically along discrete path edges.",
     "key_equation_ascii": "P(alpha, beta) = (1 + cos(alpha - beta)) / 2",
     "glossary_anchors": [
       "assert-pure-kernel"
@@ -149,8 +149,8 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless phase rad and Born",
-    "codata_or_pdg_anchor": "CODATA 2022 flux quantum Phi_0 = h/(2e) =",
+    "si_dimensions": "1 (dimensionless phase rad and Born)",
+    "codata_or_pdg_anchor": "CODATA 2022 flux quantum Phi_0 = h/(2e).",
     "characteristic_lab_scale": "150 keV electron holography around",
     "breakdown_scale": "Thermal coherence length below micrometre",
     "falsification_protocol": {

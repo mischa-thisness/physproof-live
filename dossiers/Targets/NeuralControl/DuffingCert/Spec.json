@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.NeuralControl.DuffingCert.Spec",
   "fingerprints": {
-    "decl_sig_sha256": "dcaab263dba2ae1ad50457131084da1507ac01da13ba0637be7c3fafc5e29dc6",
+    "decl_sig_sha256": "ca90e23a11eb12e62d938cd9cecb7bb5e996e7b6b409c6b9eabd1b16417a81a6",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.NeuralControl.DuffingCert.duffing_tightest_leaf_ok"
     ],
-    "audit_notes": "Zero-Mathlib Q4.11 specification and negative-control module (E0, AssertPureKernel, 14 local."
+    "audit_notes": "Zero-Mathlib Q4.11 specification and negative-control module (E0, AssertPureKernel, 14 local)."
   },
   "literature": {
     "bib_keys": [
@@ -38,7 +38,7 @@
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PhysProof.Targets.NeuralControl.DuffingCert.Spec (PP-01",
+        "ref": "PhysProof.Targets.NeuralControl.DuffingCert.Spec (PP-01)",
         "role": "Q4.11 Duffing neural controller spec, inner ball-trap check, and 1-LSB tamper plus."
       },
       "modern_refinements": []
@@ -77,8 +77,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "On the tightest boundary leaf path of the Duffing phase box Formalized and typechecked directly inside the Lean.",
-    "paper_vs_kernel_trap": "A vacuous checker or open-loop stable plant would accept trivial controllers; proving checkLeafPath Formalized and typechecked directly inside.",
+    "physical_picture": "Specifies the Q4.11 Duffing MLP controller, Lyapunov level 16384, and tightest boundary leaf path duffingTightestPath.",
+    "paper_vs_kernel_trap": "A vacuous checker accepts bad controllers, so duffing_1lsb_tamper_rejected and duffing_passive_u0_rejected test negative controls.",
     "key_equation_ascii": "checkLeafPath(duffingSpec, tight) = true;  checkLeafPath(tampered1LSB, tight) = false",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -108,7 +108,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.NeuralControl.DuffingCert.duffing_1lsb_tamper_rejected",
-    "informal_claim": "Decrementing duffingController.outBias by one Q4.11 step qWeightStep in duffingTampered1LSBSpec causes.",
+    "informal_claim": "Subtracting qWeightStep from duffingController.outBias in duffingTampered1LSBSpec causes checkLeafPath to return false.",
     "key_tactic_idioms": [
       "decide"
     ],
@@ -116,5 +116,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend LyapCertSpec to parametric plant-uncertainty intervals on cubic."
+  "open_next_step": "Extend LyapCertSpec with interval bounds on cubic stiffness uncertainty."
 }

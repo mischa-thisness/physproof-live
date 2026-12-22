@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.QuantumSpinKMS.LocalIndistinguishability",
   "fingerprints": {
-    "decl_sig_sha256": "02ae5486f3abda260c71f7ea2408beaa85c3c3571217c08cc298ccdbbcd7dcd8",
+    "decl_sig_sha256": "9acd93bffdb850029578727d41c4acef64b76753678a335dba9327b737afd888",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -28,7 +28,7 @@
     "adversarial_guards": [
       "Papers.arxiv_2508_15907.not_isRConnectedSets_mono"
     ],
-    "audit_notes": "Axiom-clean Apache-2.0 DeepMind formalization of Adhikari, Henheik, Lemm, and Wessel (2025, Theorem."
+    "audit_notes": "Axiom-clean Apache-2.0 port of Adhikari, Henheik, Lemm, and Wessel (2025)."
   },
   "literature": {
     "bib_keys": [
@@ -84,8 +84,8 @@
   },
   "pedagogy": {
     "physical_picture": "Perturbing or removing weak interactions far from a local observable changes its thermal expectation.",
-    "paper_vs_kernel_trap": "Paper proofs compare Gibbs states across distinct Hilbert spaces, whereas Lean embeds observables via explicit.",
-    "key_equation_ascii": "|gibbsExp_Lambda(O) - gibbsExp_Lambda'(O)| <= C1 * ||O|| * |Omega| * exp(-dist(Omega,",
+    "paper_vs_kernel_trap": "Papers compare Gibbs states across distinct Hilbert spaces, whereas Lean embeds observables via explicit inclusions.",
+    "key_equation_ascii": "|gibbsExp_Lambda(O) - gibbsExp_Lambda'(O)| <= C1 * ||O|| * |Omega| * exp(-dist(Omega))",
     "glossary_anchors": [
       "lean4",
       "pp-pillars"
@@ -120,7 +120,7 @@
       "exact",
       "positivity"
     ],
-    "anti_goodhart_lesson": "Prevents type-mismatch shortcuts between distinct tensor-product Hilbert spaces by proving.",
+    "anti_goodhart_lesson": "Embed truncated interactions via gibbsExp_vTrunc_eq rather than comparing distinct Hilbert spaces.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

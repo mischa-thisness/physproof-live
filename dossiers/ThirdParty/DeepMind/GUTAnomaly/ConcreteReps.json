@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.GUTAnomaly.ConcreteReps",
   "fingerprints": {
-    "decl_sig_sha256": "7a7d6df5e8ea76cd8846f6400da69043cf45ecc68f5dd9a30b175dda8256ad29",
+    "decl_sig_sha256": "b93d984e719e522275054888aade1587880c162d951a2fc552909479ea040cd5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -26,7 +26,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Kernel-verified vendored Apache-2.0 DeepMind formalization with zero sorry and zero custom axioms over finite-dimensional."
+    "audit_notes": "Apache-2.0 DeepMind port with zero sorrys over finite-dimensional unitary su(N) representations."
   },
   "literature": {
     "bib_keys": [
@@ -64,7 +64,7 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Exact for all finite-dimensional special unitary Lie algebras su(N) with N >=.",
+      "validity_envelope": "Exact for all finite-dimensional special unitary Lie algebras su(N) with N.",
       "where_idealization_breaks": [
         "Pure representation-theoretic indices do not determine whether chiral infrared dynamics confines."
       ],
@@ -93,7 +93,7 @@
     {
       "hypothesis_label": "Rank threshold N >= 2 for antisymmetric representation",
       "formal_binder": "(hN : 2 ≤ N)",
-      "what_breaks_if_dropped": "Without 2 <= N, AntisymIdx N becomes empty so the double-sum bijection lacks.",
+      "what_breaks_if_dropped": "Without 2 ≤ N, AntisymIdx N is empty so double_sum_antisymIdx lacks a base element a₀.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -122,5 +122,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Add cubic anomaly-coefficient formulas A(Lambda^2) = N - 4 and A(Sym^2) =."
+  "open_next_step": "Add cubic anomaly-coefficient formulas A(Lambda^2) = N - 4 and A(Sym^2)."
 }

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ModularTheory.Model",
   "fingerprints": {
-    "decl_sig_sha256": "f271f3ca52c42b70c72eae1cda9b1ee2510de212e7a980b3f687f7ffd691568d",
+    "decl_sig_sha256": "88180334458c9f3e093cdf5a0864db18323587e02be1eefbe6022ee0e27dde4d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -81,7 +81,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Pairs a von Neumann algebra and cyclic separating vector with spectral phase unitaries generating.",
+    "physical_picture": "Pairs a von Neumann algebra and cyclic separating vector inside `StandardModularData` with spectral unitaries generating `sigma`.",
     "paper_vs_kernel_trap": "Textbooks define unbounded operators Delta and S directly, whereas Lean encodes halfGraph via sequential halfExponentialCutoff.",
     "key_equation_ascii": "sigma S t a = unitary D t * a * unitary D (-t)",
     "glossary_anchors": [
@@ -109,18 +109,7 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": null,
-  "ai_rlvr": {
-    "license_signal": "Apache-2.0:attribution-required",
-    "headline_decl": "spectralCharacter",
-    "informal_claim": "Defines spectralCharacter at real frequency t as the bounded continuous complex exponential.",
-    "key_tactic_idioms": [
-      "bundled continuous funct",
-      "simp norm bounds",
-      "omega cutoff indexing"
-    ],
-    "anti_goodhart_lesson": "Weakening RecoveryConclusion or dropping nondegeneracy in RealSpectralCalculus would make modular.",
-    "difficulty_tier": "grad_research"
-  },
+  "ai_rlvr": null,
   "explorer_hooks": null,
   "open_next_step": "Instantiate StandardModularData from concrete GNS cyclic-separating states of finite-dimensional matrix."
 }

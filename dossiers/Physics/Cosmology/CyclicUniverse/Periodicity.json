@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Cosmology.CyclicUniverse.Periodicity",
   "fingerprints": {
-    "decl_sig_sha256": "36d7b83b4ae699009e3bf07dff63ecf4ebdc95b6b81a0b3c277f40617b7f0b60",
+    "decl_sig_sha256": "232e7a7203a5a4a34ecaaa6d3bb8a1fa27bd393d6cc713cdcf5d8897158ba822",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "061dfed7f5fe10efa0a251dd53f4c8f42c5b024d5b9e068827617949e3661fba"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Proves the finite-dimensional diagonal unitary periodicity dichotomy of Carroll-Diachenko-Dulani on Fin D.",
-    "formal_envelope": "Proves psi_periodic (period 2*pi/omega plus Bezout Finset.gcd minimal-period optimality.",
+    "formal_envelope": "Proves psi_periodic with period 2*pi/omega and minimal-period optimality via Finset.gcd Bezout coefficients.",
     "proof_engine": "Pure-kernel synthesis of complex exponential roots, Finset integer."
   },
   "epistemic_audit": {
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Pure-kernel formalization verified by AssertPureKernel (0 sorrys, 0 custom axioms."
+    "audit_notes": "Pure-kernel formalization verified by AssertPureKernel (0 sorrys, 0 custom axioms)."
   },
   "literature": {
     "bib_keys": [
@@ -31,12 +31,12 @@
     "lineage": {
       "origin": {
         "bib_key": "ReedSimon1975",
-        "ref": "Ch. VIII (One-parameter unitary groups and spectral pha",
+        "ref": "Ch. VIII (One-parameter unitary groups and spectral pha)",
         "role": "Spectral decomposition foundation for diagonal unitary phase evolution exp(-i E_k t)"
       },
       "direct_formalized_source": {
         "bib_key": "CarrollDiachenkoDulani2026",
-        "ref": "Sec. II (Commensurable spectra, exact cyclic recurrence",
+        "ref": "Sec. II (Commensurable spectra, exact cyclic recurrence)",
         "role": "Direct source for psi_periodic, minimal-period coprimality, and no_period_of_irrational"
       },
       "modern_refinements": []
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Diagonal finite-dimensional unitary evolution winds occupied eigenstate phases around a torus: commensurable Formalized Formalized.",
-    "paper_vs_kernel_trap": "Informal proofs overlook zero-amplitude modes and conflate single-pair irrationality with full D-torus density Formalized.",
+    "physical_picture": "Diagonal unitary evolution winds eigenstate phases around a torus, closing exactly when frequencies are commensurable.",
+    "paper_vs_kernel_trap": "Informal proofs skip zero-amplitude modes; period_forces_rational_ratio requires nonzero amplitudes on both compared modes.",
     "key_equation_ascii": "psi_k(t) = alpha_k * exp(-i * E_k * t);   (exists T != 0, psi(T) = psi(0)) => E_k / E",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Commensurable energy spectrum",
       "formal_binder": "(h : Commensurable E ω)",
-      "what_breaks_if_dropped": "If two occupied eigenstates (alpha_j != 0, alpha_k !=.",
+      "what_breaks_if_dropped": "If two occupied eigenstates.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.CyclicUniverse.no_period_of_irrational",
       "witness_module": "PhysProof.Physics.Cosmology.CyclicUniverse.Periodicity"

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.BerryKeatingDilation.Defs",
   "fingerprints": {
-    "decl_sig_sha256": "9eb2871c84170960a5885c622aef86c0a37726713d24c5b0a98ed41477fba284",
+    "decl_sig_sha256": "5e4ddd72702d5a0d7f4cb0ecadf49941f5beac7250dfcf7d624003fea29ee8a5",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -80,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Functions supported strictly inside the positive half-line extend smoothly by zero under unit right shifts, generating.",
+    "physical_picture": "Smooth compactly supported functions on the positive half-line extend by zero under right shifts, defining the isometric shift algebra behind bbmMetricOp.",
     "paper_vs_kernel_trap": "Unlike unbounded operators, bbmMetricOp is bounded on all HalfLineL2, while dense TestDomain embedding requires measure-preserving subtype comap.",
     "key_equation_ascii": "M_BBM = Delta^* Delta = 2 I - T - T^* on L^2(0, inf)",
     "glossary_anchors": [

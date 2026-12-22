@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.QuantumInfo.Channel",
   "fingerprints": {
-    "decl_sig_sha256": "e609a1f420643ca8270be4f370c5879782526d65fb103b66e3e8056f6f59565d",
+    "decl_sig_sha256": "096d9066212a684f7d7b5b139f470d98c12555ca0a888637fd77cecbf38c213a",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -76,8 +76,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Sending half of an unnormalized maximally entangled state through a quantum channel encodes Formalized and typechecked directly inside the Lean.",
-    "paper_vs_kernel_trap": "Papers often treat Choi positivity as defining complete positivity, whereas the kernel quantifies over all.",
+    "physical_picture": "Applying a channel to half of a maximally entangled state encodes it in choi.",
+    "paper_vs_kernel_trap": "Papers define CP by Choi positivity, whereas CPMap quantifies over all ancillas.",
     "key_equation_ascii": "Phi in CPTPMap(dIn, dOut)  <==>  choi(Phi) >= 0  and  Tr_out(choi(Phi)) = I_dIn",
     "glossary_anchors": [
       "mathlib4",
@@ -106,7 +106,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "CPTPMap.CPTP_of_choi_PSD_Tr",
+    "headline_decl": "MatrixMap.isCompletelyPositive_iff_choi_posSemidef",
     "informal_claim": "Every positive semidefinite bipartite complex matrix whose left partial trace equals.",
     "key_tactic_idioms": [
       "simp",

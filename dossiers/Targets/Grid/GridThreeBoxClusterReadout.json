@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.Grid.GridThreeBoxClusterReadout",
   "fingerprints": {
-    "decl_sig_sha256": "e908850f90c20574fa1c5c6c89ad3a799c21a19fb28c0b0b355da8e964c3a786",
+    "decl_sig_sha256": "972da0031ddd9e2b810561a835ac8e347c2386872bc728f0dbf4c0c70a74d856",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Constructs an explicit PosSemidef-certified binary POVM on the three-site witness region FGH of the 9-qubit 3x3 grid.",
-    "formal_envelope": "Defines the 8x8 sparse Hermitian exchange matrix Q on threeBoxClusterWitnessRegion, certifies PosSemidef bounds for effects (1.",
+    "formal_envelope": "Defines sparse Hermitian Q on FGH and POVM plusEffect from PSD bounds.",
     "proof_engine": "Sparse Hermitian branch-exchange matrix decomposition with positive diagonal remainder."
   },
   "epistemic_audit": {
@@ -78,7 +78,7 @@
   "pedagogy": {
     "physical_picture": "Measuring an explicit three-qubit branch-exchange binary POVM across sites F, G, and H deterministically separates the 9-qubit three-box.",
     "paper_vs_kernel_trap": "Exhibiting a Hermitian observable with opposite +/- 1 expectations does not by itself certify a valid quantum measurement.",
-    "key_equation_ascii": "E_plus = (1 + Q)/2 >= 0, E_minus = (1 - Q)/2 >= 0, measure(cluster) = (1,0), measure(",
+    "key_equation_ascii": "E_plus = (1 + Q)/2 >= 0, E_minus = (1 - Q)/2 >= 0, measure(cluster) = (1,0), measure",
     "glossary_anchors": [
       "lean4",
       "constructivity"
@@ -88,7 +88,7 @@
     {
       "hypothesis_label": "Injectivity of 4-branch restriction onto witness region",
       "formal_binder": "restriction_injective : Function.Injective r",
-      "what_breaks_if_dropped": "If the four branch restrictions r 0, r 1, r 2, r 3 were not.",
+      "what_breaks_if_dropped": "Non-injective branch restrictions collide in matrix Q and break diagonalization.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -105,13 +105,13 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "threeBoxClusterReadout",
+    "headline_decl": "PhysProof.GridAreaLaw.threeBoxClusterReadoutMatrix_expectations",
     "informal_claim": "Constructs a PosSemidef-certified 8x8 binary POVM on the three-site FGH region of the 9-qubit 3x3 grid.",
     "key_tactic_idioms": [
       "simp and norm_num on spa",
       "rw diagonal_decompositio"
     ],
-    "anti_goodhart_lesson": "Certify both PosSemidef bounds (1 + Q >= 0 and 1 - Q >=.",
+    "anti_goodhart_lesson": "Certifies (1 + Q).PosSemidef and (1 - Q).PosSemidef via positive_pair.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

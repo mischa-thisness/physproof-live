@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.PaperLib.Dynamics.Torus.KroneckerApprox",
   "fingerprints": {
-    "decl_sig_sha256": "e47328448c80babd16de181003b0b4e4289198d4809da063623f0f420b35569f",
+    "decl_sig_sha256": "dbeaa5f55fef67445071a998d3d05089a5e62917d97f94e916cbf2cd42794844",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -84,8 +84,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Models how discrete stroboscopic samples of non-resonant multi-frequency phases densely approach every Formalized and typechecked directly inside the Lean 4.",
-    "paper_vs_kernel_trap": "Discrete-time Kronecker approximation requires rational independence of Option.elim' 1 theta rather than frequencies Formalized and typechecked directly inside the Lean 4.",
+    "physical_picture": "Stroboscopic samples of non-resonant multi-frequency rotations densely approach every torus angle in `exists_nat_abs_mul_sub_sub_lt_of_isNonResonantModZ`.",
+    "paper_vs_kernel_trap": "Discrete approximation needs rational independence including one via `isNonResonantModZ_iff_linearIndependent_option`, not just among the frequencies alone.",
     "key_equation_ascii": "LinearIndependent Q (1, theta) <-> forall alpha, eps>0, exists q in N, p in Z^k, |q*t",
     "glossary_anchors": [
       "mathlib4",
@@ -115,7 +115,7 @@
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
     "headline_decl": "UnitAddTorus.isNonResonantModZ_iff_linearIndependent_option",
-    "informal_claim": "A finite real family is non-resonant modulo integers if.",
+    "informal_claim": "A finite real family is non-resonant modulo integers iff adjoining one yields a rationally linearly independent tuple.",
     "key_tactic_idioms": [
       "have",
       "rw",

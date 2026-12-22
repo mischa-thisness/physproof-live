@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.RawData.SaviMdlEProcess",
   "fingerprints": {
-    "decl_sig_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "decl_sig_sha256": "28299d0c603241a2952b736d5333ba75f46269a7588b95c0e3ed9af5e4262fad",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Clean-room CC0-1.0 PP-0247 module (clauses grade; 20."
+    "audit_notes": "Clean-room CC0-1.0 PP-0247 module verifying 20 SAVI MDL declarations."
   },
   "literature": {
     "bib_keys": [
@@ -76,7 +76,7 @@
   "pedagogy": {
     "physical_picture": "Turns any Kraft-valid variational or two-part MDL compressor into an anytime-valid.",
     "paper_vs_kernel_trap": "Using Shaw et al. Eq. (10) makes expected null wealth 2^(2/5) > 1.",
-    "key_equation_ascii": "0 <= E_twoPart <= E_ELBO <= E_bayes,  E_P0[E_baye",
+    "key_equation_ascii": "0 <= E_twoPart <= E_ELBO <= E_bayes, E_P0[E_bayes] <= 1",
     "glossary_anchors": [
       "assert-pure-kernel"
     ]
@@ -114,7 +114,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Validation.RawData.SaviMdlEProcess.bayesian_redundancy_e_expectation_le_one",
-    "informal_claim": "A Kraft-valid Bayesian mixture redundancy factor has.",
+    "informal_claim": "Every Kraft-valid bayesRedundancyE has null expectation at most one.",
     "key_tactic_idioms": [
       "have",
       "rw"

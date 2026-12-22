@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.QuantumGravity.BenincasaDowkerTest",
   "fingerprints": {
-    "decl_sig_sha256": "7b588a1e99c3a63261c6a802cdf82903f776ec7fcab107ec9b0f4c5f80f6aa3f",
+    "decl_sig_sha256": "b015da216bd076be339f31a4df0c3b9cd2a80320addfaf49b4cc1471c30edad0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "6b0a4501bc6c62d2309fc604a96bed38b62546f86d83be71fc51df55cfc5844a"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "2-Chain Self-Measurement — Numeric self-measurements of the.",
+    "plain_thesis": "Self-measures the 2D Benincasa-Dowker causal-set action on a 2-element chain.",
     "formal_envelope": "Checks 44 kernel declarations in BenincasaDowkerTest.",
     "proof_engine": "Verified via Lean 4 kernel (simp, norm_num)."
   },

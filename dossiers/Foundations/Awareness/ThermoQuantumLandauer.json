@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Awareness.ThermoQuantumLandauer",
   "fingerprints": {
-    "decl_sig_sha256": "f6c585fa68064d07ed60fc29f9f56dac5ad6f3170f0532fc97b2ca385d0f0615",
+    "decl_sig_sha256": "6ea1f2b45c15ec13d8ed3b2554a227f98a347b9547db86254a13dd981a3269ac",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Connects finite-dimensional unitary qubit-bath quantum Landauer erasure (Reeb-Wolf) for an initially maximally mixed Fin.",
-    "formal_envelope": "Pure-kernel finite-dimensional quantum mechanics on Fin 2 x dB (and Fin 2.",
+    "formal_envelope": "Finite-dimensional quantum mechanics over Fin 2 qubits and Gibbs baths with CODATA kB_J_per_K and Real.negMulLog entropy bounds.",
     "proof_engine": "Matrix trace/entropy rewriting, exponential Boltzmann weight asymptotic limits, and counterexample."
   },
   "epistemic_audit": {
@@ -95,8 +95,8 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Positive-definiteness of reduced qubit state",
-      "formal_binder": "(hpos : PosDef ...)",
-      "what_breaks_if_dropped": "Dropping the positive-definiteness hypothesis (h : sigma.M.mat.PosDef) in S_vN_pos_of_posDef_qubit (derived.",
+      "formal_binder": "(hpos : PosDef)",
+      "what_breaks_if_dropped": "Dropping the positive-definiteness hypothesis (h : sigma.M.mat.PosDef) in S_vN_pos_of_posDef_qubit (derived).",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Awareness.entropy_pos_needs_posDef",
       "witness_module": "PhysProof.Foundations.Awareness.ThermoQuantumLandauer"

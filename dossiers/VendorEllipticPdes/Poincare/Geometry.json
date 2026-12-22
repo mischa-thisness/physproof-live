@@ -1,7 +1,7 @@
 {
   "module": "EllipticPdes.Poincare.Geometry",
   "fingerprints": {
-    "decl_sig_sha256": "d008436fb239ac2a701ffe4feda1125bd5dda85e43abab84eb2cb1b3450ff8b8",
+    "decl_sig_sha256": "696b7b69ebfeaf1ff99618b6cfe2c6a3089b511af248f0e348af54b87a501acc",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -17,7 +17,7 @@
     }
   },
   "summary": {
-    "plain_thesis": "The density Poincaré inequality poincare_H01 and the.",
+    "plain_thesis": "Connects directional slice estimates to test-function Poincaré bounds.",
     "formal_envelope": "Checks 3 kernel declarations in Geometry.",
     "proof_engine": "Verified via Lean 4 kernel (rw, exact)."
   },

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.WheelerDeWitt",
   "fingerprints": {
-    "decl_sig_sha256": "0c0105112613306d5a74ae933f31c43ff29d71d20592d5109afd4b55a987c284",
+    "decl_sig_sha256": "052c31a8063b562079cc2ff1f91eaa184167689f47e367f889280e241f2e84f6",
     "axiom_closure_sha256": "2c0e733da0420b972a4908978f53dde301a00e2f84af2e856b1da1c3f905bbb5",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -75,9 +75,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Time-reparameterization invariance in general relativity turns the total Hamiltonian into a static zero-energy constraint.",
+    "physical_picture": "Reparameterization invariance turns FLRW minisuperspace gravity into a static zero-energy MinisuperspaceWDW constraint with deSitterPotential.",
     "paper_vs_kernel_trap": "Theorem names mention Stone evolution, Page-Wootters time, and Hartle-Hawking states, but all three merely invoke.",
-    "key_equation_ascii": "U_flat(a) = -(Lambda / 3) * a^4  (for spatialCurvature = 0; 3 custom placeholder axio",
+    "key_equation_ascii": "U_flat(a) = -(Lambda / 3) * a^4  (for spatialCurvature = 0; 3 custom placeholder axio)",
     "glossary_anchors": [
       "custom-axiom",
       "blind-lean-audit",

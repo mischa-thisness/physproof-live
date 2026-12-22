@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.Hermitian.PositiveScaling",
   "fingerprints": {
-    "decl_sig_sha256": "7a6caacf1fee59c69ab203cd80bc47f51c50985285f8f819499faedde3eb70da",
+    "decl_sig_sha256": "edb1c88a98a749bf10412a0800d85fece0f3af828c0f987f5681dbb1634dd5bc",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves that positive real scalar multiplication scales sorted Hermitian matrix eigenvalues linearly and preserves.",
+    "plain_thesis": "Proves positive real scalar multiplication scales sorted Hermitian eigenvalues linearly in `eigenvalues₀_real_smul` and preserves spectral order and gaps.",
     "formal_envelope": "Complex Hermitian matrices over finite decidable index types scaled by strictly positive.",
     "proof_engine": "Characteristic-polynomial root mapping with multiset multiplicity preservation and monotone sorting."
   },
@@ -105,7 +105,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.HermitianPositiveScaling.eigenvalues₀_real_smul",
-    "informal_claim": "Scaling a finite complex Hermitian matrix by a positive real constant multiplies.",
+    "informal_claim": "Scaling a finite complex Hermitian matrix by a positive real constant multiplies every sorted eigenvalue by that scalar while preserving spectral order.",
     "key_tactic_idioms": [
       "simp",
       "rw",

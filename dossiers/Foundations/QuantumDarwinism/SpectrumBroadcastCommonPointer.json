@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.QuantumDarwinism.SpectrumBroadcastCommonPointer",
   "fingerprints": {
-    "decl_sig_sha256": "d7c94d9a85d02e5a65fd1973d8e2d99b93188fd686c87f3d50d9e221e863ebef",
+    "decl_sig_sha256": "2a40a345373500d634786ae0c388d4ff8588f6bde393875d69a5e361bbe2e7c9",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -78,7 +78,7 @@
   "pedagogy": {
     "physical_picture": "Separate observers achieve consensus only when their fragments record one shared system observable, tested.",
     "paper_vs_kernel_trap": "Informal arguments assume unique pointer eigenbases, whereas the kernel minimizes over compact AdmissiblePointer unitaries.",
-    "key_equation_ascii": "commonPointerLoss(rho) = min_{U in AdmissiblePointer(rho)} sum_{k=1..3} infoLoss(Frag",
+    "key_equation_ascii": "commonPointerLoss(rho) = min_{U in AdmissiblePointer(rho)} sum_{k=1..3} infoLoss(Frag)",
     "glossary_anchors": [
       "quantum-darwinism",
       "mathlib4"
@@ -105,7 +105,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "AdmissiblePointer",
+    "headline_decl": "PhysProof.QuantumDarwinism.SpectrumBroadcastCommonPointer.conditionalTotalCorrelation_rotated",
     "informal_claim": "Selects system unitaries keeping the rotated reduced state stationary under pointer dephasing.",
     "key_tactic_idioms": [
       "have",

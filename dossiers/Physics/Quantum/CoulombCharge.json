@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.CoulombCharge",
   "fingerprints": {
-    "decl_sig_sha256": "bddef4e9646799d4ea590104eff9c90ffd3bdad004cf1e4cf471b6960c45b8d7",
+    "decl_sig_sha256": "a2c8929a463dde751cf1a5412509fc2b331e640b1189256863d9399d53f0a07d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Applies to all real couplings Z in R (both attractive and repulsive.",
+    "hypothesis_delta": "Covers all real couplings Z, both attractive and repulsive, identifying the zero-charge operator with freeKinetic.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "No unbounded Coulomb Hamiltonian or.",
@@ -75,8 +75,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Coulomb Hamiltonians with different nuclear charges are distinct operators because probing them Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Informal proofs evaluate H(Z) pointwise, whereas Lean must upgrade Lp almost-everywhere equality to open-set pointwise.",
+    "physical_picture": "Distinct nuclear charges produce distinct Coulomb operators because probing them with coulombControl detects the exact coefficient of 1/|x|.",
+    "paper_vs_kernel_trap": "Informal arguments compare H(Z) pointwise, whereas coulombTestAction_charge_injective lifts almost-everywhere equality to continuous agreement away from zero.",
     "key_equation_ascii": "coulombOperator Z_1 = coulombOperator Z_2 <=> Z_1 = Z_2; H(0) = H_free",
     "glossary_anchors": [
       "gate0-anti-goodhart",

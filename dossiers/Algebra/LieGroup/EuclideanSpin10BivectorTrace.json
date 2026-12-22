@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.EuclideanSpin10BivectorTrace",
   "fingerprints": {
-    "decl_sig_sha256": "9c9412f4c2353447765fc67e010c06db1b3e7d7f01c02838be5d310c22f3329e",
+    "decl_sig_sha256": "903c28552b240ab19ee1390ad42fe814b4993171ab7f41a813877b7212d67787",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Odd cubic power required for charge-conjugation trace c",
       "formal_binder": "(i : Fin 10)",
-      "what_breaks_if_dropped": "Replacing the odd cubic product with an even quadratic product yields.",
+      "what_breaks_if_dropped": "Replacing the odd cubic product with an even quadratic product yields -16 instead of zero in chiralBivector_quadratic_trace.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.EuclideanSpin10BivectorTrace.chiralBivector_quadratic_trace",
       "witness_module": "PhysProof.Algebra.LieGroup.EuclideanSpin10BivectorTrace"
@@ -105,7 +105,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.EuclideanSpin10BivectorTrace.chiralBivectorAction_cubic_zero",
-    "informal_claim": "Any three complex linear combinations of the 45 Spin(10) bivector generators have.",
+    "informal_claim": "Three complex combinations of the 45 Spin(10) bivectors have zero cubic chiral trace.",
     "key_tactic_idioms": [
       "bit-complement flipAll a",
       "chirality preservation o",
@@ -126,5 +126,5 @@
       }
     ]
   },
-  "open_next_step": "Polarize Tr(X^3) = 0 into the symmetric d-symbol identity Tr(X."
+  "open_next_step": "Polarize Tr(X^3) = 0 into the symmetric d-symbol identity Tr(X)."
 }

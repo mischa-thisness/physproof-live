@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Complexity.CookLevin.UnaryLoops",
   "fingerprints": {
-    "decl_sig_sha256": "0d9961ab687047c2bf48a8a971c0eca472e81fbc02e4aa7054930a58d4b10fa8",
+    "decl_sig_sha256": "4e6959e43b161e0b0b75a0245b53234e5b8b5a77f57a73adc7f8f5691fed095a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -46,7 +46,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Separates reusable 1-step unary guard-pop dispatch from body-specific execution via an explicit.",
+    "hypothesis_delta": "Separates reusable 1-step unary guard-pop dispatch from body execution via an explicit body-trace premise.",
     "ecosystem_parity": {
       "novelty_class": "upstream_port",
       "mathlib4": "Adds structured counted-loop trace composition.",
@@ -91,7 +91,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Program instruction binding at loop guard label",
-      "formal_binder": "(atGuard : program guardLabel = guard counter bodyLabel",
+      "formal_binder": "(atGuard : program guardLabel = guard counter bodyLabel)",
       "what_breaks_if_dropped": "Without atGuard : program guardLabel = guard counter bodyLabel exitLabel, program.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -109,7 +109,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
-    "headline_decl": "PhysProof.CookLevin.Machines.MachineCountedLoop.loopInTime",
+    "headline_decl": "PhysProof.CookLevin.Machines.MachineUnaryCounter.counterTapes_counter",
     "informal_claim": "Given a TM2 program whose guardLabel holds the unary counter guard.",
     "key_tactic_idioms": [
       "simp",

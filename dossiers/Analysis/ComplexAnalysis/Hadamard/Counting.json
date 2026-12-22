@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ComplexAnalysis.Hadamard.Counting",
   "fingerprints": {
-    "decl_sig_sha256": "20b220f5389ea9911305548e9246296dd1c620f2307336e54f009c445d5a1204",
+    "decl_sig_sha256": "ef43bdf6b46b0d5e9a27c584b91bf93f397c726c3d8f3caf64a993488f80ca57",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -80,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "In complex analysis, an entire function's radial growth rate governs how densely its zeros can.",
+    "physical_picture": "An entire function's radial growth rate bounds its zero density inside balls through massClosedBall₀ and Jensen counting.",
     "paper_vs_kernel_trap": "Mathlib's Jensen identity absorbs origin zeros via meromorphicTrailingCoeffAt at R != 0, while bounding punctured divisor.",
     "key_equation_ascii": "logCounting (divisor f top) R = circleAverage (log ||f .||) 0 R - log ||meromorphicTr",
     "glossary_anchors": [
@@ -117,7 +117,7 @@
       "norm_num",
       "have-chain real log boun"
     ],
-    "anti_goodhart_lesson": "Jensen's formula cannot be stated cleanly by dividing by f(0); handling.",
+    "anti_goodhart_lesson": "Avoid dividing by f(0) in Jensen's formula; handle origin vanishing via massClosedBall₀ and meromorphic trailing terms.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": {

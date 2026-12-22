@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GridProductGround",
   "fingerprints": {
-    "decl_sig_sha256": "0335fbff52548a887af0e7ffb03ec6e64f0cc76bee0bf4c9a9e72eb34f245380",
+    "decl_sig_sha256": "67a1cc640226cb2b8f161a6afde913e3f43fef5889c5f1e222c4fb97e282cb44",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Constructs an uncoupled onsite grid Hamiltonian whose unique unit-gapped ground state is a classical.",
+    "plain_thesis": "Constructs an onsite grid Hamiltonian whose unique unit-gapped ground state is a classical product vector.",
     "formal_envelope": "Proves IsGridHamiltonian locality, diagonal mismatch-energy spectrum, UniqueGround, unit spectral gap, and zero.",
-    "proof_engine": "Sums diagonal single-site projectors counting Hamming mismatches from a fixed."
+    "proof_engine": "Sums diagonal single-site projectors counting Hamming mismatches from reference configuration c."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -118,5 +118,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Connect productHamiltonian via a smooth gapped adiabatic path of local."
+  "open_next_step": "Connect productHamiltonian via a smooth gapped adiabatic path of local grid terms."
 }

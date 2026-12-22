@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.PauliJordanTimeSlicing",
   "fingerprints": {
-    "decl_sig_sha256": "e3943b72097283df2e07774e80706e694c06898c4fd6f1c74d2f7f0f15057734",
+    "decl_sig_sha256": "3ea23025add07fb6b9c6dc326730339732ca220a1ba6470d1bbc4a66d2c2101b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -113,9 +113,9 @@
       "simp",
       "exact"
     ],
-    "anti_goodhart_lesson": "Prove integrable_timeKernel_spatialSlice explicitly; in Lean's Bochner integral, an unintegrable integrand evaluates.",
+    "anti_goodhart_lesson": "Prove integrable_timeKernel_spatialSlice explicitly because Lean Bochner integrals return zero on unintegrable maps.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend Schwartz time-slicing seminorm bounds to smooth spacelike Cauchy foliations with bounded."
+  "open_next_step": "Extend Schwartz time-slicing seminorm bounds to smooth spacelike Cauchy foliations with bounded derivatives."
 }

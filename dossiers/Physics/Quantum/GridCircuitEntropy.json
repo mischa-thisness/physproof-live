@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GridCircuitEntropy",
   "fingerprints": {
-    "decl_sig_sha256": "a48f3e8b289bbb0a8ea05516f787f1122fcb06eacaba3dc685822e9c8aac19d6",
+    "decl_sig_sha256": "f2c2329e57829cdd3313887c743bedc130bdcb18a8b4965c1f8bfc91d3be7a60",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Gates supported wholly inside or outside region A preserve its entropy, so only cut-crossing.",
-    "paper_vs_kernel_trap": "Paper proofs chain single-gate entropy bounds implicitly, whereas the kernel threads unit-norm invariance across every.",
+    "paper_vs_kernel_trap": "Informal arguments chain single-gate entropy inequalities implicitly, whereas abs_entropy_change_circuit threads runLocalGates_norm across every step.",
     "key_equation_ascii": "|S(runLocalGates gs Omega, A) - S(Omega, A)| <= sum_{g in gs} cost(g, A)",
     "glossary_anchors": [
       "lean4",

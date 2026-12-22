@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.ItFromBit.GapCorrectnessComputation",
   "fingerprints": {
-    "decl_sig_sha256": "cba9275635042489aefdd269090f675faf7109e590dde235af57f401ab1a9500",
+    "decl_sig_sha256": "cc8084e759600d26465501cb8ee9cebb7d9eb1ea7ef44c9665cc5477430abe45",
     "axiom_closure_sha256": "f7ea68dadcbed20e094032c05c92dbe31385eb7585787af6097f3f38d88999a1",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Develops the fuel-monotone and program-append execution calculus for Brainfuck and proves symbolic output correctness for both.",
+    "plain_thesis": "Develops fuel-monotone and append execution lemmas for Brainfuck and proves symbolic output correctness for both detectors.",
     "formal_envelope": "Pure operational verification over List BFInstruction, BFState, UInt8 unary byte streams in {1, 2}.",
     "proof_engine": "Inducts on step counts and fuel budgets to prove bfRun_fuel_mono and bfRun_append."
   },
@@ -23,7 +23,7 @@
     "adversarial_guards": [
       "PhysProof.dm2_loop_tight"
     ],
-    "audit_notes": "Zero sorrys, zero custom axioms, and zero native_decide (uses kernel decide and symbolic induction."
+    "audit_notes": "Zero sorrys, zero custom axioms, and zero native_decide (uses kernel decide and symbolic induction)."
   },
   "literature": {
     "bib_keys": [
@@ -77,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Composing fuel-bounded byte-tape transitions works like chaining deterministic discrete state maps: each phase hands a canonical.",
+    "physical_picture": "Composing bfSteps byte-tape transitions chains deterministic state maps across sequential program phases.",
     "paper_vs_kernel_trap": "Fuel-bounded evaluators do not automatically compose across program concatenation prog ++ rest because loop execution dynamically prepends.",
     "key_equation_ascii": "bfRun prog s fuel = some result -> bfRun prog s (fuel + k) = some result",
     "glossary_anchors": [

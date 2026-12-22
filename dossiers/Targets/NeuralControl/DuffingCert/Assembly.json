@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.NeuralControl.DuffingCert.Assembly",
   "fingerprints": {
-    "decl_sig_sha256": "ed5a9712c226523fda3f004d60404f6878479127695c10004242aa8d0388e924",
+    "decl_sig_sha256": "4f97e44463ed419b9f11d7a7eb645e90b1fca12171959f74f30dde7e8bec2784",
     "axiom_closure_sha256": "81657e02572e4cc2b5ba3b117b03dd405fea9e270a1dee0c62fd634d81ff744c",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Assembles the complete 592-leaf binary-space-partition CROWN certificate tree for the Track 5B neural-controlled Duffing oscillator from sharded pure-kernel.",
-    "formal_envelope": "Covers the finite CertTree data structure over duffingSpec.domain in the zero-Mathlib CIC_0 fragment; real-number semantic lifting.",
+    "formal_envelope": "Covers the finite CertTree over duffingSpec.domain in zero-Mathlib CIC_0; real lifting sits in Theorem.",
     "proof_engine": "Grafts pre-verified regional shard subtrees into duffingCertTree and discharges both full tree validity."
   },
   "epistemic_audit": {
@@ -37,12 +37,12 @@
       },
       "direct_formalized_source": {
         "bib_key": "PhysProof2026",
-        "ref": "PhysProof.Targets.NeuralControl.DuffingCert.Assembly (P",
+        "ref": "PhysProof.Targets.NeuralControl.DuffingCert.Assembly (P)",
         "role": "Zero-Mathlib sharded composition and pure-kernel decide discharge of the 592-leaf Duffing CROWN."
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Factors off-kernel branch-and-bound tree discovery (physproof-forge) from in-kernel verification: the Lean kernel replays only the compact.",
+    "hypothesis_delta": "Separates off-kernel branch-and-bound discovery from in-kernel replay: the Lean kernel checks only the compact 592-leaf tree.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Zero-Mathlib module importing only sharded certificate trees; independent of Mathlib4.",
@@ -78,7 +78,7 @@
   "pedagogy": {
     "physical_picture": "Partitioning the 2D position-velocity state box of the nonlinear Duffing oscillator into 592 adaptive rectangular cells lets linear.",
     "paper_vs_kernel_trap": "Monolithic branch-and-bound certificates either hit kernel heartbeat timeouts or tempt authors to bypass the kernel with native_decide; sharding.",
-    "key_equation_ascii": "checkCertTree(duffingSpec, domain, duffingCertTree) = true  &  leafCount(duffingCertT",
+    "key_equation_ascii": "checkCertTree(duffingSpec, domain, duffingCertTree) = true  &  leafCount(duffingCertT)",
     "glossary_anchors": [
       "decide",
       "lyapunov-crown",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.HermiteRapidDecrease",
   "fingerprints": {
-    "decl_sig_sha256": "a9fe572a2f9572ef1381f2ee7a3652bd14447a3f84cf03a8c6a6f30b01f069d6",
+    "decl_sig_sha256": "4c030814cf7d75bfab1d0d616348f6de5d2690303e78e0a7c7ee0bb5171cad11",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -116,7 +116,7 @@
       "simp",
       "ring"
     ],
-    "anti_goodhart_lesson": "Includes hermiteCoeffReal_zero_bumpSchwartz_pos proving a compactly supported bump function has strictly.",
+    "anti_goodhart_lesson": "Includes hermiteCoeffReal_zero_bumpSchwartz_pos proving a compactly supported bump function has strictly positive zeroth Hermite coefficient.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

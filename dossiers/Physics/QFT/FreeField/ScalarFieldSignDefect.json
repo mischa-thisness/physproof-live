@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect",
   "fingerprints": {
-    "decl_sig_sha256": "5b6af180a885d39dd8da8ad8c65b2af29a2592631c6f64c60d3ea81f28c2dfd4",
+    "decl_sig_sha256": "4a73390c7c075bee391c2e4188edf0b2d231d678e3d064c9e574a865e20de908",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves that the earlier forward Fourier free scalar axiom bundle contradicts relativistic spectral positivity.",
-    "formal_envelope": "Differentiates one-particle mass-shell time-shift phase orbits in L2 norm against Schwartz smearings.",
-    "proof_engine": "Uses dominated convergence on temperate mass-shell difference quotients and explicit."
+    "plain_thesis": "Refutes inconsistent pre-S919 free-scalar axioms from a mismatched Fourier phase sign.",
+    "formal_envelope": "Derives contradiction via L2_quot_tendsto and massShellRestrictionFn_not_forwardPhase.",
+    "proof_engine": "Uses dominated convergence on temperate mass-shell difference quotients Qm."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -24,7 +24,7 @@
       "PhysProof.FreeScalarSignDefect.massShellRestrictionFn_not_forwardPhase",
       "PhysProof.FreeScalarSignDefect.pre_s919_free_scalar_axioms_inconsistent"
     ],
-    "audit_notes": "Pure-kernel CC0-1.0 metatheoretic audit record verified by AssertPureKernel with zero custom axioms."
+    "audit_notes": "Pure-kernel CC0-1.0 refutation record (0 sorrys, 0 axioms)."
   },
   "literature": {
     "bib_keys": [
@@ -44,7 +44,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Converts an informal Fourier sign warning into a kernel-checked impossibility theorem using.",
+    "hypothesis_delta": "Formalizes the Fourier sign mismatch as massShellRestrictionFn_not_forwardPhase.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Has SchwartzMap and dominated convergence.",
@@ -90,7 +90,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Time-translation Fourier phase intertwining",
-      "formal_binder": "(hshift : ∀ (t : ℝ) (f : SchwartzSpace4) (p : Euclidean",
+      "formal_binder": "(hshift : ∀ (t : ℝ) (f : SchwartzSpace4) (p : Euclidean))",
       "what_breaks_if_dropped": "Without intertwining spacetime time shifts with mass-shell phase multiplication, the L2.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
@@ -109,15 +109,15 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.FreeScalarSignDefect.L2_quot_tendsto",
-    "informal_claim": "The mass-shell L2 difference quotient of time-shifted Schwartz test functions converges.",
+    "informal_claim": "Time-shifted Schwartz mass-shell L2 difference quotients converge strongly.",
     "key_tactic_idioms": [
       "have",
       "rw",
       "Dominated convergence on"
     ],
-    "anti_goodhart_lesson": "Axiomatizing fields without constructing an inhabitant risks hidden contradiction where.",
+    "anti_goodhart_lesson": "Axiomatizing fields without an inhabitant hides contradictions like the inconsistent forward Fourier sign.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Extend automated phase-sign and inhabitedness consistency checks to Dirac spinor."
+  "open_next_step": "Audit phase-sign consistency for Dirac spinor axioms."
 }

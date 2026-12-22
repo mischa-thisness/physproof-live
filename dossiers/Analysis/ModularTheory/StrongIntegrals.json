@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ModularTheory.StrongIntegrals",
   "fingerprints": {
-    "decl_sig_sha256": "dcba10a05c99f6afec9b68c432284d89f3929512165dd10ba6728c4b58830709",
+    "decl_sig_sha256": "2bbd8a3cce6c00a9944506a5a28c6b2e48c91e043fc0ed3b7907c29e0c58e828",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -17,7 +17,7 @@
     }
   },
   "summary": {
-    "plain_thesis": "Constructs Banach-space strong operator integrals against integrable scalar kernels and proves positivity of bounded.",
+    "plain_thesis": "Constructs Banach strong operator integrals against integrable kernels and proves Gaussian cutoff positivity.",
     "formal_envelope": "Covers strongly continuous bounded operator families on complex normed spaces and continuous.",
     "proof_engine": "Pointwise Bochner integrability bounds, simple-function approximations of continuous positive kernels."
   },
@@ -80,7 +80,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Weighting a strongly continuous bounded operator orbit by an integrable scalar envelope produces Formalized and typechecked directly inside the Lean.",
+    "physical_picture": "Weighting a strongly continuous bounded operator orbit by an integrable kernel produces `strongIntegral` with controlled norm.",
     "paper_vs_kernel_trap": "Strong continuity does not yield operator-norm Bochner measurability, so Lean integrates vector evaluations pointwise.",
     "key_equation_ascii": "(strongIntegral k F) h = int k(t) F(t) h dt,  ||strongIntegral k F|| <= ||k||_1 * C",
     "glossary_anchors": [

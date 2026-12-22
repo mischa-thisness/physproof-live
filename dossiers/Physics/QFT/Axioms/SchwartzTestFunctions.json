@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.Axioms.SchwartzTestFunctions",
   "fingerprints": {
-    "decl_sig_sha256": "3b32377b74596fccbc889d4000be7a777bb843f0f886cb48abe2d6fd6e70683e",
+    "decl_sig_sha256": "667ccfa1f804489efe019359c3ce646777061091f9033ed65f8fc79fdee7f97b",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -79,8 +79,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Positive-time Euclidean Schwartz test functions modulo reflection-pairing null vectors model a pre-Hilbert Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
-    "paper_vs_kernel_trap": "Textbooks quotient immediately, whereas Lean requires proving Cauchy-Schwarz null-set linearity and positive-time invariance Formalized and typechecked directly inside the Lean 4 kernel without unverified.",
+    "physical_picture": "Positive-time Test packets modulo null vectors of the reflection pairing yield OSPreHilbert, preserving nonzero integral functionals against coboundaries.",
+    "paper_vs_kernel_trap": "Textbooks form the OS Hilbert quotient immediately, whereas Lean first proves Cauchy-Schwarz null-set linearity in IsOSReflectionPositive.apply_eq_zero_of_self_eq_zero.",
     "key_equation_ascii": "|B(Theta f, g)|^2 <= B(Theta f, f) * B(Theta g, g); integral_n(f - translate a f) = 0",
     "glossary_anchors": [
       "assert-pure-kernel",

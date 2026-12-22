@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.SorkinEnsembleEstimator",
   "fingerprints": {
-    "decl_sig_sha256": "1f06081fd7e2ad8f531f886e6b56ef8bc60605723f9ecd24e2d061d15cf7237b",
+    "decl_sig_sha256": "2c746c3631b9cdebab15821764850fed70e4292a7495ac0f590084bdaaaf7105",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "9cfe0bbca7d55933ec59ed8a0efe39f7b6d96977bd21bab1933ac3667cadc269"
   },
@@ -86,8 +86,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Dividing the cycle-averaged third-order Sorkin residual by the cycle-averaged Formalized and typechecked directly inside the Lean 4 kernel.",
-    "paper_vs_kernel_trap": "Experimental papers often equate per-cycle averaged kappa with the ratio of ensemble Formalized and typechecked directly inside the Lean.",
+    "physical_picture": "Dividing ensemble-averaged residual by ensemble-averaged scale produces ratioOfMeans, differing from meanOfRatios by scaleCovariance.",
+    "paper_vs_kernel_trap": "Experimental notes equate averaged κ with ratioOfMeans, whereas averaging_order_counterexample proves they diverge across cycles.",
     "key_equation_ascii": "ratioOfMeans(e) = meanOfRatios(e) + scal",
     "glossary_anchors": [
       "empirical-omnibus"
@@ -96,7 +96,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Constant pairwise interference scale",
-      "formal_binder": "(hscale : ∀ i, (e.cycle i).pairScale",
+      "formal_binder": "(hscale : ∀ i, (e.cycle i).pairScale)",
       "what_breaks_if_dropped": "When pairScale varies across cycles, nonzero.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.Quantum.SorkinEnsembleEstimator.averaging_order_counterexample",
@@ -112,21 +112,21 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless ratio",
-    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h =",
+    "si_dimensions": "1 (dimensionless ratio)",
+    "codata_or_pdg_anchor": "CODATA 2022 Planck constant h.",
     "characteristic_lab_scale": "10^2 to 10^4 phase cycles at 810 nm",
     "breakdown_scale": "Mean pairwise visibility scaleMean",
     "falsification_protocol": {
-      "observable_inequality": "|ratioOfMeans| <= 8 * average(eta) /",
+      "observable_inequality": "|ratioOfMeans| <= 8 * average(eta).",
       "apparatus_class": "Phase-scanned multi-path optical",
-      "refuting_outcome": "Ensemble |ratioOfMeans| > 8 *",
+      "refuting_outcome": "Ensemble |ratioOfMeans| > 8.",
       "executable_check_ref": "PhysProof.sorkin_ens_w6_covariance_discrepancy_and_two_draw_exclusion_matches_derived"
     }
   },
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Quantum.SorkinEnsembleEstimator.Ensemble.ratioOfMeans_eq_mean_add_covariance",
-    "informal_claim": "For any finite Sorkin ensemble with strictly.",
+    "informal_claim": "For a finite Sorkin Ensemble with positive scaleMean, ratioOfMeans equals meanOfRatios plus scaleCovariance.",
     "key_tactic_idioms": [
       "rw",
       "have"

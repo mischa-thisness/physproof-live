@@ -1171,6 +1171,13 @@ export function createDossierUi(ctx) {
           // Pedagogy & "Paper-vs-Kernel Trap" Callout + Clickable #glossary/<term> Pills (Dossier v3)
           if (rd.pedagogy) {
             const ped = rd.pedagogy;
+            const hasPedContent = Boolean(
+              ped.physical_picture ||
+              ped.paper_vs_kernel_trap ||
+              ped.key_equation_ascii ||
+              (Array.isArray(ped.glossary_anchors) && ped.glossary_anchors.length > 0)
+            );
+            if (hasPedContent) {
             const pedCard = document.createElement('div');
             pedCard.className = 'md-v3-card is-ped';
             const pedHdr = document.createElement('div');
@@ -1214,6 +1221,7 @@ export function createDossierUi(ctx) {
               pedCard.appendChild(gRow);
             }
             z3.appendChild(pedCard);
+            }
           }
 
           // "Break the Theorem!" Drop-a-Hypothesis Counterfactual Table (Dossier v3)

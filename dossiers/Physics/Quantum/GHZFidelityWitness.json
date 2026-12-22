@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GHZFidelityWitness",
   "fingerprints": {
-    "decl_sig_sha256": "9ef19663dcccdde1554630e8e4261ca5f30efa6dfa149903ab44f5297d502d2a",
+    "decl_sig_sha256": "8c5053f1d25726c2fabbfb7f93915537442c6d839fc3901565769b3062d679de",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "0d6f6bd2aa9f66446859e1c8b9194d1af8202e98f2835836ee99dafe77ade7e3"
   },
@@ -85,7 +85,7 @@
   "pedagogy": {
     "physical_picture": "A factorized cut state aligns no better than the largest squared Schmidt.",
     "paper_vs_kernel_trap": "This module supplies explicit orthonormal Schmidt expansions for each cut isometry.",
-    "key_equation_ascii": "|<sum_i s_i (a_i (x) b_i), x (x) y>|^2 <",
+    "key_equation_ascii": "ensembleFidelity target weight state ≤ ceiling",
     "glossary_anchors": [
       "assert-pure-kernel"
     ]
@@ -93,7 +93,7 @@
   "counterfactuals": [
     {
       "hypothesis_label": "Orthonormality of Schmidt branch",
-      "formal_binder": "(ha : Orthonormal ℂ a) (hb : Orthono",
+      "formal_binder": "(ha : Orthonormal ℂ a) (hb : Orthono)",
       "what_breaks_if_dropped": "If branch vectors are nonorthogonal, Bessel's.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.GHZFidelityWitness.nonorthogonal_branch_control",
@@ -109,12 +109,12 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "1 (dimensionless squared overlap",
+    "si_dimensions": "1 (dimensionless squared overlap)",
     "codata_or_pdg_anchor": "CODATA 2022 h = 6.62607015e-34 J s",
     "characteristic_lab_scale": "6-photon branching benchmark",
     "breakdown_scale": "Nonzero branch overlap |<a_0, a_1>|",
     "falsification_protocol": {
-      "observable_inequality": "ensembleFidelity(balancedTarget, w",
+      "observable_inequality": "ensembleFidelity(balancedTarget, w)",
       "apparatus_class": "Multi-photon polarization",
       "refuting_outcome": "Prepared incoherent mixture",
       "executable_check_ref": "PhysProof.ghz_bip_w26_cut_product_headroom_and_setting_a_lower_excess_matches_derived"

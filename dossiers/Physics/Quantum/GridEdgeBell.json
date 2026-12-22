@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Quantum.GridEdgeBell",
   "fingerprints": {
-    "decl_sig_sha256": "65ad8ac128b188c25599dae3b751684a2984bdd655310d30d322ec1fd44f205a",
+    "decl_sig_sha256": "5ddaced4877e54b191817615cc79118db0515de7b604f3e3c3f5c1be1800d935",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -41,7 +41,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Prepares a single isolated Bell bond inside an unentangled zero-state qubit grid rather.",
+    "hypothesis_delta": "Prepares an isolated Bell bond on any forward grid edge inside a zero-state qubit lattice instead of assuming an abstract two-qubit pair.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Provides Equiv and Finset doubletons.",
@@ -116,5 +116,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Tensor disjoint Edge L Bell gates across a maximal matching."
+  "open_next_step": "Compose disjoint edgeBellGate layers on Edge L pairs."
 }

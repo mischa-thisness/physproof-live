@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Cognition.BisimUndecidable",
   "fingerprints": {
-    "decl_sig_sha256": "5342849a621380e7bede54ab836f4fbc63e4d919091d0e480375658e10f76151",
+    "decl_sig_sha256": "92542dad77a695661686edf61b105e93e8390469304c7a5364bef79fa89b70a3",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -78,8 +78,8 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Pure computability metatheory with zero physical dynamics: in any Gödel-numbered programming formalism Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "Two traps matter: first, the kernel defines no CogArch-ADL syntax, cognitive modules Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Recasts architectural equivalence as extensional equality of partial-recursive evaluation functions via Rice's theorem on Nat.Partrec.Code.",
+    "paper_vs_kernel_trap": "cogarch_bisim_undecidable aliases ADLProgram directly to Nat.Partrec.Code rather than defining any cognitive architecture grammar, modules, or working memory.",
     "key_equation_ascii": "not ComputablePred (fun a : ADLProgram => Bisimilar a a0)",
     "glossary_anchors": [
       "computability-bb-ck",
@@ -108,7 +108,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.Cognition.cogarch_bisim_undecidable",
-    "informal_claim": "For every fixed partial-recursive code a0 : Nat.Partrec.Code (aliased.",
+    "informal_claim": "For any fixed partial-recursive code a0, extensional behavioral equivalence Bisimilar to a0 is not a computable predicate.",
     "key_tactic_idioms": [
       "have",
       "simp",

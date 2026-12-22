@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.ThirdParty.DeepMind.GaugePiThree.Defs",
   "fingerprints": {
-    "decl_sig_sha256": "42ad1ecfb79a36da2a4a7f77ccf00ce47dfb78996591550da53d5a2ac1a06361",
+    "decl_sig_sha256": "d299c9186ac0423200d53f6bfe07d4bedce9e5376bd6b06474de3b60fe7f1775",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -17,7 +17,7 @@
     }
   },
   "summary": {
-    "plain_thesis": "Defines normed adjoint Lie-algebra fibers, principal connections with curvature two-forms, and compactified spatial gauge carriers without.",
+    "plain_thesis": "Defines normed adjoint Lie-algebra fibers, principal connections, and closed-ball spatial gauge carriers without extra bundle axioms.",
     "formal_envelope": "Covers smooth Lie groups over normed real model spaces, principal bundles, and smooth gauge.",
     "proof_engine": "Transports vector space, norm, metric, and continuous Lie bracket structures across type."
   },
@@ -109,7 +109,7 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "Apache-2.0:attribution-required",
-    "headline_decl": "AdjointLieFiber",
+    "headline_decl": "Papers.arxiv_2502_16151.mem_boundaryConstantGaugeSubgroup_iff_exists_const",
     "informal_claim": "Packages a Lie group tangent model space as a dedicated normed real Lie algebra.",
     "key_tactic_idioms": [
       "simp",

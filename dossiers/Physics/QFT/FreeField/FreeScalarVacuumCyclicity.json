@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarVacuumCyclicity",
   "fingerprints": {
-    "decl_sig_sha256": "159e9b61ba2d075d80188d7dded1d3dc9f17fac9138f542290acc382f2f6873d",
+    "decl_sig_sha256": "279e3c47a23e734374edae945cee7f778eaf0560fc67bc4271e34d1cc588ced7",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves that the vacuum vector is cyclic for the global bounded Segal C*-algebra.",
+    "plain_thesis": "Proves vacuum cyclicity for the global bounded Segal C*-algebra.",
     "formal_envelope": "Covers FreeScalarVacuumAlgebraNet.globalAlgebra on ScalarFockSpace for m > 0 and general segalLocalAlgebra S.",
     "proof_engine": "Shows the closed vacuum orbit is invariant under unbounded Segal."
   },
@@ -24,7 +24,7 @@
       "PhysProof.FreeScalarVacuumCyclicity.scalarAlgebra_not_cyclic",
       "PhysProof.VacuumAlgebraCyclicity.scalar_not_denseRange"
     ],
-    "audit_notes": "Pure-kernel CC0-1.0 proof of global vacuum cyclicity with zero sorrys, zero custom."
+    "audit_notes": "Pure-kernel CC0-1.0 proof (0 sorrys, 0 axioms)."
   },
   "literature": {
     "bib_keys": [
@@ -78,9 +78,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Although the global C*-algebra contains only bounded unitary field exponentials, strong difference quotients Formalized.",
+    "physical_picture": "Strong difference quotients recover unbounded segalField actions from bounded globalAlgebra unitaries on vacuum.",
     "paper_vs_kernel_trap": "Textbooks apply unbounded field polynomials directly, whereas C*-subalgebras contain only bounded operators and require closed-orbit.",
-    "key_equation_ascii": "Dense(span(S)) -> DenseRange(A in segalLocalAlgebra(S) |-> A(Omega));  DenseRange(glo",
+    "key_equation_ascii": "Dense(span(S)) -> DenseRange(A in segalLocalAlgebra(S) |-> A(Omega));  DenseRange(glo)",
     "glossary_anchors": [
       "aqft-wightman",
       "assert-pure-kernel"
@@ -90,7 +90,7 @@
     {
       "hypothesis_label": "Dense complex span of one-particle test generators",
       "formal_binder": "(hS : Dense ((Submodule.span ℂ S) : Set h))",
-      "what_breaks_if_dropped": "Without dense generator span, such as the empty set generating.",
+      "what_breaks_if_dropped": "Without dense generator span, such as the empty set generating scalars, vacuum evaluation fails to be dense.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.FreeScalarVacuumCyclicity.scalarAlgebra_not_cyclic",
       "witness_module": "PhysProof.Physics.QFT.FreeField.FreeScalarVacuumCyclicity"
@@ -115,9 +115,9 @@
       "apply",
       "rw"
     ],
-    "anti_goodhart_lesson": "Pairing denseRange_vacuumEvaluation with scalarAlgebra_not_cyclic proves ScalarFockSpace is non-trivial and precludes.",
+    "anti_goodhart_lesson": "Pairing denseRange_vacuumEvaluation with scalarAlgebra_not_cyclic proves ScalarFockSpace is nontrivial and blocks vacuous cyclicity.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Combine global vacuum cyclicity with future-tube analytic continuation to deduce."
+  "open_next_step": "Prove Reeh-Schlieder cyclicity for bounded regions."
 }

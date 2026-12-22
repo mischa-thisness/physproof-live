@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.Measure.SignedRiesz",
   "fingerprints": {
-    "decl_sig_sha256": "b8943d95e1430f7bba6420153861e9fb96101730a5025ef2137dbe22e0bf0d9e",
+    "decl_sig_sha256": "c2f5e4c846463e441fa61cb43c77cc03f0611a9a5faf5aea95babfc838759ef2",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Constructs the Riesz-Kantorovich functional decomposition on C(K, R) and proves unique signed Riesz-Markov-Kakutani measure representation.",
+    "plain_thesis": "Builds the Riesz-Kantorovich decomposition on continuous functions and proves unique signed Riesz representation.",
     "formal_envelope": "Covers continuous linear functionals on C(K, R) for compact Hausdorff locally compact Borel spaces.",
     "proof_engine": "Defines constrained cone suprema, proves Riesz lattice additivity, and extends by lattice."
   },
@@ -113,7 +113,7 @@
       "exact",
       "refine"
     ],
-    "anti_goodhart_lesson": "Subadditivity requires Riesz lattice splitting of 0 <= h <= f +.",
+    "anti_goodhart_lesson": "Subadditivity of `bddPosPart` needs Riesz lattice splitting below a nonnegative sum.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.FreeField.FreeScalarJointAnalyticity",
   "fingerprints": {
-    "decl_sig_sha256": "a1a1978d893ab85448a2eaf560430fc339ec13b3e97786c69564e7285225c0fe",
+    "decl_sig_sha256": "f50a36c781847d944829ca98aa59916bb4dc9ecf464b0bcc8f9a7ea7cbc96e06",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,7 +12,7 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves pure-kernel C^d polydisc power-series analyticity from joint.",
+    "plain_thesis": "Proves pure-kernel C^d polydisc power-series analyticity from joint complex differentiability.",
     "formal_envelope": "Derives d-dimensional torus Cauchy integral power-series.",
     "proof_engine": "Integrates product Cauchy kernels over UnitAddTorus."
   },
@@ -80,9 +80,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Because the relativistic vacuum contains only positive-energy modes, smeared free scalar Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "paper_vs_kernel_trap": "AQFT texts often invoke Hartogs separate-to-joint analyticity as a black box; here explicit Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
-    "key_equation_ascii": "g(c + h) = int_{T^d} prod_i K_r(h_i, theta_i) g(c",
+    "physical_picture": "Positive-energy vacuum states let smeared free-scalar correlations continue holomorphically via multidimensional polydisc Cauchy integrals.",
+    "paper_vs_kernel_trap": "AQFT proofs invoke Hartogs separate-to-joint analyticity silently, whereas Lean constructs torus cauchyKernel power series explicitly.",
+    "key_equation_ascii": "g(c + h) = int_{T^d} prod_i K_r(h_i, theta_i) g(c)",
     "glossary_anchors": [
       "aqft-wightman"
     ]
@@ -91,7 +91,7 @@
     {
       "hypothesis_label": "Complex holomorphicity vs real smoothness",
       "formal_binder": "(hg : DiffContOnCl ℂ g (ball c r))",
-      "what_breaks_if_dropped": "Dropping complex C-differentiability in favor of real.",
+      "what_breaks_if_dropped": "Dropping C-differentiability fails analyticity: conj_coord0_not_analyticAt refutes coordinate conjugation.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.FreeScalarJointAnalyticity.conj_coord0_not_analyticAt",
       "witness_module": "PhysProof.Physics.QFT.FreeField.FreeScalarJointAnalyticity"
@@ -114,7 +114,7 @@
       "d-fold product Cau",
       "tube analytic cont"
     ],
-    "anti_goodhart_lesson": "Pairing joint-analyticity theorems with explicit.",
+    "anti_goodhart_lesson": "Pair joint-analyticity theorems with real-smooth non-holomorphic counterexamples like conj_coord0_not_analyticAt.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

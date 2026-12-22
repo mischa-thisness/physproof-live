@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerDimensionConsistency",
   "fingerprints": {
-    "decl_sig_sha256": "2f02be85860502fec2e62da75ef90b78499ce8b121e26ad595ab232c0ecf0c10",
+    "decl_sig_sha256": "46f0af97ffdc244931fbaf8bf4f6d81866234424c68df93e53352352177e28c6",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Constructs the clipped inverse Myrheim-Meyer dimension estimator on [2, inf) and proves filter consistency for d.",
-    "formal_envelope": "Pure-kernel theorems invert ratio on (0, 1/4] via Option R (returning none for r.",
+    "formal_envelope": "Pure-kernel theorems invert ratio on (0, 1/4] via Option Real, returning none for nonpositive inputs and capping values above 1/4 at dimension 2.",
     "proof_engine": "Strict monotonicity inversion, filter continuity, and strong-law composition."
   },
   "epistemic_audit": {
@@ -76,8 +76,8 @@
   },
   "pedagogy": {
     "physical_picture": "Inverting the N^2-normalized directed causal-pair ratio recovers effective dimension d >= 2, converging almost surely.",
-    "paper_vs_kernel_trap": "Finite samples can yield zero causal pairs (r = 0) or overshoot the 1/4 two-dimensional continuum ceiling.",
-    "key_equation_ascii": "estimate(r) = some d <-> r > 0 and d >= 2 and ratio(d) = min(r, 1/4);  estimate(C_n /",
+    "paper_vs_kernel_trap": "Finite samples in ae_dimension_consistency can yield zero causal pairs or overshoot the 1/4 two-dimensional Myrheim-Meyer continuum ceiling.",
+    "key_equation_ascii": "estimate(r) = some d <-> r > 0 and d >= 2 and ratio(d) = min(r, 1/4);  estimate(C_n)",
     "glossary_anchors": [
       "causal-set-pregeometry",
       "mathlib4"
@@ -87,7 +87,7 @@
     {
       "hypothesis_label": "Strictly positive observed pair ratio",
       "formal_binder": "(hr : 0 < r)",
-      "what_breaks_if_dropped": "For r <= 0 (including r = 0), min(r, 1/4) = r <=.",
+      "what_breaks_if_dropped": "For r <= 0 (including r = 0), min(r, 1/4) = r.",
       "witness_kind": "kernel_theorem",
       "kernel_witness_decl": "PhysProof.MyrheimMeyerDimensionConsistency.estimate_zero",
       "witness_module": "PhysProof.Foundations.Pregeometry.MyrheimMeyerDimensionConsistency"
@@ -105,7 +105,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.MyrheimMeyerDimensionConsistency.ae_dimension_consistency",
-    "informal_claim": "Every positive input ratio r > 0 admits a unique real dimension d >=.",
+    "informal_claim": "Every positive input ratio r admits a unique real dimension d at least 2 solving ratio(d) = min(r, 1/4).",
     "key_tactic_idioms": [
       "have",
       "linarith",

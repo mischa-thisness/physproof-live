@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Targets.NeuralControl.DuffingCert.Shard14",
   "fingerprints": {
-    "decl_sig_sha256": "037f225305e0b26939dd753b008d57d69bc5d8f44ab1451679fb1d0d6e957bb3",
+    "decl_sig_sha256": "91c689b1280c33bdaa3972c6fa95f65e4253a62da90b4f98d092581e0eec6a3a",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Dyadic x and v splits partition sub-box 14 into nine Lyapunov-decreasing cells and one high-velocity outsideSublevel.",
-    "paper_vs_kernel_trap": "Proves only Boolean tree acceptance on integer box shardBox14; real soundness and full domain union live outside.",
+    "paper_vs_kernel_trap": "Proves discrete replay on shardBox14 only; physical trajectory soundness lives outside this leaf shard.",
     "key_equation_ascii": "checkCertTree duffingSpec shardBox14 shardTree14 = true",
     "glossary_anchors": [
       "lyapunov-crown",

@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.Classical.Maxwell",
   "fingerprints": {
-    "decl_sig_sha256": "8b778c6f2d8fdeb5a7ea9db5233626a20359f1426ff3eb1779effa4b90f70737",
+    "decl_sig_sha256": "e190e34dec2058bf5c970208759e8f6a91220644a67555772114272f981dff6d",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -12,9 +12,9 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Realizes flat-Minkowski classical electromagnetism as Lie-algebra-level abelian Yang-Mills theory over R with vanishing Lie bracket, proving.",
+    "plain_thesis": "Realizes flat-Minkowski classical electromagnetism as abelian Yang-Mills theory over R with vanishing bracket, proving Bianchi and 3+1 equations.",
     "formal_envelope": "Globally C^infinity four-potentials A : ElectromagneticPotential (GaugeField R on Fin 4 -> R).",
-    "proof_engine": "Specialization of Yang-Mills fieldStrength, Schwarz second-derivative symmetry, and Fin 4 index splitting."
+    "proof_engine": "Specializes Yang-Mills fieldStrength, Schwarz second-derivative symmetry, and Fin 4 index case splits."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -127,5 +127,5 @@
       }
     ]
   },
-  "open_next_step": "Derive covariant four-current conservation d_mu J^mu = 0 from antisymmetry of F^{mu."
+  "open_next_step": "Derive covariant four-current conservation d_mu J^mu = 0 from antisymmetry of F^{mu}."
 }

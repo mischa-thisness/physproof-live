@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Analysis.ContinuousKernelHilbertSchmidt",
   "fingerprints": {
-    "decl_sig_sha256": "59cd8920241e22b0659eb3561e988eeb957164a829c27deca64ae8e6e0e0046e",
+    "decl_sig_sha256": "051f50063c70ad362c598ee2ef79cf6fb086eac8c8bd490085182d2acc81c81a",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Pure functional analysis module proving continuous kernels on compact finite Borel spaces define Hilbert-Schmidt.",
     "formal_envelope": "Requires compact finite Borel measure spaces without T2Space, proving RCLike Parseval identities.",
-    "proof_engine": "Combines row-wise Parseval identities with uniform monotone convergence on compact."
+    "proof_engine": "Combines row-wise Parseval identities with uniform Dini monotone convergence on compact product domains."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -46,7 +46,7 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Specializes Reed-Simon joint L2 Hilbert-Schmidt kernel theory to continuous kernels on compact.",
+    "hypothesis_delta": "Specializes Reed-Simon joint L2 Hilbert-Schmidt kernel theory to continuous kernels on compact finite-measure spaces.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Provides HilbertBasis and Lp but.",
@@ -110,7 +110,7 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.ContinuousKernelHilbertSchmidt.hasSum_norm_sq_kernelOperator_eq_integral_kernel",
-    "informal_claim": "Across any Hilbert basis of L2, the squared norms of a continuous.",
+    "informal_claim": "Across any Hilbert basis of L2, the squared norms of a continuous kernel operator sum to the double integral of the squared kernel modulus.",
     "key_tactic_idioms": [
       "have",
       "rw",

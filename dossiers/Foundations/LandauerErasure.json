@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationThermodynamics.LandauerErasure",
   "fingerprints": {
-    "decl_sig_sha256": "a98b83a3c90850aa8226f2ad85efdc1b8d2af4262314aff4da3f67a599f71a92",
+    "decl_sig_sha256": "22071e3976da088f0c880b1c8262556b145b815135ed73c88cc021ee6b0818b0",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "16b96df185a36e856fd82f7a9ab93f603fe178b19843186859db3dd3620387e3"
   },
@@ -40,17 +40,17 @@
     "lineage": {
       "origin": {
         "bib_key": "Berut2012",
-        "ref": "Nature 483, 187 (Exper",
+        "ref": "Nature 483, 187 (Exper)",
         "role": "Landmark colloidal-trap verification anchoring."
       },
       "direct_formalized_source": {
         "bib_key": "Berut2012",
-        "ref": "New J. Phys. 16, 103011, Thm. 2 and Eq. (4) (Exact fini",
+        "ref": "New J. Phys. 16, 103011, Thm. 2 and Eq. (4) (Exact fini)",
         "role": "Direct mathematical identity formalized in reeb_wolf_identity for finite classical bijections"
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Specializes Reeb and Wolf (2014, Thm.",
+    "hypothesis_delta": "Specializes Reeb-Wolf finite-bath bounds to a classical bit and Gibbs bath.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib lacks Gibbs partition thermodynamics.",
@@ -90,7 +90,7 @@
     "corpus_validation_links": [],
     "benchmarks": [
       {
-        "experiment": "Quantum Landauer erasure, Fe8 molecular nanomagnets at 1 K (Gaudenzi 2",
+        "experiment": "Fe8 erasure at 1 K (Gaudenzi 2018).",
         "bib_key": "Gaudenzi2018",
         "citation_key": "doi:10.1038/s41567-018-0070-7",
         "year": 2018,
@@ -124,9 +124,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Bijective microstate evolution conserves joint Shannon entropy H(S, B), so Formalized and typechecked directly.",
-    "paper_vs_kernel_trap": "Textbooks state exact zero-error bit erasure at cost k_B T ln 2 Formalized and typechecked.",
-    "key_equation_ascii": "beta * Q_bath = (H(S) - H(S')) + I(S'; B",
+    "physical_picture": "Bijective dynamics conserve joint system-bath entropy, balancing bit entropy loss against heat in bathHeat.",
+    "paper_vs_kernel_trap": "Nonzero erasure error lowers the k_B T ln 2 bound by binary entropy.",
+    "key_equation_ascii": "beta * Q_bath = (H(S) - H(S')) + I(S'; B)",
     "glossary_anchors": []
   },
   "counterfactuals": [
@@ -148,9 +148,9 @@
     "cross_pillar_bridges": []
   },
   "metrology_si": {
-    "si_dimensions": "kg m^2 s^-2 (energy in joules J",
+    "si_dimensions": "kg m^2 s^-2 (energy in joules J)",
     "codata_or_pdg_anchor": "CODATA 2022 exact Boltzmann",
-    "characteristic_lab_scale": "2.87 zJ/bit at 300 K (Jun 2014 ~1.0",
+    "characteristic_lab_scale": "2.87 zJ/bit at 300 K (Jun 2014 ~1.0)",
     "breakdown_scale": "Sub-picosecond CMOS or fast",
     "falsification_protocol": {
       "observable_inequality": "beta * Q_bath >= ln 2 - h_2(eps)",

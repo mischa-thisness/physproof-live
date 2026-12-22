@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Physics.QFT.HKClustering.ZeroMomentumGeometry",
   "fingerprints": {
-    "decl_sig_sha256": "39eb45f8a1055e0d4c077912850be01f26c45d9267e80364f0ef97895e0ad600",
+    "decl_sig_sha256": "0cd10c5d903a0bf09c2f87e11efaf73d6c904ac4c4aab4646f2b9174d08822f4",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -14,7 +14,7 @@
   "summary": {
     "plain_thesis": "Constructs the momentum-space measure, Lorentz-invariant mass-gap band, piecewise four-momentum map, and unitary Poincare representation.",
     "formal_envelope": "Operates on L2 of R^4 under Lebesgue measure plus a Dirac origin.",
-    "proof_engine": "Verifies orthochronous Lorentz invariance of the timelike band and builds."
+    "proof_engine": "Verifies orthochronous Lorentz invariance of the timelike band and builds the isometric representation iso."
   },
   "epistemic_audit": {
     "headline_scope_grade": "none",
@@ -77,7 +77,7 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Continuum R^4 gains a point atom at zero while every wavepacket mode outside Formalized and typechecked directly inside the Lean 4 kernel without unverified domain shortcuts.",
+    "physical_picture": "Measure meas adds a Dirac atom at zero to Lebesgue R4 while q zeroes momenta outside band.",
     "paper_vs_kernel_trap": "Informal intuition equates zero four-momentum with the origin, whereas the indicator map q assigns zero.",
     "key_equation_ascii": "meas = volume + dirac(0); q(Delta, p) = p if p in band(Delta) else 0",
     "glossary_anchors": [
