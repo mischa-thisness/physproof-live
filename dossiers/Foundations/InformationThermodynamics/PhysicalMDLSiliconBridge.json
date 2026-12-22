@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Foundations.InformationThermodynamics.PhysicalMDLSiliconBridge",
   "fingerprints": {
-    "decl_sig_sha256": "b95112f2343fd7bbb24ddab4b6c28f8a03b24b2a8f406a94fe46678ed99d5729",
+    "decl_sig_sha256": "4367ae0a415ba865677b76207388c89b6531dc983a3125ed68a53e51fdae45d0",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
@@ -21,7 +21,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Clean-room CC0-1.0 PP-0248 bridge (58 decls, pure kernel, zero sorry)."
+    "audit_notes": "Clean-room CC0-1.0 PP-0248 vertical bridge with explicit (hw : 0 < P.wMin) hypothesis threaded after AF-1 (pure kernel, zero sorry)."
   },
   "literature": {
     "bib_keys": [

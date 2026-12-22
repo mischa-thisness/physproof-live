@@ -25,6 +25,176 @@
   },
   "milestones": [
     {
+      "id": "cnl-20261221-1d2a-wave1-gates-g1-g4-f596-scrub",
+      "short_label": "CNL-1D2A W1 + G5 · 286 Runs",
+      "date_utc": "2026-12-22T22:30:00Z",
+      "title": "CNL-20261221-1D2A Wave 1 (G1–G4) & Gate G5: 10/10 Module-Safe Shard TCB Seal, 10 Root Linters + Ratchets, F596 Scrub & 286-Run Static Helium Corpus Audit",
+      "summary": "Landed Executive Council CNL-20261221-1D2A Wave 1 (Gates G1–G4), DR-20261221-F596 AF-1..AF-4 anti-fiat scrub, and Gate G5 calibrated off-board Static Helium corpus audit across PhysProof, physproof-forge, and physproof-live. Sealed all 10/10 verification shards with module-safe SorryCarriers scanning, Wave3Gates import all, and 21/21 non-trivial OAI.* 0F5X premise witnesses; added unsuppressable unusedPhysicsDataBinder (23 legacy findings locked) plus two-sided partialDomainJunk and simp/instance ratchets across 68,984 audited declarations; burned unusedPhysicsHyp from 7 down to 4; unified exact SI Rat.cast constants with transcendental hbar = h/(2*pi); downgraded finite diagonal PP-0245 VariationalGibbsMDL whole -> toy_model (whole=65, toy_model=19); and executed the 286-run off-board Static Helium sweep on PhysProof 9dda3185 across 113 zero-cycle cones (101 authored + 12 Tier-K, max 131,208 tokens, 0 truncated defs, 41 4th-seat reproducer confirmations, 0/2 spot-check escapes, 0 blind gate errors), publishing the 1-page Ranked Triage Digest.",
+      "commits": {
+        "physproof": "9dda3185",
+        "physproof_system": "26023e1",
+        "physproof_live": "264f9c0"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.24",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Verified PhysProof.All + PhysProof.Validation.RootGates (25,407 jobs, rc=0 in 2,933s on Colab stock Lean v4.37.0) and all 10/10 sharded verification roots: 0 errors across 8 strict root linters in 68,984 user + 58,204 auto declarations, unusedPhysicsHyp 7 -> 4, unusedPhysicsDataBinder 23, partialDomainJunk total=3389 (noTP=2892), simpAll=6014 (scopedInst=62), check_lean_hygiene.py 0 violations across 1,813 project + 337 Apache files; physproof-forge 553 unit tests PASS, 202/202 guard_mutation kills, G0-SPDX PASS; Gate G5 off-board Static Helium sweep completed 286 runs (101 Pass-1 High + 42x3 Pass-2 Blind XHigh + 41 reproducer_id confirmations + 6x3 10% spot-check) with 0 blind gate errors and 0/2 Dissent Trigger escapes.",
+        "escape_hatches": 0,
+        "print_axioms": "All modified pure-kernel theorems (PhysicalDescriptionLength, PhysicalMDLSiliconBridge, VariationalGibbsMDL, PhysicalConstants, ThermodynamicLimit, LCQFT, CompactSimple) checked by RootGates.lean: strictly [propext, Classical.choice, Quot.sound] or {}."
+      },
+      "metrics": {
+        "dual_b3_e3": 5,
+        "b3_edges": 18,
+        "e3_modules": 92,
+        "e3_witnesses": 2691,
+        "whole_headlines": 65,
+        "deep_dossiers": 1854,
+        "live_axioms": 67,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 127
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": -1,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": -3,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Algebra.LieGroup.CompactSimple",
+          "PhysProof.Algebra.LieGroup.SOConnectivity",
+          "PhysProof.Foundations.InformationTheory.VariationalGibbsMDL",
+          "PhysProof.Foundations.InformationThermodynamics.PhysicalDescriptionLength",
+          "PhysProof.Foundations.InformationThermodynamics.PhysicalMDLSiliconBridge",
+          "PhysProof.Foundations.PhysicalConstants",
+          "PhysProof.Foundations.PhysicalConstantsSI",
+          "PhysProof.Physics.QFT.Axioms.LCQFT",
+          "PhysProof.Physics.QFT.Constructive.ThermodynamicLimit",
+          "PhysProof.Physics.Quantum.SchrodingerEquation"
+        ],
+        "root_gates": [
+          "PhysProof.Linter",
+          "PhysProof.Util.SorryCarriers",
+          "PhysProof.Validation.PermanentSorryRegistry",
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.TagRegistry",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.Shards.Wave1Gates",
+          "PhysProof.Validation.Shards.Wave2A2Gates",
+          "PhysProof.Validation.Shards.Wave2BGates",
+          "PhysProof.Validation.Shards.Wave3Gates"
+        ]
+      },
+      "pp_tags": [
+        "PP-0245",
+        "PP-0246",
+        "PP-0248"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "CNL-1D2A-01",
+          "title": "Module-Mode Shard Isolation Could Hide Sorry Carriers and Unwitnessed OAI Premises",
+          "module": "PhysProof.Util.SorryCarriers",
+          "severity": "critical",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Legacy shard gates did not scan hidden-value stubs in Lean v4.37.0 module mode or enforce fail-closed non-trivial 0F5X premise witnesses across all 10 shards.",
+          "kernel_fix": "Migrated SorryCarriers and PermanentSorryRegistry to module-safe meta/public sections scanning .axiomInfo and hidden stubs via Lean.collectAxioms, wired Wave3Gates import all, and proved 21/21 concrete non-PUnit OAI.* 0F5X witnesses."
+        },
+        {
+          "id": "CNL-1D2A-02",
+          "title": "Tautological LCQFT Locality Clause and Unused Hypotheses in ThermodynamicLimit",
+          "module": "PhysProof.Physics.QFT.Axioms.LCQFT",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "LCQFT.einsteinCausality carried @[nolint synTaut] over a syntactic tautology, while ThermodynamicLimit retained three legacy unusedPhysicsHyp findings.",
+          "kernel_fix": "Rewrote LCQFT.einsteinCausality to drop the tautology and @[nolint synTaut] (pinnedNolintDecls 17 -> 16) and discharged all three unusedPhysicsHyp findings in ThermodynamicLimit (7 -> 4 corpus-wide)."
+        },
+        {
+          "id": "CNL-1D2A-03",
+          "title": "Unbound CompactSimple Dynkin Predicate and Truncated Rational hbarSI Approximation",
+          "module": "PhysProof.Foundations.PhysicalConstants",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "CompactSimple.HasDynkinType did not bind concrete DynkinType.dim, and hbarSI used a decimal approximation instead of exact transcendental h / (2 * pi).",
+          "kernel_fix": "Coupled CompactSimple.DynkinType.dim inside HasDynkinType, unified SI constants via exact Rat.cast from PhysicalConstantsSI, and replaced hbarSI with exact h_J_s / (2 * Real.pi) plus pure-kernel and ArbBall enclosures."
+        },
+        {
+          "id": "CNL-1D2A-04",
+          "title": "Overclaimed Whole Grade on Finite Diagonal PP-0245 and Hardcoded Positive wMin Assumption",
+          "module": "PhysProof.Foundations.InformationTheory.VariationalGibbsMDL",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "VariationalGibbsMDL was graded whole despite specializing to finite-dimensional diagonal density matrices, and PhysicalEncoderThermoSpec forced 0 < wMin globally even for zero-work identity layers.",
+          "kernel_fix": "Renamed to finite_diagonal_gibbs_mdl_isomorphism and honestly downgraded PP-0245 whole -> toy_model (AF-3), relaxed hwMin to 0 <= wMin with zero-work identity witnesses and threaded explicit (hw : 0 < P.wMin) through PhysicalMDLSiliconBridge (AF-1)."
+        },
+        {
+          "id": "CNL-1D2A-05",
+          "title": "Cyclic 54-Cone Slicer and Argv E2BIG Failure Blocked Large-Cone Static Audits",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "The legacy 54-cone partitioner had cross-cone cycles and truncated 2+-hop definitions, while passing 140K-token packets via CLI argv exceeded Linux's 128 KiB MAX_ARG_STRLEN.",
+          "kernel_fix": "Replaced with a 113-cone zero-cycle order-convex quotient-DAG slicer (95 cyclic merges blocked, 0 truncated defs, max 131,208 tokens) and stream-json stdin transport in physproof-forge/tools/helium_static_audit.py, completing 286 Gate G5 runs with 0 blind gate errors and 0/2 spot-check escapes."
+        }
+      ],
+      "links": [
+        {
+          "kind": "article",
+          "repo": "live",
+          "label": "Read the Gate G5 1-Page Ranked Triage Digest (286 Helium Runs)",
+          "target": "docs/audits/2026-12-21_helium_corpus_triage_digest.md"
+        },
+        {
+          "kind": "article",
+          "repo": "physproof",
+          "label": "Read the CNL-1D2A Wave 1 Changelog (G3, G4 & F596 Scrub)",
+          "target": "CHANGELOG.md"
+        },
+        {
+          "kind": "article",
+          "repo": "physproof",
+          "label": "Inspect the PhysProof Trust Contract (10 Root Linters & Ratchets)",
+          "target": "TRUST.md"
+        },
+        {
+          "kind": "article",
+          "repo": "physproof",
+          "label": "Open the PhysProof Headline Scope Ledger (README)",
+          "target": "README.md"
+        },
+        {
+          "kind": "article",
+          "repo": "forge",
+          "label": "Read the Forge G2/G5 Slicer & Blind Helium Changelog",
+          "target": "CHANGELOG.md"
+        },
+        {
+          "kind": "article",
+          "repo": "forge",
+          "label": "Inspect the physproof-forge Zero-Kernel-Authority Trust Contract",
+          "target": "TRUST.md"
+        }
+      ]
+    },
+    {
       "id": "tile-proof-in-the-browser",
       "short_label": "Browser proof #127 · tiles",
       "date_utc": "2026-12-22T21:13:20Z",

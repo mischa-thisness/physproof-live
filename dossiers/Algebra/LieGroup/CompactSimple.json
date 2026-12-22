@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Algebra.LieGroup.CompactSimple",
   "fingerprints": {
-    "decl_sig_sha256": "c37af887f1776262b10c692565db5b1f8b6c613241c5dd681a96e7a58556a294",
+    "decl_sig_sha256": "1d0e23213c3dfd217e2c82ccfa11c24c06cdda44a9159e1971b222b27938af29",
     "axiom_closure_sha256": "84f7b3c1fd80e30f6df7f3cf89e5aedea6377a47e5d32e96dae976ea8cfd7b9f",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -83,7 +83,7 @@
   },
   "pedagogy": {
     "physical_picture": "Compact simple symmetry groups underpin non-Abelian gauge theories, where finite centers classify allowed representations.",
-    "paper_vs_kernel_trap": "Despite the classification header, compact_simple_classification is an unproved axiom whose HasDynkinType predicate never binds.",
+    "paper_vs_kernel_trap": "Gate G4 bound DynkinType.dim and HasDynkinType to the group's concrete dimension and rank, while compact_simple_classification remains an explicit classification axiom.",
     "key_equation_ascii": "N normal, closed, connected in G => N = 1 or N = G; |Z(G)| < infinity",
     "glossary_anchors": [
       "assert-pure-kernel",

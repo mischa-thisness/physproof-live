@@ -2511,7 +2511,8 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   // 1. Compiled chronicle.json & history.json schema + invariants
   assert.equal(chronicleDoc.schema, 'ppl-chronicle-v1');
   assert.ok(Array.isArray(chronicleDoc.milestones) && chronicleDoc.milestones.length >= 6, 'chronicle.json must have >= 6 milestones');
-  assert.equal(chronicleDoc.milestones[0].id, 'tile-proof-in-the-browser', 'Latest milestone must be tile-proof-in-the-browser');
+  assert.equal(chronicleDoc.milestones[0].id, 'cnl-20261221-1d2a-wave1-gates-g1-g4-f596-scrub', 'Latest milestone must be cnl-20261221-1d2a-wave1-gates-g1-g4-f596-scrub');
+  assert.ok(chronicleDoc.milestones.some((m) => m.id === 'tile-proof-in-the-browser'), 'tile-proof-in-the-browser must remain in chronicle milestones');
   const gapChronicleMs = chronicleDoc.milestones.find((m) => m.id === 'spectral-gap-undecidable-axioms-retired');
   assert.ok(gapChronicleMs, 'spectral-gap-undecidable-axioms-retired must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'pbr-theorem-psi-ontology'), 'pbr-theorem-psi-ontology must remain in chronicle milestones');
@@ -6086,8 +6087,11 @@ test('v0.18.56 significant-session live-feed DISPATCH destination links (#journa
   const milestonesDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'chronicle', 'milestones.json'), 'utf8'));
   const topMs = milestonesDoc.milestones[0];
 
-  assert.equal(topMs.id, 'tile-proof-in-the-browser');
-  assert.ok(Array.isArray(topMs.links) && topMs.links.length >= 3);
+  assert.equal(topMs.id, 'cnl-20261221-1d2a-wave1-gates-g1-g4-f596-scrub');
+  assert.ok(topMs.adversarial_audit_catches.length >= 4);
+  assert.ok(Array.isArray(topMs.links) && topMs.links.length >= 6);
+  const tileMs = milestonesDoc.milestones.find((m) => m.id === 'tile-proof-in-the-browser');
+  assert.ok(tileMs && Array.isArray(tileMs.links) && tileMs.links.length >= 3);
   const gapMs = milestonesDoc.milestones.find((m) => m.id === 'spectral-gap-undecidable-axioms-retired');
   assert.ok(gapMs && gapMs.adversarial_audit_catches.length >= 4 && Array.isArray(gapMs.links) && gapMs.links.length >= 5);
   const sweepW3Ms = milestonesDoc.milestones.find((m) => m.id === 'lab-sweep-wave3-kernel-replay-v437');

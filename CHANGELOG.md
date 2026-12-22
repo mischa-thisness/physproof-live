@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (`CNL-20261221-1D2A` Wave 1 Sync & Gate G5 Static Helium Corpus Audit)
+- **Wave 1 (`G1`–`G4`) + `F596` `AF-1..AF-4` Dossier Parity & Signed Milestone (`chronicle/milestones.json`, `dossiers/**/*.json`, `public/data/*`, `tests/wasm_and_worker.test.mjs` — 2026-12-22):**
+  - Refreshed AST `decl_sig_sha256` fingerprints and prose across all `15` Wave-1-modified modules (`VariationalGibbsMDL` renamed to `finite_diagonal_gibbs_mdl_isomorphism` and downgraded `whole → toy_model`, `PhysicalDescriptionLength`, `PhysicalMDLSiliconBridge`, `PhysicalConstants`, `PhysicalConstantsSI`, `CompactSimple`, `SOConnectivity`, `ThermodynamicLimit`, `Linter`, `SorryCarriers`, `PermanentSorryRegistry`, `Wave1Gates`, `Wave2A2Gates`, `Wave2BGates`, `Wave1AMutantControls`) plus `citation-lock.json`, `grad-frontier.json`, and `env-manifest.json` against `PhysProof` `9dda3185` (`1,854/1,854` dossiers at 100% AST HEAD parity).
+  - Recorded signed `#journal` milestone `cnl-20261221-1d2a-wave1-gates-g1-g4-f596-scrub` (`5` pre-merge `adversarial_audit_catches`, `6` cross-repo links, `whole_headlines: 66 → 65`, `unused_physics_hyp: 7 → 4`, `24`-gate dossier verifier + `npm run verify` + `presync_check` green).
+- **Gate G5 1-Page Ranked Triage Digest (`docs/audits/2026-12-21_helium_corpus_triage_digest.md`, `public/docs_data.js`, `docs/README.md` — 2026-12-22):**
+  - Published and indexed the scrubbed 1-page Ranked Triage Digest from the `286`-run off-board Static Helium corpus sweep on `PhysProof` `9dda3185` (`113` cones [`101` authored + `12` Tier-K], `0` cycles, `max_packet_tokens = 131,208 <= 140,000`, `0` truncated defs, `42 × 3` Pass-2 Blind Helium XHigh + `41` 4th-seat `reproducer_id` confirmations + `6 × 3` `10%` spot-check with `0/2` P0/P1 escapes, `0` blind gate errors, merged with `benchmarks/g5_g8_triage_seed.json`).
+
 ### Added (`v0.19.24` — Check the Tile Proof in the Browser)
 - **Browser Proof `#127`: `spectral_gap_tiles_iff_halts` (`public/data/proofs.json`, `tests/lab_gap.test.mjs` — 2026-12-22):**
   - `tiles_iff_halts`, one step of `PP-0253`: the tiles built from a counter program can cover some torus exactly when the program stops. The export has `6,322` declarations (`4.06 MB` gzipped) and uses only the three standard axioms. `kernel.wasm` needs a few seconds and `76.5 MB` of memory.

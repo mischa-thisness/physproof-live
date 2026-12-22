@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Linter",
   "fingerprints": {
-    "decl_sig_sha256": "94956bc11ca5c887a6ad48898982fe701e44f0ea0784361ede552942c2c260de",
+    "decl_sig_sha256": "ecb75c7972f58c7eab0166e362abc0e6e14ff10fdfb9a9874e1b3ccafaf5a793",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "7d0874c72b885a53550134e195151d91ac440e3a18bd32820a2a56465a132f51"
   },
@@ -17,8 +17,8 @@
     }
   },
   "summary": {
-    "plain_thesis": "Seven @[env_linter] honesty checks plus unsuppressable.",
-    "formal_envelope": "Checks 51 kernel declarations in Linter.",
+    "plain_thesis": "Ten root @[env_linter] checks and downward ratchets.",
+    "formal_envelope": "Enforces zero-error linters, unusedPhysicsHyp/DataBinder, and ratchets.",
     "proof_engine": "Verified via Lean 4 kernel (have, intro)."
   },
   "epistemic_audit": {
@@ -26,7 +26,7 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Deterministic kernel_only harness audit (51 decls, grade=none)."
+    "audit_notes": "kernel_only audit (10 root linters + 2 ratchets, grade=none)."
   },
   "literature": {
     "bib_keys": [

@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Foundations.InformationTheory.VariationalGibbsMDL",
   "fingerprints": {
-    "decl_sig_sha256": "76741b3b487a006d99efaca1eaaa088864762a71959f372e317d16b942b1e04c",
+    "decl_sig_sha256": "5e0197fd063e0f7fb4157546031a030b41f4a09f06945a6fcfdb4a04a062a47c",
     "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-    "empirical_links_sha256": "1d5a2db5c4db5c79016bfa161eada6986b235779597c9d13975f207769ca31a5"
+    "empirical_links_sha256": "f29cea29c00d217a1862fe4d96db009b59f0ea155abf2014c0cfb6a870628bac"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,16 +12,16 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves the exact beta = ln 2 diagonal density-matrix isomorphism between variational ELBO-MDL.",
-    "formal_envelope": "Finite-dimensional diagonal MState models with modular Hamiltonian H_{X,Y}(h) = -log2 alpha(h) .",
-    "proof_engine": "Diagonal Matrix/MState trace identities, CrossedProductEntropyBridge free energy, and log-base-2 conversion."
+    "plain_thesis": "Proves the beta = ln 2 finite diagonal density-matrix isomorphism between variational ELBO-MDL and generalized entropy.",
+    "formal_envelope": "Finite diagonal MState models with modular Hamiltonian H_{X,Y}(h) = -log2 alpha(h) - log2 p(Y|X,h).",
+    "proof_engine": "ProbBridge finDistToProbDist reuse, CrossedProductEntropyBridge free energy, and Real.log 2 scaling."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "whole",
+    "headline_scope_grade": "toy_model",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Clean-room CC0-1.0 whole-graded PP-0245 bridge (20 decls, 0 sorry, 0 custom axioms)."
+    "audit_notes": "CC0-1.0 toy_model PP-0245 bridge (finite diagonal Gibbs-MDL via ProbBridge; 0 sorry, 0 custom axioms)."
   },
   "literature": {
     "bib_keys": [
@@ -41,9 +41,9 @@
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Specializes crossed-product generalized entropy to diagonal finite-dimensional MState ensembles at inverse temperature.",
+    "hypothesis_delta": "Specializes crossed-product generalized entropy to finite diagonal MState ensembles at beta = ln 2.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
+      "novelty_class": "scaffolding_or_toy",
       "mathlib4": "none",
       "physlib_physlean": "none",
       "coq_rocq": "none",
@@ -61,7 +61,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Finite positive-prior hypothesis models embedded as diagonal density matrices.",
       "where_idealization_breaks": [
-        "Non-commuting quantum hypothesis operators with coherence off the model."
+        "Non-commuting quantum hypothesis operators with coherence off the diagonal model basis."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -76,7 +76,7 @@
   },
   "pedagogy": {
     "physical_picture": "Identifies the Bayes posterior with the thermal Gibbs state of the code-length Hamiltonian.",
-    "paper_vs_kernel_trap": "Missing the factor 1 / Real.log 2 mixes nats and bits; exact scaling equates -S_gen(rho_q).",
+    "paper_vs_kernel_trap": "Missing 1 / Real.log 2 mixes nats and bits; exact scaling equates -S_gen(rho_q) / ln 2 with variational ELBO-MDL.",
     "key_equation_ascii": "-S_gen(rho_q) / ln 2 = L_var_ELBO(Y|X; q),  sigma_{ln 2} = p_posterior",
     "glossary_anchors": [
       "assert-pure-kernel",
@@ -86,7 +86,7 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Exact inverse temperature beta = Real.log 2 matching ba",
+      "hypothesis_label": "Exact inverse temperature beta = Real.log 2 matching base-2 code lengths",
       "formal_binder": "beta = Real.log 2",
       "what_breaks_if_dropped": "Any beta != ln 2 tempers the likelihood-prior product, breaking exact posterior equality.",
       "witness_kind": "structural_boundary",
@@ -105,15 +105,15 @@
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.InformationTheory.VariationalGibbsMDL.variational_gibbs_mdl_isomorphism",
-    "informal_claim": "At beta = ln 2, the partition function of the two-part codelength.",
+    "headline_decl": "PhysProof.InformationTheory.VariationalGibbsMDL.finite_diagonal_gibbs_mdl_isomorphism",
+    "informal_claim": "At beta = ln 2, the diagonal Gibbs state equals the Bayes posterior and -S_gen / ln 2 equals variational ELBO-MDL.",
     "key_tactic_idioms": [
       "rw",
       "simp",
       "field_simp",
       "ring"
     ],
-    "anti_goodhart_lesson": "Keep nat-to-bit scaling explicit via Real.log 2 and verify Gibbs.",
+    "anti_goodhart_lesson": "Keep nat-to-bit scaling explicit via Real.log 2 and grade the finite diagonal scope as toy_model.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,

@@ -596,7 +596,11 @@ export const DOC_META = Object.freeze({
     summary: 'Human Verdict Card #1 clearing Gate G1-MVW2 pilot with explicit boundary separating kernel Class-A vs. empirical Class-C rows.',
   },
 
-  // --- Live Site Performance & Usability Audits (4) ---
+  // --- Live Site Performance, Usability & Static Corpus Audits (5) ---
+  'live:docs/audits/2026-12-21_helium_corpus_triage_digest.md': {
+    date: '2026-12-22', docType: 'audit', signal: 'G5 · 286 Runs', words: 840,
+    summary: 'CNL-20261221-1D2A Gate G5 calibrated 286-run off-board Static Helium corpus audit (101 cones, 41 4th-seat confirmed hits, 0/2 spot-check escapes).',
+  },
   'live:docs/audits/2026-12-16_live_site_audit_v0_18_54.md': {
     date: '2026-12-16', docType: 'audit', signal: 'v0.18.54 → .59', words: 3248,
     summary: 'Full 4-wave production performance, reliability, and usability audit fixing O(1) session aggregation, lazy view splits, and 1280px layouts.',
@@ -1140,6 +1144,7 @@ export const PANEL_DOCS = {
       {
         label: 'LIVE PRODUCTION AUDITS',
         items: [
+          { kind: 'AUDIT', tag: 'G5 · 286 RUNS', title: 'Gate G5 Calibrated Static Helium Corpus Audit — 1-Page Ranked Triage Digest (9dda3185)', repo: 'live', path: 'docs/audits/2026-12-21_helium_corpus_triage_digest.md' },
           { kind: 'AUDIT', tag: 'SLEAN 1.7.0', title: 'Lean v4.37.0 vs. vjeux/slean 1.7.0 12-Part Colab EPYC ABBA & Shared-REPL Benchmark Receipt', repo: 'forge', path: 'docs/research/2026-12-20_slean_v437_ab_benchmark_receipt.md' },
           { kind: 'AUDIT', tag: '2026-12-16', title: 'Full Performance, Reliability & Usability Audit (v0.18.54 → v0.18.59)', repo: 'live', path: 'docs/audits/2026-12-16_live_site_audit_v0_18_54.md' },
           { kind: 'AUDIT', tag: '2026-12-07', title: 'Full Re-Audit: Wasm, Usability & tips.wasm Rollovers', repo: 'live', path: 'docs/audits/2026-12-07_live_site_re_audit.md' },
