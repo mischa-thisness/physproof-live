@@ -478,7 +478,15 @@ export const DOC_META = Object.freeze({
     summary: 'Multi-repo /swarm /goal expedition prompt coordinating Colab GPU empirical campaigns and live #lab/quest streaming.',
   },
 
-  // --- Campaign Receipts & Verdict Cards (26) ---
+  // --- Campaign Receipts & Verdict Cards (28) ---
+  'forge:docs/research/live_closures_primitive_guard.md': {
+    date: '2026-12-22', docType: 'receipt', signal: 'Guard · 126/126', words: 2479,
+    summary: 'Table of all 126 published proof files checked for redefined arithmetic (nanoda_lib computes Nat.add and similar functions by name). The guard accepts every file; its first version wrongly rejected 92. Lists SHA-256, axiom count, both verdicts, and times.',
+  },
+  'forge:docs/research/lifted_closed_loop_theorems_receipt.md': {
+    date: '2026-12-21', docType: 'receipt', signal: '9 Theorems · 0 Axioms', words: 4035,
+    summary: 'Nine kernel-checked safety theorems for five neural control loops (4D to 12D), for all time and every start in a stated region. nanoda_lib and Lean v4.37.0 accept all nine with 0 axioms. The plants are idealised models. Also corrects the 8D and 12D certificates of 2026-12-20.',
+  },
   'forge:docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md': {
     date: '2026-12-21', docType: 'receipt', signal: 'W3 · 145 Mutants · 8/12 α', words: 888,
     summary: 'CRSI and SIM Wave 3 execution receipt: blind-audit distiller (90 catches), real-corpus frontier burndown (80 obligations, 12 perm sorrys protected), bidirectional SIM bridge, 8/12 live alpha-renamed parity, and 29.6 ms nanoda_lib CIC0 fast path.',
@@ -667,6 +675,8 @@ export const PANEL_DOCS = {
       {
         label: 'DEEP RESEARCH DOSSIERS',
         items: [
+          { kind: 'AUDIT', tag: 'LIFTED LOOPS', title: 'Receipt: Kernel-Checked Safety Theorems for Five Closed Loops (4D to 12D), the Redefined-Arithmetic Guard & Corrections to the 2026-12-20 8D/12D Certificates', repo: 'forge', path: 'docs/research/lifted_closed_loop_theorems_receipt.md' },
+          { kind: 'AUDIT', tag: 'PRIMITIVE GUARD', title: 'The Primitive Guard on All 126 Published Proof Files: Checked for Redefined Arithmetic, 126/126 Accepted', repo: 'forge', path: 'docs/research/live_closures_primitive_guard.md' },
           { kind: 'AUDIT', tag: 'W3 CRSI · 145', title: 'CRSI + SIM Wave 3 Receipt: Audit Distiller (90 Catches), Real-Corpus Frontier (80 Obligations), SystemSIM-ForgeSIM Bridge, 8/12 Live α-Blind Parity & 29.6 ms nanoda_lib CIC_0 Fast Path', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md' },
           { kind: 'DR', tag: 'CRSI · SIM v1', title: 'Continual RSI, Problem-Indexed Self-Improvement Memory (arXiv:2611.18856v2) & Constitutional Neon Model-Floor Enforcement Across the PhysProof Stack', repo: 'physproof', path: 'docs/research/2026-12-21_arxiv_2611_18856_crsi_sim_physproof_synthesis.md' },
           { kind: 'AUDIT', tag: 'U1 CRSI · +7', title: 'CRSI + SIM Wave 2 Empirical Receipt: Live Colab U1 ForgeSIM Bake-Off (12/12 Evolve, 8/12 Blind, -80.95% Rule-9 Probes), 138/138 Mutants & Cross-ISA SystemSIM Transfer', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_bakeoff_and_cross_isa_receipt.md' },
@@ -913,6 +923,7 @@ export const PANEL_DOCS = {
       {
         label: 'DEEP RESEARCH & PLAN',
         items: [
+          { kind: 'AUDIT', tag: 'LIFTED LOOPS', title: 'Receipt: Kernel-Checked Safety Theorems for Five Closed Loops (4D to 12D), the Redefined-Arithmetic Guard & Corrections to the 2026-12-20 8D/12D Certificates', repo: 'forge', path: 'docs/research/lifted_closed_loop_theorems_receipt.md' },
           { kind: 'AUDIT', tag: 'LANE 1 · U2', title: 'Lane 1 Receipt: Nonlinear 4D CartPole Q4.11 Polytope CROWN (2,199 Aff4 Leaves) & Verified Metal 242-Insn RV64IM .pcbm', repo: 'forge', path: 'docs/research/lane1_cartpole4d_receipt.md' },
           { kind: 'DR', tag: 'DR-20261217-28F2', title: 'High-DOF Q4.11 Polytope/SDP-CROWN on G4 96GB + RTX 5090 & Verified Metal .pcbm Control Target', repo: 'forge', path: 'docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Tri-Ultra Lane 1 High-DOF Neural Control & Verified Metal .pcbm Master Plan', repo: 'forge', path: 'docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md' },
@@ -989,6 +1000,8 @@ export const PANEL_DOCS = {
       {
         label: 'TRI-ULTRA FLEET, WAVE 2 & WAVE 3 CHARTER, RECEIPTS & VERDICT CARDS',
         items: [
+          { kind: 'AUDIT', tag: 'LIFTED LOOPS', title: 'Receipt: Kernel-Checked Safety Theorems for Five Closed Loops (4D to 12D), the Redefined-Arithmetic Guard & Corrections to the 2026-12-20 8D/12D Certificates', repo: 'forge', path: 'docs/research/lifted_closed_loop_theorems_receipt.md' },
+          { kind: 'AUDIT', tag: 'PRIMITIVE GUARD', title: 'The Primitive Guard on All 126 Published Proof Files: Checked for Redefined Arithmetic, 126/126 Accepted', repo: 'forge', path: 'docs/research/live_closures_primitive_guard.md' },
           { kind: 'AUDIT', tag: 'W3 CRSI · 145', title: 'CRSI + SIM Wave 3 Receipt: Audit Distiller (90 Catches), Real-Corpus Frontier (80 Obligations), SIM Bridge, 8/12 Live α-Blind Parity & 29.6 ms nanoda_lib Fast Path', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md' },
           { kind: 'DR', tag: 'CRSI · SIM v1', title: 'Continual RSI, Problem-Indexed Self-Improvement Memory (arXiv:2611.18856v2) & Constitutional Neon Model-Floor Enforcement', repo: 'physproof', path: 'docs/research/2026-12-21_arxiv_2611_18856_crsi_sim_physproof_synthesis.md' },
           { kind: 'AUDIT', tag: 'U1 CRSI · +7', title: 'CRSI + SIM Wave 2 Receipt: Live Colab U1 ForgeSIM Bake-Off (12/12 Evolve, 8/12 Blind, -80.95% Rule-9 Probes), 138/138 Mutants & Cross-ISA Transfer', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_bakeoff_and_cross_isa_receipt.md' },
@@ -1043,6 +1056,8 @@ export const PANEL_DOCS = {
       {
         label: 'DUAL-KERNEL & EPISTEMIC GOVERNANCE',
         items: [
+          { kind: 'AUDIT', tag: 'PRIMITIVE GUARD', title: 'The Primitive Guard on All 126 Published Proof Files: Checked for Redefined Arithmetic, 126/126 Accepted', repo: 'forge', path: 'docs/research/live_closures_primitive_guard.md' },
+          { kind: 'AUDIT', tag: 'LIFTED LOOPS', title: 'Receipt: Kernel-Checked Safety Theorems for Five Closed Loops (4D to 12D), the Redefined-Arithmetic Guard & Corrections to the 2026-12-20 8D/12D Certificates', repo: 'forge', path: 'docs/research/lifted_closed_loop_theorems_receipt.md' },
           { kind: 'AUDIT', tag: 'W3 CRSI · 145', title: 'CRSI + SIM Wave 3 Receipt: 8/12 Live α-Renamed Parity, 29.6 ms nanoda_lib CIC_0 Fast Path & 145/145 Guard Mutants', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md' },
           { kind: 'DR', tag: 'CRSI · SIM v1', title: 'Continual RSI, Problem-Indexed Self-Improvement Memory (arXiv:2611.18856v2) & Constitutional Neon Model-Floor Enforcement', repo: 'physproof', path: 'docs/research/2026-12-21_arxiv_2611_18856_crsi_sim_physproof_synthesis.md' },
           { kind: 'AUDIT', tag: 'U1 CRSI · +7', title: 'CRSI + SIM Wave 2 Receipt: Colab U1 ForgeSIM Bake-Off (0 Stock False Greens), 138/138 Mutants & 23/23 Cross-ISA Retention', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_bakeoff_and_cross_isa_receipt.md' },
@@ -1086,6 +1101,8 @@ export const PANEL_DOCS = {
       {
         label: 'RECENT CAMPAIGN RECEIPTS',
         items: [
+          { kind: 'AUDIT', tag: 'LIFTED LOOPS', title: 'Receipt: Kernel-Checked Safety Theorems for Five Closed Loops (4D to 12D), the Redefined-Arithmetic Guard & Corrections to the 2026-12-20 8D/12D Certificates', repo: 'forge', path: 'docs/research/lifted_closed_loop_theorems_receipt.md' },
+          { kind: 'AUDIT', tag: 'PRIMITIVE GUARD', title: 'The Primitive Guard on All 126 Published Proof Files: Checked for Redefined Arithmetic, 126/126 Accepted', repo: 'forge', path: 'docs/research/live_closures_primitive_guard.md' },
           { kind: 'AUDIT', tag: 'W3 CRSI · 145', title: 'CRSI + SIM Wave 3 Receipt: Audit Distiller (90 Catches), Frontier Burndown, SIM Bridge, 8/12 α-Blind & 29.6 ms nanoda_lib Fast Path', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md' },
           { kind: 'AUDIT', tag: 'U1 CRSI · +7', title: 'CRSI + SIM Wave 2 Receipt: Live Colab U1 ForgeSIM Bake-Off (12/12 Evolve, 8/12 Blind, -80.95% Rule-9 Probes) & Cross-ISA Transfer', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_bakeoff_and_cross_isa_receipt.md' },
           { kind: 'DR', tag: 'SWEEP · W3', title: 'Self-Auditing GPU Science: How 250M LHC Trials, 500k Kraft Nulls, and 12D-20D CROWN-BaB Caught 3 Textbook Shortcuts Live', repo: 'live', path: 'docs/research/2026-12-21_self_auditing_gpu_science_wave3_synthesis.md' },

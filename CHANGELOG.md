@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (Two Forge Documents in the Docs Index)
+- **`lifted_closed_loop_theorems_receipt.md` and `live_closures_primitive_guard.md` (`public/docs_data.js` — 2026-12-22):**
+  - The receipt covers nine kernel-checked safety theorems for five neural control loops; its companion table lists all `126` published proof files checked for redefined arithmetic. Both appear in the `INDEX`, `ENGINE`, `VERIFY` and `LIVE` document menus, and the receipt also under `CONTROL`.
+  - The index now holds `125` documents and again covers every file in the `docs/` folders of all four repositories.
+
 ### Fixed (Scope of the Wave 3 Controller Certificate)
 - **Journal and Proof List State What the Kernel Checked (`chronicle/milestones.json`, `public/data/{chronicle,proofs}.json` — 2026-12-22):**
   - The `lab-sweep-wave3-kernel-replay-v437` milestone and the entry for closure `#126` read as if Lean had certified all `249` boxes. The kernel proves that the `249` boxes tile the 2D slice and runs the controller check on `21` of them (`7` per plant); the other `228` pass the same checker only outside the kernel. Both now say so, in line with the module's dossier.
