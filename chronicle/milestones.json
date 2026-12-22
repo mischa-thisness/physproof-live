@@ -25,6 +25,134 @@
   },
   "milestones": [
     {
+      "id": "lab-sweep-wave3-kernel-replay-v437",
+      "short_label": "#lab/sweep W3 · Auth=1 · 3 Catches",
+      "date_utc": "2026-12-22T08:40:00Z",
+      "title": "Wave 3 Creative-Intelligence #lab/sweep: Closing GPU->Lean v4.37.0 KernelReplay (kernel_authority: 0 -> 1), Interactive 'BREAK THE PHYSICS' Toggles & Click-to-Drop 12D–20D Phase Trajectories (v0.19.19)",
+      "summary": "Closed the full off-kernel GPU -> exact Q4.11 integer replay -> pure CIC_0 Lean v4.37.0 KernelReplay loop (kernel_authority: 0 -> 1) and upgraded the live #lab/sweep observatory (v0.19.19, +0 B cold boot, strict CSP, zero @keyframes, zero emojis, CLS <= 0.1): (1) built pure-stdlib physproof-forge/campaigns/wave3_kernel_replay_loop.py (dependencies=[], ephemeral 0600 token upload, 147/147 guard_mutation killed), exported exact Q4.11 neural controllers + parallel-chord Back-Substituting CROWN-BaB leaf partitions on U3 Tesla T4 GPU (0.0704 CU) for open-loop-unstable 12D Quadrotor (83/83 leaves, 99.91% contraction vs 90.84% u=0 divergence, 49.83x tighter than Naive IBP 7.14%), 16D Earnshaw MagLev (82/82 leaves, 100.0% vs 93.47%, 52.97x vs IBP 15.71%), and 20D L1/L2 Orbital (84/84 leaves, 100.0% vs 95.71%, 70.10x vs IBP 14.29%), killing 12/12 tamper mutants (1-LSB bias/weight, u=0, unsafe breach) and compiling PhysProof.Targets.NeuralControl.KernelReplay.Wave3UnstableCtrlCert in stock Lean v4.37.0 on U3 Colab in 96s (assert_zero_axioms PASS, 0 sorry, 0 axioms, 0 native_decide, 0 hygiene violations across 1,799 files); (2) published live R2 /lab-sweep.json rev #416 (kernel_authority=1) and shipped 1-click 'BREAK THE PHYSICS' Shortcut-vs-Hardened toggles on Instruments 3, 4, and 5 plus Click-to-Drop live 2D (q0, v0) phase trajectories comparing crimson u=0 divergence vs emerald Q4.11 stabilization; and (3) published the synthesis article 'Self-Auditing GPU Science: How 250M LHC Trials, 500k Kraft Nulls, and 12D-20D CROWN-BaB Caught 3 Textbook Shortcuts Live' with 0 orphan VMs and $0.00 paid GCP.",
+      "commits": {
+        "physproof": "13f8aef9",
+        "physproof_system": "228bc716",
+        "physproof_live": "3f1bb2e"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.19",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "GPU->Lean v4.37.0 KernelReplay closed (kernel_authority: 0 -> 1): Wave3UnstableCtrlCert.lean compiled via physproof-colab --slot u3 in 96s (100s total lake build) with assert_zero_axioms PASS (0 sorry, 0 custom axioms, 0 propext/Classical.choice/Quot.sound, 0 native_decide); 249/249 leaves certified (100%) + 12/12 tamper mutants killed + Naive IBP provably rejected on all 3 tightest leaves; check_lean_hygiene.py 0 violations across 1,799 files; physproof-forge 147/147 guard_mutation killed & G0-SPDX deps=[] PASS; physproof-live npm run check + npm test + privacy_scan PASS (+0 B cold boot, 0 PII).",
+        "escape_hatches": 0,
+        "print_axioms": "assert_zero_axioms PhysProof.NeuralControl.KernelReplay.Wave3UnstableCtrlCert.wave3_unstable_12d_16d_20d_crown_kernel_replay_cert PASS in stock Lean v4.37.0: strictly {} (pure CIC_0, 0 axioms, 0 Quot, 0 sorry, 0 native_decide)."
+      },
+      "metrics": {
+        "dual_b3_e3": 5,
+        "b3_edges": 18,
+        "e3_modules": 92,
+        "e3_witnesses": 2691,
+        "whole_headlines": 66,
+        "deep_dossiers": 1827,
+        "live_axioms": 72,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 7,
+        "val_404_dois": 0,
+        "wasm_proofs": 125
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "W3SWEEP-AUDIT-01",
+          "title": "Instrument 3 Live Canary Caught 206x Fake 5-Sigma Alarm Rate Under Linear Gaussian Score",
+          "module": "PhysProof.Validation.RawData.CmsDimuonBMinusLCert",
+          "severity": "critical",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Linearized Gaussian score (N-B)/sqrt(B) on sparse multi-TeV CMS dimuon bins fired 792,246 fake 5-sigma alarms across 250M trials (p_MC=3.17e-3), breaching Gross-Vitells (2.87e-5) by 206x.",
+          "kernel_fix": "Upgraded GPU LEE kernel to Exact Discrete Poisson LLR q0 = 2[N ln(N/B) - (N-B)], cutting false 5-sigma alarms 206x to 3,859/250M (p_MC=1.54e-5 <= p_GV) and exposing both modes live via the Instrument 3 BREAK THE PHYSICS toggle."
+        },
+        {
+          "id": "W3SWEEP-AUDIT-02",
+          "title": "Instrument 4 Caught Naive IBP Certification Collapse (7.14%-15.71%) & Dead-Stick Instability",
+          "module": "PhysProof.Targets.NeuralControl.AlphaCrownBridge",
+          "severity": "critical",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Naive forward IBP dropped W2 diag(lambda) W1 input correlation, collapsing safe certification to 7.14%-15.71% (49.8x-70.1x looser u_gap), while dead-stick u=0 diverged on 90.84%-95.71% of states.",
+          "kernel_fix": "Implemented parallel-chord Back-Substituting CROWN + differentiable CROWN triangle-gap regularization during Q4.11 STE-QAT, certifying 249/249 leaves (100%) across 12D/16D/20D and proving Naive IBP failure + 12/12 mutant rejection inside stock Lean v4.37.0."
+        },
+        {
+          "id": "W3SWEEP-AUDIT-03",
+          "title": "Instrument 5 Caught Non-Kraft AST Depth Prior Breaking Ville Supermartingale 6.1x",
+          "module": "PhysProof.Validation.RawData.SaviMdlEProcess",
+          "severity": "critical",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Unnormalized AST depth weights (sum 2^-d = 12.5 > 1) falsely rejected the null at 30.64% FPR across 500,000 GPU e-process trials (6.1x above legal alpha=0.05 Ville bound).",
+          "kernel_fix": "Enforced prefix-free .bdag coding (0.20% FPR) + dimensional UnitChart conditioning (0.24% FPR, U_Z^-1=2.9412x wealth boost) and exposed both modes live via the Instrument 5 BREAK THE PHYSICS toggle."
+        },
+        {
+          "id": "W3SWEEP-AUDIT-04",
+          "title": "Lean assert_zero_axioms Caught Multi-Scrutinee Match [propext, Classical.choice] Leak",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Five multi-scrutinee List match expressions (zipWith3, layer1PreGo, crownAccum, clampCtrlList, corrLinLoop) with wildcard fallbacks elaborated through Classical.propDecidable, pulling [propext, Classical.choice] into Wave3UnstableCtrlCert.lean.",
+          "kernel_fix": "Refactored all five helpers to nested single-scrutinee structural List matches; stock Lean v4.37.0 compiled all 33 certificate conjuncts in 96s with assert_zero_axioms strictly {} (pure CIC_0)."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Open Live #lab/sweep Observatory (BREAK THE PHYSICS + Click-to-Drop)",
+          "target": "sweep"
+        },
+        {
+          "kind": "article",
+          "repo": "live",
+          "label": "Read Self-Auditing GPU Science Synthesis (3 Textbook Shortcuts Caught Live)",
+          "target": "docs/research/2026-12-21_self_auditing_gpu_science_wave3_synthesis.md"
+        },
+        {
+          "kind": "article",
+          "repo": "forge",
+          "label": "Read Wave 3 GPU->Lean KernelReplay Receipt (kernel_authority: 0 -> 1)",
+          "target": "docs/research/2026-12-21_wave3_creative_lab_sweep_receipt.md"
+        },
+        {
+          "kind": "article",
+          "repo": "forge",
+          "label": "Read Wave 1 & Wave 2 Tri-Ultra GPU Marathon Receipt (REV #414)",
+          "target": "docs/research/2026-12-21_lab_sweep_wave1_wave2_gpu_marathon_receipt.md"
+        },
+        {
+          "kind": "article",
+          "repo": "forge",
+          "label": "Inspect Forge L6.5 TRUST.md (147/147 Mutants)",
+          "target": "TRUST.md"
+        }
+      ]
+    },
+    {
       "id": "crsi-sim-wave3-five-proposals-145-mutants",
       "short_label": "CRSI W3 · 145 Mutants · 8/12 α-Blind · nanoda 29.6 ms",
       "date_utc": "2026-12-22T01:15:00Z",

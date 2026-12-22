@@ -148,4 +148,11 @@ test('lab_sweep module: strict CSP, zero cold-boot overhead, OLED #000000, zero 
   assert.ok(!cssSrc.includes('@keyframes'), '0 Hz CSS: zero @keyframes in lab_sweep.css');
   assert.ok(jsSrc.includes('prefers-reduced-motion'), 'must honor prefers-reduced-motion');
   assert.ok(workerSrc.includes("pathname === '/lab-sweep.json'") && workerSrc.includes("target === 'head/lab-sweep.json'"));
+
+  // Wave 3 Creative-Intelligence interactive controls & Click-to-Drop physics invariants
+  assert.ok(jsSrc.includes('BREAK: LINEAR GAUSSIAN SCORE') && jsSrc.includes('HARDENED: EXACT POISSON LLR'), 'Inst 3 Break-the-Physics toggle required');
+  assert.ok(jsSrc.includes('BREAK: NAIVE IBP') && jsSrc.includes('HARDENED: BACK-SUBSTITUTING CROWN'), 'Inst 4 Break-the-Physics toggle required');
+  assert.ok(jsSrc.includes('BREAK: NON-KRAFT AST DEPTH') && jsSrc.includes('HARDENED: PREFIX-FREE .bdag + UnitChart'), 'Inst 5 Break-the-Physics toggle required');
+  assert.ok(jsSrc.includes('evalQ411MlpJs') && jsSrc.includes('rolloutPhaseDrop') && jsSrc.includes('babCanvas.addEventListener(\'click\''), 'Inst 4 Click-to-Drop live Q4.11 phase trajectories required');
+  assert.ok(jsSrc.includes('Wave3UnstableCtrlCert') && jsSrc.includes('KERNEL AUTH = 1'), 'Lean v4.37.0 kernel_authority=1 link required');
 });

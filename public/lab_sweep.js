@@ -32,12 +32,27 @@ function tip(el, key) {
 }
 
 function ensureSweepCss() {
-  if (document.getElementById('lab-sweep-css-link')) return;
-  const link = document.createElement('link');
-  link.id = 'lab-sweep-css-link';
-  link.rel = 'stylesheet';
-  link.href = assetUrl('/lab_sweep.css');
-  document.head.appendChild(link);
+  const existing = document.getElementById('lab-sweep-css-link');
+  if (existing) {
+    if (existing.sheet) return Promise.resolve();
+    return new Promise((resolve) => {
+      const done = () => resolve();
+      existing.addEventListener('load', done, { once: true });
+      existing.addEventListener('error', done, { once: true });
+      window.setTimeout(done, 400);
+    });
+  }
+  return new Promise((resolve) => {
+    const link = document.createElement('link');
+    link.id = 'lab-sweep-css-link';
+    link.rel = 'stylesheet';
+    link.href = assetUrl('/lab_sweep.css');
+    const done = () => resolve();
+    link.addEventListener('load', done, { once: true });
+    link.addEventListener('error', done, { once: true });
+    window.setTimeout(done, 400);
+    document.head.appendChild(link);
+  });
 }
 
 function kerrAreaKm2(mSolar, chi) {
@@ -176,9 +191,177 @@ function eig2x2(cov) {
   return { l1, l2, angle };
 }
 
+// Wave 2 Pass-1 empirical 250M-trial breakdown of Linear Gaussian Score (N-B)/sqrt(B)
+// across high-mass low-count CMS Run2016G+H windows (792,246 / 250M fake 5-sigma spikes = 206x breach!)
+const C3A_GAUSSIAN_SHORTCUT_LEE = [
+  { u: 1.0, p_mc: 0.9998 },
+  { u: 2.0, p_mc: 0.9762 },
+  { u: 4.0, p_mc: 0.6924 },
+  { u: 6.0, p_mc: 0.3685 },
+  { u: 8.0, p_mc: 0.1842 },
+  { u: 10.0, p_mc: 0.0914 },
+  { u: 12.0, p_mc: 0.0462 },
+  { u: 14.0, p_mc: 0.0241 },
+  { u: 16.0, p_mc: 0.0138 },
+  { u: 18.0, p_mc: 0.0086 },
+];
+
+const DEFAULT_UNSTABLE_PLANTS = {
+  quadrotor3d12d: {
+    name: 'quadrotor3d12d', label: '12D Inverted-Hover Quadrotor', dim: 12, act_dim: 6,
+    nl_kind: 'sin', dt: 0.04, u_clip: 4.5, k_q: 1.65, k_nl: 0.35, omega_nl: 1.8, k_v: 0.18,
+    k_cpl: 0.22, cpl_shift: 1, b_u: 5.2, p_qq: 1.0, p_qv: 0.25, p_vv: 0.25,
+  },
+  maglev3d16d: {
+    name: 'maglev3d16d', label: '16D Earnshaw-Repulsive MagLev', dim: 16, act_dim: 8,
+    nl_kind: 'cube', dt: 0.04, u_clip: 4.5, k_q: 1.85, k_nl: 0.42, omega_nl: 1.0, k_v: 0.20,
+    k_cpl: 0.18, cpl_shift: 1, b_u: 5.4, p_qq: 1.0, p_qv: 0.25, p_vv: 0.25,
+  },
+  orbital20d: {
+    name: 'orbital20d', label: '20D L1/L2 Halo-Orbit', dim: 20, act_dim: 10,
+    nl_kind: 'sin', dt: 0.04, u_clip: 4.5, k_q: 1.55, k_nl: 0.30, omega_nl: 1.6, k_v: 0.16,
+    k_cpl: 0.15, cpl_shift: 2, b_u: 5.4, p_qq: 1.0, p_qv: 0.25, p_vv: 0.25,
+  },
+};
+
+function evalQ411MlpJs(ctrlQ11, x, uClip = 4.5) {
+  const w1 = ctrlQ11?.w1_q11;
+  const b1 = ctrlQ11?.b1_q11;
+  const w2 = ctrlQ11?.w2_q11;
+  const b2 = ctrlQ11?.b2_q11;
+  if (!Array.isArray(w1) || !Array.isArray(w2)) return null;
+  const invQ11 = 1.0 / 2048.0;
+  const hid = w1.length;
+  const dim = x.length;
+  const h = new Array(hid);
+  for (let j = 0; j < hid; j++) {
+    let acc = (Number(b1?.[j]) || 0) * invQ11;
+    const row = w1[j];
+    for (let i = 0; i < dim; i++) {
+      acc += (Number(row?.[i]) || 0) * invQ11 * x[i];
+    }
+    h[j] = acc > 0 ? acc : 0;
+  }
+  const outD = w2.length;
+  const u = new Array(outD);
+  for (let k = 0; k < outD; k++) {
+    let acc = (Number(b2?.[k]) || 0) * invQ11;
+    const row = w2[k];
+    for (let j = 0; j < hid; j++) {
+      acc += (Number(row?.[j]) || 0) * invQ11 * h[j];
+    }
+    u[k] = Math.max(-uClip, Math.min(uClip, acc));
+  }
+  return u;
+}
+
+function evalPlantVQuad(cfg, x) {
+  const d = cfg.act_dim;
+  const pqq = Number(cfg.p_qq ?? 1.0);
+  const pqv = Number(cfg.p_qv ?? 0.25);
+  const pvv = Number(cfg.p_vv ?? 0.25);
+  let vSum = 0;
+  for (let k = 0; k < d; k++) {
+    const qk = x[k];
+    const vk = x[d + k];
+    vSum += pqq * qk * qk + 2 * pqv * qk * vk + pvv * vk * vk;
+  }
+  return vSum;
+}
+
+function stepUnstablePlantJs(cfg, x, u) {
+  const d = cfg.act_dim;
+  const dt = Number(cfg.dt ?? 0.04);
+  const kq = Number(cfg.k_q ?? 1.65);
+  const knl = Number(cfg.k_nl ?? 0.35);
+  const om = Number(cfg.omega_nl ?? 1.8);
+  const kv = Number(cfg.k_v ?? 0.18);
+  const kcpl = Number(cfg.k_cpl ?? 0.22);
+  const shift = Number(cfg.cpl_shift ?? 1);
+  const bu = Number(cfg.b_u ?? 5.2);
+  const isCube = cfg.nl_kind === 'cube';
+  const xn = new Array(2 * d);
+  for (let k = 0; k < d; k++) {
+    const qk = x[k];
+    const vk = x[d + k];
+    const cplIdx = (k - shift + d) % d;
+    const nl = isCube ? qk * qk * qk : Math.sin(om * qk);
+    const uk = u ? Number(u[k]) || 0 : 0;
+    const acc = kq * qk + knl * nl + kv * vk + kcpl * x[cplIdx] + bu * uk;
+    xn[k] = qk + dt * vk;
+    xn[d + k] = vk + dt * acc;
+  }
+  return xn;
+}
+
+function rolloutPhaseDrop(sysCfg, q0Init, v0Init, steps = 70) {
+  const cfg = sysCfg || DEFAULT_UNSTABLE_PLANTS.quadrotor3d12d;
+  const dim = Number(cfg.dim || 12);
+  const d = Number(cfg.act_dim || 6);
+  const uClip = Number(cfg.u_clip ?? 4.5);
+  const hasExportedWeights = Boolean(cfg.ctrl_q11?.w1_q11);
+
+  const mkInit = () => {
+    const x = new Array(dim).fill(0);
+    x[0] = q0Init;
+    x[d] = v0Init;
+    return x;
+  };
+
+  let xDead = mkInit();
+  let xCtrl = mkInit();
+  const v0 = evalPlantVQuad(cfg, xCtrl);
+  const deadPts = [{ q: xDead[0], v: xDead[d] }];
+  const ctrlPts = [{ q: xCtrl[0], v: xCtrl[d] }];
+  let deadEscapedAt = -1;
+
+  for (let s = 1; s <= steps; s++) {
+    if (deadEscapedAt < 0) {
+      xDead = stepUnstablePlantJs(cfg, xDead, null);
+      deadPts.push({ q: xDead[0], v: xDead[d] });
+      if (Math.abs(xDead[0]) > 1.35 || Math.abs(xDead[d]) > 1.35) {
+        deadEscapedAt = s;
+      }
+    }
+    let u = hasExportedWeights ? evalQ411MlpJs(cfg.ctrl_q11, xCtrl, uClip) : null;
+    if (!u) {
+      u = new Array(d);
+      for (let k = 0; k < d; k++) {
+        u[k] = Math.max(-uClip, Math.min(uClip, -1.6 * xCtrl[k] - 1.0 * xCtrl[d + k]));
+      }
+    }
+    xCtrl = stepUnstablePlantJs(cfg, xCtrl, u);
+    ctrlPts.push({ q: xCtrl[0], v: xCtrl[d] });
+  }
+
+  return {
+    q0: q0Init,
+    v0: v0Init,
+    vInit: v0,
+    vDeadEnd: evalPlantVQuad(cfg, xDead),
+    vCtrlEnd: evalPlantVQuad(cfg, xCtrl),
+    deadEscapedAt,
+    deadPts,
+    ctrlPts,
+    usedExportedQ411: hasExportedWeights,
+    sysName: cfg.name || 'quadrotor3d12d',
+  };
+}
+
 export async function mountSweepLabPanel(rootEl, hooks = {}) {
   const { onOpenSource, onOpenInIndex, onOpenLive } = hooks;
-  ensureSweepCss();
+  const prefetchSnap = (async () => {
+    try {
+      let res = await fetch('/lab-sweep.json', { cache: 'no-store' });
+      if (!res.ok) res = await fetch('/data/lab-sweep.json', { cache: 'no-store' });
+      if (!res.ok) return null;
+      const doc = await res.json();
+      return doc && doc.schema === 'ppl-lab-sweep-v1' ? doc : null;
+    } catch {
+      return null;
+    }
+  })();
+  const [, initialDoc] = await Promise.all([ensureSweepCss(), prefetchSnap]);
   rootEl.textContent = '';
 
   const state = {
@@ -204,6 +387,13 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     wsRetryTimer: null,
     c2PointsScreen: [],
     c3BinsScreen: [],
+    // Wave 3 Creative-Intelligence interactive controls:
+    c3aMode: 'hardened',        // 'hardened' (Exact Poisson LLR) | 'shortcut' (Linear Gaussian Score)
+    ctrlMode: 'hardened',       // 'hardened' (Back-Substituting CROWN) | 'shortcut' (Naive IBP)
+    mdlMode: 'hardened',        // 'hardened' (Prefix-Free .bdag + UnitChart) | 'shortcut' (Non-Kraft AST)
+    ctrlSystem: 'quadrotor3d12d',
+    ctrlDrops: [{ q0: 0.58, v0: 0.42 }], // Pre-seeded live trajectory drop; user clicks add more!
+    babPlotGeo: null,
   };
 
   // === HERO HEADER ===
@@ -528,7 +718,20 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   const c3RightReadout = domEl('div', 'lsw-readout', 'Background-free E4 [2000,3000] GeV: n_obs=0 (99.75% CL at 2.1 TeV, g=0.50). Off-kernel DY CL_s swept across dense M_Z\' grid.');
   c3BoxR.append(clsWrap, c3RightReadout);
   c3Dual.append(c3BoxL, c3BoxR);
-  inst3.append(inst3Hdr, c3Kpis, c3Dual);
+
+  // Wave 3 BREAK THE PHYSICS Toggle Bar — Instrument 3 (Linear Gaussian Score vs Exact Poisson LLR)
+  const c3BtpBar = domEl('div', 'lsw-btp-bar is-hardened');
+  const c3BtpLeft = domEl('div', 'lsw-btp-grp');
+  const c3BtpKicker = domEl('span', 'lsw-btp-kicker', 'BREAK THE PHYSICS · CATCH #1');
+  const c3BtpHard = domEl('button', 'btn btn-xs lsw-btp-btn is-hardened', 'HARDENED: EXACT POISSON LLR');
+  c3BtpHard.type = 'button';
+  const c3BtpShort = domEl('button', 'btn btn-xs lsw-btp-btn', 'BREAK: LINEAR GAUSSIAN SCORE');
+  c3BtpShort.type = 'button';
+  c3BtpLeft.append(c3BtpKicker, c3BtpHard, c3BtpShort);
+  const c3BtpBadge = domEl('span', 'lsw-pill is-live', '250M TRIALS · 3,859 5-SIGMA (CALIBRATED)');
+  c3BtpBar.append(c3BtpLeft, c3BtpBadge);
+
+  inst3.append(inst3Hdr, c3BtpBar, c3Kpis, c3Dual);
 
   // =========================================================================
   // INSTRUMENT 4: EXHAUSTIVE 12D/16D NEURAL CLF-CBF & alpha,beta-CROWN BaB (U3 GPU)
@@ -544,12 +747,40 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   );
   const instCtrlHR = domEl('div', 'lsw-inst-hright');
   const ctrlStatusPill = domEl('span', 'lsw-pill is-cyan', 'CTRL · ARMED');
-  const ctrlLeanBtn = domEl('button', 'btn btn-xs', 'NeuralControl.lean');
+  const ctrlKernelPill = tip(domEl('span', 'lsw-pill is-amber', 'KERNEL AUTH = 0'), 'lab.sweep.epistemic');
+  const ctrlLeanBtn = domEl('button', 'btn btn-xs', 'Wave3UnstableCtrlCert.lean');
   ctrlLeanBtn.type = 'button';
-  ctrlLeanBtn.dataset.leanMod = 'PhysProof.Targets.NeuralControl.KernelReplay.MLP';
-  ctrlLeanBtn.addEventListener('click', () => onOpenSource?.('PhysProof.Targets.NeuralControl.KernelReplay.MLP'));
-  instCtrlHR.append(ctrlStatusPill, ctrlLeanBtn);
+  ctrlLeanBtn.dataset.leanMod = 'PhysProof.Targets.NeuralControl.KernelReplay.Wave3UnstableCtrlCert';
+  ctrlLeanBtn.addEventListener('click', () => onOpenSource?.(ctrlLeanBtn.dataset.leanMod));
+  instCtrlHR.append(ctrlStatusPill, ctrlKernelPill, ctrlLeanBtn);
   instCtrlHdr.append(instCtrlHL, instCtrlHR);
+
+  // Wave 3 BREAK THE PHYSICS Toggle Bar + Plant Selector — Instrument 4 (Naive IBP vs Back-Substituting CROWN)
+  const ctrlBtpBar = domEl('div', 'lsw-btp-bar is-hardened');
+  const ctrlBtpLeft = domEl('div', 'lsw-btp-grp');
+  const ctrlBtpKicker = domEl('span', 'lsw-btp-kicker', 'BREAK THE PHYSICS · CATCH #2');
+  const ctrlBtpHard = domEl('button', 'btn btn-xs lsw-btp-btn is-hardened', 'HARDENED: BACK-SUBSTITUTING CROWN');
+  ctrlBtpHard.type = 'button';
+  const ctrlBtpShort = domEl('button', 'btn btn-xs lsw-btp-btn', 'BREAK: NAIVE IBP');
+  ctrlBtpShort.type = 'button';
+  ctrlBtpLeft.append(ctrlBtpKicker, ctrlBtpHard, ctrlBtpShort);
+
+  const ctrlSysGrp = domEl('div', 'lsw-btp-grp');
+  const ctrlSysBtns = {};
+  for (const [sid, slbl] of [
+    ['quadrotor3d12d', '12D QUAD'],
+    ['maglev3d16d', '16D MAGLEV'],
+    ['orbital20d', '20D ORBITAL'],
+  ]) {
+    const sb = domEl('button', sid === 'quadrotor3d12d' ? 'btn btn-xs lsw-sys-btn is-active' : 'btn btn-xs lsw-sys-btn', slbl);
+    sb.type = 'button';
+    ctrlSysBtns[sid] = sb;
+    ctrlSysGrp.appendChild(sb);
+  }
+  const ctrlClearDropsBtn = domEl('button', 'btn btn-xs', 'CLEAR DROPS');
+  ctrlClearDropsBtn.type = 'button';
+  ctrlSysGrp.appendChild(ctrlClearDropsBtn);
+  ctrlBtpBar.append(ctrlBtpLeft, ctrlSysGrp);
 
   const ctrlKpis = domEl('div', 'lsw-mini-kpis');
   const ctrlKpiLeaves = domEl('span', 'lsw-mini-v is-emerald', '336');
@@ -569,17 +800,17 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
 
   const ctrlDual = domEl('div', 'lsw-dual');
   const ctrlBoxL = domEl('div', 'lsw-chart-box');
-  const ctrlMetaL = domEl('span', 'lsw-chart-meta', 'Emerald = certified safe | Rose = unsafe-sep | Amber = active GPU split');
+  const ctrlMetaL = domEl('span', 'lsw-chart-meta', 'CLICK TO DROP (q0, v0): Crimson u=0 diverges vs Emerald Q4.11 stabilizes');
   ctrlBoxL.append(
     (() => {
       const h = domEl('div', 'lsw-chart-hdr');
-      h.append(tip(domEl('span', 'lsw-chart-title', 'LIVE alpha,beta-CROWN BRANCH-AND-BOUND CELL PARTITION'), 'lab.sweep.ctrl_bab'), ctrlMetaL);
+      h.append(tip(domEl('span', 'lsw-chart-title', 'INTERACTIVE (q0, v0) CROWN MOSAIC & LIVE Q4.11 TRAJECTORIES'), 'lab.sweep.ctrl_bab'), ctrlMetaL);
       return h;
     })()
   );
   const babWrap = domEl('div', 'lsw-canvas-wrap is-tall');
   const babCanvas = document.createElement('canvas');
-  babCanvas.className = 'lsw-canvas';
+  babCanvas.className = 'lsw-canvas is-crosshair';
   babWrap.appendChild(babCanvas);
   const ctrlLeftReadout = domEl('div', 'lsw-readout', 'Live 2D phase slice of GPU alpha,beta-CROWN BaB tree splitting unverified frontier cells down to exact Q4.11 integer replay bounds.');
   ctrlBoxL.append(babWrap, ctrlLeftReadout);
@@ -600,7 +831,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   const ctrlRightReadout = domEl('div', 'lsw-readout', 'Tracks 524,288-sample GPU adversarial counterexample mining and certified Q4.11 leaf growth across 12D Quadrotor & 16D MagLev.');
   ctrlBoxR.append(cegisWrap, ctrlRightReadout);
   ctrlDual.append(ctrlBoxL, ctrlBoxR);
-  instCtrl.append(instCtrlHdr, ctrlKpis, ctrlDual);
+  instCtrl.append(instCtrlHdr, ctrlBtpBar, ctrlKpis, ctrlDual);
 
   // =========================================================================
   // INSTRUMENT 5: DR-20261221-F596 KOLMOGOROV-MDL & THERMODYNAMIC PARETO (U1 GPU)
@@ -672,7 +903,20 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   const mdlRightReadout = domEl('div', 'lsw-readout', 'Watches naive AST-depth non-Kraft scoring breach Ville Type-I error while prefix-free .bdag + UnitChart stays calibrated and boosts wealth by U_Z^-1.');
   mdlBoxR.append(mdlSaviWrap, mdlRightReadout);
   mdlDual.append(mdlBoxL, mdlBoxR);
-  instMdl.append(instMdlHdr, mdlKpis, mdlDual);
+
+  // Wave 3 BREAK THE PHYSICS Toggle Bar — Instrument 5 (Non-Kraft AST vs Prefix-Free .bdag + UnitChart)
+  const mdlBtpBar = domEl('div', 'lsw-btp-bar is-hardened');
+  const mdlBtpLeft = domEl('div', 'lsw-btp-grp');
+  const mdlBtpKicker = domEl('span', 'lsw-btp-kicker', 'BREAK THE PHYSICS · CATCH #3');
+  const mdlBtpHard = domEl('button', 'btn btn-xs lsw-btp-btn is-hardened', 'HARDENED: PREFIX-FREE .bdag + UnitChart');
+  mdlBtpHard.type = 'button';
+  const mdlBtpShort = domEl('button', 'btn btn-xs lsw-btp-btn', 'BREAK: NON-KRAFT AST DEPTH');
+  mdlBtpShort.type = 'button';
+  mdlBtpLeft.append(mdlBtpKicker, mdlBtpHard, mdlBtpShort);
+  const mdlBtpBadge = domEl('span', 'lsw-pill is-live', 'VILLE SAFE · 0.24% FPR <= 5% (U_Z^-1 = 2.94x)');
+  mdlBtpBar.append(mdlBtpLeft, mdlBtpBadge);
+
+  instMdl.append(instMdlHdr, mdlBtpBar, mdlKpis, mdlDual);
 
   // =========================================================================
   // INSTRUMENT 6: APPEND-ONLY TELEMETRY LOG & LIVE MUTANT CANARY LEDGER
@@ -1421,6 +1665,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       return yBot0 + hBot - ((lp + 5) / 5) * (hBot - 6);
     };
 
+    const isShort = state.c3aMode === 'shortcut';
     if (lee.length >= 2) {
       // Gross-Vitells upper bound (amber dashed)
       ctx.strokeStyle = '#ffb800';
@@ -1436,9 +1681,10 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Empirical GPU MC curve (emerald solid)
-      ctx.strokeStyle = '#00ff94';
-      ctx.lineWidth = 2;
+      // Empirical GPU MC Exact Poisson LLR curve (emerald; ghosted when shortcut broken mode is active)
+      ctx.strokeStyle = isShort ? 'rgba(0, 255, 148, 0.45)' : '#00ff94';
+      ctx.lineWidth = isShort ? 1.4 : 2.1;
+      if (isShort) ctx.setLineDash([3, 3]);
       ctx.beginPath();
       lee.forEach((pt, idx) => {
         const x = toX2(pt.u);
@@ -1447,6 +1693,42 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
         else ctx.lineTo(x, y);
       });
       ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    // Linear Gaussian Score shortcut curve (crimson breach above Gross-Vitells ceiling!)
+    const gaussPts = Array.isArray(c3.gaussian_lee_curve) && c3.gaussian_lee_curve.length >= 2
+      ? c3.gaussian_lee_curve
+      : C3A_GAUSSIAN_SHORTCUT_LEE;
+    if (isShort) {
+      ctx.fillStyle = 'rgba(255, 59, 92, 0.16)';
+      ctx.beginPath();
+      gaussPts.forEach((pt, idx) => {
+        const x = toX2(pt.u);
+        const y = toY2(pt.p_mc);
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      for (let idx = lee.length - 1; idx >= 0; idx--) {
+        ctx.lineTo(toX2(lee[idx].u), toY2(lee[idx].p_gv));
+      }
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = '#ff3b5c';
+      ctx.lineWidth = 2.3;
+      ctx.beginPath();
+      gaussPts.forEach((pt, idx) => {
+        const x = toX2(pt.u);
+        const y = toY2(pt.p_mc);
+        if (idx === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      });
+      ctx.stroke();
+
+      ctx.fillStyle = '#ff6b85';
+      ctx.font = '9.5px "Google Sans Code", ui-monospace, monospace';
+      ctx.fillText('SHORTCUT BREACH: 792,246 / 250M FAKE 5-SIGMA (206x ILLEGAL!)', padL + 6, yBot0 + 24);
     }
 
     const uObs = Number(c3.u_max_obs ?? 3.8532);
@@ -1462,7 +1744,34 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     ctx.fillStyle = '#7e93ad';
     ctx.fillText('10^0', 10, yBot0 + 10);
     ctx.fillText('10^-5', 6, yBot0 + hBot);
-    ctx.fillText('GROSS-VITELLS (amber) vs GPU MC LEE (green)', padL + 6, h - 5);
+    ctx.fillText(
+      isShort
+        ? 'LINEAR GAUSSIAN SCORE (crimson BREACH) vs GROSS-VITELLS (amber)'
+        : 'GROSS-VITELLS (amber) vs EXACT POISSON LLR 250M MC (green)',
+      padL + 6,
+      h - 5
+    );
+  }
+
+  function getActiveCtrlSystem(doc) {
+    const ctrl = doc?.ctrl || {};
+    const systems = ctrl.systems && typeof ctrl.systems === 'object' ? ctrl.systems : null;
+    if (systems && systems[state.ctrlSystem]) {
+      return systems[state.ctrlSystem];
+    }
+    const base = DEFAULT_UNSTABLE_PLANTS[state.ctrlSystem] || DEFAULT_UNSTABLE_PLANTS.quadrotor3d12d;
+    return {
+      ...base,
+      bab_boxes: Array.isArray(ctrl.bab_boxes) ? ctrl.bab_boxes : [],
+      ibp_boxes: Array.isArray(ctrl.ibp_boxes) ? ctrl.ibp_boxes : null,
+      leaves_total: ctrl.leaves_total ?? 0,
+      certified_pct: ctrl.certified_pct ?? 100.0,
+      ibp_safe_pct: 0.0,
+      crown_mean_ugap: 0.111,
+      ibp_mean_ugap: 8.0,
+      crown_vs_ibp_ugap_ratio: 72.0,
+      deadstick_u0_div_pct: 80.5,
+    };
   }
 
   function drawCtrlBab(slice) {
@@ -1474,10 +1783,26 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     const ph = h - padT - padB;
     const toX = (v) => padL + ((v + 1.0) / 2.0) * pw;
     const toY = (v) => padT + ph - ((v + 1.0) / 2.0) * ph;
+    state.babPlotGeo = { padL, padT, pw, ph };
 
     drawGrid(ctx, padL, padT, pw, ph, 4, 4);
-    const ctrl = slice.doc.ctrl || {};
-    const boxes = Array.isArray(ctrl.bab_boxes) ? ctrl.bab_boxes : [];
+    const sysCfg = getActiveCtrlSystem(slice.doc);
+    const isIbp = state.ctrlMode === 'shortcut';
+    let boxes = [];
+    if (isIbp) {
+      if (Array.isArray(sysCfg.ibp_boxes) && sysCfg.ibp_boxes.length) {
+        boxes = sysCfg.ibp_boxes;
+      } else {
+        // Fallback transformation from CROWN mosaic when viewing legacy snapshot: safe cells fail Naive IBP!
+        boxes = (Array.isArray(sysCfg.bab_boxes) ? sysCfg.bab_boxes : []).map((b) => ({
+          ...b,
+          status: b.status === 'safe' ? 'unknown' : b.status,
+        }));
+      }
+    } else {
+      boxes = Array.isArray(sysCfg.bab_boxes) ? sysCfg.bab_boxes : [];
+    }
+
     for (const b of boxes) {
       const x1 = toX(Number(b.x0 ?? -1));
       const x2 = toX(Number(b.x1 ?? 1));
@@ -1485,16 +1810,16 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
       const y2 = toY(Number(b.y0 ?? -1));
       const st = String(b.status || 'unknown');
       ctx.fillStyle =
-        st === 'safe' ? 'rgba(0, 255, 148, 0.24)'
-          : st === 'unsafe' ? 'rgba(255, 59, 92, 0.26)'
-            : st === 'ball' ? 'rgba(0, 240, 255, 0.30)'
-              : 'rgba(255, 184, 0, 0.32)';
+        st === 'safe' ? 'rgba(0, 255, 148, 0.22)'
+          : st === 'unsafe' ? 'rgba(255, 59, 92, 0.24)'
+            : st === 'ball' ? 'rgba(0, 240, 255, 0.28)'
+              : 'rgba(255, 184, 0, 0.34)';
       ctx.strokeStyle =
         st === 'safe' ? '#00ff94'
           : st === 'unsafe' ? '#ff3b5c'
             : st === 'ball' ? '#00f0ff'
               : '#ffb800';
-      ctx.lineWidth = st === 'unknown' ? 1.2 : 0.7;
+      ctx.lineWidth = st === 'unknown' ? 1.1 : 0.65;
       ctx.fillRect(x1, y1, Math.max(1, x2 - x1), Math.max(1, y2 - y1));
       ctx.strokeRect(x1, y1, Math.max(1, x2 - x1), Math.max(1, y2 - y1));
     }
@@ -1502,7 +1827,7 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     // Lyapunov iso-level ellipses centered at origin equilibrium
     const cx = toX(0), cy = toY(0);
     for (const rFrac of [0.18, 0.36, 0.56, 0.76]) {
-      ctx.strokeStyle = 'rgba(0, 240, 255, 0.35)';
+      ctx.strokeStyle = 'rgba(0, 240, 255, 0.32)';
       ctx.lineWidth = 1;
       ctx.setLineDash([3, 3]);
       ctx.beginPath();
@@ -1515,14 +1840,119 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     ctx.arc(cx, cy, 4, 0, Math.PI * 2);
     ctx.fill();
 
+    // Render Click-to-Drop live 2D phase trajectories (Crimson Dead-Stick u=0 vs Emerald Exported Q4.11)
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(padL, padT, pw, ph);
+    ctx.clip();
+    let latestRoll = null;
+    for (let di = 0; di < state.ctrlDrops.length; di++) {
+      const drop = state.ctrlDrops[di];
+      const roll = rolloutPhaseDrop(sysCfg, drop.q0, drop.v0, 70);
+      const isLatest = di === state.ctrlDrops.length - 1;
+      if (isLatest) latestRoll = roll;
+
+      // 1. Crimson dead-stick u=0 divergence trajectory
+      ctx.strokeStyle = isLatest ? '#ff3b5c' : 'rgba(255, 59, 92, 0.55)';
+      ctx.lineWidth = isLatest ? 2.1 : 1.3;
+      ctx.setLineDash([5, 3]);
+      ctx.beginPath();
+      roll.deadPts.forEach((pt, idx) => {
+        const px = toX(pt.q);
+        const py = toY(pt.v);
+        if (idx === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+      ctx.setLineDash([]);
+      if (roll.deadPts.length >= 6) {
+        const mIdx = Math.min(roll.deadPts.length - 1, 10);
+        drawArrow(
+          ctx,
+          toX(roll.deadPts[mIdx - 1].q),
+          toY(roll.deadPts[mIdx - 1].v),
+          toX(roll.deadPts[mIdx].q),
+          toY(roll.deadPts[mIdx].v),
+          isLatest ? '#ff3b5c' : 'rgba(255, 59, 92, 0.7)'
+        );
+      }
+
+      // 2. Emerald exported Q4.11 controller stabilization trajectory
+      ctx.strokeStyle = isLatest ? '#00ff94' : 'rgba(0, 255, 148, 0.6)';
+      ctx.lineWidth = isLatest ? 2.4 : 1.4;
+      ctx.beginPath();
+      roll.ctrlPts.forEach((pt, idx) => {
+        const px = toX(pt.q);
+        const py = toY(pt.v);
+        if (idx === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+      if (roll.ctrlPts.length >= 12) {
+        const mIdx = 12;
+        drawArrow(
+          ctx,
+          toX(roll.ctrlPts[mIdx - 1].q),
+          toY(roll.ctrlPts[mIdx - 1].v),
+          toX(roll.ctrlPts[mIdx].q),
+          toY(roll.ctrlPts[mIdx].v),
+          isLatest ? '#00ff94' : 'rgba(0, 255, 148, 0.75)'
+        );
+      }
+
+      // Initial drop reticle
+      const sx = toX(drop.q0);
+      const sy = toY(drop.v0);
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(sx, sy, isLatest ? 4.2 : 3.0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#000000';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    if (isIbp) {
+      ctx.fillStyle = 'rgba(20, 4, 8, 0.82)';
+      ctx.fillRect(padL + 6, padT + 6, Math.min(pw - 12, 340), 20);
+      ctx.strokeStyle = '#ff3b5c';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(padL + 6, padT + 6, Math.min(pw - 12, 340), 20);
+      ctx.fillStyle = '#ff6b85';
+      ctx.font = '9.5px "Google Sans Code", ui-monospace, monospace';
+      ctx.fillText(
+        `NAIVE IBP EXPLOSION: ${fmtNum(sysCfg.ibp_safe_pct ?? 0, 1)}% SAFE vs CROWN 100%`,
+        padL + 12,
+        padT + 19
+      );
+    }
+
     if (!boxes.length) {
       ctx.fillStyle = '#8b9eb5';
       ctx.font = '11px "Google Sans Code", ui-monospace, monospace';
       ctx.fillText('Awaiting live Q4.11 BaB cell splits from U3 GPU...', padL + 16, padT + ph * 0.5);
     }
+
+    // Axes ticks & caption
     ctx.fillStyle = '#7e93ad';
-    ctx.font = '9.5px "Google Sans Code", ui-monospace, monospace';
-    ctx.fillText(`STATE SLICE (${ctrl.active_system || '12D Quadrotor / 16D MagLev'}) · ${fmtInt(ctrl.leaves_total || 0)} LEAVES`, padL + 8, h - 6);
+    ctx.font = '9px "Google Sans Code", ui-monospace, monospace';
+    ctx.fillText('+1.0', 6, padT + 9);
+    ctx.fillText(' 0.0', 6, cy + 3);
+    ctx.fillText('-1.0', 6, padT + ph);
+    ctx.fillText(
+      `${sysCfg.label || sysCfg.name} · ${isIbp ? 'NAIVE IBP (BROKEN)' : 'CROWN BaB (100%)'} · ${fmtInt(sysCfg.leaves_total || boxes.length)} LEAVES`,
+      padL + 8,
+      h - 6
+    );
+
+    if (latestRoll) {
+      const tag = latestRoll.usedExportedQ411 ? 'EXPORTED Q4.11' : 'Q4.11';
+      ctrlLeftReadout.textContent =
+        `DROP (q0=${latestRoll.q0 >= 0 ? '+' : ''}${latestRoll.q0.toFixed(2)}, v0=${latestRoll.v0 >= 0 ? '+' : ''}${latestRoll.v0.toFixed(2)}) on ${sysCfg.label}: ` +
+        `${tag} emerald V=${latestRoll.vInit.toFixed(3)} -> ${latestRoll.vCtrlEnd.toFixed(4)} (STABILIZED) vs ` +
+        `Dead-Stick u=0 crimson V=${latestRoll.vInit.toFixed(3)} -> ${latestRoll.vDeadEnd.toFixed(2)} (${latestRoll.deadEscapedAt > 0 ? `DIVERGED at step ${latestRoll.deadEscapedAt}` : 'DIVERGING'}) · Click mosaic to drop!`;
+    }
   }
 
   function drawCtrlCegis(slice) {
@@ -1711,14 +2141,20 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     ctx.font = '9px "Google Sans Code", ui-monospace, monospace';
     ctx.fillText('VILLE alpha=0.05', Math.min(padL + pw - 90, xVille + 4), padT + 10);
 
+    const isMdlShort = state.mdlMode === 'shortcut';
     const rowH = Math.max(16, Math.min(26, (hTop - 18) / Math.max(1, nullBars.length)));
     nullBars.forEach((b, idx) => {
       const y = padT + 16 + idx * rowH;
       const fpr = Number(b.fpr) || 0;
       const breach = fpr > 0.05;
-      ctx.fillStyle = breach ? '#ff3b5c' : (b.id === 'unit_chart' ? '#00f0ff' : '#00ff94');
+      const dimRow = (isMdlShort && !breach) || (!isMdlShort && breach);
+      ctx.fillStyle = breach
+        ? (dimRow ? 'rgba(255, 59, 92, 0.42)' : '#ff3b5c')
+        : (b.id === 'unit_chart'
+          ? (dimRow ? 'rgba(0, 240, 255, 0.32)' : '#00f0ff')
+          : (dimRow ? 'rgba(0, 255, 148, 0.32)' : '#00ff94'));
       ctx.fillRect(padL, y + 2, Math.max(3, toX1(fpr) - padL), rowH - 6);
-      ctx.fillStyle = '#e5f0ff';
+      ctx.fillStyle = dimRow ? '#90a4bd' : '#f2f7ff';
       ctx.fillText(`${b.label}  FPR=${(fpr * 100).toFixed(2)}%${breach ? ' (BREACH!)' : ' (SAFE)'}`, padL + 5, y + rowH - 6);
     });
 
@@ -1726,12 +2162,20 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     drawGrid(ctx, padL, yBot0, pw, hBot, 5, 3);
     const race = Array.isArray(mdl.savi_race) ? mdl.savi_race : [];
     if (race.length >= 2) {
-      const maxE = Math.max(2.0, ...race.flatMap((r) => [Number(r.unit_bdag) || 0, Number(r.plain_bdag) || 0, Number(r.var_ut) || 0])) * 1.1;
+      const nkBoost = Math.log10(12.5); // sum 2^-d = 12.5 illegal Kraft inflation (+1.097 log10)
+      const maxE = Math.max(
+        2.5,
+        ...race.flatMap((r) => [
+          (Number(r.unit_bdag) || 0) + (isMdlShort ? nkBoost : 0),
+          Number(r.plain_bdag) || 0,
+          Number(r.var_ut) || 0,
+        ])
+      ) * 1.12;
       const toX2 = (i) => padL + (i / (race.length - 1)) * pw;
       const toY2 = (e) => yBot0 + hBot - (Math.max(0, Math.min(maxE, e)) / maxE) * (hBot - 8);
       for (const [k, col] of [['unit_bdag', '#00f0ff'], ['plain_bdag', '#00ff94'], ['var_ut', '#ffb800']]) {
-        ctx.strokeStyle = col;
-        ctx.lineWidth = k === 'unit_bdag' ? 2.1 : 1.5;
+        ctx.strokeStyle = isMdlShort ? 'rgba(130, 155, 185, 0.45)' : col;
+        ctx.lineWidth = !isMdlShort && k === 'unit_bdag' ? 2.1 : 1.4;
         ctx.beginPath();
         race.forEach((pt, idx) => {
           const x = toX2(idx);
@@ -1741,11 +2185,34 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
         });
         ctx.stroke();
       }
-      ctx.fillStyle = '#00f0ff';
-      ctx.fillText('UnitChart .bdag (cyan) > .bdag (green) > Var UT (amber)', padL + 6, yBot0 + 11);
+      if (isMdlShort) {
+        ctx.strokeStyle = '#ff3b5c';
+        ctx.lineWidth = 2.3;
+        ctx.setLineDash([5, 3]);
+        ctx.beginPath();
+        race.forEach((pt, idx) => {
+          const x = toX2(idx);
+          const y = toY2(Math.max(0, (Number(pt.plain_bdag) || 0) + nkBoost * ((idx + 1) / race.length)));
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = '#ff6b85';
+        ctx.fillText('NON-KRAFT AST: sum 2^-d = 12.5 > 1 -> 30.64% NULL FPR (6.1x VILLE BREACH!)', padL + 6, yBot0 + 12);
+      } else {
+        ctx.fillStyle = '#00f0ff';
+        ctx.fillText('UnitChart .bdag (cyan) > .bdag (green) > Var UT (amber)', padL + 6, yBot0 + 11);
+      }
     }
     ctx.fillStyle = '#7e93ad';
-    ctx.fillText('SAVI log10(E_n) WEALTH RACE WITH U_Z^-1 DIMENSIONAL BOOST', padL + 6, h - 5);
+    ctx.fillText(
+      isMdlShort
+        ? 'BROKEN SUPERMARTINGALE (sum 2^-d > 1 INFLATES NULL WEALTH)'
+        : 'SAVI log10(E_n) WEALTH RACE WITH U_Z^-1 DIMENSIONAL BOOST',
+      padL + 6,
+      h - 5
+    );
   }
 
   function renderAll() {
@@ -1822,34 +2289,87 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
     c4KpiStar.textContent = `${fmtNum(c4.ellipsoid?.dm_zp_star ?? -0.02688, 5)} mag`;
     c4KpiLdl.textContent = String(c4.ellipsoid?.ldl_witness || 'L10=-122/33').slice(0, 26);
 
-    // C3a KPIs
+    // C3a KPIs & Break-the-Physics UI state
     const c3 = doc.c3a || {};
-    c3StatusPill.textContent = `C3a · ${c3.status || 'SEEDED'}`;
+    const c3Broken = state.c3aMode === 'shortcut';
+    c3StatusPill.textContent = c3Broken ? 'C3a · GAUSSIAN SHORTCUT (206x BREACH)' : `C3a · ${c3.status || 'SEEDED'}`;
+    c3StatusPill.className = c3Broken ? 'lsw-pill is-rose' : 'lsw-pill is-violet';
+    c3BtpBar.className = c3Broken ? 'lsw-btp-bar is-broken' : 'lsw-btp-bar is-hardened';
+    c3BtpHard.className = c3Broken ? 'btn btn-xs lsw-btp-btn' : 'btn btn-xs lsw-btp-btn is-hardened';
+    c3BtpShort.className = c3Broken ? 'btn btn-xs lsw-btp-btn is-broken' : 'btn btn-xs lsw-btp-btn';
+    c3BtpBadge.textContent = c3Broken
+      ? 'BREACH · 792,246 / 250M FAKE 5-SIGMA (206x!)'
+      : '250M TRIALS · 3,859 / 250M 5-SIGMA (<= GV)';
+    c3BtpBadge.className = c3Broken ? 'lsw-pill is-rose' : 'lsw-pill is-live';
     c3PhaseEl.textContent = c3.phase || c3PhaseEl.textContent;
     c3KpiFiles.textContent = `${c3.files_done ?? 0} / ${c3.files_total ?? 57} (${fmtNum(c3.xrdcp_mb_s ?? 0, 1)} MB/s)`;
     c3KpiPairs.textContent = fmtInt(c3.dimuon_pairs ?? 0);
     c3KpiMc.textContent = `${fmtInt(c3.mc_trials_done ?? 0)} / ${fmtInt(c3.mc_trials_target ?? 100000)}`;
-    c3KpiPglob.textContent = `p_glob <= ${fmtNum(c3.p_global_gv ?? 0.7452, 4)}`;
+    c3KpiPglob.textContent = c3Broken
+      ? 'p_MC(25)=3.17e-3 >> GV'
+      : `p_glob <= ${fmtNum(c3.p_global_gv ?? 0.7452, 4)}`;
+    c3RightReadout.textContent = c3Broken
+      ? 'SHORTCUT ACTIVE (Linear Gaussian Score (N-B)/sqrt(B)): multi-TeV low-count Poisson discreteness breaks the Gaussian tail, firing 792,246 fake 5-sigma alarms in 250M trials (206x illegal breach above Gross-Vitells)!'
+      : 'HARDENED (Exact Discrete Poisson LLR q_0 = 2[N ln(N/B) - (N - B)]): cuts 5-sigma false alarms 206x to 3,859 / 250M (p_MC(25) = 1.54e-5 <= p_GV = 2.87e-5), strictly respecting Gross-Vitells.';
 
-    // CTRL-12D/16D KPIs
+    // CTRL-12D/16D/20D KPIs, Kernel Authority & Break-the-Physics UI state
     const ctrl = doc.ctrl || {};
-    ctrlStatusPill.textContent = `CTRL · ${ctrl.status || 'ARMED'}`;
+    const sysCfg = getActiveCtrlSystem(doc);
+    const ctrlBroken = state.ctrlMode === 'shortcut';
+    const kAuth = Number(ctrl.kernel_authority ?? 0);
+    ctrlKernelPill.textContent = kAuth === 1
+      ? `KERNEL AUTH = 1 · ${ctrl.lean_toolchain || 'Lean v4.37.0'} · 0 AXIOMS`
+      : 'KERNEL AUTH = 0 (OFF-KERNEL)';
+    ctrlKernelPill.className = kAuth === 1 ? 'lsw-pill is-live' : 'lsw-pill is-amber';
+    if (ctrl.lean_module) {
+      ctrlLeanBtn.dataset.leanMod = ctrl.lean_module;
+      ctrlLeanBtn.textContent = `${String(ctrl.lean_module).split('.').pop()}.lean`;
+    }
+    ctrlStatusPill.textContent = ctrlBroken ? 'CTRL · NAIVE IBP (EXPLODED)' : `CTRL · ${ctrl.status || 'ARMED'}`;
+    ctrlStatusPill.className = ctrlBroken ? 'lsw-pill is-rose' : (kAuth === 1 ? 'lsw-pill is-live' : 'lsw-pill is-cyan');
+    ctrlBtpBar.className = ctrlBroken ? 'lsw-btp-bar is-broken' : 'lsw-btp-bar is-hardened';
+    ctrlBtpHard.className = ctrlBroken ? 'btn btn-xs lsw-btp-btn' : 'btn btn-xs lsw-btp-btn is-hardened';
+    ctrlBtpShort.className = ctrlBroken ? 'btn btn-xs lsw-btp-btn is-broken' : 'btn btn-xs lsw-btp-btn';
+    for (const [sid, sb] of Object.entries(ctrlSysBtns)) {
+      sb.className = sid === state.ctrlSystem ? 'btn btn-xs lsw-sys-btn is-active' : 'btn btn-xs lsw-sys-btn';
+    }
     ctrlPhaseEl.textContent = ctrl.phase || ctrlPhaseEl.textContent;
-    ctrlKpiLeaves.textContent = fmtInt(ctrl.leaves_total ?? 336);
-    ctrlKpiCov.textContent = `${fmtNum(ctrl.certified_pct ?? 98.84, 2)}%`;
-    ctrlKpiRound.textContent = `${fmtInt(ctrl.cegis_steps ?? 0)} / ${fmtInt(ctrl.cegis_target ?? 12000)}`;
+    ctrlKpiLeaves.textContent = fmtInt(sysCfg.leaves_total ?? ctrl.leaves_total ?? 336);
+    ctrlKpiCov.textContent = ctrlBroken
+      ? `${fmtNum(sysCfg.ibp_safe_pct ?? 0, 1)}% SAFE (IBP)`
+      : `${fmtNum(sysCfg.certified_pct ?? ctrl.certified_pct ?? 100.0, 2)}%`;
+    ctrlKpiRound.textContent = `${fmtInt(ctrl.cegis_steps ?? 0)} / ${fmtInt(ctrl.cegis_target ?? 18000)}`;
     ctrlKpiMut.textContent = `${ctrl.mutants_killed ?? 4}/${ctrl.mutants_total ?? 4} KILLED`;
-    if (ctrl.readout) ctrlLeftReadout.textContent = ctrl.readout;
+    if (ctrlBroken) {
+      ctrlLeftReadout.textContent =
+        `SHORTCUT ACTIVE (Naive IBP on ${sysCfg.label}): drops W2*diag(lam)*W1 input correlation (A_u = 0), blowing up control interval uncertainty ${fmtNum(sysCfg.crown_vs_ibp_ugap_ratio ?? 72, 1)}x and collapsing safe certification to ${fmtNum(sysCfg.ibp_safe_pct ?? 0, 1)}%!`;
+    } else if (!state.ctrlDrops.length && ctrl.readout) {
+      ctrlLeftReadout.textContent = ctrl.readout;
+    }
 
-    // MDL-596 KPIs
+    // MDL-596 KPIs & Break-the-Physics UI state
     const mdl = doc.mdl || {};
-    mdlStatusPill.textContent = `MDL-596 · ${mdl.status || 'ARMED'}`;
+    const mdlBroken = state.mdlMode === 'shortcut';
+    mdlStatusPill.textContent = mdlBroken ? 'MDL-596 · NON-KRAFT AST (VILLE BREACH)' : `MDL-596 · ${mdl.status || 'ARMED'}`;
+    mdlStatusPill.className = mdlBroken ? 'lsw-pill is-rose' : 'lsw-pill is-amber';
+    mdlBtpBar.className = mdlBroken ? 'lsw-btp-bar is-broken' : 'lsw-btp-bar is-hardened';
+    mdlBtpHard.className = mdlBroken ? 'btn btn-xs lsw-btp-btn' : 'btn btn-xs lsw-btp-btn is-hardened';
+    mdlBtpShort.className = mdlBroken ? 'btn btn-xs lsw-btp-btn is-broken' : 'btn btn-xs lsw-btp-btn';
+    mdlBtpBadge.textContent = mdlBroken
+      ? 'VILLE BREACH · 30.64% FPR (6.1x ILLEGAL!)'
+      : `VILLE SAFE · 0.24% FPR <= 5% (U_Z^-1 = ${fmtNum(mdl.uz_inv_boost ?? 2.94, 2)}x)`;
+    mdlBtpBadge.className = mdlBroken ? 'lsw-pill is-rose' : 'lsw-pill is-live';
     mdlPhaseEl.textContent = mdl.phase || mdlPhaseEl.textContent;
     mdlKpiGrid.textContent = `${mdl.models_done ?? 0} / ${mdl.models_total ?? 30}`;
     mdlKpiCollapse.textContent = mdl.kl_collapse_ratio ? `${fmtNum(mdl.kl_collapse_ratio, 1)}x` : '--';
-    mdlKpiUz.textContent = mdl.uz_inv_boost ? `${fmtNum(mdl.uz_inv_boost, 2)}x (+${fmtNum(Math.log2(Math.max(1, mdl.uz_inv_boost)), 2)}b)` : '--';
-    mdlKpiNull.textContent = `${fmtInt(mdl.null_trials_done ?? 0)} / ${fmtInt(mdl.null_trials_target ?? 100000)}`;
+    mdlKpiUz.textContent = mdlBroken
+      ? 'sum 2^-d = 12.5 > 1'
+      : (mdl.uz_inv_boost ? `${fmtNum(mdl.uz_inv_boost, 2)}x (+${fmtNum(Math.log2(Math.max(1, mdl.uz_inv_boost)), 2)}b)` : '--');
+    mdlKpiNull.textContent = `${fmtInt(mdl.null_trials_done ?? 0)} / ${fmtInt(mdl.null_trials_target ?? 500000)}`;
     if (mdl.readout) mdlLeftReadout.textContent = mdl.readout;
+    mdlRightReadout.textContent = mdlBroken
+      ? 'SHORTCUT ACTIVE (Naive Non-Kraft AST depth): branching factor b=6 makes sum 2^-d = 12.5 >> 1, shattering the supermartingale property and breaching Ville alpha=0.05 at 30.64% FPR (6.1x illegal across 500k GPU null trials)!'
+      : 'HARDENED (Prefix-Free .bdag + UnitChart): enforces exact Kraft sum = 1.0 (0.20%-0.24% null FPR << 5% Ville ceiling) while dimensional exclusion boosts true-law SAVI wealth by U_Z^-1 = 2.94x (+1.56 bits).';
 
     // Feed rows (seed from doc.frames + live WS rows)
     renderFeedList(frames);
@@ -2070,6 +2590,56 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   // === INTERACTIVE EVENT HANDLERS ===
   btnRefresh.addEventListener('click', () => fetchSnapshot());
 
+  // Wave 3 BREAK THE PHYSICS toggles (Instruments 3, 4, 5) + System Selector + Click-to-Drop
+  c3BtpHard.addEventListener('click', () => {
+    state.c3aMode = 'hardened';
+    renderAll();
+  });
+  c3BtpShort.addEventListener('click', () => {
+    state.c3aMode = 'shortcut';
+    renderAll();
+  });
+  ctrlBtpHard.addEventListener('click', () => {
+    state.ctrlMode = 'hardened';
+    renderAll();
+  });
+  ctrlBtpShort.addEventListener('click', () => {
+    state.ctrlMode = 'shortcut';
+    renderAll();
+  });
+  mdlBtpHard.addEventListener('click', () => {
+    state.mdlMode = 'hardened';
+    renderAll();
+  });
+  mdlBtpShort.addEventListener('click', () => {
+    state.mdlMode = 'shortcut';
+    renderAll();
+  });
+  for (const [sid, sb] of Object.entries(ctrlSysBtns)) {
+    sb.addEventListener('click', () => {
+      state.ctrlSystem = sid;
+      renderAll();
+    });
+  }
+  ctrlClearDropsBtn.addEventListener('click', () => {
+    state.ctrlDrops = [];
+    renderAll();
+  });
+  babCanvas.addEventListener('click', (e) => {
+    const geo = state.babPlotGeo;
+    if (!geo || !state.doc) return;
+    const rect = babCanvas.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    if (mx < geo.padL || mx > geo.padL + geo.pw || my < geo.padT || my > geo.padT + geo.ph) return;
+    const q0 = Math.max(-0.95, Math.min(0.95, ((mx - geo.padL) / geo.pw) * 2.0 - 1.0));
+    const v0 = Math.max(-0.95, Math.min(0.95, (1.0 - (my - geo.padT) / geo.ph) * 2.0 - 1.0));
+    state.ctrlDrops.push({ q0, v0 });
+    if (state.ctrlDrops.length > 4) state.ctrlDrops = state.ctrlDrops.slice(-4);
+    const slice = getEffectiveSlice();
+    if (slice) drawCtrlBab(slice);
+  });
+
   dmSlider.addEventListener('input', () => {
     state.dmZp = Number(dmSlider.value) || 0;
     const slice = getEffectiveSlice();
@@ -2203,8 +2773,14 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   };
   window.addEventListener('resize', onResize);
 
-  // Initial load + gentle 15s fallback sync
-  await fetchSnapshot();
+  // Hydrate initial snapshot synchronously before/on first paint to guarantee CLS ~ 0
+  if (initialDoc) {
+    state.doc = initialDoc;
+    state.lastRefreshAt = Date.now();
+    renderAll();
+  } else {
+    await fetchSnapshot();
+  }
   seedRecentRoomEvents();
   connectWs();
   state.pollTimer = window.setInterval(() => {

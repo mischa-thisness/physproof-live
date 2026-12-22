@@ -487,6 +487,14 @@ export const DOC_META = Object.freeze({
     date: '2026-12-21', docType: 'receipt', signal: 'U1 slean · +7 Blind', words: 1501,
     summary: 'Live Colab U1 ForgeSIM bake-off (2/12 to 12/12 evolve, 1/12 to 8/12 blind held-out, -80.95% Rule-9 probes, 0.00967 CU) plus RV64IM to AArch64 and x86_64 SystemSIM transfer at 17.65% churn and 138/138 mutants.',
   },
+  'live:docs/research/2026-12-21_self_auditing_gpu_science_wave3_synthesis.md': {
+    date: '2026-12-21', docType: 'research', signal: 'Wave 3 · KERNEL=1', words: 1290,
+    summary: 'Synthesizes how 250M CERN Poisson LLR trials, 500k Kraft SAVI nulls, and 12D-20D Back-Substituting CROWN-BaB caught 3 textbook shortcuts live, closed kernel_authority: 0 -> 1 in pure CIC0 Lean v4.37.0, and shipped 1-click BREAK THE PHYSICS + Click-to-Drop trajectories in #lab/sweep.',
+  },
+  'forge:docs/research/2026-12-21_wave3_creative_lab_sweep_receipt.md': {
+    date: '2026-12-21', docType: 'receipt', signal: 'W3 · KERNEL=1 · 12/12', words: 920,
+    summary: 'Wave 3 Creative-Intelligence #lab/sweep overnight execution receipt: U3 GPU Q4.11 CROWN-BaB export (12D/16D/20D, 249/249 leaves, 49.8x-70.1x vs IBP, 12/12 mutants), pure CIC0 Lean v4.37.0 Wave3UnstableCtrlCert compile, BREAK THE PHYSICS toggles, and live Cloudflare deploy.',
+  },
   'forge:docs/research/2026-12-21_lab_sweep_wave1_wave2_gpu_marathon_receipt.md': {
     date: '2026-12-21', docType: 'receipt', signal: '3-Pool · REV #414', words: 657,
     summary: 'Live 3-pool Tri-Ultra GPU marathon receipt across Kerr BBH mergers, FP64 cosmology, 250M CERN Poisson LLR trials, 12D/16D/20D CROWN BaB, and 500k Kraft SAVI trials (397 frames, 20 canaries).',
@@ -662,6 +670,8 @@ export const PANEL_DOCS = {
           { kind: 'AUDIT', tag: 'W3 CRSI · 145', title: 'CRSI + SIM Wave 3 Receipt: Audit Distiller (90 Catches), Real-Corpus Frontier (80 Obligations), SystemSIM-ForgeSIM Bridge, 8/12 Live α-Blind Parity & 29.6 ms nanoda_lib CIC_0 Fast Path', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md' },
           { kind: 'DR', tag: 'CRSI · SIM v1', title: 'Continual RSI, Problem-Indexed Self-Improvement Memory (arXiv:2611.18856v2) & Constitutional Neon Model-Floor Enforcement Across the PhysProof Stack', repo: 'physproof', path: 'docs/research/2026-12-21_arxiv_2611_18856_crsi_sim_physproof_synthesis.md' },
           { kind: 'AUDIT', tag: 'U1 CRSI · +7', title: 'CRSI + SIM Wave 2 Empirical Receipt: Live Colab U1 ForgeSIM Bake-Off (12/12 Evolve, 8/12 Blind, -80.95% Rule-9 Probes), 138/138 Mutants & Cross-ISA SystemSIM Transfer', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_bakeoff_and_cross_isa_receipt.md' },
+          { kind: 'DR', tag: 'SWEEP · W3', title: 'Self-Auditing GPU Science: How 250M LHC Trials, 500k Kraft Nulls, and 12D-20D CROWN-BaB Caught 3 Textbook Shortcuts Live', repo: 'live', path: 'docs/research/2026-12-21_self_auditing_gpu_science_wave3_synthesis.md' },
+          { kind: 'AUDIT', tag: 'W3 · KERNEL=1', title: 'Wave 3 Creative-Intelligence #lab/sweep Overnight Receipt: 12D/16D/20D Q4.11 CROWN-BaB -> Lean v4.37.0 KernelReplay (kernel_authority = 1), BREAK THE PHYSICS Toggles & Click-to-Drop Trajectories', repo: 'forge', path: 'docs/research/2026-12-21_wave3_creative_lab_sweep_receipt.md' },
           { kind: 'AUDIT', tag: 'SWEEP · REV 414', title: 'Live #lab/sweep 3-Pool Tri-Ultra GPU Observatory Marathon Receipt (Waves 1 & 2: Kerr, FP64 Cosmology, 250M CERN LEE, 20D CROWN, 500k Kraft SAVI)', repo: 'forge', path: 'docs/research/2026-12-21_lab_sweep_wave1_wave2_gpu_marathon_receipt.md' },
           { kind: 'AUDIT', tag: 'W3 · con-ron', title: 'CNL-20261220-BEA0 Wave 3 Receipt: 1-Lemma Pinpoint of Lean 4 142 GiB RADCOM Cliff (ST.Frob.abs_finite), Rust con-ron + 8.682 GiB NDJSON Corroboration of WeakBSD & Clean-Room Gems (PP-0249..PP-0251)', repo: 'physproof', path: 'docs/research/2026-12-21_weakbsd_wave3_radcom_multikernel_gems_receipt.md' },
           { kind: 'AUDIT', tag: 'KERNEL_REPLAYED', title: 'CNL-20261220-BEA0 Wave 2 Receipt: Full 14,695/14,695 OpenAI WeakBSD Replay & Stock Lean v4.34.1 leanchecker --fresh PASS (123.9m, 158.97 GiB HWM, 129,891 VMAs)', repo: 'physproof', path: 'docs/research/2026-12-21_weakbsd_wave2_kernel_replay_receipt.md' },
@@ -942,6 +952,8 @@ export const PANEL_DOCS = {
       {
         label: 'EMPIRICAL GROUNDING, FORGE WAVE 2/3 & #LAB V2',
         items: [
+          { kind: 'DR', tag: 'SWEEP · W3', title: 'Self-Auditing GPU Science: How 250M LHC Trials, 500k Kraft Nulls, and 12D-20D CROWN-BaB Caught 3 Textbook Shortcuts Live', repo: 'live', path: 'docs/research/2026-12-21_self_auditing_gpu_science_wave3_synthesis.md' },
+          { kind: 'AUDIT', tag: 'W3 · KERNEL=1', title: 'Wave 3 Creative-Intelligence #lab/sweep Overnight Receipt (12D/16D/20D Q4.11 CROWN -> Lean v4.37.0 KernelReplay, 12/12 Mutants)', repo: 'forge', path: 'docs/research/2026-12-21_wave3_creative_lab_sweep_receipt.md' },
           { kind: 'AUDIT', tag: 'SWEEP · REV 414', title: 'Live #lab/sweep 3-Pool Tri-Ultra GPU Observatory Marathon Receipt (Waves 1 & 2, 397 Frames, 20 Canaries)', repo: 'forge', path: 'docs/research/2026-12-21_lab_sweep_wave1_wave2_gpu_marathon_receipt.md' },
           { kind: 'AUDIT', tag: 'LANE 2 · U1', title: 'Lane 2 Receipt: Strict-FP64 BlackJAX NUTS, IPM-BOED (Belle II Q_5 #1) & Pure-Init Landauer/AlphaRecoil E4 Certs', repo: 'forge', path: 'docs/research/lane2_w2p2_fp64_receipt.md' },
           { kind: 'AUDIT', tag: 'LANE 1 · U2', title: 'Lane 1 Receipt: Nonlinear 4D CartPole Q4.11 Polytope CROWN (2,199 Leaves) & Verified Metal .pcbm', repo: 'forge', path: 'docs/research/lane1_cartpole4d_receipt.md' },
@@ -1076,6 +1088,8 @@ export const PANEL_DOCS = {
         items: [
           { kind: 'AUDIT', tag: 'W3 CRSI · 145', title: 'CRSI + SIM Wave 3 Receipt: Audit Distiller (90 Catches), Frontier Burndown, SIM Bridge, 8/12 α-Blind & 29.6 ms nanoda_lib Fast Path', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md' },
           { kind: 'AUDIT', tag: 'U1 CRSI · +7', title: 'CRSI + SIM Wave 2 Receipt: Live Colab U1 ForgeSIM Bake-Off (12/12 Evolve, 8/12 Blind, -80.95% Rule-9 Probes) & Cross-ISA Transfer', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_bakeoff_and_cross_isa_receipt.md' },
+          { kind: 'DR', tag: 'SWEEP · W3', title: 'Self-Auditing GPU Science: How 250M LHC Trials, 500k Kraft Nulls, and 12D-20D CROWN-BaB Caught 3 Textbook Shortcuts Live', repo: 'live', path: 'docs/research/2026-12-21_self_auditing_gpu_science_wave3_synthesis.md' },
+          { kind: 'AUDIT', tag: 'W3 · KERNEL=1', title: 'Wave 3 Creative-Intelligence #lab/sweep Overnight Receipt (12D/16D/20D Q4.11 CROWN -> Lean v4.37.0 KernelReplay)', repo: 'forge', path: 'docs/research/2026-12-21_wave3_creative_lab_sweep_receipt.md' },
           { kind: 'AUDIT', tag: 'SWEEP · REV 414', title: 'Live #lab/sweep 3-Pool Tri-Ultra GPU Marathon Receipt (Waves 1 & 2, 397 Frames, 20 Canaries)', repo: 'forge', path: 'docs/research/2026-12-21_lab_sweep_wave1_wave2_gpu_marathon_receipt.md' },
           { kind: 'AUDIT', tag: 'W3 · con-ron', title: 'CNL-20261220-BEA0 Wave 3 Receipt: 142 GiB RADCOM Cliff Pinpoint, Rust con-ron Multi-Kernel Corroboration & Clean-Room Gems (PP-0249..PP-0251)', repo: 'physproof', path: 'docs/research/2026-12-21_weakbsd_wave3_radcom_multikernel_gems_receipt.md' },
           { kind: 'AUDIT', tag: 'KERNEL_REPLAYED', title: 'CNL-20261220-BEA0 Wave 2 WeakBSD Kernel Replay & Stock leanchecker --fresh PASS Receipt (14,695/14,695 .oleans, 158.97 GiB HWM)', repo: 'physproof', path: 'docs/research/2026-12-21_weakbsd_wave2_kernel_replay_receipt.md' },
