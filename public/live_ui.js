@@ -81,7 +81,7 @@ const [
   },
   { createLiveRigStrip, isLiveRigActive },
   { parseProgressTick, buildProgressBurstItem, renderProgressBurstRow },
-  { groupBuildWaves, renderBuildWaveRow, createInlineMergedFoldChip },
+  { groupBuildWaves, renderBuildWaveRow, createInlineMergedFoldChip, createLakeCount },
   { computeReconnectSinceSeq, abortForwardGapFill, shouldMarkTelemetryHydratedAll, reconcileLiveHello, runOlderHistoryHydration },
 ] = await Promise.all([
   import(`./glossary_match.js${LIVE_ASSET_SEARCH}`),
@@ -1021,29 +1021,8 @@ function buildLeanStripFragment(bodyTxt, richOpts = {}, parsedJob = null) {
       frag.appendChild(dPill);
     }
     if (job.frac) {
-      const mFrac = /^(\d+)\/(\d+)$/.exec(String(job.frac).trim());
-      if (mFrac) {
-        const bp = fmtBuildProgress(Number(mFrac[1]), Number(mFrac[2]));
-        const fr = document.createElement('span');
-        fr.className = 'ev-lean-frac';
-        const pctEl = document.createElement('span');
-        pctEl.className = 'ev-lf-pct';
-        pctEl.textContent = bp.pctLabel;
-        const cntEl = document.createElement('span');
-        cntEl.className = 'ev-lf-cnt';
-        cntEl.textContent = bp.compactFrac;
-        fr.append(pctEl, cntEl);
-        fr.dataset.tipKey = 'live.dag_progress';
-        fr.dataset.tipLive = `Lake DAG ${bp.exactFrac} (${bp.pctExact}% · ${bp.remaining.toLocaleString()} left)`;
-        frag.appendChild(fr);
-      } else {
-        const fr = document.createElement('span');
-        fr.className = 'ev-lean-frac';
-        fr.textContent = job.frac;
-        fr.dataset.tipKey = 'live.dag_progress';
-        fr.dataset.tipLive = `Lake DAG job ${job.frac}`;
-        frag.appendChild(fr);
-      }
+      const [jobDone, jobTotal] = job.frac.split('/').map(Number);
+      frag.appendChild(createLakeCount(jobDone, jobTotal));
     }
     if (job.rest) {
       const restEl = document.createElement('span');
@@ -2925,7 +2904,7 @@ function buildThinkFragment(text, richOpts = {}) {
   return frag;
 }
 
-function buildProofReceiptFragment(receipt, onOpenMod, { breakthrough = null, impact = null, onOpenBridge = null, richOpts = {}, compactMeter = false } = {}) {
+function buildProofReceiptFragment(receipt, onOpenMod, { breakthrough = null, impact = null, onOpenBridge = null, richOpts = {}, hideLakeCount = false } = {}) {
   const frag = document.createDocumentFragment();
   const badge = document.createElement('span');
   const isBt = Boolean(breakthrough);
@@ -3019,41 +2998,8 @@ function buildProofReceiptFragment(receipt, onOpenMod, { breakthrough = null, im
       br.addEventListener('click', (e) => { e.stopPropagation(); onOpenBridge?.(impact.bridge); });
       frag.appendChild(br);
     }
-    if (receipt.total > 0 && receipt.done > 0 && !compactMeter) {
-      const bp = fmtBuildProgress(receipt.done, receipt.total);
-      const meter = document.createElement('span');
-      meter.className = `ev-pr-meter${bp.done >= bp.total ? ' is-done' : ''}`;
-      meter.setAttribute('role', 'progressbar');
-      meter.setAttribute('aria-valuemin', '0');
-      meter.setAttribute('aria-valuemax', String(bp.total));
-      meter.setAttribute('aria-valuenow', String(bp.done));
-      meter.dataset.tipKey = 'live.dag_progress';
-      meter.dataset.tipLive = `Lake DAG ${bp.exactFrac} (${bp.pctExact}% · ${bp.remaining.toLocaleString()} remaining)`;
-
-      const track = document.createElement('span');
-      track.className = 'ev-pr-track';
-      track.setAttribute('aria-hidden', 'true');
-      const fill = document.createElement('span');
-      fill.className = 'ev-pr-fill';
-      fill.style.width = `${Math.max(2, Math.min(100, bp.pct)).toFixed(1)}%`;
-      track.appendChild(fill);
-
-      const pct = document.createElement('span');
-      pct.className = 'ev-pr-pct';
-      pct.textContent = bp.pctLabel;
-
-      const frac = document.createElement('span');
-      frac.className = 'ev-pr-frac';
-      const numEl = document.createElement('span');
-      numEl.className = 'ev-pr-num';
-      numEl.textContent = bp.numStr;
-      const denEl = document.createElement('span');
-      denEl.className = 'ev-pr-den';
-      denEl.textContent = `/${bp.denStr}`;
-      frac.append(numEl, denEl);
-
-      meter.append(track, pct, frac);
-      frag.appendChild(meter);
+    if (receipt.total > 0 && receipt.done > 0 && !hideLakeCount) {
+      frag.appendChild(createLakeCount(receipt.done, receipt.total));
     }
   } else if (receipt.kind === 'build_complete') {
     const txt = document.createElement('span');
@@ -3854,14 +3800,10 @@ export function buildEkgTapeSamples(displayItems, maxSlots = 192) {
       counts.sorry += it.count;
       tip = `${it.count}/${it.count} mutants rejected · ${it.modLeaf}`;
     } else if (it.type === 'build_wave') {
-      const allClean = it.warnBuiltCount === 0 && (it.notices?.warn || 0) === 0;
-      color = allClean ? '#34d399' : '#eab308';
-      peak = allClean ? '#a7f3d0' : '#fef08a';
+      [color, peak] = { active: ['#22d3ee', '#bae6fd'], failed: ['#f87171', '#fecaca'], lost: ['#64748b', ''] }[it.state] || ['#34d399', '#a7f3d0'];
       heightFrac = Math.min(1.0, 0.72 + Math.log2((it.builtCount || it.jobCount || 1) + 1) * 0.06);
       counts.proved += it.provedCount || 0;
-      const bp = it.dagTotal > 0 ? fmtBuildProgress(it.dagDone, it.dagTotal) : null;
-      const nMod = it.builtCount > 0 ? `${it.builtCount} mods` : `${it.jobCount} jobs`;
-      tip = `Build wave · ${nMod}${it.provedCount ? ` (${it.provedCount} proved)` : ''}${bp ? ` · ${bp.pctLabel}` : ''}`;
+      tip = `Build ${it.state} · ${it.builtCount} modules${it.target ? ` · ${it.target}` : ''}`;
     } else if (it.type === 'progress_burst') {
       color = it.isDone ? '#34d399' : '#22d3ee';
       peak = it.isDone ? '#a7f3d0' : '#bae6fd';
@@ -5295,7 +5237,7 @@ export function createLiveUi(ctx) {
         impact,
         onOpenBridge: openBridgeTarget,
         richOpts,
-        compactMeter: inBuildWave,
+        hideLakeCount: inBuildWave,
       }));
     } else if (isLongFaultCard) {
       clampableBody = canClamp;
@@ -5666,11 +5608,16 @@ export function createLiveUi(ctx) {
     });
   }
 
+  function getRunInfo(runId) {
+    if (!runId) return null;
+    return buildSnapshotsByRunId.get(runId) || ctx.getLatestBuild()?.recent_runs?.find((r) => r.run_id === runId) || null;
+  }
+
   function renderBuildWaveRowNode(item, room, onToggle, prevPctMap = null, nowMs = Date.now()) {
     return renderBuildWaveRow(item, room, onToggle, {
       prevPctMap,
       nowMs,
-      fmtBuildProgress,
+      getRunInfo,
       createToolGlyphSvg,
       openSourceLocation,
       openBridgeTarget,
@@ -6410,6 +6357,7 @@ export function createLiveUi(ctx) {
         let runLatestTs = 0;
         let runMinSeq = Infinity;
         let runDay = '';
+        let runBuild = '';
 
         const flushRun = () => {
           if (!run.length) return;
@@ -6422,6 +6370,7 @@ export function createLiveUi(ctx) {
             count: run.length,
             counts: { warn: runWarn, note: runNote, hint: runHint, step: runStep },
             mod: runMod,
+            run: runBuild,
             multiMod: runMultiMod,
             latestTs: runLatestTs,
             maxSeq: Number(run[0]?.ev?.seq) || 0,
@@ -6451,7 +6400,8 @@ export function createLiveUi(ctx) {
           const sub = subtypesArr ? subtypesArr[idx] : classifyEventLight(ev);
           if (sub >= SUB_WARN) {
             const evDay = ev.ts ? localDayKey(ev.ts) : '';
-            if (run.length && evDay && runDay && evDay !== runDay) flushRun();
+            if (run.length && ((evDay && runDay && evDay !== runDay) || (ev.run_id || '') !== runBuild)) flushRun();
+            runBuild = ev.run_id || '';
             if (evDay) runDay = evDay;
             run.push({ ev, sub });
             if (sub === SUB_WARN) runWarn++;
@@ -6488,14 +6438,16 @@ export function createLiveUi(ctx) {
         ? groupDiagnosticBursts(items, ch.expandedFolds)
         : items;
       const breakthroughs = liveViewMode !== 'raw' ? detectBreakthroughArcs(groupedItems) : new Map();
+      // Builds are collected from the ungrouped rows, then the rows left around them are grouped again.
       const wavedItems = (useBurstGrouping && liveBuildWavesEnabled)
-        ? groupBuildWaves(groupedItems, ch.expandedFolds, {
+        ? groupDiagnosticBursts(groupBuildWaves(items, ch.expandedFolds, {
           breakthroughs,
           parseProofReceipt,
           parseLeanJobLine,
-          localDayKey,
+          parseProgressTick,
           lookupModuleImpact,
-        })
+          getRunInfo,
+        }), ch.expandedFolds)
         : groupedItems;
 
       // Insert calendar day demarcations anytime the date changes across all view modes (SIGNAL, CLEAN & RAW)
@@ -6565,9 +6517,22 @@ export function createLiveUi(ctx) {
       return lo;
     }
 
+    // One build can absorb every loaded line. Older history loads on scroll, which a feed shorter than its pane cannot
+    // do, so keep loading until it can.
+    let fillTimer = 0;
+    function fillShortFeed() {
+      const isShort = () => ch.totalHeight < (opts.feedEl.clientHeight || 500) + 200;
+      if (fillTimer || ch.hydratedAll || ch.query || liveCatMask() || !ch.earliestSeq || !isShort()) return;
+      fillTimer = setTimeout(() => {
+        fillTimer = 0;
+        if (ch.wantConnected && !ch.hydrating && !livePaneEl.hidden && isShort()) hydrateFullHistory(2);
+      }, 60);
+    }
+
     function renderVisibleWindow(force = false) {
       ch.renderScheduled = false;
       if (livePaneEl.hidden) return;
+      fillShortFeed();
       const curFeedW = Math.round(opts.feedEl.clientWidth || 0);
       if (curFeedW > 0 && lastFeedW > 0 && Math.abs(curFeedW - lastFeedW) >= 4) {
         heightBySeq.clear();

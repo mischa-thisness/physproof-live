@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (`v0.19.20` — One Card per Build, No Percentages)
+- **Build Cards Replace the Build Wave Bar (`public/{live_build_wave,live_ui}.js`, `public/live_intel.css` — 2026-12-22):**
+  - The old bar divided Lake's finished jobs by the jobs it had found so far. Lake keeps finding more while it works, so the bar sat near 99% and could move backwards; across the latest 150,000 feed lines, 8 of 517 bars reached 100%. It also started over whenever another row landed in between.
+  - Each build is now one card from start to result, even when several run at once. While running it shows modules finished, time elapsed, the last finished module and one mark per finished step. It ends as `COMPLETE`, `FAILED` or, after five silent minutes, `NO SIGNAL`. Opening a card lists every line it holds. Errors, breakthroughs, downloads and agent activity keep their own rows.
+  - Single build rows show Lake's job counter as plain numbers instead of a percent bar. Download bars are unchanged, since their totals are fixed.
+- **Feed Lines Carry Their Build (`src/live_trace_room.ts` — 2026-12-22):**
+  - New lines store an optional `run_id`, which also appears in the live stream and exports. Lines stored earlier are unchanged and are matched to a build by their start and end lines and Lake's counter.
+- **Short Feeds Load More History (`public/live_ui.js` — 2026-12-22):**
+  - When a card holds every loaded line, the feed keeps loading older history until it can scroll.
+- **Tests (`tests/{live_build_cards,wasm_and_worker}.test.mjs` — 2026-12-22):**
+  - Cover interleaved builds with and without a `run_id`, end states, silence and recovery, and that no line is lost. `ASSET_REV` is `0.19.20` (`/__edge_root_v154`).
+
 ### Added (`v0.19.19` — Wave 3 Creative-Intelligence `#lab/sweep`: `'BREAK THE PHYSICS'` Toggles, Click-to-Drop 12D–20D `Q4.11` Phase Trajectories, `kernel_authority: 0 -> 1` & `#journal` Synthesis)
 - **1-Click `'BREAK THE PHYSICS'` Shortcut-vs-Hardened Toggles & Click-to-Drop Live Phase Trajectories (`public/lab_sweep.js`, `public/lab_sweep.css`, `tests/lab_sweep.test.mjs` — 2026-12-21):**
   - Added 1-click Shortcut-vs-Hardened toggles directly on Instrument 3 (**Linear Gaussian Score** `792,246/250M` fake `5-sigma` alarms / `206x` Gross-Vitells breach vs. **Exact Poisson LLR** `3,859/250M`), Instrument 4 (**Naive IBP** `7.14%–15.71%` safe certification collapse vs. **Back-Substituting CROWN** `100.0%` across `249/249` leaves), and Instrument 5 (**Non-Kraft AST Depth** `30.64%` null FPR / `6.1x` Ville breach vs. **Prefix-Free `.bdag` + `UnitChart`** `0.20%–0.24%` FPR, `U_Z^-1 = 2.9412x`), keeping `+0 B` cold boot, strict CSP (zero `.style.`, zero `innerHTML`, zero `@keyframes`, zero emojis), container-query responsive behavior, and `<= 0.1` CLS via pre-append CSS+JSON hydration.

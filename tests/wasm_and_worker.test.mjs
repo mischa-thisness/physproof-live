@@ -3327,7 +3327,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.19.19');
+  assert.equal(initJson.result.serverInfo.version, '0.19.20');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3360,7 +3360,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.19.19');
+    assert.equal(doc.version, '0.19.20');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -6138,7 +6138,7 @@ test('v0.18.62 clamped 3-line error cards, rollover date+time pills, multi-day d
   assert.ok(telIconsSrc.includes('createColabLogoSvg') && telIconsSrc.includes('createGeminiLogoSvg') && telIconsSrc.includes('createAntigravityLogoSvg'));
   assert.ok(liveCss.includes('.ev-mdl-logo{') && liveCss.includes('.badge-colab{'));
 
-  // 4. High-legibility build progress meters
+  // 4. Build counts: Lake's total keeps growing, so single rows show a plain count and no percent bar
   assert.equal(fmtCompactBuildCount(22009), '22.0k');
   assert.equal(fmtCompactBuildCount(842), '842');
   const bp = fmtBuildProgress(22009, 34817);
@@ -6147,7 +6147,7 @@ test('v0.18.62 clamped 3-line error cards, rollover date+time pills, multi-day d
   assert.equal(bp.exactFrac, '22,009/34,817');
   assert.equal(fmtBuildProgress(34817, 34817).pctLabel, '100%');
   assert.equal(fmtBuildProgress(34700, 34817).pctLabel, '99.7%');
-  assert.ok(liveCss.includes('.ev-pr-meter{') && liveCss.includes('.ev-pr-track{') && liveCss.includes('.ev-pr-pct{'));
+  assert.ok(!liveCss.includes('.ev-pr-meter') && liveCss.includes('.ev-lean-frac{'));
 
   // 5. Colab Live float-over CPU/RAM pill on full-width sparkline
   assert.ok(htmlSrc.includes('class="rig-spark-stage"') && htmlSrc.includes('class="rig-metrics rig-metrics-pill"'));
@@ -6807,7 +6807,7 @@ test('Live feed animated progress-bar widget consolidates git Updating files & c
   assert.ok(liveJs.length <= 345_000, `live_ui.js must stay <= 345,000 B, got ${liveJs.length}`);
 });
 
-test('Reversible Option A: Live Build Wave accordion card, inline warning merge, breakthrough promotion & toggle', async () => {
+test('Live build card: one card per build, inline warning merge, breakthrough promotion & toggle', async () => {
   const {
     groupBuildWaves,
     parseProofReceipt,
@@ -6837,7 +6837,7 @@ test('Reversible Option A: Live Build Wave accordion card, inline warning merge,
 
   // Newest-first stream modeled directly after real Colab build spam:
   // [fold for PhysicalDescription] -> [BUILT PhysicalDescription] -> [fold for Asymptotic] -> [BUILT Asymptotic] -> [PROVED UltimateLaptop]
-  // PLUS a standalone BREAKTHROUGH above that must NOT be swallowed, and an ERROR below that splits waves.
+  // PLUS a BREAKTHROUGH and an ERROR in the middle of the same build: both keep their own rows without splitting the card.
   const btSeq = 998050;
   const items = [
     { type: 'ev', sub: 4, inFold: false, ev: { seq: btSeq, ts: baseTs + 30000, module: 'PhysProof.Quantum.Bell', model: 'antigravity', text: '✔ [8100/8100] Built PhysProof.Quantum.Bell (4.2s)' } },
@@ -6847,7 +6847,7 @@ test('Reversible Option A: Live Build Wave accordion card, inline warning merge,
     { type: 'ev', sub: 4, inFold: false, ev: { seq: 998020, ts: baseTs + 14500, module: 'PhysProof.AlgorithmicInfo.AsymptoticTwoPartMDL', model: 'antigravity', text: '⚠ [8094/8098] Built PhysProof.AlgorithmicInfo.AsymptoticTwoPartMDL (3.5s)' } },
     { type: 'ev', sub: 4, inFold: false, ev: { seq: 998010, ts: baseTs + 10000, module: 'PhysProof.ItFromBit.UltimateLaptop', model: 'antigravity', text: '✔ [8062/8098] Built PhysProof.ItFromBit.UltimateLaptop (2.1s)' } },
     { type: 'ev', sub: 5, inFold: false, ev: { seq: 998005, ts: baseTs + 5000, module: 'PhysProof.Quantum.Bell', text: 'error: PhysProof/Quantum/Bell.lean:12:4: type mismatch' } },
-    // Single isolated built module below error -> must stay standalone (threshold is >=2 built_mod)
+    // First line of the same build, before the error
     { type: 'ev', sub: 4, inFold: false, ev: { seq: 998001, ts: baseTs + 1000, module: 'PhysProof.Util.ZeroAxiomKit', text: '✔ [7496/7762] Built PhysProof.Util.ZeroAxiomKit (874ms)' } },
   ];
 
@@ -6859,36 +6859,32 @@ test('Reversible Option A: Live Build Wave accordion card, inline warning merge,
     lookupModuleImpact: (m) => impactMap.get(m) || null,
   };
 
-  // 1. Collapsed wave: BREAKTHROUGH stays standalone, 3 builds + 2 warning folds collapse into 1 build_wave, error + single build stay standalone
-  const waved = groupBuildWaves(items, new Set(), deps);
-  assert.equal(waved.length, 4);
-  assert.equal(waved[0].type, 'ev');
+  // 1. Collapsed: the whole build is one card, resting where its last absorbed line is
+  const waved = groupBuildWaves(items, new Set(), { ...deps, nowMs: baseTs + 3600000 });
+  assert.deepEqual(waved.map((it) => it.type), ['ev', 'build_wave', 'ev']);
   assert.equal(waved[0].ev.seq, btSeq);
-  assert.equal(waved[1].type, 'build_wave');
-  assert.equal(waved[1].key, 'bw-998010');
-  assert.equal(waved[1].builtCount, 3);
-  assert.equal(waved[1].provedCount, 1);
+  assert.equal(waved[1].key, 'bw-998001');
+  assert.equal(waved[1].state, 'lost');
+  assert.equal(waved[1].builtCount, 5);
+  assert.equal(waved[1].provedCount, 3);
   assert.equal(waved[1].warnBuiltCount, 2);
   assert.deepEqual(waved[1].notices, { warn: 17, note: 6, hint: 32, step: 0 });
   assert.equal(waved[1].foldedLines, 55);
-  assert.equal(waved[1].dagDone, 8096);
-  assert.equal(waved[1].dagTotal, 8100);
-  assert.equal(waved[1].latestBuilt?.leaf, 'PhysicalDescriptionComplexity');
+  assert.deepEqual(waved[1].marks, [1, 1, 2, 2, 1]);
+  assert.equal(waved[1].latestBuilt?.leaf, 'Bell');
   assert.equal(waved[1].ppTags.length, 2);
   assert.equal(waved[1].bridges[0]?.label, 'L6→L2 RTL');
-  assert.equal(waved[2].type, 'ev');
   assert.equal(waved[2].sub, 5);
-  assert.equal(waved[3].type, 'ev');
-  assert.equal(waved[3].ev.seq, 998001);
 
-  // 2. Expanded wave: 3 modules emit inline with attachedFold merged directly onto each BUILT row (no duplicate fold rows!)
-  const expanded = groupBuildWaves(items, new Set(['bw-998010']), deps);
-  assert.equal(expanded.length, 4 + 3);
+  // 2. Expanded: every absorbed module is listed, with its warning fold merged onto its own row
+  const expanded = groupBuildWaves(items, new Set(['bw-998001']), { ...deps, nowMs: baseTs + 3600000 });
+  assert.equal(expanded.length, 3 + 4);
   assert.equal(expanded[1].expanded, true);
   assert.equal(expanded[2].inBuildWave, true);
   assert.equal(expanded[2].mergedFold?.key, 998041);
   assert.equal(expanded[3].mergedFold?.key, 998021);
-  assert.equal(expanded[4].mergedFold, null);
+  assert.equal(expanded[4].mergedFold, undefined);
+  assert.equal(expanded[5].ev.seq, 998001);
 
   // 3. Expanding a module's inline warning fold emits its verbatim raw warning lines right underneath that BUILT row
   const itemsWithOpenFold = [
@@ -6909,7 +6905,7 @@ test('Reversible Option A: Live Build Wave accordion card, inline warning merge,
   const withDays = insertDayDividers(waved, baseTs + 35000);
   assert.equal(withDays[0].type, 'day_sep');
   const ekg = buildEkgTapeSamples(waved, 64);
-  assert.ok(ekg.samples.some((s) => s.tip.includes('Build wave · 3 mods')));
+  assert.ok(ekg.samples.some((s) => s.tip.includes('Build lost · 5 modules')));
   assert.ok(htmlSrc.includes('id="live-wave-toggle"') && htmlSrc.includes('data-tip-key="live.wave_toggle"'));
   assert.ok(liveJs.includes('pp_live_build_waves') && liveJs.includes('liveBuildWavesEnabled'));
   assert.ok(liveCss.includes('.ev-build-wave{') && liveCss.includes('.ev-inline-fold-btn{') && liveCss.includes('.lf-wave-btn{'));

@@ -22,7 +22,19 @@ export type StoredTraceEvent = {
   module: string;
   model: string;
   text: string;
+  /** Build run that produced this line. Absent for lines outside a build and for rows stored before v0.19.20. */
+  run_id?: string;
 };
+type EventRow = Omit<StoredTraceEvent, 'run_id'> & { run_id: string };
+
+/** Drop the empty default so untagged rows serialize byte-for-byte as they did before the column existed. */
+export function toStoredEvents(rows: EventRow[]): StoredTraceEvent[] {
+  return rows.map((row) => {
+    if (row.run_id) return row;
+    const { run_id: _untagged, ...rest } = row;
+    return rest;
+  });
+}
 
 export interface BuildHostInfo {
   provider?: string;
@@ -331,6 +343,7 @@ const MAX_CHUNKS_PER_SYNC = 25;
 const ROLLUP_BATCH_CHUNKS = 20;
 const MAX_ROLLUPS_PER_SYNC = 2;
 const MAX_ROLLUP_BYTES = 8 * 1024 * 1024;
+const SCHEMA_VER = '2';
 const BUILD_STALE_MS = 10 * 60 * 1000;
 const MAX_RUN_SUMMARIES = 50;
 const MAX_INGEST_ROWS = 100;
@@ -388,6 +401,10 @@ export function boundHelloEvents(
   return endIdx === rows.length ? rows : rows.slice(0, endIdx);
 }
 
+function cleanRunId(raw: unknown): string {
+  return typeof raw === 'string' ? raw.replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 96) : '';
+}
+
 function padSeq(n: number): string {
   return String(Math.max(0, Math.floor(n))).padStart(8, '0');
 }
@@ -400,14 +417,14 @@ export class LiveTraceRoom extends DurableObject<Env> {
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
     ctx.blockConcurrencyWhile(async () => {
-      // Fast-path cold wake-up: if schema_ver='1' is already stamped in archive_state,
+      // Fast-path cold wake-up: if the current schema_ver is already stamped in archive_state,
       // skip all DDL, PRAGMA table_info, and legacy backfill scans (saves ~300-450ms on cold DOs).
       let schemaReady = false;
       try {
         const verRow = this.ctx.storage.sql
           .exec<{ v: string }>("SELECT v FROM archive_state WHERE k = 'schema_ver'")
           .toArray()[0];
-        schemaReady = verRow?.v === '1';
+        schemaReady = verRow?.v === SCHEMA_VER;
       } catch (_) {
         schemaReady = false;
       }
@@ -420,7 +437,8 @@ export class LiveTraceRoom extends DurableObject<Env> {
             kind TEXT NOT NULL,
             module TEXT NOT NULL,
             model TEXT NOT NULL,
-            text TEXT NOT NULL
+            text TEXT NOT NULL,
+            run_id TEXT NOT NULL DEFAULT ''
           );
           CREATE TABLE IF NOT EXISTS session_meta (
             id INTEGER PRIMARY KEY CHECK (id = 1),
@@ -505,6 +523,14 @@ export class LiveTraceRoom extends DurableObject<Env> {
         }
         if (!smCols.includes('total_build_runs')) {
           this.ctx.storage.sql.exec('ALTER TABLE session_meta ADD COLUMN total_build_runs INTEGER NOT NULL DEFAULT -1');
+        }
+        // v2: tag each line with its build. Adding a column with a constant default rewrites no stored rows.
+        const evCols = this.ctx.storage.sql
+          .exec<{ name: string }>('PRAGMA table_info(events)')
+          .toArray()
+          .map((c) => c.name);
+        if (!evCols.includes('run_id')) {
+          this.ctx.storage.sql.exec("ALTER TABLE events ADD COLUMN run_id TEXT NOT NULL DEFAULT ''");
         }
         const brCols = this.ctx.storage.sql
           .exec<{ name: string }>('PRAGMA table_info(build_runs)')
@@ -611,12 +637,17 @@ export class LiveTraceRoom extends DurableObject<Env> {
         }
 
         this.ctx.storage.sql.exec(
-          "INSERT OR REPLACE INTO archive_state (k, v) VALUES ('schema_ver', '1')"
+          "INSERT OR REPLACE INTO archive_state (k, v) VALUES ('schema_ver', ?)",
+          SCHEMA_VER
         );
       }
 
       this.ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
     });
+  }
+
+  private readEventRows(query: string, ...bindings: number[]): StoredTraceEvent[] {
+    return toStoredEvents(this.ctx.storage.sql.exec<EventRow>(query, ...bindings).toArray());
   }
 
   private readEventBounds(): { first_seq: number; latest_seq: number; total_events: number } {
@@ -902,28 +933,22 @@ export class LiveTraceRoom extends DurableObject<Env> {
     if (!hasFilter) {
       let events: StoredTraceEvent[];
       if (typeof opts.before_seq === 'number' && opts.before_seq > 0) {
-        events = this.ctx.storage.sql
-          .exec<StoredTraceEvent>(
-            'SELECT seq, ts, kind, module, model, text FROM (SELECT seq, ts, kind, module, model, text FROM events WHERE seq < ? ORDER BY seq DESC LIMIT ?) ORDER BY seq ASC',
-            Math.floor(opts.before_seq),
-            lim
-          )
-          .toArray();
+        events = this.readEventRows(
+          'SELECT seq, ts, kind, module, model, text, run_id FROM (SELECT seq, ts, kind, module, model, text, run_id FROM events WHERE seq < ? ORDER BY seq DESC LIMIT ?) ORDER BY seq ASC',
+          Math.floor(opts.before_seq),
+          lim
+        );
       } else if (typeof opts.after_seq === 'number' && opts.after_seq >= 0) {
-        events = this.ctx.storage.sql
-          .exec<StoredTraceEvent>(
-            'SELECT seq, ts, kind, module, model, text FROM events WHERE seq > ? ORDER BY seq ASC LIMIT ?',
-            Math.floor(opts.after_seq),
-            lim
-          )
-          .toArray();
+        events = this.readEventRows(
+          'SELECT seq, ts, kind, module, model, text, run_id FROM events WHERE seq > ? ORDER BY seq ASC LIMIT ?',
+          Math.floor(opts.after_seq),
+          lim
+        );
       } else {
-        events = this.ctx.storage.sql
-          .exec<StoredTraceEvent>(
-            'SELECT seq, ts, kind, module, model, text FROM (SELECT seq, ts, kind, module, model, text FROM events ORDER BY seq DESC LIMIT ?) ORDER BY seq ASC',
-            lim
-          )
-          .toArray();
+        events = this.readEventRows(
+          'SELECT seq, ts, kind, module, model, text, run_id FROM (SELECT seq, ts, kind, module, model, text, run_id FROM events ORDER BY seq DESC LIMIT ?) ORDER BY seq ASC',
+          lim
+        );
       }
 
       const firstInPage = events.length ? events[0].seq : 0;
@@ -947,28 +972,22 @@ export class LiveTraceRoom extends DurableObject<Env> {
       typeof opts.after_seq === 'number' && opts.after_seq >= 0;
     let rawWindow: StoredTraceEvent[];
     if (typeof opts.before_seq === 'number' && opts.before_seq > 0) {
-      rawWindow = this.ctx.storage.sql
-        .exec<StoredTraceEvent>(
-          'SELECT seq, ts, kind, module, model, text FROM (SELECT seq, ts, kind, module, model, text FROM events WHERE seq < ? ORDER BY seq DESC LIMIT ?) ORDER BY seq ASC',
-          Math.floor(opts.before_seq),
-          SCAN_WINDOW
-        )
-        .toArray();
+      rawWindow = this.readEventRows(
+        'SELECT seq, ts, kind, module, model, text, run_id FROM (SELECT seq, ts, kind, module, model, text, run_id FROM events WHERE seq < ? ORDER BY seq DESC LIMIT ?) ORDER BY seq ASC',
+        Math.floor(opts.before_seq),
+        SCAN_WINDOW
+      );
     } else if (isForward) {
-      rawWindow = this.ctx.storage.sql
-        .exec<StoredTraceEvent>(
-          'SELECT seq, ts, kind, module, model, text FROM events WHERE seq > ? ORDER BY seq ASC LIMIT ?',
-          Math.floor(opts.after_seq!),
-          SCAN_WINDOW
-        )
-        .toArray();
+      rawWindow = this.readEventRows(
+        'SELECT seq, ts, kind, module, model, text, run_id FROM events WHERE seq > ? ORDER BY seq ASC LIMIT ?',
+        Math.floor(opts.after_seq!),
+        SCAN_WINDOW
+      );
     } else {
-      rawWindow = this.ctx.storage.sql
-        .exec<StoredTraceEvent>(
-          'SELECT seq, ts, kind, module, model, text FROM (SELECT seq, ts, kind, module, model, text FROM events ORDER BY seq DESC LIMIT ?) ORDER BY seq ASC',
-          SCAN_WINDOW
-        )
-        .toArray();
+      rawWindow = this.readEventRows(
+        'SELECT seq, ts, kind, module, model, text, run_id FROM (SELECT seq, ts, kind, module, model, text, run_id FROM events ORDER BY seq DESC LIMIT ?) ORDER BY seq ASC',
+        SCAN_WINDOW
+      );
     }
 
     const matched = rawWindow.filter((ev) => {
@@ -1372,7 +1391,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
     now: number,
     needFullSnapshot: boolean
   ): { full: BuildSnapshot | null; delta: BuildDelta | null; locked?: boolean } | null {
-    const runId = (b.run_id || '').replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 96);
+    const runId = cleanRunId(b.run_id);
     if (!runId) return null;
 
     // Append-only forever: NEVER delete or mutate finalized (`completed` / `failed`) runs.
@@ -1620,13 +1639,11 @@ export class LiveTraceRoom extends DurableObject<Env> {
     let written = 0;
 
     while (cursor < latestSeq && written < MAX_CHUNKS_PER_SYNC) {
-      const batch = this.ctx.storage.sql
-        .exec<StoredTraceEvent>(
-          'SELECT seq, ts, kind, module, model, text FROM events WHERE seq > ? ORDER BY seq ASC LIMIT ?',
-          cursor,
-          ARCHIVE_CHUNK_SIZE
-        )
-        .toArray();
+      const batch = this.readEventRows(
+        'SELECT seq, ts, kind, module, model, text, run_id FROM events WHERE seq > ? ORDER BY seq ASC LIMIT ?',
+        cursor,
+        ARCHIVE_CHUNK_SIZE
+      );
       if (!batch.length) break;
       if (!forcePartial && batch.length < ARCHIVE_CHUNK_SIZE) break;
 
@@ -1712,13 +1729,11 @@ export class LiveTraceRoom extends DurableObject<Env> {
       const rMax = batchChunks[batchChunks.length - 1].max_seq;
       if (rMin <= rollupCursor || rMax < rMin) break;
 
-      const rollupRows = this.ctx.storage.sql
-        .exec<StoredTraceEvent>(
-          'SELECT seq, ts, kind, module, model, text FROM events WHERE seq >= ? AND seq <= ? ORDER BY seq ASC',
-          rMin,
-          rMax
-        )
-        .toArray();
+      const rollupRows = this.readEventRows(
+        'SELECT seq, ts, kind, module, model, text, run_id FROM events WHERE seq >= ? AND seq <= ? ORDER BY seq ASC',
+        rMin,
+        rMax
+      );
       if (!rollupRows.length) break;
 
       const ndjson = rollupRows.map((ev) => JSON.stringify(ev)).join('\n') + '\n';
@@ -1874,6 +1889,21 @@ export class LiveTraceRoom extends DurableObject<Env> {
     }
   }
 
+  /**
+   * Which build a batch of lines belongs to. Batches carrying telemetry name their run directly; text-only batches
+   * from the same build only repeat it as `session_id`, so that is trusted only when it matches a registered run.
+   */
+  private resolveBatchRunId(batch: IngestBatch): string {
+    const direct = cleanRunId(batch.build?.run_id);
+    if (direct) return direct;
+    const viaSession = cleanRunId(batch.session_id);
+    if (!viaSession) return '';
+    const known = this.ctx.storage.sql
+      .exec<{ run_id: string }>("SELECT run_id FROM build_runs WHERE run_id = ? AND status = 'running' LIMIT 1", viaSession)
+      .toArray()[0];
+    return known ? known.run_id : '';
+  }
+
   async ingest(batch: IngestBatch): Promise<{
     ok: boolean;
     error?: string;
@@ -1903,7 +1933,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
     }
 
     if (batch.build && typeof batch.build === 'object') {
-      const checkRunId = (batch.build.run_id || '').replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 96);
+      const checkRunId = cleanRunId(batch.build.run_id);
       if (checkRunId) {
         const curRun = this.ctx.storage.sql
           .exec<{ status: string }>('SELECT status FROM build_runs WHERE run_id = ? LIMIT 1', checkRunId)
@@ -1929,6 +1959,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
     const startedAt = prev.started_at && prev.session_id === sessionId ? prev.started_at : now;
 
     const inserted: StoredTraceEvent[] = [];
+    const eventRunId = this.resolveBatchRunId(batch);
 
     // Append-only forever: `batch.clear` NEVER deletes events; emit a non-destructive session marker instead.
     if (batch.clear) {
@@ -1958,15 +1989,24 @@ export class LiveTraceRoom extends DurableObject<Env> {
         const part = ev.text.slice(off, off + MAX_SINGLE_ROW_CHARS);
         const row = this.ctx.storage.sql
           .exec<{ seq: number }>(
-            'INSERT INTO events (ts, kind, module, model, text) VALUES (?, ?, ?, ?, ?) RETURNING seq',
+            'INSERT INTO events (ts, kind, module, model, text, run_id) VALUES (?, ?, ?, ?, ?, ?) RETURNING seq',
             ts,
             kind,
             mod,
             mdl,
-            part
+            part,
+            eventRunId
           )
           .one();
-        inserted.push({ seq: row.seq, ts, kind, module: mod, model: mdl, text: part });
+        inserted.push({
+          seq: row.seq,
+          ts,
+          kind,
+          module: mod,
+          model: mdl,
+          text: part,
+          ...(eventRunId ? { run_id: eventRunId } : {}),
+        });
       }
     }
 
@@ -2090,18 +2130,14 @@ export class LiveTraceRoom extends DurableObject<Env> {
     // client automatically backfills ALL older events back to `first_seq` via GET /?log=live with zero truncation.
     const rawReplay =
       sinceSeq > 0
-        ? this.ctx.storage.sql
-            .exec<StoredTraceEvent>(
-              'SELECT seq, ts, kind, module, model, text FROM events WHERE seq > ? ORDER BY seq ASC LIMIT 1000',
-              sinceSeq
-            )
-            .toArray()
-        : this.ctx.storage.sql
-            .exec<StoredTraceEvent>(
-              'SELECT seq, ts, kind, module, model, text FROM (SELECT seq, ts, kind, module, model, text FROM events ORDER BY seq DESC LIMIT ?) ORDER BY seq ASC',
-              HELLO_TAIL_EVENTS
-            )
-            .toArray();
+        ? this.readEventRows(
+          'SELECT seq, ts, kind, module, model, text, run_id FROM events WHERE seq > ? ORDER BY seq ASC LIMIT 1000',
+          sinceSeq
+        )
+        : this.readEventRows(
+          'SELECT seq, ts, kind, module, model, text, run_id FROM (SELECT seq, ts, kind, module, model, text, run_id FROM events ORDER BY seq DESC LIMIT ?) ORDER BY seq ASC',
+          HELLO_TAIL_EVENTS
+        );
     const replay = boundHelloEvents(rawReplay, sinceSeq === 0, HELLO_MAX_TEXT_CHARS);
 
     const firstInReplay = replay.length ? replay[0].seq : 0;
