@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`npm run check:sync` and a PhysProof pre-push hook (`scripts/presync_check.py`, `tests/presync_check.test.mjs`, `AGENTS.md` — 2026-12-22):**
   - Three corpus syncs were stopped by an outdated `citation_lock.json` or a missing or outdated dossier, each found only after the push. The new command runs the sync's hygiene, extraction and dossier checks on throwaway copies of the exact commits, and names the fix. Replaying those three pushes reports each error.
   - `--install-hook` runs it before every `PhysProof` push to GitHub `main`, against `physproof-live` `origin/main`, so pushing the two repositories in the wrong order is stopped. A pass is remembered for that set of commits.
+  - The corpus sync now lists its failed checks on the run page (`.github/workflows/ci.yml`), as the `verify` job does, and the check's test uses its own temporary folder.
 
 ### Changed (`v0.19.22` — Build Cards Show the Whole Build, Not Just the Loaded Lines)
 - **Full Totals per Build (`src/build_tally.ts`, `src/live_trace_room.ts`, `src/telemetry_hub.ts`, `tests/live_build_cards.test.mjs` — 2026-12-22):**

@@ -203,14 +203,23 @@ jobs:
       - name: Verify 14-Gate Dossier, Citation Lockfile & 4-Pair E3 Calibration (100% offline)
         if: steps.drift.outputs.needs_sync == 'true'
         run: |
-          python scripts/verify_dossiers.py --physproof-dir _physproof_src --system-dir _physproof_system_src --env-manifest _fresh/env-manifest.json --citation-lock _physproof_src/citation_lock.json
+          set -o pipefail
+          python scripts/verify_dossiers.py --physproof-dir _physproof_src --system-dir _physproof_system_src --env-manifest _fresh/env-manifest.json --citation-lock _physproof_src/citation_lock.json 2>&1 | tee "$RUNNER_TEMP/verify.log"
 
       - name: Gate R2 upload behind full npm run verify against _fresh artifacts
         if: steps.drift.outputs.needs_sync == 'true'
         env:
           PHYSPROOF_DATA_DIR: _fresh
         run: |
-          npm run verify
+          set -o pipefail
+          npm run verify 2>&1 | tee "$RUNNER_TEMP/verify.log"
+
+      - name: List failed checks as run annotations
+        if: failure()
+        run: |
+          [ -f "$RUNNER_TEMP/verify.log" ] || exit 0
+          grep -E '✖|AssertionError|Error:|\[Gate [0-9]+\]|error TS' "$RUNNER_TEMP/verify.log" | sort -u | head -n 10 | cut -c1-600 \
+            | while IFS= read -r line; do echo "::error title=verify::${line//%/%25}"; done
 
       - name: Publish verified _fresh corpus artifacts to Worker R2 sync endpoint
         if: steps.drift.outputs.needs_sync == 'true'

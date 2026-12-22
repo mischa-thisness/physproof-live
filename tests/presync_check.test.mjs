@@ -14,7 +14,7 @@ const ENV = { ...clean, GIT_CONFIG_GLOBAL: os.devNull, GIT_CONFIG_SYSTEM: os.dev
 const git = (dir, ...args) => execFileSync('git', ['-C', dir, ...args], { encoding: 'utf8', env: ENV, stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 const write = (dir, files) => { for (const [f, text] of Object.entries(files)) { fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true }); fs.writeFileSync(path.join(dir, f), text); } };
 const commit = (dir, files) => { write(dir, files); git(dir, 'add', '-A'); git(dir, 'commit', '-qm', 'c'); return git(dir, 'rev-parse', 'HEAD'); };
-const run = (cwd, cmd, ...args) => { const r = spawnSync(cmd, args, { cwd, encoding: 'utf8', env: ENV }); return { code: r.status, out: r.stdout + r.stderr }; };
+const run = (cwd, cmd, ...args) => { const r = spawnSync(cmd, args, { cwd, encoding: 'utf8', env: { ...ENV, TMPDIR: path.join(path.dirname(cwd), 'tmp') } }); return { code: r.status, out: r.stdout + r.stderr }; };
 
 const STUBS = {
   'scripts/check_lean_hygiene.py': 'import sys\nprint("vendor audit" if "--vendor-audit" in sys.argv else "no vendor audit")\nsys.exit("sorry" in open("_physproof_src/PhysProof/A.lean").read())\n',
@@ -30,6 +30,7 @@ const STUBS = {
 function setup(t) {
   const tmp = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'pp-presync-')));
   t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(tmp, 'tmp')); // the check's own temporary folder, so other runs on this machine are not seen
   const make = (name, files) => {
     const bare = path.join(tmp, 'github.com', `${name}.git`), dir = path.join(tmp, name);
     execFileSync('git', ['init', '-q', '--bare', '-b', 'main', bare], { env: ENV });
@@ -94,7 +95,7 @@ test('The hook only checks pushes to main on GitHub, and works from a linked wor
   assert.equal(git(live, 'rev-parse', 'HEAD'), liveHead);
   assert.equal(git(live, 'status', '--porcelain'), '');
   assert.notEqual(onGitHub(pp), git(wt, 'rev-parse', 'HEAD'));
-  assert.deepEqual(fs.readdirSync(os.tmpdir()).filter((f) => f.startsWith('physproof-presync-') && fs.existsSync(path.join(os.tmpdir(), f, 'live', '_physproof_src', 'PhysProof', 'B.lean')) && fs.readFileSync(path.join(os.tmpdir(), f, 'live', '_physproof_src', 'PhysProof', 'B.lean'), 'utf8') === 'theorem b'), [], 'the copies are removed');
+  assert.deepEqual(fs.readdirSync(path.join(tmp, 'tmp')), [], 'the copies are removed');
 });
 
 test('A failing stage is reported, and a check that cannot run never counts as a pass', (t) => {
