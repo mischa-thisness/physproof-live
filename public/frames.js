@@ -83,6 +83,8 @@ function loadStore() {
 }
 const saveStore = (s) => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch (_) {} };
 
+const DRAWER_IDS = ['live-pane', 'kernel-drawer', 'mod-dossier'];
+
 export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) {
   const store = loadStore();
   const enhanced = new Set();
@@ -94,6 +96,20 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
   let menuView = null;
   let menuBtn = null;
 
+  // Width left for the page beside any docked drawer (overlays do not count).
+  function paneWidth() {
+    const ws = document.getElementById('workspace');
+    let w = ws?.clientWidth || window.innerWidth || 1440;
+    if (!ws?.clientWidth) return w;
+    for (const id of DRAWER_IDS) {
+      const d = document.getElementById(id);
+      if (d && !d.hidden && !/absolute|fixed/.test(getComputedStyle(d).position)) w -= d.offsetWidth;
+    }
+    return Math.max(320, w);
+  }
+
+  // Two widths on purpose: the window picks which saved fold choices apply, the pane decides what folds by default.
+  // So opening LIVE folds panels that no longer fit, never overrides a choice, and closing it restores them.
   function solveWasm(viewKey) {
     const cfg = VIEW_META[viewKey];
     const recs = registry.get(viewKey);
@@ -112,7 +128,7 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
       if (ov.hidden) hideMask |= bit;
     }
     const maxIdx = maximized?.viewKey === viewKey ? maximized.idx : -1;
-    const packed = ui.solve_frames_layout(cfg.vid, vw, drawerOpen, foldSet, foldVal, hideMask, maxIdx);
+    const packed = ui.solve_frames_layout(cfg.vid, paneWidth(), drawerOpen, foldSet, foldVal, hideMask, maxIdx);
     const n = (packed >>> 16) & 0xff;
     const states = new Uint8Array(ui.memory.buffer, ui.out_ptr(), n).slice();
     return {
@@ -483,6 +499,15 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => { for (const vk of enhanced) applyViewLayout(vk); positionMenu(); }, 80);
   });
+  // A docked drawer can also change width without a window resize, for example when LIVE shows a second room.
+  let lastPaneW = paneWidth();
+  const drawerObserver = new ResizeObserver(() => {
+    const w = paneWidth();
+    if (w === lastPaneW) return;
+    lastPaneW = w;
+    for (const vk of enhanced) applyViewLayout(vk);
+  });
+  for (const id of DRAWER_IDS) { const d = document.getElementById(id); if (d) drawerObserver.observe(d); }
 
   return {
     enhanceView,
@@ -507,7 +532,7 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
       const recs = registry.get(m);
       const sol = solveWasm(m);
       if (!cfg || !recs || !sol) return false;
-      const mask = ui.frame_right_col_mask(cfg.vid, window.innerWidth || 1440);
+      const mask = ui.frame_right_col_mask(cfg.vid, paneWidth());
       if (!mask) return false;
       let allFolded = true;
       for (let i = 0; i < recs.length; i++) if (((mask >>> i) & 1) && ((sol.states[i] >>> 2) & 1) === 0) allFolded = false;

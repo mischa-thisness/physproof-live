@@ -256,6 +256,7 @@
   .graph-live-rail { top: 8px; left: 8px; max-width: calc(100% - 318px); padding: 4px 7px; }
 }
 @container (max-width: 680px) {
+  .gscrub-engine { display: inline-block; flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .graph-live-rail { top: 6px; left: 6px; max-width: calc(100% - 12px); padding: 4px 6px; }
   .graph-live-rail .glr-chips { max-height: 24px; overflow: hidden; }
   .graph-live-rail .glr-ticker, .graph-live-rail .glr-tactics { display: none; }

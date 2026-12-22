@@ -93,12 +93,43 @@ test('Strips that scroll sideways on phones keep scrolling on touch screens', ()
 });
 
 test('Views follow the width of their pane, not the window, so a docked drawer cannot squash them', () => {
-  for (const [file, sel] of [['lab.css', '.lab-view'], ['engine.css', '.engine-view'], ['control.css', '.control-view'], ['telemetry_viz.css', '.tel-view']]) {
+  for (const [file, sel] of [['lab.css', '.lab-view'], ['engine.css', '.engine-view'], ['control.css', '.control-view'], ['telemetry_viz.css', '.tel-view'],
+    ['journal.css', '.journal-view'], ['app.css', '.index-pane']]) {
     assert.ok(rules.some((r) => r.file === file && r.sel === sel && r.decl['container-type'] === 'inline-size'), `${sel} must be a size container`);
   }
-  const lazyViews = cssFiles.filter((f) => /^(lab_.*|control|telemetry_viz)\.css$/.test(f));
-  assert.ok(lazyViews.length >= 8);
+  const lazyViews = cssFiles.filter((f) => /^(lab_.*|control|telemetry_viz|journal)\.css$/.test(f));
+  assert.ok(lazyViews.length >= 9);
   for (const f of lazyViews) assert.doesNotMatch(read(f), /@media[^{]*max-width/, `${f}: use @container (max-width:…)`);
+});
+
+test('LIVE docks beside the page from 768px up; only the multi-room view covers it', () => {
+  const live = rules.filter((x) => /^(?:#live-pane|\.live-pane)(?![\w-])[^\s>~+]*$/.test(x.sel) && x.decl.position === 'absolute');
+  assert.ok(live.some((x) => /max-width:\s*767px/.test(x.cond || '')), 'phones keep the full-screen LIVE');
+  for (const x of live.filter((y) => !(/@media[^{]*max-width:\s*(\d+)px/.exec(y.cond || '')?.[1] <= 767))) assert.match(x.sel, /\.is-(?:parallel|quad)/, `${x.file} ${x.cond || ''} ${x.sel} would cover the page`);
+  const base = rules.find((x) => x.file === 'app.css' && x.sel === '.live-pane' && !x.cond && x.decl.flex);
+  const width = base.decl.flex.match(/clamp\([^)]*\)/)?.[0];
+  assert.ok(width, 'LIVE has a clamped width');
+  const dossier = rules.find((x) => x.sel.includes('.workspace:has(#live-pane') && x.sel.endsWith('.mod-dossier'));
+  assert.equal(dossier.decl.right, width, 'the module dossier opens next to LIVE, not on top of it');
+});
+
+test('Panels: default folds follow the pane, saved choices follow the window', async () => {
+  const src = read('frames.js');
+  assert.match(src, /probe = ui\.solve_frames_layout\(cfg\.vid, vw, drawerOpen, 0, 0, 0, -1\)/);
+  assert.match(src, /packed = ui\.solve_frames_layout\(cfg\.vid, paneWidth\(\), drawerOpen, foldSet, foldVal, hideMask, maxIdx\)/);
+  const { instance } = await WebAssembly.instantiate(fs.readFileSync(path.join(PUB, 'ui.wasm')), {});
+  const ui = instance.exports;
+  const open = (pane, foldSet = 0, foldVal = 0) => {
+    const n = (ui.solve_frames_layout(1, pane, 1, foldSet, foldVal, 0, -1) >>> 16) & 0xff;
+    return [...new Uint8Array(ui.memory.buffer, ui.out_ptr(), n)].map((x) => (x & 4 ? 0 : 1));
+  };
+  const count = (a) => a.reduce((x, y) => x + y, 0);
+  const wide = open(1600), docked = open(1040), narrow = open(418);
+  assert.ok(count(wide) > count(docked) && count(docked) > count(narrow) && count(narrow) >= 1, `${wide} / ${docked} / ${narrow}`);
+  const last = 1 << (narrow.length - 1);
+  assert.equal(narrow.at(-1), 0);
+  assert.equal(open(418, last, 0).at(-1), 1, 'a panel the user opened stays open beside LIVE');
+  assert.equal(open(1600, last, last).at(-1), 0, 'a panel the user folded stays folded');
 });
 
 test('phone_nav.js: loads lazily on narrow screens only, and names the view behind a drawer', () => {

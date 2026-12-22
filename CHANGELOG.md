@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (`v0.19.17` — LIVE Docks on Mid-Size Windows & Panels Fold to Fit)
+- **`LIVE` Beside the Page (`public/{app,live_intel,journal,graph,riscv}.css` — 2026-12-22):**
+  - From `768px` to `1479px` the `LIVE` drawer now sits beside the page instead of covering it, as it already did on wider windows. Several rooms side by side still use the full width, and phones are unchanged.
+  - `INDEX` and `JOURNAL` follow the width of their pane: next to `LIVE` the table drops its least important columns first instead of squeezing them all. The module dossier opens next to `LIVE` instead of underneath it.
+- **Panels Fold to Fit (`public/frames.js` — 2026-12-22):**
+  - When a drawer docks, panels that no longer fit fold by themselves and open again when it closes. Panels a visitor folded or opened stay that way, and nothing is saved on their behalf.
+- **Layout Guards (`tests/responsive_layout.test.mjs` — 2026-12-22):**
+  - Added checks that `LIVE` never covers the page above phone width, and that folding follows the pane while saved choices follow the window. `ASSET_REV` is `0.19.17` (`/__edge_root_v151`).
+
 ### Changed (`v0.19.16` — Responsive Layout: Phones, Docked Drawers & Telemetry)
 - **TELEMETRY Fills Its Frame (`public/{telemetry_ui.js,telemetry_viz.css}`, `crates/physproof-tips/src/catalog.rs`, `tests/telemetry_sessions_virtual.test.mjs` — 2026-12-22):**
   - Fixed the empty black areas: the sessions panels were `0px` tall on phones and `97–168px` on laptops, and are now at least `360px`. The sessions table draws only the rows in view (about `20` instead of `120`), reaches every loaded session by scrolling, and keeps its place when new data arrives.

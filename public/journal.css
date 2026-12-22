@@ -1,21 +1,21 @@
 /* PhysProof Live — Strictly Lazy Journal Utility & Intelligence Modules Stylesheet (+0 B cold boot) */
 @layer views{
-.journal-view{position:relative}
+.journal-view{position:relative;container-type:inline-size}
 .j-sec-wide{grid-column:1 / -1}
 #journal-eb-matrix,#journal-history{content-visibility:visible}
 .j-brief-host,.j-exp-host,.j-history-host{display:flex;flex-direction:column;gap:8px}
 
 .j-brief-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-@media (max-width:1080px){.j-brief-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.j-brief-kpis{grid-template-columns:1fr}}
+@container (max-width:1080px){.j-brief-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:560px){.j-brief-kpis{grid-template-columns:1fr}}
 .j-bkpi{border:1px solid var(--rule-hi);background:#020408;padding:7px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
 .j-bkpi-k{font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--ink-3)}
 .j-bkpi-v{font-size:var(--fs-kpi);font-weight:700;color:var(--ink-0);font-variant-numeric:tabular-nums;line-height:1.25}
 .j-bkpi-sub{font-size:10px;color:var(--ink-2);line-height:1.35}
 
 .j-disp-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-@media (max-width:1180px){.j-disp-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.j-disp-list{grid-template-columns:1fr}}
+@container (max-width:1180px){.j-disp-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:640px){.j-disp-list{grid-template-columns:1fr}}
 .j-disp-card{border:1px solid var(--rule-hi);border-left:2px solid var(--live);background:#02050a;padding:9px 11px;display:flex;flex-direction:column;gap:5px;min-width:0}
 .j-disp-card.is-live-dp{border-left-color:var(--pillar);background:linear-gradient(90deg,rgba(192,132,252,.07),#02050a 48%)}
 .j-disp-card.is-jump{border-left-color:var(--pure);background:linear-gradient(90deg,rgba(52,211,153,.07),#02050a 48%)}
@@ -45,7 +45,7 @@
 .j-exp-k{font-size:9px;font-weight:700;letter-spacing:.07em;margin-right:5px}
 
 .j-front-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-@media (max-width:1180px){.j-front-grid{grid-template-columns:1fr}}
+@container (max-width:1180px){.j-front-grid{grid-template-columns:1fr}}
 .j-front-col{border:1px solid var(--rule-hi);background:#020408;display:flex;flex-direction:column;min-width:0}
 .j-front-hdr{padding:7px 10px;border-bottom:1px solid var(--rule);background:#04070d;display:flex;align-items:center;justify-content:space-between;gap:6px}
 .j-front-title{font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--ink-0)}
@@ -139,7 +139,7 @@
 .j-audit-title{color:var(--ink);font-weight:700}
 .j-audit-row{color:#cdd4e0;line-height:1.45}
 .j-audit-k{font-weight:700;font-size:10px;letter-spacing:0.04em}
-@media (max-width:767px){
+@container (max-width:767px){
   .journal-bar{padding:6px 8px;white-space:normal}
   #journal-status,
   .journal-view .tel-sec-hdr .pill{white-space:normal;overflow-wrap:anywhere;max-width:100%;line-height:1.35}
@@ -149,7 +149,7 @@
   .j-eb-host{padding:7px}
 }
 .j-eb-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,1fr);gap:10px;align-items:start}
-@media (max-width:1080px){.j-eb-layout{grid-template-columns:1fr}}
+@container (max-width:1080px){.j-eb-layout{grid-template-columns:1fr}}
 .j-eb-guide{border:1px solid var(--rule);background:var(--s1);padding:10px 12px;display:flex;flex-direction:column;gap:8px;font-size:11px}
 .j-guide-hdr{font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--live);border-bottom:1px solid var(--rule);padding-bottom:4px}
 .j-guide-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
@@ -219,5 +219,5 @@
 .jh-leg-traj{color:var(--ink);font-weight:600}
 #journal-expeditions .tel-hdr-actions{flex:0 1 auto;min-width:0;max-width:100%;flex-wrap:wrap}
 #journal-exp-filters{flex-wrap:wrap;max-width:100%}
-@media (max-width:1120px){.jh-grid{grid-template-columns:1fr}}
+@container (max-width:1120px){.jh-grid{grid-template-columns:1fr}}
 }

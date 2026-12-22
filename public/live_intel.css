@@ -484,11 +484,32 @@ button.ev-card-title:hover{color:var(--pure);text-decoration:underline}
 #live-pane .live-hdr-right{order:1}
 }
 @layer responsive{
+/* INDEX beside a docked LIVE: drop columns by priority as the page gets narrower. Phones have their own two-line rows. */
+@media (min-width:768px){
+@container (max-width:1100px){
+  .index-pane .vrow:not(:hover,.is-active,:focus-within) .c-acts{display:none}
+}
+@container (max-width:760px){
+  .index-pane:not([data-preset="wide"]) :is(.c-desc,[data-col="14"]){display:none}
+  .index-pane:not([data-preset="wide"]) :is(.tbl-hdr,.vrow){grid-template-columns:minmax(0,1fr) 50px 52px 42px 50px 50px 88px}
+  .index-pane[data-preset="audit"] :is(.tbl-hdr,.vrow){grid-template-columns:minmax(0,1fr) 48px 44px 54px 66px 48px 48px}
+  .index-pane[data-preset="live"] :is(.tbl-hdr,.vrow){grid-template-columns:minmax(0,1fr) 58px 80px 48px 64px 66px 48px}
+}
+@container (max-width:600px){
+  .index-pane[data-preset="core"] :is(.c-s2,.c-s3,.c-s4,[data-col="2"],[data-col="3"],[data-col="4"]),
+  .index-pane[data-preset="audit"] :is(.c-s1,.c-s2,.c-s6,[data-col="1"],[data-col="2"],[data-col="6"]),
+  .index-pane[data-preset="live"] :is(.c-s3,.c-s5,.c-s6,[data-col="3"],[data-col="5"],[data-col="6"]){display:none}
+  .index-pane[data-preset="core"] :is(.tbl-hdr,.vrow){grid-template-columns:minmax(0,1fr) 50px 50px 88px}
+  .index-pane[data-preset="audit"] :is(.tbl-hdr,.vrow){grid-template-columns:minmax(0,1fr) 54px 66px 48px}
+  .index-pane[data-preset="live"] :is(.tbl-hdr,.vrow){grid-template-columns:minmax(0,1fr) 58px 80px 64px}
+}
+}
 @container live (max-width:540px){
   .live-hdr > .live-title{display:none}
   #live-mode-group,#live-pane #live-mode-group{flex:1 1 auto}
   #live-pane #live-mode-group .fbtn{flex:1 1 auto;padding-inline:4px;letter-spacing:0;font-size:10.5px;gap:3px}
 }
+@container live (max-width:364px){#live-pane #live-view-mode .fbtn,#live-pane .lf-chip{padding-inline:3px;letter-spacing:0}}
 @container live (max-width:470px){#live-mode-group .fbtn svg{display:none}}
 @container live (max-width:345px){#live-pane #live-mode-group .fbtn{font-size:9.5px;padding-inline:2px}}
 @media (min-width:641px){
