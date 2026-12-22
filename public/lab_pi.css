@@ -6,8 +6,8 @@
 .pi-notice-tag{font-size:9.5px;font-weight:700;letter-spacing:.08em;color:var(--neon);margin-right:8px;white-space:nowrap}
 
 .pi-kpi-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-@media (max-width:1100px){.pi-kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.pi-kpi-strip{grid-template-columns:1fr}}
+@container (max-width:1100px){.pi-kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:560px){.pi-kpi-strip{grid-template-columns:1fr}}
 .pi-kpi{border:1px solid var(--rule-hi);background:#020408;padding:8px 11px;display:flex;flex-direction:column;gap:3px;min-width:0}
 .pi-kpi-k{font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--ink-3)}
 .pi-kpi-v{font-size:15px;font-weight:700;color:var(--ink-0);font-variant-numeric:tabular-nums;line-height:1.2}
@@ -28,7 +28,7 @@
 
 /* 3-Rung Campaign Scoreboard */
 .pi-rungs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
-@media (max-width:1200px){.pi-rungs-grid{grid-template-columns:1fr}}
+@container (max-width:1200px){.pi-rungs-grid{grid-template-columns:1fr}}
 .pi-rung-col{border:1px solid var(--rule-hi);background:#020408;padding:10px 11px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .pi-rung-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
 .pi-rung-num{font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--neon)}
@@ -51,7 +51,7 @@
 
 /* Wasm Interactive Bench */
 .pi-bench-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:10px;align-items:stretch}
-@media (max-width:1120px){.pi-bench-grid{grid-template-columns:1fr}}
+@container (max-width:1120px){.pi-bench-grid{grid-template-columns:1fr}}
 .pi-ctrl-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .pi-num-in{width:128px;height:var(--ctrl-h);padding:0 7px;border:1px solid var(--rule-hi);border-radius:var(--radius-ctrl);background:#010306;color:var(--ink-0);font:inherit;font-size:11.5px;font-variant-numeric:tabular-nums}
 .pi-num-in:focus{outline:none;border-color:var(--neon)}
@@ -70,8 +70,8 @@
 .pi-mode-group{display:inline-flex;flex-wrap:wrap;gap:4px}
 .pi-harm-row{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
 .pi-bc-charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-@media (max-width:1360px){.pi-bc-charts{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:720px){.pi-bc-charts{grid-template-columns:1fr}}
+@container (max-width:1360px){.pi-bc-charts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:720px){.pi-bc-charts{grid-template-columns:1fr}}
 .pi-chart-box{border:1px solid var(--rule);background:#010306;padding:6px 7px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .pi-chart-title{font-size:9.5px;font-weight:700;letter-spacing:.06em;color:var(--ink-2);display:flex;justify-content:space-between;gap:4px}
 .pi-svg{width:100%;height:auto;display:block}
@@ -97,16 +97,16 @@
 .pi-cb-card{border-color:rgba(192,132,252,.38);background:linear-gradient(180deg,rgba(168,85,247,.06),#010306 28%)}
 .pi-cb-hyps{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:6px 8px;border:1px solid var(--rule);background:#020408}
 .pi-cb-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
-@media (max-width:1100px){.pi-cb-split{grid-template-columns:1fr}}
+@container (max-width:1100px){.pi-cb-split{grid-template-columns:1fr}}
 .pi-cb-pane{border:1px solid var(--rule-hi);background:#02050a;padding:9px 10px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .pi-cb-pane.is-pi{border-top:2px solid var(--neon)}
 .pi-cb-pane.is-bar{border-top:2px solid var(--pillar);background:linear-gradient(180deg,rgba(192,132,252,.06),#02050a 45%)}
 .pi-cb-pane-hdr{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding-bottom:5px;border-bottom:1px solid var(--rule)}
 .pi-cb-pane-title{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--ink-0)}
 .pi-cb-charts-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-@media (max-width:680px){.pi-cb-charts-2{grid-template-columns:1fr}}
+@container (max-width:680px){.pi-cb-charts-2{grid-template-columns:1fr}}
 .pi-cb-bottom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media (max-width:920px){.pi-cb-bottom{grid-template-columns:1fr}}
+@container (max-width:920px){.pi-cb-bottom{grid-template-columns:1fr}}
 .pi-svg-bar-obs{fill:#c084fc;opacity:.92}
 .pi-svg-bar-spike{fill:#f87171;opacity:.95}
 .pi-svg-spiral-obs{fill:none;stroke:#c084fc;stroke-width:1.6;stroke-linejoin:round}
@@ -133,7 +133,7 @@
 .pi-disp-title{margin:0;font-size:13px;font-weight:700;color:var(--ink-0);line-height:1.35}
 
 .pi-disp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-@media (max-width:900px){.pi-disp-grid{grid-template-columns:1fr}}
+@container (max-width:900px){.pi-disp-grid{grid-template-columns:1fr}}
 .pi-disp-cell{border:1px solid var(--rule);background:#03060c;padding:7px 9px;display:flex;flex-direction:column;gap:3px;min-width:0}
 .pi-disp-cell-wide{grid-column:1 / -1}
 .pi-disp-cell.is-ev{border-left:2px solid var(--live)}
@@ -152,10 +152,10 @@
 
 /* 10M Empirical Baseline & 4-Tier Decidability */
 .pi-emp-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px}
-@media (max-width:1040px){.pi-emp-grid{grid-template-columns:1fr}}
+@container (max-width:1040px){.pi-emp-grid{grid-template-columns:1fr}}
 .pi-tiers-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-@media (max-width:1180px){.pi-tiers-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.pi-tiers-grid{grid-template-columns:1fr}}
+@container (max-width:1180px){.pi-tiers-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:600px){.pi-tiers-grid{grid-template-columns:1fr}}
 .pi-tier-card{border:1px solid var(--rule-hi);border-top:2px solid var(--rule-hi);background:#020408;padding:8px 10px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .pi-tier-card.is-pure{border-top-color:var(--pure)}
 .pi-tier-card.is-live{border-top-color:var(--live)}

@@ -10,8 +10,8 @@
 
 /* 5-Lens Primary Sub-Navigation */
 .lv2-lens-bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:6px;border:1px solid var(--rule-hi);background:#02050a}
-@media (max-width:1180px){.lv2-lens-bar{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:640px){.lv2-lens-bar{grid-template-columns:1fr}}
+@container (max-width:1180px){.lv2-lens-bar{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (max-width:640px){.lv2-lens-bar{grid-template-columns:1fr}}
 .lv2-lens-btn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:8px 10px;border:1px solid var(--rule);border-top:2px solid var(--rule-hi);background:#000000;color:var(--ink-2);text-align:left;cursor:pointer;font:inherit;transition:border-color .15s,background .15s,color .15s}
 .lv2-lens-btn:hover{border-color:var(--live);color:var(--ink-0)}
 .lv2-lens-btn.active{border-color:rgba(56,232,255,.55);border-top-color:var(--neon);background:linear-gradient(180deg,rgba(56,232,255,.11),#000000 72%);color:var(--ink-0)}
@@ -21,8 +21,8 @@
 
 /* KPI Strip & Cards */
 .lv2-kpi-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-@media (max-width:1180px){.lv2-kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:620px){.lv2-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:1180px){.lv2-kpi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (max-width:620px){.lv2-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .lv2-kpi{border:1px solid var(--rule-hi);background:#000000;padding:9px 11px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .lv2-kpi-k{font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--ink-3);display:flex;align-items:center;justify-content:space-between;gap:5px}
 .lv2-kpi-v{font-size:var(--fs-kpi);font-weight:700;color:var(--ink-0);font-variant-numeric:tabular-nums;line-height:1.2}
@@ -42,6 +42,7 @@
 
 /* Pills & Badges (Epistemic Tier, SPDX, Containment, Padding, Prior Regime) */
 .lv2-pill{display:inline-flex;align-items:center;gap:4px;min-height:var(--pill-h);padding:1px 6px;border:1px solid var(--rule-hi);border-radius:var(--radius-ctrl);font-size:var(--fs-sm);font-weight:700;letter-spacing:.05em;white-space:nowrap;line-height:1.3;background:#02050a;color:var(--ink-1);font-variant-numeric:tabular-nums}
+@container (max-width:640px){.lv2-pill{max-width:100%;white-space:normal;overflow-wrap:anywhere}}
 .lv2-st-e4,.lv2-st-pure,.lv2-st-cc0,.lv2-st-tight{border-color:rgba(52,211,153,.58);background:rgba(16,185,129,.14);color:var(--pure)}
 .lv2-st-e5,.lv2-st-warn,.lv2-st-ccby,.lv2-st-padded{border-color:rgba(251,191,36,.58);background:rgba(245,158,11,.14);color:var(--sorry)}
 .lv2-st-e3,.lv2-st-live,.lv2-st-perm,.lv2-st-mod{border-color:rgba(56,189,248,.54);background:rgba(56,189,248,.12);color:var(--live)}
@@ -67,8 +68,8 @@
 
 /* Lens 1: Campaigns Grid & Firewall Strip */
 .lv2-firewall-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-@media (max-width:1080px){.lv2-firewall-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.lv2-firewall-grid{grid-template-columns:1fr}}
+@container (max-width:1080px){.lv2-firewall-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:560px){.lv2-firewall-grid{grid-template-columns:1fr}}
 .lv2-fw-cell{border:1px solid var(--rule);border-left:2px solid var(--rule-hi);background:#02050a;padding:7px 9px;display:flex;flex-direction:column;gap:3px;min-width:0}
 .lv2-fw-cell.is-cc0{border-left-color:var(--pure)}
 .lv2-fw-cell.is-perm{border-left-color:var(--live)}
@@ -78,7 +79,7 @@
 .lv2-fw-v{font-size:10px;color:var(--ink-2);line-height:1.38}
 
 .lv2-camp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media (max-width:1060px){.lv2-camp-grid{grid-template-columns:1fr}}
+@container (max-width:1060px){.lv2-camp-grid{grid-template-columns:1fr}}
 .lv2-camp-card{border:1px solid var(--rule-hi);border-left:3px solid var(--sorry);background:linear-gradient(90deg,rgba(251,191,36,.05),#02050a 42%);padding:11px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .lv2-camp-card.is-e4{border-left-color:var(--pure);background:linear-gradient(90deg,rgba(52,211,153,.06),#02050a 42%)}
 .lv2-camp-card.is-planned{border-style:dashed;border-left-style:solid;border-left-color:rgba(251,191,36,.72);background:#02050a}
@@ -87,7 +88,7 @@
 .lv2-camp-id{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--neon)}
 .lv2-camp-title{margin:0;font-size:13px;font-weight:700;color:var(--ink-0);line-height:1.35}
 .lv2-meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-@media (max-width:560px){.lv2-meta-grid{grid-template-columns:1fr}}
+@container (max-width:560px){.lv2-meta-grid{grid-template-columns:1fr}}
 .lv2-kv{border:1px solid var(--rule);background:#000000;padding:6px 8px;display:flex;flex-direction:column;gap:2px;min-width:0}
 .lv2-kv-k{font-size:8.5px;font-weight:700;letter-spacing:.08em;color:var(--ink-3)}
 .lv2-kv-v{font-size:10.5px;font-weight:600;color:var(--ink-0);overflow-wrap:anywhere;line-height:1.38}
@@ -101,8 +102,8 @@
 
 /* Lens 2: 4 Measure Bridges Interactive Explorers */
 .lv2-bridge-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
-@media (max-width:980px){.lv2-bridge-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:520px){.lv2-bridge-tabs{grid-template-columns:1fr}}
+@container (max-width:980px){.lv2-bridge-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:520px){.lv2-bridge-tabs{grid-template-columns:1fr}}
 .lv2-bridge-tab{border:1px solid var(--rule-hi);border-top:2px solid var(--rule-hi);background:#02050a;padding:8px 10px;display:flex;flex-direction:column;gap:3px;text-align:left;cursor:pointer;font:inherit;color:var(--ink-1)}
 .lv2-bridge-tab:hover{border-color:var(--live)}
 .lv2-bridge-tab.active{border-color:rgba(56,232,255,.55);border-top-color:var(--neon);background:linear-gradient(180deg,rgba(56,232,255,.09),#02050a 70%)}
@@ -112,7 +113,7 @@
 .lv2-bt-sub{font-size:10px;color:var(--ink-2);line-height:1.36}
 
 .lv2-bridge-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px;align-items:start}
-@media (max-width:1080px){.lv2-bridge-body{grid-template-columns:1fr}}
+@container (max-width:1080px){.lv2-bridge-body{grid-template-columns:1fr}}
 .lv2-bridge-stage{border:1px solid var(--rule);background:#010307;padding:11px 12px;display:flex;flex-direction:column;gap:9px;min-width:0}
 .lv2-ctrl-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:7px 9px;border:1px solid var(--rule);background:#000000}
 .lv2-slider-wrap{display:flex;flex-direction:column;gap:3px;min-width:180px;flex:1 1 200px}
@@ -140,7 +141,7 @@
 
 /* Lens 3: Omnibus Ledger Table & Padding Histogram */
 .lv2-omn-top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px}
-@media (max-width:980px){.lv2-omn-top{grid-template-columns:1fr}}
+@container (max-width:980px){.lv2-omn-top{grid-template-columns:1fr}}
 .lv2-tbl-wrap{border:1px solid var(--rule);background:#000000;overflow-x:auto;max-height:520px;overflow-y:auto}
 .lv2-tbl{width:100%;border-collapse:collapse;font-size:10.5px;font-variant-numeric:tabular-nums}
 .lv2-tbl th{position:sticky;top:0;z-index:2;background:#050a12;border-bottom:1px solid var(--rule-hi);padding:6px 8px;text-align:left;font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--ink-3);white-space:nowrap}
@@ -153,8 +154,8 @@
 
 /* Lens 4: Foundational Micro-Labs Hub & Shard Provenance */
 .lv2-micro-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-@media (max-width:1120px){.lv2-micro-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.lv2-micro-grid{grid-template-columns:1fr}}
+@container (max-width:1120px){.lv2-micro-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:640px){.lv2-micro-grid{grid-template-columns:1fr}}
 .lv2-micro-card{border:1px solid var(--rule-hi);border-top:2px solid var(--neon);background:#02050a;padding:11px 12px;display:flex;flex-direction:column;gap:7px;min-width:0}
 .lv2-micro-card.is-pure{border-top-color:var(--pure)}
 .lv2-micro-card.is-pillar{border-top-color:var(--pillar)}
@@ -164,8 +165,8 @@
 
 /* Lens 5: Telemetry Snapshot */
 .lv2-tel-waves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-@media (max-width:1040px){.lv2-tel-waves{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.lv2-tel-waves{grid-template-columns:1fr}}
+@container (max-width:1040px){.lv2-tel-waves{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:560px){.lv2-tel-waves{grid-template-columns:1fr}}
 .lv2-tel-wave{border:1px solid var(--rule);border-top:2px solid var(--rule-hi);background:#02050a;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
 .lv2-tel-wave.is-done{border-top-color:var(--pure)}
 .lv2-tel-wave.is-active{border-top-color:var(--neon)}

@@ -303,6 +303,24 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
     applyViewLayout(viewKey);
   }
 
+  // Some views are their own scroll box, and a maximized frame sits at the top of the content.
+  // Start from the top while maximized, and give the reader their place back on exit.
+  const heldScroll = new Map();
+  function holdViewScroll(viewKey) {
+    const viewEl = document.getElementById(VIEW_META[viewKey]?.viewId);
+    if (!viewEl || maximized?.viewKey !== viewKey || heldScroll.has(viewKey)) return;
+    heldScroll.set(viewKey, viewEl.scrollTop);
+    viewEl.style.overflowY = 'hidden';
+    viewEl.scrollTop = 0;
+  }
+  function releaseViewScroll(viewKey) {
+    const viewEl = document.getElementById(VIEW_META[viewKey]?.viewId);
+    if (!viewEl || maximized?.viewKey === viewKey || !heldScroll.has(viewKey)) return;
+    viewEl.style.overflowY = '';
+    viewEl.scrollTop = heldScroll.get(viewKey);
+    heldScroll.delete(viewKey);
+  }
+
   function applyViewLayout(viewKey) {
     const cfg = VIEW_META[viewKey];
     const recs = registry.get(viewKey);
@@ -367,10 +385,12 @@ export function createFrameManager({ getCurrentMode, onFrameStateChange } = {}) 
 
     window.dispatchEvent(new CustomEvent('ppl:frame-toggle', { detail: { view: viewKey, states: foldedMap, maximized: maximized?.viewKey === viewKey ? recs[maximized.idx]?.id || null : null } }));
     onFrameStateChange?.(viewKey, foldedMap);
+    releaseViewScroll(viewKey);
   }
 
   function toggleMaximize(viewKey, idx) {
     maximized = maximized?.viewKey === viewKey && maximized.idx === idx ? null : { viewKey, idx };
+    holdViewScroll(viewKey);
     applyViewLayout(viewKey);
     requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
   }

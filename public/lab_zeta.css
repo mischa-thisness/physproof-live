@@ -6,8 +6,8 @@
 .zt-notice-tag{font-size:9.5px;font-weight:700;letter-spacing:.08em;color:var(--neon);margin-right:8px;white-space:nowrap}
 
 .zt-kpi-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-@media (max-width:1100px){.zt-kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.zt-kpi-strip{grid-template-columns:1fr}}
+@container (max-width:1100px){.zt-kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:560px){.zt-kpi-strip{grid-template-columns:1fr}}
 .zt-kpi{border:1px solid var(--rule-hi);background:#020408;padding:8px 11px;display:flex;flex-direction:column;gap:3px;min-width:0}
 .zt-kpi-k{font-size:9px;font-weight:700;letter-spacing:.08em;color:var(--ink-3)}
 .zt-kpi-v{font-size:15px;font-weight:700;color:var(--ink-0);font-variant-numeric:tabular-nums;line-height:1.2}
@@ -33,18 +33,18 @@
 
 /* Wasm Interactive Explorers */
 .zt-bench-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
-@media (max-width:1240px){.zt-bench-grid{grid-template-columns:1fr}}
+@container (max-width:1240px){.zt-bench-grid{grid-template-columns:1fr}}
 .zt-ctrl-row{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .zt-ctrl-col{display:flex;flex-direction:column;gap:7px}
 .zt-slider-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-@media (max-width:720px){.zt-slider-pair{grid-template-columns:1fr}}
+@container (max-width:720px){.zt-slider-pair{grid-template-columns:1fr}}
 .zt-slider-box{display:flex;flex-direction:column;gap:4px;border:1px solid var(--rule);background:#020408;padding:6px 8px}
 .zt-slider-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10px;color:var(--ink-2)}
 .zt-presets{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
 .zt-sel{height:var(--ctrl-h);padding:0 7px;border:1px solid var(--rule-hi);border-radius:var(--radius-ctrl);background:#010306;color:var(--ink-0);font:inherit;font-size:var(--fs-ctrl)}
 
 .zt-charts-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-@media (max-width:760px){.zt-charts-2{grid-template-columns:1fr}}
+@container (max-width:760px){.zt-charts-2{grid-template-columns:1fr}}
 .zt-chart-box{border:1px solid var(--rule);background:#010306;padding:6px 7px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .zt-chart-title{font-size:9.5px;font-weight:700;letter-spacing:.06em;color:var(--ink-2);display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap}
 
@@ -111,7 +111,7 @@
 
 /* 4-Stage Campaign Scoreboard */
 .zt-stages-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
-@media (max-width:1100px){.zt-stages-grid{grid-template-columns:1fr}}
+@container (max-width:1100px){.zt-stages-grid{grid-template-columns:1fr}}
 .zt-stage-col{border:1px solid var(--rule-hi);background:#020408;padding:10px 11px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .zt-stage-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
 .zt-stage-num{font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--neon)}
@@ -148,7 +148,7 @@
 .zt-disp-title{margin:0;font-size:13px;font-weight:700;color:var(--ink-0);line-height:1.35}
 
 .zt-disp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-@media (max-width:900px){.zt-disp-grid{grid-template-columns:1fr}}
+@container (max-width:900px){.zt-disp-grid{grid-template-columns:1fr}}
 .zt-disp-cell{border:1px solid var(--rule);background:#03060c;padding:7px 9px;display:flex;flex-direction:column;gap:3px;min-width:0}
 .zt-disp-cell.is-hyp{border-left:2px solid var(--neon)}
 .zt-disp-cell.is-cool{border-left:2px solid var(--live)}

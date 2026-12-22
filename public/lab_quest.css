@@ -7,8 +7,8 @@
 .lq-notice-tag{font-size:9.5px;font-weight:700;letter-spacing:.09em;color:var(--neon);margin-right:8px;white-space:nowrap}
 
 .lq-hud-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-@media (max-width:1120px){.lq-hud-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.lq-hud-grid{grid-template-columns:1fr}}
+@container (max-width:1120px){.lq-hud-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:560px){.lq-hud-grid{grid-template-columns:1fr}}
 .lq-kpi{border:1px solid var(--rule-hi);background:#000000;padding:9px 11px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .lq-kpi-k{font-size:9px;font-weight:700;letter-spacing:.09em;color:var(--ink-3);display:flex;align-items:center;justify-content:space-between;gap:6px}
 .lq-kpi-v{font-size:var(--fs-kpi);font-weight:700;color:var(--ink-0);font-variant-numeric:tabular-nums;line-height:1.2}
@@ -25,8 +25,8 @@
 
 /* Colab SKU Strip */
 .lq-sku-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-@media (max-width:1120px){.lq-sku-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.lq-sku-strip{grid-template-columns:1fr}}
+@container (max-width:1120px){.lq-sku-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:560px){.lq-sku-strip{grid-template-columns:1fr}}
 .lq-sku-card{border:1px solid var(--rule);border-top:2px solid var(--rule-hi);background:#02050a;padding:7px 10px;display:flex;flex-direction:column;gap:3px;min-width:0}
 .lq-sku-card.is-active{border-top-color:var(--neon);background:linear-gradient(180deg,rgba(56,232,255,.06),#02050a 70%)}
 .lq-sku-top{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
@@ -58,8 +58,8 @@
 
 /* Panel A: 4-Wave Expedition Matrix + Live room=lab Ticker */
 .lq-waves-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;align-items:start}
-@media (max-width:1320px){.lq-waves-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:680px){.lq-waves-grid{grid-template-columns:1fr}}
+@container (max-width:1320px){.lq-waves-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:680px){.lq-waves-grid{grid-template-columns:1fr}}
 .lq-wave-col{border:1px solid var(--rule-hi);border-top:2px solid var(--rule-hi);background:#020408;padding:9px 10px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .lq-wave-col.is-active{border-top-color:var(--neon);background:linear-gradient(180deg,rgba(56,232,255,.06),#020408 38%)}
 .lq-wave-col.is-done{border-top-color:var(--pure)}
@@ -96,7 +96,7 @@
 
 /* Panel B: Things Solved & Kernel-Verified Cards */
 .lq-solved-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:10px}
-@media (max-width:520px){.lq-solved-grid{grid-template-columns:1fr}}
+@container (max-width:520px){.lq-solved-grid{grid-template-columns:1fr}}
 .lq-sol-card{border:1px solid var(--rule-hi);border-left:3px solid var(--pure);background:linear-gradient(90deg,rgba(52,211,153,.06),#02050a 45%);padding:11px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .lq-sol-card.is-e5{border-left-color:var(--sorry);background:linear-gradient(90deg,rgba(251,191,36,.06),#02050a 45%)}
 .lq-sol-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
@@ -115,7 +115,7 @@
 .lq-blk-hdr{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .lq-blk-title{margin:0;font-size:13px;font-weight:700;color:var(--ink-0);line-height:1.35}
 .lq-blk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-@media (max-width:860px){.lq-blk-grid{grid-template-columns:1fr}}
+@container (max-width:860px){.lq-blk-grid{grid-template-columns:1fr}}
 .lq-blk-cell{border:1px solid var(--rule);background:#03060c;padding:8px 10px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .lq-blk-cell.is-broke{border-left:2px solid #f87171}
 .lq-blk-cell.is-fix{border-left:2px solid var(--pure);background:#020806}
@@ -128,7 +128,7 @@
 
 /* Panel D: Empirical Discoveries & Cross-Measure Tensions Wall */
 .lq-disc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media (max-width:1040px){.lq-disc-grid{grid-template-columns:1fr}}
+@container (max-width:1040px){.lq-disc-grid{grid-template-columns:1fr}}
 .lq-disc-card{border:1px solid var(--rule-hi);border-top:2px solid var(--live);background:#02050a;padding:11px 12px;display:flex;flex-direction:column;gap:7px;min-width:0}
 .lq-disc-card.is-e4{border-top-color:var(--pure)}
 .lq-disc-card.is-e5{border-top-color:var(--sorry)}
@@ -137,7 +137,7 @@
 .lq-disc-lane{font-size:10px;font-weight:700;letter-spacing:.07em;color:var(--neon)}
 .lq-disc-title{margin:0;font-size:12.5px;font-weight:700;color:var(--ink-0);line-height:1.35}
 .lq-disc-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-@media (max-width:560px){.lq-disc-stats{grid-template-columns:1fr}}
+@container (max-width:560px){.lq-disc-stats{grid-template-columns:1fr}}
 .lq-stat-chip{border:1px solid var(--rule);background:#000000;padding:6px 8px;display:flex;flex-direction:column;gap:2px;min-width:0}
 .lq-stat-k{font-size:8.5px;font-weight:700;letter-spacing:.08em;color:var(--ink-3)}
 .lq-stat-v{font-size:11px;font-weight:700;color:var(--ink-0);overflow-wrap:anywhere}

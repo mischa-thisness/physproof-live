@@ -464,13 +464,13 @@
 }
 
 @layer responsive {
-@media (max-width: 1120px) {
+@container (max-width:1120px){
   .lsw-pool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lsw-dual { grid-template-columns: 1fr; }
   .lsw-bottom-grid { grid-template-columns: 1fr; }
 }
 
-@media (max-width: 767px) {
+@container (max-width:767px){
   .lsw-pool-grid { grid-template-columns: 1fr; }
   .lsw-mini-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lsw-canvas-wrap { height: 230px; }

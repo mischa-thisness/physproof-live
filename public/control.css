@@ -1,6 +1,6 @@
 /* PhysProof Live — Strictly Lazy #control Symplectic & Neural Control Lab Stylesheet (+0 B cold boot) */
 @layer views{
-.control-view{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+.control-view{container-type:inline-size;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
 .ctrl-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;border-bottom:1px solid var(--rule);flex-wrap:wrap;flex-shrink:0}
 .ctrl-toolbar-left{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ctrl-presets,
@@ -39,16 +39,16 @@
 .ctrl-hud-strip .soc-hud-cell{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:5px 8px;white-space:normal;overflow:visible;text-overflow:clip;border-bottom:1px solid var(--rule);line-height:1.35}
 .ctrl-hud-strip .ghud-k{font-size:9.5px;line-height:1.35;white-space:normal}
 .ctrl-hud-strip .ghud-v{font-size:11px;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
-@media (max-width:640px){
+@container (max-width:1380px){
+  .ctrl-hud-strip{grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}
+}
+@container (max-width:640px){
   .ctrl-hud-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ctrl-hud-strip .ghud-v{font-size:10.5px}
 }
-@media (max-width:1380px){
-  .ctrl-hud-strip{grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}
-}
 .tel-sec-hdr:has(#ctrl-trace-group){flex-wrap:wrap}
 #ctrl-trace-group{flex:0 0 auto;max-width:100%;overflow:visible}
-@media (max-width:960px){
+@container (max-width:960px){
   .ctrl-grid{display:flex;flex-direction:column;overflow-y:auto}
   .ctrl-left,
   .ctrl-right{flex:0 0 auto;min-height:auto;overflow:visible}
@@ -56,5 +56,5 @@
 }
 }
 @layer responsive{
-@media (max-width:560px){#ctrl-trace-group{flex:1 1 100%;order:9;flex-wrap:wrap}#ctrl-trace-group .fbtn{flex:1 1 auto;padding-inline:4px}}
+@container (max-width:560px){#ctrl-trace-group{flex:1 1 100%;order:9;flex-wrap:wrap}#ctrl-trace-group .fbtn{flex:1 1 auto;padding-inline:4px}}
 }

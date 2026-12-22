@@ -1,6 +1,7 @@
 /* PhysProof Live — Strictly Lazy #engine Autonomous Engine & Verified Metal Stylesheet (+0 B cold boot) */
 @layer views {
   .engine-view {
+    container-type: inline-size;
     flex: 1 1 auto;
     min-height: 0;
     overflow-y: auto;
@@ -699,7 +700,7 @@
     overflow-wrap: anywhere;
   }
 
-  @media (max-width: 1040px) {
+  @container (max-width: 1040px) {
     .eng-tier-grid,
     .eng-fn-sigs,
     .eng-eval-grid,
@@ -720,6 +721,11 @@
     }
     .eng-map-grid {
       grid-template-columns: 1fr;
+    }
+    .engine-view :is(.pill, .btn) {
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
   }
 }

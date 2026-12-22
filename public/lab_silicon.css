@@ -49,8 +49,8 @@
 
 /* KPI Strip */
 .si-kpi-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-@media (max-width:1120px){.si-kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.si-kpi-strip{grid-template-columns:1fr}}
+@container (max-width:1120px){.si-kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:560px){.si-kpi-strip{grid-template-columns:1fr}}
 .si-kpi{
   border:1px solid var(--rule-hi);
   border-top:2px solid var(--rule-hi);
@@ -90,8 +90,8 @@
 
 /* 7 Tactile Hardware Fault-Injection Kill Switches */
 .si-kill-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-@media (max-width:1240px){.si-kill-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (max-width:680px){.si-kill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:1240px){.si-kill-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container (max-width:680px){.si-kill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .si-kill-btn{
   display:flex;flex-direction:column;align-items:flex-start;gap:3px;
   padding:7px 8px;border:1px solid #1a2434;background:#03060a;
@@ -130,10 +130,10 @@
 
 /* Slider Controls */
 .si-ctrl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-@media (max-width:1100px){.si-ctrl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.si-ctrl-grid{grid-template-columns:1fr}}
+@container (max-width:1100px){.si-ctrl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:600px){.si-ctrl-grid{grid-template-columns:1fr}}
 .si-ctrl-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-@media (max-width:900px){.si-ctrl-grid-3{grid-template-columns:1fr}}
+@container (max-width:900px){.si-ctrl-grid-3{grid-template-columns:1fr}}
 
 .si-slider-box{
   border:1px solid #162030;background:var(--si-well);
@@ -146,7 +146,7 @@
 
 /* Dual High-DPI Canvas Stage */
 .si-stage-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch}
-@media (max-width:1160px){.si-stage-2{grid-template-columns:1fr}}
+@container (max-width:1160px){.si-stage-2{grid-template-columns:1fr}}
 .si-scope-box{
   border:1px solid #1a283c;
   background:
@@ -160,12 +160,12 @@
 .si-canvas-die{width:100%;height:auto;aspect-ratio:18 / 11;display:block;border:1px solid #111a28;background:#030508}
 .si-canvas-vtc{width:100%;height:auto;aspect-ratio:18 / 11;display:block;border:1px solid #111a28;background:#030508;cursor:crosshair}
 .si-canvas-dff{width:100%;height:auto;aspect-ratio:18 / 5;min-height:210px;display:block;border:1px solid #111a28;background:#030508}
-@media (max-width:720px){.si-canvas-dff{aspect-ratio:16 / 8}}
+@container (max-width:720px){.si-canvas-dff{aspect-ratio:16 / 8}}
 
 /* 6-Cell Metric Readout */
 .si-kv-6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-@media (max-width:1280px){.si-kv-6{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:640px){.si-kv-6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container (max-width:1280px){.si-kv-6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container (max-width:640px){.si-kv-6{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .si-kv-cell{border:1px solid #152030;background:var(--si-well);padding:6px 8px;display:flex;flex-direction:column;gap:2px;min-width:0}
 .si-kv-k{font-size:8.5px;font-weight:700;letter-spacing:.07em;color:var(--ink-3)}
 .si-kv-v{font-size:12px;font-weight:700;color:var(--ink-0);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
@@ -173,7 +173,7 @@
 
 /* Lab 2: 79-Closure Axiom Archaeology & DAG Collapse */
 .si-arch-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:10px;align-items:start}
-@media (max-width:1180px){.si-arch-grid{grid-template-columns:1fr}}
+@container (max-width:1180px){.si-arch-grid{grid-template-columns:1fr}}
 .si-arch-panel{border:1px solid #162234;background:var(--si-well);padding:9px 10px;display:flex;flex-direction:column;gap:8px;min-width:0}
 .si-ax-chips{display:flex;flex-wrap:wrap;gap:5px}
 
@@ -215,7 +215,7 @@
 
 /* Lab 3: Thermodynamic Energy Ladder + TCB Boundary */
 .si-tcb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-@media (max-width:960px){.si-tcb-grid{grid-template-columns:1fr}}
+@container (max-width:960px){.si-tcb-grid{grid-template-columns:1fr}}
 .si-tcb-card{border:1px solid #182538;border-top:2px solid var(--si-cyan);background:var(--si-well);padding:8px 10px;display:flex;flex-direction:column;gap:4px}
 .si-tcb-card.is-pure{border-top-color:var(--si-pure)}
 .si-tcb-card.is-gold{border-top-color:var(--si-gold)}
@@ -245,7 +245,7 @@
 .si-disp-ts{margin-left:auto;color:var(--ink-3);font-variant-numeric:tabular-nums}
 .si-disp-title{margin:0;font-size:13px;font-weight:700;color:var(--ink-0);line-height:1.35}
 .si-disp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-@media (max-width:900px){.si-disp-grid{grid-template-columns:1fr}}
+@container (max-width:900px){.si-disp-grid{grid-template-columns:1fr}}
 .si-disp-cell{border:1px solid var(--rule);background:#03060c;padding:7px 9px;display:flex;flex-direction:column;gap:3px;min-width:0}
 .si-disp-cell.is-hyp{border-left:2px solid var(--si-cyan)}
 .si-disp-cell.is-cool{border-left:2px solid var(--si-gold)}
