@@ -29,6 +29,10 @@ import {
   lookupDocByToken,
   searchDocsCatalog,
 } from '../public/docs_data.js';
+import {
+  prepareAgentSearchQuery,
+  scoreAgentText,
+} from '../public/search_concepts.js';
 
 export const CONTENT_SIGNAL_HEADER = 'search=yes, ai-input=yes, ai-train=yes, use=full';
 export const TDM_RESERVATION_HEADER = '0';
@@ -797,6 +801,100 @@ export function renderLiveOverviewMarkdown(
   ].join('\n');
 }
 
+interface Ppl3CatalogEntry {
+  module: string;
+  relPath: string;
+  desc: string;
+}
+
+interface RlvrSummaryEntry {
+  pillar: string;
+  headline_decl: string;
+  informal_claim: string;
+  anti_goodhart_lesson: string;
+}
+
+let cachedPpl3Key = '';
+let cachedPpl3Catalog: Ppl3CatalogEntry[] | null = null;
+let cachedRlvrKey = '';
+let cachedRlvrMap: Map<string, RlvrSummaryEntry> | null = null;
+
+function decodePpl3Catalog(ppl3: Uint8Array): Ppl3CatalogEntry[] {
+  if (ppl3.byteLength < 64) return [];
+  if (ppl3[0] !== 0x50 || ppl3[1] !== 0x50 || ppl3[2] !== 0x4c || ppl3[3] !== 0x33) return [];
+  const dv = new DataView(ppl3.buffer, ppl3.byteOffset, ppl3.byteLength);
+  const modCount = dv.getUint32(8, true);
+  const recOff = dv.getUint32(44, true);
+  const strOff = dv.getUint32(48, true);
+  const strLen = dv.getUint32(52, true);
+  if (modCount === 0 || recOff + modCount * 32 > ppl3.byteLength || strOff + strLen > ppl3.byteLength) return [];
+  const key = `${ppl3.byteLength}:${modCount}:${dv.getUint32(56, true)}`;
+  if (cachedPpl3Catalog && cachedPpl3Key === key) return cachedPpl3Catalog;
+  const dec = new TextDecoder('utf-8');
+  const out: Ppl3CatalogEntry[] = new Array(modCount);
+  for (let i = 0; i < modCount; i++) {
+    const r = recOff + i * 32;
+    const sOff = dv.getUint32(r, true);
+    const pLen = dv.getUint16(r + 4, true);
+    const dLen = dv.getUint16(r + 6, true);
+    if (sOff + pLen > strLen) continue;
+    const rawPath = dec.decode(ppl3.subarray(strOff + sOff, strOff + sOff + pLen));
+    const mod = rawPath.endsWith('.lean') ? rawPath.slice(0, -5).replace(/\//g, '.') : rawPath;
+    const relPath = rawPath.endsWith('.lean') ? rawPath : `${rawPath.replace(/\./g, '/')}.lean`;
+    const descStart = sOff + pLen + 1;
+    const desc =
+      dLen > 0 && descStart + dLen <= strLen
+        ? dec.decode(ppl3.subarray(strOff + descStart, strOff + descStart + dLen))
+        : '';
+    out[i] = { module: mod, relPath, desc };
+  }
+  const clean = out.filter(Boolean);
+  cachedPpl3Key = key;
+  cachedPpl3Catalog = clean;
+  return clean;
+}
+
+function parseRlvrDossiers(text: string): Map<string, RlvrSummaryEntry> {
+  if (!text) return new Map();
+  const key = `${text.length}:${text.slice(0, 80)}:${text.slice(-80)}`;
+  if (cachedRlvrMap && cachedRlvrKey === key) return cachedRlvrMap;
+  const map = new Map<string, RlvrSummaryEntry>();
+  for (const line of text.split('\n')) {
+    if (!line || line[0] !== '{') continue;
+    try {
+      const obj = JSON.parse(line) as Record<string, unknown>;
+      const mod = typeof obj.module === 'string' ? obj.module : '';
+      if (!mod) continue;
+      map.set(mod, {
+        pillar: typeof obj.pillar === 'string' ? obj.pillar : '',
+        headline_decl: typeof obj.headline_decl === 'string' ? obj.headline_decl : '',
+        informal_claim: typeof obj.informal_claim === 'string' ? obj.informal_claim : '',
+        anti_goodhart_lesson: typeof obj.anti_goodhart_lesson === 'string' ? obj.anti_goodhart_lesson : '',
+      });
+    } catch (_) {}
+  }
+  cachedRlvrKey = key;
+  cachedRlvrMap = map;
+  return map;
+}
+
+async function readTextR2OrAsset(
+  env: Env,
+  request: Request,
+  r2Key: string,
+  assetPath: string
+): Promise<string | null> {
+  try {
+    const obj = await env.CORPUS_R2.get(r2Key);
+    if (obj) return await obj.text();
+  } catch (_) {}
+  try {
+    const res = await env.ASSETS.fetch(new Request(new URL(assetPath, request.url)));
+    if (res.ok) return await res.text();
+  } catch (_) {}
+  return null;
+}
+
 export async function runUnifiedAgentSearch(
   request: Request,
   env: Env,
@@ -812,23 +910,11 @@ export async function runUnifiedAgentSearch(
   const limit = Math.max(1, Math.min(40, Math.floor(limitRaw || 12)));
   if (!query) return { query: '', total_hits: 0, hits: [] };
 
-  const terms = query
-    .toLowerCase()
-    .split(/\s+/)
-    .filter((t) => t.length > 0)
-    .slice(0, 8);
-  const scoreText = (text: string): number => {
-    const low = text.toLowerCase();
-    let score = 0;
-    for (const t of terms) {
-      if (!low.includes(t)) return 0;
-      score += low.includes(` ${t}`) || low.startsWith(t) ? 3 : 1;
-    }
-    if (low.includes(query.toLowerCase())) score += 5;
-    return score;
-  };
+  const prepared = prepareAgentSearchQuery(query);
+  if (!prepared.slots.length) return { query, total_hits: 0, hits: [] };
+  const scoreText = (text: string, title = ''): number => scoreAgentText(text, prepared, title);
 
-  const [tagsRes, proofsRes, socRes, osRes, chronRes, omniRes, piRes, zetaRes, silLabRes, questRes, bellRes, sweepRes, metalRes, forgeRes, ...roomLives] =
+  const [tagsRes, proofsRes, socRes, osRes, chronRes, omniRes, piRes, zetaRes, silLabRes, questRes, bellRes, sweepRes, metalRes, forgeRes, ppl3Bytes, rlvrText, ...roomLives] =
     await Promise.all([
       readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/tags.json', '/data/tags.json'),
       readJsonR2OrAsset<{ proofs?: Array<Record<string, unknown>> }>(env, request, 'proofs/manifest.json', '/data/proofs.json'),
@@ -844,6 +930,8 @@ export async function runUnifiedAgentSearch(
       readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/lab-sweep.json', '/data/lab-sweep.json'),
       readJsonR2OrAsset<Record<string, unknown>>(env, request, 'soc/metal-status.json', '/data/metal-status.json'),
       readJsonR2OrAsset<Record<string, unknown>>(env, request, 'forge/status.json', '/data/forge-status.json'),
+      readBinaryR2OrAsset(env, request, 'head/physproof.bin', '/data/physproof.bin'),
+      readTextR2OrAsset(env, request, 'head/rlvr-dossiers.jsonl', '/data/rlvr-dossiers.jsonl'),
       ...(['main', 'lab', 'soc', 'lean-os'] as const).map(async (r) => {
         const stub = env.LIVE_TRACE.getByName(r) as unknown as {
           getEventsPage?: (opts: { limit?: number }) => Promise<{ events?: Array<Record<string, unknown>> }>;
@@ -855,6 +943,46 @@ export async function runUnifiedAgentSearch(
     ]);
 
   const hits: Array<{ layer: string; id: string; title: string; snippet: string; url: string; score: number }> = [];
+
+  // 0. Lean 4 modules (names + descriptions from physproof.bin PPL3 + dossier summaries from rlvr-dossiers.jsonl)
+  const ppl3Catalog = ppl3Bytes ? decodePpl3Catalog(ppl3Bytes) : [];
+  const rlvrMap = rlvrText ? parseRlvrDossiers(rlvrText) : new Map<string, RlvrSummaryEntry>();
+  for (const mod of ppl3Catalog) {
+    const rl = rlvrMap.get(mod.module);
+    const titleStr = `${mod.module} ${rl?.headline_decl || ''}`.trim();
+    const hay = `${mod.module} ${mod.desc} ${rl?.pillar || ''} ${rl?.headline_decl || ''} ${rl?.informal_claim || ''} ${rl?.anti_goodhart_lesson || ''}`;
+    const sc = scoreText(hay, titleStr);
+    if (sc > 0) {
+      const snip = rl?.informal_claim
+        ? `${mod.desc ? `${mod.desc} · ` : ''}${rl.informal_claim}`.slice(0, 220)
+        : mod.desc.slice(0, 220);
+      hits.push({
+        layer: 'lean-module',
+        id: mod.module,
+        title: mod.module,
+        snippet: snip || mod.relPath,
+        url: `${origin}/?src=${encodeURIComponent(mod.relPath)}&repo=physproof`,
+        score: sc + 3,
+      });
+    }
+  }
+
+  // 0b. Indexed Docs & Deep Research monographs
+  for (const doc of ALL_DOCS) {
+    const titleStr = `${doc.badge || ''} ${doc.title || ''}`.trim();
+    const hay = `${doc.badge || ''} ${doc.kind || ''} ${doc.title || ''} ${doc.repo || ''} ${doc.path || ''}`;
+    const sc = scoreText(hay, titleStr);
+    if (sc > 0) {
+      hits.push({
+        layer: 'doc',
+        id: doc.path,
+        title: `${doc.badge ? `${doc.badge}: ` : ''}${doc.title}`,
+        snippet: `${doc.repo} · ${doc.path}`.slice(0, 220),
+        url: `${origin}/?src=${encodeURIComponent(doc.path)}&repo=${encodeURIComponent(doc.repo)}`,
+        score: sc + 1,
+      });
+    }
+  }
 
   // 1. Lean tags & HeadlineScopeLedger (supports both array and legacy keyed-object shapes)
   const tagsObj = (tagsRes.data || {}) as {
@@ -870,7 +998,7 @@ export async function runUnifiedAgentSearch(
     const tagId = String(entry.id || '');
     const scObj = (entry.scope || {}) as Record<string, unknown>;
     const hay = `${tagId} ${entry.label || ''} ${entry.module || ''} ${entry.decl || ''} ${entry.group || ''} ${entry.tier || ''} ${scObj.grade || ''} ${scObj.detail || ''}`;
-    const sc = scoreText(hay);
+    const sc = scoreText(hay, `${tagId} ${entry.label || ''} ${entry.module || ''} ${entry.decl || ''}`);
     if (sc > 0) {
       hits.push({
         layer: 'lean-tag',
@@ -905,7 +1033,7 @@ export async function runUnifiedAgentSearch(
   // 2. Kernel-verified proofs
   for (const p of proofsRes.data?.proofs || []) {
     const hay = `${p.key || ''} ${p.tier || ''} ${p.decl || ''} ${p.module || ''} ${p.summary || ''}`;
-    const sc = scoreText(hay);
+    const sc = scoreText(hay, `${p.decl || p.key || ''} ${p.module || ''}`);
     if (sc > 0) {
       hits.push({
         layer: 'kernel-proof',
@@ -4460,10 +4588,66 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
     if (method === 'tools/call') {
       const toolName = typeof params.name === 'string' ? params.name : '';
       recordAction(knownToolSet.has(toolName) ? `tool:${toolName}` : 'tool:unknown');
-      const toolArgs = (params.arguments && typeof params.arguments === 'object' ? params.arguments : {}) as Record<
-        string,
-        unknown
-      >;
+      const invalidArgResult = (msg: string) => ({
+        jsonrpc: '2.0',
+        id,
+        result: {
+          content: [{ type: 'text', text: `Invalid arguments (-32602): ${msg}` }],
+          structuredContent: { error: 'invalid_arguments', code: -32602, message: msg },
+          isError: true,
+        },
+      });
+      const rawArgs = params.arguments;
+      if (rawArgs !== undefined && (typeof rawArgs !== 'object' || rawArgs === null || Array.isArray(rawArgs))) {
+        return invalidArgResult(`arguments for ${toolName || 'tool'} must be a JSON object`);
+      }
+      const toolArgs = (rawArgs && typeof rawArgs === 'object' ? rawArgs : {}) as Record<string, unknown>;
+      const toolDef = MCP_TOOLS.find((t) => t.name === toolName) as
+        | {
+            name: string;
+            inputSchema?: {
+              properties?: Record<string, { type?: string; enum?: readonly string[]; minimum?: number; maximum?: number }>;
+              required?: readonly string[];
+              additionalProperties?: boolean;
+            };
+          }
+        | undefined;
+      if (toolDef?.inputSchema) {
+        const schema = toolDef.inputSchema;
+        const props = schema.properties || {};
+        if (schema.additionalProperties === false) {
+          const unknownKeys = Object.keys(toolArgs).filter((k) => !(k in props));
+          if (unknownKeys.length > 0) {
+            return invalidArgResult(
+              `${toolName}: unknown argument(s): ${unknownKeys.join(', ')}. Allowed: ${Object.keys(props).join(', ') || '(none)'}`
+            );
+          }
+        }
+        for (const reqKey of schema.required || []) {
+          const val = toolArgs[reqKey];
+          const pSpec = props[reqKey];
+          if (val === undefined || val === null || (pSpec?.type === 'string' && (typeof val !== 'string' || !val.trim()))) {
+            return invalidArgResult(`${toolName}: missing or empty required argument "${reqKey}"`);
+          }
+        }
+        for (const [k, val] of Object.entries(toolArgs)) {
+          if (val === undefined) continue;
+          const pSpec = props[k];
+          if (!pSpec) continue;
+          if (pSpec.type === 'string' && typeof val !== 'string') {
+            return invalidArgResult(`${toolName}: "${k}" must be a string`);
+          }
+          if (pSpec.type === 'boolean' && typeof val !== 'boolean') {
+            return invalidArgResult(`${toolName}: "${k}" must be a boolean`);
+          }
+          if (pSpec.type === 'integer' && (typeof val !== 'number' || !Number.isInteger(val))) {
+            return invalidArgResult(`${toolName}: "${k}" must be an integer`);
+          }
+          if (Array.isArray(pSpec.enum) && typeof val === 'string' && !pSpec.enum.includes(val)) {
+            return invalidArgResult(`${toolName}: invalid_${k}:${val} (must be one of ${pSpec.enum.join(', ')})`);
+          }
+        }
+      }
       try {
         const resultObj = await executeMcpTool(toolName, toolArgs, request, env);
         return {

@@ -206,20 +206,31 @@ export const READONLY_TOOLS = [
   },
   {
     name: 'physproof_search',
-    description: 'Unified live search across Lean PP-XXXX tags, scopes, 85 kernel proofs, Labs, Silicon RTL, RISC-V OS, Chronicle, and live feeds.',
+    description: 'Unified live search across Lean module names & dossier summaries, PP-XXXX tags, scopes, kernel proofs, Labs, Silicon RTL, RISC-V OS, Chronicle, indexed Docs, and live feeds.',
     inputSchema: {
       type: 'object',
       properties: {
-        query: { type: 'string', description: 'Keywords to search across all layers.' },
-        limit: { type: 'integer', minimum: 1, maximum: 30, default: 12 },
+        query: { type: 'string', description: 'Keywords or natural-language question to search across all layers.' },
+        limit: { type: 'integer', minimum: 1, maximum: 40, default: 12 },
       },
       required: ['query'],
       additionalProperties: false,
     },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true },
     async execute(args = {}) {
-      const q = String(args.query || '').trim();
-      const limit = Math.max(1, Math.min(30, Number(args.limit) || 12));
+      if (!args || typeof args !== 'object' || Array.isArray(args)) {
+        throw new Error('invalid_arguments: arguments must be an object with required "query"');
+      }
+      const allowed = new Set(['query', 'limit']);
+      const unknown = Object.keys(args).filter((k) => !allowed.has(k));
+      if (unknown.length) {
+        throw new Error(`invalid_arguments: Unknown argument(s): ${unknown.join(', ')} (expected: query, limit)`);
+      }
+      if (typeof args.query !== 'string' || !args.query.trim()) {
+        throw new Error('invalid_arguments: Missing or empty required string argument "query"');
+      }
+      const q = args.query.trim();
+      const limit = Math.max(1, Math.min(40, Number(args.limit) || 12));
       return fetchJson(`/.well-known/search?q=${encodeURIComponent(q)}&limit=${limit}&format=json`);
     },
   },
