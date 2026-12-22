@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (Dossier for the Wave 3 Controller Certificate)
+- **`Wave3UnstableCtrlCert` Dossier & Corpus Refresh to PhysProof `13f8aef9` (`dossiers/Targets/NeuralControl/KernelReplay/Wave3UnstableCtrlCert.json`, `public/data/*` — 2026-12-22):**
+  - Every committed PhysProof module has a dossier again (`1,840`), so the corpus sync that stopped at Gate 21 can publish. The dossier states the certificate's scope: the kernel proves that all `249` boxes tile the 2D slice and runs the controller check on `21` of them (`7` per plant). The other `228` pass the same checker only outside the kernel, and no theorem links the checker to real-valued dynamics.
+
 ### Added (`v0.19.19` — Wave 3 Creative-Intelligence `#lab/sweep`: `'BREAK THE PHYSICS'` Toggles, Click-to-Drop 12D–20D `Q4.11` Phase Trajectories, `kernel_authority: 0 -> 1` & `#journal` Synthesis)
 - **1-Click `'BREAK THE PHYSICS'` Shortcut-vs-Hardened Toggles & Click-to-Drop Live Phase Trajectories (`public/lab_sweep.js`, `public/lab_sweep.css`, `tests/lab_sweep.test.mjs` — 2026-12-21):**
   - Added 1-click Shortcut-vs-Hardened toggles directly on Instrument 3 (**Linear Gaussian Score** `792,246/250M` fake `5-sigma` alarms / `206x` Gross-Vitells breach vs. **Exact Poisson LLR** `3,859/250M`), Instrument 4 (**Naive IBP** `7.14%–15.71%` safe certification collapse vs. **Back-Substituting CROWN** `100.0%` across `249/249` leaves), and Instrument 5 (**Non-Kraft AST Depth** `30.64%` null FPR / `6.1x` Ville breach vs. **Prefix-Free `.bdag` + `UnitChart`** `0.20%–0.24%` FPR, `U_Z^-1 = 2.9412x`), keeping `+0 B` cold boot, strict CSP (zero `.style.`, zero `innerHTML`, zero `@keyframes`, zero emojis), container-query responsive behavior, and `<= 0.1` CLS via pre-append CSS+JSON hydration.

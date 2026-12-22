@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Targets.NeuralControl.KernelReplay.Wave3UnstableCtrlCert",
+  "fingerprints": {
+    "decl_sig_sha256": "1c2b46c3f77da674a5f7ebb3a91a31b3788b569dd7f0df951a31e5aa6483df10",
+    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Replays fixed-point safety checks for neural controllers of 12D quadrotor, 16D maglev and 20D orbital models.",
+    "formal_envelope": "All 249 boxes are proved to tile a 2D slice; the controller check runs on 7 boxes per plant.",
+    "proof_engine": "36 theorems by rfl on integer checkers, bundled by one more; zero axioms."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.NeuralControl.KernelReplay.Wave3UnstableCtrlCert.quad12_naive_ibp_fails_tightest",
+      "PhysProof.NeuralControl.KernelReplay.Wave3UnstableCtrlCert.maglev16_m2_1lsb_weight_rejected",
+      "PhysProof.NeuralControl.KernelReplay.Wave3UnstableCtrlCert.orbital20_m4_unsafe_breach_rejected"
+    ],
+    "audit_notes": "Kernel covers 21 of 249 controller checks; the other 228 pass the same checker only outside it (Lean 4.37.0 #eval, 2026-12-22)."
+  },
+  "literature": {
+    "bib_keys": [
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PhysProof2026",
+        "ref": "Wave3UnstableCtrlCert",
+        "role": "Primary repository formalization"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "PhysProof.Targets.NeuralControl.KernelReplay.Wave3UnstableCtrlCert",
+        "role": "Direct Lean 4 kernel module"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Boolean checks on Q20 integers; no theorem here links checkLeaf to real-valued dynamics.",
+    "ecosystem_parity": {
+      "novelty_class": "scaffolding_or_toy",
+      "mathlib4": "Not used.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Sibling KernelReplay certificates."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One 0.04 step; first position and velocity within 0.95, others within 0.015.",
+      "where_idealization_breaks": [
+        "Off-slice states and longer horizons are not covered."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "On a box of safe states, checkLeaf bounds one step of a plant steered by a small Q4.11 ReLU network, and asks that the Lyapunov value shrink by 63/64 while the safety barrier holds.",
+    "paper_vs_kernel_trap": "A complete tiling is not a stability proof: only 7 boxes per plant go through checkLeaf in the kernel. A rejected zero-torque mutant shows the check fails, not that the plant diverges.",
+    "key_equation_ascii": "V(x_next) <= (63/64) * V(x) - eta",
+    "glossary_anchors": [
+      "lyapunov-crown",
+      "cic0"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Exact Q4.11 weights",
+      "formal_binder": "checkLeaf quad12Spec quad12TightestSafe false = true",
+      "what_breaks_if_dropped": "Lowering one output bias by one Q4.11 step makes the tightest safe 12D box fail.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.NeuralControl.KernelReplay.Wave3UnstableCtrlCert.quad12_m1_1lsb_bias_rejected",
+      "witness_module": "PhysProof.Targets.NeuralControl.KernelReplay.Wave3UnstableCtrlCert"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.3,
+    "computation_weight": 0.55,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.NeuralControl.KernelReplay.Wave3UnstableCtrlCert.wave3_unstable_12d_16d_20d_crown_kernel_replay_cert",
+    "informal_claim": "Valid plants, complete tilings, 21 accepted boxes, 3 failed interval-bound runs and 12 rejected mutants, all by computation.",
+    "key_tactic_idioms": [
+      "rfl"
+    ],
+    "anti_goodhart_lesson": "Count boxes that pass checkLeaf in the kernel, not boxes in the partition.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Run checkLeaf on the other 228 boxes in the kernel, then prove it sound."
+}
