@@ -84,6 +84,14 @@ test('Button groups wrap or scroll: no new fixed-column grids', () => {
   assert.deepEqual(bad.map((r) => `${r.file} ${r.sel}`), []);
 });
 
+test('Strips that scroll sideways on phones keep scrolling on touch screens', () => {
+  const strips = rules.filter((r) => /^#[\w-]+$/.test(r.sel) && /auto|scroll/.test(r.decl['overflow-x'] || '')).map((r) => r.sel);
+  assert.ok(strips.includes('#journal-anchors'));
+  const touch = rules.filter((r) => /pointer:\s*coarse/.test(r.cond || '') && r.decl.overflow === 'visible' && r.sel.includes('.flag-group'));
+  assert.ok(touch.length > 0);
+  for (const r of touch) assert.match(r.sel, /:not\(#journal-anchors\)/, `${r.sel} would stop the JOURNAL strip from scrolling`);
+});
+
 test('Views follow the width of their pane, not the window, so a docked drawer cannot squash them', () => {
   for (const [file, sel] of [['lab.css', '.lab-view'], ['engine.css', '.engine-view'], ['control.css', '.control-view'], ['telemetry_viz.css', '.tel-view']]) {
     assert.ok(rules.some((r) => r.file === file && r.sel === sel && r.decl['container-type'] === 'inline-size'), `${sel} must be a size container`);

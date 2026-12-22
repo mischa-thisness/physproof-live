@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (`v0.19.16` — Responsive Layout: Phones, Docked Drawers & Telemetry)
+- **TELEMETRY Fills Its Frame (`public/{telemetry_ui.js,telemetry_viz.css}`, `crates/physproof-tips/src/catalog.rs`, `tests/telemetry_sessions_virtual.test.mjs` — 2026-12-22):**
+  - Fixed the empty black areas: the sessions panels were `0px` tall on phones and `97–168px` on laptops, and are now at least `360px`. The sessions table draws only the rows in view (about `20` instead of `120`), reaches every loaded session by scrolling, and keeps its place when new data arrives.
+- **One-Row Controls (`public/{app,lab,live_intel}.css`, `public/lab.js` — 2026-12-22):**
+  - The `LIVE` header stays on one row (`101px` to `33px` on phones), the ten `#lab` tabs are one swipeable row on phones (`M#11675`), and `VERIFY KERNEL` no longer runs off-screen between `961px` and `1100px`.
+- **Views Follow Their Pane, Not the Window (`public/{lab*,engine,control,telemetry_viz}.css` — 2026-12-22):**
+  - `LAB`, `ENGINE`, `CONTROL` and `TELEMETRY` use container queries, so docking `LIVE` or `VERIFY` at `>=1480px` switches them to their narrow layout instead of squashing the wide one.
+- **Phone Navigation (`public/phone_nav.js`, `public/telemetry.js` — 2026-12-22):**
+  - New lazy module (`+0 B` on `app.js`, loaded at `<=960px`): Back closes the open drawer instead of leaving the site, `LIVE` opened from `TELEMETRY` returns there, and the selected tab stays in view. Landscape phones get a one-line header, and small buttons have larger touch areas without looking bigger.
+- **Fullscreen Panels & Charts (`public/{frames,lab_silicon}.js` — 2026-12-22):**
+  - Fullscreen opens at the top of a scrolled view and restores the scroll position on exit. The flip-flop timing chart is drawn at its real size instead of being stretched about `2×` on phones.
+- **Layout Guards (`tests/responsive_layout.test.mjs` — 2026-12-22):**
+  - Added checks for rules silently overridden across cascade layers, fixed-column button groups, window-based view breakpoints, and touch rules that disable scrolling strips. `ASSET_REV` is `0.19.16` (`/__edge_root_v150`).
+
 ### Fixed (`v0.19.15` — CI Hang & `#lab/sweep` Layout Shift)
 - **Browser Tests No Longer Hang CI (`tests/helpers/chrome.mjs`, `tests/{ui_bugs,speed_legibility}.test.mjs`, `package.json`, `.github/workflows/ci.yml` — 2026-12-22):**
   - Moved headless Chrome handling into one helper that always cleans up and limits launch and every CDP call, capped each test file at 180 s, ran browser and speed-budget tests one file at a time (`test:serial`) so they cannot distort each other, and listed failed checks as annotations on the GitHub run. The `v0.19.13` and `v0.19.14` verify jobs had been cancelled at the 10-minute limit with no error shown.
