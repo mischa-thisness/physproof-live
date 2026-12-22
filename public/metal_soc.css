@@ -184,11 +184,19 @@
   color: var(--ink-2);
 }
 
+.soc-bar .flag-group { flex: 0 0 auto; }
+#soc-metal-workbench .tel-hdr-actions { flex: 0 1 auto; min-width: 0; flex-wrap: wrap; }
 @media (max-width: 960px) {
   .soc-metal-strata,
   .soc-metal-labs,
   .noeth-grid {
     grid-template-columns: 1fr;
   }
+}
+}
+@layer responsive {
+@media (min-width: 768px) and (max-width: 1240px) {
+  .soc-bar,
+  .soc-bar .graph-bar-primary { flex-wrap: wrap; overflow: visible; }
 }
 }

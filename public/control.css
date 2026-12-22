@@ -46,10 +46,15 @@
 @media (max-width:1380px){
   .ctrl-hud-strip{grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}
 }
+.tel-sec-hdr:has(#ctrl-trace-group){flex-wrap:wrap}
+#ctrl-trace-group{flex:0 0 auto;max-width:100%;overflow:visible}
 @media (max-width:960px){
   .ctrl-grid{display:flex;flex-direction:column;overflow-y:auto}
   .ctrl-left,
   .ctrl-right{flex:0 0 auto;min-height:auto;overflow:visible}
   .ctrl-right{border-left:0;border-top:1px solid var(--rule-hi)}
 }
+}
+@layer responsive{
+@media (max-width:560px){#ctrl-trace-group{flex:1 1 100%;order:9;flex-wrap:wrap}#ctrl-trace-group .fbtn{flex:1 1 auto;padding-inline:4px}}
 }

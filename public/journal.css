@@ -27,7 +27,7 @@
 .j-disp-phys strong{color:var(--live);font-size:9.5px;letter-spacing:.06em;margin-right:5px}
 .j-disp-foot{display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding-top:3px}
 
-.j-exp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px}
+.j-exp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px}
 .j-exp-card{border:1px solid var(--rule-hi);border-left:2px solid var(--live);background:#02050a;padding:10px 12px;display:flex;flex-direction:column;gap:6px;min-width:0}
 .j-exp-card.is-active{border-left-color:#38bdf8;background:linear-gradient(90deg,rgba(56,189,248,.07),#02050a 44%)}
 .j-exp-card.is-next{border-left-color:var(--pure);background:linear-gradient(90deg,rgba(52,211,153,.06),#02050a 44%)}
@@ -217,5 +217,7 @@
 .jh-leg-swatch{display:inline-block;width:8px;height:8px;border-radius:50%}
 .jh-leg-lbl{color:var(--ink-2)}
 .jh-leg-traj{color:var(--ink);font-weight:600}
+#journal-expeditions .tel-hdr-actions{flex:0 1 auto;min-width:0;max-width:100%;flex-wrap:wrap}
+#journal-exp-filters{flex-wrap:wrap;max-width:100%}
 @media (max-width:1120px){.jh-grid{grid-template-columns:1fr}}
 }
