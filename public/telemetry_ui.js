@@ -186,8 +186,16 @@ export function createTelemetryUi(ctx) {
   let agentsPopLoaded = false;
   const telFreshAt = new Map();
   const sessionFreshAt = new Map();
-  let telShowAllSessions = false;
-  const TEL_SESSIONS_VISIBLE_CAP = 120;
+  const SESS_ROW_H = 26;
+  const SESS_OVERSCAN = 6;
+  let sessionsDisplayArr = [];
+  let sessionsEffectiveCohort = 'human';
+  let sessRenderStart = -1;
+  let sessRenderEnd = -1;
+  let sessDataVersion = 0;
+  let sessRenderedVersion = -1;
+  let sessScrollRaf = 0;
+  const sessionsWrapEl = sessionsBody?.closest('.tel-tbl-wrap') || null;
 
   let telHydrateAbort = null;
   let telHydratePromise = null;
@@ -723,13 +731,28 @@ export function createTelemetryUi(ctx) {
     return { counts, valid, maxBin, minVal: lo, maxVal: hi };
   }
 
-  function mountTelViz(vizId, svg, caption, hostBtn = null, liveTip = '') {
+  function mountTelViz(vizId, svg, caption, hostBtn = null, liveTip = '', labels = null) {
     const box = el(vizId);
     if (!box) return;
     const cap = document.createElement('span');
     cap.className = 'hud-viz-cap';
     cap.textContent = caption;
-    box.replaceChildren(svg, cap);
+    if (Array.isArray(labels) && labels.length) {
+      const wrap = document.createElement('div');
+      wrap.className = 'hud-svg-wrap';
+      const lblRow = document.createElement('div');
+      lblRow.className = 'hud-svg-lbls';
+      lblRow.setAttribute('aria-hidden', 'true');
+      for (const text of labels) {
+        const sp = document.createElement('span');
+        sp.textContent = text;
+        lblRow.appendChild(sp);
+      }
+      wrap.append(svg, lblRow);
+      box.replaceChildren(wrap, cap);
+    } else {
+      box.replaceChildren(svg, cap);
+    }
     if (hostBtn && liveTip) hostBtn.dataset.tipLive = liveTip;
   }
 
@@ -995,17 +1018,14 @@ export function createTelemetryUi(ctx) {
       const maxP = Math.max(1, cH3, cH2, cH1);
       const slotW = W / 3;
       for (let i = 0; i < 3; i++) {
-        const [val, cls, lbl] = pSegs[i];
+        const [val, cls] = pSegs[i];
         const bh = val > 0 ? Math.max(3, Math.round(((H - 10) * val) / maxP)) : 1;
         const x = +(i * slotW + 4).toFixed(1);
         const bw = +(slotW - 8).toFixed(1);
         svg.appendChild(svgEl('rect', { x, y: H - 1 - bh, width: bw, height: bh, class: val > 0 ? cls : 'hsvg-bar-muted' }));
-        const t = svgEl('text', { x: (i * slotW + slotW * 0.5).toFixed(1), y: H - 3, 'text-anchor': 'middle', class: 'hsvg-bar-lbl' });
-        t.textContent = lbl;
-        svg.appendChild(t);
       }
       const tip = `HTTP/3 QUIC: ${cH3} (${Math.round((100 * cH3) / pTot)}%) · HTTP/2: ${cH2} · HTTP/1.x: ${cH1}`;
-      mountTelViz('tel-viz-h3', svg, `H3 ${cH3} · H2 ${cH2} · H1 ${cH1}`, hudTelH3Btn, tip);
+      mountTelViz('tel-viz-h3', svg, `H3 ${cH3} · H2 ${cH2} · H1 ${cH1}`, hudTelH3Btn, tip, ['H3', 'H2', 'H1']);
     }
 
     // 8. WEBGPU — 4-tier GPU capability ladder (+SG / WGPU / GL2 / NONE)
@@ -1352,6 +1372,176 @@ export function createTelemetryUi(ctx) {
     telChartDeckEl.replaceChildren(grid);
   }
 
+  function buildSessionRow(s, effectiveCohort) {
+    const actorClass = getSessionActorClass(s);
+    const isAgent = actorClass === 'agent';
+    const isGenericBot = actorClass === 'bot';
+    const isEdgeOnly = s.vw === 0 && s.vh === 0;
+    const tr = document.createElement('tr');
+    tr.dataset.sid = s.sid;
+    if (s.sid === selectedSid) tr.classList.add('selected');
+    if (isAgent) tr.classList.add('is-agent-row');
+    else if (isGenericBot && (effectiveCohort === 'all' || effectiveCohort === 'bots')) tr.classList.add('is-bot-row');
+    applyFreshGlow(tr, sessionFreshAt, s.sid, 'tr-fresh');
+    tr.addEventListener('click', () => {
+      selectedSid = s.sid;
+      for (const prev of sessionsBody.querySelectorAll('tr.selected')) prev.classList.remove('selected');
+      tr.classList.add('selected');
+      renderInspector(s);
+    });
+
+    const tdState = document.createElement('td');
+    const stSpan = document.createElement('span');
+    stSpan.className = s.live ? 'badge badge-live' : 'badge';
+    stSpan.textContent = s.live ? `LIVE · ${fmtAgo(s.last_seen)}` : `IDLE · ${fmtAgo(s.last_seen)}`;
+    tdState.appendChild(stSpan);
+    if (isAgent) {
+      const agPill = document.createElement('span');
+      agPill.className = s.agent_verified ? 'badge badge-agent badge-agent-verified' : 'badge badge-agent';
+      agPill.textContent = s.agent_verified ? 'AGENT ✓' : 'AGENT';
+      agPill.title = [s.agent_name || s.browser, s.agent_vendor, s.agent_kind, s.agent_verified ? 'verified' : '']
+        .filter(Boolean)
+        .join(' · ');
+      tdState.appendChild(agPill);
+    } else if (isGenericBot && (effectiveCohort === 'all' || effectiveCohort === 'bots')) {
+      const botPill = document.createElement('span');
+      botPill.className = 'badge badge-bot';
+      botPill.textContent = 'BOT';
+      botPill.title = 'Detected automated / headless bot session';
+      tdState.appendChild(botPill);
+    }
+
+    const tdVp = document.createElement('td');
+    if (isEdgeOnly) {
+      const eps = Array.isArray(s.detail?.client?.endpoints) ? s.detail.client.endpoints : [];
+      tdVp.textContent = eps.length > 1 ? `${s.path || '/'} (+${eps.length - 1})` : s.path || '/';
+      tdVp.title = eps.length ? `Edge endpoints: ${eps.join(', ')}` : `Edge endpoint: ${s.path || '/'}`;
+    } else {
+      tdVp.className = s.live ? 'vp-flash' : '';
+      tdVp.textContent = `${s.vw}×${s.vh} @${s.dpr}x`;
+      tdVp.title = `Physical: ${Math.round(s.vw * s.dpr)}×${Math.round(s.vh * s.dpr)}px | Resizes: ${s.resize_count}`;
+    }
+
+    const tdHz = document.createElement('td');
+    tdHz.className = s.hz >= 100 ? 'c-pure' : '';
+    tdHz.textContent = s.hz ? `${s.hz}Hz` : '—';
+
+    const tdForm = document.createElement('td');
+    const formWrap = document.createElement('span');
+    formWrap.className = 'tel-cell-ico';
+    formWrap.append(
+      createTelIcon(iconForFormFactor(s.form_factor, isAgent, isGenericBot), 'tel-ico-sm'),
+      document.createTextNode((s.form_factor || 'unknown').toUpperCase())
+    );
+    tdForm.appendChild(formWrap);
+
+    const tdBrowser = document.createElement('td');
+    if (isAgent && s.agent_name) {
+      tdBrowser.textContent = s.agent_kind ? `${s.agent_name} [${s.agent_kind}]` : s.agent_name;
+      tdBrowser.title = `${s.agent_name}${s.agent_vendor ? ' · ' + s.agent_vendor : ''} (${(s.agent_signals || []).join(', ')})`;
+    } else {
+      tdBrowser.textContent = s.browser || 'Unknown';
+    }
+
+    const tdOs = document.createElement('td');
+    const osText = isAgent && s.agent_vendor ? s.agent_vendor : `${s.os} (${s.cpu_arch})`;
+    const osWrap = document.createElement('span');
+    osWrap.className = 'tel-cell-ico';
+    osWrap.append(
+      createTelIcon(iconForOs(isAgent && s.agent_vendor ? s.agent_vendor : s.os, isAgent), 'tel-ico-sm'),
+      document.createTextNode(osText)
+    );
+    tdOs.appendChild(osWrap);
+
+    const tdGpu = document.createElement('td');
+    if (isEdgeOnly && isAgent) {
+      const acc = (s.detail?.edge?.accept || 'HTTP').split(',')[0];
+      tdGpu.textContent = `[EDGE] ${acc}`;
+      tdGpu.title = `Accept: ${s.detail?.edge?.accept || '—'} · Mode: ${s.detail?.edge?.accessMode || 'edge-http'}`;
+    } else {
+      const gpuTag = s.webgpu ? (s.subgroups ? 'WGPU+SG' : 'WGPU') : 'NO-WGPU';
+      tdGpu.textContent = `[${gpuTag}] ${s.gpu_summary}`;
+      tdGpu.title = s.gpu_summary;
+    }
+
+    const tdEdge = document.createElement('td');
+    const edgeWrap = document.createElement('span');
+    edgeWrap.className = 'tel-cell-ico';
+    const edgeFlags = createGeoFlagPair({
+      country: s.country,
+      colo: s.colo,
+      region: s.detail?.edge?.region,
+      city: s.detail?.edge?.city,
+    });
+    if (edgeFlags) edgeWrap.appendChild(edgeFlags);
+    edgeWrap.appendChild(document.createTextNode(`${s.colo} · ${s.country} · ${s.http_proto}`));
+    tdEdge.appendChild(edgeWrap);
+
+    const tdPerf = document.createElement('td');
+    tdPerf.className = 'num';
+    tdPerf.textContent = isEdgeOnly
+      ? `${fmtNum(s.event_count)} req`
+      : `${s.cold_boot_ms ? s.cold_boot_ms.toFixed(1) + 'ms' : '—'} / ${s.ttfb_ms ? s.ttfb_ms.toFixed(0) + 'ms' : '—'}`;
+
+    tr.append(tdState, tdVp, tdHz, tdForm, tdBrowser, tdOs, tdGpu, tdEdge, tdPerf);
+    return tr;
+  }
+
+  function makeSessionsSpacerRow(px) {
+    const tr = document.createElement('tr');
+    tr.className = 'tel-sess-spacer';
+    tr.setAttribute('aria-hidden', 'true');
+    const td = document.createElement('td');
+    td.colSpan = 9;
+    td.style.height = `${px}px`;
+    tr.appendChild(td);
+    return tr;
+  }
+
+  function renderSessionsWindow(force = false) {
+    sessScrollRaf = 0;
+    if (!sessionsBody) return;
+    const n = sessionsDisplayArr.length;
+    if (n === 0) {
+      if (force || sessRenderStart !== 0 || sessRenderEnd !== 0) {
+        sessionsBody.replaceChildren();
+        sessRenderStart = 0;
+        sessRenderEnd = 0;
+        sessRenderedVersion = sessDataVersion;
+      }
+      return;
+    }
+    const scrollTop = sessionsWrapEl ? sessionsWrapEl.scrollTop : 0;
+    const viewH = sessionsWrapEl && sessionsWrapEl.clientHeight > 0 ? sessionsWrapEl.clientHeight : 320;
+    const first = Math.max(0, Math.floor(scrollTop / SESS_ROW_H) - SESS_OVERSCAN);
+    const last = Math.min(n, Math.ceil((scrollTop + viewH) / SESS_ROW_H) + SESS_OVERSCAN);
+    if (!force && sessRenderedVersion === sessDataVersion && first === sessRenderStart && last === sessRenderEnd) {
+      return;
+    }
+    const frag = document.createDocumentFragment();
+    if (first > 0) frag.appendChild(makeSessionsSpacerRow(first * SESS_ROW_H));
+    for (let i = first; i < last; i++) {
+      frag.appendChild(buildSessionRow(sessionsDisplayArr[i], sessionsEffectiveCohort));
+    }
+    if (last < n) frag.appendChild(makeSessionsSpacerRow((n - last) * SESS_ROW_H));
+    sessionsBody.replaceChildren(frag);
+    sessRenderStart = first;
+    sessRenderEnd = last;
+    sessRenderedVersion = sessDataVersion;
+  }
+
+  function scheduleSessionsWindow() {
+    if (sessScrollRaf) return;
+    sessScrollRaf = requestAnimationFrame(() => renderSessionsWindow(false));
+  }
+
+  if (sessionsWrapEl) {
+    sessionsWrapEl.addEventListener('scroll', scheduleSessionsWindow, { passive: true });
+    if (typeof ResizeObserver === 'function') {
+      new ResizeObserver(() => scheduleSessionsWindow()).observe(sessionsWrapEl);
+    }
+  }
+
   function renderTelemetryTables() {
     const allArr = [...sessionsMap.values()].sort((a, b) => b.last_seen - a.last_seen);
     const humanArr = [];
@@ -1487,7 +1677,6 @@ export function createTelemetryUi(ctx) {
       totalEventsCount: Math.max(totalTelEvents, telLogStore ? telLogStore.count() : telFallbackEvents.length),
     });
 
-    const frag = document.createDocumentFragment();
     let displayArr = arr;
     if (sessionQuickFilter === 'active') displayArr = arr.filter((s) => s.live);
     else if (sessionQuickFilter === 'h3') displayArr = arr.filter((s) => s.http_proto === 'HTTP/3');
@@ -1535,139 +1724,14 @@ export function createTelemetryUi(ctx) {
       proto: aggTally((x) => x.http_proto),
     };
 
-    const visibleSessions = telShowAllSessions ? displayArr : displayArr.slice(0, TEL_SESSIONS_VISIBLE_CAP);
-    for (const s of visibleSessions) {
-      const actorClass = getSessionActorClass(s);
-      const isAgent = actorClass === 'agent';
-      const isGenericBot = actorClass === 'bot';
-      const isEdgeOnly = s.vw === 0 && s.vh === 0;
-      const tr = document.createElement('tr');
-      tr.dataset.sid = s.sid;
-      if (s.sid === selectedSid) tr.classList.add('selected');
-      if (isAgent) tr.classList.add('is-agent-row');
-      else if (isGenericBot && (effectiveCohort === 'all' || effectiveCohort === 'bots')) tr.classList.add('is-bot-row');
-      applyFreshGlow(tr, sessionFreshAt, s.sid, 'tr-fresh');
-      tr.addEventListener('click', () => {
-        selectedSid = s.sid;
-        for (const prev of sessionsBody.querySelectorAll('tr.selected')) prev.classList.remove('selected');
-        tr.classList.add('selected');
-        renderInspector(s);
-      });
-
-      const tdState = document.createElement('td');
-      const stSpan = document.createElement('span');
-      stSpan.className = s.live ? 'badge badge-live' : 'badge';
-      stSpan.textContent = s.live ? `LIVE · ${fmtAgo(s.last_seen)}` : `IDLE · ${fmtAgo(s.last_seen)}`;
-      tdState.appendChild(stSpan);
-      if (isAgent) {
-        const agPill = document.createElement('span');
-        agPill.className = s.agent_verified ? 'badge badge-agent badge-agent-verified' : 'badge badge-agent';
-        agPill.textContent = s.agent_verified ? 'AGENT ✓' : 'AGENT';
-        agPill.title = [s.agent_name || s.browser, s.agent_vendor, s.agent_kind, s.agent_verified ? 'verified' : '']
-          .filter(Boolean)
-          .join(' · ');
-        tdState.appendChild(agPill);
-      } else if (isGenericBot && (effectiveCohort === 'all' || effectiveCohort === 'bots')) {
-        const botPill = document.createElement('span');
-        botPill.className = 'badge badge-bot';
-        botPill.textContent = 'BOT';
-        botPill.title = 'Detected automated / headless bot session';
-        tdState.appendChild(botPill);
-      }
-
-      const tdVp = document.createElement('td');
-      if (isEdgeOnly) {
-        const eps = Array.isArray(s.detail?.client?.endpoints) ? s.detail.client.endpoints : [];
-        tdVp.textContent = eps.length > 1 ? `${s.path || '/'} (+${eps.length - 1})` : s.path || '/';
-        tdVp.title = eps.length ? `Edge endpoints: ${eps.join(', ')}` : `Edge endpoint: ${s.path || '/'}`;
-      } else {
-        tdVp.className = s.live ? 'vp-flash' : '';
-        tdVp.textContent = `${s.vw}×${s.vh} @${s.dpr}x`;
-        tdVp.title = `Physical: ${Math.round(s.vw * s.dpr)}×${Math.round(s.vh * s.dpr)}px | Resizes: ${s.resize_count}`;
-      }
-
-      const tdHz = document.createElement('td');
-      tdHz.className = s.hz >= 100 ? 'c-pure' : '';
-      tdHz.textContent = s.hz ? `${s.hz}Hz` : '—';
-
-      const tdForm = document.createElement('td');
-      const formWrap = document.createElement('span');
-      formWrap.className = 'tel-cell-ico';
-      formWrap.append(
-        createTelIcon(iconForFormFactor(s.form_factor, isAgent, isGenericBot), 'tel-ico-sm'),
-        document.createTextNode((s.form_factor || 'unknown').toUpperCase())
-      );
-      tdForm.appendChild(formWrap);
-
-      const tdBrowser = document.createElement('td');
-      if (isAgent && s.agent_name) {
-        tdBrowser.textContent = s.agent_kind ? `${s.agent_name} [${s.agent_kind}]` : s.agent_name;
-        tdBrowser.title = `${s.agent_name}${s.agent_vendor ? ' · ' + s.agent_vendor : ''} (${(s.agent_signals || []).join(', ')})`;
-      } else {
-        tdBrowser.textContent = s.browser || 'Unknown';
-      }
-
-      const tdOs = document.createElement('td');
-      const osText = isAgent && s.agent_vendor ? s.agent_vendor : `${s.os} (${s.cpu_arch})`;
-      const osWrap = document.createElement('span');
-      osWrap.className = 'tel-cell-ico';
-      osWrap.append(
-        createTelIcon(iconForOs(isAgent && s.agent_vendor ? s.agent_vendor : s.os, isAgent), 'tel-ico-sm'),
-        document.createTextNode(osText)
-      );
-      tdOs.appendChild(osWrap);
-
-      const tdGpu = document.createElement('td');
-      if (isEdgeOnly && isAgent) {
-        const acc = (s.detail?.edge?.accept || 'HTTP').split(',')[0];
-        tdGpu.textContent = `[EDGE] ${acc}`;
-        tdGpu.title = `Accept: ${s.detail?.edge?.accept || '—'} · Mode: ${s.detail?.edge?.accessMode || 'edge-http'}`;
-      } else {
-        const gpuTag = s.webgpu ? (s.subgroups ? 'WGPU+SG' : 'WGPU') : 'NO-WGPU';
-        tdGpu.textContent = `[${gpuTag}] ${s.gpu_summary}`;
-        tdGpu.title = s.gpu_summary;
-      }
-
-      const tdEdge = document.createElement('td');
-      const edgeWrap = document.createElement('span');
-      edgeWrap.className = 'tel-cell-ico';
-      const edgeFlags = createGeoFlagPair({
-        country: s.country,
-        colo: s.colo,
-        region: s.detail?.edge?.region,
-        city: s.detail?.edge?.city,
-      });
-      if (edgeFlags) edgeWrap.appendChild(edgeFlags);
-      edgeWrap.appendChild(document.createTextNode(`${s.colo} · ${s.country} · ${s.http_proto}`));
-      tdEdge.appendChild(edgeWrap);
-
-      const tdPerf = document.createElement('td');
-      tdPerf.className = 'num';
-      tdPerf.textContent = isEdgeOnly
-        ? `${fmtNum(s.event_count)} req`
-        : `${s.cold_boot_ms ? s.cold_boot_ms.toFixed(1) + 'ms' : '—'} / ${s.ttfb_ms ? s.ttfb_ms.toFixed(0) + 'ms' : '—'}`;
-
-      tr.append(tdState, tdVp, tdHz, tdForm, tdBrowser, tdOs, tdGpu, tdEdge, tdPerf);
-      frag.appendChild(tr);
+    sessionsDisplayArr = displayArr;
+    sessionsEffectiveCohort = effectiveCohort;
+    sessDataVersion += 1;
+    if (sessionsWrapEl) {
+      const maxTop = Math.max(0, displayArr.length * SESS_ROW_H - (sessionsWrapEl.clientHeight || 320));
+      if (sessionsWrapEl.scrollTop > maxTop) sessionsWrapEl.scrollTop = 0;
     }
-    if (!telShowAllSessions && displayArr.length > TEL_SESSIONS_VISIBLE_CAP) {
-      const moreTr = document.createElement('tr');
-      const moreTd = document.createElement('td');
-      moreTd.colSpan = 9;
-      const moreBtn = document.createElement('button');
-      moreBtn.type = 'button';
-      moreBtn.className = 'btn btn-xs';
-      moreBtn.dataset.tipKey = 'tel.show_all_sessions';
-      moreBtn.textContent = `SHOW ALL ${fmtNum(displayArr.length)} SESSIONS (${fmtNum(displayArr.length - TEL_SESSIONS_VISIBLE_CAP)} more)`;
-      moreBtn.addEventListener('click', () => {
-        telShowAllSessions = true;
-        renderTelemetryTables();
-      });
-      moreTd.appendChild(moreBtn);
-      moreTr.appendChild(moreTd);
-      frag.appendChild(moreTr);
-    }
-    sessionsBody.replaceChildren(frag);
+    renderSessionsWindow(true);
 
     const selectedInCohort = selectedSid ? displayArr.find((x) => x.sid === selectedSid) : null;
     if (selectedInCohort) {

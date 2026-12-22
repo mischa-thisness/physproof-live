@@ -55,7 +55,7 @@
 }
 @media (max-width:600px){
   .hud.tel-hud .hud-cell{min-height:80px;padding:5px 7px}
-  .hud.tel-hud .hud-svg{height:22px}
+  .hud.tel-hud .hud-svg,.hud.tel-hud .hud-svg-wrap{height:22px}
   .hud.tel-hud .hud-viz{min-height:34px}
 }
 }
@@ -68,7 +68,28 @@
 .tel-view[data-tel-scope="compute"] .tel-web-block{display:none !important}
 .tel-view[data-tel-scope="web"] .tel-compute-block{display:none !important}
 .tel-view[data-tel-scope="compute"] .tel-colab-hero{max-height:none;flex:1 1 auto}
-.tel-view[data-tel-scope="compute"] .build-mod-wrap{max-height:calc(100dvh - 470px);min-height:240px}
+.tel-view[data-tel-scope="compute"] .tel-colab-hero{min-height:0}
+.tel-view[data-tel-scope="compute"] .build-mod-wrap{max-height:calc(100dvh - 470px);min-height:0}
+.tel-view{overflow-y:auto;overscroll-behavior:contain}
+.tel-scope-bar{position:sticky;top:0;z-index:6}
+.tel-view .tel-grid{flex:1 0 auto;height:0;min-height:max(360px,38dvh)}
+.tel-agent-radar.pp-frame[data-folded="true"]{min-height:0}
+.hud-svg-wrap{position:relative;width:100%;height:28px;flex:0 0 auto}
+.hud-svg-lbls{position:absolute;inset:auto 0 1px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));pointer-events:none;text-align:center;font-size:8px;line-height:1;letter-spacing:.03em;color:var(--ink-2)}
+#telemetry-view .tel-left .tel-tbl:has(#sessions-body){table-layout:fixed;width:100%;min-width:860px}
+#telemetry-view .tel-left .tel-tbl:has(#sessions-body) th:nth-child(1){width:13%}
+#telemetry-view .tel-left .tel-tbl:has(#sessions-body) th:nth-child(2){width:13%}
+#telemetry-view .tel-left .tel-tbl:has(#sessions-body) th:nth-child(3){width:5%}
+#telemetry-view .tel-left .tel-tbl:has(#sessions-body) th:nth-child(4){width:9%}
+#telemetry-view .tel-left .tel-tbl:has(#sessions-body) th:nth-child(5){width:12%}
+#telemetry-view .tel-left .tel-tbl:has(#sessions-body) th:nth-child(6){width:12%}
+#telemetry-view .tel-left .tel-tbl:has(#sessions-body) th:nth-child(7){width:14%}
+#telemetry-view .tel-left .tel-tbl:has(#sessions-body) th:nth-child(8){width:13%}
+#telemetry-view .tel-left .tel-tbl:has(#sessions-body) th:nth-child(9){width:9%}
+#sessions-body tr:not(.tel-sess-spacer){height:26px}
+#sessions-body tr.tel-sess-spacer{cursor:default;pointer-events:none}
+#sessions-body tr.tel-sess-spacer:hover{background:transparent}
+#sessions-body tr.tel-sess-spacer td{padding:0;border:0;height:0}
 
 .tel-ico{width:13px;height:13px;display:inline-block;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px}
 .tel-ico-sm{width:11px;height:11px;display:inline-block;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
@@ -220,4 +241,8 @@
 @media (max-width:1180px){.bsc-top{flex-direction:column;align-items:stretch;gap:4px}.bsc-right{justify-content:space-between}}
 @media (max-width:1100px){.bad-grid{grid-template-columns:1fr}.bsc-sparks{grid-template-columns:1fr}}
 @media (max-width:1020px){.build-inst-banner{display:none}#tel-colab-hero .tel-sec-hdr{flex-direction:column;align-items:stretch;gap:4px}#tel-colab-hero .tel-sec-hdr .tel-hdr-actions{justify-content:flex-start;flex-wrap:wrap}}
+@media (max-width:960px){
+  .tel-view .tel-colab-hero,.tel-view[data-tel-scope="compute"] .tel-colab-hero{max-height:none;overflow:visible;flex:0 0 auto}
+  .tel-view .tel-grid{flex:0 0 auto;height:auto;min-height:0;overflow:visible}
+}
 }
