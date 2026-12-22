@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { execFileSync, spawn } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -9,16 +9,10 @@ import test from 'node:test';
 
 import { parseAvailableDictionaryHex, produceBinaryCorpusResponse, resolveCorpusDeltaRequest, selectDeltaEncoding } from '../src/corpus_delta.ts';
 import { createRoomServerSearcher } from '../public/live_search.js';
+import { closeServer, findChromeBinary, launchChrome, openCdpPage } from './helpers/chrome.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const PUB = path.join(ROOT, 'public');
-
-function findChromeBinary() {
-  for (const c of [process.env.CHROME_BIN, '/opt/chrome-for-testing/current/chrome', '/usr/bin/chromium', '/usr/bin/google-chrome-stable']) {
-    if (c && fs.existsSync(c)) return c;
-  }
-  return null;
-}
 
 // =============================================================================
 // 6B: RFC 9842 Compression Dictionary Transport (dcb/dcz) & Edge Cache Isolation
@@ -344,54 +338,29 @@ test('Package 6A: direct links achieve CLS <= 0.1 across all 9 views at 1440x900
     fs.createReadStream(fp).pipe(res);
   });
   await new Promise((r) => srv.listen(0, '127.0.0.1', r));
+  t.after(() => closeServer(srv));
   const port = srv.address().port;
-  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ppl-pkg06-cls-'));
-  const proc = spawn(chromeBin, ['--headless=new', '--no-sandbox', '--disable-gpu-sandbox', '--remote-debugging-port=0', `--user-data-dir=${tmpDir}`, 'about:blank'], { stdio: ['ignore', 'pipe', 'pipe'] });
-  const wsUrl = await new Promise((res, rej) => {
-    let buf = '';
-    proc.stderr.on('data', (d) => { buf += d.toString(); const m = buf.match(/DevTools listening on (ws:\/\/[^\s]+)/); if (m) res(m[1]); });
-    setTimeout(() => rej(new Error('Chrome launch timeout')), 10000);
-  });
-  const cdpPort = Number(new URL(wsUrl).port);
+  const chrome = await launchChrome(chromeBin);
+  t.after(() => chrome.shutdown());
 
-  try {
-    const routes = [
-      ['Journal', '#journal'], ['Control', '#control'], ['Telemetry', '#telemetry'],
-      ['Graph', '#graph'], ['Lab sweep', '#lab/sweep'], ['Lab zeta', '#lab/zeta'],
-      ['OS', '#os'], ['Silicon', '#soc'], ['Index', ''],
-    ];
-    for (const [label, hash] of routes) {
-      const created = await fetch(`http://127.0.0.1:${cdpPort}/json/new?about:blank`, { method: 'PUT' }).then((r) => r.json());
-      const ws = new WebSocket(created.webSocketDebuggerUrl);
-      await new Promise((res, rej) => { ws.addEventListener('open', res, { once: true }); ws.addEventListener('error', rej, { once: true }); });
-      let nextId = 1;
-      const pending = new Map();
-      ws.addEventListener('message', (ev) => {
-        const msg = JSON.parse(String(ev.data));
-        if (msg.id && pending.has(msg.id)) { const p = pending.get(msg.id); pending.delete(msg.id); msg.error ? p.rej(new Error(msg.error.message)) : p.res(msg.result); }
+  const routes = [
+    ['Journal', '#journal'], ['Control', '#control'], ['Telemetry', '#telemetry'],
+    ['Graph', '#graph'], ['Lab sweep', '#lab/sweep'], ['Lab zeta', '#lab/zeta'],
+    ['OS', '#os'], ['Silicon', '#soc'], ['Index', ''],
+  ];
+  for (const [label, hash] of routes) {
+    const cdp = await openCdpPage(chrome.cdpPort, 'about:blank');
+    try {
+      await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+      await cdp.send('Page.addScriptToEvaluateOnNewDocument', {
+        source: `window.__cls = 0; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); } catch {}`,
       });
-      const send = (method, params = {}) => new Promise((res, rej) => { const id = nextId++; pending.set(id, { res, rej }); ws.send(JSON.stringify({ id, method, params })); });
-      try {
-        await send('Page.enable');
-        await send('Runtime.enable');
-        await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
-        await send('Page.addScriptToEvaluateOnNewDocument', {
-          source: `window.__cls = 0; try { new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__cls += e.value; }).observe({ type: 'layout-shift', buffered: true }); } catch {}`,
-        });
-        await send('Page.navigate', { url: `http://127.0.0.1:${port}/${hash}` });
-        await new Promise((r) => setTimeout(r, 1700));
-        const r = await send('Runtime.evaluate', { expression: 'Number(window.__cls.toFixed(4))', returnByValue: true });
-        const cls = Number(r.result?.value ?? 1);
-        assert.ok(cls <= 0.1, `${label} (${hash || '/'}) CLS=${cls} exceeds target 0.10`);
-      } finally {
-        try { ws.close(); } catch {}
-        await fetch(`http://127.0.0.1:${cdpPort}/json/close/${created.id}`).catch(() => {});
-      }
+      await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/${hash}` });
+      await new Promise((r) => setTimeout(r, 1700));
+      const cls = Number((await cdp.evalJs('Number(window.__cls.toFixed(4))')) ?? 1);
+      assert.ok(cls <= 0.1, `${label} (${hash || '/'}) CLS=${cls} exceeds target 0.10`);
+    } finally {
+      await cdp.close();
     }
-  } finally {
-    try { proc.kill('SIGTERM'); } catch {}
-    await new Promise((r) => setTimeout(r, 150));
-    fs.rmSync(tmpDir, { recursive: true, force: true });
-    srv.close();
   }
 });

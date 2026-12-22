@@ -64,7 +64,15 @@ jobs:
         run: npm run types
 
       - name: Build Rust no_std SIMD128 Wasm & run full verification gate
-        run: npm run verify
+        run: |
+          set -o pipefail
+          npm run verify 2>&1 | tee "$RUNNER_TEMP/verify.log"
+
+      - name: List failed checks as run annotations
+        if: failure()
+        run: |
+          grep -E '✖|AssertionError|Error:|\[Gate [0-9]+\]|error TS' "$RUNNER_TEMP/verify.log" | sort -u | head -n 10 | cut -c1-600 \
+            | while IFS= read -r line; do echo "::error title=verify::${line//%/%25}"; done
 
   sync-corpus:
     if: >-
