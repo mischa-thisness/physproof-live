@@ -92,3 +92,9 @@
  .lab-slider-row{grid-template-columns:1fr}
 }
 }
+@layer responsive{
+@media (max-width:767px),(max-height:500px){
+  .lab-suite-tabs{flex:0 0 auto;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;padding:6px 26px 6px 0;margin-block:-6px;scroll-padding-inline:8px 26px;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent)}
+  .lab-suite-tab{flex:0 0 auto}
+}
+}

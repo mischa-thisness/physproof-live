@@ -1,7 +1,7 @@
 // PhysProof Live — Subtle Native-Feel Overlay Scrollbars (0px layout width, hidden at rest, 240Hz GPU thumb)
 // Loaded strictly lazily via import(assetUrl('/scrollbar.js')) after first paint / first scroll.
 
-const SKIP_X_SEL = '.mode-group,.rig-inst-tabs,.build-inst-tabs,#journal-anchors,.graph-bar-primary';
+const SKIP_X_SEL = '.mode-group,.lab-suite-tabs,.rig-inst-tabs,.build-inst-tabs,#journal-anchors,.graph-bar-primary';
 const EDGE_WAKE_PX = 16;
 const MIN_THUMB_PX = 24;
 const HIDE_AFTER_SCROLL_MS = 920;

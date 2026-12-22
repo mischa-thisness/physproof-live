@@ -816,6 +816,16 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     jsonLink.dataset.tipLive = `Active manifest shard: ${jsonLink.href}`;
   }
 
+  // Phones: the tab row scrolls sideways, so centre the selected tab. Never scrolls the page.
+  function revealActiveTab() {
+    const b = labTabBtns.get(activeLabKey);
+    if (!b || labTabBar.scrollWidth <= labTabBar.clientWidth) return;
+    const r = b.getBoundingClientRect();
+    const t = labTabBar.getBoundingClientRect();
+    labTabBar.scrollLeft += r.left + r.width / 2 - (t.left + t.width / 2);
+  }
+  document.getElementById('lab-css-link')?.addEventListener('load', revealActiveTab, { once: true });
+
   function setActiveLab(key, notify = true) {
     const v2LensTarget = Object.prototype.hasOwnProperty.call(V2_LENS_ALIASES, key) ? V2_LENS_ALIASES[key] : null;
     const target = v2LensTarget ? 'v2' : (labTabBtns.has(key) ? key : 'bell');
@@ -826,6 +836,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
       b.classList.toggle('active', on);
       b.setAttribute('aria-selected', on ? 'true' : 'false');
     }
+    revealActiveTab();
     for (const [k, panel] of labPanels.entries()) {
       panel.hidden = k !== target;
     }
@@ -861,6 +872,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
           b.prepend(vk.createObsIcon(t.icon, 'lab-tab-ico'));
         }
       }
+      revealActiveTab();
     })
     .catch(() => {});
 
