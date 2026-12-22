@@ -6333,7 +6333,8 @@ test('v0.18.69 lazy audited /vendor.bin PPL3 sidecar (9,054 vendor modules, +0 B
     assert.ok(vi.count >= 9000, `Expected >= 9000 lazy vendor modules, got ${vi.count}`);
     assert.equal(vi.totalSorrys, 0);
     assert.equal(vi.totalAxioms, 0);
-    assert.ok(vi.areas.some((a) => a.name === 'vendor/openai-math') && vi.areas.some((a) => a.name === 'vendor/openai-pi-exponent'));
+    assert.deepEqual(vi.areas.map((a) => a.name).sort(), ['lake/Mathlib', 'lake/TauCeti', 'vendor/openai-math', 'vendor/openai-pi-exponent'],
+      'vendor.bin must list the Mathlib and TauCeti modules PhysProof imports, not only the vendored trees');
 
     const sampleIdx = vi.idForPath('OAI.MeasureTheory.SelfSimilar.SuffixLaw');
     assert.ok(sampleIdx !== undefined, 'vendor.bin must index OAI.MeasureTheory.SelfSimilar.SuffixLaw');
@@ -6368,6 +6369,49 @@ test('v0.18.69 lazy audited /vendor.bin PPL3 sidecar (9,054 vendor modules, +0 B
   assert.ok(appJs.includes('PhysProof|OAI|EllipticPdes') && liveJs.includes('PhysProof|OAI|EllipticPdes'));
   assert.ok(appJs.length <= 132000 && appCss.length <= 160000 && liveJs.length <= 345000,
     `Byte caps: app.js=${appJs.length}, app.css=${appCss.length}, live_ui.js=${liveJs.length}`);
+});
+
+test('vendor.bin is never replaced by a list that lost its library modules, and CI fetches their sources first', async () => {
+  const os = await import('node:os');
+  const pyBin = process.platform === 'win32' ? 'python' : 'python3';
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ppl-vendor-'));
+  const write = (rel, text) => {
+    fs.mkdirSync(path.dirname(path.join(tmp, rel)), { recursive: true });
+    fs.writeFileSync(path.join(tmp, rel), text);
+  };
+  try {
+    write('repo/PhysProof/Demo.lean', 'import Mathlib.Order.Basic\npublic import TauCeti.Demo.Curve\n');
+    write('repo/vendor/openai-math/OAI/Demo.lean', 'theorem demo : True := trivial\n');
+    const git = (...args) => assert.equal(spawnSync('git', ['-C', path.join(tmp, 'repo'), '-c', 'user.name=CI', '-c', 'user.email=ci@example.invalid', ...args]).status, 0);
+    git('init', '-q'); git('add', '.'); git('commit', '-q', '-m', 'init');
+    const out = path.join(tmp, 'out', 'vendor.bin');
+    const extract = () => spawnSync(pyBin, [path.join(ROOT, 'scripts', 'extract_physproof.py'), '--vendor-only',
+      '--physproof-dir', path.join(tmp, 'repo'), '--lake-packages', path.join(tmp, 'lake'), '--out-dir', path.join(tmp, 'out')],
+    { encoding: 'utf8', env: { ...process.env, GITHUB_ACTIONS: '' } });
+
+    // One of the two libraries is missing: the list that is already there stays as it was.
+    write('out/vendor.bin', 'the last full list');
+    write('lake/mathlib/Mathlib/Order/Basic.lean', 'theorem a : True := trivial\n');
+    const short = extract();
+    assert.equal(short.status, 1);
+    assert.match(short.stdout, /vendor\.bin was not written: 1 library module.*TauCeti\.Demo\.Curve/);
+    assert.equal(fs.readFileSync(out, 'utf8'), 'the last full list');
+
+    // Both are there: the list is written, with one area for each library.
+    write('lake/TauCeti/TauCeti/Demo/Curve.lean', 'theorem b : True := trivial\n');
+    const full = extract();
+    assert.equal(full.status, 0, full.stderr);
+    const bin = fs.readFileSync(out);
+    assert.equal(bin.readUInt32LE(8), 3);
+    assert.ok(bin.includes('lake/Mathlib') && bin.includes('lake/TauCeti'));
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+
+  const ciSrc = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'ci.yml'), 'utf8');
+  const fetchIdx = ciSrc.indexOf('scripts/fetch_lake_sources.py --physproof-dir _physproof_src --out _lake_src');
+  assert.ok(fetchIdx > 0 && fetchIdx < ciSrc.indexOf('--lake-packages _lake_src --out-dir _fresh'));
+  assert.ok(ciSrc.includes('[ "$LIVE_LIBS" = "2" ]'), 'a scheduled sync must not skip while the live list lacks a library');
 });
 
 test('v0.18.70 black text legibility on animated .st-work status pills (IN-FLIGHT, WORKING, LIVE)', () => {

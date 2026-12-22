@@ -95,8 +95,10 @@ jobs:
           fi
           REMOTE_SHA=$(curl -fsSL -H "Accept: application/vnd.github+json" "https://api.github.com/repos/mischa-thisness/PhysProof/commits/main" | python3 -c "import json,sys; print(json.load(sys.stdin).get('sha',''))" 2>/dev/null || true)
           LIVE_SHA=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/meta.json?nocache=1" | python3 -c "import json,sys; print(json.load(sys.stdin).get('head_sha',''))" 2>/dev/null || true)
-          echo "PhysProof HEAD: ${REMOTE_SHA:-unknown} | Live /meta.json: ${LIVE_SHA:-unknown}"
-          if [ -n "$REMOTE_SHA" ] && [ "$REMOTE_SHA" = "$LIVE_SHA" ]; then
+          # /vendor.bin can lack its Mathlib and TauCeti areas while the commit matches, so count those two as well.
+          LIVE_LIBS=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/vendor.bin?nocache=1" | LC_ALL=C grep -aoE 'lake/(Mathlib|TauCeti)' | sort -u | wc -l || true)
+          echo "PhysProof HEAD: ${REMOTE_SHA:-unknown} | Live /meta.json: ${LIVE_SHA:-unknown} | Live library areas: ${LIVE_LIBS}/2"
+          if [ -n "$REMOTE_SHA" ] && [ "$REMOTE_SHA" = "$LIVE_SHA" ] && [ "$LIVE_LIBS" = "2" ]; then
             echo "Live corpus already matches PhysProof HEAD — skipping scheduled sync."
             echo "needs_sync=false" >> "$GITHUB_OUTPUT"
           else
@@ -177,6 +179,14 @@ jobs:
             curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/history.json?nocache=1" -o _fresh/live-history.json || rm -f _fresh/live-history.json
           fi
 
+      - name: Fetch the Mathlib and TauCeti files listed in vendor.bin
+        if: steps.drift.outputs.needs_sync == 'true'
+        # Without them the extractor writes no vendor.bin, so the list already live stays up and the rest still publishes.
+        continue-on-error: true
+        timeout-minutes: 4
+        run: |
+          python scripts/fetch_lake_sources.py --physproof-dir _physproof_src --out _lake_src
+
       - name: Extract fresh PPL3 + PPLG v3 + tags.json + meta.json + dossier shards + chronicle + history
         if: steps.drift.outputs.needs_sync == 'true'
         run: |
@@ -184,7 +194,7 @@ jobs:
           if [ -s "_fresh/live-history.json" ]; then
             HIST_ARGS="--existing-history _fresh/live-history.json"
           fi
-          python scripts/extract_physproof.py --physproof-dir _physproof_src --system-dir _physproof_system_src --out-dir _fresh --env-manifest-raw public/data/env-manifest.json --build-profile public/data/build-profile.json $HIST_ARGS
+          python scripts/extract_physproof.py --physproof-dir _physproof_src --system-dir _physproof_system_src --lake-packages _lake_src --out-dir _fresh --env-manifest-raw public/data/env-manifest.json --build-profile public/data/build-profile.json $HIST_ARGS
 
       - name: Verify 14-Gate Dossier, Citation Lockfile & 4-Pair E3 Calibration (100% offline)
         if: steps.drift.outputs.needs_sync == 'true'

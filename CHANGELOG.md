@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (Mathlib and TauCeti Modules Missing from the Live Library List)
+- **CI Fetches the Library Sources It Lists (`scripts/fetch_lake_sources.py`, `.github/workflows/ci.yml`, `scripts/privacy_scan.py`, `.gitignore` — 2026-12-22):**
+  - `/vendor.bin` lists the vendored trees plus every Mathlib and TauCeti module that PhysProof imports directly. Those library sources sit in Lake's package folder, which CI never had, so each sync published the list without them: `9,054` modules instead of `10,278`.
+  - The sync now downloads just the imported files at the commits pinned in PhysProof's `lake-manifest.json` (`890` Mathlib + `357` TauCeti, about eight seconds). They are read as text; nothing is built or run.
+  - A scheduled sync used to stop early whenever the live commit matched PhysProof. It now also checks that the live list has both library areas, so a short list repairs itself.
+- **A Short List Can No Longer Replace a Full One (`scripts/extract_physproof.py`, `tests/wasm_and_worker.test.mjs` — 2026-12-22):**
+  - If any imported library module is missing, the extractor writes no `vendor.bin` and prints a warning. The existing list stays, both on the live site and in a local rebuild, and the rest of the corpus still publishes.
+- **Rebuilt `public/data/vendor.bin` (`10,301` modules — 2026-12-22):** adds the `23` modules PhysProof has imported since, and corrects line and theorem counts that still came from the Mathlib and TauCeti versions used before Lean `v4.37.0`.
+
 ### Added (Pusey–Barrett–Rudolph Theorem, `PP-0252`)
 - **`PBRTheorem` Dossier, Journal Milestone & Corpus Refresh (`dossiers/Physics/Quantum/PBRTheorem.json`, `dossiers/Validation/TagRegistry.json`, `chronicle/milestones.json`, `public/data/*`, `tests/wasm_and_worker.test.mjs` — 2026-12-22):**
   - The dossier states the theorem's scope: it rules out overlapping distributions only for models with independent preparations, covers exact statistics only, and does not show that the quantum state is real.

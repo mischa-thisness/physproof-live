@@ -19,6 +19,7 @@ SKIP_DIRS = {
     "_physproof_src",
     "_physproof_system_src",
     "_fresh",
+    "_lake_src",
 }
 
 SKIP_EXTS = {".wasm", ".bin", ".woff2", ".png", ".jpg", ".ico", ".lock", ".pyc"}

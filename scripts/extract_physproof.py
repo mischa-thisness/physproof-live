@@ -1563,15 +1563,37 @@ VENDOR_IMPORT_RE = re.compile(
 )
 
 
+# Upstream libraries whose directly imported modules are listed in `vendor.bin`: (Lake package, area).
+LAKE_SOURCE_AREAS: tuple[tuple[str, str], ...] = (("TauCeti", "lake/TauCeti"), ("mathlib", "lake/Mathlib"))
+
+
+def direct_lake_imports(repo: Path) -> dict[str, list[str]]:
+    """The TauCeti and Mathlib modules that `PhysProof/**/*.lean` imports directly, by Lake package name."""
+    found: dict[str, set[str]] = {pkg: set() for pkg, _ in LAKE_SOURCE_AREAS}
+    for pf in (repo / "PhysProof").rglob("*.lean"):
+        for imp in VENDOR_IMPORT_RE.findall(pf.read_text(encoding="utf-8", errors="replace")):
+            if imp.startswith("TauCeti."):
+                found["TauCeti"].add(imp)
+            elif imp.startswith("Mathlib."):
+                found["mathlib"].add(imp)
+    return {pkg: sorted(mods) for pkg, mods in found.items()}
+
+
 def extract_vendor_bin(
     repo: Path,
     out_dir: Path,
     head_ts: int,
     file_ts: dict[str, int],
     file_commits: dict[str, int],
+    lake_packages: Path | None = None,
 ) -> dict[str, Any]:
-    """Extract all remaining audited vendor/*.lean trees (e.g. openai-math, openai-pi-exponent)
-    into a strictly lazy PPL3 binary sidecar (`vendor.bin`, +0 B cold boot on `physproof.bin`)."""
+    """Extract all remaining audited vendor/*.lean trees (e.g. openai-math, openai-pi-exponent) and the directly
+    imported TauCeti + Mathlib modules into a strictly lazy PPL3 binary sidecar (`vendor.bin`, +0 B cold boot on
+    `physproof.bin`).
+
+    The library sources are not part of the PhysProof repository. If any of them is missing, no `vendor.bin` is
+    written and an existing one is left alone: a list that silently lost its library modules must not replace a full
+    one. `scripts/fetch_lake_sources.py` downloads them."""
     vendor_base = repo / "vendor"
     core_vendor_trees = {"lean-quantuminfo", "elliptic-pde"}
     vfiles: list[tuple[Path, str, str, str]] = []
@@ -1587,35 +1609,22 @@ def extract_vendor_bin(
                 mod_name = p.relative_to(tree_dir).as_posix()[:-5].replace("/", ".")
                 vfiles.append((p, rel, mod_name, area_name))
 
-    # Also include directly imported upstream Lake dependency slices (TauCeti + Mathlib) when present
-    lake_pkgs = repo / ".lake" / "packages"
-    pp_src_dir = repo / "PhysProof"
-    if lake_pkgs.is_dir() and pp_src_dir.is_dir():
-        direct_imp_re = re.compile(r"^\s*(?:(?:public|private|meta)\s+)*import\s+(?:all\s+)?([A-Za-z0-9_.]+)", re.M)
-        direct_tc: set[str] = set()
-        direct_ml: set[str] = set()
-        for pf in pp_src_dir.rglob("*.lean"):
-            ptxt = pf.read_text(encoding="utf-8", errors="replace")
-            for imp in direct_imp_re.findall(ptxt):
-                if imp.startswith("TauCeti."):
-                    direct_tc.add(imp)
-                elif imp.startswith("Mathlib."):
-                    direct_ml.add(imp)
-        for pkg_dir_name, area_name, mod_set in (
-            ("TauCeti", "lake/TauCeti", direct_tc),
-            ("mathlib", "lake/Mathlib", direct_ml),
-        ):
-            pkg_root = lake_pkgs / pkg_dir_name
-            if not pkg_root.is_dir():
-                continue
-            for mod_name in sorted(mod_set):
-                lp = pkg_root / (mod_name.replace(".", "/") + ".lean")
-                if lp.is_file():
-                    rel = f"{mod_name.replace('.', '/')}.lean"
-                    vfiles.append((lp, rel, mod_name, area_name))
+    lake_pkgs = lake_packages or repo / ".lake" / "packages"
+    lake_imports = direct_lake_imports(repo)
+    missing: list[str] = []
+    for pkg, area_name in LAKE_SOURCE_AREAS:
+        for mod_name in lake_imports[pkg]:
+            rel = f"{mod_name.replace('.', '/')}.lean"
+            lp = lake_pkgs / pkg / rel
+            if lp.is_file():
+                vfiles.append((lp, rel, mod_name, area_name))
+            else:
+                missing.append(mod_name)
+    if missing:
+        return {"count": 0, "bytes": 0, "missing": missing}
 
     if not vfiles:
-        return {"count": 0, "bytes": 0, "sha256": "", "loc": 0, "decls": 0, "theorems": 0, "sorrys": 0, "axioms": 0, "max_depth": 0}
+        return {"count": 0, "bytes": 0, "missing": [], "sha256": "", "loc": 0, "decls": 0, "theorems": 0, "sorrys": 0, "axioms": 0, "max_depth": 0}
 
     mods: list[dict[str, Any]] = []
     mod_imports: dict[str, list[str]] = {}
@@ -1833,6 +1842,7 @@ def extract_vendor_bin(
     return {
         "count": n_mods,
         "bytes": len(vblob),
+        "missing": [],
         "sha256": vsha,
         "loc": total_loc,
         "decls": total_decls,
@@ -1841,6 +1851,14 @@ def extract_vendor_bin(
         "axioms": total_axioms,
         "max_depth": max_depth,
     }
+
+
+def report_vendor_held_back(missing: list[str]) -> None:
+    text = (
+        f"vendor.bin was not written: {len(missing):,} library module(s) that PhysProof imports were not found "
+        f"(first: {missing[0]}). Any existing list is kept. Run scripts/fetch_lake_sources.py, then pass --lake-packages."
+    )
+    print(f"::warning title=Library list not refreshed::{text}" if os.environ.get("GITHUB_ACTIONS") else f"WARNING: {text}")
 
 
 def extract_grad_frontier(repo: Path, out_dir: Path, head_sha: str, git_ref: str | None = None) -> dict[str, Any]:
@@ -2066,7 +2084,8 @@ def main() -> None:
     parser.add_argument("--stamp-trust", action="store_true", help="Stamp Tier-B TRUST-PINS in all 4 active repo TRUST.md contracts and emit in-toto v1.2 epistemic_manifest.json (never weakens Tier-A ratchets)")
     parser.add_argument("--arena-report", help="Optional JSON report from Lean Kernel Arena (con-ron / con-leche) to embed in epistemic_manifest.json")
     parser.add_argument("--export-rocrate", help="Optional output path to mechanically export an RO-Crate 1.3.0 (Schema.org JSON-LD) metadata file from epistemic_manifest.json")
-    parser.add_argument("--vendor-only", action="store_true", help="Only extract the lazy audited vendor.bin PPL3 sidecar (vendor/openai-math + vendor/openai-pi-exponent)")
+    parser.add_argument("--vendor-only", action="store_true", help="Only extract the lazy audited vendor.bin PPL3 sidecar (vendor/openai-math + vendor/openai-pi-exponent + imported TauCeti/Mathlib modules)")
+    parser.add_argument("--lake-packages", help="Directory holding the mathlib/ and TauCeti/ sources (default: <physproof-dir>/.lake/packages; see scripts/fetch_lake_sources.py)")
     parser.add_argument("--grad-only", action="store_true", help="Only extract the lazy Zero-Mathlib Graduation Distance sidecar (grad-frontier.json)")
     args = parser.parse_args()
 
@@ -2076,11 +2095,15 @@ def main() -> None:
 
     out_dir = Path(args.out_dir).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
+    lake_packages = Path(args.lake_packages).resolve() if args.lake_packages else None
 
     t0 = time.perf_counter()
     head_sha, head_ts, head_msg, file_ts, file_commits = get_git_info(repo)
     if args.vendor_only:
-        vres = extract_vendor_bin(repo, out_dir, head_ts, file_ts, file_commits)
+        vres = extract_vendor_bin(repo, out_dir, head_ts, file_ts, file_commits, lake_packages)
+        if vres["missing"]:
+            report_vendor_held_back(vres["missing"])
+            raise SystemExit(1)
         dt = time.perf_counter() - t0
         print(
             f"Extracted {vres['count']:,} lazy vendor modules ({vres['loc']:,} LOC, "
@@ -2494,7 +2517,9 @@ def main() -> None:
         raise RuntimeError(f"PPL3 physproof.bin ({len(bin_blob)} B) exceeds physproof.wasm BIN_CAP (917504 B)")
     bin_sha256 = hashlib.sha256(bin_blob).hexdigest()
     (out_dir / "physproof.bin").write_bytes(bin_blob)
-    vendor_bin_res = extract_vendor_bin(repo, out_dir, head_ts, file_ts, file_commits)
+    vendor_bin_res = extract_vendor_bin(repo, out_dir, head_ts, file_ts, file_commits, lake_packages)
+    if vendor_bin_res["missing"]:
+        report_vendor_held_back(vendor_bin_res["missing"])
     extract_grad_frontier(repo, out_dir, head_sha)
 
     # Compact GPU-ready PPLG binary DAG (16B aligned node records + 8B directed edges)
@@ -2910,8 +2935,8 @@ def main() -> None:
         f"Extracted {len(modules)} modules ({total_loc:,} LOC, {total_theorems:,}/{total_decls:,} thms/decls, "
         f"{pure_count}/{proj_count} local pure, {trans_pure_count}/{proj_count} trans-pure [{meta['stats']['trans_pure_pct']}%]) -> "
         f"physproof.bin PPL3 ({len(bin_blob):,} B, sha256:{bin_sha256[:12]}), "
-        f"vendor.bin PPL3 ({vendor_bin_res['count']:,} mods, {vendor_bin_res['bytes']:,} B), "
-        f"graph.bin PPLG v3 ({graph_blob_len:,} B, {graph_edge_count:,} edges), "
+        + ("" if vendor_bin_res["missing"] else f"vendor.bin PPL3 ({vendor_bin_res['count']:,} mods, {vendor_bin_res['bytes']:,} B), ")
+        + f"graph.bin PPLG v3 ({graph_blob_len:,} B, {graph_edge_count:,} edges), "
         f"tags.json ({len(tags_json):,} B, {tags_payload['count']} PP-XXXX tags, {len(scopes_list)} scopes, "
         f"{len(bib_map)} bib, {perm_gap_mod_count} perm_gaps via {perm_sorry_source}), "
         f"dossiers ({mv2_res['shard_count']} shards, {mv2_res['deep_dossier_count']} deep, "
