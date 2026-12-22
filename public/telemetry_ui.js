@@ -1,9 +1,10 @@
 // PhysProof Live — Lazy Forever Cloudflare & Browser Telemetry Observatory
 // Loaded strictly on demand via import(assetUrl('/telemetry_ui.js')) when #telemetry or #agents-pop opens.
 
-const [{ loadUiWasm, uiHistogramEdges, uiHistogramLinear }, { createTelIcon, createGeoFlagPair, iconForFormFactor, iconForOs }] = await Promise.all([
+const [{ loadUiWasm, uiHistogramEdges, uiHistogramLinear }, { createTelIcon, createGeoFlagPair, iconForFormFactor, iconForOs }, { stackSlices }] = await Promise.all([
   import(`./ui_wasm.js${new URL(import.meta.url).search}`),
   import(`./tel_icons.js${new URL(import.meta.url).search}`),
+  import(`./index_toolbar.js${new URL(import.meta.url).search}`),
 ]);
 
 const TEL_KIND_NUM = { boot: 0, resize: 1, gpu: 2, vitals: 3, heartbeat: 4, leave: 5, agent_req: 6 };
@@ -869,13 +870,7 @@ export function createTelemetryUi(ctx) {
         [agentCount, 'hsvg-bar-neon'],
         [botCount, 'hsvg-bar-sorry'],
       ];
-      let cx = 0;
-      for (const [val, cls] of segs) {
-        if (!val) continue;
-        const sw = Math.max(2, (W * val) / totAll);
-        svg.appendChild(svgEl('rect', { x: cx.toFixed(1), y: 1, width: Math.min(W - cx, sw).toFixed(1), height: 4, class: cls }));
-        cx += sw;
-      }
+      for (const slice of stackSlices(segs, W)) svg.appendChild(svgEl('rect', { ...slice, height: 4 }));
       const topA = (agentPairs || []).slice(0, 6);
       const maxA = Math.max(1, ...topA.map((x) => Number(x[1]) || 0));
       const slots = Math.max(4, topA.length);
@@ -918,13 +913,7 @@ export function createTelemetryUi(ctx) {
         [kindCounts.leave, 'hsvg-bar-ax'],
       ];
       const kindTot = Math.max(1, kindSegs.reduce((a, x) => a + x[0], 0));
-      let cx = 0;
-      for (const [val, cls] of kindSegs) {
-        if (!val) continue;
-        const sw = Math.max(2, (W * val) / kindTot);
-        svg.appendChild(svgEl('rect', { x: cx.toFixed(1), y: 1, width: Math.min(W - cx, sw).toFixed(1), height: 4, class: cls }));
-        cx += sw;
-      }
+      for (const slice of stackSlices(kindSegs, W)) svg.appendChild(svgEl('rect', { ...slice, height: 4 }));
       const evHist = evTs.length >= 4
         ? calcHistLinear(evTs, 12, 0, 0, true)
         : calcHistEdges(arr.map((s) => Number(s.event_count) || 0), [2, 5, 10, 25, 50, 100, 250, 500], true);
@@ -1016,13 +1005,7 @@ export function createTelemetryUi(ctx) {
         [cH2, 'hsvg-bar-h2', 'H2'],
         [cH1, 'hsvg-bar-sorry', 'H1'],
       ];
-      let cx = 0;
-      for (const [val, cls] of pSegs) {
-        if (!val) continue;
-        const sw = Math.max(2, (W * val) / pTot);
-        svg.appendChild(svgEl('rect', { x: cx.toFixed(1), y: 1, width: Math.min(W - cx, sw).toFixed(1), height: 4, class: cls }));
-        cx += sw;
-      }
+      for (const slice of stackSlices(pSegs, W)) svg.appendChild(svgEl('rect', { ...slice, height: 4 }));
       const maxP = Math.max(1, cH3, cH2, cH1);
       const slotW = W / 3;
       for (let i = 0; i < 3; i++) {
@@ -1056,13 +1039,7 @@ export function createTelemetryUi(ctx) {
         [gGl2, 'hsvg-bar-sorry', 'GL2'],
         [gNone, 'hsvg-bar-slate', 'NO'],
       ];
-      let cx = 0;
-      for (const [val, cls] of gSegs) {
-        if (!val) continue;
-        const sw = Math.max(2, (W * val) / gTot);
-        svg.appendChild(svgEl('rect', { x: cx.toFixed(1), y: 1, width: Math.min(W - cx, sw).toFixed(1), height: 4, class: cls }));
-        cx += sw;
-      }
+      for (const slice of stackSlices(gSegs, W)) svg.appendChild(svgEl('rect', { ...slice, height: 4 }));
       const maxG = Math.max(1, gSg, gWgpu, gGl2, gNone);
       const slotW = W / 4;
       for (let i = 0; i < 4; i++) {

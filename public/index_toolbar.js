@@ -434,6 +434,18 @@ export function stackWidths(vals, W, min = 2) {
   }
 }
 
+// The bar as drawn: `slices` is [[value, class], …]. Each slice starts exactly where the one before ends.
+export function stackSlices(slices, W) {
+  const widths = stackWidths(slices.map(([val]) => val), W), r1 = (v) => +v.toFixed(1), out = [];
+  let cx = 0;
+  slices.forEach(([val, cls], i) => {
+    if (!val) return;
+    out.push({ x: r1(cx), y: 1, width: r1(r1(cx + widths[i]) - r1(cx)), class: cls });
+    cx += widths[i];
+  });
+  return out;
+}
+
 export function renderHudMicroViz({ el, wasmInstance, wasmMemory, meta, proofMap, fmtCompactNum, searchLatencyHist, coldBootMsLast }) {
   if (!wasmInstance?.exports?.compute_hud_viz || !wasmMemory) return;
   const nProjRaw = wasmInstance.exports.compute_hud_viz();
@@ -487,13 +499,7 @@ export function renderHudMicroViz({ el, wasmInstance, wasmMemory, meta, proofMap
   {
     const wasmCnt = proofMap?.size || 0, guardPct = Math.round((100 * guarded) / nProj), svg = mkSvg(false);
     const slices = [[guarded, 'hsvg-bar-pure'], [stdOnly, 'hsvg-bar-muted'], [ndCnt, 'hsvg-bar-sorry'], [axUnsafe, 'hsvg-bar-ax']];
-    const widths = stackWidths(slices.map(([val]) => val), W), r1 = (v) => +v.toFixed(1);
-    let cx = 0;
-    slices.forEach(([val, cls], i) => {
-      if (!val) return;
-      svg.appendChild(svgNode('rect', { x: r1(cx), y: 1, width: r1(r1(cx + widths[i]) - r1(cx)), height: 5, class: cls }));
-      cx += widths[i];
-    });
+    for (const slice of stackSlices(slices, W)) svg.appendChild(svgNode('rect', { ...slice, height: 5 }));
     const barSpecs = [[guarded, 'hsvg-bar-pure'], [stdOnly, 'hsvg-bar'], [wasmCnt, 'hsvg-bar-live'], [ndCnt + axUnsafe, 'hsvg-bar-ax']];
     const maxLog = Math.log2(nProj + 1), slotW = W / barSpecs.length;
     barSpecs.forEach(([val, cls], i) => {

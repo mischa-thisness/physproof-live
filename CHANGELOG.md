@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (Four Stacked Bars on the Telemetry Page)
+- **Small Groups No Longer Vanish (`public/telemetry_ui.js`, `public/index_toolbar.js`, `tests/ui_bugs.test.mjs` — 2026-12-22):**
+  - The thin bars above `AI AGENTS`, `EVENTS`, `HTTP/3` and `WEBGPU` had the same flaw as the trust bar in the stats strip: small slices were widened, the others kept their width, and the last one could end up with none.
+  - All five bars now share one calculation, `stackSlices`. A new Chrome test feeds the page a mix with one very large group and several tiny ones, and checks that each is drawn and the bar is filled exactly.
+
 ### Fixed (Six Wasm Files Put Back)
 - **The Previous Builds Are Back (`public/kernel.wasm`, `public/metal-smt.wasm`, `public/metal-trace.wasm`, `public/physproof.wasm`, `public/riscv.wasm`, `public/stage0_lrat.wasm` — 2026-12-22):**
   - `583dd5c` replaced them by accident with a rebuild of the unchanged source. `npm run verify` rebuilds these files in place, and the bytes differ from machine to machine.

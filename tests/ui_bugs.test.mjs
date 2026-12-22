@@ -289,3 +289,65 @@ test('stats strip in Chrome: every label and number is fully visible at any wind
     }
   }
 });
+
+test('telemetry page in Chrome: every group in the four stacked bars is drawn, however small it is', async (t) => {
+  const chromeBin = findChromeBinary();
+  if (!chromeBin) {
+    t.skip('No local Chromium/Chrome binary available');
+    return;
+  }
+  const { srv, port } = await startStaticServer();
+  t.after(() => closeServer(srv));
+  const chrome = await launchChrome(chromeBin);
+  t.after(() => chrome.shutdown());
+
+  // A stand-in for the telemetry socket. In each bar one group has nearly everything and the others one member each.
+  // The page counts only human visitors at first, so they are the large group.
+  const fakeSocket = `(() => {
+    const n = 300, now = Date.now(), at = (i, small, big) => (i < small.length ? small[i] : big);
+    const sessions = Array.from({ length: n }, (_, i) => ({
+      sid: 's' + i, first_seen: now - i * 60000, last_seen: now - i * 1000, event_count: 3, colo: 'SEA', country: 'US', detail: {},
+      actor_class: at(n - 1 - i, ['bot', 'agent'], 'human'), agent_name: 'Test agent',
+      http_proto: at(i, ['HTTP/3', 'HTTP/1.1'], 'HTTP/2'),
+      ...at(i, [{ webgpu: true, subgroups: true }, { webgpu: true }, { webgpu: false }], { webgpu: false, detail: { client: { webgl2: true } } }),
+    }));
+    const events = Array.from({ length: n }, (_, i) => ({
+      seq: n - i, ts: now - i * 1000, kind: at(i, ['boot', 'vitals', 'gpu', 'agent_req', 'leave'], 'resize'), sid: 's' + i, colo: 'SEA', summary: '',
+    }));
+    window.WebSocket = class extends EventTarget {
+      static CONNECTING = 0; static OPEN = 1; static CLOSED = 3;
+      constructor(url) {
+        super();
+        this.readyState = 1;
+        if (!/telemetry/.test(url)) return;
+        setTimeout(() => this.dispatchEvent(new MessageEvent('message', { data: JSON.stringify({ type: 'snapshot', sessions, events, totals: { total_sessions: n, total_events: n } }) })), 0);
+      }
+      send() {}
+      close() {}
+    };
+  })()`;
+  const cdp = await openCdpPage(chrome.cdpPort, 'about:blank');
+  t.after(() => cdp.close());
+  await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+  await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: fakeSocket });
+  await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/#telemetry` });
+  const bars = `(() => Object.fromEntries(['agents', 'events', 'h3', 'webgpu'].map((id) => [id,
+    [...document.querySelectorAll('#tel-viz-' + id + ' svg rect')].filter((r) => r.getAttribute('y') === '1' && r.getAttribute('height') === '4')
+      .map((r) => [Number(r.getAttribute('x')), Number(r.getAttribute('width'))])])))()`;
+  const groups = { agents: 3, events: 6, h3: 3, webgpu: 4 };
+  let seen = {};
+  for (let i = 0; i < 80; i++) {
+    seen = await cdp.evalJs(bars);
+    if (Object.keys(groups).every((id) => seen[id].length === groups[id])) break;
+    await sleep(100);
+  }
+  for (const [id, count] of Object.entries(groups)) {
+    assert.equal(seen[id].length, count, `${id}: one slice per group, got ${JSON.stringify(seen[id])}`);
+    let end = 0;
+    for (const [x, w] of seen[id]) {
+      assert.ok(w >= 1.9 && Math.abs(x - end) < 0.01, `${id}: slice at ${x} is ${w} wide, the one before ends at ${end}`);
+      end = Number((x + w).toFixed(1));
+    }
+    assert.equal(end, 120, `${id}: the slices fill the bar`);
+  }
+});
