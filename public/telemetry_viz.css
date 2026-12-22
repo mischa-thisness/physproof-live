@@ -76,17 +76,22 @@
 .tel-agent-radar.pp-frame[data-folded="true"]{min-height:0}
 .hud-svg-wrap{position:relative;width:100%;height:28px;flex:0 0 auto}
 .hud-svg-lbls{position:absolute;inset:auto 0 1px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));pointer-events:none;text-align:center;font-size:8px;line-height:1;letter-spacing:.03em;color:var(--ink-2)}
-#telemetry-view .tel-left .tel-tbl:has(#sessions-body){table-layout:fixed;width:100%;min-width:860px}
-#telemetry-view .tel-left .tel-tbl:has(#sessions-body) th:nth-child(1){width:13%}
-#telemetry-view .tel-left .tel-tbl:has(#sessions-body) th:nth-child(2){width:13%}
-#telemetry-view .tel-left .tel-tbl:has(#sessions-body) th:nth-child(3){width:5%}
-#telemetry-view .tel-left .tel-tbl:has(#sessions-body) th:nth-child(4){width:9%}
-#telemetry-view .tel-left .tel-tbl:has(#sessions-body) th:nth-child(5){width:12%}
-#telemetry-view .tel-left .tel-tbl:has(#sessions-body) th:nth-child(6){width:12%}
-#telemetry-view .tel-left .tel-tbl:has(#sessions-body) th:nth-child(7){width:14%}
-#telemetry-view .tel-left .tel-tbl:has(#sessions-body) th:nth-child(8){width:13%}
-#telemetry-view .tel-left .tel-tbl:has(#sessions-body) th:nth-child(9){width:9%}
-#sessions-body tr:not(.tel-sess-spacer){height:26px}
+#telemetry-view .tel-tbl:has(#sessions-body){table-layout:fixed;width:100%;min-width:1268px}
+#telemetry-view .tel-tbl[data-list="human"]:has(#sessions-body){min-width:1124px}
+#telemetry-view .tel-tbl:has(#sessions-body) th:nth-child(1){width:156px}
+#telemetry-view .tel-tbl:has(#sessions-body) th:nth-child(2){width:240px}
+#telemetry-view .tel-tbl[data-list="human"]:has(#sessions-body) th:nth-child(1){width:88px}
+#telemetry-view .tel-tbl[data-list="human"]:has(#sessions-body) th:nth-child(2){width:148px}
+#telemetry-view .tel-tbl[data-list="human"]:has(#sessions-body) th:nth-child(5){width:148px}
+#telemetry-view .tel-tbl:has(#sessions-body) th:nth-child(3){width:60px}
+#telemetry-view .tel-tbl:has(#sessions-body) th:nth-child(4){width:96px}
+#telemetry-view .tel-tbl:has(#sessions-body) th:nth-child(5){width:132px}
+#telemetry-view .tel-tbl:has(#sessions-body) th:nth-child(6){width:132px}
+#telemetry-view .tel-tbl:has(#sessions-body) th:nth-child(7){width:146px}
+#telemetry-view .tel-tbl:has(#sessions-body) th:nth-child(8){width:180px}
+#telemetry-view .tel-tbl:has(#sessions-body) th:nth-child(9){width:126px}
+#sessions-body tr:not(.tel-sess-spacer){height:27px}
+#sessions-body tr:not(.tel-sess-spacer) td{height:27px;padding-block:0;line-height:15px;max-width:none}
 #sessions-body tr.tel-sess-spacer{cursor:default;pointer-events:none}
 #sessions-body tr.tel-sess-spacer:hover{background:transparent}
 #sessions-body tr.tel-sess-spacer td{padding:0;border:0;height:0}
@@ -130,10 +135,6 @@
 #build-modules-body td:first-child{max-width:none;overflow:visible}
 #telemetry-view .tel-left .tel-tbl{font-size:11px}
 #telemetry-view .tel-left .tel-tbl th,#telemetry-view .tel-left .tel-tbl td{padding:4px 6px}
-#sessions-body td:nth-child(5){max-width:132px}
-#sessions-body td:nth-child(6){max-width:132px}
-#sessions-body td:nth-child(7){max-width:146px}
-#sessions-body td:nth-child(8){max-width:none}
 
 /* v0.18.50 Stacked Multi-Machine Compute Deck & Deep Bottleneck/Pareto/Fleet Analysis (+0 B cold boot) */
 .build-fleet-stack{display:flex;flex-direction:column;gap:8px;padding:8px 10px;border-bottom:1px solid var(--rule-hi);background:#010306;contain:layout style}

@@ -1827,8 +1827,6 @@ define_pool![
       "Compares monitor refresh-rate tiers (60 Hz to 240 Hz+) on the left against WebGPU, WebGL2, HTTP/3 QUIC, and HTTP/2 counts on the right.\x1eMaps out how modern visitors' screens, graphics chips, and internet connections are."),
     ("\x03", "\x05", "tel.chart.actor", "Actor-Stacked Arrival Timeline", "HISTOGRAM",
       "Chronological 12-bin stacked bar chart separating human browsers (emerald), AI agents (cyan), and automated bots (amber) over time.\x1eShows when humans, AI assistants, and scrapers showed up across the recorded history."),
-    ("\x03", "\x01", "tel.show_all_sessions", "Expand Full Session Table", "ACTION",
-      "Removes the initial 120-row DOM rendering cap to display every session currently loaded in the selected telemetry cohort.\x1eReveals older visitor rows beyond the first 120 so nothing is hidden from inspection."),
     ("\x03", "\x05", "insp.grp.actor", "Actor & Identity Inspection Group", "INSPECTOR",
       "Groups bot/agent classification, RFC 9421 Web Bot Auth verification, detection signals, WebMCP capability, and visited endpoints for the selected session.\x1eCollects everything known about whether this visitor is a human browser, an AI agent, or a script."),
     ("\x03", "\x01", "insp.grp.viewport", "Live Viewport & Display Group", "INSPECTOR",

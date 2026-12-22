@@ -303,6 +303,10 @@ function sendTelemetry(payload, useBeacon = false) {
 export function startTelemetry(appMetrics = {}, onLiveStatus = null, onCorpusMeta = null, getCurMeta = null) {
   const sbRev = (() => { try { return new URL(import.meta.url).search || ''; } catch { return ''; } })();
   import(`/scrollbar.js${sbRev}`).then((m) => m.initScrollbars?.()).catch(() => {});
+  const narrowMq = window.matchMedia?.('(max-width: 960px)');
+  const loadPhoneNav = () => { if (narrowMq?.matches) import(`/phone_nav.js${sbRev}`).then((m) => m.initPhoneNav()).catch(() => {}); };
+  loadPhoneNav();
+  narrowMq?.addEventListener?.('change', loadPhoneNav);
   const sid = getSid();
   let resizeCount = 0;
   let loafCount = 0;

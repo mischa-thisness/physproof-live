@@ -58,6 +58,15 @@ function getSessionActorClass(s) {
   return Boolean(s.is_bot) ? 'bot' : 'human';
 }
 
+// Row height of the windowed sessions table. Must match #sessions-body in telemetry_viz.css.
+const SESS_ROW_H = 27;
+
+// Keep the reader's place when the list re-renders; if the list got shorter, stop at its new end.
+export function clampSessionsScrollTop(scrollTop, rowCount, rowH, theadH, viewH) {
+  const end = Math.max(0, theadH + rowCount * rowH - viewH);
+  return Math.min(Math.max(0, scrollTop), end);
+}
+
 export function createTelemetryUi(ctx) {
   const {
     el,
@@ -186,7 +195,6 @@ export function createTelemetryUi(ctx) {
   let agentsPopLoaded = false;
   const telFreshAt = new Map();
   const sessionFreshAt = new Map();
-  const SESS_ROW_H = 26;
   const SESS_OVERSCAN = 6;
   let sessionsDisplayArr = [];
   let sessionsEffectiveCohort = 'human';
@@ -1728,8 +1736,14 @@ export function createTelemetryUi(ctx) {
     sessionsEffectiveCohort = effectiveCohort;
     sessDataVersion += 1;
     if (sessionsWrapEl) {
-      const maxTop = Math.max(0, displayArr.length * SESS_ROW_H - (sessionsWrapEl.clientHeight || 320));
-      if (sessionsWrapEl.scrollTop > maxTop) sessionsWrapEl.scrollTop = 0;
+      const tableEl = sessionsBody.parentElement;
+      const listKind = effectiveCohort === 'human' ? 'human' : 'mixed';
+      if (tableEl.dataset.list !== listKind) tableEl.dataset.list = listKind;
+      const cur = sessionsWrapEl.scrollTop;
+      if (cur > 0) {
+        const kept = clampSessionsScrollTop(cur, displayArr.length, SESS_ROW_H, tableEl.tHead?.offsetHeight || 0, sessionsWrapEl.clientHeight || 320);
+        if (kept !== cur) sessionsWrapEl.scrollTop = kept;
+      }
     }
     renderSessionsWindow(true);
 

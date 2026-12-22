@@ -1010,6 +1010,8 @@ function drawDffScope(ctx, W, H, dff) {
   const plotW = W - padL - padR;
   const plotH = H - padT - padB;
   const mapX = (t) => padL + (t / 1000) * plotW;
+  const labelStep = plotW < 420 ? 200 : 100;
+  const fillLabel = (text, x, y) => ctx.fillText(text, Math.max(padL, Math.min(x, W - padR - ctx.measureText(text).width)), y);
 
   // Time grid (every 100 ps)
   ctx.font = '600 10px "Google Sans Code", ui-monospace, monospace';
@@ -1023,7 +1025,7 @@ function drawDffScope(ctx, W, H, dff) {
     ctx.stroke();
     ctx.fillStyle = '#7b90a8';
     ctx.textAlign = 'center';
-    ctx.fillText(`${t}ps`, x, H - 8);
+    if (t % labelStep === 0) ctx.fillText(`${t}ps`, x, H - 8);
   }
   ctx.textAlign = 'left';
 
@@ -1045,11 +1047,11 @@ function drawDffScope(ctx, W, H, dff) {
     ctx.fillRect(ovX0, padT, Math.max(4, ovX1 - ovX0), plotH);
     ctx.fillStyle = '#ff7a95';
     ctx.font = '800 10px "Google Sans Code", ui-monospace, monospace';
-    ctx.fillText(`OVERLAP ${dff.effOverlapPs.toFixed(0)}ps (ShortConflict!)`, ovX0 + 4, padT + 12);
+    fillLabel(`OVERLAP ${dff.effOverlapPs.toFixed(0)}ps (ShortConflict!)`, ovX0 + 4, padT + 12);
   } else {
     ctx.fillStyle = '#c084fc';
     ctx.font = '700 9.5px "Google Sans Code", ui-monospace, monospace';
-    ctx.fillText(`t_su / t_h WINDOW`, suX0 + 3, padT + 12);
+    fillLabel(`t_su / t_h WINDOW`, suX0 + 3, padT + 12);
   }
 
   // Sampling edge line (phi1 falling edge)
@@ -1826,6 +1828,18 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
   dffCanvas.height = 300;
   dffCanvas.setAttribute('aria-label', 'Dual-phase master-slave DFF timing oscilloscope showing phi1, phi2, D, Q_master, and Q_slave');
   const dffCtx = dffCanvas.getContext('2d');
+  // Draw the scope at its real size, so it is never stretched and its labels stay readable on phones.
+  function drawDffFitted() {
+    const w = dffCanvas.clientWidth, h = dffCanvas.clientHeight;
+    if (!dffCtx || !curDff || !w || !h) return;
+    const dpr = Math.min(2.5, Math.max(1, window.devicePixelRatio || 1));
+    const bw = Math.round(w * dpr), bh = Math.round(h * dpr);
+    if (dffCanvas.width !== bw || dffCanvas.height !== bh) { dffCanvas.width = bw; dffCanvas.height = bh; }
+    dffCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawDffScope(dffCtx, w, h, curDff);
+  }
+  const dffResize = typeof ResizeObserver === 'function' ? new ResizeObserver(drawDffFitted) : null;
+  dffResize?.observe(dffCanvas);
   const dffSummary = tip(domEl('div', 'si-verdict-desc', ''), 'lab.silicon.dff_scope');
   dffBox.append(dffHdr, dffCtrl, dffCanvas, dffSummary);
 
@@ -2311,7 +2325,7 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
     renderEnergyLadder();
 
     if (vtcCtx) drawButterflyVtc(vtcCtx, vtcCanvas.width, vtcCanvas.height, curVtc);
-    if (dffCtx) drawDffScope(dffCtx, dffCanvas.width, dffCanvas.height, curDff);
+    drawDffFitted();
     if (dieCtx) drawSiliconDie(dieCtx, dieCanvas.width, dieCanvas.height, curVtc, performance.now() * 0.001);
 
     dffStatusPill.textContent = curDff.deterministicOk
@@ -2435,6 +2449,7 @@ export async function mountSiliconLabPanel(hostEl, hooks = {}) {
       destroyed = true;
       paused = true;
       stopAnimation();
+      dffResize?.disconnect();
       if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onVisChange);
       if (pollTimer) {
         clearInterval(pollTimer);
