@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (Guard for the Proof Checker)
+- **A Checker Rebuilt by Accident Now Fails the Tests (`tests/committed_checker.test.mjs` — 2026-12-22):**
+  - `npm run verify` rebuilds `public/kernel.wasm` in place, so a commit can pick up another build than the one `/epistemic-manifest.json` names. `583dd5c` did.
+  - The test compares the two as Git has them. A new checker needs a new certificate in the same commit.
+
 ### Changed (`v0.19.25` — Telemetry Bars and Docs Index)
 - **New Asset Version (`package.json`, `src/worker.ts`, `src/agent_interop.ts` — 2026-12-22):** `ASSET_REV` is `0.19.25` (`/__edge_root_v159`), so returning visitors load the changed scripts. On the site, the telemetry page's four stacked bars are fixed and the docs index lists the triage digest. All Wasm files are byte-identical to those of `v0.19.24`.
 
