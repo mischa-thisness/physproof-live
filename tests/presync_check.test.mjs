@@ -1,7 +1,7 @@
 // The pre-push check runs the corpus sync's scripts on throwaway copies. Stand-in repositories with tiny versions of those
 // scripts keep this fast; the pushes and the installed hook are real.
 import assert from 'node:assert/strict';
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFileSync, spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -121,4 +121,31 @@ test('A failing stage is reported, and a check that cannot run never counts as a
   assert.equal(check('--install-hook').code, 2, "someone else's hook is left alone");
   assert.match(fs.readFileSync(hook, 'utf8'), /echo mine/);
   assert.ok(live);
+});
+
+test('Copies are kept on disk, removed when a run is cut off, and old leftovers are cleared', async (t) => {
+  const { tmp, live, pp } = setup(t);
+  const cache = path.join(tmp, 'cache', 'physproof-checks');
+  const { TMPDIR: _unused, ...noTmp } = ENV;
+  const env = { ...noTmp, XDG_CACHE_HOME: path.join(tmp, 'cache') };
+  const old = path.join(cache, 'physproof-presync-old'), fresh = path.join(cache, 'physproof-presync-fresh'), other = path.join(cache, 'something-else');
+  for (const d of [old, fresh, other]) write(d, { 'live/file': 'x' });
+  const longAgo = new Date(Date.now() - 24 * 3600 * 1000);
+  for (const d of [old, other]) fs.utimesSync(d, longAgo, longAgo);
+
+  commit(live, { 'scripts/check_lean_hygiene.py': 'import pathlib, time\npathlib.Path("started").touch()\ntime.sleep(60)\n' });
+  git(live, 'push', '-q', 'origin', 'main');
+  const proc = spawn('python3', ['scripts/presync_check.py'], { cwd: live, env, stdio: 'ignore' });
+  const ended = new Promise((resolve) => proc.on('exit', (code) => resolve(code)));
+  t.after(() => proc.kill('SIGKILL'));
+  const running = () => fs.readdirSync(cache).filter((f) => fs.existsSync(path.join(cache, f, 'live', 'started')));
+  for (let i = 0; i < 400 && !running().length; i++) await new Promise((r) => setTimeout(r, 50));
+  assert.equal(running().length, 1, 'the copy is under the cache folder, not /tmp');
+  assert.ok(!fs.existsSync(old), 'an old leftover is removed');
+  const t0 = Date.now();
+  proc.kill('SIGTERM');
+  assert.equal(await ended, 143);
+  assert.ok(Date.now() - t0 < 20_000, 'it does not wait for the running stages');
+  assert.deepEqual(fs.readdirSync(cache).sort(), ['physproof-presync-fresh', 'something-else'], 'its own copy is gone; a recent one and other files stay');
+  assert.ok(!fs.existsSync(path.join(pp, '.git', 'physproof-presync-passed')), 'a run that was cut off is not a pass');
 });

@@ -14,8 +14,9 @@ from __future__ import annotations
 import atexit
 import shutil
 import subprocess
-import tempfile
 from pathlib import Path
+
+from presync_check import scratch_dir
 
 
 def _git(repo: Path, *args: str) -> str | None:
@@ -40,7 +41,7 @@ def reference_checkout(repo: Path) -> tuple[Path, str]:
     behind, sha = commits_behind(repo)
     if not behind:
         return repo, ""
-    tmp = Path(tempfile.mkdtemp(prefix="physproof-sibling-"))
+    tmp = scratch_dir("physproof-sibling-")
     atexit.register(shutil.rmtree, tmp, ignore_errors=True)
     copy = tmp / repo.name
     subprocess.run(["git", "clone", "-q", "--shared", "--no-checkout", "--no-tags", str(repo), str(copy)], check=True, capture_output=True)

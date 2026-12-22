@@ -23,9 +23,11 @@ import os
 import re
 import shlex
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -33,6 +35,7 @@ from pathlib import Path
 HOOK_MARKER = "physproof-presync"
 STAGE_TIMEOUT_S = 900
 PASSES_KEPT = 50
+LEFTOVER_AGE_S = 2 * 3600  # far longer than any check can take
 # Git sets GIT_DIR and friends while a hook runs. Left in place, commands meant for one repository act on another.
 ENV = {k: v for k, v in os.environ.items() if not k.startswith("GIT_") or k.startswith(("GIT_SSH", "GIT_CONFIG"))}
 ENV["PYTHONDONTWRITEBYTECODE"] = "1"
@@ -52,6 +55,36 @@ class CannotRun(Exception):
 
 def say(msg: str) -> None:
     print(f"[presync] {msg}", file=sys.stderr, flush=True)
+
+
+def scratch_dir(prefix: str) -> Path:
+    """A new temporary folder on disk. `/tmp` is often held in memory, and these copies are hundreds of MB.
+
+    A process that is killed outright cannot clean up after itself, so old folders with the same prefix are removed here.
+    """
+    base = os.environ.get("TMPDIR")
+    root = Path(base) if base else Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "physproof-checks"
+    root.mkdir(parents=True, exist_ok=True)
+    for old in root.glob(f"{prefix}*"):
+        try:
+            if time.time() - old.stat().st_mtime > LEFTOVER_AGE_S:
+                shutil.rmtree(old, ignore_errors=True)
+        except OSError:
+            pass  # another check removed it first
+    return Path(tempfile.mkdtemp(prefix=prefix, dir=root))
+
+
+_running: set[subprocess.Popen[str]] = set()
+_stopping = threading.Event()
+
+
+def stop(signum: int, _frame: object) -> None:
+    """End the stages first; otherwise leaving waits for them, and the caller may lose patience before the cleanup."""
+    signal.signal(signum, signal.SIG_IGN)  # a repeated signal must not cut the cleanup short
+    _stopping.set()
+    for proc in list(_running):
+        proc.terminate()
+    sys.exit(128 + signum)
 
 
 def git(repo: Path, *args: str, timeout: int = 120) -> str:
@@ -91,14 +124,25 @@ def run_stage(name: str, cwd: Path, *cmds: list[str]) -> tuple[str, bool, str]:
     t0, out = time.monotonic(), ""
     ok = True
     for cmd in cmds:
+        if _stopping.is_set():
+            return name, False, out
+        proc = subprocess.Popen(cmd, cwd=cwd, env=ENV, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        _running.add(proc)
         try:
-            res = subprocess.run(cmd, cwd=cwd, env=ENV, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=STAGE_TIMEOUT_S)
+            if _stopping.is_set():
+                proc.terminate()
+            out += proc.communicate(timeout=STAGE_TIMEOUT_S)[0]
         except subprocess.TimeoutExpired:
+            proc.kill()
+            proc.communicate()
             raise CannotRun(f"{name} took longer than {STAGE_TIMEOUT_S} s") from None
-        out += res.stdout
-        if res.returncode:
+        finally:
+            _running.discard(proc)
+        if proc.returncode:
             ok = False
             break
+    if _stopping.is_set():
+        return name, False, out
     say(f"{'ok    ' if ok else 'FAILED'} {name} ({time.monotonic() - t0:.0f} s)")
     return name, ok, out
 
@@ -132,7 +176,7 @@ def check(physproof: Path, live: Path, system: Path, ref: str, live_ref: str, ba
         return 0
 
     say(f"checking {what}, about 90 s")
-    tmp = Path(tempfile.mkdtemp(prefix="physproof-presync-"))
+    tmp = scratch_dir("physproof-presync-")
     try:
         # The same layout as the job: both repositories inside the physproof-live checkout.
         root, pp, sy = tmp / "live", tmp / "live" / "_physproof_src", tmp / "live" / "_physproof_system_src"
@@ -220,6 +264,9 @@ def main() -> int:
     parser.add_argument("--install-hook", action="store_true", help="Install the PhysProof pre-push hook and exit")
     parser.add_argument("--pre-push", nargs=2, metavar=("REMOTE", "URL"), help="Used by the hook; reads git's pre-push input")
     args = parser.parse_args()
+    for name in ("SIGTERM", "SIGHUP"):  # SIGHUP does not exist on Windows
+        if hasattr(signal, name):
+            signal.signal(getattr(signal, name), stop)
     try:
         live = (args.live_dir or Path(__file__).resolve().parent.parent).resolve()
         beside = common_git_dir(live).parent.parent
