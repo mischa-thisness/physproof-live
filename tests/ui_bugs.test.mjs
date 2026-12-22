@@ -22,7 +22,8 @@ const MIME = {
   '.gz': 'application/gzip',
 };
 
-function startStaticServer() {
+/** Serves `public/`. `live` maps the paths of files that change between releases to their content, cached as on the site. */
+function startStaticServer(live = {}) {
   const srv = http.createServer((req, res) => {
     const u = new URL(req.url, 'http://127.0.0.1');
     let p = u.pathname;
@@ -33,6 +34,11 @@ function startStaticServer() {
           ? JSON.stringify({ rooms: {} })
           : JSON.stringify({ events: [], sessions: [], human_totals: {}, agent_totals: {}, totals: {} })
       );
+      return;
+    }
+    if (live[p]) {
+      res.writeHead(200, { 'Content-Type': MIME['.json'], 'Cache-Control': 'public, max-age=120, stale-while-revalidate=86400' });
+      res.end(JSON.stringify(live[p]));
       return;
     }
     if (p === '/' || p === '') p = '/index.html';
@@ -349,5 +355,38 @@ test('telemetry page in Chrome: every group in the four stacked bars is drawn, h
       end = Number((x + w).toFixed(1));
     }
     assert.equal(end, 120, `${id}: the slices fill the bar`);
+  }
+});
+
+test('certificate panel in Chrome: #verify and #soc show and link the live certificate, also right after it changed', async (t) => {
+  const chromeBin = findChromeBinary();
+  if (!chromeBin) {
+    t.skip('No local Chromium/Chrome binary available');
+    return;
+  }
+  const certificate = JSON.parse(fs.readFileSync(path.join(PUB, 'data', 'epistemic_manifest.json'), 'utf8'));
+  const { srv, port } = await startStaticServer({ '/epistemic-manifest.json': certificate });
+  t.after(() => closeServer(srv));
+  const chrome = await launchChrome(chromeBin);
+  t.after(() => chrome.shutdown());
+  const cdp = await openCdpPage(chrome.cdpPort, 'about:blank');
+  t.after(() => cdp.close());
+
+  for (const [view, host, proofs] of [['verify', '.k-coanchor-host', 9998], ['soc', '.soc-noeth-host', 9999]]) {
+    // As after a sync: the live file has a new number of proofs. The second time, the browser still holds the previous file.
+    certificate.predicate.epistemic.arena_quorum.nanoda_lib_hardened = { pass: proofs, total: proofs };
+    await cdp.send('Page.navigate', { url: 'about:blank' });
+    await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/#${view}` });
+    let panel = null;
+    for (let i = 0; i < 100 && !panel; i++) {
+      await sleep(100);
+      panel = await cdp.evalJs(`(() => {
+        const box = document.querySelector('${host} .noeth-coanchor-box');
+        return box && { text: box.textContent, links: [...box.querySelectorAll('a')].map((a) => a.getAttribute('href')) };
+      })()`);
+    }
+    assert.ok(panel, `#${view}: the panel appears`);
+    assert.equal(panel.text.match(/ARENA(\d+\/\d+) QUORUM/)?.[1], `${proofs}/${proofs}`, `#${view}: the number in the live certificate`);
+    assert.deepEqual(panel.links, ['/epistemic-manifest.json'], `#${view}: the button opens the same file`);
   }
 });

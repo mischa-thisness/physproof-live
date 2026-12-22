@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (Certificate Panel Shows the Live Certificate)
+- **The Panel in `#verify` and `#soc` Reads `/epistemic-manifest.json` (`public/noetheron_ui.js`, `tests/ui_bugs.test.mjs`, `tests/noetheron_wasm.test.mjs` — 2026-12-22):**
+  - It read and linked the copy in the release, which is as old as the release. `7` of the `14` copies released since 19 December did not name `physproof-forge`.
+  - It now uses the file that every corpus sync replaces, and asks for the newest version on each visit. While storage has none, the site still answers with the released copy.
+  - A Chrome test changes the certificate between two page loads and checks the number and the link in both views.
+
 ### Fixed (Graduation Frontier, Citation List and Bell Lab Data Kept Up to Date)
 - **Every Corpus Sync Replaces `/grad-frontier.json` and `/citation-lock.json` (`.github/workflows/ci.yml` — 2026-12-22):**
   - Like the certificate, both are served from storage and no job refreshed the stored copy, so they still showed `v0.19.8`. `/citation-lock.json` lacked the Pusey-Barrett-Rudolph paper. `/grad-frontier.json` still used a count that ignored two of the four outside libraries: `113` modules without outside imports instead of `90`.

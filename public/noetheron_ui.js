@@ -12,6 +12,9 @@ const ASSET_V = (() => {
 
 const assetUrl = (p) => (ASSET_V ? `${p}?v=${encodeURIComponent(ASSET_V)}` : p);
 
+// The live certificate, which every corpus sync replaces. The copy under /data/ is as old as the release.
+const CERTIFICATE_URL = '/epistemic-manifest.json';
+
 let cssLoaded = false;
 export function ensureNoetheronCssLoaded() {
   if (cssLoaded || typeof document === 'undefined') return;
@@ -50,7 +53,7 @@ function bytesToHex(u8) {
 
 export function fetchEpistemicManifest() {
   if (!manifestPromise) {
-    manifestPromise = fetch(assetUrl('/data/epistemic_manifest.json'), { credentials: 'same-origin' })
+    manifestPromise = fetch(CERTIFICATE_URL, { credentials: 'same-origin', cache: 'no-cache' })
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => null);
   }
@@ -341,7 +344,7 @@ export function buildNoetheronCoAnchorPanel({
   }
 
   const manifestLink = el('a', 'btn btn-xs', 'IN-TOTO V1.2 JSON');
-  manifestLink.href = '/data/epistemic_manifest.json';
+  manifestLink.href = CERTIFICATE_URL;
   manifestLink.target = '_blank';
   manifestLink.rel = 'noopener noreferrer';
   btnRow.append(manifestLink);

@@ -72,7 +72,7 @@ test('noetheron_ui.js enforces strict CSP (0 innerHTML, 0 .style.) and lazy wiri
   const uiSrc = fs.readFileSync(uiPath, 'utf8');
   assert.ok(!uiSrc.includes('innerHTML'), 'noetheron_ui.js must never use innerHTML');
   assert.ok(!uiSrc.includes('.style.'), 'noetheron_ui.js must never mutate inline .style.*');
-  assert.ok(uiSrc.includes('/data/epistemic_manifest.json'));
+  assert.ok(uiSrc.includes("'/epistemic-manifest.json'") && !uiSrc.includes('/data/epistemic_manifest.json'), 'the panel must read the live certificate');
   assert.ok(uiSrc.includes('/noetheron.wasm'));
   assert.ok(uiSrc.includes('/data/noetheron-fixtures.json'));
 
