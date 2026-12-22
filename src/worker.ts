@@ -2054,6 +2054,7 @@ async function handleLeanOsManifest(
   );
 }
 
+/** Only a site release changes this file, so a stored copy could only be out of date. */
 async function handleLabManifest(
   request: Request,
   env: Env,
@@ -2066,24 +2067,6 @@ async function handleLabManifest(
     request,
     ctx,
     async () => {
-      try {
-        const obj = await env.CORPUS_R2.get('lab/manifest.json');
-        if (obj) {
-          return new Response(obj.body, {
-            status: 200,
-            headers: {
-              'Content-Type': 'application/json; charset=utf-8',
-              'Cache-Control': bypassCache
-                ? 'no-store'
-                : 'public, max-age=300, stale-while-revalidate=86400',
-              ETag: obj.httpEtag,
-              'X-Corpus-Source': 'r2',
-              ...SECURITY_HEADERS,
-              ...READONLY_AGENT_HEADERS,
-            },
-          });
-        }
-      } catch (_) {}
       return withReadonlyAgentHeaders(
         await env.ASSETS.fetch(new Request(new URL('/data/lab.json', request.url))),
         {
@@ -3021,29 +3004,6 @@ async function handleSyncUpload(
       ])
     );
     return jsonResponse({ ok: true, file: 'riscv/lean-os.json', bytes: text.length });
-  }
-
-  if (target === 'lab/manifest.json' || target === 'lab.json') {
-    const text = await request.text();
-    if (text.length > 65536) {
-      return jsonResponse({ error: 'lab_manifest_too_large' }, 400);
-    }
-    let parsed: { schema?: string; provenance?: { zero_bundled_raw_data?: boolean } };
-    try {
-      parsed = JSON.parse(text);
-    } catch {
-      return jsonResponse({ error: 'invalid_lab_manifest_json' }, 400);
-    }
-    if (parsed.schema !== 'ppl-lab-v1' || parsed.provenance?.zero_bundled_raw_data !== true) {
-      return jsonResponse({ error: 'invalid_lab_manifest_schema' }, 400);
-    }
-    const crc = crc32HexWasm(text);
-    await env.CORPUS_R2.put('lab/manifest.json', text, {
-      httpMetadata: { contentType: 'application/json; charset=utf-8' },
-      customMetadata: { crc32: crc },
-    });
-    ctx.waitUntil(purgeEdgeCache(url.origin, ['/lab.json', '/llms-full.txt', ROOT_CACHE_PATH, ROOT_MD_CACHE_PATH, ROOT_JSON_CACHE_PATH]));
-    return jsonResponse({ ok: true, file: 'lab/manifest.json', bytes: text.length, crc32: crc });
   }
 
   if (target === 'lab/pi-manifest.json' || target === 'lab-pi.json') {

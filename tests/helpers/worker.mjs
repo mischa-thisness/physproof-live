@@ -37,6 +37,8 @@ export async function serveSite(t, storage) {
       },
     },
     LIVE_TRACE: { getByName: () => ({ ingest: async () => {} }) },
+    TELEMETRY_HUB: { getByName: () => ({ record: async () => ({}) }) },
+    ANALYTICS: { writeDataPoint() {} },
   };
   const server = http.createServer(async (req, res) => {
     const body = req.method === 'GET' ? undefined : await buffer(req);

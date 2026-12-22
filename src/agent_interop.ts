@@ -159,7 +159,7 @@ const DO_RPC_TIMEOUT_MS = 1500;
 
 export const LAB_SUITE_CONFIG = {
   bell: {
-    r2Key: 'lab/manifest.json',
+    r2Key: null, // only a site release changes it
     assetPath: '/data/lab.json',
     publicPath: '/lab.json',
     hashRoute: '/#lab',
@@ -387,11 +387,11 @@ function agentMarkdownResponse(
 async function readJsonR2OrAsset<T = Record<string, unknown>>(
   env: Env,
   request: Request,
-  r2Key: string,
+  r2Key: string | null,
   assetPath: string
 ): Promise<{ data: T | null; source: 'r2' | 'assets' | 'missing' }> {
   try {
-    const obj = await env.CORPUS_R2.get(r2Key);
+    const obj = r2Key ? await env.CORPUS_R2.get(r2Key) : null;
     if (obj) {
       return { data: (await obj.json()) as T, source: 'r2' };
     }
@@ -927,7 +927,7 @@ export async function runUnifiedAgentSearch(
       readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/zeta-manifest.json', '/data/lab-zeta.json'),
       readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/silicon-manifest.json', '/data/lab-silicon.json'),
       readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/lab-quest.json', '/data/lab-quest.json'),
-      readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/manifest.json', '/data/lab.json'),
+      readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/data/lab.json'),
       readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/lab-sweep.json', '/data/lab-sweep.json'),
       readJsonR2OrAsset<Record<string, unknown>>(env, request, 'soc/metal-status.json', '/data/metal-status.json'),
       readJsonR2OrAsset<Record<string, unknown>>(env, request, 'forge/status.json', '/data/forge-status.json'),
@@ -5582,7 +5582,7 @@ export async function handleLlmsFullText(request: Request, env: Env): Promise<Re
       } catch (_) {}
       return null;
     })(),
-    readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/manifest.json', '/data/lab.json'),
+    readJsonR2OrAsset<Record<string, unknown>>(env, request, null, '/data/lab.json'),
     readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/pi-manifest.json', '/data/lab-pi.json'),
     readJsonR2OrAsset<Record<string, unknown>>(env, request, 'head/lab-omnibus.json', '/data/lab-omnibus.json'),
     readJsonR2OrAsset<Record<string, unknown>>(env, request, 'lab/zeta-manifest.json', '/data/lab-zeta.json'),

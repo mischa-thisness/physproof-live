@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (Graduation Frontier, Citation List and Bell Lab Data Kept Up to Date)
+- **Every Corpus Sync Replaces `/grad-frontier.json` and `/citation-lock.json` (`.github/workflows/ci.yml` — 2026-12-22):**
+  - Like the certificate, both are served from storage and no job refreshed the stored copy, so they still showed `v0.19.8`. `/citation-lock.json` lacked the Pusey-Barrett-Rudolph paper. `/grad-frontier.json` still used a count that ignored two of the four outside libraries: `113` modules without outside imports instead of `90`.
+  - The sync now uploads the `grad-frontier.json` it builds and PhysProof's own `citation_lock.json`, reads both back, and fails if the site serves anything else. The agent tools read the same stored files, so they are current as well.
+  - Scheduled runs compare both files with the newest `PhysProof` commit and replace an older copy within six hours, even when the library has not changed. They compare the whole citation file, because its date stayed the same in `4` of its `32` updates.
+- **`/lab.json` Always Comes From the Release (`src/worker.ts`, `src/agent_interop.ts` — 2026-12-22):** its stored copy had been out of date since `v0.18.80`, with two wrong byte counts for the `hensen2015_e4` proof. Only a release changes this file, so the site and the agent tools no longer read a stored copy, and an upload of one is refused.
+- **Tests (`tests/live_certificate.test.mjs`, `tests/helpers/worker.mjs` — 2026-12-22):** the test that runs the sync's own steps now also puts an older copy of each file in storage. It fails if a scheduled run skips, or if a sync leaves the older copy up without saying so.
+
 ### Added (Guard for the Proof Checker)
 - **A Checker Rebuilt by Accident Now Fails the Tests (`tests/committed_checker.test.mjs` — 2026-12-22):**
   - `npm run verify` rebuilds `public/kernel.wasm` in place, so a commit can pick up another build than the one `/epistemic-manifest.json` names. `583dd5c` did.

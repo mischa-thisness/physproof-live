@@ -104,9 +104,16 @@ jobs:
           # /epistemic-manifest.json names a commit and a number of proofs. A site release can add a proof without a new commit, so compare both.
           LIVE_CERT=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/epistemic-manifest.json?nocache=1" | python3 -c "import json,sys; p=json.load(sys.stdin)['predicate']; print(p['buildDefinition']['externalParameters']['physproof_sha'], p['epistemic']['closures']['total'])" 2>/dev/null || true)
           LIVE_PROOFS=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/proofs.json?nocache=1" | python3 -c "import json,sys; print(len(json.load(sys.stdin)['proofs']))" 2>/dev/null || true)
+          # These two can be older than /meta.json as well, after an upload by hand or a sync that stopped halfway.
+          LIVE_GRAD=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/grad-frontier.json?nocache=1" | python3 -c "import json,sys; print(json.load(sys.stdin)['head_sha'])" 2>/dev/null || true)
+          # The citation list names no commit, and its date can stay the same when an entry changes, so compare the whole file.
+          curl -fsSL "https://raw.githubusercontent.com/mischa-thisness/PhysProof/$REMOTE_SHA/citation_lock.json" -o "$RUNNER_TEMP/citation_lock.json" || true
+          LIVE_CITATIONS=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/citation-lock.json?nocache=1" 2>/dev/null | cmp -s - "$RUNNER_TEMP/citation_lock.json" && echo current || echo behind)
           echo "PhysProof HEAD: ${REMOTE_SHA:-unknown} | Live /meta.json: ${LIVE_SHA:-unknown} | Live library areas: ${LIVE_LIBS}/2"
           echo "Live /epistemic-manifest.json: ${LIVE_CERT:-unknown} | Live /proofs.json: ${LIVE_PROOFS:-unknown} proofs"
-          if [ -n "$REMOTE_SHA" ] && [ "$REMOTE_SHA" = "$LIVE_SHA" ] && [ "$LIVE_LIBS" = "2" ] && [ "$LIVE_CERT" = "$REMOTE_SHA $LIVE_PROOFS" ]; then
+          echo "Live /grad-frontier.json: ${LIVE_GRAD:-unknown} | Live /citation-lock.json: $LIVE_CITATIONS"
+          if [ -n "$REMOTE_SHA" ] && [ "$REMOTE_SHA" = "$LIVE_SHA" ] && [ "$LIVE_LIBS" = "2" ] && [ "$LIVE_CERT" = "$REMOTE_SHA $LIVE_PROOFS" ] \
+            && [ "$LIVE_GRAD" = "$REMOTE_SHA" ] && [ "$LIVE_CITATIONS" = "current" ]; then
             echo "Live corpus already matches PhysProof HEAD — skipping scheduled sync."
             echo "needs_sync=false" >> "$GITHUB_OUTPUT"
           else
@@ -257,6 +264,8 @@ jobs:
             curl -fsS -A "physproof-live-ci/1.0" -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: tags.json" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/tags.json "$SYNC_URL/"
             curl -fsS -A "physproof-live-ci/1.0" -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: meta.json" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/meta.json "$SYNC_URL/"
             curl -fsS -A "physproof-live-ci/1.0" -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: epistemic_manifest.json" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/epistemic_manifest.json "$SYNC_URL/"
+            curl -fsS -A "physproof-live-ci/1.0" -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: grad-frontier.json" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/grad-frontier.json "$SYNC_URL/"
+            curl -fsS -A "physproof-live-ci/1.0" -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: citation-lock.json" -H "X-PhysProof-Sha: $SHA" --data-binary @_physproof_src/citation_lock.json "$SYNC_URL/"
             if [ -f "_fresh/env-manifest.json" ]; then
               curl -fsS -A "physproof-live-ci/1.0" -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: env-manifest.json" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/env-manifest.json "$SYNC_URL/"
             fi
@@ -287,6 +296,13 @@ jobs:
               exit 1
             fi
             echo "Verified live /epistemic-manifest.json: commit $SHA, $PROOFS_AFTER proofs"
+            for pair in grad-frontier.json:_fresh/grad-frontier.json citation-lock.json:_physproof_src/citation_lock.json; do
+              if ! curl -fsSL -A "physproof-live-ci/1.0" -H "Authorization: Bearer $SYNC_TOKEN" "$SYNC_URL/${pair%%:*}?nocache=1" | cmp - "${pair#*:}"; then
+                echo "::error title=publish::Live /${pair%%:*} is not the file this sync uploaded."
+                exit 1
+              fi
+              echo "Verified live /${pair%%:*}"
+            done
           fi
 
   sync-lean-os-proofs:
