@@ -81,6 +81,7 @@ const [
   { createLiveRigStrip, isLiveRigActive },
   { parseProgressTick, buildProgressBurstItem, renderProgressBurstRow },
   { groupBuildWaves, renderBuildWaveRow, createInlineMergedFoldChip },
+  { computeReconnectSinceSeq, abortForwardGapFill, shouldMarkTelemetryHydratedAll, reconcileLiveHello, runOlderHistoryHydration },
 ] = await Promise.all([
   import(`./glossary_match.js${LIVE_ASSET_SEARCH}`),
   import(`./docs_data.js${LIVE_ASSET_SEARCH}`),
@@ -88,6 +89,7 @@ const [
   import(`./live_rig_strip.js${LIVE_ASSET_SEARCH}`),
   import(`./live_progress.js${LIVE_ASSET_SEARCH}`),
   import(`./live_build_wave.js${LIVE_ASSET_SEARCH}`),
+  import(`./live_gap_sync.js${LIVE_ASSET_SEARCH}`),
 ]);
 export { parseProgressTick, groupBuildWaves };
 export { createColabLogoSvg, createLegionLogoSvg, createAppleLogoSvg, resolveMachineBrand, createMachineBrandLogoSvg, createGeminiLogoSvg, createAntigravityLogoSvg, resolveActorLogoSpec };
@@ -5995,6 +5997,10 @@ export function createLiveUi(ctx) {
       hydratedAll: false,
       hydrateAbort: null,
       hydratePromise: null,
+      gapAfterSeq: 0,
+      gapFilling: false,
+      gapAbort: null,
+      gapPromise: null,
       targetPages: 0,
       fallbackEvents: [],
       fallbackSeqSet: new Set(),
@@ -6842,94 +6848,23 @@ export function createLiveUi(ctx) {
     }
 
     // Demand-driven lossless hydration back to event #1 (zero truncation; coalesces rebuilds)
-    async function hydrateFullHistory(maxPages = Infinity) {
-      if (ch.hydratedAll) return;
-      if (ch.hydrating && ch.hydratePromise) {
-        ch.targetPages = Math.max(ch.targetPages, maxPages);
-        return ch.hydratePromise;
-      }
-      ch.hydrating = true;
-      ch.targetPages = maxPages;
-      if (ch.hydrateAbort) {
-        try { ch.hydrateAbort.abort(); } catch (_) {}
-      }
-      ch.hydrateAbort = new AbortController();
-      const { signal } = ch.hydrateAbort;
-      updateHistoryFooter();
-      let pagesFetched = 0;
-      let pendingAdded = 0;
-      let pendingBackfillEvs = [];
-      const run = (async () => {
-        try {
-          await ensureWasmStore();
-          while (ch.wantConnected && !signal.aborted && pagesFetched < ch.targetPages) {
-            const cursor = ch.earliestSeq;
-            if (cursor <= 1 || (ch.firstServerSeq > 0 && cursor <= ch.firstServerSeq)) {
-              ch.hydratedAll = true;
-              break;
-            }
-            const url = opts.isTelemetryHub
-              ? `/?log=telemetry&before_seq=${cursor}&limit=1000`
-              : `/?log=live&room=${encodeURIComponent(room)}&before_seq=${cursor}&limit=1000`;
-            const res = await fetch(url, { signal });
-            if (!res.ok) break;
-            const page = await res.json();
-            if (page.first_seq) ch.firstServerSeq = page.first_seq;
-            if (page.total_events) ch.totalServerEvents = page.total_events;
-            const rawEvs = Array.isArray(page.events) ? page.events : [];
-            const evs = opts.isTelemetryHub ? rawEvs.map(normalizeTelemetryEvent).filter(Boolean) : rawEvs;
-            if (!evs.length) {
-              ch.hydratedAll = true;
-              break;
-            }
-            const added = ingestBatch(evs);
-            pagesFetched++;
-            if (added > 0) {
-              pendingAdded += added;
-              if (opts.onEvents) pendingBackfillEvs.push(...evs);
-              if (pagesFetched % 5 === 0) {
-                if (livePaneEl.hidden) {
-                  ch.indexDirty = true;
-                } else {
-                  ch.indexDirty = false;
-                  rebuildIndexAndOffsets('backfill', 0);
-                }
-                if (opts.onEvents && pendingBackfillEvs.length) {
-                  opts.onEvents(pendingBackfillEvs, 'backfill');
-                  pendingBackfillEvs = [];
-                }
-                pendingAdded = 0;
-              } else {
-                updateHistoryFooter();
-              }
-            }
-            if (!page.has_more_before) {
-              ch.hydratedAll = true;
-              break;
-            }
-            await new Promise((r) => setTimeout(r, 16));
+    function hydrateFullHistory(maxPages = Infinity) {
+      return runOlderHistoryHydration(ch, maxPages, {
+        room,
+        isTelemetryHub: Boolean(opts.isTelemetryHub),
+        ensureWasmStore,
+        ingestBatch,
+        normalizeTelemetryEvent,
+        updateHistoryFooter,
+        onEvents: opts.onEvents,
+        flushBackfill: (evs, shouldRebuild = true) => {
+          if (shouldRebuild) {
+            if (livePaneEl.hidden) ch.indexDirty = true;
+            else { ch.indexDirty = false; rebuildIndexAndOffsets('backfill', 0); }
           }
-        } catch (_) {
-        } finally {
-          if (pendingAdded > 0) {
-            if (livePaneEl.hidden) {
-              ch.indexDirty = true;
-            } else {
-              ch.indexDirty = false;
-              rebuildIndexAndOffsets('backfill', 0);
-            }
-          }
-          if (opts.onEvents && pendingBackfillEvs.length) {
-            opts.onEvents(pendingBackfillEvs, 'backfill');
-          }
-          ch.hydrating = false;
-          ch.hydratePromise = null;
-          ch.targetPages = 0;
-          updateHistoryFooter();
-        }
-      })();
-      ch.hydratePromise = run;
-      return run;
+          if (opts.onEvents && evs.length) opts.onEvents(evs, 'backfill');
+        },
+      });
     }
 
     function updateColumnHeader(session) {
@@ -7148,7 +7083,8 @@ export function createLiveUi(ctx) {
         ch.reconnectTimer = null;
       }
       const base = opts.isTelemetryHub ? rootWsUrl('telemetry') : rootWsUrl('live', room);
-      const url = !opts.isTelemetryHub && ch.seq > 0 ? `${base}&since_seq=${ch.seq}` : base;
+      const sentSinceSeq = opts.isTelemetryHub ? 0 : computeReconnectSinceSeq(ch);
+      const url = !opts.isTelemetryHub && sentSinceSeq > 0 ? `${base}&since_seq=${sentSinceSeq}` : base;
       const ws = new WebSocket(url);
       ch.ws = ws;
       const telSessionSeen = opts.isTelemetryHub ? new Map() : null;
@@ -7197,7 +7133,7 @@ export function createLiveUi(ctx) {
             else if ((ch.store ? ch.store.count() : ch.fallbackEvents.length) === 0) {
               queueEvents([{ seq: 0, ts: nowMs, kind: 'status', text: opts.emptyMsg }], 'hello');
             }
-            if (!msg.has_more_events && evs.length) {
+            if (shouldMarkTelemetryHydratedAll(msg, ch, evs)) {
               ch.hydratedAll = true;
               updateHistoryFooter();
             }
@@ -7240,17 +7176,22 @@ export function createLiveUi(ctx) {
           } else if ((ch.store ? ch.store.count() : ch.fallbackEvents.length) === 0) {
             queueEvents([{ seq: 0, ts: Date.now(), kind: 'status', text: opts.emptyMsg }], 'hello');
           }
-          if (msg.has_more_before) {
-            const srvTotal = Number(msg.session?.total_events || ch.totalServerEvents || 0);
-            if (srvTotal > 0 && srvTotal <= 1500) {
-              setTimeout(() => hydrateFullHistory(2), 40);
-            } else {
-              updateHistoryFooter();
-            }
-          } else if (msg.events?.length) {
-            ch.hydratedAll = true;
-            updateHistoryFooter();
-          }
+          reconcileLiveHello(ch, msg, sentSinceSeq, {
+            room,
+            ensureWasmStore,
+            ingestBatch,
+            updateHistoryFooter,
+            onBatchAdded: (evs) => {
+              if (livePaneEl.hidden) ch.indexDirty = true;
+              else { ch.indexDirty = false; rebuildIndexAndOffsets('backfill', 0); }
+              if (opts.onEvents) opts.onEvents(evs, 'backfill');
+            },
+            scheduleOlderHydration: (m) => {
+              const srvTotal = Number(m.session?.total_events || ch.totalServerEvents || 0);
+              if (srvTotal > 0 && srvTotal <= 1500) setTimeout(() => hydrateFullHistory(2), 40);
+              else updateHistoryFooter();
+            },
+          });
         } else if (msg.type === 'batch' || msg.type === 'reset') {
           // Forever append-only: NEVER clear existing history on client
           queueEvents(msg.events || [], 'batch');
@@ -7261,6 +7202,7 @@ export function createLiveUi(ctx) {
       ws.addEventListener('close', () => {
         if (pingTimer) clearInterval(pingTimer);
         if (ch.ws === ws) ch.ws = null;
+        abortForwardGapFill(ch);
         if (ch.wantConnected) {
           ch.reconnectAttempt = Math.min(ch.reconnectAttempt + 1, 6);
           renderLiveStatePill(opts.statusEl, 'reconn', 'RECONNECTING');
@@ -7271,6 +7213,7 @@ export function createLiveUi(ctx) {
 
     function disconnect(reason = 'closed') {
       ch.wantConnected = false;
+      abortForwardGapFill(ch);
       if (ch.flushTimer) {
         clearTimeout(ch.flushTimer);
         ch.flushTimer = null;
