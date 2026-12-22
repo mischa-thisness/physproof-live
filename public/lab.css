@@ -6,6 +6,7 @@
 .lab-tb-left,
 .lab-tb-right{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .lab-e4-badge{background:rgba(56,232,255,0.14);border:1px solid var(--neon);color:var(--neon);font-weight:700}
+.lab-tb-right{min-height:22px}
 .lab-tb-title{font-weight:700;color:var(--ink);font-size:var(--fs-md);letter-spacing:0.03em}
 .lab-causal-pill{font-weight:700;letter-spacing:0.04em}
 .lab-causal-retro{border-color:var(--neon);color:var(--neon);background:rgba(56,232,255,0.10)}
@@ -78,6 +79,8 @@
 .lab-firewall-box{border:1px solid var(--rule-hi);background:#06090f;padding:7px 9px;font-size:10.5px;color:var(--ink-2);line-height:1.45}
 .lab-suite-tabs{display:flex;flex-wrap:wrap;gap:5px}
 .lab-suite-tab{gap:5px;min-height:var(--ctrl-h);border:1px solid var(--rule-hi);border-radius:var(--radius-ctrl);padding:0 10px;font-size:var(--fs-ctrl)}
+/* Hold the 13px icon slot until viz_kit.js supplies the icon, so tabs never re-wrap after first paint */
+.lab-suite-tab:not(:has(.lab-tab-ico))::before{content:"";flex:0 0 13px;width:13px;height:13px}
 .lab-p3-steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .lab-dl-btn{font-weight:700;padding:0 11px}
 .lab-extra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
