@@ -1,3 +1,33 @@
+declare module '*counts_generated.js' {
+  export const COUNTS: Readonly<{
+    schema: string;
+    version: string;
+    toolchain: string;
+    lean_version: string;
+    lean_minor: string;
+    proofs_total: number;
+    proofs_physproof: number;
+    proofs_system: number;
+    proofs_zero_axioms: number;
+    docs_indexed: number;
+    predictions: number;
+    refutations: number;
+    bands: number;
+    citations: number;
+    citations_verified: number;
+    citations_manual: number;
+    citations_banned_control: number;
+    glossary_terms: number;
+    mcp_tools: number;
+    mcp_resources: number;
+    hensen_gz_bytes: number;
+    hensen_raw_bytes: number;
+    hensen_kb: string;
+    hensen_decls: number;
+    hensen_zero_axioms: boolean;
+  }>;
+}
+
 declare module '*glossary_data.js' {
   export interface GlossarySource {
     label: string;

@@ -144,7 +144,7 @@ test('Wave 2 Multi-Closure UI Wiring, Receipt Honesty & DataCite DOI Fallback', 
   assert.ok(!/innerHTML\s*=/.test(questJs), 'lab_quest.js must never use innerHTML');
   assert.ok(!/\.style\.|setAttribute\(\s*['"]style['"]|style\s*=/.test(qCode), 'lab_quest.js must contain zero inline styles');
 
-  // Palette updated to >=71 proofs & verify_dossiers.py supports DataCite DOI fallback (Zenodo/CERN/NIST/HEPData)
-  assert.ok(/Verify 7[1-9] Proofs in Browser \(nanoda_lib\)/.test(palJs));
+  // Palette reads live proof count from single-source COUNTS & verify_dossiers.py supports DataCite DOI fallback
+  assert.ok(palJs.includes('COUNTS.proofs_total') && palJs.includes('Proofs in Browser (nanoda_lib)'));
   assert.ok(vdPy.includes('def _fetch_datacite_doi') && vdPy.includes('api.datacite.org/dois/'));
 });

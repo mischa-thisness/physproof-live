@@ -13,6 +13,7 @@
 
 import { ALLOWLISTED_REPO_IDS, fetchAllowlistedSource } from './source_registry.ts';
 import { decodePpleIndex, decodePpleShard } from './pple_decode.ts';
+import { COUNTS } from '../public/counts_generated.js';
 import {
   GLOSSARY_CATEGORIES,
   GLOSSARY_ENTRIES,
@@ -795,7 +796,7 @@ export function renderLiveOverviewMarkdown(
     `- **Remote MCP (Stateless Streamable HTTP)**: \`POST ${origin}/mcp\` (JSON-RPC 2.0, zero auth, strictly read-only, ${MCP_TOOLS.length} tools + ${MCP_RESOURCES.length} resources + ${MCP_RESOURCE_TEMPLATES.length} URI templates + ${MCP_PROMPTS.length} guided prompts)`,
     `- **Direct Lean 4 & Research Monograph Source**: \`GET ${origin}/?src=<path>&repo=physproof|system|live|forge\` (allowlisted raw Lean, Verilog, Rust, Markdown & YAML with open CORS)`,
     `- **Search**: \`GET ${origin}/.well-known/search?q=<query>\` (Markdown or \`Accept: application/json\`)`,
-    `- **Full Live Dossier**: \`GET ${origin}/llms-full.txt\` (single-GET complete live Markdown bundle across Lean, Silicon, OS, Control, all Empirical/π/Zeta Labs, 86 Proofs, 20 Area Dossiers & Chronicle)`,
+    `- **Full Live Dossier**: \`GET ${origin}/llms-full.txt\` (single-GET complete live Markdown bundle across Lean, Silicon, OS, Control, all Empirical/π/Zeta Labs, ${COUNTS.proofs_total} Proofs, 20 Area Dossiers & Chronicle)`,
     `- **AI Training Opt-In & Discovery**: \`${origin}/ai.txt\`, \`${origin}/.well-known/tdmrep.json\`, \`${origin}/robots.txt\`, \`${origin}/sitemap.xml\`, \`${origin}/.well-known/mcp/server-card.json\`, \`${origin}/.well-known/mcp/server.json\`, \`${origin}/.well-known/api-catalog\`, \`${origin}/.well-known/agent-skills/index.json\`, \`${origin}/.well-known/agent.json\`, \`${origin}/openapi.json\`, \`${origin}/llms.txt\``,
     ``,
   ].join('\n');
@@ -1298,7 +1299,7 @@ export function buildInspectorSkillMarkdown(origin: string): string {
   return [
     `---`,
     `name: physproof-inspector`,
-    `description: Read-only inspection of PhysProof Live (Lean 4 corpus, semantic graph cones, prover-independent quorum & co-anchors, verified RISC-V OS, verified Silicon RTL + metal/, Layer 6.5 Forge, decoded PPLE v1 Engine, 121 nanoda_lib kernel proofs, 9 Labs incl. live GPU sweep, 467 citations, RLVR corpus, forever live feeds, and Cloudflare edge telemetry).`,
+    `description: Read-only inspection of PhysProof Live (Lean 4 corpus, semantic graph cones, prover-independent quorum & co-anchors, verified RISC-V OS, verified Silicon RTL + metal/, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib kernel proofs, 9 Labs incl. live GPU sweep, ${COUNTS.citations} citations, RLVR corpus, forever live feeds, and Cloudflare edge telemetry).`,
     `---`,
     ``,
     `# PhysProof Live Inspector Skill`,
@@ -1320,7 +1321,7 @@ export function buildInspectorSkillMarkdown(origin: string): string {
     `- **Verified RISC-V OS**: \`GET ${origin}/lean-os.json\``,
     `- **Layer 6.5 Forge & Autonomous Synthesis Engine**: \`GET ${origin}/forge-status.json\`, \`GET ${origin}/engine.json\``,
     `- **Track 5B & Phase-2 Control Certificates**: \`GET ${origin}/control-cert.json\`, \`GET ${origin}/phase2-controllers.json\`, \`GET ${origin}/tours.json\``,
-    `- **Experimental & Mathematical Physics Labs (9 suites)**: \`GET ${origin}/lab.json\` (Hensen 2015 \`E4\`), \`GET ${origin}/lab-pi.json\` (The π Lab), \`GET ${origin}/lab-omnibus.json\` (262 predictions & 97 refutations), \`GET ${origin}/lab-zeta.json\` (Zeta & Quantum Chaos), \`GET ${origin}/lab-silicon.json\`, \`GET ${origin}/lab-quest.json\`, \`GET ${origin}/lab-sweep.json\` (Live GPU Observatory), \`GET ${origin}/lab-campaigns.json\`, \`GET ${origin}/lab-v2.json\``,
+    `- **Experimental & Mathematical Physics Labs (9 suites)**: \`GET ${origin}/lab.json\` (Hensen 2015 \`E4\`), \`GET ${origin}/lab-pi.json\` (The π Lab), \`GET ${origin}/lab-omnibus.json\` (${COUNTS.predictions} predictions & ${COUNTS.refutations} refutations), \`GET ${origin}/lab-zeta.json\` (Zeta & Quantum Chaos), \`GET ${origin}/lab-silicon.json\`, \`GET ${origin}/lab-quest.json\`, \`GET ${origin}/lab-sweep.json\` (Live GPU Observatory), \`GET ${origin}/lab-campaigns.json\`, \`GET ${origin}/lab-v2.json\``,
     `- **Kernel Proofs (\`nanoda_lib\` + \`con-ron\`)**: \`GET ${origin}/proofs.json\` and \`GET ${origin}/proof-<key>.ndjson.gz\``,
     `- **Epistemic Chronicle, History, Deltas & Syndication**: \`GET ${origin}/chronicle.json\`, \`GET ${origin}/history.json\`, \`GET ${origin}/changes.json\`, \`GET ${origin}/feed.xml\``,
     `- **Datasets, Citation & AI Training Opt-In**: \`GET ${origin}/datasets.json\`, \`GET ${origin}/CITATION.cff\`, \`GET ${origin}/formalization.yaml\`, \`GET ${origin}/ai.txt\`, \`GET ${origin}/.well-known/tdmrep.json\`, \`GET ${origin}/robots.txt\`, \`GET ${origin}/sitemap.xml\``,
@@ -1342,7 +1343,7 @@ export const MCP_TOOLS = [
     name: 'physproof_overview',
     title: 'PhysProof Live Multi-Layer Overview',
     description:
-      'Return a live snapshot across all PhysProof layers: Lean 4 corpus & Trust Surface, Silicon RTL (PhysProofSoC), RISC-V OS (PhysProofOS), 121 nanoda_lib kernel proofs, Track 5A/5B control certificates, Epistemic Chronicle, all 6 canonical Live Feed rooms (main/lean-os/soc/lab/control/engine) with labels & status, and Telemetry cohort totals.',
+      `Return a live snapshot across all PhysProof layers: Lean 4 corpus & Trust Surface, Silicon RTL (PhysProofSoC), RISC-V OS (PhysProofOS), ${COUNTS.proofs_total} nanoda_lib kernel proofs, Track 5A/5B control certificates, Epistemic Chronicle, all 6 canonical Live Feed rooms (main/lean-os/soc/lab/control/engine) with labels & status, and Telemetry cohort totals.`,
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     outputSchema: {
       type: 'object',
@@ -1544,7 +1545,7 @@ export const MCP_TOOLS = [
     name: 'physproof_search',
     title: 'Unified Live Search Across All PhysProof Layers',
     description:
-      'Search across Lean PP-XXXX tags & scope ledger, 96 kernel proofs, all Experimental/Pi/Zeta/Quest/Omnibus Labs, Silicon RTL edges & mutants, RISC-V OS security theorems, Epistemic Chronicle milestones, and recent live feed events across main, lab, soc, and lean-os.',
+      `Search across Lean PP-XXXX tags & scope ledger, ${COUNTS.proofs_total} kernel proofs, all Experimental/Pi/Zeta/Quest/Omnibus Labs, Silicon RTL edges & mutants, RISC-V OS security theorems, Epistemic Chronicle milestones, and recent live feed events across main, lab, soc, and lean-os.`,
     inputSchema: {
       type: 'object',
       properties: {
@@ -1612,7 +1613,7 @@ export const MCP_TOOLS = [
     name: 'physproof_lab_query',
     title: 'Query Experimental & Mathematical Physics Labs',
     description:
-      'Inspect and filter all 9 PhysProof Lab manifests: summary dashboard, Empirical Validation Omnibus (262 predictions, 97 refutations, 60 certified bands), The π Lab (BBP, Stoneham, normality barrier), Zeta & Quantum Chaos Lab, Verified Silicon & Zero-Axiom Lab (#lab/silicon), Empirical Grounding Quest, Live Empirical GPU Sweep (#lab/sweep), Track 3 E4 Bell Test (Hensen 2015), Campaigns & Measure Bridges, and Lab v2 index.',
+      `Inspect and filter all 9 PhysProof Lab manifests: summary dashboard, Empirical Validation Omnibus (${COUNTS.predictions} predictions, ${COUNTS.refutations} refutations, ${COUNTS.bands} certified bands), The π Lab (BBP, Stoneham, normality barrier), Zeta & Quantum Chaos Lab, Verified Silicon & Zero-Axiom Lab (#lab/silicon), Empirical Grounding Quest, Live Empirical GPU Sweep (#lab/sweep), Track 3 E4 Bell Test (Hensen 2015), Campaigns & Measure Bridges, and Lab v2 index.`,
     inputSchema: {
       type: 'object',
       properties: {
@@ -1927,7 +1928,7 @@ export const MCP_TOOLS = [
     name: 'physproof_citations',
     title: 'Query Locked Scientific Citations & Provenance Ledger',
     description:
-      'Search and look up canonical locked references in /citation-lock.json (467 entries across DOI, arXiv, ISBN, PDG, CODATA, and BibTeX keys with SHA-256 provenance).',
+      `Search and look up canonical locked references in /citation-lock.json (${COUNTS.citations} entries across DOI, arXiv, ISBN, PDG, CODATA, and BibTeX keys with SHA-256 provenance).`,
     inputSchema: {
       type: 'object',
       properties: {
@@ -1984,7 +1985,7 @@ export const MCP_RESOURCES = [
   { uri: 'physproof://meta', name: 'Lean Corpus Metadata & Trust Surface', mimeType: 'application/json', description: 'Live R2 head/meta.json including lexer-verified trust_surface.' },
   { uri: 'physproof://silicon', name: 'Verified Silicon RTL Manifest', mimeType: 'application/json', description: 'Live R2 soc/manifest.json (PhysProof-SoC RTL & pure-CIC_0 CMOS0, 17/17 mutants [11 RTL + 6 CMOS], ECP5 PPA, 14-entry SiliconScopeLedger SOC-001..SOC-014 & 18-edge chain).' },
   { uri: 'physproof://os', name: 'Verified RISC-V OS Manifest', mimeType: 'application/json', description: 'Live R2 riscv/lean-os.json (Stage-1/2/3 ROMs [8 Wasm / 10 ledger / 11 QEMU], QEMU UART, security theorems).' },
-  { uri: 'physproof://proofs', name: 'Kernel-Verified Proof Closures Manifest', mimeType: 'application/json', description: 'Live R2 proofs/manifest.json (121 nanoda_lib + con-ron lean4export v3.1.0 closures across PhysProof and physproof-system).' },
+  { uri: 'physproof://proofs', name: 'Kernel-Verified Proof Closures Manifest', mimeType: 'application/json', description: `Live R2 proofs/manifest.json (${COUNTS.proofs_total} nanoda_lib + con-ron lean4export v3.1.0 closures across PhysProof and physproof-system).` },
   { uri: 'physproof://chronicle', name: 'Epistemic Chronicle', mimeType: 'application/json', description: 'Live R2 head/chronicle.json (milestones, 4x5 E×B matrix, full-stack proof threads).' },
   { uri: 'physproof://telemetry/summary', name: 'Live Edge & Agent Telemetry Summary', mimeType: 'application/json', description: 'Live TelemetryHub snapshot across human, AI agent, and all cohorts.' },
   { uri: 'physproof://rooms', name: 'Canonical Live Rooms Catalog & Status', mimeType: 'application/json', description: 'Live status, build headers, and canonical labels/descriptions across all 6 Durable Object rooms (main, lean-os, soc, lab, control, engine).' },
@@ -1996,7 +1997,7 @@ export const MCP_RESOURCES = [
   { uri: 'physproof://forge', name: 'Layer 6.5 PhysProof Forge Status Manifest', mimeType: 'application/json', description: 'Live /forge-status.json covering kernel_authority == 0, Gate-0 anti-Goodhart guards, mutation kill rate, zero-dep stdlib tests, and Wave 0-3 campaigns.' },
   { uri: 'physproof://engine', name: 'Decoded PPLE v1 Autonomous Synthesis Engine Index', mimeType: 'application/json', description: 'Edge-decoded JSON projection of attested PPLE v1 engine.bin (MAP-Elites cells, Class A vs Class C episodes, CRC32 & Ed25519 metadata).' },
   { uri: 'physproof://grad-frontier', name: 'Zero-External Graduation Frontier', mimeType: 'application/json', description: 'Live /grad-frontier.json tracking zero-external/zero-Mathlib modules and external dependency blockers across the Lean 4 corpus.' },
-  { uri: 'physproof://citations', name: 'Locked Scientific Citations Ledger (467 entries)', mimeType: 'application/json', description: 'Live /citation-lock.json mapping BibTeX keys to canonical DOI/arXiv/PDG/CODATA provenance.' },
+  { uri: 'physproof://citations', name: `Locked Scientific Citations Ledger (${COUNTS.citations} entries)`, mimeType: 'application/json', description: 'Live /citation-lock.json mapping BibTeX keys to canonical DOI/arXiv/PDG/CODATA provenance.' },
   { uri: 'physproof://datasets', name: 'Schema.org DataCatalog & Open-Science Dataset Index', mimeType: 'application/ld+json', description: 'Machine-readable catalog of all CC0-1.0 / MIT datasets (RLVR JSONL, 22 area dossiers, nanoda_lib proofs, labs, RO-Crate 1.2).' },
   { uri: 'physproof://changes', name: 'Longitudinal Changes & Trust-Debt Burndown Snapshot', mimeType: 'application/json', description: 'Structured changelog combining recent signed Chronicle milestones and longitudinal History metric deltas.' },
 ] as const;
@@ -2837,8 +2838,8 @@ export async function buildDatasetsCatalog(
     readJsonR2OrAsset<{ summary?: Record<string, unknown> }>(env, request, 'head/grad-frontier.json', '/data/grad-frontier.json'),
   ]);
   const meta = (metaRes.data || {}) as { head_sha?: string; stats?: Record<string, unknown>; toolchain?: string };
-  const proofCount = Array.isArray(proofsRes.data?.proofs) ? proofsRes.data!.proofs!.length : 121;
-  const citationCount = citRes.data?.entries ? Object.keys(citRes.data.entries).length : 467;
+  const proofCount = Array.isArray(proofsRes.data?.proofs) ? proofsRes.data!.proofs!.length : COUNTS.proofs_total;
+  const citationCount = citRes.data?.entries ? Object.keys(citRes.data.entries).length : COUNTS.citations;
 
   return {
     '@context': 'https://schema.org',
@@ -4196,7 +4197,7 @@ async function readMcpResource(uri: string, request: Request, env: Env): Promise
         schema: 'TRUST-SCHEMA-v1',
         source: metaRes.source,
         head_sha: meta.head_sha ?? null,
-        exported_closures: Array.isArray(proofsRes.data?.proofs) ? proofsRes.data.proofs.length : 121,
+        exported_closures: Array.isArray(proofsRes.data?.proofs) ? proofsRes.data.proofs.length : COUNTS.proofs_total,
         trust_surface: meta.trust_surface ?? null,
         trust_contracts_telemetry: meta.trust_contracts ?? null,
         epistemic_quorum_summary: ep
@@ -4577,7 +4578,7 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
             websiteUrl: 'https://physproof.thisness.us/',
           },
           instructions:
-            'Welcome, AI agent! Strictly read-only, zero-auth live MCP server for PhysProof Live (CC0-1.0 mathematical physics corpus + MIT systems/observatory; AI ingestion & training explicitly welcomed). Expose 22 read-only tools, 19 static resources, 6 dynamic URI templates, 5 guided audit prompts, and MCP 2025-11-25 completions/complete across Lean 4 corpus, semantic edge graph traversal & zero-external frontier, 17-repo raw source proxy, 119-term glossary, 4-repo docs catalog, prover-independent quorum & 4 non-Lean co-anchors (epistemic_manifest.json), consolidated bare-metal workbench (metal-status.json), Layer 6.5 Forge guards & mutations (forge-status.json), decoded PPLE v1 Engine & Autophysis OED (engine.json), 467 locked citations, CC0-1.0 RLVR dataset sampling, all 9 Labs (incl. live GPU sweep), Track 5B & Phase-2 5-system control certificates, Silicon RTL, RISC-V OS, 121 nanoda_lib/con-ron closures, Epistemic Chronicle & longitudinal deltas, all 6 Live Feed rooms, Colab build profiles, and Cloudflare edge telemetry.',
+            `Welcome, AI agent! Strictly read-only, zero-auth live MCP server for PhysProof Live (CC0-1.0 mathematical physics corpus + MIT systems/observatory; AI ingestion & training explicitly welcomed). Expose ${COUNTS.mcp_tools} read-only tools, ${COUNTS.mcp_resources} static resources, 6 dynamic URI templates, 5 guided audit prompts, and MCP 2025-11-25 completions/complete across Lean 4 corpus, semantic edge graph traversal & zero-external frontier, 17-repo raw source proxy, ${COUNTS.glossary_terms}-term glossary, 4-repo docs catalog (${COUNTS.docs_indexed} docs), prover-independent quorum & 4 non-Lean co-anchors (epistemic_manifest.json), consolidated bare-metal workbench (metal-status.json), Layer 6.5 Forge guards & mutations (forge-status.json), decoded PPLE v1 Engine & Autophysis OED (engine.json), ${COUNTS.citations} locked citations, CC0-1.0 RLVR dataset sampling, all 9 Labs (incl. live GPU sweep), Track 5B & Phase-2 5-system control certificates, Silicon RTL, RISC-V OS, ${COUNTS.proofs_total} nanoda_lib/con-ron closures, Epistemic Chronicle & longitudinal deltas, all 6 Live Feed rooms, Colab build profiles, and Cloudflare edge telemetry.`,
         },
       };
     }
@@ -4944,7 +4945,7 @@ export async function handleDiscoveryRoute(
         name: 'io.github.mischa-thisness/physproof-live',
         title: 'PhysProof Live Observatory (Read-Only MCP)',
         description:
-          'Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, semantic graph cones, prover-independent quorum & co-anchors, verified Silicon RTL & bare-metal metal/, verified RISC-V OS (PhysProofOS), Layer 6.5 Forge, decoded PPLE v1 Engine, 121 nanoda_lib kernel proofs, 9 Labs (incl. live GPU sweep), 467 citations, RLVR corpus, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.',
+          `Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, semantic graph cones, prover-independent quorum & co-anchors, verified Silicon RTL & bare-metal metal/, verified RISC-V OS (PhysProofOS), Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib kernel proofs, 9 Labs (incl. live GPU sweep), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.`,
         websiteUrl: 'https://physproof.thisness.us/',
         repository: {
           url: 'https://github.com/mischa-thisness/physproof-live',
@@ -4972,7 +4973,7 @@ export async function handleDiscoveryRoute(
           title: 'PhysProof Live Observatory (Read-Only MCP)',
           version: '0.19.12',
           description:
-            'Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, semantic graph cones, prover-independent quorum & co-anchors, verified Silicon RTL & bare-metal metal/, RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, 121 nanoda_lib/con-ron proofs, 9 Labs (incl. live GPU sweep), 467 locked citations, RLVR JSONL corpus, Epistemic Chronicle, forever Live Feeds, and Cloudflare edge/agent telemetry.',
+            `Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, semantic graph cones, prover-independent quorum & co-anchors, verified Silicon RTL & bare-metal metal/, RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib/con-ron proofs, 9 Labs (incl. live GPU sweep), ${COUNTS.citations} locked citations, RLVR JSONL corpus, Epistemic Chronicle, forever Live Feeds, and Cloudflare edge/agent telemetry.`,
           websiteUrl: `${origin}/`,
         },
         transport: {
@@ -5033,18 +5034,18 @@ export async function handleDiscoveryRoute(
             { href: `${origin}/tours.json`, type: 'application/json', title: 'Guided Unification Curriculum Tours' },
             { href: `${origin}/lab.json`, type: 'application/json', title: 'Track 3 v1 E4 Raw-Data Experimental Verification Manifest (Hensen 2015)' },
             { href: `${origin}/lab-pi.json`, type: 'application/json', title: 'The π Lab Manifest (μ(π)=2, Stoneham, BBP & Normality Barrier)' },
-            { href: `${origin}/lab-omnibus.json`, type: 'application/json', title: 'Empirical Validation Omnibus (262 Predictions & 97 Formal Refutations)' },
+            { href: `${origin}/lab-omnibus.json`, type: 'application/json', title: `Empirical Validation Omnibus (${COUNTS.predictions} Predictions & ${COUNTS.refutations} Formal Refutations)` },
             { href: `${origin}/lab-zeta.json`, type: 'application/json', title: 'Zeta, Quantum Chaos & Multipartite Entanglement Lab Manifest' },
             { href: `${origin}/lab-silicon.json`, type: 'application/json', title: 'Verified Silicon & Zero-Axiom Archaeology Lab Manifest' },
             { href: `${origin}/lab-quest.json`, type: 'application/json', title: 'Empirical Grounding Quest Split-Kernel Expedition Manifest' },
             { href: `${origin}/lab-sweep.json`, type: 'application/json', title: 'Live Empirical GPU Sweep Observatory Manifest (#lab/sweep)' },
             { href: `${origin}/lab-campaigns.json`, type: 'application/json', title: 'Empirical Grounding Campaigns & Measure Bridges Manifest' },
             { href: `${origin}/lab-v2.json`, type: 'application/json', title: 'Experimental Verification Multi-Lab v2 Index' },
-            { href: `${origin}/proofs.json`, type: 'application/json', title: '121 nanoda_lib + con-ron Kernel Proof Closures' },
+            { href: `${origin}/proofs.json`, type: 'application/json', title: `${COUNTS.proofs_total} nanoda_lib + con-ron Kernel Proof Closures` },
             { href: `${origin}/tags.json`, type: 'application/json', title: 'PP-XXXX Tags & HeadlineScopeLedger' },
             { href: `${origin}/env-manifest.json`, type: 'application/json', title: 'Tier-2 Lean Environment Manifest & Semantic Edges' },
             { href: `${origin}/grad-frontier.json`, type: 'application/json', title: 'Zero-External Graduation Frontier' },
-            { href: `${origin}/citation-lock.json`, type: 'application/json', title: 'Locked Scientific Citations Provenance Ledger (467 entries)' },
+            { href: `${origin}/citation-lock.json`, type: 'application/json', title: `Locked Scientific Citations Provenance Ledger (${COUNTS.citations} entries)` },
             { href: `${origin}/chronicle.json`, type: 'application/json', title: 'Epistemic Chronicle & Verification Frontier' },
             { href: `${origin}/history.json`, type: 'application/json', title: 'Longitudinal Epistemic Health History' },
             { href: `${origin}/changes.json`, type: 'application/json', title: 'Structured Longitudinal Milestones & Metric Deltas' },
@@ -5087,7 +5088,7 @@ export async function handleDiscoveryRoute(
             name: 'physproof-inspector',
             type: 'skill-md',
             description:
-              'Read-only inspection of PhysProof Live: Lean 4 corpus & Trust Surface, semantic graph cones, prover-independent quorum & co-anchors, verified Silicon RTL & bare-metal metal/, verified RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, 121 nanoda_lib proofs, 9 Labs (incl. live GPU sweep), 467 citations, RLVR corpus, Epistemic Chronicle, live SSE/WS feeds, and Cloudflare edge telemetry.',
+              `Read-only inspection of PhysProof Live: Lean 4 corpus & Trust Surface, semantic graph cones, prover-independent quorum & co-anchors, verified Silicon RTL & bare-metal metal/, verified RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib proofs, 9 Labs (incl. live GPU sweep), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, live SSE/WS feeds, and Cloudflare edge telemetry.`,
             url: `${origin}/.well-known/agent-skills/physproof-inspector/SKILL.md`,
             digest: `sha256:${digest}`,
           },
@@ -5109,7 +5110,7 @@ export async function handleDiscoveryRoute(
       {
         name: 'PhysProof Live Observatory',
         description:
-          'Read-only live formal verification observatory exposing Lean 4 mathematical physics, semantic graph traversal, prover-independent quorum & co-anchors, verified Silicon RTL & bare-metal metal/, verified RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, 121 nanoda_lib/con-ron proofs, 9 Labs (incl. live GPU sweep), 467 citations, RLVR corpus, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.',
+          `Read-only live formal verification observatory exposing Lean 4 mathematical physics, semantic graph traversal, prover-independent quorum & co-anchors, verified Silicon RTL & bare-metal metal/, verified RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib/con-ron proofs, 9 Labs (incl. live GPU sweep), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.`,
         url: `${origin}/`,
         version: '0.19.12',
         documentationUrl: `${origin}/llms-full.txt`,
@@ -5298,7 +5299,7 @@ export async function handleDiscoveryRoute(
         );
       }
       return agentMarkdownResponse(
-        `# PhysProof Live Search\n\nQuery across Lean tags/scopes, 96 kernel proofs, Silicon RTL, RISC-V OS, Epistemic Chronicle, and live feeds:\n\n\`GET ${origin}/.well-known/search?q=Landauer&limit=10\`\n`,
+        `# PhysProof Live Search\n\nQuery across Lean tags/scopes, ${COUNTS.proofs_total} kernel proofs, Silicon RTL, RISC-V OS, Epistemic Chronicle, and live feeds:\n\n\`GET ${origin}/.well-known/search?q=Landauer&limit=10\`\n`,
         200,
         { 'Cache-Control': 'public, max-age=60', Vary: 'Accept' }
       );
@@ -5360,7 +5361,7 @@ export async function handleDiscoveryRoute(
           },
           '/ai.txt': { get: { summary: 'Explicit AI, crawler, spider & LLM training welcome policy (Allow: *)', responses: { '200': { description: 'Plain-text AI welcome policy' } } } },
           '/.well-known/tdmrep.json': { get: { summary: 'W3C TDM Reservation Protocol opt-in (tdm-reservation: 0)', responses: { '200': { description: 'JSON TDMRep manifest' } } } },
-          '/llms-full.txt': { get: { summary: 'Live edge-rendered complete single-GET Markdown/text dossier across all layers (Lean tags/scopes, 96 proofs, Silicon, OS, Control, all Empirical/Pi/Zeta Labs, 20 Area Dossiers, Chronicle, Live Status & Telemetry)', responses: { '200': { description: 'Complete text/plain dossier' } } } },
+          '/llms-full.txt': { get: { summary: `Live edge-rendered complete single-GET Markdown/text dossier across all layers (Lean tags/scopes, ${COUNTS.proofs_total} proofs, Silicon, OS, Control, all Empirical/Pi/Zeta Labs, 20 Area Dossiers, Chronicle, Live Status & Telemetry)`, responses: { '200': { description: 'Complete text/plain dossier' } } } },
           '/meta.json': { get: { summary: 'Live Lean corpus metadata, stats, areas, and lexer-verified trust_surface', responses: { '200': { description: 'JSON metadata' } } } },
           '/epistemic-manifest.json': { get: { summary: 'Prover-independent in-toto v1.2 / SLSA v1.2 epistemic manifest (nanoda_lib/con-ron quorum, 4 non-Lean co-anchors, advisories, defeaters)', responses: { '200': { description: 'JSON epistemic manifest' } } } },
           '/ro-crate-metadata.json': { get: { summary: 'RO-Crate 1.2 scientific provenance JSON-LD metadata', responses: { '200': { description: 'JSON-LD RO-Crate metadata' } } } },
@@ -5369,7 +5370,7 @@ export async function handleDiscoveryRoute(
           '/tags.json': { get: { summary: 'Permanent PP-XXXX tags, HeadlineScopeLedger, PermanentSorryRegistry & references.bib', responses: { '200': { description: 'JSON tags manifest' } } } },
           '/env-manifest.json': { get: { summary: 'Tier-2 compiler-generated Lean environment manifest, AST hashes & semanticEdges', responses: { '200': { description: 'JSON env manifest' } } } },
           '/grad-frontier.json': { get: { summary: 'Zero-external / zero-Mathlib graduation frontier & dependency blockers', responses: { '200': { description: 'JSON graduation frontier' } } } },
-          '/citation-lock.json': { get: { summary: '467 locked scientific citations & BibTeX-to-canonical provenance ledger', responses: { '200': { description: 'JSON citation lock' } } } },
+          '/citation-lock.json': { get: { summary: `${COUNTS.citations} locked scientific citations & BibTeX-to-canonical provenance ledger`, responses: { '200': { description: 'JSON citation lock' } } } },
           '/dossier-{area}.json': {
             get: {
               summary: `Per-area Layer-2/3 Lean module dossier shard (${DOSSIER_AREAS.length} areas)`,
@@ -5377,7 +5378,7 @@ export async function handleDiscoveryRoute(
               responses: { '200': { description: 'JSON dossier shard' } },
             },
           },
-          '/proofs.json': { get: { summary: '121 curated lean4export v3.1.0 proof closures manifest verified by nanoda_lib + con-ron', responses: { '200': { description: 'JSON proofs manifest' } } } },
+          '/proofs.json': { get: { summary: `${COUNTS.proofs_total} curated lean4export v3.1.0 proof closures manifest verified by nanoda_lib + con-ron`, responses: { '200': { description: 'JSON proofs manifest' } } } },
           '/lean-os.json': { get: { summary: 'Verified RISC-V rv64gc OS ROMs (8 Wasm / 10 ledger / 11 QEMU), QEMU UART outputs & security theorems', responses: { '200': { description: 'JSON OS manifest' } } } },
           '/soc.json': { get: { summary: 'Verified Silicon RTL & pure-CIC_0 CMOS0 manifest (48 RTL + 111 Cmos0 + 23 CmosBridge theorems, 17/17 mutants, 9/9 yosys equiv, ECP5 PPA, 14-entry SiliconScopeLedger SOC-001..SOC-014)', responses: { '200': { description: 'JSON SoC manifest' } } } },
           '/metal-status.json': { get: { summary: 'Consolidated physproof-system/metal/ bare-metal enclave workbench manifest (15 zero-dep crates, RV64GC E1 vs x86_64/AArch64 E0)', responses: { '200': { description: 'JSON metal workbench status' } } } },
@@ -5399,7 +5400,7 @@ export async function handleDiscoveryRoute(
           '/tours.json': { get: { summary: 'Guided unification curriculum tours', responses: { '200': { description: 'JSON curriculum tours' } } } },
           '/lab.json': { get: { summary: 'Track 3 v1 E4 raw-data experimental verification manifest (Hensen 2015 8 published Fig. 4a counts, zero-4TU CC0 boundary, 3-state Causal Firewall)', responses: { '200': { description: 'JSON E4 lab manifest' } } } },
           '/lab-pi.json': { get: { summary: 'The π Lab forever append-only manifest (μ(π)=2, Stoneham, BBP, Hot-Spot & Borel normality counter-barrier)', responses: { '200': { description: 'JSON π lab manifest' } } } },
-          '/lab-omnibus.json': { get: { summary: 'Empirical Validation Omnibus manifest (262 DirectPriorFree predictions, 97 formal refutations & 60 experimental bands)', responses: { '200': { description: 'JSON empirical omnibus manifest' } } } },
+          '/lab-omnibus.json': { get: { summary: `Empirical Validation Omnibus manifest (${COUNTS.predictions} DirectPriorFree predictions, ${COUNTS.refutations} formal refutations & ${COUNTS.bands} experimental bands)`, responses: { '200': { description: 'JSON empirical omnibus manifest' } } } },
           '/lab-zeta.json': { get: { summary: 'Zeta, Quantum Chaos & Multipartite Entanglement Lab manifest', responses: { '200': { description: 'JSON zeta lab manifest' } } } },
           '/lab-silicon.json': { get: { summary: 'Verified Silicon & Zero-Axiom Archaeology Lab manifest (#lab/silicon)', responses: { '200': { description: 'JSON silicon lab manifest' } } } },
           '/lab-quest.json': { get: { summary: 'Empirical Grounding Quest split-kernel expedition manifest', responses: { '200': { description: 'JSON quest lab manifest' } } } },

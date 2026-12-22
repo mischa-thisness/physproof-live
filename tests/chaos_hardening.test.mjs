@@ -324,6 +324,7 @@ test('Chaos 6: Wasm byte caps, SIMD graph.wasm shrink, & frontend/worker hardeni
   assert.ok(appSrc.includes("currentMode !== 'soc' || Boolean(st['soc-wave'])"));
   assert.ok(appSrc.includes("currentMode !== 'control' || Boolean(st['ctrl-phase'] && st['ctrl-osc'])"));
 
+  const counts = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'counts.json'), 'utf8'));
   const htmlSrc = fs.readFileSync(path.join(ROOT, 'public', 'index.html'), 'utf8');
-  assert.ok(htmlSrc.includes('id="stack-proof-cnt">121<'));
+  assert.ok(htmlSrc.includes(`id="stack-proof-cnt">${counts.proofs_total}<`));
 });

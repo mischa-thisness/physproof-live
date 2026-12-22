@@ -2,6 +2,8 @@
 // Strictly lazy-loaded via /md_viewer.js (+0 B cold boot, +0 B on TRUST.md bodies, zero innerHTML, zero inline styles, 0 Hz static).
 // Dual-layer format: `${plainAndDetail}\x1e${whyItMatters}` rendered natively by /tooltips.js (#ppl-tooltip).
 
+import { COUNTS } from './counts_generated.js';
+
 const SEP = '\x1e';
 const tip = (title, tag, tone, body, intuition) => Object.freeze({
   title,
@@ -16,7 +18,7 @@ export const TRUST_HUD_TIPS = Object.freeze({
     'Contract Verified Live',
     'LIVE AUDIT',
     'pure',
-    'Every human-ratified Tier-A safety bound in this TRUST.md was compared right now in your browser against live repository telemetry from R2 (/meta.json) and the 85-closure manifest (/proofs.json), and every bound passed.',
+    `Every human-ratified Tier-A safety bound in this TRUST.md was compared right now in your browser against live repository telemetry from R2 (/meta.json) and the ${COUNTS.proofs_total}-closure manifest (/proofs.json), and every bound passed.`,
     'The safety rules written on this page actually match what is live in production right now—not an outdated marketing claim.'
   ),
   verdict_breach: tip(
@@ -175,11 +177,11 @@ const KEY_TIPS = new Map([
     'Guarantees zero trapdoors around Lean\'s math referee anywhere in the repository.'
   )],
   ['verified_closures', tip(
-    'Verified Standalone Proof Closures (121)',
+    `Verified Standalone Proof Closures (${COUNTS.proofs_total})`,
     'TIER-A RATCHET',
     'pure',
-    'Total exported lean4export 3.1.0 proof closures (79 from Layer-6 PhysProof + 42 from Layers 1–4 physproof-system, including 6 pure-CIC₀ cmos0_* closures) that anyone can independently re-check in their browser via nanoda_lib kernel.wasm (constitutional floor >= 85).',
-    '121 self-contained proofs packaged so your own browser can re-verify them from scratch without trusting our servers.'
+    `Total exported lean4export 3.1.0 proof closures (${COUNTS.proofs_physproof} from Layer-6 PhysProof + ${COUNTS.proofs_system} from Layers 1–4 physproof-system, including 6 pure-CIC₀ cmos0_* closures) that anyone can independently re-check in their browser via nanoda_lib kernel.wasm (constitutional floor >= 85).`,
+    `${COUNTS.proofs_total} self-contained proofs packaged so your own browser can re-verify them from scratch without trusting our servers.`
   )],
   ['wasm_cores', tip(
     '14 Bare-Metal Rust Wasm Cores',

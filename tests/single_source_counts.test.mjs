@@ -1,0 +1,113 @@
+import assert from 'node:assert/strict';
+import { execFileSync, spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+
+import { COUNTS } from '../public/counts_generated.js';
+import { ALL_DOCS } from '../public/docs_data.js';
+import { GLOSSARY_ENTRIES } from '../public/glossary_data.js';
+import { MCP_RESOURCES, MCP_TOOLS } from '../src/agent_interop.ts';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const PY_BIN = process.platform === 'win32' ? 'python' : 'python3';
+
+test('Package 4: public/data/counts.json and public/counts_generated.js match live data sources', () => {
+  const countsJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/counts.json'), 'utf8'));
+  const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+  const meta = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/meta.json'), 'utf8'));
+  const proofs = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/proofs.json'), 'utf8'));
+  const omnibus = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/lab-omnibus.json'), 'utf8'));
+  const citations = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/data/citation-lock.json'), 'utf8'));
+
+  assert.deepEqual(COUNTS, countsJson, 'counts_generated.js must match counts.json byte-for-value');
+  assert.equal(countsJson.version, pkg.version);
+  assert.equal(countsJson.toolchain, meta.toolchain);
+  assert.equal(countsJson.proofs_total, proofs.proofs.length);
+  assert.equal(countsJson.proofs_physproof + countsJson.proofs_system, proofs.proofs.length);
+  assert.equal(countsJson.docs_indexed, ALL_DOCS.length);
+  assert.equal(countsJson.predictions, omnibus.predictions.length);
+  assert.equal(countsJson.refutations, omnibus.refutations.length);
+  assert.equal(countsJson.bands, omnibus.bands.length);
+  assert.equal(countsJson.citations, Object.keys(citations.entries).length);
+  assert.equal(countsJson.glossary_terms, GLOSSARY_ENTRIES.length);
+  assert.equal(countsJson.mcp_tools, MCP_TOOLS.length);
+  assert.equal(countsJson.mcp_resources, MCP_RESOURCES.length);
+
+  // Cold-boot invariant: index.html must not preload counts_generated.js or counts.json
+  const html = fs.readFileSync(path.join(ROOT, 'public/index.html'), 'utf8');
+  assert.ok(!html.includes('counts_generated.js'), 'counts_generated.js must remain +0 B cold boot');
+});
+
+test('Package 4: sync_copy_counts.py --check passes on synced tree and fails if one number is hand-edited', () => {
+  const okOut = execFileSync(PY_BIN, [path.join(ROOT, 'scripts/sync_copy_counts.py'), '--check'], {
+    cwd: ROOT,
+    encoding: 'utf8',
+  });
+  assert.ok(okOut.includes('sync_copy_counts OK'), `Expected OK, got: ${okOut}`);
+
+  // Stage a lightweight temp clone with only the scanned files, hand-edit one number, verify --check exits non-zero
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ppl-counts-drift-'));
+  try {
+    const copyRel = (rel) => {
+      const src = path.join(ROOT, rel);
+      if (!fs.existsSync(src)) return;
+      const dst = path.join(tmpDir, rel);
+      fs.mkdirSync(path.dirname(dst), { recursive: true });
+      fs.copyFileSync(src, dst);
+    };
+    for (const rel of [
+      'package.json',
+      'server.json',
+      'README.md',
+      'AGENTS.md',
+      'TRUST.md',
+      'public/index.html',
+      'public/llms.txt',
+      'public/agent-prompt.txt',
+      'public/counts_generated.js',
+      'public/docs_data.js',
+      'public/glossary_data.js',
+      'public/data/counts.json',
+      'public/data/meta.json',
+      'public/data/proofs.json',
+      'public/data/lab.json',
+      'public/data/lab-quest.json',
+      'public/data/lab-omnibus.json',
+      'public/data/citation-lock.json',
+      'crates/physproof-tips/src/catalog.rs',
+    ]) {
+      copyRel(rel);
+    }
+    for (const folder of ['public', 'src']) {
+      for (const name of fs.readdirSync(path.join(ROOT, folder))) {
+        if (name.endsWith('.js') || name.endsWith('.ts')) copyRel(path.join(folder, name));
+      }
+    }
+
+    // Confirm clean temp copy passes first
+    const cleanRes = spawnSync(PY_BIN, [path.join(ROOT, 'scripts/sync_copy_counts.py'), '--check', '--root', tmpDir], {
+      encoding: 'utf8',
+    });
+    assert.equal(cleanRes.status, 0, `Temp clean copy should pass: ${cleanRes.stdout} ${cleanRes.stderr}`);
+
+    // Mutate one single number by hand (e.g. 468 -> 467 in public/index.html)
+    const htmlPath = path.join(tmpDir, 'public/index.html');
+    const origHtml = fs.readFileSync(htmlPath, 'utf8');
+    const mutatedHtml = origHtml.replace(`${COUNTS.citations} Locked Citations`, `${COUNTS.citations - 1} Locked Citations`);
+    assert.notEqual(mutatedHtml, origHtml, 'Expected citation literal in public/index.html');
+    fs.writeFileSync(htmlPath, mutatedHtml, 'utf8');
+
+    const failRes = spawnSync(PY_BIN, [path.join(ROOT, 'scripts/sync_copy_counts.py'), '--check', '--root', tmpDir], {
+      encoding: 'utf8',
+    });
+    assert.notEqual(failRes.status, 0, 'Hand-editing a count must cause --check to exit non-zero');
+    assert.ok(
+      failRes.stdout.includes('public/index.html'),
+      `Expected failure output to name public/index.html, got: ${failRes.stdout}`
+    );
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});

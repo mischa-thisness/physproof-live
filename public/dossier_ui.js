@@ -1,6 +1,8 @@
 // PhysProof Live — Lazy Module Dossier & 3-Zone Split-Trust Renderer
 // Loaded strictly on demand via import(assetUrl('/dossier_ui.js')) when inspecting a module.
 
+import { COUNTS } from './counts_generated.js';
+
 const FLAG_TRANS_TAINT = 32;
 const FLAG_GUARDED = 64;
 const FLAG_ND = 128;
@@ -386,9 +388,9 @@ export function createDossierUi(ctx) {
         planeTxt = `Plane W + B3 Silicon Bridge · ${silMatch.label} (${silMatch.block})`;
         planeCls = 'c-live';
       } else if (ktEarly?.proof_mass?.nanoda_closure_est_kb) {
-        planeTxt = `Plane C (Lean 4.36 + Mathlib CI) · est. export closure ~${ctx.fmtCompactNum(ktEarly.proof_mass.nanoda_closure_est_kb)} KB`;
+        planeTxt = `Plane C (Lean ${COUNTS.lean_version} + Mathlib CI) · est. export closure ~${ctx.fmtCompactNum(ktEarly.proof_mass.nanoda_closure_est_kb)} KB`;
       } else {
-        planeTxt = 'Plane C (Lean 4.36 + Mathlib CI kernel)';
+        planeTxt = `Plane C (Lean ${COUNTS.lean_version} + Mathlib CI kernel)`;
       }
       addContractRow('PLANE', planeTxt, planeCls);
       frag.appendChild(contractCard);
@@ -1834,7 +1836,7 @@ export function createDossierUi(ctx) {
         ? `Plane W (Browser Wasm) · nanoda_lib independent closure (${matchingProofs[0].key})`
         : repo === 'system'
           ? `Plane C (physproof-system CI · ${layerShort})`
-          : 'Plane C (Lean 4.36 CI kernel)',
+          : `Plane C (Lean ${COUNTS.lean_version} CI kernel)`,
       matchingProofs.length > 0 ? 'c-pure' : 'c-live'
     );
     frag.appendChild(contractCard);

@@ -1,6 +1,8 @@
 // PhysProof Live — Single-Source Zero-DOM Glossary Corpus (119 Entries, 7 Categories, Acyclic Concept DAG, 3 Trails)
 // Shared by Browser (#glossary UI, WebMCP) and Cloudflare Worker (Remote MCP physproof_glossary & physproof://glossary).
 
+import { COUNTS } from './counts_generated.js';
+
 export const GLOSSARY_CATEGORIES = [
   {
     "id": "all",
@@ -471,7 +473,7 @@ export const GLOSSARY_ENTRIES = [
     null,
     { prereqs: ["blind-lean-audit", "escape-hatches"], next: ["class-a-vs-c", "hw-mutants", "map-elites-attest"], receipts: [{ label: "Forge W2 Receipts", repo: "forge", path: "docs/research/W2_campaign_receipts.md" }, { label: "Forge W3 Receipts", repo: "forge", path: "docs/research/W3_campaign_receipts.md" }] }),
   G("two-plane-arch", "Two-Plane Verification (Plane C vs Plane W)", "epistemic", ["Plane C", "Plane W", "two-plane"], ["Plane C", "Plane W", "two-plane", "Two-Plane"],
-    "Split verification architecture separating Plane C (full Lean 4.36 + Mathlib CI kernel builds) from Plane W (compact zero-Mathlib or minimal-closure exports re-checked in-browser by Rust `nanoda_lib` Wasm).",
+    `Split verification architecture separating Plane C (full Lean ${COUNTS.lean_version} + Mathlib CI kernel builds) from Plane W (compact zero-Mathlib or minimal-closure exports re-checked in-browser by Rust \`nanoda_lib\` Wasm).`,
     "Two layers of assurance: heavy textbook math builds in full Lean CI (Plane C), while distilled flagship certificates re-check independently in your browser (Plane W).",
     [{ label: "physproof-kernel", target: "crates/physproof-kernel/src/lib.rs", repo: "live" }],
     [{ label: "CNL-20261207-D1C5", repo: "physproof", path: "docs/council/CNL-20261207-D1C5_track5_floatlib_symlean_numeric_tiles.md" }, { label: "TRUST.md", repo: "physproof", path: "TRUST.md" }],

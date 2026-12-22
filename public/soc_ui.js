@@ -6,6 +6,8 @@
 //   - Cycle-accurate #![no_std] `soc.wasm` 4-phase FSM + 240Hz digital Logic Analyzer over 56-byte WireSample ring
 //   - Live Loop Conveyor, 6/6 HW Mutant Kill-Feed, Real Yosys ECP5 Pareto Frontier, nanoda_lib RTL Kernel Verification & SiliconScopeLedger
 
+import { COUNTS } from './counts_generated.js';
+
 const KB_T_LN2_ZJ_300K = 2.87108; // k_B * 300 K * ln(2) in zeptojoules (10^-21 J) per erased bit
 const SOC_ASSET_SEARCH = (() => {
   try { return new URL(import.meta.url).search || ''; } catch { return ''; }
@@ -428,7 +430,7 @@ function buildChainNodes(manifest) {
         id: id2,
         col: 2,
         short: thmShort,
-        sub: 'Lean 4.36 Kernel · nanoda_lib',
+        sub: `Lean ${COUNTS.lean_version} Kernel · nanoda_lib`,
         title: it.theorem,
         x: 0.485, y, w: 0.25, h: rowH,
         tier: 'lean_kernel_proved',
@@ -1152,7 +1154,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     const stages = [
       {
         num: '01',
-        title: 'LEAN 4.36 KERNEL',
+        title: `LEAN ${COUNTS.lean_version} KERNEL`,
         metric: `${thmPass}/${thmTot} THMS · 0 SORRY`,
         sub: `${manifest?.lean_build?.elapsed_s ?? '—'}s build · ${ax.elapsed_s ?? '—'}s axioms`,
         ok: Boolean(ax.passed),
@@ -2580,7 +2582,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
       const colHeaders = [
         [0.025, '01 · PHYSPROOF THEORY'],
         [0.27, '02 · ISA / OS SPEC'],
-        [0.485, '03 · LEAN 4.36 KERNEL PROOFS'],
+        [0.485, `03 · LEAN ${COUNTS.lean_version} KERNEL PROOFS`],
         [0.77, '04 · VERILOG + ECP5 SILICON'],
       ];
       octx.fillStyle = '#8b94a5';
@@ -2890,7 +2892,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
     const frag = document.createDocumentFragment();
     const hdr = document.createElement('div');
     hdr.className = 'soc-chain-hdr';
-    ['1. PHYSPROOF THEORY', '2. ISA / OS SPEC', '3. LEAN 4.36 KERNEL', '4. VERILOG / RTL BLOCK'].forEach((h, idx) => {
+    ['1. PHYSPROOF THEORY', '2. ISA / OS SPEC', `3. LEAN ${COUNTS.lean_version} KERNEL`, '4. VERILOG / RTL BLOCK'].forEach((h, idx) => {
       const sp = document.createElement('span');
       sp.textContent = h;
       sp.dataset.tipKey = `soc.chain.col${idx + 1}`;
@@ -2961,7 +2963,7 @@ export async function mountSocObservatory(rootEl, opts = {}) {
         ),
         mkCell(
           thmShort,
-          'Lean 4.36 Kernel · 0 sorry',
+          `Lean ${COUNTS.lean_version} Kernel · 0 sorry`,
           'is-pure',
           it.proof_key && onVerifyProof ? () => onVerifyProof(it.proof_key) : null,
           'VERIFY',

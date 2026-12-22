@@ -406,6 +406,7 @@ const ALLOWED_EDGE_AGENT_EXACT = new Set<string>([
   '/tags.json',
   '/env-manifest.json',
   '/grad-frontier.json',
+  '/counts.json',
   '/citation-lock.json',
   '/chronicle.json',
   '/history.json',
@@ -3799,6 +3800,10 @@ async function dispatchFetch(
 
   if (pathname === '/grad-frontier.json') {
     return handleLabShardJson(request, env, ctx, '/grad-frontier.json', 'head/grad-frontier.json', '/data/grad-frontier.json');
+  }
+
+  if (pathname === '/counts.json') {
+    return handleLabShardJson(request, env, ctx, '/counts.json', 'head/counts.json', '/data/counts.json');
   }
 
   if (pathname === '/citation-lock.json') {

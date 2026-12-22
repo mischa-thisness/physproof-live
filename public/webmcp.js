@@ -1,6 +1,7 @@
 // Strictly read-only W3C WebMCP tool registration (lazy-loaded post-paint ONLY when navigator.modelContext exists)
 // Zero cold-boot bytes for standard browsers; zero DOM or state mutation; 22/22 1:1 tool-name & 17-repo enum parity with Remote MCP (/mcp).
 
+import { COUNTS } from './counts_generated.js';
 import {
   GLOSSARY_CATEGORIES,
   GLOSSARY_ENTRIES,
@@ -47,7 +48,7 @@ export const READONLY_TOOLS = [
   {
     name: 'physproof_overview',
     description:
-      'Return live multi-layer overview of PhysProof Live (Lean 4 corpus & Trust Surface, Silicon RTL, RISC-V OS, 103 nanoda_lib proofs, Epistemic Chronicle, Control Lab, all 6 Live Feed rooms, and Telemetry).',
+      `Return live multi-layer overview of PhysProof Live (Lean 4 corpus & Trust Surface, Silicon RTL, RISC-V OS, ${COUNTS.proofs_total} nanoda_lib proofs, Epistemic Chronicle, Control Lab, all 6 Live Feed rooms, and Telemetry).`,
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true },
     async execute() {
@@ -90,7 +91,7 @@ export const READONLY_TOOLS = [
   },
   {
     name: 'physproof_proofs_list',
-    description: 'List all 85 kernel-verified lean4export v3.1.0 proof closures (/proofs.json: 46 PhysProof + 39 system incl. 6 pure-CIC_0 cmos0_*) verified by Rust nanoda_lib.',
+    description: `List all ${COUNTS.proofs_total} kernel-verified lean4export v3.1.0 proof closures (/proofs.json: ${COUNTS.proofs_physproof} PhysProof + ${COUNTS.proofs_system} system incl. 6 pure-CIC_0 cmos0_*) verified by Rust nanoda_lib.`,
     inputSchema: {
       type: 'object',
       properties: {
@@ -206,7 +207,7 @@ export const READONLY_TOOLS = [
   },
   {
     name: 'physproof_search',
-    description: 'Unified live search across Lean module names & dossier summaries, PP-XXXX tags, scopes, kernel proofs, Labs, Silicon RTL, RISC-V OS, Chronicle, indexed Docs, and live feeds.',
+    description: `Unified live search across Lean module names & dossier summaries, PP-XXXX tags, scopes, ${COUNTS.proofs_total} kernel proofs, Labs, Silicon RTL, RISC-V OS, Chronicle, indexed Docs, and live feeds.`,
     inputSchema: {
       type: 'object',
       properties: {
@@ -502,7 +503,7 @@ export const READONLY_TOOLS = [
   },
   {
     name: 'physproof_citations',
-    description: 'Search and look up canonical locked references in /citation-lock.json (467 entries).',
+    description: `Search and look up canonical locked references in /citation-lock.json (${COUNTS.citations} entries).`,
     inputSchema: {
       type: 'object',
       properties: {

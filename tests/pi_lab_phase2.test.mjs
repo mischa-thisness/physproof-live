@@ -191,5 +191,6 @@ test('Phase 2 #lab/pi: Counter-Barrier CSP, +0 B cold boot, tips.wasm parity & 1
   const llmsTxt = fs.readFileSync(path.join(ROOT, 'public', 'llms.txt'), 'utf8');
   const monographPath = 'docs/research/2026-12-14_pi_lab_campaign_monograph.md';
   assert.ok(docsCat.split(monographPath).length - 1 >= 3, 'Campaign Monograph must appear in index, journal & lab DOCS menus');
-  assert.ok(llmsTxt.includes(monographPath) && llmsTxt.includes('121 curated') && llmsTxt.includes('/dossier-numbertheory.json'));
+  const counts = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'counts.json'), 'utf8'));
+  assert.ok(llmsTxt.includes(monographPath) && llmsTxt.includes(`${counts.proofs_total} curated`) && llmsTxt.includes('/dossier-numbertheory.json'));
 });

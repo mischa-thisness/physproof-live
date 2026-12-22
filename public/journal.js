@@ -2,6 +2,8 @@
 // Auto-Appended Epistemic Health Curves (/history.json) & Vertical L6 -> L0 Full-Stack Proof Threads.
 // Strict bare-metal OLED #000000 · Zero frameworks · Zero inline style= attributes (strict CSP).
 
+import { COUNTS } from './counts_generated.js';
+
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const E_ROWS_TOP_DOWN = ['E3', 'E2', 'E1', 'E0'];
 const E_IDX = { E0: 0, E1: 1, E2: 2, E3: 3 };
@@ -1783,7 +1785,7 @@ export async function mountJournalView(rootEl, opts = {}) {
       'REALITY ANCHORS',
       `${fmtNum(headM.e3_modules ?? ebData.e3Total)} lab · ${fmtNum(headM.b3_edges ?? ebData.b3Total)} chip`,
       'j-d-crown',
-      `${fmtNum(headM.dual_b3_e3 ?? ebData.dualMods.length)} Dual B3+E3 crowns · ${fmtNum(headM.wasm_proofs ?? 79)} nanoda_lib Wasm proofs`,
+      `${fmtNum(headM.dual_b3_e3 ?? ebData.dualMods.length)} Dual B3+E3 crowns · ${fmtNum(headM.wasm_proofs ?? COUNTS.proofs_total)} nanoda_lib Wasm proofs`,
       'journal.kpi.anchors'
     );
     addKpi(
@@ -1817,7 +1819,7 @@ export async function mountJournalView(rootEl, opts = {}) {
       const baseAx = Math.max(1, firstOf('live_axioms', 91));
       const curDos = headM.deep_dossiers ?? 1819;
       const totalModDenom = Math.max(curDos, projMods || ebData.totalModules || 1825);
-      const curWasm = headM.wasm_proofs ?? 116;
+      const curWasm = headM.wasm_proofs ?? COUNTS.proofs_total;
       const baseWasm = Math.max(1, firstOf('wasm_proofs', 26));
       const curDual = headM.dual_b3_e3 ?? ebData.dualMods.length;
       const goals = [
