@@ -328,7 +328,7 @@
       "worker_rev": "0.19.21",
       "audit_verdict": {
         "status": "PASS",
-        "lean_audit": "GPU->Lean v4.37.0 KernelReplay closed (kernel_authority: 0 -> 1): Wave3UnstableCtrlCert.lean compiled via physproof-colab --slot u3 in 96s (100s total lake build) with assert_zero_axioms PASS (0 sorry, 0 custom axioms, 0 propext/Classical.choice/Quot.sound, 0 native_decide); 249/249 leaves certified (100%) + 12/12 tamper mutants killed + Naive IBP provably rejected on all 3 tightest leaves; check_lean_hygiene.py 0 violations across 1,799 files; physproof-forge 147/147 guard_mutation killed & G0-SPDX deps=[] PASS; physproof-live npm run check + npm test + privacy_scan PASS (+0 B cold boot, 0 PII). Independent Rust nanoda_lib 0.4.33 kernel.wasm corroborated closure #126 wave3_unstable_ctrl_cic0 (539 decls, 157.2 KiB gz, 36.81s 1T Wasm, ndjson_pin --tier zero_axiom PASS, 0 axioms/0 Quot/0 opaque); live headless Chrome verified all 3 BREAK THE PHYSICS toggles, 3 plant switchers, and Click-to-Drop trajectories with 0 runtime errors.",
+        "lean_audit": "GPU->Lean v4.37.0 KernelReplay closed (kernel_authority: 0 -> 1): Wave3UnstableCtrlCert.lean compiled via physproof-colab --slot u3 in 96s (100s total lake build) with assert_zero_axioms PASS (0 sorry, 0 custom axioms, 0 propext/Classical.choice/Quot.sound, 0 native_decide); the kernel proves that the 249 boxes (83+82+84) tile the checked 2D slice and runs the controller check on 21 of them (7 per plant), while the other 228 pass the same checker only outside the kernel (wording corrected 2026-12-22); 12/12 tamper mutants rejected + Naive IBP provably rejected on all 3 tightest leaves; check_lean_hygiene.py 0 violations across 1,799 files; physproof-forge 147/147 guard_mutation killed & G0-SPDX deps=[] PASS; physproof-live npm run check + npm test + privacy_scan PASS (+0 B cold boot, 0 PII). Independent Rust nanoda_lib 0.4.33 kernel.wasm corroborated closure #126 wave3_unstable_ctrl_cic0 (539 decls, 157.2 KiB gz, 36.81s 1T Wasm, ndjson_pin --tier zero_axiom PASS, 0 axioms/0 Quot/0 opaque); live headless Chrome verified all 3 BREAK THE PHYSICS toggles, 3 plant switchers, and Click-to-Drop trajectories with 0 runtime errors.",
         "escape_hatches": 0,
         "print_axioms": "assert_zero_axioms PhysProof.NeuralControl.KernelReplay.Wave3UnstableCtrlCert.wave3_unstable_12d_16d_20d_crown_kernel_replay_cert PASS in stock Lean v4.37.0: strictly {} (pure CIC_0, 0 axioms, 0 Quot, 0 sorry, 0 native_decide)."
       },
@@ -390,7 +390,7 @@
           "severity": "critical",
           "caught_before_merge": true,
           "rejected_shortcut": "Naive forward IBP dropped W2 diag(lambda) W1 input correlation, collapsing safe certification to 7.14%-15.71% (49.8x-70.1x looser u_gap), while dead-stick u=0 diverged on 90.84%-95.71% of states.",
-          "kernel_fix": "Implemented parallel-chord Back-Substituting CROWN + differentiable CROWN triangle-gap regularization during Q4.11 STE-QAT, certifying 249/249 leaves (100%) across 12D/16D/20D and proving Naive IBP failure + 12/12 mutant rejection inside stock Lean v4.37.0."
+          "kernel_fix": "Implemented parallel-chord Back-Substituting CROWN + differentiable CROWN triangle-gap regularization during Q4.11 STE-QAT: 249/249 leaves (100%) across 12D/16D/20D pass the exact-integer checker outside the kernel, and stock Lean v4.37.0 proves 21 of those checks (7 per plant), the Naive IBP failure on the 3 tightest leaves, and 12/12 mutant rejections."
         },
         {
           "id": "W3SWEEP-AUDIT-03",

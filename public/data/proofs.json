@@ -1323,7 +1323,7 @@
       "tier": "PhysProof · Tier-0 CIC₀ Neural Control",
       "module": "PhysProof.Targets.NeuralControl.KernelReplay.Wave3UnstableCtrlCert",
       "decl": "PhysProof.NeuralControl.KernelReplay.Wave3UnstableCtrlCert.wave3_unstable_12d_16d_20d_crown_kernel_replay_cert",
-      "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) Wave 3 #lab/sweep open-loop-unstable 12D Quadrotor + 16D Earnshaw MagLev + 20D L1/L2 Orbital Q4.11 parallel-chord Back-Substituting CROWN-BaB certificate: 249/249 partition leaves (83+82+84), CLF contraction & CBF invariance, provable Naive IBP failure on all 3 tightest leaves, and 12/12 tamper mutant rejections (1-LSB bias/weight, u=0 dead-stick, forged unsafe breach; 539 decls, 157.2 KiB gz, 36.81s 1T nanoda_lib 0.4.33 Wasm).",
+      "summary": "Tier-0 Pure CIC_0 (0 axioms, 0 Quot, 0 opaque) Wave 3 #lab/sweep open-loop-unstable 12D Quadrotor + 16D Earnshaw MagLev + 20D L1/L2 Orbital Q4.11 parallel-chord Back-Substituting CROWN-BaB certificate: 249 boxes (83+82+84) proved to tile the checked 2D slice, integer CLF contraction & CBF checks on 21 of them (7 per plant), provable Naive IBP failure on all 3 tightest leaves, and 12/12 tamper mutant rejections (1-LSB bias/weight, u=0 dead-stick, forged unsafe breach; 539 decls, 157.2 KiB gz, 36.81s 1T nanoda_lib 0.4.33 Wasm).",
       "url": "/proof-wave3_unstable_ctrl_cic0.ndjson.gz",
       "gz_bytes": 161023,
       "raw_bytes": 1026630,

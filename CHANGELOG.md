@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (Scope of the Wave 3 Controller Certificate)
+- **Journal and Proof List State What the Kernel Checked (`chronicle/milestones.json`, `public/data/{chronicle,proofs}.json` — 2026-12-22):**
+  - The `lab-sweep-wave3-kernel-replay-v437` milestone and the entry for closure `#126` read as if Lean had certified all `249` boxes. The kernel proves that the `249` boxes tile the 2D slice and runs the controller check on `21` of them (`7` per plant); the other `228` pass the same checker only outside the kernel. Both now say so, in line with the module's dossier.
+
 ### Added (`v0.19.23` — Undecidable Spectral Gap Lab)
 - **Eleventh `#lab` Panel, `#lab/gap` (`public/lab_gap.{js,css}`, `public/{lab,pre_route,palette,viz_kit}.js`, `crates/physproof-tips/src/catalog.rs`, `public/tips.wasm`, `tests/{lab_gap,ui_bugs}.test.mjs`, `README.md`, `AGENTS.md`, `public/llms.txt` — 2026-12-22):**
   - Shows how PhysProof proves that no program can always tell a gapped quantum material from a gapless one (`PP-0253`). A visitor picks or writes a two-counter program and sees whether its tile pattern closes on a torus, can break single digits, steps the 3/2 clock that never returns to 1, and moves the spin wave whose energies `1 - cos(2πk/L)` close the gap.
