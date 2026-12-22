@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (`v0.19.20` — One Card per Build, No Percentages)
+- **Build Cards Replace the Build Wave Bar (`public/{live_build_wave,live_ui}.js`, `public/live_intel.css` — 2026-12-22):**
+  - The old bar divided Lake's finished jobs by the jobs it had found so far. Lake keeps finding more while it works, so the bar sat near 99% and could move backwards; across the latest 150,000 feed lines, 8 of 517 bars reached 100%. It also started over whenever another row landed in between.
+  - Each build is now one card from start to result, even when several run at once. While running it shows modules finished, time elapsed, the last finished module and one mark per finished step. It ends as `COMPLETE`, `FAILED` or, after five silent minutes, `NO SIGNAL`. Opening a card lists every line it holds. Errors, breakthroughs, downloads and agent activity keep their own rows.
+  - Single build rows show Lake's job counter as plain numbers instead of a percent bar. Download bars are unchanged, since their totals are fixed.
+- **Feed Lines Carry Their Build (`src/live_trace_room.ts` — 2026-12-22):**
+  - New lines store an optional `run_id`, which also appears in the live stream and exports. Lines stored earlier are unchanged and are matched to a build by their start and end lines and Lake's counter.
+- **Short Feeds Load More History (`public/live_ui.js` — 2026-12-22):**
+  - When a card holds every loaded line, the feed keeps loading older history until it can scroll.
+- **Tests (`tests/{live_build_cards,wasm_and_worker}.test.mjs` — 2026-12-22):**
+  - Cover interleaved builds with and without a `run_id`, end states, silence and recovery, and that no line is lost. `ASSET_REV` is `0.19.20` (`/__edge_root_v154`).
+
 ### Added (Dossier for the Wave 3 Controller Certificate)
 - **`Wave3UnstableCtrlCert` Dossier & Corpus Refresh to PhysProof `13f8aef9` (`dossiers/Targets/NeuralControl/KernelReplay/Wave3UnstableCtrlCert.json`, `public/data/*` — 2026-12-22):**
   - Every committed PhysProof module has a dossier again (`1,840`), so the corpus sync that stopped at Gate 21 can publish. The dossier states the certificate's scope: the kernel proves that all `249` boxes tile the 2D slice and runs the controller check on `21` of them (`7` per plant). The other `228` pass the same checker only outside the kernel, and no theorem links the checker to real-valued dynamics.
