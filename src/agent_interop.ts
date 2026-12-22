@@ -2359,7 +2359,7 @@ async function readSourceFromRepo(
     rawPath,
     repoParam: repoArg,
     shaParam: refArg,
-    userAgent: 'physproof-live/0.19.13 (+https://physproof.thisness.us)',
+    userAgent: 'physproof-live/0.19.14 (+https://physproof.thisness.us)',
   });
   if (!out.ok) {
     throw new Error(out.error.startsWith('upstream_') ? `source_${out.error}` : out.error);
@@ -2807,7 +2807,7 @@ export async function buildRoCrateDocument(
           'Mechanically generated RO-Crate 1.2 export of PhysProof 4-repo TRUST contracts, Lean 4 / nanoda_lib / con-ron / con-leche closure quorum, 4 non-Lean co-anchors (mm0-c, cake_lpr, Ethos, Carcara), and Autophysis epistemology manifest.',
         license: 'https://creativecommons.org/publicdomain/zero/1.0/',
         datePublished: published,
-        version: String(meta.head_sha || '').slice(0, 12) || '0.19.13',
+        version: String(meta.head_sha || '').slice(0, 12) || '0.19.14',
         hasPart: [
           { '@id': `${origin}/epistemic-manifest.json` },
           { '@id': `${origin}/rlvr-dossiers.jsonl` },
@@ -4460,7 +4460,7 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
     return agentJsonResponse(
       {
         name: 'physproof-live-readonly-mcp',
-        version: '0.19.13',
+        version: '0.19.14',
         transport: 'streamable-http',
         stateless: true,
         read_only: true,
@@ -4574,7 +4574,7 @@ export async function handleMcpRequest(request: Request, env: Env): Promise<Resp
           serverInfo: {
             name: 'physproof-live',
             title: 'PhysProof Live Observatory (Read-Only MCP)',
-            version: '0.19.13',
+            version: '0.19.14',
             websiteUrl: 'https://physproof.thisness.us/',
           },
           instructions:
@@ -4951,7 +4951,7 @@ export async function handleDiscoveryRoute(
           url: 'https://github.com/mischa-thisness/physproof-live',
           source: 'github',
         },
-        version: '0.19.13',
+        version: '0.19.14',
         remotes: [
           { type: 'streamable-http', url: 'https://mcp.physproof.thisness.us/' },
           { type: 'streamable-http', url: 'https://physproof.thisness.us/mcp' },
@@ -4971,7 +4971,7 @@ export async function handleDiscoveryRoute(
         serverInfo: {
           name: 'physproof-live',
           title: 'PhysProof Live Observatory (Read-Only MCP)',
-          version: '0.19.13',
+          version: '0.19.14',
           description:
             `Open, AI-welcoming read-only live MCP server (CC0-1.0 corpus · MIT stack · ai-train=yes) inspecting Lean 4 mathematical physics, raw Lean/Markdown sources, semantic graph cones, prover-independent quorum & co-anchors, verified Silicon RTL & bare-metal metal/, RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib/con-ron proofs, 9 Labs (incl. live GPU sweep), ${COUNTS.citations} locked citations, RLVR JSONL corpus, Epistemic Chronicle, forever Live Feeds, and Cloudflare edge/agent telemetry.`,
           websiteUrl: `${origin}/`,
@@ -5112,7 +5112,7 @@ export async function handleDiscoveryRoute(
         description:
           `Read-only live formal verification observatory exposing Lean 4 mathematical physics, semantic graph traversal, prover-independent quorum & co-anchors, verified Silicon RTL & bare-metal metal/, verified RISC-V OS, Layer 6.5 Forge, decoded PPLE v1 Engine, ${COUNTS.proofs_total} nanoda_lib/con-ron proofs, 9 Labs (incl. live GPU sweep), ${COUNTS.citations} citations, RLVR corpus, Epistemic Chronicle, forever live feeds, and Cloudflare edge/agent telemetry.`,
         url: `${origin}/`,
-        version: '0.19.13',
+        version: '0.19.14',
         documentationUrl: `${origin}/llms-full.txt`,
         capabilities: {
           streaming: true,
@@ -5233,7 +5233,7 @@ export async function handleDiscoveryRoute(
     const fetched = await fetchAllowlistedSource({
       rawPath: 'CITATION.cff',
       repoParam: 'physproof',
-      userAgent: 'physproof-live/0.19.13 (+https://physproof.thisness.us)',
+      userAgent: 'physproof-live/0.19.14 (+https://physproof.thisness.us)',
     });
     const text = fetched.ok ? fetched.content : FALLBACK_CITATION_CFF;
     return new Response(text, {
@@ -5257,7 +5257,7 @@ export async function handleDiscoveryRoute(
     const fetched = await fetchAllowlistedSource({
       rawPath: 'formalization.yaml',
       repoParam: safeRepo,
-      userAgent: 'physproof-live/0.19.13 (+https://physproof.thisness.us)',
+      userAgent: 'physproof-live/0.19.14 (+https://physproof.thisness.us)',
     });
     if (!fetched.ok) {
       return agentJsonResponse({ error: fetched.error, repo: safeRepo, path: 'formalization.yaml' }, fetched.status, {
@@ -5330,7 +5330,7 @@ export async function handleDiscoveryRoute(
         openapi: '3.1.0',
         info: {
           title: 'PhysProof Live Read-Only Observatory API',
-          version: '0.19.13',
+          version: '0.19.14',
           description:
             'Open, AI-welcoming read-only live data, Lean 4 source proxy, telemetry, forever append-only feeds (JSON/NDJSON/SSE), verified Silicon RTL, verified RISC-V OS, Track 3/5/Pi/Zeta labs, and Lean 4 mathematical physics corpus APIs for PhysProof Live (CC0-1.0 / MIT · ai-train=yes · TDM-Reservation: 0).',
           license: { name: 'MIT / CC0-1.0' },

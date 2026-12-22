@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (`v0.19.14` — Claude Actor Symbol in the Live Feed)
+- **Claude Clay-Burst Actor Symbol (`public/tel_icons.js`, `public/live_ui.js`, `public/live_intel.css`, `tests/wasm_and_worker.test.mjs` — 2026-12-21):**
+  - `#live` entries authored by Claude (`Claude (Opus 5.6)`) now render their own 11-ray SVG symbol beside the existing Gemini, Antigravity, and Colab marks instead of clipped text, with the full name on hover and plain text in `RAW`. Matching is limited to model names, so visitor agents (`Claude-User`, `ClaudeBot`, `Claude-SearchBot`) in the telemetry room keep their text labels. Stored events are unchanged.
+
 ### Added (`v0.19.13` — Packages 1–7: Dossier Prose Gate 24, Live-Feed Gap Closure, Unified Agent Search, Single-Source Counts, UI Fixes, Speed/Legibility & Five-Exhibit Pop-Up)
 - **Dossier Prose Integrity & Gate 24 (`scripts/verify_dossiers.py`, `dossiers/**/*.json`, `public/data/dossier-*.json`, `public/data/rlvr-dossiers.jsonl`, `tests/dossier_prose_gate.test.mjs` — 2026-12-21):**
   - Rewrote all `785/785` boilerplate/chopped dossier passages plus `1,060` subtle truncations and `23` offline symbol anchors against live Lean source, removed the Gate 16 `>= 10`-word prose floor (allowing honest `null` fields), and upgraded Gate 24 across all 11 prose fields to fail on boilerplate, ellipses, and mid-sentence cuts.
