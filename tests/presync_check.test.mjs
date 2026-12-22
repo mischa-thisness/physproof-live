@@ -26,7 +26,15 @@ const STUBS = {
     + 'if m:\n    print(f"ERRORS (1):\\n  - [Gate 21] {len(m)} committed .lean module(s) missing dossiers: {sorted(m)}\\nFAILED")\n    sys.exit(1)\n',
 };
 
-/** PhysProof, physproof-live and physproof-system side by side, each with a bare remote under a `github.com` folder. */
+/** A stand-in for the pin checker in physproof-forge: each pin holds the text its file must have. */
+const GUARD = 'import json, pathlib, sys\nrepo, pins = sys.argv[sys.argv.index("--repo") + 1], sys.argv[sys.argv.index("--pins-dir") + 1]\n'
+  + 'found = sorted(pathlib.Path(pins).rglob("*.pin.json"))\nbad = 0\nfor f in found:\n    d = json.loads(f.read_text())\n'
+  + '    if (pathlib.Path(repo) / d["file"]).read_text() != d["text"]:\n        bad = 1\n        print(f"STATEMENT_AND_DEFS_PIN VERIFICATION FAILED ({f.name}):\\n  - mismatch for {d[\'file\']}")\n'
+  + 'sys.exit(bad if found else 2)\n';
+const PIN = 'PhysProof/Validation/pins/a.pin.json';
+const pinFor = (text) => JSON.stringify({ file: 'PhysProof/A.lean', text });
+
+/** PhysProof and the three repositories the check reads, side by side, each with a bare remote under a `github.com` folder. */
 function setup(t) {
   const tmp = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'pp-presync-')));
   t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
@@ -42,10 +50,11 @@ function setup(t) {
   };
   const live = make('physproof-live', { ...STUBS, 'scripts/presync_check.py': fs.readFileSync(SCRIPT, 'utf8'), 'dossiers/A.json': '{}' });
   const system = make('physproof-system', { 'README.md': 's' });
-  const pp = make('PhysProof', { 'PhysProof/A.lean': 'theorem a', 'citation_lock.json': '{}', 'formalization.yaml': 'version: 1\n', 'vendor/v.lean': 'v' });
+  const forge = make('physproof-forge', { 'guards/rsi_guard.py': GUARD, 'README.md': 'f' });
+  const pp = make('PhysProof', { 'PhysProof/A.lean': 'theorem a', [PIN]: pinFor('theorem a'), 'citation_lock.json': '{}', 'formalization.yaml': 'version: 1\n', 'vendor/v.lean': 'v' });
   const check = (...args) => run(live, 'python3', 'scripts/presync_check.py', ...args);
   const onGitHub = (dir) => git(dir, 'ls-remote', 'origin', 'refs/heads/main').split('\t')[0];
-  return { tmp, live, system, pp, check, onGitHub };
+  return { tmp, live, system, forge, pp, check, onGitHub };
 }
 
 test('A push to PhysProof main is stopped until its dossier is on physproof-live main', (t) => {
@@ -96,6 +105,39 @@ test('The hook only checks pushes to main on GitHub, and works from a linked wor
   assert.equal(git(live, 'status', '--porcelain'), '');
   assert.notEqual(onGitHub(pp), git(wt, 'rev-parse', 'HEAD'));
   assert.deepEqual(fs.readdirSync(path.join(tmp, 'tmp')), [], 'the copies are removed');
+});
+
+test('A push that changes a pinned proof is stopped until its pin is refreshed', (t) => {
+  const { forge, pp, check, onGitHub } = setup(t);
+  check('--install-hook');
+  const before = onGitHub(pp);
+  commit(pp, { 'PhysProof/A.lean': 'theorem a, weaker' });
+  const blocked = run(pp, 'git', 'push', 'origin', 'main');
+  assert.notEqual(blocked.code, 0);
+  assert.match(blocked.out, /FAILED pinned proofs/);
+  assert.match(blocked.out, /mismatch for PhysProof\/A\.lean/);
+  assert.match(blocked.out, /would fail PhysProof's own CI$/m, 'the corpus sync does not check pins');
+  assert.match(blocked.out, /Review the listed definitions first/);
+  assert.equal(onGitHub(pp), before, 'nothing reached GitHub');
+
+  commit(pp, { [PIN]: pinFor('theorem a, weaker') });
+  const pushed = run(pp, 'git', 'push', 'origin', 'main');
+  assert.equal(pushed.code, 0, pushed.out);
+  assert.equal(onGitHub(pp), git(pp, 'rev-parse', 'HEAD'));
+
+  // A pass holds while the guards are the same, and no longer.
+  commit(forge, { 'README.md': 'new docs' });
+  git(forge, 'push', '-q', 'origin', 'main');
+  assert.match(check().out, /already passed/);
+  commit(forge, { 'guards/rsi_guard.py': 'import sys\nsys.exit("stricter")\n' });
+  git(forge, 'push', '-q', 'origin', 'main');
+  assert.equal(check().code, 1, 'a changed guard is run again');
+
+  git(forge, 'revert', '--no-edit', 'HEAD');
+  git(forge, 'push', '-q', 'origin', 'main');
+  git(pp, 'rm', '-q', PIN);
+  git(pp, 'commit', '-qm', 'no pins');
+  assert.equal(check().code, 1, 'removing every pin is not a pass');
 });
 
 test('A failing stage is reported, and a check that cannot run never counts as a pass', (t) => {

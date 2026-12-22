@@ -15,6 +15,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed (`v0.19.25` — Telemetry Bars and Docs Index)
 - **New Asset Version (`package.json`, `src/worker.ts`, `src/agent_interop.ts` — 2026-12-22):** `ASSET_REV` is `0.19.25` (`/__edge_root_v159`), so returning visitors load the changed scripts. On the site, the telemetry page's four stacked bars are fixed and the docs index lists the triage digest. All Wasm files are byte-identical to those of `v0.19.24`.
 
+### Added (Pinned Proofs Checked Before a PhysProof Push)
+- **The Pre-Push Check Verifies the Pins (`scripts/presync_check.py`, `tests/presync_check.test.mjs`, `AGENTS.md` — 2026-12-22):**
+  - `PhysProof` CI failed on `9dda3185` because a linter change altered what the pinned muon g-2 proof depends on and its pin was not refreshed. `npm run check:sync` and the hook now run the same `rsi_guard.py verify-pin`, from `physproof-forge` `origin/main`, next to the other stages.
+  - A remembered pass also names the version of the forge's `guards/` folder, so a changed guard is run again. The check now needs a `physproof-forge` checkout next to `physproof-live`, or `--forge-dir`.
+
 ### Fixed (Public Certificate Kept Up to Date)
 - **Every Corpus Sync Replaces `/epistemic-manifest.json` (`.github/workflows/ci.yml`, `scripts/extract_physproof.py` — 2026-12-22):**
   - The site serves this file from storage, and no job refreshed the stored copy. After `v0.19.24` it still named `124` proofs and the library commit of the day before, while the site had `127`. The sync built a fresh file on every run but never uploaded it.

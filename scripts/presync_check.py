@@ -4,17 +4,17 @@
 A push to PhysProof `main` on GitHub starts the `sync-corpus` job in `.github/workflows/ci.yml`. The job stops, and the
 live site keeps the previous corpus, when a proof has no matching dossier here or `citation_lock.json` is out of date.
 This runs the same scripts on throwaway copies of the exact commits the job would use, so uncommitted work is neither
-read nor changed.
+read nor changed. It also verifies the pinned proofs the way PhysProof's own CI does, with the guard on physproof-forge main.
 
   npm run check:sync                       check PhysProof HEAD against physproof-live origin/main
   npm run check:sync -- --live-ref HEAD    check it against dossiers committed here but not pushed yet
   npm run check:sync -- --install-hook     run the check before every PhysProof push to GitHub main
 
 A pass is remembered for that exact set of commits, so the hook lets a push that was already checked through at once.
-Not covered: the job's last step, `npm run verify` on the fresh data, physproof-forge, which the job reads for its trust
-contract and the site's certificate, and `formalization.yaml` when `check-jsonschema` is not installed.
+Not covered: the job's last step, `npm run verify` on the fresh data, the physproof-forge files the job reads for its
+trust contract and the site's certificate, and `formalization.yaml` when `check-jsonschema` is not installed.
 
-Exit codes: 0 the sync's checks pass, 1 they fail, 2 the check could not run.
+Exit codes: 0 the checks pass, 1 they fail, 2 the check could not run.
 """
 from __future__ import annotations
 
@@ -34,6 +34,8 @@ from pathlib import Path
 
 HOOK_MARKER = "physproof-presync"
 STAGE_TIMEOUT_S = 900
+PINS_STAGE = "pinned proofs"
+PINS_DIR = "PhysProof/Validation/pins"
 PASSES_KEPT = 50
 LEFTOVER_AGE_S = 2 * 3600  # far longer than any check can take
 # Git sets GIT_DIR and friends while a hook runs. Left in place, commands meant for one repository act on another.
@@ -46,6 +48,10 @@ HINTS = (
     (re.compile(r"citation_lock\.json"),
      "Refresh the lock and commit it in PhysProof: python scripts/verify_dossiers.py --refresh-citations "
      "--physproof-dir <PhysProof> --citation-lock <PhysProof>/citation_lock.json"),
+    (re.compile(r"STATEMENT_AND_DEFS_PIN VERIFICATION FAILED"),
+     "A pinned proof, or something it depends on, changed. Review the listed definitions first: a new pin tells CI to trust "
+     "them. Then commit it in PhysProof: python <physproof-forge>/guards/rsi_guard.py pin --repo <PhysProof> --file <file> "
+     f"--decl <name> --out <PhysProof>/{PINS_DIR}/<name>.pin.json"),
 )
 
 
@@ -105,9 +111,9 @@ def common_git_dir(repo: Path) -> Path:
     return Path(git(repo, "rev-parse", "--path-format=absolute", "--git-common-dir"))
 
 
-def snapshot(repo: Path, sha: str, dest: Path) -> None:
+def snapshot(repo: Path, sha: str, dest: Path, *only: str) -> None:
     git(repo, "clone", "-q", "--shared", "--no-checkout", "--no-tags", str(repo), str(dest))
-    git(dest, "checkout", "-q", "--detach", sha)
+    git(dest, "checkout", "-q", *([sha, "--", *only] if only else ["--detach", sha]))
 
 
 def touches_vendor(repo: Path, base: str | None, sha: str) -> bool:
@@ -161,15 +167,18 @@ def error_lines(out: str) -> list[str]:
     return found[:30] or lines[-15:]
 
 
-def check(physproof: Path, live: Path, system: Path, ref: str, live_ref: str, base: str | None) -> int:
+def check(physproof: Path, live: Path, system: Path, forge: Path, ref: str, live_ref: str, base: str | None) -> int:
     pp_sha = commit_sha(physproof, ref)
     with ThreadPoolExecutor() as pool:
-        list(pool.map(lambda r: git(r, "fetch", "-q", "origin", "main", timeout=60), (live, system)))
+        list(pool.map(lambda r: git(r, "fetch", "-q", "origin", "main", timeout=60), (live, system, forge)))
     live_sha, sys_sha = commit_sha(live, live_ref), commit_sha(system, "origin/main")
     what = f"PhysProof {pp_sha[:8]} with physproof-live {live_sha[:8]} and physproof-system {sys_sha[:8]}"
 
+    forge_sha = commit_sha(forge, "origin/main")
+    guards = git(forge, "rev-parse", "--verify", f"{forge_sha}:guards")  # other physproof-forge changes keep a pass valid
+
     passes = common_git_dir(physproof) / "physproof-presync-passed"
-    key = f"{pp_sha} {live_sha} {sys_sha}"
+    key = f"{pp_sha} {live_sha} {sys_sha} {guards}"
     known = passes.read_text(encoding="utf-8").splitlines() if passes.is_file() else []
     if key in known:
         say(f"already passed: {what}")
@@ -183,6 +192,7 @@ def check(physproof: Path, live: Path, system: Path, ref: str, live_ref: str, ba
         snapshot(live, live_sha, root)
         snapshot(physproof, pp_sha, pp)
         snapshot(system, sys_sha, sy)
+        snapshot(forge, forge_sha, tmp / "forge", "guards")
         (root / "_fresh").mkdir()
         py = sys.executable or "python3"
         hygiene = [py, "scripts/check_lean_hygiene.py", "--physproof-dir", pp.name]
@@ -192,7 +202,8 @@ def check(physproof: Path, live: Path, system: Path, ref: str, live_ref: str, ba
                    "--env-manifest-raw", "public/data/env-manifest.json", "--build-profile", "public/data/build-profile.json"]
         verify = [py, "scripts/verify_dossiers.py", "--skip-hygiene", "--physproof-dir", pp.name, "--system-dir", sy.name,
                   "--env-manifest", "_fresh/env-manifest.json", "--citation-lock", f"{pp.name}/citation_lock.json"]
-        stages = [("Lean hygiene", [hygiene]), ("dossiers and citation lock", [extract, verify])]
+        pins = [py, str(tmp / "forge" / "guards" / "rsi_guard.py"), "verify-pin", "--repo", pp.name, "--pins-dir", f"{pp.name}/{PINS_DIR}"]
+        stages = [("Lean hygiene", [hygiene]), ("dossiers and citation lock", [extract, verify]), (PINS_STAGE, [pins])]
         schema = shutil.which("check-jsonschema", path=ENV.get("PATH"))
         if schema:
             stages.append(("formalization.yaml", [[schema, "--schemafile", "scripts/formalization.schema.json", f"{pp.name}/formalization.yaml"]]))
@@ -204,7 +215,7 @@ def check(physproof: Path, live: Path, system: Path, ref: str, live_ref: str, ba
     failed = [(name, out) for name, ok, out in results if not ok]
     if not failed:
         passes.write_text("\n".join([*known, key][-PASSES_KEPT:]) + "\n", encoding="utf-8")
-        say("passed: the corpus sync's checks accept this commit")
+        say("passed: the corpus sync's checks and the pin check accept this commit")
         return 0
     text = ""
     for name, out in failed:
@@ -212,7 +223,9 @@ def check(physproof: Path, live: Path, system: Path, ref: str, live_ref: str, ba
         text += "\n".join(lines) + "\n"
         print(f"\n{name}:\n" + "\n".join(lines), file=sys.stderr)
     print(file=sys.stderr)
-    say("FAILED: pushing this to PhysProof main would stop the corpus sync")
+    names = {name for name, _ in failed}
+    effects = ["stop the corpus sync"] * bool(names - {PINS_STAGE}) + ["fail PhysProof's own CI"] * (PINS_STAGE in names)
+    say(f"FAILED: pushing this to PhysProof main would {' and '.join(effects)}")
     for pattern, hint in HINTS:
         if pattern.search(text):
             say(f"fix: {hint}")
@@ -258,6 +271,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(prog="presync_check.py", description="Run the corpus sync's checks on a local PhysProof commit")
     parser.add_argument("--physproof-dir", type=Path, help="PhysProof checkout (default: next to physproof-live)")
     parser.add_argument("--system-dir", type=Path, help="physproof-system checkout (default: next to physproof-live)")
+    parser.add_argument("--forge-dir", type=Path, help="physproof-forge checkout (default: next to physproof-live)")
     parser.add_argument("--live-dir", type=Path, help="physproof-live checkout (default: the one holding this script)")
     parser.add_argument("--ref", default="HEAD", help="PhysProof commit to check (default: HEAD)")
     parser.add_argument("--live-ref", default="origin/main", help="physproof-live commit to check against (default: origin/main)")
@@ -271,11 +285,12 @@ def main() -> int:
         live = (args.live_dir or Path(__file__).resolve().parent.parent).resolve()
         beside = common_git_dir(live).parent.parent
         system = (args.system_dir or beside / "physproof-system").resolve()
+        forge = (args.forge_dir or beside / "physproof-forge").resolve()
         if args.pre_push:
             updates = pushed_to_main(sys.stdin.read())
             if "github.com" not in args.pre_push[1] or not updates:
                 return 0
-            return max(check(Path.cwd(), live, system, sha, "origin/main", base) for sha, base in updates)
+            return max(check(Path.cwd(), live, system, forge, sha, "origin/main", base) for sha, base in updates)
         physproof = (args.physproof_dir or beside / "PhysProof").resolve()
         if args.install_hook:
             return install_hook(physproof, live)
@@ -283,7 +298,7 @@ def main() -> int:
             if ref == "HEAD" and git(repo, "status", "--porcelain", "--untracked-files=no"):
                 say(f"note: {repo.name} has uncommitted changes, which are not checked")
         git(physproof, "fetch", "-q", "origin", "main", timeout=60)
-        return check(physproof, live, system, args.ref, args.live_ref, commit_sha(physproof, "origin/main"))
+        return check(physproof, live, system, forge, args.ref, args.live_ref, commit_sha(physproof, "origin/main"))
     except CannotRun as e:
         say(f"could not run: {e}")
         if args.pre_push:

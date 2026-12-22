@@ -19,7 +19,7 @@ Read `README.md`, `CHANGELOG.md`, and `public/llms.txt` for full architecture, r
 npm run verify   # Builds all 12 repo Rust->Wasm crates, typechecks Worker, runs 200+ unit tests, 20-Gate dossiers, and zero-PII scan
 ```
 
-Before pushing a `PhysProof` commit that adds, removes, renames, or changes a module, commit its dossiers here and run the corpus sync's own checks on both commits. A pass is remembered, so after pushing `physproof-live` the `PhysProof` push goes through at once:
+Before pushing a `PhysProof` commit that adds, removes, renames, or changes a module, commit its dossiers here and run the corpus sync's own checks, plus `PhysProof` CI's pin check, on both commits. A pass is remembered, so after pushing `physproof-live` the `PhysProof` push goes through at once:
 ```bash
 npm run check:sync -- --live-ref HEAD   # PhysProof HEAD against this checkout's HEAD, about 90 s
 npm run check:sync -- --install-hook    # once per machine: checks every PhysProof push to GitHub main
