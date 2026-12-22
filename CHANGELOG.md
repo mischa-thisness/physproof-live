@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (Cut-Off Numbers in the Stats Strip)
+- **The Numbers Keep Their Full Width (`public/app.css` — 2026-12-22):**
+  - From `1440px` up, label and number shared one line and the small chart beside them took the room. At `1440px` the axiom count `67` read `6…`, and purity, theorems and pillars were cut off up to `1920px` and beyond. On large touch screens the axiom and sorry counts were missing altogether.
+  - Now the chart takes what the text leaves, and its caption wraps. Label and number share a line from `1920px`; below that the number sits under its label, which makes the opened strip `9px` taller between `1440px` and `1919px`.
+  - Touch and TV layouts, whose type is larger, show the charts from `1680px`. There and at `320px` the digits sit slightly closer together, so that every number fits.
+- **Measured in Chrome (`tests/ui_bugs.test.mjs`, `tests/wasm_and_worker.test.mjs` — 2026-12-22):** a new test checks every label and number at 24 combinations of window size and mouse, touch or TV mode.
+
 ### Added (Two Forge Documents in the Docs Index)
 - **`lifted_closed_loop_theorems_receipt.md` and `live_closures_primitive_guard.md` (`public/docs_data.js` — 2026-12-22):**
   - The receipt covers nine kernel-checked safety theorems for five neural control loops; its companion table lists all `126` published proof files checked for redefined arithmetic. Both appear in the `INDEX`, `ENGINE`, `VERIFY` and `LIVE` document menus, and the receipt also under `CONTROL`.

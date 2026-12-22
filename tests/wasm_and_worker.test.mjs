@@ -4445,8 +4445,9 @@ test('Live feed & HUD v0.17.12: smooth FLIP slide-fade arrival, collapsible live
   assert.ok(liveSrc.includes('function setLiveSearchOpen(') && liveSrc.includes("e.key === '/'"));
   assert.ok(cssSrc.includes('.lf-search-btn{') && cssSrc.includes('.live-search-bar[hidden]{display:none}'));
 
-  // 3. Half-height HUD preserving all 6 micro-charts side-by-side from 1180px+
-  assert.ok(cssSrc.includes('.hud-cells .hud-main{display:grid;grid-template-columns:auto minmax(0,1fr);') && cssSrc.includes('@media (min-width:1440px){'));
+  // 3. Half-height HUD: charts beside the numbers from 1440px, label and number on one line from 1920px.
+  //    That no number is cut off is measured in Chrome, in tests/ui_bugs.test.mjs.
+  assert.ok(cssSrc.includes('.hud-cells .hud-main{flex:0 0 auto;max-width:100%}') && cssSrc.includes('@media (min-width:1440px){'));
   assert.ok(cssSrc.includes('.hud-cells{min-height:38px}') && cssSrc.includes('.hud-cells .hud-svg{height:15px}'));
 });
 

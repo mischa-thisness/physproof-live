@@ -238,3 +238,54 @@ test('#lab/gap in Chrome: no errors, no sideways scroll, verdicts follow the pro
     }
   }
 });
+
+test('stats strip in Chrome: every label and number is fully visible at any window size, with mouse, touch or TV', async (t) => {
+  const chromeBin = findChromeBinary();
+  if (!chromeBin) {
+    t.skip('No local Chromium/Chrome binary available');
+    return;
+  }
+  const { srv, port } = await startStaticServer();
+  t.after(() => closeServer(srv));
+  const chrome = await launchChrome(chromeBin);
+  t.after(() => chrome.shutdown());
+
+  // Texts wider than their box, and charts that were squeezed until they show nothing.
+  const cutOff = `(() => [...document.querySelectorAll('#hud-cells .hud-cell')].filter((c) => c.offsetWidth).flatMap((c) => {
+    const out = [];
+    for (const sel of ['.k', '.v']) {
+      const box = c.querySelector(sel), range = document.createRange();
+      range.selectNodeContents(box);
+      const lost = range.getBoundingClientRect().width - box.getBoundingClientRect().width;
+      if (!box.textContent.trim() || box.textContent.trim() === '—') out.push(c.id + ' ' + sel + ' is empty');
+      if (lost > 0.6) out.push(c.id + ' ' + sel + ' loses ' + Math.round(lost) + 'px of "' + box.textContent.trim() + '"');
+    }
+    const viz = c.querySelector('.hud-viz');
+    if (viz.offsetParent && viz.offsetWidth < 48) out.push(c.id + ' chart is only ' + viz.offsetWidth + 'px wide');
+    return out;
+  }))()`;
+  const modes = [
+    ['mouse', [768, 1180, 1439, 1440, 1536, 1680, 1919, 1920, 2160, 2560]],
+    ['touch', [320, 360, 767, 1200, 1280, 1440, 1680, 1920]],
+    ['tv', [960, 1180, 1280, 1300, 1680, 1920]],
+  ];
+  for (const [mode, widths] of modes) {
+    const cdp = await openCdpPage(chrome.cdpPort, 'about:blank');
+    try {
+      if (mode === 'touch') await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 5 });
+      await cdp.send('Emulation.setDeviceMetricsOverride', { width: widths[0], height: 900, deviceScaleFactor: 1, mobile: false });
+      await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/` });
+      for (let i = 0; i < 80 && (await cdp.evalJs(`document.querySelector('#hud-viz-axioms svg') ? 1 : 0`)) !== 1; i++) await sleep(100);
+      if (mode === 'tv') await cdp.evalJs(`document.documentElement.classList.add('mode-tv')`);
+      for (const width of widths) {
+        await cdp.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false });
+        await sleep(120);
+        await cdp.evalJs(`document.getElementById('hud').classList.contains('is-collapsed') && document.getElementById('hud-expand').click()`);
+        await sleep(60);
+        assert.deepEqual(await cdp.evalJs(cutOff), [], `${mode}, ${width}px wide`);
+      }
+    } finally {
+      await cdp.close();
+    }
+  }
+});
