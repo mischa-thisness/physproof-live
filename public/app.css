@@ -1260,12 +1260,7 @@ button.hud-cell.hud-btn.is-active-filter .k::after{color:var(--neon);opacity:1}
 .workspace{padding-bottom:env(safe-area-inset-bottom)}
 .live-pane,
 .live-pane.is-parallel{position:absolute;inset:0;flex:none;width:100%;border-left:0;z-index:20}
-#live-pane .live-hdr{flex-wrap:wrap;gap:6px 8px;padding:6px 10px}
-#live-pane .live-title{order:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.live-hdr-ctrls{display:contents}
-.live-hdr-right{order:2}
-#live-mode-group{order:3;width:100%;display:grid;grid-template-columns:repeat(4, minmax(0, 1fr))}
-#live-mode-group .fbtn{padding:6px 4px;text-align:center;font-size:11px}
+#live-pane .live-title{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .live-col-hdr{min-width:0}
 .live-col-title{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .rig-spark{flex:1 1 84px;min-width:72px;height:22px}
@@ -1281,7 +1276,8 @@ button.hud-cell.hud-btn.is-active-filter .k::after{color:var(--neon);opacity:1}
 .g-more-btn[aria-expanded="true"]{border-color:var(--live);color:var(--live);background:var(--bg-row-active)}
 #graph-layout-group{order:3;flex:1 1 100%;display:grid;grid-template-columns:repeat(5, minmax(0, 1fr))}
 #graph-lens-group{order:4;flex:1 1 100%;display:grid;grid-template-columns:repeat(4, minmax(0, 1fr))}
-#graph-size-group{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr))}
+#graph-size-group{display:flex;flex-wrap:nowrap}
+#graph-size-group .fbtn{flex:1 1 auto}
 .g-seg .fbtn{padding:5px 2px;font-size:10px;text-align:center;letter-spacing:0.02em}
 #graph-bar .graph-ctrls{display:none;width:100%;padding-top:2px}
 #graph-bar.is-expanded .graph-ctrls{display:flex}
@@ -1332,6 +1328,10 @@ button,a,.pill-link,.th-sort{cursor:pointer}
 @media (max-width:1580px){.bt-desc{display:none}}
 @media (max-width: 1100px){
 .prov-mobile-tools{display:flex}
+}
+@media (min-width:961px) and (max-width:1100px){
+#head-sha,#stack-toggle span,#exhibits-toggle span{display:none}
+.hdr-top{gap:8px;padding-inline:10px}
 }
 @media (min-width:768px) and (max-width:960px){
 .hdr-top{flex-wrap:wrap;gap:6px 8px;padding:6px 10px;height:auto;min-height:0}
