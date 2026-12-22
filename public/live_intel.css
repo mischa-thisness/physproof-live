@@ -333,6 +333,7 @@ button.ev-card-title:hover{color:var(--pure);text-decoration:underline}
 .ev-mdl-logo:hover{border-color:rgba(56,232,255,.54);background:rgba(56,189,248,.15);transform:scale(1.06)}
 .ev-mdl-logo.is-gemini{border-color:rgba(56,232,255,.28);background:rgba(56,232,255,.07)}
 .ev-mdl-logo.is-antigravity{border-color:rgba(129,140,248,.24);background:rgba(56,189,248,.06)}
+.ev-mdl-logo.is-claude{border-color:rgba(217,119,87,.34);background:rgba(217,119,87,.09)}
 .ev-mdl-logo.is-colab{width:22px;border-color:rgba(249,171,0,.32);background:rgba(249,171,0,.08)}
 .ev-mdl-svg{width:12.5px;height:12.5px;display:block;flex:0 0 auto}
 .ev-mdl-svg.is-colab{width:17px;height:10px}

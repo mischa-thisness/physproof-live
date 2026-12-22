@@ -714,11 +714,35 @@ export function createAntigravityLogoSvg(cls = 'ev-mdl-svg') {
   return svg;
 }
 
+// Claude hand-drawn 11-ray clay burst with a warm core (original drawing, pure DOM SVG)
+export function createClaudeLogoSvg(cls = 'ev-mdl-svg') {
+  const svg = svgNode('svg', {
+    class: `${cls} is-claude`,
+    viewBox: '0 0 16 16',
+    width: 13,
+    height: 13,
+    'aria-hidden': 'true',
+  });
+  svg.appendChild(svgNode('path', {
+    d: 'M8 6.9 L8 1.1 M8.63 7.1 L11.47 2.99 M8.98 7.49 L13.94 4.9 M9.08 8.21 L13.89 9.16 M8.84 8.71 L13.22 12.36 M8.27 9.07 L9.56 14.1 M7.73 9.07 L6.36 14.39 M7.13 8.68 L3.27 11.69 M6.91 8.16 L1.17 8.98 M6.98 7.6 L2.23 5.72 M7.44 7.05 L4.68 2.41',
+    fill: 'none',
+    stroke: '#d97757',
+    'stroke-width': 1.5,
+    'stroke-linecap': 'round',
+  }));
+  svg.appendChild(svgNode('circle', { cx: 8, cy: 8, r: 1.9, fill: '#f0a98c' }));
+  return svg;
+}
+
 export function resolveActorLogoSpec(model) {
   const s = String(model || '').trim();
   if (!s) return null;
   if (/^antigravity$/i.test(s)) {
     return { kind: 'antigravity', variant: 'agy', label: 'Antigravity' };
+  }
+  // Model names only: visitor agents (Claude-User, ClaudeBot, Claude-SearchBot) also arrive here via telemetry rows
+  if (/^claude(?:$|\s*\(|[\s-]+(?:opus|sonnet|haiku|fable)\b)/i.test(s)) {
+    return { kind: 'claude', variant: 'claude', label: s };
   }
   if (/^gemini(?:[\s-]|$)/i.test(s)) {
     const low = s.toLowerCase();

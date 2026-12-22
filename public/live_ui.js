@@ -76,6 +76,7 @@ const [
     createMachineBrandLogoSvg,
     createGeminiLogoSvg,
     createAntigravityLogoSvg,
+    createClaudeLogoSvg,
     resolveActorLogoSpec,
   },
   { createLiveRigStrip, isLiveRigActive },
@@ -92,7 +93,7 @@ const [
   import(`./live_gap_sync.js${LIVE_ASSET_SEARCH}`),
 ]);
 export { parseProgressTick, groupBuildWaves };
-export { createColabLogoSvg, createLegionLogoSvg, createAppleLogoSvg, resolveMachineBrand, createMachineBrandLogoSvg, createGeminiLogoSvg, createAntigravityLogoSvg, resolveActorLogoSpec };
+export { createColabLogoSvg, createLegionLogoSvg, createAppleLogoSvg, resolveMachineBrand, createMachineBrandLogoSvg, createGeminiLogoSvg, createAntigravityLogoSvg, createClaudeLogoSvg, resolveActorLogoSpec };
 let _liveGlossDataP = null;
 let _liveGlossDataMod = null;
 function hydrateGlossaryTipOnHover(btn, id) {
@@ -4807,6 +4808,7 @@ export function createLiveUi(ctx) {
         mdl.setAttribute('aria-label', logoSpec.label);
         if (logoSpec.kind === 'gemini') mdl.appendChild(createGeminiLogoSvg(logoSpec.variant));
         else if (logoSpec.kind === 'antigravity') mdl.appendChild(createAntigravityLogoSvg());
+        else if (logoSpec.kind === 'claude') mdl.appendChild(createClaudeLogoSvg());
         else if (logoSpec.kind === 'colab') mdl.appendChild(createColabLogoSvg('ev-mdl-svg is-colab'));
         return mdl;
       }

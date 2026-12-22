@@ -6126,6 +6126,13 @@ test('v0.18.62 clamped 3-line error cards, rollover date+time pills, multi-day d
   assert.deepEqual(resolveActorLogoSpec('gemini-4-neon-xhigh'), { kind: 'gemini', variant: 'neon', label: 'gemini-4-neon-xhigh' });
   assert.deepEqual(resolveActorLogoSpec('Gemini 4 Pro'), { kind: 'gemini', variant: 'pro', label: 'Gemini 4 Pro' });
   assert.deepEqual(resolveActorLogoSpec('Colab CPU High-RAM (0.26 CU/hr)'), { kind: 'colab', variant: 'colab', label: 'Colab CPU High-RAM (0.26 CU/hr)' });
+  for (const label of ['Claude (Opus 5.6)', 'claude-opus-5-6', 'Claude Opus 5.6', 'Claude']) {
+    assert.deepEqual(resolveActorLogoSpec(label), { kind: 'claude', variant: 'claude', label });
+  }
+  for (const visitor of ['Claude-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-MCP', 'Claude Code', 'Claude Signed Agent']) {
+    assert.equal(resolveActorLogoSpec(visitor), null, `${visitor} is site traffic, not a feed author`);
+  }
+  assert.ok(liveSrc.includes("logoSpec.kind === 'claude'") && liveCss.includes('.ev-mdl-logo.is-claude{'));
   assert.equal(resolveActorLogoSpec('Lean 4 + QEMU'), null);
   assert.ok(telIconsSrc.includes('createColabLogoSvg') && telIconsSrc.includes('createGeminiLogoSvg') && telIconsSrc.includes('createAntigravityLogoSvg'));
   assert.ok(liveCss.includes('.ev-mdl-logo{') && liveCss.includes('.badge-colab{'));
