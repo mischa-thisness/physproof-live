@@ -155,4 +155,5 @@ test('lab_sweep module: strict CSP, zero cold-boot overhead, OLED #000000, zero 
   assert.ok(jsSrc.includes('BREAK: NON-KRAFT AST DEPTH') && jsSrc.includes('HARDENED: PREFIX-FREE .bdag + UnitChart'), 'Inst 5 Break-the-Physics toggle required');
   assert.ok(jsSrc.includes('evalQ411MlpJs') && jsSrc.includes('rolloutPhaseDrop') && jsSrc.includes('babCanvas.addEventListener(\'click\''), 'Inst 4 Click-to-Drop live Q4.11 phase trajectories required');
   assert.ok(jsSrc.includes('Wave3UnstableCtrlCert') && jsSrc.includes('KERNEL AUTH = 1'), 'Lean v4.37.0 kernel_authority=1 link required');
+  assert.ok(jsSrc.includes('wave3_unstable_ctrl_cic0') && jsSrc.includes('VERIFY IN WASM (#126)'), 'Direct #126 nanoda_lib Wasm verify pill required on Instrument 4');
 });

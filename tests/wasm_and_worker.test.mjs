@@ -3327,7 +3327,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.19.20');
+  assert.equal(initJson.result.serverInfo.version, '0.19.21');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3360,7 +3360,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.19.20');
+    assert.equal(doc.version, '0.19.21');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -6058,7 +6058,7 @@ test('v0.18.56 significant-session live-feed DISPATCH destination links (#journa
   const manifestDoc = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   assert.equal(manifestDoc._type, 'https://in-toto.io/Statement/v1');
   assert.equal(manifestDoc.predicateType, 'https://slsa.dev/provenance/v1');
-  assert.equal(manifestDoc.predicate.epistemic.closures.total, 125);
+  assert.equal(manifestDoc.predicate.epistemic.closures.total, 126);
   assert.equal(manifestDoc.predicate.epistemic.security_advisories.length, 7);
   assert.equal(manifestDoc.predicate.epistemic.arena_quorum.con_ron_verified.pass, 121);
   assert.equal(manifestDoc.predicate.epistemic.arena_quorum.con_leche_verified.pass, 116);

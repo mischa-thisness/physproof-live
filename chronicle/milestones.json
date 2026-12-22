@@ -26,20 +26,20 @@
   "milestones": [
     {
       "id": "lab-sweep-wave3-kernel-replay-v437",
-      "short_label": "#lab/sweep W3 · Auth=1 · 3 Catches",
-      "date_utc": "2026-12-22T08:40:00Z",
-      "title": "Wave 3 Creative-Intelligence #lab/sweep: Closing GPU->Lean v4.37.0 KernelReplay (kernel_authority: 0 -> 1), Interactive 'BREAK THE PHYSICS' Toggles & Click-to-Drop 12D–20D Phase Trajectories (v0.19.19)",
-      "summary": "Closed the full off-kernel GPU -> exact Q4.11 integer replay -> pure CIC_0 Lean v4.37.0 KernelReplay loop (kernel_authority: 0 -> 1) and upgraded the live #lab/sweep observatory (v0.19.19, +0 B cold boot, strict CSP, zero @keyframes, zero emojis, CLS <= 0.1): (1) built pure-stdlib physproof-forge/campaigns/wave3_kernel_replay_loop.py (dependencies=[], ephemeral 0600 token upload, 147/147 guard_mutation killed), exported exact Q4.11 neural controllers + parallel-chord Back-Substituting CROWN-BaB leaf partitions on U3 Tesla T4 GPU (0.0704 CU) for open-loop-unstable 12D Quadrotor (83/83 leaves, 99.91% contraction vs 90.84% u=0 divergence, 49.83x tighter than Naive IBP 7.14%), 16D Earnshaw MagLev (82/82 leaves, 100.0% vs 93.47%, 52.97x vs IBP 15.71%), and 20D L1/L2 Orbital (84/84 leaves, 100.0% vs 95.71%, 70.10x vs IBP 14.29%), killing 12/12 tamper mutants (1-LSB bias/weight, u=0, unsafe breach) and compiling PhysProof.Targets.NeuralControl.KernelReplay.Wave3UnstableCtrlCert in stock Lean v4.37.0 on U3 Colab in 96s (assert_zero_axioms PASS, 0 sorry, 0 axioms, 0 native_decide, 0 hygiene violations across 1,799 files); (2) published live R2 /lab-sweep.json rev #416 (kernel_authority=1) and shipped 1-click 'BREAK THE PHYSICS' Shortcut-vs-Hardened toggles on Instruments 3, 4, and 5 plus Click-to-Drop live 2D (q0, v0) phase trajectories comparing crimson u=0 divergence vs emerald Q4.11 stabilization; and (3) published the synthesis article 'Self-Auditing GPU Science: How 250M LHC Trials, 500k Kraft Nulls, and 12D-20D CROWN-BaB Caught 3 Textbook Shortcuts Live' with 0 orphan VMs and $0.00 paid GCP.",
+      "short_label": "#lab/sweep W3 · Auth=1 · #126 Wasm",
+      "date_utc": "2026-12-22T09:10:00Z",
+      "title": "Wave 3 Creative-Intelligence #lab/sweep: Closing GPU->Lean v4.37.0 KernelReplay (Auth=1, #126 Wasm), 'BREAK THE PHYSICS' Toggles & Click-to-Drop 12D–20D Trajectories (v0.19.21)",
+      "summary": "Closed the full off-kernel GPU -> exact Q4.11 integer replay -> pure CIC_0 Lean v4.37.0 KernelReplay loop (kernel_authority: 0 -> 1) and upgraded the live #lab/sweep observatory (v0.19.21, +0 B cold boot, strict CSP, zero @keyframes, zero emojis, CLS <= 0.1): (1) built pure-stdlib physproof-forge/campaigns/wave3_kernel_replay_loop.py (dependencies=[], ephemeral 0600 token upload, 147/147 guard_mutation killed), exported exact Q4.11 neural controllers + parallel-chord Back-Substituting CROWN-BaB leaf partitions on U3 Tesla T4 GPU (0.0704 CU) for open-loop-unstable 12D Quadrotor (83/83 leaves, 99.91% contraction vs 90.84% u=0 divergence, 49.83x tighter than Naive IBP 7.14%), 16D Earnshaw MagLev (82/82 leaves, 100.0% vs 93.47%, 52.97x vs IBP 15.71%), and 20D L1/L2 Orbital (84/84 leaves, 100.0% vs 95.71%, 70.10x vs IBP 14.29%), killing 12/12 tamper mutants (1-LSB bias/weight, u=0, unsafe breach) and compiling PhysProof.Targets.NeuralControl.KernelReplay.Wave3UnstableCtrlCert in stock Lean v4.37.0 on U3 Colab in 96s (assert_zero_axioms PASS, 0 sorry, 0 axioms, 0 native_decide, 0 hygiene violations across 1,799 files); (2) published live R2 /lab-sweep.json rev #416 (kernel_authority=1) and shipped 1-click 'BREAK THE PHYSICS' Shortcut-vs-Hardened toggles on Instruments 3, 4, and 5 plus Click-to-Drop live 2D (q0, v0) phase trajectories comparing crimson u=0 divergence vs emerald Q4.11 stabilization; and (3) published the synthesis article 'Self-Auditing GPU Science: How 250M LHC Trials, 500k Kraft Nulls, and 12D-20D CROWN-BaB Caught 3 Textbook Shortcuts Live' with 0 orphan VMs and $0.00 paid GCP. Independently exported via built-in Lean v4.37.0 leanexport 3.1.0 as Browser Wasm Closure #126 wave3_unstable_ctrl_cic0 (539 decls, 157.2 KiB gz, 36.81s 1T unmodified nanoda_lib 0.4.33 kernel.wasm, ndjson_pin --tier zero_axiom PASS, 0 axioms/0 Quot/0 opaque) with direct VERIFY IN WASM (#126) pill wired onto Instrument 4 and forge-status.json synced to 147/147 mutants (f19ab045).",
       "commits": {
         "physproof": "13f8aef9",
         "physproof_system": "228bc716",
-        "physproof_live": "3f1bb2e"
+        "physproof_live": "2ed54c4"
       },
       "toolchain": "leanprover/lean4:v4.37.0",
-      "worker_rev": "0.19.19",
+      "worker_rev": "0.19.21",
       "audit_verdict": {
         "status": "PASS",
-        "lean_audit": "GPU->Lean v4.37.0 KernelReplay closed (kernel_authority: 0 -> 1): Wave3UnstableCtrlCert.lean compiled via physproof-colab --slot u3 in 96s (100s total lake build) with assert_zero_axioms PASS (0 sorry, 0 custom axioms, 0 propext/Classical.choice/Quot.sound, 0 native_decide); 249/249 leaves certified (100%) + 12/12 tamper mutants killed + Naive IBP provably rejected on all 3 tightest leaves; check_lean_hygiene.py 0 violations across 1,799 files; physproof-forge 147/147 guard_mutation killed & G0-SPDX deps=[] PASS; physproof-live npm run check + npm test + privacy_scan PASS (+0 B cold boot, 0 PII).",
+        "lean_audit": "GPU->Lean v4.37.0 KernelReplay closed (kernel_authority: 0 -> 1): Wave3UnstableCtrlCert.lean compiled via physproof-colab --slot u3 in 96s (100s total lake build) with assert_zero_axioms PASS (0 sorry, 0 custom axioms, 0 propext/Classical.choice/Quot.sound, 0 native_decide); 249/249 leaves certified (100%) + 12/12 tamper mutants killed + Naive IBP provably rejected on all 3 tightest leaves; check_lean_hygiene.py 0 violations across 1,799 files; physproof-forge 147/147 guard_mutation killed & G0-SPDX deps=[] PASS; physproof-live npm run check + npm test + privacy_scan PASS (+0 B cold boot, 0 PII). Independent Rust nanoda_lib 0.4.33 kernel.wasm corroborated closure #126 wave3_unstable_ctrl_cic0 (539 decls, 157.2 KiB gz, 36.81s 1T Wasm, ndjson_pin --tier zero_axiom PASS, 0 axioms/0 Quot/0 opaque); live headless Chrome verified all 3 BREAK THE PHYSICS toggles, 3 plant switchers, and Click-to-Drop trajectories with 0 runtime errors.",
         "escape_hatches": 0,
         "print_axioms": "assert_zero_axioms PhysProof.NeuralControl.KernelReplay.Wave3UnstableCtrlCert.wave3_unstable_12d_16d_20d_crown_kernel_replay_cert PASS in stock Lean v4.37.0: strictly {} (pure CIC_0, 0 axioms, 0 Quot, 0 sorry, 0 native_decide)."
       },
@@ -49,13 +49,13 @@
         "e3_modules": 92,
         "e3_witnesses": 2691,
         "whole_headlines": 66,
-        "deep_dossiers": 1827,
+        "deep_dossiers": 1840,
         "live_axioms": 72,
         "vendored_axioms": 0,
         "native_decide": 0,
         "unused_physics_hyp": 7,
         "val_404_dois": 0,
-        "wasm_proofs": 125
+        "wasm_proofs": 126
       },
       "deltas": {
         "dual_b3_e3": 0,
@@ -63,16 +63,18 @@
         "e3_modules": 0,
         "e3_witnesses": 0,
         "whole_headlines": 0,
-        "deep_dossiers": 0,
+        "deep_dossiers": 13,
         "live_axioms": 0,
         "vendored_axioms": 0,
         "native_decide": 0,
         "unused_physics_hyp": 0,
         "val_404_dois": 0,
-        "wasm_proofs": 0
+        "wasm_proofs": 1
       },
       "touched_modules": {
-        "added": [],
+        "added": [
+          "PhysProof.Targets.NeuralControl.KernelReplay.Wave3UnstableCtrlCert"
+        ],
         "b3_promoted": [],
         "e3_promoted": [],
         "dual_b3_e3": [],
@@ -125,6 +127,11 @@
           "kind": "lab",
           "label": "Open Live #lab/sweep Observatory (BREAK THE PHYSICS + Click-to-Drop)",
           "target": "sweep"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify #126 wave3_unstable_ctrl_cic0 (157 KiB Pure CIC_0 Wasm)",
+          "target": "wave3_unstable_ctrl_cic0"
         },
         {
           "kind": "article",

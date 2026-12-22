@@ -28,13 +28,13 @@
     {
       "name": "physproof-live:TRUST.md",
       "digest": {
-        "sha256": "36fa72e9d4f2f1150cbec9d174844e92e3a1d15c64c6c6a9e064c2206dba1395"
+        "sha256": "bd796c34f5e646d608ec005a5bbfc8166c52e7206280c280ca11f6d7b193e9e4"
       }
     },
     {
       "name": "physproof-live:public/data/proofs.json",
       "digest": {
-        "sha256": "ba88fedc8ac5581b42ae1e61fde6c1e978f7b071b0d18a771278312e1f294105"
+        "sha256": "22687ac1e0d1efa0921f46222ea9fcedbb884ad9e1309213ddb9931806b7f4c1"
       }
     },
     {
@@ -97,13 +97,13 @@
         {
           "uri": "pkg:physproof/physproof-live:TRUST.md",
           "digest": {
-            "sha256": "36fa72e9d4f2f1150cbec9d174844e92e3a1d15c64c6c6a9e064c2206dba1395"
+            "sha256": "bd796c34f5e646d608ec005a5bbfc8166c52e7206280c280ca11f6d7b193e9e4"
           }
         },
         {
           "uri": "pkg:physproof/physproof-live:public/data/proofs.json",
           "digest": {
-            "sha256": "ba88fedc8ac5581b42ae1e61fde6c1e978f7b071b0d18a771278312e1f294105"
+            "sha256": "22687ac1e0d1efa0921f46222ea9fcedbb884ad9e1309213ddb9931806b7f4c1"
           }
         },
         {
@@ -138,11 +138,11 @@
     "epistemic": {
       "schema": "physproof-epistemic-manifest/v1",
       "closures": {
-        "total": 125,
-        "physproof": 82,
+        "total": 126,
+        "physproof": 83,
         "system": 43,
-        "zero_axioms": 55,
-        "proofs_json_sha256": "ba88fedc8ac5581b42ae1e61fde6c1e978f7b071b0d18a771278312e1f294105"
+        "zero_axioms": 56,
+        "proofs_json_sha256": "22687ac1e0d1efa0921f46222ea9fcedbb884ad9e1309213ddb9931806b7f4c1"
       },
       "security_advisories": [
         {
@@ -193,9 +193,9 @@
             "#101",
             "#102"
           ],
-          "pass": 125,
-          "total": 125,
-          "elapsed_s": 74.22
+          "pass": 126,
+          "total": 126,
+          "elapsed_s": 111.03
         },
         "con_ron_verified": {
           "checker": "con-ron --verified",

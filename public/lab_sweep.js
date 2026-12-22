@@ -349,7 +349,7 @@ function rolloutPhaseDrop(sysCfg, q0Init, v0Init, steps = 70) {
 }
 
 export async function mountSweepLabPanel(rootEl, hooks = {}) {
-  const { onOpenSource, onOpenInIndex, onOpenLive } = hooks;
+  const { onVerifyProof, onOpenSource, onOpenInIndex, onOpenLive } = hooks;
   const prefetchSnap = (async () => {
     try {
       let res = await fetch('/lab-sweep.json', { cache: 'no-store' });
@@ -752,7 +752,11 @@ export async function mountSweepLabPanel(rootEl, hooks = {}) {
   ctrlLeanBtn.type = 'button';
   ctrlLeanBtn.dataset.leanMod = 'PhysProof.Targets.NeuralControl.KernelReplay.Wave3UnstableCtrlCert';
   ctrlLeanBtn.addEventListener('click', () => onOpenSource?.(ctrlLeanBtn.dataset.leanMod));
-  instCtrlHR.append(ctrlStatusPill, ctrlKernelPill, ctrlLeanBtn);
+  const ctrlWasmBtn = domEl('button', 'btn btn-xs lsw-wasm-btn', 'VERIFY IN WASM (#126)');
+  ctrlWasmBtn.type = 'button';
+  ctrlWasmBtn.dataset.verifyKey = 'wave3_unstable_ctrl_cic0';
+  ctrlWasmBtn.addEventListener('click', () => onVerifyProof?.('wave3_unstable_ctrl_cic0'));
+  instCtrlHR.append(ctrlStatusPill, ctrlKernelPill, ctrlWasmBtn, ctrlLeanBtn);
   instCtrlHdr.append(instCtrlHL, instCtrlHR);
 
   // Wave 3 BREAK THE PHYSICS Toggle Bar + Plant Selector — Instrument 4 (Naive IBP vs Back-Substituting CROWN)

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (`v0.19.21` — Pure-`CIC_0` Browser Wasm Closure `#126` `wave3_unstable_ctrl_cic0`, Direct `#lab/sweep` Wasm Verify Pill & `147`-Mutant `/forge-status.json` Sync)
+- **Browser Wasm Closure `#126` (`public/data/proofs.json`, `public/data/epistemic_manifest.json`, R2 `proofs/wave3_unstable_ctrl_cic0.ndjson.gz` — 2026-12-22):**
+  - Exported `PhysProof.Targets.NeuralControl.KernelReplay.Wave3UnstableCtrlCert` via built-in Lean `v4.37.0` `leanexport 3.1.0` (`539` decls, `157.2 KiB` gz / `1,026,630 B` raw, `ndjson_pin --tier zero_axiom` `policy_ok = true`, `0` axioms / `0` Quot / `0` opaque, independently corroborated in `36.81 s` 1T unmodified `nanoda_lib 0.4.33` `kernel.wasm`), expanding curated browser Wasm closures `125 -> 126` (`83` `PhysProof` + `43` `physproof-system`, `56` pure-`CIC_0`).
+- **Direct `VERIFY IN WASM (#126)` Pill & `/forge-status.json` `147`-Mutant Sync (`public/lab_sweep.{js,css}`, `public/data/forge-status.json`, `chronicle/milestones.json`, `public/data/{chronicle,history}.json`, `crates/physproof-tips/src/catalog.rs`, `public/tips.wasm`, `package.json`, `server.json`, `src/{worker,agent_interop}.ts`, `tests/{lab_sweep,noetheron_wasm,trust_proxy_docs_glossary,wasm_and_worker}.test.mjs` — 2026-12-22):**
+  - Wired `onVerifyProof('wave3_unstable_ctrl_cic0')` (`VERIFY IN WASM (#126)`) directly onto Instrument 4's header beside `Wave3UnstableCtrlCert.lean`, regenerated `public/data/forge-status.json` against `physproof-forge @ f19ab045` (`147/147` mutants, `427` tests), rebuilt `public/tips.wasm` (`126` closures), recompiled `chronicle.json` + `history.json` (`Gate 13 & 14` PASS), and bumped `ASSET_REV` to `0.19.21` (`/__edge_root_v155`).
+
 ### Changed (`v0.19.20` — One Card per Build, No Percentages)
 - **Build Cards Replace the Build Wave Bar (`public/{live_build_wave,live_ui}.js`, `public/live_intel.css` — 2026-12-22):**
   - The old bar divided Lake's finished jobs by the jobs it had found so far. Lake keeps finding more while it works, so the bar sat near 99% and could move backwards; across the latest 150,000 feed lines, 8 of 517 bars reached 100%. It also started over whenever another row landed in between.

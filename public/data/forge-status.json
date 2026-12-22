@@ -3,10 +3,10 @@
   "repo": "mischa-thisness/physproof-forge",
   "layer": "Layer 6.5 (Zero-Trust Off-Kernel Synthesis & Gate-0 Anti-Goodhart Guards)",
   "license": "MIT",
-  "generated_at_utc": "2026-12-22T01:14:16Z",
-  "head_sha": "dd73135abe143de0c88902c72e5e71775b89e775",
-  "head_sha_short": "dd73135abe14",
-  "head_commit_iso": "2026-12-21T17:10:24-08:00",
+  "generated_at_utc": "2026-12-22T09:11:45Z",
+  "head_sha": "f19ab045b6954dc905c981d32e56d34c463848c7",
+  "head_sha_short": "f19ab045b695",
+  "head_commit_iso": "2026-12-22T01:01:49-08:00",
   "target_toolchain": "leanprover/lean4:v4.37.0",
   "kernel_authority": 0,
   "autonomous_rsi_default_enabled": false,
@@ -14,7 +14,7 @@
   "trust_contract": {
     "schema": "TRUST-SCHEMA-v1",
     "path": "TRUST.md",
-    "sha256": "b641442cacf7cd080b2002e5bf52dacdb4afd92d6839fa30bd10f61ff834796d",
+    "sha256": "352f32cbd3903b76434386dfe37cf84b4a2ce42363835dece4f65b1a1fd46370",
     "ratchets": [
       {
         "key": "kernel_authority",
@@ -50,7 +50,7 @@
     "pins": {
       "pinned_sha": "99860bc06296ef032f6d18410fd7861c470bb977",
       "core_runtime": "Python >= 3.10 stdlib (0 third-party deps)",
-      "guard_mutants_killed": "145",
+      "guard_mutants_killed": "147",
       "planted_z233_transpose_mutant_rejected": "true",
       "docs_count": "26",
       "duffing_certified_cells": "592"
@@ -58,21 +58,21 @@
   },
   "counts": {
     "guard_modules": 9,
-    "campaign_modules": 26,
+    "campaign_modules": 27,
     "control_modules": 9,
     "wave2_modules": 12,
     "forge_modules": 11,
-    "test_files": 50,
-    "test_cases": 412,
-    "guard_mutants_defined": 145,
-    "guard_mutants_killed_pinned": 145,
-    "docs_count": 26
+    "test_files": 52,
+    "test_cases": 427,
+    "guard_mutants_defined": 147,
+    "guard_mutants_killed_pinned": 147,
+    "docs_count": 27
   },
   "sim_memory": {
     "forge_sim_schema": "physproof-forge-sim/v1",
     "system_sim_schema": "physproof-system-sim/v1",
     "kernel_authority": 0,
-    "guard_mutants_killed": 145,
+    "guard_mutants_killed": 147,
     "model_floor": "Gemini Neon",
     "default_model": "Gemini Neon (High)",
     "helium_exception": "corpus_module_swarm (>= 50 modules)",
@@ -158,13 +158,13 @@
     {
       "path": "guards/blind_review.py",
       "name": "blind_review",
-      "loc": 365,
+      "loc": 453,
       "summary": "Pure-stdlib Blind Failure-Mode Review & Clean-Room Reproduction Gate for physproof-forge."
     },
     {
       "path": "guards/guard_mutation.py",
       "name": "guard_mutation",
-      "loc": 1631,
+      "loc": 1649,
       "summary": ""
     },
     {
@@ -359,6 +359,12 @@
       "path": "campaigns/tri_ultra_swarm_runner.py",
       "name": "tri_ultra_swarm_runner",
       "loc": 1117,
+      "summary": ""
+    },
+    {
+      "path": "campaigns/wave3_kernel_replay_loop.py",
+      "name": "wave3_kernel_replay_loop",
+      "loc": 2958,
       "summary": ""
     },
     {
@@ -575,6 +581,7 @@
     "docs/research/2026-12-21_crsi_sim_bakeoff_and_cross_isa_receipt.md",
     "docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md",
     "docs/research/2026-12-21_lab_sweep_wave1_wave2_gpu_marathon_receipt.md",
+    "docs/research/2026-12-21_wave3_creative_lab_sweep_receipt.md",
     "docs/research/C3B_OPEN_ACCESS_AUDIT.md",
     "docs/research/DR-20261208-D203_wave2_physproof_forge_unified_physics.md",
     "docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md",

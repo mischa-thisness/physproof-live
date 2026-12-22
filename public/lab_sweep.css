@@ -485,6 +485,18 @@
   border-color: #164935;
 }
 
+.lsw-wasm-btn {
+  background: #062519;
+  border-color: #21b87a;
+  color: #7df7c2;
+}
+
+.lsw-wasm-btn:hover {
+  background: #0a3624;
+  border-color: #3fe39d;
+  color: #e6fff3;
+}
+
 .lsw-btp-grp {
   display: flex;
   flex-wrap: wrap;
