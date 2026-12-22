@@ -1,0 +1,275 @@
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import http from 'node:http';
+import os from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const PUB = path.join(ROOT, 'public');
+
+function findChromeBinary() {
+  const candidates = [
+    process.env.CHROME_BIN,
+    '/opt/chrome-for-testing/current/chrome',
+    '/usr/bin/chromium',
+    '/usr/bin/google-chrome-stable',
+    '/usr/bin/google-chrome',
+  ].filter(Boolean);
+  for (const c of candidates) {
+    try {
+      if (fs.existsSync(c)) return c;
+    } catch {}
+  }
+  return null;
+}
+
+const MIME = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.css': 'text/css; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.jsonl': 'application/x-ndjson; charset=utf-8',
+  '.wasm': 'application/wasm',
+  '.bin': 'application/octet-stream',
+  '.svg': 'image/svg+xml',
+  '.txt': 'text/plain; charset=utf-8',
+  '.gz': 'application/gzip',
+};
+
+function startStaticServer() {
+  const srv = http.createServer((req, res) => {
+    const u = new URL(req.url, 'http://127.0.0.1');
+    let p = u.pathname;
+    if (u.searchParams.has('log')) {
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(
+        u.searchParams.get('log') === 'status'
+          ? JSON.stringify({ rooms: {} })
+          : JSON.stringify({ events: [], sessions: [], human_totals: {}, agent_totals: {}, totals: {} })
+      );
+      return;
+    }
+    if (p === '/' || p === '') p = '/index.html';
+    let fp = path.join(PUB, p);
+    if (!fs.existsSync(fp) || fs.statSync(fp).isDirectory()) {
+      const alt = path.join(PUB, 'data', p.replace(/^\/+/, ''));
+      if (fs.existsSync(alt) && !fs.statSync(alt).isDirectory()) fp = alt;
+    }
+    if (!fs.existsSync(fp) || fs.statSync(fp).isDirectory()) {
+      res.writeHead(404);
+      res.end('not found');
+      return;
+    }
+    const ext = path.extname(fp);
+    res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
+    fs.createReadStream(fp).pipe(res);
+  });
+  return new Promise((resolve) => {
+    srv.listen(0, '127.0.0.1', () => resolve({ srv, port: srv.address().port }));
+  });
+}
+
+async function launchChrome(chromeBin) {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ppl-pkg05-'));
+  const proc = spawn(
+    chromeBin,
+    ['--headless=new', '--no-sandbox', '--disable-gpu-sandbox', '--remote-debugging-port=0', `--user-data-dir=${tmpDir}`, 'about:blank'],
+    { stdio: ['ignore', 'pipe', 'pipe'] }
+  );
+  const wsUrl = await new Promise((res, rej) => {
+    let buf = '';
+    const onData = (d) => {
+      buf += d.toString();
+      const m = buf.match(/DevTools listening on (ws:\/\/[^\s]+)/);
+      if (m) {
+        proc.stderr.off('data', onData);
+        res(m[1]);
+      }
+    };
+    proc.stderr.on('data', onData);
+    setTimeout(() => rej(new Error(`Chrome launch timeout: ${buf}`)), 10000);
+  });
+  const cdpPort = Number(new URL(wsUrl).port);
+  return {
+    cdpPort,
+    async shutdown() {
+      try { proc.kill('SIGTERM'); } catch {}
+      await new Promise((r) => setTimeout(r, 150));
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    },
+  };
+}
+
+async function openCdpPage(cdpPort, url) {
+  const created = await fetch(`http://127.0.0.1:${cdpPort}/json/new?${encodeURIComponent(url)}`, { method: 'PUT' }).then((r) => r.json());
+  const ws = new WebSocket(created.webSocketDebuggerUrl);
+  await new Promise((res, rej) => {
+    ws.addEventListener('open', res, { once: true });
+    ws.addEventListener('error', rej, { once: true });
+  });
+  let nextId = 1;
+  const pending = new Map();
+  ws.addEventListener('message', (ev) => {
+    const msg = JSON.parse(String(ev.data));
+    if (msg.id && pending.has(msg.id)) {
+      const { res, rej } = pending.get(msg.id);
+      pending.delete(msg.id);
+      if (msg.error) rej(new Error(msg.error.message));
+      else res(msg.result);
+    }
+  });
+  const send = (method, params = {}) =>
+    new Promise((res, rej) => {
+      const id = nextId++;
+      pending.set(id, { res, rej });
+      ws.send(JSON.stringify({ id, method, params }));
+    });
+  const evalJs = async (expression) => {
+    const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+    if (r.exceptionDetails) throw new Error(r.exceptionDetails.text + ': ' + JSON.stringify(r.exceptionDetails.exception));
+    return r.result?.value;
+  };
+  const close = async () => {
+    try { ws.close(); } catch {}
+    await fetch(`http://127.0.0.1:${cdpPort}/json/close/${created.id}`).catch(() => {});
+  };
+  await send('Page.enable');
+  await send('Runtime.enable');
+  await send('Page.bringToFront');
+  return { send, evalJs, close };
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+test('Package 5 source invariants: glossary stash/close, phase2_sim setPaused + visibilitychange, Control & Engine pause wiring', () => {
+  const appJs = fs.readFileSync(path.join(PUB, 'app.js'), 'utf8');
+  const p2Js = fs.readFileSync(path.join(PUB, 'phase2_sim.js'), 'utf8');
+  const ctrlJs = fs.readFileSync(path.join(PUB, 'control_ui.js'), 'utf8');
+  const engJs = fs.readFileSync(path.join(PUB, 'engine_ui.js'), 'utf8');
+  const lvJs = fs.readFileSync(path.join(PUB, 'lean_viewer.js'), 'utf8');
+  const glJs = fs.readFileSync(path.join(PUB, 'glossary_ui.js'), 'utf8');
+
+  assert.ok(appJs.includes('leanViewer?.isOpen?.()') && appJs.includes('leanViewer.close()'), 'ensureKernelDrawer must close open leanViewer');
+  assert.ok(lvJs.includes('lastGlossaryTerm') && lvJs.includes('ctx.ensureKernelDrawer?.(false)'), 'lean_viewer.js must preserve glossary term and dismiss kernel drawer on return');
+  assert.ok(appJs.includes("engineController?.setPaused?.(mode !== 'engine')"), 'switchView must pause Engine');
+  assert.ok(appJs.includes("engineController?.setPaused?.(currentMode !== 'engine')"), 'ensureEngineMounted must apply current pause state');
+
+  assert.ok(p2Js.includes('setPaused(nextPaused)') && p2Js.includes('stopFrame()'), 'phase2_sim.js must expose setPaused cancelling RAF');
+  assert.ok(p2Js.includes("addEventListener('visibilitychange', onVisibilityChange)"), 'phase2_sim.js must pause when tab is hidden');
+  assert.ok(p2Js.includes("removeEventListener('visibilitychange', onVisibilityChange)"), 'phase2_sim.js must clean up visibilitychange listener on destroy');
+
+  assert.ok(ctrlJs.includes('phase2SimCtrl = m.mountPhase2DisturbanceSim('), 'control_ui.js must retain phase2SimCtrl');
+  assert.ok(ctrlJs.includes('phase2SimCtrl?.setPaused?.(paused)'), 'control_ui.js setPaused must pause phase2SimCtrl');
+
+  assert.ok(engJs.includes('setPaused: (nextPaused) =>') && engJs.includes('phase2SimCtrl?.setPaused?.(paused)'), 'engine_ui.js must expose setPaused pausing phase2SimCtrl');
+  assert.ok(lvJs.includes('getActiveGlossaryTerm') && glJs.includes('getActiveTerm()'), 'glossary/viewer must expose active term for restore');
+});
+
+test('Package 5 browser verification (Chrome): glossary->#verify visibility & term restore (1440px + 375px) + 0 RAF across all views->INDEX', async (t) => {
+  const chromeBin = findChromeBinary();
+  if (!chromeBin) {
+    t.skip('No local Chromium/Chrome binary available');
+    return;
+  }
+  const { srv, port } = await startStaticServer();
+  const chrome = await launchChrome(chromeBin);
+  const base = `http://127.0.0.1:${port}`;
+  try {
+    // 5A: Glossary open -> #verify/hensen2015_e4 on desktop (1440x900) and mobile (375x812)
+    for (const vp of [
+      { name: 'desktop-1440', width: 1440, height: 900, mobile: false },
+      { name: 'mobile-375', width: 375, height: 812, mobile: true },
+    ]) {
+      const cdp = await openCdpPage(chrome.cdpPort, `${base}/#glossary/nanoda-lib`);
+      try {
+        await cdp.send('Emulation.setDeviceMetricsOverride', { width: vp.width, height: vp.height, deviceScaleFactor: 1, mobile: vp.mobile });
+        await cdp.send('Page.reload', { ignoreCache: true });
+        await sleep(1200);
+
+        await cdp.evalJs(`location.hash = '#verify/hensen2015_e4';`);
+        await sleep(700);
+        const afterVerify = await cdp.evalJs(`(() => {
+          const kd = document.getElementById('kernel-drawer');
+          const lv = document.getElementById('lean-viewer-drawer');
+          const rect = kd ? kd.getBoundingClientRect() : null;
+          const cx = rect ? Math.min(window.innerWidth - 4, Math.max(4, rect.left + rect.width / 2)) : 0;
+          const cy = rect ? Math.min(window.innerHeight - 4, Math.max(4, rect.top + Math.min(120, rect.height / 2))) : 0;
+          const hit = rect && rect.width > 0 ? document.elementFromPoint(cx, cy) : null;
+          return {
+            kdHidden: kd?.hidden,
+            lvHidden: lv?.hidden,
+            hitInsideKernel: Boolean(hit && kd && kd.contains(hit)),
+            hitInsideViewer: Boolean(hit && lv && lv.contains(hit)),
+          };
+        })()`);
+        assert.equal(afterVerify.kdHidden, false, `${vp.name}: kernel drawer must be open`);
+        assert.equal(afterVerify.lvHidden, true, `${vp.name}: glossary viewer must close when kernel drawer opens`);
+        assert.equal(afterVerify.hitInsideKernel, true, `${vp.name}: kernel drawer must receive top hit-test (not covered by glossary)`);
+        assert.equal(afterVerify.hitInsideViewer, false, `${vp.name}: glossary viewer must not intercept hits over kernel drawer`);
+
+        // Return to #glossary -> must restore exact same term (nanoda-lib)
+        await cdp.evalJs(`location.hash = '#glossary';`);
+        await sleep(700);
+        const afterReturn = await cdp.evalJs(`(() => {
+          const lv = document.getElementById('lean-viewer-drawer');
+          const kd = document.getElementById('kernel-drawer');
+          const targetCard = lv?.querySelector?.('.lv-gloss-card.is-target');
+          return {
+            hash: location.hash,
+            lvHidden: lv?.hidden,
+            kdHidden: kd?.hidden,
+            targetSlug: targetCard?.dataset?.slug || null,
+          };
+        })()`);
+        assert.equal(afterReturn.lvHidden, false, `${vp.name}: glossary must reopen`);
+        assert.equal(afterReturn.kdHidden, true, `${vp.name}: kernel drawer must close when returning to glossary`);
+        assert.equal(afterReturn.targetSlug, 'nanoda-lib', `${vp.name}: returning to #glossary must restore nanoda-lib term`);
+        assert.equal(afterReturn.hash, '#glossary/nanoda-lib', `${vp.name}: hash must restore #glossary/nanoda-lib`);
+      } finally {
+        await cdp.close();
+      }
+    }
+
+    // 5B: Open EVERY view -> return to INDEX -> assert 0 animation frames over 2000ms
+    const cdp = await openCdpPage(chrome.cdpPort, `${base}/`);
+    try {
+      await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+      await cdp.send('Page.addScriptToEvaluateOnNewDocument', {
+        source: `
+          (() => {
+            const origRaf = window.requestAnimationFrame.bind(window);
+            window.__rafLog = [];
+            window.__rafCounting = false;
+            window.requestAnimationFrame = function(cb) {
+              const stack = (new Error()).stack || '';
+              return origRaf(function(ts) {
+                if (window.__rafCounting) window.__rafLog.push(stack.split('\\n').slice(1, 3).join(' | '));
+                return cb(ts);
+              });
+            };
+          })();
+        `,
+      });
+      await cdp.send('Page.reload', { ignoreCache: true });
+      await sleep(1200);
+
+      for (const h of ['#graph', '#journal', '#os', '#soc', '#control', '#lab', '#telemetry', '#engine']) {
+        await cdp.evalJs(`location.hash = ${JSON.stringify(h)};`);
+        await sleep(1100);
+        await cdp.evalJs(`document.getElementById('tab-index')?.click();`);
+        await sleep(250);
+        await cdp.evalJs(`window.__rafLog = []; window.__rafCounting = true;`);
+        await sleep(2000);
+        const res = await cdp.evalJs(`(() => { window.__rafCounting = false; return { count: window.__rafLog.length, sample: window.__rafLog.slice(0, 2) }; })()`);
+        assert.equal(res.count, 0, `Expected 0 RAF callbacks over 2s after returning from ${h} to INDEX, got ${res.count}: ${JSON.stringify(res.sample)}`);
+      }
+    } finally {
+      await cdp.close();
+    }
+  } finally {
+    await chrome.shutdown();
+    srv.close();
+  }
+});

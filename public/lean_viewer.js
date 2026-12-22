@@ -876,6 +876,7 @@ export function createLeanViewer(ctx = {}) {
 
   let curSource = null; // { kind: 'lean'|'md'|'glossary', modPath, repo, relPath, ref, githubUrl, content, analysis, mdAnalysis, mdMod }
   let glossaryCtl = null;
+  let lastGlossaryTerm = '';
   let tocObserver = null;
   let mdConceptsMode = (() => {
     try { return localStorage.getItem('ppl_md_concepts') === 'off' ? 'off' : 'subtle'; } catch (_) { return 'subtle'; }
@@ -1072,7 +1073,16 @@ export function createLeanViewer(ctx = {}) {
     }
   }
 
+  function getActiveGlossaryTerm() {
+    if (curSource?.kind !== 'glossary') return '';
+    return glossaryCtl?.getActiveTerm?.() || curSource?.term || lastGlossaryTerm || '';
+  }
+
   function close() {
+    if (curSource?.kind === 'glossary') {
+      const activeT = getActiveGlossaryTerm();
+      if (activeT) lastGlossaryTerm = activeT;
+    }
     abortPendingOpen();
     disconnectTocObserver();
     drawerEl.hidden = true;
@@ -1834,7 +1844,10 @@ export function createLeanViewer(ctx = {}) {
 
     // Interactive Glossary Mode (`#glossary` / `#glossary/<term>`)
     if (opts.kind === 'glossary' || modPath === 'glossary' || String(modPath || '').startsWith('#glossary')) {
-      const termKey = opts.term || (String(modPath || '').startsWith('#glossary/') ? decodeURIComponent(String(modPath).slice(10)) : '');
+      ctx.ensureKernelDrawer?.(false);
+      const explicitTerm = opts.term || (String(modPath || '').startsWith('#glossary/') ? decodeURIComponent(String(modPath).slice(10)) : '');
+      const termKey = explicitTerm || lastGlossaryTerm || '';
+      if (termKey) lastGlossaryTerm = termKey;
       drawerEl.hidden = false;
       drawerEl.dataset.viewerKind = 'glossary';
       titleEl.textContent = 'PHYSPROOF FULL STACK GLOSSARY';
@@ -2142,5 +2155,5 @@ export function createLeanViewer(ctx = {}) {
     }
   }
 
-  return { open, close, isOpen, syncPairedDock };
+  return { open, close, isOpen, syncPairedDock, getActiveGlossaryTerm, getLastGlossaryTerm: () => lastGlossaryTerm };
 }

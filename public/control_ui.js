@@ -307,6 +307,8 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
       oscBoundsView = new Float64Array(wasm.memory.buffer, oscBoundsPtr, 4);
     }
   };
+  let phase2SimCtrl = null;
+  let ctrlDestroyed = false;
 
   let sysId = 2;
   let q0 = 0.52;
@@ -658,9 +660,10 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     mlpPanelEl.replaceChildren(frag);
     import(assetUrl('/phase2_sim.js'))
       .then((m) => {
-        if (m && typeof m.mountPhase2DisturbanceSim === 'function') {
-          m.mountPhase2DisturbanceSim(p2Host, { onOpenSource, onVerifyProof });
-        }
+        if (ctrlDestroyed || !m || typeof m.mountPhase2DisturbanceSim !== 'function') return;
+        phase2SimCtrl?.destroy?.();
+        phase2SimCtrl = m.mountPhase2DisturbanceSim(p2Host, { onOpenSource, onVerifyProof });
+        phase2SimCtrl?.setPaused?.(paused);
       })
       .catch(() => {});
   }
@@ -1693,6 +1696,7 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
   return {
     setPaused(nextPaused) {
       paused = Boolean(nextPaused);
+      phase2SimCtrl?.setPaused?.(paused);
       if (paused) {
         if (rafId) {
           cancelAnimationFrame(rafId);
@@ -1714,8 +1718,11 @@ export async function mountControlLab(rootEl, { onVerifyProof = null, onOpenSour
     },
     reset: resetSim,
     destroy() {
+      ctrlDestroyed = true;
       paused = true;
       running = false;
+      phase2SimCtrl?.destroy?.();
+      phase2SimCtrl = null;
       if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
       if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onVisChange);
       setLiveStream(false);

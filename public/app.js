@@ -1635,24 +1635,14 @@ async function ensureKernelDrawer(openState, autoProof = null) {
   kernelDrawerEl.hidden = !next;
   if (wasOpen && !next && kernelDrawerEl.contains(document.activeElement)) verifyToggleBtn?.focus?.();
   if (next && !livePaneEl.hidden) toggleLive(false);
+  if (next && leanViewer?.isOpen?.()) leanViewer.close();
   if (next && isCompactViewport()) closeModuleDossier();
   syncNavState();
   window.dispatchEvent(new CustomEvent('ppl:view-change', { detail: { view: next ? 'verify' : currentMode } }));
   if (!next) return;
   if (!kernelVerifier) {
     const mod = await import(assetUrl('/kernel_ui.js'));
-    kernelVerifier = mod.createKernelVerifier({
-      listEl: kernelListEl,
-      resultEl: kernelResultEl,
-      statusEl: kernelStatusEl,
-      domainGroupEl: el('kernel-domain-group'),
-      verifyAllBtn: el('kernel-verify-all'),
-      searchInput: el('kernel-search'),
-      sortSelect: el('kernel-sort'),
-      collapseAllBtn: el('kernel-collapse-all'),
-      onOpenSource: (modPath) => openLeanViewer(modPath),
-      manifestPromise: ensureProofsManifestLoaded(),
-    });
+    kernelVerifier = mod.createKernelVerifier({ listEl: kernelListEl, resultEl: kernelResultEl, statusEl: kernelStatusEl, domainGroupEl: el('kernel-domain-group'), verifyAllBtn: el('kernel-verify-all'), searchInput: el('kernel-search'), sortSelect: el('kernel-sort'), collapseAllBtn: el('kernel-collapse-all'), onOpenSource: openLeanViewer, manifestPromise: ensureProofsManifestLoaded() });
   }
   const mf = await kernelVerifier.loadManifest();
   setProofMap(mf.proofs);
@@ -1807,16 +1797,9 @@ async function ensureEngineMounted() {
   engineLoading = true;
   try {
     const { mountEngineObservatory } = await import(assetUrl('/engine_ui.js'));
-    engineController = await mountEngineObservatory(engineViewEl, {
-      onVerifyProof: (k) => ensureKernelDrawer(true, k),
-      onOpenSource: (m, o) => openLeanViewer(m, o),
-      onOpenInIndex: openInIndex,
-    });
-  } catch (err) {
-    engineViewEl.textContent = `ENGINE ERR: ${err.message || err}`;
-  } finally {
-    engineLoading = false;
-  }
+    engineController = await mountEngineObservatory(engineViewEl, { onVerifyProof: (k) => ensureKernelDrawer(true, k), onOpenSource: openLeanViewer, onOpenInIndex: openInIndex });
+    engineController?.setPaused?.(currentMode !== 'engine');
+  } catch (err) { engineViewEl.textContent = `ENGINE ERR: ${err.message || err}`; } finally { engineLoading = false; }
 }
 
 function switchView(mode, subTab = null) {
@@ -1836,6 +1819,7 @@ function switchView(mode, subTab = null) {
   socController?.setPaused(!isSoc);
   controlController?.setPaused(!isControl);
   labController?.setPaused?.(mode !== 'lab');
+  engineController?.setPaused?.(mode !== 'engine');
   if (!isTel) telemetryUi?.deactivate();
   const setHash = (h) => { if (location.hash !== h) history.replaceState(null, '', h); };
   if (isTel) {

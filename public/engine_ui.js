@@ -1179,6 +1179,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
 
   let engineWs = null;
   let wsClosedByDestroy = false;
+  let paused = false;
   let wsRetryTimer = null;
   let phase2SimCtrl = null;
   const phase2SimHost = el('div', 'eng-phase2-host');
@@ -1204,6 +1205,7 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
           onVerifyProof: opts.onVerifyProof,
           onOpenSource: opts.onOpenSource,
         });
+        phase2SimCtrl?.setPaused?.(paused);
       })
       .catch(() => {});
   }
@@ -3134,6 +3136,10 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     refresh: fetchLiveData,
     loadEpochShard,
     getState: () => state,
+    setPaused: (nextPaused) => {
+      paused = Boolean(nextPaused);
+      phase2SimCtrl?.setPaused?.(paused);
+    },
     destroy: () => {
       wsClosedByDestroy = true;
       if (wsRetryTimer) clearTimeout(wsRetryTimer);

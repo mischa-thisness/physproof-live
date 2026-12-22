@@ -118,6 +118,7 @@ export function renderGlossaryDrawer(container, opts = {}) {
 
   const targetEntry = initialTerm ? getGlossaryEntry(initialTerm) : null;
   if (targetEntry && activeCat !== 'all' && targetEntry.cat !== activeCat) activeCat = 'all';
+  let currentTermId = targetEntry?.id || '';
 
   const root = document.createElement('div');
   root.className = 'lv-gloss';
@@ -192,6 +193,7 @@ export function renderGlossaryDrawer(container, opts = {}) {
   function jumpToConcept(id, syncHash = true) {
     const hit = getGlossaryEntry(id);
     if (!hit) return false;
+    currentTermId = hit.id;
     if (activeCat !== 'all' && hit.cat !== activeCat) setActiveCategory('all', false);
     if (query) query = '';
     applyFilter(hit.id);
@@ -526,6 +528,7 @@ export function renderGlossaryDrawer(container, opts = {}) {
     }
 
     if (scrollToId) {
+      currentTermId = scrollToId;
       const hit = cardRecs.get(scrollToId);
       if (hit && !hit.card.hidden) {
         requestAnimationFrame(() => hit.card.scrollIntoView({ block: 'center', behavior: 'instant' }));
@@ -602,6 +605,9 @@ export function renderGlossaryDrawer(container, opts = {}) {
     handleKeyDown,
     jumpToTerm(slug) {
       return jumpToConcept(slug, true);
+    },
+    getActiveTerm() {
+      return currentTermId;
     },
   };
 }

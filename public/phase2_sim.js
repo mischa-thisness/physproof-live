@@ -330,6 +330,7 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
   let ctrlMode = 'verified'; // 'verified' | 'tamper_1lsb' | 'forged_cnf' | 'passive'
   let bypassStage0 = false;
   let running = true;
+  let paused = false;
   let destroyed = false;
   let rafId = 0;
   let lastTickMs = 0;
@@ -757,15 +758,40 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
     c.restore();
   }
 
+  function stopFrame() {
+    if (rafId && typeof cancelAnimationFrame === 'function') {
+      cancelAnimationFrame(rafId);
+    }
+    rafId = 0;
+  }
+
+  function scheduleNextFrame() {
+    if (destroyed || paused || !running || rafId) return;
+    if (typeof document !== 'undefined' && document.hidden) return;
+    if (typeof requestAnimationFrame === 'function') {
+      rafId = requestAnimationFrame(loop);
+    }
+  }
+
   function loop(ts) {
-    if (destroyed) return;
-    if (running && ts - lastTickMs >= 95) {
+    rafId = 0;
+    if (destroyed || paused || !running) return;
+    if (typeof document !== 'undefined' && document.hidden) return;
+    if (ts - lastTickMs >= 95) {
       lastTickMs = ts;
       stepOnce();
       updateMetricsDom();
       drawFrame();
     }
-    rafId = requestAnimationFrame(loop);
+    scheduleNextFrame();
+  }
+
+  const onVisibilityChange = () => {
+    if (typeof document !== 'undefined' && document.hidden) stopFrame();
+    else if (data) scheduleNextFrame();
+  };
+  if (typeof document !== 'undefined') {
+    document.addEventListener('visibilitychange', onVisibilityChange);
   }
 
   function renderShell() {
@@ -852,6 +878,8 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
     pauseBtn.addEventListener('click', () => {
       running = !running;
       pauseBtn.textContent = running ? 'PAUSE' : 'RESUME';
+      if (running) scheduleNextFrame();
+      else stopFrame();
     });
     ctrlRow.append(gustBtn, resetBtn, pauseBtn);
     cWrap.append(canvasEl, ctrlRow);
@@ -916,16 +944,27 @@ export function mountPhase2DisturbanceSim(hostEl, opts = {}) {
       lratWasm = wasmExp;
       renderShell();
       resetSim(false);
-      if (typeof requestAnimationFrame === 'function') {
-        rafId = requestAnimationFrame(loop);
-      }
+      scheduleNextFrame();
     })
     .catch(() => {});
 
   return {
+    setPaused(nextPaused) {
+      paused = Boolean(nextPaused);
+      if (paused) stopFrame();
+      else if (data) {
+        drawFrame();
+        scheduleNextFrame();
+      }
+    },
+    isRunning: () => !destroyed && !paused && running && rafId !== 0,
     destroy: () => {
       destroyed = true;
-      if (rafId && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId);
+      paused = true;
+      stopFrame();
+      if (typeof document !== 'undefined') {
+        document.removeEventListener('visibilitychange', onVisibilityChange);
+      }
     },
   };
 }
