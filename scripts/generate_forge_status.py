@@ -145,13 +145,21 @@ def _build_sim_memory_summary(
         r0_h = ho.get("baseline_r0") or {}
         r4_h = ho.get("round4_rule9_pruned_neon_xhigh") or {}
         if r0_e and r4_e and r0_h and r4_h:
-            delta_h = int(r4_h.get("stock_verified", 0)) - int(r0_h.get("stock_verified", 0))
+            e0_ok = int(r0_e.get("passed_count", r0_e.get("stock_verified", 0)))
+            e0_tot = int(r0_e.get("total_targets", r0_e.get("total", 0)))
+            e4_ok = int(r4_e.get("passed_count", r4_e.get("stock_verified", 0)))
+            e4_tot = int(r4_e.get("total_targets", r4_e.get("total", 0)))
+            h0_ok = int(r0_h.get("passed_count", r0_h.get("stock_verified", 0)))
+            h0_tot = int(r0_h.get("total_targets", r0_h.get("total", 0)))
+            h4_ok = int(r4_h.get("passed_count", r4_h.get("stock_verified", 0)))
+            h4_tot = int(r4_h.get("total_targets", r4_h.get("total", 0)))
+            delta_h = h4_ok - h0_ok
             latest_bakeoff.update({
                 "compute_pool": str(bdoc.get("compute_pool") or "U1"),
-                "evolve_baseline": f"{r0_e.get('stock_verified')}/{r0_e.get('total')}",
-                "evolve_rule9_pruned": f"{r4_e.get('stock_verified')}/{r4_e.get('total')}",
-                "heldout_baseline": f"{r0_h.get('stock_verified')}/{r0_h.get('total')}",
-                "heldout_rule9_pruned": f"{r4_h.get('stock_verified')}/{r4_h.get('total')}",
+                "evolve_baseline": f"{e0_ok}/{e0_tot}",
+                "evolve_rule9_pruned": f"{e4_ok}/{e4_tot}",
+                "heldout_baseline": f"{h0_ok}/{h0_tot}",
+                "heldout_rule9_pruned": f"{h4_ok}/{h4_tot}",
                 "heldout_delta": f"+{delta_h}" if delta_h >= 0 else str(delta_h),
                 "rule9_probe_reduction_pct": float(ep.get("rule9_probe_reduction_pct") or 0.0),
                 "slean_median_ms": float(st.get("median_ms") or 0.0),

@@ -140,6 +140,11 @@ test('Tier 1+2: 6 new MCP tools, upgraded tools (sweep, phase2, semanticEdges gr
   assert.equal(fgJ.result.structuredContent.sim_memory?.system_sim_schema, 'physproof-system-sim/v1');
   assert.equal(fgJ.result.structuredContent.sim_memory?.model_floor, 'Gemini Neon');
   assert.equal(fgJ.result.structuredContent.sim_memory?.rule9_prune_ready, true);
+  assert.equal(fgJ.result.structuredContent.sim_memory?.latest_bakeoff?.evolve_baseline, '2/12');
+  assert.equal(fgJ.result.structuredContent.sim_memory?.latest_bakeoff?.evolve_rule9_pruned, '12/12');
+  assert.equal(fgJ.result.structuredContent.sim_memory?.latest_bakeoff?.heldout_baseline, '1/12');
+  assert.equal(fgJ.result.structuredContent.sim_memory?.latest_bakeoff?.heldout_rule9_pruned, '8/12');
+  assert.equal(fgJ.result.structuredContent.sim_memory?.latest_bakeoff?.heldout_delta, '+7');
 
   // 5. physproof_engine_status (decoded PPLE v1 index + Epoch 3 shard)
   const { json: engJ } = await callMcp(env, 'tools/call', {
