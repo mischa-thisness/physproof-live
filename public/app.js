@@ -1805,48 +1805,30 @@ function switchView(mode, subTab = null) {
     [indexPaneEl, 'index'], [graphViewEl, 'graph'], [telemetryViewEl, 'telemetry'], [riscvViewEl, 'riscv'],
     [socViewEl, 'soc'], [journalViewEl, 'journal'], [controlViewEl, 'control'], [labViewEl, 'lab'], [engineViewEl, 'engine'],
   ]) if (elRef) elRef.hidden = mode !== key;
-  graphController?.setPaused(!isGraph);
-  riscvController?.setPaused?.(!isRiscv);
-  socController?.setPaused(!isSoc);
-  controlController?.setPaused(!isControl);
-  labController?.setPaused?.(mode !== 'lab');
-  engineController?.setPaused?.(mode !== 'engine');
+  graphController?.setPaused(!isGraph); riscvController?.setPaused?.(!isRiscv); socController?.setPaused(!isSoc); controlController?.setPaused(!isControl); labController?.setPaused?.(mode !== 'lab'); engineController?.setPaused?.(mode !== 'engine');
   if (!isTel) telemetryUi?.deactivate();
   const setHash = (h) => { if (location.hash !== h) history.replaceState(null, '', h); };
   const doneR = (p, m) => Promise.resolve(p).finally(() => window.__pplRouteReady?.(m));
-  if (isTel) {
-    livePaneEl.hidden = true;
-    doneR(ensureTelemetryUiLoaded().then((ui) => currentMode === 'telemetry' && ui?.activate()), 'telemetry');
-    if (!/^#telemetry(?:\/|$)/.test(location.hash)) setHash('#telemetry');
-  } else if (isGraph) { doneR(ensureGraphMounted(), 'graph'); setHash('#graph'); }
+  if (isTel) { livePaneEl.hidden = true; doneR(ensureTelemetryUiLoaded().then((ui) => currentMode === 'telemetry' && ui?.activate()), 'telemetry'); if (!/^#telemetry(?:\/|$)/.test(location.hash)) setHash('#telemetry'); }
+  else if (isGraph) { doneR(ensureGraphMounted(), 'graph'); setHash('#graph'); }
   else if (isRiscv) { doneR(ensureRiscvMounted(), 'riscv'); if (location.hash !== '#os') history.replaceState(null, '', '#os'); }
   else if (isSoc) { doneR(ensureSocMounted(), 'soc'); setHash('#soc'); }
   else if (mode === 'journal') { doneR(ensureJournalMounted(), 'journal'); setHash('#journal'); }
   else if (isControl) { doneR(ensureControlMounted(), 'control'); setHash('#control'); }
-  else if (mode === 'lab') {
-    doneR(ensureLabMounted(subTab), 'lab');
-    const effTab = subTab || labController?.getActiveLab?.() || null;
-    setHash(effTab && effTab !== 'bell' ? `#lab/${effTab}` : (parseLabHash(location.hash) ? location.hash : '#lab'));
-  } else if (mode === 'engine') { doneR(ensureEngineMounted(), 'engine'); setHash('#engine'); }
+  else if (mode === 'lab') { doneR(ensureLabMounted(subTab), 'lab'); const effTab = subTab || labController?.getActiveLab?.() || null; setHash(effTab && effTab !== 'bell' ? `#lab/${effTab}` : (parseLabHash(location.hash) ? location.hash : '#lab')); }
+  else if (mode === 'engine') { doneR(ensureEngineMounted(), 'engine'); setHash('#engine'); }
   else {
     window.__pplRouteReady?.('index');
-    const h = location.hash;
-    const keepVerify = h === '#verify' && !kernelDrawerEl.hidden;
+    const h = location.hash, keepVerify = h === '#verify' && !kernelDrawerEl.hidden;
     if (!keepVerify && /^#(?:telemetry(?:\/[a-z0-9_-]+)?|graph|os|riscv|soc|journal|control|lab(?:\/[a-z0-9_-]+)?|engine|verify|live(?:-physproof|-lean-os|-soc)?)$/.test(h)) history.replaceState(null, '', '/');
     renderPool(false);
   }
-  syncLiveConnections();
-  syncNavState();
+  syncLiveConnections(); syncNavState();
   if (isRiscv || isSoc || isTel || mode === 'journal' || isControl) ensureFramesLoaded(mode);
   window.dispatchEvent(new CustomEvent('ppl:view-change', { detail: { view: mode } }));
 }
-
 function openTabView(targetMode, toggleToIndex = true) {
-  const mobileOverlayOpen = isCompactViewport() && (!livePaneEl.hidden || !kernelDrawerEl.hidden);
-  if (mobileOverlayOpen) {
-    switchView(targetMode);
-    return;
-  }
+  if (isCompactViewport() && (!livePaneEl.hidden || !kernelDrawerEl.hidden)) { switchView(targetMode); return; }
   switchView(toggleToIndex && currentMode === targetMode ? 'index' : targetMode);
 }
 
@@ -2218,22 +2200,10 @@ async function boot() {
   const [wasmBytes, binBuf, metaJson] = await Promise.all([wasmPromise, binPromise, metaPromise]);
   meta = metaJson;
   if (baked?.liveModules) mergeLiveActiveModules(baked.liveModules);
-  if (baked?.live?.active && baked.live.active_module) {
-    mergeLiveActiveModules([{ module: baked.live.active_module, ts: baked.live.updated_at || Date.now(), status: 'working' }]);
-  }
-  if (baked?.live || baked?.liveLeanOs || baked?.liveSoc) {
-    applyBakedLiveHeader(baked.live, baked.liveLeanOs, baked.liveSoc);
-  }
-  if (baked?.build) {
-    latestBuild = baked.build;
-    if (baked.build.run_id && Array.isArray(baked.build.samples)) {
-      buildSnapshotsByRunId.set(baked.build.run_id, baked.build);
-    }
-    syncIndexLivePresetChrome();
-  }
-  if (baked?.buildLeanOs) {
-    latestLeanOsBuild = baked.buildLeanOs;
-  }
+  if (baked?.live?.active && baked.live.active_module) mergeLiveActiveModules([{ module: baked.live.active_module, ts: baked.live.updated_at || Date.now(), status: 'working' }]);
+  if (baked?.live || baked?.liveLeanOs || baked?.liveSoc) applyBakedLiveHeader(baked.live, baked.liveLeanOs, baked.liveSoc);
+  if (baked?.build) { latestBuild = baked.build; if (baked.build.run_id && Array.isArray(baked.build.samples)) buildSnapshotsByRunId.set(baked.build.run_id, baked.build); syncIndexLivePresetChrome(); }
+  if (baked?.buildLeanOs) latestLeanOsBuild = baked.buildLeanOs;
 
   const tWasm0 = performance.now();
   const { instance } = await WebAssembly.instantiate(wasmBytes, { env: { memory: mem } });
@@ -2343,43 +2313,16 @@ async function boot() {
   let initialHoverTarget = null;
   const ensureTooltipsLoaded = () => {
     if (!tooltipsPromise) {
-      tooltipsPromise = import(assetUrl('/tooltips.js'))
-        .then((mod) => {
-          if (typeof mod.initTooltips === 'function') {
-            mod.initTooltips(initialHoverTarget, {
-              getRows: () => rows,
-              ensureTagsManifestLoaded,
-              ensureProofsManifestLoaded,
-              ensureSocManifestLoaded,
-              getProofMap: () => proofMap,
-            });
-          }
-        })
-        .catch(() => {
-          tooltipsPromise = null;
-        });
+      tooltipsPromise = import(assetUrl('/tooltips.js')).then((mod) => {
+        mod.initTooltips?.(initialHoverTarget, { getRows: () => rows, ensureTagsManifestLoaded, ensureProofsManifestLoaded, ensureSocManifestLoaded, getProofMap: () => proofMap });
+      }).catch(() => { tooltipsPromise = null; });
     }
     return tooltipsPromise;
   };
-  document.addEventListener(
-    'pointerover',
-    (e) => {
-      if (e.pointerType !== 'touch' && e.target?.nodeType === 1) initialHoverTarget = e.target;
-      ensureTooltipsLoaded();
-    },
-    { once: true, passive: true }
-  );
+  document.addEventListener('pointerover', (e) => { if (e.pointerType !== 'touch' && e.target?.nodeType === 1) initialHoverTarget = e.target; ensureTooltipsLoaded(); }, { once: true, passive: true });
   document.addEventListener('focusin', () => ensureTooltipsLoaded(), { once: true, passive: true });
-
   const runIdle = window.requestIdleCallback || ((fn) => setTimeout(fn, 120));
-  runIdle(() => {
-    for (let i = 0; i < modCount; i++) {
-      if (!rawRows[i]) decodePplRow(i);
-    }
-    pathMapComplete = true;
-    rows = rawRows;
-    renderHudMicroViz(rawRows);
-  });
+  runIdle(() => { for (let i = 0; i < modCount; i++) if (!rawRows[i]) decodePplRow(i); pathMapComplete = true; rows = rawRows; renderHudMicroViz(rawRows); });
 
   populateHeader(baked?.edge);
   if (sortSelect) sortSelect.value = String(sortMode);
