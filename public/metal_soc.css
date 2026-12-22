@@ -193,10 +193,19 @@
     grid-template-columns: 1fr;
   }
 }
+@container (max-width: 960px) {
+  .soc-metal-strata,
+  .soc-metal-labs,
+  .noeth-grid {
+    grid-template-columns: 1fr;
+  }
+}
 }
 @layer responsive {
-@media (min-width: 768px) and (max-width: 1240px) {
+@media (min-width: 768px) {
+@container (max-width: 1240px) {
   .soc-bar,
   .soc-bar .graph-bar-primary { flex-wrap: wrap; overflow: visible; }
+}
 }
 }

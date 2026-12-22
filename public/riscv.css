@@ -51,12 +51,8 @@
 .rv-reg.changed .rv-rv{color:var(--live)}
 @container (max-width:780px){
 #rv-status{flex-shrink:1;min-width:0;white-space:normal}
-.rv-grid{display:flex;flex-direction:column;overflow-y:auto}
-.rv-col{overflow:visible;flex:0 0 auto;min-height:auto}
-.rv-disasm{max-height:36vh}
-.rv-right{border-left:0;border-top:1px solid var(--rule-hi)}
 }
-@media (max-width:960px){
+@container (max-width:960px){
 .rv-grid{display:flex;flex-direction:column;overflow-y:auto}
 .rv-col{overflow:visible;flex:0 0 auto;min-height:auto}
 .rv-disasm{max-height:36vh}

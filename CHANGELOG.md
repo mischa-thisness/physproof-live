@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (`v0.19.18` — VERIFY Docks Too, Docked Views Match Their Width)
+- **`VERIFY KERNEL` Beside the Page (`public/app.css` — 2026-12-22):**
+  - From `768px` up, `VERIFY` sits beside the page like `LIVE`, at one shared width (`--dock-w`), and panels fold to make room. Its close button stays on screen in narrow windows, and proof-card buttons wrap instead of sticking out, on phones too.
+- **Docked Views Look the Same as Alone (`public/{app,telemetry_viz,riscv,metal_soc,viz_kit}.css` — 2026-12-22):**
+  - `OS`, `SILICON`, `ENGINE` and the `TELEMETRY` build charts still had rules that followed the window, so a docked drawer squeezed them into wide layouts. They now follow their pane.
+- **`GRAPH` Makes Room (`public/graph.js` — 2026-12-22):**
+  - The Atlas list, when it opened by default, closes while a docked drawer leaves too little room and reopens afterwards. The graph re-centers for the new width unless a visitor has moved it.
+- **Layout Guards (`tests/responsive_layout.test.mjs` — 2026-12-22):**
+  - Added checks that neither drawer covers the page above phone width and that parts of a view never follow the window. `ASSET_REV` is `0.19.18` (`/__edge_root_v152`).
+
 ### Changed (`v0.19.17` — LIVE Docks on Mid-Size Windows & Panels Fold to Fit)
 - **`LIVE` Beside the Page (`public/{app,live_intel,journal,graph,riscv}.css` — 2026-12-22):**
   - From `768px` to `1479px` the `LIVE` drawer now sits beside the page instead of covering it, as it already did on wider windows. Several rooms side by side still use the full width, and phones are unchanged.

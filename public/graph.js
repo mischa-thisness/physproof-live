@@ -2872,6 +2872,9 @@ function isNoiseTraceEvent(ev) {
   let hoveredSectorAid = -1;
   let hoveredSubSectorId = -1;
   let atlasOpen = false;
+  let atlasAuto = false; // opened by default, not by the visitor
+  let homeCam = null; // last default camera, to tell whether the visitor has moved the view
+  let lastPaneW = 0;
 
   function getHeadTsMs() {
     const m = curMeta || (typeof getMeta === 'function' ? getMeta() : null);
@@ -3179,6 +3182,11 @@ function isNoiseTraceEvent(ev) {
   let failedLiveCount = 0;
 
   function defaultCameraForLayout(idx) {
+    homeCam = fitCameraForLayout(idx);
+    return homeCam;
+  }
+
+  function fitCameraForLayout(idx) {
     const rect = canvas.getBoundingClientRect();
     const cssW = Math.max(1, rect.width || window.innerWidth || 1000);
     const cssH = Math.max(1, rect.height || window.innerHeight || 700);
@@ -4584,11 +4592,29 @@ function isNoiseTraceEvent(ev) {
     return cachedDims;
   }
 
+  // When a docked drawer changes the width: close the Atlas if it opened by default and no longer fits (and reopen it
+  // later), and re-center the graph unless the visitor has moved it, selected something or is following the build.
+  function fitPane() {
+    const w = cachedDims.cssW;
+    if (w < 200 || w === lastPaneW) return;
+    const first = lastPaneW === 0;
+    lastPaneW = w;
+    const near = (a, b) => Math.abs(a - b) < 0.002;
+    const home = homeCam && (camTarget ? camTarget === homeCam : near(panX, homeCam.panX) && near(panY, homeCam.panY) && near(zoom, homeCam.zoom))
+      && selectedId < 0 && drilledDomainAid < 0 && drilledSubSectorId < 0 && !followEnabled;
+    if (atlasAuto && atlasOpen !== w > 1020) setAtlasOpen(w > 1020, false, false);
+    if (home && !first) camTarget = defaultCameraForLayout(layoutMode);
+    lastOverlayTs = 0;
+    wakeGraph(400);
+  }
+
   let canvasRO = null;
   let calloutRO = null;
   if (typeof ResizeObserver !== 'undefined') {
     canvasRO = new ResizeObserver(() => {
-      if (!paused) resizeCanvases();
+      if (paused) return;
+      resizeCanvases();
+      fitPane();
     });
     canvasRO.observe(canvas);
     if (calloutEl) {
@@ -5425,6 +5451,7 @@ function isNoiseTraceEvent(ev) {
       atlasToggleBtn.classList.toggle('active', atlasOpen);
     }
     if (persist) {
+      atlasAuto = false;
       try { localStorage.setItem('ppl_graph_atlas_open', atlasOpen ? '1' : '0'); } catch (_) {}
     }
     if (recenter && prev !== atlasOpen && selectedId < 0 && drilledDomainAid < 0 && drilledSubSectorId < 0 && !followEnabled) {
@@ -8580,6 +8607,7 @@ function isNoiseTraceEvent(ev) {
     let initAtlasOpen = typeof window !== 'undefined' && window.innerWidth >= 1360;
     try {
       const saved = localStorage.getItem('ppl_graph_atlas_open');
+      atlasAuto = initAtlasOpen && saved !== '1' && saved !== '0';
       if (saved === '1') initAtlasOpen = true;
       else if (saved === '0') initAtlasOpen = false;
     } catch (_) {}
@@ -8719,7 +8747,7 @@ function isNoiseTraceEvent(ev) {
     },
     restoreCameraState(st) {
       if (!st) return;
-      if (typeof st.atlasOpen === 'boolean') setAtlasOpen(st.atlasOpen, false, false);
+      if (typeof st.atlasOpen === 'boolean' && !atlasAuto) setAtlasOpen(st.atlasOpen, false, false);
       if (st.layout && st.layout !== 'radial') setLayout(st.layout);
       if (st.lens && st.lens !== 'status') setLens(st.lens);
       if (st.sizeMetric && st.sizeMetric !== 'loc') setSizeMetric(st.sizeMetric);

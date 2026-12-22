@@ -11,6 +11,17 @@ const read = (f) => fs.readFileSync(path.join(PUB, f), 'utf8');
 const cssFiles = fs.readdirSync(PUB).filter((f) => f.endsWith('.css')).sort();
 const LAYERS = ['reset', 'tokens', 'base', 'layout', 'index', 'views', 'components', 'responsive', 'utilities'];
 
+/** Split a selector list at its top-level commas only, so :has(a:not(b,c),d) stays whole. */
+function splitSelectors(head) {
+  const out = [''];
+  let depth = 0;
+  for (const ch of head) {
+    if (ch === '(') depth++; else if (ch === ')') depth--;
+    if (ch === ',' && depth === 0) out.push(''); else out[out.length - 1] += ch;
+  }
+  return out.map((s) => s.trim());
+}
+
 /** Flat list of rules: { sel, layer, cond, decl }. */
 function parseCss(css, layer = null, cond = null, out = []) {
   let i = 0;
@@ -31,7 +42,7 @@ function parseCss(css, layer = null, cond = null, out = []) {
         const c = p.indexOf(':');
         if (c > 0) decl[p.slice(0, c).trim()] = p.slice(c + 1).trim();
       }
-      for (const sel of head.split(/,(?![^(]*\))/)) out.push({ sel: sel.trim(), layer, cond, decl });
+      for (const sel of splitSelectors(head)) out.push({ sel, layer, cond, decl });
     }
     i = end;
   }
@@ -102,15 +113,28 @@ test('Views follow the width of their pane, not the window, so a docked drawer c
   for (const f of lazyViews) assert.doesNotMatch(read(f), /@media[^{]*max-width/, `${f}: use @container (max-width:…)`);
 });
 
-test('LIVE docks beside the page from 768px up; only the multi-room view covers it', () => {
-  const live = rules.filter((x) => /^(?:#live-pane|\.live-pane)(?![\w-])[^\s>~+]*$/.test(x.sel) && x.decl.position === 'absolute');
-  assert.ok(live.some((x) => /max-width:\s*767px/.test(x.cond || '')), 'phones keep the full-screen LIVE');
-  for (const x of live.filter((y) => !(/@media[^{]*max-width:\s*(\d+)px/.exec(y.cond || '')?.[1] <= 767))) assert.match(x.sel, /\.is-(?:parallel|quad)/, `${x.file} ${x.cond || ''} ${x.sel} would cover the page`);
-  const base = rules.find((x) => x.file === 'app.css' && x.sel === '.live-pane' && !x.cond && x.decl.flex);
-  const width = base.decl.flex.match(/clamp\([^)]*\)/)?.[0];
-  assert.ok(width, 'LIVE has a clamped width');
-  const dossier = rules.find((x) => x.sel.includes('.workspace:has(#live-pane') && x.sel.endsWith('.mod-dossier'));
-  assert.equal(dossier.decl.right, width, 'the module dossier opens next to LIVE, not on top of it');
+test('LIVE and VERIFY dock beside the page from 768px up; only multi-room LIVE covers it', () => {
+  for (const [name, drawer] of [['LIVE', 'live-pane'], ['VERIFY', 'kernel-drawer']]) {
+    const covers = rules.filter((x) => new RegExp(`^[.#]${drawer}(?![\\w-])[^\\s>~+]*$`).test(x.sel) && x.decl.position === 'absolute');
+    const phone = (x) => /@media[^{]*max-width:\s*(\d+)px/.exec(x.cond || '')?.[1] <= 767;
+    assert.ok(covers.some(phone), `${name} stays full-screen on phones`);
+    for (const x of covers.filter((y) => !phone(y))) assert.match(x.sel, /\.is-(?:parallel|quad)/, `${x.file} ${x.cond || ''} ${x.sel} would cover the page`);
+    const base = rules.find((x) => x.file === 'app.css' && x.sel === `.${drawer}` && !x.cond && x.decl.flex);
+    assert.equal(base.decl.flex, '0 0 var(--dock-w)', `${name} uses the shared drawer width`);
+  }
+  for (const id of ['#live-pane', '#kernel-drawer']) {
+    const dossier = rules.find((x) => x.sel.includes('.workspace:has(') && x.sel.includes(id) && x.sel.endsWith('.mod-dossier'));
+    assert.equal(dossier?.decl.right, 'var(--dock-w)', `the module dossier opens next to ${id}, not on top of it`);
+  }
+  assert.ok(rules.some((x) => x.sel === '.kernel-drawer .live-title' && !x.cond && x.decl['min-width'] === '0'), 'a long title must not push the close button off screen');
+});
+
+test('Parts of a view never follow the window above phone width, so docked looks the same as alone', () => {
+  const part = /\.(?:build|spark|rsa|tel|rv|soc|noeth|vk|lab|ctrl|j)-/;
+  const last = (x) => x.sel.split(/[\s>+~]+/).pop();
+  const paired = new Set(rules.filter((x) => (x.cond || '').startsWith('@container')).map(last));
+  const bad = rules.filter((x) => /@media[^{]*max-width:\s*(\d+)px/.exec(x.cond || '')?.[1] > 767 && part.test(x.sel) && !paired.has(last(x)));
+  assert.deepEqual([...new Set(bad.map((x) => `${x.file} ${x.cond} ${x.sel}`))], []);
 });
 
 test('Panels: default folds follow the pane, saved choices follow the window', async () => {

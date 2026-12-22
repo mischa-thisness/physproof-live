@@ -240,8 +240,8 @@
 @layer responsive{
 @container (max-width:1360px){.bib-hide-md{display:none}}
 @container (max-width:1180px){.bsc-top{flex-direction:column;align-items:stretch;gap:4px}.bsc-right{justify-content:space-between}}
-@container (max-width:1100px){.bad-grid{grid-template-columns:1fr}.bsc-sparks{grid-template-columns:1fr}}
-@container (max-width:1020px){.build-inst-banner{display:none}#tel-colab-hero .tel-sec-hdr{flex-direction:column;align-items:stretch;gap:4px}#tel-colab-hero .tel-sec-hdr .tel-hdr-actions{justify-content:flex-start;flex-wrap:wrap}}
+@container (max-width:1100px){.tel-view .rsa-q{display:none}.bad-grid{grid-template-columns:1fr}.bsc-sparks{grid-template-columns:1fr}}
+@container (max-width:1020px){.build-inst-banner{display:none}#build-run-badge{min-width:0;max-width:100%;overflow:hidden}#tel-colab-hero .tel-sec-hdr{flex-direction:column;align-items:stretch;gap:4px}#tel-colab-hero .tel-sec-hdr .tel-hdr-actions{justify-content:flex-start;flex-wrap:wrap}}
 @container (max-width:960px){
   .tel-view .tel-colab-hero,.tel-view[data-tel-scope="compute"] .tel-colab-hero{max-height:none;overflow:visible;flex:0 0 auto}
   .tel-view .tel-grid{display:flex;flex-direction:column;flex:0 0 auto;height:auto;min-height:0;overflow:visible}
@@ -250,4 +250,5 @@
   .tel-inspector{flex:0 0 auto;overflow:visible}
   .tel-ev-stream{flex:0 0 auto;height:240px}
 }
+@container (max-width:680px){.tel-view .rsa-mid{display:none}}
 }
