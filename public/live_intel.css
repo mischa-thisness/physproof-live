@@ -444,7 +444,9 @@ button.ev-card-title:hover{color:var(--pure);text-decoration:underline}
 .ev-bw-tally{font-size:11px;color:var(--ink-1);white-space:nowrap;flex-shrink:0;font-variant-numeric:tabular-nums}
 .ev-bw-stat{display:inline-flex;align-items:center;min-height:var(--pill-h-sm);padding:0 5px;border-radius:var(--radius-ctrl);font-size:var(--fs-xs);font-weight:700;line-height:14px;font-variant-numeric:tabular-nums;white-space:nowrap;flex-shrink:0}
 .ev-bw-stat.is-warn{border:1px solid rgba(234,179,8,.38);background:rgba(234,179,8,.1);color:#fde047}
-.ev-bw-notices{display:inline-flex;align-items:center;gap:3px;flex-shrink:0}
+.ev-bw-notice{flex-shrink:0}
+.ev-bw-extra{display:flex;flex-wrap:wrap;align-items:center;gap:3px;flex:1 1 0;min-width:0;height:18px;overflow:hidden;align-content:flex-start}
+.ev-bw-extra::before{content:"";height:18px;margin-right:-3px}
 .ev-bw-hi{flex-shrink:0}
 .ev-bw-tail{gap:5px}
 .ev-bw-dur{font-size:var(--fs-xs);font-weight:600;color:#a5f3fc;font-variant-numeric:tabular-nums;white-space:nowrap;flex-shrink:0}
@@ -468,7 +470,7 @@ button.ev-card-title:hover{color:var(--pure);text-decoration:underline}
 .ev-inline-fold-btn:hover,.ev-inline-fold-btn.is-open{border-color:rgba(251,191,36,.62);background:#120d05;color:var(--ink-0)}
 .ev-inline-fold-btn .ev-fold-caret{width:8px;font-size:9px}
 .ev-inline-fold-btn .ev-fp-chip{border:0;background:transparent;padding:0;line-height:1.2}
-#live-streams[data-cols="4"] .ev-bw-notices,#live-streams[data-cols="5"] .ev-bw-notices,#live-streams[data-cols="4"] .ev-bw-hi,#live-streams[data-cols="5"] .ev-bw-hi,#live-streams[data-cols="4"] .ev-bw-dur,#live-streams[data-cols="5"] .ev-bw-dur,#live-pane.is-narrow .ev-bw-notices,#live-pane.is-narrow .ev-bw-hi{display:none}
+#live-streams[data-cols="4"] .ev-bw-notice,#live-streams[data-cols="5"] .ev-bw-notice,#live-streams[data-cols="4"] .ev-bw-hi,#live-streams[data-cols="5"] .ev-bw-hi,#live-streams[data-cols="4"] .ev-bw-dur,#live-streams[data-cols="5"] .ev-bw-dur,#live-pane.is-narrow .ev-bw-notice,#live-pane.is-narrow .ev-bw-hi{display:none}
 #live-streams[data-cols="4"] .ev-bw-latest,#live-streams[data-cols="5"] .ev-bw-latest{max-width:52%}
 #live-pane{container:live / inline-size}
 #live-pane .live-hdr,#live-pane .live-hdr-ctrls{display:flex;flex-wrap:nowrap}

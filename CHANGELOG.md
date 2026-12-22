@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (`v0.19.22` — Build Cards Show the Whole Build, Not Just the Loaded Lines)
+- **Full Totals per Build (`src/build_tally.ts`, `src/live_trace_room.ts`, `src/telemetry_hub.ts`, `tests/live_build_cards.test.mjs` — 2026-12-22):**
+  - A card counted only the feed lines the browser had loaded, so the same finished build could show `886` warnings on one visit and `552` on the next. The room now counts modules, cached steps, warnings, notes and hints as each line is stored, and sends the totals with every build record.
+  - Lines are classified on the server by the same `public/log.wasm` the feed uses. On `52,000` real lines, both sides agreed on every build that was tagged from its start.
+  - Builds that finished earlier are counted once in the background, one per alarm, so the upgrade itself stays short. Stored lines are only read, never changed. Schema version `3` adds one column, `build_runs.tally_json`.
+  - Long builds are no longer undercounted: one failed run had `608` modules on record but had built `7,520`.
+- **Card Changes (`public/live_build_wave.js`, `public/live_intel.css`, `public/live_ui.js` — 2026-12-22):**
+  - A `+` after a count (`7+ modules`) means earlier lines are not counted, because they are not loaded or were stored before builds had ids.
+  - The build's name and warning count now keep their space. Note, hint and highlight chips drop off when a column is too narrow, and the card's tooltip lists every total.
+- **Fixed:** modules that Lake marks `ℹ` (built with an informational message) were left out of the card and its count.
+
 ### Fixed (Mathlib and TauCeti Modules Missing from the Live Library List)
 - **CI Fetches the Library Sources It Lists (`scripts/fetch_lake_sources.py`, `.github/workflows/ci.yml`, `scripts/privacy_scan.py`, `.gitignore` — 2026-12-22):**
   - `/vendor.bin` lists the vendored trees plus every Mathlib and TauCeti module that PhysProof imports directly. Those library sources sit in Lake's package folder, which CI never had, so each sync published the list without them: `9,054` modules instead of `10,278`.

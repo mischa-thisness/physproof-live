@@ -175,7 +175,6 @@ function newBuild(run, ts) {
     latest: null,
     failedMod: '',
     notices: { warn: 0, note: 0, hint: 0, step: 0 },
-    foldedLines: 0,
     ppTags: [],
     bridges: [],
     seen: new Set(),
@@ -374,7 +373,6 @@ export function groupBuildWaves(items, expandedSet, deps = {}) {
         break;
       case 'notices':
         for (const k of ['warn', 'note', 'hint', 'step']) b.notices[k] += item.counts?.[k] || 0;
-        b.foldedLines += item.count || 0;
         break;
       case 'text':
         // Plain text right after an error is that error's detail, so it stays in the feed beside it.
@@ -475,7 +473,6 @@ function toCard(b, expandedSet, deps, nowMs) {
     latestBuilt: b.latest,
     failedMod: b.failedMod,
     notices: b.notices,
-    foldedLines: b.foldedLines,
     ppTags: b.ppTags,
     bridges: b.bridges,
     mod: b.latest?.mod || '',
@@ -556,7 +553,8 @@ const STATE_META = {
   lost: { badge: 'NO SIGNAL', icon: 'timeout' },
 };
 
-function describeBuild(item, info, nowMs) {
+/** Everything a card says about its build: state, clock and totals. */
+export function describeBuild(item, info, nowMs) {
   const { state, untilTs } = resolveBuildState(item, info, nowMs);
   const startKnown = item.startKnown || Number(info?.started_at) > 0;
   const startTs = Number(info?.started_at) || item.firstTs;
@@ -566,12 +564,19 @@ function describeBuild(item, info, nowMs) {
   const clock = state === 'active' && ms < 60000 ? `${ms / 1000}s` : fmtBuildWaveDur(ms);
   const elapsed = ms >= 1000 ? `${clock}${startKnown || item.endDurMs ? '' : '+'}` : '';
   const recorded = Number(info?.module_count) || (Array.isArray(info?.modules) ? info.modules.length : 0);
-  const modules = Math.max(item.builtCount, recorded);
+  // The server counts every line of a build; the card itself only sees the lines loaded so far.
+  const full = info?.tally || null;
+  const most = (loaded, counted) => Math.max(loaded || 0, Number(counted) || 0);
+  const modules = Math.max(most(item.builtCount, full?.built), recorded);
+  const cached = most(item.jobCount, full?.cached);
+  const more = (full ? full.partial : !item.startKnown) ? '+' : '';
   const tally = modules > 0
-    ? `${modules.toLocaleString('en-US')} ${modules === 1 ? 'module' : 'modules'}`
-    : item.jobCount > 0
-      ? `${item.jobCount.toLocaleString('en-US')} cached`
+    ? `${modules.toLocaleString('en-US')}${more} ${modules === 1 && !more ? 'module' : 'modules'}`
+    : cached > 0
+      ? `${cached.toLocaleString('en-US')}${more} cached`
       : '';
+  const nc = item.notices || {};
+  const notices = { warn: most(nc.warn, full?.warn), note: most(nc.note, full?.note), hint: most(nc.hint, full?.hint) };
   const result = state === 'done'
     ? `completed${elapsed ? ` in ${elapsed}` : ''}`
     : state === 'failed'
@@ -579,7 +584,15 @@ function describeBuild(item, info, nowMs) {
       : state === 'lost'
         ? `stopped reporting${elapsed ? ` after ${elapsed}` : ''}`
         : '';
-  return { state, elapsed, tally, result };
+  return { state, elapsed, tally, result, modules, cached, notices, warnBuilt: most(item.warnBuiltCount, full?.built_warn), more };
+}
+
+/** `2,874 warnings, 1,928 notes, 7,006 hints` */
+function noticeText({ notices, more }) {
+  return [['warn', 'warning'], ['note', 'note'], ['hint', 'hint']]
+    .filter(([k]) => notices[k] > 0)
+    .map(([k, word]) => `${notices[k].toLocaleString('en-US')}${more} ${word}${notices[k] === 1 && !more ? '' : 's'}`)
+    .join(', ');
 }
 
 function span(cls, text = '') {
@@ -616,9 +629,11 @@ export function renderBuildWaveRow(item, room, onToggle, deps) {
       target,
       d.result || (d.elapsed ? `running ${d.elapsed}` : 'running'),
       d.tally,
-      item.warnBuiltCount > 0 ? `${item.warnBuiltCount} with warnings` : '',
-      item.builtCount > 0 && item.jobCount > 0 ? `${item.jobCount.toLocaleString('en-US')} cached steps` : '',
+      d.warnBuilt > 0 ? `${d.warnBuilt.toLocaleString('en-US')} with warnings` : '',
+      noticeText(d),
+      d.modules > 0 && d.cached > 0 ? `${d.cached.toLocaleString('en-US')} cached steps` : '',
       d.state === 'active' && item.lakeTotal > 0 ? `Lake at job ${item.lakeDone.toLocaleString('en-US')} of ${item.lakeTotal.toLocaleString('en-US')} found so far` : '',
+      d.more && d.tally ? '+ means earlier lines are not counted' : '',
       item.cu > 0 ? `${item.cu.toFixed(3)} CU` : '',
       item.expanded ? 'click to close' : 'click to list every line',
     ].filter(Boolean).join(' · ');
@@ -626,7 +641,7 @@ export function renderBuildWaveRow(item, room, onToggle, deps) {
   };
   describe(now);
 
-  // Row 1: state, target, modules finished, warnings, highlights, clock
+  // Row 1: state, target, modules finished, warnings, then whatever else fits, clock
   const top = document.createElement('div');
   top.className = 'ev-bw-top';
   const caret = span('ev-fold-caret', item.expanded ? '▾' : '▸');
@@ -646,28 +661,24 @@ export function renderBuildWaveRow(item, room, onToggle, deps) {
   const tally = span('ev-bw-tally', now.tally);
   top.appendChild(tally);
 
-  const nc = item.notices || {};
-  if (item.warnBuiltCount > 0 && !nc.warn) top.appendChild(span('ev-bw-stat is-warn', `⚠ ${item.warnBuiltCount}`));
-  if (nc.warn || nc.note || nc.hint) {
-    const nWrap = span('ev-bw-notices');
-    nWrap.dataset.tipKey = 'live.build_wave_notices';
-    const parts = [];
-    for (const [cnt, ico, sfx] of [[nc.warn, 'warn', 'w'], [nc.note, 'note', 'n'], [nc.hint, 'hint', 'h']]) {
-      if (!cnt) continue;
-      parts.push(`${cnt} ${ico}`);
-      const chip = span(`ev-fp-chip ev-fp-${ico}`);
-      chip.append(createToolGlyphSvg(ico, 'ev-fp-ico'), document.createTextNode(`${cnt}${sfx}`));
-      nWrap.appendChild(chip);
-    }
-    nWrap.dataset.tipLive = `${item.foldedLines} folded compiler notices (${parts.join(' · ')})`;
-    top.appendChild(nWrap);
+  const nc = now.notices;
+  if (now.warnBuilt > 0 && !nc.warn) top.appendChild(span('ev-bw-stat is-warn', `⚠ ${now.warnBuilt}`));
+  // Chips that do not fit wrap out of sight here, so they never squeeze the build's name.
+  const extra = span('ev-bw-extra');
+  for (const [cnt, ico, sfx] of [[nc.warn, 'warn', 'w'], [nc.note, 'note', 'n'], [nc.hint, 'hint', 'h']]) {
+    if (!cnt) continue;
+    const chip = span(`ev-fp-chip ev-fp-${ico} ev-bw-notice`);
+    chip.append(createToolGlyphSvg(ico, 'ev-fp-ico'), document.createTextNode(`${cnt}${sfx}`));
+    chip.dataset.tipKey = 'live.build_wave_notices';
+    chip.dataset.tipLive = `Whole build: ${noticeText(now)}`;
+    (ico === 'warn' ? top : extra).appendChild(chip);
   }
 
   if (item.ppTags?.length) {
     const pp = span('ev-impact-chip ic-pillar ev-bw-hi', item.ppTags.length > 1 ? `${item.ppTags[0].tag} +${item.ppTags.length - 1}` : item.ppTags[0].tag);
     pp.dataset.tipKey = 'row.badge.pp';
     pp.dataset.tipLive = item.ppTags.map((x) => x.tag).join(', ');
-    top.appendChild(pp);
+    extra.appendChild(pp);
   }
   if (item.bridges?.length) {
     const bridge = item.bridges[0];
@@ -678,8 +689,9 @@ export function renderBuildWaveRow(item, room, onToggle, deps) {
       ev.stopPropagation();
       openBridgeTarget?.(bridge);
     });
-    top.appendChild(br);
+    extra.appendChild(br);
   }
+  if (extra.childNodes.length) top.appendChild(extra);
 
   const tail = span('ev-fold-tail ev-bw-tail');
   const clock = span('ev-bw-dur', now.elapsed);

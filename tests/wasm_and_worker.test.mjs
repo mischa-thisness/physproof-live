@@ -3328,7 +3328,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.19.21');
+  assert.equal(initJson.result.serverInfo.version, '0.19.22');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3361,7 +3361,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.19.21');
+    assert.equal(doc.version, '0.19.22');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -6916,7 +6916,6 @@ test('Live build card: one card per build, inline warning merge, breakthrough pr
   assert.equal(waved[1].provedCount, 3);
   assert.equal(waved[1].warnBuiltCount, 2);
   assert.deepEqual(waved[1].notices, { warn: 17, note: 6, hint: 32, step: 0 });
-  assert.equal(waved[1].foldedLines, 55);
   assert.deepEqual(waved[1].marks, [1, 1, 2, 2, 1]);
   assert.equal(waved[1].latestBuilt?.leaf, 'Bell');
   assert.equal(waved[1].ppTags.length, 2);

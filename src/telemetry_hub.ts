@@ -704,6 +704,7 @@ export class TelemetryHub extends DurableObject<Env> {
         }
       }
       if (delta.modules?.length) cur.modules.push(...delta.modules);
+      if (delta.tally) cur.tally = delta.tally;
       if (Array.isArray(cur.recent_runs)) {
         const rr = cur.recent_runs.find((r) => r.run_id === delta.run_id);
         if (rr) {
@@ -712,6 +713,7 @@ export class TelemetryHub extends DurableObject<Env> {
           rr.finished_at = cur.finished_at;
           rr.sample_count = Math.max(cur.total_samples || 0, cur.samples.length);
           rr.module_count = cur.modules.length;
+          if (delta.tally) rr.tally = delta.tally;
           if (typeof delta.last_cpu_pct === 'number') rr.last_cpu_pct = delta.last_cpu_pct;
           if (typeof delta.last_ram_used_gb === 'number') rr.last_ram_used_gb = delta.last_ram_used_gb;
         }

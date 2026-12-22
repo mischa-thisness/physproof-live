@@ -957,7 +957,7 @@ export function compactLeanModLabel(mod) {
 export function parseLeanJobLine(text) {
   const raw = String(text || '').trim();
   if (!raw || raw.includes('\n')) return null;
-  const m = /^(?:([✔✓⚠])\s*)?(?:\[(\d+\/\d+)\]\s*)?(Fetched|Fetching|Downloaded|Downloading|Unpacked|Extracted|Decompressed|Compiled|Checked|Checking|Replayed|Building|Ran)\s+([A-Za-z0-9_.]+)(?::([A-Za-z0-9_.:-]+))?(?:\s*\(([^)]+)\))?(?:\s*(.*))?$/i.exec(raw);
+  const m = /^(?:([✔✓⚠ℹ])\s*)?(?:\[(\d+\/\d+)\]\s*)?(Fetched|Fetching|Downloaded|Downloading|Unpacked|Extracted|Decompressed|Compiled|Checked|Checking|Replayed|Building|Ran)\s+([A-Za-z0-9_.]+)(?::([A-Za-z0-9_.:-]+))?(?:\s*\(([^)]+)\))?(?:\s*(.*))?$/i.exec(raw);
   if (!m) return null;
   const mod = m[4];
   if (!mod || !/[A-Za-z]/.test(mod)) return null;
@@ -1876,7 +1876,7 @@ export function parseProofReceipt(text, effSub) {
 
   if (effSub === SUB_BUILT) {
     const hasWarn = raw.startsWith('⚠');
-    const clean = raw.replace(/^[✔✓⚠]\s*/, '').trim();
+    const clean = raw.replace(/^[✔✓⚠ℹ]\s*/, '').trim();
     const mMod = /^(?:\[(\d+)\/(\d+)\]\s*)?Built\s+([A-Za-z0-9_.]+)(?::([A-Za-z0-9_.:-]+))?(?:\s*\(([^)]+)\))?/.exec(clean);
     if (mMod) {
       const done = mMod[1] ? Number(mMod[1]) : 0;
@@ -5610,7 +5610,11 @@ export function createLiveUi(ctx) {
 
   function getRunInfo(runId) {
     if (!runId) return null;
-    return buildSnapshotsByRunId.get(runId) || ctx.getLatestBuild()?.recent_runs?.find((r) => r.run_id === runId) || null;
+    const snap = buildSnapshotsByRunId.get(runId);
+    if (snap?.tally) return snap;
+    const listed = ctx.getLatestBuild()?.recent_runs?.find((r) => r.run_id === runId);
+    // A snapshot archived before totals were kept has none, but the run list does.
+    return snap && listed?.tally ? { ...snap, tally: listed.tally } : snap || listed || null;
   }
 
   function renderBuildWaveRowNode(item, room, onToggle, prevPctMap = null, nowMs = Date.now()) {
@@ -8014,6 +8018,7 @@ export function createLiveUi(ctx) {
       if (!Array.isArray(snap.modules)) snap.modules = [];
       snap.modules.push(...delta.modules);
     }
+    if (delta.tally) snap.tally = delta.tally;
     const syncRunSummaryIn = (runs) => {
       if (!Array.isArray(runs)) return;
       const rr = runs.find((r) => r.run_id === delta.run_id);
@@ -8023,6 +8028,7 @@ export function createLiveUi(ctx) {
       rr.finished_at = snap.finished_at;
       rr.sample_count = snap.samples?.length || rr.sample_count;
       rr.module_count = snap.modules?.length || rr.module_count;
+      if (snap.tally) rr.tally = snap.tally;
       if (typeof delta.last_cpu_pct === 'number') rr.last_cpu_pct = delta.last_cpu_pct;
       if (typeof delta.last_ram_used_gb === 'number') rr.last_ram_used_gb = delta.last_ram_used_gb;
     };

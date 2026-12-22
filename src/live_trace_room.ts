@@ -5,7 +5,17 @@ import {
   downsampleBuildSamplesForWire,
 } from './build_wire';
 export { BUILD_WIRE_ENVELOPE_SAMPLES, BUILD_WIRE_RAW_TAIL, downsampleBuildSamplesForWire };
+import {
+  LineClassifier,
+  TALLY_CONTEXT_LINES,
+  addTally,
+  emptyTally,
+  parseTally,
+  tallyLines,
+  type BuildTally,
+} from './build_tally';
 import { crc32HexWasm } from './edge_wasm';
+import logWasmModule from '../public/log.wasm';
 
 export interface TraceEventInput {
   kind: 'thinking' | 'tool' | 'lean' | 'status';
@@ -154,6 +164,8 @@ export interface BuildRunSummary {
   exit_code?: number;
   last_cpu_pct?: number;
   last_ram_used_gb?: number;
+  /** Totals over every line the build printed. Absent for runs whose lines carry no build id. */
+  tally?: BuildTally;
 }
 
 export interface BuildSnapshot {
@@ -168,6 +180,7 @@ export interface BuildSnapshot {
   samples: Array<Required<BuildSampleInput> & { seq: number }>;
   total_samples?: number;
   samples_downsampled?: boolean;
+  tally?: BuildTally;
   modules: Array<{
     id: number;
     ts: number;
@@ -195,6 +208,7 @@ export interface BuildDelta {
   samples: Array<Required<BuildSampleInput> & { seq: number }>;
   total_samples?: number;
   samples_downsampled?: boolean;
+  tally?: BuildTally;
   modules: Array<{
     id: number;
     ts: number;
@@ -343,7 +357,7 @@ const MAX_CHUNKS_PER_SYNC = 25;
 const ROLLUP_BATCH_CHUNKS = 20;
 const MAX_ROLLUPS_PER_SYNC = 2;
 const MAX_ROLLUP_BYTES = 8 * 1024 * 1024;
-const SCHEMA_VER = '2';
+const SCHEMA_VER = '3';
 const BUILD_STALE_MS = 10 * 60 * 1000;
 const MAX_RUN_SUMMARIES = 50;
 const MAX_INGEST_ROWS = 100;
@@ -413,6 +427,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
   private archiveInFlight: Promise<LiveArchiveSyncResult> | null = null;
   private activeModulesCache: { at: number; modules: LiveActiveModule[] } | null = null;
   private pendingArchiveRoom: string | null = null;
+  private readonly lineClassifier = new LineClassifier(logWasmModule);
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
@@ -466,7 +481,8 @@ export class LiveTraceRoom extends DurableObject<Env> {
             sample_count INTEGER NOT NULL DEFAULT -1,
             module_count INTEGER NOT NULL DEFAULT -1,
             last_cpu_pct REAL,
-            last_ram_used_gb REAL
+            last_ram_used_gb REAL,
+            tally_json TEXT NOT NULL DEFAULT ''
           );
           CREATE TABLE IF NOT EXISTS build_samples (
             seq INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -547,6 +563,12 @@ export class LiveTraceRoom extends DurableObject<Env> {
         }
         if (!brCols.includes('last_ram_used_gb')) {
           this.ctx.storage.sql.exec('ALTER TABLE build_runs ADD COLUMN last_ram_used_gb REAL');
+        }
+        // v3: full totals per build. Runs that already exist are counted later, one per alarm, so that this upgrade
+        // stays short: the room cannot answer anyone until it finishes.
+        if (!brCols.includes('tally_json')) {
+          this.ctx.storage.sql.exec("ALTER TABLE build_runs ADD COLUMN tally_json TEXT NOT NULL DEFAULT ''");
+          if ((await this.ctx.storage.getAlarm()) === null) await this.ctx.storage.setAlarm(Date.now() + 1000);
         }
 
         // One-time bootstrap of O(1) event counters so hot paths NEVER run SELECT COUNT(*) FROM events
@@ -1091,6 +1113,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
     module_count: number;
     last_cpu_pct: number | null;
     last_ram_used_gb: number | null;
+    tally_json: string;
   }): BuildRunSummary {
     let host: BuildHostInfo = {};
     let sm: BuildSummaryInfo = {};
@@ -1129,6 +1152,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
       exit_code: typeof sm.exit_code === 'number' ? sm.exit_code : undefined,
       last_cpu_pct: typeof r.last_cpu_pct === 'number' ? r.last_cpu_pct : undefined,
       last_ram_used_gb: typeof r.last_ram_used_gb === 'number' ? r.last_ram_used_gb : undefined,
+      tally: parseTally(r.tally_json),
     };
   }
 
@@ -1149,9 +1173,10 @@ export class LiveTraceRoom extends DurableObject<Env> {
         module_count: number;
         last_cpu_pct: number | null;
         last_ram_used_gb: number | null;
+        tally_json: string;
       }>(
         `SELECT run_id, status, target, started_at, updated_at, finished_at, host_json, summary_json,
-                sample_count, module_count, last_cpu_pct, last_ram_used_gb
+                sample_count, module_count, last_cpu_pct, last_ram_used_gb, tally_json
          FROM build_runs
          ORDER BY updated_at DESC
          LIMIT ? OFFSET ?`,
@@ -1175,6 +1200,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
             finished_at: number;
             host_json: string;
             summary_json: string;
+            tally_json: string;
           }>('SELECT * FROM build_runs WHERE run_id = ? LIMIT 1', targetRunId)
           .toArray()[0]
       : this.ctx.storage.sql
@@ -1187,6 +1213,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
             finished_at: number;
             host_json: string;
             summary_json: string;
+            tally_json: string;
           }>('SELECT * FROM build_runs ORDER BY updated_at DESC LIMIT 1')
           .toArray()[0];
 
@@ -1248,6 +1275,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
       samples: wired.samples,
       total_samples: wired.total,
       samples_downsampled: wired.downsampled,
+      tally: parseTally(latest.tally_json),
       modules: modRows.map((m) => {
         let axioms: string[] = [];
         try { axioms = JSON.parse(m.axioms_json) as string[]; } catch (_) {}
@@ -1325,9 +1353,10 @@ export class LiveTraceRoom extends DurableObject<Env> {
         module_count: number;
         last_cpu_pct: number | null;
         last_ram_used_gb: number | null;
+        tally_json: string;
       }>(
         `SELECT run_id, status, target, started_at, updated_at, finished_at, host_json, summary_json,
-                sample_count, module_count, last_cpu_pct, last_ram_used_gb
+                sample_count, module_count, last_cpu_pct, last_ram_used_gb, tally_json
          FROM build_runs
          WHERE status = 'running' AND updated_at > ?
          ORDER BY updated_at DESC
@@ -1389,7 +1418,8 @@ export class LiveTraceRoom extends DurableObject<Env> {
   private recordBuildIngest(
     b: BuildIngestPayload,
     now: number,
-    needFullSnapshot: boolean
+    needFullSnapshot: boolean,
+    newLines: BuildTally | null
   ): { full: BuildSnapshot | null; delta: BuildDelta | null; locked?: boolean } | null {
     const runId = cleanRunId(b.run_id);
     if (!runId) return null;
@@ -1407,7 +1437,8 @@ export class LiveTraceRoom extends DurableObject<Env> {
         module_count: number;
         last_cpu_pct: number | null;
         last_ram_used_gb: number | null;
-      }>('SELECT status, target, started_at, finished_at, host_json, summary_json, sample_count, module_count, last_cpu_pct, last_ram_used_gb FROM build_runs WHERE run_id = ?', runId)
+        tally_json: string;
+      }>('SELECT status, target, started_at, finished_at, host_json, summary_json, sample_count, module_count, last_cpu_pct, last_ram_used_gb, tally_json FROM build_runs WHERE run_id = ?', runId)
       .toArray()[0];
 
     if (existing && (existing.status === 'completed' || existing.status === 'failed')) {
@@ -1533,10 +1564,11 @@ export class LiveTraceRoom extends DurableObject<Env> {
     const nextModuleCount = (existing && existing.module_count >= 0 ? existing.module_count : 0) + insertedModules.length;
     const nextLastCpu = lastSmp ? lastSmp.cpu_pct : existing?.last_cpu_pct ?? null;
     const nextLastRam = lastSmp ? lastSmp.ram_used_gb : existing?.last_ram_used_gb ?? null;
+    const tallyJson = this.nextTallyJson(runId, existing, newLines);
 
     this.ctx.storage.sql.exec(
-      `INSERT INTO build_runs (run_id, status, target, started_at, updated_at, finished_at, host_json, summary_json, sample_count, module_count, last_cpu_pct, last_ram_used_gb)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      `INSERT INTO build_runs (run_id, status, target, started_at, updated_at, finished_at, host_json, summary_json, sample_count, module_count, last_cpu_pct, last_ram_used_gb, tally_json)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
        ON CONFLICT(run_id) DO UPDATE SET
          status = excluded.status,
          target = excluded.target,
@@ -1547,7 +1579,8 @@ export class LiveTraceRoom extends DurableObject<Env> {
          sample_count = excluded.sample_count,
          module_count = excluded.module_count,
          last_cpu_pct = excluded.last_cpu_pct,
-         last_ram_used_gb = excluded.last_ram_used_gb
+         last_ram_used_gb = excluded.last_ram_used_gb,
+         tally_json = excluded.tally_json
        WHERE build_runs.status NOT IN ('completed', 'failed')`,
       runId,
       status,
@@ -1560,7 +1593,8 @@ export class LiveTraceRoom extends DurableObject<Env> {
       nextSampleCount,
       nextModuleCount,
       nextLastCpu,
-      nextLastRam
+      nextLastRam,
+      tallyJson
     );
 
     if (!existing) {
@@ -1581,6 +1615,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
       samples: insertedSamples,
       modules: insertedModules,
       ...(lastSmp ? { last_cpu_pct: lastSmp.cpu_pct, last_ram_used_gb: lastSmp.ram_used_gb } : {}),
+      tally: parseTally(tallyJson),
     };
 
     const full = needFullSnapshot || !existing ? this.readBuildSnapshot(runId, true, true) : null;
@@ -1869,6 +1904,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
   }
 
   async alarm(): Promise<void> {
+    if (this.countNextRun()) await this.ctx.storage.setAlarm(Date.now() + 250);
     let room = this.pendingArchiveRoom;
     if (!room) {
       const row = this.ctx.storage.sql
@@ -1887,6 +1923,98 @@ export class LiveTraceRoom extends DurableObject<Env> {
     if (room) {
       await this.syncArchiveToR2(room, false);
     }
+  }
+
+  /** The lines stored just before `seq`, oldest first. */
+  private readLinesBefore(seq: number): StoredTraceEvent[] {
+    return this.readEventRows(
+      'SELECT seq, ts, kind, module, model, text, run_id FROM events WHERE seq < ? ORDER BY seq DESC LIMIT ?',
+      seq,
+      TALLY_CONTEXT_LINES
+    ).reverse();
+  }
+
+  /** Count the lines just stored. Null when they could not be counted; storing them must never depend on this. */
+  private countNewLines(lines: StoredTraceEvent[]): BuildTally | null {
+    if (!lines.length) return emptyTally();
+    try {
+      if (this.lineClassifier.needsContext) this.lineClassifier.prime(this.readLinesBefore(lines[0].seq));
+      return tallyLines(lines, this.lineClassifier.classify(lines), (_, i) => Boolean(lines[i].run_id));
+    } catch (err) {
+      this.lineClassifier.reset();
+      console.error(JSON.stringify({ event: 'build_tally_err', error: String(err) }));
+      return null;
+    }
+  }
+
+  /** Count a run from its stored lines: once for each run that began before totals were kept, or after a failure. */
+  private countStoredRun(runId: string, startedAt: number, endedAt: number): string {
+    const slackMs = 10 * 60 * 1000;
+    const span = this.ctx.storage.sql
+      .exec<{ first_seq: number | null; last_seq: number | null; first_ts: number | null }>(
+        'SELECT MIN(seq) AS first_seq, MAX(seq) AS last_seq, MIN(ts) AS first_ts FROM events WHERE ts >= ? AND ts <= ? AND run_id = ?',
+        startedAt - slackMs,
+        endedAt + slackMs,
+        runId
+      )
+      .one();
+    if (!span.first_seq || !span.last_seq) return '{}';
+    const classifier = new LineClassifier(logWasmModule);
+    let total = emptyTally();
+    let cursor = span.first_seq - 1;
+    while (cursor < span.last_seq) {
+      // Lines from other builds are read too, because each line is classified in the light of the one above it.
+      const page = this.readEventRows(
+        'SELECT seq, ts, kind, module, model, text, run_id FROM events WHERE seq > ? AND seq <= ? ORDER BY seq ASC LIMIT 2000',
+        cursor,
+        span.last_seq
+      );
+      if (!page.length) break;
+      if (classifier.needsContext) classifier.prime(this.readLinesBefore(page[0].seq));
+      total = addTally(total, tallyLines(page, classifier.classify(page), (_, i) => page[i].run_id === runId));
+      cursor = page[page.length - 1].seq;
+    }
+    if (Number(span.first_ts) > startedAt + 60_000) total.partial = true;
+    return JSON.stringify(total);
+  }
+
+  private nextTallyJson(
+    runId: string,
+    stored: { tally_json: string; started_at: number } | undefined,
+    added: BuildTally | null
+  ): string {
+    if (added && !stored) return JSON.stringify(added);
+    if (added && stored?.tally_json) {
+      return JSON.stringify(addTally(parseTally(stored.tally_json) ?? emptyTally(), added));
+    }
+    try {
+      const now = Date.now();
+      return this.countStoredRun(runId, stored?.started_at || now, now);
+    } catch (err) {
+      console.error(JSON.stringify({ event: 'build_recount_err', error: String(err) }));
+      return '';
+    }
+  }
+
+  /** Count one recent run that has no totals yet. Returns whether there was one. */
+  private countNextRun(): boolean {
+    const run = this.ctx.storage.sql
+      .exec<{ run_id: string; started_at: number; updated_at: number }>(
+        `SELECT run_id, started_at, updated_at
+         FROM (SELECT run_id, started_at, updated_at, tally_json FROM build_runs ORDER BY updated_at DESC LIMIT ?)
+         WHERE tally_json = '' LIMIT 1`,
+        MAX_RUN_SUMMARIES
+      )
+      .toArray()[0];
+    if (!run) return false;
+    let json = '{}';
+    try {
+      json = this.countStoredRun(run.run_id, run.started_at, run.updated_at);
+    } catch (err) {
+      console.error(JSON.stringify({ event: 'build_recount_err', error: String(err) }));
+    }
+    this.ctx.storage.sql.exec('UPDATE build_runs SET tally_json = ? WHERE run_id = ?', json, run.run_id);
+    return true;
   }
 
   /**
@@ -2010,6 +2138,23 @@ export class LiveTraceRoom extends DurableObject<Env> {
       }
     }
 
+    const newLines = this.countNewLines(inserted);
+    if (eventRunId && inserted.length && !batch.build) {
+      const run = this.ctx.storage.sql
+        .exec<{ tally_json: string; started_at: number }>(
+          'SELECT tally_json, started_at FROM build_runs WHERE run_id = ?',
+          eventRunId
+        )
+        .toArray()[0];
+      if (run) {
+        this.ctx.storage.sql.exec(
+          'UPDATE build_runs SET tally_json = ? WHERE run_id = ?',
+          this.nextTallyJson(eventRunId, run, newLines),
+          eventRunId
+        );
+      }
+    }
+
     const nextFirstSeq = prev.first_seq > 0 ? prev.first_seq : inserted.length ? inserted[0].seq : 0;
     const nextLatestSeq = inserted.length ? inserted[inserted.length - 1].seq : prev.latest_seq;
     const nextTotalEvents = prev.total_events + inserted.length;
@@ -2046,7 +2191,7 @@ export class LiveTraceRoom extends DurableObject<Env> {
         batch.build.status === 'completed' ||
         batch.build.status === 'failed' ||
         Boolean(batch.build.host);
-      const bRes = this.recordBuildIngest(batch.build, now, needFull);
+      const bRes = this.recordBuildIngest(batch.build, now, needFull, newLines);
       if (bRes?.locked) {
         return {
           ok: false,

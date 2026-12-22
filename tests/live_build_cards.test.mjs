@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { groupBuildWaves, parseProofReceipt, parseLeanJobLine, parseProgressTick } from '../public/live_ui.js';
-import { BUILD_SILENT_MS, fmtBuildWaveDur, resolveBuildState } from '../public/live_build_wave.js';
+import { BUILD_SILENT_MS, describeBuild, fmtBuildWaveDur, resolveBuildState } from '../public/live_build_wave.js';
+import { LineClassifier, addTally, emptyTally, parseTally, tallyLines } from '../src/build_tally.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const T0 = Date.parse('2026-12-22T08:00:00Z');
@@ -121,6 +122,95 @@ test('durations read naturally', () => {
   assert.deepEqual([850, 6000, 59900, 76000, 3599600, 7489000].map(fmtBuildWaveDur), ['850ms', '6.0s', '60s', '1m16s', '1h00m', '2h04m']);
 });
 
+/** A build as Lake prints it: clean, warned, informational and cached modules, with multi-line notices. */
+function printedBuild(run_id, modules) {
+  const lines = [];
+  for (let i = 0; i < modules; i++) {
+    const at = `[${100 + i}/${modules + 120}]`;
+    const mod = `PhysProof.Tally.M${i}`;
+    if (i % 5 === 1) {
+      lines.push(`⚠ ${at} Built ${mod} (2.1s)`);
+      lines.push(`warning: PhysProof/Tally/M${i}.lean:3:0: unused variable \`h\``);
+      lines.push('  [linter.unusedVariables]', '');
+      lines.push('Note: This linter can be disabled with `set_option linter.unusedVariables false`');
+    } else if (i % 5 === 2) lines.push(`ℹ ${at} Built ${mod} (900ms)`);
+    else if (i % 5 === 3) lines.push(`✔ ${at} Replayed ${mod}`);
+    else lines.push(`✔ ${at} Built ${mod} (1.2s)`);
+  }
+  return lines.map((text) => ({ kind: 'lean', module: '', model: '', text, run_id }));
+}
+const logWasm = new WebAssembly.Module(fs.readFileSync(path.join(ROOT, 'public', 'log.wasm')));
+
+test('the server counts a build exactly as a fully loaded feed does', () => {
+  const a = printedBuild('run-a', 60);
+  const b = printedBuild('run-b', 25);
+  // Two builds arrive in alternating batches.
+  const batches = [];
+  for (let i = 0, j = 0; i < a.length || j < b.length; i += 13, j += 7) batches.push(a.slice(i, i + 13), b.slice(j, j + 7));
+  const all = batches.flat().map((e, i) => ({ ...e, seq: i + 1, ts: T0 + i * 10 }));
+  const classifier = new LineClassifier(logWasm);
+  const totals = { 'run-a': emptyTally(), 'run-b': emptyTally() };
+  const subs = [];
+  let at = 0;
+  for (const { length } of batches) {
+    const lines = all.slice(at, at + length);
+    // Half-way through, the room restarts and has to pick up its context from the stored lines.
+    if (at > all.length / 2 && !totals.restarted) {
+      totals.restarted = true;
+      classifier.reset();
+      classifier.prime(all.slice(Math.max(0, at - 200), at));
+    }
+    const s = classifier.classify(lines);
+    subs.push(...s);
+    for (const run of ['run-a', 'run-b']) totals[run] = addTally(totals[run], tallyLines(lines, s, (l) => l.run_id === run));
+    at += length;
+  }
+  const items = [];
+  for (let i = all.length - 1; i >= 0; i--) {
+    const sub = subs[i];
+    if (sub < 8) {
+      items.push({ type: 'ev', sub, inFold: false, ev: all[i] });
+      continue;
+    }
+    const prev = items.at(-1);
+    const fold = prev?.type === 'fold' && prev.run === all[i].run_id ? prev : { type: 'fold', run: all[i].run_id, count: 0, counts: { warn: 0, note: 0, hint: 0, step: 0 }, latestTs: all[i].ts, maxSeq: all[i].seq };
+    if (fold !== prev) items.push(fold);
+    fold.key = all[i].seq;
+    fold.count++;
+    fold.counts[{ 8: 'warn', 9: 'note', 10: 'hint', 11: 'step' }[sub]]++;
+  }
+  for (const card of cardsOf(groupBuildWaves(items, new Set(), deps(60)))) {
+    const { warn, note, hint } = card.notices;
+    assert.deepEqual(totals[card.run], { built: card.builtCount, built_warn: card.warnBuiltCount, cached: card.jobCount, warn, note, hint });
+  }
+  assert.deepEqual([totals['run-a'].built, totals['run-a'].built_warn, totals['run-a'].warn, totals['run-b'].built], [48, 12, 12, 20]);
+});
+
+test('a card shows the whole build even when only its last lines are loaded', () => {
+  const [card] = cardsOf(groupBuildWaves(rows([
+    [900, BUILT, built(9000, 9060, 'A1', '⚠'), 'run-a'],
+    [901, BUILT, built(9001, 9060, 'A2'), 'run-a'],
+    [902, STATUS, ended('completed', 'PhysProof.A', '902.0', 0), 'run-a'],
+  ]), new Set(), deps(910)));
+  const seen = describeBuild(card, null, T0 + 910000);
+  assert.deepEqual([seen.tally, seen.warnBuilt], ['2+ modules', 1], 'without totals, the count is a minimum');
+  const run = { status: 'completed', module_count: 608, tally: { built: 7520, built_warn: 1048, cached: 347, warn: 2874, note: 1928, hint: 7006 } };
+  const full = describeBuild(card, run, T0 + 910000);
+  assert.equal(full.tally, '7,520 modules');
+  assert.equal(full.warnBuilt, 1048);
+  assert.deepEqual(full.notices, { warn: 2874, note: 1928, hint: 7006 });
+  assert.equal(describeBuild(card, { ...run, tally: { ...run.tally, partial: true } }, T0 + 910000).tally, '7,520+ modules');
+  assert.equal(describeBuild(card, { ...run, module_count: 0, tally: { ...emptyTally() } }, T0 + 910000).tally, '2 modules', 'totals that lag behind never lower a count');
+});
+
+test('stored totals read back, and runs without tagged lines have none', () => {
+  assert.equal(parseTally(''), undefined);
+  assert.equal(parseTally('{}'), undefined);
+  assert.equal(parseTally('not json'), undefined);
+  assert.deepEqual(parseTally('{"built":3}'), { ...emptyTally(), built: 3 });
+  assert.equal(addTally({ ...emptyTally(), partial: true }, emptyTally()).partial, true);
+});
+
 test('cards never show a percentage, and a feed too short to scroll loads more history', () => {
   const read = (...p) => fs.readFileSync(path.join(ROOT, ...p), 'utf8');
   const cardSrc = read('public', 'live_build_wave.js');
@@ -133,7 +223,8 @@ test('cards never show a percentage, and a feed too short to scroll loads more h
 test('the live room stores a build id on each line and upgrades old rooms without rewriting rows', () => {
   const src = fs.readFileSync(path.join(ROOT, 'src', 'live_trace_room.ts'), 'utf8');
   assert.ok(src.includes("ALTER TABLE events ADD COLUMN run_id TEXT NOT NULL DEFAULT ''"));
-  assert.ok(src.includes("const SCHEMA_VER = '2'"));
+  assert.ok(src.includes("const SCHEMA_VER = '3'"));
   assert.ok(src.includes('INSERT INTO events (ts, kind, module, model, text, run_id) VALUES (?, ?, ?, ?, ?, ?)'));
+  assert.ok(src.includes("ALTER TABLE build_runs ADD COLUMN tally_json TEXT NOT NULL DEFAULT ''"));
   assert.ok(!/UPDATE events|DELETE FROM events/i.test(src), 'stored lines are never changed');
 });
