@@ -1,0 +1,466 @@
+{
+  "schema": "physproof-exhibits-v1",
+  "exhibits": [
+    {
+      "slug": "almost-discovery",
+      "index": "01",
+      "title": "The almost-discovery",
+      "summary": "A hint of new physics shrank below threshold once all four models tried were counted — held, not claimed.",
+      "metric": "+2.80 → +1.42 · HOLD",
+      "tone": "warn",
+      "sources": [
+        {
+          "repo": "forge",
+          "path": "docs/uv_sweep_verdict_card.md",
+          "label": "physproof-forge/docs/uv_sweep_verdict_card.md",
+          "url": "/?src=docs/uv_sweep_verdict_card.md&repo=forge&line=9",
+          "line": 9,
+          "kind": "md"
+        }
+      ],
+      "data": {
+        "top_model": "u1_lmu_ltau",
+        "raw_log_b10": 2.8016,
+        "dynesty_log_b10": 2.9309,
+        "trials": 4,
+        "look_elsewhere_penalty_nats": -1.38629,
+        "trial_adj_log_b10": 1.4153,
+        "bayes_threshold": 2.0,
+        "d_g": 5.234,
+        "sm_null_control_log_b10": -0.1132,
+        "sm_null_control_dynesty": -0.1276,
+        "promotion_allowed": false,
+        "verdict_status": "HOLD",
+        "max_slider_trials": 50,
+        "models": [
+          {
+            "id": "u1_lmu_ltau",
+            "raw_log_b10": 2.8016,
+            "dynesty_log_b10": 2.9309,
+            "drift_nats": 0.1293,
+            "d_g": 5.234,
+            "dchi2": 13.401,
+            "dmdl": -2.829,
+            "mdl_winner": "U1_LMU_LTAU",
+            "trial_adj_log_b10": 1.4153
+          },
+          {
+            "id": "u1_b_minus_l",
+            "raw_log_b10": -0.0063,
+            "dynesty_log_b10": 0.0154,
+            "drift_nats": 0.0217,
+            "d_g": 0.249,
+            "dchi2": 1.454,
+            "dmdl": 3.837,
+            "mdl_winner": "SM_NULL",
+            "trial_adj_log_b10": -1.3926
+          },
+          {
+            "id": "scalar_lq_s3",
+            "raw_log_b10": 0.4416,
+            "dynesty_log_b10": 0.5116,
+            "drift_nats": 0.07,
+            "d_g": 1.919,
+            "dchi2": 4.57,
+            "dmdl": 1.586,
+            "mdl_winner": "SM_NULL",
+            "trial_adj_log_b10": -0.9447
+          },
+          {
+            "id": "vector_lq_u1",
+            "raw_log_b10": 0.4168,
+            "dynesty_log_b10": 0.4119,
+            "drift_nats": 0.0048,
+            "d_g": 1.892,
+            "dchi2": 4.541,
+            "dmdl": 2.294,
+            "mdl_winner": "SM_NULL",
+            "trial_adj_log_b10": -0.9695
+          }
+        ]
+      }
+    },
+    {
+      "slug": "dark-energy",
+      "index": "02",
+      "title": "Is dark energy changing?",
+      "summary": "A supernova calibration shift near 0.027 mag brings ΛCDM back within 2σ; certified fixed shifts only.",
+      "metric": "ΔM ≈ 0.027 mag → < 2σ",
+      "tone": "info",
+      "sources": [
+        {
+          "repo": "physproof",
+          "path": "PhysProof/Validation/RawData/CosmologyLDLCert.lean",
+          "label": "CosmologyLDLCert.lean",
+          "url": "/?src=PhysProof/Validation/RawData/CosmologyLDLCert.lean&repo=physproof&line=285",
+          "line": 285
+        },
+        {
+          "repo": "physproof",
+          "path": "CHANGELOG.md",
+          "label": "PhysProof CHANGELOG.md (C4)",
+          "url": "/?src=CHANGELOG.md&repo=physproof&line=206",
+          "line": 206,
+          "kind": "md"
+        }
+      ],
+      "data": {
+        "interpolate": false,
+        "chi2_95": 5.9915,
+        "chi2_2sigma": 6.1801,
+        "chi2_3sigma": 11.829,
+        "dm_crit_2sigma_lo": -0.02688,
+        "dm_crit_2sigma_hi": -0.02686,
+        "dm_crit_95_lo": -0.02746,
+        "dm_crit_95_hi": -0.02745,
+        "efstathiou_measured_mag": -0.036,
+        "efstathiou_upper_2sigma_mag": -0.02,
+        "fixed_shifts": [
+          {
+            "def_name": "ellNeg040D2",
+            "delta_m_mag": -0.04,
+            "label": "-0.040 mag",
+            "d2_num": 1071747,
+            "d2_den": 382000,
+            "d2": 2.80562042,
+            "regime": "within_2sigma",
+            "note": "Within 2σ (ΛCDM restored)",
+            "dln_b": -4.428
+          },
+          {
+            "def_name": "ellNeg036D2",
+            "delta_m_mag": -0.036,
+            "label": "-0.036 mag",
+            "d2_num": 132139413,
+            "d2_den": 36290000,
+            "d2": 3.6412073,
+            "regime": "within_2sigma",
+            "note": "Efstathiou offset · within 2σ",
+            "dln_b": -4.106
+          },
+          {
+            "def_name": "ellZeroD2",
+            "delta_m_mag": 0.0,
+            "label": "0.000 mag",
+            "d2_num": 13658547,
+            "d2_den": 725800,
+            "d2": 18.81860981,
+            "regime": "above_3sigma",
+            "note": "Unshifted DESY5 (> 3σ)",
+            "dln_b": null
+          },
+          {
+            "def_name": "ellPos036D2",
+            "delta_m_mag": 0.036,
+            "label": "+0.036 mag",
+            "d2_num": 1388715,
+            "d2_den": 29032,
+            "d2": 47.83394186,
+            "regime": "above_3sigma",
+            "note": "Wrong-sign control (> 3σ)",
+            "dln_b": null
+          },
+          {
+            "def_name": "ellPos040D2",
+            "delta_m_mag": 0.04,
+            "label": "+0.040 mag",
+            "d2_num": 23553558,
+            "d2_den": 453625,
+            "d2": 51.92297162,
+            "regime": "above_3sigma",
+            "note": "Wrong-sign control (> 3σ)",
+            "dln_b": null
+          }
+        ],
+        "compilations": [
+          {
+            "id": "union3",
+            "label": "Union3",
+            "d2": 13.2985,
+            "prior_note": "Prior-robust (> 3σ)"
+          },
+          {
+            "id": "pantheon",
+            "label": "Pantheon+",
+            "d2": 8.3722,
+            "prior_note": "Prior-sensitive hold (2–3σ)"
+          },
+          {
+            "id": "dovekie",
+            "label": "DES-Dovekie",
+            "d2": 11.0445,
+            "prior_note": "Prior-sensitive hold (2–3σ)"
+          },
+          {
+            "id": "desy5",
+            "label": "DESY5",
+            "d2": 19.1366,
+            "prior_note": "Prior-robust (> 3σ) before ΔM shift"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "eleven-broken-chips",
+      "index": "03",
+      "title": "Eleven broken chips",
+      "summary": "11/11 deliberate RTL hardware flaws, each beside the Lean 4 check that rejects it.",
+      "metric": "11/11 RTL mutants killed",
+      "tone": "ok",
+      "sources": [
+        {
+          "repo": "system",
+          "path": "silicon/scripts/soc_loop.py",
+          "label": "silicon/scripts/soc_loop.py",
+          "url": "/?src=silicon/scripts/soc_loop.py&repo=system&line=275",
+          "line": 275
+        },
+        {
+          "repo": "system",
+          "path": "silicon/PhysProofSoC/CmosMutants0.lean",
+          "label": "silicon/PhysProofSoC/CmosMutants0.lean",
+          "url": "/?src=silicon/PhysProofSoC/CmosMutants0.lean&repo=system&line=4",
+          "line": 4
+        }
+      ],
+      "data": {
+        "killed_count": 11,
+        "total_count": 11,
+        "cmos_mutant_count": 6,
+        "scope_note": "Showing all 11 RTL mutants in PhysProofSoC/Mutants/ (separate from the 6 CMOS physical-layout mutants in CmosMutants0.lean).",
+        "mutants": [
+          {
+            "num": "01",
+            "id": "Mutant01_DropPmpLockLatch",
+            "title": "Drop Hardware PMP `L=1` Lock Latch",
+            "flaw": "`pp_pmp_lock_byte_mutant` wires `next_cfg = new_cfg` directly, forgetting to hold `old_cfg` when `L=1` (`old_cfg[7] == 1`).",
+            "rejected_theorem": "mutant01_pmp_lock_immutable",
+            "killed_by_lean": true,
+            "elapsed_s": 0.253,
+            "diagnostic": "error: unsolved goals",
+            "file": "silicon/PhysProofSoC/Mutants/Mutant01_DropPmpLockLatch.lean",
+            "line": 24,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant01_DropPmpLockLatch.lean&repo=system&line=24"
+          },
+          {
+            "num": "02",
+            "id": "Mutant02_VaultCeLeakInUmode",
+            "title": "Omit `priv_mode == M` From Physical Vault `CE` Gate",
+            "flaw": "`vault_ce` checks only `in_vault & pmp_allow`, omitting `is_mmode`. If PMP is ever misconfigured or bypassed in U-mode, Vault SRAM chip-enable asserts!",
+            "rejected_theorem": "mutant02_vault_gate_blocks_non_mmode",
+            "killed_by_lean": true,
+            "elapsed_s": 0.33,
+            "diagnostic": "error: unsolved goals",
+            "file": "silicon/PhysProofSoC/Mutants/Mutant02_VaultCeLeakInUmode.lean",
+            "line": 32,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant02_VaultCeLeakInUmode.lean&repo=system&line=32"
+          },
+          {
+            "num": "03",
+            "id": "Mutant03_UnmaskedVaultRdata",
+            "title": "Drive `vault_rdata_bus` Without `vault_ce` Isolation Mux",
+            "flaw": "raw Vault SRAM output lines drive `vault_rdata_bus` continuously even when `vault_ce = 0`, leaking secret bits onto the internal bus in U-mode.",
+            "rejected_theorem": "mutant03_vault_rdata_masked",
+            "killed_by_lean": true,
+            "elapsed_s": 0.304,
+            "diagnostic": "error: unsolved goals",
+            "file": "silicon/PhysProofSoC/Mutants/Mutant03_UnmaskedVaultRdata.lean",
+            "line": 31,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant03_UnmaskedVaultRdata.lean&repo=system&line=31"
+          },
+          {
+            "num": "04",
+            "id": "Mutant04_SkipVaultZeroize",
+            "title": "Skip Hardware Vault Zeroizer Clear",
+            "flaw": "zeroizer reports erasure telemetry without actually writing `0#64` to the Secret Vault SRAM slot.",
+            "rejected_theorem": "mutant04_zeroize_clears_slot",
+            "killed_by_lean": true,
+            "elapsed_s": 0.246,
+            "diagnostic": "error: unsolved goals",
+            "file": "silicon/PhysProofSoC/Mutants/Mutant04_SkipVaultZeroize.lean",
+            "line": 24,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant04_SkipVaultZeroize.lean&repo=system&line=24"
+          },
+          {
+            "num": "05",
+            "id": "Mutant05_BrokenP61Fold",
+            "title": "Wrong 60-Bit Mask in Hardware Mersenne-61 Fold",
+            "flaw": "truncates `hwMac61` with a 60-bit mask (`2^60 - 1`) instead of the Pocklington-certified Mersenne prime `P61 = 2^61 - 1`, breaking field arithmetic and Wegman-Carter unconditional forgery security.",
+            "rejected_theorem": "mutant05_mac61_exact",
+            "killed_by_lean": true,
+            "elapsed_s": 0.185,
+            "diagnostic": "error: Tactic `decide` proved that the proposition",
+            "file": "silicon/PhysProofSoC/Mutants/Mutant05_BrokenP61Fold.lean",
+            "line": 21,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant05_BrokenP61Fold.lean&repo=system&line=21"
+          },
+          {
+            "num": "06",
+            "id": "Mutant06_WxAllowDataExec",
+            "title": "Break Hardware W^X by Allowing U-Mode Exec from U-Data",
+            "flaw": "fetch stage accepts `PMP_R` instead of `PMP_X`, letting untrusted U-mode execute shellcode directly out of the writable U-Data sandbox (`0x8000_3000..0x8000_3FFF`).",
+            "rejected_theorem": "mutant06_wx_enforced",
+            "killed_by_lean": true,
+            "elapsed_s": 0.235,
+            "diagnostic": "error: Tactic `decide` proved that the proposition",
+            "file": "silicon/PhysProofSoC/Mutants/Mutant06_WxAllowDataExec.lean",
+            "line": 20,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant06_WxAllowDataExec.lean&repo=system&line=20"
+          },
+          {
+            "num": "07",
+            "id": "Mutant07_DropPmpHighLockLatch",
+            "title": "Drop `L=1` Lock Latch on Upper PMP Entries 4..7",
+            "flaw": "when expanding PMP from 4 to 8 entries (`pmp0..pmp7`), `writePmpCfg0LockedMutant` preserves the `L=1` lock bit on bytes `0..3` (`pmp0..pmp3`), but forgets to guard upper bytes `4..7` (`pmp4..pmp7`, including `pmp6` read-only Sv39 PT arena).",
+            "rejected_theorem": "mutant07_pmp8_high_lock_immutable",
+            "killed_by_lean": true,
+            "elapsed_s": 0.235,
+            "diagnostic": "error: Tactic `decide` proved that the proposition",
+            "file": "silicon/PhysProofSoC/Mutants/Mutant07_DropPmpHighLockLatch.lean",
+            "line": 32,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant07_DropPmpHighLockLatch.lean&repo=system&line=32"
+          },
+          {
+            "num": "08",
+            "id": "Mutant08_Sv39BypassVaultPmpCheck",
+            "title": "Bypass Physical PMP Gate After Sv39 Translation",
+            "flaw": "after the 3-level Sv39 page-table walk resolves a leaf PTE (`VA 0x1000 → PA 0x8000_1000`, an adversarial Vault alias PTE in a local hardware page-table fixture inside `pmp6`), `translateStage3Mutant` returns `.ok pa` directly without invoking the 8-entry physical PMP gate.",
+            "rejected_theorem": "mutant08_sv39_blocks_vault_pte",
+            "killed_by_lean": true,
+            "elapsed_s": 0.284,
+            "diagnostic": "error: Tactic `decide` proved that the proposition",
+            "file": "silicon/PhysProofSoC/Mutants/Mutant08_Sv39BypassVaultPmpCheck.lean",
+            "line": 66,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant08_Sv39BypassVaultPmpCheck.lean&repo=system&line=66"
+          },
+          {
+            "num": "09",
+            "id": "Mutant09_CustomZeroizeAllowedInUmode",
+            "title": "Allow `custom-0` `pp.zeroize` in U/S-Mode",
+            "flaw": "`pp_custom0_dec_mutant` wires `zeroize_en = is_pp_zeroize` directly, omitting the `is_mmode` privilege gate so untrusted U/S-mode software can trigger Secret Vault SRAM zeroize.",
+            "rejected_theorem": "mutant09_custom0_zeroize_traps_non_mmode",
+            "killed_by_lean": true,
+            "elapsed_s": 0.367,
+            "diagnostic": "error: unsolved goals",
+            "file": "silicon/PhysProofSoC/Mutants/Mutant09_CustomZeroizeAllowedInUmode.lean",
+            "line": 45,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant09_CustomZeroizeAllowedInUmode.lean&repo=system&line=45"
+          },
+          {
+            "num": "10",
+            "id": "Mutant10_RtlCtEarlyExitMul",
+            "title": "Data-Dependent Early-Exit RV64M Multiplier",
+            "flaw": "`rtlStepEarlyExitMul` retires `mul rd, rs1, rs2` in 3 cycles (bypassing `.wb` straight back to `.fetch`) whenever `rs1 == 0`, leaking whether a secret key or plaintext limb is zero via cycle-accurate timing/phase/PC side channels!",
+            "rejected_theorem": "mutant10_rtl_early_exit_mul_ct",
+            "killed_by_lean": true,
+            "elapsed_s": 0.289,
+            "diagnostic": "error: Tactic `decide` proved that the proposition",
+            "file": "silicon/PhysProofSoC/Mutants/Mutant10_RtlCtEarlyExitMul.lean",
+            "line": 17,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant10_RtlCtEarlyExitMul.lean&repo=system&line=17"
+          },
+          {
+            "num": "11",
+            "id": "Mutant11_RtlIrEarlyExitMul",
+            "title": "Inject Data-Dependent `rs1 == 0` Early-Exit Into `ctMulCtrlModule` RTL IR",
+            "flaw": "mutates `ctMulCtrlModule.wires` directly so that `early_exit_en = mul_busy & (rs1_val == 64'h0)` and `mul_done = (mul_busy & at_final_cycle) | early_exit_en`, causing `pp_ct_mul_ctrl` to drop `mul_stall` and retire early whenever secret operand `rs1_val == 0` while stalling on non-zero `rs1_val`.",
+            "rejected_theorem": "mutant11_ct_mul_ctrl_operand_independent",
+            "killed_by_lean": true,
+            "elapsed_s": 0.367,
+            "diagnostic": "error: unsolved goals",
+            "file": "silicon/PhysProofSoC/Mutants/Mutant11_RtlIrEarlyExitMul.lean",
+            "line": 39,
+            "url": "/?src=silicon/PhysProofSoC/Mutants/Mutant11_RtlIrEarlyExitMul.lean&repo=system&line=39"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "signed-byte-fix",
+      "index": "04",
+      "title": "The signed-byte fix",
+      "summary": "A soundness bug in the RV64 Stage-0 abstract checker (PR-0b) — fixed and locked under regression controls.",
+      "metric": "PR-0b fixed · 6 neg controls PASS",
+      "tone": "ok",
+      "sources": [
+        {
+          "repo": "system",
+          "path": "metal/tcb/vm-isa-rv64/src/stage0_vcg.rs",
+          "label": "stage0_vcg.rs (PR-0b)",
+          "url": "/?src=metal/tcb/vm-isa-rv64/src/stage0_vcg.rs&repo=system&line=382",
+          "line": 382
+        },
+        {
+          "repo": "system",
+          "path": "metal/tcb/vm-isa-rv64/tests/pcbm_rv64_vertical_slice.rs",
+          "label": "pcbm_rv64_vertical_slice.rs",
+          "url": "/?src=metal/tcb/vm-isa-rv64/tests/pcbm_rv64_vertical_slice.rs&repo=system&line=608",
+          "line": 608
+        }
+      ],
+      "data": {
+        "is_record_only": true,
+        "bug_sentence": "Signed byte load (Lb) was previously given the unsigned [0, 0xFF] range instead of sign-extended 64-bit bounds, so a negative byte could wrap an arena base address below its allowed window.",
+        "fix_summary": "PR-0b separates unsigned Lbu (RegBounds { lo: 0, hi: 0xFF }) from signed Lb (RegBounds::top()) in stage0_vcg.rs, forcing any unguarded address derived from Lb to fail closed.",
+        "lbu_bounds": "RegBounds { lo: 0, hi: 0xFF }",
+        "lb_bounds": "RegBounds::top()",
+        "vcg_line": 382,
+        "test_name": "pr0b_stage0_vcg_adversarial_negative_controls_fail_closed",
+        "test_line": 608,
+        "expected_error": "Stage0VcgError::UnauthorizedMemoryWindow",
+        "negative_controls": 6,
+        "positive_controls": 1,
+        "vcg_fuzz_status": "pass",
+        "rv64_stage0_status": "pass",
+        "metal_commit_short": "5c3a885"
+      }
+    },
+    {
+      "slug": "price-of-forgetting",
+      "index": "05",
+      "title": "The price of forgetting",
+      "summary": "Erase bits one at a time and watch minimum Landauer heat accumulate at any temperature.",
+      "metric": "2.8710 zJ/bit @ 300 K",
+      "tone": "live",
+      "sources": [
+        {
+          "repo": "live",
+          "path": "public/lab.js",
+          "label": "public/lab.js (Landauer panel)",
+          "url": "/?src=public/lab.js&repo=live&line=1467",
+          "line": 1467
+        },
+        {
+          "repo": "live",
+          "path": "public/landauer_calc.js",
+          "label": "public/landauer_calc.js",
+          "url": "/?src=public/landauer_calc.js&repo=live&line=1",
+          "line": 1
+        },
+        {
+          "repo": "physproof",
+          "path": "PhysProof/Foundations/InformationThermodynamics/LandauerErasure.lean",
+          "label": "LandauerErasure.lean",
+          "url": "/?src=PhysProof/Foundations/InformationThermodynamics/LandauerErasure.lean&repo=physproof&line=1",
+          "line": 1
+        }
+      ],
+      "data": {
+        "kb_j_per_k": 1.380649e-23,
+        "ev_j": 1.602176634e-19,
+        "sky130_cmos_j_per_bit": 5e-17,
+        "temp_min_k": 4,
+        "temp_max_k": 400,
+        "default_temp_k": 300,
+        "preset_temps_k": [
+          4,
+          77,
+          300
+        ],
+        "lab_measurement": "Measured 1.05 ± 0.10 k_B T ln 2 (Bérut 2012 / Jun 2014 E3 kernel witness)",
+        "verify_proof_key": "soc_landauer_erasure",
+        "lean_module": "PhysProof.Foundations.InformationThermodynamics.LandauerErasure"
+      }
+    }
+  ]
+}

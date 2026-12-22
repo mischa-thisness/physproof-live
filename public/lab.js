@@ -1,6 +1,9 @@
 // PhysProof Live — Lazy-Loaded Track 3 v1 Raw-Data Experimental Verification Cockpit (#lab)
 // Zero cold-boot bytes on / · Zero DO RPCs · Zero /lab.wasm (reuses ui.wasm + kernel.wasm) · Zero 4TU bytes on R2/Git · Strict CSP.
 const { loadUiWasm } = await import(`./ui_wasm.js${new URL(import.meta.url).search}`);
+const { computeLandauerHeat } = await import(`./landauer_calc.js${new URL(import.meta.url).search}`);
+
+export { computeLandauerHeat };
 
 const uiWasm = await loadUiWasm();
 const textEnc = new TextEncoder();
@@ -1485,22 +1488,17 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     nWrap.append(nVal, nSl);
     slRow.append(tWrap, nWrap);
     const kv = domEl('div', 'lab-kv-grid');
-    const KB = 1.380649e-23;
-    const LN2 = Math.LN2;
     const updateLand = () => {
       const T = Number(tSl.value);
       const N = Math.round(Math.pow(10, Number(nSl.value)));
       tVal.textContent = `T = ${T} K${T <= 10 ? ' (cryo LHe)' : T === 300 ? ' (room temp)' : ''}`;
       nVal.textContent = `N = ${N.toLocaleString('en-US')} bits erased`;
-      const perBitZj = KB * T * LN2 * 1e21;
-      const totJ = N * KB * T * LN2;
-      const totEv = totJ / 1.602176634e-19;
-      const cmosJ = N * 5e-17;
+      const calc = computeLandauerHeat(N, T);
       kv.textContent = '';
       for (const [k, v, cls, tk] of [
-        ['PER-BIT BOUND (k_B T ln 2)', `${perBitZj.toFixed(4)} zJ/bit`, 'c-live', 'lab.landauer.emin'],
-        ['TOTAL MINIMUM HEAT (N bits)', `${(totJ * 1e18).toFixed(3)} aJ (${totEv.toFixed(2)} eV)`, 'c-pure', 'lab.landauer.emin'],
-        ['SKY130 CMOS EST. (~50 aJ/bit)', `${(cmosJ * 1e15).toFixed(2)} fJ (${Math.round(cmosJ / Math.max(1e-30, totJ)).toLocaleString()}× Landauer)`, 'c-sorry', 'lab.landauer.cmos'],
+        ['PER-BIT BOUND (k_B T ln 2)', `${calc.perBitZj.toFixed(4)} zJ/bit`, 'c-live', 'lab.landauer.emin'],
+        ['TOTAL MINIMUM HEAT (N bits)', `${calc.totalAj.toFixed(3)} aJ (${calc.totalEv.toFixed(2)} eV)`, 'c-pure', 'lab.landauer.emin'],
+        ['SKY130 CMOS EST. (~50 aJ/bit)', `${calc.cmosFj.toFixed(2)} fJ (${calc.cmosRatio.toLocaleString()}× Landauer)`, 'c-sorry', 'lab.landauer.cmos'],
         ['BÉRUT 2012 / JUN 2014 LAB', 'Measured 1.05 ± 0.10 k_B T ln 2 (E3 kernel witness)', 'c-pure', 'lab.landauer.emin'],
       ]) {
         const cell = tip(domEl('div', 'lab-kv-cell'), tk);

@@ -46,6 +46,10 @@
           <svg class="nav-ico" aria-hidden="true"><use href="#nav-stack"/></svg>
           <span>STACK</span>
         </button>
+        <button id="exhibits-toggle" class="btn btn-stack-left hide-sm" data-ctrl="ghost" type="button" aria-expanded="false" aria-controls="exhibits-pop" title="Five concrete exhibits built from repository files">
+          <svg class="nav-ico" aria-hidden="true"><use href="#nav-lab"/></svg>
+          <span>EXHIBITS</span>
+        </button>
         <span id="brand-tagline" class="brand-tagline hide-md"><span class="bt-triad">Physics · Computation · Information</span><span class="bt-desc"> — Machine-checked physics, OS &amp; silicon in Lean 4</span></span>
       </div>
       <div class="hdr-actions">
@@ -1515,6 +1519,7 @@ LIMIT 50</pre>
       </div>
       <div class="prov-mobile-tools">
         <button id="prov-open-stack" class="btn btn-xs" data-ctrl="chip" type="button">STACK (L7–L0)</button>
+        <button id="prov-open-exhibits" class="btn btn-xs" data-ctrl="chip" type="button">EXHIBITS (5)</button>
         <button id="prov-open-mcp" class="btn btn-xs" data-ctrl="chip" type="button">MCP / Agents</button>
       </div>
     </div>
@@ -1641,6 +1646,8 @@ LIMIT 50</pre>
       </div>
     </div>
   </div>
+
+  <div id="exhibits-pop" class="shortcuts-pop stack-pop stack-pop-left exhibits-pop" hidden role="dialog" aria-label="Five concrete repository exhibits"></div>
 
   <div id="shortcuts-pop" class="shortcuts-pop" hidden role="dialog" aria-label="Keyboard shortcuts">
     <div class="sp-hdr" data-tip-key="shortcuts.hdr">

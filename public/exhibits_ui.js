@@ -1,0 +1,678 @@
+// Lazy-loaded Exhibits pop-up (#exhibits / #exhibits/<slug>).
+// Zero cold-boot bytes; every number is loaded from /exhibits.json or shared landauer_calc.js.
+
+const { computeLandauerHeat } = await import(`./landauer_calc.js${new URL(import.meta.url).search}`);
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text !== undefined && text !== null) n.textContent = String(text);
+  return n;
+}
+
+function svgEl(tag, attrs = {}, text) {
+  const n = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v !== undefined && v !== null) n.setAttribute(k, String(v));
+  }
+  if (text !== undefined && text !== null) n.textContent = String(text);
+  return n;
+}
+
+function ensureExhibitsCss(assetUrl) {
+  if (typeof document === 'undefined' || document.getElementById('exhibits-css-link')) return;
+  const link = document.createElement('link');
+  link.id = 'exhibits-css-link';
+  link.rel = 'stylesheet';
+  link.href = assetUrl('/exhibits.css');
+  document.head.appendChild(link);
+}
+
+function toneClass(tone) {
+  if (tone === 'ok') return 'c-pure';
+  if (tone === 'warn') return 'c-sorry';
+  if (tone === 'info' || tone === 'live') return 'c-live';
+  return '';
+}
+
+function fmtSigned(v, digits = 4) {
+  const n = Number(v);
+  if (!Number.isFinite(n)) return '—';
+  return `${n >= 0 ? '+' : ''}${n.toFixed(digits)}`;
+}
+
+export function createExhibitsPop({ pop, btn, assetUrl, openLeanViewer, ensureKernelDrawer, switchView }) {
+  let payload = null;
+  let loadP = null;
+  let activeSlug = '';
+  let wiredDoc = false;
+
+  const isOpen = () => Boolean(pop && !pop.hidden);
+
+  function setHash(next) {
+    if (typeof location === 'undefined' || typeof history === 'undefined') return;
+    if (next) {
+      if (location.hash !== next) history.replaceState(null, '', next);
+    } else if (location.hash === '#exhibits' || location.hash.startsWith('#exhibits/')) {
+      history.replaceState(null, '', '/');
+    }
+  }
+
+  function close(restoreFocus = false) {
+    if (!pop) return;
+    const was = !pop.hidden;
+    pop.hidden = true;
+    btn?.setAttribute('aria-expanded', 'false');
+    setHash('');
+    if (was && restoreFocus) btn?.focus?.();
+  }
+
+  function openSource(src) {
+    close(false);
+    if (openLeanViewer && src?.path) {
+      openLeanViewer(src.path, {
+        repo: src.repo,
+        relPath: src.path,
+        sha: 'main',
+        line: src.line || 0,
+        kind: src.kind || undefined,
+      });
+    }
+  }
+
+  function makeSourceChip(src, labelOverride) {
+    const a = el('a', 'exh-src-link', `${labelOverride || src.label} ↗`);
+    a.href = src.url || `/?src=${encodeURIComponent(src.path)}&repo=${encodeURIComponent(src.repo)}`;
+    a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+      e.preventDefault();
+      openSource(src);
+    });
+    return a;
+  }
+
+  function renderSourcesBar(sources) {
+    const bar = el('div', 'exh-sources');
+    bar.append(el('span', 'exh-src-lbl', 'SOURCES'));
+    for (const s of sources || []) bar.append(makeSourceChip(s));
+    return bar;
+  }
+
+  function makeHeader(titleText, showBack) {
+    const hdr = el('div', 'sp-hdr');
+    const left = el('div', 'exh-hdr-l');
+    if (showBack) {
+      const back = el('button', 'btn btn-xs', '← ALL EXHIBITS');
+      back.id = 'exh-back';
+      back.type = 'button';
+      back.addEventListener('click', () => {
+        activeSlug = '';
+        setHash('#exhibits');
+        render();
+      });
+      left.append(back);
+    }
+    left.append(el('span', 'exh-hdr-title', titleText));
+    const closeBtn = el('button', 'btn btn-xs btn-round', '✕');
+    closeBtn.id = 'exhibits-close';
+    closeBtn.type = 'button';
+    closeBtn.setAttribute('aria-label', 'Close exhibits');
+    closeBtn.addEventListener('click', () => close(true));
+    hdr.append(left, closeBtn);
+    return hdr;
+  }
+
+  function renderList() {
+    pop.textContent = '';
+    pop.append(makeHeader('EXHIBITS · FIVE REPOSITORY RECORDS', false));
+    const list = el('div', 'exh-list');
+    for (const ex of payload.exhibits) {
+      const row = el('button', 'exh-row');
+      row.type = 'button';
+      row.dataset.exhibitSlug = ex.slug;
+      const idx = el('span', 'exh-idx', ex.index);
+      const main = el('span', 'exh-row-main');
+      main.append(el('span', 'exh-row-t', ex.title), el('span', 'exh-row-s', ex.summary));
+      const right = el('span', 'exh-row-r');
+      right.append(el('span', `pill ${toneClass(ex.tone)}`.trim(), ex.metric), el('span', 'exh-arrow', '→'));
+      row.append(idx, main, right);
+      row.addEventListener('click', () => {
+        activeSlug = ex.slug;
+        setHash(`#exhibits/${ex.slug}`);
+        render();
+      });
+      list.append(row);
+    }
+    const foot = el('div', 'exh-foot');
+    foot.append(
+      el('span', '', 'Every figure is extracted from repository files at build time with source links.'),
+      el('span', '', '#exhibits/<name>')
+    );
+    pop.append(list, foot);
+  }
+
+  function renderAlmostDiscovery(ex) {
+    const d = ex.data;
+    const wrap = el('div', 'exh-detail');
+    const banner = el('div', 'exh-banner exh-banner-warn');
+    const bPill = el('span', 'pill c-sorry', d.promotion_allowed ? 'PROMOTED' : 'HELD — NOT CLAIMED');
+    const bTxt = el(
+      'p',
+      'exh-banner-lead',
+      `${d.top_model} scored ${fmtSigned(d.raw_log_b10, 4)} in raw log-evidence, then fell to ${fmtSigned(d.trial_adj_log_b10, 4)} after counting all ${d.trials} models tried (< ${fmtSigned(d.bayes_threshold, 2)} threshold). Plainly held, not claimed.`
+    );
+    banner.append(bTxt, bPill);
+
+    const sec = el('div', 'exh-sec');
+    const secHdr = el('div', 'exh-sec-hdr');
+    const trialsPill = el('span', 'pill c-live', '');
+    secHdr.append(el('span', '', 'LOOK-ELSEWHERE PENALTY · log B_10 − ln(N)'), trialsPill);
+
+    const ctrlRow = el('div', 'exh-ctrl-row');
+    const slider = document.createElement('input');
+    slider.type = 'range';
+    slider.className = 'exh-slider';
+    slider.id = 'exh-trials-slider';
+    slider.min = '1';
+    slider.max = String(d.max_slider_trials || 50);
+    slider.step = '1';
+    slider.value = String(d.trials);
+    slider.setAttribute('aria-label', 'Number of models tried');
+
+    const presets = el('div', 'exh-chip-row');
+    const presetBtns = [];
+    for (const n of [1, d.trials, 10, 25]) {
+      const b = el('button', 'exh-chip', n === d.trials ? `${n} (actual)` : `${n}`);
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        slider.value = String(n);
+        update();
+      });
+      presets.append(b);
+      presetBtns.push([n, b]);
+    }
+    ctrlRow.append(slider, presets);
+
+    const kv = el('div', 'exh-kv-grid');
+    const svgHost = el('div');
+
+    const update = () => {
+      const n = Math.max(1, Number(slider.value) || d.trials);
+      const pen = -Math.log(n);
+      const adj = d.raw_log_b10 + pen;
+      const passes = adj >= d.bayes_threshold;
+      trialsPill.textContent = `N = ${n} model${n === 1 ? '' : 's'} tried`;
+      for (const [val, b] of presetBtns) b.classList.toggle('is-active', val === n);
+
+      kv.textContent = '';
+      for (const [k, v, cls, sub] of [
+        ['RAW log B_10', fmtSigned(d.raw_log_b10, 4), 'c-live', `dynesty ${fmtSigned(d.dynesty_log_b10, 4)}`],
+        ['TRIAL PENALTY (−ln N)', fmtSigned(pen, 4), 'c-sorry', `nats for N = ${n}`],
+        ['ADJUSTED log B_10', fmtSigned(adj, 4), passes ? 'c-pure' : 'c-sorry', passes ? `≥ +${d.bayes_threshold.toFixed(1)} threshold` : `< +${d.bayes_threshold.toFixed(1)} → HOLD`],
+        ['SM-NULL CONTROL', fmtSigned(d.sm_null_control_log_b10, 4), 'c-pure', `d_G = ${d.d_g.toFixed(3)}`],
+      ]) {
+        const cell = el('div', 'exh-kv');
+        cell.append(el('span', 'exh-kv-k', k), el('span', `exh-kv-v ${cls}`.trim(), v), el('span', 'exh-kv-sub', sub));
+        kv.append(cell);
+      }
+
+      svgHost.textContent = '';
+      const W = 560, H = 98, padL = 124, padR = 54, lo = -1.5, hi = 3.5;
+      const sx = (v) => padL + ((Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo)) * (W - padL - padR);
+      const x0 = sx(0);
+      const svg = svgEl('svg', { class: 'exh-svg', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Raw versus trial-adjusted log Bayes factor' });
+      svg.append(svgEl('line', { x1: x0, y1: 12, x2: x0, y2: H - 16, class: 'exh-svg-axis' }));
+      const xt = sx(d.bayes_threshold);
+      svg.append(svgEl('line', { x1: xt, y1: 10, x2: xt, y2: H - 16, class: 'exh-svg-thresh' }));
+      svg.append(svgEl('text', { x: xt + 4, y: 18, class: 'exh-svg-lbl' }, `threshold +${d.bayes_threshold.toFixed(1)}`));
+
+      const bars = [
+        ['Raw (u1_lmu_ltau)', d.raw_log_b10, 'exh-svg-bar-raw', 26],
+        [`Adjusted (N=${n})`, adj, passes ? 'exh-svg-bar-ok' : 'exh-svg-bar-adj', 49],
+        ['SM-null control', d.sm_null_control_log_b10, 'exh-svg-bar-null', 72],
+      ];
+      for (const [lbl, val, cls, y] of bars) {
+        const xv = sx(val);
+        const rx = Math.min(x0, xv);
+        const rw = Math.max(2, Math.abs(xv - x0));
+        svg.append(svgEl('text', { x: 8, y: y + 11, class: 'exh-svg-lbl' }, lbl));
+        svg.append(svgEl('rect', { x: rx, y, width: rw, height: 14, rx: 2, class: cls }));
+        svg.append(svgEl('text', { x: Math.max(x0, xv) + 6, y: y + 11, class: 'exh-svg-lbl-hi' }, fmtSigned(val, 2)));
+      }
+      svgHost.append(svg);
+    };
+
+    slider.addEventListener('input', update);
+    update();
+    sec.append(secHdr, ctrlRow, kv, svgHost);
+
+    const tblSec = el('div', 'exh-sec');
+    tblSec.append(el('div', 'exh-sec-hdr', 'ALL FOUR MODELS TRIED (UNIFORM GLOBAL TRIAL PENALTY)'));
+    const tbl = el('table', 'exh-tbl');
+    const thead = el('thead');
+    const thr = el('tr');
+    for (const h of ['MODEL', 'RAW log B_10', 'd_G', 'TRIAL-ADJ', 'MDL']) thr.append(el('th', '', h));
+    thead.append(thr);
+    const tbody = el('tbody');
+    for (const m of d.models) {
+      const tr = el('tr');
+      tr.append(
+        el('td', 'exh-td-strong', m.id),
+        el('td', '', fmtSigned(m.raw_log_b10, 4)),
+        el('td', '', m.d_g.toFixed(3)),
+        el('td', m.trial_adj_log_b10 >= d.bayes_threshold ? 'c-pure' : 'c-sorry', fmtSigned(m.trial_adj_log_b10, 4)),
+        el('td', '', m.mdl_winner)
+      );
+      tbody.append(tr);
+    }
+    tbl.append(thead, tbody);
+    tblSec.append(tbl);
+
+    wrap.append(banner, sec, tblSec, renderSourcesBar(ex.sources));
+    return wrap;
+  }
+
+  function renderDarkEnergy(ex) {
+    const d = ex.data;
+    const wrap = el('div', 'exh-detail');
+    let selectedIdx = 1; // default to Efstathiou -0.036 mag
+
+    const banner = el('div', 'exh-banner');
+    banner.append(
+      el(
+        'p',
+        'exh-banner-lead',
+        `A supernova zero-point shift between ${d.dm_crit_2sigma_lo.toFixed(5)} and ${d.dm_crit_2sigma_hi.toFixed(5)} mag (about ${Math.abs((d.dm_crit_2sigma_lo + d.dm_crit_2sigma_hi) / 2).toFixed(3)} mag) brings DESY5 back within 2σ of ΛCDM. Only the ${d.fixed_shifts.length} kernel-certified shifts are plotted; no curve is interpolated between them.`
+      ),
+      el('span', 'pill c-live', 'FIXED POINTS ONLY')
+    );
+
+    const sec = el('div', 'exh-sec');
+    const hdr = el('div', 'exh-sec-hdr');
+    hdr.append(
+      el('span', '', 'CERTIFIED DESY5 ΔM SHIFTS (DISCRETE POINTS · NO INTERPOLATION)'),
+      el('span', 'pill', `2σ = ${d.chi2_2sigma.toFixed(2)} · 3σ = ${d.chi2_3sigma.toFixed(2)}`)
+    );
+
+    const chipRow = el('div', 'exh-chip-row');
+    const svgHost = el('div');
+    const detailKv = el('div', 'exh-kv-grid');
+
+    const renderPointView = () => {
+      chipRow.textContent = '';
+      d.fixed_shifts.forEach((pt, idx) => {
+        const c = el('button', `exh-chip${idx === selectedIdx ? ' is-active' : ''}`, `${pt.label} (D²=${pt.d2.toFixed(2)})`);
+        c.type = 'button';
+        c.addEventListener('click', () => {
+          selectedIdx = idx;
+          renderPointView();
+        });
+        chipRow.append(c);
+      });
+
+      const W = 560, H = 168, padL = 44, padR = 94, padT = 22, padB = 30;
+      const yMax = Math.ceil(Math.max(...d.fixed_shifts.map((p) => p.d2), d.chi2_3sigma) / 10) * 10;
+      const nPts = d.fixed_shifts.length;
+      const sx = (idx) => padL + ((idx + 0.5) / nPts) * (W - padL - padR);
+      const sy = (val) => H - padB - (val / yMax) * (H - padT - padB);
+
+      svgHost.textContent = '';
+      const svg = svgEl('svg', { class: 'exh-svg', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Discrete certified DESY5 Mahalanobis D squared points across calibration shifts' });
+      const y2s = sy(d.chi2_2sigma);
+      const y3s = sy(d.chi2_3sigma);
+      const y0 = sy(0);
+      svg.append(svgEl('rect', { x: padL, y: y2s, width: W - padL - padR, height: y0 - y2s, class: 'exh-svg-band-ok' }));
+      svg.append(svgEl('line', { x1: padL, y1: y0, x2: W - padR, y2: y0, class: 'exh-svg-axis' }));
+      svg.append(svgEl('line', { x1: padL, y1: y2s, x2: W - padR, y2: y2s, class: 'exh-svg-thresh-ok' }));
+      svg.append(svgEl('line', { x1: padL, y1: y3s, x2: W - padR, y2: y3s, class: 'exh-svg-thresh' }));
+      svg.append(svgEl('text', { x: W - padR + 6, y: y2s + 3, class: 'exh-svg-lbl' }, `2σ (${d.chi2_2sigma.toFixed(2)})`));
+      svg.append(svgEl('text', { x: W - padR + 6, y: y3s + 3, class: 'exh-svg-lbl' }, `3σ (${d.chi2_3sigma.toFixed(2)})`));
+      svg.append(svgEl('text', { x: 8, y: padT + 4, class: 'exh-svg-lbl' }, 'D²'));
+      svg.append(svgEl('text', { x: 14, y: y0 + 3, class: 'exh-svg-lbl' }, '0'));
+
+      // Strictly discrete dots only — zero connecting path/polyline.
+      d.fixed_shifts.forEach((pt, idx) => {
+        const cx = sx(idx);
+        const cy = sy(pt.d2);
+        if (pt.delta_m_mag === 0) {
+          svg.append(svgEl('line', { x1: cx, y1: padT, x2: cx, y2: y0, class: 'exh-svg-grid' }));
+          svg.append(svgEl('text', { x: cx, y: padT - 4, 'text-anchor': 'middle', class: 'exh-svg-lbl' }, 'unshifted'));
+        }
+        const ok = pt.regime === 'within_2sigma';
+        const dot = svgEl('circle', {
+          cx,
+          cy,
+          r: idx === selectedIdx ? 6.5 : 5,
+          class: `${ok ? 'exh-svg-dot-ok' : 'exh-svg-dot-hi'}${idx === selectedIdx ? ' exh-svg-dot-sel' : ''}`,
+        });
+        dot.addEventListener('click', () => {
+          selectedIdx = idx;
+          renderPointView();
+        });
+        svg.append(dot);
+        svg.append(svgEl('text', { x: cx, y: H - 10, 'text-anchor': 'middle', class: 'exh-svg-lbl' }, pt.label.replace(' mag', '')));
+        svg.append(svgEl('text', { x: cx, y: Math.max(padT - 2, cy - 10), 'text-anchor': 'middle', class: 'exh-svg-lbl-hi' }, pt.d2.toFixed(2)));
+      });
+      svgHost.append(svg);
+
+      const sel = d.fixed_shifts[selectedIdx];
+      detailKv.textContent = '';
+      for (const [k, v, cls, sub] of [
+        ['SELECTED SHIFT', sel.label, 'c-live', sel.note],
+        ['CERTIFIED D²', sel.d2.toFixed(4), sel.regime === 'within_2sigma' ? 'c-pure' : 'c-sorry', `exact ${sel.d2_num} / ${sel.d2_den}`],
+        ['2σ BRACKET (ΔM)', `[${d.dm_crit_2sigma_lo.toFixed(5)}, ${d.dm_crit_2sigma_hi.toFixed(5)}]`, 'c-live', `95% CL [${d.dm_crit_95_lo.toFixed(5)}, ${d.dm_crit_95_hi.toFixed(5)}]`],
+        ['BAYES SHIFT Δln B', sel.dln_b !== null ? fmtSigned(sel.dln_b, 3) : 'unshifted / control', sel.dln_b !== null && sel.dln_b < 0 ? 'c-pure' : '', `Efstathiou ${d.efstathiou_measured_mag.toFixed(3)} mag`],
+      ]) {
+        const cell = el('div', 'exh-kv');
+        cell.append(el('span', 'exh-kv-k', k), el('span', `exh-kv-v ${cls}`.trim(), v), el('span', 'exh-kv-sub', sub));
+        detailKv.append(cell);
+      }
+    };
+    renderPointView();
+    sec.append(hdr, chipRow, svgHost, detailKv);
+
+    const compSec = el('div', 'exh-sec');
+    compSec.append(el('div', 'exh-sec-hdr', 'FOUR SUPERNOVA COMPILATIONS (BASELINE LDL^T CERTIFICATES)'));
+    const compGrid = el('div', 'exh-kv-grid');
+    for (const c of d.compilations) {
+      const cell = el('div', 'exh-kv');
+      cell.append(el('span', 'exh-kv-k', c.label), el('span', 'exh-kv-v', `D² = ${c.d2.toFixed(2)}`), el('span', 'exh-kv-sub', c.prior_note));
+      compGrid.append(cell);
+    }
+    compSec.append(compGrid);
+
+    wrap.append(banner, sec, compSec, renderSourcesBar(ex.sources));
+    return wrap;
+  }
+
+  function renderElevenBrokenChips(ex) {
+    const d = ex.data;
+    const wrap = el('div', 'exh-detail');
+    const banner = el('div', 'exh-banner exh-banner-ok');
+    banner.append(
+      el('p', 'exh-banner-lead', d.scope_note),
+      el('span', 'pill c-pure', `${d.killed_count}/${d.total_count} RTL MUTANTS KILLED`)
+    );
+
+    const listSec = el('div', 'exh-sec');
+    const hdr = el('div', 'exh-sec-hdr');
+    hdr.append(
+      el('span', '', `ALL ${d.total_count} DELIBERATE RTL FLAWS & REJECTING LEAN 4 CHECKS (SCROLL 1–${d.total_count})`),
+      el('span', 'pill', `CMOS SUITE: ${d.cmos_mutant_count} SEPARATE`)
+    );
+    const list = el('div', 'exh-mutant-list');
+    for (const m of d.mutants) {
+      const item = el('div', 'exh-mutant-item');
+      item.append(el('span', 'exh-idx', m.num));
+      const body = el('div', 'exh-mutant-body');
+      body.append(el('span', 'exh-mutant-t', m.title), el('span', 'exh-mutant-d', m.flaw));
+      const chk = el('div', 'exh-mutant-chk');
+      chk.append(
+        el('span', m.killed_by_lean ? 'pill c-pure' : 'pill c-ax', m.killed_by_lean ? 'REJECTED' : 'SURVIVED'),
+        el('code', '', m.rejected_theorem)
+      );
+      if (m.diagnostic) chk.append(el('span', 'exh-mutant-diag', m.diagnostic));
+      body.append(chk);
+      const srcBtn = makeSourceChip({ repo: 'system', path: m.file, line: m.line, url: m.url, label: 'LEAN' }, 'LEAN');
+      item.append(body, srcBtn);
+      list.append(item);
+    }
+    listSec.append(hdr, list);
+    wrap.append(banner, listSec, renderSourcesBar(ex.sources));
+    return wrap;
+  }
+
+  function renderSignedByteFix(ex) {
+    const d = ex.data;
+    const wrap = el('div', 'exh-detail');
+    const banner = el('div', 'exh-banner exh-banner-ok');
+    banner.append(
+      el('p', 'exh-banner-lead', 'Historical soundness record for PR-0b in the RV64 Stage-0 abstract checker — fixed and regression-locked. Read-only record, not an attack tool.'),
+      el('span', 'pill c-pure', `PR-0B FIXED · ${String(d.vcg_fuzz_status || '').toUpperCase()}`)
+    );
+
+    const grid = el('div', 'exh-record-grid');
+    const addCard = (k, v, codeLine) => {
+      const c = el('div', 'exh-record-card');
+      c.append(el('span', 'exh-record-k', k), el('p', 'exh-record-v', v));
+      if (codeLine) c.append(el('code', 'exh-code-inline', codeLine));
+      grid.append(c);
+    };
+
+    addCard('WHAT WAS WRONG (ONE SENTENCE)', d.bug_sentence);
+    addCard(
+      `THE FIX (stage0_vcg.rs · LINE ${d.vcg_line})`,
+      d.fix_summary,
+      `Instruction::Lbu → ${d.lbu_bounds}  |  Instruction::Lb → ${d.lb_bounds}`
+    );
+    addCard(
+      `REGRESSION TEST STATUS (pcbm_rv64_vertical_slice.rs · LINE ${d.test_line})`,
+      `${d.negative_controls} adversarial negative controls + ${d.positive_controls} positive control; metal-status.json (${d.metal_commit_short}): rv64-stage0=${d.rv64_stage0_status}, vcg_fuzz=${d.vcg_fuzz_status}.`,
+      `${d.test_name} → ${d.expected_error}`
+    );
+
+    wrap.append(banner, grid, renderSourcesBar(ex.sources));
+    return wrap;
+  }
+
+  function renderPriceOfForgetting(ex) {
+    const d = ex.data;
+    const wrap = el('div', 'exh-detail');
+    let bitsState = [1, 1, 1, 1, 1, 1, 1, 1];
+    let erasedTotal = 0;
+    let tempK = d.default_temp_k;
+
+    const banner = el('div', 'exh-banner');
+    banner.append(
+      el('p', 'exh-banner-lead', 'Click any 1-bit cell below (or use the buttons) to erase bits one at a time and watch minimum Landauer heat k_B T ln 2 add up using the Landauer lab calculation.'),
+      el('span', 'pill c-live', 'E_min = N · k_B T ln 2')
+    );
+
+    const bitSec = el('div', 'exh-sec');
+    const bitHdr = el('div', 'exh-sec-hdr');
+    const erasedPill = el('span', 'pill c-pure', '');
+    bitHdr.append(el('span', '', '8-BIT REGISTER · CLICK ANY 1 TO ERASE TO 0'), erasedPill);
+
+    const bank = el('div', 'exh-bit-bank');
+    const actRow = el('div', 'exh-chip-row');
+
+    const tempSec = el('div', 'exh-sec');
+    const tempHdr = el('div', 'exh-sec-hdr');
+    const tempPill = el('span', 'pill c-live', '');
+    tempHdr.append(el('span', '', 'RESERVOIR TEMPERATURE (T)'), tempPill);
+    const tempRow = el('div', 'exh-ctrl-row');
+    const tSl = document.createElement('input');
+    tSl.type = 'range';
+    tSl.className = 'exh-slider';
+    tSl.id = 'exh-temp-slider';
+    tSl.min = String(d.temp_min_k);
+    tSl.max = String(d.temp_max_k);
+    tSl.step = '1';
+    tSl.value = String(tempK);
+    tSl.setAttribute('aria-label', 'Reservoir temperature in Kelvin');
+
+    const tPresets = el('div', 'exh-chip-row');
+    const tPresetBtns = [];
+    for (const tk of d.preset_temps_k || [4, 77, 300]) {
+      const pb = el('button', 'exh-chip', `${tk} K`);
+      pb.type = 'button';
+      pb.addEventListener('click', () => {
+        tempK = tk;
+        tSl.value = String(tk);
+        update();
+      });
+      tPresets.append(pb);
+      tPresetBtns.push([tk, pb]);
+    }
+    tempRow.append(tSl, tPresets);
+    tempSec.append(tempHdr, tempRow);
+
+    const kv = el('div', 'exh-kv-grid');
+
+    const eraseCount = (n) => {
+      erasedTotal += n;
+      let rem = n;
+      for (let i = 0; i < bitsState.length && rem > 0; i++) {
+        if (bitsState[i] === 1) {
+          bitsState[i] = 0;
+          rem -= 1;
+        }
+      }
+      update();
+    };
+
+    const mkAct = (label, fn, id) => {
+      const b = el('button', 'exh-chip', label);
+      b.type = 'button';
+      if (id) b.id = id;
+      b.addEventListener('click', fn);
+      return b;
+    };
+    actRow.append(
+      mkAct('ERASE 1 BIT', () => eraseCount(1), 'exh-erase-one'),
+      mkAct('+10 BITS', () => eraseCount(10)),
+      mkAct('+100 BITS', () => eraseCount(100)),
+      mkAct('REFILL 1s', () => { bitsState = [1, 1, 1, 1, 1, 1, 1, 1]; update(); }),
+      mkAct('RESET COUNTER', () => { erasedTotal = 0; bitsState = [1, 1, 1, 1, 1, 1, 1, 1]; update(); })
+    );
+
+    const update = () => {
+      tempK = Number(tSl.value) || d.default_temp_k;
+      const calc = computeLandauerHeat(erasedTotal, tempK);
+      erasedPill.textContent = `${erasedTotal.toLocaleString('en-US')} bit${erasedTotal === 1 ? '' : 's'} erased`;
+      tempPill.textContent = `T = ${tempK} K`;
+      for (const [val, pb] of tPresetBtns) pb.classList.toggle('is-active', val === tempK);
+
+      bank.textContent = '';
+      bitsState.forEach((v, idx) => {
+        const cell = el('button', `exh-bit-cell ${v ? 'is-one' : 'is-zero'}`);
+        cell.type = 'button';
+        cell.setAttribute('aria-label', v ? `Erase bit ${idx} from 1 to 0` : `Restore bit ${idx} to 1`);
+        cell.append(el('span', 'exh-bit-val', String(v)), el('span', 'exh-bit-lbl', `b${idx}`));
+        cell.addEventListener('click', () => {
+          if (bitsState[idx] === 1) {
+            bitsState[idx] = 0;
+            erasedTotal += 1;
+          } else {
+            bitsState[idx] = 1;
+          }
+          update();
+        });
+        bank.append(cell);
+      });
+
+      const heatStr = calc.totalZj >= 1000 ? `${calc.totalAj.toFixed(4)} aJ` : `${calc.totalZj.toFixed(4)} zJ`;
+      kv.textContent = '';
+      for (const [k, v, cls, sub] of [
+        ['PER-BIT MINIMUM', `${calc.perBitZj.toFixed(4)} zJ/bit`, 'c-live', `at T = ${tempK} K`],
+        ['CUMULATIVE HEAT', heatStr, 'c-pure', `${calc.totalEv.toExponential(2)} eV`],
+        ['SKY130 CMOS EST.', `${calc.cmosFj.toFixed(4)} fJ`, 'c-sorry', `${calc.cmosRatio.toLocaleString('en-US')}× Landauer limit`],
+        ['LAB WITNESS', '1.05 ± 0.10 k_B T ln 2', 'c-pure', d.lab_measurement],
+      ]) {
+        const cell = el('div', 'exh-kv');
+        cell.append(el('span', 'exh-kv-k', k), el('span', `exh-kv-v ${cls}`.trim(), v), el('span', 'exh-kv-sub', sub));
+        kv.append(cell);
+      }
+    };
+
+    tSl.addEventListener('input', update);
+    update();
+    bitSec.append(bitHdr, bank, actRow);
+
+    const actions = el('div', 'exh-chip-row');
+    const labBtn = el('button', 'btn btn-xs', 'OPEN LANDAUER LAB ↗');
+    labBtn.type = 'button';
+    labBtn.addEventListener('click', () => {
+      close(false);
+      switchView?.('lab', 'landauer');
+    });
+    const verBtn = el('button', 'btn btn-xs btn-verify', 'VERIFY LANDAUER RTL IN KERNEL');
+    verBtn.type = 'button';
+    verBtn.addEventListener('click', () => {
+      close(false);
+      ensureKernelDrawer?.(true, d.verify_proof_key);
+    });
+    actions.append(labBtn, verBtn);
+
+    wrap.append(banner, bitSec, tempSec, kv, actions, renderSourcesBar(ex.sources));
+    return wrap;
+  }
+
+  function renderDetail(ex) {
+    pop.textContent = '';
+    pop.append(makeHeader(`${ex.index} · ${ex.title.toUpperCase()}`, true));
+    if (ex.slug === 'almost-discovery') pop.append(renderAlmostDiscovery(ex));
+    else if (ex.slug === 'dark-energy') pop.append(renderDarkEnergy(ex));
+    else if (ex.slug === 'eleven-broken-chips') pop.append(renderElevenBrokenChips(ex));
+    else if (ex.slug === 'signed-byte-fix') pop.append(renderSignedByteFix(ex));
+    else if (ex.slug === 'price-of-forgetting') pop.append(renderPriceOfForgetting(ex));
+  }
+
+  function render() {
+    if (!pop) return;
+    if (!payload) {
+      pop.textContent = '';
+      pop.append(makeHeader('EXHIBITS', false), el('p', 'exh-prose', 'Loading repository exhibits…'));
+      return;
+    }
+    const found = activeSlug ? payload.exhibits.find((e) => e.slug === activeSlug) : null;
+    if (found) renderDetail(found);
+    else renderList();
+  }
+
+  async function ensureLoaded() {
+    if (payload) return payload;
+    loadP ||= fetch(assetUrl('/exhibits.json'))
+      .then((r) => (r.ok ? r : fetch(assetUrl('/data/exhibits.json'))))
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      })
+      .then((j) => {
+        payload = j;
+        return j;
+      });
+    return loadP;
+  }
+
+  function wireDismissOnce() {
+    if (wiredDoc || typeof document === 'undefined') return;
+    wiredDoc = true;
+    pop?.addEventListener('click', (e) => e.stopPropagation());
+    document.addEventListener('click', (e) => {
+      if (isOpen() && !e.target?.closest?.('#exhibits-pop,#exhibits-toggle,#prov-open-exhibits')) {
+        close(false);
+      }
+    });
+  }
+
+  async function open(slug = '') {
+    if (!pop) return;
+    ensureExhibitsCss(assetUrl);
+    wireDismissOnce();
+    activeSlug = String(slug || '').trim().toLowerCase();
+    pop.hidden = false;
+    btn?.setAttribute('aria-expanded', 'true');
+    setHash(activeSlug ? `#exhibits/${activeSlug}` : '#exhibits');
+    render();
+    try {
+      await ensureLoaded();
+      if (isOpen()) {
+        if (activeSlug && !payload.exhibits.some((e) => e.slug === activeSlug)) {
+          activeSlug = '';
+          setHash('#exhibits');
+        }
+        render();
+      }
+    } catch (err) {
+      if (isOpen()) {
+        pop.textContent = '';
+        pop.append(makeHeader('EXHIBITS', false), el('p', 'exh-prose', `Could not load exhibits: ${err.message || err}`));
+      }
+    }
+  }
+
+  return { open, close, isOpen };
+}

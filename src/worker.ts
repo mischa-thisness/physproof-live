@@ -418,6 +418,7 @@ const ALLOWED_EDGE_AGENT_EXACT = new Set<string>([
   '/control-cert.json',
   '/phase2-controllers.json',
   '/tours.json',
+  '/exhibits.json',
   '/lab.json',
   '/lab-pi.json',
   '/lab-quest.json',
@@ -3635,6 +3636,11 @@ async function handleSyncUpload(
       purge: ['/tours.json'],
       maxBytes: 512 * 1024,
     },
+    'exhibits.json': {
+      r2Key: 'head/exhibits.json',
+      purge: ['/exhibits.json'],
+      maxBytes: 512 * 1024,
+    },
     'noetheron-fixtures.json': {
       r2Key: 'soc/noetheron-fixtures.json',
       purge: ['/noetheron-fixtures.json'],
@@ -3838,6 +3844,10 @@ async function dispatchFetch(
 
   if (pathname === '/tours.json') {
     return handleLabShardJson(request, env, ctx, '/tours.json', 'head/tours.json', '/data/tours.json');
+  }
+
+  if (pathname === '/exhibits.json') {
+    return handleLabShardJson(request, env, ctx, '/exhibits.json', 'head/exhibits.json', '/data/exhibits.json');
   }
 
   if (pathname === '/noetheron-fixtures.json') {

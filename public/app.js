@@ -144,7 +144,12 @@ const recentSocTraceEvents = [];
 let mainSessionActive = false;
 let liveRoomsActiveCount = 0;
 let bakedLiveSessions = null;
-let setAgentsOpenRef = () => {};
+let setAgentsOpenRef = () => {}, closePopsRef = () => {}, exhP = null, exhC = null;
+function openExhibits(s = '', tog = false) {
+  closePopsRef('exh');
+  if (tog && exhC?.isOpen()) { exhC.close(true); return; }
+  (exhP ||= import(assetUrl('/exhibits_ui.js')).then((m) => (exhC = m.createExhibitsPop({ pop: el('exhibits-pop'), btn: el('exhibits-toggle'), assetUrl, openLeanViewer, ensureKernelDrawer, switchView })))).then((c) => c?.open(s));
+}
 
 let wasmInstance = null;
 let wasmMemory = null;
@@ -1747,6 +1752,7 @@ function routeHash(fb = false) {
   else if (location.hash === '#engine') switchView('engine');
   else if (location.hash === '#verify' || location.hash.startsWith('#verify/')) ensureKernelDrawer(true, location.hash.length > 8 ? decodeURIComponent(location.hash.slice(8)) : null);
   else if (location.hash === '#glossary' || location.hash.startsWith('#glossary/')) openLeanViewer('glossary', { kind: 'glossary', term: decodeURIComponent(location.hash.slice(10)) });
+  else if (location.hash === '#exhibits' || location.hash.startsWith('#exhibits/')) openExhibits(decodeURIComponent(location.hash.slice(10)));
   else if (location.hash === '#live') toggleLive(true, 'parallel');
   else if (location.hash === '#live-physproof') toggleLive(true, 'main');
   else if (location.hash === '#live-lean-os') toggleLive(true, 'lean-os');
@@ -1756,10 +1762,7 @@ function routeHash(fb = false) {
 
 async function ensureLabMounted(initialTab = null) {
   if (initialTab) pendingLabTab = initialTab;
-  if (labController) {
-    if (initialTab) labController.setLabTab?.(initialTab);
-    return;
-  }
+  if (labController) { if (initialTab) labController.setLabTab?.(initialTab); return; }
   if (labLoading || !labViewEl) return;
   labLoading = true;
   try {
@@ -1767,31 +1770,19 @@ async function ensureLabMounted(initialTab = null) {
     const tabAtMount = pendingLabTab || 'bell';
     labController = await mountLabCockpit(labViewEl, {
       initialTab: tabAtMount,
-      onTabChange: (tabKey) => {
-        const nextHash = tabKey === 'bell' ? '#lab' : `#lab/${tabKey}`;
-        if (currentMode === 'lab' && location.hash !== nextHash) {
-          history.replaceState(null, '', nextHash);
-        }
-      },
-      onVerifyProof: (proofKey) => ensureKernelDrawer(true, proofKey),
-      onOpenSource: (modPath, opts) => openLeanViewer(modPath, opts),
+      onTabChange: (t) => { const nh = t === 'bell' ? '#lab' : `#lab/${t}`; if (currentMode === 'lab' && location.hash !== nh) history.replaceState(null, '', nh); },
+      onVerifyProof: (k) => ensureKernelDrawer(true, k),
+      onOpenSource: (m, o) => openLeanViewer(m, o),
       onOpenLive: () => toggleLive(true, 'main'),
       getProofMap: () => proofMap,
       onOpenInIndex: openInIndex,
       onOpenInGraph: () => { switchView('graph'); setTimeout(() => document.querySelector('[data-lens="empirical"]')?.click(), 120); },
     });
-    if (pendingLabTab && pendingLabTab !== tabAtMount) {
-      labController.setLabTab?.(pendingLabTab);
-    }
+    if (pendingLabTab && pendingLabTab !== tabAtMount) labController.setLabTab?.(pendingLabTab);
     labController?.setPaused?.(currentMode !== 'lab');
     ensureFramesLoaded('lab');
-  } catch (err) {
-    labViewEl.textContent = `LAB ERR: ${err.message || err}`;
-  } finally {
-    labLoading = false;
-  }
+  } catch (err) { labViewEl.textContent = `LAB ERR: ${err.message || err}`; } finally { labLoading = false; }
 }
-
 async function ensureEngineMounted() {
   if (engineController || engineLoading || !engineViewEl) return;
   engineLoading = true;
@@ -1983,24 +1974,15 @@ function wireEvents() {
   onClick(mdGraphBtn, () => { if (openDossierId >= 0 && rows[openDossierId]) flyToGraphModule(rows[openDossierId].path); });
 
   const provPop = el('prov-pop'), provToggleBtn = el('prov-toggle');
-  const setPop = (p, b, o, rf = false) => {
-    if (!p) return;
-    const was = !p.hidden;
-    p.hidden = !o;
-    b?.setAttribute('aria-expanded', o ? 'true' : 'false');
-    if (was && !o && rf) b?.focus?.();
-  };
+  const setPop = (p, b, o, rf = false) => { if (!p) return; const w = !p.hidden; p.hidden = !o; b?.setAttribute('aria-expanded', o ? 'true' : 'false'); if (w && !o && rf) b?.focus?.(); };
   const setProvOpen = (o, rf = false) => setPop(provPop, provToggleBtn, o, rf);
   const setShortcutsOpen = (o, rf = false) => setPop(shortcutsPop, shortcutsBtn, o, rf);
   const setStackOpen = (o, rf = false) => setPop(stackPop, stackToggleBtn, o, rf);
   const setAgentsOpen = (o, rf = false) => { setPop(agentsPop, agentsToggleBtn, o, rf); if (o) ensureTelemetryUiLoaded().then((ui) => ui?.hydrateAgentsPop()); };
-  const closePops = (keep) => {
-    if (keep !== 'prov') setProvOpen(false);
-    if (keep !== 'short') setShortcutsOpen(false);
-    if (keep !== 'stack') setStackOpen(false);
-    if (keep !== 'ag') setAgentsOpen(false);
-  };
-  setAgentsOpenRef = setAgentsOpen;
+  const closePops = (keep) => { if (keep !== 'prov') setProvOpen(false); if (keep !== 'short') setShortcutsOpen(false); if (keep !== 'stack') setStackOpen(false); if (keep !== 'ag') setAgentsOpen(false); if (keep !== 'exh') exhC?.close(); };
+  setAgentsOpenRef = setAgentsOpen; closePopsRef = closePops;
+  onClick(el('exhibits-toggle'), (e) => { e.stopPropagation(); openExhibits('', true); });
+  onClick(el('prov-open-exhibits'), () => { setProvOpen(false); openExhibits(''); });
   if (provToggleBtn && provPop) {
     onClick(provToggleBtn, (e) => { e.stopPropagation(); closePops('prov'); setProvOpen(provPop.hidden); });
     onClick(el('prov-close'), () => setProvOpen(false, true));
@@ -2038,38 +2020,27 @@ function wireEvents() {
     onClick(stackToggleBtn, (e) => { e.stopPropagation(); closePops('stack'); setStackOpen(stackPop.hidden); });
     onClick(stackCloseBtn, () => setStackOpen(false, true));
     onClick(stackPop, (e) => {
-      const btn = e.target.closest('[data-stack-jump]');
-      if (!btn) return;
-      const t = btn.getAttribute('data-stack-jump');
+      const t = e.target.closest('[data-stack-jump]')?.getAttribute('data-stack-jump');
+      if (!t) return;
       setStackOpen(false);
       if (t === 'verify') ensureKernelDrawer(true);
       else if (t === 'agents-pop') setAgentsOpen(true);
       else if (t === 'soc-die') openSiliconView(null, 'die');
       else if (t === 'journal-threads') openJournalFocus({ sectionId: 'journal-threads' });
-      else if (t) switchView(t);
+      else switchView(t);
     });
     document.addEventListener('click', (e) => { if (!stackPop.hidden && !e.target.closest('#stack-pop,#stack-toggle')) setStackOpen(false); });
   }
   if (agentsPop) {
     onClick(agentsToggleBtn, (e) => { e.stopPropagation(); closePops('ag'); setAgentsOpen(agentsPop.hidden); });
     onClick(agentsCloseBtn, () => setAgentsOpen(false, true));
-    onClick(agPopOpenTelBtn, () => {
-      setAgentsOpen(false);
-      ensureTelemetryUiLoaded().then((ui) => { ui?.setCohort('agents', true); switchView('telemetry'); });
-    });
-    const wireCopyBtn = (btn, text) => btn?.addEventListener('click', async () => {
-      const orig = btn.textContent;
-      try { await navigator.clipboard.writeText(text); btn.textContent = 'COPIED ✓'; setTimeout(() => (btn.textContent = orig), 1100); } catch (_) {}
-    });
+    onClick(agPopOpenTelBtn, () => { setAgentsOpen(false); ensureTelemetryUiLoaded().then((ui) => { ui?.setCohort('agents', true); switchView('telemetry'); }); });
+    const wireCopyBtn = (b, t) => b?.addEventListener('click', async () => { const o = b.textContent; try { await navigator.clipboard.writeText(t); b.textContent = 'COPIED ✓'; setTimeout(() => (b.textContent = o), 1100); } catch (_) {} });
     wireCopyBtn(agCopyMcpUrlBtn, 'https://mcp.physproof.thisness.us/');
     wireCopyBtn(agCopyMcpJsonBtn, JSON.stringify({ mcpServers: { physproof: { url: 'https://mcp.physproof.thisness.us/' } } }, null, 2));
     wireCopyBtn(agCopyMdCurlBtn, 'curl -H "Accept: text/markdown" https://physproof.thisness.us/');
-    agTestMcpBtn && agMcpTestOutEl && agTestMcpBtn.addEventListener('click', () =>
-      ensureToolbarLoaded().then(() => toolbarMod?.runLiveMcpTest?.({ btn: agTestMcpBtn, outEl: agMcpTestOutEl, fmtNum, onAfter: () => ensureTelemetryUiLoaded().then((ui) => ui?.hydrateAgentsPop(true)) }))
-    );
-    document.addEventListener('click', (e) => {
-      if (!agentsPop.hidden && !e.target.closest('#agents-pop,#agents-toggle,#ftr-agents-btn')) setAgentsOpen(false);
-    });
+    agTestMcpBtn && agMcpTestOutEl && agTestMcpBtn.addEventListener('click', () => ensureToolbarLoaded().then(() => toolbarMod?.runLiveMcpTest?.({ btn: agTestMcpBtn, outEl: agMcpTestOutEl, fmtNum, onAfter: () => ensureTelemetryUiLoaded().then((ui) => ui?.hydrateAgentsPop(true)) })));
+    document.addEventListener('click', (e) => { if (!agentsPop.hidden && !e.target.closest('#agents-pop,#agents-toggle,#ftr-agents-btn')) setAgentsOpen(false); });
   }
   document.addEventListener('visibilitychange', () => { if (isPageVisible() && indexLiveDirty) requestAnimationFrame(flushIndexLiveRefresh); });
   rvLiveToggleBtn?.addEventListener('click', () => { if (!kernelDrawerEl.hidden) ensureKernelDrawer(false); toggleLive(); });
@@ -2111,21 +2082,14 @@ function wireEvents() {
     });
   }
 
-  const setHudCollapsed = (collapsed, persist = true) => {
-    hudEl.classList.toggle('is-collapsed', collapsed);
-    if (hudCompactEl) hudCompactEl.hidden = !collapsed;
-    if (hudToggleBtn) hudToggleBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-    if (!collapsed) renderEngineHudViz();
-    if (persist) {
-      try { localStorage.setItem('ppl_hud_collapsed', collapsed ? '1' : '0'); } catch (_) {}
-    }
+  const setHudCollapsed = (c, persist = true) => {
+    hudEl.classList.toggle('is-collapsed', c);
+    if (hudCompactEl) hudCompactEl.hidden = !c;
+    if (hudToggleBtn) hudToggleBtn.setAttribute('aria-expanded', c ? 'false' : 'true');
+    if (!c) renderEngineHudViz();
+    if (persist) try { localStorage.setItem('ppl_hud_collapsed', c ? '1' : '0'); } catch (_) {}
   };
-  syncAutoHud = () => {
-    try {
-      const s = localStorage.getItem('ppl_hud_collapsed');
-      setHudCollapsed(s === '1' || (s === null && window.innerWidth <= 1440), false);
-    } catch (_) {}
-  };
+  syncAutoHud = () => { try { const s = localStorage.getItem('ppl_hud_collapsed'); setHudCollapsed(s === '1' || (s === null && window.innerWidth <= 1440), false); } catch (_) {} };
   syncAutoHud();
   onClick(hudToggleBtn, () => setHudCollapsed(true));
   onClick(hudExpandBtn, () => setHudCollapsed(false));
@@ -2166,52 +2130,23 @@ function wireEvents() {
     }
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') {
       e.preventDefault();
-      if (currentMode === 'graph' && graphController?.focusSearch) {
-        graphController.focusSearch();
-        return;
-      }
+      if (currentMode === 'graph' && graphController?.focusSearch) { graphController.focusSearch(); return; }
       if (currentMode !== 'index') switchView('index');
-      qInput.focus();
-      qInput.select();
-      return;
+      qInput.focus(); qInput.select(); return;
     }
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (!inInput && e.key === '/') {
       e.preventDefault();
-      if (currentMode === 'graph' && graphController?.focusSearch) {
-        graphController.focusSearch();
-        return;
-      }
+      if (currentMode === 'graph' && graphController?.focusSearch) { graphController.focusSearch(); return; }
       if (currentMode !== 'index') switchView('index');
-      qInput.focus();
-      return;
+      qInput.focus(); return;
     }
-    if (!inInput && e.shiftKey && e.key.toLowerCase() === 'f') {
-      e.preventDefault();
-      ensureFramesLoaded(currentMode).then((fm) => fm?.focusActiveFrame());
-      return;
-    }
-    if (!inInput && !e.shiftKey && e.key === ']') {
-      e.preventDefault();
-      ensureFramesLoaded(currentMode).then((fm) => fm?.toggleRightColumn(currentMode));
-      return;
-    }
-    if (!inInput && e.shiftKey && e.key.toLowerCase() === 'h' && currentMode === 'index') {
-      e.preventDefault();
-      setHudCollapsed(!hudEl.classList.contains('is-collapsed'));
-      return;
-    }
+    if (!inInput && e.shiftKey && e.key.toLowerCase() === 'f') { e.preventDefault(); ensureFramesLoaded(currentMode).then((fm) => fm?.focusActiveFrame()); return; }
+    if (!inInput && !e.shiftKey && e.key === ']') { e.preventDefault(); ensureFramesLoaded(currentMode).then((fm) => fm?.toggleRightColumn(currentMode)); return; }
+    if (!inInput && e.shiftKey && e.key.toLowerCase() === 'h' && currentMode === 'index') { e.preventDefault(); setHudCollapsed(!hudEl.classList.contains('is-collapsed')); return; }
     if (currentMode === 'graph' && !inInput) {
-      if (e.key === ' ') {
-        e.preventDefault();
-        graphController?.togglePlay();
-        return;
-      }
-      if (!e.shiftKey && e.key.toLowerCase() === 'f') {
-        e.preventDefault();
-        el('graph-follow')?.click();
-        return;
-      }
+      if (e.key === ' ') { e.preventDefault(); graphController?.togglePlay(); return; }
+      if (!e.shiftKey && e.key.toLowerCase() === 'f') { e.preventDefault(); el('graph-follow')?.click(); return; }
     }
     if (e.key === 'Escape') {
       if (leanViewer?.isOpen()) leanViewer.close();
@@ -2220,6 +2155,7 @@ function wireEvents() {
       else if (provPop && !provPop.hidden) setProvOpen(false, true);
       else if (agentsPop && !agentsPop.hidden) setAgentsOpen(false, true);
       else if (stackPop && !stackPop.hidden) setStackOpen(false, true);
+      else if (exhC?.isOpen()) exhC.close(true);
       else if (shortcutsPop && !shortcutsPop.hidden) setShortcutsOpen(false, true);
       else if (moreFiltersPop && !moreFiltersPop.hidden) { moreFiltersPop.hidden = true; moreFiltersBtn?.setAttribute('aria-expanded', 'false'); moreFiltersBtn?.focus?.(); }
       else if (frameManager?.isMaximized()) frameManager.exitMaximize();
@@ -2246,29 +2182,13 @@ function wireEvents() {
     if (currentMode !== 'index') return;
     if (e.key === 'ArrowDown') { e.preventDefault(); setCursor(activeCursor + 1); return; }
     if (e.key === 'ArrowUp' || (!inInput && e.key === 'k')) { e.preventDefault(); setCursor(activeCursor - 1); return; }
-    if (e.key === 'PageDown') {
-      e.preventDefault();
-      setCursor(activeCursor + Math.max(1, Math.floor(viewportEl.clientHeight / rowHeight) - 2));
-      return;
-    }
-    if (e.key === 'PageUp') {
-      e.preventDefault();
-      setCursor(activeCursor - Math.max(1, Math.floor(viewportEl.clientHeight / rowHeight) - 2));
-      return;
-    }
-    if (e.key === ' ' && !inInput && activeCount > 0) {
-      e.preventDefault();
-      openModuleDossier(activeIds[activeCursor]);
-      return;
-    }
+    if (e.key === 'PageDown') { e.preventDefault(); setCursor(activeCursor + Math.max(1, Math.floor(viewportEl.clientHeight / rowHeight) - 2)); return; }
+    if (e.key === 'PageUp') { e.preventDefault(); setCursor(activeCursor - Math.max(1, Math.floor(viewportEl.clientHeight / rowHeight) - 2)); return; }
+    if (e.key === ' ' && !inInput && activeCount > 0) { e.preventDefault(); openModuleDossier(activeIds[activeCursor]); return; }
     if (e.key === 'Enter' && !inInput && activeCount > 0) {
       e.preventDefault();
-      const id = activeIds[activeCursor];
-      const m = rowAt(id);
-      if (m) {
-        if (!m.isVirtual && openDossierId === id && modDossierEl && !modDossierEl.hidden) openLeanViewer(m.path);
-        else openModuleDossier(id);
-      }
+      const id = activeIds[activeCursor], m = rowAt(id);
+      if (m) (!m.isVirtual && openDossierId === id && modDossierEl && !modDossierEl.hidden) ? openLeanViewer(m.path) : openModuleDossier(id);
     }
   });
 }
