@@ -9,9 +9,9 @@ Endpoint (Streamable HTTP, JSON-RPC 2.0, MCP-Protocol-Version: 2025-11-25):
   POST https://mcp.physproof.thisness.us/   (alias: https://physproof.thisness.us/mcp)
 
 22 Read-Only MCP Tools (+ completions/complete):
-  1. physproof_overview         — Live multi-layer summary (Lean, Silicon, OS, 126 Proofs, Chronicle, 6 Live rooms, Telemetry)
+  1. physproof_overview         — Live multi-layer summary (Lean, Silicon, OS, 127 Proofs, Chronicle, 6 Live rooms, Telemetry)
   2. physproof_lean_query       — Filter/query Lean 4 modules by area (22 shards), trust/purity flags, sorry/axiom debt, PP-XXXX tags
-  3. physproof_proofs_list      — List & inspect all 126 in-browser nanoda_lib + con-ron kernel-verified proof closures
+  3. physproof_proofs_list      — List & inspect all 127 in-browser nanoda_lib + con-ron kernel-verified proof closures
   4. physproof_silicon_status   — Verified PhysProof-SoC RTL & pure-CIC_0 CMOS0, 17/17 killed HW mutants (11 RTL + 6 CMOS), ECP5/SKY130 PPA, 14-entry SiliconScopeLedger
   5. physproof_os_status        — Verified RV64GC OS (8 Wasm / 10 ledger / 11 QEMU ROMs, superopt wins, QEMU UART, security theorems)
   6. physproof_chronicle        — Epistemic Chronicle milestones, 4x5 E x B Matrix, L6->L0 threads, optional history & since-filtered metric deltas

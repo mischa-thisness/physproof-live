@@ -39,14 +39,14 @@ export const GLOSSARY_CATEGORIES = [
 ];
 
 export const DEFAULT_GLOSSARY_METRICS = Object.freeze({
-  proofs_total: '126',
+  proofs_total: '127',
   system_proofs: '43',
   soc_gates: '14',
   mutants_killed: '17/17',
   mcp_tools: '22',
   mcp_resources: '19',
   wasm_cores: '14',
-  audited_decls: '68,069',
+  audited_decls: '68,923',
 });
 
 export const GLOSSARY_TRAILS = [

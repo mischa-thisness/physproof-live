@@ -1391,6 +1391,17 @@
       "wasm_profile": "mobile_instant"
     },
     {
+      "key": "spectral_gap_tiles_iff_halts",
+      "tier": "PhysProof · Spectral Gap (PP-0253)",
+      "module": "PhysProof.Targets.SpectralGap.TilePatterns",
+      "decl": "PhysProof.SpectralGap.tiles_iff_halts",
+      "summary": "The tiles built from a counter program can cover some torus, a square grid whose edges wrap around, exactly when the program stops. One step of the proof that the spectral gap is undecidable on periodic grids (PP-0253), not the whole theorem [6,322 declarations, standard axioms only].",
+      "url": "/proof-spectral_gap_tiles_iff_halts.ndjson.gz",
+      "gz_bytes": 4056006,
+      "raw_bytes": 26006370,
+      "wasm_profile": "mobile_instant"
+    },
+    {
       "key": "leanos_superopt_chacha20",
       "tier": "PhysProof OS · Superopt & CT",
       "module": "PhysProofOS.SuperoptChaChaPoly",
@@ -1411,5 +1422,5 @@
       "raw_bytes": 23776148
     }
   ],
-  "proof_count": 126
+  "proof_count": 127
 }

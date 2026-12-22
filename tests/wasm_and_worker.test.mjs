@@ -2511,7 +2511,9 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   // 1. Compiled chronicle.json & history.json schema + invariants
   assert.equal(chronicleDoc.schema, 'ppl-chronicle-v1');
   assert.ok(Array.isArray(chronicleDoc.milestones) && chronicleDoc.milestones.length >= 6, 'chronicle.json must have >= 6 milestones');
-  assert.equal(chronicleDoc.milestones[0].id, 'spectral-gap-undecidable-axioms-retired', 'Latest milestone must be spectral-gap-undecidable-axioms-retired');
+  assert.equal(chronicleDoc.milestones[0].id, 'tile-proof-in-the-browser', 'Latest milestone must be tile-proof-in-the-browser');
+  const gapChronicleMs = chronicleDoc.milestones.find((m) => m.id === 'spectral-gap-undecidable-axioms-retired');
+  assert.ok(gapChronicleMs, 'spectral-gap-undecidable-axioms-retired must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'pbr-theorem-psi-ontology'), 'pbr-theorem-psi-ontology must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'lab-sweep-wave3-kernel-replay-v437'), 'lab-sweep-wave3-kernel-replay-v437 must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'crsi-sim-wave3-five-proposals-145-mutants'), 'crsi-sim-wave3-five-proposals-145-mutants must remain in chronicle milestones');
@@ -2537,8 +2539,8 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'openai-math-41-unification'), 'openai-math-41-unification must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'dr-97b8-cell-probe-thermo'), 'dr-97b8-cell-probe-thermo must remain in chronicle milestones');
   assert.ok(
-    Array.isArray(chronicleDoc.milestones[0].adversarial_audit_catches) &&
-      chronicleDoc.milestones[0].adversarial_audit_catches.length >= 3,
+    Array.isArray(gapChronicleMs.adversarial_audit_catches) &&
+      gapChronicleMs.adversarial_audit_catches.length >= 3,
     'Phase 4 must document >= 3 transparent pre-merge adversarial_audit_catches'
   );
   assert.equal(chronicleDoc.vertical_threads.length, 4, 'chronicle.json must define 4 vertical L6->L0 proof threads');
@@ -3364,7 +3366,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   assert.equal(initRes.status, 200);
   assert.equal(initRes.headers.get('X-MCP-Action'), 'method:initialize');
   const initJson = await initRes.json();
-  assert.equal(initJson.result.serverInfo.version, '0.19.23');
+  assert.equal(initJson.result.serverInfo.version, '0.19.24');
 
   const toolRes = await postMcp({
     jsonrpc: '2.0',
@@ -3397,7 +3399,7 @@ test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE run
   for (const doc of [regJson, rootServerJson]) {
     assert.equal(doc.$schema, 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json');
     assert.equal(doc.name, 'io.github.mischa-thisness/physproof-live');
-    assert.equal(doc.version, '0.19.23');
+    assert.equal(doc.version, '0.19.24');
     assert.ok(Array.isArray(doc.remotes) && doc.remotes.length === 2);
     assert.equal(doc.remotes[0].type, 'streamable-http');
     assert.equal(doc.remotes[0].url, 'https://mcp.physproof.thisness.us/');
@@ -6084,9 +6086,10 @@ test('v0.18.56 significant-session live-feed DISPATCH destination links (#journa
   const milestonesDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'chronicle', 'milestones.json'), 'utf8'));
   const topMs = milestonesDoc.milestones[0];
 
-  assert.equal(topMs.id, 'spectral-gap-undecidable-axioms-retired');
-  assert.ok(topMs.adversarial_audit_catches.length >= 4);
+  assert.equal(topMs.id, 'tile-proof-in-the-browser');
   assert.ok(Array.isArray(topMs.links) && topMs.links.length >= 3);
+  const gapMs = milestonesDoc.milestones.find((m) => m.id === 'spectral-gap-undecidable-axioms-retired');
+  assert.ok(gapMs && gapMs.adversarial_audit_catches.length >= 4 && Array.isArray(gapMs.links) && gapMs.links.length >= 5);
   const sweepW3Ms = milestonesDoc.milestones.find((m) => m.id === 'lab-sweep-wave3-kernel-replay-v437');
   assert.ok(sweepW3Ms && sweepW3Ms.adversarial_audit_catches.length >= 4 && Array.isArray(sweepW3Ms.links) && sweepW3Ms.links.length >= 5);
   const bsdW3Ms = milestonesDoc.milestones.find((m) => m.id === 'bsd-w03-radcom-cliff-conron-and-cleanroom-gems');
@@ -6098,7 +6101,7 @@ test('v0.18.56 significant-session live-feed DISPATCH destination links (#journa
   const manifestDoc = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
   assert.equal(manifestDoc._type, 'https://in-toto.io/Statement/v1');
   assert.equal(manifestDoc.predicateType, 'https://slsa.dev/provenance/v1');
-  assert.equal(manifestDoc.predicate.epistemic.closures.total, 126);
+  assert.equal(manifestDoc.predicate.epistemic.closures.total, 127);
   assert.equal(manifestDoc.predicate.epistemic.security_advisories.length, 7);
   assert.equal(manifestDoc.predicate.epistemic.arena_quorum.con_ron_verified.pass, 121);
   assert.equal(manifestDoc.predicate.epistemic.arena_quorum.con_leche_verified.pass, 116);

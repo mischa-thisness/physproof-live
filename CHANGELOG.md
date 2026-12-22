@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (`v0.19.24` — Check the Tile Proof in the Browser)
+- **Browser Proof `#127`: `spectral_gap_tiles_iff_halts` (`public/data/proofs.json`, `tests/lab_gap.test.mjs` — 2026-12-22):**
+  - `tiles_iff_halts`, one step of `PP-0253`: the tiles built from a counter program can cover some torus exactly when the program stops. The export has `6,322` declarations (`4.06 MB` gzipped) and uses only the three standard axioms. `kernel.wasm` needs a few seconds and `76.5 MB` of memory.
+  - `kernel.wasm`, `con-ron` and `con-leche` accept the file and reject a copy with a forged proof. The forge's primitive guard accepts it as well.
+  - Now that the proof is listed, `#lab/gap` shows its button `CHECK THE TILE PROOF HERE`.
+- **Journal Entry (`chronicle/milestones.json`, `tests/wasm_and_worker.test.mjs` — 2026-12-22):** links to the proof and the lab. It has no audit findings, so the tests that count findings now look at the `PP-0253` entry by name instead of at the newest entry.
+- **Current Totals for PhysProof (`README.md` — 2026-12-22):** `1,813` project modules, `68,923` audited declarations, `119` graded headlines. `ASSET_REV` is `0.19.24` (`/__edge_root_v158`).
+
 ### Fixed (Trust Bar in the Stats Strip)
 - **All Four Slices Are Drawn (`public/index_toolbar.js`, `tests/wasm_and_worker.test.mjs` — 2026-12-22):**
   - The thin bar under `AXIOMS & TRUST` gave small slices a minimum width without shrinking the others. The last one, modules that declare custom axioms, was left without room, and with the current counts its width came out as `-0.1`.

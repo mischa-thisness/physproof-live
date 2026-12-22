@@ -25,6 +25,86 @@
   },
   "milestones": [
     {
+      "id": "tile-proof-in-the-browser",
+      "short_label": "Browser proof #127 · tiles",
+      "date_utc": "2026-12-22T21:13:20Z",
+      "title": "A Proof You Can Check in Your Own Browser: Tiles Cover a Torus Exactly When the Program Stops (Browser Proof #127)",
+      "summary": "The spectral-gap result (PP-0253) turns a counter program into tiles. One of its steps can now be checked by anyone: the tiles can cover some torus, a square grid whose edges wrap around, exactly when the program stops. Press the button in #lab/gap, and nanoda, a checker separate from Lean, goes through all 6,322 declarations. It covers this step, not the whole theorem. The stats strip also got two display fixes.",
+      "commits": {
+        "physproof": "57abef95",
+        "physproof_system": "26023e1",
+        "physproof_live": "0048be4"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.24",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "No new Lean code: the theorem was audited with PP-0253. nanoda, con-ron and con-leche accept the exported file and reject a copy with a forged proof. The forge's primitive guard confirms that the file's arithmetic is the arithmetic the checkers assume.",
+        "escape_hatches": 0,
+        "print_axioms": "tiles_iff_halts: [propext, Classical.choice, Quot.sound]."
+      },
+      "metrics": {
+        "dual_b3_e3": 5,
+        "b3_edges": 18,
+        "e3_modules": 92,
+        "e3_witnesses": 2691,
+        "whole_headlines": 66,
+        "deep_dossiers": 1854,
+        "live_axioms": 67,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 7,
+        "val_404_dois": 0,
+        "wasm_proofs": 127
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 1
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [
+        "PP-0253"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [],
+      "links": [
+        {
+          "kind": "verify",
+          "label": "Check the tile proof in your browser",
+          "target": "spectral_gap_tiles_iff_halts"
+        },
+        {
+          "kind": "lab",
+          "label": "Open the lab: a program becomes a material",
+          "target": "gap"
+        },
+        {
+          "kind": "article",
+          "repo": "live",
+          "label": "What changed on this site (changelog)",
+          "target": "CHANGELOG.md"
+        }
+      ]
+    },
+    {
       "id": "spectral-gap-undecidable-axioms-retired",
       "short_label": "Spectral gap · axioms 72→67",
       "date_utc": "2026-12-22T19:02:51Z",

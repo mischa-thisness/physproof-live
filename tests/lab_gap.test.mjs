@@ -115,5 +115,5 @@ test('lab_gap module: lazy, strict CSP, OLED black, no emojis, no keyframes, hon
   }
   // The proof button is offered only for a proof that the site really serves.
   const listed = JSON.parse(read('public/data/proofs.json')).proofs.find((p) => p.key === TILE_PROOF_KEY);
-  if (listed) assert.equal(listed.decl, 'PhysProof.SpectralGap.tiles_iff_halts');
+  assert.equal(listed?.decl, 'PhysProof.SpectralGap.tiles_iff_halts');
 });
