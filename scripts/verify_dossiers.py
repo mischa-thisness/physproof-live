@@ -42,6 +42,7 @@ import extract_physproof as ep  # noqa: E402
 import gate15_trust_parity as g15  # noqa: E402
 import metadata_v2 as mv2  # noqa: E402
 import privacy_scan as pscan  # noqa: E402
+import sibling_repos  # noqa: E402
 
 USER_AGENT = "PhysProof-CitationLock/1.0 (https://physproof.thisness.us)"
 SYNTHETIC_DOI_RE = re.compile(r"^10\.0000/", re.IGNORECASE)
@@ -2487,6 +2488,18 @@ def main() -> int:
         return refresh_citation_lock(phys_dir, lock_path, force=args.force_refresh, mirror_path=mirror_path)
 
     sys_cand = Path(args.system_dir).resolve() if args.system_dir else (REPO_ROOT.parent / "physproof-system").resolve()
+    # Compare with GitHub's main when an auto-detected neighbour is merely behind it. A named folder or ref is used as given.
+    sibling_notes: list[str] = []
+    if phys_dir and not (args.physproof_dir or args.git_ref or args.working_tree or os.environ.get("PHYSPROOF_DIR")):
+        phys_dir, note = sibling_repos.reference_checkout(phys_dir)
+        sibling_notes.append(note)
+        if not args.lock_file:
+            lock_path = phys_dir / "citation_lock.json"
+    if sys_cand.is_dir() and not args.system_dir:
+        sys_cand, note = sibling_repos.reference_checkout(sys_cand)
+        sibling_notes.append(note)
+    for note in filter(None, sibling_notes):
+        print(f"NOTE {note}")
     lean_os_cand = (REPO_ROOT.parent / "lean-os").resolve()
     soc_cand = (REPO_ROOT.parent / "physproof-soc").resolve()
     single_paths = [Path(p).resolve() for p in args.single] if args.single else None

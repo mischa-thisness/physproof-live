@@ -18,6 +18,7 @@ import {
   searchDocsCatalog,
   sortDocs,
 } from '../public/docs_data.js';
+import { filesOnDisk, siblingFiles } from './helpers/siblings.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
@@ -107,13 +108,10 @@ test('Docs Archive: 100% bidirectional on-disk existence, GitHub icon click safe
     live: ROOT,
     forge: path.resolve(ROOT, '..', 'physproof-forge'),
   };
-  const checkedRepos = Object.entries(repoDirs).filter(([, dir]) => fs.existsSync(dir));
-  assert.ok(checkedRepos.length >= 1, 'Expected at least physproof-live repo on disk');
+  const repos = new Map(Object.entries(repoDirs).map(([id, dir]) => [id, id === 'live' ? filesOnDisk(dir) : siblingFiles(dir)]));
   for (const doc of ALL_DOCS) {
-    const dir = repoDirs[doc.repo];
-    if (!dir || !fs.existsSync(dir)) continue;
-    const full = path.join(dir, doc.path);
-    assert.ok(fs.existsSync(full) && fs.statSync(full).isFile(), `Indexed doc missing on disk: ${doc.repo}:${doc.path}`);
+    const repo = repos.get(doc.repo);
+    if (repo) assert.ok(repo.has(doc.path), `Indexed doc missing: ${doc.repo}:${doc.path} (looked in ${repo.version})`);
   }
 
   // Verify app.js only intercepts [data-doc-repo][data-doc-path] so docs_catalog.js GitHub ↗ icon is never swallowed

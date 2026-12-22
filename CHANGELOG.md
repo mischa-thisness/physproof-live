@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (Offline Checks Next to Out-of-Date Checkouts)
+- **Compare With the Version the Site Is Built From (`scripts/{sibling_repos,verify_dossiers}.py`, `tests/helpers/siblings.mjs`, `tests/{docs_archive_frame,sibling_repos}.test.mjs` — 2026-12-22):**
+  - The dossier verifier and the docs archive test read the neighbouring checkouts, so a checkout that was merely behind GitHub made newer dossiers and documents look wrong. They now read `origin/main` from a throwaway copy in that case and say so. Checkouts with their own commits, and folders or refs named on the command line, are used as before. No gate was relaxed, and neighbouring checkouts are never changed.
+
 ### Changed (`v0.19.18` — VERIFY Docks Too, Docked Views Match Their Width)
 - **`VERIFY KERNEL` Beside the Page (`public/app.css` — 2026-12-22):**
   - From `768px` up, `VERIFY` sits beside the page like `LIVE`, at one shared width (`--dock-w`), and panels fold to make room. Its close button stays on screen in narrow windows, and proof-card buttons wrap instead of sticking out, on phones too.
