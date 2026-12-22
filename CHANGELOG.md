@@ -30,6 +30,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - A scheduled sync used to stop early whenever the live commit matched PhysProof. It now also checks that the live list has both library areas, so a short list repairs itself.
 - **A Short List Can No Longer Replace a Full One (`scripts/extract_physproof.py`, `tests/wasm_and_worker.test.mjs` — 2026-12-22):**
   - If any imported library module is missing, the extractor writes no `vendor.bin` and prints a warning. The existing list stays, both on the live site and in a local rebuild, and the rest of the corpus still publishes.
+- **The Sync's Own Tests Run on Every Push (`.github/workflows/ci.yml`, `tests/presync_check.test.mjs` — 2026-12-22):**
+  - The pre-push check's test failed wherever `check-jsonschema` is installed, because its stand-in repositories had no `formalization.yaml`. Only the sync job installs it, so ordinary CI passed while every sync stopped. The files are there now, and both jobs install the same Python packages.
 - **Rebuilt `public/data/vendor.bin` (`10,301` modules — 2026-12-22):** adds the `23` modules PhysProof has imported since, and corrects line and theorem counts that still came from the Mathlib and TauCeti versions used before Lean `v4.37.0`.
 
 ### Added (Pusey–Barrett–Rudolph Theorem, `PP-0252`)

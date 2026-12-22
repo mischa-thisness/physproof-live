@@ -57,6 +57,10 @@ jobs:
           rustup target add wasm32-unknown-unknown
           sudo apt-get update -qq && sudo apt-get install -y -qq binaryen || true
 
+      # The same packages as in sync-corpus: both jobs run `npm run verify`, and some checks only run when these are there.
+      - name: Install Python validation dependencies
+        run: python -m pip install --quiet pyyaml check-jsonschema
+
       - name: Install Node devDependencies
         run: npm ci
 

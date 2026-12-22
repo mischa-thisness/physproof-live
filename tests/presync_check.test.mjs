@@ -18,6 +18,8 @@ const run = (cwd, cmd, ...args) => { const r = spawnSync(cmd, args, { cwd, encod
 
 const STUBS = {
   'scripts/check_lean_hygiene.py': 'import sys\nprint("vendor audit" if "--vendor-audit" in sys.argv else "no vendor audit")\nsys.exit("sorry" in open("_physproof_src/PhysProof/A.lean").read())\n',
+  // Read only where `check-jsonschema` is installed, as it is in the sync job.
+  'scripts/formalization.schema.json': '{"type": "object"}\n',
   'scripts/extract_physproof.py': 'open("_fresh/env-manifest.json", "w").write("{}")\n',
   'scripts/verify_dossiers.py': 'import pathlib, sys\nopen("_fresh/env-manifest.json")\n'
     + 'm = {p.stem for p in pathlib.Path("_physproof_src/PhysProof").glob("*.lean")} - {p.stem for p in pathlib.Path("dossiers").glob("*.json")}\n'
@@ -39,7 +41,7 @@ function setup(t) {
   };
   const live = make('physproof-live', { ...STUBS, 'scripts/presync_check.py': fs.readFileSync(SCRIPT, 'utf8'), 'dossiers/A.json': '{}' });
   const system = make('physproof-system', { 'README.md': 's' });
-  const pp = make('PhysProof', { 'PhysProof/A.lean': 'theorem a', 'citation_lock.json': '{}', 'vendor/v.lean': 'v' });
+  const pp = make('PhysProof', { 'PhysProof/A.lean': 'theorem a', 'citation_lock.json': '{}', 'formalization.yaml': 'version: 1\n', 'vendor/v.lean': 'v' });
   const check = (...args) => run(live, 'python3', 'scripts/presync_check.py', ...args);
   const onGitHub = (dir) => git(dir, 'ls-remote', 'origin', 'refs/heads/main').split('\t')[0];
   return { tmp, live, system, pp, check, onGitHub };
