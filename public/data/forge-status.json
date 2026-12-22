@@ -3,10 +3,10 @@
   "repo": "mischa-thisness/physproof-forge",
   "layer": "Layer 6.5 (Zero-Trust Off-Kernel Synthesis & Gate-0 Anti-Goodhart Guards)",
   "license": "MIT",
-  "generated_at_utc": "2026-12-22T00:45:51Z",
-  "head_sha": "cf56072453cd94473146e3ad9a3873d04f165ed7",
-  "head_sha_short": "cf56072453cd",
-  "head_commit_iso": "2026-12-21T16:39:42-08:00",
+  "generated_at_utc": "2026-12-22T01:14:16Z",
+  "head_sha": "dd73135abe143de0c88902c72e5e71775b89e775",
+  "head_sha_short": "dd73135abe14",
+  "head_commit_iso": "2026-12-21T17:10:24-08:00",
   "target_toolchain": "leanprover/lean4:v4.37.0",
   "kernel_authority": 0,
   "autonomous_rsi_default_enabled": false,
@@ -14,7 +14,7 @@
   "trust_contract": {
     "schema": "TRUST-SCHEMA-v1",
     "path": "TRUST.md",
-    "sha256": "ef3916d54bd157c76674fddc1ead8db8b3b85703de302b20f0cc1f8cc54e17d7",
+    "sha256": "b641442cacf7cd080b2002e5bf52dacdb4afd92d6839fa30bd10f61ff834796d",
     "ratchets": [
       {
         "key": "kernel_authority",
@@ -50,29 +50,29 @@
     "pins": {
       "pinned_sha": "99860bc06296ef032f6d18410fd7861c470bb977",
       "core_runtime": "Python >= 3.10 stdlib (0 third-party deps)",
-      "guard_mutants_killed": "138",
+      "guard_mutants_killed": "145",
       "planted_z233_transpose_mutant_rejected": "true",
-      "docs_count": "25",
+      "docs_count": "26",
       "duffing_certified_cells": "592"
     }
   },
   "counts": {
     "guard_modules": 9,
-    "campaign_modules": 25,
+    "campaign_modules": 26,
     "control_modules": 9,
     "wave2_modules": 12,
-    "forge_modules": 8,
-    "test_files": 46,
-    "test_cases": 397,
-    "guard_mutants_defined": 138,
-    "guard_mutants_killed_pinned": 138,
-    "docs_count": 25
+    "forge_modules": 11,
+    "test_files": 50,
+    "test_cases": 412,
+    "guard_mutants_defined": 145,
+    "guard_mutants_killed_pinned": 145,
+    "docs_count": 26
   },
   "sim_memory": {
     "forge_sim_schema": "physproof-forge-sim/v1",
     "system_sim_schema": "physproof-system-sim/v1",
     "kernel_authority": 0,
-    "guard_mutants_killed": 138,
+    "guard_mutants_killed": 145,
     "model_floor": "Gemini Neon",
     "default_model": "Gemini Neon (High)",
     "helium_exception": "corpus_module_swarm (>= 50 modules)",
@@ -109,6 +109,49 @@
       "pqc_mutants_killed": "5/5",
       "wasm_bytes_delta": 0,
       "transferred_ledger_sha256": "df7139d300132a245b7b6d4eb999ce7654015b23ee0b8028a7bc784d260d0858"
+    },
+    "wave3_upgrades": {
+      "receipt_doc": "forge:docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md",
+      "audit_distiller": {
+        "schema": "physproof-audit-distiller/v1",
+        "distilled_count": 90,
+        "covered_count": 29,
+        "open_gap_count": 61,
+        "sim_ledger_sha256": "05e899fdcc74ebac380792f33ef0178d21a63402479ac82efafe5b26ee717eb2"
+      },
+      "frontier_burndown": {
+        "schema": "physproof-frontier-burndown-sim/v1",
+        "protected_permanent_count": 12,
+        "excluded_protected_sorry_hits": 32,
+        "open_sorry_count": 8,
+        "live_axiom_count": 72,
+        "total_frontier_count": 80,
+        "evolve_count": 40,
+        "held_out_count": 40,
+        "sim_ledger_sha256": "1956003855c834ce505e9d675563be463389c6483599260a9017f246c02c6016"
+      },
+      "sim_bridge": {
+        "schema": "physproof-sim-skeleton-bridge/v1",
+        "system_to_forge_skeletons": 4,
+        "forge_to_system_skeletons": 2
+      },
+      "alpha_blindness_canary": {
+        "schema": "physproof-alpha-blindness-canary/v1",
+        "structural_parity": "12/12",
+        "live_alpha_solved": "8/12 (4/7 CIC_0 + 4/5 standard)",
+        "subtractive_lock_armed": true,
+        "cu_consumed": 0.01565
+      },
+      "nanoda_fastpath": {
+        "schema": "physproof-nanoda-fastpath/v1",
+        "decl": "p15_gram_3x3_sylvester_cert",
+        "decls_checked": 181,
+        "gz_bytes": 34883,
+        "wasm_elapsed_ms": 29.61,
+        "axioms": [],
+        "verify_ready": true,
+        "kernel_statement_and_type_cone_sha256": "3e0f0e9b4234b80e358fe8cd466be63f4e0c3346cbd288c6594c33db0feb8049"
+      }
     }
   },
   "guards": [
@@ -121,7 +164,7 @@
     {
       "path": "guards/guard_mutation.py",
       "name": "guard_mutation",
-      "loc": 1568,
+      "loc": 1631,
       "summary": ""
     },
     {
@@ -169,6 +212,12 @@
   ],
   "campaigns": [
     {
+      "path": "campaigns/axiom_burndown_sim.py",
+      "name": "axiom_burndown_sim",
+      "loc": 415,
+      "summary": "Real-Corpus Frontier Axiom & Non-Permanent `sorry` Burndown CRSI Harness (`Proposal #2`)."
+    },
+    {
       "path": "campaigns/c1_nist_bell.py",
       "name": "c1_nist_bell",
       "loc": 1269,
@@ -213,7 +262,7 @@
     {
       "path": "campaigns/crsi_sim_bakeoff.py",
       "name": "crsi_sim_bakeoff",
-      "loc": 1672,
+      "loc": 1764,
       "summary": ""
     },
     {
@@ -451,6 +500,12 @@
   ],
   "forge_core": [
     {
+      "path": "forge/audit_distiller.py",
+      "name": "audit_distiller",
+      "loc": 355,
+      "summary": "Automated Blind `/lean-audit` -> `P5->P8` Interlock & `ForgeSIM` Distiller."
+    },
+    {
       "path": "forge/autophysis_stream.py",
       "name": "autophysis_stream",
       "loc": 229,
@@ -475,15 +530,27 @@
       "summary": "Clean-room stdlib Metamath Zero (`.mm0` + `.mmb` v1), CakeML (`cake_lpr` CNF+LPR),"
     },
     {
+      "path": "forge/nanoda_fastpath.py",
+      "name": "nanoda_fastpath",
+      "loc": 209,
+      "summary": "Auto-Export `ForgeSIM` Pure-`CIC_0` Winners Directly Through `nanoda_lib 0.4.33` (`#verify`-Ready)."
+    },
+    {
       "path": "forge/prover_swarm.py",
       "name": "prover_swarm",
       "loc": 3308,
       "summary": ""
     },
     {
+      "path": "forge/sim_bridge.py",
+      "name": "sim_bridge",
+      "loc": 340,
+      "summary": "Bidirectional `SystemSIM <-> ForgeSIM` Pure-`CIC_0` Proof-Skeleton Bridge."
+    },
+    {
       "path": "forge/sim_ledger.py",
       "name": "sim_ledger",
-      "loc": 886,
+      "loc": 1108,
       "summary": ""
     },
     {
@@ -506,6 +573,7 @@
     "docs/mvw2_pilot_verdict_card.md",
     "docs/research/2026-12-20_slean_v437_ab_benchmark_receipt.md",
     "docs/research/2026-12-21_crsi_sim_bakeoff_and_cross_isa_receipt.md",
+    "docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md",
     "docs/research/2026-12-21_lab_sweep_wave1_wave2_gpu_marathon_receipt.md",
     "docs/research/C3B_OPEN_ACCESS_AUDIT.md",
     "docs/research/DR-20261208-D203_wave2_physproof_forge_unified_physics.md",

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (`v0.19.12` — CRSI + Self-Improvement Memory Wave 3: Proposals #1–#5, `#engine` Amber SIM Panel & Signed `#journal` Milestone)
+- **Strictly Lazy Amber `CLASS C · OPTIMIZER MEMORY` Panel in `#engine` (`public/engine_ui.js`, `tests/engine_ui.test.mjs` — 2026-12-21):**
+  - Added `summarizeSimMemory` and the `#eng-sim-memory-card` telemetry panel inside the strictly lazy `#engine` observatory (`+0 B` cold boot, strict CSP, zero inline styles) hydrated from `/forge-status.json` `sim_memory` and `wave3_upgrades`, keeping all optimizer memory strictly quarantined under Amber `CLASS C` badges (`kernel_authority == 0`, zero overlap with green `CLASS A` kernel-proved rows).
+- **Wave 3 `/forge-status.json` Telemetry, Reading Sanctuary Receipt Indexing & Signed `#journal` Milestone (`scripts/generate_forge_status.py`, `public/data/forge-status.json`, `public/docs_data.js`, `chronicle/milestones.json`, `public/data/{chronicle,history}.json`, `package.json`, `server.json`, `src/{worker,agent_interop}.ts`, `tests/{public_readonly_tier12,wasm_and_worker}.test.mjs` — 2026-12-21):**
+  - Updated `/forge-status.json` (`head=dd73135abe14`, `mutants=145`, `tests=412`, `wave3_upgrades`: `audit_distiller` 90/90 catches, `frontier_burndown` 80 obligations / 12 permanent `sorry`s protected, `sim_bridge` 4/2 skeletons, `alpha_blindness_canary` 8/12 live Colab `U1` stock Lean `v4.37.0` parity, and `nanoda_fastpath` `29.61 ms` / `181` decls Wasm), indexed `forge:docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md` across Reading Sanctuary, Remote MCP `#16`, and WebMCP `#16` (`118` indexed docs), recorded signed Chronicle Milestone `crsi-sim-wave3-five-proposals-145-mutants` (`CRSI-W3-AUDIT-01..04`), and bumped `ASSET_REV` to `0.19.12` (`/__edge_root_v146`).
+
 ### Added (`v0.19.11` — `CNL-20261220-BEA0` Wave 3 Milestone, Receipt Indexing & Pure-`CIC_0` Browser Closure `#125`)
 - **Pure-`CIC_0` Browser Wasm Closure `#125` (`public/data/proofs.json`, R2 `proofs/companion_exponential_gauge_cic0.ndjson.gz` — 2026-12-21):**
   - Published `companion_exponential_gauge_cic0` (`PP-0251`, `423` decls, `210.9 KiB` gz / `1,342,835 B` raw, `92.4 ms` 1T unmodified `nanoda_lib 0.4.33` `kernel.wasm`, `ndjson_pin --tier zero_axiom` `policy_ok = true`, `0` axioms / `0` Quot / `0` opaque, `mobile_instant`), expanding curated Wasm coverage `124 → 125` (`82` `PhysProof` + `43` `physproof-system`, `55` pure-`CIC_0`).

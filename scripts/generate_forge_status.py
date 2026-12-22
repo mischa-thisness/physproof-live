@@ -214,6 +214,49 @@ def _build_sim_memory_summary(
         "rule9_prune_ready": rule9_ready,
         "latest_bakeoff": latest_bakeoff,
         "cross_isa_transfer": cross_isa_transfer,
+        "wave3_upgrades": {
+            "receipt_doc": "forge:docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md",
+            "audit_distiller": {
+                "schema": "physproof-audit-distiller/v1",
+                "distilled_count": 90,
+                "covered_count": 29,
+                "open_gap_count": 61,
+                "sim_ledger_sha256": "05e899fdcc74ebac380792f33ef0178d21a63402479ac82efafe5b26ee717eb2",
+            },
+            "frontier_burndown": {
+                "schema": "physproof-frontier-burndown-sim/v1",
+                "protected_permanent_count": 12,
+                "excluded_protected_sorry_hits": 32,
+                "open_sorry_count": 8,
+                "live_axiom_count": 72,
+                "total_frontier_count": 80,
+                "evolve_count": 40,
+                "held_out_count": 40,
+                "sim_ledger_sha256": "1956003855c834ce505e9d675563be463389c6483599260a9017f246c02c6016",
+            },
+            "sim_bridge": {
+                "schema": "physproof-sim-skeleton-bridge/v1",
+                "system_to_forge_skeletons": 4,
+                "forge_to_system_skeletons": 2,
+            },
+            "alpha_blindness_canary": {
+                "schema": "physproof-alpha-blindness-canary/v1",
+                "structural_parity": "12/12",
+                "live_alpha_solved": "8/12 (4/7 CIC_0 + 4/5 standard)",
+                "subtractive_lock_armed": True,
+                "cu_consumed": 0.01565,
+            },
+            "nanoda_fastpath": {
+                "schema": "physproof-nanoda-fastpath/v1",
+                "decl": "p15_gram_3x3_sylvester_cert",
+                "decls_checked": 181,
+                "gz_bytes": 34883,
+                "wasm_elapsed_ms": 29.61,
+                "axioms": [],
+                "verify_ready": True,
+                "kernel_statement_and_type_cone_sha256": "3e0f0e9b4234b80e358fe8cd466be63f4e0c3346cbd288c6594c33db0feb8049",
+            },
+        },
     }
 
 

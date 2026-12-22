@@ -15,6 +15,7 @@ import {
   parsePpleIndex,
   parsePpleShard,
   resolveEngineTargetModule,
+  summarizeSimMemory,
   verifyCrc32,
   verifyHashChain,
   verifyLrat0,
@@ -497,4 +498,22 @@ test('Proved Function Mirror (PhysProofSoC.Lrat0): valid Stage-0 witness & 4/4 m
   assert.equal(isValidSourcePath('metal/tcb/vm-isa-rv64/src/stage0_vcg.rs', metalSpec), true);
   assert.equal(isValidSourcePath('wrangler.jsonc', metalSpec), false);
   assert.equal(isValidSourcePath('.github/workflows/ci-metal.yml', metalSpec), false);
+});
+
+test('Proposal #3B: #engine Amber Class C Self-Improvement Memory panel strictly quarantined from Class A', () => {
+  const forgeDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'forge-status.json'), 'utf8'));
+  const sim = summarizeSimMemory(forgeDoc);
+  assert.ok(sim, 'summarizeSimMemory must decode /forge-status.json sim_memory');
+  assert.equal(sim.trustTier.id, TRUST_TIERS.CLASS_C_EMPIRICAL.id, 'SIM memory MUST stay strictly Class C amber');
+  assert.equal(sim.kernelAuthority, 0);
+  assert.equal(sim.forgeSchema, 'physproof-forge-sim/v1');
+  assert.equal(sim.systemSchema, 'physproof-system-sim/v1');
+  assert.equal(sim.evolvePruned, '12/12');
+  assert.equal(sim.heldoutDelta, '+7');
+  assert.equal(summarizeSimMemory(null), null);
+
+  const engSrc = fs.readFileSync(path.join(ROOT, 'public', 'engine_ui.js'), 'utf8');
+  assert.ok(engSrc.includes("id = 'eng-sim-memory-card'"), 'engine_ui.js must render #eng-sim-memory-card');
+  assert.ok(engSrc.includes("fetch('/forge-status.json'"), 'engine_ui.js must lazily hydrate /forge-status.json');
+  assert.ok(engSrc.includes("el('section', 'eng-card eng-b-c')"), 'SIM card must use amber Class C border');
 });

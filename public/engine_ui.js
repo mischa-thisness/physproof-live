@@ -1105,6 +1105,40 @@ function buildTrustLegendCard() {
   return card;
 }
 
+export function summarizeSimMemory(forgeStatus) {
+  const sim = forgeStatus && typeof forgeStatus === 'object' ? forgeStatus.sim_memory : null;
+  if (!sim || typeof sim !== 'object') return null;
+  const bo = sim.latest_bakeoff || {};
+  const xisa = sim.cross_isa_transfer || {};
+  const w3 = sim.wave3_upgrades || {};
+  return {
+    trustTier: TRUST_TIERS.CLASS_C_EMPIRICAL,
+    kernelAuthority: Number(sim.kernel_authority ?? 0),
+    forgeSchema: String(sim.forge_sim_schema || 'physproof-forge-sim/v1'),
+    systemSchema: String(sim.system_sim_schema || 'physproof-system-sim/v1'),
+    modelFloor: String(sim.model_floor || 'Gemini Neon'),
+    mutantsKilled: Number(sim.guard_mutants_killed ?? forgeStatus?.counts?.guard_mutants_defined ?? 0),
+    evolveBaseline: String(bo.evolve_baseline || '2/12'),
+    evolvePruned: String(bo.evolve_rule9_pruned || '12/12'),
+    heldoutBaseline: String(bo.heldout_baseline || '1/12'),
+    heldoutPruned: String(bo.heldout_rule9_pruned || '8/12'),
+    heldoutDelta: String(bo.heldout_delta || '+7'),
+    rule9ReductionPct: Number(bo.rule9_probe_reduction_pct ?? 80.95),
+    sleanMedianMs: Number(bo.slean_median_ms ?? 9.21),
+    cuConsumed: Number(bo.cu_consumed ?? 0.00967),
+    falseGreens: Number(bo.stock_lean_false_greens ?? 0),
+    ledgerSha: String(bo.sim_ledger_sha256 || ''),
+    xisaChurnPct: Number(((xisa.repair_churn_ratio ?? 0.1765) * 100).toFixed(2)),
+    xisaMutants: String(xisa.mutant_retention || '23/23'),
+    xisaWasmDelta: Number(xisa.wasm_bytes_delta ?? 0),
+    alphaCanary: w3.alpha_blindness_canary || null,
+    auditDistiller: w3.audit_distiller || null,
+    frontierBurndown: w3.frontier_burndown || null,
+    simBridge: w3.sim_bridge || null,
+    nanodaFastpath: w3.nanoda_fastpath || null,
+  };
+}
+
 export async function mountEngineObservatory(rootEl, opts = {}) {
   if (!rootEl) return null;
   ensureEngineCss();
@@ -1137,6 +1171,8 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     lratWasmBytes: 0,
     metalStatus: null,
     metalStatusSource: 'seed',
+    forgeStatus: null,
+    forgeStatusSource: 'seed',
     liveWsStatus: 'connecting', // 'connecting' | 'live' | 'standby'
     livePulses: [], // newest-first { ts, module, text, kind }
   };
@@ -2049,6 +2085,129 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     return card;
   }
 
+  function buildSimMemoryCard() {
+    const card = el('section', 'eng-card eng-b-c');
+    card.id = 'eng-sim-memory-card';
+    const sim = summarizeSimMemory(state.forgeStatus);
+    const hdr = el('div', 'eng-card-hdr');
+    hdr.append(
+      el('span', 'eng-card-title', 'SELF-IMPROVEMENT MEMORY (FORGESIM & SYSTEMSIM · ARXIV:2611.18856V2)', ''),
+      el('span', TRUST_TIERS.CLASS_C_EMPIRICAL.badgeClass, 'CLASS C · OPTIMIZER MEMORY · kernel_authority == 0', 'eng.tier.c')
+    );
+    card.append(hdr);
+
+    card.append(
+      el(
+        'div',
+        'eng-card-sub',
+        'Zone-1 untrusted causal optimizer memory quarantined strictly in amber from green Class A kernel proofs (CNL-20261208-2E61). Every candidate proof must pass canonical stock Lean v4.37.0 and nanoda_lib 0.4.33 independently.'
+      )
+    );
+
+    if (!sim) {
+      card.append(el('div', 'eng-hint', 'Loading /forge-status.json CRSI Self-Improvement Memory telemetry…'));
+      return card;
+    }
+
+    const kv = el('div', 'eng-kv-grid');
+    addKv(
+      kv,
+      'CONSTITUTIONAL MODEL FLOOR & GUARDS',
+      `>= ${sim.modelFloor} (Helium >= 50-mod swarms only) · ${sim.mutantsKilled}/${sim.mutantsKilled} guard mutants killed · 0 deps`,
+      'eng-b-c'
+    );
+    addKv(
+      kv,
+      'COLAB U1 FORGESIM BAKE-OFF (X_EVOLVE -> BLIND X_HELDOUT)',
+      `Evolve ${sim.evolveBaseline} -> ${sim.evolvePruned} (-${sim.rule9ReductionPct}% Rule-9 probes) · Blind ${sim.heldoutBaseline} -> ${sim.heldoutPruned} (${sim.heldoutDelta}, ${sim.falseGreens} false greens, ${sim.sleanMedianMs} ms slean, ${sim.cuConsumed} CU)`,
+      'eng-b-c'
+    );
+    addKv(
+      kv,
+      'CROSS-ISA SYSTEMSIM TRANSFER (RV64IM -> AARCH64 / X86_64)',
+      `${sim.xisaChurnPct}% Gen 2-3 repair churn (<= 40%) · ${sim.xisaMutants} RTL/CMOS/LRAT mutants retained · +${sim.xisaWasmDelta} B Wasm delta`,
+      'eng-b-c'
+    );
+    const alphaTxt = sim.alphaCanary
+      ? `Alpha-Renaming Canary ${sim.alphaCanary.structural_parity || '12/12'} · Live Stock Lean ${sim.alphaCanary.live_alpha_solved || 'pending'}`
+      : 'Rule-9 Subtractive Lock + Alpha-Renaming Blindness Canary armed';
+    const auditTxt = sim.auditDistiller
+      ? `Audit Distiller ${sim.auditDistiller.distilled_count} catches (${sim.auditDistiller.covered_count} covered · ${sim.auditDistiller.open_gap_count} open P8 gaps)`
+      : 'Blind /lean-audit -> P5->P8 Distiller armed';
+    addKv(kv, 'WAVE 3 EPISTEMIC CANARIES & AUDIT DISTILLER', `${alphaTxt} · ${auditTxt}`, 'eng-b-c');
+
+    if (sim.frontierBurndown || sim.simBridge || sim.nanodaFastpath) {
+      const fTxt = sim.frontierBurndown
+        ? `Real Frontier ${sim.frontierBurndown.total_frontier_count} (${sim.frontierBurndown.open_sorry_count} sorry + ${sim.frontierBurndown.live_axiom_count} axioms; ${sim.frontierBurndown.protected_permanent_count}/12 perm protected)`
+        : 'Real Frontier 80 obligations (12/12 perm protected)';
+      const bTxt = sim.simBridge
+        ? `Bridge ${sim.simBridge.system_to_forge_skeletons} sys->forge / ${sim.simBridge.forge_to_system_skeletons} forge->sys CIC₀ seeds`
+        : 'Bidirectional CIC₀ skeleton bridge active';
+      const nTxt = sim.nanodaFastpath
+        ? `nanoda_lib Fast-Path ${sim.nanodaFastpath.verify_ready ? 'READY' : 'PENDING'} (${sim.nanodaFastpath.decls_checked || 0} decls, 0 axioms)`
+        : 'nanoda_lib CIC₀ fast-path armed';
+      addKv(kv, 'FRONTIER BURNDOWN · BRIDGE · NANODA FAST-PATH', `${fTxt} · ${bTxt} · ${nTxt}`, 'eng-b-c');
+    }
+    card.append(kv);
+
+    if (state.vizKit) {
+      const parseNum = (s) => Number(String(s || '0').split('/')[0]) || 0;
+      card.append(
+        state.vizKit.buildBarHistogram({
+          title: 'CLASS C · FORGESIM BAKE-OFF PROGRESSION (X_EVOLVE vs BLIND X_HELDOUT · 0 STOCK FALSE GREENS)',
+          icon: 'engine',
+          subtitle: `Amber Class C optimizer memory (${sim.forgeSchema}) · Rule-9 Prune cut R4 probes ${sim.rule9ReductionPct}%`,
+          badge: `${sim.heldoutDelta} BLIND GAIN`,
+          badgeCls: 'c-sorry',
+          items: [
+            { label: 'EV R0', fullLabel: 'X_evolve Baseline R0', value: parseNum(sim.evolveBaseline), readoutVal: `${sim.evolveBaseline} (64 probes)`, tone: 'sorry' },
+            { label: 'EV R4P', fullLabel: 'X_evolve Rule-9 Pruned (Neon XHigh)', value: parseNum(sim.evolvePruned), readoutVal: `${sim.evolvePruned} (12 probes, -${sim.rule9ReductionPct}%)`, tone: 'sorry' },
+            { label: 'HO R0', fullLabel: 'Blind X_heldout Baseline R0', value: parseNum(sim.heldoutBaseline), readoutVal: `${sim.heldoutBaseline} (68 probes, 0 SIM write)`, tone: 'sorry' },
+            { label: 'HO R4P', fullLabel: 'Blind X_heldout Rule-9 Pruned', value: parseNum(sim.heldoutPruned), readoutVal: `${sim.heldoutPruned} (${sim.heldoutDelta} blind gain, 19 probes)`, tone: 'sorry' },
+          ],
+          height: 112,
+          width: 420,
+          formatVal: (v) => `${v}/12`,
+        })
+      );
+    }
+
+    const actions = el('div', 'eng-btn-row');
+    actions.append(
+      makeBtn(
+        'READ CRSI + SIM SYNTHESIS',
+        'btn btn-xs',
+        () =>
+          opts.onOpenSource?.('docs/research/2026-12-21_arxiv_2611_18856_crsi_sim_physproof_synthesis.md', {
+            repo: 'physproof',
+            title: 'CRSI + SIM Synthesis (arXiv:2611.18856v2)',
+          }),
+        'eng.btn.receipt'
+      ),
+      makeBtn(
+        'READ BAKE-OFF & CROSS-ISA RECEIPT',
+        'btn btn-xs',
+        () =>
+          opts.onOpenSource?.('docs/research/2026-12-21_crsi_sim_bakeoff_and_cross_isa_receipt.md', {
+            repo: 'forge',
+            title: 'CRSI + SIM Live Bake-Off & Cross-ISA Receipt',
+          }),
+        'eng.btn.receipt'
+      ),
+      makeBtn(
+        'FORGE L6.5 TRUST.md',
+        'btn btn-xs',
+        () => opts.onOpenSource?.('TRUST.md', { repo: 'forge', title: 'physproof-forge TRUST.md' }),
+        'eng.btn.source'
+      ),
+      makeBtn('OPEN #JOURNAL MILESTONE →', 'btn btn-xs', () => {
+        location.hash = '#journal/crsi-sim-wave2-bakeoff-cross-isa-138-mutants';
+      })
+    );
+    card.append(actions);
+    return card;
+  }
+
   function buildTriUltraFleetMatrixCard() {
     const card = el('section', 'eng-card');
     const hdr = el('div', 'eng-card-hdr');
@@ -2234,13 +2393,24 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     state.errorMsg = '';
     render();
 
-    const [binRes, arcRes, buildsRes, metalRes, liveHistRes] = await Promise.allSettled([
+    const [binRes, arcRes, buildsRes, metalRes, liveHistRes, forgeRes] = await Promise.allSettled([
       fetch('/engine.bin', { credentials: 'same-origin' }),
       fetch('/?log=archive', { credentials: 'same-origin' }),
       fetch('/?log=builds&room=engine', { credentials: 'same-origin' }),
       fetch('/metal-status.json', { credentials: 'same-origin' }),
       fetch('/?log=live&room=engine&limit=12', { credentials: 'same-origin' }),
+      fetch('/forge-status.json', { credentials: 'same-origin' }),
     ]);
+
+    if (forgeRes.status === 'fulfilled' && forgeRes.value.ok) {
+      try {
+        const fJson = await forgeRes.value.json();
+        if (fJson && fJson.schema === 'ppl-forge-status-v1') {
+          state.forgeStatus = fJson;
+          state.forgeStatusSource = forgeRes.value.headers.get('X-Corpus-Source') || 'assets';
+        }
+      } catch {}
+    }
 
     if (metalRes.status === 'fulfilled' && metalRes.value.ok) {
       try {
@@ -2525,7 +2695,10 @@ export async function mountEngineObservatory(rootEl, opts = {}) {
     // 4B. Live Phase-2 Q4.11 .pcbm Interactive Physics & Disturbance Simulator (persistent host)
     rootEl.append(phase2SimHost);
 
-    // 5. Tri-Ultra + PT Protopia Fleet Arbiter & 6-Track Matrix
+    // 5. Self-Improvement Memory (ForgeSIM & SystemSIM — Strictly Amber Class C Quarantine)
+    rootEl.append(buildSimMemoryCard());
+
+    // 5B. Tri-Ultra + PT Protopia Fleet Arbiter & 6-Track Matrix
     rootEl.append(buildTriUltraFleetMatrixCard());
 
     // 6. Calm, honest pre-attestation empty state (zero fabricated data!)

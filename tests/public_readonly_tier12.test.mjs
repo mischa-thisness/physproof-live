@@ -135,7 +135,7 @@ test('Tier 1+2: 6 new MCP tools, upgraded tools (sweep, phase2, semanticEdges gr
   assert.equal(fgJ.result.structuredContent.kernel_authority, 0);
   assert.equal(fgJ.result.structuredContent.core_runtime_zero_deps, true);
   assert.ok(fgJ.result.structuredContent.counts.guard_modules >= 8);
-  assert.ok(fgJ.result.structuredContent.counts.guard_mutants_defined >= 138);
+  assert.ok(fgJ.result.structuredContent.counts.guard_mutants_defined >= 145);
   assert.equal(fgJ.result.structuredContent.sim_memory?.forge_sim_schema, 'physproof-forge-sim/v1');
   assert.equal(fgJ.result.structuredContent.sim_memory?.system_sim_schema, 'physproof-system-sim/v1');
   assert.equal(fgJ.result.structuredContent.sim_memory?.model_floor, 'Gemini Neon');
@@ -145,6 +145,9 @@ test('Tier 1+2: 6 new MCP tools, upgraded tools (sweep, phase2, semanticEdges gr
   assert.equal(fgJ.result.structuredContent.sim_memory?.latest_bakeoff?.heldout_baseline, '1/12');
   assert.equal(fgJ.result.structuredContent.sim_memory?.latest_bakeoff?.heldout_rule9_pruned, '8/12');
   assert.equal(fgJ.result.structuredContent.sim_memory?.latest_bakeoff?.heldout_delta, '+7');
+  assert.equal(fgJ.result.structuredContent.sim_memory?.wave3_upgrades?.audit_distiller?.distilled_count, 90);
+  assert.equal(fgJ.result.structuredContent.sim_memory?.wave3_upgrades?.frontier_burndown?.total_frontier_count, 80);
+  assert.equal(fgJ.result.structuredContent.sim_memory?.wave3_upgrades?.nanoda_fastpath?.verify_ready, true);
 
   // 5. physproof_engine_status (decoded PPLE v1 index + Epoch 3 shard)
   const { json: engJ } = await callMcp(env, 'tools/call', {

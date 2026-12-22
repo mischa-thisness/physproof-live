@@ -478,8 +478,11 @@ export const DOC_META = Object.freeze({
     summary: 'Multi-repo /swarm /goal expedition prompt coordinating Colab GPU empirical campaigns and live #lab/quest streaming.',
   },
 
-  // --- Campaign Receipts & Verdict Cards (19) ---
-  // --- Campaign Receipts (18) ---
+  // --- Campaign Receipts & Verdict Cards (26) ---
+  'forge:docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md': {
+    date: '2026-12-21', docType: 'receipt', signal: 'W3 · 145 Mutants · 8/12 α', words: 888,
+    summary: 'CRSI and SIM Wave 3 execution receipt: blind-audit distiller (90 catches), real-corpus frontier burndown (80 obligations, 12 perm sorrys protected), bidirectional SIM bridge, 8/12 live alpha-renamed parity, and 29.6 ms nanoda_lib CIC0 fast path.',
+  },
   'forge:docs/research/2026-12-21_crsi_sim_bakeoff_and_cross_isa_receipt.md': {
     date: '2026-12-21', docType: 'receipt', signal: 'U1 slean · +7 Blind', words: 1501,
     summary: 'Live Colab U1 ForgeSIM bake-off (2/12 to 12/12 evolve, 1/12 to 8/12 blind held-out, -80.95% Rule-9 probes, 0.00967 CU) plus RV64IM to AArch64 and x86_64 SystemSIM transfer at 17.65% churn and 138/138 mutants.',
@@ -656,6 +659,7 @@ export const PANEL_DOCS = {
       {
         label: 'DEEP RESEARCH DOSSIERS',
         items: [
+          { kind: 'AUDIT', tag: 'W3 CRSI · 145', title: 'CRSI + SIM Wave 3 Receipt: Audit Distiller (90 Catches), Real-Corpus Frontier (80 Obligations), SystemSIM-ForgeSIM Bridge, 8/12 Live α-Blind Parity & 29.6 ms nanoda_lib CIC_0 Fast Path', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md' },
           { kind: 'DR', tag: 'CRSI · SIM v1', title: 'Continual RSI, Problem-Indexed Self-Improvement Memory (arXiv:2611.18856v2) & Constitutional Neon Model-Floor Enforcement Across the PhysProof Stack', repo: 'physproof', path: 'docs/research/2026-12-21_arxiv_2611_18856_crsi_sim_physproof_synthesis.md' },
           { kind: 'AUDIT', tag: 'U1 CRSI · +7', title: 'CRSI + SIM Wave 2 Empirical Receipt: Live Colab U1 ForgeSIM Bake-Off (12/12 Evolve, 8/12 Blind, -80.95% Rule-9 Probes), 138/138 Mutants & Cross-ISA SystemSIM Transfer', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_bakeoff_and_cross_isa_receipt.md' },
           { kind: 'AUDIT', tag: 'SWEEP · REV 414', title: 'Live #lab/sweep 3-Pool Tri-Ultra GPU Observatory Marathon Receipt (Waves 1 & 2: Kerr, FP64 Cosmology, 250M CERN LEE, 20D CROWN, 500k Kraft SAVI)', repo: 'forge', path: 'docs/research/2026-12-21_lab_sweep_wave1_wave2_gpu_marathon_receipt.md' },
@@ -771,6 +775,7 @@ export const PANEL_DOCS = {
       {
         label: 'COUNCIL & RESEARCH',
         items: [
+          { kind: 'AUDIT', tag: 'W3 CRSI · 145', title: 'CRSI + SIM Wave 3 Receipt: Audit Distiller (90 Catches), Frontier Burndown (80 Obligations), 8/12 α-Blind Parity & nanoda_lib Fast Path (145/145 Mutants)', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md' },
           { kind: 'DR', tag: 'CRSI · SIM v1', title: 'Continual RSI, Problem-Indexed Self-Improvement Memory (arXiv:2611.18856v2) & Constitutional Neon Model-Floor Enforcement', repo: 'physproof', path: 'docs/research/2026-12-21_arxiv_2611_18856_crsi_sim_physproof_synthesis.md' },
           { kind: 'AUDIT', tag: 'U1 CRSI · +7', title: 'CRSI + SIM Wave 2 Receipt: Colab U1 ForgeSIM Bake-Off (12/12 Evolve, 8/12 Blind), 138/138 Mutants & Cross-ISA SystemSIM Transfer', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_bakeoff_and_cross_isa_receipt.md' },
           { kind: 'AUDIT', tag: 'W3 · con-ron', title: 'CNL-20261220-BEA0 Wave 3 Receipt: 142 GiB RADCOM Cliff Pinpoint, Rust con-ron + 8.682 GiB NDJSON Corroboration & Clean-Room Gems (PP-0249..PP-0251)', repo: 'physproof', path: 'docs/research/2026-12-21_weakbsd_wave3_radcom_multikernel_gems_receipt.md' },
@@ -972,6 +977,7 @@ export const PANEL_DOCS = {
       {
         label: 'TRI-ULTRA FLEET, WAVE 2 & WAVE 3 CHARTER, RECEIPTS & VERDICT CARDS',
         items: [
+          { kind: 'AUDIT', tag: 'W3 CRSI · 145', title: 'CRSI + SIM Wave 3 Receipt: Audit Distiller (90 Catches), Real-Corpus Frontier (80 Obligations), SIM Bridge, 8/12 Live α-Blind Parity & 29.6 ms nanoda_lib Fast Path', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md' },
           { kind: 'DR', tag: 'CRSI · SIM v1', title: 'Continual RSI, Problem-Indexed Self-Improvement Memory (arXiv:2611.18856v2) & Constitutional Neon Model-Floor Enforcement', repo: 'physproof', path: 'docs/research/2026-12-21_arxiv_2611_18856_crsi_sim_physproof_synthesis.md' },
           { kind: 'AUDIT', tag: 'U1 CRSI · +7', title: 'CRSI + SIM Wave 2 Receipt: Live Colab U1 ForgeSIM Bake-Off (12/12 Evolve, 8/12 Blind, -80.95% Rule-9 Probes), 138/138 Mutants & Cross-ISA Transfer', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_bakeoff_and_cross_isa_receipt.md' },
           { kind: 'AUDIT', tag: 'SWEEP · REV 414', title: 'Live #lab/sweep 3-Pool Tri-Ultra GPU Marathon Receipt (Waves 1 & 2: 250M CERN LEE, 20D CROWN, 500k Kraft SAVI)', repo: 'forge', path: 'docs/research/2026-12-21_lab_sweep_wave1_wave2_gpu_marathon_receipt.md' },
@@ -1025,6 +1031,7 @@ export const PANEL_DOCS = {
       {
         label: 'DUAL-KERNEL & EPISTEMIC GOVERNANCE',
         items: [
+          { kind: 'AUDIT', tag: 'W3 CRSI · 145', title: 'CRSI + SIM Wave 3 Receipt: 8/12 Live α-Renamed Parity, 29.6 ms nanoda_lib CIC_0 Fast Path & 145/145 Guard Mutants', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md' },
           { kind: 'DR', tag: 'CRSI · SIM v1', title: 'Continual RSI, Problem-Indexed Self-Improvement Memory (arXiv:2611.18856v2) & Constitutional Neon Model-Floor Enforcement', repo: 'physproof', path: 'docs/research/2026-12-21_arxiv_2611_18856_crsi_sim_physproof_synthesis.md' },
           { kind: 'AUDIT', tag: 'U1 CRSI · +7', title: 'CRSI + SIM Wave 2 Receipt: Colab U1 ForgeSIM Bake-Off (0 Stock False Greens), 138/138 Mutants & 23/23 Cross-ISA Retention', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_bakeoff_and_cross_isa_receipt.md' },
           { kind: 'AUDIT', tag: 'W3 · con-ron', title: 'CNL-20261220-BEA0 Wave 3 Receipt: Aeneas-Verified Rust con-ron (.olean + 8.682 GiB NDJSON rc=0) & 1-Lemma 142 GiB RADCOM Cliff Pinpoint', repo: 'physproof', path: 'docs/research/2026-12-21_weakbsd_wave3_radcom_multikernel_gems_receipt.md' },
@@ -1067,6 +1074,7 @@ export const PANEL_DOCS = {
       {
         label: 'RECENT CAMPAIGN RECEIPTS',
         items: [
+          { kind: 'AUDIT', tag: 'W3 CRSI · 145', title: 'CRSI + SIM Wave 3 Receipt: Audit Distiller (90 Catches), Frontier Burndown, SIM Bridge, 8/12 α-Blind & 29.6 ms nanoda_lib Fast Path', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_wave3_five_proposals_receipt.md' },
           { kind: 'AUDIT', tag: 'U1 CRSI · +7', title: 'CRSI + SIM Wave 2 Receipt: Live Colab U1 ForgeSIM Bake-Off (12/12 Evolve, 8/12 Blind, -80.95% Rule-9 Probes) & Cross-ISA Transfer', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_bakeoff_and_cross_isa_receipt.md' },
           { kind: 'AUDIT', tag: 'SWEEP · REV 414', title: 'Live #lab/sweep 3-Pool Tri-Ultra GPU Marathon Receipt (Waves 1 & 2, 397 Frames, 20 Canaries)', repo: 'forge', path: 'docs/research/2026-12-21_lab_sweep_wave1_wave2_gpu_marathon_receipt.md' },
           { kind: 'AUDIT', tag: 'W3 · con-ron', title: 'CNL-20261220-BEA0 Wave 3 Receipt: 142 GiB RADCOM Cliff Pinpoint, Rust con-ron Multi-Kernel Corroboration & Clean-Room Gems (PP-0249..PP-0251)', repo: 'physproof', path: 'docs/research/2026-12-21_weakbsd_wave3_radcom_multikernel_gems_receipt.md' },
