@@ -420,6 +420,20 @@ export function renderEngineHudViz({ el, searchLatencyHist, coldBootMsLast }) {
   mountHudViz(el, 'hud-viz-engine', svg, `${bootTxt} · 10 wasm cores`);
 }
 
+// Widths of a stacked bar: every non-zero slice gets at least `min`, the others share the rest, and the sum is exactly `W`.
+export function stackWidths(vals, W, min = 2) {
+  const out = vals.map(() => 0);
+  let rest = vals.map((v, i) => [v, i]).filter(([v]) => v > 0), room = W;
+  const floor = Math.min(min, W / Math.max(1, rest.length));
+  for (;;) {
+    const sum = rest.reduce((a, [v]) => a + v, 0), small = rest.filter(([v]) => (room * v) / sum < floor);
+    if (!small.length) { for (const [v, i] of rest) out[i] = (room * v) / sum; return out; }
+    for (const [, i] of small) out[i] = floor;
+    room -= floor * small.length;
+    rest = rest.filter((r) => !small.includes(r));
+  }
+}
+
 export function renderHudMicroViz({ el, wasmInstance, wasmMemory, meta, proofMap, fmtCompactNum, searchLatencyHist, coldBootMsLast }) {
   if (!wasmInstance?.exports?.compute_hud_viz || !wasmMemory) return;
   const nProjRaw = wasmInstance.exports.compute_hud_viz();
@@ -472,13 +486,14 @@ export function renderHudMicroViz({ el, wasmInstance, wasmMemory, meta, proofMap
   mountHudViz(el, 'hud-viz-sorry', mkBars(32, 8, 2, true, (i) => (i === 0 ? 'hsvg-bar-sorry' : 'hsvg-bar-sorry-dim')), `${permGaps} perm · med ${medHop} hops`);
   {
     const wasmCnt = proofMap?.size || 0, guardPct = Math.round((100 * guarded) / nProj), svg = mkSvg(false);
+    const slices = [[guarded, 'hsvg-bar-pure'], [stdOnly, 'hsvg-bar-muted'], [ndCnt, 'hsvg-bar-sorry'], [axUnsafe, 'hsvg-bar-ax']];
+    const widths = stackWidths(slices.map(([val]) => val), W), r1 = (v) => +v.toFixed(1);
     let cx = 0;
-    for (const [val, cls] of [[guarded, 'hsvg-bar-pure'], [stdOnly, 'hsvg-bar-muted'], [ndCnt, 'hsvg-bar-sorry'], [axUnsafe, 'hsvg-bar-ax']]) {
-      if (!val) continue;
-      const sw = Math.max(2, (W * val) / nProj);
-      svg.appendChild(svgNode('rect', { x: cx.toFixed(1), y: 1, width: Math.min(W - cx, sw).toFixed(1), height: 5, class: cls }));
-      cx += sw;
-    }
+    slices.forEach(([val, cls], i) => {
+      if (!val) return;
+      svg.appendChild(svgNode('rect', { x: r1(cx), y: 1, width: r1(r1(cx + widths[i]) - r1(cx)), height: 5, class: cls }));
+      cx += widths[i];
+    });
     const barSpecs = [[guarded, 'hsvg-bar-pure'], [stdOnly, 'hsvg-bar'], [wasmCnt, 'hsvg-bar-live'], [ndCnt + axUnsafe, 'hsvg-bar-ax']];
     const maxLog = Math.log2(nProj + 1), slotW = W / barSpecs.length;
     barSpecs.forEach(([val, cls], i) => {

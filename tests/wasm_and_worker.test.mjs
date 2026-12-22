@@ -3259,6 +3259,41 @@ test('v0.15.0 Raw Rust Wasm consolidation, scanner 404 immunity, /soc.wasm 24h c
   assert.ok(tipShim.includes('ppl:view-change') && tipShim.includes('layout_box_at') && tipShim.includes('hide(true)'));
 });
 
+test('Stats strip trust bar: every slice is visible and together they fill the bar', async () => {
+  const { renderHudMicroViz, stackWidths } = await import('../public/index_toolbar.js');
+  const sum = (a) => a.reduce((x, y) => x + y, 0);
+  // [2000, 43, 1, 1, 1, 1]: the 43 only drops below the minimum once the four small slices have taken theirs
+  for (const vals of [[1235, 542, 2, 34], [7, 0, 0, 0], [5000, 1, 1, 1], [3, 3, 3, 3], [1, 40, 1, 2000], [2000, 43, 1, 1, 1, 1]]) {
+    const w = stackWidths(vals, 96);
+    assert.ok(Math.abs(sum(w) - 96) < 1e-9, `${vals} fills ${sum(w)} of 96`);
+    vals.forEach((v, i) => assert.ok(v > 0 ? w[i] > 2 - 1e-9 : w[i] === 0, `${vals}: slice ${i} is ${w[i]} wide`));
+    vals.forEach((v, i) => vals.forEach((u, j) => assert.ok(v <= u || w[i] > w[j] - 1e-9, `${vals}: slice ${i} must not be narrower than slice ${j}`)));
+  }
+  assert.deepEqual(stackWidths([0, 0], 96), [0, 0]);
+  assert.deepEqual(stackWidths([9, 1, 1], 3), [1, 1, 1], 'a bar too narrow for the minimum is shared equally');
+
+  // The bar as drawn, with the counts of the current corpus
+  const { instance, u8, meta } = await loadWasmFixture();
+  const node = (tag) => ({
+    tag, attrs: {}, kids: [],
+    setAttribute(k, v) { this.attrs[k] = v; }, append(...n) { this.kids.push(...n); }, appendChild(n) { this.kids.push(n); }, replaceChildren(...n) { this.kids = n; },
+  });
+  const box = node('span'), before = globalThis.document;
+  globalThis.document = { createElement: node, createElementNS: (_ns, tag) => node(tag) };
+  try {
+    renderHudMicroViz({ el: (id) => (id === 'hud-viz-axioms' ? box : null), wasmInstance: instance, wasmMemory: { buffer: u8.buffer }, meta, fmtCompactNum: String, searchLatencyHist: [], coldBootMsLast: 0 });
+  } finally { globalThis.document = before; }
+  const counts = [...new Uint32Array(u8.buffer, instance.exports.hud_viz_ptr(), 128).slice(82, 86)];
+  const bars = box.kids[0].kids.filter((k) => k.tag === 'rect' && k.attrs.y === '1' && k.attrs.height === '5').map((k) => [Number(k.attrs.x), Number(k.attrs.width)]);
+  assert.equal(bars.length, counts.filter(Boolean).length, 'one slice per non-zero count');
+  let end = 0;
+  for (const [x, w] of bars) {
+    assert.ok(w >= 1.9 && Math.abs(x - end) < 1e-9, `slice at ${x} is ${w} wide, the one before ends at ${end}`);
+    end = Number((x + w).toFixed(1));
+  }
+  assert.equal(end, 96);
+});
+
 test('v0.15.1 MCP tool-level telemetry (X-MCP-Action), interactive TEST LIVE runner, edge /llms-full.txt, SSE live feed, Official MCP Registry server.json & Radar cohort polish', async () => {
   const {
     CONTENT_SIGNAL_HEADER,

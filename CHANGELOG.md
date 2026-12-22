@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (Trust Bar in the Stats Strip)
+- **All Four Slices Are Drawn (`public/index_toolbar.js`, `tests/wasm_and_worker.test.mjs` — 2026-12-22):**
+  - The thin bar under `AXIOMS & TRUST` gave small slices a minimum width without shrinking the others. The last one, modules that declare custom axioms, was left without room, and with the current counts its width came out as `-0.1`.
+  - The larger slices now give way. A test checks edge cases and the bar as drawn with the counts of the current corpus.
+
 ### Fixed (Cut-Off Numbers in the Stats Strip)
 - **The Numbers Keep Their Full Width (`public/app.css` — 2026-12-22):**
   - From `1440px` up, label and number shared one line and the small chart beside them took the room. At `1440px` the axiom count `67` read `6…`, and purity, theorems and pillars were cut off up to `1920px` and beyond. On large touch screens the axiom and sorry counts were missing altogether.
