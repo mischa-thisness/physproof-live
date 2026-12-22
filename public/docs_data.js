@@ -232,7 +232,11 @@ export const DOC_META = Object.freeze({
     summary: 'Rejects integrating AGPL-3.0 Ergodis into CC0/MIT PhysProof repos due to copyleft licensing conflict and architecture mismatch.',
   },
 
-  // --- Deep Research Dossiers & Monographs (33) ---
+  // --- Deep Research Dossiers & Monographs (34) ---
+  'physproof:docs/research/2026-12-21_arxiv_2611_18856_crsi_sim_physproof_synthesis.md': {
+    date: '2026-12-21', docType: 'research', signal: 'CRSI · SIM v1', words: 1200,
+    summary: 'Adapts Continual RSI and problem-indexed Self-Improvement Memory (arXiv:2611.18856v2) across all four PhysProof repos behind Constitutional Neon model-floor enforcement and zero kernel authority.',
+  },
   'physproof:docs/research/DR-20261221-F596_arxiv_2509_22445_kolmogorov_transformers_gut_pci.md': {
     date: '2026-12-20', docType: 'research', signal: 'Grade A · 96%', words: 6089,
     summary: 'Audits arXiv:2509.22445v3 (Kolmogorov MDL & Transformers): repairs 5 proof defects, derives Witten-CLPW/Landauer/SAVI bridges, and blueprints PP-0241..PP-0246.',
@@ -475,7 +479,15 @@ export const DOC_META = Object.freeze({
   },
 
   // --- Campaign Receipts & Verdict Cards (19) ---
-  // --- Campaign Receipts (16) ---
+  // --- Campaign Receipts (18) ---
+  'forge:docs/research/2026-12-21_crsi_sim_bakeoff_and_cross_isa_receipt.md': {
+    date: '2026-12-21', docType: 'receipt', signal: 'U1 slean · +7 Blind', words: 1501,
+    summary: 'Live Colab U1 ForgeSIM bake-off (2/12 to 12/12 evolve, 1/12 to 8/12 blind held-out, -80.95% Rule-9 probes, 0.00967 CU) plus RV64IM to AArch64 and x86_64 SystemSIM transfer at 17.65% churn and 138/138 mutants.',
+  },
+  'forge:docs/research/2026-12-21_lab_sweep_wave1_wave2_gpu_marathon_receipt.md': {
+    date: '2026-12-21', docType: 'receipt', signal: '3-Pool · REV #414', words: 657,
+    summary: 'Live 3-pool Tri-Ultra GPU marathon receipt across Kerr BBH mergers, FP64 cosmology, 250M CERN Poisson LLR trials, 12D/16D/20D CROWN BaB, and 500k Kraft SAVI trials (397 frames, 20 canaries).',
+  },
   'physproof:docs/research/2026-12-21_weakbsd_wave2_kernel_replay_receipt.md': {
     date: '2026-12-21', docType: 'receipt', signal: 'KERNEL_REPLAYED · rc=0', words: 2062,
     summary: 'Full 14,695/14,695 independent Lean v4.34.1 WeakBSD kernel replay & 100% stock leanchecker --fresh rc=0 (123.9m, 158.97 GiB HWM, 129,891 VMAs, [propext, Classical.choice, Quot.sound], Clay DefEq).',
@@ -640,6 +652,9 @@ export const PANEL_DOCS = {
       {
         label: 'DEEP RESEARCH DOSSIERS',
         items: [
+          { kind: 'DR', tag: 'CRSI · SIM v1', title: 'Continual RSI, Problem-Indexed Self-Improvement Memory (arXiv:2611.18856v2) & Constitutional Neon Model-Floor Enforcement Across the PhysProof Stack', repo: 'physproof', path: 'docs/research/2026-12-21_arxiv_2611_18856_crsi_sim_physproof_synthesis.md' },
+          { kind: 'AUDIT', tag: 'U1 CRSI · +7', title: 'CRSI + SIM Wave 2 Empirical Receipt: Live Colab U1 ForgeSIM Bake-Off (12/12 Evolve, 8/12 Blind, -80.95% Rule-9 Probes), 138/138 Mutants & Cross-ISA SystemSIM Transfer', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_bakeoff_and_cross_isa_receipt.md' },
+          { kind: 'AUDIT', tag: 'SWEEP · REV 414', title: 'Live #lab/sweep 3-Pool Tri-Ultra GPU Observatory Marathon Receipt (Waves 1 & 2: Kerr, FP64 Cosmology, 250M CERN LEE, 20D CROWN, 500k Kraft SAVI)', repo: 'forge', path: 'docs/research/2026-12-21_lab_sweep_wave1_wave2_gpu_marathon_receipt.md' },
           { kind: 'AUDIT', tag: 'KERNEL_REPLAYED', title: 'CNL-20261220-BEA0 Wave 2 Receipt: Full 14,695/14,695 OpenAI WeakBSD Replay & Stock Lean v4.34.1 leanchecker --fresh PASS (123.9m, 158.97 GiB HWM, 129,891 VMAs)', repo: 'physproof', path: 'docs/research/2026-12-21_weakbsd_wave2_kernel_replay_receipt.md' },
           { kind: 'DR', tag: 'DR-20261221-F596', title: 'Bridging Kolmogorov Complexity & Transformers (arXiv:2509.22445v3) in PhysProof GUT-PCI: Five Kernel Repairs, Witten-CLPW / Landauer / SAVI Bridges & PP-0241..PP-0246 Blueprint', repo: 'physproof', path: 'docs/research/DR-20261221-F596_arxiv_2509_22445_kolmogorov_transformers_gut_pci.md' },
           { kind: 'DR', tag: 'DR-20261220-6205', title: 'Forensic Primary-Source Audit of OpenAI WeakBSD (Family 386, 896-Page LaTeX & 14,694-Module Lean 4.34.1), Cross-Stack Soundness & Clean-Room PhysProof Synthesis', repo: 'physproof', path: 'docs/research/DR-20261220-6205_openai_bsd_family386_audit_synthesis.md' },
@@ -751,6 +766,8 @@ export const PANEL_DOCS = {
       {
         label: 'COUNCIL & RESEARCH',
         items: [
+          { kind: 'DR', tag: 'CRSI · SIM v1', title: 'Continual RSI, Problem-Indexed Self-Improvement Memory (arXiv:2611.18856v2) & Constitutional Neon Model-Floor Enforcement', repo: 'physproof', path: 'docs/research/2026-12-21_arxiv_2611_18856_crsi_sim_physproof_synthesis.md' },
+          { kind: 'AUDIT', tag: 'U1 CRSI · +7', title: 'CRSI + SIM Wave 2 Receipt: Colab U1 ForgeSIM Bake-Off (12/12 Evolve, 8/12 Blind), 138/138 Mutants & Cross-ISA SystemSIM Transfer', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_bakeoff_and_cross_isa_receipt.md' },
           { kind: 'AUDIT', tag: 'KERNEL_REPLAYED', title: 'CNL-20261220-BEA0 Wave 2 WeakBSD Kernel Replay & Stock Lean v4.34.1 leanchecker --fresh PASS Receipt (14,695/14,695 .oleans, 158.97 GiB HWM)', repo: 'physproof', path: 'docs/research/2026-12-21_weakbsd_wave2_kernel_replay_receipt.md' },
           { kind: 'DR', tag: 'DR-20261221-F596', title: 'Bridging Kolmogorov Complexity & Transformers (arXiv:2509.22445v3) in PhysProof GUT-PCI: Five Kernel Repairs & PP-0241..PP-0246 Blueprint', repo: 'physproof', path: 'docs/research/DR-20261221-F596_arxiv_2509_22445_kolmogorov_transformers_gut_pci.md' },
           { kind: 'CNL', tag: 'CNL-20261220-BEA0', title: 'Execute 4-Repo OpenAI WeakBSD / Family 386 Synthesis Wave Behind Gate-0 Soundness', repo: 'physproof', path: 'docs/council/CNL-20261220-BEA0_bsd_family386_synthesis.md' },
@@ -913,6 +930,7 @@ export const PANEL_DOCS = {
       {
         label: 'EMPIRICAL GROUNDING, FORGE WAVE 2/3 & #LAB V2',
         items: [
+          { kind: 'AUDIT', tag: 'SWEEP · REV 414', title: 'Live #lab/sweep 3-Pool Tri-Ultra GPU Observatory Marathon Receipt (Waves 1 & 2, 397 Frames, 20 Canaries)', repo: 'forge', path: 'docs/research/2026-12-21_lab_sweep_wave1_wave2_gpu_marathon_receipt.md' },
           { kind: 'AUDIT', tag: 'LANE 2 · U1', title: 'Lane 2 Receipt: Strict-FP64 BlackJAX NUTS, IPM-BOED (Belle II Q_5 #1) & Pure-Init Landauer/AlphaRecoil E4 Certs', repo: 'forge', path: 'docs/research/lane2_w2p2_fp64_receipt.md' },
           { kind: 'AUDIT', tag: 'LANE 1 · U2', title: 'Lane 1 Receipt: Nonlinear 4D CartPole Q4.11 Polytope CROWN (2,199 Leaves) & Verified Metal .pcbm', repo: 'forge', path: 'docs/research/lane1_cartpole4d_receipt.md' },
           { kind: 'DR', tag: 'DR-20261217-28F2', title: 'Tri-Ultra + PT Protopia Fleet Governance, Wave 2 Phase 2 IPM-BOED & Verified Metal Trace2FSM Lab', repo: 'forge', path: 'docs/research/DR-20261217-28F2_tri_ultra_surplus_compute_physproof_verified_metal.md' },
@@ -947,6 +965,9 @@ export const PANEL_DOCS = {
       {
         label: 'TRI-ULTRA FLEET, WAVE 2 & WAVE 3 CHARTER, RECEIPTS & VERDICT CARDS',
         items: [
+          { kind: 'DR', tag: 'CRSI · SIM v1', title: 'Continual RSI, Problem-Indexed Self-Improvement Memory (arXiv:2611.18856v2) & Constitutional Neon Model-Floor Enforcement', repo: 'physproof', path: 'docs/research/2026-12-21_arxiv_2611_18856_crsi_sim_physproof_synthesis.md' },
+          { kind: 'AUDIT', tag: 'U1 CRSI · +7', title: 'CRSI + SIM Wave 2 Receipt: Live Colab U1 ForgeSIM Bake-Off (12/12 Evolve, 8/12 Blind, -80.95% Rule-9 Probes), 138/138 Mutants & Cross-ISA Transfer', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_bakeoff_and_cross_isa_receipt.md' },
+          { kind: 'AUDIT', tag: 'SWEEP · REV 414', title: 'Live #lab/sweep 3-Pool Tri-Ultra GPU Marathon Receipt (Waves 1 & 2: 250M CERN LEE, 20D CROWN, 500k Kraft SAVI)', repo: 'forge', path: 'docs/research/2026-12-21_lab_sweep_wave1_wave2_gpu_marathon_receipt.md' },
           { kind: 'AUDIT', tag: 'KERNEL_REPLAYED', title: 'CNL-20261220-BEA0 Wave 2 WeakBSD Receipt: 14,695/14,695 .oleans & Stock Lean v4.34.1 leanchecker --fresh rc=0 (123.9m, 158.97 GiB HWM, 129,891 VMAs)', repo: 'physproof', path: 'docs/research/2026-12-21_weakbsd_wave2_kernel_replay_receipt.md' },
           { kind: 'AUDIT', tag: 'U1 PROVER', title: 'Forge Prover Swarm Receipt: DeepSeek-Prover-V2-7B + slean repl (14/24 Stock Lean v4.37.0, 78.6x Inner Loop)', repo: 'forge', path: 'docs/research/forge_prover_swarm_receipt.md' },
           { kind: 'AUDIT', tag: 'U2 PQC CT', title: 'Post-Quantum CT Superoptimizer Receipt: ML-KEM/X25519/Keccak (140M GPU Evals, 21/21 Z3 & SuperoptPQC.lean)', repo: 'forge', path: 'docs/research/pqc_superopt_receipt.md' },
@@ -996,6 +1017,8 @@ export const PANEL_DOCS = {
       {
         label: 'DUAL-KERNEL & EPISTEMIC GOVERNANCE',
         items: [
+          { kind: 'DR', tag: 'CRSI · SIM v1', title: 'Continual RSI, Problem-Indexed Self-Improvement Memory (arXiv:2611.18856v2) & Constitutional Neon Model-Floor Enforcement', repo: 'physproof', path: 'docs/research/2026-12-21_arxiv_2611_18856_crsi_sim_physproof_synthesis.md' },
+          { kind: 'AUDIT', tag: 'U1 CRSI · +7', title: 'CRSI + SIM Wave 2 Receipt: Colab U1 ForgeSIM Bake-Off (0 Stock False Greens), 138/138 Mutants & 23/23 Cross-ISA Retention', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_bakeoff_and_cross_isa_receipt.md' },
           { kind: 'AUDIT', tag: 'KERNEL_REPLAYED', title: 'CNL-20261220-BEA0 Wave 2 WeakBSD Receipt: Stock Lean v4.34.1 leanchecker --fresh rc=0 (14,695/14,695 .oleans, 158.97 GiB HWM, Clay DefEq)', repo: 'physproof', path: 'docs/research/2026-12-21_weakbsd_wave2_kernel_replay_receipt.md' },
           { kind: 'AUDIT', tag: 'SLEAN 1.7.0', title: 'Lean v4.37.0 vs. vjeux/slean 1.7.0 ABBA Receipt: Cross-Kernel leanchecker Parity, -97% VMAs & 4/4 Mutants Killed', repo: 'forge', path: 'docs/research/2026-12-20_slean_v437_ab_benchmark_receipt.md' },
           { kind: 'CNL', tag: 'CNL-20261220-3702', title: 'Noetheron & Autophysis Execution Architecture: .bdag/.edag Strangler-Fig & Dual Checkers', repo: 'physproof', path: 'docs/council/CNL-20261220-3702_noetheron_autophysis_execution_strategy.md' },
@@ -1035,6 +1058,8 @@ export const PANEL_DOCS = {
       {
         label: 'RECENT CAMPAIGN RECEIPTS',
         items: [
+          { kind: 'AUDIT', tag: 'U1 CRSI · +7', title: 'CRSI + SIM Wave 2 Receipt: Live Colab U1 ForgeSIM Bake-Off (12/12 Evolve, 8/12 Blind, -80.95% Rule-9 Probes) & Cross-ISA Transfer', repo: 'forge', path: 'docs/research/2026-12-21_crsi_sim_bakeoff_and_cross_isa_receipt.md' },
+          { kind: 'AUDIT', tag: 'SWEEP · REV 414', title: 'Live #lab/sweep 3-Pool Tri-Ultra GPU Marathon Receipt (Waves 1 & 2, 397 Frames, 20 Canaries)', repo: 'forge', path: 'docs/research/2026-12-21_lab_sweep_wave1_wave2_gpu_marathon_receipt.md' },
           { kind: 'AUDIT', tag: 'KERNEL_REPLAYED', title: 'CNL-20261220-BEA0 Wave 2 WeakBSD Kernel Replay & Stock leanchecker --fresh PASS Receipt (14,695/14,695 .oleans, 158.97 GiB HWM)', repo: 'physproof', path: 'docs/research/2026-12-21_weakbsd_wave2_kernel_replay_receipt.md' },
           { kind: 'AUDIT', tag: 'LANE 1 · U2', title: 'Lane 1 Receipt: 4D CartPole Q4.11 Polytope CROWN (2,199 Leaves) & Verified Metal 242-Insn .pcbm', repo: 'forge', path: 'docs/research/lane1_cartpole4d_receipt.md' },
           { kind: 'AUDIT', tag: 'LANE 2 · U1', title: 'Lane 2 Receipt: Strict-FP64 BlackJAX NUTS, IPM-BOED & Pure-Init Landauer/AlphaRecoil E4 Certs', repo: 'forge', path: 'docs/research/lane2_w2p2_fp64_receipt.md' },

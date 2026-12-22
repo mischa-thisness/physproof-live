@@ -25,6 +25,134 @@
   },
   "milestones": [
     {
+      "id": "crsi-sim-wave2-bakeoff-cross-isa-138-mutants",
+      "short_label": "CRSI · SIM +7 Blind · 138 Mutants",
+      "date_utc": "2026-12-22T00:45:00Z",
+      "title": "CRSI + Self-Improvement Memory Wave 2: Live Colab U1 ForgeSIM Bake-Off (12/12 Evolve, 8/12 Blind, -80.95% Rule-9 Probes), 138/138 Guard Mutants, Cross-ISA SystemSIM Transfer & <5 ms Neon-Floor Sentinel (v0.19.10)",
+      "summary": "Executed all six Continual RSI + Self-Improvement Memory (arXiv:2611.18856v2) Wave 2 engineering proposals end-to-end across all four repositories under Constitutional Model Policy Gate G0-Model (>= Gemini Neon everywhere; Gemini Helium strictly for corpus_module_swarm >= 50 modules; zero Argon/Flash/Carbon/Hydrogen/7B, strictly kernel_authority == 0, pyproject dependencies = [], +0 B Wasm/ROM & cold-boot delta): (1) ran a live 3-round ForgeSIM bake-off plus Round-4 Neon XHigh Rule-9 Prune Pass on Google Colab U1 via vjeux/slean v4.37.0-slean.1.7.0 (350 probes, 9.21 ms median, 1,506.71 MiB peak RSS, 0.00967 CU, 0 leaked VMs) with 100% stock Lean v4.37.0 verification (22 unique checks, 0 false greens) — lifting X_evolve 2/12 -> 12/12 while Rule-9 pruning cut R4 probes 80.95% (63 -> 12) and zeroed P5->P8 interlock rejections, and lifting one-shot blind X_heldout (zero SIM write, HeldOutLeakageError verified) 1/12 -> 8/12 (+7 blind gain, -72.1% probes vs baseline); (2) distilled all 10 historical blind /lean-audit catches (GUT-AUDIT-01..06, W2BSD-AUDIT-01..04) into deterministic $0 P5->P8 interlock checks + 4 new single-guard weakening mutants (134 -> 138/138 killed, 0 survived, 397/397 stdlib tests PASS); (3) proved RV64IM -> AArch64 + x86_64 cross-ISA SystemSIM transfer in pqc_superopt_swarm.py (21/21 verified kernels, 17.65% Gen 2-3 repair churn <= 40%, 23/23 RTL/CMOS/forged-LRAT + 5/5 PQC mutants retained, +0 B Wasm delta); (4) shipped <5 ms zero-dep SessionStart Neon-floor sentinel and optional ForgeSIM Phase 0/4/5 wiring in physproof-lean; and (5) indexed the synthesis and live bake-off receipt in physproof-live docs_data.js while exposing sim_memory in /forge-status.json and MCP physproof_forge_status.",
+      "commits": {
+        "physproof": "3a9cb83d",
+        "physproof_system": "228bc716",
+        "physproof_live": "d07f6cdd"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.10",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Zero kernel authority (kernel_authority == 0); stock Lean v4.37.0 cross-checked 22/22 unique bake-off proofs with 0 false greens; physproof-forge 397/397 stdlib tests PASS, 138/138 guard_mutation.py mutants killed (0 survived), G0-SPDX deps=[] PASS; physproof-system check_trust_surface.py + 27/27 tests PASS (+0 B Wasm delta); PhysProof check_lean_hygiene.py 0 violations across 1,795 files; physproof-live npm run verify 100% PASS (+0 B cold boot, 0 PII).",
+        "escape_hatches": 0,
+        "print_axioms": "No PhysProof kernel theorems or axioms altered; bake-off stock Lean v4.37.0 witnesses verified 4/7 blind held-out pure-CIC_0 ({}) and 4/5 standard CIC ([propext, Classical.choice, Quot.sound]) with 0 custom axioms and 0 escape hatches."
+      },
+      "metrics": {
+        "dual_b3_e3": 5,
+        "b3_edges": 18,
+        "e3_modules": 92,
+        "e3_witnesses": 2691,
+        "whole_headlines": 63,
+        "deep_dossiers": 1827,
+        "live_axioms": 72,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 7,
+        "val_404_dois": 0,
+        "wasm_proofs": 124
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 0,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [],
+        "root_gates": []
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "CRSI-AUDIT-01",
+          "title": "Fixed Matrix.trace False Positive in Prover Swarm Forbidden-Tactic Interlock",
+          "module": "PhysProof.Analysis.Matrix.DeterminantDerivative",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "FORBIDDEN_TACTIC_PATTERNS used bare \\btrace(?:_state|M)?\\b which falsely rejected legitimate Matrix.trace expressions on qi_matrix_commutator_trace_zero during bake-off interlock validation.",
+          "kernel_fix": "Tightened the regex to (?<!\\.)\\btrace(?:_state|M)?\\b in physproof-forge/forge/prover_swarm.py so dotted Mathlib projections (Matrix.trace) pass while standalone debug tactics (trace, trace_state, traceM) remain fail-closed."
+        },
+        {
+          "id": "CRSI-AUDIT-02",
+          "title": "Eliminated Goal-Body Type-Ascription Leak in Bake-Off Binder Parser",
+          "module": "PhysProof.Analysis.Operator.IntegerGramPSDCert",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Initial _BINDER_GROUP_RE scanned the full Lean signature including the goal body, matching (4 : Int) inside p15_gram_3x3_sylvester_cert as a phantom binder and blocking clean Rule-9 by decide emission.",
+          "kernel_fix": "Added balanced top-level _split_signature_and_goal() in physproof-forge/campaigns/crsi_sim_bakeoff.py so binder extraction stops strictly at the theorem return-type colon, unlocking 12/12 X_evolve and 8/12 blind X_heldout parity."
+        },
+        {
+          "id": "CRSI-AUDIT-03",
+          "title": "Closed GuardMutant 0-Count Telemetry Bug & Scrubbed Internal Memory ID Before Publish",
+          "module": "PhysProof.Validation.RootGates",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "scripts/generate_forge_status.py matched only MutantSpec( while guards/guard_mutation.py uses GuardMutant(, silently reporting guard_mutants_defined: 0 in /forge-status.json; additionally, draft bake-off receipt text included an internal memory ID flagged by publish_session_docs.py.",
+          "kernel_fix": "Updated generate_forge_status.py regex to \\b(?:GuardMutant|MutantSpec)\\s*\\( (restoring live 138/138 parity) and replaced internal reference text with public Gate G0-Model nomenclature (0 privacy findings across 25 Forge docs)."
+        },
+        {
+          "id": "CRSI-AUDIT-04",
+          "title": "Distilled All 10 Historical Blind /lean-audit Catches Into $0 P5->P8 Interlock + 4 New Mutants",
+          "module": "PhysProof.Foundations.InformationThermodynamics.PhysicalMDLSiliconBridge",
+          "severity": "critical",
+          "caught_before_merge": true,
+          "rejected_shortcut": "Historical blind /lean-audit catches (GUT-AUDIT-01..06, W2BSD-AUDIT-01..04) existed only as prose chronicle records, leaving off-kernel prover swarms able to re-emit _-silenced physical hypotheses, bumped Type* universes, Real.logb 2 0 vacuity, CIC_0 classical leaks, or LD_PRELOAD/precompileModules contamination.",
+          "kernel_fix": "Encoded all 10 failure patterns as deterministic zero-cost P5->P8 checks in check_epistemic_quality_interlock() with 10 regression fixtures and 4 dedicated single-guard weakening mutants in guards/guard_mutation.py (134 -> 138/138 killed, 0 survived)."
+        }
+      ],
+      "links": [
+        {
+          "kind": "article",
+          "repo": "physproof",
+          "label": "Read CRSI + SIM Synthesis (arXiv:2611.18856v2)",
+          "target": "docs/research/2026-12-21_arxiv_2611_18856_crsi_sim_physproof_synthesis.md"
+        },
+        {
+          "kind": "article",
+          "repo": "forge",
+          "label": "Read Colab U1 Bake-Off & Cross-ISA Receipt",
+          "target": "docs/research/2026-12-21_crsi_sim_bakeoff_and_cross_isa_receipt.md"
+        },
+        {
+          "kind": "article",
+          "repo": "forge",
+          "label": "Inspect Forge L6.5 TRUST.md (138/138 Mutants)",
+          "target": "TRUST.md"
+        },
+        {
+          "kind": "verify",
+          "label": "Verify #119 integer_gram_psd_cic0 (CIC_0)",
+          "target": "integer_gram_psd_cic0"
+        },
+        {
+          "kind": "article",
+          "repo": "forge",
+          "label": "Read slean v4.37.0 ABBA Benchmark Receipt",
+          "target": "docs/research/2026-12-20_slean_v437_ab_benchmark_receipt.md"
+        }
+      ]
+    },
+    {
       "id": "gut-pci-w2-cic0-closures-mdl-silicon-tauceti",
       "short_label": "124 Wasm \u00b7 PP-0248 \u00b7 MDL-596",
       "date_utc": "2026-12-21T21:40:00Z",

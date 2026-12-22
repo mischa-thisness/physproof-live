@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (`v0.19.10` — CRSI + Self-Improvement Memory Wave 2: Docs Indexing, `/forge-status.json` `sim_memory` & Signed `#journal` Milestone)
+- **4-Repo CRSI + SIM Docs Indexing & `/forge-status.json` `sim_memory` Telemetry (`public/docs_data.js`, `scripts/generate_forge_status.py`, `public/data/forge-status.json`, `src/{agent_interop,worker}.ts`, `tests/public_readonly_tier12.test.mjs` — 2026-12-21):**
+  - Indexed `physproof:docs/research/2026-12-21_arxiv_2611_18856_crsi_sim_physproof_synthesis.md`, `forge:docs/research/2026-12-21_crsi_sim_bakeoff_and_cross_isa_receipt.md`, and `forge:docs/research/2026-12-21_lab_sweep_wave1_wave2_gpu_marathon_receipt.md` across `DOC_META` and `PANEL_DOCS` (`index`, `journal`, `engine`, `verify`, `live`, `lab`), restoring `100%` 4-repo `docs/**/*.md` archive parity (`+0 B` cold boot).
+  - Fixed `scripts/generate_forge_status.py` static mutant counting (`GuardMutant|MutantSpec`, restoring `guard_mutants_defined: 138` parity with `TRUST.md`) and exposed the compact `sim_memory` summary (`physproof-forge-sim/v1`, `physproof-system-sim/v1`, `model_floor: "Gemini Neon"`, `rule9_prune_ready: true`, live Colab `U1` bake-off `2/12 -> 12/12` evolve / `1/12 -> 8/12` blind held-out / `-80.95%` Rule-9 probes / `0.00967 CU`, and `RV64IM -> AArch64/x86_64` `17.65%` repair churn / `23/23` mutant retention) in both `/forge-status.json` and Remote MCP `physproof_forge_status(section="summary")`.
+- **Signed `#journal` Milestone `crsi-sim-wave2-bakeoff-cross-isa-138-mutants` (`chronicle/milestones.json`, `public/data/{chronicle,history}.json`, `package.json`, `server.json`, `tests/wasm_and_worker.test.mjs` — 2026-12-21):**
+  - Recorded signed Chronicle Milestone #1 documenting the complete CRSI + SIM Wave 2 delivery across all 4 repos and `4` pre-merge audit catches (`CRSI-AUDIT-01..04`), recompiled `public/data/{chronicle,history}.json`, and bumped `ASSET_REV` to `0.19.10` (`/__edge_root_v144`).
+
 ### Changed
 - **Constitutional `Neon` Model-Floor Policy Charter (`AGENTS.md` — 2026-12-21):**
   - Pinned the PhysProof Constitutional Model Policy (`>= Gemini Neon` everywhere; `Gemini Helium` strictly for `run_scope="corpus_module_swarm"` with `target_module_count >= 50`; `0` `Argon`/`Flash`/`Carbon`/`Hydrogen`) in `AGENTS.md`.

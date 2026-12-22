@@ -3,10 +3,10 @@
   "repo": "mischa-thisness/physproof-forge",
   "layer": "Layer 6.5 (Zero-Trust Off-Kernel Synthesis & Gate-0 Anti-Goodhart Guards)",
   "license": "MIT",
-  "generated_at_utc": "2026-12-21T21:42:25Z",
-  "head_sha": "bd77f69",
-  "head_sha_short": "24a274a62cf1",
-  "head_commit_iso": "2026-12-21T11:31:32-08:00",
+  "generated_at_utc": "2026-12-22T00:43:01Z",
+  "head_sha": "cf56072453cd94473146e3ad9a3873d04f165ed7",
+  "head_sha_short": "cf56072453cd",
+  "head_commit_iso": "2026-12-21T16:39:42-08:00",
   "target_toolchain": "leanprover/lean4:v4.37.0",
   "kernel_authority": 0,
   "autonomous_rsi_default_enabled": false,
@@ -14,7 +14,7 @@
   "trust_contract": {
     "schema": "TRUST-SCHEMA-v1",
     "path": "TRUST.md",
-    "sha256": "114a3a404beb5d09a42ca92277eb7447f6ed7baee3634d2daef5e0cd9d0d5ca4",
+    "sha256": "ef3916d54bd157c76674fddc1ead8db8b3b85703de302b20f0cc1f8cc54e17d7",
     "ratchets": [
       {
         "key": "kernel_authority",
@@ -50,23 +50,66 @@
     "pins": {
       "pinned_sha": "99860bc06296ef032f6d18410fd7861c470bb977",
       "core_runtime": "Python >= 3.10 stdlib (0 third-party deps)",
-      "guard_mutants_killed": "125",
+      "guard_mutants_killed": "138",
       "planted_z233_transpose_mutant_rejected": "true",
-      "docs_count": "23",
+      "docs_count": "25",
       "duffing_certified_cells": "592"
     }
   },
   "counts": {
-    "guard_modules": 8,
-    "campaign_modules": 24,
+    "guard_modules": 9,
+    "campaign_modules": 25,
     "control_modules": 9,
     "wave2_modules": 12,
-    "forge_modules": 7,
-    "test_files": 43,
-    "test_cases": 366,
-    "guard_mutants_defined": 0,
-    "guard_mutants_killed_pinned": 125,
-    "docs_count": 24
+    "forge_modules": 8,
+    "test_files": 46,
+    "test_cases": 397,
+    "guard_mutants_defined": 138,
+    "guard_mutants_killed_pinned": 138,
+    "docs_count": 25
+  },
+  "sim_memory": {
+    "forge_sim_schema": "physproof-forge-sim/v1",
+    "system_sim_schema": "physproof-system-sim/v1",
+    "kernel_authority": 0,
+    "guard_mutants_killed": 138,
+    "model_floor": "Gemini Neon",
+    "default_model": "Gemini Neon (High)",
+    "helium_exception": "corpus_module_swarm (>= 50 modules)",
+    "sub_neon_open_weights_disabled": true,
+    "rule9_prune_ready": true,
+    "latest_bakeoff": {
+      "receipt_doc": "forge:docs/research/2026-12-21_crsi_sim_bakeoff_and_cross_isa_receipt.md",
+      "date_utc": "2026-12-21",
+      "compute_pool": "U1",
+      "evolve_baseline": "None/None",
+      "evolve_rule9_pruned": "None/None",
+      "heldout_baseline": "None/None",
+      "heldout_rule9_pruned": "None/None",
+      "heldout_delta": "+0",
+      "rule9_probe_reduction_pct": 80.95,
+      "slean_median_ms": 9.21,
+      "slean_peak_rss_mib": 1506.71,
+      "stock_lean_false_greens": 0,
+      "cu_consumed": 0.00967,
+      "sim_ledger_sha256": "08ea04bb2a5f571ceb014276b187f96ecb0375d0d9b46c6a91c0e8e1fd13e2e8",
+      "trust_tier": "class_c_empirical_unverified_by_kernel"
+    },
+    "cross_isa_transfer": {
+      "source_isa": "RV64IM",
+      "target_isas": [
+        "AArch64",
+        "x86_64"
+      ],
+      "verified_kernels_total": 21,
+      "transfer_verified_kernels": 14,
+      "repair_churn_ratio": 0.1765,
+      "repair_churn_cap": 0.4,
+      "mutant_retention": "23/23",
+      "pqc_mutants_killed": "5/5",
+      "wasm_bytes_delta": 0,
+      "transferred_ledger_sha256": "df7139d300132a245b7b6d4eb999ce7654015b23ee0b8028a7bc784d260d0858"
+    }
   },
   "guards": [
     {
@@ -78,8 +121,14 @@
     {
       "path": "guards/guard_mutation.py",
       "name": "guard_mutation",
-      "loc": 1448,
+      "loc": 1568,
       "summary": ""
+    },
+    {
+      "path": "guards/model_policy.py",
+      "name": "model_policy",
+      "loc": 280,
+      "summary": "Constitutional Model-Floor Policy Gate (`guards.model_policy`)."
     },
     {
       "path": "guards/ndjson_pin.py",
@@ -90,7 +139,7 @@
     {
       "path": "guards/pple_receipt.py",
       "name": "pple_receipt",
-      "loc": 449,
+      "loc": 462,
       "summary": "Pure-stdlib Split PPLE v1 Binary Encoder & Class-C Epistemic Receipt Validator."
     },
     {
@@ -162,6 +211,12 @@
       "summary": ""
     },
     {
+      "path": "campaigns/crsi_sim_bakeoff.py",
+      "name": "crsi_sim_bakeoff",
+      "loc": 1672,
+      "summary": ""
+    },
+    {
       "path": "campaigns/fleet_arbiter.py",
       "name": "fleet_arbiter",
       "loc": 671,
@@ -206,7 +261,7 @@
     {
       "path": "campaigns/overnight_sidecar.py",
       "name": "overnight_sidecar",
-      "loc": 894,
+      "loc": 1011,
       "summary": ""
     },
     {
@@ -224,7 +279,7 @@
     {
       "path": "campaigns/pqc_superopt_swarm.py",
       "name": "pqc_superopt_swarm",
-      "loc": 2645,
+      "loc": 2926,
       "summary": ""
     },
     {
@@ -236,7 +291,7 @@
     {
       "path": "campaigns/purity_overnight_runner.py",
       "name": "purity_overnight_runner",
-      "loc": 943,
+      "loc": 992,
       "summary": ""
     },
     {
@@ -260,7 +315,7 @@
     {
       "path": "campaigns/weakbsd_replay_runner.py",
       "name": "weakbsd_replay_runner",
-      "loc": 2956,
+      "loc": 3986,
       "summary": ""
     }
   ],
@@ -325,7 +380,7 @@
       "path": "wave2/benchmarks/colab_class_smelli_bench.py",
       "name": "colab_class_smelli_bench",
       "loc": 630,
-      "summary": "Gate G2-Phase2 Bounded Colab CPU High-RAM Linux Benchmark (`CNL-20261208-2E61` \u00a75)."
+      "summary": "Gate G2-Phase2 Bounded Colab CPU High-RAM Linux Benchmark (`CNL-20261208-2E61` §5)."
     },
     {
       "path": "wave2/benchmarks/rtx5090_sbi_calibration.py",
@@ -422,7 +477,13 @@
     {
       "path": "forge/prover_swarm.py",
       "name": "prover_swarm",
-      "loc": 2944,
+      "loc": 3308,
+      "summary": ""
+    },
+    {
+      "path": "forge/sim_ledger.py",
+      "name": "sim_ledger",
+      "loc": 886,
       "summary": ""
     },
     {
@@ -444,6 +505,7 @@
     "docs/council/CNL-20261208-2E61_wave2_physproof_forge_charter.md",
     "docs/mvw2_pilot_verdict_card.md",
     "docs/research/2026-12-20_slean_v437_ab_benchmark_receipt.md",
+    "docs/research/2026-12-21_crsi_sim_bakeoff_and_cross_isa_receipt.md",
     "docs/research/2026-12-21_lab_sweep_wave1_wave2_gpu_marathon_receipt.md",
     "docs/research/C3B_OPEN_ACCESS_AUDIT.md",
     "docs/research/DR-20261208-D203_wave2_physproof_forge_unified_physics.md",
