@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Targets.SpectralGap.GadgetSpectrum",
+  "fingerprints": {
+    "decl_sig_sha256": "58368c5631e3cb4f65ce18fa54c0c1116613e0fc7738bc0b87b9e38259baa788",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Without a valid layout, every state orthogonal to the vacuum costs at least one half.",
+    "formal_envelope": "Wrapped L × L grid with L ≥ 2, finitely many tiles, and an empty tile that fits nothing. Step 7 of 11 in the spectral gap proof.",
+    "proof_engine": "Propagates one bond's kind around the grid, then applies the penalty bound."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard Lean axioms only; `gadget_energy_ge` and `vacuum_zero_mode` are pinned."
+  },
+  "literature": {
+    "bib_keys": [
+      "CubittPerezGarciaWolf2015"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "CubittPerezGarciaWolf2015",
+        "ref": "Remark after Corollary 7",
+        "role": "Gapped side of the dichotomy"
+      },
+      "direct_formalized_source": {
+        "bib_key": "CubittPerezGarciaWolf2015",
+        "ref": "Remark after Corollary 7",
+        "role": "Gapped side of the dichotomy"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The bound is 1/2 at every size, with no error term.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "none",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Every size where no tiling exists or 3 does not divide L.",
+      "where_idealization_breaks": [
+        "Halting programs also keep the bound at the sizes that no layout fits."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Either all sites are empty, or something on the doughnut is a misfit or a qubit pulled two ways.",
+    "paper_vs_kernel_trap": "`gadget_energy_ge` rules out layouts at one size L; a gap for all sizes needs the absence of tilings at all of them.",
+    "key_equation_ascii": "no layout at L -> E >= 1/2 off the vacuum",
+    "glossary_anchors": [
+      "spectral-gap"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Inert empty tile",
+      "formal_binder": "(hv : VacuumFree R a₀)",
+      "what_breaks_if_dropped": "If the empty tile fitted another, half-empty layouts could cost nothing.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.25,
+    "information_weight": 0.15,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "many-body-condensed",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.SpectralGap.gadget_energy_ge",
+    "informal_claim": "No layout means energy at least one half off the vacuum.",
+    "key_tactic_idioms": [
+      "refine",
+      "by_contra",
+      "obtain"
+    ],
+    "anti_goodhart_lesson": "State the exact sizes where the bound holds.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove the exact value 2 - sqrt 2 for a frustrated pair."
+}

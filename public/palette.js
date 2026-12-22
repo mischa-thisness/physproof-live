@@ -22,6 +22,7 @@ export function createCommandPalette(actions) {
     ['VIEWS', 'Q · Empirical Quest (4-Wave Expedition & room=lab)', '#lab/quest', () => actions.switchView('lab', 'quest')],
     ['VIEWS', 'ζ · Zeta, Quantum Chaos & Entanglement Lab (DPP & SLOCC)', '#lab/zeta', () => actions.switchView('lab', 'zeta')],
     ['VIEWS', 'V2 · Empirical Lab v2 (5-Lens Atlas: Campaigns, Bridges, Omnibus)', '#lab/v2', () => actions.switchView('lab', 'v2')],
+    ['VIEWS', 'Δ · Undecidable Spectral Gap (Programs, Tiles & Spin Waves)', '#lab/gap', () => actions.switchView('lab', 'gap')],
     ['VIEWS', 'B · 4 Measure Bridges (alpha, CKM/tau_n, Kerr, Cosmology)', '#lab/bridges', () => actions.switchView('lab', 'bridges')],
     ['VIEWS', `Ω · Omnibus Validation Ledger (${COUNTS.predictions} Pred · ${COUNTS.refutations} Ref · ${COUNTS.bands} Bands)`, '#lab/omnibus', () => actions.switchView('lab', 'omnibus')],
     ['VIEWS', '8 · Toggle Parallel Live Feeds Drawer', '8 / L', () => actions.toggleLive()],

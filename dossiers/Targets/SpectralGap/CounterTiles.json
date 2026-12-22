@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Targets.SpectralGap.CounterTiles",
+  "fingerprints": {
+    "decl_sig_sha256": "42012bda43391ecf130ea207903a469d264fb679fefd62953a72856f108ed116",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines tiles for a counter machine and shows that any tiling of a wrapped grid forces the machine to halt.",
+    "formal_envelope": "Programs with increment, test and halt; a counter value v is a row with density 2^(-v). Step 2 of 11 in the spectral gap proof.",
+    "proof_engine": "Sums digits along each row; a clock multiplies by 3/2 or 3/4."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard Lean axioms only; `halts_of_tilesTorus` covers every size L > 0."
+  },
+  "literature": {
+    "bib_keys": [
+      "CubittPerezGarciaWolf2015",
+      "Minsky1961"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Minsky1961",
+        "ref": "Counter machines",
+        "role": "Universality of machines with a few counters"
+      },
+      "direct_formalized_source": {
+        "bib_key": "CubittPerezGarciaWolf2015",
+        "ref": "Remark after Corollary 7",
+        "role": "Encoding computation in local rules"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Tiles for arithmetic on row averages replace a drawn Turing machine tape.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "none",
+      "physlib_physlean": "none",
+      "coq_rocq": "Counter machines in the Undecidability library.",
+      "isabelle_afp": "none",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Any program and any set of counters.",
+      "where_idealization_breaks": [
+        "Only the direction from tilings to halting is here."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Each row is one step of the program. A clock that rises by fifths and drops by octaves can never return to its start.",
+    "paper_vs_kernel_trap": "`exists_halt_row` rests on 3^L never being a power of 2, so removing the clock would allow a looping program to tile.",
+    "key_equation_ascii": "tiling at some L > 0 -> program halts",
+    "glossary_anchors": [
+      "computability-bb-ck"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Nonempty grid",
+      "formal_binder": "[NeZero L]",
+      "what_breaks_if_dropped": "At L = 0 the grid is the infinite plane and rows have no finite sum.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.05,
+    "computation_weight": 0.85,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.SpectralGap.halts_of_tilesTorus",
+    "informal_claim": "A wrapped tiling forces the program to halt.",
+    "key_tactic_idioms": [
+      "by_contra",
+      "ring",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Rule out looping runs that would close up on the torus.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Reduce the number of tiles."
+}

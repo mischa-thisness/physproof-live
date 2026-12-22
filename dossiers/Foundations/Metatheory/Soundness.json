@@ -1,8 +1,8 @@
 {
   "module": "PhysProof.Foundations.Metatheory.Soundness",
   "fingerprints": {
-    "decl_sig_sha256": "9d618670b14ddcb3cc64e37b2f37ed38a873ca087609e9764ba98677840f0f7e",
-    "axiom_closure_sha256": "d4e9a1210dcfcce518371a233ebce1c8f9627cc73119a388791d2487c7e6c2c3",
+    "decl_sig_sha256": "25283b0b18b4814fce205652295cddf761efefb365d6b029f5b6bcfa931c4d45",
+    "axiom_closure_sha256": "516073845a6f6a74f043035998cb7c55224b22eea196e0c4e18deebe00bb5b85",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
   "coverage_tier": "standard",
@@ -12,8 +12,8 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Transports closedness, weakening, and typehood from vendored Lean4Lean while axiomatizing type uniqueness.",
-    "formal_envelope": "Wraps Lean4LeanAdapter for IsDefEq.closedN', IsDefEq.weakN, and IsDefEq.isType; declares custom axioms.",
+    "plain_thesis": "Transports closedness, weakening and typehood from vendored Lean4Lean, and states unique typing as a hypothesis.",
+    "formal_envelope": "Wraps Lean4LeanAdapter for `IsDefEq.closedN'`, `IsDefEq.weakN` and `IsDefEq.isType`; one custom axiom, `typeCheck_sound`.",
     "proof_engine": "Transports Lean4Lean theorems across Lean4LeanAdapter, constructs Cantor-pairing encoders."
   },
   "epistemic_audit": {
@@ -21,9 +21,10 @@
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
-      "PhysProof.Metatheory.no_injective_venv_byte_encoder"
+      "PhysProof.Metatheory.no_injective_venv_byte_encoder",
+      "PhysProof.Metatheory.not_uniq_without_wellFormed_ctx"
     ],
-    "audit_notes": "Carries two custom axioms (IsDefEq.uniq and typeCheck_sound) AND an active."
+    "audit_notes": "Carries one custom axiom (typeCheck_sound) and one sorry. The former axiom IsDefEq.uniq was false for ill-formed contexts and is retired."
   },
   "literature": {
     "bib_keys": [
@@ -63,7 +64,7 @@
     "regime_and_breakdown": {
       "validity_envelope": "Pure E0 type-theoretic metatheory, Cantor-pairing Godel numbering.",
       "where_idealization_breaks": [
-        "Type uniqueness and typeCheck_sound remain custom axioms."
+        "`typeCheck_sound` is still a custom axiom, and unique typing is assumed where it is used."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -78,8 +79,8 @@
   },
   "pedagogy": {
     "physical_picture": "Transports Lean4LeanAdapter typing lemmas over VEnv alongside Cantor-pairing encodings into byte-tape simulators.",
-    "paper_vs_kernel_trap": "IsDefEq.uniq and typeCheck_sound are declared as axioms here, and the module also carries a sorry.",
-    "key_equation_ascii": "IsDefEq(env, n, ctx, e, e', A) -> IsDefEq(env, n, ctx ++ ctx', e, e', A);  axiom type",
+    "paper_vs_kernel_trap": "`IsDefEq.uniq_of_uniqueTypingConjecture` takes the conjecture as a hypothesis; `typeCheck_sound` is an axiom, and the module carries a sorry.",
+    "key_equation_ascii": "IsDefEq(env, n, ctx, e, e', A) -> IsDefEq(env, n, ctx ++ ctx', e, e', A)",
     "glossary_anchors": [
       "isdefeq",
       "custom-axiom",
@@ -88,11 +89,11 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Context de Bruijn closure in IsDefEq.weakN",
-      "formal_binder": "(hCl : Lean4LeanAdapter.CtxClosed (Lean4LeanAdapter.toV))",
-      "what_breaks_if_dropped": "Without hCl : Lean4LeanAdapter.CtxClosed (Lean4LeanAdapter.toVExprCtx ctx), binder types inside ctx could carry dangling de Bruijn indices, invalidating IsDefEq.closedN' and IsDefEq.weakN.",
-      "witness_kind": "structural_boundary",
-      "kernel_witness_decl": null,
+      "hypothesis_label": "Well-formed context in unique typing",
+      "formal_binder": "(hOn : Lean4LeanAdapter.OnCtx env n (Lean4LeanAdapter.toVExprCtx ctx))",
+      "what_breaks_if_dropped": "An ill-formed context types a variable without giving its type a sort.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.Metatheory.not_uniq_without_wellFormed_ctx",
       "witness_module": null
     }
   ],
@@ -119,5 +120,5 @@
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Discharge custom axioms IsDefEq.uniq and typeCheck_sound via full."
+  "open_next_step": "Prove `typeCheck_sound`, and unique typing for declared environments."
 }

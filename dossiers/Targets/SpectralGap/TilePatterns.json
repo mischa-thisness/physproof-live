@@ -1,0 +1,118 @@
+{
+  "module": "PhysProof.Targets.SpectralGap.TilePatterns",
+  "fingerprints": {
+    "decl_sig_sha256": "1888426a1245e2a2f1e92738ab8ae75c40f771b53fc36068360aa0dffe37dd81",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "A wrapped tiling exists at some size exactly when the program halts.",
+    "formal_envelope": "Any counter program I and start point p₀; a run of N rows is drawn with rows of period 4^N. Step 3 of 11 in the spectral gap proof.",
+    "proof_engine": "Digits are differences of floors, so carries stay below 8."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard Lean axioms only; `tiles_iff_halts` was also accepted by independent checkers."
+  },
+  "literature": {
+    "bib_keys": [
+      "CubittPerezGarciaWolf2015",
+      "Minsky1961"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Minsky1961",
+        "ref": "Counter machines",
+        "role": "Universality of machines with a few counters"
+      },
+      "direct_formalized_source": {
+        "bib_key": "CubittPerezGarciaWolf2015",
+        "ref": "Remark after Corollary 7",
+        "role": "Halting decides between two kinds of spectrum"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The equivalence is about wrapped grids of any size, not the infinite plane.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "none",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "lean-wang proves the plane version of the domino problem."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Every program; the size L is not bounded in advance.",
+      "where_idealization_breaks": [
+        "The smallest size that tiles is not computed."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A finished run is copied row by row into a square that repeats like wallpaper, then wraps onto a doughnut.",
+    "paper_vs_kernel_trap": "`tiles_iff_halts` asks for some L > 0, so failing at the sizes tried so far says nothing about halting.",
+    "key_equation_ascii": "(exists L > 0, TilesTorus L) <-> ProgHalts",
+    "glossary_anchors": [
+      "computability-bb-ck"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive size",
+      "formal_binder": "0 < L",
+      "what_breaks_if_dropped": "At L = 0 the statement would be about the infinite plane.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.05,
+    "computation_weight": 0.85,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.SpectralGap.tiles_iff_halts",
+    "informal_claim": "Wrapped tilings exist exactly for halting programs.",
+    "key_tactic_idioms": [
+      "omega",
+      "split_ifs",
+      "simp"
+    ],
+    "anti_goodhart_lesson": "Prove both directions; one alone is not a reduction.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Bound the smallest tiling size by the run length."
+}

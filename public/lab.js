@@ -540,6 +540,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     { id: 'lab-tab-v2', key: 'v2', icon: 'lab-v2', label: '8. EMPIRICAL LAB v2 · 5-LENS ATLAS' },
     { id: 'lab-tab-silicon', key: 'silicon', icon: 'lab-silicon', label: '9. SILICON · CIC₀' },
     { id: 'lab-tab-sweep', key: 'sweep', icon: 'lab-sweep', label: '10. LIVE SWEEP · GPU OBSERVATORY' },
+    { id: 'lab-tab-gap', key: 'gap', icon: 'lab-gap', label: '11. UNDECIDABLE SPECTRAL GAP (PP-0253)' },
   ];
   const V2_LENS_ALIASES = Object.freeze({
     v2: 'campaigns',
@@ -583,6 +584,11 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   const sweepPanel = domEl('div', 'lab-sweep-panel');
   sweepPanel.id = 'lab-sweep-panel';
   sweepPanel.hidden = true;
+  let gapLabController = null;
+  let gapLabLoading = false;
+  const gapPanel = domEl('div', 'lab-gap-panel');
+  gapPanel.id = 'lab-gap-panel';
+  gapPanel.hidden = true;
 
   async function ensurePiLabMounted() {
     if (piLabController || piLabLoading) return;
@@ -609,6 +615,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     zetaLabController?.setPaused?.(labViewPaused || activeLabKey !== 'zeta');
     siliconLabController?.setPaused?.(labViewPaused || activeLabKey !== 'silicon');
     sweepLabController?.setPaused?.(labViewPaused || activeLabKey !== 'sweep');
+    gapLabController?.setPaused?.(labViewPaused || activeLabKey !== 'gap');
   }
 
   async function ensureQuestLabMounted() {
@@ -691,6 +698,20 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     }
   }
 
+  async function ensureGapLabMounted() {
+    if (gapLabController || gapLabLoading) return;
+    gapLabLoading = true;
+    try {
+      const { mountGapLabPanel } = await import(`./lab_gap.js${new URL(import.meta.url).search}`);
+      gapLabController = await mountGapLabPanel(gapPanel, { onOpenSource, onVerifyProof, getProofMap });
+      syncChildLabPause();
+    } catch (err) {
+      gapPanel.textContent = `SPECTRAL GAP LAB ERR: ${err.message || err}`;
+    } finally {
+      gapLabLoading = false;
+    }
+  }
+
   async function ensureV2LabMounted(initialLens = 'campaigns') {
     activeV2Lens = initialLens || 'campaigns';
     if (v2LabController) {
@@ -733,11 +754,12 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     const isZeta = key === 'zeta';
     const isSilicon = key === 'silicon';
     const isSweep = key === 'sweep';
+    const isGap = key === 'gap';
     const isV2 = key === 'v2';
     const isLandauer = key === 'landauer';
     const isCrypto = key === 'crypto';
     const isSpectral = key === 'spectral';
-    const hideBellCtrls = isPi || isQuest || isZeta || isSilicon || isSweep || isV2 || isLandauer || isCrypto || isSpectral;
+    const hideBellCtrls = isPi || isQuest || isZeta || isSilicon || isSweep || isGap || isV2 || isLandauer || isCrypto || isSpectral;
     tbBadge.textContent = isPi
       ? 'THE π LAB · 3-RUNG'
       : isQuest
@@ -748,6 +770,8 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
             ? 'SILICON · CIC₀ (axioms = ∅)'
             : isSweep
               ? 'LIVE GPU OBSERVATORY · COMBO A'
+              : isGap
+              ? 'UNDECIDABILITY · PP-0253'
               : isV2
                 ? 'EMPIRICAL LAB v2 · 5-LENS'
                 : isLandauer
@@ -767,6 +791,8 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
             ? 'Bit from Electron → It from Bit · SKY130 CMOS & Axiom Archaeology'
             : isSweep
               ? 'Real-Time Kerr Horizon, FP64 Cosmology & CERN CMS Dimuon Sweep (U1 + U2)'
+              : isGap
+              ? 'Which Materials Have an Energy Gap? No Program Can Always Tell'
               : isV2
                 ? 'Campaigns E4/E3.5, 4 Measure Bridges & Omnibus Validation Ledger'
                 : isLandauer
@@ -786,6 +812,8 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
             ? 'lab.silicon.cic0_tier'
             : isSweep
               ? 'lab.sweep.epistemic'
+              : isGap
+              ? 'lab.gap.scope'
               : isV2
                 ? 'lab.v2.architecture'
                 : isLandauer
@@ -799,6 +827,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     btnSource.hidden = hideBellCtrls;
     btnIndex.hidden = hideBellCtrls;
     btnGraph.hidden = hideBellCtrls;
+    jsonLink.hidden = isGap;
     if (isV2) {
       const shardHref = activeV2Lens === 'omnibus'
         ? '/lab-omnibus.json'
@@ -846,6 +875,7 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
     if (target === 'zeta') ensureZetaLabMounted();
     if (target === 'silicon') ensureSiliconLabMounted();
     if (target === 'sweep') ensureSweepLabMounted();
+    if (target === 'gap') ensureGapLabMounted();
     if (target === 'v2') ensureV2LabMounted(activeV2Lens);
     syncChildLabPause();
     if (notify && typeof onTabChange === 'function') {
@@ -1668,8 +1698,9 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
   labPanels.set('v2', v2Panel);
   labPanels.set('silicon', siliconPanel);
   labPanels.set('sweep', sweepPanel);
+  labPanels.set('gap', gapPanel);
 
-  rootEl.append(toolbar, labTabBar, grid, landPanel, cryptoPanel, specPanel, piPanel, questPanel, zetaPanel, v2Panel, siliconPanel, sweepPanel);
+  rootEl.append(toolbar, labTabBar, grid, landPanel, cryptoPanel, specPanel, piPanel, questPanel, zetaPanel, v2Panel, siliconPanel, sweepPanel, gapPanel);
   setActiveLab(initialTab || 'bell', false);
 
   return {
@@ -1707,6 +1738,10 @@ export async function mountLabCockpit(rootEl, hooks = {}) {
       if (sweepLabController) {
         sweepLabController.destroy?.();
         sweepLabController = null;
+      }
+      if (gapLabController) {
+        gapLabController.destroy?.();
+        gapLabController = null;
       }
       labVerifySeq++;
     },

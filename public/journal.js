@@ -799,6 +799,12 @@ export function renderHistoryCurves(containerEl, historyDoc, { compact = false, 
   containerEl.replaceChildren(grid);
 }
 
+// An entry can also record something that had already reached main.
+const catchTally = (list, label) => {
+  const late = list.filter((c) => c.caught_before_merge === false).length;
+  return `${list.length - late} ${label}${late ? ` · ${late} FOUND ON MAIN` : ''}`;
+};
+
 /**
  * Mount the lazy-loaded Epistemic Chronicle (#journal) cockpit.
  */
@@ -1598,7 +1604,7 @@ export async function mountJournalView(rootEl, opts = {}) {
         if (idx === 0 || activeMilestoneId === m.id) auditBox.open = true;
         const sum = domEl('summary', 'j-audit-summary');
         sum.append(
-          domEl('span', 'c-sorry', `⚑ ADVERSARIAL AUDIT CATCHES (${catches.length} CAUGHT & FIXED BEFORE MERGE)`),
+          domEl('span', 'c-sorry', `⚑ ADVERSARIAL AUDIT CATCHES (${catchTally(catches, 'CAUGHT & FIXED BEFORE MERGE')})`),
           domEl('span', 'j-muted', 'click to expand/collapse')
         );
         const list = domEl('div', 'j-audit-list');
@@ -2096,7 +2102,7 @@ export async function mountJournalView(rootEl, opts = {}) {
         all.push({ ...ac, phase: m.short_label, date_utc: m.date_utc });
       }
     }
-    if (catchesPillEl) catchesPillEl.textContent = `${all.length} SHORTCUTS CAUGHT BEFORE MERGE`;
+    if (catchesPillEl) catchesPillEl.textContent = catchTally(all, 'SHORTCUTS CAUGHT BEFORE MERGE');
     const grid = domEl('div', 'j-catches-grid');
     for (const ac of all) {
       const card = domEl('article', 'j-catch-card');

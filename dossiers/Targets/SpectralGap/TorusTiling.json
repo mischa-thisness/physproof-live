@@ -1,0 +1,116 @@
+{
+  "module": "PhysProof.Targets.SpectralGap.TorusTiling",
+  "fingerprints": {
+    "decl_sig_sha256": "b98c4b46037ee63eda5d8a16ce534253157c25a647f0179b77e143ba594df2e5",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Defines when a set of tiles covers an L × L grid whose opposite edges are joined.",
+    "formal_envelope": "A tile set is any pair of relations H and V on any type. Step 1 of 11 in the spectral gap proof.",
+    "proof_engine": "Reduces coordinates modulo the period with ZMod.castHom."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard Lean axioms only; `TilesTorus.mul` and `tilesTorus_of_periodic` are pinned by assert_pure_kernel."
+  },
+  "literature": {
+    "bib_keys": [
+      "CubittPerezGarciaWolf2015"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "CubittPerezGarciaWolf2015",
+        "ref": "Remark after Corollary 7",
+        "role": "Undecidable gap on a grid with periodic boundaries"
+      },
+      "direct_formalized_source": {
+        "bib_key": "CubittPerezGarciaWolf2015",
+        "ref": "Remark after Corollary 7",
+        "role": "Undecidable gap on a grid with periodic boundaries"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Treats wrapped grids only, never open squares.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "No tiling of a torus by tile relations found.",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "lean-wang treats Wang tilings of the plane."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Every size and every type of tile, finite or not.",
+      "where_idealization_breaks": [
+        "Tilings of an open square are not covered."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Floor tiles on a doughnut: the last column must fit the first, and the top row must fit the bottom.",
+    "paper_vs_kernel_trap": "ZMod 0 is the integers, so `TilesTorus` at size 0 would mean the infinite plane; later theorems ask for 0 < L.",
+    "key_equation_ascii": "TilesTorus L -> TilesTorus (k * L)",
+    "glossary_anchors": [
+      "computability-bb-ck"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Horizontal period",
+      "formal_binder": "(hx : ∀ y, Function.Periodic (fun x => t x y) P)",
+      "what_breaks_if_dropped": "The last column need not fit the first one when the pattern wraps.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.1,
+    "computation_weight": 0.8,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "compute-info-silicon",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.SpectralGap.TileRel.TilesTorus.mul",
+    "informal_claim": "A tiling of the wrapped L grid repeats to tile the wrapped kL grid.",
+    "key_tactic_idioms": [
+      "simpa",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Check the seam where the grid wraps, not only neighbours inside it.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "State the open-square version that Corollary 7 needs."
+}

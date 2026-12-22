@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (`v0.19.23` — Undecidable Spectral Gap Lab)
+- **Eleventh `#lab` Panel, `#lab/gap` (`public/lab_gap.{js,css}`, `public/{lab,pre_route,palette,viz_kit}.js`, `crates/physproof-tips/src/catalog.rs`, `public/tips.wasm`, `tests/{lab_gap,ui_bugs}.test.mjs`, `README.md`, `AGENTS.md`, `public/llms.txt` — 2026-12-22):**
+  - Shows how PhysProof proves that no program can always tell a gapped quantum material from a gapless one (`PP-0253`). A visitor picks or writes a two-counter program and sees whether its tile pattern closes on a torus, can break single digits, steps the 3/2 clock that never returns to 1, and moves the spin wave whose energies `1 - cos(2πk/L)` close the gap.
+  - Everything shown is computed in the page: the run, every tile rule of the repeating block, and the energies of all `262,144` layouts of a `3 × 3` sample. The panel separates what Lean proves from what the page computes and what was worked out by hand, and lists what the theorem does not say.
+  - `CHECK THE TILE PROOF HERE` appears once `proofs.json` lists `spectral_gap_tiles_iff_halts`. That closure (`4.06 MB` gzipped, `6,322` declarations) passes `kernel.wasm` in under two seconds but is not published yet.
+  - Loaded only when opened: `+0 B` on the first visit. It stops drawing when hidden and honours `prefers-reduced-motion`.
+- **Journal Entry for `PP-0253` (`chronicle/milestones.json`, `scripts/chronicle_build.py`, `public/journal.js`, `tests/wasm_and_worker.test.mjs` — 2026-12-22):**
+  - Records the retired axioms, what the audits caught, and what is not proved. Journal links may now point to `#lab/gap`, and the page counts separately what was found on `main`. `ASSET_REV` is `0.19.23` (`/__edge_root_v157`).
+- **Dossiers for the 13 New Modules, 67 Live Axioms (`dossiers/Targets/SpectralGap/*.json`, `dossiers/Targets/SpectralGapUndecidability.json`, `dossiers/Foundations/Metatheory/{GraphModel,UniqueTyping,Soundness,Lean4LeanAdapter}.json`, `dossiers/Axioms/{LiveAxiomInventory,MathLibDebt}.json`, `public/data/env-manifest.json` — 2026-12-22):**
+  - Thirteen dossiers added and five updated. `SpectralGapUndecidability` no longer says that it declares three custom axioms, and it lists what is not proved.
+  - The stored Lean export takes in a fresh run of `#formalization_env_v2_file` for these modules only. Live project axioms go from `72` to `67`: three spectral-gap axioms are now theorems, and two metatheory axioms were false.
+
 ### Added (Corpus Sync Check Before a PhysProof Push)
 - **`npm run check:sync` and a PhysProof pre-push hook (`scripts/presync_check.py`, `tests/presync_check.test.mjs`, `AGENTS.md` — 2026-12-22):**
   - Three corpus syncs were stopped by an outdated `citation_lock.json` or a missing or outdated dossier, each found only after the push. The new command runs the sync's hygiene, extraction and dossier checks on throwaway copies of the exact commits, and names the fix. Replaying those three pushes reports each error.

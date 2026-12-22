@@ -1,9 +1,9 @@
 {
   "module": "PhysProof.Targets.SpectralGapUndecidability",
   "fingerprints": {
-    "decl_sig_sha256": "07acc9b986b7f81169ff5be5e0ec63af9dfae5b385fcbc7c8ffa49ef197f145c",
-    "axiom_closure_sha256": "00782a8776acf5ff434ccc5b2f944e93c497b74e14c682d3cb4456a556e6f4b5",
-    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+    "decl_sig_sha256": "9f92d56b8fe313702906902de5163472c1a436bb7d7fb5c36675bdba23ee7f31",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
   },
   "coverage_tier": "standard",
   "provenance": {
@@ -12,12 +12,12 @@
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Formalizes Primcodable 2D periodic-torus Gaussian-rational.",
-    "formal_envelope": "Assembles d^(L^2)-by-d^(L^2) 2D periodic lattice matrices.",
-    "proof_engine": "Tensor-index embedding, primitive-recursive Gaussian."
+    "plain_thesis": "No algorithm can tell gapped from gapless two-body materials on wrapped grids.",
+    "formal_envelope": "Frustration-free interactions with norm at most 3; the gap is at least 1/2 at every size, or energies become dense in an interval.",
+    "proof_engine": "Reduces halting to tilings of a torus and tilings to spin waves."
   },
   "epistemic_audit": {
-    "headline_scope_grade": "none",
+    "headline_scope_grade": "clauses",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [
@@ -25,38 +25,41 @@
       "PhysProof.CubittPerezWolfEncodingProperty.halts_implies_gapless",
       "PhysProof.CubittPerezWolfEncodingProperty.spectral_gap_undecidable",
       "PhysProof.CubittPerezWolfTheorem1Property.spectral_gap_undecidable",
+      "PhysProof.exists_gapped_not_certified",
       "PhysProof.finiteVolumeAssemblyControl_not_hermitian",
+      "PhysProof.gapped_or_gapless_undecidable",
       "PhysProof.halting_iff_gapped_not_halting_iff_gapless",
       "PhysProof.spectral_gap_undecidable",
       "PhysProof.spectral_gap_undecidable_of_halting_iff_gapped"
     ],
-    "audit_notes": "Zero sorrys, but declares THREE custom axioms."
+    "audit_notes": "No custom axioms and no sorry. The three former axioms are theorems with unchanged statements. CubittPerezWolfTheorem1Property, with halting equal to gapped, is still unproved."
   },
   "literature": {
     "bib_keys": [
-      "CubittPerezGarciaWolf2015"
+      "CubittPerezGarciaWolf2015",
+      "Cubitt2022SpectralGapForumPi"
     ],
     "lineage": {
       "origin": {
         "bib_key": "CubittPerezGarciaWolf2015",
-        "ref": "Main theorem, undecida",
-        "role": "Establishes that deciding thermodynamic-limit spectral."
+        "ref": "Remark after Corollary 7",
+        "role": "Undecidable gap with periodic boundaries"
       },
       "direct_formalized_source": {
-        "bib_key": "CubittPerezGarciaWolf2015",
-        "ref": "Thm. 1.1 and Sec. 2, translation-invariant 2D lattice s",
-        "role": "Specifies rational-algebraic two-body lattice interactions and the halting-to-gaplessness reduction interface."
+        "bib_key": "Cubitt2022SpectralGapForumPi",
+        "ref": "Remark after Corollary 7",
+        "role": "Undecidable gap with periodic boundaries"
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Proves fixed-size L finite-volume gap positivity.",
+    "hypothesis_delta": "Levels per site grow with the program. Theorem 3 (fixed number) and Corollary 7 (open edges) are not proved.",
     "ecosystem_parity": {
-      "novelty_class": "first_in_lean4",
-      "mathlib4": "Combines Mathlib Nat.Partrec halting undecidability.",
-      "physlib_physlean": "No quantum spin-lattice Hamiltonian complexity.",
-      "coq_rocq": "Coq Undecidability Library covers halting.",
-      "isabelle_afp": "Isabelle AFP covers Turing halting.",
-      "other_lean": "First Lean 4 formalization of."
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Nat.Partrec halting problem.",
+      "physlib_physlean": "none",
+      "coq_rocq": "Undecidability library covers halting.",
+      "isabelle_afp": "Turing machine halting.",
+      "other_lean": "lean-wang: Wang tilings of the plane."
     }
   },
   "empirical": {
@@ -67,9 +70,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Translation-invariant 2D nearest-neighbor spin.",
+      "validity_envelope": "Wrapped L × L grids, nearest neighbours, rational entries.",
       "where_idealization_breaks": [
-        "Thermodynamic-limit undecidability requires."
+        "Gapless means small gaps at infinitely many sizes, not at all of them."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -83,18 +86,19 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Models 2D periodic spin Hamiltonians via LatticeHamiltonianDesc whose finite-volume gaps are computable yet thermodynamic-limit gappedness is undecidable under halting encodings.",
-    "paper_vs_kernel_trap": "Unlike Cubitt-Perez-Garcia-Wolf's full constructive encoding, spectral_gap_undecidable delegates the halting-to-Hamiltonian reduction to axioms cubitt_perez_wolf_encoding, cubitt_perez_wolf_encoding_computable, and cubitt_perez_wolf_encoding_halting.",
-    "key_equation_ascii": "Computable encode /\\ (forall c, Halts c <-> ~hasS)",
+    "physical_picture": "Each program becomes a material. If it never stops, the gap stays open; if it stops, spin waves close it.",
+    "paper_vs_kernel_trap": "Here halting means gapless, the opposite of the paper's Theorem 3, and `finite_lattice_gap_decidable` shows any single size is decidable.",
+    "key_equation_ascii": "program halts <-> material is gapless",
     "glossary_anchors": [
+      "spectral-gap",
       "computability-bb-ck"
     ]
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Halting-to-gaplessness reduction equivalence",
-      "formal_binder": "(h_halting : ∀ c, (Nat.Partrec.Code.eval c 0))",
-      "what_breaks_if_dropped": "Without the halting-equivalence binder h_halting.",
+      "hypothesis_label": "Enumerable test",
+      "formal_binder": "(hp : REPred p)",
+      "what_breaks_if_dropped": "Taking p to be the property of having a gap would then refute `exists_gapped_not_certified`.",
       "witness_kind": "structural_boundary",
       "kernel_witness_decl": null,
       "witness_module": null
@@ -105,21 +109,33 @@
     "computation_weight": 0.55,
     "information_weight": 0.15,
     "unification_role": "domain_theorem",
-    "primary_pillar": "compute-info-silicon",
+    "primary_pillar": "operator-spectral",
     "cross_pillar_bridges": []
   },
   "metrology_si": null,
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
-    "headline_decl": "PhysProof.LatticeHamiltonianDesc.computable_finiteVolumeHasGap",
-    "informal_claim": "For any fixed lattice dimension L, the predicate.",
+    "headline_decl": "PhysProof.gapped_or_gapless_undecidable",
+    "informal_claim": "No partial algorithm separates uniformly gapped from gapless materials.",
     "key_tactic_idioms": [
-      "have",
-      "exact"
+      "obtain",
+      "refine",
+      "omega"
     ],
-    "anti_goodhart_lesson": "Separate unconditional constructive theorems like.",
+    "anti_goodhart_lesson": "Say which boundary, which norm and which dimension the theorem covers.",
     "difficulty_tier": "grad_research"
   },
-  "explorer_hooks": null,
-  "open_next_step": "Formalize Kitaev-Feynman clock Hamiltonians."
+  "explorer_hooks": {
+    "wasm_proof_keys": [],
+    "lab_cockpit": "gap",
+    "soc_block": null,
+    "os_rom": null,
+    "featured_decls": [
+      {
+        "decl": "PhysProof.gapped_or_gapless_undecidable",
+        "role": "primary"
+      }
+    ]
+  },
+  "open_next_step": "Fix the number of levels per site, as in Theorem 3."
 }

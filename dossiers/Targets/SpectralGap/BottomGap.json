@@ -1,0 +1,117 @@
+{
+  "module": "PhysProof.Targets.SpectralGap.BottomGap",
+  "fingerprints": {
+    "decl_sig_sha256": "68113dec8898f4644f990f300a2cd0700204ce19dbac05e26cd3de3d770d7cb6",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Turns an energy bound on states orthogonal to a zero mode into a gap between the two lowest eigenvalues.",
+    "formal_envelope": "A symmetric operator on a finite-dimensional complex space with a nonzero zero mode ω. Step 8 of 11 in the spectral gap proof.",
+    "proof_engine": "Finds a mix of the two lowest eigenvectors that is orthogonal to ω."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard Lean axioms only; `gap_ge_of_form` is pinned by assert_pure_kernel."
+  },
+  "literature": {
+    "bib_keys": [
+      "CubittPerezGarciaWolf2015"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "CubittPerezGarciaWolf2015",
+        "ref": "Remark after Corollary 7",
+        "role": "Gap between the two lowest eigenvalues"
+      },
+      "direct_formalized_source": {
+        "bib_key": "CubittPerezGarciaWolf2015",
+        "ref": "Remark after Corollary 7",
+        "role": "Gap between the two lowest eigenvalues"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The gap counts multiplicity, so a degenerate ground state gives 0.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "LinearMap.IsSymmetric.eigenvalues, sorted in decreasing order.",
+      "physlib_physlean": "none",
+      "coq_rocq": "none",
+      "isabelle_afp": "none",
+      "other_lean": "none"
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Finite dimension; δ may be any real number.",
+      "where_idealization_breaks": [
+        "Infinite systems need a limit over sizes."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "If every state that avoids the calm one costs δ, then the second-lowest level sits δ above the lowest.",
+    "paper_vs_kernel_trap": "Mathlib sorts eigenvalues downwards, so `gap_ge_of_form` takes the largest index as the lowest level.",
+    "key_equation_ascii": "(forall v _|_ w, <v,Tv> >= d|v|^2) -> E1 - E0 >= d",
+    "glossary_anchors": [
+      "spectral-gap"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Exact zero mode",
+      "formal_binder": "(hTω : T ω = 0)",
+      "what_breaks_if_dropped": "Without it the lowest eigenvalue could be positive and the difference smaller than δ.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.6,
+    "computation_weight": 0.2,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.SpectralGap.gap_ge_of_form",
+    "informal_claim": "A form bound off one zero mode bounds the gap.",
+    "key_tactic_idioms": [
+      "by_contra",
+      "positivity",
+      "linarith"
+    ],
+    "anti_goodhart_lesson": "Count eigenvalues with multiplicity.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Give the matching upper bound from two trial states."
+}

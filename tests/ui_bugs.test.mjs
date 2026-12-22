@@ -186,3 +186,55 @@ test('Package 5 browser verification (Chrome): glossary->#verify visibility & te
     await cdp.close();
   }
 });
+
+test('#lab/gap in Chrome: no errors, no sideways scroll, verdicts follow the program, proof button only when listed', async (t) => {
+  const chromeBin = findChromeBinary();
+  if (!chromeBin) {
+    t.skip('No local Chromium/Chrome binary available');
+    return;
+  }
+  const { srv, port } = await startStaticServer();
+  t.after(() => closeServer(srv));
+  const chrome = await launchChrome(chromeBin);
+  t.after(() => chrome.shutdown());
+  for (const [width, height, mobile] of [[1440, 900, false], [375, 812, true]]) {
+    const cdp = await openCdpPage(chrome.cdpPort, 'about:blank');
+    try {
+      await cdp.send('Page.bringToFront');
+      await cdp.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
+      await cdp.send('Page.addScriptToEvaluateOnNewDocument', { source: "window.__errs=[];addEventListener('error',(e)=>__errs.push(e.message));addEventListener('unhandledrejection',(e)=>__errs.push(String(e.reason)));" });
+      await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}/#lab/gap` });
+      const out = await cdp.evalJs(`(async () => {
+        const until = async (f) => { for (let i = 0; i < 100; i++) { const v = f(); if (v) return v; await new Promise((r) => setTimeout(r, 50)); } return null; };
+        const panel = await until(() => document.querySelector('#lab-gap-panel .gp-root')?.closest('#lab-gap-panel'));
+        if (!panel) return { mounted: false };
+        const says = (re) => until(() => (re.test(panel.textContent) ? true : null));
+        const chip = (name) => [...panel.querySelectorAll('button')].find((b) => b.textContent === name);
+        const stops = await says(/Stops after 3 steps/);
+        chip('Count forever').click();
+        const never = await says(/never/i);
+        const wide = panel.scrollWidth - panel.clientWidth;
+        const { mountGapLabPanel, TILE_PROOF_KEY } = await import('/lab_gap.js');
+        const offered = [];
+        for (const all of [[], [{ key: TILE_PROOF_KEY }]]) {
+          const box = document.createElement('div');
+          let asked = null;
+          const c = await mountGapLabPanel(box, { onVerifyProof: (k) => { asked = k; }, getProofMap: () => ({ all }) });
+          const b = [...box.querySelectorAll('button')].find((x) => x.textContent === 'CHECK THE TILE PROOF HERE');
+          if (!b.hidden) b.click();
+          offered.push([b.hidden, asked]);
+          c.destroy();
+        }
+        return { mounted: true, stops, never, wide, offered, key: TILE_PROOF_KEY, errs: window.__errs };
+      })()`);
+      assert.equal(out.mounted, true, `${width}px: the panel mounts`);
+      assert.equal(out.stops, true, `${width}px: the first program stops`);
+      assert.equal(out.never, true, `${width}px: a program that never stops says so`);
+      assert.ok(out.wide <= 0, `${width}px: no sideways scroll (${out.wide}px)`);
+      assert.deepEqual(out.offered, [[true, null], [false, out.key]], `${width}px: the proof button needs a listed proof`);
+      assert.deepEqual(out.errs, [], `${width}px: no errors`);
+    } finally {
+      await cdp.close();
+    }
+  }
+});

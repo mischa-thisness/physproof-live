@@ -48,6 +48,7 @@
     };
     const subCss = {
       sweep: ['lab-sweep-css-link', '/lab_sweep.css'],
+      gap: ['lab-gap-css-link', '/lab_gap.css'],
       zeta: ['lab-zeta-css-link', '/lab_zeta.css'],
       pi: ['lab-pi-css-link', '/lab_pi.css'],
       quest: ['lab-quest-css-link', '/lab_quest.css'],

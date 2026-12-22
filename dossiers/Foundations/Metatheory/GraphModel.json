@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Foundations.Metatheory.GraphModel",
+  "fingerprints": {
+    "decl_sig_sha256": "39102dab1929ded43e6ab46fffee9a4926eb71c402ba52953e565be7e1d4304c",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Interprets the Lean4Lean typing rules in Scott's graph model, where everything is a set of natural numbers.",
+    "formal_envelope": "Sorts, functions, application, function types and constants, with universe levels evaluated.",
+    "proof_engine": "Closure operators stand for types; `sound` is an induction on typing derivations."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard Lean axioms only; `sound` is pinned by assert_pure_kernel."
+  },
+  "literature": {
+    "bib_keys": [
+      "Carneiro2024",
+      "DeepMindFormalPapers2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "Carneiro2024",
+        "ref": "Conjecture 7",
+        "role": "Unique typing left open"
+      },
+      "direct_formalized_source": {
+        "bib_key": "DeepMindFormalPapers2026",
+        "ref": "Lean4Lean typing rules",
+        "role": "Vendored rules being modelled"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "A model for the declarative rules, not for the running kernel.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "none",
+      "physlib_physlean": "none",
+      "coq_rocq": "MetaCoq studies principal types for its own calculus.",
+      "isabelle_afp": "none",
+      "other_lean": "Lean4Lean states unique typing as a conjecture."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Environments whose constants and rules the model satisfies.",
+      "where_idealization_breaks": [
+        "Inductive types, quotients and literals are outside the fragment."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "A mock universe made of number sets, where equal expressions must land on the same set.",
+    "paper_vs_kernel_trap": "`sound` shows equal terms share a value; terms with the same value need not be provably equal.",
+    "key_equation_ascii": "G |- a = b : A -> [a] = [b] and [a] in [A]",
+    "glossary_anchors": [
+      "isdefeq",
+      "lean4"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Modelled environment",
+      "formal_binder": "(hE : Models C E)",
+      "what_breaks_if_dropped": "A constant or rule that the model does not satisfy breaks the induction.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.0,
+    "computation_weight": 0.8,
+    "information_weight": 0.2,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "empirical-epistemic",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.GraphModel.sound",
+    "informal_claim": "Definitionally equal terms have equal values.",
+    "key_tactic_idioms": [
+      "induction",
+      "funext",
+      "rcases"
+    ],
+    "anti_goodhart_lesson": "State which rules a model covers before using it.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add inductive types to the model."
+}

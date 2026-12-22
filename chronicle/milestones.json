@@ -25,6 +25,170 @@
   },
   "milestones": [
     {
+      "id": "spectral-gap-undecidable-axioms-retired",
+      "short_label": "Spectral gap · axioms 72→67",
+      "date_utc": "2026-12-22T19:02:51Z",
+      "title": "No Program Can Always Tell Whether a Quantum Material Has an Energy Gap: 3 Axioms Proved, 2 False Ones Removed (PP-0253)",
+      "summary": "PhysProof assumed through three axioms that the spectral gap is undecidable. Lean now proves it for periodic grids whose number of levels per site grows with the program (the remark after Corollary 7 of arXiv:1502.04573). Theorem 3, with that number fixed, is not proved. Two axioms saying that every term has only one type were false and are gone. Live project axioms fall from 72 to 67. See #lab/gap.",
+      "commits": {
+        "physproof": "57abef95",
+        "physproof_system": "0c78c565",
+        "physproof_live": "455aee2"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.23",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "Five independent rounds before the merge: four by Gemini, one by two fresh Claude reviewers. Each Gemini round first rejected the change: over the claimed match with the paper, a repair resting on a false axiom, a bound without a theorem, and wrong counts. All of that is fixed. None found an error in the spectral-gap proofs. The root build (25,409 jobs) and all ten shard gates pass, eight root linters report 0 errors in 68,923 declarations, and the ninth reports only its 7 pinned findings. leanchecker replays the 15 modules with new proofs. nanoda, con-ron and con-leche accept the exported proofs, and con-ron --compare matches the three old axioms with the theorems that replace them.",
+        "escape_hatches": 0,
+        "print_axioms": "gapped_or_gapless_undecidable, exists_gapped_not_certified and tiles_iff_halts: [propext, Classical.choice, Quot.sound]."
+      },
+      "metrics": {
+        "dual_b3_e3": 5,
+        "b3_edges": 18,
+        "e3_modules": 92,
+        "e3_witnesses": 2691,
+        "whole_headlines": 66,
+        "deep_dossiers": 1854,
+        "live_axioms": 67,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 7,
+        "val_404_dois": 0,
+        "wasm_proofs": 126
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 13,
+        "live_axioms": -5,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Foundations.Metatheory.GraphModel",
+          "PhysProof.Foundations.Metatheory.UniqueTyping",
+          "PhysProof.Targets.SpectralGap.BondMatrix",
+          "PhysProof.Targets.SpectralGap.BottomGap",
+          "PhysProof.Targets.SpectralGap.CounterTiles",
+          "PhysProof.Targets.SpectralGap.EntangledGadget",
+          "PhysProof.Targets.SpectralGap.GadgetEncoding",
+          "PhysProof.Targets.SpectralGap.GadgetSpectrum",
+          "PhysProof.Targets.SpectralGap.LoaderProgram",
+          "PhysProof.Targets.SpectralGap.MagnonBand",
+          "PhysProof.Targets.SpectralGap.PenaltyLaplacian",
+          "PhysProof.Targets.SpectralGap.TilePatterns",
+          "PhysProof.Targets.SpectralGap.TorusTiling"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Targets.SpectralGapUndecidability",
+          "PhysProof.Foundations.Metatheory.Lean4LeanAdapter",
+          "PhysProof.Foundations.Metatheory.Soundness"
+        ],
+        "root_gates": [
+          "PhysProof.Axioms.AxiomLists",
+          "PhysProof.Axioms.LiveAxiomInventory",
+          "PhysProof.Axioms.MathLibDebt",
+          "PhysProof.Validation.HeadlineScopeLedger",
+          "PhysProof.Validation.RootGates",
+          "PhysProof.Validation.TagRegistry"
+        ]
+      },
+      "pp_tags": [
+        "PP-0253"
+      ],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "GAP-AUDIT-01",
+          "title": "The First Version Lost Its Gap Only Because Two States Had the Same Energy",
+          "module": "PhysProof.Targets.SpectralGap.MagnonBand",
+          "severity": "critical",
+          "caught_before_merge": true,
+          "rejected_shortcut": "In the first version a stopping program closed the gap only through two states of exactly equal lowest energy. That met the library's definition of \"no gap\", but it is not what physicists mean by gapless.",
+          "kernel_fix": "Every bond now also acts on a spin. On a finished pattern of side L, a multiple of 3, each 1 - cos(2*pi*k/L) is proved to be an energy level (gadgetDesc_band), so the levels crowd together from 0 to 2 as L grows."
+        },
+        {
+          "id": "GAP-AUDIT-02",
+          "title": "Two Axioms on Unique Typing Were False, on main",
+          "module": "PhysProof.Foundations.Metatheory.Lean4LeanAdapter",
+          "severity": "critical",
+          "caught_before_merge": false,
+          "rejected_shortcut": "Both assumed that a term has only one type, up to equality: IsDefEq.uniq in any context, even a malformed one, and uniq_through_adapter in any ordered environment. From either one Lean could prove anything. No theorem in the library depended on them.",
+          "kernel_fix": "Both are gone, and Lean proves the opposite of each. IsDefEq.uniq_of_uniqueTypingConjecture states what the first really needs: a well-formed context, and the conjecture in the Lean4Lean paper that types are unique."
+        },
+        {
+          "id": "GAP-AUDIT-03",
+          "title": "The First Repair Had Only Moved the Contradiction to the Other Axiom",
+          "module": "PhysProof.Foundations.Metatheory.UniqueTyping",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "The first repair added the missing assumption to IsDefEq.uniq and proved it from uniq_through_adapter. But that axiom is false as well, so the proof was worthless.",
+          "kernel_fix": "The repair was replaced. A set model after Dana Scott (1976) also proves that, in environments built from declarations, equal universes have equal levels and no universe equals a function type."
+        },
+        {
+          "id": "GAP-AUDIT-04",
+          "title": "A Strength Limit of 3 Was Quoted Without a Theorem Behind It",
+          "module": "PhysProof.Targets.SpectralGapUndecidability",
+          "severity": "medium",
+          "caught_before_merge": true,
+          "rejected_shortcut": "The write-up said that the neighbour rule has operator norm at most 3. That was only a numerical observation.",
+          "kernel_fix": "gadgetDesc_interaction_norm_le proves the bound, and it is now part of the main theorem's statement."
+        },
+        {
+          "id": "GAP-AUDIT-05",
+          "title": "Under a Promise, a Program May Run Forever on Other Inputs",
+          "module": "PhysProof.Targets.SpectralGapUndecidability",
+          "severity": "high",
+          "caught_before_merge": true,
+          "rejected_shortcut": "The theorem covered only programs that always answer, while the text described a promise problem, where a program may run forever whenever the promise is broken.",
+          "kernel_fix": "gapped_or_gapless_undecidable now covers partial programs. The repair led to a stronger theorem, exists_gapped_not_certified: any listable test that never accepts a gapless material misses one with a gap of at least 1/2 at every size."
+        }
+      ],
+      "links": [
+        {
+          "kind": "lab",
+          "label": "Open the lab: a program becomes a material",
+          "target": "gap"
+        },
+        {
+          "kind": "article",
+          "repo": "physproof",
+          "label": "What changed in the library (changelog)",
+          "target": "CHANGELOG.md"
+        },
+        {
+          "kind": "article",
+          "repo": "physproof",
+          "label": "What PhysProof trusts, and what it still assumes",
+          "target": "TRUST.md"
+        },
+        {
+          "kind": "article",
+          "repo": "physproof",
+          "label": "Roadmap: operators and spectra",
+          "target": "roadmaps/P1_OperatorSpectral/README.md"
+        },
+        {
+          "kind": "article",
+          "repo": "live",
+          "label": "What changed on this site (changelog)",
+          "target": "CHANGELOG.md"
+        }
+      ]
+    },
+    {
       "id": "pbr-theorem-psi-ontology",
       "short_label": "PBR Theorem · PP-0252",
       "date_utc": "2026-12-22T13:24:38Z",
@@ -5184,8 +5348,8 @@
       "issue": "PhysProof#5",
       "wave": "Wave 1A",
       "summary": "Systematically retire remaining provable axioms and epistemic debt without ever weakening theorem statements or smuggling vacuous predicates.",
-      "done": "native_decide 24->0 (ratcheted <=0), unusedPhysicsHyp 58->7, 7 frontier axioms retired (79->72 live, 44->51 retired), and WightmanTheory.hasClassicalLimit witnessed (37/40 = 100% of native PhysProof.* premise heads).",
-      "remaining": "Retire tractable MathlibDebt (13 active) & unlistedLiveAxiomItems (11 active), audit 9 degenerateStatementItems, and witness remaining 3 vendored OAI.EntropyPhotonNumber.* premise heads.",
+      "done": "native_decide 24->0 (ratcheted <=0), unusedPhysicsHyp 58->7, 12 axioms retired (79->67 live, 44->56 retired; two of them were false), and WightmanTheory.hasClassicalLimit witnessed (37/40 = 100% of native PhysProof.* premise heads).",
+      "remaining": "Retire tractable MathlibDebt (9 active) & unlistedLiveAxiomItems (10 active), audit 9 degenerateStatementItems, and witness remaining 3 vendored OAI.EntropyPhotonNumber.* premise heads.",
       "links": [
         {
           "kind": "verify",
