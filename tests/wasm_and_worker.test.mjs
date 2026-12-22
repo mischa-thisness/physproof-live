@@ -2511,7 +2511,8 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   // 1. Compiled chronicle.json & history.json schema + invariants
   assert.equal(chronicleDoc.schema, 'ppl-chronicle-v1');
   assert.ok(Array.isArray(chronicleDoc.milestones) && chronicleDoc.milestones.length >= 6, 'chronicle.json must have >= 6 milestones');
-  assert.equal(chronicleDoc.milestones[0].id, 'lab-sweep-wave3-kernel-replay-v437', 'Latest milestone must be lab-sweep-wave3-kernel-replay-v437');
+  assert.equal(chronicleDoc.milestones[0].id, 'pbr-theorem-psi-ontology', 'Latest milestone must be pbr-theorem-psi-ontology');
+  assert.ok(chronicleDoc.milestones.some((m) => m.id === 'lab-sweep-wave3-kernel-replay-v437'), 'lab-sweep-wave3-kernel-replay-v437 must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'crsi-sim-wave3-five-proposals-145-mutants'), 'crsi-sim-wave3-five-proposals-145-mutants must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'bsd-w03-radcom-cliff-conron-and-cleanroom-gems'), 'bsd-w03-radcom-cliff-conron-and-cleanroom-gems must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'crsi-sim-wave2-bakeoff-cross-isa-138-mutants'), 'crsi-sim-wave2-bakeoff-cross-isa-138-mutants must remain in chronicle milestones');
@@ -6046,9 +6047,11 @@ test('v0.18.56 significant-session live-feed DISPATCH destination links (#journa
   const milestonesDoc = JSON.parse(fs.readFileSync(path.join(ROOT, 'chronicle', 'milestones.json'), 'utf8'));
   const topMs = milestonesDoc.milestones[0];
 
-  assert.equal(topMs.id, 'lab-sweep-wave3-kernel-replay-v437');
+  assert.equal(topMs.id, 'pbr-theorem-psi-ontology');
   assert.ok(topMs.adversarial_audit_catches.length >= 4);
-  assert.ok(Array.isArray(topMs.links) && topMs.links.length >= 5);
+  assert.ok(Array.isArray(topMs.links) && topMs.links.length >= 3);
+  const sweepW3Ms = milestonesDoc.milestones.find((m) => m.id === 'lab-sweep-wave3-kernel-replay-v437');
+  assert.ok(sweepW3Ms && sweepW3Ms.adversarial_audit_catches.length >= 4 && Array.isArray(sweepW3Ms.links) && sweepW3Ms.links.length >= 5);
   const bsdW3Ms = milestonesDoc.milestones.find((m) => m.id === 'bsd-w03-radcom-cliff-conron-and-cleanroom-gems');
   assert.ok(bsdW3Ms && bsdW3Ms.adversarial_audit_catches.length >= 4 && Array.isArray(bsdW3Ms.links) && bsdW3Ms.links.length >= 5);
   const gutPciW2Ms = milestonesDoc.milestones.find((m) => m.id === 'gut-pci-w2-cic0-closures-mdl-silicon-tauceti');

@@ -1,13 +1,13 @@
 {
   "schema": "physproof-citation-lock-v1",
-  "generated_at_utc": "2026-12-21T21:39:23Z",
+  "generated_at_utc": "2026-12-22T13:16:56Z",
   "sources": {
-    "references_bib_sha256": "75acca313e632af77407c1d39c738ceadea1665715a866eec29681fa83b6fc43",
-    "tag_registry_sha256": "1cd5c375b83c103332067c67134b56f58a78ee1aa41d91c1e1deb39f17a8b69d",
+    "references_bib_sha256": "72001c9e193eaa1b79d843f46c46775f13d8e83ac5bf9b19c7ed902ff2b6b8e3",
+    "tag_registry_sha256": "76340e7593d13a589d5c6238dc12fcd44950d13e1b6463ff94c3fcafe7a5d492",
     "validation_dois_sha256": "65f417ee303c2b6a98073ddf7586d666401c253f9376ff50cd22ae28d6361ca6",
     "validation_doi_count": 213,
-    "references_bib_count": 265,
-    "total_canonical_entries": 468
+    "references_bib_count": 266,
+    "total_canonical_entries": 470
   },
   "bib_to_canonical": {
     "Aaronson2020": "doi:10.1145/3427361.3427369",
@@ -213,6 +213,7 @@
     "Popper1959": "doi:10.4324/9780203994627",
     "PrimeNumberTheoremAnd": "manual:PrimeNumberTheoremAnd",
     "Proesmans2020FiniteTimeLandauer": "doi:10.1103/physrevlett.125.100602",
+    "PuseyBarrettRudolph2012": "doi:10.1038/nphys2309",
     "PyateckiiShapiro1951": "manual:PyateckiiShapiro1951",
     "Rado1962": "doi:10.1002/j.1538-7305.1962.tb00480.x",
     "RamdasEtAl2023": "doi:10.1214/23-sts894",
@@ -441,6 +442,36 @@
         "title": "On convergence of the Flint Hills series",
         "authors": [
           "Max A. Alekseyev"
+        ],
+        "year": 2011,
+        "container": "arXiv"
+      },
+      "semantic_match": true,
+      "notes": ""
+    },
+    "arxiv:1111.3328": {
+      "canonical_key": "arxiv:1111.3328",
+      "kind": "arxiv",
+      "identifier": "1111.3328",
+      "stores": [
+        "TagRegistry.lean",
+        "references.bib"
+      ],
+      "bib_keys": [
+        "PuseyBarrettRudolph2012"
+      ],
+      "files": [],
+      "source_sha256": "c8d2e4e8b40aa68d3b293030be6afcadc53af793fce00fb4181bc6d6e159686e",
+      "status": "verified",
+      "retracted": false,
+      "provider": "arxiv_atom",
+      "checked_at_utc": "2026-12-22T13:16:56Z",
+      "resolved": {
+        "title": "On the reality of the quantum state",
+        "authors": [
+          "Matthew F. Pusey",
+          "Jonathan Barrett",
+          "Terry Rudolph"
         ],
         "year": 2011,
         "container": "arXiv"
@@ -5233,6 +5264,35 @@
       },
       "semantic_match": true,
       "notes": "validation_only_doi"
+    },
+    "doi:10.1038/nphys2309": {
+      "canonical_key": "doi:10.1038/nphys2309",
+      "kind": "doi",
+      "identifier": "10.1038/nphys2309",
+      "stores": [
+        "references.bib"
+      ],
+      "bib_keys": [
+        "PuseyBarrettRudolph2012"
+      ],
+      "files": [],
+      "source_sha256": "ce834a0b163644a58bcd08efce918fcbdccab8409c99ed45694598d92fe8289e",
+      "status": "verified",
+      "retracted": false,
+      "provider": "crossref",
+      "checked_at_utc": "2026-12-22T13:16:56Z",
+      "resolved": {
+        "title": "On the reality of the quantum state",
+        "authors": [
+          "Pusey, Matthew F.",
+          "Barrett, Jonathan",
+          "Rudolph, Terry"
+        ],
+        "year": 2012,
+        "container": "Nature Physics"
+      },
+      "semantic_match": true,
+      "notes": ""
     },
     "doi:10.1038/nphys3863": {
       "canonical_key": "doi:10.1038/nphys3863",

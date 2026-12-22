@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (Pusey–Barrett–Rudolph Theorem, `PP-0252`)
+- **`PBRTheorem` Dossier, Journal Milestone & Corpus Refresh (`dossiers/Physics/Quantum/PBRTheorem.json`, `dossiers/Validation/TagRegistry.json`, `chronicle/milestones.json`, `public/data/*`, `tests/wasm_and_worker.test.mjs` — 2026-12-22):**
+  - The dossier states the theorem's scope: it rules out overlapping distributions only for models with independent preparations, covers exact statistics only, and does not show that the quantum state is real.
+  - `#journal/pbr-theorem-psi-ontology` records the result and four pre-merge catches, including the control theorem that was replaced.
+  - The stored Lean export takes in a fresh `#formalization_env_v2_file` run for this module only. `vendor.bin` is unchanged.
+
 ### Added (`v0.19.21` — Pure-`CIC_0` Browser Wasm Closure `#126` `wave3_unstable_ctrl_cic0`, Direct `#lab/sweep` Wasm Verify Pill & `147`-Mutant `/forge-status.json` Sync)
 - **Browser Wasm Closure `#126` (`public/data/proofs.json`, `public/data/epistemic_manifest.json`, R2 `proofs/wave3_unstable_ctrl_cic0.ndjson.gz` — 2026-12-22):**
   - Exported `PhysProof.Targets.NeuralControl.KernelReplay.Wave3UnstableCtrlCert` via built-in Lean `v4.37.0` `leanexport 3.1.0` (`539` decls, `157.2 KiB` gz / `1,026,630 B` raw, `ndjson_pin --tier zero_axiom` `policy_ok = true`, `0` axioms / `0` Quot / `0` opaque, independently corroborated in `36.81 s` 1T unmodified `nanoda_lib 0.4.33` `kernel.wasm`), expanding curated browser Wasm closures `125 -> 126` (`83` `PhysProof` + `43` `physproof-system`, `56` pure-`CIC_0`).

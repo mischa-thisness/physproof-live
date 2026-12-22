@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.Quantum.PBRTheorem",
+  "fingerprints": {
+    "decl_sig_sha256": "88f81e57f4a29846b8d73f05e7550a08d5cd17b494e08ef2757d816ba011cc23",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "aeee51f59f7eca4b77f06cb52d7f2acdd74ab10fd285997ac8e31bd62fa9458b"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "If separately prepared systems have independent real states, distributions of real states for two different pure quantum states cannot overlap.",
+    "formal_envelope": "Exact Born statistics, finite dimension, pure states, every copy number.",
+    "proof_engine": "A joint measurement whose every outcome rules out one preparation, found by an intermediate-value argument."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "clauses",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.PBR.pbr_premises_satisfiable",
+      "PhysProof.PBR.overlapping_models_without_independence",
+      "PhysProof.PBR.independence_not_removable"
+    ],
+    "audit_notes": "Standard axioms only. The noise-robust bound, Eq. (7), is not included."
+  },
+  "literature": {
+    "bib_keys": [
+      "PuseyBarrettRudolph2012"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "PuseyBarrettRudolph2012",
+        "ref": "Main theorem",
+        "role": "Original no-go theorem"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PuseyBarrettRudolph2012",
+        "ref": "arXiv:1111.3328",
+        "role": "Exact zero-noise case"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "States are compared as density matrices, so kets differing by a phase count as equal.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not surveyed.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Zero noise and exact preparation independence.",
+      "where_idealization_breaks": [
+        "Real experiments have noise, which needs the robust bound."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Suppose one hidden real state could come from either of two quantum states. Prepare several copies independently and every copy may land there, yet some joint measurement gives each outcome probability zero for one of the preparations.",
+    "paper_vs_kernel_trap": "This does not prove the quantum state is real. It rules out overlap only for models with independent preparations; without that premise, overlapping models exist.",
+    "key_equation_ascii": "psi != phi ==> mu_psi and mu_phi are mutually singular",
+    "glossary_anchors": [
+      "assert-pure-kernel",
+      "warrant-fidelity"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Preparation independence",
+      "formal_binder": "hM : forall n, (M n).PreparationIndependent",
+      "what_breaks_if_dropped": "Every non-orthogonal pair has models whose distributions overlap.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.PBR.overlapping_models_without_independence",
+      "witness_module": "PhysProof.Physics.Quantum.PBRTheorem"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.4,
+    "computation_weight": 0.1,
+    "information_weight": 0.5,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "quantum-info",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.PBR.pbr_theorem",
+    "informal_claim": "Distinct pure states have mutually singular ontic distributions in preparation-independent models.",
+    "key_tactic_idioms": [
+      "obtain",
+      "refine",
+      "simpa"
+    ],
+    "anti_goodhart_lesson": "Test a control against the whole family the theorem assumes, not one copy number.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Prove the noise-robust bound, Eq. (7)."
+}

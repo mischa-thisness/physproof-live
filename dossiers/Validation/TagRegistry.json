@@ -1,7 +1,7 @@
 {
   "module": "PhysProof.Validation.TagRegistry",
   "fingerprints": {
-    "decl_sig_sha256": "23712a56de3d1c97d32df7c71bbf02cc769359cfa6ff59bbbca311f16ec6f541",
+    "decl_sig_sha256": "52a831d7de0a0f07264dba3028c2214179b09245b6cfb82688dddb636d2ec2e8",
     "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
   },
@@ -13,7 +13,7 @@
   },
   "summary": {
     "plain_thesis": "Assigns unique PP-XXXX tags, @[phys_tier] purity pins.",
-    "formal_envelope": "Checks 35 kernel declarations in TagRegistry.",
+    "formal_envelope": "Checks 67 kernel declarations in TagRegistry.",
     "proof_engine": "Verified via Lean 4 kernel (have, simp)."
   },
   "epistemic_audit": {
@@ -24,7 +24,7 @@
       "PhysProof.TagRegistry.compactSimpleG2_nontrivial",
       "PhysProof.TagRegistry.quadMassAction_not_zero_el"
     ],
-    "audit_notes": "Deterministic kernel_only harness audit (35 decls, grade=none)."
+    "audit_notes": "Deterministic kernel_only harness audit (67 decls, grade=none)."
   },
   "literature": {
     "bib_keys": [
