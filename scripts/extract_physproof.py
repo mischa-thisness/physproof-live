@@ -2064,6 +2064,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Extract PhysProof into PPL3 + PPLG + tags.json + meta.json")
     parser.add_argument("--physproof-dir", help="Path to local PhysProof repository")
     parser.add_argument("--system-dir", help="Optional path to local physproof-system repository for live trust-surface scan")
+    parser.add_argument("--forge-dir", help="Optional path to local physproof-forge repository for its trust contract and epistemic_manifest.json (default: next to physproof-live)")
     parser.add_argument(
         "--out-dir",
         default=str(Path(__file__).resolve().parent.parent / "public" / "data"),
@@ -2606,7 +2607,7 @@ def main() -> None:
     sys_dir_resolved = resolve_system_dir(args.system_dir)
     trust_surface = compute_trust_surface(repo, sys_dir_resolved)
     repo_root_live = Path(__file__).resolve().parent.parent
-    forge_cand = (repo_root_live.parent / "physproof-forge").resolve()
+    forge_cand = Path(args.forge_dir or repo_root_live.parent / "physproof-forge").resolve()
     proofs_json_p = out_dir / "proofs.json"
     if not proofs_json_p.is_file():
         proofs_json_p = repo_root_live / "public" / "data" / "proofs.json"

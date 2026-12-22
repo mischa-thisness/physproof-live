@@ -18,6 +18,7 @@ SKIP_DIRS = {
     "__pycache__",
     "_physproof_src",
     "_physproof_system_src",
+    "_physproof_forge_src",
     "_fresh",
     "_lake_src",
 }

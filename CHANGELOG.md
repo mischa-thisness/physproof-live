@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (Public Certificate Kept Up to Date)
+- **Every Corpus Sync Replaces `/epistemic-manifest.json` (`.github/workflows/ci.yml`, `scripts/extract_physproof.py` — 2026-12-22):**
+  - The site serves this file from storage, and no job refreshed the stored copy. After `v0.19.24` it still named `124` proofs and the library commit of the day before, while the site had `127`. The sync built a fresh file on every run but never uploaded it.
+  - The sync now uploads it right after `meta.json`, reads it back, and fails if it names another commit or number of proofs than `/meta.json` and `/proofs.json`.
+  - It also checks out `physproof-forge` and passes it on with the new `--forge-dir`. Without it the file had no `forge_sha` and no hash of the forge's `TRUST.md`. The forge's trust contract in `/meta.json` is now current as well. `scripts/privacy_scan.py` skips this checkout like the other two, because the forge's tests contain made-up addresses and tokens that would stop every sync.
+  - Scheduled runs compared only the library commit, so a release that adds a proof would have left the certificate behind until the next `PhysProof` push. They now compare the certificate too and catch up within six hours.
+- **Tests (`tests/live_certificate.test.mjs`, `tests/helpers/worker.mjs` — 2026-12-22):** the job's own steps run on small stand-in repositories against the real Worker, with its storage in memory. Before each upload, the sync also checks that its certificate names all four commits and hashes all nine files.
+
 ### Fixed (Four Stacked Bars on the Telemetry Page)
 - **Small Groups No Longer Vanish (`public/telemetry_ui.js`, `public/index_toolbar.js`, `tests/ui_bugs.test.mjs` — 2026-12-22):**
   - The thin bars above `AI AGENTS`, `EVENTS`, `HTTP/3` and `WEBGPU` had the same flaw as the trust bar in the stats strip: small slices were widened, the others kept their width, and the last one could end up with none.

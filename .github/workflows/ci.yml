@@ -101,8 +101,12 @@ jobs:
           LIVE_SHA=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/meta.json?nocache=1" | python3 -c "import json,sys; print(json.load(sys.stdin).get('head_sha',''))" 2>/dev/null || true)
           # /vendor.bin can lack its Mathlib and TauCeti areas while the commit matches, so count those two as well.
           LIVE_LIBS=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/vendor.bin?nocache=1" | LC_ALL=C grep -aoE 'lake/(Mathlib|TauCeti)' | sort -u | wc -l || true)
+          # /epistemic-manifest.json names a commit and a number of proofs. A site release can add a proof without a new commit, so compare both.
+          LIVE_CERT=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/epistemic-manifest.json?nocache=1" | python3 -c "import json,sys; p=json.load(sys.stdin)['predicate']; print(p['buildDefinition']['externalParameters']['physproof_sha'], p['epistemic']['closures']['total'])" 2>/dev/null || true)
+          LIVE_PROOFS=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/proofs.json?nocache=1" | python3 -c "import json,sys; print(len(json.load(sys.stdin)['proofs']))" 2>/dev/null || true)
           echo "PhysProof HEAD: ${REMOTE_SHA:-unknown} | Live /meta.json: ${LIVE_SHA:-unknown} | Live library areas: ${LIVE_LIBS}/2"
-          if [ -n "$REMOTE_SHA" ] && [ "$REMOTE_SHA" = "$LIVE_SHA" ] && [ "$LIVE_LIBS" = "2" ]; then
+          echo "Live /epistemic-manifest.json: ${LIVE_CERT:-unknown} | Live /proofs.json: ${LIVE_PROOFS:-unknown} proofs"
+          if [ -n "$REMOTE_SHA" ] && [ "$REMOTE_SHA" = "$LIVE_SHA" ] && [ "$LIVE_LIBS" = "2" ] && [ "$LIVE_CERT" = "$REMOTE_SHA $LIVE_PROOFS" ]; then
             echo "Live corpus already matches PhysProof HEAD — skipping scheduled sync."
             echo "needs_sync=false" >> "$GITHUB_OUTPUT"
           else
@@ -131,6 +135,15 @@ jobs:
         with:
           repository: mischa-thisness/physproof-system
           path: _physproof_system_src
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Checkout mischa-thisness/physproof-forge (its commit and TRUST.md are part of epistemic_manifest.json)
+        if: steps.drift.outputs.needs_sync == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: mischa-thisness/physproof-forge
+          path: _physproof_forge_src
           fetch-depth: 1
           persist-credentials: false
 
@@ -198,7 +211,7 @@ jobs:
           if [ -s "_fresh/live-history.json" ]; then
             HIST_ARGS="--existing-history _fresh/live-history.json"
           fi
-          python scripts/extract_physproof.py --physproof-dir _physproof_src --system-dir _physproof_system_src --lake-packages _lake_src --out-dir _fresh --env-manifest-raw public/data/env-manifest.json --build-profile public/data/build-profile.json $HIST_ARGS
+          python scripts/extract_physproof.py --physproof-dir _physproof_src --system-dir _physproof_system_src --forge-dir _physproof_forge_src --lake-packages _lake_src --out-dir _fresh --env-manifest-raw public/data/env-manifest.json --build-profile public/data/build-profile.json $HIST_ARGS
 
       - name: Verify 14-Gate Dossier, Citation Lockfile & 4-Pair E3 Calibration (100% offline)
         if: steps.drift.outputs.needs_sync == 'true'
@@ -243,6 +256,7 @@ jobs:
             curl -fsS -A "physproof-live-ci/1.0" -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: graph.bin" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/graph.bin "$SYNC_URL/"
             curl -fsS -A "physproof-live-ci/1.0" -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: tags.json" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/tags.json "$SYNC_URL/"
             curl -fsS -A "physproof-live-ci/1.0" -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: meta.json" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/meta.json "$SYNC_URL/"
+            curl -fsS -A "physproof-live-ci/1.0" -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: epistemic_manifest.json" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/epistemic_manifest.json "$SYNC_URL/"
             if [ -f "_fresh/env-manifest.json" ]; then
               curl -fsS -A "physproof-live-ci/1.0" -X PUT -H "Authorization: Bearer $SYNC_TOKEN" -H "X-PhysProof-File: env-manifest.json" -H "X-PhysProof-Sha: $SHA" --data-binary @_fresh/env-manifest.json "$SYNC_URL/"
             fi
@@ -266,6 +280,13 @@ jobs:
             LIVE_AFTER=$(curl -fsSL -A "physproof-live-ci/1.0" "$SYNC_URL/meta.json?nocache=1" | python -c "import json,sys; print(json.load(sys.stdin).get('head_sha',''))")
             echo "Verified live /meta.json head_sha=$LIVE_AFTER (expected $SHA)"
             test "$LIVE_AFTER" = "$SHA"
+            CERT_AFTER=$(curl -fsSL -A "physproof-live-ci/1.0" -H "Authorization: Bearer $SYNC_TOKEN" "$SYNC_URL/epistemic-manifest.json?nocache=1" | python -c "import json,sys; p=json.load(sys.stdin)['predicate']; print(p['buildDefinition']['externalParameters']['physproof_sha'], p['epistemic']['closures']['total'])")
+            PROOFS_AFTER=$(curl -fsSL -A "physproof-live-ci/1.0" -H "Authorization: Bearer $SYNC_TOKEN" "$SYNC_URL/proofs.json?nocache=1" | python -c "import json,sys; print(len(json.load(sys.stdin)['proofs']))")
+            if [ "$CERT_AFTER" != "$SHA $PROOFS_AFTER" ]; then
+              echo "::error title=publish::Live /epistemic-manifest.json names $CERT_AFTER, expected $SHA $PROOFS_AFTER. If only the number differs, /proofs.json in storage and public/data/proofs.json list different proofs."
+              exit 1
+            fi
+            echo "Verified live /epistemic-manifest.json: commit $SHA, $PROOFS_AFTER proofs"
           fi
 
   sync-lean-os-proofs:

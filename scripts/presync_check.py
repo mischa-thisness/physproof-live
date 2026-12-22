@@ -11,8 +11,8 @@ read nor changed.
   npm run check:sync -- --install-hook     run the check before every PhysProof push to GitHub main
 
 A pass is remembered for that exact set of commits, so the hook lets a push that was already checked through at once.
-Not covered: the job's last step, `npm run verify` on the fresh data, and `formalization.yaml` when `check-jsonschema`
-is not installed.
+Not covered: the job's last step, `npm run verify` on the fresh data, physproof-forge, which the job reads for its trust
+contract and the site's certificate, and `formalization.yaml` when `check-jsonschema` is not installed.
 
 Exit codes: 0 the sync's checks pass, 1 they fail, 2 the check could not run.
 """
