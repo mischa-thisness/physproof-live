@@ -1,0 +1,121 @@
+// The pre-push check runs the corpus sync's scripts on throwaway copies. Stand-in repositories with tiny versions of those
+// scripts keep this fast; the pushes and the installed hook are real.
+import assert from 'node:assert/strict';
+import { execFileSync, spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+
+const SCRIPT = path.resolve(import.meta.dirname, '..', 'scripts', 'presync_check.py');
+const clean = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('GIT_')));
+const ENV = { ...clean, GIT_CONFIG_GLOBAL: os.devNull, GIT_CONFIG_SYSTEM: os.devNull,
+  GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@example.com', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@example.com' };
+const git = (dir, ...args) => execFileSync('git', ['-C', dir, ...args], { encoding: 'utf8', env: ENV, stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+const write = (dir, files) => { for (const [f, text] of Object.entries(files)) { fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true }); fs.writeFileSync(path.join(dir, f), text); } };
+const commit = (dir, files) => { write(dir, files); git(dir, 'add', '-A'); git(dir, 'commit', '-qm', 'c'); return git(dir, 'rev-parse', 'HEAD'); };
+const run = (cwd, cmd, ...args) => { const r = spawnSync(cmd, args, { cwd, encoding: 'utf8', env: ENV }); return { code: r.status, out: r.stdout + r.stderr }; };
+
+const STUBS = {
+  'scripts/check_lean_hygiene.py': 'import sys\nprint("vendor audit" if "--vendor-audit" in sys.argv else "no vendor audit")\nsys.exit("sorry" in open("_physproof_src/PhysProof/A.lean").read())\n',
+  'scripts/extract_physproof.py': 'open("_fresh/env-manifest.json", "w").write("{}")\n',
+  'scripts/verify_dossiers.py': 'import pathlib, sys\nopen("_fresh/env-manifest.json")\n'
+    + 'm = {p.stem for p in pathlib.Path("_physproof_src/PhysProof").glob("*.lean")} - {p.stem for p in pathlib.Path("dossiers").glob("*.json")}\n'
+    + 'if m:\n    print(f"ERRORS (1):\\n  - [Gate 21] {len(m)} committed .lean module(s) missing dossiers: {sorted(m)}\\nFAILED")\n    sys.exit(1)\n',
+};
+
+/** PhysProof, physproof-live and physproof-system side by side, each with a bare remote under a `github.com` folder. */
+function setup(t) {
+  const tmp = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'pp-presync-')));
+  t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+  const make = (name, files) => {
+    const bare = path.join(tmp, 'github.com', `${name}.git`), dir = path.join(tmp, name);
+    execFileSync('git', ['init', '-q', '--bare', '-b', 'main', bare], { env: ENV });
+    execFileSync('git', ['init', '-q', '-b', 'main', dir], { env: ENV });
+    git(dir, 'remote', 'add', 'origin', bare);
+    commit(dir, files);
+    git(dir, 'push', '-q', '-u', 'origin', 'main');
+    return dir;
+  };
+  const live = make('physproof-live', { ...STUBS, 'scripts/presync_check.py': fs.readFileSync(SCRIPT, 'utf8'), 'dossiers/A.json': '{}' });
+  const system = make('physproof-system', { 'README.md': 's' });
+  const pp = make('PhysProof', { 'PhysProof/A.lean': 'theorem a', 'citation_lock.json': '{}', 'vendor/v.lean': 'v' });
+  const check = (...args) => run(live, 'python3', 'scripts/presync_check.py', ...args);
+  const onGitHub = (dir) => git(dir, 'ls-remote', 'origin', 'refs/heads/main').split('\t')[0];
+  return { tmp, live, system, pp, check, onGitHub };
+}
+
+test('A push to PhysProof main is stopped until its dossier is on physproof-live main', (t) => {
+  const { live, pp, check, onGitHub } = setup(t);
+  assert.equal(check('--install-hook').code, 0);
+  assert.equal(check('--install-hook').code, 0, 'installing again is harmless');
+  const before = onGitHub(pp);
+
+  commit(pp, { 'PhysProof/B.lean': 'theorem b' });
+  fs.writeFileSync(path.join(pp, 'draft.lean'), 'uncommitted');
+  const blocked = run(pp, 'git', 'push', 'origin', 'main');
+  assert.notEqual(blocked.code, 0);
+  assert.match(blocked.out, /missing dossiers: \['B'\]/);
+  assert.match(blocked.out, /push physproof-live first/);
+  assert.equal(onGitHub(pp), before, 'nothing reached GitHub');
+
+  // A dossier that is committed but not pushed satisfies --live-ref HEAD, never the push itself.
+  commit(live, { 'dossiers/B.json': '{}' });
+  const early = check('--live-ref', 'HEAD');
+  assert.equal(early.code, 0, early.out);
+  assert.notEqual(run(pp, 'git', 'push', 'origin', 'main').code, 0, 'physproof-live has to be pushed first');
+
+  git(live, 'push', '-q', 'origin', 'main');
+  const pushed = run(pp, 'git', 'push', 'origin', 'main');
+  assert.equal(pushed.code, 0, pushed.out);
+  assert.match(pushed.out, /already passed/, 'the earlier pass is reused');
+  assert.equal(onGitHub(pp), git(pp, 'rev-parse', 'HEAD'));
+  assert.equal(fs.readFileSync(path.join(pp, 'draft.lean'), 'utf8'), 'uncommitted');
+});
+
+test('The hook only checks pushes to main on GitHub, and works from a linked worktree', (t) => {
+  const { tmp, live, pp, check, onGitHub } = setup(t);
+  check('--install-hook');
+  const other = path.join(tmp, 'zima.git');
+  execFileSync('git', ['init', '-q', '--bare', other], { env: ENV });
+  git(pp, 'remote', 'add', 'zima', other);
+
+  const wt = path.join(tmp, 'wt');
+  git(pp, 'worktree', 'add', '-q', '--detach', wt);
+  commit(wt, { 'PhysProof/B.lean': 'theorem b' });
+  assert.equal(run(wt, 'git', 'push', 'zima', 'HEAD:refs/heads/main').code, 0, 'another remote is not checked');
+  assert.equal(run(wt, 'git', 'push', 'origin', 'HEAD:refs/heads/topic').code, 0, 'another branch is not checked');
+  const liveHead = git(live, 'rev-parse', 'HEAD');
+  const blocked = run(wt, 'git', 'push', 'origin', 'HEAD:main');
+  assert.notEqual(blocked.code, 0);
+  assert.match(blocked.out, /missing dossiers: \['B'\]/);
+  assert.equal(git(live, 'rev-parse', 'HEAD'), liveHead);
+  assert.equal(git(live, 'status', '--porcelain'), '');
+  assert.notEqual(onGitHub(pp), git(wt, 'rev-parse', 'HEAD'));
+  assert.deepEqual(fs.readdirSync(os.tmpdir()).filter((f) => f.startsWith('physproof-presync-') && fs.existsSync(path.join(os.tmpdir(), f, 'live', '_physproof_src', 'PhysProof', 'B.lean')) && fs.readFileSync(path.join(os.tmpdir(), f, 'live', '_physproof_src', 'PhysProof', 'B.lean'), 'utf8') === 'theorem b'), [], 'the copies are removed');
+});
+
+test('A failing stage is reported, and a check that cannot run never counts as a pass', (t) => {
+  const { tmp, live, pp, check } = setup(t);
+  commit(pp, { 'PhysProof/A.lean': 'sorry', 'vendor/v.lean': 'changed' });
+  const hygiene = check();
+  assert.equal(hygiene.code, 1, hygiene.out);
+  assert.match(hygiene.out, /FAILED Lean hygiene/);
+  assert.match(hygiene.out, /^vendor audit$/m, 'changed vendor files are audited');
+  commit(pp, { 'vendor/v.lean': 'v' });
+  assert.match(check().out, /^no vendor audit$/m, 'unchanged vendor files are not');
+
+  commit(pp, { 'PhysProof/A.lean': 'theorem a' });
+  check('--install-hook');
+  fs.renameSync(path.join(tmp, 'github.com', 'physproof-live.git'), path.join(tmp, 'gone.git'));
+  assert.equal(check().code, 2);
+  const push = run(pp, 'git', 'push', 'origin', 'main');
+  assert.notEqual(push.code, 0);
+  assert.match(push.out, /could not run/);
+
+  const hook = path.join(pp, '.git', 'hooks', 'pre-push');
+  fs.writeFileSync(hook, '#!/bin/sh\necho mine\n');
+  assert.equal(check('--install-hook').code, 2, "someone else's hook is left alone");
+  assert.match(fs.readFileSync(hook, 'utf8'), /echo mine/);
+  assert.ok(live);
+});

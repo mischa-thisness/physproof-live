@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (Corpus Sync Check Before a PhysProof Push)
+- **`npm run check:sync` and a PhysProof pre-push hook (`scripts/presync_check.py`, `tests/presync_check.test.mjs`, `AGENTS.md` — 2026-12-22):**
+  - Three corpus syncs were stopped by an outdated `citation_lock.json` or a missing or outdated dossier, each found only after the push. The new command runs the sync's hygiene, extraction and dossier checks on throwaway copies of the exact commits, and names the fix. Replaying those three pushes reports each error.
+  - `--install-hook` runs it before every `PhysProof` push to GitHub `main`, against `physproof-live` `origin/main`, so pushing the two repositories in the wrong order is stopped. A pass is remembered for that set of commits.
+
 ### Changed (`v0.19.22` — Build Cards Show the Whole Build, Not Just the Loaded Lines)
 - **Full Totals per Build (`src/build_tally.ts`, `src/live_trace_room.ts`, `src/telemetry_hub.ts`, `tests/live_build_cards.test.mjs` — 2026-12-22):**
   - A card counted only the feed lines the browser had loaded, so the same finished build could show `886` warnings on one visit and `552` on the next. The room now counts modules, cached steps, warnings, notes and hints as each line is stored, and sends the totals with every build record.
