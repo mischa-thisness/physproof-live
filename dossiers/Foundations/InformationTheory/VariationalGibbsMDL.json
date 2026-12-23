@@ -2,7 +2,7 @@
   "module": "PhysProof.Foundations.InformationTheory.VariationalGibbsMDL",
   "fingerprints": {
     "decl_sig_sha256": "5e0197fd063e0f7fb4157546031a030b41f4a09f06945a6fcfdb4a04a062a47c",
-    "axiom_closure_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
     "empirical_links_sha256": "f29cea29c00d217a1862fe4d96db009b59f0ea155abf2014c0cfb6a870628bac"
   },
   "coverage_tier": "standard",

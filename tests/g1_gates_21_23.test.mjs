@@ -44,6 +44,32 @@ print(json.dumps({
   assert.ok(out.lsig1.includes('Q_good'), `expected Q_good in >24-line sig: ${out.lsig1}`);
 });
 
+test('names from the source parser join the stored Lean list only after the declarations changed', () => {
+  const out = runPy(`
+import json, metadata_v2 as mv2
+src = """
+namespace Demo
+noncomputable section
+def a : Nat := 1
+end
+def b : Nat := 2
+end Demo
+"""
+lean = ["Demo.a", "Demo.a.match_1", "Demo.b"]
+parsed = [row[0] for row in mv2.extract_lean_decl_sigs_from_source(src, "Demo")]
+print(json.dumps({
+    "parsed": parsed,
+    "unchanged": mv2.merge_decl_names(lean, parsed, unchanged=True),
+    "changed": mv2.merge_decl_names(lean, parsed, unchanged=False),
+    "new_module": mv2.merge_decl_names([], parsed, unchanged=True),
+}))
+`);
+  assert.deepEqual(out.parsed, ['Demo.a', 'b'], 'the parser drops the namespace after `noncomputable section`');
+  assert.deepEqual(out.unchanged, ['Demo.a', 'Demo.a.match_1', 'Demo.b'], 'a current Lean list stays as it is');
+  assert.deepEqual(out.changed, ['Demo.a', 'Demo.a.match_1', 'Demo.b', 'b']);
+  assert.deepEqual(out.new_module, ['Demo.a', 'b']);
+});
+
 test('G1 Gate 22 catches {}, {), trailing ..., chopped operators, and dangling eq while allowing [0, 1)', () => {
   const out = runPy(`
 import json, verify_dossiers as vd

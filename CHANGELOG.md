@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed (Axiom Lists and Declaration Counts on 77 Module Pages)
+- **Lean's Own Lists on the Module Pages (`public/data/{env-manifest,dossier-*}.json`, `dossiers/**/*.json`, `scripts/metadata_v2.py`, `tests/g1_gates_21_23.test.mjs` — 2026-12-23):**
+  - Eleven pages said "0 axioms" only because no Lean record of the module was stored. These modules use the three standard axioms, and the pages now say so. `DuffingCert.Assembly` listed `propext`, but uses no axiom.
+  - On 71 pages the number of declarations did not match Lean's list. Their names now come from a Lean export of PhysProof `db864ddc`, like those on the other pages. Neither these modules nor anything they import has changed since.
+  - The generator keeps such a list while the module's declarations stay the same. Before, every run added names from its text search, which gets some of them wrong, for example after a `mutual` or `noncomputable section` block. The page of `FockSpace` listed 361 declarations a second time under a wrong name.
+  - Ten of the eleven modules had received points for "0 axioms" in the module score, so their scores fall by 2 to 11.5 points.
+
 ### Added (`v0.19.34` — `#lab/magic` Wave 2 Manifest-Driven Visual Upgrades & Cache-Bust Release)
 - **Strong-Duality `11/5`, Kirchmair 2009 `E3` Gauge & 12-Stabilizer Qutrit Line Picker (`public/lab_magic.js`, `public/lab_magic.css`, `public/data/lab-magic.json`, `tests/lab_magic.test.mjs`, `package.json`, `src/worker.ts`, `src/agent_interop.ts` — 2026-12-23):**
   - Added three zero-cold-boot, 100% manifest-driven visual upgrades to `#lab/magic` (zero `.style.`, zero `innerHTML`, zero `@keyframes`, zero hardcoded fallbacks under missing/mutated manifests): (1) Section 2 **Strong-Duality `11/5 = 11/5` (gap `0`, 10-vertex primal `4*(+2/5) + 6*(-1/10)`)** bar sourcing `primal_dual_cs_2q`; (2) Section 3 **Kirchmair et al. (2009) trapped-ion SVG gauge overlay** plotting singlet `5.46 ± 0.04` (`36.5 sigma`) and 10-state min `5.23 ± 0.05` (`24.6 sigma`) against NCHV `<= 4`, Quantum `= 6`, and the live interactive score from `peres_mermin_e3_benchmarks`; and (3) Section 4 **12-stabilizer qutrit affine line picker** (`q=0..2`, `p=0..2`, `p-q=0..2`, `p+q=0..2`) stepping through all 12 pure stabilizer states (`W >= 0`, negativity `0`) vs `|Strange>` (`W(0,0) = -1/3`, `RoM = 3`) from `qutrit_hudson_witness`.

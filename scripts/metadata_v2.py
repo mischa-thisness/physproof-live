@@ -820,6 +820,17 @@ def compute_lean_decl_sig_sha256(source_text: str, module_name: str = "") -> str
     return sha256_canonical(extract_lean_decl_sigs_from_source(source_text, module_name))
 
 
+def merge_decl_names(stored: list[str], parsed: list[str], *, unchanged: bool) -> list[str]:
+    """Declaration names for a module page: the stored list, which comes from Lean, plus the parsed names once the source has moved on.
+
+    The source parser misnames some declarations (after a `mutual` or `noncomputable section` block, with `_root_.`, or
+    with a final `?`), so it must not add to a list whose module still has the same declarations.
+    """
+    if stored and unchanged:
+        return list(stored)
+    return list(dict.fromkeys([*stored, *parsed]))
+
+
 def read_repo_source_text(repo: Path | None, rel: str, git_ref: str | None = None) -> str | None:
     """Read a repo file either from committed `git_ref` (preferred on dirty trees) or working tree."""
     if not repo or not rel:
@@ -1753,13 +1764,7 @@ def build_metadata_v2_and_pplg(
             prev_names = [str(x) for x in (rm.get("declNames") or prev_kt.get("decl_names") or [])]
             if src_text is not None:
                 live_names = [row[0] for row in live_decl_sigs if row]
-                # Preserve existing qualified kernel decl names (Gate 3) and union any newly parsed live names
-                seen_dn = set(prev_names)
-                decl_names = list(prev_names)
-                for ln in live_names:
-                    if ln not in seen_dn:
-                        seen_dn.add(ln)
-                        decl_names.append(ln)
+                decl_names = merge_decl_names(prev_names, live_names, unchanged=rm.get("astDeclSigSha256") == ast_decl_sig_sha)
                 decl_sig_sha = ast_decl_sig_sha
             else:
                 decl_names = prev_names
