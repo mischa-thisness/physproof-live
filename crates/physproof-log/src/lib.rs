@@ -476,13 +476,13 @@ unsafe fn bytes_contains(hay: *const u8, hlen: usize, pat: &[u8]) -> bool {
 #[inline(always)]
 unsafe fn is_dispatch_prefix(tp: *const u8, tl: usize) -> bool {
     unsafe {
-        if !bytes_starts_with(tp, tl, b"[dispatch") {
+        if tl < 10 || !bytes_starts_with(tp, tl, b"[dispatch") {
             return false;
         }
-        if tl >= 10 && *tp.add(9) == b']' {
+        if *tp.add(9) == b']' {
             return true;
         }
-        if tl >= 12 && *tp.add(9) == b'|' {
+        if *tp.add(9) == b'|' {
             let mut i = 10usize;
             while i < tl && i < 64 {
                 let b = *tp.add(i);
@@ -503,30 +503,37 @@ unsafe fn is_dispatch_prefix(tp: *const u8, tl: usize) -> bool {
     }
 }
 
+/// Length of `<raw_text>` before the `\x1f` separator (or all `tlen` bytes if there is none).
+#[inline(never)]
+unsafe fn raw_body_len(hay: *const u8, tlen: usize) -> usize {
+    let mut blen = 0usize;
+    unsafe {
+        while blen < tlen && *hay.add(blen) != 0x1f {
+            blen += 1;
+        }
+    }
+    blen
+}
+
 /// Deterministic zero-alloc semantic classifier for lowercased UTF-8 record body (`hay[0..body_len]`).
 /// If search text encodes `<raw_text>\x1f<meta_suffix>`, only `<raw_text>` before `\x1f` is inspected.
 #[inline(never)]
 unsafe fn classify_raw(kind: u8, hay: *const u8, tlen: usize) -> (u8, u8) {
     if kind == 0 {
-        if tlen >= 10 {
-            unsafe {
-                let mut blen = 0usize;
-                while blen < tlen && *hay.add(blen) != 0x1f {
-                    blen += 1;
+        unsafe {
+            let blen = raw_body_len(hay, tlen);
+            let mut lead = 0usize;
+            while lead < blen {
+                let c = *hay.add(lead);
+                if c == b' ' || c == b'\t' || c == b'\r' || c == b'\n' {
+                    lead += 1;
+                } else {
+                    break;
                 }
-                let mut lead = 0usize;
-                while lead < blen {
-                    let c = *hay.add(lead);
-                    if c == b' ' || c == b'\t' || c == b'\r' || c == b'\n' {
-                        lead += 1;
-                    } else {
-                        break;
-                    }
-                }
-                let tl = blen - lead;
-                if tl >= 10 && is_dispatch_prefix(hay.add(lead), tl) {
-                    return (SUB_DISPATCH, META_HEADER);
-                }
+            }
+            let tl = blen - lead;
+            if is_dispatch_prefix(hay.add(lead), tl) {
+                return (SUB_DISPATCH, META_HEADER);
             }
         }
         return (SUB_STATUS, 0);
@@ -542,10 +549,7 @@ unsafe fn classify_raw(kind: u8, hay: *const u8, tlen: usize) -> (u8, u8) {
     }
     unsafe {
         // Slice raw message body up to 0x1F unit separator (if present)
-        let mut blen = 0usize;
-        while blen < tlen && *hay.add(blen) != 0x1f {
-            blen += 1;
-        }
+        let blen = raw_body_len(hay, tlen);
         let mut lead = 0usize;
         while lead < blen && (*hay.add(lead) == b' ' || *hay.add(lead) == b'\t') {
             lead += 1;
