@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (`physproof-system` Roadmap in the Documentation Archive)
+- **Documentation Archive (`public/docs_data.js` — 2026-12-23):** `docs/ROADMAP.md` of `physproof-system` is now listed in the full archive and in the documents of `#os`. It was missing from the index, so the test that compares the index with the four repositories failed on machines that have them all checked out.
+
 ### Fixed (`X-PhysProof-CRC32` IEEE 802.3 Residue Collapse & Epoch 3 Chronicle Milestone)
 - **True Payload CRC32 Headers & Self-Healing Legacy Residue Metadata (`src/worker.ts`, `src/agent_interop.ts`, `tests/public_readonly_tier12.test.mjs`, `chronicle/milestones.json`, `public/data/chronicle.json` — 2026-12-23):**
   - Fixed `src/worker.ts` `PUT /?file=engine/*.bin` to compute `crc32HexWasm(u8.subarray(0, u8.byteLength - 4))` over the `PPLE v1` payload body instead of the full buffer including its 4-byte LE IEEE 802.3 CRC32 trailer (which mathematically collapsed every valid binary to the universal IEEE residue `2144df1c`).

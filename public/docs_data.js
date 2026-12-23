@@ -671,6 +671,10 @@ export const DOC_META = Object.freeze({
     date: '2026-12-19', living: true, docType: 'archive', signal: 'Repo Index', words: 1197,
     summary: 'Master directory index of all Executive Council decisions, Deep Research dossiers, and blueprints inside mischa-thisness/PhysProof.',
   },
+  'system:docs/ROADMAP.md': {
+    date: '2026-12-22', living: true, docType: 'blueprint', signal: 'Roadmap · 8 Steps', words: 1223,
+    summary: 'Eight ordered steps for physproof-system, from closing the differences to the official Sail RISC-V model to refining that model. Each step has a check that can fail.',
+  },
   'system:docs/README.md': {
     date: '2026-12-19', living: true, docType: 'archive', signal: 'Repo Index', words: 475,
     summary: 'Directory index of hardware, ISA, microkernel, silicon, and consolidated metal/ docs inside mischa-thisness/physproof-system.',
@@ -780,6 +784,7 @@ export const PANEL_DOCS = {
           { kind: 'SPEC', tag: 'LAUNCH', title: 'Autonomous /goal & /swarm Launch Prompt: Noetheron, Autophysis & Prover-Independent Epistemology', repo: 'physproof', path: 'docs/blueprints/2026-12-19_noetheron_autophysis_epistemology_launch_prompt.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Tri-Ultra Discovery, Fleet Arbiter & Verified Metal Stage-0 VCG+LRAT0 Master Implementation Plan', repo: 'forge', path: 'docs/blueprints/2026-12-17_tri_ultra_discovery_and_verified_metal_master_plan.md' },
           { kind: 'SPEC', tag: 'BLUEPRINT', title: 'Corpus-Wide Module & Dossier v3 Upgrade, 9-Pillar GUT-PCI Unification, TauCeti Upstream & 54-Cone Master Plan', repo: 'physproof', path: 'docs/blueprints/2026-12-16_corpus_dossier_v3_gut_pci_master_plan.md' },
+          { kind: 'SPEC', tag: 'ROADMAP', title: 'physproof-system Roadmap: 8 Steps from the Sail ISA Model to Proved Machine Code & Hardware', repo: 'system', path: 'docs/ROADMAP.md' },
           { kind: 'SPEC', tag: 'METAL SPEC', title: 'Verified Metal — Deep Architectural Specification (PCBM Total Bounded State Machines)', repo: 'system', path: 'docs/metal/ARCHITECTURE.md' },
           { kind: 'SPEC', tag: 'HARDWARE', title: 'Top 90% Global Hardware Target Matrix (x86_64, AArch64, RV64GC & SmartNIC Silicon)', repo: 'system', path: 'docs/metal/HARDWARE_90PCT.md' },
           { kind: 'SPEC', tag: 'SMT PLAN', title: 'Custom QF_ABV SMT Solver (metal-smt) & #![no_std] LRAT Engineering Plan', repo: 'system', path: 'docs/metal/SMT_SOLVER_PLAN.md' },
@@ -923,6 +928,7 @@ export const PANEL_DOCS = {
       {
         label: 'CONTRACTS & ARCHIVE',
         items: [
+          { kind: 'SPEC', tag: 'ROADMAP', title: 'physproof-system Roadmap: 8 Steps from the Sail ISA Model to Proved Machine Code & Hardware', repo: 'system', path: 'docs/ROADMAP.md' },
           { kind: 'SPEC', tag: 'METAL SPEC', title: 'Verified Metal — Deep Architectural Specification (PCBM Total Bounded State Machines)', repo: 'system', path: 'docs/metal/ARCHITECTURE.md' },
           { kind: 'SPEC', tag: 'HARDWARE', title: 'Top 90% Global Hardware Target Matrix (x86_64, AArch64, RV64GC)', repo: 'system', path: 'docs/metal/HARDWARE_90PCT.md' },
           { kind: 'SPEC', tag: 'SMT PLAN', title: 'Custom QF_ABV SMT Solver (metal-smt) & LRAT Engineering Plan', repo: 'system', path: 'docs/metal/SMT_SOLVER_PLAN.md' },
