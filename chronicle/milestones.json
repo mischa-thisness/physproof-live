@@ -25,6 +25,108 @@
   },
   "milestones": [
     {
+      "id": "two-weak-theorems-proved",
+      "short_label": "Two weak theorems",
+      "date_utc": "2026-12-23T19:41:00Z",
+      "title": "Two Theorems Now Prove What Their Names Say",
+      "summary": "One theorem was named after the lattice mass gap but only said that adding a positive number does not make a number smaller. The other compared a typed-in 2 with 3. Now the first proves that the transfer operator of every finite lattice has one ground state and a gap above it. The second proves the moments of a random SU(2) trace. The gap may shrink as the lattice grows, so this says nothing about the Clay problem.",
+      "commits": {
+        "physproof": "ef3f0404",
+        "physproof_system": "3d009dd",
+        "physproof_live": "1a4f3a5"
+      },
+      "toolchain": "leanprover/lean4:v4.37.0",
+      "worker_rev": "0.19.34",
+      "audit_verdict": {
+        "status": "PASS",
+        "lean_audit": "A fresh Claude reviewer read the Lean source without the author's reasoning and found no false or empty statement. It found places where the description claimed too much, and these are corrected. The root build (47,808 jobs) passes with all gates, and eight root linters report 0 errors in 69,985 declarations.",
+        "escape_hatches": 0,
+        "print_axioms": "transferOperator_groundState_gap, yang_mills_lattice_mass_gap, integral_trace_pow_four and haarKurtosis_su2_ne_gaussian: [propext, Classical.choice, Quot.sound]."
+      },
+      "metrics": {
+        "dual_b3_e3": 5,
+        "b3_edges": 19,
+        "e3_modules": 93,
+        "e3_witnesses": 2701,
+        "whole_headlines": 65,
+        "deep_dossiers": 1874,
+        "live_axioms": 67,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 4,
+        "val_404_dois": 0,
+        "wasm_proofs": 135
+      },
+      "deltas": {
+        "dual_b3_e3": 0,
+        "b3_edges": 0,
+        "e3_modules": 0,
+        "e3_witnesses": 0,
+        "whole_headlines": 0,
+        "deep_dossiers": 2,
+        "live_axioms": 0,
+        "vendored_axioms": 0,
+        "native_decide": 0,
+        "unused_physics_hyp": 0,
+        "val_404_dois": 0,
+        "wasm_proofs": 0
+      },
+      "touched_modules": {
+        "added": [
+          "PhysProof.Physics.QFT.Constructive.SU2HaarMoments",
+          "PhysProof.Physics.QFT.Constructive.WilsonRepresentationGap"
+        ],
+        "b3_promoted": [],
+        "e3_promoted": [],
+        "dual_b3_e3": [],
+        "refactored_or_repaired": [
+          "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
+          "PhysProof.Targets.YangMillsMassGap",
+          "PhysProof.Validation.ParticlePhysics.ConstructiveQFTTest"
+        ],
+        "root_gates": [
+          "PhysProof.Validation.RootGates"
+        ]
+      },
+      "pp_tags": [],
+      "rtl_blocks": [],
+      "eb_migrations": [],
+      "adversarial_audit_catches": [
+        {
+          "id": "WEAK-THEOREMS-01",
+          "title": "A Mass Gap Theorem That Never Used Its Gauge Group, on main",
+          "module": "PhysProof.Targets.YangMillsMassGap",
+          "severity": "high",
+          "caught_before_merge": false,
+          "rejected_shortcut": "yang_mills_lattice_mass_gap took a gauge group and a coupling, but its statement was only β + 1/(L+1) ≥ 1/(L+1). The linter had listed the unused group as a known finding.",
+          "kernel_fix": "It now states that the Wilson transfer operator on a finite periodic lattice has a positive ground state, unique up to a factor, and a strict gap. transferOperator_groundState_gap proves this for every compact Hausdorff second-countable group with Jentzsch's theorem."
+        },
+        {
+          "id": "WEAK-THEOREMS-02",
+          "title": "A Fourth Moment That Was Typed In, on main",
+          "module": "PhysProof.Physics.QFT.Constructive.SU2HaarMoments",
+          "severity": "high",
+          "caught_before_merge": false,
+          "rejected_shortcut": "haarKurtosis_ne_gaussian used a constant 2 for the fourth moment of every SU(N) and compared it with 3. For the real part of the trace this is false at N = 3, where a hand calculation gives exactly 3.",
+          "kernel_fix": "integral_trace, integral_trace_sq and integral_trace_pow_four compute the integrals over Haar measure on SU(2): 0, 1 and 2. haarKurtosis_su2_ne_gaussian follows from them and claims nothing about other N."
+        }
+      ],
+      "links": [
+        {
+          "kind": "article",
+          "repo": "physproof",
+          "label": "What changed in the library (changelog)",
+          "target": "CHANGELOG.md"
+        },
+        {
+          "kind": "article",
+          "repo": "live",
+          "label": "What changed on this site (changelog)",
+          "target": "CHANGELOG.md"
+        }
+      ]
+    },
+    {
       "id": "quantum-magic-wave2-rom-hudson-e3",
       "short_label": "Magic W2 · RoM=11/5 & E3",
       "date_utc": "2026-12-23T12:44:00Z",

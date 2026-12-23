@@ -2511,7 +2511,8 @@ test('Epistemic Chronicle (/chronicle.json, /history.json), 4x5 E×B Matrix, Ver
   // 1. Compiled chronicle.json & history.json schema + invariants
   assert.equal(chronicleDoc.schema, 'ppl-chronicle-v1');
   assert.ok(Array.isArray(chronicleDoc.milestones) && chronicleDoc.milestones.length >= 6, 'chronicle.json must have >= 6 milestones');
-  assert.equal(chronicleDoc.milestones[0].id, 'quantum-magic-wave2-rom-hudson-e3', 'Latest milestone must be quantum-magic-wave2-rom-hudson-e3');
+  assert.equal(chronicleDoc.milestones[0].id, 'two-weak-theorems-proved', 'Latest milestone must be two-weak-theorems-proved');
+  assert.ok(chronicleDoc.milestones.some((m) => m.id === 'quantum-magic-wave2-rom-hudson-e3'), 'quantum-magic-wave2-rom-hudson-e3 must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'pp0260-deterministic-neural-pcc-gate'), 'pp0260-deterministic-neural-pcc-gate must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'two-wightman-definitions-corrected'), 'two-wightman-definitions-corrected must remain in chronicle milestones');
   assert.ok(chronicleDoc.milestones.some((m) => m.id === 'physproof-bench-wave2-arena'), 'physproof-bench-wave2-arena must remain in chronicle milestones');
