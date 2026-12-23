@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added (Check Before Every Deploy)
+- **Changed Scripts Need a New Version Number (`scripts/predeploy_check.mjs`, `wrangler.jsonc`, `package.json`, `tests/predeploy_check.test.mjs`, `tests/helpers/worker.mjs`, `AGENTS.md`, `README.md` — 2026-12-23):**
+  - Browsers keep scripts, style sheets and Wasm files for a day under the version number. At least two deploys on 2026-12-23 changed such files without a new number, so returning visitors could mix old and new ones.
+  - `npm run deploy` and `wrangler deploy` now compare these files with the live site first. The deploy stops if one of them differs under the same number, if the folder has an older number than the live site, or if the live site can't be read. The message says what to do.
+  - `DEPLOY_ANYWAY=1` goes on regardless, to repair the live site or to go back to an older version on purpose. `npm run check:predeploy` runs the check alone. `npm run deploy:verify` stays the check of the live site after a deploy.
+
 ### Added (`physproof-system` Roadmap in the Documentation Archive)
 - **Documentation Archive (`public/docs_data.js` — 2026-12-23):** `docs/ROADMAP.md` of `physproof-system` is now listed in the full archive and in the documents of `#os`. It was missing from the index, so the test that compares the index with the four repositories failed on machines that have them all checked out.
 
@@ -45,7 +51,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Sanctuary Documentation Archive (`public/docs_data.js`, `public/counts_generated.js`, `public/data/counts.json` — 2026-12-23):** Indexed Bicameral Executive Council Decision Record `CNL-20261223-3E70` (`PIVOT`, `75%`, `4/9` headcount / `67.4%` Borda supermajority across `6` Gemini + `3` Claude Opus + Shadow Arbiter) and Deep Research Dossier `DR-20261223-9700` (`Grade C` composite / `36%`, `124/124 = 100%` non-lateral primary sources across `34` origins, `91` audited claims, `0` laundering flags) across `#index`, `#graph`, and `#journal` Sanctuary views and synced live copy/tooltip counts (`134 → 136` indexed docs).
 
 ### Changed (`v0.19.33` — Only Loaded Numbers in All Other Views)
-- **New Asset Version (`package.json`, `src/worker.ts`, `src/agent_interop.ts` — 2026-12-23):** `ASSET_REV` is `0.19.33` (`/__edge_root_v167`), so returning visitors load all changed scripts at once. Two deploys on 2026-12-23 (09:44 and 18:22 UTC) had changed scripts, but still the number `v0.19.32`. A browser that had loaded scripts of `v0.19.32` before that keeps them for a day and mixes them with the new ones. In one such mix, the glossary stayed empty.
+- **New Asset Version (`package.json`, `src/worker.ts`, `src/agent_interop.ts` — 2026-12-23):** `ASSET_REV` is `0.19.33` (`/__edge_root_v167`), so returning visitors load the changed scripts at once. Only `counts_generated.js`, `glossary_data.js`, `metal-smt.wasm` and `metal-trace.wasm` are also requested without the number, so browsers can keep old copies of them for a day; these still work with the new scripts. Two deploys on 2026-12-23 (09:44 and 18:22 UTC) had changed scripts, but still the number `v0.19.32`. A browser that had loaded scripts of `v0.19.32` before that keeps them for a day and mixes them with the new ones. In one such mix, the glossary stayed empty.
 
 ### Added (GUT-PCI Reconciliation Charter `CNL-20261223-CA91` & Dossier `DR-20261223-4978` Indexed in Sanctuary)
 - **Sanctuary Documentation Archive (`public/docs_data.js`, `public/counts_generated.js`, `public/data/counts.json` — 2026-12-23):** Indexed Executive Council Decision Record `CNL-20261223-CA91` (`PIVOT`, `76%`, `6/8` Bicameral Two-House trajectory consensus) and Deep Research Dossier `DR-20261223-4978` (`Grade B`, `78%`, `114/114 = 100%` primary sources, `70` audited claims) across `#index`, `#graph`, and `#journal` Sanctuary views and synced live copy/tooltip counts.

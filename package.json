@@ -25,6 +25,7 @@
     "sync:copy": "python scripts/sync_copy_counts.py --write",
     "check:dossiers": "python scripts/verify_dossiers.py --skip-hygiene",
     "check:sync": "python scripts/presync_check.py",
+    "check:predeploy": "node scripts/predeploy_check.mjs",
     "telem:local": "python scripts/compute_telem.py local --watch --target \"Local Workstation\"",
     "telem:auto": "python scripts/compute_telem.py local --auto-burst --target \"Local Build\"",
     "verify": "npm run build:wasm && npm run check && npm test && npm run check:dossiers && npm run check:privacy"

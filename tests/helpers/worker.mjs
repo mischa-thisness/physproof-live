@@ -37,7 +37,9 @@ export async function serveSite(t, storage, secrets = {}) {
         return fs.existsSync(file) ? new Response(fs.readFileSync(file)) : new Response('not found', { status: 404 });
       },
     },
-    LIVE_TRACE: { getByName: () => ({ ingest: async ({ build }) => ({ ok: true, build }) }) },
+    LIVE_TRACE: {
+      getByName: () => ({ ingest: async ({ build }) => ({ ok: true, build }), getStatus: async () => ({}), getBuildHeader: async () => null }),
+    },
     TELEMETRY_HUB: { getByName: () => ({ record: async () => ({}) }) },
     ANALYTICS: { writeDataPoint() {} },
   };

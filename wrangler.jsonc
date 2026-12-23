@@ -2,6 +2,10 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "physproof-live",
   "main": "src/worker.ts",
+  "build": {
+    "command": "node scripts/predeploy_check.mjs",
+    "watch_dir": ["src", "public"]
+  },
   "compatibility_date": "2026-12-04",
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,

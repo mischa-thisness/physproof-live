@@ -204,6 +204,7 @@ npm run types           # Regenerate Cloudflare Worker binding types (worker-con
 npm run sync:copy       # Auto-sync & verify proof counts, MCP tools & tooltip parity (scripts/sync_copy_counts.py)
 npm run verify          # Full gate: build:wasm + tsc --noEmit + 200+ unit tests + 20-gate dossiers (incl. Gate 15) + zero-PII privacy_scan.py
 npm run dev             # Local Cloudflare Worker + Durable Objects + Static Assets server
+npm run check:predeploy # What every deploy checks first: changed scripts, styles and Wasm files need a new version number
 npm run deploy          # Deploy Worker + Static Assets to https://physproof.thisness.us/
 ```
 
