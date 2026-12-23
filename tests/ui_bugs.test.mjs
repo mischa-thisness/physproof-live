@@ -846,6 +846,11 @@ const VERDICT = /✓| \| (KERNEL )?(PASS|VERIFIED|PROVED|KILLED|SHIELDED|CERTIFI
 const isTelling = (n) => String(n).replace(/\D/g, '').replace(/^0+|0+$/g, '').length > 3 && !(n >= 1900 && n < 2100) && !Number.isInteger(Math.log2(n));
 
 test('every view in Chrome: figures come from its files, a missing one is a dash, and a file that failed is asked for again', { concurrency: 3 }, async (t) => {
+  // In the sync job this would only repeat the run on the push, for about one of its 15 minutes.
+  if (process.env.PHYSPROOF_DATA_DIR) {
+    t.skip('The sync job brings only new data, and this test reads the released files');
+    return;
+  }
   const chromeBin = findChromeBinary();
   if (!chromeBin) {
     t.skip('No local Chromium/Chrome binary available');
