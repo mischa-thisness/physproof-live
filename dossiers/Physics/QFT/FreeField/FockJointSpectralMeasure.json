@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.FockJointSpectralMeasure",
+  "fingerprints": {
+    "decl_sig_sha256": "c5b15b9398d189106d055519ed8e7670e754154ae37459274e878188bbeebb6b",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Measurable momenta on a one-particle space give one joint spectral measure for the four momentum operators on the whole Fock space.",
+    "formal_envelope": "Any sigma-finite one-particle measure and any four measurable momentum functions.",
+    "proof_engine": "Builds the measure for each particle number on symmetric functions, then takes the direct sum."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard axioms only. The momenta are arbitrary measurable functions, so no mass shell is assumed."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1975",
+      "Schmudgen2012",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sec. X.7",
+        "role": "Second quantization on Fock space"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Schmudgen2012",
+        "ref": "Ch. 5",
+        "role": "Joint spectral measures of commuting self-adjoint operators"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Works for every sigma-finite one-particle space, not only for a single mass shell.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not surveyed.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Bosonic Fock space over a sigma-finite L2 space.",
+      "where_idealization_breaks": [
+        "Fermionic Fock space, which needs antisymmetric functions."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Every particle carries a four-momentum, and a state's momentum is the sum over its particles. The joint measure gives the chance of finding that sum in a region.",
+    "paper_vs_kernel_trap": "The one-particle space must be the L2 space of one measure. For this reason the charged field uses a doubled mass shell and not a direct sum of two spaces.",
+    "key_equation_ascii": "exp(i t P_j) = Gamma(exp(i t k_j)), j = 0, 1, 2, 3",
+    "glossary_anchors": [
+      "aqft-wightman",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Measurable momentum functions",
+      "formal_binder": "hk : forall i, Measurable (k i)",
+      "what_breaks_if_dropped": "The preimage of a region need not be measurable, so the spectral projections are undefined.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.FockJointSpectralMeasure.expOp_eq_secondQuantization",
+    "informal_claim": "The exponentials of the joint spectral measure are the second-quantized one-particle phases.",
+    "key_tactic_idioms": [
+      "ContinuousLinearMap.ext",
+      "lp.ext",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "Prove the link between the measure and the translations; a measure alone carries no physical content.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Give the fermionic version on antisymmetric functions."
+}

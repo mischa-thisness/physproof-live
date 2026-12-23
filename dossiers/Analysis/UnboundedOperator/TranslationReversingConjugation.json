@@ -1,0 +1,119 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.TranslationReversingConjugation",
+  "fingerprints": {
+    "decl_sig_sha256": "8488fde4a193da1ff1728d71a2c092f2b62a7aa3c6e47055ae6f65400682033e",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "For every unitary representation of an abelian group there is an antiunitary involution that turns each group element into its inverse and fixes a chosen invariant vector.",
+    "formal_envelope": "Any abelian group and any complex Hilbert space, without continuity.",
+    "proof_engine": "Zorn's lemma picks a maximal set of vectors with orthogonal orbits; sending U(a) v to U(-a) v conjugates inner products and extends by density."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard axioms only. The vacuum may be any invariant vector, and no field appears in the statement."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1980",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Sec. VII.2",
+        "role": "Decomposition of a Hilbert space into cyclic subspaces"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Analysis.UnboundedOperator.TranslationReversingConjugation",
+        "role": "General lemma proved for the CPT repair"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Works for groups of any size, with no continuity or separability assumption.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not surveyed.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Abelian groups of unitary operators on a complex Hilbert space.",
+      "where_idealization_breaks": [
+        "Non-abelian groups, where inversion reverses products."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Run every translation backwards. Pick vectors whose orbits are orthogonal, send each orbit point to its mirror image, and the rule extends to the whole space without changing any length.",
+    "paper_vs_kernel_trap": "This is the easy half of CPT. Such an operator exists for every invariant vacuum, so it says nothing about quantum fields.",
+    "key_equation_ascii": "Theta U(a) v = U(-a) Theta v, Theta Omega = Omega, Theta^2 = id",
+    "glossary_anchors": [
+      "cpt-theorem",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "The group is abelian",
+      "formal_binder": "[AddCommGroup A]",
+      "what_breaks_if_dropped": "The law Theta U(g) = U(g^-1) Theta would force U(g h) = U(h g).",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.15,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.TranslationReversingConjugation.exists_conjugation",
+    "informal_claim": "Every unitary representation of an abelian group has an antiunitary involution that inverts the group and fixes a given invariant vector.",
+    "key_tactic_idioms": [
+      "zorn_subset_nonempty",
+      "ContinuousLinearMap.ext_on",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "A statement that holds for every translation-invariant vacuum is too weak to be called the CPT theorem.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Find which symmetries of a non-abelian group an antiunitary operator can implement."
+}

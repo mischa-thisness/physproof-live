@@ -1,0 +1,121 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.PCTScalarVectorControl",
+  "fingerprints": {
+    "decl_sig_sha256": "6c4c68bb43ad550a888e675b249967b78e195459c357f64639d565414098b517",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Tests the spin matrix in the repaired PCT law on the free scalar field with its gradient: the law holds with a minus sign on vectors, and no operator satisfies it without that sign.",
+    "formal_envelope": "Free scalar field of any positive mass and its four first derivatives.",
+    "proof_engine": "Computes the PCT matrix from a complex boost and a half turn, then compares derivatives under reflection."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.PCTScalarVectorControl.scalarVector_no_unsigned_reflection"
+    ],
+    "audit_notes": "Standard axioms only. A control for the wording of the axiom; higher spins are not tested."
+  },
+  "literature": {
+    "bib_keys": [
+      "StreaterWightman1964",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "StreaterWightman1964",
+        "ref": "Section 4-3",
+        "role": "PCT theorem for fields"
+      },
+      "direct_formalized_source": {
+        "bib_key": "StreaterWightman1964",
+        "ref": "Section 4-3",
+        "role": "Sign of the PCT law for tensor fields"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "The sign is computed from the spin matrix of the theory, not read from a table.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not surveyed.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One scalar field and one vector field made from it.",
+      "where_idealization_breaks": [
+        "Spins above one, and Fermi fields."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Reflecting all of spacetime turns every arrow around. A scalar does not notice, but a gradient changes sign, and the PCT law has to record it.",
+    "paper_vs_kernel_trap": "On the scalar field alone, a law without the sign looks right. The error only shows once the theory contains a vector field.",
+    "key_equation_ascii": "Theta (d_mu phi)(f) v = -(d_mu phi)(f(-x)) Theta v",
+    "glossary_anchors": [
+      "cpt-theorem",
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Spin matrix in the field law",
+      "formal_binder": "hF.pctMatrix (hF.starIndex a) b",
+      "what_breaks_if_dropped": "Without the sign, no antiunitary operator satisfies the law for the scalar and its gradient.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.PCTScalarVectorControl.scalarVector_no_unsigned_reflection",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.PCTScalarVectorControl"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.PCTScalarVectorControl.scalarVector_isPCTOperator",
+    "informal_claim": "The free scalar field with its gradient satisfies the repaired PCT law, whose matrix is minus one on the gradient.",
+    "key_tactic_idioms": [
+      "fin_cases",
+      "simp only",
+      "rcases"
+    ],
+    "anti_goodhart_lesson": "A sign that never shows on the simplest model needs a second model where it does.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Test a rank-two tensor field, where the two signs must cancel."
+}

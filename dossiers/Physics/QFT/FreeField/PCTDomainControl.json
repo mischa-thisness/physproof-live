@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.PCTDomainControl",
+  "fingerprints": {
+    "decl_sig_sha256": "6a5de9def71c2a8c46f90165f69eae98559c7fac683c89776e2360c0fdfa091a",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Shows why the repaired PCT law covers only the domain that the fields generate: a free field on a larger domain obeys it, yet no translation-reversing antiunitary operator preserves that domain.",
+    "formal_envelope": "Free scalar field of any positive mass on a domain of logarithmic one-particle waves.",
+    "proof_engine": "Restricts the field to the new domain and reuses the refutation on one-particle states."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.PCTDomainControl.not_forall_hermitianCyclic_domain_preserving_cpt",
+      "PhysProof.PCTDomainControl.waveTheory_no_domain_preserving_cpt"
+    ],
+    "audit_notes": "Standard axioms only. A control for the wording of the axiom, not a new physical result."
+  },
+  "literature": {
+    "bib_keys": [
+      "StreaterWightman1964",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "StreaterWightman1964",
+        "ref": "Section 4-3",
+        "role": "PCT theorem for fields"
+      },
+      "direct_formalized_source": {
+        "bib_key": "PhysProof2026",
+        "ref": "Physics.QFT.FreeField.PCTDomainControl",
+        "role": "Control for the repaired axiom"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Adds Hermitian fields and a cyclic vacuum to the earlier counterexample.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not surveyed.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "One free field on one enlarged domain.",
+      "where_idealization_breaks": [
+        "Other domains, some of which a PCT operator does preserve."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "The field is the ordinary free field, but its domain also holds states whose wave functions spiral near a momentum. Mirror images are not in it.",
+    "paper_vs_kernel_trap": "Hermitian fields and a cyclic vacuum do not save the old domain clause. It had to change from the common domain to the span of the fields.",
+    "key_equation_ascii": "Theta(vacuumDomain) = vacuumDomain, but not Theta(commonDomain) <= commonDomain",
+    "glossary_anchors": [
+      "cpt-theorem",
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Domain clause only for the span of the fields",
+      "formal_binder": "domain_stable on qft.vacuumDomain",
+      "what_breaks_if_dropped": "Asked for the whole common domain, the clause is false even for Hermitian cyclic fields.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.PCTDomainControl.not_forall_hermitianCyclic_domain_preserving_cpt",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.PCTDomainControl"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.PCTDomainControl.not_forall_hermitianCyclic_domain_preserving_cpt",
+    "informal_claim": "Hermitian cyclic fields do not guarantee a CPT operator that preserves the whole common domain.",
+    "key_tactic_idioms": [
+      "refine",
+      "rintro",
+      "rw"
+    ],
+    "anti_goodhart_lesson": "After a repair, rebuild the old counterexample with the new premises added.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Characterize the common domains that are stable under the PCT operator."
+}

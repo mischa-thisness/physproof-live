@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.ChargedScalarField",
+  "fingerprints": {
+    "decl_sig_sha256": "a432ad038042e9fd63b64290766479ada56d235b9d413896532877fcec7763ee",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Builds a massive charged free field and its adjoint as a Wightman theory and proves the repaired PCT law for them.",
+    "formal_envelope": "Every positive mass, four spacetime dimensions, two fields exchanged by the adjoint.",
+    "proof_engine": "Doubles the one-particle space, quantizes both sheets, and combines two real fields with coefficients i and -i."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard axioms only. One model that satisfies the law; other theories are not covered."
+  },
+  "literature": {
+    "bib_keys": [
+      "StreaterWightman1964",
+      "ReedSimon1975",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "StreaterWightman1964",
+        "ref": "Section 4-3",
+        "role": "PCT law for a field and its adjoint"
+      },
+      "direct_formalized_source": {
+        "bib_key": "ReedSimon1975",
+        "ref": "Vol. II, Sec. X.7",
+        "role": "Second quantization of free fields"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Test functions are real, and a Boolean label separates the field from its adjoint.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not surveyed.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Free charged scalar field with positive mass.",
+      "where_idealization_breaks": [
+        "Interacting fields and massless fields."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Two identical real fields live on two sheets of the mass shell. Combined as phi1 + i phi2 they form a charged field, and the PCT operator exchanges it with its adjoint.",
+    "paper_vs_kernel_trap": "The PCT law exchanges a field with its adjoint. A Hermitian field hides that exchange. This model has a separate adjoint, and phaseDoublet shows that the exchange is needed.",
+    "key_equation_ascii": "Theta phi(f) v = phi*(f(-x)) Theta v, phi = phi1 + i phi2",
+    "glossary_anchors": [
+      "cpt-theorem",
+      "aqft-wightman"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Positive mass",
+      "formal_binder": "hm : 0 < m",
+      "what_breaks_if_dropped": "The massive one-particle space is not defined, so there is no model to test.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.ChargedScalarField.isPCTOperator",
+    "informal_claim": "The charged free scalar field has an explicit PCT operator that satisfies the repaired law.",
+    "key_tactic_idioms": [
+      "congrArg",
+      "refine",
+      "ext"
+    ],
+    "anti_goodhart_lesson": "Test a law that mentions the adjoint on a field with a separate adjoint.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add the charge operator and show that the PCT operator reverses it."
+}

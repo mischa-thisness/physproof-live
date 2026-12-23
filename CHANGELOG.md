@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (CPT Theorem Restated, `PP-0008`)
+- **Eleven Dossiers & Corpus Refresh (`dossiers/Physics/QFT/**/*.json`, `dossiers/Analysis/UnboundedOperator/{TranslationReversingConjugation,TwoSheetedL2}.json`, `public/data/*` — 2026-12-22):**
+  - PhysProof `f4e296d2` replaces the axiom behind the CPT headline `cpt_theorem_unconditional`. The old one was false: from it alone, Lean could prove anything.
+  - The `CPTTheorem` page now says that the earlier axiom was false, what the new one assumes, and that the headline still rests on an axiom. The grade stays `conditional_on`, and the count of project axioms stays `67`.
+  - Ten new modules have a page: the refutation, the new hypothesis, tests that an operator meets the new statement, and the examples that check it.
+  - The stored Lean export takes in a fresh `#formalization_env_v2_file` run for these eleven modules and the `PP-0008` records only. `vendor.bin` lists one more Mathlib file, `Mathlib.Order.Zorn`.
+
 ### Fixed (`v0.19.28` — Empty Answers for AI Agents and a Dead Source Link)
 - **The Agent Tools Return the Co-Anchor Results (`src/agent_interop.ts` — 2026-12-22):**
   - `/epistemic-manifest.json` has the fields `co_anchors` and `justification_logic` twice. The panel on the site reads the filled ones, but the agent tools read the pair that nothing fills. So `physproof_epistemic_quorum` returned empty lists for `mm0-c`, `cake_lpr`, `Ethos` and `Carcara`, as if none of them had checked anything.

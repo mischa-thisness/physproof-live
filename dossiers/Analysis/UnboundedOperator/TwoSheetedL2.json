@@ -1,0 +1,120 @@
+{
+  "module": "PhysProof.Analysis.UnboundedOperator.TwoSheetedL2",
+  "fingerprints": {
+    "decl_sig_sha256": "dcc4b9ec4cd5fc1d8e99587cc10ed394b59f0baec2031ad7e59ba978eaab3497",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "standard",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Square-integrable functions on two copies of a measure space are pairs of such functions, and a linear isometry or conjugation on one copy extends to the pair.",
+    "formal_envelope": "Any measure space; doubling keeps a sigma-finite measure sigma-finite.",
+    "proof_engine": "Each copy embeds measurably, so an integral over the doubled measure is the sum of two integrals."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [],
+    "audit_notes": "Standard axioms only. A supporting construction with no physical claim of its own."
+  },
+  "literature": {
+    "bib_keys": [
+      "ReedSimon1980",
+      "Mathlib4",
+      "PhysProof2026"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "ReedSimon1980",
+        "ref": "Vol. I, Ch. II",
+        "role": "Direct sums of Hilbert spaces"
+      },
+      "direct_formalized_source": {
+        "bib_key": "Mathlib4",
+        "ref": "MeasureTheory.Lp",
+        "role": "Square-integrable functions as a Hilbert space"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Builds the direct sum as one L2 space over a measure on a product with Bool.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not surveyed.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "Two copies of one measure space.",
+      "where_idealization_breaks": [
+        "Copies that carry different measures."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "Two identical sheets lie on top of each other. A function on both is one function per sheet, and a symmetry of one sheet moves both in the same way.",
+    "paper_vs_kernel_trap": "An abstract direct sum would be shorter, but the joint momentum measure on Fock space needs an L2 space over a single measure.",
+    "key_equation_ascii": "<F, G> = <F_true, G_true> + <F_false, G_false>",
+    "glossary_anchors": [
+      "mathlib4",
+      "assert-pure-kernel"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Dense vectors on one sheet",
+      "formal_binder": "hR : Dense (span C (range R))",
+      "what_breaks_if_dropped": "Vectors placed on single sheets no longer span a dense part of the doubled space.",
+      "witness_kind": "structural_boundary",
+      "kernel_witness_decl": null,
+      "witness_module": null
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.55,
+    "computation_weight": 0.15,
+    "information_weight": 0.3,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "operator-spectral",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.TwoSheetedL2.inner_eq",
+    "informal_claim": "The inner product on two sheets is the sum of the inner products on each sheet.",
+    "key_tactic_idioms": [
+      "filter_upwards",
+      "LinearMap.isometryOfInner",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Prove that the sheets together span the space before quantizing, or some states may be out of reach.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Allow any finite number of sheets, for multiplets of more than two real fields."
+}

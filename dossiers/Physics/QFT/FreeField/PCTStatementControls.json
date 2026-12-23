@@ -1,0 +1,122 @@
+{
+  "module": "PhysProof.Physics.QFT.FreeField.PCTStatementControls",
+  "fingerprints": {
+    "decl_sig_sha256": "1ea3c0550f978bea496951292db45822eefd31f8750272626ac0564c6c35eac2",
+    "axiom_closure_sha256": "deac1971abc774adfc7514e94bdb6290d3bb2c3167886e3ec923479ac3d75869",
+    "empirical_links_sha256": "e9089a464134b25182ed6aeeaae5a1e64467e32a852adb12a7e340f46e4ce7ed"
+  },
+  "coverage_tier": "deep",
+  "provenance": {
+    "dossier_version": "research_v3",
+    "code_license": "CC0-1.0",
+    "upstream_code": null
+  },
+  "summary": {
+    "plain_thesis": "Checks the repaired PCT axiom against known models: the free field meets its premises and its law, while two zero-field theories no longer meet the premises.",
+    "formal_envelope": "Free scalar field of any positive mass, two zero-field theories, and two copies of the field with complex factors.",
+    "proof_engine": "Applies the domain criterion to the explicit free-field operator and computes with the factors."
+  },
+  "epistemic_audit": {
+    "headline_scope_grade": "none",
+    "permanent_sorry_protected": false,
+    "permanent_e3_ceiling": false,
+    "adversarial_guards": [
+      "PhysProof.PCTStatementControls.logPhaseTheory_not_hermitianCyclic",
+      "PhysProof.PCTStatementControls.zeroFieldTheory_not_hermitianCyclic",
+      "PhysProof.PCTStatementControls.phaseDoublet_no_starless_reflection"
+    ],
+    "audit_notes": "Standard axioms only. Passing controls means these models do not refute the axiom; it is not a proof."
+  },
+  "literature": {
+    "bib_keys": [
+      "StreaterWightman1964"
+    ],
+    "lineage": {
+      "origin": {
+        "bib_key": "StreaterWightman1964",
+        "ref": "Section 4-3",
+        "role": "PCT theorem for fields"
+      },
+      "direct_formalized_source": {
+        "bib_key": "StreaterWightman1964",
+        "ref": "Section 4-3",
+        "role": "Field law tested on explicit models"
+      },
+      "modern_refinements": []
+    },
+    "hypothesis_delta": "Gives models that meet the premises and models that fail them.",
+    "ecosystem_parity": {
+      "novelty_class": "independent_reformalization",
+      "mathlib4": "Not surveyed.",
+      "physlib_physlean": "Not surveyed.",
+      "coq_rocq": "Not surveyed.",
+      "isabelle_afp": "Not surveyed.",
+      "other_lean": "Not surveyed."
+    }
+  },
+  "empirical": {
+    "tier": "E0",
+    "modality": "none",
+    "observable": null,
+    "e3_kernel_witnesses": [],
+    "corpus_validation_links": [],
+    "benchmarks": [],
+    "regime_and_breakdown": {
+      "validity_envelope": "The free scalar Fock space and the fields built on it.",
+      "where_idealization_breaks": [
+        "Interacting theories, which are not tested."
+      ],
+      "missing_omnibus_upgrade": null
+    }
+  },
+  "bridge": {
+    "tier": "B0",
+    "status": "none",
+    "target_layer": "none",
+    "target_symbol": null,
+    "rationale": null,
+    "lean_sketch": null
+  },
+  "pedagogy": {
+    "physical_picture": "An axiom is only credible if the right theories pass and the wrong ones fail. These theorems are the test bench for the repaired CPT axiom.",
+    "paper_vs_kernel_trap": "The free field is its own adjoint and hides the exchange with the adjoint. The two copies with factors 1 + i and 1 - i reveal it: a law that keeps each field in place has no solution there.",
+    "key_equation_ascii": "Theta phi_b(f) v = phi_(not b)(f(-x)) Theta v, phi_b = (1 +- i) phi",
+    "glossary_anchors": [
+      "cpt-theorem",
+      "warrant-fidelity"
+    ]
+  },
+  "counterfactuals": [
+    {
+      "hypothesis_label": "Adjoint label in the field law",
+      "formal_binder": "hF.starIndex a",
+      "what_breaks_if_dropped": "A law that maps each field to itself has no solution for the two copies.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.PCTStatementControls.phaseDoublet_no_starless_reflection",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.PCTStatementControls"
+    }
+  ],
+  "unification_pci": {
+    "physics_weight": 0.8,
+    "computation_weight": 0.1,
+    "information_weight": 0.1,
+    "unification_role": "domain_theorem",
+    "primary_pillar": "qft-gauge-geometry",
+    "cross_pillar_bridges": []
+  },
+  "metrology_si": null,
+  "ai_rlvr": {
+    "license_signal": "CC0-1.0:ai-train=yes",
+    "headline_decl": "PhysProof.PCTStatementControls.freeScalar_isPCTOperator",
+    "informal_claim": "The free scalar field has a PCT operator in the sense of the repaired axiom.",
+    "key_tactic_idioms": [
+      "linear_combination",
+      "congrArg",
+      "refine"
+    ],
+    "anti_goodhart_lesson": "Keep the test models of an axiom in the library, so that every later edit has to pass them too.",
+    "difficulty_tier": "grad_research"
+  },
+  "explorer_hooks": null,
+  "open_next_step": "Add a model with two different masses."
+}

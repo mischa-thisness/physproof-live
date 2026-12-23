@@ -1,48 +1,48 @@
 {
   "module": "PhysProof.Physics.QFT.Axioms.CPTTheorem",
   "fingerprints": {
-    "decl_sig_sha256": "4504d16a1b78bab0b648675640b206905091235053a842f4fb27dd7c1e032dd8",
+    "decl_sig_sha256": "53ffd548976cf7db8a75b0ecae365e65ed28afa1e98219590440667f2aef62fb",
     "axiom_closure_sha256": "510b677de00861afd1b304ccd59790a226c6865afc04da2ebb48c815aba00808",
     "empirical_links_sha256": "384c0fdd268521c114b503b348f23c54a09d06e38e7805d4c7a484d7f6040705"
   },
-  "coverage_tier": "standard",
+  "coverage_tier": "deep",
   "provenance": {
     "dossier_version": "research_v3",
     "code_license": "CC0-1.0",
     "upstream_code": null
   },
   "summary": {
-    "plain_thesis": "Proves pure-kernel antiunitary CPTOperator algebra and Hamiltonian mass-gap PVM invariance under translation.",
-    "formal_envelope": "Proves CPTOperator bijectivity, norm preservation, and cpt_preserves_mass_gap pure-kernel via Stone.",
-    "proof_engine": "Combines pure-kernel antiunitary inner-product algebra with structured property."
+    "plain_thesis": "States the PCT theorem for Wightman fields: an antiunitary operator fixes the vacuum and sends each field to its adjoint at the reflected point. Existence is an axiom here.",
+    "formal_envelope": "Fields that satisfy HermitianCyclicFields; translation reversal alone is proved for every theory.",
+    "proof_engine": "Chains named steps of the textbook argument; the mass-gap results use that the energy operator has only one spectral measure."
   },
   "epistemic_audit": {
     "headline_scope_grade": "conditional_on",
     "permanent_sorry_protected": false,
     "permanent_e3_ceiling": false,
     "adversarial_guards": [],
-    "audit_notes": "Scope is conditional_on: cpt_theorem_unconditional depends on both wightman_forward_tube_analyticity_axiom and wightman_reconstruction_antiunitary_axiom."
+    "audit_notes": "The headline depends on wightman_forward_tube_analyticity_axiom and wightman_reconstruction_antiunitary_axiom. The earlier form of the second axiom was false; FreeScalarCPTDomainRefuted refutes it."
   },
   "literature": {
     "bib_keys": [
+      "StreaterWightman1964",
       "BisognanoWichmann1975",
-      "Haag1996",
-      "PhysProof2026"
+      "Haag1996"
     ],
     "lineage": {
       "origin": {
-        "bib_key": "BisognanoWichmann1975",
-        "ref": "Sections II-III, complex Lorentz analytic continuation ",
-        "role": "Connects tube holomorphy of relativistic fields to antiunitary spacetime-reflection involutions"
+        "bib_key": "StreaterWightman1964",
+        "ref": "Section 4-3",
+        "role": "PCT theorem for fields"
       },
       "direct_formalized_source": {
-        "bib_key": "Haag1996",
-        "ref": "Chapter II.4-II.5, Wightman distributions, Bargmann-Hal",
-        "role": "Defines the canonical four-step implication chain connecting spectral positivity and locality."
+        "bib_key": "StreaterWightman1964",
+        "ref": "Section 4-3",
+        "role": "Statement of the field law"
       },
       "modern_refinements": []
     },
-    "hypothesis_delta": "Proves pure-kernel antiunitary Hamiltonian PVM invariance and LorentzGroupC path connectivity.",
+    "hypothesis_delta": "Fermi fields are not covered, and the complex boost of the spin matrix is a premise.",
     "ecosystem_parity": {
       "novelty_class": "first_in_lean4",
       "mathlib4": "Mathlib4 provides complex inner-product spaces.",
@@ -60,9 +60,9 @@
     "corpus_validation_links": [],
     "benchmarks": [],
     "regime_and_breakdown": {
-      "validity_envelope": "Local relativistic quantum field theories on flat 4D.",
+      "validity_envelope": "Fields that commute at spacelike separation.",
       "where_idealization_breaks": [
-        "Fails if Lorentz invariance or locality."
+        "Fermi fields, curved spacetime and nonlocal fields."
       ],
       "missing_omnibus_upgrade": null
     }
@@ -76,9 +76,9 @@
     "lean_sketch": null
   },
   "pedagogy": {
-    "physical_picture": "Positive-energy support pushes correlators into forwardTube, linking Lorentz boosts to CPTOperator.",
-    "paper_vs_kernel_trap": "Jost proves CPT via n-point continuation; here BHW and Jost wrap Lorentz data plus wightman_forward_tube_analyticity_axiom.",
-    "key_equation_ascii": "<Theta x, Theta y> = conj(<x, y>), Theta^2 = id; ForwardTube(qft) -> BHW -> JostRefle",
+    "physical_picture": "Reflect space, reverse time and replace every field by its adjoint: a local relativistic theory with positive energy looks the same afterwards.",
+    "paper_vs_kernel_trap": "The name cpt_theorem_unconditional promises no extra hypotheses, but two axioms remain. An earlier axiom asked the operator to keep the whole common domain and was false.",
+    "key_equation_ascii": "Theta phi_a(f) v = sum_b T(a*, b) phi_b(f(-x)) Theta v",
     "glossary_anchors": [
       "cpt-theorem",
       "aqft-wightman",
@@ -87,12 +87,12 @@
   },
   "counterfactuals": [
     {
-      "hypothesis_label": "Forward-tube holomorphic continuation property",
-      "formal_binder": "(h : WightmanForwardTubeProperty qft)",
-      "what_breaks_if_dropped": "In the kernel, dropping h : WightmanForwardTubeProperty qft prevents constructing tubeBasePoint and the analytic extension.",
-      "witness_kind": "structural_boundary",
-      "kernel_witness_decl": null,
-      "witness_module": null
+      "hypothesis_label": "Hermitian cyclic fields",
+      "formal_binder": "hF : HermitianCyclicFields qft",
+      "what_breaks_if_dropped": "The field law cannot be stated. The earlier headline asked for the whole common domain instead and was false.",
+      "witness_kind": "kernel_theorem",
+      "kernel_witness_decl": "PhysProof.FreeScalarCPTDomainRefuted.not_forall_domain_preserving_cpt",
+      "witness_module": "PhysProof.Physics.QFT.FreeField.FreeScalarCPTDomainRefuted"
     }
   ],
   "unification_pci": {
@@ -107,14 +107,15 @@
   "ai_rlvr": {
     "license_signal": "CC0-1.0:ai-train=yes",
     "headline_decl": "PhysProof.cpt_theorem_unconditional",
-    "informal_claim": "Conditional on wightman_forward_tube_analyticity_axiom and wightman_reconstruction_antiunitary_axiom, every WightmanTheory admits an antiunitary.",
+    "informal_claim": "Assuming two named axioms, every Wightman theory with Hermitian cyclic fields has a PCT operator that satisfies the field law.",
     "key_tactic_idioms": [
-      "staged Prop-interface de",
-      "pure-kernel antiunitary "
+      "exact",
+      "obtain",
+      "rw"
     ],
-    "anti_goodhart_lesson": "Naming a theorem unconditional while discharging its core.",
+    "anti_goodhart_lesson": "Try to refute every axiom in a proof chain, not only the final theorem.",
     "difficulty_tier": "grad_research"
   },
   "explorer_hooks": null,
-  "open_next_step": "Instantiate WightmanForwardTubeProperty axiom-freely for freeScalarField using the polydisc."
+  "open_next_step": "Prove the field law for generalized free fields, then from the Wightman functions."
 }
